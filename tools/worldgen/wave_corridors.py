@@ -5,6 +5,8 @@ import math
 from collections import defaultdict
 from pathlib import Path
 
+import yaml
+
 from .streaming import route_links as links
 from .streaming import tile_graph as tg
 from .wave_inputs import rows
@@ -14,32 +16,78 @@ AXIS_TOL_M = 8.0  # WORKING_VALUE, confirm with both planned lanes in High.
 OPPOSITE = {"N": "S", "S": "N", "E": "W", "W": "E"}
 
 
-def matches(joins, plan, tiles, endpoints):
+def matches(joins, plan, tiles, endpoints, *, visits=None):
     if not plan:
         return False
+    if len(joins) != len(plan) and visits is None:
+        return False
     last_entry = None
-    visits = defaultdict(set)
-    for join, (a, b, points) in zip(joins, plan, strict=True):
+    used = defaultdict(set)
+    for i, (a, b, points) in enumerate(plan):
+        def mismatch():
+            if visits is None:
+                return False
+            raise ValueError(f"Błędny szew {visits[i]['link']} → {visits[i + 1]['link']}")
+
+        if i >= len(joins):
+            return mismatch()
+        join = joins[i]
         side, _ = tg.side_of(tiles[a], tiles[b])
         if (join["from"], join["to"], join["side"]) != (a, b, side) or side not in OPPOSITE:
-            return False
+            return mismatch()
         if not 0 <= join["gapM"] <= tg.PORTAL_TOL_M:
-            return False
+            return mismatch()
         if last_entry is not None and last_entry != join["exit"]:
-            return False
-        if join["exit"] in visits[a]:
-            return False
-        visits[a].add(join["exit"])
+            return mismatch()
+        if join["exit"] in used[a]:
+            return mismatch()
+        used[a].add(join["exit"])
         p = endpoints[a][1].get(join["exit"])
         q = endpoints[b][0].get(join["entry"])
         if p is None or q is None or math.dist(p, q) > tg.PORTAL_TOL_M:
-            return False
+            return mismatch()
+        if visits is not None:
+            # One tile can have different directed portals on successive visits.
+            for visit, tile, field, prefix, point in (
+                (visits[i], a, "exit", "end", p),
+                (visits[i + 1], b, "entry", "start", q),
+            ):
+                axis = (float(visit[prefix + "_x"]), float(visit[prefix + "_y"]))
+                if (visit["region"] != tile or join[field] != "link:" + visit["link"]
+                        or not math.dist(point, axis) <= AXIS_TOL_M):
+                    raise ValueError(f"{visit['link']}: błędny portal {field}")
         if not tg.on_seam(p, tiles[a], side) or not tg.on_seam(q, tiles[b], OPPOSITE[side]):
-            return False
+            return mismatch()
         if not any(max(math.dist(p, point), math.dist(q, point)) <= AXIS_TOL_M for point in points):
-            return False
+            return mismatch()
         last_entry = join["entry"]
-    return last_entry not in visits[b]
+    if len(joins) != len(plan) or last_entry in used[b]:
+        return mismatch()
+    return True
+
+
+def _audit_etap7(folder, groups, data, tiles, regions):
+    visits = rows(folder / "przejazd.csv")
+    scheme = yaml.safe_load((folder / "route_links.WORKING_VALUE.yaml").read_text(encoding="utf-8"))
+    for (_, direction), seams in groups.items():
+        leg = [v for v in visits if v["kierunek"] == direction]
+        if len(leg) != len(seams) + 1:
+            raise ValueError(f"Etap 7: niezgodna liczba wizyt {direction}")
+        spec = next(c for c in scheme["corridors"] if c["id"] == f"w25-s19-{direction}")
+        dest = spec["destination"]
+        corridor = next((c for c in data["corridors"] if c["id"] == spec["id"]
+                         and c["destination"] == dest and not c["missing"]), None)
+        if corridor is None:
+            raise ValueError(f"Etap 7: brak {leg[0]['region']} → {leg[-1]['region']} ({leg[0]['link']})")
+        for i, visit in enumerate(leg):
+            if (int(visit["wizyta"]) != i + 1 or spec["paths"][i] != "link:" + visit["link"]
+                    or spec["tiles"][i] != visit["region"]
+                    or corridor["tiles"][i:i + 1] != [visit["region"]]):
+                raise ValueError(f"{visit['link']}: błędna kolejność wizyt")
+        endpoints = {rid: tuple(map(dict, links._ends(rid, regions, data["links"], dest)))
+                     for rid in set(spec["tiles"])}
+        matches(corridor["joins"], seams, tiles, endpoints, visits=leg)
+
 
 
 def audit(stage, data, tiles=None, regions=links.REGIONS):
@@ -72,6 +120,8 @@ def audit(stage, data, tiles=None, regions=links.REGIONS):
                 raise ValueError(f"Etap 1, {name}: brak przejazdu zgodnego z szwy.csv")
         return
     tiles = tiles if tiles is not None else {t["id"]: t for t in tg.load_tiles(regions)}
+    if stage == 7:
+        return _audit_etap7(plan.parent, groups, data, tiles, regions)
     for (_, explicit_direction), expected in groups.items():
         reverse = [(b, a, point) for a, b, point in reversed(expected)]
         for direction in ((expected,) if explicit_direction else (expected, reverse)):
