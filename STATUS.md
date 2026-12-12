@@ -7352,3 +7352,5 @@ odbior-bialystok-dojlidy-kolonia-s25 — offline 92 OK, 4 błędy (typologia, pl
 odbior-bialystok-dojlidy-kolonia-s25 — NMT SHA zgodne, eksport w artifacts, styki W 9/9 E 8/8 N 6/6, S bez grafu. Dalej po przydziale heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -u C:\Users\matma\Documents\Claude\kamion\artifacts\odbior-bialystok-dojlidy-kolonia-s25\run.py
 
 odbior-bialystok-dojlidy-kolonia-s25 — 128 GLB, KRTG i QA dróg w artifacts. Dalej po heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -u C:\Users\matma\Documents\Claude\kamion\artifacts\odbior-bialystok-dojlidy-kolonia-s25\resume.py (far_field i Win64)
+
+odbior-bialystok-dojlidy-kolonia-s25 — far_field zakończony dla 64 fragmentów, uzupełniono zależności materiałów w artifacts. Dalej po heavy: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\odbior-bialystok-dojlidy-kolonia-s25\qa.ps1
