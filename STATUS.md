@@ -7336,3 +7336,7 @@ Następny krok — Get-Content artifacts/codex-regen-generatory-s25/s8-zambrow-1
 ### codex-regen-generatory-s25 · s8-zambrow-17
 High 64 GLB, 359506648 B, SHA błędy 0. Budżety 1 failed, 76 passed in 92.24s (0:01:32). GIS 1 failed in 7.63s PATCH OK
 Następny krok — Get-Content artifacts/codex-regen-generatory-s25/s8-zambrow-17.gis.log -Tail 12
+
+### codex-regen-generatory-s25 · s8-zambrow-18
+High 64 GLB, 365488600 B, SHA błędy 0. Budżety 1 failed, 76 passed in 94.52s (0:01:34). GIS 1 failed in 7.14s PATCH OK
+Następny krok — Get-Content artifacts/codex-regen-generatory-s25/s8-zambrow-18.gis.log -Tail 12
