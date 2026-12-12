@@ -1,7 +1,11 @@
-save=False trace= flush restart=Backup fps=75 schema=9 future=True bad=True
-save=False trace= flush refuseReplace restart=Backup fps=75 schema=9 future=True bad=True
-save=False trace= flush refuseReplace delete.bak restart=Defaults fps=60 schema=0 future=False bad=True
-save=False trace= flush refuseReplace delete.bak move.bak restart=Defaults fps=60 schema=0 future=False bad=False
-save=False trace= flush refuseReplace delete.bak move.bak move.json restart=File fps=120 schema=9 future=True bad=False
-save=True trace= flush refuseReplace delete.bak move.bak move.json restart=File fps=120 schema=9 future=True bad=False
-fail=4
+save=False trace= tmp write writerFlush flush refuseReplace delete.bak move.bak denyFinal restart=Defaults fps=60 schema=0 future=False bad=False
+save=False trace= tmp restart=Backup fps=75 schema=9 future=True bad=True
+save=False trace= tmp write restart=Backup fps=75 schema=9 future=True bad=True
+save=False trace= tmp write writerFlush restart=Backup fps=75 schema=9 future=True bad=True
+save=False trace= tmp write writerFlush flush restart=Backup fps=75 schema=9 future=True bad=True
+save=False trace= tmp write writerFlush flush refuseReplace restart=Backup fps=75 schema=9 future=True bad=True
+save=False trace= tmp write writerFlush flush refuseReplace delete.bak restart=Defaults fps=60 schema=0 future=False bad=True
+save=False trace= tmp write writerFlush flush refuseReplace delete.bak move.bak restart=Defaults fps=60 schema=0 future=False bad=False
+save=False trace= tmp write writerFlush flush refuseReplace delete.bak move.bak move.json restart=File fps=120 schema=9 future=True bad=False
+save=True trace= tmp write writerFlush flush refuseReplace delete.bak move.bak move.json restart=File fps=120 schema=9 future=True bad=False
+fail=5
