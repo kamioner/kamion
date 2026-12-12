@@ -50,9 +50,30 @@ namespace Game.Controls
         public float CrossTrackError { get; private set; }
         public float CommandedSpeedKmh { get; private set; }
 
+        // RebaseOffset rounds each anchor difference to float before we see it.
+        // Even a double sum can miss zero on a closed loop. Bound that residual
+        // by binary32 unit roundoff times the distance travelled on each axis.
+        struct AxisShift
+        {
+            public double value;
+            double error;
+
+            public void Add(float delta)
+            {
+                value += delta;
+                error += System.Math.Abs((double)delta) / (1 << 24);
+                if (System.Math.Abs(value) <= error) this = default;
+            }
+        }
+
+        AxisShift m_X, m_Y, m_Z;
+        Vector3[] m_BasePoints = System.Array.Empty<Vector3>();
+
         public void SetPath(Vector3[] worldPoints, float[] speedLimitsKmh = null)
         {
             m_Points = worldPoints ?? System.Array.Empty<Vector3>();
+            m_BasePoints = (Vector3[])m_Points.Clone();
+            m_X = m_Y = m_Z = default;
             m_S = new float[m_Points.Length];
             for (int i = 1; i < m_Points.Length; i++)
             {
@@ -66,7 +87,14 @@ namespace Game.Controls
         /// <summary>Floating-origin rebase (ADR 0235): moves the path with the world. Distances are unchanged.</summary>
         public void Offset(Vector3 offset)
         {
-            for (int i = 0; i < m_Points.Length; i++) m_Points[i] += offset;
+            m_X.Add(offset.x);
+            m_Y.Add(offset.y);
+            m_Z.Add(offset.z);
+            for (int i = 0; i < m_Points.Length; i++)
+            {
+                var p = m_BasePoints[i];
+                m_Points[i] = new Vector3((float)(p.x + m_X.value), (float)(p.y + m_Y.value), (float)(p.z + m_Z.value));
+            }
         }
 
         /// <summary>
@@ -107,6 +135,9 @@ namespace Game.Controls
                 if (i > 0) { Vector3 d = pts[i] - pts[i - 1]; d.y = 0f; s[i] = s[i - 1] + d.magnitude; }
                 lim[i] = speedLimitsKmh != null && speedLimitsKmh.Length == worldPoints.Length ? speedLimitsKmh[start + k] : 0f;
             }
+            System.Array.Resize(ref m_BasePoints, pts.Length);
+            for (int i = n0; i < pts.Length; i++) m_BasePoints[i] = new Vector3(
+                (float)(pts[i].x - m_X.value), (float)(pts[i].y - m_Y.value), (float)(pts[i].z - m_Z.value));
             m_Points = pts; m_S = s; m_LimitKmh = lim;
             Finished = false;
         }
