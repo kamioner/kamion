@@ -124,3 +124,54 @@ for i,(rid,tile) in enumerate(pending.items()):
     card = (first/"zadania"/(rid+".md")).read_text(encoding="utf-8-sig").split("\n",1)[1]
     card = card.replace("../PRZEPIS.md","../../"+first.name+"/PRZEPIS.md").replace("na mapie.","na mapie planu 1.")
     (out/"zadania"/(rid+".md")).write_text("\n".join(lines)+"\n"+card,encoding="utf-8")
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.collections import LineCollection
+from shapely import get_parts
+from PIL import Image
+
+fig = plt.figure(figsize=(12,10),facecolor="#fbfaf6")
+ax = fig.add_axes([.025,.085,.745,.79])
+ax.set_aspect("equal")
+ax.axis("off")
+active = {r:t for r,t in regions.items() if t.intersection(city).area}
+frame = union_all(list(active.values())+list(pending.values())).bounds
+ax.set_xlim(frame[0]-200,frame[2]+200)
+ax.set_ylim(frame[1]-200,frame[3]+200)
+for poly in get_parts(city):
+    ax.fill(*poly.exterior.xy,color="#bde1da")
+    ax.plot(*poly.exterior.xy,color="#102f43",lw=1.6,zorder=4)
+for poly in get_parts(gap):
+    ax.fill(*poly.exterior.xy,color="#ffbd77")
+for main in [False,True]:
+    ax.add_collection(LineCollection([line.coords for m,line in roads if m==main],
+                      colors="#536473",linewidths=.65 if main else .25,alpha=.72 if main else .42))
+for r,t in (active|pending).items():
+    ax.plot(*t.exterior.xy,color="#547879",lw=.65)
+for i,t in enumerate(pending.values(),1):
+    ax.plot(*t.exterior.xy,color="#ac4117",lw=1.5,zorder=5)
+    ax.text(t.centroid.x,t.centroid.y,str(i),ha="center",va="center",color="white",weight="bold",
+            fontsize=14,bbox=dict(boxstyle="circle",fc="#a63612",ec="white"),zorder=6)
+
+def label(x,y,s,size=12,c="#102f43",weight="normal"):
+    fig.text(x,y,s,fontsize=size,color=c,weight=weight)
+
+label(.045,.94,"Białystok   /   granice regionów",24,weight="bold")
+label(.045,.903,"Plan 2     •     EPSG:2180     /     bok pola 2048 m     /     północ u góry     /     baza 8fd142d30")
+label(.775,.81,"Granica miasta",14,weight="bold")
+label(.775,.77,"■  36 pól z YAML",13,"#20756c","bold")
+label(.775,.735,"■  5 pól planu 1",13,"#ac4117","bold")
+label(.775,.705,"     bez YAML w bazie",11)
+label(.775,.62,"Kolejność odbioru",14,weight="bold")
+for i,name in enumerate(["Antoniuk","Piaski","Dojlidy Górne","Dojlidy–Solniczki","Starosielce–Klepacze"]):
+    label(.775,.575-i*.042,f"{i+1}   {name}",12,"#923211")
+label(.775,.294,"Luka w YAML",12)
+label(.775,.25,"12,183 km²",19,weight="bold")
+label(.775,.19,"Po planie 1",12)
+label(.775,.146,"0 m²",19,weight="bold")
+label(.045,.048,"Granica PRG © GUGiK     •     drogi © OpenStreetMap contributors, ODbL 1.0     •     Geofabrik 261108",10)
+fig.savefig(out/"mapa-pokrycia.png",dpi=180)
+with Image.open(out/"mapa-pokrycia.png") as im:
+    im.resize((960,800),Image.Resampling.LANCZOS).save(out/"podglad.png")
