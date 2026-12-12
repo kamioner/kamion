@@ -7333,3 +7333,6 @@ Dalej: git diff --stat 85a82251a codex-game-triage7-s25
 
 B-038 codex-g7-koniec-drogi-s25 — brak importu C i Tractor4x2_TRAKT, RoadY ponownie próbkowane po ResolveClosures. VQA UNVERIFIED.
 Dalej: Get-Content game/Assets/_Project/Tests/EditMode/WorldEdgeClosureDeckTests.cs
+
+B-038 — dodano dwie próby syntetyczne RoadY i siatki U-20b/U-35 (grunt i pomost).
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g7-koniec-drogi-s25
