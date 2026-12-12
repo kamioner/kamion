@@ -1,0 +1,25 @@
+{
+ "schema": "truck-sim-pl/route-obstacles/1",
+ "adr": "0300",
+ "envelope": {
+  "half_width_m": 1.2,
+  "floor_m": 0.35,
+  "top_m": 3.8
+ },
+ "tiles": [
+  {
+   "tile": "bialystok-dojlidy-kolonia",
+   "built": true,
+   "routes": [
+    {
+     "route": "route_start",
+     "length_m": 2359.4,
+     "no_surface_samples": 1,
+     "colliders": [],
+     "visual": []
+    }
+   ]
+  }
+ ],
+ "colliders_total": 0
+}

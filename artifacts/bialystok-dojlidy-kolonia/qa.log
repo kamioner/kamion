@@ -1,0 +1,161 @@
+{
+ "terrain": {
+  "max": 159.69,
+  "mean": 146.043,
+  "min": 133.92,
+  "missing_samples": 0,
+  "slope_deg_p50": 2.31,
+  "slope_deg_p99": 20.44,
+  "route_ground_min_max_m": [
+   141.36,
+   152.01
+  ]
+ },
+ "buildings": {
+  "count": 1499,
+  "height_source": {
+   "gugik_lod1_2024": 1358,
+   "bdot10k_storeys": 36,
+   "default": 99,
+   "gugik_lod2_2017": 3,
+   "osm_levels": 3
+  },
+  "footprint_source": {
+   "bdot10k": 1401,
+   "osm": 98
+  },
+  "roof_only": 3,
+  "lod1_minus_lod2_m": {
+   "n": 932,
+   "p10": -2.7,
+   "p50": -1.57,
+   "p90": -0.56
+  },
+  "height_m": {
+   "p50": 6.17,
+   "max": 25.54
+  }
+ }
+}
+[
+ {
+  "edge": "w210488456:2203723208-2205799278",
+  "name": "Zabłudowska",
+  "highway": "trunk",
+  "samples": 48,
+  "offset_median_m": 7.06,
+  "offset_iqr_m": 11.69,
+  "pavement_width_median_m": 17.0,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.82,
+  "bdot10k_width_m": 10.0,
+  "mid": [
+   782610.8,
+   590180.6
+  ]
+ },
+ {
+  "edge": "w171563407:1825752187-1825752184",
+  "name": "Grabowa",
+  "highway": "tertiary",
+  "samples": 47,
+  "offset_median_m": -1.12,
+  "offset_iqr_m": 7.69,
+  "pavement_width_median_m": 17.0,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.03,
+  "bdot10k_width_m": 5.0,
+  "mid": [
+   781184.6,
+   589103.4
+  ]
+ },
+ {
+  "edge": "w210488455:2205799320-2302675138",
+  "name": "Księdza Stanisława Suchowolca",
+  "highway": "secondary",
+  "samples": 24,
+  "offset_median_m": 0.5,
+  "offset_iqr_m": 6.47,
+  "pavement_width_median_m": 28.0,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.23,
+  "bdot10k_width_m": 7.5,
+  "mid": [
+   781509.7,
+   591061.4
+  ]
+ },
+ {
+  "edge": "w210376640:4576214356-4576172863",
+  "name": "Dojlidy Górne",
+  "highway": "tertiary",
+  "samples": 15,
+  "offset_median_m": -6.5,
+  "offset_iqr_m": 3.06,
+  "pavement_width_median_m": 15.8,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.23,
+  "bdot10k_width_m": 6.0,
+  "mid": [
+   781767.8,
+   589960.3
+  ]
+ },
+ {
+  "edge": "w347897304:2076000455-2075991238",
+  "name": "Stoczni Gdańskiej",
+  "highway": "tertiary",
+  "samples": 7,
+  "offset_median_m": 3.0,
+  "offset_iqr_m": 0.88,
+  "pavement_width_median_m": 9.8,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.25,
+  "bdot10k_width_m": 6.0,
+  "mid": [
+   783080.3,
+   589501.7
+  ]
+ },
+ {
+  "edge": "w236885860:2226083899-10875245465",
+  "name": "Jacka Kuronia",
+  "highway": "trunk",
+  "samples": 29,
+  "offset_median_m": 0.0,
+  "offset_iqr_m": 0.12,
+  "pavement_width_median_m": 6.2,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.16,
+  "bdot10k_width_m": 7.0,
+  "mid": [
+   781132.9,
+   590355.1
+  ]
+ },
+ {
+  "edge": "w279864420:3104649674-3104649653",
+  "name": "Księdza Stanisława Suchowolca",
+  "highway": "trunk",
+  "samples": 47,
+  "offset_median_m": -0.12,
+  "offset_iqr_m": 5.25,
+  "pavement_width_median_m": 12.5,
+  "osm_lanes": 3,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.55,
+  "bdot10k_width_m": 10.5,
+  "mid": [
+   782119.5,
+   590572.6
+  ]
+ }
+]
+{'bialystok-dojlidy-kolonia_hillshade_roads.png': 338871, 'bialystok-dojlidy-kolonia_buildings_height_source.png': 276068, 'bialystok-dojlidy-kolonia_roads_confidence.png': 170982, 'bialystok-dojlidy-kolonia_ortho_alignment.png': 256273}

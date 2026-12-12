@@ -1,0 +1,234 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0173",
+   "look_at": [
+    -791.132,
+    265.694,
+    145.48
+   ],
+   "note": "driver eye 2.5 m, control route s = 173 m of 2774 m (Jacka Kuronia)",
+   "pos": [
+    -851.274,
+    265.173,
+    148.43
+   ],
+   "route_s_m": 173.353,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0520",
+   "look_at": [
+    -509.741,
+    412.036,
+    143.324
+   ],
+   "note": "driver eye 2.5 m, control route s = 520 m of 2774 m (Jacka Kuronia)",
+   "pos": [
+    -535.304,
+    357.614,
+    144.486
+   ],
+   "route_s_m": 520.059,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0867",
+   "look_at": [
+    -411.927,
+    737.152,
+    141.83
+   ],
+   "note": "driver eye 2.5 m, control route s = 867 m of 2774 m (Jacka Kuronia)",
+   "pos": [
+    -444.293,
+    686.565,
+    142.541
+   ],
+   "route_s_m": 866.765,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1213",
+   "look_at": [
+    -148.866,
+    634.826,
+    142.07
+   ],
+   "note": "driver eye 2.5 m, control route s = 1213 m of 2774 m (Księdza Stanisława Suchowolca)",
+   "pos": [
+    -197.49,
+    670.11,
+    143.506
+   ],
+   "route_s_m": 1213.47,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1560",
+   "look_at": [
+    122.313,
+    418.806,
+    144.039
+   ],
+   "note": "driver eye 2.5 m, control route s = 1560 m of 2774 m (Księdza Stanisława Suchowolca)",
+   "pos": [
+    73.218,
+    453.478,
+    145.186
+   ],
+   "route_s_m": 1560.176,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1907",
+   "look_at": [
+    393.213,
+    202.436,
+    144.851
+   ],
+   "note": "driver eye 2.5 m, control route s = 1907 m of 2774 m (Księdza Stanisława Suchowolca)",
+   "pos": [
+    345.253,
+    238.511,
+    145.773
+   ],
+   "route_s_m": 1906.882,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s2254",
+   "look_at": [
+    664.409,
+    -13.567,
+    145.126
+   ],
+   "note": "driver eye 2.5 m, control route s = 2254 m of 2774 m (Zabłudowska)",
+   "pos": [
+    616.23,
+    22.248,
+    146.126
+   ],
+   "route_s_m": 2253.588,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s2600",
+   "look_at": [
+    935.223,
+    -230.028,
+    145.446
+   ],
+   "note": "driver eye 2.5 m, control route s = 2600 m of 2774 m (Zabłudowska)",
+   "pos": [
+    887.273,
+    -193.922,
+    146.668
+   ],
+   "route_s_m": 2600.294,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_01_above",
+   "look_at": [
+    707.372,
+    -775.4,
+    155.491
+   ],
+   "note": "roundabout from ~40 m: Rondo Żołnierzy Górników 1949",
+   "pos": [
+    777.372,
+    -695.4,
+    197.491
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 291.351,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    280.682,
+    151.041
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -986.101,
+    277.911,
+    150.812
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    -551.49,
+    153.597
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    993.461,
+    -574.103,
+    154.17
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -236.524,
+    -1023.0,
+    154.936
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    -237.082,
+    -986.004,
+    154.738
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    -632.076,
+    1023.0,
+    138.355
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -602.676,
+    999.924,
+    138.495
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "bialystok-dojlidy-kolonia",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
