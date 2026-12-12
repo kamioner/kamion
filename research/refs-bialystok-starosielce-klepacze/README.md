@@ -46,3 +46,24 @@ WORKING_VALUE kierunki w stopniach zgodnie z ruchem wskazówek zegara od półno
 |772416|590607|155|O18 Spokojna|
 |772747|590114|137|O22 łuk Kolejowej|
 |772855.45|589989.70|238|O30 brama|
+
+## Runda 2
+
+**W polu nadal 0 zdjęć ulicznych z wymaganych 30.** Wiersze O01–O30 to okna ortofotomapy. K01–K03 to kontekst za wschodnim szwem. Współrzędne kamer przeliczono z WGS84 na EPSG:2180 (pyproj, always_xy). Odległości poniżej to różnice E względem 772875 m. Azymuty zdjęć są UNVERIFIED. Pole sha256_png dotyczy tylko ortofoto.
+
+| Miniatura | SOURCED · położenie i prawa | ESTIMATED · zastosowanie |
+|---|---|---|
+| [K01](K01.jpg) | [Kolejowa](https://commons.wikimedia.org/wiki/File:Podlaskie_-_Choroszcz_-_Klepacze_-_Kolejowa.JPG), 794 m dalej, 2010. Krzysztof Kundzicz, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Miniatura zmniejszona i ponownie zapisana na tej samej licencji. | Wariant zabudowy z cofniętym domem, niskim płotem i iglakami w ogrodzie. Zachować asfalt O21–23. Kadr historyczny nie rozstrzyga dzisiejszej nawierzchni ani lokalizacji lamp. |
+| [K02](K02.jpg) i [K03](K03.jpg) | 282 i 312 m dalej, 2022. Rakoon, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), źródła w manifeście. | Jedna posesja w dwóch ujęciach z podwyższenia. Wariant jasnego domu z dwuspadowym dachem i niższą przybudówką. Nie liczyć dwukrotnie przy ocenie typologii. |
+
+Wyłącznie do porównania wizualnego. Nie przenosić fotografii do tekstur ani buildu.
+
+### Zasięg kwerendy
+
+- Mapillary Graph API i [Panoramax](https://api.panoramax.xyz/api/search?bbox=23.04685,53.09690,23.07912,53.11633) zwróciły po 0 rekordów dla bbox W,S,E,N 23.04685,53.09690,23.07912,53.11633.
+- KartaView 2.0/photo/ zwróciło 0 zdjęć w każdym promieniu 500 m. Środki E/N to 771797/589142, 772203/590073, 772416/590607, 772177/591103, 772695/590329, 772763/589948 i 772869/589975. To próby punktowe.
+- [Flickr](https://www.flickr.com/search/?text=Klepacze&license=4,5,9) dla Klepacz z filtrami BY, BY-SA i CC0 zwrócił 0. [Openverse](https://api.openverse.org/v1/images/?q=Klepacze&license=by,by-sa,cc0) zwrócił 38 wyników, w tym nazwiska i stację. „Niewodnicka” i „Wodociągowa Klepacze” po 0, „Kolejowa Klepacze” 3, w tym K01. K02–03 znaleziono w [kategorii Commons](https://commons.wikimedia.org/wiki/Category:Klepacze,_powiat_bia%C5%82ostocki). Wyniki opisują odpowiedzi serwisów w tej rundzie.
+
+### Brakujące kadry do odbioru
+
+WORKING_VALUE · użyć kamer z tabeli powyżej. Na O09 i O11 sprawdzić oznakowanie masy i przejezdność minironda, na O12 krawędź poszerzenia przy sklepie, na O18 pobocza Wodociągowej. Dla O30 rozdzielić oba wloty. Druga kamera 772869.23 / 589974.78, azymut 244° siatki według osi zjazdu z rundy 1. Potrzebny widok obu słupków, krawędzi jezdni i tablic ograniczeń. **UNVERIFIED** pozostają prześwit, promień i zgoda na wjazd. Oba zlecenia pozostawić nieaktywne.
