@@ -7397,3 +7397,5 @@ Izolowany filtr CSV zwrócił 0 prób. Następnie po zmianie: pwsh -NoProfile -F
 B-116: -PlanOnly przed env.ps1, CSV i tablica zgodne (2). Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_g11_116.py
 
 B-116: 6 testów zielonych na kopii tymczasowej. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-116: GIS 76 OK, 1 błąd mediany poza zakresem (1,37 vs 1,50 m). Raport WYNIKI.md. Lider: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median
