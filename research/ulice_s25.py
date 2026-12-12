@@ -62,4 +62,3 @@ if __name__ == "__main__":
     for p in sorted(Path("Data/Regions").glob("*/route_start.json")):
         if p.parent.name.startswith(("bialystok-","dw676-")):
             collect(p)
-

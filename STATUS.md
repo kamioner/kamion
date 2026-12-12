@@ -7371,3 +7371,5 @@ Wygenerowano 90 zdjęć GUGiK i 30 SOURCES.md. Obejrzano trzy plansze PNG. Dwie 
 Następnie: Get-ChildItem research/refs-*/extra/SOURCES.md | Select-String '^## '
 Indeks z opisami kadrów i wpis licencyjny gotowe. Kontrola JPEG i SHA-256 w artifacts/research-bialystok-ulice-s25.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Testy GIS 76 PASS, 1 FAIL (test_typology_0238.py:524, mediana 1,37 m vs 1,50 m). Data, generator świata i testy bez zmian. Raport WYNIKI.md w artifacts/research-bialystok-ulice-s25.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median
