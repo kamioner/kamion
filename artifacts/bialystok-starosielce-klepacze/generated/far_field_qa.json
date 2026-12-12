@@ -1,0 +1,220 @@
+{
+  "appearance_policy": {
+    "classification": "declared function; height alone does not imply an energy plant",
+    "closed_roofs_all_tiers": true,
+    "industrial_panel_min_height_m": 12.0,
+    "not_measured": [
+      "wall_colour",
+      "cladding_modules",
+      "glazing_band",
+      "roof_fascia"
+    ],
+    "panel_alpha": 0.25,
+    "panel_ribbon_alpha": 0.65,
+    "schema": "far-field-appearance/2",
+    "source_hall_counts": {
+      "energy": 3,
+      "industrial": 334,
+      "other": 632
+    },
+    "source_panel_hall_count": 25,
+    "status": "WORKING_VALUE",
+    "windowless_roof_fascia_all_tiers": true
+  },
+  "boundary_exclusions": {
+    "bdot_rectangle": 1,
+    "bdot_source": 712,
+    "osm_rectangle": 0,
+    "osm_source": 7
+  },
+  "building_height_sources": {
+    "WORKING_VALUE-bdot-storeys-typology": 198,
+    "WORKING_VALUE-osm-storeys-typology": 2442,
+    "gugik-lod1-measuredHeight": 2771,
+    "osm-height-tag-UNVERIFIED": 2
+  },
+  "feature_counts": {
+    "buildings": 5413,
+    "buildings_by_typology": {
+      "block": 845,
+      "hall": 969,
+      "house": 1146,
+      "office": 2453
+    },
+    "chimneys": 13,
+    "forest_polygons": 785,
+    "power_lines": 209,
+    "pylons": 141
+  },
+  "forest_chm_ring": {
+    "chm_share": 0.0,
+    "chm_tiles": [],
+    "chm_vertices": 0,
+    "total_curtain_vertices": 24971
+  },
+  "lod1_height_audit": {
+    "buildings": 133679,
+    "conflicting_ids": 0,
+    "duplicate_records": 0,
+    "invalid_or_missing": 0,
+    "members": 620,
+    "usable_ids": 133679
+  },
+  "power_plan": {
+    "dropped_towers_off_hv_lines": {
+      "słup energetyczny": 1
+    },
+    "lines": 209,
+    "lines_hv_bdot": 9,
+    "lines_hv_osm": 0,
+    "lines_not_hv": 193,
+    "masts": 5,
+    "mv_lines_near": 12,
+    "mv_poles": 57,
+    "mv_seam_supports": 4,
+    "mv_spans": 54,
+    "osm_hv_duplicates_of_bdot": 7,
+    "osm_untagged_dropped": 0,
+    "pylons": 136,
+    "pylons_dropped_unwired": 0,
+    "pylons_mapped": 80,
+    "pylons_rule": 56,
+    "seam_supports": 2,
+    "spans": 129,
+    "unwired_power_pylons": 0
+  },
+  "region": "bialystok-starosielce-klepacze",
+  "schema": "truck-sim-pl/far-field-qa/1",
+  "streaming_building_policy": {
+    "check_source_and_compressed_footprint": true,
+    "excluded_buildings": 4612,
+    "inputs_sha256": {
+      "Data/Regions/dw669-paderewskiego/route_start.json": "a7503a0f2aab55c288c2013319e70d474b14a643c2759902e30d843c38bfd3f9",
+      "tools/worldgen/regions.py": "22e9e9408d70d873fd32e5202cef8c03bd1ae32f85f3f4d324f7a3fea3b0c5dd"
+    },
+    "reserve_all_registered_tiles": true,
+    "retained_buildings": 801,
+    "route_clearance_m": 400.0,
+    "schema": "far-field-building-ownership/1",
+    "source_buildings": 5413,
+    "status": "WORKING_VALUE"
+  },
+  "tiers": {
+    "High": {
+      "bytes": 7102240,
+      "file": "Data/raw/derived/bialystok-starosielce-klepacze/world/far_field.glb",
+      "power_lod": {
+        "pylons": 32,
+        "spans": 29,
+        "unwired_power_pylons": 0
+      },
+      "sectors": {
+        "far_east": {
+          "by_material": {
+            "far_field_buildings": 1409,
+            "forest_edge_mixed_far_atlas": 24634
+          },
+          "submeshes": 2,
+          "triangles": 26043,
+          "vertices": 38507
+        },
+        "far_north": {
+          "by_material": {
+            "far_field_buildings": 4656,
+            "forest_edge_mixed_far_atlas": 17698
+          },
+          "submeshes": 2,
+          "triangles": 22354,
+          "vertices": 34862
+        },
+        "far_south": {
+          "by_material": {
+            "far_field_buildings": 5142,
+            "forest_edge_mixed_far_atlas": 25664
+          },
+          "submeshes": 2,
+          "triangles": 30806,
+          "vertices": 44962
+        },
+        "far_west": {
+          "by_material": {
+            "far_field_buildings": 2090,
+            "forest_edge_mixed_far_atlas": 23372
+          },
+          "submeshes": 2,
+          "triangles": 25462,
+          "vertices": 37238
+        }
+      },
+      "sha256": "78762baa9c56beb077df346adde8ee0b26d155508a390f476f7ba380841a1358",
+      "skyline": {
+        "landmark_stack_proxies": [],
+        "min_building_h_m": 24.0,
+        "min_chimney_h_m": 40.0,
+        "node": "far_skyline",
+        "submeshes": 1,
+        "triangles": 180
+      },
+      "total_triangles": 104845,
+      "total_vertices": 155929
+    },
+    "Low": {
+      "bytes": 640936,
+      "file": "Data/raw/derived/bialystok-starosielce-klepacze/world/far_field.low.glb",
+      "power_lod": {
+        "pylons": 11,
+        "spans": 11,
+        "unwired_power_pylons": 0
+      },
+      "sectors": {
+        "far_east": {
+          "by_material": {
+            "far_field_buildings": 386,
+            "forest_edge_mixed_far_atlas": 2528
+          },
+          "submeshes": 2,
+          "triangles": 2914,
+          "vertices": 4126
+        },
+        "far_north": {
+          "by_material": {
+            "far_field_buildings": 887,
+            "forest_edge_mixed_far_atlas": 1822
+          },
+          "submeshes": 2,
+          "triangles": 2709,
+          "vertices": 4123
+        },
+        "far_south": {
+          "by_material": {
+            "far_field_buildings": 653,
+            "forest_edge_mixed_far_atlas": 2820
+          },
+          "submeshes": 2,
+          "triangles": 3473,
+          "vertices": 4985
+        },
+        "far_west": {
+          "by_material": {
+            "far_field_buildings": 275,
+            "forest_edge_mixed_far_atlas": 2146
+          },
+          "submeshes": 2,
+          "triangles": 2421,
+          "vertices": 3341
+        }
+      },
+      "sha256": "3b6210d24171f2512e77dce4e9410493be6377988401749c93057e1392b0cf63",
+      "skyline": {
+        "landmark_stack_proxies": [],
+        "min_building_h_m": 24.0,
+        "min_chimney_h_m": 40.0,
+        "node": "far_skyline",
+        "submeshes": 1,
+        "triangles": 120
+      },
+      "total_triangles": 11637,
+      "total_vertices": 16815
+    }
+  }
+}
