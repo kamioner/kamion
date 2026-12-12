@@ -7309,3 +7309,6 @@ Gotowe 15 kart w artifacts/codex-game-triage6-s25/zadania. Pliki istniejące i n
 Następny krok — Get-ChildItem artifacts/codex-game-triage6-s25/zadania/*.md | Measure-Object
 Zweryfikowano 15 ID, 105 par bez kolizji i 36 ścieżek. Raport i dowody w artifacts/codex-game-triage6-s25.
 Następny krok lidera — git diff --stat 556f1c590 codex-game-triage6-s25
+
+B-101 | HEAD = main 37ae4ff05, brak prefabu Tractor4x2_TRAKT, VQA UNVERIFIED. ADR 0164 tylko informacyjnie.
+Dalej: rg 'Edge' game/Assets/_Project/Core/Navigation/RoutePlanner.cs
