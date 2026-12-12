@@ -107,10 +107,10 @@ namespace Game.Tests
 
         // PHYSICS_VALIDATION §6j. Positive X is right. Compare fresh pairs of colliders
         // even on uniform controls, so only the material assignment changes.
-        [TestCase(CargoPreset.Empty, 39.03, 55.18, 45.44, 2.84, 3.27, 24.38)]
-        [TestCase(CargoPreset.Gross40t, 41.38, 56.83, 47.98, 4.09, 4.30, 9.18)]
+        [TestCase(CargoPreset.Empty, 39.03, 55.18, 45.44, 2.84, 3.27, 24.38, 1327, 1488)]
+        [TestCase(CargoPreset.Gross40t, 41.38, 56.83, 47.98, 4.09, 4.30, 9.18, 1717, 1705)]
         public void SplitBrake(CargoPreset cargo, double dry, double wet, double split,
-            double x, double trailerX, double angle)
+            double x, double trailerX, double angle, int wetSideAbs, int drySideAbs)
         {
             const SurfaceKind D = SurfaceKind.DryAsphalt, W = SurfaceKind.WetAsphalt;
             float previous = Game.Core.RoadWetness.Value;
@@ -121,9 +121,19 @@ namespace Game.Tests
                 var b = RunBrake(cargo, W, W);
                 var l = RunBrake(cargo, W, D);
                 var r = RunBrake(cargo, D, W);
-                // WORKING_VALUE: reuse CombinationLab's 10% distance band.
-                Assert.AreEqual(dry, a.Distance, dry * 0.1);
-                Assert.AreEqual(wet, b.Distance, wet * 0.1);
+                // WORKING_VALUE cross-engine bands. Win64 vs runner: up to 0.37 m
+                // distance, 0.23 m lateral, 5.01 degrees empty, 46 ABS wheel samples.
+                Assert.AreEqual(dry, a.Distance, 0.5);
+                Assert.AreEqual(wet, b.Distance, 0.5);
+                Assert.AreEqual(l.Distance, r.Distance, 0.02);
+                Assert.AreEqual(l.X, -r.X, 0.02);
+                Assert.AreEqual(l.TrailerX, -r.TrailerX, 0.02);
+                Assert.AreEqual(l.Angle, r.Angle, 0.1);
+                for (int i = 0; i < 2; i++)
+                {
+                    Assert.AreEqual(l.Slip[i], r.Slip[1 - i], 0.005);
+                    Assert.AreEqual(l.Abs[i], r.Abs[1 - i], 5);
+                }
                 foreach (var control in new[] { a, b })
                 {
                     Assert.Less(Math.Abs(control.X), 0.1);
@@ -133,15 +143,15 @@ namespace Game.Tests
                 foreach (var trace in new[] { l, r })
                 {
                     int sign = trace == l ? 1 : -1;
-                    Assert.Greater(trace.Crossings, 0);
+                    Assert.AreEqual(5, trace.Crossings, "Two tractor and three trailer wheel ends change lanes");
                     Assert.Greater(trace.Distance, a.Distance);
                     Assert.Less(trace.Distance, b.Distance);
-                    Assert.AreEqual(split, trace.Distance, split * 0.1);
-                    Assert.AreEqual(sign * x, trace.X, x * 0.3);
-                    Assert.AreEqual(sign * trailerX, trace.TrailerX, trailerX * 0.3);
-                    Assert.AreEqual(angle, trace.Angle, angle * 0.3);
-                    Assert.Greater(trace.Abs[0], 0);
-                    Assert.Greater(trace.Abs[1], 0);
+                    Assert.AreEqual(split, trace.Distance, 0.5);
+                    Assert.AreEqual(sign * x, trace.X, 0.3);
+                    Assert.AreEqual(sign * trailerX, trace.TrailerX, 0.3);
+                    Assert.AreEqual(angle, trace.Angle, cargo == CargoPreset.Empty ? 5.5 : 1.0);
+                    Assert.AreEqual(wetSideAbs, trace.Abs[trace == l ? 0 : 1], 60);
+                    Assert.AreEqual(drySideAbs, trace.Abs[trace == l ? 1 : 0], 60);
                 }
             }
             finally { Game.Core.RoadWetness.Set(previous); }

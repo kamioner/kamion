@@ -7345,3 +7345,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g7-hamowani
 
 B-244: GIS 77/77 w 88,54 s, slot heavy zajęty.
 Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter VehicleLabTests.SplitBrake
+
+B-244: PlayMode 2/2, 20 przejść, 0 błędów materiału. Dodano asercje symetrii i porównanie ABS.
+Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter VehicleLabTests.SplitBrake
