@@ -117,8 +117,8 @@ namespace Game.Tests
                     CollectionAssert.AreEqual(new[] { false, false, false, true },
                         System.Array.ConvertAll(probes, r => r.forceRenderingOff));
                 }
-                Check(cab, 3);
                 Check(mirror, 1);
+                Check(cab, 3);
                 void Drive()
                 {
                     for (int i = 0; i < 128; i++)

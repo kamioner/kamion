@@ -7302,3 +7302,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g5-dzialki-
 
 B-176: GIS 77/77, slot heavy zajęty.
 Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter PlotGroupsMatchCameraCallbacks
+
+B-176: 0/2 przed (ukryta sonda kabiny), 2/2 po. Lustro sprawdzane pierwsze dla izolacji błędu grup.
+Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter PlotGroupsMatchCameraCallbacks
