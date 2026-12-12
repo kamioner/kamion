@@ -7313,3 +7313,5 @@ B-030 HEAD = main 37ae4ff0. Lokalne ORTO 0,25 m, brak Tractor4x2_TRAKT.prefab.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_aprons.py
 ORTO i GLB 3_5: s lokalne 3 m, kostka od 7,261 m, na NW 65 m od 6,696 m. Testy aprons 2/2.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-g6-koncowki-zatoki-s25/ortho.py po
+B-030 SE obrys 7,26 → 6,29 m od osi przy s=3 m. NW bez potwierdzonego odchylenia. Profil bez zmian.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_andersa_bay_ends.py
