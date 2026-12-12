@@ -1,2 +1,4 @@
 ADR 0361 przeczytany. Brak katalogu derived kafla i wpisu w route_links.yaml.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_seam_z.py tests/gis/test_seams_0224.py tests/gis/test_seam_service_road_s25.py tests/gis/test_route_links_s23.py
+pytest 150 PASS, 3 FAIL (typologia i dwa DW678).
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -X utf8 tools/worldgen/qa/seams.py --tiles bialystok-skorupy,bialystok-pieczurki,bialystok-mickiewicza,bialystok-dojlidy-kolonia --json artifacts/odbior-bialystok-skorupy-s25/seams.json --md artifacts/odbior-bialystok-skorupy-s25/seams.md
