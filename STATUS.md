@@ -7364,3 +7364,7 @@ Następny krok — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/kn
 ### codex-regen-generatory-s25 · knyszyn after
 VQA High clear i overcast, 4 PNG w screens/knyszyn/after.
 Następny krok — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/knyszyn/after -Recurse -Filter *.png
+
+### codex-regen-generatory-s25 · knyszyn before
+VQA High clear i overcast, 4 PNG w screens/knyszyn/before.
+Następny krok — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/knyszyn/before -Recurse -Filter *.png
