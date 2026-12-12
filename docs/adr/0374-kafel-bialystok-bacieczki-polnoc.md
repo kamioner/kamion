@@ -24,3 +24,7 @@ Way 207645613 obejmuje 269 927,18 m² w kaflu. Ortofoto pokazuje teren instalacj
 
 Skrypty oraz wyniki są pod `artifacts/bialystok-bacieczki-polnoc/`. Generator pracuje w izolowanej kopii pod `offline/`. Dane do integracji rejestru, katalogu, portali, zamknięć i playera przejmuje lider.
 
+
+## Korekta po generacji
+
+Połączone n2178985542 i n5421180740 powodowały brak nawierzchni w 8 próbkach wewnątrz pola. Przyjęto lokalny curb_radius 4 m (WORKING_VALUE) na n2178985542. Przy 6 m węzły nadal się scalały. Po regeneracji brak luk wewnątrz pola, trzy próbki poza E wymagają testu z sąsiadem. Szczegóły odbioru warunkowego w artifacts/bialystok-bacieczki-polnoc/WYNIKI.md.
