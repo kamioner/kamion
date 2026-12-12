@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-12 07:34:25Z" end-time="2026-12-12 07:34:25Z" duration="0,1521383">
+  <test-suite type="TestSuite" id="1379" name="Kamion" fullname="Kamion" runstate="Runnable" testcasecount="300" result="Passed" start-time="2026-12-12 07:34:25Z" end-time="2026-12-12 07:34:25Z" duration="0.152138" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1373" name="Game.Tests.PlayMode.dll" fullname="C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-g2-pad-podczas-przypisania-s25/game/Library/ScriptAssemblies/Game.Tests.PlayMode.dll" runstate="Runnable" testcasecount="300" result="Passed" start-time="2026-12-12 07:34:25Z" end-time="2026-12-12 07:34:25Z" duration="0.140136" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="39908" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1374" name="Game" fullname="Game" runstate="Runnable" testcasecount="300" result="Passed" start-time="2026-12-12 07:34:25Z" end-time="2026-12-12 07:34:25Z" duration="0.136628" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1375" name="Tests" fullname="Game.Tests" runstate="Runnable" testcasecount="300" result="Passed" start-time="2026-12-12 07:34:25Z" end-time="2026-12-12 07:34:25Z" duration="0.133495" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1268" name="RebindDisconnectTests" fullname="Game.Tests.RebindDisconnectTests" classname="Game.Tests.RebindDisconnectTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-12 07:34:25Z" end-time="2026-12-12 07:34:25Z" duration="0.126750" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1271" name="Keyboard_PadRemovalKeepsListening_CloseRestoresMap" fullname="Game.Tests.RebindDisconnectTests.Keyboard_PadRemovalKeepsListening_CloseRestoresMap" methodname="Keyboard_PadRemovalKeepsListening_CloseRestoresMap" classname="Game.Tests.RebindDisconnectTests" runstate="Runnable" seed="202581178" result="Passed" start-time="2026-12-12 07:34:25Z" end-time="2026-12-12 07:34:25Z" duration="0.095131" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1269" name="LastPad_CancelsOnce_RestoresMap" fullname="Game.Tests.RebindDisconnectTests.LastPad_CancelsOnce_RestoresMap" methodname="LastPad_CancelsOnce_RestoresMap" classname="Game.Tests.RebindDisconnectTests" runstate="Runnable" seed="1112086530" result="Passed" start-time="2026-12-12 07:34:25Z" end-time="2026-12-12 07:34:25Z" duration="0.005570" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1270" name="Panel_SecondPadKeepsListening_LastCancels_ReopenSavesOnce" fullname="Game.Tests.RebindDisconnectTests.Panel_SecondPadKeepsListening_LastCancels_ReopenSavesOnce" methodname="Panel_SecondPadKeepsListening_LastCancels_ReopenSavesOnce" classname="Game.Tests.RebindDisconnectTests" runstate="Runnable" seed="1986881157" result="Passed" start-time="2026-12-12 07:34:25Z" end-time="2026-12-12 07:34:25Z" duration="0.011543" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/matma/AppData/LocalLow/woogitsugames/Kamion\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
