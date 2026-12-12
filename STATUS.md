@@ -7244,3 +7244,4 @@ bialystok-starosielce-klepacze WIP 128 GLB SHA, 0 przeszkód, szew E 0 FAIL 3 UW
 bialystok-starosielce-klepacze WIP niepełna kopia palety i błąd argumentu pytest. Dalej: pwsh artifacts/bialystok-starosielce-klepacze/tests.ps1
 bialystok-starosielce-klepacze WIP 77/77 po budowie. Uzupełnienie danych do kolekcji GIS. Dalej: pwsh artifacts/bialystok-starosielce-klepacze/gis.ps1
 bialystok-starosielce-klepacze WIP GIS 5002 zaliczone 27 błędów, włączone roof_weathering. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-starosielce-klepacze-s25
+bialystok-starosielce-klepacze WIP po dachu 77/77, GIS 5004/25/167/1, 0 kolizji. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B artifacts/bialystok-starosielce-klepacze/verify.py
