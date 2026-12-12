@@ -7288,3 +7288,5 @@ Lider po imporcie 09 i przywróceniu TRAKT, pod slotem heavy. pwsh scripts/visua
 ### codex-backlog-r308-s25
 Baza 7f8b4bf88 zgodna z main. R307 zajęła B-995 (is_pano), lider już zlecił.
 Dalej: `rg -n 'heading|compass|distance' scripts/map-audit-sheets.py`
+Sonda B-996. Po odwróceniu manifestu zdjęcie 1 → 3 w obu pogodach, druga kamera bez zmian. Obejrzano PNG.
+Dalej: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
