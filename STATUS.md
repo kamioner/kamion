@@ -7241,3 +7241,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - codex-g-odbior-s25 — Win64 Edit 1789/1955, 6 FAIL; Play 270/291, 4 FAIL
 - Następny krok pod heavy pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+- codex-g-odbior-s25 — B-181 usuń dodatkowe 10 ms w teście fazy, bez zmian runtime
+- Następny krok pod heavy pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
