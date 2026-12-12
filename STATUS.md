@@ -7244,3 +7244,4 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest seams`.
 Zawady Zachód. Scalono main, zachowano wspólny pin 2025 i oba dzienniki. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-zawady-zachod-s25
 Zawady Zachód. Eksport trasy 2146 m, 1073 punkty po build_world. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/bialystok-zawady-zachod/.local/tools/worldgen/qa_report.py --region bialystok-zawady-zachod
+Zawady Zachód. Skorygowano zaporę 204927487, konflikty 1 do 0, budżety 75 zaliczonych i 2 pominięte. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis (w artifacts/bialystok-zawady-zachod/.local)
