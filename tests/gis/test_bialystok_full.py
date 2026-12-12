@@ -3,6 +3,7 @@ import csv
 import json
 import runpy
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
 
@@ -66,10 +67,12 @@ def test_city_registration_requires_manifest_and_both_scenes(tmp_path):
 
 @pytest.mark.parametrize("schema", [None, "truck-sim-pl/build-regions/999"])
 def test_invalid_schema_stops_before_reading_tiles(schema):
-    seams = runpy.run_path(str(ROOT / "scripts/export-bialystok-seams.py"))["seams"]
+    export = runpy.run_path(str(ROOT / "scripts/export-bialystok-seams.py"))
     plan = {} if schema is None else {"schema": schema}
+    output = Mock()
     with pytest.raises(ValueError, match="schema"):
-        list(seams(plan))
+        export["export_csv"](plan, output)
+    output.open.assert_not_called()
 
 
 @pytest.mark.parametrize("bbox", [
@@ -89,5 +92,7 @@ def test_invalid_bbox_stops_even_without_pairs(monkeypatch, bbox):
     rid = "bialystok-bagnowka"
     monkeypatch.setitem(export["REGIONS"], rid, SimpleNamespace(bbox=bbox))
     plan = dict(schema="truck-sim-pl/build-regions/1", regions=[rid], candidates=[])
+    output = Mock()
     with pytest.raises(ValueError, match=rid):
-        list(export["seams"](plan))
+        export["export_csv"](plan, output)
+    output.open.assert_not_called()

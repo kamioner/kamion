@@ -7415,3 +7415,6 @@ Następnie: Get-Content artifacts/codex-backlog-r312-s25/WYNIKI.md
 
 B-1006/B-1009: dodano 10 testów regresji. Przed poprawką 11 błędów, 1 zaliczony.
 Następny krok po walidacji: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
+
+B-1006/B-1009: walidacja gotowa, 49/49 bez zmian, 88 testów OK, 1 wcześniejsza różnica CSV.
+Po integracji szwów: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
