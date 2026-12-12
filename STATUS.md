@@ -7299,3 +7299,13 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m p
 
 B-215 | CMD 0 → 23 przy awarii, 1 bez EXE. Postbuild 35/35, budżety zielone. Poza zakresem stary wzorzec D3D12 i katalog regionów.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/dist/test_build_hygiene.py
+
+## codex-game-triage6-s25 · selekcja
+Baza 556f1c590. Wykluczono 75 przydziałów z pięciu tabel. Sprawdzono luki GPS, kabiny, dróg i metryk.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Bramki GIS na bazie bez zmian gry — 77/77, 114,77 s. Log w artifacts/codex-game-triage6-s25/budzety.txt.
+Następny krok — rg -n 'FlagHgvTimed|FirstBrake' game/Assets/_Project tools/physics-runner/Sim
+Gotowe 15 kart w artifacts/codex-game-triage6-s25/zadania. Pliki istniejące i nowe sprawdzone względem bazy.
+Następny krok — Get-ChildItem artifacts/codex-game-triage6-s25/zadania/*.md | Measure-Object
+Zweryfikowano 15 ID, 105 par bez kolizji i 36 ścieżek. Raport i dowody w artifacts/codex-game-triage6-s25.
+Następny krok lidera — git diff --stat 556f1c590 codex-game-triage6-s25
