@@ -6,3 +6,5 @@ Dalej: Get-ChildItem Data/raw/refs/refs-pojazdy/*.json
 Dalej: uv run --no-project python research/refs-pojazdy/commons.py
 4. Audyt czterech archiwalnych kamer, sześć zadań i raport WYNIKI.md. Testy GIS 77/77.
 Dalej: Start-Process Data/raw/refs/refs-pojazdy/index.html
+5. Dołączono raport, zestawienie PNG i log testów do gałęzi. Robocze zdjęcia poza Git.
+Dalej: Get-Content artifacts/research-pojazdy-s25/WYNIKI.md -Encoding utf8
