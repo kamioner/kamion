@@ -7423,3 +7423,6 @@ Następnie lider sprawdza styki: cmd /c C:\Users\matma\Documents\Claude\kamion\s
 Walidacja schematu i granic gotowa. 96/97 testów, budżety 77/77. Po integracji codex-szwy-bialystok-s25 sprawdzić Solniczki.
 
     cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
+
+B-072 G12: 2/2 przed, szczyt 91,75°. Brak testu dynamicznego przy progu.
+Następny krok: dotnet test tools/physics-runner/Tests/Tests.csproj --filter FullyQualifiedName~G12HitchSymmetryTests
