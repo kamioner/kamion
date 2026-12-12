@@ -7334,3 +7334,5 @@ Dalej: git diff --stat 85a82251a codex-game-triage7-s25
 ### B-223 codex-g7-start-s25
 Kontrola Boot i ADR 0266, 55 testów przed zmianą. Brak playera i prefabu, live INCOMPLETE.
 Następnie po dodaniu kontroli brakujących klatek i duplikatu wyboru: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tools/pcperf/tests/test_startup_trace.py
+B-223: 60/60 testów osi, 77/77 GIS. Boot bez reprodukcji, live INCOMPLETE. Raport artifacts/codex-g7-start-s25/WYNIKI.md.
+Po nagraniu obu startów i zapisaniu CSV w katalogu dowodów: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B tools/pcperf/startup_trace.py C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g7-start-s25\startup.csv --require-cold-and-restart

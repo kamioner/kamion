@@ -24,9 +24,38 @@ def test_synthetic_cold_restart_and_missing_readiness():
     assert interrupted["missing"] == ["driving_ready"]
 
 
+@pytest.mark.parametrize("run_id", ["cold-01", "restart-01"])
+@pytest.mark.parametrize(
+    ("event", "metric"),
+    [("menu_ready", "shortcut_to_menu_ms"), ("driving_ready", "selection_to_driving_ms")],
+)
+def test_missing_visible_response_invalidates_pair(tmp_path, monkeypatch, capsys, run_id, event, metric):
+    trace = tmp_path / "startup.csv"
+    pair = {"cold-01", "restart-01"}
+    with TRACE.open(encoding="utf-8") as source, trace.open("w", encoding="utf-8", newline="") as output:
+        rows = csv.DictReader(source)
+        writer = csv.DictWriter(output, fieldnames=rows.fieldnames)
+        writer.writeheader()
+        for row in rows:
+            if row["run_id"] in pair and (row["run_id"], row["event"]) != (run_id, event):
+                writer.writerow(row)
+
+    monkeypatch.setattr(sys, "argv", ["startup_trace.py", str(trace), "--require-cold-and-restart"])
+    assert startup_trace.main() == 2
+    result = capsys.readouterr()
+    runs = {run["run_id"]: run for run in json.loads(result.out)}
+    assert runs[run_id]["status"] == "INCOMPLETE"
+    assert runs[run_id]["missing"] == [event]
+    assert runs[run_id][metric] is None
+    assert runs[run_id]["start_kind"] in result.err
+    other, = pair - {run_id}
+    assert runs[other]["status"] == "COMPLETE"
+
+
 @pytest.mark.parametrize(
     ("original", "corrupt", "error"),
     [
+        ("cold-01,cold,driving_ready,6230", "cold-01,cold,driving_lab_selected,5000", "powtórzenie"),
         ("cold-01,cold,shortcut_start,0", "cold-01,cold,shortcut_start,1", "t_ms=0"),
         ("cold-01,cold,menu_ready,2870", "cold-01,cold,menu_ready,139", "kolejność"),
         ("cold-01,cold,menu_ready,2870", "cold-01,cold,process_start,2870", "powtórzenie"),
