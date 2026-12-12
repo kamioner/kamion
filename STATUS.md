@@ -7413,8 +7413,8 @@ Następnie: Get-Content artifacts/codex-backlog-r312-s25/pomiar.txt
 R312 — raport gotowy, B-1007–1010, cztery różne pliki. Lider: przegląd B-1002 i B-1010.
 Następnie: Get-Content artifacts/codex-backlog-r312-s25/WYNIKI.md
 
-B-1006/B-1009: dodano 10 testów regresji. Przed poprawką 11 błędów, 1 zaliczony.
-Następny krok po walidacji: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
+B-1004/1007: przed poprawką 6 porażek i 2 sukcesy w nowych testach menu.
+Następnie popraw sync_city i uruchom cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
 
-B-1006/B-1009: walidacja gotowa, 49/49 bez zmian, 88 testów OK, 1 wcześniejsza różnica CSV.
-Po integracji szwów: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
+B-1004/1007: walidacja ID i etapu przed rejestracją. 8/8 nowych testów i budżety OK. 274 OK, 1 błąd seams odtworzony na pierwotnym teście (indeks 24).
+Następnie lider sprawdza styki: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py::test_city_membership_and_seams
