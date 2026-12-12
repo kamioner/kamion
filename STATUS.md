@@ -7336,3 +7336,6 @@ Dalej po zmianie generatora: cmd /c C:\Users\matma\Documents\Claude\kamion\scrip
 
 B-037 Generator i odczyt OSM, 4 testy zielone, dodatnia 1 auto, 0 m² kolizji.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_roadside_parking_b037.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-037 Import pełny i odświeżenie zgodne. 77 budżetowych i 5 B-037 zielone w dwóch przebiegach. VQA UNVERIFIED.
+Dalej: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g7-parkowanie-s25/WYNIKI.md'

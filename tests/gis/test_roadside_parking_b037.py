@@ -97,7 +97,7 @@ def test_half_kerb_clearance(monkeypatch):
                 items.append(center)
 
         life.roadside_parking(Placer(), paved, sp, {}, [way], np.zeros(2), road, shapely.Polygon())
-        cars = shapely.union_all([life.rect(c, [1, 0], 2.18, 0.95 if kind == "street_side" else 1.2) for c in items])
+        cars = shapely.union_all(sp.taken[int(obstacle is not None):])
         print(kind, width, clear, len(items), cars.intersection(road).area, cars.intersection(passage).area)
         return items, cars
 
@@ -111,6 +111,31 @@ def test_half_kerb_clearance(monkeypatch):
     assert not run(clear=None)[0]
     assert not run(clear="1.49")[0]
     assert not run(kerbs=[])[0]
+    assert not run(kerbs=[{**kerb, "coordinates": [[7, -4.7], [9, -4.7]]}])[0]
+    assert not run(kerbs=[{**kerb, "coordinates": [[0, -4], [20, -4]]}])[0]
     assert not run(obstacle=shapely.box(10, -7, 11, -6.8))[0]
     assert not run(obstacle=shapely.box(10, -5.4, 11, -5.3))[0]
     assert not run("on_kerb")[0]
+
+
+def test_refresh_preserves_kerb_and_widths(tmp_path):
+    osm = tmp_path / "kerb.osm"
+    osm.write_text(
+        '<osm version="0.6"><node id="1" lat="53" lon="23"/>'
+        '<node id="2" lat="53" lon="23.002"/><node id="3" lat="52.99996" lon="23"/>'
+        '<node id="4" lat="52.99996" lon="23.002"/><way id="21"><nd ref="1"/><nd ref="2"/>'
+        '<tag k="highway" v="residential"/><tag k="parking:right" v="half_on_kerb"/>'
+        '<tag k="parking:right:orientation" v="parallel"/><tag k="sidewalk:both:width" v="3"/>'
+        '<tag k="sidewalk:right:width:effective" v="1.5"/></way>'
+        '<way id="22"><nd ref="3"/><nd ref="4"/><tag k="barrier" v="kerb"/></way></osm>',
+        encoding="utf-8",
+    )
+    x, y = Transformer.from_crs(4326, 2180, always_xy=True).transform(23.001, 53)
+    bbox = (x - 30, y - 30, x + 30, y + 30)
+    full = sources.extract_osm(bbox, osm)["parking_ways"]
+    assert full == sources.extract_osm(bbox, osm, parking_only=True)["parking_ways"]
+    way, = full
+    width, clear, line = life._kerb_evidence(way, "right", np.array([x, y]))
+    assert (width, clear) == (3, 1.5)
+    axis = shapely.LineString(np.asarray(way['geometry']['coordinates']) - [x, y])
+    assert 4 < line.distance(axis) < 5
