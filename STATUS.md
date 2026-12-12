@@ -7242,3 +7242,5 @@ pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-bacieczki
 & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B artifacts/bialystok-bacieczki-dobrzyniewo/offline/tools/worldgen/roads/build_world.py --region bialystok-bacieczki-dobrzyniewo --check-route
 0379 — 128 GLB chunk, trasa 2141 m, 1071 punktów. Kopia świata w artifacts. Następnie
 pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-bacieczki-dobrzyniewo-s25
+0379 — 77/77, szwy bez FAIL. Dodano kadry QA po błędzie braku konfiguracji, ponowienie GIS w kopii.
+pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-bacieczki-dobrzyniewo-s25
