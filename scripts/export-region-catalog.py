@@ -312,7 +312,8 @@ def main(argv: list[str] | None = None) -> int:
     changes: list[str] = []
     city = REPO / "Data/build_regions.bialystok-full.json"
     city_data = None
-    pending = set()
+    # Standalone copies of the catalog also distinguish pending routes from unknown IDs.
+    pending = {entry["id"] for entry in cat.get("candidates", [])}
     if city.is_file() and CATALOG.is_relative_to(REPO / "game"):
         variant = json.loads(city.read_text(encoding="utf-8"))
         before = variant["regions"].copy()

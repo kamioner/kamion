@@ -7333,3 +7333,7 @@ Dalej: pwsh scripts/visual-qa.ps1 -Scene Boot -Tier High -Lighting clear (po uzy
 ## Białystok 2 · katalog
 Zaadaptowano lokalnie wcześniejszy wariant 0ea73e5d3. 16 aktywnych, 25 oczekujących, 49 styków do kontroli tras. Boot przed 8 PNG.
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
+
+## Białystok 2 · GIS
+Naprawiono odświeżanie kopii katalogu. 267 PASS w powtórce z budżetami. Pozostają dwa FAIL DW678 jak w rundzie 1.
+Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter RegionSelect
