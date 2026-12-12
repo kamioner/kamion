@@ -7348,3 +7348,5 @@ B-032 | 203/203 testy zielone. Raport i PNG w artifacts/codex-g8-rozpoznanie-s25
 Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g8-rozpoznanie-s25/WYNIKI.md
 Odbiór bialystok-bacieczki-polnoc • ADR 0374, staging 15 plików w artifacts/odbior-bialystok-bacieczki-polnoc-s25/o, porównanie granic w szwy.csv. Testy w kolejce heavy.
 Następnie: Get-Content artifacts/odbior-bialystok-bacieczki-polnoc-s25/offline.log -Tail 10
+Offline GIS i budżety 572 PASS, 1 FAIL (typologia BASE_M 1,39 vs 1,50).
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-bacieczki-polnoc-s25
