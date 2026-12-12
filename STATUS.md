@@ -7448,3 +7448,5 @@ B-082 zamknięty. Far_MeanCoverageEqualsAlpha_WithAndWithoutMsaa bada stałą al
 Następnie: Get-Content game/Assets/_Project/Rendering/Shaders/FenceMeshCoverage.hlsl
 Dodano 33 fazy z pełnym okresem, 8 mipów, kontrolę pustą i oba tryby MSAA.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+GIS 77/77, PHONE_RUN nieobecny.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g13-siatka-s25; try { pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 } finally { pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner g13-siatka-s25 }
