@@ -7337,3 +7337,5 @@ B-246 — kontrola potwierdziła 0 kontra 0,08 m. Dodano pięć przypadków, w t
 Następny krok — dotnet run -c Release --project tools/physics-runner/Runner -- --only launch_6pct_uphill_comb
 B-246 — launch_rollback_m, próg nadal 0,05 m. Pusty 1,9942 mm, 40 t 2,4539 mm. 21/21 PASS.
 Następny krok — dotnet test tools/physics-runner -c Release
+B-246 — 436/436 .NET, 77/77 GIS, porównanie w jednym przebiegu 23/23. Raport w artifacts/codex-g7-cofniecie-s25/WYNIKI.md.
+Następny krok lidera — git diff 143522c50..codex-g7-cofniecie-s25 -- tests/physics/scenarios/launch_6pct_uphill_comb.json tools/physics-runner/Tests/HillStartCrossSlopeTests.cs
