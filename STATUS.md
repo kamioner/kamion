@@ -7342,3 +7342,6 @@ Dalej: Get-Content artifacts/codex-backlog-r309-s25/WYNIKI.md
 
 B-151 | 5f339cafc. Obie kotwice -0,875 m, szerokość 9,95 m. Przejrzano ADR 0095/0275/0288 i odbiór B-151.
 Dalej: Get-Content Data/Regions/s8-0[56]/ortho.json
+
+B-151 | GUGiK 2024-05-27, ten sam arkusz po obu stronach. Maksima lewej P-7b +3,20 m, asfalt niewyraźny. Dowody measure.py, pixels.txt, cut.png.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_b151_left_edge.py
