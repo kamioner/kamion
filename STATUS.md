@@ -7388,3 +7388,7 @@ Następny krok — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/dw
 ### codex-regen-generatory-s25 · bialystok-industrial-c after
 VQA High clear i overcast, 4 PNG w screens/bialystok-industrial-c/after.
 Następny krok — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/bialystok-industrial-c/after -Recurse -Filter *.png
+
+### codex-regen-generatory-s25 · bialystok-industrial-c before
+VQA High clear i overcast, 4 PNG w screens/bialystok-industrial-c/before.
+Następny krok — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/bialystok-industrial-c/before -Recurse -Filter *.png
