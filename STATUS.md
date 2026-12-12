@@ -7345,3 +7345,6 @@ Następny krok: Get-Content tools/worldgen/roads/meshing.py
 
 B-024 test rozdzielenia materiałów, pionu lica i fazy spoin. 86 passed. Bez potwierdzenia przecieku UV.
 Następny krok: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g8-mur-s25/pytest.log'
+
+B-024 raport i archiwalne PNG zapisane. Odbiór Win64 UNVERIFIED.
+Następny krok: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g8-mur-s25/WYNIKI.md'
