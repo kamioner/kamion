@@ -7345,3 +7345,6 @@ Następny krok: Get-FileHash Data/raw/derived/bialystok-dojlidy/props/street_pro
 
 B-058 | GLB potwierdza po 48/32 trójkąty stałego UV na kolor w LOD0/1. Test obejmuje oba przęsła, LOD i strony. Łańcuch i budżety GIS 103 passed (244,11 s).
 Następny krok: Get-Content artifacts/codex-g8-lancuch-s25/geometry.txt
+
+B-058 | Raport i dowody skopiowane. Nominalne 15/60 m bez zmian. Przejazd Win64 nadal UNVERIFIED.
+Następny krok lidera po zapewnieniu danych i sprawdzeniu PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g8-lancuch-s25
