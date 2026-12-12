@@ -7248,3 +7248,6 @@ Dalej: pwsh -File artifacts/bialystok-dojlidy-izabelin/world.ps1
 
 bialystok-dojlidy-izabelin — world 64+64, eksport 406 punktów, 77 passed. Produkty w prywatnym offline.
 Dalej: pwsh -File artifacts/bialystok-dojlidy-izabelin/qa.ps1
+
+bialystok-dojlidy-izabelin — N 0 FAIL, route 0/0/0, porównano 5 okien i 4 PNG. SHA ORTO i NMT zgodne.
+Dalej: pwsh -File artifacts/bialystok-dojlidy-izabelin/gis.ps1
