@@ -7249,3 +7249,5 @@ B-192 | d1473aa3d: oba monity używają ControlLabel, pas statusu dopasowuje fon
 Następnie: rg "SetOverride|SaveOverrides" game/Assets/_Project/Input/DrivingActions.cs
 B-192 | Dodano 2 testy PlayMode z urządzeniami wirtualnymi i wąskim pasem statusu.
 Następnie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+B-192 | PASS PlayMode 2/2, GIS 77/77. Raport i dowody w artifacts/s25-g3-anulowanie-przypisania. Lider odbiera VQA z prefabem.
+Następnie: Get-Content artifacts/s25-g3-anulowanie-przypisania/WYNIKI.md -Encoding utf8
