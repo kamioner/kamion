@@ -7415,3 +7415,6 @@ Następnie: Get-Content artifacts/codex-backlog-r312-s25/WYNIKI.md
 
 Szwy S25 po git merge main (938b19e76). Raport integ2 zawiera 11 FAIL na 5 parach.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-bialystok-seams.py
+
+Solniczki mają graf. CSV zmienił 1 wiersz, test miasta 2 PASS, przed.md odtwarza 11 FAIL.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles bialystok-bojary,bialystok-pieczurki,bialystok-porosly,bialystok-starosielce-zachod,dw669-starosielce,bialystok-wygoda,dw676-suprasl-01,dw676-suprasl-02,dw676-suprasl-03 --base none --md artifacts/codex-szwy-bialystok-s25/po.md
