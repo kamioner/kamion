@@ -18,3 +18,5 @@ Staging prywatny 15 plików 605046035 B.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -X utf8 tools/worldgen/build_region.py --region bialystok-skorupy --offline-index
 Teren odtworzony, 784 krawędzie, 3638 budynków.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-skorupy-s25
+build_world OK 9478 s, 4 ostrzeżenia na trasie.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -X utf8 scripts/export-route.py --region bialystok-skorupy
