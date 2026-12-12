@@ -1154,9 +1154,9 @@ def test_montage_skips_unavailable_game_frame(damage, ids, tmp_path, monkeypatch
     assert hashlib.sha256((partial / "au_next.jpg").read_bytes()).digest() == expected_next
 
 
-@pytest.mark.parametrize("damage", ["missing", "header", "pixels", "swap", "legacy", "invalid"])
-@pytest.mark.parametrize("ids", [("au_first", "au_next"), ("au_next", "au_first")])
-def test_montage_keeps_processing_after_unavailable_photo(damage, ids, tmp_path, monkeypatch, capsys):
+@pytest.fixture(params=[("au_first", "au_next"), ("au_next", "au_first")])
+def two_camera_montage(request, tmp_path, monkeypatch, capsys):
+    ids = request.param
     cameras = tmp_path / "cameras"
     cameras.mkdir()
     (cameras / "audit_cameras.index.csv").write_text(
@@ -1198,6 +1198,38 @@ def test_montage_keeps_processing_after_unavailable_photo(damage, ids, tmp_path,
         ])
         return main(), capsys.readouterr()
 
+    return manifest, records, labels, invoke
+
+
+def test_montage_is_pano_json_type(two_camera_montage, tmp_path):
+    manifest, records, _, invoke = two_camera_montage
+    control = tmp_path / "legacy"
+    assert invoke(control)[0] == 0
+    record = json.loads(records[0])
+    for name, value in (("normal", False), ("pano", True), ("text", "false"),
+                        ("number", 0), ("null", None), ("duplicate", 1)):
+        record["is_pano"] = value
+        previous = records[0] if name == "duplicate" else ""
+        manifest.write_text("\n".join((previous, json.dumps(record), records[1])), encoding="utf-8")
+        output = tmp_path / name
+        status, messages = invoke(output)
+        if isinstance(value, bool):
+            assert status == 0 and not messages.err
+        else:
+            assert status == 1
+            assert all(s in messages.err for s in ("line 2", "ref-au_first", "is_pano"))
+        assert ("mapillary=ref-au_first" in messages.out) == (value is False)
+        assert (output / "au_next.jpg").read_bytes() == (control / "au_next.jpg").read_bytes()
+        if value is False:
+            assert (output / "au_first.jpg").read_bytes() == (control / "au_first.jpg").read_bytes()
+        else:
+            with Image.open(output / "au_first.jpg") as montage:
+                assert montage.size == (784, 210)
+
+
+@pytest.mark.parametrize("damage", ["missing", "header", "pixels", "swap", "legacy", "invalid"])
+def test_montage_keeps_processing_after_unavailable_photo(damage, two_camera_montage, tmp_path):
+    manifest, records, labels, invoke = two_camera_montage
     control = tmp_path / "control"
     assert invoke(control)[0] == 0
     expected_next = hashlib.sha256((control / "au_next.jpg").read_bytes()).digest()
