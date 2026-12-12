@@ -62,3 +62,32 @@ def test_city_registration_requires_manifest_and_both_scenes(tmp_path):
     sync(cat, variant, [rid])
     assert variant == dict(regions=[rid], candidates=[])
     assert cat["regions"][0]["id"] == rid and not cat["candidates"]
+
+
+@pytest.mark.parametrize("schema", [None, "truck-sim-pl/build-regions/999"])
+def test_invalid_schema_stops_before_reading_tiles(schema):
+    seams = runpy.run_path(str(ROOT / "scripts/export-bialystok-seams.py"))["seams"]
+    plan = {} if schema is None else {"schema": schema}
+    with pytest.raises(ValueError, match="schema"):
+        list(seams(plan))
+
+
+@pytest.mark.parametrize("bbox", [
+    (float("-inf"), 0, 1, 1),
+    (0, float("nan"), 1, 1),
+    (0, 0, float("inf"), 1),
+    (0, 0, 1, float("inf")),
+    (1, 0, 1, 1),
+    (2, 0, 1, 1),
+    (0, 1, 1, 1),
+    (0, 2, 1, 1),
+])
+def test_invalid_bbox_stops_even_without_pairs(monkeypatch, bbox):
+    from types import SimpleNamespace
+
+    export = runpy.run_path(str(ROOT / "scripts/export-bialystok-seams.py"))
+    rid = "bialystok-bagnowka"
+    monkeypatch.setitem(export["REGIONS"], rid, SimpleNamespace(bbox=bbox))
+    plan = dict(schema="truck-sim-pl/build-regions/1", regions=[rid], candidates=[])
+    with pytest.raises(ValueError, match=rid):
+        list(export["seams"](plan))
