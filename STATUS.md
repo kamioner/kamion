@@ -7391,5 +7391,7 @@ Następny krok po zapisaniu kart: git status --short --ignored artifacts/codex-g
 15 kart offline, 30 rozłącznych ścieżek, 15 sprawdzonych linków. GIS 76/77, znana różnica mediany B-typology w test_typology_0238.py:524.
 Następny krok: git diff --stat ee6fe09be codex-game-triage11-s25
 
-B-194 przed poprawką: LF przechodzi, CRLF odrzucony, obie zmiany wykryte (1 failed, 2 passed). 
+B-194 przed poprawką: LF przechodzi, CRLF odrzucony, obie zmiany wykryte (1 failed, 2 passed).
 Następnie po normalizacji grafu: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_g11_194.py
+B-194 po poprawce: 3/3 oraz preflight 12/12. Budżety 76/77, mediana 1,37 m również bez poprawki.
+Następnie: git diff --check 25b419156 HEAD
