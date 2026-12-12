@@ -78,6 +78,25 @@ namespace PhysicsRunner.Tests
             Assert.Equal(3, run.Metric("hsa_release_right_kn"));
         }
 
+        [Theory]
+        [InlineData(false, 0, 0, 0, 0, 0)]          // Stationary
+        [InlineData(false, 1, 0, 0, 0, 0)]          // Lateral only
+        [InlineData(false, 0, -0.04, -0.08, 0, 0.08)]  // Rolls back and never launches
+        [InlineData(true, 0, -0.04, -0.08, 0, 0.08)]  // Same trace rotated 90 degrees
+        [InlineData(true, 0, -0.08, 1, 0.08, 0.08)]    // Rolls back, then launches
+        public void RollbackMetricsOnSameTrace(bool rotated, double lateral, double first, double end,
+            double legacyRollback, double launchRollback)
+        {
+            var forward = rotated ? new Vec3(1, 0, 0) : Vec3.Forward;
+            var run = new RunResult();
+            run.Samples.Add(new Sample { Fwd = forward });
+            run.Samples.Add(new Sample { T = 1, Pos = forward * first });
+            run.Samples.Add(new Sample { T = 2, Pos = forward * end + new Vec3(lateral, 0, 0) });
+
+            Assert.Equal(legacyRollback, run.Metric("rollback_m"), 12);
+            Assert.Equal(launchRollback, run.Metric("launch_rollback_m"), 12);
+        }
+
         [Fact]
         public void RollbackUsesStartingHeadingEvenWithoutForwardTravel()
         {
