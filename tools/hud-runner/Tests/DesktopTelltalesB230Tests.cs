@@ -74,6 +74,20 @@ namespace HudRunner.Tests
         }
 
         [Fact]
+        public void PressureRecoveryLeavesOnlyParkingBrake()
+        {
+            var input = new HudWarningInput { AirLow = true, ParkingBrake = true };
+            var warnings = new HudWarning[HudWarnings.MaxShown];
+            Assert.Equal(2, HudWarnings.Collect(input, warnings));
+            Assert.Equal(HudWarning.ParkingBrake, warnings[1]);
+
+            input.AirLow = false;
+            Assert.Equal(1, HudWarnings.Collect(input, warnings));
+            Assert.Equal(new[] { HudWarning.ParkingBrake, HudWarning.None, HudWarning.None }, warnings);
+            Assert.Equal("POSTOJOWY", HudTexts.Warning(warnings[0], input));
+        }
+
+        [Fact]
         public void SimultaneousWarningsRespectPriorityAndReleaseClearsSlots()
         {
             var input = new HudWarningInput { AirLow = true, ParkingBrake = true };
