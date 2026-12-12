@@ -169,8 +169,8 @@ namespace Game.Gameplay
 
         void RefreshChoices(WorldStreamer ws)
         {
-            int current = ws.Graph.IndexOf(nav.regionId);
-            ScanOffers(id => IsCargoTileAvailable(ws, id), job => CreateJob(ws, job),
+            int current = ws != null ? ws.Graph.IndexOf(nav.regionId) : -1;
+            ScanOffers(id => ws != null && IsCargoTileAvailable(ws, id), job => CreateJob(ws, job),
                 current < 0 ? 0 : ws.Graph.Tiles[current].anchorX,
                 current < 0 ? 0 : ws.Graph.Tiles[current].anchorY);
         }
@@ -186,12 +186,11 @@ namespace Game.Gameplay
             nav.CargoOfferStatus = m_Jobs?.QualifyOffers(built,
                 nav.HasPosition, m_OfferRegion, anchorX + nav.Position.x, anchorY + nav.Position.y,
                 m_OfferPreset, eligible) ?? NavText.CargoAbsent;
-            if (eligible.Count == 0) return;
             m_OfferStart = nav.Position;
             m_OfferHeading = nav.HeadingDeg;
             m_OfferLimits = nav.CurrentTruckLimits();
             m_OfferSearch = NavTrip.PlanOffers(eligible, create, m_OfferStart, m_OfferHeading).GetEnumerator();
-            nav.TripChoicesPlanning = true;
+            nav.TripChoicesPlanning = eligible.Count != 0;
         }
 
         string CoupledPreset()
@@ -209,7 +208,7 @@ namespace Game.Gameplay
         void StepChoices()
         {
             if (m_OfferSearch == null) return;
-            if (!OfferPoseIsCurrent())
+            if (nav.TripChoicesPlanning && !OfferPoseIsCurrent())
             {
                 // The map stays responsive if the combination or local frame changes during the scan.
                 StopChoices();
@@ -222,9 +221,10 @@ namespace Game.Gameplay
                 m_OfferSearch.Dispose();
                 m_OfferSearch = null;
                 nav.TripChoicesPlanning = false;
-                if (nav.CargoOfferStatus != NavText.CargoReady) nav.CargoOfferStatus = NavText.CargoRouteFailed;
+                if (nav.CargoOfferStatus == NavText.CargoOfferSearch) nav.CargoOfferStatus = NavText.CargoRouteFailed;
                 return;
             }
+            nav.TripChoicesPlanning = true;
             var trip = m_OfferSearch.Current;
             if (trip == null || m_ChoiceIds.Contains(trip.Id)) return;
             nav.CargoOfferStatus = NavText.CargoReady;

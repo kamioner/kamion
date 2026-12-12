@@ -7341,3 +7341,5 @@ R309 | B-997 do zlecenia, wyniki w raporcie. 79 testów OK, brak kafli do odświ
 Dalej: Get-Content artifacts/codex-backlog-r309-s25/WYNIKI.md
 
 B-221 · 12.12 · Scalono c6127bb14, zachowano B-155, HGV i tolerancję postoju. Dalej po PHONE_RUN i heavy — pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter "ActiveCargoMapTests;B221Wave3Tests;OfferScanTracksItsOriginalPose;TimedHgvOnSecondLeg"
+
+B-221 · PlayMode 7/13, B-156 0/6 przez brak streamera. Poprawiono obsługę pustego skanu. Dalej po PHONE_RUN i heavy — pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter "ActiveCargoMapTests;B221Wave3Tests;OfferScanTracksItsOriginalPose;TimedHgvOnSecondLeg;LocalMapIgnoresTimedEdge;LeavingTheCargoCorridor;CargoCatalogFiltersBeforeOfferScanAndSelection"
