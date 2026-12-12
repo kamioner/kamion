@@ -7243,3 +7243,4 @@ Bagnówka — zgadzają się SHA orto i NMT, kotwica Z 153,1 m. Następnie pwsh 
 Bagnówka ADR 0368 — 55 węzłów granicznych, R osi 12,85 m. Po World uruchomić pwsh artifacts/bialystok-bagnowka/run-offline.ps1 QA
 Bagnówka — build_world 2822,95 s, eksport 528 m, 33 uwagi poza trasą. Następnie pwsh artifacts/bialystok-bagnowka/run-offline.ps1 QA
 Bagnówka — 75 passed, 2 skipped, Wygoda 0 FAIL, 4 pary zamknięć, brak powierzchni w 1 próbce. Następnie wgpy.cmd -B artifacts/bialystok-bagnowka/probe.py --tiles bialystok-bagnowka --out artifacts/bialystok-bagnowka/probe.json
+Bagnówka — raport offline, 0 kolizji, punkt 0 za S o 0,048 m. Po integracji lider: wgpy.cmd -B tools/worldgen/qa/seams.py --tiles bialystok-bagnowka,bialystok-pieczurki --json artifacts/bialystok-bagnowka/seam-s.json --md artifacts/bialystok-bagnowka/seam-s.md
