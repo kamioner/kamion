@@ -7396,3 +7396,6 @@ Następnie po dodaniu CLI wykonaj cmd /c C:\Users\matma\Documents\Claude\kamion\
 
 B-198 · Audyt CLI według indeksu NMT/ORTO i regionu, 13/13 testów zielonych.
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -rs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-198 · Budżety 76 PASS, 1 FAIL. Mediana 1,37 m vs BASE_M 1,50 m, powtórzone osobno (test_typology_0238.py:524). Poza zakresem.
+Lider: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median
