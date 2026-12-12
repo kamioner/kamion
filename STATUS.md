@@ -7336,3 +7336,6 @@ Dalej: Get-Content game/Assets/_Project/Tests/EditMode/WorldEdgeClosureDeckTests
 
 B-038 — dodano dwie próby syntetyczne RoadY i siatki U-20b/U-35 (grunt i pomost).
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g7-koniec-drogi-s25
+
+B-038 — EditMode 2/2, GIS 77/77, sloty zwolnione. Odbiór C Low/High UNVERIFIED, brak scen i ciągnika. Raport artifacts/codex-g7-koniec-drogi-s25/WYNIKI.md.
+Dalej po udostępnieniu importu C i prefabu: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g7-koniec-drogi-s25
