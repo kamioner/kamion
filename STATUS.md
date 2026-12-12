@@ -7445,3 +7445,6 @@ Następny krok lidera: Get-Content artifacts/codex-backlog-r313-s25/WYNIKI.md
 
 g13-retarder-s25 | B-096 pozostaje zamknięte. DrivelineSfxTests bada osobne punkty, brak cyklu obu warstw.
 Następnie: Get-Content game/Assets/_Project/Tests/PlayMode/DrivelineSfxTests.cs.meta
+
+g13-retarder-s25 | Dodano 1 test cyklu przy 1600 obr./min i kontrolę ciszy.
+Następnie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy -Owner g13-retarder-s25
