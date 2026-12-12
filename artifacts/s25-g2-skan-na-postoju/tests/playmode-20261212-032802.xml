@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="12" result="Passed" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-12 02:56:23Z" end-time="2026-12-12 02:56:24Z" duration="1,0062193">
+  <test-suite type="TestSuite" id="1382" name="Kamion" fullname="Kamion" runstate="Runnable" testcasecount="303" result="Passed" start-time="2026-12-12 02:56:23Z" end-time="2026-12-12 02:56:24Z" duration="1.006219" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1376" name="Game.Tests.PlayMode.dll" fullname="C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-g2-skan-na-postoju-s25/game/Library/ScriptAssemblies/Game.Tests.PlayMode.dll" runstate="Runnable" testcasecount="303" result="Passed" start-time="2026-12-12 02:56:23Z" end-time="2026-12-12 02:56:24Z" duration="0.982274" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="51184" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1377" name="Game" fullname="Game" runstate="Runnable" testcasecount="303" result="Passed" start-time="2026-12-12 02:56:23Z" end-time="2026-12-12 02:56:24Z" duration="0.976768" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1378" name="Tests" fullname="Game.Tests" runstate="Runnable" testcasecount="303" result="Passed" start-time="2026-12-12 02:56:23Z" end-time="2026-12-12 02:56:24Z" duration="0.971915" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1211" name="NavStreamFollowTests" fullname="Game.Tests.NavStreamFollowTests" classname="Game.Tests.NavStreamFollowTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-12 02:56:23Z" end-time="2026-12-12 02:56:24Z" duration="0.917597" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1219" name="EveryCorridorTileHasARoutingGraphAndAMap" fullname="Game.Tests.NavStreamFollowTests.EveryCorridorTileHasARoutingGraphAndAMap" methodname="EveryCorridorTileHasARoutingGraphAndAMap" classname="Game.Tests.NavStreamFollowTests" runstate="Runnable" seed="318128574" result="Passed" start-time="2026-12-12 02:56:23Z" end-time="2026-12-12 02:56:23Z" duration="0.500925" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1223" name="FollowerHysteresisNeedsTheTruckInsideTheNextTile" fullname="Game.Tests.NavStreamFollowTests.FollowerHysteresisNeedsTheTruckInsideTheNextTile" methodname="FollowerHysteresisNeedsTheTruckInsideTheNextTile" classname="Game.Tests.NavStreamFollowTests" runstate="Runnable" seed="1392489387" result="Passed" start-time="2026-12-12 02:56:23Z" end-time="2026-12-12 02:56:23Z" duration="0.007499" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1218" name="OfferScanTracksItsOriginalPose" fullname="Game.Tests.NavStreamFollowTests.OfferScanTracksItsOriginalPose" classname="Game.Tests.NavStreamFollowTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-12 02:56:23Z" end-time="2026-12-12 02:56:23Z" duration="0.144922" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1212" name="OfferScanTracksItsOriginalPose(&quot;stationary&quot;)" fullname="Game.Tests.NavStreamFollowTests.OfferScanTracksItsOriginalPose(&quot;stationary&quot;)" methodname="OfferScanTracksItsOriginalPose" classname="Game.Tests.NavStreamFollowTests" runstate="Runnable" seed="871378241" result="Passed" start-time="2026-12-12 02:56:23Z" end-time="2026-12-12 02:56:23Z" duration="0.083326" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[NAV] ready region=bialystok-kleeberga nodes=670 edges=766 restrictions=9 map=True
+[B-156] stationary steps=3 creates=2 reusable=True ids=tykocin,monki,s8,wasilkow,scan-a,scan-b
+]]></output>
+              </test-case>
+              <test-case id="1213" name="OfferScanTracksItsOriginalPose(&quot;vibration&quot;)" fullname="Game.Tests.NavStreamFollowTests.OfferScanTracksItsOriginalPose(&quot;vibration&quot;)" methodname="OfferScanTracksItsOriginalPose" classname="Game.Tests.NavStreamFollowTests" runstate="Runnable" seed="1321412628" result="Passed" start-time="2026-12-12 02:56:23Z" end-time="2026-12-12 02:56:23Z" duration="0.007435" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[NAV] ready region=bialystok-kleeberga nodes=670 edges=766 restrictions=9 map=True
+[B-156] vibration steps=3 creates=2 reusable=True ids=tykocin,monki,s8,wasilkow,scan-a,scan-b
+]]></output>
+              </test-case>
+              <test-case id="1214" name="OfferScanTracksItsOriginalPose(&quot;departure&quot;)" fullname="Game.Tests.NavStreamFollowTests.OfferScanTracksItsOriginalPose(&quot;departure&quot;)" methodname="OfferScanTracksItsOriginalPose" classname="Game.Tests.NavStreamFollowTests" runstate="Runnable" seed="2024936963" result="Passed" start-time="2026-12-12 02:56:23Z" end-time="2026-12-12 02:56:23Z" duration="0.007593" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[NAV] ready region=bialystok-kleeberga nodes=670 edges=766 restrictions=9 map=True
+[B-156] departure steps=2 creates=1 reusable=False ids=tykocin,monki,s8,wasilkow
+]]></output>
+              </test-case>
+              <test-case id="1215" name="OfferScanTracksItsOriginalPose(&quot;rotation&quot;)" fullname="Game.Tests.NavStreamFollowTests.OfferScanTracksItsOriginalPose(&quot;rotation&quot;)" methodname="OfferScanTracksItsOriginalPose" classname="Game.Tests.NavStreamFollowTests" runstate="Runnable" seed="907486443" result="Passed" start-time="2026-12-12 02:56:23Z" end-time="2026-12-12 02:56:23Z" duration="0.007312" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[NAV] ready region=bialystok-kleeberga nodes=670 edges=766 restrictions=9 map=True
+[B-156] rotation steps=2 creates=1 reusable=False ids=tykocin,monki,s8,wasilkow
+]]></output>
+              </test-case>
+              <test-case id="1216" name="OfferScanTracksItsOriginalPose(&quot;tile&quot;)" fullname="Game.Tests.NavStreamFollowTests.OfferScanTracksItsOriginalPose(&quot;tile&quot;)" methodname="OfferScanTracksItsOriginalPose" classname="Game.Tests.NavStreamFollowTests" runstate="Runnable" seed="1558992287" result="Passed" start-time="2026-12-12 02:56:23Z" end-time="2026-12-12 02:56:23Z" duration="0.007396" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[NAV] ready region=bialystok-kleeberga nodes=670 edges=766 restrictions=9 map=True
+[B-156] tile steps=2 creates=1 reusable=False ids=tykocin,monki,s8,wasilkow
+]]></output>
+              </test-case>
+              <test-case id="1217" name="OfferScanTracksItsOriginalPose(&quot;limits&quot;)" fullname="Game.Tests.NavStreamFollowTests.OfferScanTracksItsOriginalPose(&quot;limits&quot;)" methodname="OfferScanTracksItsOriginalPose" classname="Game.Tests.NavStreamFollowTests" runstate="Runnable" seed="1466772502" result="Passed" start-time="2026-12-12 02:56:23Z" end-time="2026-12-12 02:56:23Z" duration="0.007475" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[NAV] ready region=bialystok-kleeberga nodes=670 edges=766 restrictions=9 map=True
+[B-156] limits steps=2 creates=1 reusable=False ids=tykocin,monki,s8,wasilkow
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-case id="1220" name="ShiftedMapMovesGeometryAndCombinedStaticHoldsBoth" fullname="Game.Tests.NavStreamFollowTests.ShiftedMapMovesGeometryAndCombinedStaticHoldsBoth" methodname="ShiftedMapMovesGeometryAndCombinedStaticHoldsBoth" classname="Game.Tests.NavStreamFollowTests" runstate="Runnable" seed="1884935357" result="Passed" start-time="2026-12-12 02:56:23Z" end-time="2026-12-12 02:56:23Z" duration="0.155157" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1221" name="SwitchRegionMeasuresInTheNewTileAndRebaseMovesNothing" fullname="Game.Tests.NavStreamFollowTests.SwitchRegionMeasuresInTheNewTileAndRebaseMovesNothing" methodname="SwitchRegionMeasuresInTheNewTileAndRebaseMovesNothing" classname="Game.Tests.NavStreamFollowTests" runstate="Runnable" seed="1408832414" result="Passed" start-time="2026-12-12 02:56:23Z" end-time="2026-12-12 02:56:24Z" duration="0.071428" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[NAV] ready region=bialystok-kleeberga nodes=670 edges=766 restrictions=9 map=True
+[NAV] region switched to bialystok-knyszynska nodes=438 edges=461 map=True pin=none
+]]></output>
+            </test-case>
+            <test-case id="1222" name="SwitchToARegionWithoutGraphChangesNothing" fullname="Game.Tests.NavStreamFollowTests.SwitchToARegionWithoutGraphChangesNothing" methodname="SwitchToARegionWithoutGraphChangesNothing" classname="Game.Tests.NavStreamFollowTests" runstate="Runnable" seed="63831083" result="Passed" start-time="2026-12-12 02:56:24Z" end-time="2026-12-12 02:56:24Z" duration="0.006998" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[NAV] ready region=bialystok-kleeberga nodes=670 edges=766 restrictions=9 map=True
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1224" name="NavTripTests" fullname="Game.Tests.NavTripTests" classname="Game.Tests.NavTripTests" runstate="Runnable" testcasecount="27" result="Passed" start-time="2026-12-12 02:56:24Z" end-time="2026-12-12 02:56:24Z" duration="0.016149" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1247" name="OfferSearchDefersWorkAndPlansAtMostOneLegPerStep" fullname="Game.Tests.NavTripTests.OfferSearchDefersWorkAndPlansAtMostOneLegPerStep" methodname="OfferSearchDefersWorkAndPlansAtMostOneLegPerStep" classname="Game.Tests.NavTripTests" runstate="Runnable" seed="1068568192" result="Passed" start-time="2026-12-12 02:56:24Z" end-time="2026-12-12 02:56:24Z" duration="0.008619" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/matma/AppData/LocalLow/woogitsugames/Kamion\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
