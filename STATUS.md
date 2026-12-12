@@ -7298,3 +7298,5 @@ B-233 | Audyt offline 3/3 po dodaniu interfejsu do kompilacji Sim w artifacts. P
 Następny krok: Get-Content game/Assets/_Project/Editor/Audio/GpsVoiceImporter.cs
 B-233 | Import sprawdza PlanBand, duplikaty, RIFF i SHA-256 przed zmianą banku. Próby na kopii B07_02.
 Następny krok: Get-Content game/Assets/_Project/Core/Navigation/NavVoicePlayer.cs
+B-233 | Kolejka odrzuca całość przy braku klipu lub miejsca. Testy obejmują Missing i następny skręt.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

@@ -90,6 +90,19 @@ namespace Game.Tests
             Assert.IsNotNull(bank);
             Assert.IsNotNull(MonoScript.FromScriptableObject(bank), "NavVoiceBank must live in NavVoiceBank.cs (player serialisation)");
             bank.Build();
+            var host = new GameObject("gps-complete");
+            try
+            {
+                var player = NavVoicePlayer.Install(host, new NavVoiceAnnouncer(), bank);
+                foreach (var key in GpsVoiceImporter.RequiredKeys())
+                {
+                    player.Enqueue(new[] { key }, 1);
+                    Assert.AreEqual(1, player.Queue.Count, key.ToString());
+                    player.Queue.Clear();
+                }
+                Assert.Zero(player.Missing);
+            }
+            finally { Object.DestroyImmediate(host); }
             foreach (var k in GpsVoiceImporter.RequiredKeys())
             {
                 var clip = bank.Get(k);
@@ -134,7 +147,19 @@ namespace Game.Tests
         }
 
         [Test]
-        public void Player_Hooks_Announcer_And_Plays_Clips_In_Order_Without_Overlap()
+        public void Overflow_Preserves_Playing_Tail_Without_Adding_A_Prefix()
+        {
+            var q = new NavVoiceClipQueue();
+            var full = new VoiceClip[NavVoiceClipQueue.Capacity];
+            for (int i = 0; i < full.Length; i++) full[i] = new VoiceClip(1, 1);
+            Assert.IsTrue(q.TryEnqueue(full, full.Length));
+            Assert.IsTrue(q.TryNext(out _, out _));
+            Assert.IsFalse(q.TryEnqueue(full, 2));
+            Assert.AreEqual(full.Length - 1, q.Count);
+        }
+
+        [Test]
+        public void Player_Rejects_Broken_Announcement_And_Plays_Next_Turn_Once()
         {
             var bank = ScriptableObject.CreateInstance<NavVoiceBank>();
             var a = AudioClip.Create("a", 4410, 1, 44100, false);
@@ -147,18 +172,24 @@ namespace Game.Tests
                 var p = NavVoicePlayer.Install(go, ann, bank);
                 Assert.IsNotNull(p);
                 Assert.IsTrue(ann.Active, "player subscribes to Spoken");
-                var buf = new[] { new VoiceClip(4, 1), new VoiceClip(7, 99), new VoiceClip(12, 1) };
-                p.Enqueue(buf, 3);
+                var buf = new[] { new VoiceClip(4, 1), new VoiceClip(7, 2), new VoiceClip(12, 1) };
+                ann.Spoken(buf, 3);
+                p.Step(0.02f);
+                Assert.Zero(p.Played);
+                Assert.Zero(p.Queue.Count);
+                Assert.IsNull(p.Pending);
+                Assert.Zero(p.Duck01);
+                ann.Spoken(new[] { buf[0], buf[2] }, 2);
                 var seen = new List<AudioClip>();
                 AudioClip last = null;
-                for (int i = 0; i < 200 && seen.Count < 2; i++)
+                for (int i = 0; i < 200; i++)
                 {
                     p.Step(0.02f);
                     if (p.Source.clip != last) { last = p.Source.clip; seen.Add(last); }
                     if (p.Speaking) p.Source.Stop();   // EditMode: end the clip at once, the gap logic still applies
                 }
                 CollectionAssert.AreEqual(new[] { a, b }, seen);
-                Assert.AreEqual(1, p.Missing, "unknown key skipped");
+                Assert.AreEqual(1, p.Missing, "one missing middle clip");
                 Assert.AreEqual(2, p.Played);
                 Assert.AreEqual(0f, p.Source.spatialBlend, "2D cab voice");
             }
