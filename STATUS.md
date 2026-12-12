@@ -7253,3 +7253,6 @@ Następny krok: New-Item -ItemType Directory -Force artifacts/s25-g3-anulowanie-
 
 B-222 | Raport i 6 scenariuszy w artifacts/s25-g3-anulowanie-gps/WYNIKI.md. Odbiór Win64 UNVERIFIED, lider potrzebuje #12 na izolowanym profilu.
 Następny krok: Get-Content artifacts/s25-g3-anulowanie-gps/WYNIKI.md -Encoding utf8
+
+B-102 | 092d75bec63f9fb220541c5949dbab42acc19908. Sprawdzono ADR 0150 i 0168 oraz bazę #12. W worktree 0 plików Kamion.exe. Odsłuch UNVERIFIED.
+Następny krok: git diff c4ba86cd503d HEAD -- game/Assets/_Project/Core/Navigation/NavVoicePlayer.cs
