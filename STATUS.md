@@ -7426,3 +7426,6 @@ Walidacja schematu i granic gotowa. 96/97 testów, budżety 77/77. Po integracji
 
 B-064 G12: LampRegulationTests sprawdza 2 stany, brak powrotu z kierunkowskazem i bez.
 Następny krok: Get-Content game/Assets/_Project/Tests/EditMode/LampRegulationTests.cs
+
+B-064 G12: 4 sekwencje GPU, 4 maski, kontrola 1:1. Wyniki jeszcze UNVERIFIED.
+Następny krok po PHONE_RUN i slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter G12BrakeReleaseTests
