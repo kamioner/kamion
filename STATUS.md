@@ -7342,3 +7342,6 @@ Dalej: Get-Content artifacts/codex-backlog-r309-s25/WYNIKI.md
 
 B-087 | ADR 0192/0199, s20 P2-2. Biura grupowane co 20 m, próg stray skalowany dopiero po q. Brak World i Tractor4x2_TRAKT.
 Dalej: Get-Content game/Assets/_Project/Rendering/Shaders/KamionNightWindows.hlsl
+
+B-087 | Biura wg hw i Shares.y, veto transmisji bazowej. Symulacja 8192 rzędów nocą max 13 -> 4. GPU UNVERIFIED.
+Dalej: Get-Content game/Assets/_Project/Tests/EditMode/NightWindowTests.cs
