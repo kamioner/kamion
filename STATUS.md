@@ -7342,3 +7342,6 @@ Dalej: Get-Content artifacts/codex-backlog-r309-s25/WYNIKI.md
 
 B-018 | 5f339cafc: świerk ogrodowy używa World PlotKit. Brak WorldC_High i Tractor4x2_TRAKT, VQA UNVERIFIED.
 Dalej: Get-Content tools/worldgen/streetscape/preview_kit.py
+
+B-018 | Obejrzano 48 kadrów offline, 3 i 5 m. WorldPlotKit wyłącza flip dla foliage. Brak podstaw do zmiany Vegetation.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_horizon_0170.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
