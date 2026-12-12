@@ -7250,3 +7250,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - codex-g-odbior-s25 — 8/8 IMPORT_RESULT OK, High B31
 - Następny krok pod heavy pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -Tier High -BuildTarget Win64
+
+- codex-g-odbior-s25 — Baza d4cd9185c na wspólnych scenach, 7+3 FAIL i 40 PNG
+- Następny krok pod heavy pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
