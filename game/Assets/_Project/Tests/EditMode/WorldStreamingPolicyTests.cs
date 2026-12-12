@@ -58,6 +58,8 @@ namespace Game.Tests
             readonly float[] m_Done;
             readonly StreamCommand[] m_Cmd = new StreamCommand[8];
             public int Loads, Unloads, MaxResident;
+            public int DelayedTile = -1;
+            public float ExtraActivationS;
             public float MaxMemory;
             public readonly List<string> Log = new List<string>();
             readonly float m_ReadyAfter, m_UnloadS;
@@ -74,20 +76,103 @@ namespace Game.Tests
                 for (int i = 0; i < m_Done.Length; i++)
                 {
                     var s = P.StateOf(i);
-                    if (s == TileState.Loading && t >= m_Done[i]) P.SetState(i, TileState.Ready);
+                    if (s == TileState.Loading || s == TileState.Activating)
+                    {
+                        if (t >= m_Done[i])
+                        {
+                            P.SetState(i, TileState.Ready);
+                            Log.Add($"{t:F2}s Ready {P.Graph.Tiles[i].id}");
+                        }
+                        else if (t >= m_Done[i] - P.Settings.activationTimeS - P.Settings.cookTimeS
+                                 - (i == DelayedTile ? ExtraActivationS : 0f))
+                            P.SetState(i, TileState.Activating);
+                    }
                     if (s == TileState.Unloading && t >= m_Done[i]) P.SetState(i, TileState.Unloaded);
                 }
                 int n = P.Decide(x, y, vx, vy, m_Cmd);
                 for (int k = 0; k < n; k++)
                 {
                     var c = m_Cmd[k];
-                    if (c.op == StreamOp.Load) { Loads++; m_Done[c.tile] = t + m_ReadyAfter; }
+                    if (c.op == StreamOp.Load)
+                    {
+                        Loads++;
+                        m_Done[c.tile] = t + m_ReadyAfter + (c.tile == DelayedTile ? ExtraActivationS : 0f);
+                    }
                     else { Unloads++; m_Done[c.tile] = t + m_UnloadS; }
                     Log.Add($"{t:F2}s {c.op} {P.Graph.Tiles[c.tile].id} at ({x:F0},{y:F0})");
                 }
                 MaxResident = Math.Max(MaxResident, P.ResidentCount());
                 MaxMemory = Math.Max(MaxMemory, P.ResidentMemoryMB());
             }
+        }
+
+        [TestCase(false, false, false)]
+        [TestCase(true, false, false)]
+        [TestCase(false, true, false)]
+        [TestCase(true, true, false)]
+        [TestCase(false, false, true)]
+        [TestCase(true, false, true)]
+        public void D67Bridge_ShortVisit(bool reverse, bool turnBack, bool late)
+        {
+            // Data/Plans/d67-etap8/przejazd.csv, translated by the corner (725771,580863).
+            // Extend the chord through 17 on both approaches. Grid order SW, SE, NW, NE.
+            var g = Grid(2, 2);
+            const int middle = 2;
+            int start = reverse ? 0 : 3, exit = reverse ? 3 : 0;
+            g.Tiles[start].id = reverse ? "18" : "16";
+            g.Tiles[middle].id = "17";
+            g.Tiles[exit].id = reverse ? "16" : "18";
+            var p = new StreamingPolicy(g, new StreamingSettings());
+            p.SetUnavailable(1); // SE is outside the plan
+            p.InitResident(start);
+            var sim = new FakeStreamer(p) { DelayedTile = exit, ExtraActivationS = late ? 10f : 0f };
+            double length = reverse ? 9144.980 - 9112.105 : 27067.742 - 26996.099;
+            double x0 = reverse ? -25.168862 : 0, y0 = reverse ? 0 : 46.310656;
+            double dx = (reverse ? 25.168862 : -54.663577) / length;
+            double dy = (reverse ? 21.150006 : -46.310656) / length;
+            var side = reverse ? TileSide.E : TileSide.S;
+            const float speed = 25f, dt = 0.25f;
+            double stop = length - 60; // ADR 0169, may precede entry into 17
+            bool waited = false, turned = false, crossed = false;
+            double s = -1000;
+            for (float t = 0; t <= 100; t += dt)
+            {
+                bool holding = late && s == stop && !p.NeighborReady(middle, side);
+                float v = holding ? 0 : turned ? -speed : speed;
+                sim.Step(t, 2048 + x0 + s * dx, 2048 + y0 + s * dy, (float)dx * v, (float)dy * v);
+                if (s >= stop && !p.NeighborReady(middle, side))
+                {
+                    Assert.IsTrue(late && holding, $"closed at {s} m, t={t}");
+                    Assert.AreEqual(TileState.Activating, p.StateOf(exit));
+                    Assert.AreEqual(TileState.Ready, p.StateOf(middle));
+                    if (!waited) sim.Log.Add($"{t:F2}s Stop s={s:F3} m");
+                    waited = true;
+                    continue;
+                }
+                if (s >= 0 && s <= length)
+                {
+                    if (!crossed) sim.Log.Add($"{t:F2}s Enter 17");
+                    crossed = true;
+                    Assert.AreEqual(TileState.Ready, p.StateOf(start));
+                    Assert.AreEqual(TileState.Ready, p.StateOf(middle));
+                    if (!late || s >= stop) Assert.AreEqual(TileState.Ready, p.StateOf(exit));
+                    if (turnBack && !turned && s >= length / 2)
+                    {
+                        sim.Log.Add($"{t:F2}s Turn s={s:F3} m");
+                        turned = true;
+                    }
+                }
+                s += (turned ? -speed : speed) * dt;
+                if (late && !waited && s > stop && !p.NeighborReady(middle, side)) s = stop;
+            }
+            TestContext.WriteLine(string.Join("\n", sim.Log));
+            Assert.IsTrue(crossed);
+            Assert.AreEqual(turnBack, turned);
+            Assert.AreEqual(late, waited);
+            Assert.AreEqual(3, sim.MaxResident);
+            Assert.AreEqual(2, sim.Loads);
+            Assert.AreEqual(2, sim.Unloads);
+            Assert.AreEqual(TileState.Ready, p.StateOf(turnBack ? start : exit));
         }
 
         // ------------------------------------------------------------------ data
