@@ -7354,3 +7354,7 @@ Fala 9 | 15 kart, 7 S i 8 M. Wspólne pliki administracyjne poza zakresem kodu.
 Następnie uruchom Get-ChildItem artifacts/codex-game-triage9-s25/zadania/*.md
 Fala 9 | Raport i 15 kart zweryfikowane, 26 ścieżek rozłącznych. GIS 76/77, szczegóły w raporcie.
 Następnie uruchom git diff --stat 0bc2fcda2 codex-game-triage9-s25
+
+### codex-g9-wiadukt-s25 · B-108
+ADR 0155, region C, viaduct_biezenstwa. Brak Tractor4x2_TRAKT.prefab, 19 plików JSON w generated. Przejazd PC i VQA UNVERIFIED.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/rendering/thin_shadow_audit.py --check --out artifacts/codex-g9-wiadukt-s25/audit.json
