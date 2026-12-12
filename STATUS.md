@@ -7400,3 +7400,6 @@ Następny krok lidera: git show codex-b1003-s25 -- tools/worldgen/streaming/rout
 
 B-249 · Próba przed zmianą na 9da0e30ef. 5 niepowodzeń, 1 sukces. Cztery konflikty przepuszczone, zmieniona rozgrzewka daje fałszywą rozbieżność.
 Następny krok po poprawce evaluate: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/pcperf/tests/test_g11_249.py
+
+B-249 · evaluate unieważnia konflikt w oknie gry, zachowuje archiwa bez inGame. 6/6 testów odbioru zielonych.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/pcperf/tests/test_pc_metrics.py
