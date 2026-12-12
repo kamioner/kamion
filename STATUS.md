@@ -7278,3 +7278,6 @@ NASTĘPNY KROK po dodaniu zakończeń: cmd /c C:\Users\matma\Documents\Claude\ka
 
 B-152 • Powroty i stożki z approach w DW676. Fixture OSM po zmianie 4826/2302 trójkąty, 5,33 m pod stężeniami. Obejrzano oba profile.
 NASTĘPNY KROK: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_truss_bridge_0320.py tests/gis/test_hero_bridge.py
+
+B-152 • 94 passed w 83,69 s. Regresja obu LOD, dwóch końców, wyłączonego approach i identycznych kolizji.
+NASTĘPNY KROK: tools/worldgen;tests/gis="tools/worldgen;tests/gis"; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-g4-kladka-suprasl-s25/profile.py after

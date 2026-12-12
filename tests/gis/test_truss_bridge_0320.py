@@ -121,6 +121,61 @@ def test_truss_span_geometry_headroom_and_lods():
     assert {m for layer, m, *_ in buf.parts} == {TB.STEEL, TB.BOARD}
 
 
+def test_suprasl_returns_and_banks_are_local_and_leave_colliders_intact(monkeypatch):
+    from types import SimpleNamespace
+
+    path = ROOT / "Data/Regions/dw676-suprasl-08/overrides.yaml"
+    obj = next(o for o in yaml.safe_load(path.read_text(encoding="utf8"))["overrides"]
+               if o["id"] == "suprasl-dw676-tied-arch")
+    arch = obj["tied_arch"]
+    legacy = {**obj, "tied_arch": {k: v for k, v in arch.items() if k != "approach"}}
+    deck = FakeDeck()
+    deck.L = obj["spans"][0]["length_m"]
+    monkeypatch.setattr(TB.HB, "_run", lambda c: (0., deck.L))
+    monkeypatch.setattr(TB, "_Deck", lambda *args: deck)
+
+    def build(o):
+        chain = SimpleNamespace(id="dw676")
+        net = SimpleNamespace(chains=[chain], overrides_applied=[])
+        world = SimpleNamespace(net=net, buf=M.MeshBuf(), bridges=[], stats={})
+        report = TB.apply(world, [o], lambda e, n: 6 + .01 * n, targets={chain.id: o})
+        span, = report["truss_bridges"][0]["spans"]
+        assert span["clearance_lower_bound_m"] >= arch["headroom_m"]
+        return world.buf.parts
+
+    before, after = build(legacy), build(obj)
+    repeat = build(legacy)
+    for a, b in zip(before, repeat, strict=True):
+        np.testing.assert_array_equal(a.V, b.V)
+        np.testing.assert_array_equal(a.T, b.T)
+    collisions = lambda parts: [p for p in parts if p.layer == "collision"]
+    assert collisions(before)
+    for a, b in zip(collisions(before), collisions(after), strict=True):
+        np.testing.assert_array_equal(a.V, b.V)
+        np.testing.assert_array_equal(a.T, b.T)
+    for layer in TB.LAYERS:
+        def vertices(parts, mat):
+            return next(p.V for p in parts if p.layer == layer and p.mat == mat)
+
+        old = vertices(before, TB.STEEL)
+        steel = vertices(after, TB.STEEL)
+        np.testing.assert_array_equal(old, steel[:len(old)])
+        returns = steel[len(old):]
+        assert returns[:, 0].min() >= 4.5 - .07 - .04 - 1e-6
+        assert returns[:, 0].max() < 4.5
+        concrete = vertices(after, TB.CONC)
+        for x, direction in ((0., -1), (deck.L, 1)):
+            end = returns[(returns[:, 1] - x) * direction >= -1e-6]
+            assert max((end[:, 1] - x) * direction) == pytest.approx(arch["approach"]["return_radius_m"] + .036)
+            for z in (.38, 1.12):
+                assert np.any(np.isclose(end[:, 1], x) & np.isclose(end[:, 2], 10.2 + z + (.025 if z == .38 else .036)))
+            bank = concrete[np.abs(concrete[:, 1] - x) < deck.L / 2]
+            for sign in (-1, 1):
+                toe = bank[(bank[:, 1] - x) * sign > .6 + 1e-6]
+                toe = toe[toe[:, 2] < 9.]
+                assert len(toe) and np.all(toe[:, 2] < 6 + .01 * toe[:, 1])
+
+
 def test_footway_and_pier_are_valid_and_pier_reaches_the_ground():
     prm, dk = dict(TB.DEFAULTS), FakeDeck()
     acc, buf = Acc(), Buffer()
