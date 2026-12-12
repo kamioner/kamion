@@ -7284,3 +7284,7 @@ Następnie końcowa plansza i profil. cmd /c C:\Users\matma\Documents\Claude\kam
 
 B-153 · Odbiór offline 834618caf względem 3d783ddad. Prześwit 204/441 → 0/441, min. zakład 39,99 mm. Identyczne skróty siatek drogi, kolizji, słupków, grodzic i kratownic. Unity UNVERIFIED.
 Lider po imporcie 09 i przywróceniu TRAKT, pod slotem heavy. pwsh scripts/visual-qa.ps1 -Scene WorldC -Tier High -Lighting clear
+
+### codex-backlog-r308-s25
+Baza 7f8b4bf88 zgodna z main. R307 zajęła B-995 (is_pano), lider już zlecił.
+Dalej: `rg -n 'heading|compass|distance' scripts/map-audit-sheets.py`
