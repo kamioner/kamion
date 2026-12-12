@@ -16,3 +16,6 @@ Następnie: Get-Content artifacts/research-bialystok-dojlidy-zabludowska-s25/WYN
 ## Runda 2 — stan początkowy
 32 zdjęcia SE, brak NW. Bbox zgodny z rejestrem, brak ADR 0372 na gałęzi.
 Następnie: Get-ChildItem Data/raw/refs/refs-bialystok-dojlidy-zabludowska
+## Runda 2 — zdjęcia
+Obejrzano i dopisano F33–67, w tym 33 Mapillary i 2 Commons. Brak potwierdzonego NW.
+Następnie: Import-Csv research/refs-bialystok-dojlidy-zabludowska/manifest.csv | Measure-Object
