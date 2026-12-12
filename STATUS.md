@@ -7269,3 +7269,5 @@ Olmonty E-N próbka bez nawierzchni 0.479 m poza N, PBR brak 245 plików. Dodatk
 Dalej po przydziale: & ./artifacts/bialystok-krywlany-olmonty/worker.ps1
 Olmonty build_world i eksport zakończone.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/qa_report.py --region bialystok-krywlany-olmonty
+Olmonty 64+64, kontrola E–N 0 kolizji, szwy N/W bez FAIL, 251 GIS + 75 budżetów, 2 skip.
+Dalej: Get-Content artifacts/bialystok-krywlany-olmonty/measurements.log
