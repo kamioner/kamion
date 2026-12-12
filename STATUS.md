@@ -7256,3 +7256,6 @@ Następny krok: Get-Content artifacts/s25-g3-anulowanie-gps/WYNIKI.md -Encoding 
 
 B-245 .NET 092d75bec — trzy przebiegi po 1000 próbek, kontrola komend i nacisków.
 Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/CombinationLabTests.cs
+
+B-245 trzy testy PlayMode, płyta poza sceną, 8 progów JSON. Pomiar Unity UNVERIFIED.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner s25-g3-ruszanie-na-skosie
