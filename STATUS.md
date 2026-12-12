@@ -7409,3 +7409,6 @@ Następny krok — git log -10 --oneline -- scripts/package-windows.py tools/pcp
 
 Fala 12 — 15 kart, w tym 1 otwarte wdrożenie, 8 uzupełnień i 6 rezerw. Nie zmieniano gry.
 Następny krok — git diff HEAD^ HEAD --check
+
+Fala 12 — 23 rozłączne ścieżki, 0 powtórek z fal 1–11. Raport i log skopiowane. Budżety 76 PASS, 1 FAIL (mediana 1,37 m vs 1,50 m).
+Następny krok — git diff --stat 677ac1b29 codex-game-triage12-s25
