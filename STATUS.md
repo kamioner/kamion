@@ -7238,3 +7238,5 @@ B-994 kontrola SHA-256 i regresje, 183 testy zaliczone. Sonda po zmianie OK.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-994 PASS offline, 183 + 77 testów, obejrzane PNG High clear i overcast. Raport artifacts/codex-b994-s25/WYNIKI.md.
 Lider po #12: git merge codex-b994-s25
+B-995 odtworzone na 5f2bc53ad w obu pogodach. Tekst "false" daje kod 0 i 1 z 2 referencji.
+Następnie: rg -n '_mapillary_directional' scripts/map-audit-sheets.py
