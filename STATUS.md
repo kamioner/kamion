@@ -7293,3 +7293,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd a
 
 B-243 | ce99750f3. 65+77 PASS, zamiana wykryta 3/3. C i Dojlidy bez zmian. VQA UNVERIFIED. Raport artifacts/codex-g4-strzalki-gps-s25/WYNIKI.md.
 Lider: git diff 51f25cb5c codex-g4-strzalki-gps-s25 -- tools/worldgen
+
+B-180 | b8f0a527e: kopia High Rubber Detail ↔ Normal, 45 PNG, błędny PASS. Brak prefabu TRAKT.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/blender/test_cab_export.py
