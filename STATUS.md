@@ -7359,3 +7359,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-dw676
 
 Graf S 18 i E 12 zgodnych XY/Z i pasów. W brak wysokości sąsiada. Jazda niepotwierdzona.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-dw676-suprasl-01-s25
+
+Prywatny build_world 64 GLB, High 530 MiB, Low 227 MiB, eksport 39 pkt / 78 m. Przeszkoda na trasie.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-dw676-suprasl-01-s25
