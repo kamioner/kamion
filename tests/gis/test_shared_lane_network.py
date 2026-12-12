@@ -47,4 +47,4 @@ def test_partition_or_legacy_fallback(changes, expected):
     assert (sec.lanes_fwd, sec.lanes_bwd, sec.lanes_both_ways) == expected
     assert sec.lanes == sum(expected)
     assert sec.turn_both_ways == ["left"]
-    assert "left" not in sec.turn_fwd
+    assert "left" not in (sec.turn_fwd or [])
