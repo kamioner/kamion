@@ -7416,3 +7416,5 @@ odbior-bialystok-dojlidy-solniczki-s25 — 81 PASS, 1 FAIL CSV szwów przed gene
 Następnie: pwsh artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialystok-dojlidy-solniczki -Root .
 odbior-bialystok-dojlidy-solniczki-s25 — Staging prywatny E, 15 plików
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region bialystok-dojlidy-solniczki --offline-index
+odbior-bialystok-dojlidy-solniczki-s25 — build_region bez różnic
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-dojlidy-solniczki-s25
