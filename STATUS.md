@@ -7251,3 +7251,6 @@ Dalej: pwsh -File artifacts/bialystok-dojlidy-izabelin/qa.ps1
 
 bialystok-dojlidy-izabelin — N 0 FAIL, route 0/0/0, porównano 5 okien i 4 PNG. SHA ORTO i NMT zgodne.
 Dalej: pwsh -File artifacts/bialystok-dojlidy-izabelin/gis.ps1
+
+bialystok-dojlidy-izabelin — ADR 0377 i raport, GIS 293+1 wyjątek bazowy. Lider przed integracją sprawdza dowody.
+Dalej: Get-Content artifacts/bialystok-dojlidy-izabelin/WYNIKI.md
