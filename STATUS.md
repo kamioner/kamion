@@ -7253,3 +7253,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - codex-g-odbior-s25 — Baza d4cd9185c na wspólnych scenach, 7+3 FAIL i 40 PNG
 - Następny krok pod heavy pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+- codex-g-odbior-s25 — Po poprawce 1811+271 PASS, 7+3 FAIL jak baza, obejrzano 40 par
+- Następny krok pod heavy pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.FullMapEtaTests.CaptureCorridorAtFixedZoom
