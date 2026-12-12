@@ -4,6 +4,8 @@ import os
 import struct
 import sys
 
+import pytest
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import build_route_graph as brg  # noqa: E402
 
@@ -304,7 +306,12 @@ def test_region_graph_sane():
         assert street in t["names"]
 
 
-def test_p8_matches_krtg_in_travel_order(monkeypatch):
+@pytest.mark.parametrize("oneway,key", [
+    ("yes", "turn:lanes"),
+    ("-1", "turn:lanes:backward"),
+    ("yes", "turn:lanes:forward"),
+])
+def test_p8_matches_krtg_in_travel_order(monkeypatch, oneway, key):
     """B-243. Synthetic eastbound road, including the same way digitised westbound."""
     import numpy as np
 
@@ -314,40 +321,39 @@ def test_p8_matches_krtg_in_travel_order(monkeypatch):
     monkeypatch.setattr(markings, "_SECS", [])
     nodes = [{"id": name, "x": x, "y": 0, "osm_node": i}
              for i, (name, x) in enumerate((("nA", 0), ("nB", 100)), 1)]
-    for oneway, key in (("yes", "turn:lanes"), ("-1", "turn:lanes:backward"), ("yes", "turn:lanes:forward")):
-        a, b = nodes[::-1] if oneway == "-1" else nodes
-        tags = {key: "left|through|right"}
-        if key != "turn:lanes":
-            opposite = "forward" if oneway == "-1" else "backward"
-            tags["turn:lanes:" + opposite] = "right|through|left"
-        road = edge("w1:1-2", a["id"], b["id"], [[a["x"], 0], [b["x"], 0]], 1,
-                    highway="primary", oneway=oneway, lanes=3, **tags)
-        graph = {"nodes": nodes, "edges": [road]}
-        gps = brg.parse(brg.serialize(brg.build(graph, (0, 0), [])))
-        assert gps["lanes"][0] == ([1, 4, 16], [])
-        assert gps["edges"][0]["pts"] == [(0, 0), (100, 0)]
+    a, b = nodes[::-1] if oneway == "-1" else nodes
+    tags = {key: "left|through|right"}
+    if key != "turn:lanes":
+        opposite = "forward" if oneway == "-1" else "backward"
+        tags["turn:lanes:" + opposite] = "right|through|left"
+    road = edge("w1:1-2", a["id"], b["id"], [[a["x"], 0], [b["x"], 0]], 1,
+                highway="primary", oneway=oneway, lanes=3, **tags)
+    graph = {"nodes": nodes, "edges": [road]}
+    gps = brg.parse(brg.serialize(brg.build(graph, (0, 0), [])))
+    assert gps["lanes"][0] == ([1, 4, 16], [])
+    assert gps["edges"][0]["pts"] == [(0, 0), (100, 0)]
 
-        net = network.load(graph, (0, 0))
-        chain, = net.chains
-        # Synthetic wide lanes isolate order from the independent glyph clearance filter.
-        sec = net.sec_list[0]
-        sec.lane_w = 6.0
-        sec.width = sec.lanes * sec.lane_w + 2 * sec.edge_strip
-        chain.hw[:] = sec.width / 2
-        chain.z = np.zeros_like(chain.line.s)
-        chain.e = np.zeros_like(chain.line.s)
-        buf = markings.MeshBuf()
-        markings._build_markings(buf, net, [], [], {})
-        rows = {}
-        for part in buf.parts:
-            if not part.src.startswith("P-8@"):
-                continue
-            # Tail midpoint gives lane position. For eastbound traffic north is left.
-            x, y = part.V[:, :2].T
-            tail = y[x == x.min()].mean()
-            side = (y.max() + y.min()) / 2 - tail
-            mask = 4 if np.isclose(side, 0) else (1 if side > 0 else 16)
-            rows.setdefault(round(x.min(), 5), []).append((tail, mask))
-        assert rows, (oneway, key)
-        for row in rows.values():
-            assert [mask for _, mask in sorted(row, reverse=True)] == gps["lanes"][0][0], key
+    net = network.load(graph, (0, 0))
+    chain, = net.chains
+    # Synthetic wide lanes isolate order from the independent glyph clearance filter.
+    sec = net.sec_list[0]
+    sec.lane_w = 6.0
+    sec.width = sec.lanes * sec.lane_w + 2 * sec.edge_strip
+    chain.hw[:] = sec.width / 2
+    chain.z = np.zeros_like(chain.line.s)
+    chain.e = np.zeros_like(chain.line.s)
+    buf = markings.MeshBuf()
+    markings._build_markings(buf, net, [], [], {})
+    rows = {}
+    for part in buf.parts:
+        if not part.src.startswith("P-8@"):
+            continue
+        # Tail midpoint gives lane position. For eastbound traffic north is left.
+        x, y = part.V[:, :2].T
+        tail = y[x == x.min()].mean()
+        side = (y.max() + y.min()) / 2 - tail
+        mask = 4 if np.isclose(side, 0) else (1 if side > 0 else 16)
+        rows.setdefault(round(x.min(), 5), []).append((tail, mask))
+    assert rows, (oneway, key)
+    for row in rows.values():
+        assert [mask for _, mask in sorted(row, reverse=True)] == gps["lanes"][0][0], key

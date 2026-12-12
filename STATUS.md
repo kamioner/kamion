@@ -7278,3 +7278,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 B-243 | Test siatki P-8 i dekodowanych masek. Dodatni zwykły tag OK, -1 z :backward bez strzałek przy [1,4,16]. Szerokie pasy syntetyczne izolują filtr szerokości.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-243 | 77/77 budżetów. KRTG i oznakowanie 47 PASS, 2 FAIL (nowe kierunkowe). Próba network.patch w pamięci 3/3, mutacja 0/3. C 77 i Dojlidy 24 mieszane krawędzie, brak -1. VQA UNVERIFIED.
+Lider po rozszerzeniu zakresu: git apply --check artifacts/codex-g4-strzalki-gps-s25/network.patch
