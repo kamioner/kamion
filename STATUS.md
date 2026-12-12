@@ -7348,3 +7348,7 @@ Następny krok — Get-Content artifacts/codex-regen-generatory-s25/dw676-supras
 ### codex-regen-generatory-s25 · dk65-grajewo-09
 build_world FAIL TypeError: unsupported operand type(s) for -: 'list' and 'tuple'
 Następny krok — Get-Content artifacts/codex-regen-generatory-s25/dk65-grajewo-09.world.log -Tail 15
+
+### codex-regen-generatory-s25 · dw676-suprasl-08
+High 64 GLB, 565180964 B, SHA błędy 0. Budżety 77 passed in 139.51s (0:02:19). GIS 1 failed in 12.88s PATCH OK
+Następny krok — Get-Content artifacts/codex-regen-generatory-s25/dw676-suprasl-08.gis.log -Tail 12
