@@ -13,3 +13,7 @@ Dwa zakończone zlecenia codex-post12-integ3-s25 i codex-post12-integ4-s25 mają
 ## Pozostałości
 
 Usunięto pusty E:\kamion-wt\codex-g-tryb-ekranu-s25 (0 B) oraz odpięto jego junction C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-tryb-ekranu-s25. Brak rejestracji i gałęzi, exit=0, brak w czterech kolejkach. Usuwanie bez rekursji. Wykonano git worktree prune.
+
+## Cache uv
+
+C:\Users\matma\AppData\Local\uv\cache — Pruning cache at: C:\Users\matma\AppData\Local\uv\cache No unused entries found
