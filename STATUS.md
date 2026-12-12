@@ -7342,3 +7342,6 @@ Dalej: Get-Content artifacts/codex-backlog-r309-s25/WYNIKI.md
 
 B-149 · 5f339cafc69b. Brak UnityPlayer.dll i Tractor4x2_TRAKT.prefab. Granica LOD już rozpatrywana per instancja. Bez strojenia.
 Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-b149-s25\pomiar.py -Tail 60
+
+B-149 · GLB Low B 359355 (kamera z fe71042b3, brak w #12), High A 941789. Dowód przed.json.
+Następnie: Get-Content game/Assets/_Project/World/Runtime/WorldInstances.cs | Select-Object -Last 80
