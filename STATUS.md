@@ -7250,3 +7250,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Antoniuk: Pięć punktów QA, 38 dróg na dwóch szwach bez FAIL
 - Dalej `Get-Content artifacts/bialystok-antoniuk/seam-*.md`
+
+- Antoniuk: Trasa 27 węzłów przez Zwycięstwa, 0 braków nawierzchni, GIS 40 OK 3 skip
+- Dalej `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-antoniuk-s25`
