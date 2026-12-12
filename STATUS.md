@@ -7239,3 +7239,6 @@ Dalej po zajęciu heavy: pwsh scripts/visual-qa.ps1 -Scene Boot -Tier High -Ligh
 
 Menu S25: +22 wiersze z etapem 0 poza D67, DW676 używa etapu 4. Wariant 16 aktywnych i 25 oczekujących.
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-region-catalog.py
+
+Eksporter: 81 aktywnych wpisów bez zmian, 25 candidates, --check OK. Boot High przed: obejrzano 8 ujęć kontrolnych.
+Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_region_catalog_0267.py
