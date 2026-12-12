@@ -7339,3 +7339,6 @@ Dalej: Get-Content tests/physics/test_swept_path_gate3.py
 
 B-150 kontrola osi i narożników na obu torach. Po zmianie 93/93 (G3 16 i GIS 77), TOL bez zmian.
 Dalej: Get-FileHash artifacts/codex-g7-wyjazd-s25/*/swept0/summary.json
+
+G7 raport artifacts/codex-g7-wyjazd-s25/WYNIKI.md. Lokalnie lane −0,45 m i wide +0,63 m. Win64 i VQA UNVERIFIED.
+Lider po dostarczeniu playera z zestawem: pwsh scripts/build-windows.ps1 -SkipBuild -Run -Scene WorldC -Tier High -Autopilot route -Speed 15 -RunSeconds 120
