@@ -1,10 +1,8 @@
-# bialystok-bacieczki-polnoc — niedostępny
+# bialystok-bacieczki-polnoc — brak Win64
 
-Stan w 85a82251a — pin, trasa [m] —, ADR 0374 (raport). Dołącz produkty ekipy. Sprawdź zapory i brak trafienia GLB dla w707108023 przy Kleeberga.
+Stan w 9acf8fff9 — graf + manifest, trasa [m] 1034.06, ADR 0374. Sprawdź zapory i brak trafienia GLB dla w707108023 przy Kleeberga.
 
 Przeczytaj artifacts/bialystok-bacieczki-polnoc/WYNIKI.md.
-
-Do pomiaru po pozyskaniu grafów — bialystok-bacieczki-dobrzyniewo, bialystok-bacieczki-lence, bialystok-kleeberga, bialystok-zawady-zachod
 
 Pracuj we własnym worktree. Uzgodnij poprawki z sąsiadem, zapisz wyjątki jako authored_overrides. Pliki wspólne zostaw integratorowi.
 

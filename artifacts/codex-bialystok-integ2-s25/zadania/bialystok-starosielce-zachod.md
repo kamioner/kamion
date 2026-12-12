@@ -1,6 +1,6 @@
 # bialystok-starosielce-zachod — brak szwów
 
-Stan w 85a82251a — graf + manifest, trasa [m] 804.98, ADR 0369. Uzgodnij filtr Porosłów i różnicę NMT z DW669 zgodnie z ADR 0369.
+Stan w 9acf8fff9 — graf + manifest, trasa [m] 804.98, ADR 0369. Uzgodnij filtr Porosłów i różnicę NMT z DW669 zgodnie z ADR 0369.
 
 Przeczytaj artifacts/bialystok-starosielce-zachod/WYNIKI.md.
 

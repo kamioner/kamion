@@ -1,12 +1,10 @@
-# bialystok-bagnowka — niedostępny
+# bialystok-bagnowka — brak Win64
 
-Stan w 85a82251a — pin, trasa [m] —, ADR 0368 (raport). Dołącz produkty ekipy. Sprawdź wlot Brzechwy i oba przecięcia ronda na południu.
+Stan w 9acf8fff9 — graf + manifest, trasa [m] 528.07, ADR 0368. Sprawdź wlot Brzechwy i oba przecięcia ronda na południu.
 
 Przeczytaj artifacts/bialystok-bagnowka/WYNIKI.md.
 
 Przeczytaj artifacts/tile-bialystok-bagnowka-s25/WYNIKI.md.
-
-Do pomiaru po pozyskaniu grafów — bialystok-bagnowka-sowlany, bialystok-pieczurki, bialystok-wygoda, dw676-suprasl-02
 
 Pracuj we własnym worktree. Uzgodnij poprawki z sąsiadem, zapisz wyjątki jako authored_overrides. Pliki wspólne zostaw integratorowi.
 

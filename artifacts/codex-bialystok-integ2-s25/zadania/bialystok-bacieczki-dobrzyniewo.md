@@ -1,8 +1,8 @@
 # bialystok-bacieczki-dobrzyniewo — niedostępny
 
-Stan w 85a82251a — pin, trasa [m] —, ADR brak. Uzupełnij dane, graf, trasę i manifest. Brak produktów w bazie.
+Stan w 9acf8fff9 — graf, trasa [m] 2141.28, ADR 0379. Odzyskaj manifest i sprawdź SHA produktów. —
 
-Do pomiaru po pozyskaniu grafów — bialystok-bacieczki-polnoc, bialystok-knyszynska
+Przeczytaj artifacts/bialystok-bacieczki-dobrzyniewo/WYNIKI.md.
 
 Pracuj we własnym worktree. Uzgodnij poprawki z sąsiadem, zapisz wyjątki jako authored_overrides. Pliki wspólne zostaw integratorowi.
 

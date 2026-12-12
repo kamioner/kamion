@@ -1,10 +1,10 @@
 # bialystok-dojlidy-izabelin — niedostępny
 
-Stan w 85a82251a — pin, trasa [m] —, ADR 0377 (raport). Dołącz produkty ekipy. Sprawdź wysokość i pobocze w977514050 od strony Dojlid.
+Stan w 9acf8fff9 — graf, trasa [m] 810.10, ADR 0377. Odzyskaj manifest i sprawdź SHA produktów. Sprawdź wysokość i pobocze w977514050 od strony Dojlid.
 
 Przeczytaj artifacts/bialystok-dojlidy-izabelin/WYNIKI.md.
 
-Do pomiaru po pozyskaniu grafów — bialystok-dojlidy, bialystok-dojlidy-gorne, bialystok-krywlany-olmonty
+Do pomiaru po pozyskaniu grafów — bialystok-dojlidy-gorne
 
 Pracuj we własnym worktree. Uzgodnij poprawki z sąsiadem, zapisz wyjątki jako authored_overrides. Pliki wspólne zostaw integratorowi.
 

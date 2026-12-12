@@ -1,12 +1,10 @@
-# bialystok-pieczurki-grabowka — niedostępny
+# bialystok-pieczurki-grabowka — brak Win64
 
-Stan w 85a82251a — pin, trasa [m] —, ADR 0373 (raport). Dołącz produkty ekipy. Sprawdź zgodność z Pieczurkami po dołączeniu obu grafów.
+Stan w 9acf8fff9 — graf + manifest, trasa [m] 2752.61, ADR 0373. Sprawdź zgodność z Pieczurkami po dołączeniu obu grafów.
 
 Przeczytaj artifacts/bialystok-pieczurki-grabowka/WYNIKI.md.
 
 Przeczytaj artifacts/tile-bialystok-pieczurki-grabowka-s25/WYNIKI.md.
-
-Do pomiaru po pozyskaniu grafów — bialystok-bagnowka-sowlany, bialystok-pieczurki
 
 Pracuj we własnym worktree. Uzgodnij poprawki z sąsiadem, zapisz wyjątki jako authored_overrides. Pliki wspólne zostaw integratorowi.
 

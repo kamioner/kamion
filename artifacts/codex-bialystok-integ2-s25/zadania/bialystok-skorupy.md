@@ -1,12 +1,10 @@
-# bialystok-skorupy — niedostępny
+# bialystok-skorupy — brak Win64
 
-Stan w 85a82251a — pin, trasa [m] —, ADR 0361 (raport). Dołącz produkty ekipy. Powtórz kontrolę punktów granicznych po dołączeniu sąsiadów.
+Stan w 9acf8fff9 — graf + manifest, trasa [m] 2615.99, ADR 0361. Powtórz kontrolę punktów granicznych po dołączeniu sąsiadów.
 
 Przeczytaj artifacts/bialystok-skorupy/WYNIKI.md.
 
 Przeczytaj artifacts/tile-bialystok-skorupy-s25/WYNIKI.md.
-
-Do pomiaru po pozyskaniu grafów — bialystok-dojlidy-kolonia, bialystok-mickiewicza, bialystok-pieczurki
 
 Pracuj we własnym worktree. Uzgodnij poprawki z sąsiadem, zapisz wyjątki jako authored_overrides. Pliki wspólne zostaw integratorowi.
 

@@ -1,12 +1,10 @@
 # bialystok-bacieczki-lence — niedostępny
 
-Stan w 85a82251a — graf, trasa [m] 542.89, ADR 0382. Odzyskaj manifest i sprawdź SHA produktów. Porównaj pięć południowych przecięć z Bacieczkami Północ.
+Stan w 9acf8fff9 — graf, trasa [m] 542.89, ADR 0382. Odzyskaj manifest i sprawdź SHA produktów. Porównaj pięć południowych przecięć z Bacieczkami Północ.
 
 Przeczytaj artifacts/bialystok-bacieczki-lence/WYNIKI.md.
 
 Przeczytaj artifacts/tile-bialystok-bacieczki-lence-s25/WYNIKI.md.
-
-Do pomiaru po pozyskaniu grafów — bialystok-bacieczki-polnoc
 
 Pracuj we własnym worktree. Uzgodnij poprawki z sąsiadem, zapisz wyjątki jako authored_overrides. Pliki wspólne zostaw integratorowi.
 

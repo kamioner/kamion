@@ -1,6 +1,6 @@
 # bialystok-pieczurki — niedostępny
 
-Stan w 85a82251a — graf, trasa [m] 3271.68, ADR 0367. Odzyskaj manifest i sprawdź SHA produktów. Uzgodnij przekrój z Bojarami po obu stronach pasa dzielącego.
+Stan w 9acf8fff9 — graf, trasa [m] 3271.68, ADR 0367. Odzyskaj manifest i sprawdź SHA produktów. Uzgodnij przekrój z Bojarami po obu stronach pasa dzielącego.
 
 Przeczytaj artifacts/bialystok-pieczurki/WYNIKI.md.
 
@@ -9,8 +9,6 @@ Przeczytaj artifacts/tile-bialystok-pieczurki-s25/WYNIKI.md.
 - bialystok-bojary, w175054472 — krawędź asfaltu L [m od osi], pobocze L
 
 - bialystok-bojary, w223704943 — krawędź asfaltu P [m od osi], pobocze P, pobocze L
-
-Do pomiaru po pozyskaniu grafów — bialystok-bagnowka, bialystok-pieczurki-grabowka, bialystok-skorupy
 
 Pracuj we własnym worktree. Uzgodnij poprawki z sąsiadem, zapisz wyjątki jako authored_overrides. Pliki wspólne zostaw integratorowi.
 

@@ -1,6 +1,6 @@
 # bialystok-piaski — niedostępny
 
-Stan w 85a82251a — pin, trasa [m] —, ADR brak. Uzupełnij dane, graf, trasę i manifest. Brak produktów w bazie.
+Stan w 9acf8fff9 — pin, trasa [m] —, ADR brak. Uzupełnij dane, graf, trasę i manifest. Brak produktów w bazie.
 
 Do pomiaru po pozyskaniu grafów — bialystok-bema, bialystok-krywlany, bialystok-mickiewicza, bialystok-sienkiewicza
 

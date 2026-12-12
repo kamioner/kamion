@@ -1,6 +1,6 @@
 # bialystok-porosly — brak szwów
 
-Stan w 85a82251a — graf + manifest, trasa [m] 1590.68, ADR 0292. Zweryfikuj filtr drogi serwisowej przy Starosielcach Zachód.
+Stan w 9acf8fff9 — graf + manifest, trasa [m] 1590.68, ADR 0292. Zweryfikuj filtr drogi serwisowej przy Starosielcach Zachód.
 
 - bialystok-starosielce-zachod, w248109972 — droga po drugiej stronie
 

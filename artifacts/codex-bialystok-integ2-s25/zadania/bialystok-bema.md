@@ -1,12 +1,12 @@
-# bialystok-bema — niedostępny
+# bialystok-bema — brak szwów
 
-Stan w 85a82251a — pin, trasa [m] —, ADR 0365 (raport). Dołącz produkty ekipy. Zweryfikuj HGV i wybierz legalny plac. Odrzuć w210298223 (access=no).
+Stan w 9acf8fff9 — graf + manifest, trasa [m] 2363.94, ADR 0365. Zweryfikuj HGV i wybierz legalny plac. Odrzuć w210298223 (access=no).
 
 Przeczytaj artifacts/bialystok-bema/WYNIKI.md.
 
 Przeczytaj artifacts/tile-bialystok-bema-s25/WYNIKI.md.
 
-Do pomiaru po pozyskaniu grafów — bialystok-antoniuk, bialystok-piaski, dw669-starosielce, dw669-wiadukt
+Do pomiaru po pozyskaniu grafów — bialystok-antoniuk, bialystok-piaski
 
 Pracuj we własnym worktree. Uzgodnij poprawki z sąsiadem, zapisz wyjątki jako authored_overrides. Pliki wspólne zostaw integratorowi.
 

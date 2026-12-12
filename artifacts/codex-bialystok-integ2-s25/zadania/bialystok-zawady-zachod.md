@@ -1,10 +1,8 @@
-# bialystok-zawady-zachod — brak szwów
+# bialystok-zawady-zachod — brak Win64
 
-Stan w 85a82251a — graf + manifest, trasa [m] 2145.76, ADR 0375. Wyjaśnij próbkę trasy bez podłoża po korekcie zapór.
+Stan w 9acf8fff9 — graf + manifest, trasa [m] 2145.76, ADR 0375. Wyjaśnij próbkę trasy bez podłoża po korekcie zapór.
 
 Przeczytaj artifacts/bialystok-zawady-zachod/WYNIKI.md.
-
-Do pomiaru po pozyskaniu grafów — bialystok-bacieczki-polnoc
 
 Pracuj we własnym worktree. Uzgodnij poprawki z sąsiadem, zapisz wyjątki jako authored_overrides. Pliki wspólne zostaw integratorowi.
 

@@ -1,12 +1,12 @@
 # bialystok-dojlidy-kolonia — brak szwów
 
-Stan w 85a82251a — graf + manifest, trasa [m] 2775.84, ADR 0362. Sprawdź połączenia i zapory po dołączeniu brakujących sąsiadów.
+Stan w 9acf8fff9 — graf + manifest, trasa [m] 2775.84, ADR 0362. Sprawdź połączenia i zapory po dołączeniu brakujących sąsiadów.
 
 Przeczytaj artifacts/bialystok-dojlidy-kolonia/WYNIKI.md.
 
 Przeczytaj artifacts/tile-bialystok-dojlidy-kolonia-s25/WYNIKI.md.
 
-Do pomiaru po pozyskaniu grafów — bialystok-dojlidy-gorne, bialystok-dojlidy-stoczni, bialystok-skorupy
+Do pomiaru po pozyskaniu grafów — bialystok-dojlidy-gorne
 
 Pracuj we własnym worktree. Uzgodnij poprawki z sąsiadem, zapisz wyjątki jako authored_overrides. Pliki wspólne zostaw integratorowi.
 

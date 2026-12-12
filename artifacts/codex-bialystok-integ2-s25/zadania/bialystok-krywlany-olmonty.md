@@ -1,12 +1,10 @@
-# bialystok-krywlany-olmonty — brak szwów
+# bialystok-krywlany-olmonty — brak Win64
 
-Stan w 85a82251a — graf + manifest, trasa [m] 1760.86, ADR 0376. Wyjaśnij kolizję dachu z jezdnią i powtórz obie trasy.
+Stan w 9acf8fff9 — graf + manifest, trasa [m] 1760.86, ADR 0376. Wyjaśnij kolizję dachu z jezdnią i powtórz obie trasy.
 
 Przeczytaj artifacts/bialystok-krywlany-olmonty/WYNIKI.md.
 
 Przeczytaj artifacts/tile-bialystok-krywlany-olmonty-s25/WYNIKI.md.
-
-Do pomiaru po pozyskaniu grafów — bialystok-dojlidy-izabelin
 
 Pracuj we własnym worktree. Uzgodnij poprawki z sąsiadem, zapisz wyjątki jako authored_overrides. Pliki wspólne zostaw integratorowi.
 

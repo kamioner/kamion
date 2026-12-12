@@ -7350,3 +7350,7 @@ Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g
 ## Białystok 2 · scalenie fd1eb26bd
 Zachowano rozszerzenia obu rund, eksport CSV i kontrola katalogu OK.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
+
+## Białystok 2 · ponowny pomiar
+52 pary, 11 FAIL. GIS 318 PASS, 3 FAIL (typologia, DW678). 25 kart.
+Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter RegionSelectTests (po zajęciu slotu heavy)

@@ -1,10 +1,8 @@
 # bialystok-dojlidy-stoczni — niedostępny
 
-Stan w 85a82251a — pin, trasa [m] —, ADR 0371 (raport). Dołącz produkty ekipy. Porównaj GLB obu stron południowego szwu z Zabłudowską.
+Stan w 9acf8fff9 — graf, trasa [m] 1128.89, ADR 0371. Odzyskaj manifest i sprawdź SHA produktów. Porównaj GLB obu stron południowego szwu z Zabłudowską.
 
 Przeczytaj artifacts/bialystok-dojlidy-stoczni/WYNIKI.md.
-
-Do pomiaru po pozyskaniu grafów — bialystok-dojlidy-kolonia, bialystok-dojlidy-zabludowska
 
 Pracuj we własnym worktree. Uzgodnij poprawki z sąsiadem, zapisz wyjątki jako authored_overrides. Pliki wspólne zostaw integratorowi.
 

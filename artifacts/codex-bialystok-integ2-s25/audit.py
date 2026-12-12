@@ -73,7 +73,7 @@ for path in sorted((root / "Data/Regions").glob("bialystok-*")):
     rows.append(f'|{rid}|{data}|{length}|{ref}|{"tak" if active else "nie"}|{len(checked)}/{fails}/{len(missing)}|{status}|{note} {", ".join(sources)}|')
     if active and not fails:
         continue
-    details = [f"# {rid} — {status}", f"Stan w 85a82251a — {data}, trasa [m] {length}, ADR {ref}. {note}"]
+    details = [f"# {rid} — {status}", f"Stan w 9acf8fff9 — {data}, trasa [m] {length}, ADR {ref}. {note}"]
     details.extend(f"Przeczytaj artifacts/{k}/WYNIKI.md." for k in sources)
     neighbors = set(missing)
     for s in checked:
