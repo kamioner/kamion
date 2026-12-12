@@ -4,6 +4,7 @@ using Game.Controls;
 using Game.Vehicle.Physics;
 using Game.Vehicle.Runtime;
 using NUnit.Framework;
+using Color32 = UnityEngine.Color32;
 
 namespace Game.Tests
 {
@@ -222,6 +223,67 @@ namespace Game.Tests
             {
                 hit = default;
                 return false;
+            }
+        }
+
+        // Game.UI is outside the EditMode assembly's references.
+        delegate (int degrees, bool hot, Color32 bar, Color32 text) ReadCoolant(float tempC);
+
+        static ReadCoolant ClusterCoolantReader()
+        {
+            var layout = Type.GetType("Game.UI.CabDisplays.ClusterLayout, Game.UI", true);
+            var method = layout.GetMethod("CoolantReading",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+            return (ReadCoolant)Delegate.CreateDelegate(typeof(ReadCoolant), method);
+        }
+
+        [Test]
+        public void Coolant_ThresholdTextBarAndLampChangeTogether()
+        {
+            var read = ClusterCoolantReader();
+            var palette = Type.GetType("Game.UI.CabDisplays.DisplayPalette, Game.UI", true);
+            Color32 Colour(string name) => (Color32)palette.GetField(name).GetValue(null);
+            var red = Colour("TellRed");
+            float warn = (float)CoolantModel.WarnC;
+
+            void Check(float temp, int expected, bool hot)
+            {
+                var value = read(temp);
+                Assert.AreEqual(expected, value.degrees);
+                Assert.AreEqual(hot, value.hot);
+                Assert.AreEqual(hot ? red : Colour("White"), value.bar);
+                Assert.AreEqual(hot ? red : Colour("Grey"), value.text);
+            }
+
+            Check(93.9f, 94, false);
+            Check(warn - 0.1f, 104, false);
+            Check(warn, 105, true);
+            Check(warn + 0.1f, 105, true);
+            Check((float)CoolantModel.Step(warn + 0.1, 5, false, 0, 7), 104, false);
+        }
+
+        [TestCase(0.0, 86)]
+        [TestCase(1.0, 94)]
+        public void Coolant_ColdAndShortStopStartsStayBelowWarning(double load, int target)
+        {
+            var read = ClusterCoolantReader();
+            var type = Type.GetType("Game.UI.CabDisplays.CabDisplaySource, Game.UI", true);
+            var source = Activator.CreateInstance(type);
+            double ambient = (float)type.GetField("OutsideTempC").GetValue(source);
+            double parked = (double)type.GetField("CoolantC").GetValue(source);
+            Assert.AreEqual(7.0, ambient);
+            Assert.AreEqual(55.0, parked);
+            foreach (double start in new[] { ambient, parked })
+            {
+                double temp = start;
+                for (int second = 0; second < 1800; second++)
+                {
+                    temp = CoolantModel.Step(temp, 1, true, load, ambient);
+                    var value = read((float)temp);
+                    Assert.IsFalse(value.hot);
+                    Assert.Less(value.degrees, (int)CoolantModel.WarnC);
+                }
+                Assert.AreEqual(target, read((float)temp).degrees);
             }
         }
 
