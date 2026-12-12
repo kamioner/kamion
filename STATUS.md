@@ -7440,3 +7440,5 @@ Odtworzono B-1011–1014 w czterech plikach. Zapisano pomiar.txt.
 Następny krok: Get-Content artifacts/codex-backlog-r313-s25/pomiar.txt
 Budżety 77/77 PASS, 8 junctionów, brak BLOCK.
 Następny krok: rg -n far_field_gis_cache tests/gis
+B-1002 potwierdzono dla znikającego cache na atrapach. WYNIKI.md zawiera cztery propozycje B-1011–1014.
+Następny krok lidera: Get-Content artifacts/codex-backlog-r313-s25/WYNIKI.md
