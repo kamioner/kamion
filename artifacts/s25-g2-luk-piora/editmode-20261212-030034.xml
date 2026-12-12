@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="6" result="Skipped:Ignored" total="6" passed="4" failed="0" inconclusive="0" skipped="2" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-12 02:21:24Z" end-time="2026-12-12 02:21:24Z" duration="0,1846375">
+  <test-suite type="TestSuite" id="1000" name="Kamion" fullname="Kamion" runstate="Runnable" testcasecount="1961" result="Skipped" label="Ignored" start-time="2026-12-12 02:21:24Z" end-time="2026-12-12 02:21:24Z" duration="0.184638" total="6" passed="4" failed="0" inconclusive="0" skipped="2" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <reason>
+      <message><![CDATA[One or more child tests were ignored]]></message>
+    </reason>
+    <test-suite type="Assembly" id="3271" name="Game.Tests.EditMode.dll" fullname="C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-g2-luk-piora-s25/game/Library/ScriptAssemblies/Game.Tests.EditMode.dll" runstate="Runnable" testcasecount="1961" result="Skipped" label="Ignored" start-time="2026-12-12 02:21:24Z" end-time="2026-12-12 02:21:24Z" duration="0.147895" total="6" passed="4" failed="0" inconclusive="0" skipped="2" asserts="0">
+      <properties>
+        <property name="_PID" value="27260" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <reason>
+        <message><![CDATA[One or more child tests were ignored]]></message>
+      </reason>
+      <test-suite type="TestSuite" id="3272" name="Game" fullname="Game" runstate="Runnable" testcasecount="1961" result="Skipped" label="Ignored" start-time="2026-12-12 02:21:24Z" end-time="2026-12-12 02:21:24Z" duration="0.124100" total="6" passed="4" failed="0" inconclusive="0" skipped="2" asserts="0">
+        <properties />
+        <reason>
+          <message><![CDATA[One or more child tests were ignored]]></message>
+        </reason>
+        <test-suite type="TestSuite" id="3273" name="Tests" fullname="Game.Tests" runstate="Runnable" testcasecount="1961" result="Skipped" label="Ignored" start-time="2026-12-12 02:21:24Z" end-time="2026-12-12 02:21:24Z" duration="0.101188" total="6" passed="4" failed="0" inconclusive="0" skipped="2" asserts="0">
+          <properties />
+          <reason>
+            <message><![CDATA[One or more child tests were ignored]]></message>
+          </reason>
+          <test-suite type="TestFixture" id="2610" name="TruckCabGlassTierTests" fullname="Game.Tests.TruckCabGlassTierTests" classname="Game.Tests.TruckCabGlassTierTests" runstate="Runnable" testcasecount="6" result="Skipped" label="Ignored" start-time="2026-12-12 02:21:24Z" end-time="2026-12-12 02:21:24Z" duration="0.068120" total="6" passed="4" failed="0" inconclusive="0" skipped="2" asserts="0">
+            <properties />
+            <reason>
+              <message><![CDATA[One or more child tests were ignored]]></message>
+            </reason>
+            <test-case id="2615" name="DoubleSidedGlass_AddsInsideFace_OnlyWhenMissing" fullname="Game.Tests.TruckCabGlassTierTests.DoubleSidedGlass_AddsInsideFace_OnlyWhenMissing" methodname="DoubleSidedGlass_AddsInsideFace_OnlyWhenMissing" classname="Game.Tests.TruckCabGlassTierTests" runstate="Runnable" seed="1180274692" result="Passed" start-time="2026-12-12 02:21:24Z" end-time="2026-12-12 02:21:24Z" duration="0.036798" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="2614" name="GlassChain_StartsWithLod0_StrictlyDecreasing_EndsAtCull" fullname="Game.Tests.TruckCabGlassTierTests.GlassChain_StartsWithLod0_StrictlyDecreasing_EndsAtCull" classname="Game.Tests.TruckCabGlassTierTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-12 02:21:24Z" end-time="2026-12-12 02:21:24Z" duration="0.009131" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="2611" name="GlassChain_StartsWithLod0_StrictlyDecreasing_EndsAtCull(&quot;Low&quot;)" fullname="Game.Tests.TruckCabGlassTierTests.GlassChain_StartsWithLod0_StrictlyDecreasing_EndsAtCull(&quot;Low&quot;)" methodname="GlassChain_StartsWithLod0_StrictlyDecreasing_EndsAtCull" classname="Game.Tests.TruckCabGlassTierTests" runstate="Runnable" seed="293947580" result="Passed" start-time="2026-12-12 02:21:24Z" end-time="2026-12-12 02:21:24Z" duration="0.006320" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2612" name="GlassChain_StartsWithLod0_StrictlyDecreasing_EndsAtCull(&quot;Medium&quot;)" fullname="Game.Tests.TruckCabGlassTierTests.GlassChain_StartsWithLod0_StrictlyDecreasing_EndsAtCull(&quot;Medium&quot;)" methodname="GlassChain_StartsWithLod0_StrictlyDecreasing_EndsAtCull" classname="Game.Tests.TruckCabGlassTierTests" runstate="Runnable" seed="1428407255" result="Passed" start-time="2026-12-12 02:21:24Z" end-time="2026-12-12 02:21:24Z" duration="0.000155" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2613" name="GlassChain_StartsWithLod0_StrictlyDecreasing_EndsAtCull(&quot;High&quot;)" fullname="Game.Tests.TruckCabGlassTierTests.GlassChain_StartsWithLod0_StrictlyDecreasing_EndsAtCull(&quot;High&quot;)" methodname="GlassChain_StartsWithLod0_StrictlyDecreasing_EndsAtCull" classname="Game.Tests.TruckCabGlassTierTests" runstate="Runnable" seed="1036568673" result="Passed" start-time="2026-12-12 02:21:24Z" end-time="2026-12-12 02:21:24Z" duration="0.000106" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="2616" name="Prefab_InCabGlassRenderer_EnabledAndNearLod_OnEveryTier" fullname="Game.Tests.TruckCabGlassTierTests.Prefab_InCabGlassRenderer_EnabledAndNearLod_OnEveryTier" methodname="Prefab_InCabGlassRenderer_EnabledAndNearLod_OnEveryTier" classname="Game.Tests.TruckCabGlassTierTests" runstate="Runnable" seed="354650324" result="Skipped" label="Ignored" start-time="2026-12-12 02:21:24Z" end-time="2026-12-12 02:21:24Z" duration="0.005230" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <reason>
+                <message><![CDATA[TRAKT prefab not generated (outside git): Kamion/Setup/Rebuild TRAKT truck]]></message>
+              </reason>
+            </test-case>
+            <test-case id="2617" name="Prefab_SingleGlassLayer_OnEveryTier" fullname="Game.Tests.TruckCabGlassTierTests.Prefab_SingleGlassLayer_OnEveryTier" methodname="Prefab_SingleGlassLayer_OnEveryTier" classname="Game.Tests.TruckCabGlassTierTests" runstate="Runnable" seed="1263955383" result="Skipped" label="Ignored" start-time="2026-12-12 02:21:24Z" end-time="2026-12-12 02:21:24Z" duration="0.001654" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <reason>
+                <message><![CDATA[TRAKT prefab not generated (outside git): Kamion/Setup/Rebuild TRAKT truck]]></message>
+              </reason>
+              <output><![CDATA[Saving results to: C:/Users/matma/AppData/LocalLow/woogitsugames/Kamion\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
