@@ -7293,3 +7293,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd a
 
 B-243 | ce99750f3. 65+77 PASS, zamiana wykryta 3/3. C i Dojlidy bez zmian. VQA UNVERIFIED. Raport artifacts/codex-g4-strzalki-gps-s25/WYNIKI.md.
 Lider: git diff 51f25cb5c codex-g4-strzalki-gps-s25 -- tools/worldgen
+
+B-090 | D3D11 WARP 6/6, 77 par bez różnic kolejności i prepass, 71 klatek nocnych. Brak WorldC i playera, pełne URP UNVERIFIED.
+Następny krok: Get-Content game/Assets/_Project/Tests/EditMode/WorldEdgeClosureSkylineTests.cs
