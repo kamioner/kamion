@@ -7274,3 +7274,4 @@ Fala 4 gotowa. 15 kart, 36 rozłącznych ścieżek, budżety GIS 77/77. Raport w
 Lider: git diff --stat 1a6bc9c24 codex-game-triage4-s25
 B-178 3d783dd: 10000 petli, blad 1220.703125 / 0.001907 mm (ulamkowe / calkowite). Next: git grep m_Points -- game/Assets/_Project/Input/PathFollowerDriverInput.cs
 B-178: stabilne bazy, 0.091553 / 0.001907 mm. Nastepnie: dotnet test tools/spawn-runner/Tests --filter FullyQualifiedName~FloatingOriginLoopTests
+B-178: regresja 3/3, powrot do A dokladny. Nastepnie: dotnet test tools/spawn-runner/Tests

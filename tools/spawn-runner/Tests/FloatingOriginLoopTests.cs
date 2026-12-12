@@ -108,10 +108,12 @@ namespace SpawnRunner.Tests
                     Check(Math.Abs(pose.position.y - idealSafe.Y), PlacementTolerance, "pose height");
                     Check(Math.Abs(route.y - ideal.Y), PlacementTolerance, "route height");
                     Check(errors[5], RelativeTolerance, "safe pose relative to cached route");
-                    if (!fractional || step <= anchors.Length)
+                    Check(Math.Max(errors[1], errors[2]), PlacementTolerance, "cached positions against double");
+                    Check(Math.Max(errors[3], errors[4]), RelativeTolerance, "cached positions relative to tile");
+                    if (step % anchors.Length == 0)
                     {
-                        Check(Math.Max(errors[1], errors[2]), PlacementTolerance, "cached positions against double");
-                        Check(Math.Max(errors[3], errors[4]), RelativeTolerance, "cached positions relative to tile");
+                        Check(Error(route, ToFloat(first)), 0d, "route on return to A");
+                        Check(Error(pose.position, ToFloat(safeStart)), 0d, "pose on return to A");
                     }
 
                     for (int i = 0; i < errors.Length; i++) maxima[i] = Math.Max(maxima[i], errors[i]);
@@ -123,6 +125,45 @@ namespace SpawnRunner.Tests
 
             Assert.That(FloatingOrigin.ShiftCount - shiftCount, Is.EqualTo(Cycles * anchors.Length));
             Report(fractional, "max", maxima);
+        }
+
+        [Test]
+        public void ReplaceAppendAndOverwriteAfterShift()
+        {
+            var path = new PathFollowerDriverInput { Enabled = true };
+            var poses = new SafePoseBuffer(2);
+            var start = new Vector3(1f, 2f, 3f);
+            var delta = new Vector3(4f, 0f, 0f);
+            path.SetPath(new[] { start, start + delta });
+            poses.Record(1f, start, 32f);
+            poses.Record(2f, start + delta, 67f);
+            var shift = new Vector3(-1795.20478f, 0f, -715f);
+            path.Offset(shift);
+            poses.Offset(shift);
+            var here = start + shift;
+            var end = here + new Vector3(0f, 0f, 8f);
+            Assert.That(path.TryReplacePath(new[] { here, end }, null, 0f), Is.True);
+            poses.Record(3f, end, 90f);
+            path.Offset(delta);
+            poses.Offset(delta);
+            Assert.That(path.TryGetPathEnd(out var replaced), Is.True);
+            Check(Error(replaced, end + delta), 0d, "replacement");
+            path.AppendPath(new[] { replaced, replaced + delta });
+            var back = new Vector3(-delta.x, 0f, 0f);
+            path.Offset(back);
+            poses.Offset(back);
+            Assert.That(path.TryGetPathEnd(out var appended), Is.True);
+            Check(Error(appended, end + delta), 0d, "extension");
+            Assert.That(poses.TryGet(4f, 1f, out var latest), Is.True);
+            Check(Error(latest.position, end), 0d, "overwritten slot");
+            Assert.That(latest.yawDeg, Is.EqualTo(90f));
+            Assert.That(poses.TryGet(4f, 2f, out var older), Is.True);
+            Check(Error(older.position, here + delta), 0d, "retained slot");
+            Assert.That(older.yawDeg, Is.EqualTo(67f));
+            poses.Clear();
+            poses.Record(5f, start, 32f);
+            Assert.That(poses.TryGet(6f, 1f, out var fresh), Is.True);
+            Check(Error(fresh.position, start), 0d, "after clear");
         }
 
         static WorldRegionRoot Tile((double E, double N, double H) a) =>
