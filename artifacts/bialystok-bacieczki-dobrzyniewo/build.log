@@ -1,0 +1,16 @@
+[build] OSM layers
+[build] road graph
+[build] terrain
+[build] buildings
+[buildings] parsing 2061_lod1_2024.zip (LoD1) for tile
+[buildings] parsing 2061_lod2_gml.zip (LoD2) for tile
+[buildings] parsing 2002_lod1_2024.zip (LoD1) for tile
+[buildings] parsing 2002_lod2_gml.zip (LoD2) for tile
+[build] ortho
+[build] done: 93 nodes, 91 edges, 446 buildings
+  7dc7ad7ff4012efc  buildings.geojson
+  505480dab242fe51  heightmap.r16 (not in git)
+  a3bf814c7d54939c  ortho.json
+  929ae9b5f38c03e4  region.yaml
+  eb4de3f689f73a34  roads.graph.json
+  80125b3e5718cfde  terrain.json
