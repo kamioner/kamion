@@ -7342,3 +7342,6 @@ Dalej: Get-Content artifacts/codex-backlog-r309-s25/WYNIKI.md
 
 B-220 | 12/12 kafli S8 w zakresach 68 i 81, 0/13 zatwierdzonych ofert. Brak ZIP #12 w artifacts. Bez zmian katalogu.
 Następnie: rg -n 'CycleTrip|SwitchRegion' game/Assets/_Project/UI/Navigation
+
+B-220 | Regresja PlayMode cyklu mapy i utrzymania celu przez szwy do s8-05. Bez korekty sekwencji.
+Następnie pod slotem heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter FullMapS8FromIndustrialC
