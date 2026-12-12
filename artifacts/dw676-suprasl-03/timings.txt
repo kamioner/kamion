@@ -1,3 +1,9 @@
 tools/worldgen/roads/build_world.py --region dw676-suprasl-03 --check-route exit=0 seconds=71.2133928
 tools/worldgen/roads/build_world.py --region dw676-suprasl-03 --context --refresh-restrictions exit=0 seconds=1125.87598
 scripts/export-route.py --region dw676-suprasl-03 exit=0 seconds=4.2094105
+pytest-budzety exit=0 seconds=272.8189352
+pytest-gis exit=1 seconds=5176.9545088
+qa-report exit=1 seconds=0.1428941
+junction-topview exit=0 seconds=12.9417303
+edge-closures exit=1 seconds=0.5275487
+route-obstacles exit=0 seconds=4.7223914

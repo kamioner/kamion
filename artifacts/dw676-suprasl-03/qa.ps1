@@ -36,8 +36,7 @@ try {
             } finally { Pop-Location }
         }
         if (-not $TestsOnly) {
-            $qaReport = 'import sys; from pathlib import Path; sys.path.insert(0, "tools/worldgen"); import qa_report; qa_report.OUT = Path(sys.argv.pop(1)); qa_report.main()'
-            Run-Wg qa-report @('-c', $qaReport, (Join-Path $PSScriptRoot 'gis'), '--region', $rid)
+            Run-Wg qa-report @('artifacts/dw676-suprasl-03/report.py', '--region', $rid)
             Run-Wg junction-topview @('tools/worldgen/qa/junction_topview.py', '--region', $rid, '--out', (Join-Path $PSScriptRoot 'junctions'))
             Run-Wg edge-closures @('tools/worldgen/qa/edge_closures_check.py', $rid)
             Run-Wg route-obstacles @('tools/worldgen/qa/route_obstacles.py', '--tiles', $rid, '--out', (Join-Path $PSScriptRoot 'route_obstacles.json'))
