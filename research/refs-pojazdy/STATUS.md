@@ -2,3 +2,5 @@
 Dalej: uv run --no-project python research/refs-pojazdy/commons.py
 2. Zebrano metadane API i przejrzano pierwsze dwie plansze. Odrzucono m.in. kadry wtórne c3 i c5. Miniatury zostają poza Git.
 Dalej: Get-ChildItem Data/raw/refs/refs-pojazdy/*.json
+3. Przejrzano plansze, sprawdzono opisy 4×2 i lokalizacje w Commons. Manifest i lokalny indeks dla artystów gotowe.
+Dalej: uv run --no-project python research/refs-pojazdy/commons.py
