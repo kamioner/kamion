@@ -7412,3 +7412,7 @@ Następnie: Get-Content artifacts/codex-backlog-r312-s25/pomiar.txt
 
 R312 — raport gotowy, B-1007–1010, cztery różne pliki. Lider: przegląd B-1002 i B-1010.
 Następnie: Get-Content artifacts/codex-backlog-r312-s25/WYNIKI.md
+
+## B-111 codex-g12-dowody-s25
+Offline: 1 test bazowy i 4 nowe zielone. Kontrola ID przed dict, PNG przez check_unique_frames.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gate3/test_g12_frames.py
