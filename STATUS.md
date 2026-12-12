@@ -7288,3 +7288,6 @@ Lider po imporcie 09 i przywróceniu TRAKT, pod slotem heavy. pwsh scripts/visua
 ## codex-game-triage5-s25 · selekcja (51f25cb5c)
 Porównano 4 × 15 zleceń z BACKLOG-S21 i kodem. B-179 ma już kontrolę względem LOD0.
 Dalej: git grep -n SeamReady -- game/Assets/_Project/World
+
+Bramki GIS 77/77 w 75,01 s. Log w budzety.md.
+Dalej: git ls-files game/Assets/_Project/Tests/EditMode/*Closure*
