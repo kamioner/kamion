@@ -7272,3 +7272,7 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 Fala 4 gotowa. 15 kart, 36 rozłącznych ścieżek, budżety GIS 77/77. Raport w artifacts/codex-game-triage4-s25/WYNIKI.md.
 Lider: git diff --stat 1a6bc9c24 codex-game-triage4-s25
+
+### B-080 · codex-g4-predkosc-wylot-s25
+3d783ddadf0d. Brak WorldC i Tractor4x2_TRAKT. HUD i CSV używają VehicleBody.HudSpeedKmh. VQA UNVERIFIED.
+Następny krok: `dotnet run --project tools/physics-runner/Runner -c Release -- --only limiter_uphill_1p3pct_comb --out artifacts/b080/up`
