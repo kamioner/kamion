@@ -7352,3 +7352,7 @@ Następny krok — Get-Content artifacts/codex-regen-generatory-s25/dk65-grajewo
 ### codex-regen-generatory-s25 · dw676-suprasl-08
 High 64 GLB, 565180964 B, SHA błędy 0. Budżety 77 passed in 139.51s (0:02:19). GIS 1 failed in 12.88s PATCH OK
 Następny krok — Get-Content artifacts/codex-regen-generatory-s25/dw676-suprasl-08.gis.log -Tail 12
+
+### codex-regen-generatory-s25 · knyszyn-w after
+VQA High clear i overcast, 4 PNG w screens/knyszyn-w/after.
+Następny krok — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/knyszyn-w/after -Recurse -Filter *.png
