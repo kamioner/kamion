@@ -10,3 +10,5 @@ Obejrzano O06, O05 i O11. O05 wymaga kontroli przy wyspie.
 Dalej: Get-Content artifacts/odbior-bialystok-skorupy-s25/seams.md
 DO POPRAWY. Raport i pary PNG gotowe. Wznowienie po zapewnieniu prywatnych produktów i zgody na zapis.
 Dalej: Test-Path Data/raw/derived/bialystok-skorupy/world
+Scalono main do 406c560e5.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
