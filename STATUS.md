@@ -7421,3 +7421,5 @@ Następnie lider sprawdza styki: cmd /c C:\Users\matma\Documents\Claude\kamion\s
 
 B-062: testy FOV i naczepy pomijają przesłony. Graybox ma tylko kamery L/R, optyka IV–VI z manifestu TRAKT.
 Dalej: Get-Content game/Assets/_Project/Vehicle/Runtime/MirrorOptics.cs
+B-062: stanowisko RT, kontrola otwarta i zamknięta, maski i CSV.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g12-lustra-s25
