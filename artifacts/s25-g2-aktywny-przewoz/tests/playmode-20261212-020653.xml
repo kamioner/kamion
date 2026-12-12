@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-12 01:15:56Z" end-time="2026-12-12 01:15:57Z" duration="1,0018759">
+  <test-suite type="TestSuite" id="1379" name="Kamion" fullname="Kamion" runstate="Runnable" testcasecount="299" result="Passed" start-time="2026-12-12 01:15:56Z" end-time="2026-12-12 01:15:57Z" duration="1.001876" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1373" name="Game.Tests.PlayMode.dll" fullname="C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-g2-aktywny-przewoz-s25/game/Library/ScriptAssemblies/Game.Tests.PlayMode.dll" runstate="Runnable" testcasecount="299" result="Passed" start-time="2026-12-12 01:15:56Z" end-time="2026-12-12 01:15:57Z" duration="0.992708" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="49368" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1374" name="Game" fullname="Game" runstate="Runnable" testcasecount="299" result="Passed" start-time="2026-12-12 01:15:56Z" end-time="2026-12-12 01:15:57Z" duration="0.991945" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1375" name="Tests" fullname="Game.Tests" runstate="Runnable" testcasecount="299" result="Passed" start-time="2026-12-12 01:15:56Z" end-time="2026-12-12 01:15:57Z" duration="0.991583" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="ActiveCargoMapTests" fullname="Game.Tests.ActiveCargoMapTests" classname="Game.Tests.ActiveCargoMapTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-12 01:15:56Z" end-time="2026-12-12 01:15:57Z" duration="0.986426" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="ParameterizedMethod" id="1004" name="ReopenOutsidePickup" fullname="Game.Tests.ActiveCargoMapTests.ReopenOutsidePickup" classname="Game.Tests.ActiveCargoMapTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-12 01:15:56Z" end-time="2026-12-12 01:15:57Z" duration="0.982808" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1002" name="ReopenOutsidePickup(False)" fullname="Game.Tests.ActiveCargoMapTests.ReopenOutsidePickup(False)" methodname="ReopenOutsidePickup" classname="Game.Tests.ActiveCargoMapTests" runstate="Runnable" seed="1593021045" result="Passed" start-time="2026-12-12 01:15:56Z" end-time="2026-12-12 01:15:57Z" duration="0.868296" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[NAV] ready region=bialystok-kleeberga nodes=670 edges=766 restrictions=9 map=True
+[NAV] trip cargo (Dostawa): 1 tiles, current bialystok-kleeberga = leg 1
+[NAV] trip cargo planned: legs 1..1, length 1950 m, ETA 176 s, points 3, manoeuvres 1, planning 5.6 ms over 1 frames (max leg 5.62 ms), legs over a truck limit 0
+[NAV] map open (simulation paused)
+[NAV] map open (simulation paused)
+cargo -> [] -> cargo: pozostało 1,2 km · ok. 2 min -> pozostało 720 m · ok. 1 min
+[NAV] trip cargo ended
+]]></output>
+              </test-case>
+              <test-case id="1003" name="ReopenOutsidePickup(True)" fullname="Game.Tests.ActiveCargoMapTests.ReopenOutsidePickup(True)" methodname="ReopenOutsidePickup" classname="Game.Tests.ActiveCargoMapTests" runstate="Runnable" seed="882474461" result="Passed" start-time="2026-12-12 01:15:57Z" end-time="2026-12-12 01:15:57Z" duration="0.102466" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[NAV] ready region=bialystok-kleeberga nodes=670 edges=766 restrictions=9 map=True
+[NAV] trip cargo (Dostawa): 1 tiles, current bialystok-kleeberga = leg 1
+[NAV] trip cargo planned: legs 1..1, length 1950 m, ETA 176 s, points 3, manoeuvres 1, planning 0.0 ms over 1 frames (max leg 0.01 ms), legs over a truck limit 0
+[NAV] map open (simulation paused)
+[NAV] map open (simulation paused)
+cargo -> [ordinary] -> cargo: pozostało 1,2 km · ok. 2 min -> pozostało 720 m · ok. 1 min
+[NAV] trip cargo ended
+Saving results to: C:/Users/matma/AppData/LocalLow/woogitsugames/Kamion\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
