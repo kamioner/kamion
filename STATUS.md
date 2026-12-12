@@ -7249,3 +7249,4 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Odbiór wejść 21/21, w tym Klepacze z weryfikacją zapasu NMT. Dodano porównanie dostępnych próbek NMT na krawędziach.
 - Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest seams`.
 - Stoczni po scaleniu main. CheckOnly OK, pin ingest 2025, rozszerzenie pomiaru granic. Następnie pwsh -File artifacts/bialystok-dojlidy-stoczni/world-qa.ps1
+Stoczni — check-route OK, 15 węzłów w artifacts/bialystok-dojlidy-stoczni/offline. Dalej wgpy.cmd -B tools/worldgen/roads/build_world.py --region bialystok-dojlidy-stoczni --context --refresh-restrictions
