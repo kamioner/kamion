@@ -7444,3 +7444,4 @@ B-1002 potwierdzono dla znikającego cache na atrapach. WYNIKI.md zawiera cztery
 Następny krok lidera: Get-Content artifacts/codex-backlog-r313-s25/WYNIKI.md
 
 B-1014 WIP — walidacja par przed doborem plików. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_stage_tile.py
+B-1014 — 98 testów OK, raport artifacts/codex-b1014-s25/WYNIKI.md. Lider: potwierdzić źródło wzorca po git diff 65dbc026a^ HEAD -- artifacts/codex-bialystok-prep-s25/stage-tile.ps1
