@@ -7330,3 +7330,6 @@ Dalej: Get-ChildItem artifacts/codex-game-triage7-s25/zadania/*.md
 
 Triage7 | Karty e50d1cdc0, raport i log. Zgodność SHA 17 plików w katalogu dowodów. Unity i PNG poza triage.
 Dalej: git diff --stat 85a82251a codex-game-triage7-s25
+
+B-244: runner SplitBrakeTests 7/7, §6j i adapter sprawdzone. Brak prefabu VQA.
+Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/CombinationLabTests.cs
