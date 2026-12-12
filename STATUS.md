@@ -7343,3 +7343,5 @@ B-103: PBF 20 w granicach C, 18 wspólnych z P9, 34 poza C, 2 dodatkowe. GTFS UN
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-g8-przystanki-s25/roads.py
 B-103: 20 rekordów OSM z ref, kierunki WORKING_VALUE, 48 w bbox README P9. Generator w pliku testu.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_b103_stops.py
+B-103: 82 passed (129 s), w tym odtworzenie PBF i cztery zestawy budżetowe. GTFS zablokowany bez licencji.
+Następny krok lidera: git diff 5f339cafc69b HEAD -- Data/Regions/bialystok-industrial-c/bus_stops.authored.json tests/gis/test_b103_stops.py

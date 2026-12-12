@@ -93,3 +93,47 @@ def build():
 
 if __name__ == "__main__":
     OUTPUT.write_text(json.dumps(build(), ensure_ascii=False, indent=2) + "\n", encoding="utf8")
+
+
+def test_inventory():
+    data = json.loads(OUTPUT.read_text(encoding="utf8"))
+    stops = data["stops"]
+    audit = data["p9"]
+    assert audit["manifest_nodes"] == 52 and not audit["missing_in_pbf"]
+    assert audit["readme_bbox_count"] == 48
+    assert len(audit["outside_readme_bbox"]) == 4
+    assert audit["common"] == 18 and len(audit["outside_region"]) == 34
+    assert audit["region_only"] == [3132202649, 11942903636]
+    assert len(stops) == len({s["osm_node"] for s in stops}) == 20
+    assert len({s["pole_ref"] for s in stops}) == 20
+    assert data["gtfs"] == {"status": "UNVERIFIED", "reason": "docs/LICENSES.md #19"}
+    assert all(s["name"] and s["pole_ref"].isdigit() and s["osm_updated"]
+               and 0 <= s["road_distance_m"] <= 30 for s in stops)
+    pair = [s for s in stops if s["name"] == "1000-lecia PP/Wileńska"]
+    a, b = pair
+    assert a["street"] == b["street"] and a["edge_id"] != b["edge_id"]
+    assert math.cos(math.radians(a["direction"] - b["direction"])) < 0
+
+
+@pytest.mark.skipif(not PBF.exists(), reason="Local Geofabrik extract unavailable")
+def test_rebuild_from_osm():
+    assert build() == json.loads(OUTPUT.read_text(encoding="utf8"))
+
+
+def test_opposite_poles_and_boundary():
+    stop = dict(name="A/B", street="A", xy=(0, 0), direction=90)
+    opposite = dict(stop, direction=270, xy=(0, 1))
+    good = dict(stop, xy=(30, 0))
+    assert match(stop, [opposite, good], licensed=True) is good
+    assert match(stop, [good]) is None
+    for change in (dict(name="A/C"), dict(street="B"), dict(xy=(30.001, 0)),
+                   dict(direction=None)):
+        assert match(stop, [good | change], licensed=True) is None
+    assert match(stop | dict(street=None), [good | dict(street=None)], licensed=True) is None
+
+
+@pytest.mark.parametrize("distance", [10, 11])
+def test_tie_or_multiple_candidates(distance):
+    stop = dict(name="A/B", street="A", xy=(0, 0), direction=90)
+    candidates = [dict(stop, xy=(10, 0)), dict(stop, xy=(-distance, 0))]
+    assert match(stop, candidates, licensed=True) is None
