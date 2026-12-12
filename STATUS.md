@@ -7416,3 +7416,6 @@ Następnie: Get-Content artifacts/codex-backlog-r312-s25/WYNIKI.md
 ## S25 produkty Białystok — audyt
 6 grafów bez manifestu, 0 plików w 6 wspólnych katalogach derived. Pięć pinów osobno.
 Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Root . -Region bialystok-bacieczki-dobrzyniewo -CheckOnly
+
+S25 staging stage-tile.ps1, 6/6 pozytywnie na E, junctiony odpięte lokalnie. Dane wyjściowe w prywatnych kopiach recovery.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-bialystok-produkty-s25
