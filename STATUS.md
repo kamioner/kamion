@@ -7345,3 +7345,6 @@ Następnie: Get-Content Data/Plans/d67-etap5/hgv.csv
 
 B-209 · OSM i orto GUGiK 2024: dwa punkty placów wpisane symetrycznie, surveyAccepted=false, brak promienia. 7/7 szwów na DK8.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_b209_dock.py
+
+B-209 · 80/80 testów GIS (120,76 s), w tym mutacje celu i kierunku dla obu kursów.
+Następnie: Get-Content artifacts/codex-g8-plac-dk8-s25/pytest.txt
