@@ -7393,3 +7393,6 @@ Następny krok: git diff --stat ee6fe09be codex-game-triage11-s25
 
 B-199 próba bazowa inputs na tmp_path. 1 test OK, 6 odczytów, 5 ścieżek, 48 B.
 Dalej: Get-Content tools/worldgen/wave_preflight.py | Select-Object -Skip 192 -First 17
+
+B-199 profiler i konflikt przypięć. 2 testy OK, 29 + 19 B, ponownie 10 B. Obie referencje przywrócone.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_g11_199.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

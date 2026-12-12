@@ -1,12 +1,12 @@
 """Offline inputs with real manifests and SHA reads in a temporary root."""
 import hashlib
 import json
-import sys
 from pathlib import Path
 
 import pytest
 
 from tools.worldgen import regions, wave_inputs, wave_preflight as wave
+from tools.worldgen.qa.profile_input_hashes import profile_inputs
 
 
 @pytest.fixture
@@ -59,7 +59,32 @@ def test_reads(inventory, monkeypatch):
         return original(path, mode, *args, **kwargs)
 
     monkeypatch.setattr(Path, "open", track)
-    monkeypatch.setattr(sys, "argv", ["wave_preflight", "inputs", str(inventory), "--tiles", "T"])
-    wave.main()
+
+    refs = wave.sha256_of, wave_inputs.sha256_of
+    report = profile_inputs(inventory, ["T"])
+    assert refs == (wave.sha256_of, wave_inputs.sha256_of)
     assert opened == ["shared.zip", "county.zip", "model.zip", "grid", "photo", "shared.zip"]
-    print(opened, sum((inventory / name).stat().st_size for name in opened))
+
+    def size(names):
+        return sum((inventory / name).stat().st_size for name in names)
+
+    assert report == {
+        "counties": dict(calls=3, bytes=size(opened[:3]), unique_paths=3, redundant_bytes=0),
+        "regional_inputs": dict(calls=3, bytes=size(opened[3:]), unique_paths=3, redundant_bytes=0),
+        "total": dict(calls=6, bytes=size(opened), unique_paths=5,
+                      redundant_bytes=(inventory / "shared.zip").stat().st_size),
+    }
+    print(opened, report)
+
+
+def test_conflicting_pin_restores_both_references(inventory):
+    manifests = inventory / "Data/SourceManifests"
+    conflict = json.loads((manifests / "gugik-bdot10k-1.json").read_text())
+    conflict["files"][0]["sha256"] = "0" * 64
+    (manifests / "gugik-bdot10k-2.json").write_text(json.dumps(conflict))
+    with (inventory / "paczki-powiatowe.csv").open("a") as stream:
+        stream.write("T,bdot10k,2,LOKALNIE\n")
+    refs = wave.sha256_of, wave_inputs.sha256_of
+    with pytest.raises(ValueError, match=r"Niezgodny cache: .*shared\.zip"):
+        profile_inputs(inventory, ["T"])
+    assert refs == (wave.sha256_of, wave_inputs.sha256_of)
