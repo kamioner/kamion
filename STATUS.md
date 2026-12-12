@@ -7346,3 +7346,11 @@ B-032 | Obejrzano 4 × 2 pary Blender High, referencje 4/4 SHA zgodne. Osobny of
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_sbs_report.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-032 | 203/203 testy zielone. Raport i PNG w artifacts/codex-g8-rozpoznanie-s25. Win64 UNVERIFIED.
 Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g8-rozpoznanie-s25/WYNIKI.md
+Fala 9 | Baza 0bc2fcda2, osiem tabel po 15 przydziałów. Sprawdzam pozostałe zakresy z kodem.
+Następnie uruchom git log -80 --oneline
+Fala 9 | GIS 76/77. Błąd bazowy test_base_m_is_the_measured_median, 1,38 wobec 1,50 m. Bez zmian GIS.
+Następnie uruchom Get-Content docs/owner/BACKLOG-S21.md | Select-String "B-115|B-110|B-113"
+Fala 9 | 15 kart, 7 S i 8 M. Wspólne pliki administracyjne poza zakresem kodu.
+Następnie uruchom Get-ChildItem artifacts/codex-game-triage9-s25/zadania/*.md
+Fala 9 | Raport i 15 kart zweryfikowane, 26 ścieżek rozłącznych. GIS 76/77, szczegóły w raporcie.
+Następnie uruchom git diff --stat 0bc2fcda2 codex-game-triage9-s25
