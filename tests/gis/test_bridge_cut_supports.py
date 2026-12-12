@@ -67,20 +67,31 @@ def test_only_real_ends_get_abutments(way, lanes, a, b, tiles):
 @pytest.mark.parametrize("way,lanes,a,b,tiles", PILOTS)
 def test_deck_section(way, lanes, a, b, tiles):
     line = LineString([a, b])
-    pieces = [_mesh(line, bounds, way, lanes, approach=tiles is DK) for bounds in tiles]
+    whole = _mesh(line, ALL, way, lanes)
+    pieces = [_mesh(line, bounds, way, lanes, approach=way == 269075493) for bounds in tiles]
     direction = (np.array(b) - a) / line.length
     normal = np.array([-direction[1], direction[0]])
     for i, (left, right) in enumerate(zip(pieces, pieces[1:])):
         cut = np.array(line.intersection(box(*tiles[i])).coords[-1]) - a
         for mat in ("road_asphalt", "bridge_soffit"):
             rows = []
-            for parts in (left, right):
-                p, = [p for p in parts if p.layer == "bridge" and p.mat == mat and len(p.T) and (mat == "bridge_soffit" or p.src == parts[0].src)]
+            for parts in (left, right, whole):
+                p, = [p for p in parts if p.layer == "bridge" and p.mat == mat
+                      and (mat == "bridge_soffit" or p.src == parts[0].src)]
                 # Project the two outer vertices of the end row onto the normal.
                 n = 2 if mat == "bridge_soffit" else len(np.unique(np.round(p.V[:, :2] @ normal, 5)))
                 row = p.V[-n:] if parts is left else p.V[:n]
                 rows.append(row[np.argsort(row[:, :2] @ normal)[[0, -1]]])
             np.testing.assert_allclose(rows[0], rows[1], atol=1e-6)
+            np.testing.assert_allclose(rows[0][:, :2] @ normal, rows[2][:, :2] @ normal, atol=1e-6)
+            np.testing.assert_allclose(rows[0][:, 2], rows[2][:, 2], atol=1e-6, rtol=0)
             axis = 0 if abs(cut[0] + a[0] - 725771) < 1e-6 else 1
             np.testing.assert_allclose(rows[0][:, axis], cut[axis], atol=1e-6)
             assert np.linalg.norm(rows[0].mean(axis=0)[:2] - cut) < 1e-6
+
+
+def test_short_cut_preserves_real_node_on_box_edge():
+    # Synthetic 3 m stub. Only the second endpoint was created by clipping.
+    line = LineString([(0, 0), (20, 0)])
+    parts = _mesh(line, (0, -20, 3, 20), 1, 2)
+    np.testing.assert_allclose(_ends(parts), [[0., 0.]], atol=1e-6)
