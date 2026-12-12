@@ -7290,3 +7290,5 @@ Baza 7f8b4bf88 zgodna z main. R307 zajęła B-995 (is_pano), lider już zlecił.
 Dalej: `rg -n 'heading|compass|distance' scripts/map-audit-sheets.py`
 Sonda B-996. Po odwróceniu manifestu zdjęcie 1 → 3 w obu pogodach, druga kamera bez zmian. Obejrzano PNG.
 Dalej: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+262 testy zaliczone. Raport B-996 i dowody skopiowane, SHA-256 zgodne.
+Lider — przegląd: `Get-Content artifacts/codex-backlog-r308-s25/WYNIKI.md -Encoding utf8`
