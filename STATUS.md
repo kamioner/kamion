@@ -7334,3 +7334,5 @@ Dalej: git diff --stat 85a82251a codex-game-triage7-s25
 ### codex-g7-latarnie-s25 · B-094
 Oba lamp_rows.json bez różnic względem 2c0bcbfce. Brak Tractor4x2_TRAKT.prefab, VQA UNVERIFIED.
 Następny krok: `rg -n -m 2 --max-columns 180 lamp_double_10m Data/Regions/bialystok-maczka/generated/world_manifest.json`
+B-094 offline: zgodne podstawy 9/9 i 8/8, w modelu High obie oprawy w obu zbiorach 17/17. Dowody w artifacts/codex-g7-latarnie-s25.
+Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
