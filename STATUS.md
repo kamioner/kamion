@@ -7345,3 +7345,6 @@ Następny krok: rg -n 'approach-gantry|tysiaclecia-s-putry-portal' Data/Regions/
 
 B-006 · Porównano A i łącznicę z kadrami kino 2024. Bez zmiany YAML. Test wykrywa powielone ID, stanowisko i stopy oraz dodatkowe panele. pytest -k putry: 1 passed.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_direction_signs_0236.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-006 · 97 passed, 1 skipped. Duplikaty wykryte 0/4 → 4/4. PNG obejrzane, VQA Win64 UNVERIFIED. Raport w artifacts/codex-g8-portal-s25.
+Następny krok lidera: git show 531175a06 -- tests/gis/test_direction_signs_0236.py
