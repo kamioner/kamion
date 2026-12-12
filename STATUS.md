@@ -7426,3 +7426,6 @@ Walidacja schematu i granic gotowa. 96/97 testów, budżety 77/77. Po integracji
 
 ## odbior-bialystok-starosielce-klepacze-s25 — 77 testów budżetowych OK
 Następnie: pwsh artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialystok-starosielce-klepacze -Root .
+
+## odbior-bialystok-starosielce-klepacze-s25 — Staging prywatny E, 16 plików
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region bialystok-starosielce-klepacze --offline-index
