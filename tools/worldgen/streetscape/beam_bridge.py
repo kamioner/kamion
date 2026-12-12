@@ -91,6 +91,48 @@ def _ground_min(zground, center, along, north, half_l, half_w):
                for u in longitudinal for v in lateral)
 
 
+def _north_wing_profile(buf, deck, mid, along, north):
+    """Follow the actual ribbon rows (including the transition before the bridge tag)."""
+    west = (deck.at(0)[0] - mid) @ along
+    for part in buf.parts:
+        if part.src != deck.chain.id + ":soffit" or part.layer != "bridge":
+            continue
+        # meshing.build_ribbon stores pairs of opposite edges, in chain order.
+        pairs = part.V.reshape(-1, 2, 3)
+        stations = (pairs.mean(axis=1) - mid) @ along
+        if stations[0] > stations[-1]:
+            stations, pairs = stations[::-1], pairs[::-1]
+        if stations[0] <= west and stations[-1] >= -0.15:
+            break
+    else:
+        raise ValueError("Missing west approach soffit for " + deck.chain.id)
+    # End inside the abutment body, at the same recess as the standard wing.
+    start = np.searchsorted(stations, west, side="right") - 1
+    stop = np.searchsorted(stations, -0.15)
+    rows = pairs[start:stop + 1]
+    edge = rows[np.arange(len(rows)), np.argmax((rows - mid) @ north, axis=1)]
+    x, y = stations[stop - 1:stop + 1]
+    edge[-1] = edge[-2] + (edge[-1] - edge[-2]) * ((-0.15 - x) / (y - x))
+    # WORKING_VALUE: recess the face and seat the top by the usual 4 cm.
+    return edge - north * 0.04 + UP * 0.04
+
+
+def _wing_mesh(acc, concrete, outer, north, bottom):
+    inner = outer - north * 0.44
+    foot = outer.copy()
+    foot[:, 2] = bottom
+    inside = foot - north * 0.44
+    for layer in LAYERS:
+        for i in range(len(outer) - 1):
+            j = i + 1
+            acc.quad(layer, concrete, foot[i], outer[i], outer[j], foot[j])
+            acc.quad(layer, concrete, inside[i], inside[j], inner[j], inner[i])
+            acc.quad(layer, concrete, inner[i], inner[j], outer[j], outer[i])
+            acc.quad(layer, concrete, inside[i], foot[i], foot[j], inside[j])
+        acc.quad(layer, concrete, inside[0], inner[0], outer[0], foot[0])
+        acc.quad(layer, concrete, inside[-1], foot[-1], outer[-1], inner[-1])
+
+
 def _supports(acc, buf, deck, joints, depth, zground, src, style):
     concrete = style.get("support_material", CONCRETE)
     rows = []
@@ -123,6 +165,18 @@ def _supports(acc, buf, deck, joints, depth, zground, src, style):
             for side, name in ((-1, "south_wing"), (1, "north_wing")):
                 wing = mid + outward * 1.65 + north * side * (half_w - 0.18)
                 ground = _ground_min(zground, wing, along, north, 1.50, 0.22)
+                if i == 0 and side == 1 and style.get("fit_west_north_wing"):
+                    outer = _north_wing_profile(buf, deck, mid, along, north)
+                    for a, b in zip(outer, outer[1:]):
+                        center = (a + b) / 2 - north * 0.22
+                        length = np.linalg.norm(b[:2] - a[:2])
+                        ground = min(ground, _ground_min(zground, center, (b - a) / length, north, length / 2, 0.22))
+                    bottom = seat(name, ground, bearing - FOUNDATION_EMBEDMENT_M)
+                    _wing_mesh(acc, concrete, outer, north, bottom)
+                    # Preserve the existing collision envelope below the carriageway.
+                    M.box(buf, "collision", "collision_building", wing[:2], along[:2], 1.50, 0.22,
+                          bottom, slab, src + ":support")
+                    continue
                 bottom = seat(name, ground, bearing - FOUNDATION_EMBEDMENT_M)
                 part(concrete, wing, 1.50, 0.22, bottom, slab + 0.04, collision_top=slab)
         elif "wall_pier" in style:

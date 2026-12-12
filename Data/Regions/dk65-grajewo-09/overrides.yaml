@@ -19,6 +19,7 @@ overrides:
     reference_run_m: 82.51  # OSM center line.
     spans_m: [21, 33.04, 21]  # WORKING_VALUE from ortho; total 75.04 m from BDOT.
     set:
+      fit_west_north_wing: true  # B-153, taper of the west DK65 ribbon.
       abutment_inset_m: 3.735  # Center the BDOT span between the OSM deck ends.
       girder_material: bridge_concrete_formed
       railing_material: biebrza_rail_blue

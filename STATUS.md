@@ -7275,3 +7275,6 @@ Lider: git diff --stat 1a6bc9c24 codex-game-triage4-s25
 
 B-153 · 3d783ddad · Wycinek OSM/NMT 81,91 m. Skrzydło NW zaczyna się na 0,585 m, spód pomostu zmienia szerokość. Brak prefabu TRAKT.
 Następnie pomiar na trójkątach i test kontaktu. cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-g4-kapa-biebrza-s25/base.py
+
+B-153 · NW dopasowane do siatki pomostu. Na początku 0,142 → 0 m, +16 tris High/Low. Testy obu kierunków 2/2 i mostów 6/6.
+Dalej audyt osprzętu i kontrola ujęcia. cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-g4-kapa-biebrza-s25/render.py po
