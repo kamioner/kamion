@@ -7390,3 +7390,6 @@ Następny krok po zapisaniu kart: git status --short --ignored artifacts/codex-g
 ## codex-game-triage11-s25 · przekazanie
 15 kart offline, 30 rozłącznych ścieżek, 15 sprawdzonych linków. GIS 76/77, znana różnica mediany B-typology w test_typology_0238.py:524.
 Następny krok: git diff --stat ee6fe09be codex-game-triage11-s25
+
+B-195 | 25b419156 zawiera ee6fe09be. Próba przed: 2 błędy (stara treść, pominięty CRC), 1 sukces. Log: artifacts/codex-g11-archiwum-s25/przed.log.
+Dalej po poprawce: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_g11_195.py
