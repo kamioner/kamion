@@ -2,3 +2,5 @@
 Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/CabScreensTests.cs
 Dodano profil i próbę luki, pauzy, cofnięcia i resetu. Wynik sondy bez zmian.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner s25-g2-licznik-trasy
+GIS exit=0, zob. gis.log
+Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Game.Tests.CabScreensTests
