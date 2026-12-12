@@ -131,14 +131,12 @@ namespace Game.Tests
             Assert.IsTrue(actions.LoadOverrides(migrated));
             Assert.AreEqual("<Keyboard>/f8", actions.Keyboard.ParkingBrake.bindings[0].effectivePath);
 
-            var originalSettings = InputSystem.settings;
-            var settings = UnityEngine.Object.Instantiate(originalSettings);
+            const string playerUpdates = "RUN_PLAYER_UPDATES_IN_EDIT_MODE";
             var keyboard = InputSystem.AddDevice<Keyboard>();
             try
             {
-                // Enable player updates only on the temporary EditMode settings.
-                InputSystem.settings = settings;
-                settings.SetInternalFeatureFlag("RUN_PLAYER_UPDATES_IN_EDIT_MODE", true);
+                // Replacing the default settings destroys the editor-owned instance.
+                InputSystem.settings.SetInternalFeatureFlag(playerUpdates, true);
                 actions.Asset.devices = new InputDevice[] { keyboard };
                 actions.Enable();
                 InputSystem.Update();
@@ -156,8 +154,7 @@ namespace Game.Tests
             {
                 actions.Disable();
                 InputSystem.RemoveDevice(keyboard);
-                InputSystem.settings = originalSettings;
-                UnityEngine.Object.DestroyImmediate(settings);
+                InputSystem.settings.SetInternalFeatureFlag(playerUpdates, false);
             }
         }
 

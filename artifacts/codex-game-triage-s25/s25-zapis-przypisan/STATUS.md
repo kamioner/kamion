@@ -26,3 +26,6 @@
 
 - 17/20. F8 wciśnięty, ale bez kroku gracza WasPressedThisFrame zwraca false. Włączono aktualizacje gracza na kopii ustawień.
 - Następna komenda pod slotem heavy: pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter StartupPersistenceTests
+
+- EditMode 19/20, błąd odtwarzania zniszczonego obiektu ustawień. Teraz przełączana wyłącznie flaga w pamięci. Menu 1/1, budżety 77/77. VQA po: ten sam wyjątek.
+- Następna komenda pod slotem heavy: pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter StartupPersistenceTests
