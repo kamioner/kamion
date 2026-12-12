@@ -7442,3 +7442,7 @@ Budżety 77/77 PASS, 8 junctionów, brak BLOCK.
 Następny krok: rg -n far_field_gis_cache tests/gis
 B-1002 potwierdzono dla znikającego cache na atrapach. WYNIKI.md zawiera cztery propozycje B-1011–1014.
 Następny krok lidera: Get-Content artifacts/codex-backlog-r313-s25/WYNIKI.md
+
+## codex-g13-siatka-s25
+B-082 zamknięty. Far_MeanCoverageEqualsAlpha_WithAndWithoutMsaa bada stałą alfę, Fade_IsMonotonic samą funkcję. Brak przesuwanej maski z mipami.
+Następnie: Get-Content game/Assets/_Project/Rendering/Shaders/FenceMeshCoverage.hlsl
