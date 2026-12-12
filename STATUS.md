@@ -7296,3 +7296,6 @@ Lider: git diff 51f25cb5c codex-g4-strzalki-gps-s25 -- tools/worldgen
 
 B-176: rejestr aktywnych grup, estymacja przed renderem, bez zmian OnBegin/OnEnd.
 Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/WorldStreamingPlayModeTests.cs
+
+B-176: PlayMode, 2 kolejności, 4 sondy, unload i GC.Alloc.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g5-dzialki-s25
