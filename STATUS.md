@@ -7339,3 +7339,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 R309 | B-997 do zlecenia, wyniki w raporcie. 79 testów OK, brak kafli do odświeżenia.
 Dalej: Get-Content artifacts/codex-backlog-r309-s25/WYNIKI.md
+
+B-143 | Offline Draw przed zmianą: 104,9°C → 105 °C, biały pasek, lampa zgaszona. Start 7/55°C bez alarmów. Brak prefabu TRAKT.
+Następny krok po korekcie odczytu: dotnet run --project artifacts/codex-g8-temperatura-s25/check.csproj
