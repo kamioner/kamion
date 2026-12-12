@@ -7442,3 +7442,7 @@ Budżety 77/77 PASS, 8 junctionów, brak BLOCK.
 Następny krok: rg -n far_field_gis_cache tests/gis
 B-1002 potwierdzono dla znikającego cache na atrapach. WYNIKI.md zawiera cztery propozycje B-1011–1014.
 Następny krok lidera: Get-Content artifacts/codex-backlog-r313-s25/WYNIKI.md
+
+## codex-g13-przyciecia-s25 · B-252
+Przed zmianą 273 testy zielone. Brakuje przejścia od dodatniej wartości przez puste pole do zera w jednej serii.
+Następny krok po dodaniu regresji — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/pcperf/tests/test_wave13_przyciecia.py
