@@ -7404,3 +7404,5 @@ B-210 | CLI --help działa. CSV obejmuje 4 maski, luki w pikselach i zmiany powi
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_g11_210.py
 B-210 | 2/2 testy zadania zielone. Razem z budżetami 78 passed, 1 failed (typologia, mediana 1,37 wobec 1,50 m).
 Następny krok — Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g11-szew-s25\budzety.log -First 5
+B-210 | Raport i logi w artifacts/codex-g11-szew-s25. Potwierdzono wcześniejszy wpis o medianie na 9da0e30ef. Realne pokrycie UNVERIFIED.
+Następny krok lidera — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.qa.seam_coverage_delta --help
