@@ -7311,3 +7311,5 @@ Zweryfikowano 15 ID, 105 par bez kolizji i 36 ścieżek. Raport i dowody w artif
 Następny krok lidera — git diff --stat 556f1c590 codex-game-triage6-s25
 B-106: HEAD = main 37ae4ff05. ADR 0157, brak wspólnego pomiaru po powrocie do kabiny. Brak TRAKT, dostępne dane i audio zestawu testowego.
 Następny krok — Get-Content game/Assets/_Project/Tests/PlayMode/TyreScrubTests.cs
+B-106: dodano pomiar Cab → Chase → Cab, kontrolę 64 B i osobne liczniki przełączeń. Produkcja bez zmian.
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g6-plynnosc-kabiny-s25
