@@ -13,3 +13,6 @@ Następnie ‚Get-Content artifacts/odbior-bialystok-dojlidy-zabludowska-s25/WYN
 Trasa OK 24 węzły, uzupełniono PRG w prywatnej kopii po błędzie generatora  
 Następnie ‚pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-dojlidy-zabludowska-s25’
 
+build_world 953 s, eksport 818 punktów 1634 m, 4 ostrzeżenia na trasie  
+Następnie ‚Get-Content scripts/import-region.ps1’
+
