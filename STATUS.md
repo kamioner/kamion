@@ -7278,3 +7278,6 @@ Następny krok: Get-Content game/Assets/_Project/Rendering/Settings/Lighting/LP_
 
 B-092 | 140 próbek offline EV15. Δaz 180°, el 3°, WB0 RGB/Y 1,125001 / 0,988307 / 0,747748 zgodne z ADR 0043. Bez podstaw do zmiany obrazu.
 Następny krok: Get-Content game/Assets/_Project/Tests/EditMode/SkyModelTests.cs
+
+B-092 | SkyModelTests: profil 1° i 3° oraz ciągłość przy 0,5°. Offline 3/3, GIS 77/77. Unity i pełne szkło UNVERIFIED.
+Lider po odtworzeniu prefabu: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g4-niebo-pod-slonce-s25
