@@ -7276,3 +7276,5 @@ Lider: git diff --stat 1a6bc9c24 codex-game-triage4-s25
 ### B-164 · 3d783ddadf0d
 PCM przed zmianą w artifacts/codex-g4-szum-opon-s25/przed. Wspólny WAV −0,032 dB w środku względem końców.
 Następnie po zmianie miksu i modelu uruchom: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/audio/b164_perspective_ab.py --output-dir artifacts/codex-g4-szum-opon-s25/po
+B-164 · Jeden głos dla wspólnego WAV, gain i spatialBlend interpolowane. PCM w po/ −18,391 dBFS we wszystkich punktach, 4 pliki pary bitowo zgodne.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
