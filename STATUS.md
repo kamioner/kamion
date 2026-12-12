@@ -7302,3 +7302,6 @@ Następny krok: rg -n 'CopySources|BuildMaterials' game/Assets/_Project/Editor/S
 
 B-180 | importer sprawdza źródła przed kopią i maski przed Mat. C# offline 4 PASS, Blender 8/8 kotwic PASS.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-180 | 77 GIS PASS, 54 wiązań wg kodu, VQA UNVERIFIED. Raport artifacts/codex-g5-mapy-kabiny-s25/WYNIKI.md.
+Lider: git diff b8f0a527e codex-g5-mapy-kabiny-s25 -- game/Assets/_Project/Editor/Setup/TruckAssetBuilder.cs tools/blender/truck/interior/check_export.py tests/blender/test_cab_export.py
