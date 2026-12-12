@@ -14,13 +14,16 @@ OUT = ROOT / "Data/Streaming/route_links.bialystok-candidates.csv"
 
 
 def seams(plan):
+    graphs = {p.parent.name for p in (ROOT / "Data/Regions").glob("*/roads.graph.json")
+              if p.stat().st_size}
     tiles = {rid: dict(id=rid, **dict(zip(("xmin", "ymin", "xmax", "ymax"), REGIONS[rid].bbox)))
              for rid in sorted(plan["regions"] + plan["candidates"])}
     for a, b in combinations(tiles, 2):
         if a in plan["candidates"] or b in plan["candidates"]:
             side, length = side_of(tiles[a], tiles[b])
             if side and len(side) == 1 and length > 0:
-                yield a, side, b, "UNVERIFIED"
+                missing = [rid for rid in (a, b) if rid not in graphs]
+                yield a, side, b, "UNVERIFIED", " ".join(missing)
 
 
 if __name__ == "__main__":
@@ -28,5 +31,5 @@ if __name__ == "__main__":
     rows = list(seams(plan))
     with OUT.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
-        writer.writerow(["tile", "side", "neighbor", "route_status"])
+        writer.writerow(["tile", "side", "neighbor", "route_status", "missing_graphs"])
         writer.writerows(rows)

@@ -7337,3 +7337,7 @@ Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -
 ## Białystok 2 · GIS
 Naprawiono odświeżanie kopii katalogu. 267 PASS w powtórce z budżetami. Pozostają dwa FAIL DW678 jak w rundzie 1.
 Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter RegionSelect
+
+## Białystok 2 · kontrola menu i kandydatów
+Boot 8/8 par identycznych. EditMode 25/26, rozdzielono trasy offline i aktywne. CSV wskazuje brakujące grafy dla 39 par.
+Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter RegionSelect

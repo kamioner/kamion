@@ -488,16 +488,27 @@ namespace Game.Tests
             Assert.IsFalse(RegionScenes.UsesHighContent("Medium") || RegionScenes.UsesHighContent("Low"));
         }
 
+        [Serializable]
+        sealed class CityPlan
+        {
+            public string[] candidates = Array.Empty<string>();
+        }
+
         [Test]
         public void ShippedCatalog_CoversEveryRegionWithAStartRoute_AndStartIsInsideTheRoute()
         {
             var catalog = RegionCatalog.Load();
             Assert.IsNotNull(catalog);
+            string cityFile = Path.Combine(EditorTools.RepoRoot, "Data", "build_regions.bialystok-full.json");
+            var pending = new HashSet<string>(JsonUtility.FromJson<CityPlan>(File.ReadAllText(cityFile)).candidates);
+            foreach (string id in pending)
+                Assert.IsNull(catalog.ResolveId(id), id + ": pending city tile selectable");
             string regionsDir = Path.Combine(EditorTools.RepoRoot, "Data", "Regions");
             foreach (var dir in Directory.GetDirectories(regionsDir))
             {
                 string id = Path.GetFileName(dir);
                 if (!File.Exists(Path.Combine(dir, "route_start.json"))) continue;
+                if (pending.Contains(id)) continue; // An offline route may precede the scene import.
                 var r = catalog.Find(id);
                 Assert.IsNotNull(r, id + ": no catalog entry (scripts/export-region-catalog.py --check)");
                 float length = ReadLength(Path.Combine(dir, "route_start.json"));
