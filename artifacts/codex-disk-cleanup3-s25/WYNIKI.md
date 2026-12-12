@@ -64,3 +64,13 @@ D bez kwalifikujących się worktree. Gałęzie zachowane.
 - codex-bialystok-plan2-s25 4937897663 B
 - codex-game-triage10-s25 4935968608 B
 - research-bialystok-ulice-s25 4954907227 B
+
+## Osierocone katalogi na C (bajty i commit scalenia)
+- codex-bialystok-integ-s25 1728151930 B (ae64600f4 merge: codex-bialystok-integ-s25)
+- codex-g3-anulowanie-przypisania-s25 1781531059 B (0c83ae947 merge: codex-g3-anulowanie-przypisania-s25)
+- codex-g4-ziarno-high-s25 1779631836 B (b128ab87e merge: codex-g4-ziarno-high-s25)
+- codex-g5-dzialki-s25 1778478140 B (e5895b1cf merge: codex-g5-dzialki-s25)
+- codex-g6-plynnosc-kabiny-s25 1781887637 B (427676ec4 merge: codex-g6-plynnosc-kabiny-s25)
+- codex-g6-profil-startowy-s25 1780618649 B (5c2156c2a merge: codex-g6-profil-startowy-s25)
+- codex-g7-hamowanie-s25 1787865486 B (2ceeb61f9 merge: codex-g7-hamowanie-s25)
+- codex-g7-koniec-drogi-s25 1781919040 B (003644e3f merge: codex-g7-koniec-drogi-s25)
