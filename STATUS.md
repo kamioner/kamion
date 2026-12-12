@@ -7333,3 +7333,6 @@ Dalej: git diff --stat 85a82251a codex-game-triage7-s25
 
 B-224 · Recorder dopisuje klatkę przed Finish. windowElapsed_s powtarza ostatnie t_s. Przeczytano ADR 0266 i odbiór offline.
 Dalej: Get-ChildItem 'C:\Users\matma\Documents\Claude\kamion\artifacts/pc/DOM/*/frames.csv'
+
+B-224 · 6 archiwów WindowsPlayer z ujemnym startem. Przy focusLost=1 odstęp w 1974, czas w 1975. Obecny BeginWindow(now) używa tego samego zegara.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/pcperf/tests/test_pc_metrics.py -k coverage
