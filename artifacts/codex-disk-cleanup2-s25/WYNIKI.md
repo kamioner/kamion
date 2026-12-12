@@ -174,3 +174,153 @@ Sumy długości plików bez reparse points, bez deduplikacji twardych linków. K
 | ./artifacts/far-forest-look-s24 | 572189310 |
 | ./artifacts/perf-low-r2 | 540850288 |
 | ./artifacts/codex-props-low-perf-s24 | 496803628 |
+
+## Niescalone gałęzie z exit= poza wyłączeniami (129)
+
+Stan względem lokalnego main 1a6bc9c24. Kod wyjścia oznacza zakończenie procesu. Lider ocenia wynik przed scaleniem.
+
+- codex-b092-s25 — exit=0 2026-12-03T21:24:57
+- codex-b092fix-s25 — exit=0 2026-12-03T22:27:07
+- codex-b103-s25 — exit=0 2026-12-03T21:23:58
+- codex-b106-s25 — exit=0 2026-12-03T21:23:22
+- codex-b113-s25 — exit=0 2026-12-03T21:26:00
+- codex-b113fix-s25 — exit=0 2026-12-03T22:25:57
+- codex-b116-s25 — exit=0 2026-12-03T21:25:45
+- codex-b116fix-s25 — exit=0 2026-12-03T22:25:32
+- codex-b131-s25 — exit=0 2026-12-03T21:31:01
+- codex-b134-s25 — exit=0 2026-12-03T21:46:08
+- codex-b135-s25 — exit=0 2026-12-03T21:39:06
+- codex-b135fix-s25 — exit=0 2026-12-03T22:30:11
+- codex-b136-s25 — exit=0 2026-12-03T21:46:06
+- codex-b136fix-s25 — exit=0 2026-12-03T22:41:30
+- codex-b137-s25 — exit=0 2026-12-03T21:51:44
+- codex-b137fix-s25 — exit=0 2026-12-03T23:06:51
+- codex-b138-s25 — exit=0 2026-12-03T21:38:08
+- codex-b139-s25 — exit=0 2026-12-03T21:51:23
+- codex-b141-s25 — exit=0 2026-12-03T21:46:45
+- codex-b142-s25 — exit=0 2026-12-03T21:49:45
+- codex-b144-s25 — exit=0 2026-12-03T21:48:49
+- codex-b146-s25 — exit=0 2026-12-03T21:38:22
+- codex-b147-s25 — exit=0 2026-12-03T21:48:30
+- codex-b152-s25 — exit=0 2026-12-03T21:52:14
+- codex-b153-s25 — exit=0 2026-12-03T21:54:35
+- codex-b154-s25 — exit=0 2026-12-03T22:27:41
+- codex-b155-s25 — exit=0 2026-12-03T22:29:53
+- codex-b155fix-s25 — exit=0 2026-12-03T23:04:32
+- codex-b156-s25 — exit=0 2026-12-03T22:31:38
+- codex-b156fix-s25 — exit=0 2026-12-03T23:53:52
+- codex-b157-s25 — exit=0 2026-12-03T22:30:10
+- codex-b157fix-s25 — exit=0 2026-12-03T23:05:30
+- codex-b158-s25 — exit=0 2026-12-03T22:33:13
+- codex-b158fix-s25 — exit=0 2026-12-03T23:53:07
+- codex-b162-s25 — exit=0 2026-12-03T22:28:21
+- codex-b163-s25 — exit=0 2026-12-03T22:30:41
+- codex-b165-s25 — exit=0 2026-12-03T22:34:25
+- codex-b165fix-s25 — exit=0 2026-12-03T23:55:29
+- codex-b167-s25 — exit=0 2026-12-03T22:39:46
+- codex-b168-s25 — exit=0 2026-12-03T22:39:05
+- codex-b169-s25 — exit=0 2026-12-03T22:28:57
+- codex-b169fix-s25 — exit=0 2026-12-03T23:06:31
+- codex-b170-s25 — exit=0 2026-12-03T22:33:19
+- codex-b171-s25 — exit=0 2026-12-03T22:29:08
+- codex-b171fix-s25 — exit=0 2026-12-03T23:06:06
+- codex-b172-s25 — exit=0 2026-12-03T22:36:20
+- codex-b173-s25 — exit=0 2026-12-03T22:33:06
+- codex-b174-s25 — exit=0 2026-12-03T23:08:09
+- codex-b175-s25 — exit=0 2026-12-03T23:09:56
+- codex-b176-s25 — exit=0 2026-12-03T23:09:21
+- codex-b177-s25 — exit=0 2026-12-03T23:09:47
+- codex-b181-s25 — exit=0 2026-12-03T23:15:47
+- codex-b186-s25 — exit=0 2026-12-03T23:28:15
+- codex-b188-s25 — exit=0 2026-12-03T23:13:09
+- codex-b189-s25 — exit=0 2026-12-03T23:13:52
+- codex-b189fix-s25 — exit=0 2026-12-03T23:54:55
+- codex-b190-s25 — exit=0 2026-12-03T23:10:19
+- codex-b191-s25 — exit=0 2026-12-03T23:23:45
+- codex-b192-s25 — exit=0 2026-12-03T23:24:02
+- codex-b193-s25 — exit=0 2026-12-03T23:23:55
+- codex-b194-s25 — exit=0 2026-12-03T23:54:40
+- codex-b195-s25 — exit=0 2026-12-03T23:55:40
+- codex-b195fix-s25 — exit=0 2026-12-04T00:54:00
+- codex-b196-s25 — exit=0 2026-12-03T23:58:02
+- codex-b197-s25 — exit=0 2026-12-03T23:58:15
+- codex-b198-s25 — exit=0 2026-12-04T00:01:09
+- codex-b199-s25 — exit=0 2026-12-04T00:00:52
+- codex-b199fix-s25 — exit=0 2026-12-04T00:52:55
+- codex-b200-s25 — exit=0 2026-12-04T00:04:39
+- codex-b201-s25 — exit=0 2026-12-04T00:03:20
+- codex-b206-s25 — exit=0 2026-12-03T23:58:17
+- codex-b207-s25 — exit=0 2026-12-04T00:06:58
+- codex-b208-s25 — exit=0 2026-12-04T00:13:19
+- codex-b209-s25 — exit=0 2026-12-04T00:15:10
+- codex-b210-s25 — exit=0 2026-12-04T00:15:17
+- codex-b211-s25 — exit=0 2026-12-04T00:11:49
+- codex-b212-s25 — exit=0 2026-12-04T00:15:30
+- codex-b213-s25 — exit=0 2026-12-04T00:13:39
+- codex-b229-s25 — exit=0 2026-12-04T00:38:43
+- codex-b231-s25 — exit=0 2026-12-04T00:48:42
+- codex-b234-s25 — exit=0 2026-12-04T01:29:27
+- codex-b239-s25 — exit=0 2026-12-04T01:38:43
+- codex-b240-s25 — exit=0 2026-12-04T01:40:17
+- codex-b241-s25 — exit=0 2026-12-04T01:36:51
+- codex-b243-s25 — exit=0 2026-12-04T01:34:55
+- codex-b246-s25 — exit=0 2026-12-04T01:39:28
+- codex-b247-s25 — exit=0 2026-12-04T01:41:23
+- codex-b249-s25 — exit=0 2026-12-04T01:40:58
+- codex-b250-s25 — exit=0 2026-12-04T01:41:32
+- codex-b252-s25 — exit=0 2026-12-04T01:42:34
+- codex-b254-s25 — exit=0 2026-12-04T02:07:30
+- codex-b255-s25 — exit=0 2026-12-04T02:13:52
+- codex-b256-s25 — exit=0 2026-12-04T02:05:07
+- codex-b257-s25 — exit=0 2026-12-04T02:12:13
+- codex-b258-s25 — exit=0 2026-12-04T02:14:42
+- codex-b259-s25 — exit=0 2026-12-04T02:17:44
+- codex-b260-s25 — exit=0 2026-12-04T02:03:43
+- codex-b261-s25 — exit=0 2026-12-04T02:02:10
+- codex-b262-s25 — exit=0 2026-12-04T02:13:50
+- codex-b263-s25 — exit=0 2026-12-04T02:20:17
+- codex-b264-s25 — exit=0 2026-12-04T02:14:09
+- codex-b266-s25 — exit=0 2026-12-04T01:59:32
+- codex-b267-s25 — exit=0 2026-12-04T02:06:28
+- codex-b268-s25 — exit=0 2026-12-04T02:16:29
+- codex-b269-s25 — exit=0 2026-12-04T02:18:08
+- codex-b270-s25 — exit=0 2026-12-04T02:23:17
+- codex-b271-s25 — exit=0 2026-12-04T02:28:46
+- codex-b272-s25 — exit=0 2026-12-04T02:22:40
+- codex-b455-s25 — exit=0 2026-12-05T01:52:51
+- codex-b549-s25 — exit=0 2026-12-06T04:57:27
+- codex-b551-s25 — exit=0 2026-12-06T05:25:54
+- codex-b556-s25 — exit=0 2026-12-06T06:53:38
+- codex-g2-kalibracja-osi-s25 — exit=0 2026-12-12T02:52:42
+- codex-g2-kolejna-wizyta-s25 — exit=0 2026-12-12T03:09:48
+- codex-g2-kopia-ustawien-s25 — exit=0 2026-12-12T02:57:59
+- codex-g2-nowsze-przypisania-s25 — exit=0 2026-12-12T03:21:33
+- codex-g3-znaki-kierunkowe-s25 — exit=0 2026-12-12T02:51:28
+- codex-game-triage4-s25 — exit=0 2026-12-12T03:03:20
+- codex-post12-integ-s25 — exit=0 2026-12-03T23:15:56
+- codex-post12-integ2-s25 — exit=0 2026-12-04T00:52:24
+- codex-post12-integ3-s25 — exit=0 2026-12-04T03:30:48
+- codex-post12-integ4-s25 — exit=0 2026-12-04T05:34:49
+- mistral-review-integration2-s25 — exit=0 2026-12-02T22:11:57
+- mistral-review-w20-vqa-s25 — exit=0 2026-12-02T20:18:32
+- research-pojazdy-s25 — exit=0 2026-12-12T03:09:03
+- tile-bialystok-bagnowka-s25 — exit=0 2026-12-12T02:22:33
+- tile-bialystok-sienkiewicza-s25 — exit=0 2026-12-12T02:27:47
+- tile-bialystok-skorupy-s25 — exit=0 2026-12-12T02:26:51
+- tile-bialystok-starosielce-zachod-s25 — exit=0 2026-12-12T02:54:46
+
+## Bilans 2026-12-12 03:21 — GB dziesiętne
+
+| Dysk | Przed | Po | Zmiana netto | Usunięte dane (GB) |
+|---|---:|---:|---:|---:|
+| C | 103,909 | 93,566 | -10,343 | 0 |
+| D | 55,375 | 79,595 | 24,220 | 0 |
+| E | 77,042 | 66,673 | -10,369 | 0 |
+
+Zmiana netto obejmuje równoległe operacje. Pięć katalogów D z pomiaru początkowego zniknęło bez mojego udziału. Usunięta przeze mnie pozostałość nie zawierała danych.
+
+## Decyzje lidera
+
+Najpierw ocenić codex-post12-integ3-s25 i codex-post12-integ4-s25 (łącznie 9,51 GB logicznych na D). Po integracji ponownie sprawdzić statusy, kolejki, lokalne zmiany i przodka main przed użyciem rmwt.ps1. Po zdjęciu ochrony kolejki sprawdzić Library codex-g2-glify-nawigacji-s25 (2,22 GB na E). Nie wykonano tych działań. Bez zmian gry, bez Unity, visual-qa i testów GIS.
+
+Pierwsza komenda przeglądu — git log --oneline main..codex-post12-integ3-s25
