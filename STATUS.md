@@ -7412,3 +7412,6 @@ Następnie: Get-Content artifacts/codex-backlog-r312-s25/pomiar.txt
 
 R312 — raport gotowy, B-1007–1010, cztery różne pliki. Lider: przegląd B-1002 i B-1010.
 Następnie: Get-Content artifacts/codex-backlog-r312-s25/WYNIKI.md
+
+B-1008: Test offline przed poprawką: 3 failed, 2 passed. Brak kontroli ścieżki pojedynczej wizyty.
+Następny krok po poprawce: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_route_links_paths.py
