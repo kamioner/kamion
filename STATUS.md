@@ -7360,3 +7360,6 @@ Następny krok: rg -n 'LodAt|VehicleCullFactor' game/Assets/_Project/World/Runti
 
 B-107 · test EditMode czterech klas, próba offline LodAt co 1 cm w obu kierunkach PASS. 16/34 m, kontrola 20 m, koniec par 150 m. Bez zmiany runtime.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-107 · 76 PASS, 1 FAIL test_base_m_is_the_measured_median (1,37 vs 1,50 m). WYNIKI.md w artifacts/codex-g9-auta-s25. Player, GPU i VQA UNVERIFIED.
+Następny krok dla lidera: pwsh -NoProfile -File artifacts/codex-g9-auta-s25/probe.ps1
