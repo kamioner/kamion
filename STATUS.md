@@ -7425,3 +7425,5 @@ Walidacja schematu i granic gotowa. 96/97 testów, budżety 77/77. Po integracji
     cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
 B-100: GraphLength_ScalesPartialEdgesAndKeepsGeometricDistance obejmuje 4 warianty. Brakuje objazdu zależnego od proporcji. Przed zmianą CS0246 w Sim.
 Następny krok: dotnet test tools/nav-runner/Tests/Tests.csproj --filter FullyQualifiedName~GraphLength
+B-100: 4 nowe przypadki wyboru objazdu, 14/14 z Compat.targets w dowodach. Standardowo nadal CS0246.
+Następny krok: git diff HEAD~1 --check
