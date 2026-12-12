@@ -7265,3 +7265,6 @@ Dalej: git grep -n SyntheticCargo -- game/Assets/_Project/Tests/PlayMode
 
 B-221: syntetyczny PlayMode, obsługa menu przed pierwszą pozycją GPS.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner s25-g3-oferty-na-mapie
+
+B-221: PlayMode 4/4 PASS, 8 tekstów w XML, slot zwolniony. VQA UNVERIFIED (brak TRAKT). Raport zapisany.
+Dalej dla lidera: Get-Content artifacts/s25-g3-oferty-na-mapie/WYNIKI.md -Encoding utf8

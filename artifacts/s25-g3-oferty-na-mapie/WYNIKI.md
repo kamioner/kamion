@@ -1,0 +1,39 @@
+# B-221 · Dostępność przewozów na mapie
+
+**PASS dla logiki i tekstów. UNVERIFIED dla obrazu w playerze.**
+
+Gałąź codex-g3-oferty-na-mapie-s25. Baza 092d75bec63f9fb220541c5949dbab42acc19908. Pięć źródeł z zakresu bez różnic względem przeglądu 6da433c56. Testowany SHA 1d22ba8cabd848861343dd23348ebd41cc17fdd3.
+
+## Przed i po
+
+Przed zmianą w trakcie skanu przycisk pokazywał „Sprawdzanie ofert…”, a po skanie bez aktywnego celu „Cel trasy: brak”. Osobnych stanów oferty było 0, teraz jest 8. Pole pod przyciskiem nie przechwytuje dotyku. Katalog cargo_trips.authored.json przed i po zawiera 13 kandydatur, 0 zatwierdzonych. Oczekiwany tekst na tych danych to „Brak ofert przewozu w tym wydaniu.”. Żadnego rzeczywistego placu nie zatwierdzono.
+
+NavStreamFollower.cs podłącza wybór przed uzyskaniem pozycji, publikuje wyniki po kolejnych kompletnych planach i odrzuca zmienione warunki. NavTrip.cs sprawdza paczkę, plac i zestaw w obrębie jednej oferty. NavigationService.cs przechowuje status, NavText.cs zawiera teksty, FullMapView.cs odświeża osobne pole. Dodano B221Wave3Tests.cs z .meta i uzupełniono STATUS.md.
+
+## Próba PlayMode
+
+Unity 6000.3.28f1, Win64, slot heavy, PHONE_RUN nieobecny, 4/4 PASS, 0 pominiętych. B221Wave3Tests używa syntetycznego katalogu i grafów dwóch kafli oraz mapy Tykocina jako tła. Dostępność scen symuluje predykat. W każdym wierszu sprawdzono aktywny przycisk „Cel trasy: brak” i wywołanie wyboru tykocin. Pełny wybór celu, odmowę po odpięciu i wyjeździe, zachowanie „Przewóz przerwany” oraz wymóg zatwierdzenia sprawdzają trzy testy NavTripTests.
+
+| Próba | Odczyt pola Text | Działanie kierowcy |
+|---|---|---|
+| Bez katalogu, bez dodatkowej sceny etapu lub bez drugiego kafla | Brak ofert przewozu w tym wydaniu. | Wybrać zwykły cel. |
+| Komplet scen bez pozycji | Oczekiwanie na pozycję pojazdu. | Poczekać na GPS i ponownie otworzyć mapę. |
+| Obcy kafel lub 6 m przy promieniu 5 m | Jesteś poza placem odbioru. | Wjechać na plac i zatrzymać pojazd. |
+| Odpięta naczepa albo zły wariant na miejscu i właściwy na innym placu | Na tym placu potrzebujesz innego zestawu. | Podpiąć właściwą naczepę i ponownie otworzyć mapę. |
+| Granica 5 m, start i 1 z 2 odcinków | Sprawdzanie ofert… | Poczekać na postoju lub wybrać zwykły cel. |
+| Zmiana sprzęgu po pierwszej ofercie, kafla, kierunku lub pozycji | Warunki przewozu się zmieniły. Otwórz mapę ponownie. | Zatrzymać pojazd i wznowić skan przez otwarcie mapy. |
+| Zakaz ruchu ciężarówek na końcu trasy | Nie udało się wyznaczyć trasy przewozu. | Sprawdzić ograniczenia lub wybrać zwykły cel. |
+| 2 z 2 odcinków pierwszej oferty, kolejna jeszcze w toku | Dostępna oferta przewozu. | Przewinąć zwykłe cele do nazwy przewozu. |
+
+Po odpięciu pierwsza gotowa oferta znika. Po wznowieniu z zakazem pozostaje 0 ofert, po usunięciu zakazu 2 oferty za zwykłymi celami. Odległości dotyczą wyłącznie danych testowych.
+
+## Dowody i dalszy krok
+
+Katalog C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g3-oferty-na-mapie-s25\
+
+- tests/playmode-20261212-054141.xml — wpisy [B-221] i wyniki NUnit.
+- logs/test-playmode-20261212-054141.log — log Unity, kod wyjścia 0. Slot zwolniony w finally.
+- gis.txt — 77 PASS w 67,61 s przez wgpy.cmd, test_budget_0221.py, test_typology_0238.py, test_world_v31.py i test_hero_bridge.py.
+- git diff --check 092d75bec HEAD — PASS. Bez zmian ustawień, pakietów, scen, prefabów, asmdef i danych.
+
+Brak Tractor4x2_TRAKT.prefab w worktree. VQA przed/po High clear i overcast, oględziny PNG, odbiór w playerze i na telefonie UNVERIFIED. Lider powinien na pełnej paczce porównać ujęcia przed i po, sprawdzić zawijanie najdłuższego komunikatu i dostęp do przycisku na małym ekranie.
