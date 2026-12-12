@@ -7412,3 +7412,6 @@ Następnie: Get-Content artifacts/codex-backlog-r312-s25/pomiar.txt
 
 R312 — raport gotowy, B-1007–1010, cztery różne pliki. Lider: przegląd B-1002 i B-1010.
 Następnie: Get-Content artifacts/codex-backlog-r312-s25/WYNIKI.md
+
+B-071 G12: filtr przed zmianą zwrócił 0 testów. Brak sekwencji R-D-R w pokryciu.
+Następny krok po dodaniu regresji: dotnet test tools/physics-runner/Tests/Tests.csproj --filter FullyQualifiedName~G12ReverseRepeatTests
