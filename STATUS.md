@@ -7350,3 +7350,5 @@ odbior-bialystok-krywlany-olmonty-s25 — GIS 94 OK, 3 błędy. Brak aktywnych r
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles bialystok-krywlany-olmonty,bialystok-krywlany
 odbior-bialystok-krywlany-olmonty-s25 — eksport 881 punktów bez różnic. Szwy N/E/W 1/5/7, raport zapisany przed błędem konsoli cp1250.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-krywlany-olmonty-s25
+odbior-bialystok-krywlany-olmonty-s25 — sprawdzone 4 SHA NMT, obejrzane A01 i A18 z rzutami GIS. Slot w kolejce.
+Dalej: Get-Content artifacts/odbior-bialystok-krywlany-olmonty-s25/build.log -Tail 10
