@@ -28,6 +28,32 @@ namespace Game.Tests
         readonly List<GameObject> m_Go = new List<GameObject>();
         string m_PreviousTrip;
 
+        [TestCase("ABCDBE", "012345", "BCDBE-", false)]
+        [TestCase("ABCCBBE", "0122445", "BCDDEE-", false)]
+        [TestCase("ABCXXBE", "012--45", "BCD--E-", false)]
+        [TestCase("ABCDBXBE", "01234-45", "BCDBE-E-", false)]
+        [TestCase("ABCDBED", "0123453", "BCDBE-B", false)]
+        [TestCase("ABCBE", "01215", "BCDC-", true)]
+        public void RepeatedTileProgress(string samples, string indices, string nextTiles, bool strict)
+        {
+            var tiles = new[] { "A", "B", "C", "D", "B", "E" };
+            var data = new NavTripData
+            {
+                id = "repeat", tiles = tiles, goalTile = "E",
+                joins = tiles.Zip(tiles.Skip(1), (a, b) => new NavTripJoin { from = a, to = b, side = "E" }).ToArray()
+            };
+            var trip = new NavTrip(data, _ => (true, 0d, 0d), strict);
+            Assert.IsFalse(trip.Failed, trip.FailReason);
+            for (int i = 0; i < samples.Length; i++)
+            {
+                trip.SetCurrent(samples[i].ToString());
+                int leg = trip.Current;
+                string next = leg >= 0 && leg + 1 < trip.Legs.Length ? trip.Legs[leg + 1].RegionId : "-";
+                Assert.AreEqual(indices[i] == '-' ? -1 : indices[i] - '0', leg, $"sample {i}");
+                Assert.AreEqual(nextTiles[i].ToString(), next, $"sample {i}");
+            }
+        }
+
         [SetUp]
         public void SaveTripPreference()
         {
