@@ -21,7 +21,6 @@ def select(k,P):
   if all(math.dist(a[1:3],r[1:3])>=25 for a in picked):picked.append(r)
   if len(picked)==15:break
  for r in rows:
-  if len(picked)==15:break
   if r not in picked and inside(k,r) and not inside(k,picked[-1]):picked[-1]=r;picked.sort(key=key)
  return sorted(picked,key=key)
 def file(k,r):return dest(k).parent/(str(r[0])+'.jpg')
@@ -46,4 +45,5 @@ if __name__=='__main__':
  batch=[(f,r) for f,r in todo.values() if not valid(f) and not str(r[0]).isdigit()][:int(sys.argv[1])]
  download(batch)
  print(Counter((str(r[0])[:2] if not str(r[0]).isdigit() else 'cm',valid(f)) for f,r in batch))
+
 
