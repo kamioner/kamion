@@ -7349,3 +7349,6 @@ Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g
 
 Odbiór Zawady Zachód. Budżety 76 OK, 1 błąd globalnej mediany 1,38 m (przed zmianami).
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
+
+Prywatny lab w artifacts/odbior-bialystok-zawady-zachod-s25. Eksport zgodny, 1073 punkty. Szwy grafu W/S/E 4/4/5 zgodne XY i oneway, bez jazdy.
+Dalej po slocie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/odbior-bialystok-zawady-zachod-s25/lab/terrain_check.py
