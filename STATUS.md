@@ -7327,3 +7327,6 @@ Dalej: rg -n 'B-150|B-179|B-244|B-246' docs/owner/BACKLOG-S21.md
 
 Triage7 | 15 kart, 31 istniejących ścieżek, 0 kolizji, GIS 77 PASS w 85,08 s. Bez zmian gry.
 Dalej: Get-ChildItem artifacts/codex-game-triage7-s25/zadania/*.md
+
+Triage7 | Karty e50d1cdc0, raport i log. Zgodność SHA 17 plików w katalogu dowodów. Unity i PNG poza triage.
+Dalej: git diff --stat 85a82251a codex-game-triage7-s25
