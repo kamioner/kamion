@@ -7447,3 +7447,5 @@ G13 kadry — brak pełnego testu B-125. Manifest zawiera 117 wpisów, 56 wzmian
 Następny krok: git diff -- tests/gis/test_wave13_kadry.py tools/refs/wave13_kadry.py
 G13 — dodano CLI SHA-256 i syntetyczny test z dwoma kopiami, innym plikiem i brakiem.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave13_kadry.py
+G13 — pytest 1/1, budżety 77/77. Pusty katalog: 80 braków, 37 pominiętych. B-125 bez zmian.
+Następny krok: Get-Content artifacts/g13-kadry-s25/WYNIKI.md -Encoding utf8
