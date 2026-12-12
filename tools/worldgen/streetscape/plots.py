@@ -1089,6 +1089,7 @@ def paved_items(rp, roads_poly, bpoly, paved):
         lay = plot["lay"]
         hard, paths = [], []
         plot["approaches"] = []
+        plot["approach_surfaces"] = []
         plot["drive"] = plot["path"] = plot["lawn"] = None
         inner = plot["poly"].buffer(-0.25)
         if lay["gate"] is not None:
@@ -1137,10 +1138,11 @@ def paved_items(rp, roads_poly, bpoly, paved):
                 cand = LineString([m + n * max(d_out, 0.3), turn, st["front"], st["p"]])
                 body = shapely.unary_union(plot["house_polys"]).buffer(-0.15)
                 if not cand.intersects(body) and float(n @ st["n"]) > -0.2:
+                    # Overshoot inside the wall like the door zone. Cut back after _polys.
                     line = LineString([*cand.coords, st["p"] - st["n"] * 0.1])
                     plot["approaches"].append((st, cand))
             path = line.buffer(PATH_W_M / 2, cap_style="flat", join_style="mitre", mitre_limit=2.0).difference(others[i])
-            paths.append(path.difference(bpoly))
+            paths.append(path.difference(plot["foot"]))
             hard.append(path)
         plot["path"] = shapely.unary_union(paths) if paths else None
         plot["hard"] = shapely.unary_union(hard).buffer(0.03).buffer(-0.03) if hard else Polygon()
@@ -1160,9 +1162,12 @@ def paved_items(rp, roads_poly, bpoly, paved):
         else:
             drives = _polys(hard_u.difference(taken), 1.0)
         for k, q in enumerate(drives):
-            out.append({"id": f"plot:{plot['id']}:drive{k}", "poly": q, "mat": drive_mat(plot), "source": "plot", "parking": False,
-                        "edging": False, "layer": GROUND_LAYER,
-                        "join_road": join_road or bool(plot["approaches"] and q.intersects(plot["path"]))})
+            src = f"plot:{plot['id']}:drive{k}"
+            approach = bool(plot["approaches"] and q.intersects(plot["path"]))
+            if approach:
+                plot["approach_surfaces"].append(src)
+            out.append({"id": src, "poly": q, "mat": drive_mat(plot), "source": "plot", "parking": False,
+                        "edging": False, "layer": GROUND_LAYER, "join_road": join_road or approach})
         lawn = plot["poly"].difference(taken).difference(hard_u.buffer(0.02))
         lawns = _polys(lawn, 6.0, simplify=0.12)
         plot["lawn"] = shapely.unary_union(lawns) if lawns else None
@@ -2214,10 +2219,9 @@ def _grade_approaches(buf, rp):
                     break
             if sill is None:
                 continue
-            for k in range(len(surfaces)):
-                src = f"plot:{plot['id']}:drive{k}"
+            for src in plot["approach_surfaces"]:
                 if src not in surfaces:
-                    break
+                    continue
                 # MeshBuf shares V between pavement and collision. Preserve the sidewalk
                 # seam sampled by paved.build_meshes and interpolate along the wicket path.
                 v = surfaces[src]

@@ -79,9 +79,10 @@ def test_approach_profiles():
                                   np.array([1., 0.]), n, 8., 124., 137.,
                                   [(3.5, 4.5, sill, sill + 2.25, .15, "door", "door")])
             acc.flush(buf, "house")
+        sidewalk = ground if sill is None or sill == ground else ground + .1  # WORKING_VALUE
         PV.build_meshes(buf, [drive], np.full((20, 20), ground - S.PAVED_LIFT),
                         SimpleNamespace(x0=-10, y1=15), roads_poly=road,
-                        road_surface=SimpleNamespace(top=lambda x, y: ground))
+                        road_surface=SimpleNamespace(top=lambda x, y: sidewalk))
         PL._grade_approaches(buf, plan)
         visible, collider = [part for part in buf.parts if part.src == drive["id"]]
         np.testing.assert_array_equal(visible.V, collider.V)
@@ -89,7 +90,7 @@ def test_approach_profiles():
         target = ground if sill is None else sill
         print("profile", sill, sorted(set(zip(y.tolist(), z.tolist()))),
               "gaps XY/Z", 8-y.max(), max(abs(z[y == y.max()]-target)),
-              y.min(), max(abs(z[y == y.min()]-ground)))
+              y.min(), max(abs(z[y == y.min()]-sidewalk)))
         assert abs(y.min()) <= PV.EDGE_TOL_XY_M
         assert abs(y.max() - 8) <= PV.EDGE_TOL_XY_M
-        np.testing.assert_allclose(z, ground + (target-ground)*y/8, atol=PV.EDGE_TOL_Z_M, rtol=0)
+        np.testing.assert_allclose(z, sidewalk + (target-sidewalk)*y/8, atol=PV.EDGE_TOL_Z_M, rtol=0)

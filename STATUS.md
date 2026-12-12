@@ -7297,3 +7297,5 @@ B-033 | Profil kontrolny 8 m przed zmianą: XY 0,2361 / 0,0202 m, Z przy drzwiac
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -s tests/gis/test_buildings_b033.py
 B-033 | Dopasowanie do ościeży i chodnika, profil 8 m i kolizja zgodne. 3 testy zielone.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -s tests/gis/test_buildings_b033.py tests/gis/test_buildings_r7.py tests/gis/test_buildings_r8.py
+B-033 | Chodnik +0,10 m WORKING_VALUE, obie krawędzie stykają się. GIS 108 passed. VQA UNVERIFIED, brak prefabu.
+Dalej: git diff b8f0a527e..HEAD -- tools/worldgen/streetscape/plots.py tests/gis/test_buildings_b033.py
