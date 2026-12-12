@@ -7396,3 +7396,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-253: CLI odczytuje parę przez analyze, brak katalogów zwrócił UNVERIFIED (2).
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/pcperf/tests/test_g11_253.py
+
+B-253: 19/19 testów CLI przeszło. GIS 76/77, test_base_m_is_the_measured_median 1,37 vs 1,50 m.
+Następnie: Get-Content artifacts/codex-g11-porownanie-s25/budget.log
