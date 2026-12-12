@@ -7354,3 +7354,7 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 ## Białystok 2 · ponowny pomiar
 52 pary, 11 FAIL. GIS 318 PASS, 3 FAIL (typologia, DW678). 25 kart.
 Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter RegionSelectTests (po zajęciu slotu heavy)
+
+## Białystok 2 · odbiór
+RegionSelectTests 26/26, zwolniono heavy. ADR 0238 odtworzono na 8821 budynkach, MAE także na 57969. Budżety i wariant 79/79.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-region-catalog.py --check
