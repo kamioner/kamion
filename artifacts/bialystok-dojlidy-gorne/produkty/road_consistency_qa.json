@@ -1,7 +1,7 @@
 {
  "by_kind": {
   "lane_blind_end": 13,
-  "obstacle_in_lane": 1
+  "obstacle_in_lane": 2
  },
  "cases": [
   {
@@ -280,9 +280,25 @@
    ],
    "s": 0.5,
    "what": "none"
+  },
+  {
+   "chain": "c:w926385511:9792516645-6577443455",
+   "e": 926.25,
+   "junction": null,
+   "kind": "obstacle_in_lane",
+   "lane": 0,
+   "lat": 53.0732619,
+   "lon": 23.2266791,
+   "n": -1023.93,
+   "on_route": false,
+   "osm_ways": [
+    926385511
+   ],
+   "s": 0.5,
+   "what": "none"
   }
  ],
- "count": 14,
+ "count": 15,
  "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
  "on_route": {},
  "params": {
@@ -297,13 +313,18 @@
  },
  "region": "bialystok-dojlidy-gorne",
  "route_band_m": 30.0,
- "route_segments_s_m": null,
+ "route_segments_s_m": [
+  [
+   0.0,
+   1476.0
+  ]
+ ],
  "schema": "truck-sim-pl/road-consistency-qa/1",
  "stats": {
   "approach_lanes": 531,
-  "kerb_tris": 99788,
+  "kerb_tris": 99791,
   "lane_samples": 95397,
-  "lane_samples_beyond_tile": 51,
+  "lane_samples_beyond_tile": 50,
   "marking_tris": 997,
   "props_checked": 1255
  }

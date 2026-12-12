@@ -87,6 +87,9 @@
     "check_source_and_compressed_footprint": true,
     "excluded_buildings": 3339,
     "inputs_sha256": {
+      "Data/Regions/bialystok-dojlidy-gorne/route_start.json": "a21e753b866ced5a08e1ef6ad77b9dbcd517b27ad45679e07bfb9f90dff2971c",
+      "Data/Regions/bialystok-dojlidy-kolonia/route_start.json": "80c58d7ed04271560384edc5c52acfd86a48db54cea17368222a0289f4cb9d90",
+      "Data/Regions/bialystok-dojlidy-zabludowska/route_start.json": "b22498a4715e03893d80d73effdb3f3a4dbbc9cef795fe88fe1f94cf07e2e3b6",
       "tools/worldgen/regions.py": "22e9e9408d70d873fd32e5202cef8c03bd1ae32f85f3f4d324f7a3fea3b0c5dd"
     },
     "reserve_all_registered_tiles": true,
@@ -98,7 +101,7 @@
   },
   "tiers": {
     "High": {
-      "bytes": 6304144,
+      "bytes": 6304140,
       "file": "Data/raw/derived/bialystok-dojlidy-gorne/world/far_field.glb",
       "power_lod": {
         "pylons": 25,
@@ -143,7 +146,7 @@
           "vertices": 42062
         }
       },
-      "sha256": "f9ecb444c3ce9d1d9cde65f118c289b7e73e6dd755720c89f02edd11f7613f9b",
+      "sha256": "5badbe91496b835ddaaab317b59e1676872ad08be5a2bbb39f2e73f7608d8633",
       "skyline": {
         "landmark_stack_proxies": [],
         "min_building_h_m": 24.0,
@@ -201,7 +204,7 @@
           "vertices": 4566
         }
       },
-      "sha256": "afe0a09612a029e39e9bc9257a8951dccb057717022cb7a01d4b79534e97354f",
+      "sha256": "d1619897f38f5c2cedfc0240e08dd701ff999143828925f73d09c2379cdd7c99",
       "skyline": {
         "landmark_stack_proxies": [],
         "min_building_h_m": 24.0,

@@ -3978,7 +3978,7 @@
     2
    ],
    "length_m": 12.9,
-   "max_grade": 0.0109,
+   "max_grade": 0.011,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
@@ -6338,7 +6338,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.0,
+   "axis_smoothing_dev_max_m": 0.04,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -6349,7 +6349,7 @@
     2
    ],
    "length_m": 0.4,
-   "max_grade": 0.0227,
+   "max_grade": 0.0215,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.0,
    "sidewalk_frac": 0.0,
@@ -8008,8 +8008,8 @@
    "corner 2-0: kerb line continued to the emerging lane edge (gate-type split)"
   ],
   "j:n5214814013": [
-   "corner 0-1: no fillet fits (alpha 114 deg) -> sharp",
-   "corner 1-2: no fillet fits (alpha 66 deg) -> sharp"
+   "corner 0-1: no fillet fits (alpha 133 deg) -> sharp",
+   "corner 1-2: no fillet fits (alpha 46 deg) -> sharp"
   ],
   "j:n6577444493": [
    "corner 1-2: kerb line continued to the emerging lane edge (gate-type split)"
@@ -8078,7 +8078,7 @@
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 842052,
+  "footprint_nodes": 841998,
   "fork_abreast": [],
   "fork_shifts": [],
   "fork_tapers": [
@@ -8657,10 +8657,47 @@
    "in_chain_ramps": 0,
    "seam_sides": 0
   },
-  "seam_tapers": [],
+  "seam_tapers": [
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w208415200:3296986970-2187086857",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "bialystok-dojlidy-izabelin",
+    "step_m": 0.25,
+    "width_other": 6.0,
+    "width_own": 6.0,
+    "width_seam": 6.0
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w538815014:5214814015-5214814013",
+    "end": "a",
+    "in_tile_m": 0.35,
+    "length_m": 0.7,
+    "neighbour": "bialystok-dojlidy-zabludowska",
+    "step_m": 0.25,
+    "width_other": 6.0,
+    "width_own": 6.0,
+    "width_seam": 6.0
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w926385511:9792516645-6577443455",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "bialystok-dojlidy-solniczki",
+    "step_m": 0.25,
+    "width_other": 6.0,
+    "width_own": 6.0,
+    "width_seam": 6.0
+   }
+  ],
   "sides_on_carriageway_culled": {
-   "kerb_tris": 178,
-   "parts": 38,
+   "kerb_tris": 172,
+   "parts": 36,
    "side_tris": 53
   },
   "signalised_junctions": 0,
@@ -8675,7 +8712,7 @@
   },
   "verge_strips": {
    "chunks": 63,
-   "tris": 71710
+   "tris": 71712
   },
   "walled_ramps": []
  }

@@ -7262,3 +7262,4 @@ bialystok-dojlidy-gorne — 77 testów OK, 0 kolizji, do lokalizacji 3 próbki b
 bialystok-dojlidy-gorne — szwy 30 dróg bez FAIL/UWAGA, braki nawierzchni wyłącznie poza bbox. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-dojlidy-gorne-s25
 bialystok-dojlidy-gorne — uzupełniono prywatną kopię po 35 błędach kolekcji. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-dojlidy-gorne-s25
 bialystok-dojlidy-gorne — pełny GIS 4998 passed, 28 failed. Dodana reguła fasad P2.5. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-dojlidy-gorne-s25
+bialystok-dojlidy-gorne — przebudowa P2.5 OK, brak kolizji na trasie, powtórka 25 failed i 3 passed. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-dojlidy-gorne-s25
