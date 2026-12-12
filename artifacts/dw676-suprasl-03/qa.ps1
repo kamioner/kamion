@@ -1,5 +1,5 @@
 #requires -Version 7.0
-param([switch]$TestsOnly)
+param([switch]$TestsOnly, [switch]$All)
 
 $rid = 'dw676-suprasl-03'
 $owner = 'tile-dw676-suprasl-03-s25'
@@ -24,7 +24,7 @@ try {
     pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner $owner
     if ($LASTEXITCODE) { throw 'Brak slotu heavy' }
     try {
-        if ($TestsOnly) {
+        if ($TestsOnly -or $All) {
             Push-Location -LiteralPath (Join-Path $PSScriptRoot '.qa-repo')
             try {
                 Run-Wg pytest-budzety @(
@@ -34,7 +34,8 @@ try {
                 )
                 Run-Wg pytest-gis @('-m', 'pytest', '-q', '-ra', 'tests/gis')
             } finally { Pop-Location }
-        } else {
+        }
+        if (-not $TestsOnly) {
             $qaReport = 'import sys; from pathlib import Path; sys.path.insert(0, "tools/worldgen"); import qa_report; qa_report.OUT = Path(sys.argv.pop(1)); qa_report.main()'
             Run-Wg qa-report @('-c', $qaReport, (Join-Path $PSScriptRoot 'gis'), '--region', $rid)
             Run-Wg junction-topview @('tools/worldgen/qa/junction_topview.py', '--region', $rid, '--out', (Join-Path $PSScriptRoot 'junctions'))
