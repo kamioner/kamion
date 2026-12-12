@@ -7432,3 +7432,13 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 B-095 G12 — budżety GIS 77/77, raport WYNIKI.md w artifacts/codex-g12-oktawa-s25
 Następny krok: git show 766802f47
+
+### codex-backlog-r313-s25 · 245f561b3
+Przegląd zasad i rund 310–312. Przygotowano blokadę zapisów pytest z r312.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B artifacts/codex-backlog-r313-s25/guard.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Odtworzono B-1011–1014 w czterech plikach. Zapisano pomiar.txt.
+Następny krok: Get-Content artifacts/codex-backlog-r313-s25/pomiar.txt
+Budżety 77/77 PASS, 8 junctionów, brak BLOCK.
+Następny krok: rg -n far_field_gis_cache tests/gis
+B-1002 potwierdzono dla znikającego cache na atrapach. WYNIKI.md zawiera cztery propozycje B-1011–1014.
+Następny krok lidera: Get-Content artifacts/codex-backlog-r313-s25/WYNIKI.md
