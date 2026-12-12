@@ -7415,3 +7415,5 @@ Następnie: Get-Content artifacts/codex-backlog-r312-s25/WYNIKI.md
 
 B-105 | GcAllocCounter.AssertZero ma kontrolę 64 B, NavHudTests wymaga regionu. Brak pustego okna z raportem i syntetycznym HUD.
 Następny krok po dodaniu testu: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g12-alokacje-s25
+B-105 | Dodano syntetyczny zakręt, 30 rozgrzewek i 300 odświeżeń oraz dwa okna kontrolne.
+Po PHONE_RUN i slocie heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter G12NavAllocControlTests
