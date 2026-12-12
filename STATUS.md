@@ -7256,3 +7256,6 @@ Następny krok: Get-Content artifacts/s25-g3-anulowanie-gps/WYNIKI.md -Encoding 
 
 B-184 092d75bec — runner bazowy PASS, Apply czyta preset, brak Tractor4x2_TRAKT.prefab. VQA UNVERIFIED.
 Dalej: dotnet run --project tools/clock-runner -- C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g3-godzina-biur-s25\after
+
+B-184 odbiorca i runner PASS, 13 próbek przy −6°, 18:00:30 = 24,875% również po pauzie.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner s25-g3-godzina-biur
