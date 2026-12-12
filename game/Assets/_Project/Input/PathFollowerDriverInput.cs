@@ -67,12 +67,14 @@ namespace Game.Controls
         }
 
         AxisShift m_X, m_Y, m_Z;
-        Vector3[] m_BasePoints = System.Array.Empty<Vector3>();
+        (double x, double y, double z)[] m_BasePoints = System.Array.Empty<(double, double, double)>();
 
         public void SetPath(Vector3[] worldPoints, float[] speedLimitsKmh = null)
         {
             m_Points = worldPoints ?? System.Array.Empty<Vector3>();
-            m_BasePoints = (Vector3[])m_Points.Clone();
+            m_BasePoints = new (double, double, double)[m_Points.Length];
+            for (int i = 0; i < m_Points.Length; i++)
+                m_BasePoints[i] = (m_Points[i].x, m_Points[i].y, m_Points[i].z);
             m_X = m_Y = m_Z = default;
             m_S = new float[m_Points.Length];
             for (int i = 1; i < m_Points.Length; i++)
@@ -136,8 +138,8 @@ namespace Game.Controls
                 lim[i] = speedLimitsKmh != null && speedLimitsKmh.Length == worldPoints.Length ? speedLimitsKmh[start + k] : 0f;
             }
             System.Array.Resize(ref m_BasePoints, pts.Length);
-            for (int i = n0; i < pts.Length; i++) m_BasePoints[i] = new Vector3(
-                (float)(pts[i].x - m_X.value), (float)(pts[i].y - m_Y.value), (float)(pts[i].z - m_Z.value));
+            for (int i = n0; i < pts.Length; i++) m_BasePoints[i] = (
+                pts[i].x - m_X.value, pts[i].y - m_Y.value, pts[i].z - m_Z.value);
             m_Points = pts; m_S = s; m_LimitKmh = lim;
             Finished = false;
         }

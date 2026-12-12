@@ -63,33 +63,40 @@ namespace Game.World
             }
         }
 
-        AxisShift m_X, m_Y, m_Z;
-        readonly Pose[] m_Poses;
-        readonly (double x, double y, double z)[] m_Base;
+        struct Entry
+        {
+            public Pose recorded;
+            public AxisShift x, y, z;
+        }
+
+        readonly Entry[] m_Poses;
         int m_Head, m_Count;
 
         public SafePoseBuffer(int capacity = 32)
         {
-            m_Poses = new Pose[Mathf.Max(2, capacity)];
-            m_Base = new (double, double, double)[m_Poses.Length];
+            m_Poses = new Entry[Mathf.Max(2, capacity)];
         }
 
         public int Count => m_Count;
-        public void Clear() { m_Head = 0; m_Count = 0; m_X = m_Y = m_Z = default; }
+        public void Clear() { m_Head = 0; m_Count = 0; }
 
         /// <summary>Floating-origin rebase (ADR 0235): the stored world positions move with the world.</summary>
         public void Offset(Vector3 offset)
         {
-            if (m_Count == 0) return;
-            m_X.Add(offset.x);
-            m_Y.Add(offset.y);
-            m_Z.Add(offset.z);
+            for (int i = 0; i < m_Count; i++)
+            {
+                m_Poses[i].x.Add(offset.x);
+                m_Poses[i].y.Add(offset.y);
+                m_Poses[i].z.Add(offset.z);
+            }
         }
 
         public void Record(float time, Vector3 position, float yawDeg)
         {
-            m_Base[m_Head] = (position.x - m_X.value, position.y - m_Y.value, position.z - m_Z.value);
-            m_Poses[m_Head] = new Pose { position = position, yawDeg = yawDeg, time = time };
+            m_Poses[m_Head] = new Entry
+            {
+                recorded = new Pose { position = position, yawDeg = yawDeg, time = time }
+            };
             m_Head = (m_Head + 1) % m_Poses.Length;
             if (m_Count < m_Poses.Length) m_Count++;
         }
@@ -100,10 +107,12 @@ namespace Game.World
             for (int k = 1; k <= m_Count; k++)
             {
                 int i = (m_Head - k + m_Poses.Length * 2) % m_Poses.Length;
-                if (now - m_Poses[i].time < minAge) continue;
-                pose = m_Poses[i];
-                var p = m_Base[i];
-                pose.position = new Vector3((float)(p.x + m_X.value), (float)(p.y + m_Y.value), (float)(p.z + m_Z.value));
+                ref var entry = ref m_Poses[i];
+                if (now - entry.recorded.time < minAge) continue;
+                pose = entry.recorded;
+                var p = pose.position;
+                pose.position = new Vector3((float)(p.x + entry.x.value), (float)(p.y + entry.y.value),
+                                            (float)(p.z + entry.z.value));
                 return true;
             }
             pose = default;
