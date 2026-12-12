@@ -7352,3 +7352,5 @@ Offline GIS i budżety 572 PASS, 1 FAIL (typologia BASE_M 1,39 vs 1,50).
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-bacieczki-polnoc-s25
 Raport częściowy i braki integracji w artifacts/odbior-bialystok-bacieczki-polnoc-s25/WYNIKI.md. Trwa oczekiwanie na heavy.
 Następnie: Get-Content artifacts/odbior-bialystok-bacieczki-polnoc-s25/region.log -Tail 10
+Odtworzono teren w izolacji
+Następnie w prywatnej kopii pod heavy: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-bacieczki-polnoc --context --refresh-restrictions
