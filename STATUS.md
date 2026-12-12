@@ -7348,3 +7348,5 @@ B-032 | 203/203 testy zielone. Raport i PNG w artifacts/codex-g8-rozpoznanie-s25
 Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g8-rozpoznanie-s25/WYNIKI.md
 
 odbior-bialystok-dojlidy-kolonia-s25 — offline 92 OK, 4 błędy (typologia, plan). Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-dojlidy-kolonia-s25
+
+odbior-bialystok-dojlidy-kolonia-s25 — NMT SHA zgodne, eksport w artifacts, styki W 9/9 E 8/8 N 6/6, S bez grafu. Dalej po przydziale heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -u C:\Users\matma\Documents\Claude\kamion\artifacts\odbior-bialystok-dojlidy-kolonia-s25\run.py
