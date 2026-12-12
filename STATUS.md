@@ -7370,3 +7370,6 @@ Dalej po zmianie sync_city: cmd /c C:\Users\matma\Documents\Claude\kamion\script
 
 B-997: sync_city sprawdza obiekt JSON i region przed rejestracją. Miasto 2/2, razem 265 OK, 2 błędy odtworzone na bazie (katalog i typologia).
 Dalej dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_region_catalog_0267.py::test_refresh_replaces_stale_derived_fields_and_set tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median
+
+B-044 (codex-g10-hala-s25) BLOKADA — brak game/Assets/_Generated/World i sceny Dojlid. Wersja redo 5_3, 6_2, 6_3 do potwierdzenia przez lidera. PlayMode i VQA UNVERIFIED.
+Po udostępnieniu importu przez lidera sprawdź: Get-ChildItem game/Assets/_Generated/World/bialystok-dojlidy -Recurse -File
