@@ -1,0 +1,100 @@
+{
+  "chunks_high": 64,
+  "chunks_low": 64,
+  "bytes_high": 466268448,
+  "bytes_low": 182305196,
+  "derived_bytes": 725133676,
+  "frame_count": 13,
+  "frame_peak_high": {
+    "by_category_high": {
+      "buildings": 83183,
+      "forest_hlod": 8045,
+      "furniture": 103490,
+      "props": 15667,
+      "roads": 90193,
+      "terrain": 755090,
+      "trees_lod1": 3932,
+      "trees_lod2": 11756
+    },
+    "by_category_low": {
+      "buildings": 20393,
+      "forest_hlod": 2534,
+      "furniture": 16241,
+      "props": 7555,
+      "roads": 90193,
+      "terrain": 195474,
+      "trees_lod2": 158
+    },
+    "camera": "lodowa-osowicze",
+    "materials_high": 75,
+    "materials_low": 75,
+    "tris_high": 1071356,
+    "tris_low": 332548
+  },
+  "frame_peak_low": {
+    "by_category_high": {
+      "buildings": 83183,
+      "forest_hlod": 8045,
+      "furniture": 103490,
+      "props": 15667,
+      "roads": 90193,
+      "terrain": 755090,
+      "trees_lod1": 3932,
+      "trees_lod2": 11756
+    },
+    "by_category_low": {
+      "buildings": 20393,
+      "forest_hlod": 2534,
+      "furniture": 16241,
+      "props": 7555,
+      "roads": 90193,
+      "terrain": 195474,
+      "trees_lod2": 158
+    },
+    "camera": "lodowa-osowicze",
+    "materials_high": 75,
+    "materials_low": 75,
+    "tris_high": 1071356,
+    "tris_low": 332548
+  },
+  "route": {
+    "length_m": 1034.06,
+    "points": 518,
+    "edges": [
+      "w145631564:2178985542-1399730990",
+      "w552414355:5421180740-2178985542",
+      "w552414355:4034543378-5421180740",
+      "w552414355:5421180737-4034543378",
+      "w552414355:2776405611-5421180737",
+      "w552414355:2274001659-2776405611",
+      "w218115064:2274001659-9582560786",
+      "w1363868390:9582560786-9582560788",
+      "w1363868389:9582560788-5421180733",
+      "w1363868388:5421180733-5421180732",
+      "w1363868387:5421180732-5421180725",
+      "w1363868386:5421180725-2256099545",
+      "w1363868385:2256099545-5421208882"
+    ],
+    "graph_nodes": [
+      "Bw145631564:2178985542-1399730990:0e",
+      "n2178985542",
+      "n5421180740",
+      "n4034543378",
+      "n5421180737",
+      "n2776405611",
+      "n2274001659",
+      "n9582560786",
+      "n9582560788",
+      "n5421180733",
+      "n5421180732",
+      "n5421180725",
+      "n2256099545",
+      "Bw1363868385:2256099545-5421208882:0e"
+    ]
+  },
+  "restriction_count": 0,
+  "consistency_by_kind": {
+    "lane_blind_end": 5
+  },
+  "consistency_on_route": []
+}

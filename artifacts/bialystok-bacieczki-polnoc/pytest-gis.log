@@ -1,0 +1,20 @@
+
+=================================== ERRORS ====================================
+________________ ERROR collecting tests/gis/test_d67_etap2.py _________________
+tests\gis\test_d67_etap2.py:29: in <module>
+    route = next(r for r in read_json(ROOT / "artifacts/codex-road-synthesis-s25/pomiary.json")["routes"]
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\gis\test_d67_etap2.py:21: in read_json
+    return json.loads(path.read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-bacieczki-polnoc-s25\\artifacts\\bialystok-bacieczki-polnoc\\offline\\artifacts\\codex-road-synthesis-s25\\pomiary.json'
+=========================== short test summary info ===========================
+ERROR tests/gis/test_d67_etap2.py - FileNotFoundError: [Errno 2] No such file...
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 27.96s

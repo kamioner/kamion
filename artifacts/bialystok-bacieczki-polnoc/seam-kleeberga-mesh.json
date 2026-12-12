@@ -1,0 +1,343 @@
+{
+  "calculation": "Road-collision surface at common graph easting and fixed northing offsets. A difference between offset samples includes local slope.",
+  "north_chunks": {
+    "0_7": {
+      "sha256": "759409b627da4cc5cdef2c822a8c3dee2625398c7b2e1e7e729e7d82b1cc6a84",
+      "matches_manifest": true
+    },
+    "1_7": {
+      "sha256": "ef88288a2870250bf81c54f7c3f1dcd86472c13748171620c8d006e839735197",
+      "matches_manifest": true
+    },
+    "2_7": {
+      "sha256": "8f95ce17bc397a3f240997eda00d64da2e4a1bd269a870bb91f2805b5557674a",
+      "matches_manifest": true
+    },
+    "3_7": {
+      "sha256": "8ad5d29d71a680581985f57b2c10e0c08a65d8b405a001b0fc273bea0f9dde54",
+      "matches_manifest": true
+    },
+    "4_7": {
+      "sha256": "2e2ad19e60462720a6bd24b8743054f33366d634397bd3315442edfc22ec6eaa",
+      "matches_manifest": true
+    },
+    "5_7": {
+      "sha256": "4b2893da1509ce19c451d0132d4303c77b95b7f10d9b31cc7ed325127c87f71e",
+      "matches_manifest": true
+    },
+    "6_7": {
+      "sha256": "78ce1a9db774f435fd0438e73447bb200e1397d7f2f05b46e340be5ecbf89956",
+      "matches_manifest": true
+    },
+    "7_7": {
+      "sha256": "7b085065e0908ba78c2a25309908476f50b3a23d3f68eda6bb724ec2fdc1d148",
+      "matches_manifest": true
+    }
+  },
+  "south_chunks": {
+    "0_0": {
+      "sha256": "0ce0fd1a4ef64a4ac6bef1e21dedcf711abdb5205186570d22983720553a417d",
+      "matches_manifest": true
+    },
+    "1_0": {
+      "sha256": "f3bb335fbbadc5cb002241be6ffa50dea40bd3d195f5348c0dc0ac51c55f8bab",
+      "matches_manifest": true
+    },
+    "2_0": {
+      "sha256": "f25c562218b6fbca6bb971ee1cfd603a6274d4f3be2f4f52b33139fa06a66d81",
+      "matches_manifest": true
+    },
+    "3_0": {
+      "sha256": "4a921be34ac00134caca2b7b4174f2729d21fe8dc399918df50159dbc7e27aaf",
+      "matches_manifest": true
+    },
+    "4_0": {
+      "sha256": "cba89273321033d0198d12bfa93457ac30021c4ac11994ccbce35768464dd4e7",
+      "matches_manifest": true
+    },
+    "5_0": {
+      "sha256": "8f30cfbc26a1d82cd12f79bb28ec35161a1aad2b6bc77ac9552f4997e96290ca",
+      "matches_manifest": true
+    },
+    "6_0": {
+      "sha256": "70f063f2e128a47223f109513bc6a4cfca2c667c9ec5cf948e53d488ef5314e6",
+      "matches_manifest": true
+    },
+    "7_0": {
+      "sha256": "16009d193e721f262831df1bd8e625e818e22c0b9b52c1be7fdc12c429e8f138",
+      "matches_manifest": true
+    }
+  },
+  "probes": [
+    {
+      "osm_way": 222579337,
+      "en": [
+        773131.4,
+        597247.0
+      ],
+      "heights": [
+        {
+          "offset_each_side_m": 0.02,
+          "north_m": 121.69964859719552,
+          "south_m": 121.69982881350298,
+          "abs_diff_m": 0.00018021630745579387
+        },
+        {
+          "offset_each_side_m": 0.5,
+          "north_m": 121.69091793617011,
+          "south_m": 121.69624627053264,
+          "abs_diff_m": 0.005328334362530995
+        },
+        {
+          "offset_each_side_m": 2.0,
+          "north_m": 121.66363462046463,
+          "south_m": 121.68505082374992,
+          "abs_diff_m": 0.02141620328528404
+        }
+      ]
+    },
+    {
+      "osm_way": 222579337,
+      "en": [
+        773354.92,
+        597247.0
+      ],
+      "heights": [
+        {
+          "offset_each_side_m": 0.02,
+          "north_m": 120.98963314651861,
+          "south_m": 120.9897957215014,
+          "abs_diff_m": 0.00016257498278093863
+        },
+        {
+          "offset_each_side_m": 0.5,
+          "north_m": 120.98163787344261,
+          "south_m": 120.98411570985637,
+          "abs_diff_m": 0.002477836413760315
+        },
+        {
+          "offset_each_side_m": 2.0,
+          "north_m": 120.95687445546024,
+          "south_m": 120.96636567346494,
+          "abs_diff_m": 0.009491218004697544
+        }
+      ]
+    },
+    {
+      "osm_way": 552414357,
+      "en": [
+        774610.69,
+        597247.0
+      ],
+      "heights": [
+        {
+          "offset_each_side_m": 0.02,
+          "north_m": 124.1449307859903,
+          "south_m": 124.11178121432964,
+          "abs_diff_m": 0.03314957166065824
+        },
+        {
+          "offset_each_side_m": 0.5,
+          "north_m": 124.1438180834796,
+          "south_m": 124.10673647689435,
+          "abs_diff_m": 0.03708160658524662
+        },
+        {
+          "offset_each_side_m": 2.0,
+          "north_m": 124.13173829568944,
+          "south_m": 124.09088892483464,
+          "abs_diff_m": 0.04084937085480078
+        }
+      ]
+    },
+    {
+      "osm_way": 562324322,
+      "en": [
+        774685.43,
+        597247.0
+      ],
+      "heights": [
+        {
+          "offset_each_side_m": 0.02,
+          "north_m": 125.11674586870045,
+          "south_m": 125.1048232791271,
+          "abs_diff_m": 0.011922589573345022
+        },
+        {
+          "offset_each_side_m": 0.5,
+          "north_m": 125.11263150009071,
+          "south_m": 125.07805091007657,
+          "abs_diff_m": 0.034580590014144263
+        },
+        {
+          "offset_each_side_m": 2.0,
+          "north_m": 125.09418630603619,
+          "south_m": 124.99438725679039,
+          "abs_diff_m": 0.09979904924580296
+        }
+      ]
+    },
+    {
+      "osm_way": 707108023,
+      "en": [
+        774590.91,
+        597247.0
+      ],
+      "heights": [
+        {
+          "offset_each_side_m": 0.02,
+          "north_m": 123.95368068366442,
+          "south_m": null,
+          "abs_diff_m": null
+        },
+        {
+          "offset_each_side_m": 0.5,
+          "north_m": 123.94472441222955,
+          "south_m": 123.94056073694986,
+          "abs_diff_m": 0.004163675279684753
+        },
+        {
+          "offset_each_side_m": 2.0,
+          "north_m": 123.91673606399443,
+          "south_m": 123.90917095288214,
+          "abs_diff_m": 0.007565111112299405
+        }
+      ]
+    },
+    {
+      "osm_way": 926255476,
+      "en": [
+        774423.42,
+        597247.0
+      ],
+      "heights": [
+        {
+          "offset_each_side_m": 0.02,
+          "north_m": 122.13103370454729,
+          "south_m": 122.13066884974195,
+          "abs_diff_m": 0.00036485480534054204
+        },
+        {
+          "offset_each_side_m": 0.5,
+          "north_m": 122.13159626956377,
+          "south_m": 122.12327715931276,
+          "abs_diff_m": 0.00831911025100851
+        },
+        {
+          "offset_each_side_m": 2.0,
+          "north_m": 122.13333514207086,
+          "south_m": 122.10017812672059,
+          "abs_diff_m": 0.0331570153502696
+        }
+      ]
+    },
+    {
+      "osm_way": 1328387309,
+      "en": [
+        774233.46,
+        597247.0
+      ],
+      "heights": [
+        {
+          "offset_each_side_m": 0.02,
+          "north_m": 118.90813542238894,
+          "south_m": 118.90802841604773,
+          "abs_diff_m": 0.00010700634121008079
+        },
+        {
+          "offset_each_side_m": 0.5,
+          "north_m": 118.91131636839965,
+          "south_m": 118.90921749443126,
+          "abs_diff_m": 0.0020988739683929225
+        },
+        {
+          "offset_each_side_m": 2.0,
+          "north_m": 118.92121421007748,
+          "south_m": 118.91220694963994,
+          "abs_diff_m": 0.009007260437542186
+        }
+      ]
+    },
+    {
+      "osm_way": 1328394164,
+      "en": [
+        774535.4,
+        597247.0
+      ],
+      "heights": [
+        {
+          "offset_each_side_m": 0.02,
+          "north_m": 123.48042600516482,
+          "south_m": 123.46457520103007,
+          "abs_diff_m": 0.015850804134743157
+        },
+        {
+          "offset_each_side_m": 0.5,
+          "north_m": 123.49012143983977,
+          "south_m": 123.44717039213727,
+          "abs_diff_m": 0.04295104770250191
+        },
+        {
+          "offset_each_side_m": 2.0,
+          "north_m": 123.52041967320012,
+          "south_m": 123.39018031268758,
+          "abs_diff_m": 0.13023936051254736
+        }
+      ]
+    },
+    {
+      "osm_way": 1431543734,
+      "en": [
+        774301.33,
+        597247.0
+      ],
+      "heights": [
+        {
+          "offset_each_side_m": 0.02,
+          "north_m": 119.8529163863143,
+          "south_m": 119.86398384781438,
+          "abs_diff_m": 0.011067461500076092
+        },
+        {
+          "offset_each_side_m": 0.5,
+          "north_m": 119.85242677452216,
+          "south_m": 119.86442700613712,
+          "abs_diff_m": 0.012000231614962331
+        },
+        {
+          "offset_each_side_m": 2.0,
+          "north_m": 119.8508967376716,
+          "south_m": 119.8655326651947,
+          "abs_diff_m": 0.014635927523102055
+        }
+      ]
+    },
+    {
+      "osm_way": 1445753753,
+      "en": [
+        774877.23,
+        597247.0
+      ],
+      "heights": [
+        {
+          "offset_each_side_m": 0.02,
+          "north_m": 127.85256801298685,
+          "south_m": 127.82458565883849,
+          "abs_diff_m": 0.027982354148363697
+        },
+        {
+          "offset_each_side_m": 0.5,
+          "north_m": 127.8662539865443,
+          "south_m": 127.8147053551473,
+          "abs_diff_m": 0.05154863139699728
+        },
+        {
+          "offset_each_side_m": 2.0,
+          "north_m": 127.90902265391298,
+          "south_m": 127.78382940611115,
+          "abs_diff_m": 0.12519324780183183
+        }
+      ]
+    }
+  ]
+}
