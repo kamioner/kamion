@@ -7333,3 +7333,6 @@ Dalej: git diff --stat 85a82251a codex-game-triage7-s25
 
 B-009 DK65-01: ADR 0358, kopia wejść i KRTG (20966 B) w artifacts/codex-g7-skrajnia-s25. Brak prefabu TRAKT.
 Dalej: dotnet test tools/nav-runner/Tests --filter FullyQualifiedName~NavTruckLimitsTests
+
+DK65-01: 167 ways PBF, 229 krawędzi, 184 × 4,50 m i 45 × 5 m. Eksport identyczny bajtowo.
+Dalej: dotnet test tools/nav-runner/Tests --filter FullyQualifiedName~NavTruckLimitsTests
