@@ -115,6 +115,9 @@ foreach ($record in $records) {
     }
     if ($copies.ContainsKey($rel)) {
         if ($copies[$rel].Record.sha256 -ne $record.sha256) { throw "Dwa różne SHA dla $rel." }
+        if ([long]$copies[$rel].Record.size_bytes -ne [long]$record.size_bytes) {
+            throw "Dwa różne rozmiary dla $rel."
+        }
         continue
     }
     $sourcePath = $verifiedBySha[$record.sha256]
