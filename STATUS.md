@@ -7358,3 +7358,6 @@ Następnie uruchom git diff --stat 0bc2fcda2 codex-game-triage9-s25
 ### B-017 · codex-g9-horyzont-s25
 Brak importu WorldC i prefabu Tractor4x2_TRAKT. VQA UNVERIFIED, shader bez zmian.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_horizon_0170.py
+
+B-017 · 90 PASS, 1 FAIL w typologii budynków (1,37 wobec 1,50 m). Brak reprodukcji wizualnej, bez zmian produkcyjnych.
+Po dostarczeniu importu C i kabiny sprawdź przed zajęciem slotu: Test-Path C:\Users\matma\Documents\Claude\kamion\artifacts\locks\PHONE_RUN
