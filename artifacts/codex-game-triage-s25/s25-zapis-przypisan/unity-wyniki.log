@@ -1,0 +1,113 @@
+editmode-20261211-105533.xml
+<test-run id="2" testcasecount="20" result="Failed(Child)" total="20" passed="14" failed="6" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-11 10:56:39Z" end-time="2026-12-11 10:56:40Z" duration="0,4331095"
+Passed Bindings_BadEmbeddedJsonKeepsGoodTuningOnBothLoads
+Failed Bindings_InvalidOverridesAreNotPartiallyRenamed("{\"bindings\":[{\"action\":\"DrivingKeyboard/LegacyParkingBrake\"")
+Failed Bindings_InvalidOverridesAreNotPartiallyRenamed("{\"bindings\":{\"action\":\"DrivingKeyboard/LegacyParkingBrake\"}}")
+Passed Bindings_KeepsKnownTuningAndDefaultsMissingFields("{\"stickExponent\":2}")
+Passed Bindings_KeepsKnownTuningAndDefaultsMissingFields("{\"schema\":7,\"stickExponent\":2,\"unknown\":{\"nested\":[1,true,\"a]b\"]}}")
+Failed Bindings_RenameOnlyBindingActionAndUseSavedKey(0,"","")
+Failed Bindings_RenameOnlyBindingActionAndUseSavedKey(1," ","  ")
+Failed Bindings_RenameOnlyBindingActionAndUseSavedKey(9,"\t","\n\t ")
+Failed Bindings_RenamesEscapedActionAndKeepsOtherTokensVerbatim
+Passed Bindings_UnusableFilesUseDefaultsAndKeepEvidence(null)
+Passed Bindings_UnusableFilesUseDefaultsAndKeepEvidence("")
+Passed Bindings_UnusableFilesUseDefaultsAndKeepEvidence("{\"schema\":1 \"stickExponent\":2}")
+Passed Bindings_UnusableFilesUseDefaultsAndKeepEvidence("{\"schema\":1,\"stickExponent\":2} trailing {}")
+Passed Bindings_UnusableFilesUseDefaultsAndKeepEvidence("{\"schema\":1,\"newField\":[{\"x\":]}]")
+Passed PcSettings_LoadsDefaultsAndKnownFields(null,False,False)
+Passed PcSettings_LoadsDefaultsAndKnownFields("",True,False)
+Passed PcSettings_LoadsDefaultsAndKnownFields("{\"volumes\":{\"master\":",True,False)
+Passed PcSettings_LoadsDefaultsAndKnownFields("{\"volumes\":{\"master\":0.5}} trailing {}",True,False)
+Passed PcSettings_LoadsDefaultsAndKnownFields("{\"volumes\":{\"master\":0.5}}",False,True)
+Passed PcSettings_LoadsDefaultsAndKnownFields("{\"schemaVersion\":9,\"volumes\":{\"master\":0.5,\"later\":true},\"extra\":[{}]}",False,True)
+editmode-20261211-225757.xml
+<test-run id="2" testcasecount="20" result="Failed(Child)" total="20" passed="17" failed="3" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-11 21:58:45Z" end-time="2026-12-11 21:58:46Z" duration="0,6211775"
+Passed Bindings_BadEmbeddedJsonKeepsGoodTuningOnBothLoads
+Passed Bindings_InvalidOverridesAreNotPartiallyRenamed("{\"bindings\":[{\"action\":\"DrivingKeyboard/LegacyParkingBrake\"")
+Passed Bindings_InvalidOverridesAreNotPartiallyRenamed("{\"bindings\":{\"action\":\"DrivingKeyboard/LegacyParkingBrake\"}}")
+Passed Bindings_KeepsKnownTuningAndDefaultsMissingFields("{\"stickExponent\":2}")
+Passed Bindings_KeepsKnownTuningAndDefaultsMissingFields("{\"schema\":7,\"stickExponent\":2,\"unknown\":{\"nested\":[1,true,\"a]b\"]}}")
+Failed Bindings_RenameOnlyBindingActionAndUseSavedKey(0,"","")
+Failed Bindings_RenameOnlyBindingActionAndUseSavedKey(1," ","  ")
+Failed Bindings_RenameOnlyBindingActionAndUseSavedKey(9,"\t","\n\t ")
+Passed Bindings_RenamesEscapedActionAndKeepsOtherTokensVerbatim
+Passed Bindings_UnusableFilesUseDefaultsAndKeepEvidence(null)
+Passed Bindings_UnusableFilesUseDefaultsAndKeepEvidence("")
+Passed Bindings_UnusableFilesUseDefaultsAndKeepEvidence("{\"schema\":1 \"stickExponent\":2}")
+Passed Bindings_UnusableFilesUseDefaultsAndKeepEvidence("{\"schema\":1,\"stickExponent\":2} trailing {}")
+Passed Bindings_UnusableFilesUseDefaultsAndKeepEvidence("{\"schema\":1,\"newField\":[{\"x\":]}]")
+Passed PcSettings_LoadsDefaultsAndKnownFields(null,False,False)
+Passed PcSettings_LoadsDefaultsAndKnownFields("",True,False)
+Passed PcSettings_LoadsDefaultsAndKnownFields("{\"volumes\":{\"master\":",True,False)
+Passed PcSettings_LoadsDefaultsAndKnownFields("{\"volumes\":{\"master\":0.5}} trailing {}",True,False)
+Passed PcSettings_LoadsDefaultsAndKnownFields("{\"volumes\":{\"master\":0.5}}",False,True)
+Passed PcSettings_LoadsDefaultsAndKnownFields("{\"schemaVersion\":9,\"volumes\":{\"master\":0.5,\"later\":true},\"extra\":[{}]}",False,True)
+editmode-20261212-004426.xml
+<test-run id="2" testcasecount="20" result="Failed(Child)" total="20" passed="17" failed="3" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-11 23:58:43Z" end-time="2026-12-11 23:58:43Z" duration="0,5969153"
+Passed Bindings_BadEmbeddedJsonKeepsGoodTuningOnBothLoads
+Passed Bindings_InvalidOverridesAreNotPartiallyRenamed("{\"bindings\":[{\"action\":\"DrivingKeyboard/LegacyParkingBrake\"")
+Passed Bindings_InvalidOverridesAreNotPartiallyRenamed("{\"bindings\":{\"action\":\"DrivingKeyboard/LegacyParkingBrake\"}}")
+Passed Bindings_KeepsKnownTuningAndDefaultsMissingFields("{\"stickExponent\":2}")
+Passed Bindings_KeepsKnownTuningAndDefaultsMissingFields("{\"schema\":7,\"stickExponent\":2,\"unknown\":{\"nested\":[1,true,\"a]b\"]}}")
+Failed Bindings_RenameOnlyBindingActionAndUseSavedKey(0,"","")
+Failed Bindings_RenameOnlyBindingActionAndUseSavedKey(1," ","  ")
+Failed Bindings_RenameOnlyBindingActionAndUseSavedKey(9,"\t","\n\t ")
+Passed Bindings_RenamesEscapedActionAndKeepsOtherTokensVerbatim
+Passed Bindings_UnusableFilesUseDefaultsAndKeepEvidence(null)
+Passed Bindings_UnusableFilesUseDefaultsAndKeepEvidence("")
+Passed Bindings_UnusableFilesUseDefaultsAndKeepEvidence("{\"schema\":1 \"stickExponent\":2}")
+Passed Bindings_UnusableFilesUseDefaultsAndKeepEvidence("{\"schema\":1,\"stickExponent\":2} trailing {}")
+Passed Bindings_UnusableFilesUseDefaultsAndKeepEvidence("{\"schema\":1,\"newField\":[{\"x\":]}]")
+Passed PcSettings_LoadsDefaultsAndKnownFields(null,False,False)
+Passed PcSettings_LoadsDefaultsAndKnownFields("",True,False)
+Passed PcSettings_LoadsDefaultsAndKnownFields("{\"volumes\":{\"master\":",True,False)
+Passed PcSettings_LoadsDefaultsAndKnownFields("{\"volumes\":{\"master\":0.5}} trailing {}",True,False)
+Passed PcSettings_LoadsDefaultsAndKnownFields("{\"volumes\":{\"master\":0.5}}",False,True)
+Passed PcSettings_LoadsDefaultsAndKnownFields("{\"schemaVersion\":9,\"volumes\":{\"master\":0.5,\"later\":true},\"extra\":[{}]}",False,True)
+editmode-20261212-034119.xml
+<test-run id="2" testcasecount="20" result="Failed(Child)" total="20" passed="19" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-12 03:01:10Z" end-time="2026-12-12 03:01:10Z" duration="0,4647313"
+Passed Bindings_BadEmbeddedJsonKeepsGoodTuningOnBothLoads
+Passed Bindings_InvalidOverridesAreNotPartiallyRenamed("{\"bindings\":[{\"action\":\"DrivingKeyboard/LegacyParkingBrake\"")
+Passed Bindings_InvalidOverridesAreNotPartiallyRenamed("{\"bindings\":{\"action\":\"DrivingKeyboard/LegacyParkingBrake\"}}")
+Passed Bindings_KeepsKnownTuningAndDefaultsMissingFields("{\"stickExponent\":2}")
+Passed Bindings_KeepsKnownTuningAndDefaultsMissingFields("{\"schema\":7,\"stickExponent\":2,\"unknown\":{\"nested\":[1,true,\"a]b\"]}}")
+Failed Bindings_RenameOnlyBindingActionAndUseSavedKey(0,"","")
+Passed Bindings_RenameOnlyBindingActionAndUseSavedKey(1," ","  ")
+Passed Bindings_RenameOnlyBindingActionAndUseSavedKey(9,"\t","\n\t ")
+Passed Bindings_RenamesEscapedActionAndKeepsOtherTokensVerbatim
+Passed Bindings_UnusableFilesUseDefaultsAndKeepEvidence(null)
+Passed Bindings_UnusableFilesUseDefaultsAndKeepEvidence("")
+Passed Bindings_UnusableFilesUseDefaultsAndKeepEvidence("{\"schema\":1 \"stickExponent\":2}")
+Passed Bindings_UnusableFilesUseDefaultsAndKeepEvidence("{\"schema\":1,\"stickExponent\":2} trailing {}")
+Passed Bindings_UnusableFilesUseDefaultsAndKeepEvidence("{\"schema\":1,\"newField\":[{\"x\":]}]")
+Passed PcSettings_LoadsDefaultsAndKnownFields(null,False,False)
+Passed PcSettings_LoadsDefaultsAndKnownFields("",True,False)
+Passed PcSettings_LoadsDefaultsAndKnownFields("{\"volumes\":{\"master\":",True,False)
+Passed PcSettings_LoadsDefaultsAndKnownFields("{\"volumes\":{\"master\":0.5}} trailing {}",True,False)
+Passed PcSettings_LoadsDefaultsAndKnownFields("{\"volumes\":{\"master\":0.5}}",False,True)
+Passed PcSettings_LoadsDefaultsAndKnownFields("{\"schemaVersion\":9,\"volumes\":{\"master\":0.5,\"later\":true},\"extra\":[{}]}",False,True)
+editmode-20261212-064859.xml
+<test-run id="2" testcasecount="20" result="Passed" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-12 05:51:53Z" end-time="2026-12-12 05:51:54Z" duration="0,638065"
+Passed Bindings_BadEmbeddedJsonKeepsGoodTuningOnBothLoads
+Passed Bindings_InvalidOverridesAreNotPartiallyRenamed("{\"bindings\":[{\"action\":\"DrivingKeyboard/LegacyParkingBrake\"")
+Passed Bindings_InvalidOverridesAreNotPartiallyRenamed("{\"bindings\":{\"action\":\"DrivingKeyboard/LegacyParkingBrake\"}}")
+Passed Bindings_KeepsKnownTuningAndDefaultsMissingFields("{\"stickExponent\":2}")
+Passed Bindings_KeepsKnownTuningAndDefaultsMissingFields("{\"schema\":7,\"stickExponent\":2,\"unknown\":{\"nested\":[1,true,\"a]b\"]}}")
+Passed Bindings_RenameOnlyBindingActionAndUseSavedKey(0,"","")
+Passed Bindings_RenameOnlyBindingActionAndUseSavedKey(1," ","  ")
+Passed Bindings_RenameOnlyBindingActionAndUseSavedKey(9,"\t","\n\t ")
+Passed Bindings_RenamesEscapedActionAndKeepsOtherTokensVerbatim
+Passed Bindings_UnusableFilesUseDefaultsAndKeepEvidence(null)
+Passed Bindings_UnusableFilesUseDefaultsAndKeepEvidence("")
+Passed Bindings_UnusableFilesUseDefaultsAndKeepEvidence("{\"schema\":1 \"stickExponent\":2}")
+Passed Bindings_UnusableFilesUseDefaultsAndKeepEvidence("{\"schema\":1,\"stickExponent\":2} trailing {}")
+Passed Bindings_UnusableFilesUseDefaultsAndKeepEvidence("{\"schema\":1,\"newField\":[{\"x\":]}]")
+Passed PcSettings_LoadsDefaultsAndKnownFields(null,False,False)
+Passed PcSettings_LoadsDefaultsAndKnownFields("",True,False)
+Passed PcSettings_LoadsDefaultsAndKnownFields("{\"volumes\":{\"master\":",True,False)
+Passed PcSettings_LoadsDefaultsAndKnownFields("{\"volumes\":{\"master\":0.5}} trailing {}",True,False)
+Passed PcSettings_LoadsDefaultsAndKnownFields("{\"volumes\":{\"master\":0.5}}",False,True)
+Passed PcSettings_LoadsDefaultsAndKnownFields("{\"schemaVersion\":9,\"volumes\":{\"master\":0.5,\"later\":true},\"extra\":[{}]}",False,True)
+playmode-20261212-040116.xml
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-12 03:02:09Z" end-time="2026-12-12 03:02:12Z" duration="2,6315187"
+Passed Boot_OpensKeyboardAndGamepadBindings
