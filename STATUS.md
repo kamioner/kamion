@@ -7275,3 +7275,6 @@ Lider: git diff --stat 1a6bc9c24 codex-game-triage4-s25
 
 B-158 | 3d783ddadf0d | Offline: 13 wpisów, 0 aktywnych. Kopia: Find wybiera pierwszy duplikat, ? = W, puste ID na liście.
 Następny krok: Get-Content game/Assets/_Project/UI/Navigation/NavTrip.cs | Select-String 'SideDir|NavTripsData'
+
+B-158 | Walidacja po deserializacji i ochrona konstruktora. Kopia 13 -> 9, czysty katalog 13, aktywne 0.
+Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/NavTripTests.cs | Select-String CargoCatalog
