@@ -7309,3 +7309,5 @@ Gotowe 15 kart w artifacts/codex-game-triage6-s25/zadania. Pliki istniejące i n
 Następny krok — Get-ChildItem artifacts/codex-game-triage6-s25/zadania/*.md | Measure-Object
 Zweryfikowano 15 ID, 105 par bez kolizji i 36 ścieżek. Raport i dowody w artifacts/codex-game-triage6-s25.
 Następny krok lidera — git diff --stat 556f1c590 codex-game-triage6-s25
+B-106: HEAD = main 37ae4ff05. ADR 0157, brak wspólnego pomiaru po powrocie do kabiny. Brak TRAKT, dostępne dane i audio zestawu testowego.
+Następny krok — Get-Content game/Assets/_Project/Tests/PlayMode/TyreScrubTests.cs
