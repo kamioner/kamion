@@ -7376,3 +7376,6 @@ Po dodaniu porównania size_bytes: cmd /c C:\Users\matma\Documents\Claude\kamion
 
 B-999: porównanie size_bytes, regresja 3/3 PASS. GIS 76/77, mediana 1,37 zamiast 1,50 także bez poprawki.
 Lider: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median
+
+B-248 db3733f3d | Deska i HUD czytają flagę trzech obwodów. Brak lokalnego Win64 i prefabu TRAKT.
+Dalej: Get-Content tools/physics-runner/Sim/Drivers.cs
