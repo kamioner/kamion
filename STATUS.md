@@ -7317,3 +7317,5 @@ B-060 Korekta wnętrza obniżonej czaszy, MAE w symulacji 0,1589°, maksimum bez
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_forest_0187.py
 B-060 Test dominanty i luki, las 13/13, bramki 77/77.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-g6-okap-krywlany-s25/plot.py
+B-060 Profil i raport offline w artifacts/codex-g6-okap-krywlany-s25. Odbiór PC po redo lidera.
+Następnie: Get-Content artifacts/codex-g6-okap-krywlany-s25/WYNIKI.md
