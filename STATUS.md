@@ -7386,3 +7386,7 @@ Lider: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 ## codex-game-triage11-s25 · filtr
 253 ID minus 150 z tabel fal 1–10 daje 103 do oceny. Po kontroli kodu wybieram narzędzia offline, bez odbiorów regionalnych.
 Następny krok po zapisaniu kart: git status --short --ignored artifacts/codex-game-triage11-s25
+
+## codex-game-triage11-s25 · przekazanie
+15 kart offline, 30 rozłącznych ścieżek, 15 sprawdzonych linków. GIS 76/77, znana różnica mediany B-typology w test_typology_0238.py:524.
+Następny krok: git diff --stat ee6fe09be codex-game-triage11-s25
