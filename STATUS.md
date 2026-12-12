@@ -7317,3 +7317,5 @@ B-030 SE obrys 7,26 → 6,29 m od osi przy s=3 m. NW bez potwierdzonego odchylen
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_andersa_bay_ends.py
 Test obrysów + aprons 3/3. Przekroje 3/65 bez szczelin, przy 35 m istniejący zakład gore 0,06 m bez zmian.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-030 77/77 bramek. Kontrola całego NW. Zakład środka zgodny z GORE_OVERLAP_M. VQA/Win64 UNVERIFIED, brak prefabu i świata Unity.
+Lider po sprawdzeniu PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g6-koncowki-zatoki-s25

@@ -27,6 +27,10 @@ def test_andersa_bay_ends():
     polygons = [shapely.Polygon(r["polygon_en"]) for r in ends]
     assert all(p.is_valid for p in polygons)
     assert polygons[0].disjoint(polygons[1])
+    # ADR 0110 NW outline, unchanged within ORTO resolution.
+    assert polygons[1].equals(shapely.Polygon([
+        (-122, -313.08), (-98, -332.38), (-96.5, -331), (-96.5, -316), (-114, -313), (-122, -309.5)
+    ]))
     # Previous SE footprint (37ae4ff05). Only expand in the P-7a entry taper.
     old = shapely.Polygon([(-66, -356.9), (-48, -368.95), (-46, -368), (-46, -358), (-66, -350)])
     taper = shapely.Polygon([a + s * along + d * right for s, d in
