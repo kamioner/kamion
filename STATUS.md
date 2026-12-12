@@ -7425,3 +7425,6 @@ Dalej: git apply --check C:\Users\matma\Documents\Claude\kamion\artifacts\codex-
 
 S25 build_region offline dla 6/6 kafli. 36/36 zgodnych SHA w regions.csv. Patch z 60 plikami bez usunięć, bez zapisu w docelowym generated. Trwa oczekiwanie heavy.
 Dalej: git apply --check artifacts/codex-bialystok-produkty-s25/manifesty.patch
+
+S25 bialystok-bacieczki-dobrzyniewo build_world offline i export-route zakończone w recovery/0. Logi C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty-s25.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty-s25/0-world.log -Tail 5
