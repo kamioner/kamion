@@ -7390,3 +7390,7 @@ Następny krok po zapisaniu kart: git status --short --ignored artifacts/codex-g
 ## codex-game-triage11-s25 · przekazanie
 15 kart offline, 30 rozłącznych ścieżek, 15 sprawdzonych linków. GIS 76/77, znana różnica mediany B-typology w test_typology_0238.py:524.
 Następny krok: git diff --stat ee6fe09be codex-game-triage11-s25
+
+## B-200 — próba przed
+4/4 przypadki wykryły pozostawienie syntetycznego NMT. Log w artifacts/codex-g11-profil-s25/przed.log.
+Dalej po zmianie profilera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/worldgen/tests/test_g11_200.py
