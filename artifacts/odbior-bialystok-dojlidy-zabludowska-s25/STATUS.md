@@ -10,3 +10,6 @@ Następnie ‚pwsh scripts/unity-slot.ps1 -Status -Pool heavy’
 Raport offline i 4 referencje z atrybucją, trwa kolejka heavy  
 Następnie ‚Get-Content artifacts/odbior-bialystok-dojlidy-zabludowska-s25/WYNIKI.md’
 
+Trasa OK 24 węzły, uzupełniono PRG w prywatnej kopii po błędzie generatora  
+Następnie ‚pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-dojlidy-zabludowska-s25’
+
