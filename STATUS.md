@@ -7397,3 +7397,6 @@ Następny krok po poprawce: cmd /c C:\Users\matma\Documents\Claude\kamion\script
 B-1003 | Diagnostyka pełnej odległości i strony styku bez zmiany JSON. Testy celowane 5/5, budżety 76/77.
 test_base_m_is_the_measured_median także na bazie 1,37 m vs 1,50 m. Raport artifacts/codex-b1003-s25/WYNIKI.md.
 Następny krok lidera: git show codex-b1003-s25 -- tools/worldgen/streaming/route_links.py
+
+B-210 | Odczytano plan i patch bez zastosowania. Kafle 07–09 przesuwają się o 32 m E, NMPT ma dwa układy wysokości.
+Następny krok po implementacji — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_g11_210.py
