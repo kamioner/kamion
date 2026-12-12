@@ -7298,3 +7298,5 @@ B-182 baza b8f0a527ec35: runner 4/4, drugi rebase 0,5 → 0,5, koniec A 959/1. B
 Następny krok: rg -n 'photoCoverage|clearCover|CloudTilePhase' game/Assets/_Project/Rendering/Runtime/Sky
 B-182: dodano dwa przypadki EditMode A–B–A (1 i 3 s), kontrola tekstury i krycia. Runner 4/4 po zmianie, CSV identyczny.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g5-chmury-s25
+B-182: GIS 77/77, obejrzano wykres przebiegów, Unity UNVERIFIED (5/5 heavy zajęte, brak prefabu do VQA).
+Następny krok po sprawdzeniu PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter WorldStreamerHook0273Tests.CloudReturn
