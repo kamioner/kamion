@@ -7396,3 +7396,6 @@ Dalej: Get-Content tools/worldgen/wave_preflight.py | Select-Object -Skip 192 -F
 
 B-199 profiler i konflikt przypięć. 2 testy OK, 29 + 19 B, ponownie 10 B. Obie referencje przywrócone.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_g11_199.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-199 raport WYNIKI.md. 78 OK, 1 błąd typologii również w izolacji (1,37 vs 1,5 m). Poza zakresem.
+Dalej dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median
