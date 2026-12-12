@@ -7240,3 +7240,5 @@ pwsh -File artifacts/bialystok-bacieczki-dobrzyniewo/private.ps1
 pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-bacieczki-dobrzyniewo-s25
 0379 — porównano grafy, 6 par S i 1 W, ADR. Po uzyskaniu slotu
 & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B artifacts/bialystok-bacieczki-dobrzyniewo/offline/tools/worldgen/roads/build_world.py --region bialystok-bacieczki-dobrzyniewo --check-route
+0379 — 128 GLB chunk, trasa 2141 m, 1071 punktów. Kopia świata w artifacts. Następnie
+pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-bacieczki-dobrzyniewo-s25
