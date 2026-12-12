@@ -7330,3 +7330,6 @@ Dalej: Get-ChildItem artifacts/codex-game-triage7-s25/zadania/*.md
 
 Triage7 | Karty e50d1cdc0, raport i log. Zgodność SHA 17 plików w katalogu dowodów. Unity i PNG poza triage.
 Dalej: git diff --stat 85a82251a codex-game-triage7-s25
+
+B-099 · Kopia wejść C z HEAD i zachowany KRTG v2 (SHA256 6d950ded…).
+Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/codex-g7-pasy-gps-s25/src/tools/worldgen/navgraph/build_route_graph.py --region bialystok-industrial-c --out-dir artifacts/codex-g7-pasy-gps-s25/run1
