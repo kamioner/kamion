@@ -1,0 +1,7 @@
+check-route 0 2.9131877 s tools/worldgen/roads/build_world.py --region bialystok-dojlidy-solniczki --check-route
+world 0 773.5081557 s tools/worldgen/roads/build_world.py --region bialystok-dojlidy-solniczki --context --refresh-restrictions
+export 0 3.8958366 s scripts/export-route.py --region bialystok-dojlidy-solniczki
+report 0 9.3581121 s tools/worldgen/qa_report.py --region bialystok-dojlidy-solniczki
+top 0 6.1841833 s tools/worldgen/qa/junction_topview.py --region bialystok-dojlidy-solniczki --out C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-dojlidy-solniczki-s25/artifacts/bialystok-dojlidy-solniczki/junctions
+edge 0 0.6413054 s tools/worldgen/qa/edge_closures_check.py bialystok-dojlidy-solniczki
+obstacles 1 0.5505179 s tools/worldgen/qa/route_obstacles.py --tiles bialystok-dojlidy-solniczki --out C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-dojlidy-solniczki-s25/artifacts/bialystok-dojlidy-solniczki/route_obstacles.json

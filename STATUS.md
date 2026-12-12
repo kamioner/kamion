@@ -7247,3 +7247,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-do
 
 bialystok-dojlidy-solniczki — końce trasy N/S i 3 kadry QA z grafu.
 Dalej: pwsh -File artifacts/bialystok-dojlidy-solniczki/world.ps1
+
+bialystok-dojlidy-solniczki — świat w izolacji 773,51 s, trasa 25 węzłów, 1043 punkty. Brakuje route_links.json w kopii QA.
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/bialystok-dojlidy-solniczki/offline.py tools/worldgen/qa/route_obstacles.py --tiles bialystok-dojlidy-solniczki --out C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-dojlidy-solniczki-s25/artifacts/bialystok-dojlidy-solniczki/route_obstacles.json
