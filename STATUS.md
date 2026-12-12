@@ -7355,3 +7355,6 @@ Dalej po slocie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\
 
 Prywatna mapa wysokości zgodna SHA-256 z build_manifest. Trwa oczekiwanie FIFO.
 Po przydziale: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/odbior-bialystok-zawady-zachod-s25/lab/tools/worldgen/roads/build_world.py --region bialystok-zawady-zachod
+
+Slot heavy przydzielony. test_bialystok_full 2/2.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/odbior-bialystok-zawady-zachod-s25/lab/tools/worldgen/roads/build_world.py --region bialystok-zawady-zachod
