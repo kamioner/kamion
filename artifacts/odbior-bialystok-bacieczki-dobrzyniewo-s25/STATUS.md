@@ -4,3 +4,4 @@ Przygotowano izolowaną kopię wejść pod artifacts w run. Katalogi wyjściowe 
 Następny krok po przydziale heavy — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/odbior-bialystok-bacieczki-dobrzyniewo-s25/run/tools/worldgen/roads/build_world.py --region bialystok-bacieczki-dobrzyniewo --context
 GIS 97 PASS, 3 FAIL. Mediana bez kafla 1,38 m, z kaflem 1,37 m. Dwa błędy DW678. Nie zmieniano testów ani danych wspólnych.
 Następny krok — pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+Raport offline i 24 pary skopiowane. Oczekiwanie na slot. Następny krok — pwsh scripts/unity-slot.ps1 -Status -Pool heavy
