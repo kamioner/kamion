@@ -7356,3 +7356,7 @@ Następny krok — Get-Content artifacts/codex-regen-generatory-s25/dw676-supras
 ### codex-regen-generatory-s25 · knyszyn-w after
 VQA High clear i overcast, 4 PNG w screens/knyszyn-w/after.
 Następny krok — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/knyszyn-w/after -Recurse -Filter *.png
+
+### codex-regen-generatory-s25 · knyszyn-w before
+VQA High clear i overcast, 4 PNG w screens/knyszyn-w/before.
+Następny krok — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/knyszyn-w/before -Recurse -Filter *.png
