@@ -7382,3 +7382,5 @@ Audyt db3733f3d. Katalog 13 deklaracji, 0 zatwierdzonych. Brak prefabu Tractor4x
 Następnie `rg 'Cargo|TripButton' game/Assets/_Project/UI/Navigation/NavText.cs` i aktualizacja §2.7 oraz próby PlayMode.
 §2.7 i NavTripTests obejmują zmianę naczepy, ponowny skan, zwykłe cele i komunikat po utracie trasy. Bez zmian dostępności.
 Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b159-przewoz` po kontroli PHONE_RUN.
+Win64 37/38. Syntetyczny kierunek NaN odrzucał skan w OfferPoseIsCurrent. Kierunek teraz z geometrii odcinka. GIS 76/77, mediana 1,37 m (test_typology_0238).
+Po PHONE_RUN i slocie heavy ponów `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter NavTripTests`.

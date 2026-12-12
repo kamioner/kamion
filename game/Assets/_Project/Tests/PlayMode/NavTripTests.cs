@@ -294,11 +294,13 @@ namespace Game.Tests
             Assert.GreaterOrEqual(bridge, 0);
             var from = road.NodePos[road.EdgeFrom[bridge]];
             var to = road.NodePos[road.EdgeTo[bridge]];
+            // The live offer scan checks the heading delta even while the map is paused.
+            float heading = Mathf.Atan2(to.x - from.x, to.y - from.y) * Mathf.Rad2Deg;
             var pickup = Vector2.Lerp(from, to, 0.25f);
             var goal = Vector2.Lerp(from, to, 0.75f);
             nav.Truck.HeightCm = 370;
             nav.Truck.WeightCt = 1200;
-            nav.SetPoseForTest(pickup, float.NaN, 0f);
+            nav.SetPoseForTest(pickup, heading, 0f);
 
             PlayerPrefs.SetString(NavigationService.TripPref, "-");
             var follower = NavStreamFollower.Install(host, nav, null, truck.transform);
@@ -322,7 +324,7 @@ namespace Game.Tests
             int offers = nav.TripIds.Count(id => id == offerId);
             bool globalTile = Application.CanStreamedLevelBeLoaded(RegionScenes.TileSceneNameFor(region, streamer.contentTier));
             Debug.Log($"[B-154] pickup={pickup} goal={goal} radius={job.pickupRadiusM} m " +
-                $"start={streamer.Policy.StateOf(current)} globalTile={globalTile} syntheticOffers={offers}");
+                $"start={streamer.Policy.StateOf(current)} globalTile={globalTile} syntheticOffers={offers} status={nav.CargoOfferStatus}");
             Assert.AreEqual(1, offers, "the current start scene provides the pickup tile");
 
             var tripButton = full.GetComponentsInChildren<Button>().Single(button => button.name == "Trip");
@@ -336,11 +338,11 @@ namespace Game.Tests
             tripButton.onClick.Invoke();
             Assert.AreEqual(ordinaryId, nav.Trip.Id, "stale offer is rejected after uncoupling");
             truck.ConnectTrailer(trailer, true);
-            nav.SetPoseForTest(pickup + Vector2.right * 6f, float.NaN, 0f);
+            nav.SetPoseForTest(pickup + Vector2.right * 6f, heading, 0f);
             tripButton.onClick.Invoke();
             Assert.AreEqual(ordinaryId, nav.Trip.Id, "stale offer is rejected outside the pickup radius");
 
-            nav.SetPoseForTest(pickup, float.NaN, 0f);
+            nav.SetPoseForTest(pickup, heading, 0f);
             tripButton.onClick.Invoke();
             Assert.AreEqual(offerId, nav.Trip.Id);
             nav.StepTripForTest();
@@ -371,13 +373,13 @@ namespace Game.Tests
             full.Close();
 
             truck.ConnectTrailer(trailer, true);
-            nav.SetPoseForTest(pickup + Vector2.right * 6f, float.NaN, 0f);
+            nav.SetPoseForTest(pickup + Vector2.right * 6f, heading, 0f);
             full.Open();
             CollectionAssert.AreEqual(ordinary, nav.TripIds);
             Assert.AreEqual(NavText.CargoOutside, OfferText());
             full.Close();
 
-            nav.SetPoseForTest(pickup, float.NaN, 0f);
+            nav.SetPoseForTest(pickup, heading, 0f);
             full.Open();
             for (int i = 0; i < 10 && nav.TripChoicesPlanning; i++) yield return null;
             Assert.IsFalse(nav.TripChoicesPlanning);
