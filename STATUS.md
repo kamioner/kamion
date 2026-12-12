@@ -7281,3 +7281,6 @@ Dalej audyt osprzętu i kontrola ujęcia. cmd /c C:\Users\matma\Documents\Claude
 
 B-153 · GUGiK 2025 i OSM potwierdzają dwa pierwsze maszty. Dodano 2 wysięgniki ze stężeniami i 2 pasy podsypki. 86/86 testów GIS.
 Następnie końcowa plansza i profil. cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-g4-kapa-biebrza-s25/render.py po
+
+B-153 · Odbiór offline 834618caf względem 3d783ddad. Prześwit 204/441 → 0/441, min. zakład 39,99 mm. Identyczne skróty siatek drogi, kolizji, słupków, grodzic i kratownic. Unity UNVERIFIED.
+Lider po imporcie 09 i przywróceniu TRAKT, pod slotem heavy. pwsh scripts/visual-qa.ps1 -Scene WorldC -Tier High -Lighting clear
