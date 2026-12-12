@@ -7256,3 +7256,6 @@ Następny krok: Get-Content artifacts/s25-g3-anulowanie-gps/WYNIKI.md -Encoding 
 
 B-102 | 092d75bec63f9fb220541c5949dbab42acc19908. Sprawdzono ADR 0150 i 0168 oraz bazę #12. W worktree 0 plików Kamion.exe. Odsłuch UNVERIFIED.
 Następny krok: git diff c4ba86cd503d HEAD -- game/Assets/_Project/Core/Navigation/NavVoicePlayer.cs
+
+B-102 | Próba C# offline na #12 i 092d75bec. 3 i 5 zapowiedzi, 2 przypadki starego Play po zmianie wskazania na każdej wersji. Dowód probe.log, bez audio.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
