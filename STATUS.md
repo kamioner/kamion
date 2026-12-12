@@ -7446,3 +7446,5 @@ Następny krok lidera: Get-Content artifacts/codex-backlog-r313-s25/WYNIKI.md
 ## codex-g13-przyciecia-s25 · B-252
 Przed zmianą 273 testy zielone. Brakuje przejścia od dodatniej wartości przez puste pole do zera w jednej serii.
 Następny krok po dodaniu regresji — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/pcperf/tests/test_wave13_przyciecia.py
+Regresja CPU 4% → brak → 0% przeszła w obu wariantach (P0 i P8). Razem 275 testów zielonych, przykłady JSON w artifacts/g13-przyciecia-s25.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
