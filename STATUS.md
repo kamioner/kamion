@@ -7354,3 +7354,6 @@ Fala 9 | 15 kart, 7 S i 8 M. Wspólne pliki administracyjne poza zakresem kodu.
 Następnie uruchom Get-ChildItem artifacts/codex-game-triage9-s25/zadania/*.md
 Fala 9 | Raport i 15 kart zweryfikowane, 26 ścieżek rozłącznych. GIS 76/77, szczegóły w raporcie.
 Następnie uruchom git diff --stat 0bc2fcda2 codex-game-triage9-s25
+
+G9 B-061 | 6_2 i 6_3 zgodne z manifestem, trzy sygnały GIS, brak sceny i TRAKT. Przejazd UNVERIFIED.
+Następnie: Get-Content game/Assets/_Project/Gameplay/DrivingLabBootstrap.cs
