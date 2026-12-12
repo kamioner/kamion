@@ -7275,3 +7275,6 @@ Lider: git diff --stat 1a6bc9c24 codex-game-triage4-s25
 
 B-092 | 3d783ddadf0d. ADR 0043 i D27 już wdrożone, brak różnic w trzech plikach względem 1a6bc9c24. Brak prefabu, VQA UNVERIFIED.
 Następny krok: Get-Content game/Assets/_Project/Rendering/Settings/Lighting/LP_LowSun.asset
+
+B-092 | 140 próbek offline EV15. Δaz 180°, el 3°, WB0 RGB/Y 1,125001 / 0,988307 / 0,747748 zgodne z ADR 0043. Bez podstaw do zmiany obrazu.
+Następny krok: Get-Content game/Assets/_Project/Tests/EditMode/SkyModelTests.cs
