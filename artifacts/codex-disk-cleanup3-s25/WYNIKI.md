@@ -56,3 +56,11 @@ Bajty logiczne, bez dowiązań i nazw chronionych. Library wliczone w worktree. 
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g8-start-s8-s25\game\Library 2259264229 B
 - D:\kamion-archive 32161422455 B
 - D:\kamion-backup 92643203977 B
+
+## Usunięte zarejestrowane worktree na C (rozmiar przed)
+D bez kwalifikujących się worktree. Gałęzie zachowane.
+- codex-b997-s25 4936243246 B
+- codex-backlog-r310-s25 4936315293 B
+- codex-bialystok-plan2-s25 4937897663 B
+- codex-game-triage10-s25 4935968608 B
+- research-bialystok-ulice-s25 4954907227 B
