@@ -49,6 +49,15 @@ namespace PhysicsRunner.Tests
                         Check("stop_distance_m", speed * duration / 2);
         }
 
+        [Fact]
+        public void ReleasedPedalCannotJoinTwoManoeuvres()
+        {
+            var run = TwoStops();
+            run.Samples.RemoveRange(6, 5); // Release at half speed instead of finishing the first stop.
+            foreach (string metric in new[] { "stop_distance_m", "mfdd_ms2" })
+                Assert.True(double.IsNaN(Metrics.Compute(run, metric, 0, 0)));
+        }
+
         [Theory]
         [InlineData(5, 9)]
         [InlineData(10.5, 15)]

@@ -7315,3 +7315,6 @@ Dalej po zmianie Metrics.cs: dotnet test tools/physics-runner/Tests -c Release -
 
 B-247 | Obie metryki wymagają pełnego zatrzymania w oknie. 8/8 testów, 28/28 scenariuszy, 163/163 kontroli.
 Dalej: dotnet test tools/physics-runner/Tests -c Release
+
+B-247 | .NET 430/430, po dodaniu próby przerwania 9/9 testów okien. GIS 77/77. Raport w artifacts/codex-g6-drugie-hamowanie-s25/WYNIKI.md.
+Lider: dotnet test tools/physics-runner/Tests -c Release --filter FullyQualifiedName~BrakeWindowTests
