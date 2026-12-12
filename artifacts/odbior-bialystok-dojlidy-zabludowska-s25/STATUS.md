@@ -16,3 +16,6 @@ Następnie ‚pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bia
 build_world 953 s, eksport 818 punktów 1634 m, 4 ostrzeżenia na trasie  
 Następnie ‚Get-Content scripts/import-region.ps1’
 
+Import Win64 OK, High 209,9 MB i Low 90,9 MB  
+Następnie ‚pwsh Z:/scripts/visual-qa.ps1 -Scene World_bialystok-dojlidy-zabludowska -BuildTarget Win64 -Pc -Tier High -Lighting clear’
+
