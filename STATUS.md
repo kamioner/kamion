@@ -7341,3 +7341,7 @@ Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Regio
 ## Białystok 2 · kontrola menu i kandydatów
 Boot 8/8 par identycznych. EditMode 25/26, rozdzielono trasy offline i aktywne. CSV wskazuje brakujące grafy dla 39 par.
 Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter RegionSelect
+
+## Białystok 2 · karty
+RegionSelect 26/26 Win64 EditMode, wariant 2/2. 25 kart dla 22 kandydatów miasta i trzech czynnych sąsiadów z FAIL.
+Dalej: Get-Content artifacts/codex-bialystok-integ2-s25/tabela.md
