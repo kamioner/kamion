@@ -11,3 +11,5 @@ Trasa kontrolna wykorzystuje publiczny ciąg trunk Zabłudowska–Szosa Zabłudo
 ## Odbiór
 
 `build_region --offline-index` wygenerował 238 węzłów, 241 krawędzi i 759 budynków. Pełne rastry NMT 2049² i ORTO 8192² mają 0 braków w polu oraz potwierdzone SHA. Szwy i dojazdy opisują [SZWY](../../artifacts/bialystok-dojlidy-zabludowska/SZWY.md) i [DOJAZDY](../../artifacts/bialystok-dojlidy-zabludowska/DOJAZDY.md).
+
+Oba kierunki mają po 23 krawędzie i zero wykrytych kolizji. Cztery próbki E→N poza bbox wymagają odbioru granic. [Raport offline](../../artifacts/bialystok-dojlidy-zabludowska/WYNIKI.md).

@@ -1,4 +1,4 @@
-## codex-b916-s25 · profil jakości Gate 3
+﻿## codex-b916-s25 · profil jakości Gate 3
 
 - Krok 1. Przeczytano reguły, rundę 259 i ADR 0246. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-916. Parser wybiera pierwszy BEGIN z logu, a weryfikator pomija tier manifestu.
 - Następny krok po przygotowaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b916-s25/proba.py przed`.
@@ -7251,3 +7251,4 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ADR 0372. Scalono main, zachowano manifesty lidera po porownaniu SHA. Dalej: pwsh -File artifacts/bialystok-dojlidy-zabludowska/build-world-offline.ps1
 ADR 0372. Build 64 GLB na tier, eksport 818 punktow. Dalej: pwsh -File artifacts/bialystok-dojlidy-zabludowska/qa-world-offline.ps1
 ADR 0372. QA 75 passed, 2 skipped. Audyt exit 1: cztery probki E-N poza bbox, zero brakow wewnatrz. Dalej: Get-Content artifacts/bialystok-dojlidy-zabludowska/boundaries.log
+ADR 0372. Raport offline gotowy. Lider po zebraniu par: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles bialystok-dojlidy-zabludowska,bialystok-dojlidy-stoczni
