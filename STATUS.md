@@ -7426,3 +7426,6 @@ Walidacja schematu i granic gotowa. 96/97 testów, budżety 77/77. Po integracji
 
 B-072 G12: 2/2 przed, szczyt 91,75°. Brak testu dynamicznego przy progu.
 Następny krok: dotnet test tools/physics-runner/Tests/Tests.csproj --filter FullyQualifiedName~G12HitchSymmetryTests
+
+G12: 2/2 nowe, 4/4 z bazą. Moment 0 oraz ±351213,3372 Nm.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
