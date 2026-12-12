@@ -7240,3 +7240,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - tile-bialystok-sienkiewicza-s25 Trasa C. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-sienkiewicza --context --refresh-restrictions
 
 - tile-bialystok-sienkiewicza-s25 Eksport 2469 m. Dalej wgpy.cmd tools/worldgen/qa_report.py --region bialystok-sienkiewicza
+
+- tile-bialystok-sienkiewicza-s25 Budżety 75+2 skip. Dalej wgpy.cmd tools/worldgen/qa/junction_topview.py --region bialystok-sienkiewicza --out artifacts/bialystok-sienkiewicza/junctions

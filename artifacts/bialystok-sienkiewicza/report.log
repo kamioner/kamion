@@ -1,0 +1,179 @@
+{
+ "terrain": {
+  "max": 153.41,
+  "mean": 135.033,
+  "min": 123.3,
+  "missing_samples": 0,
+  "slope_deg_p50": 2.29,
+  "slope_deg_p99": 30.63,
+  "route_ground_min_max_m": [
+   125.99,
+   136.7
+  ]
+ },
+ "buildings": {
+  "count": 2222,
+  "height_source": {
+   "gugik_lod1_2024": 1918,
+   "bdot10k_storeys": 23,
+   "gugik_lod2_2017": 7,
+   "default": 243,
+   "osm_levels": 28,
+   "osm_height": 3
+  },
+  "footprint_source": {
+   "bdot10k": 1948,
+   "osm": 274
+  },
+  "roof_only": 26,
+  "lod1_minus_lod2_m": {
+   "n": 1595,
+   "p10": -2.77,
+   "p50": -1.03,
+   "p90": -0.21
+  },
+  "height_m": {
+   "p50": 7.48,
+   "max": 120.0
+  }
+ }
+}
+[
+ {
+  "edge": "w258839420:1877596396-2322924719",
+  "name": "Aleja J�zefa Pi�sudskiego",
+  "highway": "secondary",
+  "samples": 87,
+  "offset_median_m": -0.38,
+  "offset_iqr_m": 3.44,
+  "pavement_width_median_m": 9.5,
+  "osm_lanes": 3,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 1.33,
+  "bdot10k_width_m": 9.5,
+  "mid": [
+   777841.0,
+   593708.8
+  ]
+ },
+ {
+  "edge": "w25447144:2229796521-3954799559",
+  "name": "Bitwy Bia�ostockiej",
+  "highway": "tertiary",
+  "samples": 15,
+  "offset_median_m": -0.5,
+  "offset_iqr_m": 5.88,
+  "pavement_width_median_m": 7.0,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.03,
+  "bdot10k_width_m": 11.0,
+  "mid": [
+   778319.1,
+   595077.1
+  ]
+ },
+ {
+  "edge": "w178218020:2203821981-9738318765",
+  "name": "Warszawska",
+  "highway": "tertiary",
+  "samples": 7,
+  "offset_median_m": 0.62,
+  "offset_iqr_m": 2.19,
+  "pavement_width_median_m": 6.8,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.54,
+  "bdot10k_width_m": 7.0,
+  "mid": [
+   778998.0,
+   593283.9
+  ]
+ },
+ {
+  "edge": "w450868490:6627252773-4477606481",
+  "name": "B�ogos�awionego Ksi�dza Micha�a Sopo�ki",
+  "highway": "tertiary",
+  "samples": 13,
+  "offset_median_m": 1.0,
+  "offset_iqr_m": 1.12,
+  "pavement_width_median_m": 9.5,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.5,
+  "bdot10k_width_m": 6.0,
+  "mid": [
+   777002.4,
+   594521.9
+  ]
+ },
+ {
+  "edge": "w237968000:260019818-2289652769",
+  "name": "Henryka Sienkiewicza",
+  "highway": "secondary",
+  "samples": 14,
+  "offset_median_m": 0.88,
+  "offset_iqr_m": 2.88,
+  "pavement_width_median_m": 7.2,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.06,
+  "bdot10k_width_m": 6.0,
+  "mid": [
+   778989.4,
+   594285.1
+  ]
+ },
+ {
+  "edge": "w691831068:2924032557-683713947",
+  "name": "Jana Henryka D�browskiego",
+  "highway": "secondary",
+  "samples": 24,
+  "offset_median_m": -1.0,
+  "offset_iqr_m": 0.16,
+  "pavement_width_median_m": 12.2,
+  "osm_lanes": 4,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.04,
+  "bdot10k_width_m": 9.0,
+  "mid": [
+   777025.2,
+   593655.5
+  ]
+ },
+ {
+  "edge": "w564768566:841774220-260019807",
+  "name": "Poleska",
+  "highway": "secondary",
+  "samples": 20,
+  "offset_median_m": -2.06,
+  "offset_iqr_m": 2.62,
+  "pavement_width_median_m": 8.5,
+  "osm_lanes": 3,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.19,
+  "bdot10k_width_m": 10.0,
+  "mid": [
+   778065.4,
+   594377.4
+  ]
+ },
+ {
+  "edge": "w219803150:2181755369-2434923260",
+  "name": "Legionowa",
+  "highway": "secondary",
+  "samples": 12,
+  "offset_median_m": 0.75,
+  "offset_iqr_m": 3.19,
+  "pavement_width_median_m": 10.6,
+  "osm_lanes": 4,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.56,
+  "bdot10k_width_m": 5.5,
+  "mid": [
+   778274.2,
+   593185.8
+  ]
+ }
+]
+{'bialystok-sienkiewicza_hillshade_roads.png': 404874, 'bialystok-sienkiewicza_buildings_height_source.png': 176266, 'bialystok-sienkiewicza_roads_confidence.png': 107910, 'bialystok-sienkiewicza_ortho_alignment.png': 284270}

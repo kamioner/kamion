@@ -1,3 +1,10 @@
 12/11/2026 21:37:01 wgpy.cmd -B tools/worldgen/roads/build_world.py --region bialystok-sienkiewicza --check-route exit=0 seconds=3.1142616
 12/11/2026 21:37:05 wgpy.cmd -B tools/worldgen/roads/build_world.py --region bialystok-sienkiewicza --context --refresh-restrictions exit=0 seconds=6615.1691547
 12/11/2026 23:27:20 wgpy.cmd -B scripts/export-route.py --region bialystok-sienkiewicza exit=0 seconds=39.1341091
+12/12/2026 01:57:01 wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py exit=0 seconds=83.636059
+12/12/2026 01:58:25 wgpy.cmd -B tools/worldgen/qa_report.py --region bialystok-sienkiewicza exit=0 seconds=15.7964818
+12/12/2026 01:58:41 wgpy.cmd -B tools/worldgen/qa/edge_closures_check.py bialystok-sienkiewicza exit=1 seconds=0.5040151
+12/12/2026 01:58:41 wgpy.cmd -B tools/worldgen/qa/route_obstacles.py --tiles bialystok-sienkiewicza --out artifacts/bialystok-sienkiewicza/route_obstacles.json exit=0 seconds=26.2826165
+12/12/2026 01:59:07 wgpy.cmd -B tools/worldgen/qa/seams.py --tiles bialystok-sienkiewicza,bialystok-industrial-c --json artifacts/bialystok-sienkiewicza/bialystok-industrial-c.json --md artifacts/bialystok-sienkiewicza/bialystok-industrial-c.md exit=1 seconds=172.83081
+12/12/2026 02:02:00 wgpy.cmd -B tools/worldgen/qa/seams.py --tiles bialystok-sienkiewicza,bialystok-bojary --json artifacts/bialystok-sienkiewicza/bialystok-bojary.json --md artifacts/bialystok-sienkiewicza/bialystok-bojary.md exit=1 seconds=236.4529382
+12/12/2026 02:05:57 wgpy.cmd -B tools/worldgen/qa/junction_topview.py --region bialystok-sienkiewicza --out artifacts/bialystok-sienkiewicza/junctions exit=1 seconds=1.4404651
