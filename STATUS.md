@@ -7369,3 +7369,5 @@ Runner 39/39, wzorce z 8fd142d30. EditMode sprawdza izolowane kopie Lit. D67 ju�
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-region-catalog.py
 S8-06: authored start 94,65 m po zamknięciu 69,645 m. Eksport zmienił 1 pole.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-region-catalog.py --check
+Maczka: C-9 na osi trasy (odstęp 0.726093995448131 m), filtr pary przed koliderem.
+Dalej: rg -n 'BuildBatch|ContactShadowCaster' game/Assets/_Project/Editor/Setup/TrailerAssetBuilder.cs
