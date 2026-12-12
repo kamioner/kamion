@@ -1,2 +1,3 @@
 1. Baza c7ffdd482. Brak testu obu odczytów. Pomiar .NET przed zmianą w before.csv, 50 próbek. Dalej: Get-Content game/Assets/_Project/Tests/EditMode/PcWheelDataTests.cs
 2. Dodano 5 przypadków z dwoma kierunkami i dwoma odczytami. CSV po zmianie bez różnic. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner s25-g2-kalibracja-osi
+3. GIS: 77 passed in 75.76s (0:01:15). Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.PcWheelDataTests
