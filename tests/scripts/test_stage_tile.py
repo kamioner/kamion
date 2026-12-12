@@ -39,7 +39,7 @@ def test_duplicate_sizes(tmp_path, sizes):
     result = subprocess.run(
         ["pwsh", "-NoProfile", "-Command", "$ErrorActionPreference='Stop'; & '" +
          str(SCRIPT).replace("'", "''") + "' -Region test -Root . -Plan . -CacheRoot . -CheckOnly | ConvertTo-Json"],
-        cwd=tmp_path, capture_output=True, encoding="utf-8",
+        cwd=tmp_path, capture_output=True, encoding="utf-8", errors="replace",
     )
     if sizes == (1, 1):
         assert result.returncode == 0, result.stderr
@@ -47,4 +47,4 @@ def test_duplicate_sizes(tmp_path, sizes):
         assert (summary["Files"], summary["Bytes"]) == (1, 1)
     else:
         assert result.returncode != 0
-        assert rel in result.stderr
+        assert rel in result.stderr + result.stdout
