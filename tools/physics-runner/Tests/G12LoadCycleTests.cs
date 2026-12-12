@@ -61,9 +61,16 @@ namespace PhysicsRunner.Tests
             Measure("laden40", 40000);
             ChangeCargo(empty);
             var after = Measure("empty again", tare);
+            // WORKING_VALUE: 0.3% per axle, one tenth of the Stage2 kingpin allowance.
+            const double returnTolerance = 0.003;
+            Assert.Equal(5, before.Length);
             Assert.Equal(before.Length, after.Length);
             for (int i = 0; i < before.Length; i++)
-                Assert.InRange(Math.Abs(after[i] - before[i]), 0, toleranceN);
+            {
+                double delta = after[i] - before[i];
+                output.WriteLine($"Axle {i + 1}: {delta:F3} N ({delta / before[i]:P3})");
+                Assert.InRange(Math.Abs(delta), 0, before[i] * returnTolerance);
+            }
         }
     }
 }
