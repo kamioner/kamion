@@ -7340,3 +7340,7 @@ Następny krok — Get-Content artifacts/codex-regen-generatory-s25/s8-zambrow-1
 ### codex-regen-generatory-s25 · s8-zambrow-18
 High 64 GLB, 365488600 B, SHA błędy 0. Budżety 1 failed, 76 passed in 94.52s (0:01:34). GIS 1 failed in 7.14s PATCH OK
 Następny krok — Get-Content artifacts/codex-regen-generatory-s25/s8-zambrow-18.gis.log -Tail 12
+
+### codex-regen-generatory-s25 · dw676-suprasl-08
+build_region FAIL no manifest matching gugik-nmt-*-dw676-suprasl-08; run ingest.py first
+Następny krok — Get-Content artifacts/codex-regen-generatory-s25/dw676-suprasl-08.region.log -Tail 15
