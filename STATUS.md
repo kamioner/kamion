@@ -7397,3 +7397,6 @@ Następny krok po poprawce: cmd /c C:\Users\matma\Documents\Claude\kamion\script
 B-1003 | Diagnostyka pełnej odległości i strony styku bez zmiany JSON. Testy celowane 5/5, budżety 76/77.
 test_base_m_is_the_measured_median także na bazie 1,37 m vs 1,50 m. Raport artifacts/codex-b1003-s25/WYNIKI.md.
 Następny krok lidera: git show codex-b1003-s25 -- tools/worldgen/streaming/route_links.py
+
+B-170 | Przed zmianą 1/2. README i ZIP różne dla dwóch dat, wersja widoczna.
+Następny krok po usunięciu daty — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_g11_170.py
