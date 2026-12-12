@@ -7259,3 +7259,6 @@ Następnie: Get-Content tools/audio/wiper_timing.py
 
 B-145 | Skorygowano indeksy kroku runnera, 153 testy PASS (audio i 4 pliki GIS). Bez zmiany kontrolera.
 Następnie: Get-Content tools/audio/wiper-runner/Program.cs
+
+B-145 | PASS offline, próba Slow → Fast → Off i dwa WAV referencyjne w katalogu dowodów. Player UNVERIFIED.
+Następnie (lider): Get-Content artifacts/s25-g3-dzwiek-piora/WYNIKI.md
