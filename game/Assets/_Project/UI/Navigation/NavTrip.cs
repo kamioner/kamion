@@ -52,7 +52,7 @@ namespace Game.UI.Navigation
             foreach (var job in trips ?? Array.Empty<NavTripData>())
             {
                 if (job?.tiles == null || job.tiles.Length == 0 || !DeliveryAvailable(job, job.tiles[0], built) ||
-                    Array.Exists(job.joins, j => j == null)) continue;
+                    !job.ValidJoins()) continue;
                 packaged = true;
                 if (!positioned || !job.AtPickup(region, x, y)) continue;
                 atPickup = true;
@@ -80,6 +80,13 @@ namespace Game.UI.Navigation
         public int stage;
         public bool surveyAccepted;
         public double pickupX, pickupY, pickupRadiusM;
+
+        internal bool ValidJoins()
+        {
+            for (int i = 0; i < joins.Length; i++)
+                if (joins[i] == null || joins[i].from != tiles[i] || joins[i].to != tiles[i + 1]) return false;
+            return true;
+        }
 
         public bool AtPickup(string region, double x, double y)
         {

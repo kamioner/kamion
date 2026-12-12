@@ -7262,3 +7262,6 @@ Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/NavTripTests.cs
 
 B-221: GIS 77 PASS, 67,61 s (gis.txt).
 Dalej: git grep -n SyntheticCargo -- game/Assets/_Project/Tests/PlayMode
+
+B-221: syntetyczny PlayMode, obsługa menu przed pierwszą pozycją GPS.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner s25-g3-oferty-na-mapie

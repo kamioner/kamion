@@ -349,11 +349,10 @@ namespace Game.UI.Navigation
             int k = m_Nav.HasPin ? 1 : 0;
             k |= m_Nav.Trip != null ? 1 << 30 : 0;
             k |= m_Nav.TripPlanning ? 1 << 29 : 0;
-            k ^= m_Nav.CargoOfferStatus?.GetHashCode() ?? 0;
             k |= m_Nav.Path != null && m_Nav.Path.HasRoute ? 2 : 0;
             k |= (int)m_Nav.LastStatus << 2;
             return k ^ (m_Nav.Path != null ? m_Nav.Path.Version << 8 : 0) ^ (m_Nav.Pin.GetHashCode() << 3) ^
-                (m_Nav.TripNotice?.GetHashCode() ?? 0);
+                (m_Nav.TripNotice?.GetHashCode() ?? 0) ^ (m_Nav.CargoOfferStatus?.GetHashCode() ?? 0);
         }
 
         /// <summary>Bottom panel text and buttons for the current state; panel width fits the safe area.</summary>
