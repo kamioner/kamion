@@ -7357,3 +7357,6 @@ Następnie uruchom git diff --stat 0bc2fcda2 codex-game-triage9-s25
 
 B-057 | cbd8bbd05, dane Dojlid a80b10594. Brak importu i TRAKT. Oba pasy UNVERIFIED, spadki ADR historyczne.
 Następnie: Get-Content game/Assets/_Project/Tests/PlayMode/KerbStrikeParityTests.cs
+
+B-057 | GLB 6_2.low zgodny z manifestem. Spadki od hali −29,50% i −26,41%. Ogrodzenia na osiach 8,64 i 9,13 m od punktów autora.
+Następnie: Get-Content artifacts/codex-g9-progi-s25/profile.txt
