@@ -7330,3 +7330,6 @@ Dalej: Get-ChildItem artifacts/codex-game-triage7-s25/zadania/*.md
 
 Triage7 | Karty e50d1cdc0, raport i log. Zgodność SHA 17 plików w katalogu dowodów. Unity i PNG poza triage.
 Dalej: git diff --stat 85a82251a codex-game-triage7-s25
+
+B-226 codex-g7-powroty-s25 — brak playera, prefabu i process.csv w worktree. Pomiar gry UNVERIFIED.
+Następny krok: rg -n 'ReturnToMenu|OnDestroy|PcWheel' game/Assets/_Project/Gameplay/DrivingLabBootstrap.cs
