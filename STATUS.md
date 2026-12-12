@@ -7353,3 +7353,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 01 test rejestru i trasy patrz region.txt. Zestaw 85 PASS, 3 FAIL (02/03 powiaty, typologia BASE_M).
 Następnie: Get-Content Data/SourceManifests/wave-offline-nmt-dw676-suprasl-01.json
+
+Odtworzono prywatny R16 (8396802 B), SHA zgodne z terrain.json.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-dw676-suprasl-01-s25
