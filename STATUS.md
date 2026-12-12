@@ -7312,3 +7312,6 @@ Następny krok lidera — git diff --stat 556f1c590 codex-game-triage6-s25
 
 B-247 | Baza 37ae4ff05, 28/28 scenariuszy. Test dwóch okien odtwarza błąd (7/8 czerwonych).
 Dalej po zmianie Metrics.cs: dotnet test tools/physics-runner/Tests -c Release --filter FullyQualifiedName~BrakeWindowTests
+
+B-247 | Obie metryki wymagają pełnego zatrzymania w oknie. 8/8 testów, 28/28 scenariuszy, 163/163 kontroli.
+Dalej: dotnet test tools/physics-runner/Tests -c Release
