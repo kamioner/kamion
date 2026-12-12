@@ -7447,3 +7447,5 @@ G13 lampy — brak testów M59 w tests, §3 przeglądu dotyczy starszej wersji 2
 Następny krok — git show 7a902d8a3:research/mistral/p16-truck-lamps/manifest.csv
 G13 lampy — walidator wykrył 21 pól w 7a902d8a3 i 0 w aktualnym CSV.
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave13_lampy.py
+G13 lampy — 13/13 testów M59 i 77/77 budżetowych. Raport w artifacts/codex-g13-lampy-s25/WYNIKI.md.
+Następny krok lidera — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/refs/wave13_lampy.py
