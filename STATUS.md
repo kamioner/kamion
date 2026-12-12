@@ -7358,3 +7358,6 @@ Po przydziale: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wg
 
 Slot heavy przydzielony. test_bialystok_full 2/2.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/odbior-bialystok-zawady-zachod-s25/lab/tools/worldgen/roads/build_world.py --region bialystok-zawady-zachod
+
+Build 681,2 s. Dwa lane_blind_end poza trasą. Manifest far-field przeniesiony do dowodów.
+Dalej: pwsh Z:/scripts/import-region.ps1 -Region bialystok-zawady-zachod -BuildTarget Win64 -MaterialTier High
