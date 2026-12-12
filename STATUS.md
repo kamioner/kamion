@@ -7330,3 +7330,6 @@ Dalej: Get-ChildItem artifacts/codex-game-triage7-s25/zadania/*.md
 
 Triage7 | Karty e50d1cdc0, raport i log. Zgodność SHA 17 plików w katalogu dowodów. Unity i PNG poza triage.
 Dalej: git diff --stat 85a82251a codex-game-triage7-s25
+
+B-246 — przed zmianą oba warianty PASS, 21 kontroli. Stara miara wyznacza kierunek z końca śladu.
+Następny krok — dotnet test tools/physics-runner -c Release --filter FullyQualifiedName~HillStartCrossSlopeTests
