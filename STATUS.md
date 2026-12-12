@@ -7397,3 +7397,6 @@ Dalej po dodaniu CLI: uv run --no-project python tools/pcperf/memory_windows.py 
 
 B-250 · CLI JSON dla obu CSV, oba okna i czasy. Próba w po.json.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/pcperf/tests/test_g11_250.py
+
+B-250 · 3/3 testy karty OK. Regresja 940 OK, 1 błąd mediany GIS 1,37 vs 1,50 m poza zakresem.
+Dalej: Get-Content artifacts/codex-g11-pamiec-s25/mediana.log -Tail 10
