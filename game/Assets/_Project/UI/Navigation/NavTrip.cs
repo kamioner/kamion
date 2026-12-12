@@ -157,6 +157,15 @@ namespace Game.UI.Navigation
         /// <summary>Leg of the tile the GPS measures in; -1 = the current tile is not on the trip.</summary>
         public int Current { get; private set; } = -1;
         public RoutePath Combined { get; private set; }
+        public bool HasTimedHgv { get; private set; }
+
+        // ADR 0164: directed edge ids are local to the graph. The flag carries no hours.
+        internal static bool UsesTimedHgv(RouteGraph graph, RoutePath path)
+        {
+            for (int i = 0; i < path.DirectedCount; i++)
+                if ((graph.EdgeFlags[path.Directed[i] >> 1] & RouteGraph.FlagHgvTimed) != 0) return true;
+            return false;
+        }
         public bool PlanDone => m_Next >= Legs.Length;
         public bool Failed { get; private set; }
         public string FailReason { get; private set; } = "";
@@ -282,6 +291,7 @@ namespace Game.UI.Navigation
             m_Next = m_From;
             for (int i = m_From; i < Legs.Length; i++) Legs[i].Planned = false;
             Combined?.Clear();
+            HasTimedHgv = false;
             Failed = false;
             FailReason = "";
         }
@@ -424,6 +434,7 @@ namespace Game.UI.Navigation
                 c.Version = ver + 1;
             }
             c.Clear();
+            HasTimedHgv = false;
             int legs = 0;
             float cost = 0f;
             for (int i = from; i < Legs.Length; i++)
@@ -431,6 +442,7 @@ namespace Game.UI.Navigation
                 var leg = Legs[i];
                 if (!leg.Planned) break;
                 var p = leg.Path;
+                HasTimedHgv = HasTimedHgv || UsesTimedHgv(leg.Graph, p);
                 var off = new Vector2((float)(leg.AnchorX - frameX), (float)(leg.AnchorY - frameY));
                 int b = c.Count;
                 // ADR 0307: chainage of the leg's first point in the combined path (after the straight seam join)
