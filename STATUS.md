@@ -7339,3 +7339,6 @@ Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -
 
 B-099 · Korekta 7b41e8723. Bez sąsiadów ADR 0275 zmieniały się 3 osie. Dwa pełne eksporty mają SHA wejścia 6d950ded… Zapisano wynik drugiego i test ronda 8493193.
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/worldgen/navgraph/tests
+
+B-099 · 90 testów navgraph i 77 GIS zielonych. VQA UNVERIFIED (brak prefabu). Raport w artifacts/codex-g7-pasy-gps-s25/WYNIKI.md.
+Dalej dla lidera: git diff 143522c50..codex-g7-pasy-gps-s25 -- tools/worldgen/navgraph/tests/test_route_graph.py
