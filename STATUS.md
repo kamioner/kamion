@@ -7358,3 +7358,5 @@ Następnie uruchom git diff --stat 0bc2fcda2 codex-game-triage9-s25
 ## codex-g9-postoj-s25 · B-027
 - W eksporcie C z 04.12 są 1_4 i 6_6. W instancjach C brak D-19/D-20 i w projekcie brak prefabu Tractor4x2_TRAKT. VQA UNVERIFIED.
 - Następny krok — cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_signs_b027.py i pomiar kotwic offline.
+- Pomiary C (D-6, F-10, F-10-ls) 2,20273 / 2,004 / 2,211 m. Bez reprodukcji shader bez zmian. 81 testów OK, 1 błąd mediany budynków. Raport artifacts/codex-g9-postoj-s25/WYNIKI.md. Lider potrzebuje importu C i sceny z taxi.
+- Następny krok — cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median
