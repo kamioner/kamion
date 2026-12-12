@@ -7342,3 +7342,6 @@ Dalej: Get-Content artifacts/codex-backlog-r309-s25/WYNIKI.md
 
 B-143 | Offline Draw przed zmianą: 104,9°C → 105 °C, biały pasek, lampa zgaszona. Start 7/55°C bez alarmów. Brak prefabu TRAKT.
 Następny krok po korekcie odczytu: dotnet run --project artifacts/codex-g8-temperatura-s25/check.csproj
+
+B-143 | Jeden odczyt dla lampy, paska i tekstu. Draw po poprawce: 104,9 → 104 °C, 105 → 105 °C na czerwono. 0 alarmów w 7200 krokach.
+Następny krok po dopisaniu regresji: dotnet test tools/physics-runner/Tests/Tests.csproj --filter FullyQualifiedName~CoolantModelTests
