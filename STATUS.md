@@ -7248,3 +7248,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-bialystok-i
 
 Pytest 286 OK, 2 błędy DW678. Boot przed/po 8/8 identycznych par. EditMode 227 OK, 152 pominięte, 3 błędy. Test D67 uzgodniony z listą eksportera.
 Dalej pod heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter RegionSelectTests
+
+Po retestach 55/55 wyboru i menu OK. W rozszerzonym zestawie pozostają S8-06 i DW678. Raport artifacts/codex-bialystok-integ-s25/WYNIKI.md.
+Dalej po odbiorze i imporcie Bagnówki: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-region-catalog.py --register-city bialystok-bagnowka
