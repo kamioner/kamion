@@ -7361,3 +7361,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd a
 
 Build 681,2 s. Dwa lane_blind_end poza trasą. Manifest far-field przeniesiony do dowodów.
 Dalej: pwsh Z:/scripts/import-region.ps1 -Region bialystok-zawady-zachod -BuildTarget Win64 -MaterialTier High
+
+Win64 import OK Low i High, 64 fragmenty, High 181,8 MB.
+Dalej: pwsh Z:/scripts/visual-qa.ps1 -Scene World_bialystok-zawady-zachod_High -Tier High -Pc -BuildTarget Win64 -Lighting clear
