@@ -7348,3 +7348,6 @@ Dalej: Get-Content game/Assets/_Project/Tests/EditMode/NightWindowTests.cs
 
 B-087 | Test GPU maski biur i relacji wymiarów T/Id. Unity UNVERIFIED.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-087 | GIS 77/77, D3DCompile ps_5_0 OK (izolowane fragmenty). VQA/Win64 i EditMode UNVERIFIED. Raport i pomiary zapisane.
+Dalej: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g8-okna-noca-s25/WYNIKI.md'
