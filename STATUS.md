@@ -7281,3 +7281,6 @@ NASTĘPNY KROK: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 B-152 • 94 passed w 83,69 s. Regresja obu LOD, dwóch końców, wyłączonego approach i identycznych kolizji.
 NASTĘPNY KROK: tools/worldgen;tests/gis="tools/worldgen;tests/gis"; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-g4-kladka-suprasl-s25/profile.py after
+
+B-152 • Obejrzano PNG przekrojów osi i obu brzegów przed/po. WYNIKI.md w obu katalogach artefaktów. Unity UNVERIFIED bez Tractor4x2_TRAKT.
+NASTĘPNY KROK lidera po przygotowaniu kafla i prefabu: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g4-kladka-suprasl-s25
