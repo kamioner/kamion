@@ -7421,3 +7421,6 @@ Następnie lider sprawdza styki: cmd /c C:\Users\matma\Documents\Claude\kamion\s
 
 G12 B-073: Stage2 sprawdza siodło przy 22 t ładunku, brak cyklu reakcji osi. Filtr przed zmianą 0 testów.
 Dalej po dodaniu próby: dotnet test tools/physics-runner/Tests/Tests.csproj --filter FullyQualifiedName~G12LoadCycleTests
+
+G12: bilans <0,000024 N, pierwszy próg 9,81 N dla pojedynczej osi nie przeszedł (maks. 81,42 N). Następnie rozdzielić próg sumy i osi.
+Dalej: dotnet test tools/physics-runner/Tests/Tests.csproj --filter FullyQualifiedName~G12LoadCycleTests
