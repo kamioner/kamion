@@ -7376,3 +7376,7 @@ Po dodaniu porównania size_bytes: cmd /c C:\Users\matma\Documents\Claude\kamion
 
 B-999: porównanie size_bytes, regresja 3/3 PASS. GIS 76/77, mediana 1,37 zamiast 1,50 także bez poprawki.
 Lider: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median
+
+### B-159 · codex-g10-przewoz-s25
+Audyt db3733f3d. Katalog 13 deklaracji, 0 zatwierdzonych. Brak prefabu Tractor4x2_TRAKT, VQA UNVERIFIED.
+Następnie `rg 'Cargo|TripButton' game/Assets/_Project/UI/Navigation/NavText.cs` i aktualizacja §2.7 oraz próby PlayMode.
