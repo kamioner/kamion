@@ -7358,3 +7358,7 @@ Następnie uruchom git diff --stat 0bc2fcda2 codex-game-triage9-s25
 ### B-113 · codex-g9-szyba-s25 · kontrola wejścia
 Brak Tractor4x2_TRAKT.prefab. GPU G3-A i VQA UNVERIFIED. Dowód w artifacts/codex-g9-szyba-s25/offline.txt. Następna komenda
 `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+### B-113 · codex-g9-szyba-s25 · wynik offline
+Bez zmiany shadera. GPU i VQA UNVERIFIED. 76 testów OK, 1 błąd mediany BASE_M poza zakresem. Następna komenda dla lidera
+`Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g9-szyba-s25\WYNIKI.md -Encoding utf8`
