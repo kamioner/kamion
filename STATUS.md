@@ -7288,3 +7288,7 @@ Lider po imporcie 09 i przywróceniu TRAKT, pod slotem heavy. pwsh scripts/visua
 ### codex-regen-generatory-s25 · rozpoznanie 51f25cb5c
 Raporty i git wskazują 12 kandydatów, w tym 7 bez grafu. B-243 wycofano w 06e4d2f57. Lista i stan źródeł w artifacts/codex-regen-generatory-s25/input.txt.
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-regen-generatory-s25
+
+### codex-regen-generatory-s25 · baza
+768/768 plików GLB High zgodnych z SHA-256 w 12 manifestach, w tym 7 kafli kontrolnych. Prywatna kopia robocza .s25, produkty pod artifacts. Trwa oczekiwanie na heavy.
+Następny krok — pwsh scripts/unity-slot.ps1 -Status -Pool heavy
