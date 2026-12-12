@@ -7262,3 +7262,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Antoniuk: GIS 4999 OK, 19 niepowodzeń bazowych i 5 integracyjnych
 - Dalej `Get-Content artifacts/bialystok-antoniuk/new-failed.txt`
+
+- Antoniuk: ADR 0363 i raport offline. SHA 194/194. Otwarty Low, integracja i Win64.
+- Lider: Get-Content artifacts/bialystok-antoniuk/WYNIKI.md
