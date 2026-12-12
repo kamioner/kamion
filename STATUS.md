@@ -7238,3 +7238,4 @@ Sowlany 0378: CheckOnly OK, 13 plików, 517356594 B. Dalej: pwsh artifacts/bialy
 0378: uzupełniono prywatne zasoby po błędzie lod_policy. Dalej: pwsh artifacts/bialystok-bagnowka-sowlany/world.ps1
 0378: build_world OK 64+64, eksport 2353 m. Dalej: pwsh artifacts/bialystok-bagnowka-sowlany/qa.ps1
 0378: 77 passed, 0 par zamknięć, punkty QA i kopia route_links. Dalej: pwsh artifacts/bialystok-bagnowka-sowlany/qa.ps1
+0378: przeszkody 0, próbka S poza polem, brak grafów sąsiadów. Dalej: git status -sb
