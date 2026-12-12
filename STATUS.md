@@ -7416,3 +7416,7 @@ Następny krok — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/s8
 ### codex-regen-generatory-s25 · dw676-suprasl-08 after
 VQA High clear i overcast, 4 PNG w screens/dw676-suprasl-08/after.
 Następny krok — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/dw676-suprasl-08/after -Recurse -Filter *.png
+
+### codex-regen-generatory-s25 · integracja w kopii
+Po odtworzeniu metadanych wiaduktu GLB identyczny, budżety 77/77. 11 paczek i uzupełnienie przechodzą git apply --check. Szwy 17→20, FAIL 0→0. Obejrzano 62 kadry, w tym 20 par.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q .s25/tests/gis --tb=short
