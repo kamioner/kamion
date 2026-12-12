@@ -7345,3 +7345,6 @@ Dalej: Get-Content tools/worldgen/streetscape/preview_kit.py
 
 B-018 | Obejrzano 48 kadrów offline, 3 i 5 m. WorldPlotKit wyłącza flip dla foliage. Brak podstaw do zmiany Vegetation.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_horizon_0170.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-018 | 91 passed w 186,91 s. Raport i PNG w artifacts/codex-g8-swierk-s25. Odbiór Win64 UNVERIFIED.
+Dalej dla lidera: Get-Content artifacts/codex-g8-swierk-s25/WYNIKI.md
