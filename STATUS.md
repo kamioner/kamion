@@ -7445,3 +7445,6 @@ Następny krok lidera: Get-Content artifacts/codex-backlog-r313-s25/WYNIKI.md
 
 G13 zapytania — brak duplikatu w tests/refs. Przed zmianą 1 failed, brak query_results.json po 504, pustym wyniku i sukcesie.
 Po dodaniu raportu uruchom cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave13_zapytania.py
+
+G13 — raport dla Openverse i kategorii Commons, trzy stany przed filtrowaniem. Wynik w after.log.
+Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/refs/test_open_sources.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
