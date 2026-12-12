@@ -7332,3 +7332,7 @@ Następny krok — Get-Content artifacts/codex-regen-generatory-s25/dk19-sokolka
 ### codex-regen-generatory-s25 · s8-zambrow-16
 High 64 GLB, 430924876 B, SHA błędy 0. Budżety 1 failed, 76 passed in 93.73s (0:01:33). GIS 1 failed in 5.48s PATCH OK
 Następny krok — Get-Content artifacts/codex-regen-generatory-s25/s8-zambrow-16.gis.log -Tail 12
+
+### codex-regen-generatory-s25 · s8-zambrow-17
+High 64 GLB, 359506648 B, SHA błędy 0. Budżety 1 failed, 76 passed in 92.24s (0:01:32). GIS 1 failed in 7.63s PATCH OK
+Następny krok — Get-Content artifacts/codex-regen-generatory-s25/s8-zambrow-17.gis.log -Tail 12
