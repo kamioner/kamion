@@ -7299,3 +7299,6 @@ Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/WorldStreamingPlayModeTes
 
 B-176: PlayMode, 2 kolejności, 4 sondy, unload i GC.Alloc.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g5-dzialki-s25
+
+B-176: GIS 77/77, slot heavy zajęty.
+Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter PlotGroupsMatchCameraCallbacks
