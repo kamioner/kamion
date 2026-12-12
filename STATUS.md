@@ -7247,3 +7247,5 @@ Lider po publikacji #12: git merge codex-b995-s25
 
 B-192 | d1473aa3d: oba monity używają ControlLabel, pas statusu dopasowuje font. Brak prefabu, VQA UNVERIFIED.
 Następnie: rg "SetOverride|SaveOverrides" game/Assets/_Project/Input/DrivingActions.cs
+B-192 | Dodano 2 testy PlayMode z urządzeniami wirtualnymi i wąskim pasem statusu.
+Następnie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
