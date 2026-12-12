@@ -7330,3 +7330,6 @@ Dalej: Get-ChildItem artifacts/codex-game-triage7-s25/zadania/*.md
 
 Triage7 | Karty e50d1cdc0, raport i log. Zgodność SHA 17 plików w katalogu dowodów. Unity i PNG poza triage.
 Dalej: git diff --stat 85a82251a codex-game-triage7-s25
+
+Triage8 | Baza 120249e5a. Z 253 ID po wykluczeniu 105 przydziałów fal 1–7 zostało 148 do oceny. Sprawdzono późniejsze wdrożenia, m.in. B-179 i B-248.
+Dalej: Get-Content docs/owner/B-161-ODBIOR-DOSTAWY.md
