@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-12 01:38:53Z" end-time="2026-12-12 01:38:54Z" duration="0,6471328">
+  <test-suite type="TestSuite" id="1379" name="Kamion" fullname="Kamion" runstate="Runnable" testcasecount="300" result="Passed" start-time="2026-12-12 01:38:53Z" end-time="2026-12-12 01:38:54Z" duration="0.647133" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1373" name="Game.Tests.PlayMode.dll" fullname="C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-g2-fokus-pada-s25/game/Library/ScriptAssemblies/Game.Tests.PlayMode.dll" runstate="Runnable" testcasecount="300" result="Passed" start-time="2026-12-12 01:38:53Z" end-time="2026-12-12 01:38:54Z" duration="0.616622" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="41004" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1374" name="Game" fullname="Game" runstate="Runnable" testcasecount="300" result="Passed" start-time="2026-12-12 01:38:53Z" end-time="2026-12-12 01:38:54Z" duration="0.613267" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1375" name="Tests" fullname="Game.Tests" runstate="Runnable" testcasecount="300" result="Passed" start-time="2026-12-12 01:38:53Z" end-time="2026-12-12 01:38:54Z" duration="0.609592" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1274" name="SettingsFocusTests" fullname="Game.Tests.SettingsFocusTests" classname="Game.Tests.SettingsFocusTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-12 01:38:53Z" end-time="2026-12-12 01:38:54Z" duration="0.603308" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1276" name="CancelReturnsToUnderlyingMenu" fullname="Game.Tests.SettingsFocusTests.CancelReturnsToUnderlyingMenu" methodname="CancelReturnsToUnderlyingMenu" classname="Game.Tests.SettingsFocusTests" runstate="Runnable" seed="764633580" result="Passed" start-time="2026-12-12 01:38:53Z" end-time="2026-12-12 01:38:53Z" duration="0.226933" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SETTINGS] pc load source=File fileSchema=1 migrated=False newer=False corrupt=False fixed=[] path=C:/Users/matma/AppData/LocalLow/woogitsugames/Kamion\settings_pc.json
+[SETTINGS] pc open modes=21 tab=Grafika
+[SETTINGS] pc cancel dirty=True
+]]></output>
+            </test-case>
+            <test-case id="1275" name="GraphicsSkipsDisabledRowsAndRecoversAfterApplyBecomesClean" fullname="Game.Tests.SettingsFocusTests.GraphicsSkipsDisabledRowsAndRecoversAfterApplyBecomesClean" methodname="GraphicsSkipsDisabledRowsAndRecoversAfterApplyBecomesClean" classname="Game.Tests.SettingsFocusTests" runstate="Runnable" seed="117334624" result="Passed" start-time="2026-12-12 01:38:53Z" end-time="2026-12-12 01:38:53Z" duration="0.067818" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SETTINGS] pc open modes=21 tab=Grafika
+[B-188] initial reached=18/18
+[B-188] vsync=False reached=18/18
+[B-188] vsync=True reached=17/17
+[B-188] clean reached=18/18
+]]></output>
+            </test-case>
+            <test-case id="1277" name="VolumeLimitsAndDialogKeepFocusInScope" fullname="Game.Tests.SettingsFocusTests.VolumeLimitsAndDialogKeepFocusInScope" methodname="VolumeLimitsAndDialogKeepFocusInScope" classname="Game.Tests.SettingsFocusTests" runstate="Runnable" seed="923635600" result="Passed" start-time="2026-12-12 01:38:53Z" end-time="2026-12-12 01:38:54Z" duration="0.290361" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SETTINGS] pc open modes=21 tab=Grafika
+[B-188] tab=0 reached=18/18
+[B-188] tab=1 reached=8/8
+[B-188] tab=2 reached=17/17
+[B-188] tab=3 reached=17/17
+[B-188] tab=4 reached=21/21
+[B-188] mirrors=wyłączone reached=16/16
+[B-188] mirrors=włączone reached=21/21
+[B-188] volume=0 reached=18/18
+[B-188] volume=1 reached=17/17
+[B-188] confirm reached=2/2
+[SETTINGS] display kept
+[B-188] kept reached=17/17
+Saving results to: C:/Users/matma/AppData/LocalLow/woogitsugames/Kamion\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

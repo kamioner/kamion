@@ -352,7 +352,6 @@ namespace Game.UI.Settings
                 if (m_Hint != null) { m_Hint.text = dirty ? T.HintDirty : T.HintClean; m_Hint.color = dirty ? P.Accent : P.InkMuted; }
             });
 
-            WireNavigation(m_Rows);
             if (FirstItem == null) FirstItem = tabRow[Tab].gameObject;
             // The first item of the tab content (or the open tab) gets the selection: the pad / keyboard user lands where the
             // settings are. This screen owns the focus while open (start menu below does not take it back, review #136 P2-2).
@@ -530,7 +529,25 @@ namespace Game.UI.Settings
 
         void OnDestroy() => UiFocus.Pop(this, true);   // the pad selection goes back to the start menu below
 
-        void RefreshAll() { foreach (var r in m_Refresh) r(); }
+        void RefreshAll()
+        {
+            // Unity clears the selection as soon as interactable becomes false.
+            var es = EventSystem.current;
+            var selected = es != null ? es.currentSelectedGameObject : null;
+            var button = selected != null ? selected.GetComponent<Selectable>() : null;
+            foreach (var refresh in m_Refresh) refresh();
+            WireNavigation(m_Rows);
+
+            if (button == null || button.IsInteractable() || Confirm.Pending || !UiFocus.IsTop(this)) return;
+            foreach (var row in m_Rows)
+            {
+                int index = Array.IndexOf(row, button);
+                if (index < 0) continue;
+                var fallback = Pick(row, index, row.Length);
+                es.SetSelectedGameObject(fallback != null ? fallback.gameObject : FirstItem);
+                return;
+            }
+        }
 
         // ------------------------------------------------------------------ values
 
@@ -691,20 +708,47 @@ namespace Game.UI.Settings
                 {
                     // UnityEngine.UI.Navigation spelled out: inside Game.UI.* the simple name is the namespace Game.UI.Navigation (CS0118).
                     var nav = new UnityEngine.UI.Navigation { mode = UnityEngine.UI.Navigation.Mode.Explicit };
-                    nav.selectOnLeft = i > 0 ? row[i - 1] : null;
-                    nav.selectOnRight = i < row.Length - 1 ? row[i + 1] : null;
-                    nav.selectOnUp = r > 0 ? Pick(rows[r - 1], i, row.Length) : null;
-                    nav.selectOnDown = r < rows.Count - 1 ? Pick(rows[r + 1], i, row.Length) : null;
+                    if (Available(row[i]))
+                    {
+                        nav.selectOnLeft = Horizontal(row, i, -1);
+                        nav.selectOnRight = Horizontal(row, i, 1);
+                        nav.selectOnUp = Vertical(rows, r, i, -1);
+                        nav.selectOnDown = Vertical(rows, r, i, 1);
+                    }
                     row[i].navigation = nav;
                 }
             }
+        }
+
+        static bool Available(Selectable item) => item.IsActive() && item.IsInteractable();
+
+        static Selectable Horizontal(Selectable[] row, int i, int direction)
+        {
+            for (i += direction; i >= 0 && i < row.Length; i += direction)
+                if (Available(row[i])) return row[i];
+            return null;
+        }
+
+        static Selectable Vertical(IReadOnlyList<Selectable[]> rows, int r, int i, int direction)
+        {
+            for (int next = r + direction; next >= 0 && next < rows.Count; next += direction)
+            {
+                var target = Pick(rows[next], i, rows[r].Length);
+                if (target != null) return target;
+            }
+            return null;
         }
 
         static Selectable Pick(Selectable[] row, int i, int fromCount)
         {
             if (row.Length == 0) return null;
             int j = fromCount <= 1 ? 0 : Mathf.RoundToInt(i * (row.Length - 1) / (float)(fromCount - 1));
-            return row[Mathf.Clamp(j, 0, row.Length - 1)];
+            for (int d = 0; d < row.Length; d++)
+            {
+                if (j >= d && Available(row[j - d])) return row[j - d];
+                if (j + d < row.Length && Available(row[j + d])) return row[j + d];
+            }
+            return null;
         }
 
         // ------------------------------------------------------------------ confirm dialog
