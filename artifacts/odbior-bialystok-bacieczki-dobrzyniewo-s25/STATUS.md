@@ -2,3 +2,5 @@ ADR 0379. Odtworzono NMT z potwierdzonym SHA-256, zestawiono 24 pary ORTO i graf
 Następny krok po testach i przydziale heavy — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-bacieczki-dobrzyniewo --check-route
 Przygotowano izolowaną kopię wejść pod artifacts w run. Katalogi wyjściowe nie wskazują na wspólne dane. Obejrzano przegląd 24 par.
 Następny krok po przydziale heavy — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/odbior-bialystok-bacieczki-dobrzyniewo-s25/run/tools/worldgen/roads/build_world.py --region bialystok-bacieczki-dobrzyniewo --context
+GIS 97 PASS, 3 FAIL. Mediana bez kafla 1,38 m, z kaflem 1,37 m. Dwa błędy DW678. Nie zmieniano testów ani danych wspólnych.
+Następny krok — pwsh scripts/unity-slot.ps1 -Status -Pool heavy
