@@ -7277,3 +7277,5 @@ B-093 | 3d783ddad — brak Tractor4x2_TRAKT.prefab i WorldC.unity. ADR 0299 już
 Następny krok — git diff 1a6bc9c24 HEAD -- game/Assets/_Project/Tests/EditMode/LightPostPolicyTests.cs
 B-093 | Wydzielono zastosowanie ustawień kamery i nieba, rozszerzono QUALITY_STATE, dodano regresję EditMode dla 2 kamer. Bez zmiany parametrów.
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-093 | GIS 77/77, EditMode 12 PASS, 1 pominięty, regresja kamer PASS. Slot zwolniony. Raport w artifacts/codex-g4-ziarno-high-s25/WYNIKI.md. RMS UNVERIFIED.
+Następny krok lidera po imporcie — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g4-ziarno-high-s25
