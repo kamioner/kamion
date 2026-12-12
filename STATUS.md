@@ -7376,3 +7376,8 @@ Po dodaniu porównania size_bytes: cmd /c C:\Users\matma\Documents\Claude\kamion
 
 B-999: porównanie size_bytes, regresja 3/3 PASS. GIS 76/77, mediana 1,37 zamiast 1,50 także bez poprawki.
 Lider: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median
+
+## B-013 · codex-g10-pasma-s25 · 2026-12-12
+BLOCKED na db3733f3d. Brak importu C 6_6 i WorldC.unity. Wersja redo z atlasami niepotwierdzona. Bez zmian gry i bez Unity.
+Po udostępnieniu przez lidera gotowego importu i potwierdzeniu wersji sprawdź obecność danych i sceny.
+`Test-Path game/Assets/_Generated/World/bialystok-industrial-c; Get-ChildItem game/Assets -Recurse -Filter WorldC.unity`
