@@ -19,8 +19,12 @@
   anonymized (they can contain the Windows user name in paths); -NoCrashes excludes entire Unity reports
   (including text) and WER dumps.
   system.txt identifies the collector package separately from each Player log's own [BOOT] build identity (ADR 0276).
+.PARAMETER LogFile
+  Exact path passed to the game with -logFile. Adds logs/Launcher.log alongside the default logs.
+  No search or fallback. Check the recorded UTC write time and log contents to confirm the session.
 .EXAMPLE
   powershell -NoProfile -ExecutionPolicy Bypass -File collect-logs.ps1
+  powershell -NoProfile -ExecutionPolicy Bypass -File collect-logs.ps1 -LogFile "D:\logs\session A.log"
   powershell -NoProfile -ExecutionPolicy Bypass -File collect-logs.ps1 -DxDiag -OutDir D:\
 .NOTES
   Exit 0 = zip written (even if no log exists yet: then system.txt says so); 1 = collection, anonymization or zip creation failed.
@@ -35,7 +39,8 @@ param(
     [int]$MaxDumpMB = 1024,               # larger dumps (full dumps) are listed in system.txt, not copied
     [switch]$NoCrashes,                   # review #134 P2-2: crash dumps are not anonymized
     [switch]$DxDiag,
-    [switch]$NoAnonymize
+    [switch]$NoAnonymize,
+    [string]$LogFile
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version 2
@@ -128,6 +133,18 @@ try {
     $sys = New-Object System.Collections.Generic.List[string]
     $sys.Add("Kamion log bundle $ts")
     $messages = New-Object System.Collections.Generic.List[string]
+    $playerLogs = @('Player.log', 'Player-prev.log')
+    if ($PSBoundParameters.ContainsKey('LogFile')) {
+        $playerLogs += 'Launcher.log'
+        $source = if ($LogFile) { Get-Item -LiteralPath $LogFile -Force -ErrorAction SilentlyContinue }
+        if ($source -is [IO.FileInfo]) {
+            # Use a fixed text extension so the same anonymizer handles any launcher filename.
+            [IO.File]::Copy($source.FullName, (Join-Path $logOut 'Launcher.log'))
+            $messages.Add("Log sesji: logs/Launcher.log (-logFile), zapis UTC: $($source.LastWriteTimeUtc.ToString('o')).")
+        } else {
+            $messages.Add('Brak logu sesji (-logFile). Sprawdź podaną ścieżkę i dostęp do pliku. Inne logi nie zastępują tego pliku.')
+        }
+    }
     if ($NoCrashes) {
         $messages.Add('-NoCrashes pomija zrzuty awarii Windows i całe raporty Unity, w tym tekst raportu Unity.')
     }
@@ -184,7 +201,7 @@ try {
     } else { $collectorIdentityNote = 'unknown (no Kamion.exe next to collect-logs.ps1)' }
     $sys.Add("COLLECTOR_BUILD $collectorIdentityNote")
 
-    foreach ($f in 'Player.log', 'Player-prev.log') {
+    foreach ($f in $playerLogs) {
         $identity = Get-PlayerLogIdentity (Join-Path $logOut $f)
         if ($identity.StartsWith('git ')) {
             $relation = 'collector build unknown'
@@ -200,7 +217,7 @@ try {
     # List every copied attachment before adding system.txt and dxdiag.txt, which describe the PC.
     Get-ChildItem -LiteralPath $stage -Recurse -File | ForEach-Object {
         $relative = $_.FullName.Substring($stage.Length + 1).Replace('\', '/')
-        if ($relative -notin 'logs/Player.log', 'logs/Player-prev.log') {
+        if ($relative -notin 'logs/Player.log', 'logs/Player-prev.log', 'logs/Launcher.log') {
             $sys.Add("FILE_BUILD ${relative} : unknown (no verified link to a Player log)")
         }
     }
@@ -225,7 +242,7 @@ try {
         # when a complete name happens to equal a hash, but still scrub the rest of the line.
         $namePattern = '(?<![\p{L}\p{N}_-])(?:' + ($namePatterns -join '|') + ')(?![\p{L}\p{N}_-])'
         $options = 'IgnoreCase, CultureInvariant, Multiline'
-        $reportIdentityPattern = '^(?:(?:COLLECTOR_BUILD|FILE_BUILD logs/Player(?:-prev)?\.log :) git [0-9a-f]{7,40} content [0-9a-f]{12}|COLLECTOR_EXE\s+SHA256 [0-9a-f]{64})(?=\s|$)'
+        $reportIdentityPattern = '^(?:(?:COLLECTOR_BUILD|FILE_BUILD logs/(?:Player(?:-prev)?|Launcher)\.log :) git [0-9a-f]{7,40} content [0-9a-f]{12}|COLLECTOR_EXE\s+SHA256 [0-9a-f]{64})(?=\s|$)'
         $replaceName = [Text.RegularExpressions.MatchEvaluator]{
             param($match)
             if ($match.Groups['user'].Success) { return '<user>' }
