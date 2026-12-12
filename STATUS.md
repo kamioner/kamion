@@ -7318,3 +7318,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 B-138 | 80 testów zielonych. Maski 872415232 i 1543503872 px, wszystkie all_valid.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.qa.stage_ortho_masks --output artifacts/codex-g6-maski-orto-s25/coverage.json
+
+B-138 | Unia regionów potwierdzona niezależnie 54525952 i 96468992 m². Raport w artifacts/codex-g6-maski-orto-s25/WYNIKI.md.
+Następny krok lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.qa.stage_ortho_masks --output artifacts/codex-g6-maski-orto-s25/coverage.json
