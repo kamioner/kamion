@@ -7311,3 +7311,5 @@ Zweryfikowano 15 ID, 105 par bez kolizji i 36 ścieżek. Raport i dowody w artif
 Następny krok lidera — git diff --stat 556f1c590 codex-game-triage6-s25
 B-060 Baza 37ae4ff05 zgodna z liderem. Brak Tractor4x2_TRAKT.prefab, VQA UNVERIFIED.
 Następnie: Get-ChildItem Data/raw/derived/bialystok-dojlidy/world
+B-060 P11-056 offline 40 sektorów, MAE 0,1802°, największy niedobór 0,6157°. 8577 trójkątów.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-g6-okap-krywlany-s25/profile.py after
