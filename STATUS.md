@@ -7259,3 +7259,6 @@ Następny krok: Get-Content tools/audio/cab_mix.py
 
 B-166 | Kabina, nagrany tock ×1,5 WORKING_VALUE. 8 WAV, 64 okna, testy GIS 77 PASS, audio 2 PASS.
 Następny krok: Import-Csv artifacts/codex-g3-dwutakt-migacza-s25/kabina.csv | Select-Object -First 2
+
+B-166 | Raport i dowody offline gotowe. Odsłuch w buildzie UNVERIFIED, ryzyko maskowania w jeździe.
+Następny krok lidera: Invoke-Item artifacts/codex-g3-dwutakt-migacza-s25/elevenlabs-jazda-po.wav
