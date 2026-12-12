@@ -7363,3 +7363,6 @@ Następnie: Get-Content artifacts/codex-g9-progi-s25/profile.txt
 
 B-057 | Próba PlayMode dla 2 bram × 2 kierunków, kontrolny uskok 0,20 m. Budżety 76 PASS, 1 FAIL (mediana 1,37 a BASE_M 1,50).
 Następnie: Get-Content artifacts/codex-g9-progi-s25/budgets.txt -Tail 18
+
+B-057 | 192/192 pliki zgodne z manifestem. 12/12 linii przecina płot. Brak slotu heavy po ponad 32 min, Unity i VQA UNVERIFIED.
+Następnie po potwierdzeniu migawki i sprawdzeniu PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g9-progi-s25
