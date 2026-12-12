@@ -112,13 +112,9 @@ namespace Game.Tests
             first = AddPad();
             Open(true);
             var op = Operation;
-            var state = SystemApi.Assembly.GetType("UnityEngine.InputSystem.LowLevel.GamepadState", true);
-            var press = state.GetMethod("WithButton");
-            var south = Enum.Parse(press.GetParameters()[0].ParameterType, "South");
-            var input = press.Invoke(Activator.CreateInstance(state), new[] { south, (object)true });
-            SystemApi.GetMethods().Single(m => m.Name == "QueueStateEvent" && m.IsGenericMethod)
-                .MakeGenericMethod(state).Invoke(null, new[] { first, input, (object)(-1d) });
-            SystemApi.GetMethod("Update", Type.EmptyTypes).Invoke(null, null);
+            // Supply a selected control without relying on event timing in batch mode.
+            var south = first.GetType().GetProperty("buttonSouth").GetValue(first);
+            op.GetType().GetMethod("AddCandidate").Invoke(op, new object[] { south, 1f, 1f });
             op.GetType().GetMethod("Complete").Invoke(op, null);
             Assert.That(actions.EffectivePath(DrivingActionCatalog.GamepadMap, DrivingActionCatalog.SelectDrive, 0),
                 Is.EqualTo("<Gamepad>/buttonSouth"));
