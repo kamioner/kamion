@@ -7432,3 +7432,7 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 B-095 G12 — budżety GIS 77/77, raport WYNIKI.md w artifacts/codex-g12-oktawa-s25
 Następny krok: git show 766802f47
+
+### codex-game-triage13-s25 · selekcja
+Baza 245f561b3. 253 ID, po 12 falach pozostały 73, w tym zamknięte. Sprawdzono implementacje pakowania i pomiarów.
+Następny krok: git ls-files '*Tests.cs' 'tests/gis/*.py'
