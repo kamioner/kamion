@@ -190,6 +190,12 @@ def edge_attrs(tags: dict, length_m: float, authored_speed: dict | None = None,
         a["maxspeed"] = _a(authored_speed["kmh"], "authored_override", "low")
     else:
         a["maxspeed"] = _a(50, "default", "low")
+    # Keep numeric km/h in OSM way order. The shared GPS field cannot encode
+    # asymmetric speeds, so never promote one direction to both.
+    for key in ("maxspeed:forward", "maxspeed:backward"):
+        raw = tags.get(key)
+        if isinstance(raw, str) and raw.isascii() and raw.isdecimal() and int(raw) > 0:
+            a[key] = _a(int(raw), "osm", "high")
     # surface
     a["surface"] = _a(tags["surface"], "osm", "high") if tags.get("surface") else _a("asphalt", "default", "low")
     # structure / layering
