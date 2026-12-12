@@ -7376,3 +7376,7 @@ Po dodaniu porównania size_bytes: cmd /c C:\Users\matma\Documents\Claude\kamion
 
 B-999: porównanie size_bytes, regresja 3/3 PASS. GIS 76/77, mediana 1,37 zamiast 1,50 także bez poprawki.
 Lider: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median
+
+B-055 | codex-g10-lotnisko-s25 | BLOKADA. Brak game/Assets/_Generated/World i scen Dojlid oraz Krywlan. Wersja redo niepotwierdzona. Unity nie uruchamiano.
+Po udostępnieniu i potwierdzeniu importu przez lidera sprawdź oba regiony przed implementacją
+Get-ChildItem game/Assets/_Generated/World -Recurse -Filter *.unity | Select-Object -ExpandProperty FullName
