@@ -1088,6 +1088,8 @@ def paved_items(rp, roads_poly, bpoly, paved):
     for i, plot in enumerate(plots):
         lay = plot["lay"]
         hard, paths = [], []
+        plot["approaches"] = []
+        plot["approach_surfaces"] = []
         plot["drive"] = plot["path"] = plot["lawn"] = None
         inner = plot["poly"].buffer(-0.25)
         if lay["gate"] is not None:
@@ -1133,12 +1135,14 @@ def paved_items(rp, roads_poly, bpoly, paved):
             if steps:                                        # to the foot of the nearest door steps, round a corner if needed
                 st = min(steps, key=lambda q: float(np.hypot(*(q["front"] - m))))
                 turn = m - n * min(max(float((m - st["front"]) @ n), 0.8), 60.0)
-                cand = LineString([m + n * max(d_out, 0.3), turn, st["front"], st["p"] + st["n"] * 0.2])
+                cand = LineString([m + n * max(d_out, 0.3), turn, st["front"], st["p"]])
                 body = shapely.unary_union(plot["house_polys"]).buffer(-0.15)
                 if not cand.intersects(body) and float(n @ st["n"]) > -0.2:
-                    line = cand
+                    # Overshoot inside the wall like the door zone. Cut back after _polys.
+                    line = LineString([*cand.coords, st["p"] - st["n"] * 0.1])
+                    plot["approaches"].append((st, cand))
             path = line.buffer(PATH_W_M / 2, cap_style="flat", join_style="mitre", mitre_limit=2.0).difference(others[i])
-            paths.append(path)
+            paths.append(path.difference(plot["foot"]))
             hard.append(path)
         plot["path"] = shapely.unary_union(paths) if paths else None
         plot["hard"] = shapely.unary_union(hard).buffer(0.03).buffer(-0.03) if hard else Polygon()
@@ -1146,15 +1150,24 @@ def paved_items(rp, roads_poly, bpoly, paved):
         hard_u = plot["hard"]
         acc = plot.get("access") or {}
         join_road = _paved_footway(acc) and not _contrast_crossing(plot, acc, rp.get("driveway_paving_color"))
-        if join_road:
+        if plot["approaches"]:
+            # Clean before both cuts: rounding afterwards pulls the path off the sill and sidewalk.
+            drives = [q for p in _polys(hard_u, 1.0)
+                      for q in shapely.get_parts(p.difference(obstacles).difference(roads_poly))
+                      if q.geom_type == "Polygon" and q.area > 1.0]
+        elif join_road:
             # Clean the apron before cutting it, so the sidewalk edge survives rounding and simplification.
             drives = [q for p in _polys(hard_u.difference(obstacles), 1.0)
                       for q in shapely.get_parts(p.difference(roads_poly)) if q.geom_type == "Polygon" and q.area > 1.0]
         else:
             drives = _polys(hard_u.difference(taken), 1.0)
         for k, q in enumerate(drives):
-            out.append({"id": f"plot:{plot['id']}:drive{k}", "poly": q, "mat": drive_mat(plot), "source": "plot", "parking": False,
-                        "edging": False, "layer": GROUND_LAYER, "join_road": join_road})
+            src = f"plot:{plot['id']}:drive{k}"
+            approach = bool(plot["approaches"] and q.intersects(plot["path"]))
+            if approach:
+                plot["approach_surfaces"].append(src)
+            out.append({"id": src, "poly": q, "mat": drive_mat(plot), "source": "plot", "parking": False,
+                        "edging": False, "layer": GROUND_LAYER, "join_road": join_road or approach})
         lawn = plot["poly"].difference(taken).difference(hard_u.buffer(0.02))
         lawns = _polys(lawn, 6.0, simplify=0.12)
         plot["lawn"] = shapely.unary_union(lawns) if lawns else None
@@ -2175,6 +2188,70 @@ INST_H_M = {"birch": (8.0, 19.0), "linden": (8.0, 18.0), "maple": (7.5, 16.0), "
 OVERGROWTH = {"old": (2, 4), "prl": (1, 3), "new": (0, 1)}      # shrubs through / over the fence per plot (min, max)
 
 
+def _grade_approaches(buf, rp):
+    """Resolve the actual LOD0 sill after facade and pavement emission, before chunking."""
+    from .paved import EDGE_TOL_XY_M as tol
+    plots = [p for p in rp["plots"] if p.get("approaches")]
+    if not plots:
+        return
+    reveals, surfaces, edges = {}, {}, {}
+    for part in buf.parts:
+        if part.layer == "buildings" and part.mat == "reveal_plaster":
+            reveals[part.src] = part.V
+        elif part.layer == GROUND_LAYER:
+            if part.src.endswith(":edge"):
+                edges.setdefault(part.src[:-5], []).append(part.V)
+            else:
+                surfaces[part.src] = part.V
+    for plot in plots:
+        for st, line in plot["approaches"]:
+            # House opening in buildings_mesh: two 2.25 m jambs, 1 m apart.
+            tangent = np.array([-st["n"][1], st["n"][0]])
+            corners = st["p"] + np.array([[-.5], [.5]]) * tangent
+            sill = None
+            for house in plot["houses"]:
+                v = reveals.get(house)
+                if v is None:
+                    continue
+                jambs = [v[np.linalg.norm(v[:, :2] - c, axis=1) <= tol, 2] for c in corners]
+                if all(len(j) and abs(np.ptp(j) - 2.25) <= tol for j in jambs):
+                    sill = min(jambs[0])
+                    break
+            if sill is None:
+                continue
+            for src in plot["approach_surfaces"]:
+                if src not in surfaces:
+                    continue
+                # MeshBuf shares V between pavement and collision. Preserve the sidewalk
+                # seam sampled by paved.build_meshes and interpolate along the wicket path.
+                v = surfaces[src]
+                pts = shapely.points(v[:, :2])
+                near = shapely.dwithin(pts, line, PATH_W_M / 2 + tol)
+                seam = near & shapely.dwithin(pts, rp["roads_poly"], tol)
+                if not seam.any() or not shapely.dwithin(pts, Point(st["p"]), PATH_W_M / 2 + tol).any():
+                    continue
+                s = shapely.line_locate_point(line, pts[seam])
+                start = s.mean()
+                if line.length - start <= tol:
+                    continue
+                z0 = v[seam, 2].mean()
+
+                def profile(xy):
+                    points = shapely.points(xy)
+                    t = (shapely.line_locate_point(line, points) - start) / (line.length - start)
+                    return z0 + np.clip(t, 0, 1) * (sill - z0)
+
+                mask = near & ~seam
+                v[mask, 2] = profile(v[mask, :2])
+                for edge in edges.get(src, []):
+                    # Flush flange has two rows. Move the lower edge by the same delta.
+                    top, bottom = np.split(edge, 2)
+                    mask = shapely.dwithin(shapely.points(top[:, :2]), line, PATH_W_M / 2 + tol)
+                    dz = profile(top[mask, :2]) - top[mask, 2]
+                    top[mask, 2] += dz
+                    bottom[mask, 2] += dz
+
+
 def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None, plant_zf=None, paving_zf=None):
     """Mesh every plot of the region plan into buf (layer `furniture`, material `plot_kit`; collision quads of the
     fences and closed gates; a paved strip over a grass verge / shoulder where the driveway crosses one).
@@ -2183,6 +2260,7 @@ def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None, pla
     import shapely.ops                                       # noqa: F401
     from roads.network import RURAL
     plant_zf = zf if plant_zf is None else plant_zf
+    _grade_approaches(buf, rp)
     plots = rp["plots"]
     rep = {"plots": len(plots), "fence_m": {}, "gates": 0, "sliding_gates": 0, "wickets": 0, "drives": 0,
            "kerb_drops": sum(1 for d in rp["drops"] if not d.get("kerb_only")),          # driveways (ADR 0114)
