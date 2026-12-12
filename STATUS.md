@@ -7296,3 +7296,5 @@ Lider: git diff 51f25cb5c codex-g4-strzalki-gps-s25 -- tools/worldgen
 
 B-996: potwierdzony remis z r308, zmiana 1/2 JPEG na pogodę (High clear i overcast).
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_map_audit_sheets.py -k tie
+B-996: test przed zmianą 1 failed, 1 passed. Remis wybiera 2 zamiast 10.
+Dalej: rg -n 'key=lambda match' scripts/map-audit-sheets.py
