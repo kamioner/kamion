@@ -2,3 +2,4 @@ Przeczytano ADR 0384 i zasady. Brak lokalnych GLB. Następnie cmd /c C:\Users\ma
 GIS 103 PASS, 5 FAIL. Sprawdzono 15 źródeł. Następnie pwsh artifacts/odbior-dw676-suprasl-02-s25/stage.ps1
 Odtworzono 424 węzły, 455 krawędzi i 1268 budynków. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-dw676-suprasl-02-s25
 Szwy tras W 0,537 m, E 0,375 m. Brak wpisów route_links. Obejrzano refs 42/43 i 23/22. Po przydziale slotu w stagingu cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region dw676-suprasl-02 --context --refresh-restrictions
+build_world 2027,1 s. 130 GLB z far field. Eksport 1378 punktów. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-dw676-suprasl-02-s25
