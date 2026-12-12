@@ -162,7 +162,7 @@ namespace Game.Tests
         // ------------------------------------------------------------------ ADR 0267 (follow-up of the #104 review)
 
         [Test]
-        public void ShippedCatalog_D67Full_IsEveryCatalogRegion()
+        public void ShippedCatalog_D67Full_MatchesExportedBaseBeforeStageExtensions()
         {
             var catalog = RegionCatalog.Load();
             Assert.IsNotNull(catalog, "Resources/Regions/region_catalog.json");
@@ -171,12 +171,18 @@ namespace Game.Tests
             var full = catalog.Resolve("d67-full", errors);
             CollectionAssert.IsEmpty(errors);
             Assert.AreEqual(17, d67.Count, "d67 stays the lighter main-route variant (ADR 0229)");
-            // Owner decision 2026-11-19 (set note, scripts/export-region-catalog.py): d67-full = every catalog region, so
-            // `-Regions d67-full` needs no hand-written list. The count follows the catalog (54 at build #3, s24).
+            // ADR 0267: subsequent build variants extend the base via their own regions files.
             var all = new List<string>();
             foreach (var r in catalog.regions) all.Add(r.id);
-            Assert.AreEqual(all.Count, full.Count, "d67-full carries every catalog region");
-            CollectionAssert.AreEquivalent(all, full, "d67-full = the catalog regions (order: d67 first, then the extras)");
+            CollectionAssert.AreEqual(all, catalog.Resolve("all", errors));
+            CollectionAssert.IsEmpty(errors);
+            Assert.AreEqual(54, full.Count);
+            CollectionAssert.AreEqual(new[]
+            {
+                "s8-01", "s8-02", "s8-03", "s8-04", "s8-05", "dk8-s8-jeroniki", "bialystok-porosly",
+                "bialystok-wygoda", "bialystok-bojary", "bialystok-mickiewicza", "bialystok-krywlany",
+                "dk8-wasilkow-01", "dk8-wasilkow-02", "dk8-wasilkow-03", "dk8-korycin-01"
+            }, full.GetRange(39, 15));
             CollectionAssert.AreEqual(d67, full.GetRange(0, d67.Count), "d67-full starts with d67");
             CollectionAssert.AreEqual(new[] { "bialystok-dojlidy", "knyszyn-w", "dk65-monki-01", "dw671-tykocin-01" }, full.GetRange(17, 4),
                 "then the D71 extras");

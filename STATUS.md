@@ -7245,3 +7245,6 @@ Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -
 
 49 styków UNVERIFIED w osobnym CSV poza runtime. Dodano pytest i EditMode dla izolacji kandydatów.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-bialystok-integ-s25
+
+Pytest 286 OK, 2 błędy DW678. Boot przed/po 8/8 identycznych par. EditMode 227 OK, 152 pominięte, 3 błędy. Test D67 uzgodniony z listą eksportera.
+Dalej pod heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter RegionSelectTests
