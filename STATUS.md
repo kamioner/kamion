@@ -7256,3 +7256,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - codex-g-odbior-s25 — Po poprawce 1811+271 PASS, 7+3 FAIL jak baza, obejrzano 40 par
 - Następny krok pod heavy pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.FullMapEtaTests.CaptureCorridorAtFixedZoom
+
+- codex-g-odbior-s25 — TrailerAssetBuilder exit 0, oba cienie PASS, mapa 1/1, finał 6+2 FAIL
+- Następny krok pod heavy Get-Content artifacts/codex-g-odbior-s25/final/*Mode.txt
