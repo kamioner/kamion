@@ -16,7 +16,8 @@
   Privacy: the Windows user and computer names are masked as <user> / <pc> in text, including paths.
   Anonymization preserves build identity fields, JSON keys and literals, and the numeric frame timing CSV.
   nothing is uploaded anywhere — the tester sends the zip manually. Crash dumps (*.dmp) are binary and are NOT
-  anonymized (they can contain the Windows user name in paths); -NoCrashes leaves them out (review #134 P2-2).
+  anonymized (they can contain the Windows user name in paths); -NoCrashes excludes entire Unity reports
+  (including text) and WER dumps.
   system.txt identifies the collector package separately from each Player log's own [BOOT] build identity (ADR 0276).
 .EXAMPLE
   powershell -NoProfile -ExecutionPolicy Bypass -File collect-logs.ps1
@@ -46,12 +47,14 @@ $stage = Join-Path $env:TEMP "kamion-logs-$ts-$([guid]::NewGuid().ToString('N'))
 $bootIdentityPattern = '^\[BOOT\] Kamion \S+ \(([0-9a-f]{7,40})(?:-dirty)?\) content=([0-9a-f]{12})(?=\s|$)'
 
 function Copy-IfExists([string]$src, [string]$dst) {
+    $label = $src
+    if ($NoCrashes) { $label = 'logs/' + [IO.Path]::GetFileName($src) }
     if (Test-Path -LiteralPath $src) {
         Copy-Item -LiteralPath $src -Destination $dst -Recurse -Force
-        $notes.Add("copied  $src")
+        $notes.Add("copied  $label")
         return $true
     }
-    $notes.Add("missing $src")
+    $notes.Add("missing $label")
     return $false
 }
 
@@ -91,7 +94,7 @@ try {
     [void](Copy-IfExists (Join-Path $logDir 'diag') (Join-Path $logOut 'diag'))
 
     # ---------------------------------------------------------------- crash reports (newest first)
-    if ($NoCrashes) { $notes.Add("skipped $crashDir (-NoCrashes)") }
+    if ($NoCrashes) { $notes.Add("skipped Unity Crashes (-NoCrashes)") }
     elseif (Test-Path -LiteralPath $crashDir) {
         $crashOut = Join-Path $stage 'crashes'
         New-Item -ItemType Directory -Force $crashOut | Out-Null
@@ -102,7 +105,8 @@ try {
     # ---------------------------------------------------------------- Windows crash dumps (WER LocalDumps, newest first)
     # JAK-GRAC-PC: the D3D12 crash of 16.11 left only %LOCALAPPDATA%\CrashDumps\Kamion.exe.<pid>.dmp. WER writes there only
     # when LocalDumps is enabled (Microsoft: off by default). Same privacy rule as above: binary, not anonymized.
-    if (-not $DumpDir) { $DumpDir = Join-Path $env:LOCALAPPDATA 'CrashDumps' }
+    if ($NoCrashes) { $DumpDir = 'WER CrashDumps' }
+    elseif (-not $DumpDir) { $DumpDir = Join-Path $env:LOCALAPPDATA 'CrashDumps' }
     if ($NoCrashes) { $notes.Add("skipped $DumpDir (-NoCrashes)") }
     elseif (Test-Path -LiteralPath $DumpDir) {
         $dumps = @(Get-ChildItem -LiteralPath $DumpDir -File -Filter 'Kamion*.dmp' | Sort-Object LastWriteTime -Descending)
@@ -123,6 +127,19 @@ try {
     # ---------------------------------------------------------------- system info
     $sys = New-Object System.Collections.Generic.List[string]
     $sys.Add("Kamion log bundle $ts")
+    $messages = New-Object System.Collections.Generic.List[string]
+    if ($NoCrashes) {
+        $messages.Add('-NoCrashes pomija zrzuty awarii Windows i całe raporty Unity, w tym tekst raportu Unity.')
+    }
+    if (-not (Test-Path -LiteralPath (Join-Path $logOut 'Player.log') -PathType Leaf)) {
+        $messages.Add('Brak Player.log. Paczka nie zawiera danych z sesji zapisywanych w tym dzienniku.')
+        if ($NoCrashes) {
+            $messages.Add('Tylko jeśli zgadzasz się dołączyć nieanonimizowane zrzuty (*.dmp), uruchom ponownie Zbierz-logi.cmd bez -NoCrashes. Zrzuty mogą zawierać dane prywatne.')
+        } else {
+            $messages.Add('Jeśli chcesz ponowić próbę, uruchom grę i po jej zamknięciu ponownie uruchom Zbierz-logi.cmd. Wybierz -NoCrashes, aby pominąć raporty i zrzuty.')
+        }
+    }
+    $sys.AddRange($messages)
     try {
         $os = Get-CimInstance Win32_OperatingSystem
         $sys.Add("OS       $($os.Caption) $($os.Version) build $($os.BuildNumber) $($os.OSArchitecture)")
@@ -147,7 +164,7 @@ try {
     $collectorIdentity = $null
     $collectorIdentityNote = 'unknown (build-id.json missing)'
     if (Test-Path -LiteralPath $exe) {
-        $sys.Add("COLLECTOR_DIR   $PSScriptRoot")
+        if (-not $NoCrashes) { $sys.Add("COLLECTOR_DIR   $PSScriptRoot") }
         $sys.Add("COLLECTOR_EXE   SHA256 $((Get-FileHash -Algorithm SHA256 -LiteralPath $exe).Hash.ToLowerInvariant())")
         $buildId = Join-Path $PSScriptRoot 'build-id.json'
         if (Test-Path -LiteralPath $buildId) {
@@ -261,6 +278,7 @@ try {
 }
 
 Write-Host "Gotowe: $zip"
+foreach ($message in $messages) { Write-Host $message }
 if (-not $NoCrashes) { Write-Host 'Uwaga: zrzuty awarii (*.dmp) w paczce mogą zawierać nazwę użytkownika Windows (nie są anonimizowane).' }
 Write-Host 'Wyślij ten plik autorowi gry (możesz go najpierw otworzyć i sprawdzić zawartość).'
 exit 0

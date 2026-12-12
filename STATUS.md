@@ -7296,3 +7296,5 @@ Lider: git diff 51f25cb5c codex-g4-strzalki-gps-s25 -- tools/worldgen
 
 B-229 | Próba przed zmianą kolektora, 12/12 FAIL na dwóch powłokach.
 Dalej: git diff -- scripts/collect-logs.ps1
+B-229 | Komunikaty konsoli i system.txt, ograniczenie ścieżek. Kolektor i kontrola WER 35 PASS.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
