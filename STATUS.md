@@ -7342,3 +7342,6 @@ Dalej: Get-Content artifacts/codex-backlog-r309-s25/WYNIKI.md
 
 B-058 | 3_2 zawiera 4 × bollard_rw_chain, 3 × bollard_rw_chain_b i 1 × bollard_rw. Brak _Generated/World, Tractor4x2_TRAKT.prefab i Kamion.exe. VQA UNVERIFIED.
 Następny krok: Get-FileHash Data/raw/derived/bialystok-dojlidy/props/street_props.glb
+
+B-058 | GLB potwierdza po 48/32 trójkąty stałego UV na kolor w LOD0/1. Test obejmuje oba przęsła, LOD i strony. Łańcuch i budżety GIS 103 passed (244,11 s).
+Następny krok: Get-Content artifacts/codex-g8-lancuch-s25/geometry.txt
