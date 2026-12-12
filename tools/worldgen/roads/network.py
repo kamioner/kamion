@@ -127,6 +127,8 @@ class EdgeSection:
     surface_osm: str | None = None
     osm_sidewalk: dict | None = None
     provenance: dict = field(default_factory=dict)
+    lanes_both_ways: int = 0
+    turn_both_ways: list[str] | None = None
 
     def lane_w_at(self, hw):
         """Lane width at half-width hw (scalar or array): `lane_w`, or the local share of the carriageway where the
@@ -180,18 +182,40 @@ def _directional_speed(a, key):
     return None
 
 
+def _shared_partition(a, lanes, fwd, bwd):
+    """Reserve shared lanes only when the explicit counts fit the physical section."""
+    raw = str(_v(a, "lanes:both_ways", "")).strip()
+    if not raw.isdecimal() or not 0 < int(raw) <= lanes:
+        return None
+    shared = int(raw)
+    remaining = lanes - shared
+    if _v(a, "lanes:forward") is None:
+        if _v(a, "lanes:backward") is None:
+            bwd = remaining // 2
+        fwd = remaining - bwd
+    elif _v(a, "lanes:backward") is None:
+        bwd = remaining - fwd
+    if min(fwd, bwd) >= 0 and fwd + bwd == remaining:
+        return fwd, bwd, shared
+    return None
+
+
 def edge_section(e: dict) -> EdgeSection:
     a = e["attrs"]
     hw = _v(a, "highway")
     cls = S.road_class(hw)
     oneway = _v(a, "oneway", "no") != "no"
     lanes = max(1, int(_v(a, "lanes", 1 if oneway else 2)))
+    shared = 0
     if oneway:
         fwd, bwd = lanes, 0
     else:
         fwd = int(_v(a, "lanes:forward", 0) or 0)
         bwd = int(_v(a, "lanes:backward", 0) or 0)
-        if fwd + bwd != lanes:
+        partition = _shared_partition(a, lanes, fwd, bwd)
+        if partition is not None:
+            fwd, bwd, shared = partition
+        elif fwd + bwd != lanes:
             fwd = max(1, lanes // 2 + lanes % 2)
             bwd = max(1, lanes - fwd)
             lanes = fwd + bwd
@@ -240,6 +264,7 @@ def edge_section(e: dict) -> EdgeSection:
         surface_mat=SURFACE_MAT.get(surf, "road_asphalt"), bridge=bool(_v(a, "bridge")),
         layer=int(_v(a, "layer", 0) or 0), roundabout=roundabout, maxspeed=float(ms) if ms else None,
         turn_fwd=split(tl if oneway else tf), turn_bwd=split(None if oneway else tb), provenance=prov,
+        lanes_both_ways=shared, turn_both_ways=split(_v(a, "turn:lanes:both_ways")),
         maxspeed_src=(a.get("maxspeed") or {}).get("src"),
         maxspeed_forward=_directional_speed(a, "maxspeed:forward"),
         maxspeed_backward=_directional_speed(a, "maxspeed:backward"),
@@ -616,8 +641,9 @@ def apply_edge_overrides(net: Network, edges, overrides):
         for eid in ids:
             sec = net.sections[eid]
             st = ov.get("set", {})
-            if "lanes" in st:
+            if "lanes" in st and (not sec.lanes_both_ways or int(st["lanes"]) != sec.lanes):
                 sec.lanes = int(st["lanes"])
+                sec.lanes_both_ways = 0
                 if not sec.oneway:
                     sec.lanes_fwd = sec.lanes - sec.lanes // 2
                     sec.lanes_bwd = sec.lanes // 2
