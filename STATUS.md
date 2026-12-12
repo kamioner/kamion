@@ -7310,7 +7310,34 @@ Następny krok — Get-ChildItem artifacts/codex-game-triage6-s25/zadania/*.md |
 Zweryfikowano 15 ID, 105 par bez kolizji i 36 ścieżek. Raport i dowody w artifacts/codex-game-triage6-s25.
 Następny krok lidera — git diff --stat 556f1c590 codex-game-triage6-s25
 
-B-221 · Scalenie 984db4253 z main 37ae4ff05. Aktywny przewóz B-155 zachowuje etykietę i blokadę. Osobny status B-221, PlayMode 3/3 PASS.
-Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
-B-221 · GIS po scaleniu 77/77 PASS. Raport artifacts/s25-g3-oferty-na-mapie/WYNIKI.md. VQA UNVERIFIED, odbiór lidera na pełnej paczce.
-Następny krok lidera — git diff --stat 37ae4ff05 codex-g3-oferty-na-mapie-s25
+B-066 chwyt | HEAD = main 37ae4ff0594c. Data0.x = wear, Col.a = roughness bazowe, Data1.x = perforacja. Brak prefabu TRAKT.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-066 baza | 77 testów PASS. Blender LOD0/2 neutralny detal, 10/12/2 wszystkie na progu 0.12. PNG i FBX w artifacts/codex-g6-chwyt-kierownicy-s25.
+Dalej: rg -n 'rim_wear|leather_wheel' tools/blender/truck/interior/build_interior.py
+
+B-066 | Maska chwytu i podgląd Cycles. LOD0 przy neutralnym detalu 10/2/12 = 0.257/0.324/0.580. LOD2 = 0.250/0.318/0.580.
+Dalej: & 'C:/Program Files/Blender Foundation/Blender 4.2/blender.exe' -b --factory-startup --python-exit-code 1 --python artifacts/codex-g6-chwyt-kierownicy-s25/probe.py -- export
+
+B-066 | 3b018e1bc. 77 PASS po zmianie. check_export PASS z przypiętym AO, próbny AO FAIL SHA. VQA/Win64 UNVERIFIED, brak prefabu. Raport i PNG w artifacts/codex-g6-chwyt-kierownicy-s25.
+Dalej: & 'C:/Program Files/Blender Foundation/Blender 4.2/blender.exe' -b --factory-startup --python-exit-code 1 --python tools/blender/truck/interior/check_export.py -- --manifest artifacts/codex-g6-chwyt-kierownicy-s25/export/pinned.json
+
+Triage7 | 85a82251a, 253 wiersze backlogu, 90 różnych ID wyłączonych z fal 1–6. Sprawdzono późniejsze scalenia fizyki i kabiny.
+Dalej: rg -n 'B-150|B-179|B-244|B-246' docs/owner/BACKLOG-S21.md
+
+Triage7 | 15 kart, 31 istniejących ścieżek, 0 kolizji, GIS 77 PASS w 85,08 s. Bez zmian gry.
+Dalej: Get-ChildItem artifacts/codex-game-triage7-s25/zadania/*.md
+
+Triage7 | Karty e50d1cdc0, raport i log. Zgodność SHA 17 plików w katalogu dowodów. Unity i PNG poza triage.
+Dalej: git diff --stat 85a82251a codex-game-triage7-s25
+
+R309 | main aktualny, bez odrębnego WIP. B-996 scalone (8a96a2017). Audyt rejestracji Białegostoku.
+Dalej: Get-Content scripts/export-region-catalog.py | Select-Object -Skip 237 -First 28
+
+R309 | sync_city przyjęło 3 błędne niepuste manifesty na 3. Zapisano próbę i pomiar.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
+
+R309 | B-997 do zlecenia, wyniki w raporcie. 79 testów OK, brak kafli do odświeżenia.
+Dalej: Get-Content artifacts/codex-backlog-r309-s25/WYNIKI.md
+
+B-221 · 12.12 · Scalono c6127bb14, zachowano B-155, HGV i tolerancję postoju. Dalej po PHONE_RUN i heavy — pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter "ActiveCargoMapTests;B221Wave3Tests;OfferScanTracksItsOriginalPose;TimedHgvOnSecondLeg"

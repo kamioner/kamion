@@ -52,6 +52,8 @@ namespace Game.UI.Navigation
         float m_PrevTimeScale = 1f;
         bool m_Paused;
         int m_StateKey = int.MinValue;
+        RoutePath m_DisplayedPath;
+        Text m_TimedHgv;
         string[] m_DisplayedTripIds;
         Mesh m_Under;
         bool m_UnderNight;
@@ -146,6 +148,7 @@ namespace Game.UI.Navigation
             var pimg = panel.gameObject.AddComponent<Image>(); pimg.color = k_Panel;
             m_Title = Label(panel, "Title", "", 30, TextAnchor.UpperLeft, k_Text);
             m_Sub = Label(panel, "Sub", "", 23, TextAnchor.UpperLeft, k_Muted);
+            m_TimedHgv = Label(panel, "TimedHgv", "", 23, TextAnchor.MiddleLeft, k_Text);
             m_Primary = Btn(panel, "Primary", new Vector2(1f, 0f), Vector2.zero, new Vector2(280f, BtnH), "", 28, k_Primary, () => m_PrimaryAction?.Invoke(), out m_PrimaryLabel);
             m_Secondary = Btn(panel, "Secondary", new Vector2(1f, 0f), Vector2.zero, new Vector2(240f, BtnH), "", 26, k_Button, () => m_SecondaryAction?.Invoke(), out m_SecondaryLabel);
             EnsureEventSystem();
@@ -341,7 +344,11 @@ namespace Game.UI.Navigation
             int key = StateKey();
             bool resized = m_View.Refresh();
             if (resized) EnsureCanvas();
-            if (resized || key != m_StateKey || m_DisplayedTripIds != m_Nav.TripIds) { m_StateKey = key; Relayout(); }
+            if (resized || key != m_StateKey || m_DisplayedTripIds != m_Nav.TripIds || m_DisplayedPath != m_Nav.Path)
+            {
+                m_StateKey = key;
+                Relayout();
+            }
             else if (m_ShowTripProgress) RefreshTripProgress();
             m_RedrawT += Time.unscaledDeltaTime;
             if (m_Dirty || m_RedrawT > 0.5f) DrawNow();
@@ -365,11 +372,12 @@ namespace Game.UI.Navigation
             float pw = Mathf.Min(1240f, safe.x - 2f * Margin);
             var prt = (RectTransform)m_Panel.transform;
             prt.anchoredPosition = new Vector2(0f, Margin);
-            prt.sizeDelta = new Vector2(pw, PanelH);
+            m_DisplayedPath = m_Nav.Path;
             bool route = m_Nav.Path != null && m_Nav.Path.HasRoute;
             string dest = m_Nav.HasPin ? m_Nav.NameOf(m_Nav.PinName) : "";
             if (dest.Length == 0) dest = NavText.Unnamed;
             string title, sub = "";
+            bool timed = false;
             m_ShowTripProgress = false;
             m_PrimaryAction = null; m_SecondaryAction = null;
             string pl = null, sl = null;
@@ -379,6 +387,9 @@ namespace Game.UI.Navigation
             else if (!m_Nav.HasPin) { title = NavText.TapHint; }
             else if (route)
             {
+                // A new pin can be selected before the local path is recalculated.
+                timed = m_Nav.Trip?.HasTimedHgv ?? (m_DisplayedPath.Destination == m_Nav.PinOnRoad &&
+                    NavTrip.UsesTimedHgv(m_Nav.Graph, m_DisplayedPath));
                 title = NavText.Destination + ": " + NavLayout.Abbreviate(dest);
                 if (m_Nav.Trip != null)
                 {
@@ -430,12 +441,20 @@ namespace Game.UI.Navigation
             SetBtn(m_Primary, m_PrimaryLabel, pl, new Vector2(-Margin - 280f, 22f));
             SetBtn(m_Secondary, m_SecondaryLabel, sl, new Vector2(-Margin - 280f - 16f - 240f, 22f));
             float textW = pl == null ? pw - 2f * Margin : two ? pw - 2f * Margin - 560f : pw - 2f * Margin;
+            m_TimedHgv.text = timed ? NavText.TimedHgv : "";
+            var warning = m_TimedHgv.rectTransform;
+            warning.anchorMin = warning.anchorMax = warning.pivot = new Vector2(0f, 1f);
+            warning.anchoredPosition = new Vector2(Margin, -12f);
+            warning.sizeDelta = new Vector2(pw - 2f * Margin, 0f);
+            float extra = timed ? Mathf.Ceil(m_TimedHgv.preferredHeight) + 12f : 0f;
+            warning.sizeDelta = new Vector2(pw - 2f * Margin, extra);
+            prt.sizeDelta = new Vector2(pw, PanelH + extra);
             var trt = (RectTransform)m_Title.transform;
             trt.anchorMin = trt.anchorMax = new Vector2(0f, 1f); trt.pivot = new Vector2(0f, 1f);
-            trt.anchoredPosition = new Vector2(Margin, -18f); trt.sizeDelta = new Vector2(textW, 44f);
+            trt.anchoredPosition = new Vector2(Margin, -18f - extra); trt.sizeDelta = new Vector2(textW, 44f);
             var srt = (RectTransform)m_Sub.transform;
             srt.anchorMin = srt.anchorMax = new Vector2(0f, 1f); srt.pivot = new Vector2(0f, 1f);
-            srt.anchoredPosition = new Vector2(Margin, -64f); srt.sizeDelta = new Vector2(textW, 36f);
+            srt.anchoredPosition = new Vector2(Margin, -64f - extra); srt.sizeDelta = new Vector2(textW, 36f);
             m_Dirty = true;
         }
 
@@ -508,7 +527,7 @@ namespace Game.UI.Navigation
             }
             // Scale bar and attribution, bottom left above the panel (inside the safe area).
             Rect safe = SafeDesignRect();
-            float by = safe.yMax - PanelH - Margin - 16f;
+            float by = safe.yMax - ((RectTransform)m_Panel.transform).rect.height - Margin - 16f;
             ScaleBar(d, safe.xMin + Margin, by - 26f, pal);
             d.Text(NavText.Attribution, safe.xMin + Margin, by, 16f, night ? pal.BarSub : new Color32(70, 72, 76, 255));
             d.End(pal.Bg);

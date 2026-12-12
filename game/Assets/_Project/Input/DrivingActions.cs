@@ -181,9 +181,29 @@ namespace Game.Controls
                 .WithTimeout(10f)
                 .OnMatchWaitForAnother(0.1f);
             op = op.WithControlsHavingToMatchPath(gamepad ? "<Gamepad>" : "<Keyboard>");   // keys also fit Axis actions (Key is a Button is an Axis)
-            op.OnComplete(o => { o.Dispose(); if (wasEnabled) map.Enable(); done?.Invoke(true); })
-              .OnCancel(o => { o.Dispose(); if (wasEnabled) map.Enable(); done?.Invoke(false); });
-            return op.Start();
+            void OnDeviceChange(InputDevice device, InputDeviceChange change)
+            {
+                if (!(device is UnityEngine.InputSystem.Gamepad) ||
+                    (change != InputDeviceChange.Removed && change != InputDeviceChange.Disconnected &&
+                     change != InputDeviceChange.Disabled)) return;
+
+                foreach (var pad in UnityEngine.InputSystem.Gamepad.all)
+                    if (pad != device && pad.enabled) return;
+                op.Cancel();
+            }
+
+            void Finish(bool changed)
+            {
+                if (gamepad) InputSystem.onDeviceChange -= OnDeviceChange;
+                op.Dispose();
+                if (wasEnabled) map.Enable();
+                done?.Invoke(changed);
+            }
+
+            op.OnComplete(_ => Finish(true)).OnCancel(_ => Finish(false));
+            op.Start();
+            if (gamepad) InputSystem.onDeviceChange += OnDeviceChange;
+            return op;
         }
     }
 }

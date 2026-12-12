@@ -52,6 +52,7 @@ namespace Game.UI.Navigation
         public const string Remaining = "pozostało";
         /// <summary>A leg of the trip only over a road with a truck limit (OSM, e.g. axle load 10 t) - no legal detour in the corridor.</summary>
         public const string TripRelaxed = "odcinek z ograniczeniem dla ciężarówek";
+        public const string TimedHgv = "Na trasie są ograniczenia godzinowe dla ciężarówek. Sprawdź oznakowanie.";
 
         // ADR 0307 (D91): limit of the road below the combination - warning only, the drive is never blocked
         public const string Restriction = "Ograniczenie";

@@ -47,12 +47,15 @@ namespace Game.UI.Settings
             Application.platform == RuntimePlatform.WindowsPlayer || Application.platform == RuntimePlatform.OSXPlayer ||
             Application.platform == RuntimePlatform.LinuxPlayer;
 
+        static bool s_TierFromArgument;
+
         /// <summary>Called once by GameBootstrap after its own tier / fps choice. A launch argument (<c>-tier</c>, <c>-fps</c>)
         /// wins over the file for this run (measurements, ADR 0261), without changing the file.</summary>
         public static void ApplyAtStartup(bool tierFromArgument, bool fpsFromArgument)
         {
             var s = Current;
             bool desktop = IsDesktopPlayer;
+            s_TierFromArgument = tierFromArgument;
             bool fromFile = s_LoadedFrom == PcSettingsLoadReport.Origin.File || s_LoadedFrom == PcSettingsLoadReport.Origin.Backup;
             // Once per process: the Boot scene is loaded again when the player returns to the menu (no window flicker).
             if (desktop && !s_DisplayApplied && StartupDisplayPolicy.ShouldApply(fromFile, System.Environment.GetCommandLineArgs())) ApplyDisplay(s.display);
@@ -65,14 +68,23 @@ namespace Game.UI.Settings
             Debug.Log("[SETTINGS] pc apply startup desktop=" + desktop + " " + Describe(s));
         }
 
+        // An unrelated edit must not replace the launch tier with the stored preference.
+        static bool ShouldApplyTierOnCommit(bool forced, string previous, string pending) =>
+            !forced || previous != pending;
+
         /// <summary>Saves the settings and applies options other than the display mode.</summary>
         public static void Commit(PcSettingsData s)
         {
             s = s.Clone().Sanitize();
+            bool applyTier = ShouldApplyTierOnCommit(s_TierFromArgument, Current.graphicsTier, s.graphicsTier);
             SaveOnly(s);
             s_Current = s;
             bool desktop = IsDesktopPlayer;
-            if (desktop) { ApplyFramePacing(s); ApplyTier(s.graphicsTier, startup: false); }
+            if (desktop)
+            {
+                ApplyFramePacing(s);
+                if (applyTier) ApplyTier(s.graphicsTier, startup: false);
+            }
             else if (Application.isEditor)
             {
                 // Review #136 P2-3: in the editor QualitySettings.vSyncCount and the quality level are fields of

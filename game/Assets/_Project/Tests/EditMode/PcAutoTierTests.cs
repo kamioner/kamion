@@ -25,6 +25,21 @@ namespace Game.Tests
         bool m_HadKey;
         string m_OldTier;
 
+        [TestCase(true, "low", "low", false)]
+        [TestCase(true, "auto", "auto", false)]
+        [TestCase(true, "low", "auto", true)]
+        [TestCase(true, "auto", "medium", true)]
+        [TestCase(false, "low", "low", true)]
+        public void Commit_PreservesLaunchTierUnlessChoiceChanges(bool forced, string previous, string pending, bool expected)
+        {
+            // EditMode has no Game.UI reference (see PcSettingsTests).
+            var runtime = System.Type.GetType("Game.UI.Settings.PcSettingsRuntime, Game.UI", true);
+            var method = runtime.GetMethod("ShouldApplyTierOnCommit",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+            Assert.NotNull(method);
+            Assert.AreEqual(expected, method.Invoke(null, new object[] { forced, previous, pending }));
+        }
+
         [SetUp]
         public void SetUp()
         {

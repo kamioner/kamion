@@ -59,7 +59,7 @@ def boot_line(identity):
 
 def run_collector(root, shell, build, current, previous, fault=None, *,
                   username="fixture-user", computername="fixture-pc", diagnostics=None,
-                  crashes=None, no_crashes=True):
+                  crashes=None, no_crashes=True, log_file=None):
     env = dict(os.environ, USERNAME=username, COMPUTERNAME=computername)
     # Each engine initializes its own module path (the caller may be another PowerShell version).
     env.pop("PSMODULEPATH", None)
@@ -86,6 +86,8 @@ def run_collector(root, shell, build, current, previous, fault=None, *,
     args = ["-File", str(script), "-OutDir", str(out)]
     if no_crashes:
         args.append("-NoCrashes")
+    if log_file is not None:
+        args.extend(["-LogFile", str(log_file)])
     if fault:
         wrapper = root / "inject-fault.ps1"
         wrapper.write_text(FAULT_WRAPPER, encoding="ascii")
@@ -95,6 +97,33 @@ def run_collector(root, shell, build, current, previous, fault=None, *,
         env=env, cwd=root, capture_output=True, timeout=60,
     )
     return result
+
+
+@pytest.mark.parametrize("shell", SHELLS, ids=lambda shell: Path(shell).stem)
+@pytest.mark.parametrize("marker", ["A", "B", "missing"])
+def test_launcher_log(tmp_path, shell, marker):
+    build, _, boot, _ = build_pair(tmp_path)
+    for session in ("A", "B"):
+        path = tmp_path / f"private session [{session}].txt"
+        path.write_bytes(f"{boot}{session} fixture-user FIXTURE-PC\n".encode())
+    selected = tmp_path / f"private session [{marker}].txt"
+    root = tmp_path / "session"
+    result = run_collector(root, shell, build, boot + "old\n", None, log_file=selected)
+    assert result.returncode == 0, (result.stdout, result.stderr)
+    [bundle] = (root / "out").glob("*.zip")
+    with ZipFile(bundle) as archive:
+        report = archive.read("system.txt").decode("utf-8-sig")
+        assert "private session" not in report
+        assert archive.read("logs/Player.log") == (boot + "old\n").encode()
+        name = "logs/Launcher.log"
+        if marker == "missing":
+            assert name not in archive.namelist()
+            assert "Brak logu sesji (-logFile)" in report
+            assert b"Brak logu sesji (-logFile)" in result.stdout
+        else:
+            assert archive.read(name) == f"{boot}{marker} <user> <pc>\n".encode()
+            assert "logs/Launcher.log (-logFile)" in report
+            assert f"FILE_BUILD {name} : git {SHA} content " in report
 
 
 @pytest.mark.parametrize("shell", SHELLS, ids=lambda shell: Path(shell).stem)

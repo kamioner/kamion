@@ -53,6 +53,10 @@ namespace Game.Gameplay
         IEnumerator<NavTrip> m_OfferSearch;
         readonly Dictionary<string, NavTrip> m_OfferPlans = new Dictionary<string, NavTrip>();
         readonly List<string> m_ChoiceIds = new List<string>(), m_ChoiceLabels = new List<string>();
+        // WORKING_VALUE: synthetic parked trace peaks at 15.01 mm and 0.081 degrees (rounded up).
+        // Always compare to the scan origin so small steps cannot accumulate into a departure.
+        const float OfferPositionToleranceM = 0.02f;
+        const float OfferHeadingToleranceDeg = 0.1f;
         Vector2 m_OfferStart;
         string m_OfferRegion, m_OfferPreset;
         float m_OfferHeading;
@@ -197,8 +201,10 @@ namespace Game.Gameplay
         }
 
         bool OfferPoseIsCurrent() => nav.HasPosition && nav.regionId == m_OfferRegion &&
-            CoupledPreset() == m_OfferPreset && nav.Position.Equals(m_OfferStart) &&
-            nav.HeadingDeg.Equals(m_OfferHeading) && nav.CurrentTruckLimits().SameAs(m_OfferLimits);
+            CoupledPreset() == m_OfferPreset &&
+            (nav.Position - m_OfferStart).sqrMagnitude <= OfferPositionToleranceM * OfferPositionToleranceM &&
+            Mathf.Abs(Mathf.DeltaAngle(m_OfferHeading, nav.HeadingDeg)) <= OfferHeadingToleranceDeg &&
+            nav.CurrentTruckLimits().SameAs(m_OfferLimits);
 
         void StepChoices()
         {

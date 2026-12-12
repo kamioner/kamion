@@ -183,19 +183,30 @@ def ortho_mask_coverage(sources, bounds, resolution=0.25):
     return int(coverage.size - np.count_nonzero(coverage)), coverage.size
 
 
+# Bump when alignment, merge or GeoTIFF encoding settings change.
+ORTHO_MOSAIC_VERSION = 1
+
+
 def build_ortho(region, raw_dir: Path, orto_id: str, audit_coverage: bool = False) -> dict:
     import rasterio
     from rasterio.merge import merge
     files = manifest_files(orto_id)
     out = raw_dir / "ortho_0p25m.tif"
-    stamp = raw_dir / "ortho_0p25m.src"   # rebuild when the source manifest changes
+    stamp = raw_dir / "ortho_0p25m.src"
     src_sha = sha256_of(MANIFEST_DIR / f"{orto_id}.json")
-    stamp_value = src_sha + (":full-mask-v1" if audit_coverage else "")
     srcs = [rasterio.open(p) for p in sorted(files)]
     crs = {str(s.crs) for s in srcs}
     res = {s.res for s in srcs}
     vrts = []
     try:
+        stamp_value = json.dumps({
+            "manifest_sha256": src_sha,
+            "bbox": list(map(float, region.bbox)),
+            "bbox_crs": "EPSG:2180",
+            "source_crs": sorted(crs),
+            "mosaic_version": ORTHO_MOSAIC_VERSION,
+            "mask": "full-mask-v1" if audit_coverage else "none",
+        }, sort_keys=True, allow_nan=False)
         if not out.exists() or not stamp.exists() or stamp.read_text() != stamp_value:
             aligned = _as_epsg2180(srcs, vrts)
             if audit_coverage:

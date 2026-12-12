@@ -418,6 +418,18 @@ def lower_canopy_for_wall(vertices, zground, wall_scale):
     vertices[:, 2] = ground + np.maximum(vertices[:, 2] - ground, 0.0) * max(CHM_CANOPY_K, wall_scale)
 
 
+def preserve_dominant_crowns(vertices, piece, crowns):
+    """B-060: retain local peaks inside the lowered sheet, never on a seam or a rolled edge."""
+    threshold = np.percentile(crowns[:, 3], 90)
+    interior = shapely.distance(shapely.points(vertices[:, :2]), piece.boundary) >= CANOPY_EDGE_M
+    for e, n, z, h in crowns[crowns[:, 3] > threshold]:
+        d2 = (vertices[:, 0] - e) ** 2 + (vertices[:, 1] - n) ** 2
+        hit = interior & (d2 <= CROWN_R ** 2)
+        # Same parabolic crown as canopy_z. No nearest-neighbour fallback across a clearing.
+        peak = z + h * (1.0 - 0.18 * d2[hit] / CROWN_R ** 2)
+        vertices[hit, 2] = np.maximum(vertices[hit, 2], peak)
+
+
 def build(trees, forests, no_forest, zground, half, report, chm=None, crown_bands=(), match_wall_height=False):
     """trees: instance dicts (forest trees carry "fk": mix); forests: [(polygon, mix)];
     no_forest: geometry where no stand can be (roads, yards, buildings + clearance); zground(e, n) -> ground z.
@@ -809,10 +821,13 @@ def build(trees, forests, no_forest, zground, half, report, chm=None, crown_band
         if Tw:
             vertices, uv = np.array(Vw), np.array(UVw)
             if match_wall_height and not crown_cell:
-                heights = [t["h"] for t in by_cell[(ci, cj)] if id(t) in canopy_ids]
+                canopy = [t for t in by_cell[(ci, cj)] if id(t) in canopy_ids]
+                heights = [t["h"] for t in canopy]
                 wall_scale = limit_wall_crown_height(vertices, uv, edge_v_main(edge_info), mix, heights)
                 if wall_scale < 1:
                     lower_canopy_for_wall(V, zground, wall_scale)
+                    crowns = np.array([[t["e"], t["n"], t["z"], t["h"]] for t in canopy])
+                    preserve_dominant_crowns(V, piece, crowns)
                     matched_cells.append(f"{ci}_{cj}")
             prims.append({"V": vertices, "T": np.array(Tw), "UV": uv, "N": np.array(Nw),
                           "mat": f"forest_edge_{mix}"})

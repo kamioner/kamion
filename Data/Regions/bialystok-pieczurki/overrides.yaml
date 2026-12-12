@@ -1,0 +1,7 @@
+# ADR 0367
+overrides:
+  - id: bialystok-pieczurki-weathering-s24
+    kind: facade_rules
+    roof_weathering: true
+    reason: "ADR 0367. Wspólna reguła zużycia dachów skośnych Białegostoku, zgodna z Bojarami."
+    confidence: high

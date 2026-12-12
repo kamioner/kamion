@@ -67,3 +67,44 @@ def test_authored_speed_yields_to_osm_evidence_or_changed_road(extra, expected):
     override = roadgraph.load_authored_speeds()[WAY]
     assert set(roadgraph.SPEED_OVERRIDE_TAGS) <= set(osm_extract.ROAD_TAGS)
     assert roadgraph.edge_attrs(DK65 | extra, 100, override)["maxspeed"] == expected
+
+@pytest.mark.parametrize("direction, expected", [("forward", 90), ("backward", 70)])
+def test_directional_speed_survives_graph_without_changing_shared_limit(direction, expected):
+    from qa.lipowa_speed import speed
+
+    tags = {"highway": "secondary", "maxspeed:forward": "90", "maxspeed:backward": "70"}
+    roads = gpd.GeoDataFrame([dict(tags, osm_id=1352199065, node_ids=[1, 2], service=None,
+                                   geometry=LineString([(0, 0), (100, 0)]))])
+    points = gpd.GeoDataFrame(columns=["osm_id", "kind", "geometry"], geometry="geometry")
+    edge, = roadgraph.build(roads, points, (-1, -1, 101, 1))["edges"]
+    assert speed(edge["attrs"], direction) == (expected, "osm")
+    assert edge["attrs"]["maxspeed"] == {"v": 50, "src": "default", "conf": "low"}
+
+
+def test_lipowa_boundary_does_not_infer_a_speed_from_the_sign():
+    from qa.lipowa_speed import boundary_issue, speed
+
+    # n12184867233 on w1316507807, 30.290 m before w1315296135 on return.
+    tags = {"highway": "secondary", "maxspeed": "90", "source:maxspeed": "PL:rural",
+            "maxspeed:hgv": "70", "maxspeed:trailer": "70"}
+    attrs = roadgraph.edge_attrs(tags, 136.665)
+    assert boundary_issue(attrs, "backward", "backward") == "D-42/90 UNVERIFIED"
+    assert boundary_issue(attrs, "forward", "backward") == ""
+    assert speed(attrs, "backward") == speed(attrs, "forward") == (90, "osm")
+    specific = roadgraph.edge_attrs(tags | {"maxspeed:backward": "50"}, 136.665)
+    assert boundary_issue(specific, "backward", "backward") == ""
+    assert speed(specific, "forward") == (90, "osm")
+    assert speed(specific, "backward") == (50, "osm")
+
+
+def test_lipowa_explicit_default_and_missing_are_distinct():
+    from qa.lipowa_speed import speed
+
+    tags = {"highway": "secondary"}
+    for direction in ("forward", "backward"):
+        assert speed({}, direction) == (None, "missing")
+        assert speed(roadgraph.edge_attrs(tags, 100), direction) == (50, "default")
+        assert speed(roadgraph.edge_attrs(tags | {"maxspeed": "50"}, 100), direction) == (50, "osm")
+    partial = roadgraph.edge_attrs(tags | {"maxspeed:forward": "70"}, 100)
+    assert speed(partial, "forward") == (70, "osm")
+    assert speed(partial, "backward") == (50, "default")

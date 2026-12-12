@@ -1,0 +1,20 @@
+[BOOT] desktop default tier High: VRAM 6144 MB (D74 recommended class) (gpu='GeForce GTX 1660' vram=6144MB ram=12000MB)
+[SETTINGS] pc load source=Defaults fileSchema=0 migrated=False newer=False corrupt=False fixed=[] path=C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g7-jakosc-s25\artifacts\codex-g7-jakosc-s25\dotnet-58a832842f84443799e471cba12114f2\profiles\D74-1660\settings_pc.json
+[SETTINGS] pc apply startup desktop=True mode=borderless size=0x0 vsync=False cap=60 tier=auto hud=1 units=metric vol=1/1/1/1 gps=True
+[SETTINGS] pc load source=Defaults fileSchema=0 migrated=False newer=False corrupt=False fixed=[] path=C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g7-jakosc-s25\artifacts\codex-g7-jakosc-s25\dotnet-58a832842f84443799e471cba12114f2\profiles\D74-1660\settings_pc.json
+[SETTINGS] pc apply startup desktop=True mode=borderless size=0x0 vsync=False cap=60 tier=auto hud=1 units=metric vol=1/1/1/1 gps=True
+[BOOT] desktop default tier High: VRAM 6144 MB (D74 recommended class) (gpu='GeForce GTX 1660' vram=6144MB ram=12000MB)
+[SETTINGS] pc load source=Defaults fileSchema=0 migrated=False newer=False corrupt=False fixed=[] path=C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g7-jakosc-s25\artifacts\codex-g7-jakosc-s25\dotnet-58a832842f84443799e471cba12114f2\profiles\D74-1660\settings_pc.json
+[SETTINGS] pc apply startup desktop=True mode=borderless size=0x0 vsync=False cap=60 tier=auto hud=1 units=metric vol=1/1/1/1 gps=True
+[SETTINGS] pc commit mode=borderless size=0x0 vsync=False cap=60 tier=low hud=1 units=metric vol=1/1/1/1 gps=True
+[SETTINGS] pc load source=File fileSchema=1 migrated=False newer=False corrupt=False fixed=[] path=C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g7-jakosc-s25\artifacts\codex-g7-jakosc-s25\dotnet-58a832842f84443799e471cba12114f2\profiles\D74-1660\settings_pc.json
+[SETTINGS] display 1920x1080 borderless refresh=0
+[SETTINGS] pc apply startup desktop=True mode=borderless size=0x0 vsync=False cap=60 tier=low hud=1 units=metric vol=1/1/1/1 gps=True
+[SETTINGS] pc load source=File fileSchema=1 migrated=False newer=False corrupt=False fixed=[] path=C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g7-jakosc-s25\artifacts\codex-g7-jakosc-s25\dotnet-58a832842f84443799e471cba12114f2\profiles\D74-1660\settings_pc.json
+[SETTINGS] display 1920x1080 borderless refresh=0
+[SETTINGS] pc apply startup desktop=True mode=borderless size=0x0 vsync=False cap=60 tier=low hud=1 units=metric vol=1/1/1/1 gps=True
+[SETTINGS] pc apply startup desktop=True mode=borderless size=0x0 vsync=False cap=60 tier=low hud=1 units=metric vol=1/1/1/1 gps=True
+[SETTINGS] pc commit mode=borderless size=0x0 vsync=False cap=60 tier=low hud=1.1 units=metric vol=1/1/1/1 gps=True
+Unhandled exception. System.InvalidOperationException: D74-1660/hud-only: Low, low, Low
+   at Program.<<Main>$>g__Check|0_0(String expected, String model, String saved, <>c__DisplayClass0_0&, <>c__DisplayClass0_1&, <>c__DisplayClass0_2&) in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g7-jakosc-s25\artifacts\codex-g7-jakosc-s25\dotnet-58a832842f84443799e471cba12114f2\Program.cs:line 44
+   at Program.<Main>$(String[] args) in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g7-jakosc-s25\artifacts\codex-g7-jakosc-s25\dotnet-58a832842f84443799e471cba12114f2\Program.cs:line 96
