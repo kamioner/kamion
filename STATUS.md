@@ -7442,3 +7442,6 @@ Budżety 77/77 PASS, 8 junctionów, brak BLOCK.
 Następny krok: rg -n far_field_gis_cache tests/gis
 B-1002 potwierdzono dla znikającego cache na atrapach. WYNIKI.md zawiera cztery propozycje B-1011–1014.
 Następny krok lidera: Get-Content artifacts/codex-backlog-r313-s25/WYNIKI.md
+
+G13 lampy — brak testów M59 w tests, §3 przeglądu dotyczy starszej wersji 23 zdjęć. B-128 bez zmian.
+Następny krok — git show 7a902d8a3:research/mistral/p16-truck-lamps/manifest.csv
