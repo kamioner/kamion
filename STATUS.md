@@ -7276,3 +7276,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### tile-bialystok-pieczurki-s25
 - Po GIS dodano regułę dachów. Pierwszy pomiar 4880 OK, 69 FAIL i 7 błędów, w tym 50 braków plików.
 - Następny krok: pwsh artifacts/bialystok-pieczurki/build-world-local.ps1
+
+### tile-bialystok-pieczurki-s25
+- Przebudowa z regułą dachów i eksport OK. Budżety 77/77.
+- Następny krok: Get-Content artifacts/bialystok-pieczurki/gis-final.log -Tail 5
