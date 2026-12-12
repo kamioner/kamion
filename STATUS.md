@@ -7448,3 +7448,6 @@ Następnie: Get-Content game/Assets/_Project/Tests/PlayMode/DrivelineSfxTests.cs
 
 g13-retarder-s25 | Dodano 1 test cyklu przy 1600 obr./min i kontrolę ciszy.
 Następnie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy -Owner g13-retarder-s25
+
+g13-retarder-s25 | Budżety GIS 77/77, 120,71 s.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g13-retarder-s25
