@@ -7354,3 +7354,7 @@ Fala 9 | 15 kart, 7 S i 8 M. Wspólne pliki administracyjne poza zakresem kodu.
 Następnie uruchom Get-ChildItem artifacts/codex-game-triage9-s25/zadania/*.md
 Fala 9 | Raport i 15 kart zweryfikowane, 26 ścieżek rozłącznych. GIS 76/77, szczegóły w raporcie.
 Następnie uruchom git diff --stat 0bc2fcda2 codex-game-triage9-s25
+
+## codex-g9-postoj-s25 · B-027
+- W eksporcie C z 04.12 są 1_4 i 6_6. W instancjach C brak D-19/D-20 i w projekcie brak prefabu Tractor4x2_TRAKT. VQA UNVERIFIED.
+- Następny krok — cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_signs_b027.py i pomiar kotwic offline.
