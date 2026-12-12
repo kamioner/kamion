@@ -61,6 +61,7 @@ namespace Game.Controls
         public static readonly string[,] ActionRenames = new string[0, 2];
 
         public int Schema = CurrentSchema;
+        string futureFields;
         public PadUserTuning Tuning;
         /// <summary>Opaque Input System overrides JSON; empty = defaults.</summary>
         public string OverridesJson = "";
@@ -73,13 +74,14 @@ namespace Game.Controls
         {
             var ci = CultureInfo.InvariantCulture;
             var sb = new StringBuilder(256 + (OverridesJson?.Length ?? 0));
-            sb.Append("{\"schema\":").Append(CurrentSchema.ToString(ci));
+            sb.Append("{\"schema\":").Append(Math.Max(CurrentSchema, Schema).ToString(ci));
             sb.Append(",\"stickDeadZone\":").Append(Tuning.StickDeadZone.ToString("R", ci));
             sb.Append(",\"stickExponent\":").Append(Tuning.StickExponent.ToString("R", ci));
             sb.Append(",\"speedLimitScale\":").Append(Tuning.SpeedLimitScale.ToString("R", ci));
             sb.Append(",\"keySteerScale\":").Append(Tuning.KeySteerScale.ToString("R", ci));
             sb.Append(",\"overrides\":");
             AppendString(sb, OverridesJson ?? "");
+            sb.Append(futureFields);
             sb.Append('}');
             return sb.ToString();
         }
@@ -101,6 +103,12 @@ namespace Game.Controls
             }
             else
             {
+                if (fields.TryGetValue("schema", out var value) && value is double version &&
+                    version > CurrentSchema && version <= int.MaxValue && version == Math.Truncate(version))
+                {
+                    s.Schema = (int)version;
+                    s.futureFields = FutureFields(text);
+                }
                 var fallback = s.Tuning;
                 s.Tuning.StickDeadZone = ReadFloat(fields, "stickDeadZone", fallback.StickDeadZone);
                 s.Tuning.StickExponent = ReadFloat(fields, "stickExponent", fallback.StickExponent);
@@ -112,6 +120,41 @@ namespace Game.Controls
             }
             s.OverridesJson = RenameActions(s.OverridesJson, ActionRenames);
             return s;
+        }
+
+        // UserJson already validated the document. Split only at root boundaries so future
+        // values retain their original literals (including integers beyond double precision).
+        static string FutureFields(string text)
+        {
+            var members = new Dictionary<string, string>(StringComparer.Ordinal);
+            int start = text.IndexOf('{') + 1, depth = 0;
+            bool quoted = false;
+            for (int i = start; i < text.Length; i++)
+            {
+                char c = text[i];
+                if (quoted)
+                {
+                    if (c == '\\') i++;
+                    else if (c == '"') quoted = false;
+                    continue;
+                }
+                if (c == '"') quoted = true;
+                else if (c == '{' || c == '[') depth++;
+                else if (depth == 0 && (c == ',' || c == '}'))
+                {
+                    string member = text.Substring(start, i - start).Trim();
+                    // Decode escaped keys too. Match UserJson's last-value-wins behaviour.
+                    foreach (string key in UserJson.ReadObjectOrNull("{" + member + "}").Keys)
+                    {
+                        if (key != "schema" && key != "stickDeadZone" && key != "stickExponent" &&
+                            key != "speedLimitScale" && key != "keySteerScale" && key != "overrides")
+                            members[key] = member;
+                    }
+                    start = i + 1;
+                }
+                else if (c == '}' || c == ']') depth--;
+            }
+            return members.Count == 0 ? "" : "," + string.Join(",", members.Values);
         }
 
         static float ReadFloat(Dictionary<string, object> fields, string key, float fallback) =>
