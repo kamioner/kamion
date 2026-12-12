@@ -7418,6 +7418,11 @@ Następnie popraw sync_city i uruchom cmd /c C:\Users\matma\Documents\Claude\kam
 
 B-1004/1007: walidacja ID i etapu przed rejestracją. 8/8 nowych testów i budżety OK. 274 OK, 1 błąd seams odtworzony na pierwotnym teście (indeks 24).
 Następnie lider sprawdza styki: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py::test_city_membership_and_seams
+
+## B-1006 / B-1009 po scaleniu main (026ded245)
+Walidacja schematu i granic gotowa. 96/97 testów, budżety 77/77. Po integracji codex-szwy-bialystok-s25 sprawdzić Solniczki.
+
+    cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
 ### codex-unity-zielono-s25
 Runner 39/39, wzorce z 8fd142d30. EditMode sprawdza izolowane kopie Lit. D67 już poprawione 5dd72129c.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-region-catalog.py
@@ -7432,4 +7437,6 @@ Dalej pod heavy: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Lighti
 Integracja main 217dbf1ec do gałęzi zadania. Zachowano obie historie.
 Dalej pod heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 WORLD_MEMORY z 11 importów Win64. Limit PC bez zmian. Katalog 81, bez dodawania kandydatów przy aktualizacji pamięci.
+Dalej pod heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+Integracja main e11df6d2e do gałęzi zadania. Zachowano obie historie.
 Dalej pod heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64

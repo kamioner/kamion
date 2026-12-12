@@ -79,6 +79,10 @@ $records = @(
             }
             $pin = $chosen[0]
             $source = Read-Manifest $pin.manifest
+            if ($null -eq $source -or !$source.PSObject.Properties['product'] -or
+                    $source.product -isnot [string] -or $source.product -cne $product) {
+                throw "$($pin.manifest): oczekiwano product=$product."
+            }
             $chosenFiles = @($source.files | Where-Object {
                 $_.godlo -eq $godlo -and $_.local_path -ceq $pin.local_path -and $_.sha256 -eq $pin.sha256
             })
