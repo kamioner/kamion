@@ -85,9 +85,11 @@
   "schema": "truck-sim-pl/far-field-qa/1",
   "streaming_building_policy": {
     "check_source_and_compressed_footprint": true,
-    "excluded_buildings": 3437,
+    "excluded_buildings": 3454,
     "inputs_sha256": {
       "Data/Regions/bialystok-bojary/route_start.json": "59956efc261e8fd964160d5c72b23b2a9c2bbf9c2c8d2a98a8ac0543b8092f96",
+      "Data/Regions/bialystok-dojlidy-stoczni/route_start.json": "8b8122349a9b6cb43be1336023e4537448ced17f63258f4622835283d2ae5edf",
+      "Data/Regions/bialystok-dojlidy-zabludowska/route_start.json": "b22498a4715e03893d80d73effdb3f3a4dbbc9cef795fe88fe1f94cf07e2e3b6",
       "Data/Regions/bialystok-dojlidy/route_start.json": "b1a4cda462bfd6b2c21449ce38166bf59e68c874e341d4bd2d9316cf0e445c20",
       "Data/Regions/bialystok-industrial-c/route_start.json": "ed72f24c73f105a6f726ff8b462829a8f9e63f816953b607a4609f3c81d06a90",
       "Data/Regions/bialystok-kleeberga/route_start.json": "e9fbe12bda75cb7c982b5934c321643e37a7e6e0941c5e26910561055b2798d6",
@@ -171,7 +173,7 @@
       "tools/worldgen/regions.py": "22e9e9408d70d873fd32e5202cef8c03bd1ae32f85f3f4d324f7a3fea3b0c5dd"
     },
     "reserve_all_registered_tiles": true,
-    "retained_buildings": 1484,
+    "retained_buildings": 1467,
     "route_clearance_m": 400.0,
     "schema": "far-field-building-ownership/1",
     "source_buildings": 4921,
@@ -179,7 +181,7 @@
   },
   "tiers": {
     "High": {
-      "bytes": 6272168,
+      "bytes": 6255644,
       "file": "Data/raw/derived/bialystok-dojlidy-stoczni/world/far_field.glb",
       "power_lod": {
         "pylons": 34,
@@ -189,12 +191,12 @@
       "sectors": {
         "far_east": {
           "by_material": {
-            "far_field_buildings": 4209,
+            "far_field_buildings": 4047,
             "forest_edge_mixed_far_atlas": 20056
           },
           "submeshes": 2,
-          "triangles": 24265,
-          "vertices": 37913
+          "triangles": 24103,
+          "vertices": 37589
         },
         "far_north": {
           "by_material": {
@@ -224,7 +226,7 @@
           "vertices": 21569
         }
       },
-      "sha256": "7999d371dd222f7940bb1762f66695870b648832f64fae5e71fbe5eff5e3322c",
+      "sha256": "72b6996549ccf562894af6ec34a8a2c881829a5ee0fcef193d9aae57e9878302",
       "skyline": {
         "landmark_stack_proxies": [],
         "min_building_h_m": 24.0,
@@ -233,8 +235,8 @@
         "submeshes": 1,
         "triangles": 120
       },
-      "total_triangles": 87637,
-      "total_vertices": 136593
+      "total_triangles": 87475,
+      "total_vertices": 136269
     },
     "Low": {
       "bytes": 652528,
