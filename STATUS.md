@@ -7312,3 +7312,6 @@ Następny krok lidera — git diff --stat 556f1c590 codex-game-triage6-s25
 
 B-196: baza 37ae4ff0594c = main. Dwa GeoTIFF w tmp_path, po +1 m X nadal 500001 zamiast 500002.
 Dalej po zmianie stamp_value: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -qs tests/gis/test_ortho_cache_extent.py
+
+B-196: sygnatura JSON z bbox, CRS, wersją, SHA i maską. 7/7 testów, X=500002 po przesunięciu.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

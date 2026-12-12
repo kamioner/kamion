@@ -43,3 +43,30 @@ def test_extent_and_cache_hit(tile, tmp_path):
         assert shifted["size_px"] == first["size_px"] == [16, 16]
         assert shifted["sha256"] != first["sha256"]
         assert merge.call_count == 2
+
+
+@pytest.mark.parametrize("change", ["legacy", "legacy_mask", "manifest", "version", "mask", "crs"])
+def test_cache_invalidation(tile, tmp_path, monkeypatch, change):
+    audit = change == "legacy_mask"
+    br.build_ortho(tile, tmp_path, "test", audit)
+    stamp = tmp_path / "ortho_0p25m.src"
+    manifest = tmp_path / "test.json"
+    if change.startswith("legacy"):
+        stamp.write_text(br.sha256_of(manifest) + (":full-mask-v1" if audit else ""))
+    elif change == "manifest":
+        manifest.write_text(manifest.read_text() + "\n")
+    elif change == "version":
+        monkeypatch.setattr(br, "ORTHO_MOSAIC_VERSION", br.ORTHO_MOSAIC_VERSION + 1)
+    elif change == "mask":
+        audit = True
+    elif change == "crs":
+        stamp.write_text(stamp.read_text().replace("EPSG:2180", "EPSG:4326"))
+
+    with patch("rasterio.merge.merge", wraps=rasterio.merge.merge) as merge:
+        result = br.build_ortho(tile, tmp_path, "test", audit)
+        assert merge.call_count == (2 if audit else 1)
+        if audit:
+            assert result["source_mask"] == {"missing_pixels": 0, "total_pixels": 256}
+        merge.reset_mock()
+        assert br.build_ortho(tile, tmp_path, "test", audit) == result
+        merge.assert_not_called()
