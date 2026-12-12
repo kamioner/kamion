@@ -7354,3 +7354,5 @@ Raport częściowy i braki integracji w artifacts/odbior-bialystok-bacieczki-pol
 Następnie: Get-Content artifacts/odbior-bialystok-bacieczki-polnoc-s25/region.log -Tail 10
 Odtworzono teren w izolacji
 Następnie w prywatnej kopii pod heavy: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-bacieczki-polnoc --context --refresh-restrictions
+Wygenerowano świat i wyeksportowano trasę
+Następnie w prywatnej kopii pod heavy: pwsh scripts/import-region.ps1 -Region bialystok-bacieczki-polnoc -BuildTarget Win64 -MaterialTier High
