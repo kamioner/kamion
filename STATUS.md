@@ -7384,3 +7384,7 @@ Następny krok — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/dw
 ### codex-regen-generatory-s25 · dw669-wiadukt before
 VQA High clear i overcast, 4 PNG w screens/dw669-wiadukt/before.
 Następny krok — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/dw669-wiadukt/before -Recurse -Filter *.png
+
+### codex-regen-generatory-s25 · bialystok-industrial-c after
+VQA High clear i overcast, 4 PNG w screens/bialystok-industrial-c/after.
+Następny krok — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/bialystok-industrial-c/after -Recurse -Filter *.png
