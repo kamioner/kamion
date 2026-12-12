@@ -7262,3 +7262,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner s25-g3-godzina-bi
 
 B-184 test PlayMode dodany, obejmuje zmianę presetu i global shadera. Czeka na slot.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner s25-g3-godzina-biur
+
+B-184 PlayMode 1/1, GIS 77/77 PASS, slot zwolniony. Raport gotowy. Lider: integracja źródła i VQA UNVERIFIED.
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g3-godzina-biur-s25/WYNIKI.md'
