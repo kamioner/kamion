@@ -7333,3 +7333,6 @@ Dalej: git diff --stat 85a82251a codex-game-triage7-s25
 
 B-244: runner SplitBrakeTests 7/7, §6j i adapter sprawdzone. Brak prefabu VQA.
 Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/CombinationLabTests.cs
+
+B-244: 8/8 scenariuszy przed zmianą, split 45,437 / 47,975 m. CSV w artifacts/codex-g7-hamowanie-s25/before.
+Dalej: Get-Content artifacts/codex-g7-hamowanie-s25/before.txt
