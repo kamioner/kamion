@@ -86,6 +86,7 @@ def props_meta_path(region_id: str, out_root: Path | None = None) -> Path:
 
 
 REPO = pipeline.REPO
+OUTPUT_ROOT = None  # optional isolated build for metadata and landmark specs
 GENERATOR_VERSION = "world-c/1"
 
 # PBR placeholders (linear albedo, roughness). WORKING_VALUE: to be replaced by the calibrated albedo
@@ -843,7 +844,7 @@ def cameras_industrial_c(region_id, w):
                      "pos": [r(q[0]), r(q[1]), r(z + 2.5)], "look_at": [r(tgt[0]), r(tgt[1]), r(zt + 2.0)], "note": note})
     # hero fire station JRG2 (ADR 0070): driver eye on the approach and abeam, the frame of the CC0 reference photo
     # (Commons '7197 May 2021 in Bialystok': from across Andersa at the gable) and an oblique view from above
-    fs = REPO / "Data" / "Regions" / region_id / "generated" / "landmarks" / "fire_station_jrg2.spec.json"
+    fs = (OUTPUT_ROOT or REPO) / "Data" / "Regions" / region_id / "generated" / "landmarks" / "fire_station_jrg2.spec.json"
     if fs.exists():
         sp = json.loads(fs.read_text(encoding="utf-8"))
         A0 = np.array(sp["dims"]["axis"]["origin_en"], float)
@@ -1396,7 +1397,7 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
         log("turn restrictions: refreshed from OSM PBF -> Data/Regions/<region>/turn_restrictions.json")
     _route_graph_step(region_id, route_graph, log)   # ADR 0150 / M27: after the road export
 
-    gen = pipeline.REGIONS / region_id / "generated"
+    gen = (OUTPUT_ROOT / "Data/Regions" if OUTPUT_ROOT else pipeline.REGIONS) / region_id / "generated"
     srcs = {}
     for k in ("roads.graph.json", "terrain.json", "overrides.yaml", "generated/osm_context.json",
               "overrides.ortho_lanes.json"):          # ADR 0301 (None = no file)
