@@ -7316,3 +7316,5 @@ B-214 · menu zachowuje -1, sonda 16/16. Dodano StartMenuProfileTests z przywrac
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g6-profil-startowy-s25
 B-214 · GIS 77/77. PlayMode 0/1, brak klucza tier zwraca pusty tekst. Odróżniono brak klucza przez HasKey.
 Po zajęciu slotów: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Game.Tests.StartMenuProfileTests
+B-214 · PlayMode 1/1, GIS 77/77, sonda 12/16 → 16/16. Win64 #12 i VQA UNVERIFIED. Dowody w artifacts/codex-g6-profil-startowy-s25.
+Lider na izolowanym koncie B/C w katalogu paczki: .\Kamion-okno.cmd -tier High -fps 60 -trailer 40
