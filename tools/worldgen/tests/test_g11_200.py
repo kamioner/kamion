@@ -75,3 +75,17 @@ def test_stage_report(tmp_path, monkeypatch, skip, fail):
         assert row["children"] == {direct["stage"]: {"calls": direct["calls"], "total_s": direct["total_s"]}}
         assert row["self_s"] + direct["total_s"] == row["total_s"]
     assert leaf["children"] == {}
+
+
+def test_shared_child_is_charged_to_its_caller(monkeypatch):
+    monkeypatch.setattr(pb, "TIMES", {})
+    ticks = iter([0, 1, 3, 5, 6, 7, 11, 12])
+    monkeypatch.setattr(pb, "time", SimpleNamespace(perf_counter=ticks.__next__))
+    shared = pb._wrap("shared", lambda: None)
+    for name in ("left", "right"):
+        pb._wrap(name, shared)()
+    rows = {r["stage"]: r for r in pb._rows(12)}
+    assert rows["shared"]["total_s"] == 6
+    for name, own, elapsed in [("left", 3, 2), ("right", 2, 4)]:
+        assert rows[name]["self_s"] == own
+        assert rows[name]["children"] == {"shared": {"calls": 1, "total_s": elapsed}}
