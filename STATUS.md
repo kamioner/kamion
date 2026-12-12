@@ -7354,3 +7354,6 @@ Fala 9 | 15 kart, 7 S i 8 M. Wspólne pliki administracyjne poza zakresem kodu.
 Następnie uruchom Get-ChildItem artifacts/codex-game-triage9-s25/zadania/*.md
 Fala 9 | Raport i 15 kart zweryfikowane, 26 ścieżek rozłącznych. GIS 76/77, szczegóły w raporcie.
 Następnie uruchom git diff --stat 0bc2fcda2 codex-game-triage9-s25
+
+B-057 | cbd8bbd05, dane Dojlid a80b10594. Brak importu i TRAKT. Oba pasy UNVERIFIED, spadki ADR historyczne.
+Następnie: Get-Content game/Assets/_Project/Tests/PlayMode/KerbStrikeParityTests.cs
