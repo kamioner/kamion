@@ -7333,3 +7333,5 @@ Dalej: git diff --stat 85a82251a codex-game-triage7-s25
 
 B-246 — przed zmianą oba warianty PASS, 21 kontroli. Stara miara wyznacza kierunek z końca śladu.
 Następny krok — dotnet test tools/physics-runner -c Release --filter FullyQualifiedName~HillStartCrossSlopeTests
+B-246 — kontrola potwierdziła 0 kontra 0,08 m. Dodano pięć przypadków, w tym obrót i ruch boczny.
+Następny krok — dotnet run -c Release --project tools/physics-runner/Runner -- --only launch_6pct_uphill_comb
