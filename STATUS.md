@@ -7282,3 +7282,6 @@ Następny krok: git diff -- game/Assets/_Project/Tests/PlayMode/WorldEdgeRecover
 
 B-080 · Test WorldC zapisuje v_fwd, odczyt HUD, klatkę i limiter. Porównuje tekst w ruchu i po powrocie. Bez zmian fizyki. PlayMode UNVERIFIED.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-080 · GIS 77/77. Zapis CSV także przy rozbieżności tekstu. Raport w artifacts/codex-g4-predkosc-wylot-s25/WYNIKI.md.
+Następny krok lidera po imporcie WorldC z TRAKT i zajęciu slotu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter WorldEdgeRecoveryTests

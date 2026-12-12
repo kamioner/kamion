@@ -92,6 +92,8 @@ namespace Game.Tests
             {
                 Row(hud.DisplayedSpeedText);
                 int expected = Mathf.RoundToInt(Mathf.Abs((float)(body.Model.SpeedForward * 3.6)));
+                if (expected.ToString(ci) != hud.DisplayedSpeedText)
+                    File.WriteAllText(EvidencePath("world-edge-reset.csv"), csv.ToString());
                 Assert.AreEqual(expected.ToString(ci), hud.DisplayedSpeedText, "HUD frame " + Time.frameCount);
             }
             bool checkedMoving = false;
@@ -106,7 +108,7 @@ namespace Game.Tests
                 {
                     yield return null;
                     CheckFrame();
-                    checkedMoving = true;
+                    checkedMoving = net.ResetCount == 0 && body.HudSpeedKmh > 0;
                 }
             }
             File.WriteAllText(EvidencePath("world-edge-reset.csv"), csv.ToString());
