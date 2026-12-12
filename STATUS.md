@@ -7242,3 +7242,5 @@ B-995 odtworzone na 5f2bc53ad w obu pogodach. Tekst "false" daje kod 0 i 1 z 2 r
 Następnie: rg -n '_mapillary_directional' scripts/map-audit-sheets.py
 B-995 walidacja is_pano i izolacja ID, 15 testów celowanych PASS, dodatkowy wariant duplikatu.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-995 PASS offline, 262 testy. Obejrzano High clear i overcast. Raport artifacts/codex-b995-s25/WYNIKI.md. Bez odświeżania kafli.
+Lider po publikacji #12: git merge codex-b995-s25
