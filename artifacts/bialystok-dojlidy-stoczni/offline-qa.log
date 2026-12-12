@@ -1,0 +1,210 @@
+route bialystok-dojlidy-stoczni: 565 points, 1129 m -> Data\Regions\bialystok-dojlidy-stoczni\route_start.json
+Exit 0, seconds 5.1863948
+{
+ "terrain": {
+  "max": 154.65,
+  "mean": 144.103,
+  "min": 133.1,
+  "missing_samples": 0,
+  "slope_deg_p50": 2.23,
+  "slope_deg_p99": 20.2,
+  "route_ground_min_max_m": [
+   144.4,
+   154.22
+  ]
+ },
+ "buildings": {
+  "count": 690,
+  "height_source": {
+   "bdot10k_storeys": 136,
+   "gugik_lod1_2024": 494,
+   "osm_levels": 19,
+   "default": 41
+  },
+  "footprint_source": {
+   "bdot10k": 630,
+   "osm": 60
+  },
+  "roof_only": 0,
+  "lod1_minus_lod2_m": {
+   "n": 310,
+   "p10": -2.8,
+   "p50": -1.92,
+   "p90": -0.77
+  },
+  "height_m": {
+   "p50": 6.0,
+   "max": 11.06
+  }
+ }
+}
+[
+ {
+  "edge": "w349660708:2849499394-2076000635",
+  "name": "Zabłudowska",
+  "highway": "trunk",
+  "samples": 37,
+  "offset_median_m": -0.25,
+  "offset_iqr_m": 4.0,
+  "pavement_width_median_m": 9.2,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.67,
+  "bdot10k_width_m": 10.0,
+  "mid": [
+   783673.3,
+   589320.8
+  ]
+ },
+ {
+  "edge": "w210488456:4075373700-2849565620",
+  "name": "Zabłudowska",
+  "highway": "trunk",
+  "samples": 7,
+  "offset_median_m": -4.38,
+  "offset_iqr_m": 0.25,
+  "pavement_width_median_m": 5.5,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 1.54,
+  "bdot10k_width_m": 10.0,
+  "mid": [
+   783198.3,
+   589712.3
+  ]
+ },
+ {
+  "edge": "w349660708:2203723189-2203757233",
+  "name": "Zabłudowska",
+  "highway": "trunk",
+  "samples": 15,
+  "offset_median_m": -2.62,
+  "offset_iqr_m": 8.06,
+  "pavement_width_median_m": 13.2,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.91,
+  "bdot10k_width_m": 10.0,
+  "mid": [
+   783417.3,
+   589537.0
+  ]
+ },
+ {
+  "edge": "w347897304:5906196936-2076000643",
+  "name": "Stoczni Gdańskiej",
+  "highway": "tertiary",
+  "samples": 24,
+  "offset_median_m": 0.5,
+  "offset_iqr_m": 4.81,
+  "pavement_width_median_m": 8.0,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.09,
+  "bdot10k_width_m": 6.0,
+  "mid": [
+   783174.6,
+   589571.5
+  ]
+ },
+ {
+  "edge": "w349660708:2203757233-2849499396",
+  "name": "Zabłudowska",
+  "highway": "trunk",
+  "samples": 24,
+  "offset_median_m": -4.25,
+  "offset_iqr_m": 6.66,
+  "pavement_width_median_m": 11.4,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.1,
+  "bdot10k_width_m": 10.0,
+  "mid": [
+   783499.7,
+   589468.1
+  ]
+ },
+ {
+  "edge": "w984078935:2076000635-2185515370",
+  "name": "Zabłudowska",
+  "highway": "trunk",
+  "samples": 5,
+  "offset_median_m": -0.38,
+  "offset_iqr_m": 8.38,
+  "pavement_width_median_m": 7.8,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.36,
+  "bdot10k_width_m": 10.0,
+  "mid": [
+   783816.5,
+   589198.5
+  ]
+ },
+ {
+  "edge": "w349660708:2849565341-2203723189",
+  "name": "Zabłudowska",
+  "highway": "trunk",
+  "samples": 14,
+  "offset_median_m": -1.69,
+  "offset_iqr_m": 4.59,
+  "pavement_width_median_m": 7.2,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 1.06,
+  "bdot10k_width_m": 10.0,
+  "mid": [
+   783340.7,
+   589598.7
+  ]
+ }
+]
+{'bialystok-dojlidy-stoczni_hillshade_roads.png': 331368, 'bialystok-dojlidy-stoczni_buildings_height_source.png': 174775, 'bialystok-dojlidy-stoczni_roads_confidence.png': 119571, 'bialystok-dojlidy-stoczni_ortho_alignment.png': 285542}
+Exit 0, seconds 10.3910282
+[topview] 540 primitives, materials: ['curb_concrete', 'marking_white', 'marking_yard', 'path_asphalt', 'plot_lawn', 'road_asphalt', 'road_asphalt_new', 'road_gravel', 'road_paving', 'sidewalk_paving', 'terrain_grass', 'verge_grass', 'yard_asphalt', 'yard_behaton', 'yard_concrete', 'yard_gravel', 'yard_paving', 'yard_slabs']
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-dojlidy-stoczni-s25\artifacts\bialystok-dojlidy-stoczni\offline\..\junctions\w_zabludowska.jpg
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-dojlidy-stoczni-s25\artifacts\bialystok-dojlidy-stoczni\offline\..\junctions\w_stoczni.jpg
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-dojlidy-stoczni-s25\artifacts\bialystok-dojlidy-stoczni\offline\..\junctions\s_zabludowska.jpg
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-dojlidy-stoczni-s25\artifacts\bialystok-dojlidy-stoczni\offline\..\junctions\dk19_stoczni.jpg
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-dojlidy-stoczni-s25\artifacts\bialystok-dojlidy-stoczni\offline\..\junctions\przemyslowy_197347294.jpg
+Exit 0, seconds 7.2433254
+700408617 service [783115.0, 589733.6] | 700408617 service [783115.0, 589720.7]  gap 0.0 m, heading diff 90 deg SAME WAY crossing: cut by ResolveClosures
+bialystok-dojlidy-stoczni: 1 suspect pair(s) before ResolveClosures
+Exit 1, seconds 3.9938631
+bialystok-dojlidy-stoczni    route_start                         1129 m  colliders 0  visual 0  no-surface 3
+Exit 0, seconds 5.547897
+## Szwy — podsumowanie
+
+| para | szew | dróg | na trasie | FAIL | UWAGA | PRZEJŚCIE |
+|---|---|---|---|---|---|---|
+| bialystok-dojlidy-stoczni / bialystok-dojlidy-zabludowska | y = 589055 | 4 | 1 | 0 | 0 | 0 |
+
+## FAIL / UWAGA / PRZEJŚCIE
+
+| para | droga / id | parametr | lewa | prawa | Δ | wynik | źródło |
+|---|---|---|---|---|---|---|---|
+
+
+## Drogi trasy — wszystkie parametry
+
+| para | droga / id | parametr | lewa | prawa | Δ | wynik | źródło |
+|---|---|---|---|---|---|---|---|
+| bialystok-dojlidy-stoczni / bialystok-dojlidy-zabludowska | w1279979837 trunk (trasa) | szerokość jezdni [m] | 11.5 | 11.5 | 0 | OK | derived:network |
+| bialystok-dojlidy-stoczni / bialystok-dojlidy-zabludowska | w1279979837 trunk (trasa) | pasy × szer. pasa [m] | 3 × 3.50 | 3 × 3.50 | — | OK | derived:network |
+| bialystok-dojlidy-stoczni / bialystok-dojlidy-zabludowska | w1279979837 trunk (trasa) | opaska (edge_strip) [m] | 0.5 | 0.5 | 0 | OK | derived:network |
+| bialystok-dojlidy-stoczni / bialystok-dojlidy-zabludowska | w1279979837 trunk (trasa) | rozstaw linii krawędziowych [m] | 10.74 | 10.74 | 0 | OK | derived:network |
+| bialystok-dojlidy-stoczni / bialystok-dojlidy-zabludowska | w1279979837 trunk (trasa) | szer. linii krawędziowej [m] | 0.24 | 0.24 | 0 | OK | derived:network |
+| bialystok-dojlidy-stoczni / bialystok-dojlidy-zabludowska | w1279979837 trunk (trasa) | linia krawędziowa L | ciągła | ciągła | — | OK | derived:network |
+| bialystok-dojlidy-stoczni / bialystok-dojlidy-zabludowska | w1279979837 trunk (trasa) | linia krawędziowa P | ciągła | ciągła | — | OK | derived:network |
+| bialystok-dojlidy-stoczni / bialystok-dojlidy-zabludowska | w1279979837 trunk (trasa) | linia środkowa | P-1b przerywana (2/4) | P-1b przerywana (2/4) | — | OK | derived:network |
+| bialystok-dojlidy-stoczni / bialystok-dojlidy-zabludowska | w1279979837 trunk (trasa) | krawędź asfaltu P [m od osi] | 5.75 | 5.75 | 0 | OK | derived:network (hw + pobocze utwardzone) |
+| bialystok-dojlidy-stoczni / bialystok-dojlidy-zabludowska | w1279979837 trunk (trasa) | pobocze P | krawężnik | krawężnik | — | OK | derived:network (assign_sides, 2. przebieg) |
+| bialystok-dojlidy-stoczni / bialystok-dojlidy-zabludowska | w1279979837 trunk (trasa) | krawędź asfaltu L [m od osi] | 5.75 | 5.75 | 0 | OK | derived:network (hw + pobocze utwardzone) |
+| bialystok-dojlidy-stoczni / bialystok-dojlidy-zabludowska | w1279979837 trunk (trasa) | pobocze L | krawężnik + chodnik 2.00 | krawężnik + chodnik 2.00 | — | OK | derived:network (assign_sides, 2. przebieg) |
+| bialystok-dojlidy-stoczni / bialystok-dojlidy-zabludowska | w1279979837 trunk (trasa) | oświetlenie | reguła klasy | reguła klasy | — | OK | derived:network |
+| bialystok-dojlidy-stoczni / bialystok-dojlidy-zabludowska | w1279979837 trunk (trasa) | wys. terenu w osi Z [m] | 154.32 | 154.32 | 0 | OK | graph:z_terrain (NMT wave-offline-nmt-bialystok-dojlidy-stoczni) / graph:z_terrain (NMT wave-offline-nmt-bialystok-dojlidy-zabludowska) |
+| bialystok-dojlidy-stoczni / bialystok-dojlidy-zabludowska | w1279979837 trunk (trasa) | szer. jezdni ostatni build [m] | 11.5 | 11.5 | 0 | OK | generated:roads_qa |
+| bialystok-dojlidy-stoczni / bialystok-dojlidy-zabludowska | w1279979837 trunk (trasa) | położenie osi na szwie [m] | (783980.97, 589055.00) | (783980.97, 589055.00) | 0 | OK | derived:network |
+
+seams 1, roads 4, FAIL rows 0, PRZEJŚCIE rows 0
+Exit 0, seconds 31.5312926
