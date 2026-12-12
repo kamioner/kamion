@@ -218,3 +218,35 @@ def test_tree_stand_emergent_raises_small_share():
     trees, _ = VG.place(src, (0.0, 0.0), hf, zc, np.zeros_like(zc, bool), {}, ov)
     em = [t for t in trees if t["src"].startswith("override:rod") and t["h"] >= 14.0]
     assert 10 <= len(em) <= 80 and all(14.0 <= t["h"] <= 17.0 for t in em)
+
+
+def test_dojlidy_dominant_survives_wall_limit_without_bridging_gap():
+    stands = [(shapely.box(x, 2, x + 24, 62), "broadleaf") for x in (2, 38)]
+    trees = [dict(e=x, n=y, z=2., h=14., fk="broadleaf", p="tree_maple")
+             for x in (6, 12, 18, 24, 42, 48, 54, 60) for y in range(6, 61, 6)]
+    for tree in trees:
+        if (tree["e"], tree["n"]) == (12, 24):
+            tree["h"] = 27.
+    trees.append(dict(e=48, n=24, z=2., h=30., fk="broadleaf", p="tree_maple", src="test:under"))
+
+    def build():
+        cells = FH.build(trees, stands, shapely.Polygon(), lambda e, n: np.full_like(e, 2., dtype=float),
+                         64., {}, match_wall_height=True)
+        return {p["mat"]: p for p in cells["1_0"]["prims"]}
+
+    uneven = build()
+    sheet = uneven["forest_canopy_broadleaf"]
+    v = sheet["V"]
+    assert v[(v[:, 0] == 12) & (v[:, 1] == 24), 2].item() == 29.
+    assert v[(v[:, 0] == 48) & (v[:, 1] == 24), 2].item() < 16.
+    triangles = shapely.polygons(v[sheet["T"], :2])
+    assert not shapely.intersects(triangles, shapely.box(28, 4, 36, 60)).any()
+
+    for tree in trees:
+        if tree["h"] == 27.:
+            tree["h"] = 14.
+    flat = build()
+    for mat in uneven:
+        for key in ("T", "UV"):
+            assert np.array_equal(uneven[mat][key], flat[mat][key])
+    assert np.array_equal(uneven["forest_edge_broadleaf"]["V"], flat["forest_edge_broadleaf"]["V"])
