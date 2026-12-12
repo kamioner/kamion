@@ -7442,3 +7442,6 @@ Budżety 77/77 PASS, 8 junctionów, brak BLOCK.
 Następny krok: rg -n far_field_gis_cache tests/gis
 B-1002 potwierdzono dla znikającego cache na atrapach. WYNIKI.md zawiera cztery propozycje B-1011–1014.
 Następny krok lidera: Get-Content artifacts/codex-backlog-r313-s25/WYNIKI.md
+
+g13-elewacje — test_block_colours_of_m53_rows_match_the_palette_source sprawdza paletę. Brak testu bilansu. Manifest ma 55 wierszy, 30 z przyjętym statusem.
+Następny krok: git diff -- tools/refs/wave13_elewacje.py
