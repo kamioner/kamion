@@ -7298,3 +7298,5 @@ B-996: potwierdzony remis z r308, zmiana 1/2 JPEG na pogodę (High clear i overc
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_map_audit_sheets.py -k tie
 B-996: test przed zmianą 1 failed, 1 passed. Remis wybiera 2 zamiast 10.
 Dalej: rg -n 'key=lambda match' scripts/map-audit-sheets.py
+B-996: klucz (wynik, ID), 264/264, obejrzane 4 PNG, po zmianie 0/2 różnych JPEG na pogodę.
+Dalej po #12: git diff HEAD...codex-b996-s25 -- scripts/map-audit-sheets.py tests/scripts/test_map_audit_sheets.py
