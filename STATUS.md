@@ -7284,3 +7284,7 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 ### B-031 SSW | testy
 101 passed (69,88 s), w tym cztery wymagane zestawy, ADR 0349 i kontrola bez przejścia. Bez zmian plików danych.
 Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g4-przejscie-putry-s25\after.txt
+
+### B-031 SSW | raport
+Obejrzany rzut i przekrój plan.png. Bariera 5,03 m od płyty. VQA kabiny UNVERIFIED, brak prefabu. Raport w obu wskazanych katalogach.
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g4-przejscie-putry-s25\WYNIKI.md
