@@ -7293,3 +7293,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd a
 
 B-243 | ce99750f3. 65+77 PASS, zamiana wykryta 3/3. C i Dojlidy bez zmian. VQA UNVERIFIED. Raport artifacts/codex-g4-strzalki-gps-s25/WYNIKI.md.
 Lider: git diff 51f25cb5c codex-g4-strzalki-gps-s25 -- tools/worldgen
+
+B-089 | Offline High, baza b8f0a527e. Na 2 km Clear 82,23%, Overcast 82,63%. Dla V oba 2,000046%. VQA UNVERIFIED (brak Tractor4x2_TRAKT).
+Następny krok po dodaniu regresji: git diff --check -- game/Assets/_Project/Tests/EditMode/SkyModelTests.cs
