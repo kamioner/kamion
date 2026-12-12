@@ -7296,3 +7296,5 @@ Lider: git diff 51f25cb5c codex-g4-strzalki-gps-s25 -- tools/worldgen
 
 B-213 | Graf kotwicy: DK19 i Spacerowa, odstęp 300,992 m. Brak kafla w grafie runtime.
 Następny krok: Get-Content game/Assets/_Project/World/Runtime/Streaming/EdgeClosureRules.cs
+B-213 | Powiązanie zapory z sąsiadem przez jednoznaczny portal, zachowany pojedynczy wylot. WORKING_VALUE 62 m.
+Następny krok: Get-Content game/Assets/_Project/Tests/EditMode/EdgeClosureRulesTests.cs

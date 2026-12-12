@@ -53,6 +53,53 @@ namespace Game.World.Streaming
         public static bool IsOpen(TileSide side, TileSide openSides) =>
             side != TileSide.None && (openSides & side) == side;
 
+        // Called once per closure at collection. A road name is not an identifier. Use the
+        // portal of the actual tile pair, in the owner's local frame (independent of rebases).
+        // -1 means outer edge, missing connection data or ambiguous match. Never guess nearest.
+        public static int ConnectedNeighbour(TileGraph graph, int tile, int row, TileSide[] sides, float[] east, float[] north)
+        {
+            var owner = graph.Tiles[tile];
+            var side = sides[row];
+            int rows = 0, neighbours = 0, single = -1, match = -1;
+            foreach (var s in sides) if (s == side) rows++;
+            for (int k = 0; k < graph.Neighbors[tile].Length; k++)
+            {
+                if (graph.NeighborSides[tile][k] != side) continue;
+                single = graph.Neighbors[tile][k];
+                neighbours++;
+            }
+            if (neighbours == 0) return -1;
+            // Legacy single exit: route portals do not enumerate all ordinary roads.
+            if (rows == 1 && neighbours == 1) return single;
+
+            // WORKING_VALUE: default setback along the road (ADR 0169) + portal gap (ADR 0235).
+            const double reachM = 60.0 + 2.0;
+            foreach (var p in graph.Portals)
+            {
+                bool forward = p.from == owner.id;
+                if (!forward && p.to != owner.id) continue;
+                var direction = TileGraph.ParseSide(p.side);
+                if ((forward ? direction : TileGraph.Opposite(direction)) != side) continue;
+                int other = graph.IndexOf(forward ? p.to : p.from);
+                int k = Array.IndexOf(graph.Neighbors[tile], other);
+                if (k < 0 || graph.NeighborSides[tile][k] != side) continue;
+
+                int candidate = -1;
+                for (int i = 0; i < sides.Length; i++)
+                {
+                    if (sides[i] != side) continue;
+                    double dx = p.x - owner.anchorX - east[i], dy = p.y - owner.anchorY - north[i];
+                    if (!(dx * dx + dy * dy <= reachM * reachM)) continue;
+                    if (candidate >= 0) { candidate = -1; break; }
+                    candidate = i;
+                }
+                if (candidate != row) continue;
+                if (match >= 0 && match != other) return -1;
+                match = other;
+            }
+            return match;
+        }
+
         public static bool SeamReady(TileState owner, TileState neighbour, bool neighbourPresent, bool leaving) =>
             owner == TileState.Ready && neighbour == TileState.Ready && neighbourPresent && !leaving;
 
