@@ -7281,3 +7281,6 @@ Następnie: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.
 
 B-242 · Pełne attrs dają 1+1+1 dla obu way przy 11 i 9 m. Graf nadal traci tagi w roadgraph.py.
 Następnie: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-242 · 16/16 shared i 77/77 budżetów. VQA UNVERIFIED, brak prefabu. Integracja wymaga rozszerzenia zakresu o graf i oznakowanie.
+Lider: git diff 3d783ddad..6cf34446c -- tools/worldgen/roads/network.py tests/gis/test_shared_lane_network.py
