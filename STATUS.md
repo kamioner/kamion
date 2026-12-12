@@ -7427,3 +7427,6 @@ Walidacja schematu i granic gotowa. 96/97 testów, budżety 77/77. Po integracji
 ### B-069 · codex-g12-oko-s25
 DriverSeatCameraTests pokrywa samoczynny powrót, SteerFoldTests funkcję FOV. Brak cyklu URP przez Chase.
 Dalej: Get-Content game/Assets/_Project/Camera/CameraRig.cs
+
+B-069: dodano G12SeatReturnTests URP, 3 proporcje, pomiar względem H oraz DriverHead przed i po Chase.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g12-oko-s25
