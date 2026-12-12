@@ -364,3 +364,31 @@ def test_c_maczka_link_replaces_the_c_route_and_turns_west_at_dk8_dk19():
         assert abs(x["e"][0] - e0) < 0.05 and abs(x["n"][0] - n0) < 0.05, x["id"]
     # one `any` link, every other C link names its destination (the streamer prefers those)
     assert [x["id"] for x in c if x["destination"] == "any"] == ["c-dk8-to-maczka"]
+
+
+def test_corridor_selects_one_path_per_visit(tmp_path):
+    tiles = {rid: dict(xmin=x, xmax=x + 10, ymin=0, ymax=10) for rid, x in zip("abc", (0, 10, 20))}
+
+    def link(name, start, end):
+        return dict(id=name, tile=name[0], destination="any", replacesRoute="",
+                    startX=start[0], startY=start[1], endX=end[0], endY=end[1])
+
+    links = [link("a", (0, 1), (10, 1)), link("b1", (10, 1), (20, 1)),
+             link("b2", (10, 9), (20, 9)), link("c", (20, 9), (20, 1))]
+    config = dict(id="parallel", tiles=list("abc"))
+
+    def joins(**overrides):
+        return RL.corridor({**config, **overrides}, tiles, links, tmp_path)["joins"]
+
+    first, second = joins()
+    assert first["entry"] == second["exit"]
+    assert sorted([first["gapM"], second["gapM"]]) == [0, 8]
+    explicit = joins(paths=["link:a", "link:b2", "link:c"])
+    assert [j["gapM"] for j in explicit] == [8, 0]
+
+    # A slightly wider first gap allows a closed chain. The return needs another path.
+    links.extend([link("b3", (10, 2), (20, 9)), link("back", (20, 1), (10, 1))])
+    out, turn, back = joins(tiles=list("abcb"))
+    assert out["entry"] == turn["exit"] == "link:b3"
+    assert back["entry"] == "link:back"
+    assert [j["gapM"] for j in (out, turn, back)] == [1, 0, 0]
