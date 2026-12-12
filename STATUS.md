@@ -7409,3 +7409,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 R312 — budżety 76/77, znana mediana 1,37 m. Próba _restore z atrapami operacji plikowych dla B-1002.
 Następnie: Get-Content artifacts/codex-backlog-r312-s25/pomiar.txt
+
+R312 — raport gotowy, B-1007–1010, cztery różne pliki. Lider: przegląd B-1002 i B-1010.
+Następnie: Get-Content artifacts/codex-backlog-r312-s25/WYNIKI.md
