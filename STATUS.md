@@ -7239,3 +7239,4 @@ Sowlany 0378: CheckOnly OK, 13 plików, 517356594 B. Dalej: pwsh artifacts/bialy
 0378: build_world OK 64+64, eksport 2353 m. Dalej: pwsh artifacts/bialystok-bagnowka-sowlany/qa.ps1
 0378: 77 passed, 0 par zamknięć, punkty QA i kopia route_links. Dalej: pwsh artifacts/bialystok-bagnowka-sowlany/qa.ps1
 0378: przeszkody 0, próbka S poza polem, brak grafów sąsiadów. Dalej: git status -sb
+0378: raport i ADR gotowe. Po przejęciu produktów i grafów przez lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B tools/worldgen/qa/seams.py --tiles bialystok-bagnowka-sowlany,bialystok-pieczurki-grabowka
