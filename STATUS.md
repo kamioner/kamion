@@ -7402,3 +7402,5 @@ B-210 | Odczytano plan i patch bez zastosowania. Kafle 07–09 przesuwają się 
 Następny krok po implementacji — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_g11_210.py
 B-210 | CLI --help działa. CSV obejmuje 4 maski, luki w pikselach i zmiany powiatów rdzenia oraz otoczenia.
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_g11_210.py
+B-210 | 2/2 testy zadania zielone. Razem z budżetami 78 passed, 1 failed (typologia, mediana 1,37 wobec 1,50 m).
+Następny krok — Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g11-szew-s25\budzety.log -First 5
