@@ -7357,3 +7357,5 @@ Następnie uruchom git diff --stat 0bc2fcda2 codex-game-triage9-s25
 
 ### codex-g9-oko-s25 · B-007 — audyt wejść
 ADR 0246, P1B-007/010 seat=file. Brak wersjonowanego prefabu Tractor4x2_TRAKT i Library. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/g3_poses.py check
+
+B-007 · Offline ComputePose odtwarza obie pozy. G3 237 OK, 6 pominiętych. GIS 76 OK, mediana 1,37 m poza tolerancją. Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g9-oko-s25\points.log
