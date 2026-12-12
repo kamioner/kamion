@@ -16,3 +16,5 @@ Następny krok → cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 Następny krok → cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/research-regiony-s25/local.py
 Uzupełniono Commons i Mapillary, 99 pełnych kafli, 1702 zdjęcia lokalne
 Następny krok → cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/research-regiony-s25/verify.py
+183 mapy kontroli osi, bram, przejazdów i pozycji zdjęć, korekta opisu DK65
+Następny krok → cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/research-regiony-s25/finish.py

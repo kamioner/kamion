@@ -1,6 +1,7 @@
 from pathlib import Path
 import yaml
 D=Path(__file__).parent
+if (D/'regions.json').exists():raise SystemExit('Zachowano istniejący zakres badania')
 regions={}
 for f in sorted(Path('Data/Regions').glob('*/region.yaml')):
  k=f.parent.name
@@ -10,3 +11,4 @@ for f in sorted(Path('Data/Regions').glob('*/region.yaml')):
 import json
 (D/'regions.json').write_text(json.dumps(regions,ensure_ascii=False,indent=1),'utf8')
 print(len(regions))
+

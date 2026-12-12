@@ -6,7 +6,7 @@
 
 Arkusz [nr 1](../../artifacts/research-regiony-s25/sheet1.jpg), pole 40. [WMS GUGiK](https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Raster&STYLES=&SRS=EPSG:2180&BBOX=740107,630015,742155,632063&WIDTH=1536&HEIGHT=1536&FORMAT=image/jpeg). Punkt 740461.0, 630777.0 na [w1163944063](https://www.openstreetmap.org/way/1163944063).
 
-**Obiekt i otoczenie** — Droga nad równoległym pasem torowym, sprawdzić poziomy.
+**Obiekt i otoczenie** — Przecięcie z linią kolejową na południowy wschód od punktu, OSM oznacza przejazd.
 
 **Rozbieżności i niepewność** — W widocznym fragmencie nie stwierdzono jednoznacznego odejścia osi od nawierzchni. Przekrojów 109, z obustronnym kontrastem 94, asymetrycznych 8. Wskazany przekrój ma różnicę odległości do maksimów kontrastu 7 m. Asymetria może wynikać ze zjazdu, cienia lub drugiej jezdni. Nie przesuwać osi bez potwierdzenia.
 
