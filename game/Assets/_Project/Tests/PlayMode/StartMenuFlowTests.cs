@@ -27,7 +27,7 @@ namespace Game.Tests
             const string fps = "diag.targetFps";
             int? oldLight = PlayerPrefs.HasKey(light) ? PlayerPrefs.GetInt(light) : (int?)null;
             int? oldCap = PlayerPrefs.HasKey(fps) ? PlayerPrefs.GetInt(fps) : (int?)null;
-            string oldTier = QualityTiers.SavedTier;
+            string oldTier = PlayerPrefs.HasKey(tier) ? QualityTiers.SavedTier : null;
             string activeTier = QualityTiers.Current;
             int target = Application.targetFrameRate, sync = QualitySettings.vSyncCount;
             try
@@ -69,7 +69,8 @@ namespace Game.Tests
                     Assert.AreEqual($"[CONTROLS] menu-start scene=A light={lighting} tier={tier} fps={target}",
                         menu.Options.StartLine("A"));
                     Assert.AreEqual(migrated ? 1 : -1, PlayerPrefs.GetInt(StartMenuOptions.PrefLighting, -1));
-                    Assert.AreEqual(migrated ? "Low" : null, QualityTiers.SavedTier);
+                    Assert.AreEqual(migrated, PlayerPrefs.HasKey(QualityTiers.SavedTierKey));
+                    if (migrated) Assert.AreEqual("Low", QualityTiers.SavedTier);
                     Assert.AreEqual(migrated ? 30 : -1, PlayerPrefs.GetInt("diag.targetFps", -1));
                     if (target == -1)
                     {

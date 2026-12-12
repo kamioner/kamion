@@ -7314,3 +7314,5 @@ B-214 · main 37ae4ff05, menu zgodne z #12. Sonda offline A/B/C 12/12, VSync i b
 Następnie po poprawce: pwsh artifacts/codex-g6-profil-startowy-s25/probe.ps1
 B-214 · menu zachowuje -1, sonda 16/16. Dodano StartMenuProfileTests z przywracaniem stanu.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g6-profil-startowy-s25
+B-214 · GIS 77/77. PlayMode 0/1, brak klucza tier zwraca pusty tekst. Odróżniono brak klucza przez HasKey.
+Po zajęciu slotów: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Game.Tests.StartMenuProfileTests
