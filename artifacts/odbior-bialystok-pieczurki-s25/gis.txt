@@ -1,0 +1,69 @@
+.......................................F................................ [ 25%]
+..........................................F............................. [ 50%]
+........................................................................ [ 75%]
+...............................................................F.F....   [100%]
+================================== FAILURES ===================================
+E   AssertionError: assert (1.5 == 1.5 and 0.1200000000000001 < 0.1)
+     +  where 1.5 = <module 'buildings' from 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\odbior-bialystok-pieczurki-s25\\tools\\worldgen\\buildings.py'>.BASE_M
+     +  and   0.1200000000000001 = abs((1.38 - 1.5))
+     +    where 1.38 = float(np.float64(1.38))
+     +      where np.float64(1.38) = <function median at 0x000001A0B41DF9B0>(array([ 1.15,  0.93,  1.87, ...,  6.27,  2.08, -0.37], shape=(57640,)))
+     +        where <function median at 0x000001A0B41DF9B0> = np.median
+     +    and   1.5 = <module 'buildings' from 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\odbior-bialystok-pieczurki-s25\\tools\\worldgen\\buildings.py'>.BASE_M
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\tests\gis\test_typology_0238.py:524: AssertionError: assert (1.5 == 1.5 and 0.1200000000000001 < 0.1)
+E   AssertionError: assert 1 == 0
+     +  where 1 = <function main at 0x000001A0E7567920>([])
+     +    where <function main at 0x000001A0E7567920> = <module 'export_region_catalog' from 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\odbior-bialystok-pieczurki-s25\\scripts\\export-region-catalog.py'>.main
+---------------------------- Captured stdout call -----------------------------
+region bialystok-bacieczki-lence has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bacieczki-polnoc has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bagnowka has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bagnowka-sowlany has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bema has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-dojlidy-izabelin has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-dojlidy-kolonia has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-dojlidy-stoczni has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-dojlidy-zabludowska has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-krywlany-olmonty has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-pieczurki has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-pieczurki-grabowka has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-sienkiewicza has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-skorupy has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-starosielce-zachod has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-zawady-zachod has route_start.json but no catalog entry (add id + label by hand)
+region dw676-suprasl-01 has route_start.json but no catalog entry (add id + label by hand)
+region dw676-suprasl-02 has route_start.json but no catalog entry (add id + label by hand)
+region dw676-suprasl-03 has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bacieczki-lence has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bacieczki-polnoc has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bagnowka has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bagnowka-sowlany has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bema has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-dojlidy-izabelin has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-dojlidy-kolonia has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-dojlidy-stoczni has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-dojlidy-zabludowska has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-krywlany-olmonty has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-pieczurki has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-pieczurki-grabowka has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-sienkiewicza has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-skorupy has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-starosielce-zachod has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-zawady-zachod has route_start.json but no catalog entry (add id + label by hand)
+region dw676-suprasl-01 has route_start.json but no catalog entry (add id + label by hand)
+region dw676-suprasl-02 has route_start.json but no catalog entry (add id + label by hand)
+region dw676-suprasl-03 has route_start.json but no catalog entry (add id + label by hand)
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\tests\gis\test_region_catalog_0267.py:199: AssertionError: assert 1 == 0
+E   AssertionError: {'corridor': 'dw678-to-krywlany', 'a': 'dw678-01', 'b': 'dw669-wiadukt', 'exit': 'link:dw678-01-to-krywlany', ...}
+    assert 0.213 <= 0.1
+     +  where 0.213 = abs(-0.213)
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\tests\gis\test_route_links_s23.py:250: AssertionError: {'corridor': 'dw678-to-krywlany', 'a': 'dw678-01', 'b': 'dw669-wiadukt', 'exit': 'link:dw678-01-to-krywlany', ...}
+E   AssertionError: ('dw678-06-to-krywlany', 5, [(2128.0, 'trailer', 'right', [1008.94, 469.37]), (2129.0, 'trailer', 'right', [1008.66, 4...t', [1009.4, 468.96]), (2130.0, 'trailer', 'right', [1008.4, 469.8]), (2131.0, 'trailer', 'right', [1009.15, 469.19])])
+    assert 5 == 0
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\tests\gis\test_route_links_s23.py:292: AssertionError: ('dw678-06-to-krywlany', 5, [(2128.0, 'trailer', 'right', [1008.94, 469.37]), (2129.0, 'trailer', 'right', [1008.66, 4...t', [1009.4, 468.96]), (2130.0, 'trailer', 'right', [1008.4, 469.8]), (2131.0, 'trailer', 'right', [1009.15, 469.19])])
+=========================== short test summary info ===========================
+FAILED tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median - ...
+FAILED tests/gis/test_region_catalog_0267.py::test_refresh_replaces_stale_derived_fields_and_set
+FAILED tests/gis/test_route_links_s23.py::test_link_seams_route_and_height_continuous
+FAILED tests/gis/test_route_links_s23.py::test_links_keep_tyres_on_hard_surface
+4 failed, 282 passed in 1283.04s (0:21:23)
