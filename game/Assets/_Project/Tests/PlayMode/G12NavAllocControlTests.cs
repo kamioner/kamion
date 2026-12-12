@@ -20,14 +20,14 @@ namespace Game.Tests
             var c = new Vector2(400, 400);
             var graph = new RouteGraph
             {
-                NodePos = new[] { a, b, c }, NodeFlags = new byte[3],
-                EdgeFrom = new[] { 0, 1 }, EdgeTo = new[] { 1, 2 },
-                EdgeLength = new[] { 400f, 400f }, EdgeClass = new byte[] { 1, 1 },
-                EdgeFlags = new byte[2], EdgeName = new ushort[] { 1, 2 },
-                EdgeMaxSpeed = new byte[2], EdgeMaxSpeedOsm = new bool[2],
-                EdgeMaxWeightC = new ushort[2], EdgeMaxAxleLoadC = new ushort[2],
-                EdgeMaxHeightCm = new ushort[2], EdgeMaxLengthCm = new ushort[2],
-                EdgeStart = new[] { 0, 2, 4 }, Points = new[] { a, b, b, c },
+                NodePos = new[] { a, b, c, new Vector2(800, 0) }, NodeFlags = new byte[4],
+                EdgeFrom = new[] { 0, 1, 1 }, EdgeTo = new[] { 1, 2, 3 },
+                EdgeLength = new[] { 400f, 400f, 400f }, EdgeClass = new byte[] { 1, 1, 1 },
+                EdgeFlags = new byte[3], EdgeName = new ushort[] { 1, 2, 1 },
+                EdgeMaxSpeed = new byte[3], EdgeMaxSpeedOsm = new bool[3],
+                EdgeMaxWeightC = new ushort[3], EdgeMaxAxleLoadC = new ushort[3],
+                EdgeMaxHeightCm = new ushort[3], EdgeMaxLengthCm = new ushort[3],
+                EdgeStart = new[] { 0, 2, 4, 6 }, Points = new[] { a, b, b, c, b, new Vector2(800, 0) },
                 Names = new[] { "", "Dolna", "Polna" }
             };
             graph.BuildAdjacency();
@@ -49,7 +49,7 @@ namespace Game.Tests
                 // SetGraphForTest leaves the map unset. Supply a blank base without loading a region.
                 var map = typeof(NavigationService).GetField("m_Map", BindingFlags.Instance | BindingFlags.NonPublic);
                 Assert.NotNull(map);
-                map.SetValue(nav, new NavMapData { Names = graph.Names, Max = new Vector2(400, 400) });
+                map.SetValue(nav, new NavMapData { Names = graph.Names, Max = new Vector2(800, 400) });
                 var start = new Vector2(10, 0);
                 nav.SetPoseForTest(start, 90f, 10f);
                 Assert.AreEqual(PlanStatus.Ok, new RoutePlanner(graph).Plan(start, 90f, new Vector2(400, 380), nav.Path));
@@ -72,6 +72,7 @@ namespace Game.Tests
                 mini.ResetStats();
                 var before = nav.Guidance;
                 Assert.IsTrue(before.OnRoute && before.Next >= 0);
+                Assert.AreEqual(Maneuver.Left, nav.Path.ManType[before.Next]);
                 Assert.IsTrue(Recorder.Get("GC.Alloc").isValid, "GC.Alloc recorder unavailable");
 
                 // Keep all three windows synchronous on the same PlayMode thread (ADR 0157).

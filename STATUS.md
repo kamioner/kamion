@@ -7419,3 +7419,5 @@ B-105 | Dodano syntetyczny zakręt, 30 rozgrzewek i 300 odświeżeń oraz dwa ok
 Po PHONE_RUN i slocie heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter G12NavAllocControlTests
 B-105 | PlayMode czeka w kolejce heavy, bez wyniku. Stan w artifacts/codex-g12-alokacje-s25/WYNIKI.md w repo lidera.
 Kontrola: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+B-105 | Pierwszy PlayMode 1/1, próbki 0/1/0, NextM 741→441 (cel). Dodano odnogę i wymóg Maneuver.Left.
+Po PHONE_RUN i slocie heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter G12NavAllocControlTests
