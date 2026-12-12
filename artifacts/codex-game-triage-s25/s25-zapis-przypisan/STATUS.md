@@ -23,3 +23,6 @@
 
 - Przed startem testu w kolejce dodano inicjalizację kroku Input System wymaganego przez WasPressedThisFrame.
 - Następna komenda: Get-Content artifacts/codex-game-triage-s25/s25-zapis-przypisan/po-editmode.log
+
+- 17/20. F8 wciśnięty, ale bez kroku gracza WasPressedThisFrame zwraca false. Włączono aktualizacje gracza na kopii ustawień.
+- Następna komenda pod slotem heavy: pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter StartupPersistenceTests

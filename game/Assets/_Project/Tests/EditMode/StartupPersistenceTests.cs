@@ -131,18 +131,23 @@ namespace Game.Tests
             Assert.IsTrue(actions.LoadOverrides(migrated));
             Assert.AreEqual("<Keyboard>/f8", actions.Keyboard.ParkingBrake.bindings[0].effectivePath);
 
+            var originalSettings = InputSystem.settings;
+            var settings = UnityEngine.Object.Instantiate(originalSettings);
             var keyboard = InputSystem.AddDevice<Keyboard>();
             try
             {
+                // Enable player updates only on the temporary EditMode settings.
+                InputSystem.settings = settings;
+                settings.SetInternalFeatureFlag("RUN_PLAYER_UPDATES_IN_EDIT_MODE", true);
                 actions.Asset.devices = new InputDevice[] { keyboard };
                 actions.Enable();
-                InputSystem.Update(); // WasPressedThisFrame requires a nonzero update step.
+                InputSystem.Update();
                 var intent = new DriverIntent();
                 var view = new ViewCommands();
                 actions.Keyboard.ReadCommands(ref intent, ref view);
                 Assert.IsFalse(intent.ToggleParkingBrake);
-                // EditMode has no player event loop. Apply the state in the current input update.
-                InputState.Change(keyboard, new KeyboardState(Key.F8));
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.F8));
+                InputSystem.Update();
                 Assert.IsTrue(keyboard.f8Key.isPressed);
                 actions.Keyboard.ReadCommands(ref intent, ref view);
                 Assert.IsTrue(intent.ToggleParkingBrake);
@@ -151,6 +156,8 @@ namespace Game.Tests
             {
                 actions.Disable();
                 InputSystem.RemoveDevice(keyboard);
+                InputSystem.settings = originalSettings;
+                UnityEngine.Object.DestroyImmediate(settings);
             }
         }
 
