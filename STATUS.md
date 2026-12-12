@@ -7333,3 +7333,6 @@ Dalej: git diff --stat 85a82251a codex-game-triage7-s25
 
 B-150 G7. Próba G3 używa physics-runner .NET, a PathFollowerDriverInput działa w trybie route w Unity. Bez zmiany sterowania.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/physics/test_swept_path_gate3.py
+
+G3 przed zmianą 14/14. Lane trl_2 R −0,45 m przy 366 m, wide minimum +0,50 m przy 265–266 m. Obejrzano oba rzuty.
+Dalej: Get-Content tests/physics/test_swept_path_gate3.py
