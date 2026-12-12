@@ -1,0 +1,284 @@
+{
+ "region": "bialystok-starosielce-zachod",
+ "bbox": [
+  770827.0,
+  591103.0,
+  772875.0,
+  593151.0
+ ],
+ "terrain": {
+  "max": 150.18,
+  "mean": 130.486,
+  "min": 117.62,
+  "missing_samples": 0,
+  "slope_deg_p50": 2.37,
+  "slope_deg_p99": 22.05,
+  "route_ground_min_max_m": [
+   136.45,
+   142.83
+  ]
+ },
+ "graph": {
+  "nodes": 442,
+  "edges": 492,
+  "length_km": 38.24,
+  "length_by_class_m": {
+   "living_street": 589,
+   "residential": 22312,
+   "service": 7624,
+   "tertiary": 6134,
+   "unclassified": 1584
+  },
+  "boundary_nodes": 48,
+  "weak_components": 13,
+  "largest_component_nodes": 406,
+  "small_components": [
+   [
+    "Bw241714230:2151182655-5019647584:0s",
+    "Bw241714230:5019647582-2493050419:0e",
+    "n2232514007",
+    "..."
+   ],
+   [
+    "Bw196784103:13271266346-4383669859:0e",
+    "Bw440597919:2281904702-2070873530:0s",
+    "n13271266346",
+    "..."
+   ],
+   [
+    "Bw248110011:8695201658-2549582668:0e",
+    "Bw938595965:2549582668-8695201658:0s",
+    "n8695201658",
+    "..."
+   ],
+   [
+    "Bw390673575:2281904699-2185197665:0e",
+    "Bw440597921:4568845561-2281904699:0s",
+    "n2281904699"
+   ],
+   [
+    "Bw1495066832:13698514941-2245453906:0e",
+    "n13698514941"
+   ],
+   [
+    "Bw196782668:2070819403-2070819384:0e",
+    "n2070819403"
+   ],
+   [
+    "Bw248109972:2549582656-2549582656:0e",
+    "Bw248109972:2549582656-2549582656:0s"
+   ],
+   [
+    "Bw461378344:5133537460-467973209:0e",
+    "n5133537460"
+   ],
+   [
+    "Bw461379037:4568845562-4568845561:0e",
+    "n4568845562"
+   ],
+   [
+    "Bw783604404:7319099100-7319099101:0s",
+    "n7319099101"
+   ],
+   [
+    "n11846618107",
+    "n13474939088"
+   ],
+   [
+    "n13474939086",
+    "n13474939087"
+   ]
+  ],
+  "strong_largest_nodes": 405,
+  "degree_hist": {
+   "1": 171,
+   "2": 23,
+   "3": 225,
+   "4": 23
+  },
+  "dangling_non_boundary_nodes": 123,
+  "zero_length_edges": [
+   "w221526900:2549582696-2305556357"
+  ],
+  "sharp_vertices_gt100deg": [
+   {
+    "edge": "w1158220310:10771309703-10771314507",
+    "vertex": 1,
+    "turn_deg": 106.6
+   },
+   {
+    "edge": "w306611738:3115800257-4043873324",
+    "vertex": 2,
+    "turn_deg": 105.4
+   }
+  ],
+  "sharp_count": 2,
+  "bridges": 3,
+  "bridge_without_layer": [],
+  "low_confidence_counts": {
+   "design_clearance_m": 492,
+   "lanes": 465,
+   "turn:lanes": 105,
+   "maxspeed": 403,
+   "surface": 36
+  },
+  "major_coverage_by_length_osm": {
+   "lanes": 0.281,
+   "maxspeed": 0.569,
+   "surface": 0.842,
+   "turn:lanes": 0.043
+  },
+  "major_length_m": 6134,
+  "route_coverage_by_length_osm": {
+   "lanes": 0.118,
+   "maxspeed": 0.295,
+   "surface": 0.416,
+   "turn:lanes": 0.118
+  },
+  "route_length_m": 807.8,
+  "route_edges": 7,
+  "width_from": {
+   "bdot10k": 351
+  },
+  "bdot10k_matched_edges": 423,
+  "bdot10k_width_per_osm_lane_major_m": {
+   "p10": 2.0,
+   "p50": 3.0,
+   "p90": 4.2,
+   "n": 27
+  },
+  "width_osm_vs_bdot10k_disagree_gt2m": []
+ },
+ "buildings": {
+  "count": 1876,
+  "height_source": {
+   "gugik_lod1_2024": 1593,
+   "bdot10k_storeys": 168,
+   "default": 100,
+   "gugik_lod2_2017": 1,
+   "osm_levels": 14
+  },
+  "footprint_source": {
+   "bdot10k": 1765,
+   "osm": 111
+  },
+  "roof_only": 0,
+  "lod1_minus_lod2_m": {
+   "n": 1253,
+   "p10": -2.51,
+   "p50": -1.35,
+   "p90": -0.36
+  },
+  "height_m": {
+   "p50": 6.84,
+   "max": 38.76
+  }
+ },
+ "alignment": {
+  "method": "see tools/worldgen/qa_report.py docstring",
+  "ortho": "wave-offline-orto-bialystok-starosielce-zachod",
+  "edges_tested": [
+   "w793201202:2549582687-2185197658",
+   "w196782691:3817019399-13959909096",
+   "w195984793:2063559747-11460588681",
+   "w37783568:1984268454-2070873243",
+   "w236641644:2245453901-442712748",
+   "w815561369:5133502223-7766641782",
+   "w229216235:7126550321-3463178913",
+   "w656703129:13698427400-443192390"
+  ],
+  "results": [
+   {
+    "edge": "w793201202:2549582687-2185197658",
+    "name": "Elewatorska",
+    "highway": "tertiary",
+    "samples": 18,
+    "offset_median_m": 0.38,
+    "offset_iqr_m": 2.91,
+    "pavement_width_median_m": 7.2,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 0.05,
+    "bdot10k_width_m": 9.0,
+    "mid": [
+     772554.9,
+     593017.7
+    ]
+   },
+   {
+    "edge": "w195984793:2063559747-11460588681",
+    "name": "Kruszewska",
+    "highway": "tertiary",
+    "samples": 28,
+    "offset_median_m": 1.25,
+    "offset_iqr_m": 7.5,
+    "pavement_width_median_m": 5.5,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.08,
+    "bdot10k_width_m": 5.5,
+    "mid": [
+     770955.9,
+     592772.7
+    ]
+   },
+   {
+    "edge": "w236641644:2245453901-442712748",
+    "name": "Nowosielska",
+    "highway": "tertiary",
+    "samples": 5,
+    "offset_median_m": 5.75,
+    "offset_iqr_m": 1.88,
+    "pavement_width_median_m": 10.5,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.72,
+    "bdot10k_width_m": 6.0,
+    "mid": [
+     772855.4,
+     592221.8
+    ]
+   },
+   {
+    "edge": "w229216235:7126550321-3463178913",
+    "name": "Księdza Jerzego Popiełuszki",
+    "highway": "tertiary",
+    "samples": 8,
+    "offset_median_m": 0.0,
+    "offset_iqr_m": 0.03,
+    "pavement_width_median_m": 5.0,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.27,
+    "bdot10k_width_m": 6.0,
+    "mid": [
+     772210.1,
+     592639.4
+    ]
+   },
+   {
+    "edge": "w656703129:13698427400-443192390",
+    "name": "Szmaragdowa",
+    "highway": "tertiary",
+    "samples": 15,
+    "offset_median_m": -4.38,
+    "offset_iqr_m": 4.69,
+    "pavement_width_median_m": 8.2,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 0.57,
+    "bdot10k_width_m": 6.0,
+    "mid": [
+     771899.7,
+     591698.1
+    ]
+   }
+  ]
+ },
+ "png_bytes": {
+  "bialystok-starosielce-zachod_hillshade_roads.png": 377663,
+  "bialystok-starosielce-zachod_buildings_height_source.png": 100493,
+  "bialystok-starosielce-zachod_roads_confidence.png": 225057,
+  "bialystok-starosielce-zachod_ortho_alignment.png": 238688
+ }
+}
