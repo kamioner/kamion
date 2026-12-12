@@ -60,3 +60,28 @@ E/N w metrach, azymut od północy siatki zgodnie z zegarem. Punkty osi do odsun
 |785063|588065|323|zatoka i przejście od SE|
 |785138|587966|143|wjazd przy szwie|
 |785116|587934|168|brama hali|
+
+## Runda 2
+
+**SOURCED [manifest.csv](manifest.csv)** Pakiet wzrósł z 32 do 67 zdjęć. Wcześniejszy opis [F] dotyczy F01–32. Wszystkie nowe zdjęcia na [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), tylko do oceny wizualnej. Arkusze r0–r3 i rcheck zawierają pomniejszenia z numerami F. Autorzy, daty i linki do oryginałów w manifeście.
+
+|Kadry|Autor i źródło|Zastosowanie|
+|---|---|---|
+|F33–35|malenki, Mapillary 2010|Dawne tablice miejscowości i granicy zabudowy. Azymut API −1 oznaczono UNVERIFIED.|
+|F36–57|d3mol3k, Mapillary IV 2024|Wiosenny widok przez szpaler, przystanki, zabudowa i wloty. Na końcu kolejność przestrzenna F55 → F57 → F56.|
+|F58–61, F62–65|richlv i zsolt, Mapillary VII 2017|Ogrodzenia i pobocza przy dojazdach w pochmurny i słoneczny dzień.|
+|F66–67|Kedzio89r, Wikimedia Commons przez Openverse, VIII 2014|Bocianie gniazdo Kuriany oraz Bocianie gniazdo Kuriany2. Miniatury Commons 500 px, pozycje z Commons, czas EXIF bez strefy, kierunek nieznany.|
+
+### Wskazówki do odbioru
+
+- **SOURCED [F36–43]** Od wyspy i krawężnika przejść do pobocza z trawą. Zachować przerwy w iglakach na widok bramy F40 i otwarte pole F42. W F41 znak przystanku stoi przy trawie. Nie powielać wiaty z F54 przy każdym znaku.
+- **SOURCED [F24–26, F50–52, F58–59, F62–63]** Przy dojeździe do składu sprawdzić w kolejności bariery mostu, wiatę po lewej i wysoki żywopłot na czerwonych słupkach po prawej. Z pozycji kierowcy zieleń zasłania plac. Wlot przy jasnej hali w F52 traktować jako osobny punkt orientacyjny. **UNVERIFIED** dokładne przypisanie wlotu do bramy składu.
+- **SOURCED [F32, F55–57, F60–61, F64–65]** Przy wschodnim szwie odróżnić regały i biały dom od szerokiego zjazdu przy szarej hali. Do porównania wlotu użyć F32. **UNVERIFIED** widok w głąb serwisówki, szerokość otwartej bramy i manewr naczepy. Kamera 785116/587934, 168° nadal wymaga odbioru w scenie.
+- **SOURCED [F66–67]** Dwa boczne widoki słupów z podporami, przewodów i gniazd. **UNVERIFIED** obecny stan. Nie umieszczać słupów w punktach wykonania zdjęć.
+- **ESTIMATED [F24, F50]** Oba kadry pokazują bariery mostu, pozycje kamer różnią się o 41 m E i 37 m N (około 55 m). To odległość między zapisanymi punktami, bez pomiaru błędu GPS. Do osadzania geometrii użyć [O,G]. Zachować osobno bazę OSM i manifest zdjęć.
+
+### Pokrycie i luki
+
+Mapillary, bbox WGS84 23.228134,53.072120,23.260445,53.091575 po przycięciu do EPSG:2180 dał 286 rekordów, w tym 283 z azymutem po zaokrągleniu 126–151° oraz trzy bez kierunku. F33–35 nie potwierdzają przejazdu NW. Panoramax zwrócił zero obiektów, KartaView zwrócił Restricted access. Flickr CC dla Kurian bez potwierdzonego kadru w polu. Openverse z filtrem by, by-sa, cc0 zwrócił sześć wyników dla Kurian i zero dla Szosy Zabłudowskiej. Dwa przyjęto po sprawdzeniu pozycji w Commons.
+
+**UNVERIFIED** powrót NW i ograniczenia widoczne od SE. Najpierw skontrolować kamerę 785063/588065, 323° i 784963/588182, 312° z tabeli powyżej. Nie wyprowadzać zakazów ani dopuszczalności lewoskrętu ze zdjęć w przeciwną stronę.

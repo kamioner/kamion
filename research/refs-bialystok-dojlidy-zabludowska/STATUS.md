@@ -19,3 +19,6 @@ Następnie: Get-ChildItem Data/raw/refs/refs-bialystok-dojlidy-zabludowska
 ## Runda 2 — zdjęcia
 Obejrzano i dopisano F33–67, w tym 33 Mapillary i 2 Commons. Brak potwierdzonego NW.
 Następnie: Import-Csv research/refs-bialystok-dojlidy-zabludowska/manifest.csv | Measure-Object
+## Runda 2 — odbiór
+67 unikalnych URL i SHA, JPEG i bbox zgodne. 77 testów GIS przeszło. Wnioski i luki w README.
+Następnie: Get-Content artifacts/research2-bialystok-dojlidy-zabludowska-s25/WYNIKI.md -Encoding utf8
