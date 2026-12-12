@@ -7428,3 +7428,6 @@ Dalej: git apply --check artifacts/codex-bialystok-produkty-s25/manifesty.patch
 
 S25 bialystok-bacieczki-dobrzyniewo build_world offline i export-route zakończone w recovery/0. Logi C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty-s25.
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty-s25/0-world.log -Tail 5
+
+S25 bialystok-bacieczki-lence build_world offline i export-route zakończone w recovery/1. Logi C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty-s25.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty-s25/1-world.log -Tail 5
