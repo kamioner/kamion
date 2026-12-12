@@ -7345,3 +7345,5 @@ B-221 · 12.12 · Scalono c6127bb14, zachowano B-155, HGV i tolerancję postoju.
 B-221 · PlayMode 7/13, B-156 0/6 przez brak streamera. Poprawiono obsługę pustego skanu. Dalej po PHONE_RUN i heavy — pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter "ActiveCargoMapTests;B221Wave3Tests;OfferScanTracksItsOriginalPose;TimedHgvOnSecondLeg;LocalMapIgnoresTimedEdge;LeavingTheCargoCorridor;CargoCatalogFiltersBeforeOfferScanAndSelection"
 
 B-221 · d70faa339 PlayMode Win64 13/13 PASS, heavy zwolniony. Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-221 · GIS 77/77 PASS, raport uzupełniony. Lider — git diff c6127bb14 codex-g3-oferty-na-mapie-s25 -- game/Assets/_Project, następnie VQA na pełnym buildzie.

@@ -46,3 +46,13 @@ PASS. Scalono 05205ec9d z lokalnym main 37ae4ff0594c43a0f3fd1cd122791006202ab38b
 - Cztery budżety GIS przez wgpy.cmd przed i po scaleniu 77/77 PASS, po scaleniu 120,77 s. git diff --check względem 37ae4ff05 PASS.
 - Nowe dowody w podanym wyżej katalogu — tests/playmode-20261212-084104.xml, logs/test-playmode-20261212-084104.log i gis-merge.txt.
 - Nadal brak Tractor4x2_TRAKT.prefab. VQA High clear i overcast oraz PNG UNVERIFIED. Lider powinien dodatkowo otworzyć mapę poza placem z aktywnym przewozem i sprawdzić jednoczesną czytelność nazwy i statusu.
+
+## Drugie scalenie · 12.12 · PASS po poprawce
+
+Gałąź codex-g3-oferty-na-mapie-s25. Commit 8f4b6f2d5 łączy b6f919454 i main c6127bb14220212fb84095ad0c6be608746a5598. STATUS.md z main z dopisanymi krokami. FullMapView zachowuje aktywny przewóz B-155, osobne pole ośmiu stanów B-221 i ostrzeżenie HGV. NavStreamFollower porównuje kafel, podpięty wariant i limity oraz przesunięcie i obrót względem początku skanu (WORKING_VALUE z main 0,02 m i 0,1°).
+
+- Przed poprawką 7/13 PASS, 6 FAIL. Próby B-156 z pustym katalogiem i bez streamera kończyły się wyjątkiem w RefreshChoices. W d70faa339 brak streamera oznacza niedostępne sceny. Pusty skan zachowuje wynik kwalifikacji.
+- Po poprawce d70faa339, Unity 6000.3.28f1 PlayMode Win64, ten sam filtr 13/13 PASS, 0 pominiętych. B-155 2/2, B-221 1/1 (teksty w tabeli i XML), B-156 6/6, HGV 2/2, katalog i opuszczenie korytarza 2/2. Oba uruchomienia bez PHONE_RUN, slot heavy zwolniony w finally. Bez zatwierdzania placów.
+- Dowody w katalogu codex-g3-oferty-na-mapie-s25 podanym wyżej. Pliki tests/playmode-20261212-100641.xml i tests/playmode-20261212-130924.xml oraz odpowiadające logs/test-playmode-*.log. Cztery budżety GIS 77/77 → 77/77 PASS w 87,43 s po scaleniu (gis-hgv.txt).
+- Różnice względem c6127bb14 obejmują NavStreamFollower.cs, FullMapView.cs, NavText.cs, NavTrip.cs, NavigationService.cs, B221Wave3Tests.cs z .meta, STATUS.md i raport. git diff --check PASS.
+- Brak Tractor4x2_TRAKT.prefab. VQA High clear i overcast przed i po, PNG i player UNVERIFIED. Lider powinien sprawdzić w pełnym buildzie, czy najdłuższy status, nazwa aktywnego przewozu i ostrzeżenie HGV są czytelne równocześnie.
