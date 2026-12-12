@@ -7275,3 +7275,5 @@ Lider: git diff --stat 1a6bc9c24 codex-game-triage4-s25
 
 B-165: .NET, stereo 48000 -> 44100, przed poprawką 92100 ramek, active=True.
 Następny krok: git diff -- game/Assets/_Project/Gameplay/GameAudioRecorder.cs
+B-165: odcięcie DSP, Close w Update, 48000 ramek, 10 testów .NET OK.
+Następny krok: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g4-nagranie-po-zmianie-s25\check.csproj -- C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g4-nagranie-po-zmianie-s25\after.wav
