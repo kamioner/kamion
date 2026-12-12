@@ -7451,3 +7451,5 @@ Integracja main e11df6d2e do gałęzi zadania. Zachowano obie historie.
 Dalej pod heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 Integracja main 245f561b3 do gałęzi zadania. Zachowano obie historie.
 Dalej pod heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+codex-unity-zielono-s25 — 8/8 bazowych PASS, cienie PASS, GIS 77/77. PC Low 813,3 High 1959 MB. Pełne suity mają osobno 1+3 porażki. Slot zwolniony.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-unity-zielono-s25\WYNIKI.md
