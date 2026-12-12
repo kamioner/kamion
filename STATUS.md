@@ -7369,3 +7369,5 @@ Następny krok dla lidera: pwsh -NoProfile -File artifacts/codex-g9-auta-s25/pro
 Następnie: Get-ChildItem Data/Regions/bialystok-*/route_start.json,Data/Regions/dw676-*/route_start.json
 Wygenerowano 90 zdjęć GUGiK i 30 SOURCES.md. Obejrzano trzy plansze PNG. Dwie krótkie trasy mają zmienny rozmiar pola.
 Następnie: Get-ChildItem research/refs-*/extra/SOURCES.md | Select-String '^## '
+Indeks z opisami kadrów i wpis licencyjny gotowe. Kontrola JPEG i SHA-256 w artifacts/research-bialystok-ulice-s25.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
