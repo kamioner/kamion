@@ -7418,3 +7418,6 @@ Następnie popraw sync_city i uruchom cmd /c C:\Users\matma\Documents\Claude\kam
 
 B-1004/1007: walidacja ID i etapu przed rejestracją. 8/8 nowych testów i budżety OK. 274 OK, 1 błąd seams odtworzony na pierwotnym teście (indeks 24).
 Następnie lider sprawdza styki: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py::test_city_membership_and_seams
+
+B-063: TruckLampLensTests sprawdza 4 punkty funkcji, brak przejazdu i powrotu. ADR 0181 sprawdzony.
+Następnie: Get-Content game/Assets/_Project/Rendering/Shaders/TruckExterior.shader
