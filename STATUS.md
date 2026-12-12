@@ -7295,3 +7295,4 @@ B-243 | ce99750f3. 65+77 PASS, zamiana wykryta 3/3. C i Dojlidy bez zmian. VQA U
 Lider: git diff 51f25cb5c codex-g4-strzalki-gps-s25 -- tools/worldgen
 
 B-079 offline 39/39, 164 kontrole. Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy -Owner codex-g5-opor-s25
+B-079 regresja wybiegu i hamowania 40 t, 89/89 razem z GIS. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g5-opor-s25
