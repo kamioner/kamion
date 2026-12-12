@@ -7259,3 +7259,6 @@ Następnie: dotnet test tools/hud-runner/Tests --filter FullyQualifiedName~Deskt
 
 B-230 | Test powrotu ciśnienia PASS. HUD 16/16 → 17/17, B-230 6/6. Bez zmian obrazu.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-230 | GIS 77/77 PASS. Raport i logi w artifacts/codex-g3-kontrolki-hud-s25. Win64 UNVERIFIED.
+Lider przed próbą Win64: Test-Path C:\Users\matma\Documents\Claude\kamion\artifacts\locks\PHONE_RUN
