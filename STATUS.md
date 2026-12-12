@@ -7262,3 +7262,13 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-217 · Raport gotowy, GIS 77/77 PASS, player #12 UNVERIFIED. Następny krok lidera w katalogu paczki po sprawdzeniu manifestu:
 .\Kamion-okno.cmd
+
+## codex-game-triage4-s25 — selekcja na 1a6bc9c24
+Sprawdzono raporty fal 1–3. Wykluczono 45 ID, pomijamy tile-* i decyzje właściciela.
+Dalej: rg 'B-(158|164|178|233|243)' docs/owner/BACKLOG-S21.md
+
+Dodano 15 kart wdrożeń i regresji, sprawdzono ścieżki zapisu.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Fala 4 gotowa. 15 kart, 36 rozłącznych ścieżek, budżety GIS 77/77. Raport w artifacts/codex-game-triage4-s25/WYNIKI.md.
+Lider: git diff --stat 1a6bc9c24 codex-game-triage4-s25
