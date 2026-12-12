@@ -27,6 +27,7 @@ print("R16",meta["sha256_r16"])
 join=Path.__truediv__
 def mapped(self,part):
     p=join(self,part)
+    if p.name==rid+"-far-field.manifest.json":return join(ev,p.name)
     if p==src:return tile
     if p.is_relative_to(src):return join(tile,p.relative_to(src))
     if p.is_relative_to(derived):return join(raw,p.relative_to(derived))
@@ -37,4 +38,5 @@ from roads import build_world as bw
 bw.build(rid,out_root=raw/"world",route_graph=False)
 import subprocess
 subprocess.run(["pwsh","-File",str(ev/"view.ps1")],check=True)
+
 

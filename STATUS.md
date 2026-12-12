@@ -7354,3 +7354,5 @@ odbior-bialystok-krywlany-olmonty-s25 — sprawdzone 4 SHA NMT, obejrzane A01 i 
 Dalej: Get-Content artifacts/odbior-bialystok-krywlany-olmonty-s25/build.log -Tail 10
 odbior-bialystok-krywlany-olmonty-s25 — prywatna kopia Unity i obsługa importu pod heavy. Kontrola kabiny OK.
 Dalej: Get-Content artifacts/odbior-bialystok-krywlany-olmonty-s25/import.log -Tail 10
+odbior-bialystok-krywlany-olmonty-s25 — 64 pary GLB. Zabezpieczenie zatrzymało zapis manifestu far-field poza dowodami. Przekierowano do artifacts.
+Dalej: pwsh artifacts/odbior-bialystok-krywlany-olmonty-s25/run.ps1
