@@ -7251,3 +7251,4 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Bacieczki Północ po scaleniu main. Dalej: pwsh artifacts/bialystok-bacieczki-polnoc/build-world-private.ps1
 - Bacieczki Północ: 64+64, SHA OK, trasa 1034,06 m, 77 testów OK, szwy 475/476. Dalej: pwsh artifacts/bialystok-bacieczki-polnoc/retest.ps1
 - Bacieczki Północ: lokalizacja 8 braków powierzchni na Lodowej, 3 poza polem. Dalej: pwsh artifacts/bialystok-bacieczki-polnoc/retest.ps1
+- Bacieczki Północ: GIS 5011 OK, 29 błędów. Próba rozdzielenia skrzyżowań Lodowej. Dalej: pwsh artifacts/bialystok-bacieczki-polnoc/build-world-private.ps1

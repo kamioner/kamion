@@ -1,2 +1,11 @@
-# ADR 0374. Krawędzie i przekroje z grafu źródłowego.
-overrides: []
+# ADR 0374
+overrides:
+  - id: lodowa-oddzielne-skrzyzowania
+    target: {node: n2178985542}
+    reason: >-
+      WORKING_VALUE 4 m. Ortofoto GUGiK 2024 pokazuje dwa osobne skrzyżowania.
+      Połączenie z n5421180740 usuwa nawierzchnię pod próbkami 10–17 trasy.
+      Próba z 4 m zachowuje łącznik, przy 6 m generator scala węzły.
+    confidence: low
+    verify: Przejazd Win64 na wschodnim szwie Lodowej i pomiar promienia w terenie.
+    set: {curb_radius: 4.0}
