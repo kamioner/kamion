@@ -20,7 +20,7 @@ pwsh -NoProfile -File artifacts/s25-g2-kolejna-wizyta/probe.ps1 kompiluje metody
 | Strict A B C B E | 0/B 1/C 2/D 1/C 5/– | 0/B 1/C 2/D 1/C 5/– |
 
 GIS przez wgpy.cmd, cztery wskazane pliki, 77 zaliczonych w 171,95 s (gis.txt). VQA High clear/overcast przed i po oraz jazda w grze Win64 UNVERIFIED. Brak Tractor4x2_TRAKT.prefab w game/Assets, brak PNG do oceny.
-PlayMode UNVERIFIED do czasu uzyskania wyniku. Polecenie dla lidera po sprawdzeniu PHONE_RUN i zajęciu slotu heavy w kompletnym projekcie:
+PlayMode Win64 Game.Tests.NavTripTests 33/33 zaliczone, w tym 6 nowych przypadków. Unity exit 0. Slot heavy zwolniony, brak zmian w ustawieniach. Wyniki w tests/playmode-20261212-025229.xml i playmode.txt. Surowy log edytora pozostaje lokalnie w logs/test-playmode-20261212-025229.log. Polecenie dla lidera po sprawdzeniu PHONE_RUN i zajęciu slotu heavy w kompletnym projekcie:
 
     pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Game.Tests.NavTripTests
 
