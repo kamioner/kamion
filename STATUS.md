@@ -7403,3 +7403,6 @@ Następny krok po usunięciu daty — cmd /c C:\Users\matma\Documents\Claude\kam
 
 B-170 | Usunięto datę z szablonu. README i ZIP identyczne, testy 2/2. tests/dist 644/646 (D3D12 i katalog regionów). Raport artifacts/codex-g11-readme-s25/WYNIKI.md.
 Następny krok lidera — git diff 926394992^ codex-g11-readme-s25 -- dist/windows/README.txt.in tests/dist/test_g11_170.py
+
+codex-game-triage12-s25 — przejrzano 11 raportów i identyfikatory 165 kart. Z 253 numerów pozostaje 88 przed filtrem stanu i zależności.
+Następny krok — git log -10 --oneline -- scripts/package-windows.py tools/pcperf/pacing_attribution.py
