@@ -114,7 +114,8 @@ def passage(monkeypatch):
             portals.setdefault((a, destination), ({}, {}))[1][exit_link] = xy
             portals.setdefault((b, destination), ({}, {}))[0][entry_link] = xy
             side, _ = wave_corridors.tg.side_of(tile_bounds(a), tile_bounds(b))
-            joins.append({"from": a, "to": b, "side": side, "gapM": 0, "exit": exit_link, "entry": entry_link})
+            joins.append({"from": a, "to": b, "side": side, "gapM": 0, "exit": exit_link,
+                          "entry": entry_link, "x": round(xy[0], 3), "y": round(xy[1], 3)})
         directions.append(dict(corridor, missing=[], joins=joins))
     monkeypatch.setattr(wave_corridors.links, "_ends",
                         lambda tile, _, links, dest: tuple(p.items() for p in portals[tile, dest]))
@@ -153,6 +154,7 @@ def test_wrong_visit(passage, change, visit):
     else:
         del joins[2:4], paths[3:5], out["tiles"][3:5]
         joins[2]["exit"] = paths[2]
+    out.pop("paths")  # The exported corridor only retains joins and tiles.
     with pytest.raises(ValueError, match=visit):
         wave_corridors.audit(7, dict(links=[], corridors=directions), tiles, REGIONS)
 

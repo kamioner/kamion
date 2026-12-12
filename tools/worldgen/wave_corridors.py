@@ -17,6 +17,11 @@ OPPOSITE = {"N": "S", "S": "N", "E": "W", "W": "E"}
 
 
 def matches(joins, plan, tiles, endpoints, *, visits=None):
+    def mismatch(index):
+        if visits is None:
+            return False
+        raise ValueError(f"Błędny szew {visits[index]['link']} → {visits[index + 1]['link']}")
+
     if not plan:
         return False
     if len(joins) != len(plan) and visits is None:
@@ -24,29 +29,28 @@ def matches(joins, plan, tiles, endpoints, *, visits=None):
     last_entry = None
     used = defaultdict(set)
     for i, (a, b, points) in enumerate(plan):
-        def mismatch():
-            if visits is None:
-                return False
-            raise ValueError(f"Błędny szew {visits[i]['link']} → {visits[i + 1]['link']}")
-
         if i >= len(joins):
-            return mismatch()
+            return mismatch(i)
         join = joins[i]
         side, _ = tg.side_of(tiles[a], tiles[b])
         if (join["from"], join["to"], join["side"]) != (a, b, side) or side not in OPPOSITE:
-            return mismatch()
+            return mismatch(i)
         if not 0 <= join["gapM"] <= tg.PORTAL_TOL_M:
-            return mismatch()
+            return mismatch(i)
         if last_entry is not None and last_entry != join["exit"]:
-            return mismatch()
+            return mismatch(i)
         if join["exit"] in used[a]:
-            return mismatch()
+            return mismatch(i)
         used[a].add(join["exit"])
         p = endpoints[a][1].get(join["exit"])
         q = endpoints[b][0].get(join["entry"])
         if p is None or q is None or math.dist(p, q) > tg.PORTAL_TOL_M:
-            return mismatch()
+            return mismatch(i)
         if visits is not None:
+            # The export stores the exit rounded to millimetres.
+            if "x" in join or "y" in join:
+                if (join.get("x"), join.get("y")) != (round(p[0], 3), round(p[1], 3)):
+                    return mismatch(i)
             # One tile can have different directed portals on successive visits.
             for visit, tile, field, prefix, point in (
                 (visits[i], a, "exit", "end", p),
@@ -57,12 +61,12 @@ def matches(joins, plan, tiles, endpoints, *, visits=None):
                         or not math.dist(point, axis) <= AXIS_TOL_M):
                     raise ValueError(f"{visit['link']}: błędny portal {field}")
         if not tg.on_seam(p, tiles[a], side) or not tg.on_seam(q, tiles[b], OPPOSITE[side]):
-            return mismatch()
+            return mismatch(i)
         if not any(max(math.dist(p, point), math.dist(q, point)) <= AXIS_TOL_M for point in points):
-            return mismatch()
+            return mismatch(i)
         last_entry = join["entry"]
     if len(joins) != len(plan) or last_entry in used[b]:
-        return mismatch()
+        return mismatch(i)
     return True
 
 
@@ -71,9 +75,11 @@ def _audit_etap7(folder, groups, data, tiles, regions):
     scheme = yaml.safe_load((folder / "route_links.WORKING_VALUE.yaml").read_text(encoding="utf-8"))
     for (_, direction), seams in groups.items():
         leg = [v for v in visits if v["kierunek"] == direction]
-        if len(leg) != len(seams) + 1:
+        if not direction or len(leg) != len(seams) + 1:
             raise ValueError(f"Etap 7: niezgodna liczba wizyt {direction}")
-        spec = next(c for c in scheme["corridors"] if c["id"] == f"w25-s19-{direction}")
+        spec = next((c for c in scheme["corridors"] if c["id"] == f"w25-s19-{direction}"), None)
+        if not spec or len(spec["paths"]) != len(leg) or len(spec["tiles"]) != len(leg):
+            raise ValueError(f"Etap 7: niezgodny plan linków {direction}")
         dest = spec["destination"]
         corridor = next((c for c in data["corridors"] if c["id"] == spec["id"]
                          and c["destination"] == dest and not c["missing"]), None)
@@ -82,12 +88,14 @@ def _audit_etap7(folder, groups, data, tiles, regions):
         for i, visit in enumerate(leg):
             if (int(visit["wizyta"]) != i + 1 or spec["paths"][i] != "link:" + visit["link"]
                     or spec["tiles"][i] != visit["region"]
-                    or corridor["tiles"][i:i + 1] != [visit["region"]]):
+                    or corridor["tiles"][i:i + 1] != [visit["region"]]
+                    or ("paths" in corridor and corridor["paths"][i:i + 1] != [spec["paths"][i]])):
                 raise ValueError(f"{visit['link']}: błędna kolejność wizyt")
+        if len(corridor["tiles"]) != len(leg):
+            raise ValueError(f"{leg[-1]['link']}: nadmiarowe wizyty")
         endpoints = {rid: tuple(map(dict, links._ends(rid, regions, data["links"], dest)))
                      for rid in set(spec["tiles"])}
         matches(corridor["joins"], seams, tiles, endpoints, visits=leg)
-
 
 
 def audit(stage, data, tiles=None, regions=links.REGIONS):
