@@ -7393,3 +7393,5 @@ Następny krok: git diff --stat ee6fe09be codex-game-triage11-s25
 
 ## B-116 — diagnoza
 Izolowany filtr CSV zwrócił 0 prób. Następnie po zmianie: pwsh -NoProfile -File scripts/gate12-phone.ps1 -PlanOnly -Only boot_idle,c50_40t
+
+B-116: -PlanOnly przed env.ps1, CSV i tablica zgodne (2). Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_g11_116.py
