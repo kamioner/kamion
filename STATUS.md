@@ -7348,3 +7348,5 @@ B-032 | 203/203 testy zielone. Raport i PNG w artifacts/codex-g8-rozpoznanie-s25
 Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g8-rozpoznanie-s25/WYNIKI.md
 Fala 9 | Baza 0bc2fcda2, osiem tabel po 15 przydziałów. Sprawdzam pozostałe zakresy z kodem.
 Następnie uruchom git log -80 --oneline
+Fala 9 | GIS 76/77. Błąd bazowy test_base_m_is_the_measured_median, 1,38 wobec 1,50 m. Bez zmian GIS.
+Następnie uruchom Get-Content docs/owner/BACKLOG-S21.md | Select-String "B-115|B-110|B-113"
