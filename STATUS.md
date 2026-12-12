@@ -7421,3 +7421,6 @@ Następnie lider sprawdza styki: cmd /c C:\Users\matma\Documents\Claude\kamion\s
 
 B-063: TruckLampLensTests sprawdza 4 punkty funkcji, brak przejazdu i powrotu. ADR 0181 sprawdzony.
 Następnie: Get-Content game/Assets/_Project/Rendering/Shaders/TruckExterior.shader
+
+B-063: dodano 4 warianty po 25 pozycji, referencja/powtórka/powrót RGB8.
+Następnie pod slotem heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter G12LensTravelTests
