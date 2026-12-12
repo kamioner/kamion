@@ -7256,3 +7256,6 @@ Następny krok: Get-Content artifacts/s25-g3-anulowanie-gps/WYNIKI.md -Encoding 
 
 B-218 | Sprawdzono instrukcję i ADR 0264/0283. W worktree brak Kamion.exe i build-id.json. Próby 0/12.
 Następny krok: git grep -n -E 'ParkingBrake|Neutral|Throttle' c4ba86cd503d -- game/Assets/_Project/Input/DrivingActionCatalog.cs
+
+B-218 | PASS offline przypisań, GIS 77 PASS. Player #12 UNVERIFIED 0/12, brak lokalnego buildu i wykrytego pada. Raport w artifacts/s25-g3-pierwsze-ruszenie/WYNIKI.md.
+Następny krok lidera w katalogu paczki #12: Get-Content .\build-id.json
