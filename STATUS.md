@@ -7400,3 +7400,5 @@ Następny krok lidera: git show codex-b1003-s25 -- tools/worldgen/streaming/rout
 
 B-208: przed zmianą brak testu, 4 wpisy ORTO z dwoma latami. Log w artifacts/codex-g11-roczniki-s25/przed.log.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/ortho_year_breaks.py --help
+B-208: CLI EPSG:2180, przecięcia masek i zmiany w JSON. --help działa.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_g11_208.py
