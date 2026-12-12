@@ -7272,3 +7272,15 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 Fala 4 gotowa. 15 kart, 36 rozłącznych ścieżek, budżety GIS 77/77. Raport w artifacts/codex-game-triage4-s25/WYNIKI.md.
 Lider: git diff --stat 1a6bc9c24 codex-game-triage4-s25
+
+B-153 · 3d783ddad · Wycinek OSM/NMT 81,91 m. Skrzydło NW zaczyna się na 0,585 m, spód pomostu zmienia szerokość. Brak prefabu TRAKT.
+Następnie pomiar na trójkątach i test kontaktu. cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-g4-kapa-biebrza-s25/base.py
+
+B-153 · NW dopasowane do siatki pomostu. Na początku 0,142 → 0 m, +16 tris High/Low. Testy obu kierunków 2/2 i mostów 6/6.
+Dalej audyt osprzętu i kontrola ujęcia. cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-g4-kapa-biebrza-s25/render.py po
+
+B-153 · GUGiK 2025 i OSM potwierdzają dwa pierwsze maszty. Dodano 2 wysięgniki ze stężeniami i 2 pasy podsypki. 86/86 testów GIS.
+Następnie końcowa plansza i profil. cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-g4-kapa-biebrza-s25/render.py po
+
+B-153 · Odbiór offline 834618caf względem 3d783ddad. Prześwit 204/441 → 0/441, min. zakład 39,99 mm. Identyczne skróty siatek drogi, kolizji, słupków, grodzic i kratownic. Unity UNVERIFIED.
+Lider po imporcie 09 i przywróceniu TRAKT, pod slotem heavy. pwsh scripts/visual-qa.ps1 -Scene WorldC -Tier High -Lighting clear
