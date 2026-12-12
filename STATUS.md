@@ -7348,3 +7348,6 @@ Następnie pod slotem heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarg
 
 B-220 | 165 testów offline OK, w tym 4 zestawy GIS. Log lidera bez pełnej listy scen.
 Następnie po PHONE_RUN i slotach: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter FullMapS8FromIndustrialC
+
+B-220 | Unity PlayMode Win64 1/1 OK, 11/11 szwów. Raport artifacts/codex-g8-start-s8-s25/WYNIKI.md. Paczka UNVERIFIED.
+Lider po sprawdzeniu build-id i scen w kopii #12: .\Kamion.exe -scene bialystok-industrial-c -stream 1 -tier High -trailer 24
