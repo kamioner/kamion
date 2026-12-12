@@ -79,16 +79,19 @@ namespace NavRunner.Tests
                 path.Directed.AsSpan(0, path.DirectedCount).ToArray());
         }
 
-        [Fact]
-        public void Dk65_01_SzosaKnyszynska_AllowsTruckTransit()
+        [Theory]
+        // Szosa Knyszynska: route_endpoints.json relative to the origin in region.yaml.
+        [InlineData(1024f, 783.8f, 441.6f, 1024f)]
+        // Approach and exit on either side of OSM way 1151440418 under four bridge ways.
+        [InlineData(-1003.141f, -921.9f, -799.1f, -968.735f)]
+        public void Dk65_01_AllowsTruckTransit(float x, float y, float goalX, float goalY)
         {
             var graph = RouteGraph.Load("dk65-01");
             Assert.NotNull(graph);
-            // route_endpoints.json relative to the tile origin in region.yaml.
             var path = RoutePath.For(graph);
             Assert.Equal(PlanStatus.Ok, new RoutePlanner(graph).Plan(
-                new Vector2(1024f, 783.8f), float.NaN, new Vector2(441.6f, 1024f), path));
-            Assert.True(path.DirectedCount > 0);
+                new Vector2(x, y), float.NaN, new Vector2(goalX, goalY), path));
+            Assert.True(path.DirectedCount >= 3);
             for (int i = 0; i < path.DirectedCount; i++)
             {
                 int edge = path.Directed[i] >> 1;

@@ -7339,3 +7339,6 @@ Dalej: dotnet test tools/nav-runner/Tests --filter FullyQualifiedName~NavTruckLi
 
 DK65-01: nav-runner 24/24 z shim.targets poza repo (Sim CS0246). Trasa 632,30 m bez zmian, testy 399/400/0 cm.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+DK65-01: dojazd pod 4 jezdnie mostowe, 25/25 z obejściem Sim, GIS 77/77. Raport artifacts/codex-g7-skrajnia-s25/WYNIKI.md. VQA UNVERIFIED.
+Dalej po uzupełnieniu interfejsu Sim: dotnet test tools/nav-runner/Tests --filter FullyQualifiedName~NavTruckLimitsTests
