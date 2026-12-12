@@ -7244,3 +7244,4 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Skorupy. CheckOnly 15/15, build_region 702 węzły, 784 krawędzie, 3638 budynków, Z 146.7 m, 0 braków. Dalej po zajęciu heavy `wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-skorupy --check-route`.
 - Skorupy. Check-route 51 węzłów, świat 02:08:24, eksport 2616 m. Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-skorupy-s25` i QA GIS.
 - Skorupy QA. Budżety 75 PASS i 2 SKIP, szwy 58 PASS, W 18 dróg 0 FAIL, 2 no-surface do zbadania. Dalej `Get-Content artifacts/bialystok-skorupy/route_obstacles.json`.
+- Skorupy. 135 SHA zgodnych, 12 punktów zgodnych, S 6 dróg 0 FAIL. Próbki 1005 i 1307 poza powierzchnią. Dalej `Get-Content artifacts/bialystok-skorupy/audit.txt` i decyzja ADR 0361.
