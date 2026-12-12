@@ -7435,3 +7435,6 @@ Następny krok: git show 766802f47
 
 S25 szwy — odtworzono błąd CSV Bema–Piaski (indeks 15). Dowody w artifacts/codex-seams-odswiez-s25.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-bialystok-seams.py
+
+S25 CSV — 41/49 par z oboma grafami (było 35). QA 58 szwów, 699 dróg, 4 FAIL Mickiewicza–Piaski.
+Następny krok: Select-String artifacts/codex-seams-odswiez-s25/przed.md -Pattern FAIL
