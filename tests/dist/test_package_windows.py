@@ -932,7 +932,7 @@ def test_region_launcher_left_out_when_region_not_in_build(tmp_path):
 
 def test_region_launcher_set_d67_has_no_knyszyn_w(tmp_path):
     # Data/build_regions.json style: set d67 (region_catalog.json) holds knyszyn but not knyszyn-w
-    b = _with_launchers(make_build(tmp_path, build_json={"version": "0.1.0", "sha": SHA, "regions": "d67", "regionsFile": ""}))
+    b = _with_launchers(make_build(tmp_path, build_json={"version": "0.1.0", "sha": SHA, "regions": "d67", "regionIds": ["knyszyn"], "regionsFile": ""}))
     shipped, excluded = _plan_names(b)
     assert "Kamion-knyszyn-w.cmd" in excluded
     # int-h3-s23 (leader): was a developer shortcut (ADR 0271 §2); now the knyszyn start for testers when knyszyn is built
@@ -941,7 +941,7 @@ def test_region_launcher_set_d67_has_no_knyszyn_w(tmp_path):
 
 def test_region_launcher_ships_when_region_in_build(tmp_path):
     # int-h3-s23 (leader): no developer-only exception any more - Kamion-knyszyn.cmd ships when knyszyn is in the build.
-    b = _with_launchers(make_build(tmp_path, build_json={"version": "0.1.0", "sha": SHA, "regions": "d67,knyszyn-w"}))
+    b = _with_launchers(make_build(tmp_path, build_json={"version": "0.1.0", "sha": SHA, "regionIds": ["knyszyn", "knyszyn-w"]}))
     shipped, excluded = _plan_names(b)
     assert "Kamion-knyszyn-w.cmd" in shipped and "Kamion-okno.cmd" in shipped
     assert "Kamion-knyszyn.cmd" in shipped
@@ -949,14 +949,46 @@ def test_region_launcher_ships_when_region_in_build(tmp_path):
 
 def test_other_scene_launcher_ships_only_when_region_in_build(tmp_path):
     # ADR 0271 s23 rule still guards any other root *.cmd with -scene <x>.
-    b = make_build(tmp_path / "in", build_json={"version": "0.1.0", "sha": SHA, "regions": "d67,knyszyn-w"})
+    b = make_build(tmp_path / "in", build_json={"version": "0.1.0", "sha": SHA, "regionIds": ["knyszyn", "knyszyn-w"]})
     (b / "Start-knyszyn-w.cmd").write_bytes(_launcher("knyszyn-w"))
     shipped, _ = _plan_names(b)
     assert "Start-knyszyn-w.cmd" in shipped
-    c = make_build(tmp_path / "out", build_json={"version": "0.1.0", "sha": SHA, "regions": "d67"})
+    c = make_build(tmp_path / "out", build_json={"version": "0.1.0", "sha": SHA, "regions": "d67", "regionIds": ["knyszyn"]})
     (c / "Start-knyszyn-w.cmd").write_bytes(_launcher("knyszyn-w"))
     shipped, excluded = _plan_names(c)
     assert "Start-knyszyn-w.cmd" in excluded and "Start-knyszyn-w.cmd" not in shipped
+
+
+@pytest.mark.parametrize("mode", ["full", "high", "partial", "missing", "saved"])
+def test_region_launcher_zip(tmp_path, mode):
+    log = tmp_path / "build-win.log"
+    requested = ["knyszyn", "knyszyn-w"]
+    info = {"version": "0.1.0", "sha": SHA, "regions": ",".join(requested), "log": str(log)}
+    if mode in ("full", "partial", "high"):
+        scenes = [pw.postbuild.scene_path(r) for r in requested]
+        if mode == "partial":
+            scenes.pop()
+        elif mode == "high":
+            scenes[1] = pw.postbuild.scene_path(requested[1], high=True)
+            info["regionIds"] = requested  # conflicting metadata must lose
+        log.write_text(f"[BUILD] Windows x64 → C:/a/Kamion.exe (development=False, worldHigh=True) "
+                       f"scenes=[{', '.join(scenes)}]\n", encoding="utf-8")
+    elif mode == "saved":
+        info["regionIds"] = ["knyszyn"]
+    b = _with_launchers(make_build(tmp_path, build_json=info))
+    out = tmp_path / "dist"
+    plan = pw.plan_package(b)
+    pw.write_package(plan, out, pw.extras(plan))
+    cmds = sorted(Path(n).name for n in names(out / f"{zname(b)}.zip") if n.endswith(".cmd"))
+    print(mode, cmds)
+    expected = ["Kamion-okno.cmd", "Zbierz-logi.cmd"]
+    if mode != "missing":
+        expected.append("Kamion-knyszyn.cmd")
+    if mode == "full":
+        expected.append("Kamion-knyszyn-w.cmd")
+    assert cmds == sorted(expected)
+    if mode in ("missing", "saved"):
+        assert any("Kamion-knyszyn-w.cmd" in w for w in plan.warnings)
 
 
 def test_region_launcher_build_log_wins(tmp_path):
