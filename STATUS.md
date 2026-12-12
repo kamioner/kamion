@@ -7357,3 +7357,7 @@ Następnie uruchom git diff --stat 0bc2fcda2 codex-game-triage9-s25
 
 ## B-118 codex-g9-szklo-aut-s25 — audyt
 Brak prefabu Tractor4x2_TRAKT. VQA UNVERIFIED. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## B-118 — wynik offline
+76 PASS, 1 FAIL (test_base_m_is_the_measured_median, 1,37 wobec 1,50 m). Brak playera i prefabu. Bez zmian shadera. Raport w artifacts/codex-g9-szklo-aut-s25/WYNIKI.md.
+Następnie lider po udostępnieniu prefabu i danych w projekcie pomiarowym oraz sprawdzeniu PHONE_RUN uruchamia pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g9-szklo-aut-s25
