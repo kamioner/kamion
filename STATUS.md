@@ -7404,3 +7404,5 @@ B-208: CLI EPSG:2180, przecięcia masek i zmiany w JSON. --help działa.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_g11_208.py
 B-208: 6 testów zielonych, zmiany na 2 i 4 m. Log artifacts/codex-g11-roczniki-s25/po.log.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-208: budżety 76 OK, 1 błąd mediany budynków (1,37 vs 1,50 m), powtórzony osobno. Poza zakresem. Dowody artifacts/codex-g11-roczniki-s25/WYNIKI.md.
+Lider: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median
