@@ -7393,3 +7393,6 @@ Następny krok: git diff --stat ee6fe09be codex-game-triage11-s25
 
 B-1005 — test offline przed poprawką: 7 błędów, 4 zaliczone. Sprawdzono także błędny SHA.
 Następny krok po dodaniu walidacji typu: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_stage_tile.py
+
+B-1005 — walidacja przed rzutowaniem, staging 11/11. Łącznie 87 zaliczonych, 1 błąd mediany GIS powtórzony na oryginalnym skrypcie.
+Następny krok lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median
