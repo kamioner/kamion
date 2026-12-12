@@ -7429,3 +7429,6 @@ Następny krok: Get-Content game/Assets/_Project/Tests/EditMode/LampRegulationTe
 
 B-064 G12: 4 sekwencje GPU, 4 maski, kontrola 1:1. Wyniki jeszcze UNVERIFIED.
 Następny krok po PHONE_RUN i slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter G12BrakeReleaseTests
+
+B-064 G12: cpu.csv zawiera 12 próbek odniesienia, 5,263158:1. Trwa oczekiwanie na heavy.
+Następny krok: Get-Content artifacts/codex-g12-stop-s25/slot.log -Tail 1
