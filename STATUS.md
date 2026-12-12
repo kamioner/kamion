@@ -7272,3 +7272,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 Fala 4 gotowa. 15 kart, 36 rozłącznych ścieżek, budżety GIS 77/77. Raport w artifacts/codex-game-triage4-s25/WYNIKI.md.
 Lider: git diff --stat 1a6bc9c24 codex-game-triage4-s25
+
+B-207 | 3d783ddad | EPSG:2180, 07/08 różnica 0,00335 m. Całe 559,387 m do B-153 leży w 09. RA.attach obsługuje drogi.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_rail_approach_0268.py
