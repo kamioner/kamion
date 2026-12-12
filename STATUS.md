@@ -7357,3 +7357,6 @@ Następnie uruchom git diff --stat 0bc2fcda2 codex-game-triage9-s25
 
 B-110 | Brak Tractor4x2_TRAKT.prefab, WorldC i PNG. VQA UNVERIFIED, bez zmiany gry.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-110 | 76 PASS, 1 FAIL typology_0238:524 mediana 1,37 vs BASE_M 1,5 na bazie bez zmian gry.
+Następnie: rg -n 'DownIntensityCd|s_On =' game/Assets/_Project/Rendering/Runtime/Sky/StreetLamps.cs
