@@ -7446,3 +7446,5 @@ Następny krok lidera: Get-Content artifacts/codex-backlog-r313-s25/WYNIKI.md
 ### codex-g13-lustra-s25 · B-122
 15 rekordów bezpośrednich R46. tests/physics/test_truck_regs.py sprawdza pojazdy, brak indeksu wersji.
 Następnie: `Get-Content research/mistral/p4-truck-regulations/manifest.csv | Select-String 'nr 46;'`
+Indeks CLI gotowy. Manifest ma 1 wersję, II 4, IV 3, pozostałe 8, CMS 0, bez wersji 0.
+Następnie po dopisaniu testów: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave13_lustra.py`
