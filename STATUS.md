@@ -7424,3 +7424,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 Otwarta pętla OSM 248109972, 1 przejście. Wspólny arkusz 2025 na szwie DW669, R16 tylko w artifacts/codex-szwy-bialystok-s25/stage. Zapory 3+2 cut by ResolveClosures.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles bialystok-bojary,bialystok-pieczurki,bialystok-porosly,bialystok-starosielce-zachod,dw669-starosielce,bialystok-wygoda,dw676-suprasl-01,dw676-suprasl-02,dw676-suprasl-03 --base none --md artifacts/codex-szwy-bialystok-s25/po.md
+
+Po zmianach 7 par, 106 przecięć, 0 FAIL, 2 UWAGA. Pytest 276 PASS, 2 SKIP. Testy regresji dla wjazdu i NMT.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/bialystok_seams.py --output artifacts/codex-szwy-bialystok-s25/stage
