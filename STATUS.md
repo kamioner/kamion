@@ -7252,3 +7252,7 @@ Dalej: pwsh artifacts/bialystok-bema/qa.ps1
 ## tile-bialystok-bema-s25
 QA 75 zaliczeń, 2 pominięcia. GIS 25 błędów. S i W bez FAIL, 0 kolizji.
 Dalej: Get-Content artifacts/bialystok-bema/gis.log
+
+## tile-bialystok-bema-s25
+Dodano miejską regułę dachów według testu GIS.
+Dalej: pwsh artifacts/bialystok-bema/final.ps1

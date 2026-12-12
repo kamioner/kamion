@@ -1,1 +1,7 @@
-overrides: []
+overrides:
+  - id: bialystok-bema-weathering-s24
+    kind: facade_rules
+    roof_weathering: true
+    reason: Miejski standard zużycia dachów skośnych Białegostoku, ADR 0365 i test_urban_facades_p2_s25.
+    confidence: high
+    verify: VQA High clear i overcast po imporcie
