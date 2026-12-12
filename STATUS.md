@@ -7445,3 +7445,5 @@ Następny krok lidera: Get-Content artifacts/codex-backlog-r313-s25/WYNIKI.md
 
 g13-zmierzch-s25: B-086 zamknięte. AntiSolarHorizon_ChromaIsContinuousAtTwilightOnset obejmuje +0,5°, krok 0,001°, jeden kierunek. Brakuje końca rampy i kontroli skoku.
 Następny krok: Get-Content game/Assets/_Project/Rendering/Runtime/Sky/SkyModel.cs | Select-Object -Skip 759 -First 18
+g13-zmierzch-s25: dodano 2 granice × 12 kierunków × 3 kroki i kontrolę skoku. Tolerancja WORKING_VALUE.
+Następny krok: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
