@@ -1,0 +1,12 @@
+ADR 0361 przeczytany. Brak katalogu derived kafla i wpisu w route_links.yaml.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_seam_z.py tests/gis/test_seams_0224.py tests/gis/test_seam_service_road_s25.py tests/gis/test_route_links_s23.py
+pytest 150 PASS, 3 FAIL (typologia i dwa DW678).
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -X utf8 tools/worldgen/qa/seams.py --tiles bialystok-skorupy,bialystok-pieczurki,bialystok-mickiewicza,bialystok-dojlidy-kolonia --json artifacts/odbior-bialystok-skorupy-s25/seams.json --md artifacts/odbior-bialystok-skorupy-s25/seams.md
+Szwy offline 31 dróg, 0 FAIL, 0 UWAGA, 6 przejść. Bez Unity.
+Dalej: Get-Content scripts/export-route.py
+Eksport izolowany 1308 → 1309 punktów. Koniec 1,699 m poza N.
+Dalej: pwsh artifacts/odbior-bialystok-skorupy-s25/pairs.ps1
+Obejrzano O06, O05 i O11. O05 wymaga kontroli przy wyspie.
+Dalej: Get-Content artifacts/odbior-bialystok-skorupy-s25/seams.md
+DO POPRAWY. Raport i pary PNG gotowe. Wznowienie po zapewnieniu prywatnych produktów i zgody na zapis.
+Dalej: Test-Path Data/raw/derived/bialystok-skorupy/world
