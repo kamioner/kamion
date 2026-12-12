@@ -74,31 +74,50 @@ def _region():
 
 
 def test_region_file_is_reproducible(monkeypatch):
-    """The committed game file equals a fresh build exactly as main() writes it (carriageway axes M28 + reachability
-    flags M27, at the file's own format version) - no hand edits.
-
-    Integration r5: until the leader regenerates the .bytes, the committed file predates M27/M28, so the legacy
-    variant (raw OSM axes, M27 bits masked) is accepted too; after regeneration only the full variant matches
-    (remove the legacy branch then)."""
+    """Require the production export, including closures and automatic KRTG version selection."""
     from roads import standards
 
     # GIS suites use measured widths in a session fixture. The shipped bytes use gameplay widths.
     monkeypatch.setattr(standards, "GAMEPLAY_LANE_WIDEN_M", standards.GAMEPLAY_LANE_WIDEN_DEFAULT_M)
-    graph, t_osm = _region()
-    committed = open(os.path.join(brg.OUT_DIR, REGION + "_route.bytes"), "rb").read()
-    (ver,) = struct.unpack_from("<H", committed, 4)
-    assert ver in brg.SUPPORTED_VERSIONS
-    rows = json.load(open(os.path.join(RDIR, "turn_restrictions.json"), encoding="utf-8"))["restrictions"]
-    full = brg.build(graph, brg.read_origin(RDIR), rows, brg.load_carriageway_axes(REGION, graph))
-    import copy
-    legacy = copy.deepcopy(t_osm)
-    legacy["nodes"] = [(e, n, f & ~brg.NF_OFF_REACH) for e, n, f in legacy["nodes"]]
-    for e in legacy["edges"]:
-        e["flags"] &= ~brg.F_OFF_REACH
-    assert committed in (brg.serialize(full, version=ver), brg.serialize(legacy, version=ver))
-    # The fresh build does carry the reachability marks (they are plain flag bits, kept in v1 and v2 alike).
+    graph = brg.load_graph(REGION)
+    with open(os.path.join(RDIR, "turn_restrictions.json"), encoding="utf-8") as source:
+        rows = json.load(source)["restrictions"]
+    full = brg.build(graph, brg.read_origin(RDIR), rows, brg.load_carriageway_axes(REGION, graph),
+                     brg.load_closed_edges(REGION, graph))
+    with open(os.path.join(brg.OUT_DIR, REGION + "_route.bytes"), "rb") as asset:
+        committed = asset.read()
+    assert committed == brg.serialize(full)
     assert any(e["flags"] & brg.F_OFF_REACH for e in full["edges"])
     assert any(nd[2] & brg.NF_OFF_REACH for nd in full["nodes"])
+
+
+def test_region_roundabout_only_straight_on():
+    """OSM 8493193 forbids the first exit from this approach, but allows a full lap."""
+    _, source = _region()
+    with open(os.path.join(brg.OUT_DIR, REGION + "_route.bytes"), "rb") as asset:
+        gps = brg.parse(asset.read())
+    by_id = {e["id"]: i for i, e in enumerate(source["edges"])}
+    route = [by_id[key] for key in (
+        "w257367421:1847044943-4075461271", "w257367428:4075461271-2629251371",
+        "w257367424:2629251371-3890183128", "w257367425:3890183128-2629251364",
+        "w180144451:2629251364-4075461271", "w1360055407:4075461271-1852129061",
+    )]
+    left, straight = brg.LANE_BITS["left"], brg.LANE_BITS["through"]
+    approach = [left, left | straight, straight]
+    expected = [approach, approach, [left, straight], [left, straight], [left, left | straight], [0]]
+    assert [gps["lanes"][i] for i in route] == [(masks, []) for masks in expected]
+    edges = gps["edges"]
+    assert all(edges[i]["flags"] & brg.F_ONEWAY for i in route)
+
+    def allowed(i, j):
+        via = edges[i]["to"]
+        assert via == edges[j]["from"]
+        rules = [(dest, kind) for src, node, dest, kind in gps["restrictions"] if (src, node) == (i, via)]
+        return all((j == dest) == bool(kind) for dest, kind in rules)
+
+    assert (route[0], edges[route[0]]["to"], route[1], 1) in gps["restrictions"]
+    assert not allowed(route[0], route[-1])
+    assert all(allowed(i, j) for i, j in zip(route, route[1:]))
 
 
 def test_parse_osm_limit_values():

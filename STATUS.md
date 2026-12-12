@@ -7336,3 +7336,6 @@ Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd a
 
 B-099 · Eksport C 0e2be04f… potwierdzony z PBF, 3 zmienione osie, 182 bloki, 7 via-node, 0 via-way.
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/worldgen/navgraph/tests/test_route_graph.py
+
+B-099 · Korekta 7b41e8723. Bez sąsiadów ADR 0275 zmieniały się 3 osie. Dwa pełne eksporty mają SHA wejścia 6d950ded… Zapisano wynik drugiego i test ronda 8493193.
+Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/worldgen/navgraph/tests
