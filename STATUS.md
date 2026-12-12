@@ -7253,3 +7253,6 @@ Get-Content artifacts/bialystok-bacieczki-lence/world.log -Tail 10
 
 bialystok-bacieczki-lence | World 462,73 s, eksport 543 m, 0 kolizji, 77+61 testów OK. Slot zwolniony. Produkty w artifacts/bialystok-bacieczki-lence/offline.
 Get-Content artifacts/bialystok-bacieczki-lence/combo.log
+
+bialystok-bacieczki-lence | 128 GLB oraz R16 i ORTO SHA OK. 5 przecięć S, brak produktu sąsiada. Tor naczepy 14→0 po odchyleniu w symulacji.
+Get-Content artifacts/bialystok-bacieczki-lence/swing.log
