@@ -7449,3 +7449,5 @@ Licznik M53 po erracie wskazuje 28 ID i 24 kadry. Do 30 brakuje 6 kadrów.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave13_elewacje.py
 5 testów syntetycznych przeszło, w tym progi 29/30/31.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+77 testów budżetowych zaliczonych. Raport i logi w artifacts/g13-elewacje-s25 oraz kopia w katalogu zadania codex.
+Następny krok lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/refs/wave13_elewacje.py
