@@ -4,3 +4,5 @@ pytest 150 PASS, 3 FAIL (typologia i dwa DW678).
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -X utf8 tools/worldgen/qa/seams.py --tiles bialystok-skorupy,bialystok-pieczurki,bialystok-mickiewicza,bialystok-dojlidy-kolonia --json artifacts/odbior-bialystok-skorupy-s25/seams.json --md artifacts/odbior-bialystok-skorupy-s25/seams.md
 Szwy offline 31 dróg, 0 FAIL, 0 UWAGA, 6 przejść. Bez Unity.
 Dalej: Get-Content scripts/export-route.py
+Eksport izolowany 1308 → 1309 punktów. Koniec 1,699 m poza N.
+Dalej: pwsh artifacts/odbior-bialystok-skorupy-s25/pairs.ps1
