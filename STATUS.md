@@ -7330,3 +7330,7 @@ Dalej: Get-ChildItem artifacts/codex-game-triage7-s25/zadania/*.md
 
 Triage7 | Karty e50d1cdc0, raport i log. Zgodność SHA 17 plików w katalogu dowodów. Unity i PNG poza triage.
 Dalej: git diff --stat 85a82251a codex-game-triage7-s25
+
+### codex-integ3-przeglad-s25 — spis
+Źródło D:/kamion-wt/codex-build12-integ3-s25, 42e6d2961 jest przodkiem main. 98 zmian w generated, derived jest junction.
+Następny krok: git --no-optional-locks -C D:/kamion-wt/codex-build12-integ3-s25 diff --numstat main -- Data/Regions
