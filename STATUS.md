@@ -7360,3 +7360,5 @@ odbior-bialystok-dojlidy-stoczni-s25 — VQA przed, 54 PNG na pogodę. Dalej: wg
 odbior-bialystok-dojlidy-stoczni-s25 — kamery M03 M13 M25. Dalej: pwsh scripts/accept-import.ps1 -Region bialystok-dojlidy-stoczni -ControlCameras matched.json -BuildTarget Win64 -MaterialTier High
 
 odbior-bialystok-dojlidy-stoczni-s25 — VQA po i pomiar szwów DK19. Dalej: Get-Content artifacts/odbior-bialystok-dojlidy-stoczni-s25/check.log
+
+odbior-bialystok-dojlidy-stoczni-s25 — DO POPRAWY. Następny krok lidera: Get-Content artifacts/odbior-bialystok-dojlidy-stoczni-s25/WYNIKI.md
