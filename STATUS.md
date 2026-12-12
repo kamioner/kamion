@@ -7368,3 +7368,6 @@ Następnie: pwsh artifacts/odbior-dw676-suprasl-01-s25/s/scripts/visual-qa.ps1 -
 
 VQA World_dw676-suprasl-01_High 54+54 PNG, slot zwolniony. Pary M33/M34 wskazują różnicę w położeniu wiaty.
 Następnie: Get-Content artifacts/odbior-dw676-suprasl-01-s25/seams.txt
+
+DO POPRAWY. Raport artifacts/odbior-dw676-suprasl-01-s25/WYNIKI.md. Brak aktywnych szwów 01, oczekuje na integrację.
+Następnie po integracji: rg dw676-suprasl-01 Data/Streaming/route_links.yaml game/Assets/_Project/World/Runtime/Streaming/Resources/WorldStreaming/route_links.json
