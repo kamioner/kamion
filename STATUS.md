@@ -7259,3 +7259,6 @@ Dalej: dotnet run --project tools/clock-runner -- C:\Users\matma\Documents\Claud
 
 B-184 odbiorca i runner PASS, 13 próbek przy −6°, 18:00:30 = 24,875% również po pauzie.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner s25-g3-godzina-biur
+
+B-184 test PlayMode dodany, obejmuje zmianę presetu i global shadera. Czeka na slot.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner s25-g3-godzina-biur
