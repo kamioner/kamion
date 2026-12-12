@@ -7245,3 +7245,6 @@ Dalej: pwsh -File artifacts/bialystok-dojlidy-izabelin/world.ps1
 
 bialystok-dojlidy-izabelin — 77 passed, pierwsza kontrola zatrzymana przed trasą (brak lod_policy), dodano art-source/world do kopii.
 Dalej: pwsh -File artifacts/bialystok-dojlidy-izabelin/world.ps1
+
+bialystok-dojlidy-izabelin — world 64+64, eksport 406 punktów, 77 passed. Produkty w prywatnym offline.
+Dalej: pwsh -File artifacts/bialystok-dojlidy-izabelin/qa.ps1

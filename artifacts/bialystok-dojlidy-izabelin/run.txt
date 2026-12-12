@@ -2,3 +2,21 @@
 2026-12-12T01:55:37 check exit=1
 2026-12-12T01:55:37 -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 2026-12-12T01:56:53 budgets exit=0
+2026-12-12T05:18:26 artifacts/bialystok-dojlidy-izabelin/offline/tools/worldgen/roads/build_world.py --region bialystok-dojlidy-izabelin --check-route
+2026-12-12T05:18:32 check exit=0
+2026-12-12T05:18:32 artifacts/bialystok-dojlidy-izabelin/offline/tools/worldgen/roads/build_world.py --region bialystok-dojlidy-izabelin --context --refresh-restrictions
+2026-12-12T05:32:33 world exit=0
+2026-12-12T05:32:33 artifacts/bialystok-dojlidy-izabelin/offline/scripts/export-route.py --region bialystok-dojlidy-izabelin
+2026-12-12T05:32:37 export exit=0
+2026-12-12T05:32:37 artifacts/bialystok-dojlidy-izabelin/offline/tools/worldgen/qa_report.py --region bialystok-dojlidy-izabelin
+2026-12-12T05:32:46 qa exit=0
+2026-12-12T05:32:46 artifacts/bialystok-dojlidy-izabelin/offline/tools/worldgen/qa/edge_closures_check.py bialystok-dojlidy-izabelin
+2026-12-12T05:32:46 edges exit=0
+2026-12-12T05:32:46 artifacts/bialystok-dojlidy-izabelin/offline/tools/worldgen/qa/route_obstacles.py --tiles bialystok-dojlidy-izabelin --out artifacts/bialystok-dojlidy-izabelin/route_obstacles.json
+2026-12-12T05:32:47 obstacles exit=1
+2026-12-12T05:32:47 artifacts/bialystok-dojlidy-izabelin/offline/tools/worldgen/qa/seams.py --tiles bialystok-dojlidy-izabelin,bialystok-dojlidy --json artifacts/bialystok-dojlidy-izabelin/north.json --md artifacts/bialystok-dojlidy-izabelin/north.md
+2026-12-12T05:33:45 seams exit=1
+2026-12-12T05:33:45 artifacts/bialystok-dojlidy-izabelin/offline/tools/worldgen/qa/junction_topview.py --region bialystok-dojlidy-izabelin --out artifacts/bialystok-dojlidy-izabelin/junctions
+2026-12-12T05:33:47 views exit=1
+2026-12-12T05:33:47 -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+2026-12-12T05:35:15 budgets exit=0
