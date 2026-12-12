@@ -25,3 +25,4 @@ with (out/'inputs.sha256').open('w',encoding='utf8') as log:
             h=hashlib.sha256((root/p).read_bytes()).hexdigest()
             assert h==f['sha256'],p
             print(h,p.as_posix(),file=log)
+copy(Path('game/Assets/_Project/World/Runtime/Streaming/Resources/WorldStreaming/route_links.json'))

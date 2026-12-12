@@ -7240,3 +7240,4 @@ bialystok-starosielce-klepacze WIP 12 luk w pasie drogowym, dodany klucz główn
 bialystok-starosielce-klepacze WIP build_region 166/169, 767 budynków. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-starosielce-klepacze-s25
 bialystok-starosielce-klepacze WIP 16 SHA, prywatna kopia w artifacts. Dalej po Acquire heavy: pwsh artifacts/bialystok-starosielce-klepacze/heavy.ps1
 bialystok-starosielce-klepacze WIP kontrola 25 węzłów, świat w artifacts, eksport 1360 m. Dalej: pwsh artifacts/bialystok-starosielce-klepacze/qa.ps1
+bialystok-starosielce-klepacze WIP 128 GLB SHA, 0 przeszkód, szew E 0 FAIL 3 UWAGA. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B artifacts/bialystok-starosielce-klepacze/test_inputs.py
