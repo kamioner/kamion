@@ -134,6 +134,59 @@ namespace Game.Tests
         }
 
         [Test]
+        public void CargoCatalogFiltersBeforeOfferScanAndSelection()
+        {
+            var asset = Resources.Load<TextAsset>("Nav/cargo_trips.authored");
+            var copy = JsonUtility.FromJson<NavTripsData>(asset.text);
+            Assert.AreEqual(13, copy.trips.Length);
+            Assert.IsFalse(copy.trips.Any(t => t.surveyAccepted));
+            var expected = copy.trips.Where(t => t.id != "etap2-tam").Select(t => t.id).ToArray();
+            int original = System.Array.FindIndex(copy.trips, t => t.id == "etap2-tam");
+            Assert.GreaterOrEqual(original, 0);
+            var bad = JsonUtility.FromJson<NavTripData>(JsonUtility.ToJson(copy.trips[original]));
+            bad.id = "bad-side";
+            bad.joins[1].side = "?";
+            int first = copy.trips.Length;
+            copy.trips = copy.trips.Concat(new[]
+            {
+                new NavTripData { id = "ETAP2-TAM" }, new NavTripData { id = "  " }, bad
+            }).ToArray();
+
+            LogAssert.Expect(LogType.Warning, $"Nav trips[{original}] id='etap2-tam': duplicate id");
+            LogAssert.Expect(LogType.Warning, $"Nav trips[{first}] id='ETAP2-TAM': duplicate id");
+            LogAssert.Expect(LogType.Warning, $"Nav trips[{first + 1}] id='  ': empty id");
+            LogAssert.Expect(LogType.Warning, $"Nav trips[{first + 2}] id='bad-side': unknown joins[1].side='?'");
+            var catalog = JsonUtility.FromJson<NavTripsData>(JsonUtility.ToJson(copy));
+            var scanned = new List<string>();
+            Assert.IsFalse(NavTrip.PlanOffers(catalog.trips, job =>
+            {
+                scanned.Add(job.id);
+                return null;
+            }, Vector2.zero, 0f).Any());
+            CollectionAssert.AreEqual(expected, scanned);
+            Assert.IsNull(catalog.Find("etap2-tam"));
+            Assert.IsNull(catalog.Find("  "));
+            Assert.IsNull(catalog.Find("bad-side"));
+            Assert.AreSame(catalog.trips.Single(t => t.id == "etap3-tam"), catalog.Find("ETAP3-TAM"));
+
+            var trip = new NavTrip(bad, _ => (true, 0d, 0d));
+            Assert.IsTrue(trip.Failed);
+            StringAssert.Contains("bad-side", trip.FailReason);
+            StringAssert.Contains("joins[1].side", trip.FailReason);
+        }
+
+        [Test]
+        public void OnlyExplicitWestPointsWest()
+        {
+            Assert.AreEqual(Vector2.up, NavTrip.SideDir("N"));
+            Assert.AreEqual(Vector2.down, NavTrip.SideDir("S"));
+            Assert.AreEqual(Vector2.right, NavTrip.SideDir("E"));
+            Assert.AreEqual(Vector2.left, NavTrip.SideDir("W"));
+            Assert.AreEqual(Vector2.zero, NavTrip.SideDir("?"));
+            Assert.AreEqual(Vector2.zero, NavTrip.SideDir(null));
+        }
+
+        [Test]
         public void CargoCatalogRequiresSurveyAndAllBuiltTiles()
         {
             var asset = Resources.Load<TextAsset>("Nav/cargo_trips.authored");

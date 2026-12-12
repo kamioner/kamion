@@ -7,7 +7,7 @@ namespace Game.UI.Navigation
 {
     /// <summary>JsonUtility shape of Resources/Nav/nav_trips.json (tools/ui/build_nav_trips.py, ADR 0302).</summary>
     [Serializable]
-    public sealed class NavTripsData
+    public sealed class NavTripsData : ISerializationCallbackReceiver
     {
         public string schema;
         public string[] requiredTiles;
@@ -20,6 +20,44 @@ namespace Game.UI.Navigation
         {
             var ta = Resources.Load<TextAsset>(ResourcePath);
             return ta != null ? JsonUtility.FromJson<NavTripsData>(ta.text) : new NavTripsData();
+        }
+
+        public void OnBeforeSerialize() { }
+
+        // Both Resources catalogs go through JsonUtility. Keep Find and the offer scan
+        // on the same ordered list, with no first-wins choice for ambiguous IDs.
+        public void OnAfterDeserialize()
+        {
+            trips ??= Array.Empty<NavTripData>();
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var duplicates = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var trip in trips)
+                if (!string.IsNullOrWhiteSpace(trip?.id) && !seen.Add(trip.id))
+                    duplicates.Add(trip.id);
+
+            int count = 0;
+            for (int i = 0; i < trips.Length; i++)
+            {
+                var trip = trips[i];
+                string reason = string.IsNullOrWhiteSpace(trip?.id) ? "empty id" :
+                    duplicates.Contains(trip.id) ? "duplicate id" : InvalidSide(trip);
+                if (reason != null)
+                {
+                    Debug.LogWarning($"Nav trips[{i}] id='{trip?.id}': {reason}");
+                    continue;
+                }
+                trips[count++] = trip;
+            }
+            if (count != trips.Length) Array.Resize(ref trips, count);
+        }
+
+        static string InvalidSide(NavTripData trip)
+        {
+            if (trip.joins != null)
+                for (int i = 0; i < trip.joins.Length; i++)
+                    if (NavTrip.SideDir(trip.joins[i]?.side) == Vector2.zero)
+                        return $"unknown joins[{i}].side='{trip.joins[i]?.side}'";
+            return null;
         }
 
         public NavTripData Find(string id)
@@ -159,6 +197,12 @@ namespace Game.UI.Navigation
                 var j = i < data.joins.Length ? data.joins[i] : null;
                 if (j == null || j.from != data.tiles[i] || j.to != data.tiles[i + 1]) { Failed = true; FailReason = "join " + i + " does not match the tiles"; break; }
                 Vector2 dir = SideDir(j.side);
+                if (dir == Vector2.zero)
+                {
+                    Failed = true;
+                    FailReason = $"id='{data.id}': unknown joins[{i}].side='{j.side}'";
+                    break;
+                }
                 var a = Legs[i]; var b = Legs[i + 1];
                 a.ExitPortal = new Vector2((float)(j.x - a.AnchorX), (float)(j.y - a.AnchorY));
                 b.EntryPortal = new Vector2((float)(j.x - b.AnchorX), (float)(j.y - b.AnchorY));
@@ -176,7 +220,7 @@ namespace Game.UI.Navigation
             else { Failed = true; FailReason = "no tiles"; }
         }
 
-        /// <summary>Unit vector (east, north) pointing across the seam from the "from" tile.</summary>
+        /// <summary>Unit vector (east, north) across the seam, or zero for an unknown side.</summary>
         public static Vector2 SideDir(string side)
         {
             switch (side)
@@ -184,7 +228,8 @@ namespace Game.UI.Navigation
                 case "N": return new Vector2(0f, 1f);
                 case "S": return new Vector2(0f, -1f);
                 case "E": return new Vector2(1f, 0f);
-                default: return new Vector2(-1f, 0f);
+                case "W": return new Vector2(-1f, 0f);
+                default: return Vector2.zero;
             }
         }
 
