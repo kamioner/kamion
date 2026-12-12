@@ -76,6 +76,46 @@ namespace Game.Tests
             Assert.That(WorldInstances.LodAt(contactEnds, 150f, 1f, cullScale, cullCap: contactCap), Is.EqualTo(-1));
         }
 
+        // B-107: main camera, unit distance/range scales, no overrides.
+        [TestCase("car_estate_silver", 16f, 34f)]
+        [TestCase("van_white2", 16f, 34f)]
+        [TestCase("tractor_black", 20f, 0f)]
+        [TestCase("trailer_box_0", 20f, 0f)]
+        public void LowVehicleAndContactCrossBoundariesTogether(string prototype, float first, float second)
+        {
+            const string patch = "contact_a1b2c3";
+            Assert.That(WorldInstances.IsVehicle(prototype) && WorldInstances.IsVehicle(patch), Is.True);
+            var low = PcTierTable.Get(PcTier.Low);
+            var body = WorldPropTierPolicy.For(PcTier.Low, prototype);
+            var contact = WorldPropTierPolicy.For(PcTier.Low, patch);
+            float cull = WorldInstances.VehicleCullM;
+            float scale = low.vehicleCullM / cull;
+            // InstanceImporter.Policy supplies only two ends for tractors and trailers.
+            var ends = second > 0f ? new[] { 25f, 85f, cull } : new[] { 40f, cull };
+            var patchEnds = new[] { cull };
+
+            void Check(float d, int expected)
+            {
+                int lod = WorldInstances.LodAt(ends, d, low.lodBias * body.LodScale, scale,
+                    WorldInstances.VehicleLod0MinM, body.CullLimit(1f));
+                int shadow = WorldInstances.LodAt(patchEnds, d, low.lodBias * contact.LodScale,
+                    scale, cullCap: contact.CullLimit(1f));
+                Assert.That(lod, Is.EqualTo(expected), $"{prototype} at {d} m");
+                Assert.That(shadow, Is.EqualTo(expected < 0 ? -1 : 0), $"contact at {d} m");
+            }
+
+            void Cross(float edge, int near, int far)
+            {
+                Check(edge - 0.01f, near);
+                Check(edge, far);
+                Check(edge + 0.01f, far);
+            }
+
+            Cross(first, 0, 1);
+            if (second > 0f) Cross(second, 1, 2);
+            Cross(150f, ends.Length - 1, -1);
+        }
+
         [Test]
         public void CapCannotExtendBakedCullForExtraViews()
         {

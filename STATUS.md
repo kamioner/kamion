@@ -7357,3 +7357,6 @@ Następnie uruchom git diff --stat 0bc2fcda2 codex-game-triage9-s25
 
 B-107 · codex-g9-auta-s25 — brak Tractor4x2_TRAKT.prefab w Assets i lokalnego Builds. VQA UNVERIFIED. PC Low ma bias 0,5 i mnożnik 0,8 dla aut i vanów.
 Następny krok: rg -n 'LodAt|VehicleCullFactor' game/Assets/_Project/World/Runtime/WorldInstances.cs
+
+B-107 · test EditMode czterech klas, próba offline LodAt co 1 cm w obu kierunkach PASS. 16/34 m, kontrola 20 m, koniec par 150 m. Bez zmiany runtime.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
