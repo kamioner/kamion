@@ -6,3 +6,5 @@ Następny krok → cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 Następny krok → cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/research-regiony-s25/audit.py
 Kontrola ortofoto 179 profili regionalnych i 4 narożników, 5188 rekordów KartaView
 Następny krok → cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/research-regiony-s25/pano.py
+1728 unikatowych miniatur, źródła i selekcja przestrzenna
+Następny krok → cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/research-regiony-s25/report.py
