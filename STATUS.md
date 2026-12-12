@@ -7382,3 +7382,7 @@ Dalej: 1..3 | ForEach-Object { cmd /c C:\Users\matma\Documents\Claude\kamion\scr
 
 B-999: 3 × 3/3 PASS. GIS 76/77, znana mediana 1,37 wobec 1,50. Logi w artifacts/codex-b999-fix-s25.
 Lider: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median
+
+## codex-g10-wejscie-s25 — B-056 BLOCKED
+Brak game/Assets/_Generated/World i gotowej sceny Dojlid. Wersja importu niepotwierdzona. PlayMode i VQA UNVERIFIED.
+Po potwierdzeniu wersji przez lidera i udostępnieniu importu: Get-ChildItem game/Assets/_Generated/World/bialystok-dojlidy -Recurse -Filter "*4_2*"
