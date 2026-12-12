@@ -4,3 +4,6 @@ Następnie ‚wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py tests/gis/t
 Szew N 4/4 zgodne, W bez grafu sąsiada, zdjęcia 67/67  
 Następnie ‚Get-Content scripts/import-region.ps1’
 
+GIS 18 OK i 2 błędy DW678, prywatny NMT 2049² zgodny SHA  
+Następnie ‚pwsh scripts/unity-slot.ps1 -Status -Pool heavy’
+
