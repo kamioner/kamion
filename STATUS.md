@@ -7330,3 +7330,6 @@ Dalej: Get-ChildItem artifacts/codex-game-triage7-s25/zadania/*.md
 
 Triage7 | Karty e50d1cdc0, raport i log. Zgodność SHA 17 plików w katalogu dowodów. Unity i PNG poza triage.
 Dalej: git diff --stat 85a82251a codex-game-triage7-s25
+
+B-224 · Recorder dopisuje klatkę przed Finish. windowElapsed_s powtarza ostatnie t_s. Przeczytano ADR 0266 i odbiór offline.
+Dalej: Get-ChildItem 'C:\Users\matma\Documents\Claude\kamion\artifacts/pc/DOM/*/frames.csv'
