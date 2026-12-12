@@ -7250,3 +7250,6 @@ Dalej: pwsh -File artifacts/bialystok-dojlidy-solniczki/world.ps1
 
 bialystok-dojlidy-solniczki — świat w izolacji 773,51 s, trasa 25 węzłów, 1043 punkty. Brakuje route_links.json w kopii QA.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/bialystok-dojlidy-solniczki/offline.py tools/worldgen/qa/route_obstacles.py --tiles bialystok-dojlidy-solniczki --out C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-dojlidy-solniczki-s25/artifacts/bialystok-dojlidy-solniczki/route_obstacles.json
+
+bialystok-dojlidy-solniczki — 1 kolizja s1514, 6 braków przed skrzyżowaniem S i 1 poza granicą. Dodano korekty ADR 0380 na próbę.
+Dalej: pwsh -File artifacts/bialystok-dojlidy-solniczki/world.ps1

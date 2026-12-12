@@ -1,0 +1,43 @@
+{
+ "schema": "truck-sim-pl/route-obstacles/1",
+ "adr": "0300",
+ "envelope": {
+  "half_width_m": 1.2,
+  "floor_m": 0.35,
+  "top_m": 3.8
+ },
+ "tiles": [
+  {
+   "tile": "bialystok-dojlidy-solniczki",
+   "built": true,
+   "routes": [
+    {
+     "route": "route_start",
+     "length_m": 2084.5,
+     "no_surface_samples": 7,
+     "colliders": [
+      {
+       "kind": "collider",
+       "label": "road_collision|collision_curb",
+       "s": [
+        1514.0,
+        1514.0
+       ],
+       "first_en": [
+        -54.9,
+        -455.0
+       ],
+       "dz": [
+        -0.03,
+        0.37
+       ],
+       "samples": 1
+      }
+     ],
+     "visual": []
+    }
+   ]
+  }
+ ],
+ "colliders_total": 1
+}
