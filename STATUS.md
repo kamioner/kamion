@@ -7280,3 +7280,7 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 ### B-031 SSW | geometria
 pipeline.build + P-10J w pamięci, 7 pasów przed i po. Wyspa 0,13 → 0,02 m na osi dojścia, 1,964 m² płyty, 20 trójkątów. Bez zebry 0. Dowody before.txt i after.txt.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_putry_tactile.py
+
+### B-031 SSW | testy
+101 passed (69,88 s), w tym cztery wymagane zestawy, ADR 0349 i kontrola bez przejścia. Bez zmian plików danych.
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g4-przejscie-putry-s25\after.txt
