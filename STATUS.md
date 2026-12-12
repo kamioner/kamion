@@ -7346,3 +7346,6 @@ Następnie: magick identify artifacts/codex-g8-wiadukt-s25/preview.jpg
 
 B-022 offline: 12 renderów Cycles, 4104 trójkąty konstrukcji, 1448 kolizji w obu wariantach. Na wyjeździe podpora poza kadrem.
 Następnie: Get-Content artifacts/codex-g8-wiadukt-s25/metrics.csv
+
+B-022: test dwóch pomostów i eksportu dodany. 98 passed z budżetami. Bez zmiany danych po pomiarze offline.
+Następnie: Get-Content artifacts/codex-g8-wiadukt-s25/WYNIKI.md
