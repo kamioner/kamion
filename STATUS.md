@@ -7387,3 +7387,5 @@ R311 · baza ee6fe09be. Sprawdzone zasady i r310. Skopiowano blokadę zapisów d
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-backlog-r311-s25/guard.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 R311 · pięć prób offline w artifacts/codex-backlog-r311-s25/pomiar.txt. Prywatny plik external przywrócony do old przy zmianie podczas budowy.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B artifacts/codex-backlog-r311-s25/guard.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+R311 · B-1002–1006 w WYNIKI.md. Budżety 76/77, mediana 1,37 wobec 1,50 jak w r310.
+Lider: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B artifacts/codex-backlog-r311-s25/proba.py
