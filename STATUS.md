@@ -7429,3 +7429,6 @@ Dalej po dodaniu testu: dotnet test tools/physics-runner/Tests/Tests.csproj --fi
 
 B-078: 6/6 PASS, 2→4, szczyty w przerwie empty 42,017 i laden40 50,146 m/s³.
 Dalej: dotnet test tools/physics-runner/Tests/Tests.csproj --filter FullyQualifiedName~G12ShiftJerkTests
+
+B-078: powtórka 6/6 PASS, GIS 77/77 PASS. Raport artifacts/codex-g12-szarpniecie-s25/WYNIKI.md.
+Lider: dotnet test tools/physics-runner/Tests/Tests.csproj --filter FullyQualifiedName~G12ShiftJerkTests --logger 'console;verbosity=detailed'
