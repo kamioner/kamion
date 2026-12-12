@@ -4,3 +4,5 @@ Eksport 1235 pkt, 2469 m bez zmian.
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles bialystok-sienkiewicza,bialystok-industrial-c,bialystok-bojary,bialystok-piaski,bialystok-antoniuk
 Szwy GIS 24+28 dróg, zero FAIL i UWAGA. Piaski i Antoniuk bez grafów.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-sienkiewicza-s25
+NMT 2049² SHA256 zgodny z terrain.json, prywatny staging w b/.
+Następnie: pwsh artifacts/odbior-bialystok-sienkiewicza-s25/run.ps1
