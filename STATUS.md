@@ -7276,3 +7276,6 @@ Lider: git diff --stat 1a6bc9c24 codex-game-triage4-s25
 ### B-080 · codex-g4-predkosc-wylot-s25
 3d783ddadf0d. Brak WorldC i Tractor4x2_TRAKT. HUD i CSV używają VehicleBody.HudSpeedKmh. VQA UNVERIFIED.
 Następny krok: `dotnet run --project tools/physics-runner/Runner -c Release -- --only limiter_uphill_1p3pct_comb --out artifacts/b080/up`
+
+B-080 · Runner laden40 PASS 9/9. Podjazd +1,3% max 89,998 km/h, zjazd −5% max 95,297 km/h. expected.csv wylicza oczekiwany HUD z v_fwd.
+Następny krok: git diff -- game/Assets/_Project/Tests/PlayMode/WorldEdgeRecoveryTests.cs
