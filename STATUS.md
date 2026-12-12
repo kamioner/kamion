@@ -7256,3 +7256,6 @@ Get-Content artifacts/bialystok-bacieczki-lence/combo.log
 
 bialystok-bacieczki-lence | 128 GLB oraz R16 i ORTO SHA OK. 5 przecięć S, brak produktu sąsiada. Tor naczepy 14→0 po odchyleniu w symulacji.
 Get-Content artifacts/bialystok-bacieczki-lence/swing.log
+
+bialystok-bacieczki-lence | Raport warunkowy, kopia dowodów w C:/Users/matma/Documents/Claude/kamion/artifacts/tile-bialystok-bacieczki-lence-s25. Po integracji obu kafli lider sprawdza szew.
+& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/qa/seams.py --tiles bialystok-bacieczki-lence,bialystok-bacieczki-polnoc --json artifacts/bialystok-bacieczki-lence/integration.json --md artifacts/bialystok-bacieczki-lence/integration.md
