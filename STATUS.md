@@ -7427,3 +7427,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 Po zmianach 7 par, 106 przecięć, 0 FAIL, 2 UWAGA. Pytest 276 PASS, 2 SKIP. Testy regresji dla wjazdu i NMT.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/bialystok_seams.py --output artifacts/codex-szwy-bialystok-s25/stage
+
+NMT granicy DW669 maks. 0,6300 → 0,03022 m. Bez zmian SHA grafów, dwa przebiegi identyczne, testy szwów miasta i CSV 5 PASS.
+Następnie: Get-Content artifacts/codex-szwy-bialystok-s25/WYNIKI.md

@@ -54,8 +54,12 @@ def east_seam(z, bbox, spec):
     if not rows.any():
         raise ValueError("Incomplete east seam coverage")
     u = np.linspace(0, 1, width+1)
-    v = np.minimum(1, np.arange(len(z))[::-1] / width)
-    w = (u*u*(3-2*u))[None, :] * (v*v*(3-2*v))[:, None]
+    # Narrow the transition near the southern neighbour. Keep its entire row,
+    # including the common corner, and match the eastern survey everywhere above it.
+    south_dist = np.arange(len(z))[::-1, None]
+    east_dist = np.arange(width+1)[::-1]
+    v = np.clip(south_dist / np.maximum(1, east_dist), 0, 1)
+    w = (u*u*(3-2*u))[None, :] * (v*v*(3-2*v))
     local = z[:, -width-1:]
     # The sheet footprint is oblique. Outside it the two tiles use the same 2022 survey.
     mask = np.isfinite(strip)

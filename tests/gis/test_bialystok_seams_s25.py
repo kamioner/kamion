@@ -43,3 +43,20 @@ def test_starosielce_survey_matches_dw669():
     meta = json.loads((ROOT / WEST / "terrain.json").read_bytes())
     hashes = json.loads((ROOT / WEST / "build_manifest.json").read_bytes())["sha256"]
     assert hashes["heightmap.r16 (not in git)"] == meta["sha256_r16"]
+
+
+def test_east_survey_tapers_without_moving_the_southern_edge(monkeypatch):
+    import numpy as np
+    import bialystok_seams as generator
+
+    record = dict(godlo="test", sha256="test", local_path="sample.asc")
+    monkeypatch.setattr(generator, "load_manifest", lambda _: {"files": [record]})
+    monkeypatch.setattr(generator, "sha256_of", lambda _: "test")
+    donor = np.ones((9, 5))
+    donor[0, :2] = np.nan  # slanted sheet footprint
+    monkeypatch.setattr(generator.terrain, "mosaic_nodes", lambda *_: donor)
+    z = np.zeros((9, 9))
+    generator.east_seam(z, (0, 0, 8, 8), dict(sheet="test", source="test", blend_m=4))
+    assert np.all(z[:-1, -1] == 1)
+    assert np.all(z[-1] == 0) and np.all(z[:, :5] == 0)
+    assert np.isfinite(z).all() and 0 < z[4, 6] < 1
