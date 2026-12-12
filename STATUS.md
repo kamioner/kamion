@@ -7246,3 +7246,5 @@ pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-bacieczki
 pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-bacieczki-dobrzyniewo-s25
 0379 — 258 SHA zgodnych, 0 przeszkód. Dwie próbki poza kaflem, sześć porównań GLB i cztery PNG sprawdzone. Następnie
 Get-Content artifacts/bialystok-bacieczki-dobrzyniewo/gis2.log -Tail 10
+0379 — przekazanie offline, 77/77, GIS 47 porażek. Lider przed usunięciem worktree sprawdza SHA i odbiera produkty.
+Get-Content artifacts/bialystok-bacieczki-dobrzyniewo/WYNIKI.md
