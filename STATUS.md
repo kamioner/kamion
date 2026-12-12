@@ -7339,3 +7339,5 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 R309 | B-997 do zlecenia, wyniki w raporcie. 79 testów OK, brak kafli do odświeżenia.
 Dalej: Get-Content artifacts/codex-backlog-r309-s25/WYNIKI.md
+B-103: PBF 20 w granicach C, 18 wspólnych z P9, 34 poza C, 2 dodatkowe. GTFS UNVERIFIED wg docs/LICENSES.md #19.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-g8-przystanki-s25/roads.py
