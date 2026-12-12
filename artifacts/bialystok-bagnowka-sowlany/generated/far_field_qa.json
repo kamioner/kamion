@@ -1,0 +1,217 @@
+{
+  "appearance_policy": {
+    "classification": "declared function; height alone does not imply an energy plant",
+    "closed_roofs_all_tiers": true,
+    "industrial_panel_min_height_m": 12.0,
+    "not_measured": [
+      "wall_colour",
+      "cladding_modules",
+      "glazing_band",
+      "roof_fascia"
+    ],
+    "panel_alpha": 0.25,
+    "panel_ribbon_alpha": 0.65,
+    "schema": "far-field-appearance/2",
+    "source_hall_counts": {
+      "energy": 0,
+      "industrial": 179,
+      "other": 384
+    },
+    "source_panel_hall_count": 3,
+    "status": "WORKING_VALUE",
+    "windowless_roof_fascia_all_tiers": true
+  },
+  "boundary_exclusions": {
+    "bdot_rectangle": 1,
+    "bdot_source": 381,
+    "osm_rectangle": 1,
+    "osm_source": 1
+  },
+  "building_height_sources": {
+    "WORKING_VALUE-bdot-storeys-typology": 166,
+    "WORKING_VALUE-osm-storeys-typology": 2172,
+    "gugik-lod1-measuredHeight": 1251,
+    "osm-height-tag-UNVERIFIED": 33
+  },
+  "feature_counts": {
+    "buildings": 3622,
+    "buildings_by_typology": {
+      "block": 576,
+      "hall": 563,
+      "house": 318,
+      "office": 2165
+    },
+    "chimneys": 9,
+    "forest_polygons": 687,
+    "power_lines": 142,
+    "pylons": 212
+  },
+  "forest_chm_ring": {
+    "chm_share": 0.0,
+    "chm_tiles": [],
+    "chm_vertices": 0,
+    "total_curtain_vertices": 24867
+  },
+  "lod1_height_audit": {
+    "buildings": 133679,
+    "conflicting_ids": 0,
+    "duplicate_records": 0,
+    "invalid_or_missing": 0,
+    "members": 620,
+    "usable_ids": 133679
+  },
+  "power_plan": {
+    "dropped_towers_off_hv_lines": {},
+    "lines": 142,
+    "lines_hv_bdot": 15,
+    "lines_hv_osm": 2,
+    "lines_not_hv": 116,
+    "masts": 8,
+    "mv_lines_near": 10,
+    "mv_poles": 43,
+    "mv_seam_supports": 3,
+    "mv_spans": 41,
+    "osm_hv_duplicates_of_bdot": 9,
+    "osm_untagged_dropped": 0,
+    "pylons": 204,
+    "pylons_dropped_unwired": 0,
+    "pylons_mapped": 116,
+    "pylons_rule": 88,
+    "seam_supports": 2,
+    "spans": 193,
+    "unwired_power_pylons": 0
+  },
+  "region": "bialystok-bagnowka-sowlany",
+  "schema": "truck-sim-pl/far-field-qa/1",
+  "streaming_building_policy": {
+    "check_source_and_compressed_footprint": true,
+    "excluded_buildings": 3191,
+    "inputs_sha256": {
+      "tools/worldgen/regions.py": "22e9e9408d70d873fd32e5202cef8c03bd1ae32f85f3f4d324f7a3fea3b0c5dd"
+    },
+    "reserve_all_registered_tiles": true,
+    "retained_buildings": 431,
+    "route_clearance_m": 400.0,
+    "schema": "far-field-building-ownership/1",
+    "source_buildings": 3622,
+    "status": "WORKING_VALUE"
+  },
+  "tiers": {
+    "High": {
+      "bytes": 5991580,
+      "file": "Data/raw/derived/bialystok-bagnowka-sowlany/world/far_field.glb",
+      "power_lod": {
+        "pylons": 38,
+        "spans": 37,
+        "unwired_power_pylons": 0
+      },
+      "sectors": {
+        "far_east": {
+          "by_material": {
+            "far_field_buildings": 2359,
+            "forest_edge_mixed_far_atlas": 20472
+          },
+          "submeshes": 2,
+          "triangles": 22831,
+          "vertices": 31295
+        },
+        "far_north": {
+          "by_material": {
+            "far_field_buildings": 1065,
+            "forest_edge_mixed_far_atlas": 31810
+          },
+          "submeshes": 2,
+          "triangles": 32875,
+          "vertices": 47485
+        },
+        "far_south": {
+          "by_material": {
+            "far_field_buildings": 2407,
+            "forest_edge_mixed_far_atlas": 16888
+          },
+          "submeshes": 2,
+          "triangles": 19295,
+          "vertices": 27197
+        },
+        "far_west": {
+          "by_material": {
+            "far_field_buildings": 1720,
+            "forest_edge_mixed_far_atlas": 15508
+          },
+          "submeshes": 2,
+          "triangles": 17228,
+          "vertices": 25860
+        }
+      },
+      "sha256": "339457b9a00c4d7f5a37417b56781e456791aba0f7f7154a666a0cdfc05f1ae3",
+      "skyline": {
+        "landmark_stack_proxies": [],
+        "min_building_h_m": 24.0,
+        "min_chimney_h_m": 40.0,
+        "node": "far_skyline",
+        "submeshes": 1,
+        "triangles": 240
+      },
+      "total_triangles": 92469,
+      "total_vertices": 132317
+    },
+    "Low": {
+      "bytes": 645976,
+      "file": "Data/raw/derived/bialystok-bagnowka-sowlany/world/far_field.low.glb",
+      "power_lod": {
+        "pylons": 30,
+        "spans": 29,
+        "unwired_power_pylons": 0
+      },
+      "sectors": {
+        "far_east": {
+          "by_material": {
+            "far_field_buildings": 564,
+            "forest_edge_mixed_far_atlas": 2742
+          },
+          "submeshes": 2,
+          "triangles": 3306,
+          "vertices": 4510
+        },
+        "far_north": {
+          "by_material": {
+            "far_field_buildings": 335,
+            "forest_edge_mixed_far_atlas": 3248
+          },
+          "submeshes": 2,
+          "triangles": 3583,
+          "vertices": 4927
+        },
+        "far_south": {
+          "by_material": {
+            "far_field_buildings": 591,
+            "forest_edge_mixed_far_atlas": 1966
+          },
+          "submeshes": 2,
+          "triangles": 2557,
+          "vertices": 3649
+        },
+        "far_west": {
+          "by_material": {
+            "far_field_buildings": 626,
+            "forest_edge_mixed_far_atlas": 1660
+          },
+          "submeshes": 2,
+          "triangles": 2286,
+          "vertices": 3506
+        }
+      },
+      "sha256": "8fbc7cd5d62d0c12da9801ff69ef065beff8f77a6b3716601067afddd52b4d38",
+      "skyline": {
+        "landmark_stack_proxies": [],
+        "min_building_h_m": 24.0,
+        "min_chimney_h_m": 40.0,
+        "node": "far_skyline",
+        "submeshes": 1,
+        "triangles": 170
+      },
+      "total_triangles": 11902,
+      "total_vertices": 16932
+    }
+  }
+}

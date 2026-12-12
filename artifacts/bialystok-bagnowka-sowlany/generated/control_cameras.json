@@ -1,0 +1,218 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0147",
+   "look_at": [
+    -401.957,
+    -818.482,
+    163.35
+   ],
+   "note": "driver eye 2.5 m, control route s = 147 m of 2355 m (Przemysłowa)",
+   "pos": [
+    -408.398,
+    -878.165,
+    163.798
+   ],
+   "route_s_m": 147.171,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0442",
+   "look_at": [
+    -469.817,
+    -541.789,
+    162.114
+   ],
+   "note": "driver eye 2.5 m, control route s = 442 m of 2355 m (Świętego Marka)",
+   "pos": [
+    -442.364,
+    -595.155,
+    164.272
+   ],
+   "route_s_m": 441.514,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0736",
+   "look_at": [
+    -570.616,
+    -267.99,
+    157.923
+   ],
+   "note": "driver eye 2.5 m, control route s = 736 m of 2355 m (Świętego Marka)",
+   "pos": [
+    -560.188,
+    -325.527,
+    159.912
+   ],
+   "route_s_m": 735.857,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1030",
+   "look_at": [
+    -564.735,
+    26.025,
+    157.537
+   ],
+   "note": "driver eye 2.5 m, control route s = 1030 m of 2355 m (Świętego Marka)",
+   "pos": [
+    -563.339,
+    -33.975,
+    159.012
+   ],
+   "route_s_m": 1030.199,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1325",
+   "look_at": [
+    -528.471,
+    313.465,
+    160.48
+   ],
+   "note": "driver eye 2.5 m, control route s = 1325 m of 2355 m (Świętego Marka)",
+   "pos": [
+    -552.682,
+    259.08,
+    160.118
+   ],
+   "route_s_m": 1324.542,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1619",
+   "look_at": [
+    -350.35,
+    547.75,
+    162.713
+   ],
+   "note": "driver eye 2.5 m, control route s = 1619 m of 2355 m (Świętego Marka)",
+   "pos": [
+    -385.615,
+    499.178,
+    164.307
+   ],
+   "route_s_m": 1618.885,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1913",
+   "look_at": [
+    -151.091,
+    763.609,
+    160.824
+   ],
+   "note": "driver eye 2.5 m, control route s = 1913 m of 2355 m (Karakule)",
+   "pos": [
+    -192.752,
+    720.405,
+    162.196
+   ],
+   "route_s_m": 1913.228,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s2208",
+   "look_at": [
+    62.869,
+    965.693,
+    162.11
+   ],
+   "note": "driver eye 2.5 m, control route s = 2208 m of 2355 m (Karakule)",
+   "pos": [
+    19.357,
+    924.397,
+    163.224
+   ],
+   "route_s_m": 2207.57,
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 305.897,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    -343.783,
+    159.489
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -986.061,
+    -345.939,
+    159.149
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    -413.108,
+    167.248
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    997.854,
+    -440.683,
+    167.07
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -427.89,
+    -1023.0,
+    164.164
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    -425.672,
+    -1000.104,
+    163.9
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    127.67,
+    1023.0,
+    163.261
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    99.422,
+    998.583,
+    163.162
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "bialystok-bagnowka-sowlany",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
