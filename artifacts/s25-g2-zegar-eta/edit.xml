@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="30" result="Passed" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-12 02:59:16Z" end-time="2026-12-12 02:59:17Z" duration="0,1937235">
+  <test-suite type="TestSuite" id="1000" name="Kamion" fullname="Kamion" runstate="Runnable" testcasecount="1965" result="Passed" start-time="2026-12-12 02:59:16Z" end-time="2026-12-12 02:59:17Z" duration="0.193724" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="3276" name="Game.Tests.EditMode.dll" fullname="C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-g2-zegar-eta-s25/game/Library/ScriptAssemblies/Game.Tests.EditMode.dll" runstate="Runnable" testcasecount="1965" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.163772" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="55292" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="3277" name="Game" fullname="Game" runstate="Runnable" testcasecount="1965" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.141413" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3278" name="Tests" fullname="Game.Tests" runstate="Runnable" testcasecount="1965" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.120303" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="2684" name="TurnSignalAndInstrumentTests" fullname="Game.Tests.TurnSignalAndInstrumentTests" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" testcasecount="30" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.090948" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="ParameterizedMethod" id="2704" name="CabFuel_LimiterAndDrivelineStates" fullname="Game.Tests.TurnSignalAndInstrumentTests.CabFuel_LimiterAndDrivelineStates" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.059905" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="2697" name="CabFuel_LimiterAndDrivelineStates(&quot;full cut&quot;,0.0d,True,True,False,1.0d)" fullname="Game.Tests.TurnSignalAndInstrumentTests.CabFuel_LimiterAndDrivelineStates(&quot;full cut&quot;,0.0d,True,True,False,1.0d)" methodname="CabFuel_LimiterAndDrivelineStates" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="990244533" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.044362" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[full cut: speed=90.0 km/h, factor=0, gear=12, clutch=1, load=0, fuel=0.000000000 l/h, trip +0.000000000 l/60 s
+]]></output>
+              </test-case>
+              <test-case id="2698" name="CabFuel_LimiterAndDrivelineStates(&quot;partial intervention&quot;,0.5d,True,True,False,1.0d)" fullname="Game.Tests.TurnSignalAndInstrumentTests.CabFuel_LimiterAndDrivelineStates(&quot;partial intervention&quot;,0.5d,True,True,False,1.0d)" methodname="CabFuel_LimiterAndDrivelineStates" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="1662625980" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.004370" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[partial intervention: speed=89.0 km/h, factor=0.5, gear=12, clutch=1, load=0.465273737326411, fuel=34.294155201 l/h, trip +0.571569253 l/60 s
+]]></output>
+              </test-case>
+              <test-case id="2699" name="CabFuel_LimiterAndDrivelineStates(&quot;stationary idle&quot;,1.0d,False,False,False,0.0d)" fullname="Game.Tests.TurnSignalAndInstrumentTests.CabFuel_LimiterAndDrivelineStates(&quot;stationary idle&quot;,1.0d,False,False,False,0.0d)" methodname="CabFuel_LimiterAndDrivelineStates" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="1741812161" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.000583" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[stationary idle: speed=0.0 km/h, factor=1, gear=0, clutch=0, load=0.082798641225656, fuel=2.400000000 l/h, trip +0.040000000 l/60 s
+]]></output>
+              </test-case>
+              <test-case id="2700" name="CabFuel_LimiterAndDrivelineStates(&quot;engine off&quot;,1.0d,False,False,True,0.0d)" fullname="Game.Tests.TurnSignalAndInstrumentTests.CabFuel_LimiterAndDrivelineStates(&quot;engine off&quot;,1.0d,False,False,True,0.0d)" methodname="CabFuel_LimiterAndDrivelineStates" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="1148862582" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.000443" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[engine off: speed=0.0 km/h, factor=1, gear=0, clutch=0, load=0.082798641225656, fuel=0.000000000 l/h, trip +0.000000000 l/60 s
+]]></output>
+              </test-case>
+              <test-case id="2701" name="CabFuel_LimiterAndDrivelineStates(&quot;rolling in neutral&quot;,0.0d,False,False,False,0.0d)" fullname="Game.Tests.TurnSignalAndInstrumentTests.CabFuel_LimiterAndDrivelineStates(&quot;rolling in neutral&quot;,0.0d,False,False,False,0.0d)" methodname="CabFuel_LimiterAndDrivelineStates" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="1982820295" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.000560" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[rolling in neutral: speed=90.0 km/h, factor=0, gear=0, clutch=0, load=0.082798641225656, fuel=2.400000000 l/h, trip +0.040000000 l/60 s
+]]></output>
+              </test-case>
+              <test-case id="2702" name="CabFuel_LimiterAndDrivelineStates(&quot;rolling with open clutch&quot;,0.0d,True,False,False,1.0d)" fullname="Game.Tests.TurnSignalAndInstrumentTests.CabFuel_LimiterAndDrivelineStates(&quot;rolling with open clutch&quot;,0.0d,True,False,False,1.0d)" methodname="CabFuel_LimiterAndDrivelineStates" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="1808463191" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.000423" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[rolling with open clutch: speed=90.0 km/h, factor=0, gear=12, clutch=0, load=0.082798641225656, fuel=2.400000000 l/h, trip +0.040000000 l/60 s
+]]></output>
+              </test-case>
+              <test-case id="2703" name="CabFuel_LimiterAndDrivelineStates(&quot;off throttle below limiter&quot;,1.0d,True,True,False,0.0d)" fullname="Game.Tests.TurnSignalAndInstrumentTests.CabFuel_LimiterAndDrivelineStates(&quot;off throttle below limiter&quot;,1.0d,True,True,False,0.0d)" methodname="CabFuel_LimiterAndDrivelineStates" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="482526774" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.000392" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[off throttle below limiter: speed=88.0 km/h, factor=1, gear=12, clutch=1, load=0, fuel=2.400000000 l/h, trip +0.040000000 l/60 s
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-case id="2693" name="Cancel_ClearsEverything" fullname="Game.Tests.TurnSignalAndInstrumentTests.Cancel_ClearsEverything" methodname="Cancel_ClearsEverything" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="1381410528" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.000754" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2706" name="Coolant_ColdStartTakesMinutes_NotSeconds" fullname="Game.Tests.TurnSignalAndInstrumentTests.Coolant_ColdStartTakesMinutes_NotSeconds" methodname="Coolant_ColdStartTakesMinutes_NotSeconds" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="334593325" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.000394" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2708" name="Coolant_EngineOff_CoolsSlowlyTowardsAmbient" fullname="Game.Tests.TurnSignalAndInstrumentTests.Coolant_EngineOff_CoolsSlowlyTowardsAmbient" methodname="Coolant_EngineOff_CoolsSlowlyTowardsAmbient" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="553242509" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.000980" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2707" name="Coolant_LoadWarmsFasterAndRunsHotter" fullname="Game.Tests.TurnSignalAndInstrumentTests.Coolant_LoadWarmsFasterAndRunsHotter" methodname="Coolant_LoadWarmsFasterAndRunsHotter" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="1666335705" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.000364" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2709" name="Coolant_NonPositiveDt_IsNoOp" fullname="Game.Tests.TurnSignalAndInstrumentTests.Coolant_NonPositiveDt_IsNoOp" methodname="Coolant_NonPositiveDt_IsNoOp" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="401102334" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.000146" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2705" name="Coolant_WarmsUpFirstOrder_AndRegulatesAtThermostat" fullname="Game.Tests.TurnSignalAndInstrumentTests.Coolant_WarmsUpFirstOrder_AndRegulatesAtThermostat" methodname="Coolant_WarmsUpFirstOrder_AndRegulatesAtThermostat" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="225851232" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.002960" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2687" name="Flasher_FirstFlashIsLitImmediately_AndStopsDarkOnCancel" fullname="Game.Tests.TurnSignalAndInstrumentTests.Flasher_FirstFlashIsLitImmediately_AndStopsDarkOnCancel" methodname="Flasher_FirstFlashIsLitImmediately_AndStopsDarkOnCancel" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="1960980508" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.000942" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2686" name="Flasher_IsOnePointFiveHz_WithinR48Band" fullname="Game.Tests.TurnSignalAndInstrumentTests.Flasher_IsOnePointFiveHz_WithinR48Band" methodname="Flasher_IsOnePointFiveHz_WithinR48Band" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="168530943" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.000566" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2688" name="Flasher_RateIsClampedToR48Band" fullname="Game.Tests.TurnSignalAndInstrumentTests.Flasher_RateIsClampedToR48Band" methodname="Flasher_RateIsClampedToR48Band" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="476850536" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.000981" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2695" name="FuelFlow_IdleFloor_AndPartLoadPenalty" fullname="Game.Tests.TurnSignalAndInstrumentTests.FuelFlow_IdleFloor_AndPartLoadPenalty" methodname="FuelFlow_IdleFloor_AndPartLoadPenalty" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="777631352" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.000463" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2696" name="FuelFlow_MoreWorkMoreFuel" fullname="Game.Tests.TurnSignalAndInstrumentTests.FuelFlow_MoreWorkMoreFuel" methodname="FuelFlow_MoreWorkMoreFuel" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="2072364400" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.000192" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2710" name="GameClock_AnchorsToSun_ThenFollowsGameTime" fullname="Game.Tests.TurnSignalAndInstrumentTests.GameClock_AnchorsToSun_ThenFollowsGameTime" methodname="GameClock_AnchorsToSun_ThenFollowsGameTime" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="1900217700" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.000840" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="2715" name="GameClock_SmallSunCorrections_ReanchorOnceAtTwoMinutes" fullname="Game.Tests.TurnSignalAndInstrumentTests.GameClock_SmallSunCorrections_ReanchorOnceAtTwoMinutes" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.002953" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="2711" name="GameClock_SmallSunCorrections_ReanchorOnceAtTwoMinutes(840,841,842,871,882,853)" fullname="Game.Tests.TurnSignalAndInstrumentTests.GameClock_SmallSunCorrections_ReanchorOnceAtTwoMinutes(840,841,842,871,882,853)" methodname="GameClock_SmallSunCorrections_ReanchorOnceAtTwoMinutes" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="621135259" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.000851" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2712" name="GameClock_SmallSunCorrections_ReanchorOnceAtTwoMinutes(840,839,838,871,882,849)" fullname="Game.Tests.TurnSignalAndInstrumentTests.GameClock_SmallSunCorrections_ReanchorOnceAtTwoMinutes(840,839,838,871,882,849)" methodname="GameClock_SmallSunCorrections_ReanchorOnceAtTwoMinutes" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="1295224519" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.000195" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2713" name="GameClock_SmallSunCorrections_ReanchorOnceAtTwoMinutes(1439,0,1,30,41,12)" fullname="Game.Tests.TurnSignalAndInstrumentTests.GameClock_SmallSunCorrections_ReanchorOnceAtTwoMinutes(1439,0,1,30,41,12)" methodname="GameClock_SmallSunCorrections_ReanchorOnceAtTwoMinutes" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="1327617943" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.000159" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2714" name="GameClock_SmallSunCorrections_ReanchorOnceAtTwoMinutes(0,1439,1438,31,42,9)" fullname="Game.Tests.TurnSignalAndInstrumentTests.GameClock_SmallSunCorrections_ReanchorOnceAtTwoMinutes(0,1439,1438,31,42,9)" methodname="GameClock_SmallSunCorrections_ReanchorOnceAtTwoMinutes" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="772403814" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.000128" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="2716" name="GameClock_WrapsAtMidnight" fullname="Game.Tests.TurnSignalAndInstrumentTests.GameClock_WrapsAtMidnight" methodname="GameClock_WrapsAtMidnight" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="514681936" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.000386" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2689" name="Hazard_LightsBothSides" fullname="Game.Tests.TurnSignalAndInstrumentTests.Hazard_LightsBothSides" methodname="Hazard_LightsBothSides" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="1439913137" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.000266" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2692" name="Hazard_NeverSelfCancels" fullname="Game.Tests.TurnSignalAndInstrumentTests.Hazard_NeverSelfCancels" methodname="Hazard_NeverSelfCancels" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="875434248" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.000308" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2685" name="Request_LeftRightHazard_Toggle" fullname="Game.Tests.TurnSignalAndInstrumentTests.Request_LeftRightHazard_Toggle" methodname="Request_LeftRightHazard_Toggle" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="527688768" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.000442" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2690" name="SelfCancel_AfterTurnAndReturn_Right" fullname="Game.Tests.TurnSignalAndInstrumentTests.SelfCancel_AfterTurnAndReturn_Right" methodname="SelfCancel_AfterTurnAndReturn_Right" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="1337316942" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.000488" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2691" name="SelfCancel_Left_UsesNegativeAngles" fullname="Game.Tests.TurnSignalAndInstrumentTests.SelfCancel_Left_UsesNegativeAngles" methodname="SelfCancel_Left_UsesNegativeAngles" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="90941733" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.000314" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2694" name="TouchButton_QueuesOneShotRequest_AndMixerForwardsIt" fullname="Game.Tests.TurnSignalAndInstrumentTests.TouchButton_QueuesOneShotRequest_AndMixerForwardsIt" methodname="TouchButton_QueuesOneShotRequest_AndMixerForwardsIt" classname="Game.Tests.TurnSignalAndInstrumentTests" runstate="Runnable" seed="685600003" result="Passed" start-time="2026-12-12 02:59:17Z" end-time="2026-12-12 02:59:17Z" duration="0.003693" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/matma/AppData/LocalLow/woogitsugames/Kamion\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
