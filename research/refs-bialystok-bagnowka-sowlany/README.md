@@ -67,3 +67,23 @@ ESTIMATED kamery kontrolne, azymut od północy siatki zgodnie z ruchem wskazów
 |783580|596463|345|łącznik Ambrożego|
 |783821|596813|43|wejście w las|
 |784134|597127|48|przystanki i szew N|
+
+## Runda 2
+
+**16 zdjęć w kaflu, 14 poza nim.** Dodano 7 za północnym szwem i 3 za południowym. Do progu 30 w polu brakuje 14. Daty w manifeście dotyczą zdjęć. Współrzędne Commons przeliczono z WGS84 na E/N, bez korekty GPS. Rakoon [CC0](https://creativecommons.org/publicdomain/zero/1.0/) — osiem podglądów szerokości 960 px. Athantor [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) — dwa oryginały. SHA-256 dotyczy zapisanej wersji. Pliki w tym samym katalogu lokalnym co w rundzie 1.
+
+### Co widać przy wjazdach
+
+Odległości w linii prostej policzono z pozycji zdjęć do punktów z sekcji zleceń. Azymuty poniżej to ustawienia kamer kontrolnych ESTIMATED, nie odczyt EXIF.
+
+| Cel i kamera E/N, azymut | Najbliższe zdjęcie i interpretacja |
+|---|---|
+| Hala Srebrna 783724/595309, 277° | SOURCED [148498764] 4,7 m od punktu bramy. Pionowe pręty, szeroki pas kostki, czerwony hydrant po prawej stronie kadru. Przy kontroli skrętu uwzględnić słupek i hydrant. |
+| Plac Pod Lasem 783737/595402, 278° | Najbliższy kadr [148498764] dzieli od tej bramy 90,4 m. Pokazuje inną halę. UNVERIFIED szerokość, tablice i sposób otwierania. |
+| Skład Płyt 783821/595309, 162° | Najbliższy kadr [148498764] jest 239,7 m od punktu placu. [148498767, 148498772] pokazują za szwem bramy z poziomymi profilami i ukośnymi stężeniami. Żadnej nie przypisano do składu. |
+
+SOURCED [148485167, 148485166, 148485169, 148485161] na północnym dojeździe szeroki brukowany podjazd sąsiaduje w sekwencji z otwartą łąką, dalej pojawiają się sztachety i dekoracyjna cegła. [10197656] pokazuje chodnik w zabudowie Karakul w 2010 r. Nie przedłużać go automatycznie do szwu. Na południu [148541793, 148541792] wykorzystać jako wzorzec podszytu i kontrastu oznakowania na tle lasu. Znak przejścia leży poza zakresem kontroli tego kafla. [5343774] to historyczny widok skarp z 2008 r.
+
+### Zasięg kwerendy
+
+Panoramax (api.panoramax.xyz) i Mapillary zwróciły po 0 zdjęć w prostokącie 23.235–23.268 E, 53.145–53.166 N. KartaView /2.0/photo/ zwróciło Restricted access, starsza ścieżka nearby-photos HTTP 404. Flickr CC (4, 5, 9) nie dostarczył w HTML weryfikowalnych pozycji dla Sowlany, Karakule i Bagnowka. Openverse dla Sowlan wskazało dwa pliki Commons, w tym już znane [6496477]. Wynik dla drogi w Karakulach [10197656] również pochodzi z Commons. Bez podwójnego liczenia. Sprawdzono kategorie miejscowości i Commons geosearch (53.15531, 23.25155, 2200 m, także współrzędne dodatkowe). Brak nowego potwierdzenia ograniczeń na Świętego Marka ani legalności wjazdu na place.
