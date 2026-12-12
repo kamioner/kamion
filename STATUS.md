@@ -7345,3 +7345,6 @@ Dalej: Get-ChildItem Data/raw/derived/bialystok-industrial-c/world/chunk_[12]_3*
 
 B-021 | Oba warianty GLB obu chunków zawierają noise_glass i noise_panel_dark. Dodano test ścieżki materiału i nieprzezroczystej kontroli. 79 passed w 589,54 s. Obejrzano orto.png.
 Dalej: Get-Content artifacts/codex-g8-ekran-s25/pytest.txt
+
+B-021 | Pomiar GLB obu ścian w 4 plikach i raport gotowe. Brak reprodukcji po imporcie, bez zmian produkcyjnych.
+Dalej: Get-Content artifacts/codex-g8-ekran-s25/WYNIKI.md
