@@ -7423,3 +7423,5 @@ B-133 — test-agent-worktree.ps1 sprawdza skróty, lecz tworzy worktree. Próba
 Następny krok po wydzieleniu funkcji i dodaniu testu: pwsh -NoProfile -File tests/scripts/test-g12-material-copy.ps1
 B-133 — Copy-WorktreeMaterials i tryb -FunctionsOnly. Test izolowany PASS, 2 × 4 zgodne SHA-256 i oba komunikaty o braku źródeł.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-133 — GIS 77/77 PASS. Raport i logi w artifacts/codex-g12-kopie-s25. Pełny odbiór osobno.
+Następny krok lidera: pwsh -NoProfile -File tests/scripts/test-g12-material-copy.ps1
