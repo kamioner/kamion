@@ -4,3 +4,5 @@ Kopia offline 161 węzłów, 172 krawędzie, 475 budynków.
 Następny krok — $ pwsh artifacts/odbior-bialystok-bagnowka-sowlany-s25/world.ps1
 Trzy szwy, 12 dróg, 0 FAIL w analizie statycznej.
 Następny krok — $ Get-Content artifacts/odbior-bialystok-bagnowka-sowlany-s25/world.log -Tail 5
+Prywatny projekt Win64 i polecenia VQA High.
+Następny krok — $ pwsh artifacts/odbior-bialystok-bagnowka-sowlany-s25/unity.ps1
