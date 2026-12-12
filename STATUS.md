@@ -7350,3 +7350,5 @@ Odbiór bialystok-bacieczki-polnoc • ADR 0374, staging 15 plików w artifacts/
 Następnie: Get-Content artifacts/odbior-bialystok-bacieczki-polnoc-s25/offline.log -Tail 10
 Offline GIS i budżety 572 PASS, 1 FAIL (typologia BASE_M 1,39 vs 1,50).
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-bacieczki-polnoc-s25
+Raport częściowy i braki integracji w artifacts/odbior-bialystok-bacieczki-polnoc-s25/WYNIKI.md. Trwa oczekiwanie na heavy.
+Następnie: Get-Content artifacts/odbior-bialystok-bacieczki-polnoc-s25/region.log -Tail 10
