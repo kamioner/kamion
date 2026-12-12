@@ -7253,3 +7253,6 @@ Następny krok: New-Item -ItemType Directory -Force artifacts/s25-g3-anulowanie-
 
 B-222 | Raport i 6 scenariuszy w artifacts/s25-g3-anulowanie-gps/WYNIKI.md. Odbiór Win64 UNVERIFIED, lider potrzebuje #12 na izolowanym profilu.
 Następny krok: Get-Content artifacts/s25-g3-anulowanie-gps/WYNIKI.md -Encoding utf8
+
+B-184 092d75bec — runner bazowy PASS, Apply czyta preset, brak Tractor4x2_TRAKT.prefab. VQA UNVERIFIED.
+Dalej: dotnet run --project tools/clock-runner -- C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g3-godzina-biur-s25\after
