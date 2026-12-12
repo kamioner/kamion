@@ -7356,3 +7356,5 @@ odbior-bialystok-krywlany-olmonty-s25 — prywatna kopia Unity i obsługa import
 Dalej: Get-Content artifacts/odbior-bialystok-krywlany-olmonty-s25/import.log -Tail 10
 odbior-bialystok-krywlany-olmonty-s25 — 64 pary GLB. Zabezpieczenie zatrzymało zapis manifestu far-field poza dowodami. Przekierowano do artifacts.
 Dalej: pwsh artifacts/odbior-bialystok-krywlany-olmonty-s25/run.ps1
+odbior-bialystok-krywlany-olmonty-s25 — raport szwów i budżetów, scena wg RegionScenes. Trwa oczekiwanie na heavy.
+Dalej: Get-Content artifacts/odbior-bialystok-krywlany-olmonty-s25/build.log -Tail 10

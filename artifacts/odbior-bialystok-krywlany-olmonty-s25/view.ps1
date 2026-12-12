@@ -33,7 +33,8 @@ try {
  if($LASTEXITCODE){throw 'Import'}
  foreach($sky in 'clear','overcast'){
   Assert-Ready
-  pwsh scripts/visual-qa.ps1 -Scene $reg -BuildTarget Win64 -Tier High -Pc -Lighting $sky -Cameras 'olmonty_n,olmonty_e' -OutputDir "$ev/$sky" *> "$ev/$sky.log"
+  pwsh scripts/visual-qa.ps1 -Scene "World_$($reg)_High" -BuildTarget Win64 -Tier High -Pc -Lighting ($sky.Split('-')[0]) -Cameras 'olmonty_n,olmonty_e' -OutputDir "$ev/$sky" *> "$ev/$sky.log"
   if($LASTEXITCODE){Write-Warning $sky}
  }
 } finally {Pop-Location}
+
