@@ -4,6 +4,7 @@ from collections import Counter
 import csv
 def urls(a):
  id,x,y,page,url,*_=a
+ if str(id).startswith('mp'):return page,page
  if str(id).startswith('kv'):
   def cdn(s):return 'https://cdn.kartaview.org/pr:sharp/'+base64.urlsafe_b64encode(s.encode()).decode().rstrip('=')
   return cdn(url),cdn(url.replace('/proc/','/th/'))
@@ -15,7 +16,7 @@ def select(k,P):
  def key(a):
   d=math.dist(c,a[1:3])
   return (not inside(k,a),d if not inside(k,a) else int(str(a[0]).isdigit())*2000+d)
- rows=sorted(P.values(),key=key)
+ rows=sorted((a for a in P.values() if not str(a[0]).startswith('mp') or inside(k,a)),key=key)
  picked=[]
  for r in rows:
   if all(math.dist(a[1:3],r[1:3])>=25 for a in picked):picked.append(r)
@@ -45,5 +46,6 @@ if __name__=='__main__':
  batch=[(f,r) for f,r in todo.values() if not valid(f) and not str(r[0]).isdigit()][:int(sys.argv[1])]
  download(batch)
  print(Counter((str(r[0])[:2] if not str(r[0]).isdigit() else 'cm',valid(f)) for f,r in batch))
+
 
 

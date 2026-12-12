@@ -1,6 +1,6 @@
 from kv import *
 def pool():
- return {str(a[0]):a for ext in ['photo','street','pano','extra'] for f in sorted(D.glob('*.'+ext)) for a in json.loads(f.read_text())}
+ return {str(a[0]):a for ext in ['photo','street','pano','extra','local','archive'] for f in sorted(D.glob('*.'+ext)) for a in json.loads(f.read_text())}
 def inside(k,a):
  _,x,y,u,v=R[k]
  return x<=a[1]<=u and y<=a[2]<=v
@@ -24,3 +24,4 @@ if __name__=='__main__':
    except Exception as e: print(k,str(e)[:70])
  P=pool()
  print(len(P),sum(sum(inside(k,a) for a in P.values())>=15 for k in R))
+

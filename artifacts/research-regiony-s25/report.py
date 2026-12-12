@@ -96,7 +96,7 @@ def render():
     target=file(k,r)
     target.parent.mkdir(exist_ok=True)
     if not target.exists():shutil.copyfile(originals[str(id)],target)
-    source='KartaView' if str(id).startswith('kv') else 'Panoramax' if str(id).startswith('px') else 'Wikimedia Commons'
+    source='Mapillary' if str(id).startswith('mp') else 'KartaView' if str(id).startswith('kv') else 'Panoramax' if str(id).startswith('px') else 'Wikimedia Commons'
     writer.writerow([id,target.name,source,page,urls(r)[0],author,lic,terms,date or 'UNVERIFIED',x,y,round(math.dist((x,y),centers[k])), 'lokalne' if inside(k,r) else 'okolica',hashlib.sha256(target.read_bytes()).hexdigest()])
   title,x,y,u,v=R[k]
   jobs_text,gate,count=job(k)
@@ -129,4 +129,5 @@ Powiązanie bramy z obiektem na podstawie odległości do 40 m (WORKING_VALUE). 
  (D/'summary.json').write_text(json.dumps(results))
  print(len(results),sum(n for _,n,g,c in results),sum(g for _,n,g,c in results),len(originals))
 if __name__=='__main__':render()
+
 

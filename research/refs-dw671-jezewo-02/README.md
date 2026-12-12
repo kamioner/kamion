@@ -51,6 +51,6 @@ Powiązanie bramy z obiektem na podstawie odległości do 40 m (WORKING_VALUE). 
 
 ## Zdjęcia
 
-[Manifest](manifest.csv) obejmuje **0 lokalnych i 15 z okolicy**. Miniatury w `Data/raw/refs/refs-dw671-jezewo-02/`. Lokalność wynika z pozycji aparatu. Ujęcia z okolicy służą wyłącznie jako kontekst. Autorzy, licencje, adresy i sumy kontrolne w CSV.
+[Manifest](manifest.csv) obejmuje **2 lokalnych i 13 z okolicy**. Miniatury w `Data/raw/refs/refs-dw671-jezewo-02/`. Lokalność wynika z pozycji aparatu. Ujęcia z okolicy służą wyłącznie jako kontekst. Autorzy, licencje, adresy i sumy kontrolne w CSV.
 
 © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright), wyciąg podlaskie-261108. Źródło ortofotomapy — Główny Urząd Geodezji i Kartografii. [Metoda i ograniczenia](../../artifacts/research-regiony-s25/WYNIKI.md).
