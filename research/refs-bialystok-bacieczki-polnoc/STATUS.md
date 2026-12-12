@@ -2,3 +2,4 @@
 - Kadry ortofoto, kontekst Commons i 41 przecięć szwów. Dalej Import-Csv research/refs-bialystok-bacieczki-polnoc/manifest.csv | Group-Object autor
 - Wnioski, dojazd i kamery po kontroli SHA. Dalej git diff --check HEAD~3 HEAD
 - Kontrola końcowa i raport WYNIKI.md w artifacts. Dalej git diff --check 025373b01^ HEAD
+- Runda 2. Sprawdzono katalogi, znaleziono kontekst przy Produkcyjnej. Dalej Import-Csv research/refs-bialystok-bacieczki-polnoc/manifest.csv | Group-Object autor
