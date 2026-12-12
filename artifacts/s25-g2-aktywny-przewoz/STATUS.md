@@ -5,3 +5,4 @@ Po zmianie brak żądania przy nieobecnym ID, widoczny cel. Dalej: & C:/Users/ma
 GIS kod 0 (gis.log), próbki co okres ETA. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner s25-g2-aktywny-przewoz
 Dodany opcjonalny zapis PNG. Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter ActiveCargoMapTests (pod slotem)
 PlayMode Win64 2/2. PNG obejrzane, 1,2 km i 2 min -> 720 m i 1 min. Dalej: git show 8aaec5444:game/Assets/_Project/UI/Navigation/FullMapView.cs (porównanie PlayMode)
+Baza 0/2, zrzuty obejrzane, przywrócono HEAD. Raport gotowy. Dalej pod heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter ActiveCargoMapTests

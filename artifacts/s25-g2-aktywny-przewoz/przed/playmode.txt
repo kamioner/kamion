@@ -1,0 +1,9 @@
+unity: C:\Program Files\Unity\Hub\Editor\6000.3.28f1\Editor\Unity.exe -batchmode -projectPath C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g2-aktywny-przewoz-s25\game -logFile C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g2-aktywny-przewoz-s25\artifacts\s25-g2-aktywny-przewoz\przed\logs\test-playmode-20261212-053502.log -buildTarget Win64 -runTests -testPlatform PlayMode -testResults C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g2-aktywny-przewoz-s25\artifacts\s25-g2-aktywny-przewoz\przed\tests\playmode-20261212-053502.xml -testFilter ActiveCargoMapTests
+VBCSCompilerServerWatchdog: watching VBCSCompiler (PID 20728)
+PlayMode: 2 total, 0 passed, 2 failed, 0 inconclusive, 0 skipped (Failed(Child)), unity exit 2 -> C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g2-aktywny-przewoz-s25\artifacts\s25-g2-aktywny-przewoz\przed\tests\playmode-20261212-053502.xml
+  FAILED Game.Tests.ActiveCargoMapTests.ReopenOutsidePickup(False):   Expected: True
+  But was:  False
+
+  FAILED Game.Tests.ActiveCargoMapTests.ReopenOutsidePickup(True):   Expected: False
+  But was:  True
+
