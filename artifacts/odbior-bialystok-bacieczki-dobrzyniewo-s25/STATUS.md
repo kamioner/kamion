@@ -6,3 +6,4 @@ GIS 97 PASS, 3 FAIL. Mediana bez kafla 1,38 m, z kaflem 1,37 m. Dwa błędy DW67
 Następny krok — pwsh scripts/unity-slot.ps1 -Status -Pool heavy
 Raport offline i 24 pary skopiowane. Oczekiwanie na slot. Następny krok — pwsh scripts/unity-slot.ps1 -Status -Pool heavy
 Heavy przydzielony. check-route OK 24 węzły. Uzupełniono kopię o Data/Admin po błędzie odczytu PRG. Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/odbior-bialystok-bacieczki-dobrzyniewo-s25/run/tools/worldgen/roads/build_world.py --region bialystok-bacieczki-dobrzyniewo --context
+build_world OK 64 GLB, eksport zgodny po parsowaniu. 1 lane_blind_end na trasie. Następny krok — pwsh C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-bacieczki-dobrzyniewo-s25\artifacts\odbior-bialystok-bacieczki-dobrzyniewo-s25/run/scripts/cab-lod0.ps1
