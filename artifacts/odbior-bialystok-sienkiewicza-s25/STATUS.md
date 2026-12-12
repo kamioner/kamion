@@ -6,3 +6,5 @@ Szwy GIS 24+28 dróg, zero FAIL i UWAGA. Piaski i Antoniuk bez grafów.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-sienkiewicza-s25
 NMT 2049² SHA256 zgodny z terrain.json, prywatny staging w b/.
 Następnie: pwsh artifacts/odbior-bialystok-sienkiewicza-s25/run.ps1
+128 GLB, KRTG. Brak Admin w stagingu na etapie far_field. Usunięto błędne junctions C:\b.
+Następnie pod heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' artifacts/odbior-bialystok-sienkiewicza-s25/resume.py
