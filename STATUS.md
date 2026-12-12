@@ -7345,3 +7345,6 @@ Dalej: Get-Content game/Assets/_Project/Rendering/Shaders/KamionNightWindows.hls
 
 B-087 | Biura wg hw i Shares.y, veto transmisji bazowej. Symulacja 8192 rzędów nocą max 13 -> 4. GPU UNVERIFIED.
 Dalej: Get-Content game/Assets/_Project/Tests/EditMode/NightWindowTests.cs
+
+B-087 | Test GPU maski biur i relacji wymiarów T/Id. Unity UNVERIFIED.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
