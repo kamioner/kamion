@@ -32,6 +32,19 @@ namespace Game.Tests
         static RegionCatalog Test() => RegionCatalog.Parse(TestCatalog);
 
         [Test]
+        public void Candidates_AreOutsideMenuAndBuildEvenForAll()
+        {
+            const string fields = @"""regions"":[{""id"":""ready""}],""candidates"":[{""id"":""pending""}]}";
+            var catalog = RegionCatalog.Parse(@"{""schema"":""truck-sim-pl/region-catalog/1""," + fields);
+            var errors = new List<string>();
+            var spec = RegionBuildList.ParseFile(
+                @"{""schema"":""truck-sim-pl/build-regions/1"",""regions"":[""ready""],""candidates"":[""pending""]}", errors);
+            CollectionAssert.AreEqual(new[] { "ready" }, Resolve(catalog, spec, errors));
+            CollectionAssert.AreEqual(new[] { "ready" }, Resolve(catalog, "all", errors));
+            Assert.IsEmpty(errors);
+        }
+
+        [Test]
         public void Parse_StageMenuTextAndTransitKeepLegacyCatalogCompatible()
         {
             const string json = @"{""schema"":""truck-sim-pl/region-catalog/1"",""regions"":[

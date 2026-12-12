@@ -7242,3 +7242,6 @@ Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd s
 
 Eksporter: 81 aktywnych wpisów bez zmian, 25 candidates, --check OK. Boot High przed: obejrzano 8 ujęć kontrolnych.
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_region_catalog_0267.py
+
+49 styków UNVERIFIED w osobnym CSV poza runtime. Dodano pytest i EditMode dla izolacji kandydatów.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-bialystok-integ-s25
