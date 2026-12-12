@@ -1,0 +1,3 @@
+83 zgodne punkty graniczne, 0 linków runtime, 56 zdjęć zgodnych z SHA.
+Następnie pwsh artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialystok-piaski -Root $PWD
+
