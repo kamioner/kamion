@@ -7358,3 +7358,5 @@ odbior-bialystok-dojlidy-stoczni-s25 — Win64 High 207,8 MB Low 94,6 MB. Dalej:
 odbior-bialystok-dojlidy-stoczni-s25 — VQA przed, 54 PNG na pogodę. Dalej: wgpy.cmd -B tools/worldgen/qa/seams.py --help
 
 odbior-bialystok-dojlidy-stoczni-s25 — kamery M03 M13 M25. Dalej: pwsh scripts/accept-import.ps1 -Region bialystok-dojlidy-stoczni -ControlCameras matched.json -BuildTarget Win64 -MaterialTier High
+
+odbior-bialystok-dojlidy-stoczni-s25 — VQA po i pomiar szwów DK19. Dalej: Get-Content artifacts/odbior-bialystok-dojlidy-stoczni-s25/check.log
