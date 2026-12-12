@@ -6,3 +6,5 @@ Prywatna kopia projektu w run. Preflight kabiny OK. Przygotowano import przez wg
 Po eksporcie: pwsh -File artifacts/odbior-bialystok-starosielce-zachod-s25/win.ps1
 Rastry zgodne SHA, check-route 8 węzłów, świat 3350,2 s, eksport 403 punkty. Kontrola spójności dróg 33 znaleziska poza trasą.
 Następnie: pwsh -File artifacts/odbior-bialystok-starosielce-zachod-s25/win.ps1
+Trasa identyczna po odczycie JSON. Najbliższe próbki tras DW669 i Porosłów oddalone od końców o 507,824 i 1928,072 m. Brak route_links.
+Następnie: Get-Content artifacts/odbior-bialystok-starosielce-zachod-s25/import.log -Tail 10
