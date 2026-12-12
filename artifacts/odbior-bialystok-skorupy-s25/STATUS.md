@@ -20,3 +20,5 @@ Teren odtworzony, 784 krawędzie, 3638 budynków.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-skorupy-s25
 build_world OK 9478 s, 4 ostrzeżenia na trasie.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -X utf8 scripts/export-route.py --region bialystok-skorupy
+Eksport 1309 próbek zgodny SHA256 z kopią.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-skorupy-s25
