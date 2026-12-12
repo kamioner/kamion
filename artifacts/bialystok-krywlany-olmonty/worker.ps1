@@ -1,3 +1,4 @@
+$env:PYTHONUTF8='1'
 $rid='bialystok-krywlany-olmonty';$ev="artifacts/$rid";$b="Data/Regions/$rid";$wg='C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd';$env:KAMION_OFFLINE='1';
 function Invoke-WorldStep($label){
  $t=Get-Date
@@ -23,4 +24,4 @@ foreach($n in 'bialystok-krywlany','dw678-01','bialystok-dojlidy-izabelin'){
  try { Invoke-WorldStep "seam-$n" tools/worldgen/qa/seams.py --tiles "$rid,$n" --json "$ev/seam-$n.json" --md "$ev/seam-$n.md" } catch { Write-Warning $_ }
  }
 }
-Invoke-WorldStep budget-after -m pytest -p no:cacheprovider -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Invoke-WorldStep budget-after -m pytest -rs -p no:cacheprovider -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

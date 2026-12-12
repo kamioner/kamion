@@ -7263,3 +7263,5 @@ Olmonty kontrola grafu, dodany kadr ronda, QA w tym samym slocie.
 Dalej po przydziale: & ./artifacts/bialystok-krywlany-olmonty/worker.ps1
 Olmonty build_world i eksport zakończone.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/qa_report.py --region bialystok-krywlany-olmonty
+Olmonty N-E kolizja dachu 1610–1614 m. E-N próba bez kolizji, przebudowa.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-krywlany-olmonty-s25
