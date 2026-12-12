@@ -7339,3 +7339,5 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 R309 | B-997 do zlecenia, wyniki w raporcie. 79 testów OK, brak kafli do odświeżenia.
 Dalej: Get-Content artifacts/codex-backlog-r309-s25/WYNIKI.md
+B-161 | Baza 5f339cafc69b. GPS i nav.trip bez księgowania. Kryteria 1–8 z dokumentu odbioru.
+Dalej: git status --short -- game/Assets/_Project/Gameplay/DeliveryLedger.cs
