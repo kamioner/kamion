@@ -64,6 +64,42 @@ namespace NavRunner.Tests
             Assert.True(q.Length < 700f, "without a limit: straight along the bottom");
         }
 
+        [Theory]
+        [InlineData(RoutePlanner.TruckMaxHeightCm - 1, false)]
+        [InlineData(RoutePlanner.TruckMaxHeightCm, true)]
+        [InlineData(0, true)]
+        public void HeightLimit_ControlsTransit(int limitCm, bool direct)
+        {
+            var graph = Highway(mh: (ushort)limitCm);
+            Assert.Equal(direct, RoutePlanner.EdgeAllowed(graph, 1, false));
+            var path = RoutePath.For(graph);
+            Assert.Equal(PlanStatus.Ok, new RoutePlanner(graph).Plan(
+                new Vector2(50, 0), float.NaN, new Vector2(550, 0), path));
+            Assert.Equal(direct ? new[] { 0, 2, 10 } : new[] { 1, 4, 6, 8, 10 },
+                path.Directed.AsSpan(0, path.DirectedCount).ToArray());
+        }
+
+        [Theory]
+        // Szosa Knyszynska: route_endpoints.json relative to the origin in region.yaml.
+        [InlineData(1024f, 783.8f, 441.6f, 1024f)]
+        // Approach and exit on either side of OSM way 1151440418 under four bridge ways.
+        [InlineData(-1003.141f, -921.9f, -799.1f, -968.735f)]
+        public void Dk65_01_AllowsTruckTransit(float x, float y, float goalX, float goalY)
+        {
+            var graph = RouteGraph.Load("dk65-01");
+            Assert.NotNull(graph);
+            var path = RoutePath.For(graph);
+            Assert.Equal(PlanStatus.Ok, new RoutePlanner(graph).Plan(
+                new Vector2(x, y), float.NaN, new Vector2(goalX, goalY), path));
+            Assert.True(path.DirectedCount >= 3);
+            for (int i = 0; i < path.DirectedCount; i++)
+            {
+                int edge = path.Directed[i] >> 1;
+                Assert.Equal(0, graph.EdgeMaxHeightCm[edge]);
+                Assert.True(RoutePlanner.EdgeAllowed(graph, edge, false));
+            }
+        }
+
         [Fact]
         public void Synthetic_HeightLengthAxleLimits_ForceDetour()
         {
