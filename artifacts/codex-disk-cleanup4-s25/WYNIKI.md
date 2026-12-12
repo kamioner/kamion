@@ -9,3 +9,7 @@ C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-baciec
 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-dojlidy-solniczki-s25 10088045345
 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-piaski-s25 9593995575
 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-starosielce-klepacze-s25 8602141432
+## Osierocone katalogi C usunięte (B)
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-dojlidy-stoczni-s25 7283299151
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-zawady-zachod-s25 7659285260
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-bacieczki-polnoc-s25 5423656736
