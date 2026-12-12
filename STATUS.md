@@ -7259,3 +7259,6 @@ Następny krok: git diff c4ba86cd503d HEAD -- game/Assets/_Project/Core/Navigati
 
 B-102 | Próba C# offline na #12 i 092d75bec. 3 i 5 zapowiedzi, 2 przypadki starego Play po zmianie wskazania na każdej wersji. Dowód probe.log, bez audio.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-102 | GIS 77 PASS, raport i dowody skopiowane do artifacts/codex-g3-glos-przed-skretem-s25. Offline FAIL, Win64 UNVERIFIED.
+Następny krok lidera w katalogu pełnego buildu po zajęciu slotu: .\Kamion.exe -nav_log 0.1 -logFile gps.log
