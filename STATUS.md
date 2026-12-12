@@ -7339,3 +7339,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 R309 | B-997 do zlecenia, wyniki w raporcie. 79 testów OK, brak kafli do odświeżenia.
 Dalej: Get-Content artifacts/codex-backlog-r309-s25/WYNIKI.md
+
+B-149 · 5f339cafc69b. Brak UnityPlayer.dll i Tractor4x2_TRAKT.prefab. Granica LOD już rozpatrywana per instancja. Bez strojenia.
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-b149-s25\pomiar.py -Tail 60
