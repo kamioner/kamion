@@ -7445,3 +7445,6 @@ Następny krok lidera: Get-Content artifacts/codex-backlog-r313-s25/WYNIKI.md
 
 B-1011 — test z samym nagłówkiem CSV odtworzył KeyError (1 failed).
 Następny krok po dodaniu walidacji — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
+
+B-1011 — SystemExit z nazwą CSV i ID. Menu 9/9, budżety zielone. Łącznie 97 zaliczonych, 1 błąd seams odtworzony też przed poprawką.
+Następny krok lidera — git show codex-b1011-s25
