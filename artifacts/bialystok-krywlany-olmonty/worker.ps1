@@ -25,3 +25,5 @@ foreach($n in 'bialystok-krywlany','dw678-01','bialystok-dojlidy-izabelin'){
  }
 }
 Invoke-WorldStep budget-after -m pytest -rs -p no:cacheprovider -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Invoke-WorldStep measurements "$ev/measure.py"
+Invoke-WorldStep gis -m pytest -rs -p no:cacheprovider -q tests/gis/test_seams_0224.py tests/gis/test_seam_taper_0275.py tests/gis/test_stage_turn_restrictions.py
