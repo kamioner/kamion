@@ -7445,3 +7445,5 @@ Następny krok lidera: Get-Content artifacts/codex-backlog-r313-s25/WYNIKI.md
 
 G13 B-074 zamknięte. BrakeWindowTests pokrywa całkę i urwanie, bez przesunięcia fazy. Metrics.Compute działa poza Unity.
 Następny krok: dotnet test tools/physics-runner/Tests --filter FullyQualifiedName~BrakeWindowTests
+G13 offline 9/9, fazy 72/72 w granicy kroku, 72/72 urwane NaN. Dowody artifacts/g13-hamowanie-s25.
+Następny krok po kontroli PHONE_RUN i rezerwacji heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
