@@ -4,3 +4,5 @@ Dodano profil i próbę luki, pauzy, cofnięcia i resetu. Wynik sondy bez zmian.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner s25-g2-licznik-trasy
 GIS exit=0, zob. gis.log
 Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Game.Tests.CabScreensTests
+PlayMode bez grafiki 12/14, nowe 3/3. Dwa błędy testów obrazu.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner s25-g2-licznik-trasy
