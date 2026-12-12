@@ -7446,3 +7446,5 @@ Następny krok lidera: Get-Content artifacts/codex-backlog-r313-s25/WYNIKI.md
 ### g13-cienie-s25
 B-088 zamknięte. Viaduct_OnlyLowFiltersTheSmallerCrossSection bada poziomy osobno, brak powrotu i powtórzenia Low.
 Następny krok: Get-Content game/Assets/_Project/World/Runtime/WorldInstances.cs
+Kod próby zapisany w artifacts/g13-cienie-s25/Wave13cienieTests.cs.txt. Przed QA czekam na heavy (27 zadań przede mną).
+Następny krok po zajęciu slotu i sprawdzeniu PHONE_RUN: pwsh scripts/visual-qa.ps1 -Scene Boot -Tier High -Lighting clear -OutputDir artifacts/g13-cienie-s25/przed-clear
