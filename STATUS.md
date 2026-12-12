@@ -7249,3 +7249,4 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Odbiór wejść 21/21, w tym Klepacze z weryfikacją zapasu NMT. Dodano porównanie dostępnych próbek NMT na krawędziach.
 - Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest seams`.
 ADR 0372. Scalono main, zachowano manifesty lidera po porownaniu SHA. Dalej: pwsh -File artifacts/bialystok-dojlidy-zabludowska/build-world-offline.ps1
+ADR 0372. Build 64 GLB na tier, eksport 818 punktow. Dalej: pwsh -File artifacts/bialystok-dojlidy-zabludowska/qa-world-offline.ps1
