@@ -7253,3 +7253,6 @@ Następny krok: New-Item -ItemType Directory -Force artifacts/s25-g3-anulowanie-
 
 B-222 | Raport i 6 scenariuszy w artifacts/s25-g3-anulowanie-gps/WYNIKI.md. Odbiór Win64 UNVERIFIED, lider potrzebuje #12 na izolowanym profilu.
 Następny krok: Get-Content artifacts/s25-g3-anulowanie-gps/WYNIKI.md -Encoding utf8
+
+B-221: baza 092d75bec, 13 ofert, 0 zatwierdzonych. Przycisk zastępuje cel tekstem skanu.
+Dalej: git grep -n DeliveryAvailable -- game/Assets/_Project
