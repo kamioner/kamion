@@ -7423,3 +7423,6 @@ Następnie lider sprawdza styki: cmd /c C:\Users\matma\Documents\Claude\kamion\s
 Walidacja schematu i granic gotowa. 96/97 testów, budżety 77/77. Po integracji codex-szwy-bialystok-s25 sprawdzić Solniczki.
 
     cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
+
+B-095 G12 — 17/17 testów odniesienia, brak kombinacji faz i przesunięć
+Następny krok: $cache="$env:LOCALAPPDATA/uv/cache/archive-v0"; $env:PYTHONPATH="$cache/bG-mytFP-Z_TfbK2;$cache/7O-N7kqqQ9uaNpWs"; $env:PYTHONDONTWRITEBYTECODE="1"; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/audio/tests/test_g12_phase.py
