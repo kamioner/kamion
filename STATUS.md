@@ -7299,3 +7299,7 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m p
 
 B-215 | CMD 0 → 23 przy awarii, 1 bez EXE. Postbuild 35/35, budżety zielone. Poza zakresem stary wzorzec D3D12 i katalog regionów.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/dist/test_build_hygiene.py
+
+## codex-game-triage6-s25 · selekcja
+Baza 556f1c590. Wykluczono 75 przydziałów z pięciu tabel. Sprawdzono luki GPS, kabiny, dróg i metryk.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
