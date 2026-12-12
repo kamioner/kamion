@@ -20,4 +20,6 @@ try {
     Invoke-TileStep top tools/worldgen/qa/junction_topview.py --region $rid --out "$PWD/$ev/junctions"
     Invoke-TileStep edge tools/worldgen/qa/edge_closures_check.py $rid
     Invoke-TileStep obstacles tools/worldgen/qa/route_obstacles.py --tiles $rid --out "$PWD/$ev/route_obstacles.json"
+    & "./$ev/compare.ps1"
 } finally {pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner $owner}
+

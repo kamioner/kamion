@@ -7262,3 +7262,6 @@ Dalej: pwsh -File artifacts/bialystok-dojlidy-solniczki/gis.ps1
 
 bialystok-dojlidy-solniczki — pierwsza kolekcja GIS przerwana, dwa brakujące pliki referencyjne w lab. Dodano research i artifacts.
 Dalej: pwsh -File artifacts/bialystok-dojlidy-solniczki/gis.ps1
+
+bialystok-dojlidy-solniczki — GIS 5001 passed, 27 failed, budżety 77/77. Dodano wymagane roof_weathering.
+Dalej: pwsh -File artifacts/bialystok-dojlidy-solniczki/world.ps1

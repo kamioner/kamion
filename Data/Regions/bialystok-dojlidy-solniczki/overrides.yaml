@@ -19,3 +19,10 @@ overrides:
     verify: Compare south-gap top view and drive both directions.
     set: {curb_radius: 3.0}
 
+  - id: solniczki-roof-weathering
+    kind: facade_rules
+    roof_weathering: true
+    reason: >-
+      Wspólna reguła zróżnicowania dachów Białegostoku, test_urban_facades_p2_s25.
+    confidence: medium
+    verify: VQA High clear i overcast
