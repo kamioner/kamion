@@ -7341,3 +7341,5 @@ R309 | B-997 do zlecenia, wyniki w raporcie. 79 testów OK, brak kafli do odświ
 Dalej: Get-Content artifacts/codex-backlog-r309-s25/WYNIKI.md
 B-161 | Baza 5f339cafc69b. GPS i nav.trip bez księgowania. Kryteria 1–8 z dokumentu odbioru.
 Dalej: git status --short -- game/Assets/_Project/Gameplay/DeliveryLedger.cs
+B-161 | Jeden plik profilu z saldem otwarcia i opcjonalną wypłatą na D. Zapis po Flush(true) przez File.Replace.
+Dalej: pwsh -NoProfile -Command 'Add-Type -Path game/Assets/_Project/Gameplay/DeliveryLedger.cs'
