@@ -74,3 +74,27 @@ D bez kwalifikujących się worktree. Gałęzie zachowane.
 - codex-g6-profil-startowy-s25 1780618649 B (5c2156c2a merge: codex-g6-profil-startowy-s25)
 - codex-g7-hamowanie-s25 1787865486 B (2ceeb61f9 merge: codex-g7-hamowanie-s25)
 - codex-g7-koniec-drogi-s25 1781919040 B (003644e3f merge: codex-g7-koniec-drogi-s25)
+
+## Cache i logi
+uv cache prune nie znalazł zbędnych wpisów. Brak cli-try*.log powyżej 50 MiB w skanie. Poniżej usunięte cache (B).
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g8-plynnosc-s25\.pytest_cache 14571 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g8-plynnosc-s25\game\Library 2226290052 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g8-plynnosc-s25\tests\gis\__pycache__ 442652 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g8-plynnosc-s25\tools\worldgen\__pycache__ 28558 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g8-plynnosc-s25\tools\worldgen\qa\__pycache__ 81037 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g8-plynnosc-s25\tools\worldgen\roads\__pycache__ 1100531 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g8-plynnosc-s25\tools\worldgen\streetscape\__pycache__ 2691689 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g8-plynnosc-s25\tools\worldgen\terrain_mesh\__pycache__ 67468 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g8-start-s8-s25\.pytest_cache 16951 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g8-start-s8-s25\game\Library 2259264229 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g8-start-s8-s25\scripts\__pycache__ 165368 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g8-start-s8-s25\tests\dist\__pycache__ 44126 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g8-start-s8-s25\tests\gis\__pycache__ 430893 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g8-start-s8-s25\tests\scripts\__pycache__ 15588 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g8-start-s8-s25\tools\ui\__pycache__ 9570 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g8-start-s8-s25\tools\worldgen\__pycache__ 28558 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g8-start-s8-s25\tools\worldgen\navgraph\__pycache__ 88257 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g8-start-s8-s25\tools\worldgen\qa\__pycache__ 18123 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g8-start-s8-s25\tools\worldgen\roads\__pycache__ 1100531 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g8-start-s8-s25\tools\worldgen\streetscape\__pycache__ 2691689 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g8-start-s8-s25\tools\worldgen\terrain_mesh\__pycache__ 67468 B
