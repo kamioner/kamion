@@ -7360,3 +7360,6 @@ Następnie: Get-Content game/Assets/_Project/Tests/PlayMode/KerbStrikeParityTest
 
 B-057 | GLB 6_2.low zgodny z manifestem. Spadki od hali −29,50% i −26,41%. Ogrodzenia na osiach 8,64 i 9,13 m od punktów autora.
 Następnie: Get-Content artifacts/codex-g9-progi-s25/profile.txt
+
+B-057 | Próba PlayMode dla 2 bram × 2 kierunków, kontrolny uskok 0,20 m. Budżety 76 PASS, 1 FAIL (mediana 1,37 a BASE_M 1,50).
+Następnie: Get-Content artifacts/codex-g9-progi-s25/budgets.txt -Tail 18
