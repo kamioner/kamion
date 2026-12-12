@@ -7357,3 +7357,6 @@ Następnie uruchom git diff --stat 0bc2fcda2 codex-game-triage9-s25
 
 G9 B-020 · ADR 0172. Brak importu C i prefabu, VQA UNVERIFIED. Sprawdzam geometrię offline.
 Następnie: Get-Content tests/gis/test_ec_refuge_b020.py
+
+G9 przed · 79 PASS, 1 FAIL typology_0238:524 (1,37 vs 1,50 m), before.txt. Bez zmian GIS.
+Następnie: Get-Content Data/Regions/bialystok-industrial-c/overrides.yaml | Select-String 'id: ec-refuge$' -Context 0,18
