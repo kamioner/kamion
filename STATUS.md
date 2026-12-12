@@ -7390,3 +7390,10 @@ Następny krok po zapisaniu kart: git status --short --ignored artifacts/codex-g
 ## codex-game-triage11-s25 · przekazanie
 15 kart offline, 30 rozłącznych ścieżek, 15 sprawdzonych linków. GIS 76/77, znana różnica mediany B-typology w test_typology_0238.py:524.
 Następny krok: git diff --stat ee6fe09be codex-game-triage11-s25
+
+B-1003 | Test CLI przed poprawką 2/4 OK. 2,0004 pominięte, 2,0006 pokazane jako 2,001.
+Następny krok po poprawce: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_route_links_s23.py -k main_join_diagnostics
+
+B-1003 | Diagnostyka pełnej odległości i strony styku bez zmiany JSON. Testy celowane 5/5, budżety 76/77.
+test_base_m_is_the_measured_median także na bazie 1,37 m vs 1,50 m. Raport artifacts/codex-b1003-s25/WYNIKI.md.
+Następny krok lidera: git show codex-b1003-s25 -- tools/worldgen/streaming/route_links.py

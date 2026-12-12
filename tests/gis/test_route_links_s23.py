@@ -392,3 +392,26 @@ def test_corridor_selects_one_path_per_visit(tmp_path):
     assert out["entry"] == turn["exit"] == "link:b3"
     assert back["entry"] == "link:back"
     assert [j["gapM"] for j in (out, turn, back)] == [1, 0, 0]
+
+
+@pytest.mark.parametrize("gap, corner, bad", [
+    (2.0000, False, False),
+    (2.0004, False, True),
+    (2.0006, False, True),
+    (0.0, True, True),
+])
+def test_main_join_diagnostics(tmp_path, monkeypatch, capsys, gap, corner, bad):
+    y = 10 if corner else 0
+    tiles = {"a": dict(xmin=0, xmax=10, ymin=0, ymax=10),
+             "b": dict(xmin=10, xmax=20, ymin=y, ymax=y + 10)}
+    links = [dict(id=rid, tile=rid, destination="any", replacesRoute="",
+                  startX=10, startY=y + gap, endX=10, endY=y) for rid in tiles]
+    c = RL.corridor({"id": "test", "tiles": ["a", "b"]}, tiles, links, tmp_path)
+    monkeypatch.setattr(RL, "build", lambda: {"links": [], "corridors": [c]})
+    out = tmp_path / "links.json"
+    assert RL.main(["--out", str(out)]) == 0
+    expected = [("a", "b", gap)] if bad else []
+    assert f"bad joins {expected}" in capsys.readouterr().out
+    join = json.loads(out.read_text(encoding="utf-8"))["corridors"][0]["joins"][0]
+    assert join["gapM"] == round(gap, 3)
+    assert set(join) == {"from", "to", "side", "seamM", "exit", "entry", "x", "y", "gapM"}
