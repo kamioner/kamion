@@ -7423,3 +7423,5 @@ Następnie lider sprawdza styki: cmd /c C:\Users\matma\Documents\Claude\kamion\s
 Walidacja schematu i granic gotowa. 96/97 testów, budżety 77/77. Po integracji codex-szwy-bialystok-s25 sprawdzić Solniczki.
 
     cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
+B-100: GraphLength_ScalesPartialEdgesAndKeepsGeometricDistance obejmuje 4 warianty. Brakuje objazdu zależnego od proporcji. Przed zmianą CS0246 w Sim.
+Następny krok: dotnet test tools/nav-runner/Tests/Tests.csproj --filter FullyQualifiedName~GraphLength
