@@ -253,9 +253,19 @@ def sync_city(cat, variant, requested):
         if rid not in requested and rid not in known:
             candidates.append(entry)
             continue
-        files = [REGIONS / rid / "generated/world_manifest.json",
-                 *(SCENES / rid / f"World_{rid}{suffix}.unity" for suffix in ("", "_Tile"))]
-        for path in files:
+        manifest = REGIONS / rid / "generated/world_manifest.json"
+        if not manifest.is_file() or not manifest.stat().st_size:
+            raise SystemExit(f"{rid}: missing or empty {manifest.name}")
+        try:
+            data = json.loads(manifest.read_text(encoding="utf-8"))
+        except (ValueError, OSError) as exc:
+            raise SystemExit(f"{rid}: {manifest.name}: invalid JSON or unreadable file: {exc}") from None
+        if not isinstance(data, dict):
+            raise SystemExit(f"{rid}: {manifest.name}: expected a JSON object")
+        if data.get("region") != rid:
+            raise SystemExit(f"{rid}: {manifest.name}: expected region {rid!r}, got {data.get('region')!r}")
+        for suffix in ("", "_Tile"):
+            path = SCENES / rid / f"World_{rid}{suffix}.unity"
             if not path.is_file() or not path.stat().st_size:
                 raise SystemExit(f"{rid}: missing or empty {path.name}")
         if rid not in known:
