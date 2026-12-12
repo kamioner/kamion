@@ -7253,3 +7253,6 @@ Następny krok: New-Item -ItemType Directory -Force artifacts/s25-g3-anulowanie-
 
 B-222 | Raport i 6 scenariuszy w artifacts/s25-g3-anulowanie-gps/WYNIKI.md. Odbiór Win64 UNVERIFIED, lider potrzebuje #12 na izolowanym profilu.
 Następny krok: Get-Content artifacts/s25-g3-anulowanie-gps/WYNIKI.md -Encoding utf8
+
+B-217 · Sprawdzono gałąź 91619b003d9e i różnicę BootMenu względem c4ba86cd503d. Sucha próba #12 wskazuje 326a5ef9fd32. B-216 pominięte.
+Następnie: git show c4ba86cd503d:game/Assets/_Project/Gameplay/GameBootstrap.cs
