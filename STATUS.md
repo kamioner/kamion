@@ -7321,3 +7321,12 @@ Dalej: & 'C:/Program Files/Blender Foundation/Blender 4.2/blender.exe' -b --fact
 
 B-066 | 3b018e1bc. 77 PASS po zmianie. check_export PASS z przypiętym AO, próbny AO FAIL SHA. VQA/Win64 UNVERIFIED, brak prefabu. Raport i PNG w artifacts/codex-g6-chwyt-kierownicy-s25.
 Dalej: & 'C:/Program Files/Blender Foundation/Blender 4.2/blender.exe' -b --factory-startup --python-exit-code 1 --python tools/blender/truck/interior/check_export.py -- --manifest artifacts/codex-g6-chwyt-kierownicy-s25/export/pinned.json
+
+Triage7 | 85a82251a, 253 wiersze backlogu, 90 różnych ID wyłączonych z fal 1–6. Sprawdzono późniejsze scalenia fizyki i kabiny.
+Dalej: rg -n 'B-150|B-179|B-244|B-246' docs/owner/BACKLOG-S21.md
+
+Triage7 | 15 kart, 31 istniejących ścieżek, 0 kolizji, GIS 77 PASS w 85,08 s. Bez zmian gry.
+Dalej: Get-ChildItem artifacts/codex-game-triage7-s25/zadania/*.md
+
+Triage7 | Karty e50d1cdc0, raport i log. Zgodność SHA 17 plików w katalogu dowodów. Unity i PNG poza triage.
+Dalej: git diff --stat 85a82251a codex-game-triage7-s25
