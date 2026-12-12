@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="14" result="Failed(Child)" total="14" passed="12" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-12 04:56:54Z" end-time="2026-12-12 04:56:55Z" duration="1,1289726">
+  <test-suite type="TestSuite" id="1379" name="Kamion" fullname="Kamion" runstate="Runnable" testcasecount="300" result="Failed" site="Child" start-time="2026-12-12 04:56:54Z" end-time="2026-12-12 04:56:55Z" duration="1.128973" total="14" passed="12" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1373" name="Game.Tests.PlayMode.dll" fullname="C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-g2-licznik-trasy-s25/game/Library/ScriptAssemblies/Game.Tests.PlayMode.dll" runstate="Runnable" testcasecount="300" result="Failed" site="Child" start-time="2026-12-12 04:56:54Z" end-time="2026-12-12 04:56:55Z" duration="1.114455" total="14" passed="12" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="21236" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1374" name="Game" fullname="Game" runstate="Runnable" testcasecount="300" result="Failed" site="Child" start-time="2026-12-12 04:56:54Z" end-time="2026-12-12 04:56:55Z" duration="1.113176" total="14" passed="12" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1375" name="Tests" fullname="Game.Tests" runstate="Runnable" testcasecount="300" result="Failed" site="Child" start-time="2026-12-12 04:56:54Z" end-time="2026-12-12 04:56:55Z" duration="1.112342" total="14" passed="12" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1018" name="CabScreensTests" fullname="Game.Tests.CabScreensTests" classname="Game.Tests.CabScreensTests" runstate="Runnable" testcasecount="14" result="Failed" site="Child" start-time="2026-12-12 04:56:54Z" end-time="2026-12-12 04:56:55Z" duration="1.105730" total="14" passed="12" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1027" name="EcoBand_IsTorquePlateau" fullname="Game.Tests.CabScreensTests.EcoBand_IsTorquePlateau" methodname="EcoBand_IsTorquePlateau" classname="Game.Tests.CabScreensTests" runstate="Runnable" seed="1379527283" result="Passed" start-time="2026-12-12 04:56:54Z" end-time="2026-12-12 04:56:54Z" duration="0.036562" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[TEST] green band 950-1390 1/min
+]]></output>
+            </test-case>
+            <test-case id="1029" name="Instruments_FollowSimulationAndStalk" fullname="Game.Tests.CabScreensTests.Instruments_FollowSimulationAndStalk" methodname="Instruments_FollowSimulationAndStalk" classname="Game.Tests.CabScreensTests" runstate="Runnable" seed="477626120" result="Passed" start-time="2026-12-12 04:56:54Z" end-time="2026-12-12 04:56:55Z" duration="0.270286" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1026" name="NavManeuver_TurnDirection" fullname="Game.Tests.CabScreensTests.NavManeuver_TurnDirection" methodname="NavManeuver_TurnDirection" classname="Game.Tests.CabScreensTests" runstate="Runnable" seed="1305103609" result="Passed" start-time="2026-12-12 04:56:55Z" end-time="2026-12-12 04:56:55Z" duration="0.003611" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1025" name="NavMap_RegionDataLoads" fullname="Game.Tests.CabScreensTests.NavMap_RegionDataLoads" methodname="NavMap_RegionDataLoads" classname="Game.Tests.CabScreensTests" runstate="Runnable" seed="399282231" result="Passed" start-time="2026-12-12 04:56:55Z" end-time="2026-12-12 04:56:55Z" duration="0.003493" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1033" name="Screens_DumpReviewFrames" fullname="Game.Tests.CabScreensTests.Screens_DumpReviewFrames" methodname="Screens_DumpReviewFrames" classname="Game.Tests.CabScreensTests" runstate="Runnable" seed="1539217750" result="Passed" start-time="2026-12-12 04:56:55Z" end-time="2026-12-12 04:56:55Z" duration="0.243560" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[TEST] review frames in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g2-licznik-trasy-s25\artifacts\visual-qa\cab-screens: speed 50 km/h gear 10 rpm 1124 lever 3 station 566 next 1266 m 0°
+]]></output>
+            </test-case>
+            <test-case id="1028" name="Screens_FollowTheSolver_NotAStaticPicture" fullname="Game.Tests.CabScreensTests.Screens_FollowTheSolver_NotAStaticPicture" methodname="Screens_FollowTheSolver_NotAStaticPicture" classname="Game.Tests.CabScreensTests" runstate="Runnable" seed="1676219255" result="Failed" start-time="2026-12-12 04:56:55Z" end-time="2026-12-12 04:56:55Z" duration="0.292839" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  the cluster image changes with the vehicle state
+  Expected: greater than 4680
+  But was:  0
+]]></message>
+                <stack-trace><![CDATA[at Game.Tests.CabScreensTests.Screens_FollowTheSolver_NotAStaticPicture () [0x001fe] in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g2-licznik-trasy-s25\game\Assets\_Project\Tests\PlayMode\CabScreensTests.cs:296
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1032" name="Screens_NavMap_OnRoute_ZeroGcAndManeuver" fullname="Game.Tests.CabScreensTests.Screens_NavMap_OnRoute_ZeroGcAndManeuver" methodname="Screens_NavMap_OnRoute_ZeroGcAndManeuver" classname="Game.Tests.CabScreensTests" runstate="Runnable" seed="953358291" result="Passed" start-time="2026-12-12 04:56:55Z" end-time="2026-12-12 04:56:55Z" duration="0.105799" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[TEST] nav on route: station 300, next manoeuvre 1798 m turn 0°, verts 1772/24000
+[TEST] cost (editor CPU): navigation on route 0,400 ms
+]]></output>
+            </test-case>
+            <test-case id="1030" name="Screens_NightModeWithTheLightSensor" fullname="Game.Tests.CabScreensTests.Screens_NightModeWithTheLightSensor" methodname="Screens_NightModeWithTheLightSensor" classname="Game.Tests.CabScreensTests" runstate="Runnable" seed="2056290266" result="Failed" start-time="2026-12-12 04:56:55Z" end-time="2026-12-12 04:56:55Z" duration="0.031129" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  night map is dark
+  Expected: less than 0.200000003f
+  But was:  0.80392158f
+]]></message>
+                <stack-trace><![CDATA[at Game.Tests.CabScreensTests.Screens_NightModeWithTheLightSensor () [0x001cf] in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g2-licznik-trasy-s25\game\Assets\_Project\Tests\PlayMode\CabScreensTests.cs:375
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[[TEST] nav background day 0,80 night 0,80, clock dusk 7:09
+]]></output>
+            </test-case>
+            <test-case id="1031" name="Screens_Refresh_ZeroGcAllocation" fullname="Game.Tests.CabScreensTests.Screens_Refresh_ZeroGcAllocation" methodname="Screens_Refresh_ZeroGcAllocation" classname="Game.Tests.CabScreensTests" runstate="Runnable" seed="1332113567" result="Passed" start-time="2026-12-12 04:56:55Z" end-time="2026-12-12 04:56:55Z" duration="0.064430" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[TEST] GC: cab screen refresh allocated nothing; mean refresh 0,298 ms CPU (editor), last 0,108 ms
+[TEST] cost (editor CPU, sample + build + submit + mips): cluster 0,103 ms, DIN 0,035 ms
+]]></output>
+            </test-case>
+            <test-case id="1024" name="SolarClock_MatchesLightingPresets" fullname="Game.Tests.CabScreensTests.SolarClock_MatchesLightingPresets" methodname="SolarClock_MatchesLightingPresets" classname="Game.Tests.CabScreensTests" runstate="Runnable" seed="1174695544" result="Passed" start-time="2026-12-12 04:56:55Z" end-time="2026-12-12 04:56:55Z" duration="0.000984" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[TEST] sun clock: overcast 12:37, low sun 5:19, dusk 20:04
+]]></output>
+            </test-case>
+            <test-case id="1023" name="TextBuffer_PolishNumberStyle" fullname="Game.Tests.CabScreensTests.TextBuffer_PolishNumberStyle" methodname="TextBuffer_PolishNumberStyle" classname="Game.Tests.CabScreensTests" runstate="Runnable" seed="2045235351" result="Passed" start-time="2026-12-12 04:56:55Z" end-time="2026-12-12 04:56:55Z" duration="0.000628" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1022" name="Trip_GapCapsAtOneSecond_PauseAndRewindOnlyRebaseTime" fullname="Game.Tests.CabScreensTests.Trip_GapCapsAtOneSecond_PauseAndRewindOnlyRebaseTime" methodname="Trip_GapCapsAtOneSecond_PauseAndRewindOnlyRebaseTime" classname="Game.Tests.CabScreensTests" runstate="Runnable" seed="1504571531" result="Passed" start-time="2026-12-12 04:56:55Z" end-time="2026-12-12 04:56:55Z" duration="0.000840" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1021" name="Trip_SameSolverProfileMatchesIntegral" fullname="Game.Tests.CabScreensTests.Trip_SameSolverProfileMatchesIntegral" classname="Game.Tests.CabScreensTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-12 04:56:55Z" end-time="2026-12-12 04:56:55Z" duration="0.034283" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1019" name="Trip_SameSolverProfileMatchesIntegral(1)" fullname="Game.Tests.CabScreensTests.Trip_SameSolverProfileMatchesIntegral(1)" methodname="Trip_SameSolverProfileMatchesIntegral" classname="Game.Tests.CabScreensTests" runstate="Runnable" seed="1570601860" result="Passed" start-time="2026-12-12 04:56:55Z" end-time="2026-12-12 04:56:55Z" duration="0.006019" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1020" name="Trip_SameSolverProfileMatchesIntegral(8)" fullname="Game.Tests.CabScreensTests.Trip_SameSolverProfileMatchesIntegral(8)" methodname="Trip_SameSolverProfileMatchesIntegral" classname="Game.Tests.CabScreensTests" runstate="Runnable" seed="746433692" result="Passed" start-time="2026-12-12 04:56:55Z" end-time="2026-12-12 04:56:55Z" duration="0.004179" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/matma/AppData/LocalLow/woogitsugames/Kamion\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

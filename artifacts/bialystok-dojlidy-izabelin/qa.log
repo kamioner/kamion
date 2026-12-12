@@ -1,0 +1,144 @@
+{
+ "terrain": {
+  "max": 160.29,
+  "mean": 149.393,
+  "min": 139.71,
+  "missing_samples": 0,
+  "slope_deg_p50": 2.18,
+  "slope_deg_p99": 14.03,
+  "route_ground_min_max_m": [
+   156.77,
+   157.83
+  ]
+ },
+ "buildings": {
+  "count": 596,
+  "height_source": {
+   "gugik_lod1_2024": 410,
+   "gugik_lod2_2017": 4,
+   "bdot10k_storeys": 86,
+   "osm_levels": 30,
+   "default": 66
+  },
+  "footprint_source": {
+   "bdot10k": 500,
+   "osm": 96
+  },
+  "roof_only": 0,
+  "lod1_minus_lod2_m": {
+   "n": 171,
+   "p10": -2.89,
+   "p50": -1.91,
+   "p90": -0.81
+  },
+  "height_m": {
+   "p50": 6.0,
+   "max": 10.39
+  }
+ }
+}
+[
+ {
+  "edge": "w977514049:9045029617-833297772",
+  "name": "Adama Mickiewicza",
+  "highway": "tertiary",
+  "samples": 182,
+  "offset_median_m": 3.0,
+  "offset_iqr_m": 6.09,
+  "pavement_width_median_m": 18.4,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.58,
+  "bdot10k_width_m": 5.0,
+  "mid": [
+   780887.3,
+   588686.6
+  ]
+ },
+ {
+  "edge": "w210218195:833297905-12873104715",
+  "name": "Olmonty",
+  "highway": "tertiary",
+  "samples": 8,
+  "offset_median_m": 4.56,
+  "offset_iqr_m": 2.31,
+  "pavement_width_median_m": 8.0,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 1.09,
+  "bdot10k_width_m": 5.0,
+  "mid": [
+   779177.8,
+   587966.7
+  ]
+ },
+ {
+  "edge": "w208415200:2187097991-2187086857",
+  "name": "Olmoncka",
+  "highway": "tertiary",
+  "samples": 8,
+  "offset_median_m": -10.06,
+  "offset_iqr_m": 1.91,
+  "pavement_width_median_m": 18.1,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.48,
+  "bdot10k_width_m": 5.0,
+  "mid": [
+   781015.5,
+   587977.0
+  ]
+ },
+ {
+  "edge": "w623133913:5866445217-2187086934",
+  "name": "Sosnowa",
+  "highway": "tertiary",
+  "samples": 28,
+  "offset_median_m": 1.81,
+  "offset_iqr_m": 8.56,
+  "pavement_width_median_m": 18.2,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.03,
+  "bdot10k_width_m": 5.0,
+  "mid": [
+   780557.5,
+   588178.9
+  ]
+ },
+ {
+  "edge": "w623133913:2187086956-5866445217",
+  "name": "Sosnowa",
+  "highway": "tertiary",
+  "samples": 39,
+  "offset_median_m": 5.12,
+  "offset_iqr_m": 4.06,
+  "pavement_width_median_m": 10.2,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.03,
+  "bdot10k_width_m": 5.0,
+  "mid": [
+   780331.9,
+   588202.9
+  ]
+ },
+ {
+  "edge": "w210218195:2181181684-833297905",
+  "name": "Olmonty",
+  "highway": "tertiary",
+  "samples": 5,
+  "offset_median_m": -3.88,
+  "offset_iqr_m": 8.25,
+  "pavement_width_median_m": 6.5,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 2.25,
+  "bdot10k_width_m": 5.0,
+  "mid": [
+   779371.5,
+   587983.3
+  ]
+ }
+]
+{'bialystok-dojlidy-izabelin_hillshade_roads.png': 307783, 'bialystok-dojlidy-izabelin_buildings_height_source.png': 178502, 'bialystok-dojlidy-izabelin_roads_confidence.png': 123939, 'bialystok-dojlidy-izabelin_ortho_alignment.png': 263735}

@@ -1,0 +1,35 @@
+{
+ "bbox": [
+  783115.0,
+  593151.0,
+  785163.0,
+  595199.0
+ ],
+ "encoding": {
+  "decode": "z_m = offset_m + value * scale_m_per_unit",
+  "dtype": "uint16 little-endian",
+  "file": "Data/raw/derived/bialystok-pieczurki-grabowka/heightmap_2049.r16",
+  "offset_m": 150.0,
+  "quantisation_step_mm": 0.6867,
+  "scale_m_per_unit": 0.000686655985351339,
+  "span_m": 45.0
+ },
+ "height_datum": "PL-EVRF2007-NH (EPSG:9651)",
+ "missing_samples": 0,
+ "node_ij_to_xy": "x = bbox.xmin + i, y = bbox.ymax - j  (row 0 = north edge)",
+ "samples": [
+  2049,
+  2049
+ ],
+ "sampling": "exact: tile nodes coincide with NMT cell centres (xllcenter at integer metres); no interpolation",
+ "sha256_r16": "0bed905df5ab59a3391856fdc869732d0e6574f0cfb36c4800c01e71c9b0fd3b",
+ "source_crs": "EPSG:2180",
+ "source_manifest": "wave-offline-nmt-bialystok-pieczurki-grabowka",
+ "spacing_m": 1.0,
+ "stats_m": {
+  "max": 193.4,
+  "mean": 165.196,
+  "min": 151.38
+ },
+ "unity_hint": "Unity Terrain RAW import: 16-bit, Windows byte order, flip vertically (Unity row 0 = south); terrain size x/z = bbox width/height, y = span_m, position y = offset_m - origin_z"
+}

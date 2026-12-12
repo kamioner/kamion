@@ -1,0 +1,30 @@
+## Szwy — podsumowanie
+
+| para | szew | dróg | na trasie | FAIL | UWAGA | PRZEJŚCIE |
+|---|---|---|---|---|---|---|
+| bialystok-bema / dw669-wiadukt | y = 591103 | 24 | 0 | 0 | 0 | 14 |
+
+## FAIL / UWAGA / PRZEJŚCIE
+
+| para | droga / id | parametr | lewa | prawa | Δ | wynik | źródło |
+|---|---|---|---|---|---|---|---|
+| bialystok-bema / dw669-wiadukt | w57110357 unclassified | przejście szerokości (ADR 0275) | jezdnia 6.50 → 6.50 m na 12.5 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | jezdnia 6.50 → 6.50 m na 12.5 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | 0.25 | PRZEJŚCIE | derived:seam_taper — przekroje nominalne różnią się (największy skok krawędzi 0.250 m); krzywa S 25.0 m, połowa w każdym kaflu |
+| bialystok-bema / dw669-wiadukt | w182849940 tertiary | szer. jezdni ostatni build [m] | 5.25 | 5.5 | 0.25 | PRZEJŚCIE | generated:roads_qa — szerokości sekcji (nominalne) — różnicę niesie przejście ADR 0275 |
+| bialystok-bema / dw669-wiadukt | w182849940 tertiary | przejście szerokości (ADR 0275) | jezdnia 5.25 → 5.38 m na 10.0 m | jezdnia 5.50 → 5.38 m na 10.0 m | 0.125 | PRZEJŚCIE | derived:seam_taper — przekroje nominalne różnią się (największy skok krawędzi 0.125 m); krzywa S 20.0 m, połowa w każdym kaflu |
+| bialystok-bema / dw669-wiadukt | w220329056 service | przejście szerokości (ADR 0275) | jezdnia 5.50 → 5.50 m na 9.0 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | jezdnia 5.50 → 5.50 m na 9.0 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | 0.25 | PRZEJŚCIE | derived:seam_taper — przekroje nominalne różnią się (największy skok krawędzi 0.250 m); krzywa S 17.9 m, połowa w każdym kaflu |
+| bialystok-bema / dw669-wiadukt | w220329056 service | przejście szerokości (ADR 0275) | jezdnia 5.50 → 5.50 m na 12.5 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | jezdnia 5.50 → 5.50 m na 12.5 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | 0.25 | PRZEJŚCIE | derived:seam_taper — przekroje nominalne różnią się (największy skok krawędzi 0.250 m); krzywa S 25.0 m, połowa w każdym kaflu |
+| bialystok-bema / dw669-wiadukt | w228067295 service | przejście szerokości (ADR 0275) | jezdnia 5.50 → 5.50 m na 12.5 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | jezdnia 5.50 → 5.50 m na 12.5 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | 0.25 | PRZEJŚCIE | derived:seam_taper — przekroje nominalne różnią się (największy skok krawędzi 0.250 m); krzywa S 25.0 m, połowa w każdym kaflu |
+| bialystok-bema / dw669-wiadukt | w355151588 unclassified | przejście szerokości (ADR 0275) | jezdnia 6.50 → 6.50 m na 1.7 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | jezdnia 6.50 → 6.50 m na 1.7 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | 0.25 | PRZEJŚCIE | derived:seam_taper — przekroje nominalne różnią się (największy skok krawędzi 0.250 m); krzywa S 3.5 m, połowa w każdym kaflu |
+| bialystok-bema / dw669-wiadukt | w665678895 secondary | przejście szerokości (ADR 0275) | jezdnia 7.00 → 7.00 m na 7.1 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | jezdnia 7.00 → 7.00 m na 7.1 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | 0.25 | PRZEJŚCIE | derived:seam_taper — przekroje nominalne różnią się (największy skok krawędzi 0.250 m); krzywa S 14.3 m, połowa w każdym kaflu |
+| bialystok-bema / dw669-wiadukt | w779078909 tertiary_link | szer. jezdni ostatni build [m] | 4.75 | 5.75 | 1 | PRZEJŚCIE | generated:roads_qa — szerokości sekcji (nominalne) — różnicę niesie przejście ADR 0275 |
+| bialystok-bema / dw669-wiadukt | w779078909 tertiary_link | przejście szerokości (ADR 0275) | jezdnia 4.75 → 5.25 m na 9.8 m; oś do środka między osiami nominalnymi (odsunięcie 0.125 m, np. D94) | jezdnia 5.75 → 5.25 m na 9.8 m; oś do środka między osiami nominalnymi (odsunięcie 0.125 m, np. D94) | 0.625 | PRZEJŚCIE | derived:seam_taper — przekroje nominalne różnią się (największy skok krawędzi 0.625 m); krzywa S 19.6 m, połowa w każdym kaflu |
+| bialystok-bema / dw669-wiadukt | w927797813 service | przejście szerokości (ADR 0275) | jezdnia 5.50 → 5.50 m na 7.1 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | jezdnia 5.50 → 5.50 m na 7.1 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | 0.25 | PRZEJŚCIE | derived:seam_taper — przekroje nominalne różnią się (największy skok krawędzi 0.250 m); krzywa S 14.2 m, połowa w każdym kaflu |
+| bialystok-bema / dw669-wiadukt | w927797815 service | przejście szerokości (ADR 0275) | jezdnia 5.50 → 5.50 m na 3.7 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | jezdnia 5.50 → 5.50 m na 3.7 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | 0.25 | PRZEJŚCIE | derived:seam_taper — przekroje nominalne różnią się (największy skok krawędzi 0.250 m); krzywa S 7.4 m, połowa w każdym kaflu |
+| bialystok-bema / dw669-wiadukt | w1462657062 service | przejście szerokości (ADR 0275) | jezdnia 5.50 → 5.50 m na 10.0 m; oś do środka między osiami nominalnymi (odsunięcie 0.008 m, np. D94) | jezdnia 5.50 → 5.50 m na 10.0 m; oś do środka między osiami nominalnymi (odsunięcie 0.008 m, np. D94) | 0.008 | PRZEJŚCIE | derived:seam_taper — przekroje nominalne różnią się (największy skok krawędzi 0.008 m); krzywa S 20.0 m, połowa w każdym kaflu |
+| bialystok-bema / dw669-wiadukt | w1475280265 service | przejście szerokości (ADR 0275) | jezdnia 5.50 → 5.50 m na 10.0 m; oś do środka między osiami nominalnymi (odsunięcie 0.188 m, np. D94) | jezdnia 5.50 → 5.50 m na 10.0 m; oś do środka między osiami nominalnymi (odsunięcie 0.188 m, np. D94) | 0.188 | PRZEJŚCIE | derived:seam_taper — przekroje nominalne różnią się (największy skok krawędzi 0.188 m); krzywa S 20.0 m, połowa w każdym kaflu |
+
+## Drogi trasy — wszystkie parametry
+
+| para | droga / id | parametr | lewa | prawa | Δ | wynik | źródło |
+|---|---|---|---|---|---|---|---|
+

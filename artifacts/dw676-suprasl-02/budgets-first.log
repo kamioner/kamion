@@ -1,0 +1,35 @@
+wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+.............F.......................................................... [ 93%]
+.....                                                                    [100%]
+================================== FAILURES ===================================
+___________ test_block_colours_of_m53_rows_match_the_palette_source ___________
+
+    def test_block_colours_of_m53_rows_match_the_palette_source():
+        import csv
+>       rows = list(csv.DictReader((REPO / "research/mistral/p3-buildings-2/manifest_v2.csv").open(encoding="utf-8-sig"), delimiter=";"))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\gis\test_typology_0238.py:171: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('E:/kamion-wt/tile-dw676-suprasl-02-s25/artifacts/dw676-suprasl-02/staging/research/mistral/p3-buildings-2/manifest_v2.csv')
+mode = 'r', buffering = -1, encoding = 'utf-8-sig', errors = None
+newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\research\\mistral\\p3-buildings-2\\manifest_v2.csv'
+
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/gis/test_typology_0238.py::test_block_colours_of_m53_rows_match_the_palette_source
+1 failed, 76 passed in 291.00s (0:04:50)
+seconds=293.0266385; exit=1

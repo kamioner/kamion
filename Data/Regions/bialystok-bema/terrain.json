@@ -1,0 +1,35 @@
+{
+ "bbox": [
+  774923.0,
+  591103.0,
+  776971.0,
+  593151.0
+ ],
+ "encoding": {
+  "decode": "z_m = offset_m + value * scale_m_per_unit",
+  "dtype": "uint16 little-endian",
+  "file": "Data/raw/derived/bialystok-bema/heightmap_2049.r16",
+  "offset_m": 119.0,
+  "quantisation_step_mm": 0.5035,
+  "scale_m_per_unit": 0.000503547722590982,
+  "span_m": 33.0
+ },
+ "height_datum": "PL-EVRF2007-NH (EPSG:9651)",
+ "missing_samples": 0,
+ "node_ij_to_xy": "x = bbox.xmin + i, y = bbox.ymax - j  (row 0 = north edge)",
+ "samples": [
+  2049,
+  2049
+ ],
+ "sampling": "exact: tile nodes coincide with NMT cell centres (xllcenter at integer metres); no interpolation",
+ "sha256_r16": "e3680fa2121ee9bf078af95524a776be86eb8aca683c2eadec9b93c4b3bde3c8",
+ "source_crs": "EPSG:2180",
+ "source_manifest": "wave-offline-nmt-bialystok-bema",
+ "spacing_m": 1.0,
+ "stats_m": {
+  "max": 150.78,
+  "mean": 136.164,
+  "min": 120.55
+ },
+ "unity_hint": "Unity Terrain RAW import: 16-bit, Windows byte order, flip vertically (Unity row 0 = south); terrain size x/z = bbox width/height, y = span_m, position y = offset_m - origin_z"
+}

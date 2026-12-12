@@ -1,0 +1,358 @@
+wgpy.cmd -B -m pytest -q tests/gis --tb=line
+........................................................................ [  1%]
+......................................................ss.s.............. [  2%]
+........................................................................ [  4%]
+........................................................................ [  5%]
+......................................F............................F.... [  6%]
+.....................................................F..............F.F. [  8%]
+...........s............................................................ [  9%]
+............................F........................................FF. [ 11%]
+....F......................ss........s......................s....F.....F [ 12%]
+F............F.F........ss.........................sssssss.............. [ 13%]
+.............F...Fs.....s.................F............................. [ 15%]
+......s................................................................. [ 16%]
+........................................................................ [ 18%]
+.................................................F...................... [ 19%]
+...........................ss....................s...................... [ 20%]
+........................................................................ [ 22%]
+..................EE.................................................... [ 23%]
+........................................................................ [ 24%]
+.........................ss.ssssssssssssssssssssssssssssssssssssssssssss [ 26%]
+ssssssssssssssssssssssss................................................ [ 27%]
+........................................................................ [ 29%]
+........................................................................ [ 30%]
+.....FFFFF.............................................................. [ 31%]
+...............................................FFFFF.F...F.............. [ 33%]
+........................................................................ [ 34%]
+........................................................................ [ 36%]
+........................................................................ [ 37%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+................................................ssssss.................. [ 41%]
+........................................................................ [ 42%]
+........................................................................ [ 44%]
+........................................................................ [ 45%]
+........................................................................ [ 47%]
+........................................................................ [ 48%]
+..................................................................F..... [ 49%]
+........................................................................ [ 51%]
+.............F.................................F........................ [ 52%]
+........................................................................ [ 54%]
+.....................................................................s.. [ 55%]
+..........s..s.......s.......................FF............F.........F.. [ 56%]
+F.............x......................................................... [ 58%]
+..........................ss............................................ [ 59%]
+..........F...............sss...........s.ss............................ [ 61%]
+...................................F..............F..................... [ 62%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 66%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+........................................................................ [ 73%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 77%]
+....................................F................................... [ 79%]
+........................................................................ [ 80%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 84%]
+........................................................................ [ 85%]
+........................................................................ [ 87%]
+.................................F...................................... [ 88%]
+...............................................F................F....... [ 90%]
+.............................................FF.............ssssssssssss [ 91%]
+ssssssssssssssss.F...................................................... [ 92%]
+...........F............................................................ [ 94%]
+....................F................................................... [ 95%]
+......FFF...........................................F..........F........ [ 97%]
+.......s......................ssssssssss....sssss....................... [ 98%]
+..s..s......F........................................................F.. [ 99%]
+........                                                                 [100%]
+=================================== ERRORS ====================================
+_ ERROR at setup of test_new_geometry_keeps_two_low_slots_and_original_plant_budget _
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\landmarks\\make_fire_station.py'
+_ ERROR at setup of test_gable_runoff_starts_at_curved_flashing_without_an_extra_material _
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\landmarks\\make_fire_station.py'
+================================== FAILURES ===================================
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\docs\\LICENSES.md'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\docs\\LICENSES.md'
+E   AssertionError: assert {'bialystok-b...rywlany', ...} == {'bialystok-b...rywlany', ...}
+      
+      Extra items in the right set:
+      'dw676-suprasl-02'
+      Use -v to get more diff
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\test_city_budget_s25.py:25: AssertionError: assert {'bialystok-b...rywlany', ...} == {'bialystok-b...rywlany', ...}
+E   AssertionError: ('dk8-wasilkow-02', 'rural_corridor', 'high', 'route_s0759')
+    assert 2025864 <= 2000000
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\test_city_budget_s25.py:55: AssertionError: ('dk8-wasilkow-02', 'rural_corridor', 'high', 'route_s0759')
+E   AssertionError: ('dw671-jezewo-02', 'rural_corridor', 'high', 'route_s0743')
+    assert 2102422 <= 2000000
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\test_city_budget_s25.py:55: AssertionError: ('dw671-jezewo-02', 'rural_corridor', 'high', 'route_s0743')
+E   AssertionError: ('dw678-01', 'rural_corridor', 'high', 'route_s0150')
+    assert 2113103 <= 2000000
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\test_city_budget_s25.py:55: AssertionError: ('dw678-01', 'rural_corridor', 'high', 'route_s0150')
+E   AssertionError: assert ('2061', '2002') == ('2002', '2061')
+      
+      At index 0 diff: '2061' != '2002'
+      Use -v to get more diff
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\test_d67_etap4.py:58: AssertionError: assert ('2061', '2002') == ('2002', '2061')
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\Data\\raw\\gugik\\gugik-nmt-2025-dk65-04\\83184_1736288_N-34-107-A-c-1-3.asc'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\Data\\raw\\gugik\\gugik-nmt-2025-dk65-04\\83184_1736288_N-34-107-A-c-1-3.asc'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\artifacts\\regen-wave-25-s25\\linki.py'
+<frozen runpy>:254: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\artifacts\\regen-wave-25-s25\\linki.py'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\Data\\Plans\\d67-etap8\\rzędne-szwów.csv'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\Data\\Plans\\d67-etap8\\rzędne-szwów.csv'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\artifacts\\dk19-tiles-s23\\xsec\\bojary40.json'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\artifacts\\dk19-tiles-s23\\xsec\\bojary40.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\research\\dk65-knyszyn-refs\\data\\km_points.json'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\research\\dk65-knyszyn-refs\\data\\km_points.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\research\\dk65-knyszyn-refs\\data\\km_points.json'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\research\\dk65-knyszyn-refs\\data\\km_points.json'
+E   AssertionError: stale generated block: ['dk65-01', 'dk65-03', 'dk65-04', 'dk65-05']
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['C:\\Users\\matma\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe',...', '--check'], returncode=1, stdout='', stderr="stale generated block: ['dk65-01', 'dk65-03', 'dk65-04', 'dk65-05']\n").returncode
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\test_dk65_k1_0220.py:293: AssertionError: stale generated block: ['dk65-01', 'dk65-03', 'dk65-04', 'dk65-05']
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\research\\dk65-knyszyn-refs\\manifest.csv'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\research\\dk65-knyszyn-refs\\manifest.csv'
+E   AssertionError: assert not ['andersa-putry-wall-saplings', 'tysiaclecia-staked-saplings', 'andersa-rail-viaduct-skyline-poplars']
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\test_dojgreen_0186.py:39: AssertionError: assert not ['andersa-putry-wall-saplings', 'tysiaclecia-staked-saplings', 'andersa-rail-viaduct-skyline-poplars']
+E   AssertionError: krywlany-hlod-match-wall-height
+    assert ('B-052 / M68. Cap the baked crown silhouette against the canopy instances of the same cell. The atlas scaling from its...ht near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.' and None)
+     +  where 'B-052 / M68. Cap the baked crown silhouette against the canopy instances of the same cell. The atlas scaling from its...ht near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.' = <built-in method get of dict object at 0x0000026630F55740>('reason')
+     +    where <built-in method get of dict object at 0x0000026630F55740> = {'id': 'krywlany-hlod-match-wall-height', 'kind': 'forest_hlod_match_wall_height', 'reason': 'B-052 / M68. Cap the bak...t near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.'}.get
+     +  and   None = <built-in method get of dict object at 0x0000026630F55740>('confidence')
+     +    where <built-in method get of dict object at 0x0000026630F55740> = {'id': 'krywlany-hlod-match-wall-height', 'kind': 'forest_hlod_match_wall_height', 'reason': 'B-052 / M68. Cap the bak...t near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.'}.get
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\test_dojgreen_0186.py:123: AssertionError: krywlany-hlod-match-wall-height
+E   AssertionError: krywlany-hlod-match-wall-height
+    assert ('B-052 / M68. Cap the baked crown silhouette against the canopy instances of the same cell. The atlas scaling from its...ht near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.' and None)
+     +  where 'B-052 / M68. Cap the baked crown silhouette against the canopy instances of the same cell. The atlas scaling from its...ht near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.' = <built-in method get of dict object at 0x0000026615735100>('reason')
+     +    where <built-in method get of dict object at 0x0000026615735100> = {'id': 'krywlany-hlod-match-wall-height', 'kind': 'forest_hlod_match_wall_height', 'reason': 'B-052 / M68. Cap the bak...t near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.'}.get
+     +  and   None = <built-in method get of dict object at 0x0000026615735100>('confidence')
+     +    where <built-in method get of dict object at 0x0000026615735100> = {'id': 'krywlany-hlod-match-wall-height', 'kind': 'forest_hlod_match_wall_height', 'reason': 'B-052 / M68. Cap the bak...t near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.'}.get
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\test_dojlidy_0179.py:68: AssertionError: krywlany-hlod-match-wall-height
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\docs\\LICENSES.md'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\docs\\LICENSES.md'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\make_trees.py'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\make_trees.py'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\make_trees.py'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\make_trees.py'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\make_trees.py'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\make_trees.py'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\make_trees.py'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\make_trees.py'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\make_trees.py'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\make_trees.py'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\make_trees.py'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\make_trees.py'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\make_trees.py'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\make_trees.py'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\make_trees.py'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\make_trees.py'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\make_trees.py'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\make_trees.py'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\make_trees.py'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\make_trees.py'
+E   AssertionError: bialystok-starosielce-zachod
+    assert ('2061', '2002') == ('2002', '2061')
+      
+      At index 0 diff: '2061' != '2002'
+      Use -v to get more diff
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\test_knyszynska_0208.py:84: AssertionError: bialystok-starosielce-zachod
+E   AssertionError: build12-seam-z-w523816940-595319
+    assert (None or 'edge' in {'node': 'Bw523816940:2528431600-2070722509:0e'})
+     +  where None = <built-in method get of dict object at 0x000002662DB3FAC0>('osm_way')
+     +    where <built-in method get of dict object at 0x000002662DB3FAC0> = {'node': 'Bw523816940:2528431600-2070722509:0e'}.get
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\test_knyszynska_0208.py:130: AssertionError: build12-seam-z-w523816940-595319
+E   AssertionError: assert {'dk19-sokolk...dk65-04', ...} == {'dk65-01', '...jewo-08', ...}
+      
+      Extra items in the left set:
+      'dk19-sokolka-21'
+      's8-zambrow-17'
+      's8-zambrow-16'
+      's8-zambrow-18'
+      'dk19-sokolka-09'
+      Use -v to get more diff
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\test_rail_0217.py:28: AssertionError: assert {'dk19-sokolk...dk65-04', ...} == {'dk65-01', '...jewo-08', ...}
+E   AssertionError: region dw676-suprasl-02 has route_start.json but no catalog entry (add id + label by hand)
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['C:\\Users\\matma\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe',...de=1, stdout='region dw676-suprasl-02 has route_start.json but no catalog entry (add id + label by hand)\n', stderr='').returncode
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\test_region_catalog_0267.py:42: AssertionError: region dw676-suprasl-02 has route_start.json but no catalog entry (add id + label by hand)
+E   AssertionError: assert 1 == 0
+     +  where 1 = <function main at 0x0000026613A2FEC0>([])
+     +    where <function main at 0x0000026613A2FEC0> = <module 'export_region_catalog' from 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\scripts\\export-region-catalog.py'>.main
+---------------------------- Captured stdout call -----------------------------
+region dw676-suprasl-02 has route_start.json but no catalog entry (add id + label by hand)
+region dw676-suprasl-02 has route_start.json but no catalog entry (add id + label by hand)
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\test_region_catalog_0267.py:199: AssertionError: assert 1 == 0
+E   AssertionError: assert 'WORKING_VALUE (continuity datum from GLB/NMT)' in ('low', 'medium', 'high')
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\test_ring_0231.py:250: AssertionError: assert 'WORKING_VALUE (continuity datum from GLB/NMT)' in ('low', 'medium', 'high')
+E   AssertionError: assert 'WORKING_VALUE (continuity datum from GLB/NMT)' in ('low', 'medium', 'high')
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\test_ring_0231.py:250: AssertionError: assert 'WORKING_VALUE (continuity datum from GLB/NMT)' in ('low', 'medium', 'high')
+E   AssertionError: obstacle_in_lane: 5 > ratchet 2
+    assert 5 <= 2
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\test_road_consistency.py:48: AssertionError: obstacle_in_lane: 5 > ratchet 2
+E   AssertionError: fidelity_qa.json is stale for ['tools/worldgen/roads/__init__.py', 'tools/worldgen/roads/aprons.py', 'tools/worldgen/roads/authored_paint.py', 'tools/worldgen/roads/barrier_audit.py', 'tools/worldgen/roads/build_world.py', 'tools/worldgen/roads/carriageway_split.py', 'tools/worldgen/roads/closures.py', 'tools/worldgen/roads/compact_roundabout.py', 'tools/worldgen/roads/consistency.py', 'tools/worldgen/roads/context.py', 'tools/worldgen/roads/control_camera_clearance.py', 'tools/worldgen/roads/decals.py', 'tools/worldgen/roads/geom.py', 'tools/worldgen/roads/gores.py', 'tools/worldgen/roads/junctions.py', 'tools/worldgen/roads/markings.py', 'tools/worldgen/roads/meshing.py', 'tools/worldgen/roads/network.py', 'tools/worldgen/roads/p21_hatch.py', 'tools/worldgen/roads/pipeline.py', 'tools/worldgen/roads/profile.py', 'tools/worldgen/roads/qa_ortho.py', 'tools/worldgen/roads/route.py', 'tools/worldgen/roads/route_km.py', 'tools/worldgen/roads/seam_p2a.py', 'tools/worldgen/roads/seam_taper.py', 'tools/worldgen/roads/standards.py', 'tools/worldgen/roads/surface_safety.py', 'tools/worldgen/roads/swept_path.py', 'tools/worldgen/roads/through_lines.py', 'tools/worldgen/roads/tunnels.py', 'tools/worldgen/roads/xsec.py']: rerun tools/worldgen/fidelity/run.py
+    assert not ['tools/worldgen/roads/__init__.py', 'tools/worldgen/roads/aprons.py', 'tools/worldgen/roads/authored_paint.py', 'tool...ldgen/roads/barrier_audit.py', 'tools/worldgen/roads/build_world.py', 'tools/worldgen/roads/carriageway_split.py', ...]
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\test_road_fidelity.py:46: AssertionError: fidelity_qa.json is stale for ['tools/worldgen/roads/__init__.py', 'tools/worldgen/roads/aprons.py', 'tools/worldgen/roads/authored_paint.py', 'tools/worldgen/roads/barrier_audit.py', 'tools/worldgen/roads/build_world.py', 'tools/worldgen/roads/carriageway_split.py', 'tools/worldgen/roads/closures.py', 'tools/worldgen/roads/compact_roundabout.py', 'tools/worldgen/roads/consistency.py', 'tools/worldgen/roads/context.py', 'tools/worldgen/roads/control_camera_clearance.py', 'tools/worldgen/roads/decals.py', 'tools/worldgen/roads/geom.py', 'tools/worldgen/roads/gores.py', 'tools/worldgen/roads/junctions.py', 'tools/worldgen/roads/markings.py', 'tools/worldgen/roads/meshing.py', 'tools/worldgen/roads/network.py', 'tools/worldgen/roads/p21_hatch.py', 'tools/worldgen/roads/pipeline.py', 'tools/worldgen/roads/profile.py', 'tools/worldgen/roads/qa_ortho.py', 'tools/worldgen/roads/route.py', 'tools/worldgen/roads/route_km.py', 'tools/worldgen/roads/seam_p2a.py', 'tools/worldgen/roads/seam_taper.py', 'tools/worldgen/roads/standards.py', 'tools/worldgen/roads/surface_safety.py', 'tools/worldgen/roads/swept_path.py', 'tools/worldgen/roads/through_lines.py', 'tools/worldgen/roads/tunnels.py', 'tools/worldgen/roads/xsec.py']: rerun tools/worldgen/fidelity/run.py
+E   AssertionError: assert ('tools/worldgen/roads/build_world.py' in [])
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\test_road_fidelity.py:96: AssertionError: assert ('tools/worldgen/roads/build_world.py' in [])
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\docs\\reports\\roundabout-0274\\knyszyn_ortho_probe.json'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\docs\\reports\\roundabout-0274\\knyszyn_ortho_probe.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\docs\\reports\\ortho-xsec-0272\\dk65-04_elcka.json'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\docs\\reports\\ortho-xsec-0272\\dk65-04_elcka.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\docs\\reports\\rynek-p1\\market_canopies_ortho.json'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\docs\\reports\\rynek-p1\\market_canopies_ortho.json'
+E   AssertionError: Missing from catalog: ['dw676-suprasl-02']; Catalog entries without a start route: []
+    assert {'bialystok-b...rywlany', ...} == {'bialystok-b...rywlany', ...}
+      
+      Extra items in the right set:
+      'dw676-suprasl-02'
+      Use -v to get more diff
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\test_start_clear_0262.py:69: AssertionError: Missing from catalog: ['dw676-suprasl-02']; Catalog entries without a start route: []
+E   AssertionError: fab_elderberry
+    assert ('fab_elderberry' in {'barrier_arm': {'materials': ['barrier_housing', 'concrete_base', 'gate_boom', 'lamp_glass', 'steel_painted'], 'tris_... {'materials': ['gate_boom', 'reflector_red', 'rubber_black', 'steel_painted'], 'tris_lod0': 74, 'tris_lod1': 10}, ...} or 'fab_elderberry' in {'landmark_depot_kwadrat_park_00', 'landmark_depot_kwadrat_park_01', 'landmark_depot_kwadrat_park_02', 'landmark_depot_kwadrat_park_03', 'landmark_depot_kwadrat_park_04', 'landmark_depot_kwadrat_park_05', ...})
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\test_streetscape.py:148: AssertionError: fab_elderberry
+E   AssertionError: tile_graph.json is stale: rerun the generator
+    assert '{\n "schema"...n  }\n ]\n}\n' == '{\n "schema"...n  }\n ]\n}\n'
+      
+      Skipping 7236 identical leading characters in diff, use -v to show
+      -   "id": "dw676-suprasl-02",
+      -      "side": "NE",
+      -      "seamM": 0.0
+      -     },
+      -     {...
+      
+      ...Full output truncated, use '-vv' to show
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\test_tile_graph_0235.py:26: AssertionError: tile_graph.json is stale: rerun the generator
+E   AssertionError: assert {'bialystok-d...678-01': 'SW'} == {'bialystok-d...wiadukt': 'W'}
+      
+      Omitting 3 identical items, use -vv to show
+      Left contains 1 more item:
+      {'dw678-01': 'SW'}
+      Use -v to get more diff
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\test_tile_graph_0235.py:130: AssertionError: assert {'bialystok-d...678-01': 'SW'} == {'bialystok-d...wiadukt': 'W'}
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\make_trees.py'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\make_trees.py'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\make_trees.py'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\make_trees.py'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\make_trees.py'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\make_trees.py'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\landmarks\\make_czarniecki.py'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\landmarks\\make_czarniecki.py'
+E   AssertionError: Unity streetscape catalog: missing=['hall_wall_kuronia_grey', 'hall_wall_profiled_silver', 'plaster_kuronia_ivory', 'ramp_wall_putry', 'runway_asphalt'], obsolete=[], changed=['car_paint_white2', 'decal_yard_patch_dark', 'decal_yard_patch_light', 'facade_atlas', 'hall_wall_smooth', 'panel_concrete__far_block', 'plaster_accent_green__far_block', 'plaster_accent_grey__far_block', 'plaster_accent_ochre__far_block', 'plaster_accent_terracotta__far_block', 'plaster_beige__far_office', 'plaster_beige__far_ribbon', 'plaster_cream__far_block', 'plaster_grey__far_block', 'plaster_grey__far_office', 'plaster_grey__far_ribbon', 'plaster_light__far_block', 'plaster_light__far_office', 'plaster_light__far_ribbon', 'plaster_pastel_blue__far_block', 'plaster_peach__far_block', 'plaster_peach__far_ribbon', 'plaster_sage__far_block', 'plaster_white__far_block', 'plaster_white__far_office', 'plaster_white__far_ribbon', 'plaster_yellow__far_block', 'plate_back']. Run tools/worldgen/streetscape/export_unity_materials.py with the worldgen interpreter.
+    assert not (['hall_wall_kuronia_grey', 'hall_wall_profiled_silver', 'plaster_kuronia_ivory', 'ramp_wall_putry', 'runway_asphalt'])
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\test_unity_streetscape_materials.py:15: AssertionError: Unity streetscape catalog: missing=['hall_wall_kuronia_grey', 'hall_wall_profiled_silver', 'plaster_kuronia_ivory', 'ramp_wall_putry', 'runway_asphalt'], obsolete=[], changed=['car_paint_white2', 'decal_yard_patch_dark', 'decal_yard_patch_light', 'facade_atlas', 'hall_wall_smooth', 'panel_concrete__far_block', 'plaster_accent_green__far_block', 'plaster_accent_grey__far_block', 'plaster_accent_ochre__far_block', 'plaster_accent_terracotta__far_block', 'plaster_beige__far_office', 'plaster_beige__far_ribbon', 'plaster_cream__far_block', 'plaster_grey__far_block', 'plaster_grey__far_office', 'plaster_grey__far_ribbon', 'plaster_light__far_block', 'plaster_light__far_office', 'plaster_light__far_ribbon', 'plaster_pastel_blue__far_block', 'plaster_peach__far_block', 'plaster_peach__far_ribbon', 'plaster_sage__far_block', 'plaster_white__far_block', 'plaster_white__far_office', 'plaster_white__far_ribbon', 'plaster_yellow__far_block', 'plate_back']. Run tools/worldgen/streetscape/export_unity_materials.py with the worldgen interpreter.
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\docs\\reports\\village-street-0349\\dw671-tykocin-03.json'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\docs\\reports\\village-street-0349\\dw671-tykocin-03.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\docs\\reports\\village-street-0349\\dw671-tykocin-04.json'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\docs\\reports\\village-street-0349\\dw671-tykocin-04.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\docs\\reports\\village-street-0349\\dw671-tykocin-01.json'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\docs\\reports\\village-street-0349\\dw671-tykocin-01.json'
+E   AssertionError: assert {'source_mani...'margin_m': 0} == {'source_mani...'margin_m': 0}
+      
+      Omitting 3 identical items, use -vv to show
+      Left contains 1 more item:
+      {'margin_samples': 0}
+      Use -v to get more diff
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\test_wave_offline.py:111: AssertionError: assert {'source_mani...'margin_m': 0} == {'source_mani...'margin_m': 0}
+E   AssertionError: .: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\wave-baseline-test.ps1:3
+      Line |
+         3 |  . "$PSScriptRoot/../../artifacts/regen-wave-20-s25/wave-runtime.ps1"
+           |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           | Termin
+           | „C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis/../../artifacts/regen-wave-20-s25/wave-runtime.ps1” nie jest rozpoznawany jako nazwa polecenia cmdlet, funkcji, pliku skryptu lub programu wykonywalnego. Sprawdź pisownię nazwy lub sprawdź, czy ścieżka została dołączona, sprawdź, czy ścieżka jest poprawna, i spróbuj ponownie.
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['pwsh', '-NoProfile', '-File', 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees... pisownię nazwy lub sprawdź, czy ścieżka została dołączona, sprawdź, czy ścieżka jest poprawna, i spróbuj ponownie.\n').returncode
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\test_wave_preflight.py:63: AssertionError: .: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\wave-baseline-test.ps1:3
+E   AssertionError: ('D-19', (600, 1240, 4))
+    assert (4 == 4 and 1240 == 512)
+     +  where 1240 = max(600, 1240)
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tests\gis\test_world_v34.py:56: AssertionError: ('D-19', (600, 1240, 4))
+E   FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\landmarks\\make_depot.py'
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\tile-dw676-suprasl-02-s25\\artifacts\\dw676-suprasl-02\\staging\\tools\\blender\\world\\landmarks\\make_depot.py'
+============================== warnings summary ===============================
+tests/gis/test_chain_bollards_0183.py::test_material_and_export_wiring
+tests/gis/test_furniture_0162.py::test_lamp_heights_door_and_grey_base
+  E:\kamion-wt\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tools\worldgen\streetscape\furniture_textures.py:95: UserWarning: ADR0102 scan missing: corrugated_iron_03; flat furniture texture fallback
+    out = {**{f"furniture_{k}": pole_texture(k) for k in ("galv", "grey", "concrete", "bollard", "footing")},
+
+tests/gis/test_chain_bollards_0183.py::test_material_and_export_wiring
+tests/gis/test_furniture_0162.py::test_lamp_heights_door_and_grey_base
+  E:\kamion-wt\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tools\worldgen\streetscape\furniture_textures.py:95: UserWarning: ADR0102 scan missing: brushed_concrete; flat furniture texture fallback
+    out = {**{f"furniture_{k}": pole_texture(k) for k in ("galv", "grey", "concrete", "bollard", "footing")},
+
+tests/gis/test_chain_bollards_0183.py::test_material_and_export_wiring
+tests/gis/test_furniture_0162.py::test_lamp_heights_door_and_grey_base
+  E:\kamion-wt\tile-dw676-suprasl-02-s25\artifacts\dw676-suprasl-02\staging\tools\worldgen\streetscape\furniture_textures.py:96: UserWarning: ADR0120 concrete scan missing; neutral plinth fallback
+    "furniture_plinth": plinth_texture()}
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/gis/test_cc0_scans.py::test_manifest_is_cc0_and_pinned - FileNot...
+FAILED tests/gis/test_city_budget_s25.py::test_catalog_covers_generated_tiles
+FAILED tests/gis/test_city_budget_s25.py::test_tile_frame_budget[dk8-wasilkow-02]
+FAILED tests/gis/test_city_budget_s25.py::test_tile_frame_budget[dw671-jezewo-02]
+FAILED tests/gis/test_city_budget_s25.py::test_tile_frame_budget[dw678-01] - ...
+FAILED tests/gis/test_d67_etap4.py::test_region_definition_matches_registry_and_route[dw676-suprasl-02]
+FAILED tests/gis/test_d67_etap7.py::test_local_source_bytes - FileNotFoundErr...
+FAILED tests/gis/test_d67_etap7.py::test_merge_keeps_earlier_links_and_is_idempotent
+FAILED tests/gis/test_d67_etap8.py::test_sources_and_measured_raster_coverage
+FAILED tests/gis/test_dk19_qa_s24.py::test_merge_is_identity_on_the_committed_dk19_overrides
+FAILED tests/gis/test_dk65_k1_0220.py::test_km_points_match_k1_samples - File...
+FAILED tests/gis/test_dk65_k1_0220.py::test_tiles_of_k1_points - FileNotFound...
+FAILED tests/gis/test_dk65_k1_0220.py::test_generated_blocks_match_the_table
+FAILED tests/gis/test_dk65_k1_0220.py::test_k1_spacing_readings_within_tolerance
+FAILED tests/gis/test_dojgreen_0186.py::test_region_c_uses_none_of_it - Asser...
+FAILED tests/gis/test_dojgreen_0186.py::test_dojlidy_data_and_report - Assert...
+FAILED tests/gis/test_dojlidy_0179.py::test_dojlidy_overrides_applied - Asser...
+FAILED tests/gis/test_fab_not_tracked.py::test_fab_items_listed_in_licenses
+FAILED tests/gis/test_knyszyn_linden_study_0227.py::test_blueprint_is_deterministic_and_three_dimensional
+FAILED tests/gis/test_knyszyn_linden_study_0227.py::test_lod1_is_exact_subset_and_materials_are_existing
+FAILED tests/gis/test_knyszyn_linden_study_0227.py::test_study_is_opt_in_and_artifact_only
+FAILED tests/gis/test_knyszyn_linden_study_0227.py::test_r2_lod1_preserves_all_sectors_and_height_bands
+FAILED tests/gis/test_knyszyn_linden_study_0227.py::test_r3_preserves_dense_lod_subset_and_changes_contour
+FAILED tests/gis/test_knyszyn_willow_generator_0227.py::test_blueprint_is_deterministic_drooping_and_ground_clear
+FAILED tests/gis/test_knyszyn_willow_generator_0227.py::test_low_cards_are_exact_subset_and_use_existing_materials
+FAILED tests/gis/test_knyszyn_willow_generator_0227.py::test_willow_leaf_atlas_is_deterministic_transparent_and_sparse
+FAILED tests/gis/test_knyszyn_willow_generator_0227.py::test_upper_foliage_follows_branches_and_opening_is_willow_only
+FAILED tests/gis/test_knyszyn_willow_generator_0227.py::test_export_registration_is_explicitly_opt_in
+FAILED tests/gis/test_knyszynska_0208.py::test_two_powiaty_and_single_powiat_regions_are_unchanged
+FAILED tests/gis/test_knyszynska_0208.py::test_overrides_are_explained_and_target_existing_edges
+FAILED tests/gis/test_rail_0217.py::test_stage_is_opt_in - AssertionError: as...
+FAILED tests/gis/test_region_catalog_0267.py::test_check_passes_on_the_committed_catalog
+FAILED tests/gis/test_region_catalog_0267.py::test_refresh_replaces_stale_derived_fields_and_set
+FAILED tests/gis/test_ring_0231.py::test_authored_files_present_and_consistent[dw671-tykocin-02]
+FAILED tests/gis/test_ring_0231.py::test_authored_files_present_and_consistent[dw671-tykocin-03]
+FAILED tests/gis/test_road_consistency.py::test_tile_ratchet - AssertionError...
+FAILED tests/gis/test_road_fidelity.py::test_report_not_stale - AssertionErro...
+FAILED tests/gis/test_road_fidelity.py::test_report_lists_every_tracked_generator_module
+FAILED tests/gis/test_roundabout_0274.py::test_knyszyn_overrides_and_probe_are_consistent
+FAILED tests/gis/test_rural_xsec_0272.py::test_ortho_measurements_in_git_give_the_numbers_of_the_adr
+FAILED tests/gis/test_rynek_p1_0227.py::test_knyszyn_canopies_stand_apart_by_the_measured_gaps
+FAILED tests/gis/test_start_clear_0262.py::test_catalog_has_all_regions - Ass...
+FAILED tests/gis/test_streetscape.py::test_instances_reference_existing_prototypes
+FAILED tests/gis/test_tile_graph_0235.py::test_committed_graph_is_fresh - Ass...
+FAILED tests/gis/test_tile_graph_0235.py::test_non_adjacent_regions_have_no_link
+FAILED tests/gis/test_trees_0308.py::test_atlas_uvs_agree_between_generator_and_tree_builder
+FAILED tests/gis/test_trees_0308.py::test_crown_envelopes_are_closed_and_species_specific
+FAILED tests/gis/test_trees_0352.py::test_oak_crown_form_is_the_broadest_of_the_library
+FAILED tests/gis/test_truss_bridge_0320.py::test_czarniecki_hero_asset_budget_and_provenance
+FAILED tests/gis/test_unity_streetscape_materials.py::test_unity_streetscape_catalog_matches_generator
+FAILED tests/gis/test_village_street_0349.py::test_generated_entries_target_graph_edges[dw671-tykocin-03-15]
+FAILED tests/gis/test_village_street_0349.py::test_generated_entries_target_graph_edges[dw671-tykocin-04-2]
+FAILED tests/gis/test_village_street_0349.py::test_no_generated_sidewalks_on_the_open_road_tiles
+FAILED tests/gis/test_wave_offline.py::test_terrain_fallback_supplies_only_missing_nodes
+FAILED tests/gis/test_wave_preflight.py::test_wave_chain_records_baseline_before_any_write_and_rechecks_prepared_anchor
+FAILED tests/gis/test_world_v34.py::test_sign_faces_and_weathering - Assertio...
+FAILED tests/gis/test_yard_wear.py::test_hero_wall_is_weathered - FileNotFoun...
+ERROR tests/gis/test_fire_station_r7.py::test_new_geometry_keeps_two_low_slots_and_original_plant_budget
+ERROR tests/gis/test_fire_station_r7.py::test_gable_runoff_starts_at_curved_flashing_without_an_extra_material
+57 failed, 4975 passed, 157 skipped, 1 xfailed, 6 warnings, 2 errors in 5023.04s (1:23:43)
+seconds=5025.0837098; exit=1

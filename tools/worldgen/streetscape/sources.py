@@ -165,9 +165,10 @@ def extract_osm(bbox, pbf: Path, *, node_keys=None, parking_only=False) -> dict:
         return shapely.transform(g, lambda xy: np.column_stack(tr.transform(xy[:, 0], xy[:, 1])))
 
     nodes, ways, areas, parking_ways = [], [], [], []
+    kerbs = []
     fp = osmium.FileProcessor(str(pbf))
     if parking_only:
-        keys = ["highway"]
+        keys = ["highway", "barrier"]
         fp = fp.with_locations().with_filter(osmium.filter.EntityFilter(osmium.osm.WAY))
     elif node_keys is None:
         node_spec = OSM_NODE_KEYS
@@ -193,7 +194,9 @@ def extract_osm(bbox, pbf: Path, *, node_keys=None, parking_only=False) -> dict:
         elif obj.is_way():
             normal = not parking_only and _match(t, OSM_WAY_KEYS)
             parking_tags = {k: v for k, v in t if k.startswith("parking:")} if t.get("highway") else {}
-            if not normal and not parking_tags:
+            kerb = (t.get("barrier") == "kerb" and t.get("layer", "0") == "0"
+                    and t.get("bridge", "no") == t.get("tunnel", "no") == "no")
+            if not normal and not parking_tags and not kerb:
                 continue
             pts = _osm_way_points(obj)
             if len(pts) < 2:
@@ -201,9 +204,13 @@ def extract_osm(bbox, pbf: Path, *, node_keys=None, parking_only=False) -> dict:
             line = shapely.LineString(pts)
             if line.intersects(ll_box):
                 local = proj(line)
+                if kerb:
+                    kerbs.extend(g for g in _parts(local.intersection(tile)) if g.geom_type == "LineString")
                 if normal:
                     ways.extend(_clip_osm_way(obj.id, _tags(t), local, tile))
                 if parking_tags:
+                    if "half_on_kerb" in parking_tags.values():
+                        parking_tags.update((k, v) for k, v in t if k.startswith("sidewalk"))
                     grade = {k: t[k] for k in ("bridge", "tunnel") if k in t}
                     parking_ways.extend(_clip_osm_way(obj.id, {**_tags(t), **parking_tags, **grade},
                                                      local, tile, directed=True))
@@ -221,6 +228,13 @@ def extract_osm(bbox, pbf: Path, *, node_keys=None, parking_only=False) -> dict:
                 if part.geom_type == "Polygon" and part.area >= 4.0:
                     areas.append({"osm_id": obj.orig_id(), "osm_type": "way" if obj.from_way() else "relation",
                                   "part": k, "tags": _tags(t), "geometry": _round_geom(part.simplify(0.1))})
+    if kerbs:
+        tree = shapely.STRtree(kerbs)
+        for way in parking_ways:
+            if "half_on_kerb" in way["tags"].values():
+                axis = shapely.LineString(way["geometry"]["coordinates"])
+                ids = tree.query(axis, predicate="dwithin", distance=14.0)  # roadside_parking ray
+                way["kerbs"] = [_round_geom(kerbs[i]) for i in sorted(ids)]
     key = (lambda d: (d.get("osm_type", ""), d.get("osm_id", d.get("osm_way", d.get("osm_node"))), d.get("part", 0)))
     data = {"nodes": sorted(nodes, key=key), "ways": sorted(ways, key=key), "areas": sorted(areas, key=key)}
     if node_keys is None:

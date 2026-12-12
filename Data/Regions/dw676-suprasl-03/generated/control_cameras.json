@@ -1,0 +1,309 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0129",
+   "look_at": [
+    -883.253,
+    735.038,
+    150.26
+   ],
+   "note": "driver eye 2.5 m, control route s = 129 m of 772 m (unnamed)",
+   "pos": [
+    -926.897,
+    693.835,
+    150.888
+   ],
+   "route_s_m": 128.745,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0386",
+   "look_at": [
+    -692.423,
+    893.296,
+    148.703
+   ],
+   "note": "driver eye 2.5 m, control route s = 386 m of 772 m (unnamed)",
+   "pos": [
+    -742.333,
+    860.07,
+    150.542
+   ],
+   "route_s_m": 386.236,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0644",
+   "look_at": [
+    -456.768,
+    996.894,
+    144.813
+   ],
+   "note": "driver eye 2.5 m, control route s = 644 m of 772 m (unnamed)",
+   "pos": [
+    -511.266,
+    971.743,
+    147.541
+   ],
+   "route_s_m": 643.727,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_01_above",
+   "look_at": [
+    -803.741,
+    828.096,
+    148.7
+   ],
+   "note": "roundabout from ~40 m: ring_c:w518601629:5058489064-5693593641",
+   "pos": [
+    -733.741,
+    908.096,
+    190.7
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_02_above",
+   "look_at": [
+    -794.208,
+    822.891,
+    148.678
+   ],
+   "note": "roundabout from ~40 m: ring_c:w518601629:5058489067-5058489064",
+   "pos": [
+    -724.208,
+    902.891,
+    190.678
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_03_above",
+   "look_at": [
+    -791.665,
+    808.828,
+    148.638
+   ],
+   "note": "roundabout from ~40 m: ring_c:w518601629:5058489071-5058489067",
+   "pos": [
+    -721.665,
+    888.828,
+    190.638
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_04_above",
+   "look_at": [
+    -817.243,
+    803.564,
+    148.862
+   ],
+   "note": "roundabout from ~40 m: ring_c:w623402546:5058489074-5693610410",
+   "pos": [
+    -747.243,
+    883.564,
+    190.862
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_05_above",
+   "look_at": [
+    -813.487,
+    826.012,
+    148.769
+   ],
+   "note": "roundabout from ~40 m: ring_c:w623402547:5693593641-5058489078",
+   "pos": [
+    -743.487,
+    906.012,
+    190.769
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_06_above",
+   "look_at": [
+    -820.315,
+    816.284,
+    148.802
+   ],
+   "note": "roundabout from ~40 m: ring_c:w623402548:5058489078-5058489074",
+   "pos": [
+    -750.315,
+    896.284,
+    190.802
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 62.0,
+   "id": "dw676_zachod",
+   "look_at": [
+    -1044.604,
+    590.721,
+    143.278
+   ],
+   "note": "place camera: Obie jezdnie przy zachodnim szwie",
+   "pos": [
+    -968.0,
+    655.0,
+    150.27
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 62.0,
+   "id": "dw676_rondo",
+   "look_at": [
+    -764.686,
+    842.913,
+    144.557
+   ],
+   "note": "place camera: Wlot zachodni na rondo DW676",
+   "pos": [
+    -839.0,
+    776.0,
+    151.55
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 62.0,
+   "id": "dw676_polnoc",
+   "look_at": [
+    -366.195,
+    1051.992,
+    138.978
+   ],
+   "note": "place camera: DW676 w kierunku Supraśla",
+   "pos": [
+    -451.0,
+    999.0,
+    145.97
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 62.0,
+   "id": "karakule_polnoc",
+   "look_at": [
+    600.202,
+    1084.969,
+    126.418
+   ],
+   "note": "place camera: Karakule przy północnym szwie",
+   "pos": [
+    566.0,
+    991.0,
+    133.41
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 62.0,
+   "id": "karakule_poludnie",
+   "look_at": [
+    102.635,
+    -1085.481,
+    156.297
+   ],
+   "note": "place camera: Karakule w stronę Bagnówki–Sowlan",
+   "pos": [
+    120.0,
+    -987.0,
+    163.29
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 298.074,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    609.289,
+    148.934
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -995.737,
+    634.69,
+    149.415
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    630.409,
+    144.987
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    986.119,
+    633.415,
+    144.624
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    127.67,
+    -1023.0,
+    163.269
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    155.918,
+    -998.582,
+    163.411
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    -393.592,
+    1023.0,
+    144.454
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -428.513,
+    1009.017,
+    145.018
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "dw676-suprasl-03",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

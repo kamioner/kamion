@@ -761,5 +761,109 @@
         }
       }
     ]
+  },
+  "offline_review_g8": {
+    "task": "codex-g8-rozpoznanie-s25",
+    "review_date": "2026-12-12",
+    "reviewed_state": "Blender 4.2 EEVEE High clear / overcast, wybrane instancje GLB",
+    "unity_win64": "UNVERIFIED",
+    "world_git_sha": "UNVERIFIED",
+    "world_manifest_sha256": "4ef317f4cdde43090d0e279122fb16aabbb563ab71ad6cae29312fbcbb938685",
+    "inputs_sha256": "78592b124c63a2e717565cdd090db6442da8e47adac48976fc7f6ef00b54aa42",
+    "cameras_sha256": "fb552a72735d0c5a37f5e26d2c5148891f34d7e088d5a11b4f3d18ea7482c1b5",
+    "evidence": "artifacts/codex-g8-rozpoznanie-s25/",
+    "assessments": [
+      {
+        "camera": "sbs-g3-a-149248627179406",
+        "checkout_git_sha": "5f339cafc69bb23be490a7b3b94661e855c51e9a",
+        "captured_at": "2020-08-15",
+        "result": "PARTIAL",
+        "pose": "Krawężnik i zbieg pomostu zbliżone. Słup bliższej tablicy przesunięty w prawo względem zdjęcia.",
+        "object": "Dwie tablice w osi widzenia. Na zdjęciu widać fragment na tle balustrady. Przypisanie do instancji i błąd skali UNVERIFIED.",
+        "reference_png": "149248-ref.png",
+        "renders": {
+          "clear": {
+            "png": "149248-High-clear.png",
+            "sha256": "44a475635e40356714e3378c581d7db94ae47147f87c9745f263f5b361add8be"
+          },
+          "overcast": {
+            "png": "149248-High-overcast.png",
+            "sha256": "93fd5ac07d5e2b749fe0a3aa5741f2240f078fcf289f944328fb06590210f282"
+          }
+        },
+        "reference_sha256": "27ff4402ab74f9dc7ae9382fb54029d5c9bf2f504034e66c8805674dc85151b2",
+        "width_fraction": {
+          "method": "WORKING_VALUE, obrys w pikselach / 720, oba stany",
+          "reference_fragment": 0.01111,
+          "render_near": 0.07639,
+          "render_far": 0.02361
+        }
+      },
+      {
+        "camera": "sbs-g3-a-1259231227807789",
+        "checkout_git_sha": "5f339cafc69bb23be490a7b3b94661e855c51e9a",
+        "captured_at": "2020-08-15",
+        "result": "PARTIAL",
+        "pose": "Bariera przy lewej krawędzi wypada wyżej, a koniec pomostu dalej w prawo niż na zdjęciu.",
+        "object": "Bliska podpora widoczna po lewej, częściowo zasłonięta barierą. Zlewa się z cieniem pomostu. Brak podstaw do stwierdzenia braku podpory.",
+        "reference_png": "1259231-ref.png",
+        "renders": {
+          "clear": {
+            "png": "1259231-High-clear.png",
+            "sha256": "a1d6ed9a8a868dd413609098d165aa5d9b11977f770cd4009b6d618e98f741cf"
+          },
+          "overcast": {
+            "png": "1259231-High-overcast.png",
+            "sha256": "ce82dad2b4ab469fb642da816d305fc010f44974cb50b6f9127f5c5780ea32b5"
+          }
+        },
+        "reference_sha256": "c64d21fa50aec14e29b99c8377ff2ad8721abbd32330570588d0b95ecbbf59f3"
+      },
+      {
+        "camera": "sbs-g3-b-962702164479831",
+        "checkout_git_sha": "5f339cafc69bb23be490a7b3b94661e855c51e9a",
+        "captured_at": "2020-08-15",
+        "result": "PARTIAL",
+        "pose": "Latarnia dwuramienna blisko środka po prawej w obu kadrach. Dolna krawędź bariery wypada wyżej na renderze.",
+        "object": "Bariera po lewej stronie pasa, przed latarnią w obu kadrach. Nie widać odwrócenia strony. Przebieg i rozstaw słupków różnią się wizualnie.",
+        "reference_png": "962702-ref.png",
+        "renders": {
+          "clear": {
+            "png": "962702-High-clear.png",
+            "sha256": "1ce1efeddc3236573ad4d1822739f349ad62ea7c1df5689eceeecc7ec16097e2"
+          },
+          "overcast": {
+            "png": "962702-High-overcast.png",
+            "sha256": "2647f1b65f11f31aa86840313958d89587cb5f9cbb2fe6dc74979c195abca66c"
+          }
+        },
+        "reference_sha256": "f61771ebbfaec68821b10a53f34d44ea63dc238a07d6d8ed7e55607478432a53"
+      },
+      {
+        "camera": "sbs-g3-b-4312632558767412",
+        "checkout_git_sha": "5f339cafc69bb23be490a7b3b94661e855c51e9a",
+        "captured_at": "2020-08-15",
+        "result": "PARTIAL",
+        "pose": "Zespół znaków blisko 1/3 szerokości w obu kadrach. D-1 wypada niżej na renderze.",
+        "object": "Lico widoczne ukośnie nad A-7. Tarcza mniejsza niż na zdjęciu. Przyczyna i dokładny kąt UNVERIFIED.",
+        "reference_png": "4312632-ref.png",
+        "renders": {
+          "clear": {
+            "png": "4312632-High-clear.png",
+            "sha256": "cc46653f5380603ce8cf5ac04b6a07995378d115af2d6acc746ce829b0e0ae47"
+          },
+          "overcast": {
+            "png": "4312632-High-overcast.png",
+            "sha256": "9ec29f8c588290a15aeb034ea46332bf173c1e1f62f45310f0d71d4a923dac1b"
+          }
+        },
+        "reference_sha256": "95192964d85f75e249547f5acb217598ab9e91c656f54df7394f0b4760da5059",
+        "d1_visible_side": {
+          "reference": "lico",
+          "clear": "lico",
+          "overcast": "lico"
+        }
+      }
+    ]
   }
 }

@@ -1,0 +1,23 @@
+0 region 00:03:38.7068038
+check wgpy.cmd -B -u tools/worldgen/roads/build_world.py --region bialystok-skorupy --check-route
+0 check 00:00:10.6566109
+world wgpy.cmd -B -u tools/worldgen/roads/build_world.py --region bialystok-skorupy --context --refresh-restrictions
+0 world 02:08:24.4291489
+export wgpy.cmd -B -u scripts/export-route.py --region bialystok-skorupy
+0 export 00:00:20.3320098
+budgets wgpy.cmd -B -u -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+0 budgets 00:02:31.3450667
+qa wgpy.cmd -B -u -c import sys,pathlib;sys.path.insert(0,'tools/worldgen');import qa_report as q;q.OUT=pathlib.Path('artifacts/bialystok-skorupy');q.main() --region bialystok-skorupy
+0 qa 00:00:19.0823614
+views wgpy.cmd -B -u tools/worldgen/qa/junction_topview.py --region bialystok-skorupy --out artifacts/bialystok-skorupy/junctions --px 650
+0 views 00:00:35.1918234
+edges wgpy.cmd -B -u tools/worldgen/qa/edge_closures_check.py bialystok-skorupy
+0 edges 00:00:00.5884043
+obstacles wgpy.cmd -B -u tools/worldgen/qa/route_obstacles.py --tiles bialystok-skorupy --out artifacts/bialystok-skorupy/route_obstacles.json
+0 obstacles 00:00:15.2776065
+seams wgpy.cmd -B -u tools/worldgen/qa/seams.py --tiles bialystok-skorupy,bialystok-mickiewicza --json artifacts/bialystok-skorupy/seam-west.json --md artifacts/bialystok-skorupy/seam-west.md
+0 seams 00:02:49.6477843
+gis wgpy.cmd -B -u -m pytest -q tests/gis/test_seam_z.py tests/gis/test_seams_0224.py tests/gis/test_seam_service_road_s25.py
+0 gis 00:04:19.3797034
+south wgpy.cmd -B -u artifacts/bialystok-skorupy/south.py
+0 south 00:01:57.3543742

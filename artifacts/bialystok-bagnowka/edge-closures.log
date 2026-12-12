@@ -1,0 +1,7 @@
+wgpy.cmd -B tools/worldgen/qa/edge_closures_check.py bialystok-bagnowka
+207883131 residential [781158.4, 597247.0] | 210356572 residential [781167.3, 597247.0]  gap 0.0 m, heading diff 91 deg crossing: cut by ResolveClosures
+210081055 residential [781067.0, 596740.9] | 299845285 residential [781067.0, 596764.6]  gap 0.03 m, heading diff 85 deg crossing: cut by ResolveClosures
+532791883 tertiary [781554.5, 595199.0] | 542953703 residential [781548.2, 595199.0]  gap 0.0 m, heading diff 134 deg crossing: cut by ResolveClosures
+542953705 tertiary [781570.0, 595199.0] | 623065485 tertiary [781562.2, 595199.0]  gap 0.0 m, heading diff 70 deg crossing: cut by ResolveClosures
+bialystok-bagnowka: 4 suspect pair(s) before ResolveClosures
+exit=1 seconds=0.5450213

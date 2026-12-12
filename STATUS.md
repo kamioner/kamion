@@ -7322,30 +7322,31 @@ Dalej: & 'C:/Program Files/Blender Foundation/Blender 4.2/blender.exe' -b --fact
 B-066 | 3b018e1bc. 77 PASS po zmianie. check_export PASS z przypiętym AO, próbny AO FAIL SHA. VQA/Win64 UNVERIFIED, brak prefabu. Raport i PNG w artifacts/codex-g6-chwyt-kierownicy-s25.
 Dalej: & 'C:/Program Files/Blender Foundation/Blender 4.2/blender.exe' -b --factory-startup --python-exit-code 1 --python tools/blender/truck/interior/check_export.py -- --manifest artifacts/codex-g6-chwyt-kierownicy-s25/export/pinned.json
 
-## codex-bialystok-integ2-s25 · inwentaryzacja
-32 katalogi, brak lokalnych scen. Osiem ADR miejskich 0361–0385 w tej bazie.
-Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-bialystok-integ2-s25
+Triage7 | 85a82251a, 253 wiersze backlogu, 90 różnych ID wyłączonych z fal 1–6. Sprawdzono późniejsze scalenia fizyki i kabiny.
+Dalej: rg -n 'B-150|B-179|B-244|B-246' docs/owner/BACKLOG-S21.md
 
-## Białystok 2 · szwy ADR 0224
-25 grafów, 27 par, 345 przecięć, 9 FAIL w 4 parach. Szczegóły w seams.md.
-Dalej: pwsh scripts/visual-qa.ps1 -Scene Boot -Tier High -Lighting clear (po uzyskaniu slotu).
+Triage7 | 15 kart, 31 istniejących ścieżek, 0 kolizji, GIS 77 PASS w 85,08 s. Bez zmian gry.
+Dalej: Get-ChildItem artifacts/codex-game-triage7-s25/zadania/*.md
 
-## Białystok 2 · katalog
-Zaadaptowano lokalnie wcześniejszy wariant 0ea73e5d3. 16 aktywnych, 25 oczekujących, 49 styków do kontroli tras. Boot przed 8 PNG.
-Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
+Triage7 | Karty e50d1cdc0, raport i log. Zgodność SHA 17 plików w katalogu dowodów. Unity i PNG poza triage.
+Dalej: git diff --stat 85a82251a codex-game-triage7-s25
 
-## Białystok 2 · GIS
-Naprawiono odświeżanie kopii katalogu. 267 PASS w powtórce z budżetami. Pozostają dwa FAIL DW678 jak w rundzie 1.
-Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter RegionSelect
+R309 | main aktualny, bez odrębnego WIP. B-996 scalone (8a96a2017). Audyt rejestracji Białegostoku.
+Dalej: Get-Content scripts/export-region-catalog.py | Select-Object -Skip 237 -First 28
 
-## Białystok 2 · kontrola menu i kandydatów
-Boot 8/8 par identycznych. EditMode 25/26, rozdzielono trasy offline i aktywne. CSV wskazuje brakujące grafy dla 39 par.
-Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter RegionSelect
+R309 | sync_city przyjęło 3 błędne niepuste manifesty na 3. Zapisano próbę i pomiar.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
 
-## Białystok 2 · karty
-RegionSelect 26/26 Win64 EditMode, wariant 2/2. 25 kart dla 22 kandydatów miasta i trzech czynnych sąsiadów z FAIL.
-Dalej: Get-Content artifacts/codex-bialystok-integ2-s25/tabela.md
+R309 | B-997 do zlecenia, wyniki w raporcie. 79 testów OK, brak kafli do odświeżenia.
+Dalej: Get-Content artifacts/codex-backlog-r309-s25/WYNIKI.md
 
-## Białystok 2 · raport
-WYNIKI.md i dowody przekazane. Nie aktywowano nowych tras. Sloty zwolnione.
-Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-bialystok-integ2-s25/WYNIKI.md
+B-032 | Sprawdzono ADR i GATE-3. Są trzy archiwalne zestawy Blender High. Brak lokalnej sceny C i prefabu Tractor4x2_TRAKT.
+Następnie: Get-FileHash C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b032-sbs-s25/*-po-*.png
+B-032 | Obejrzano 4 × 2 pary Blender High, referencje 4/4 SHA zgodne. Osobny offline_review_g8, D51 bez zmian.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_sbs_report.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-032 | 203/203 testy zielone. Raport i PNG w artifacts/codex-g8-rozpoznanie-s25. Win64 UNVERIFIED.
+Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g8-rozpoznanie-s25/WYNIKI.md
+
+## Białystok 2 · scalenie fd1eb26bd
+Zachowano rozszerzenia obu rund, eksport CSV i kontrola katalogu OK.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py

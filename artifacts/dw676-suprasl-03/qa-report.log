@@ -1,0 +1,143 @@
+{
+ "terrain": {
+  "max": 166.14,
+  "mean": 147.471,
+  "min": 129.37,
+  "missing_samples": 0,
+  "slope_deg_p50": 3.05,
+  "slope_deg_p99": 17.48,
+  "route_ground_min_max_m": [
+   142.33,
+   149.19
+  ]
+ },
+ "buildings": {
+  "count": 728,
+  "height_source": {
+   "bdot10k_storeys": 145,
+   "gugik_lod1_2024": 422,
+   "default": 125,
+   "osm_levels": 36
+  },
+  "footprint_source": {
+   "bdot10k": 568,
+   "osm": 160
+  },
+  "roof_only": 0,
+  "lod1_minus_lod2_m": {
+   "n": 219,
+   "p10": -2.33,
+   "p50": -1.62,
+   "p90": -1.04
+  },
+  "height_m": {
+   "p50": 6.0,
+   "max": 11.13
+  }
+ }
+}
+[
+ {
+  "edge": "w81710297:2099033861-2099033524",
+  "name": "Karakule",
+  "highway": "tertiary",
+  "samples": 53,
+  "offset_median_m": 6.12,
+  "offset_iqr_m": 6.75,
+  "pavement_width_median_m": 16.5,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.0,
+  "bdot10k_width_m": 5.6,
+  "mid": [
+   784617.3,
+   598037.2
+  ]
+ },
+ {
+  "edge": "w81710297:2098997344-952103984",
+  "name": "Karakule",
+  "highway": "tertiary",
+  "samples": 11,
+  "offset_median_m": 8.25,
+  "offset_iqr_m": 3.31,
+  "pavement_width_median_m": 16.5,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.25,
+  "bdot10k_width_m": 5.6,
+  "mid": [
+   784725.8,
+   599229.7
+  ]
+ },
+ {
+  "edge": "w305071598:952103938-3097104450",
+  "name": "Karakule",
+  "highway": "tertiary",
+  "samples": 27,
+  "offset_median_m": 5.88,
+  "offset_iqr_m": 10.12,
+  "pavement_width_median_m": 20.2,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.33,
+  "bdot10k_width_m": 5.5,
+  "mid": [
+   784331.3,
+   597305.5
+  ]
+ },
+ {
+  "edge": "w81710297:2099033978-2099033885",
+  "name": "Karakule",
+  "highway": "tertiary",
+  "samples": 31,
+  "offset_median_m": 6.88,
+  "offset_iqr_m": 6.06,
+  "pavement_width_median_m": 17.5,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.18,
+  "bdot10k_width_m": 5.6,
+  "mid": [
+   784652.1,
+   598493.5
+  ]
+ },
+ {
+  "edge": "w1455524941:13348336261-13362290332",
+  "name": "Karakule",
+  "highway": "tertiary",
+  "samples": 5,
+  "offset_median_m": -5.75,
+  "offset_iqr_m": 9.62,
+  "pavement_width_median_m": 28.5,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.41,
+  "bdot10k_width_m": 5.6,
+  "mid": [
+   784520.2,
+   597613.4
+  ]
+ },
+ {
+  "edge": "w350968544:7089652449-5058478747",
+  "name": null,
+  "highway": "secondary",
+  "samples": 53,
+  "offset_median_m": 8.88,
+  "offset_iqr_m": 4.38,
+  "pavement_width_median_m": 19.2,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.26,
+  "bdot10k_width_m": 6.0,
+  "mid": [
+   783599.3,
+   599232.2
+  ]
+ }
+]
+{'dw676-suprasl-03_hillshade_roads.png': 362623, 'dw676-suprasl-03_buildings_height_source.png': 155790, 'dw676-suprasl-03_roads_confidence.png': 124018, 'dw676-suprasl-03_ortho_alignment.png': 260204}

@@ -88,3 +88,19 @@ def test_putry_glazing_has_a_dark_base_and_spares_other_noise_walls():
     r, g, b = tinted["color"]
     assert g > max(r, b)
     assert tinted["blend"] and 0 < tinted["alpha"] < 1
+    # RegionImporter selects World Car Glass by shader and enables _SCREEN_SHEET
+    # only when the screen dictionary survives export.
+    assert tinted["shader"] == "car_glass"
+    assert isinstance(tinted["screen"], dict)
+    for panel in ("noise_panel_dark", "noise_panel"):
+        assert not materials.M[panel].get("blend", False)
+
+    # Same BDOT geometry without the local glazing zones is the opaque control.
+    control = MeshBuf()
+    furniture.noise_barriers(furniture.Lin(control, lambda e, n: np.zeros_like(e)),
+                             src, origin, None, {}, overrides=[])
+    for ident in affected:
+        parts = [p for p in control.parts if p.src == f"bdot:{ident}"]
+        assert not any(p.mat == "noise_glass" for p in parts)
+        assert any(p.mat == "noise_panel_dark" and
+                   p.V[:, 2].max() == pytest.approx(standards.NOISE_BARRIER_H) for p in parts)

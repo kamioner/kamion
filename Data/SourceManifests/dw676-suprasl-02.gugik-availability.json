@@ -1,0 +1,137 @@
+{
+  "region": "dw676-suprasl-02",
+  "datasets": {
+    "NMT": "wave-offline-nmt-dw676-suprasl-02",
+    "ORTO": "wave-offline-orto-dw676-suprasl-02"
+  },
+  "products": {
+    "NMT": [
+      {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/83271/83271_1746290_N-34-107-A-d-4-3.asc",
+        "godlo": "N-34-107-A-d-4-3",
+        "akt_data": "2025-04-18",
+        "akt_rok": "2025",
+        "char_przestrz": "1.00 m",
+        "uklad_xy": "PL-1992",
+        "uklad_h": "PL-EVRF2007-NH",
+        "blad_sr_wys": "0.09",
+        "blad_sr_syt": "0.15",
+        "format": "ARC/INFO ASCII GRID",
+        "dt_pzgik": "2025-11-19",
+        "local_path": "Data/raw/gugik/gugik-nmt-2025-bialystok-wygoda/83271_1746290_N-34-107-A-d-4-3.asc",
+        "sha256": "34f8a1eeb42b816cce12af19b4bbb47c02e99c1b1d3ef0eef689751183dff0cc",
+        "size_bytes": 37367777,
+        "downloaded_utc": "2026-11-16T18:14:59+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/83271/83271_1746291_N-34-107-A-d-4-4.asc",
+        "godlo": "N-34-107-A-d-4-4",
+        "akt_data": "2025-04-18",
+        "akt_rok": "2025",
+        "char_przestrz": "1.00 m",
+        "uklad_xy": "PL-1992",
+        "uklad_h": "PL-EVRF2007-NH",
+        "blad_sr_wys": "0.09",
+        "blad_sr_syt": "0.15",
+        "format": "ARC/INFO ASCII GRID",
+        "dt_pzgik": "2025-11-19",
+        "size_bytes": 37381247,
+        "local_path": "Data/raw/gugik/gugik-nmt-2025-d67-etap4/83271_1746291_N-34-107-A-d-4-4.asc",
+        "sha256": "e6a00c9d3c804180ccfb4c7f047af0b0fbdc863c542cd19cae8af96ae877a269",
+        "downloaded_utc": "2026-11-30T19:47:15+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/83271/83271_1746303_N-34-107-C-b-2-1.asc",
+        "godlo": "N-34-107-C-b-2-1",
+        "akt_data": "2025-04-18",
+        "akt_rok": "2025",
+        "char_przestrz": "1.00 m",
+        "uklad_xy": "PL-1992",
+        "uklad_h": "PL-EVRF2007-NH",
+        "blad_sr_wys": "0.09",
+        "blad_sr_syt": "0.15",
+        "format": "ARC/INFO ASCII GRID",
+        "dt_pzgik": "2025-11-19",
+        "local_path": "Data/raw/gugik/gugik-nmt-2025-bialystok-bojary/83271_1746303_N-34-107-C-b-2-1.asc",
+        "sha256": "04f6695a621e130e436217a20d568dbf4c86bd7eed2780564a7e956c18a4beac",
+        "size_bytes": 37369663,
+        "downloaded_utc": "2026-11-16T18:18:26+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/83271/83271_1746304_N-34-107-C-b-2-2.asc",
+        "godlo": "N-34-107-C-b-2-2",
+        "akt_data": "2025-04-18",
+        "akt_rok": "2025",
+        "char_przestrz": "1.00 m",
+        "uklad_xy": "PL-1992",
+        "uklad_h": "PL-EVRF2007-NH",
+        "blad_sr_wys": "0.09",
+        "blad_sr_syt": "0.15",
+        "format": "ARC/INFO ASCII GRID",
+        "dt_pzgik": "2025-11-19",
+        "size_bytes": 37397787,
+        "local_path": "Data/raw/gugik/gugik-nmt-2025-d67-etap4/83271_1746304_N-34-107-C-b-2-2.asc",
+        "sha256": "e3dbfa66d05f6d658cdd0d45ba8d7798e62b253107307fc181ac1673752c71cc",
+        "downloaded_utc": "2026-11-30T19:47:30+00:00"
+      }
+    ],
+    "ORTO": [
+      {
+        "url": "https://opendata.geoportal.gov.pl/ortofotomapa/76751/76751_1151576_N-34-107-A-d-4-3.tif",
+        "godlo": "N-34-107-A-d-4-3",
+        "akt_data": "2022-08-27",
+        "akt_rok": "2022",
+        "piksel": "0.25",
+        "kolor": "RGB",
+        "uklad_xy": "PL-1992",
+        "dt_pzgik": "2023-02-08",
+        "local_path": "Data/raw/gugik/gugik-orto-2022-rgb-0p25-bialystok-wygoda/76751_1151576_N-34-107-A-d-4-3.tif",
+        "sha256": "cbd297b42f5111d050cdd2c91d0cb5f80cbc405385096a02a455c2ee452bb399",
+        "size_bytes": 52934926,
+        "downloaded_utc": "2026-11-16T18:16:10+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81427/81427_1393379_N-34-107-A-d-4-4.tif",
+        "godlo": "N-34-107-A-d-4-4",
+        "akt_data": "2024-05-26",
+        "akt_rok": "2024",
+        "piksel": "0.25",
+        "kolor": "RGB",
+        "uklad_xy": "PL-1992",
+        "dt_pzgik": "2025-04-09",
+        "size_bytes": 40069204,
+        "local_path": "Data/raw/gugik/gugik-orto-2024-rgb-0p25-d67-etap4/81427_1393379_N-34-107-A-d-4-4.tif",
+        "sha256": "fd13030d211c6699d1120ddf3b1cfb0ae3dd9059de42611ee0c7475557380eef",
+        "downloaded_utc": "2026-11-30T19:50:35+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81427/81427_1393450_N-34-107-C-b-2-1.tif",
+        "godlo": "N-34-107-C-b-2-1",
+        "akt_data": "2024-05-27",
+        "akt_rok": "2024",
+        "piksel": "0.25",
+        "kolor": "RGB",
+        "uklad_xy": "PL-1992",
+        "dt_pzgik": "2025-04-09",
+        "local_path": "Data/raw/gugik/gugik-orto-2024-rgb-0p25-bialystok-bojary/81427_1393450_N-34-107-C-b-2-1.tif",
+        "sha256": "2c81c4966172329109c287e99f975b7379a434f44e2026328b476650b7929087",
+        "size_bytes": 47661364,
+        "downloaded_utc": "2026-11-16T18:19:32+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81427/81427_1393451_N-34-107-C-b-2-2.tif",
+        "godlo": "N-34-107-C-b-2-2",
+        "akt_data": "2024-05-26",
+        "akt_rok": "2024",
+        "piksel": "0.25",
+        "kolor": "RGB",
+        "uklad_xy": "PL-1992",
+        "dt_pzgik": "2025-04-09",
+        "size_bytes": 41044414,
+        "local_path": "Data/raw/gugik/gugik-orto-2024-rgb-0p25-d67-etap4/81427_1393451_N-34-107-C-b-2-2.tif",
+        "sha256": "af4fa1fd9a42cc5cf231395a324706e3a6d4bb641284955f6f90506b6c0e0cd1",
+        "downloaded_utc": "2026-11-30T19:50:11+00:00"
+      }
+    ]
+  }
+}

@@ -20,7 +20,8 @@ namespace Game.UI
         public int Lighting { get; private set; }
         public string LightingId => LightingIds[Lighting];
         public string Tier => QualityTiers.Current;
-        public int Fps => Application.targetFrameRate > 0 ? Application.targetFrameRate : 30;
+        // FramePacing.Map uses -1 for VSync and uncapped. Neither selects a quick cap.
+        public int Fps => Application.targetFrameRate;
 
         public static StartMenuOptions Load()
         {

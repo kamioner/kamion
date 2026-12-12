@@ -49,9 +49,84 @@ namespace Game.Tests
             {
                 var t = Resources.Load<Texture2D>(n);
                 Assert.IsNotNull(t, n);
+                var id = Resources.Load<Texture2D>(n.Substring(0, n.Length - 1) + "Id");
+                Assert.AreEqual(id.width * 2, t.width);
+                Assert.AreEqual(id.height * 2, t.height);
                 Assert.Greater(t.mipmapCount, 1, n + ": transmission needs mips (no shimmer)");
             }
             Assert.IsNotNull(Resources.Load<Material>("Night/M_LampGlare"));
+        }
+
+        [Test]
+        public void OfficeMask_UsesWindowHashClockAndOpaquePaneVeto()
+        {
+            if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
+                Assert.Ignore("Office mask requires a graphics device.");
+
+            // Compare on GPU so hash rounding follows the same backend as the production include.
+            const string source = @"Shader ""Hidden/Kamion/Tests/OfficeMask"" {
+SubShader { Pass {
+    ZTest Always Cull Off ZWrite Off
+    HLSLPROGRAM
+    #pragma target 4.5
+    #pragma vertex vert_img
+    #pragma fragment frag
+    #include ""UnityCG.cginc""
+    #define _NIGHTWIN 1
+    #include ""Assets/_Project/Rendering/Shaders/KamionNightWindows.hlsl""
+    #ifndef LOAD_TEXTURE2D
+    #define LOAD_TEXTURE2D(tex, pos) tex.Load(int3(pos, 0))
+    #endif
+    Texture2D _KamionNightAtlasT, _KamionNightFarT;
+    float4 frag(v2f_img i) : SV_Target
+    {
+        float2 cell = floor(i.pos.xy);
+        float3 anchor = float3((cell.x + 0.5) * 1.5, (cell.y + 0.5) * 3.3, 3.5);
+        float2 auv = float2(0.25, 0.25);
+        float4 ts = float4(1,1,1,1);
+        bool farRows = false;
+        float lit = KamionNightWindow(anchor, 3.0, 0.5, 0.0, float3(1,1,1)).r;
+        farRows = true;
+        float gap = KamionNightWindow(anchor, 3.0, 0.5, 0.0, float3(1,1,1)).r;
+        return float4(lit > 0, KamionNwHash(floor(anchor), 1.0) < _KamionWindows.y, gap > 0, 1);
+    }
+    ENDHLSL
+} } }";
+            var shader = UnityEditor.ShaderUtil.CreateShaderAsset(source, false);
+            var material = new Material(shader);
+            var previous = RenderTexture.active;
+            var target = RenderTexture.GetTemporary(16, 128, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
+            var pixels = new Texture2D(16, 128, TextureFormat.RGBA32, false, true);
+            try
+            {
+                material.SetTexture("_KamionNightAtlasT", Texture2D.whiteTexture);
+                material.SetTexture("_KamionNightFarT", Texture2D.blackTexture);
+                material.SetVector("_KamionWindowsLum", Vector4.one);
+                foreach (float share in new[] { 0f, NightWindows.OfficeShareAtHour(22f), NightWindows.OfficeShareAtHour(16f) })
+                {
+                    material.SetVector("_KamionWindows", new Vector4(0, share, 0, 0));
+                    Graphics.Blit(null, target, material);
+                    RenderTexture.active = target;
+                    pixels.ReadPixels(new Rect(0, 0, 16, 128), 0, 0);
+                    int lit = 0;
+                    foreach (var pixel in pixels.GetPixels32())
+                    {
+                        Assert.AreEqual(pixel.g, pixel.r, "office decision must follow the window hash");
+                        Assert.AreEqual(0, pixel.b, "opaque pane with nonzero filtered transmission");
+                        if (pixel.r > 0) lit++;
+                    }
+                    if (share > 0) Assert.That(lit, Is.InRange(1, pixels.width * pixels.height - 1));
+                    else Assert.Zero(lit);
+                }
+            }
+            finally
+            {
+                RenderTexture.active = previous;
+                RenderTexture.ReleaseTemporary(target);
+                Object.DestroyImmediate(pixels);
+                Object.DestroyImmediate(material);
+                Object.DestroyImmediate(shader);
+            }
         }
 
         [Test]
