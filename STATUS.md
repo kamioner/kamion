@@ -7305,3 +7305,5 @@ Baza 556f1c590. Wykluczono 75 przydziałów z pięciu tabel. Sprawdzono luki GPS
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 Bramki GIS na bazie bez zmian gry — 77/77, 114,77 s. Log w artifacts/codex-game-triage6-s25/budzety.txt.
 Następny krok — rg -n 'FlagHgvTimed|FirstBrake' game/Assets/_Project tools/physics-runner/Sim
+Gotowe 15 kart w artifacts/codex-game-triage6-s25/zadania. Pliki istniejące i nowe sprawdzone względem bazy.
+Następny krok — Get-ChildItem artifacts/codex-game-triage6-s25/zadania/*.md | Measure-Object
