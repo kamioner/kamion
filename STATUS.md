@@ -7367,3 +7367,5 @@ Następny krok dla lidera: pwsh -NoProfile -File artifacts/codex-g9-auta-s25/pro
 ### research-bialystok-ulice-s25 — inwentaryzacja
 40 katalogów, 30 tras startowych, wśród nich 10 bez refs. Zakres według obecności trasy.
 Następnie: Get-ChildItem Data/Regions/bialystok-*/route_start.json,Data/Regions/dw676-*/route_start.json
+Wygenerowano 90 zdjęć GUGiK i 30 SOURCES.md. Obejrzano trzy plansze PNG. Dwie krótkie trasy mają zmienny rozmiar pola.
+Następnie: Get-ChildItem research/refs-*/extra/SOURCES.md | Select-String '^## '
