@@ -29,3 +29,6 @@
 
 - EditMode 19/20, błąd odtwarzania zniszczonego obiektu ustawień. Teraz przełączana wyłącznie flaga w pamięci. Menu 1/1, budżety 77/77. VQA po: ten sam wyjątek.
 - Następna komenda pod slotem heavy: pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter StartupPersistenceTests
+
+- EditMode 20/20, menu 1/1, budżety 77/77, trzy PNG obejrzane. Jazda i VQA UNVERIFIED, szczegóły w raporcie.
+- Następna komenda lidera po imporcie pod slotem heavy: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -BuildTarget Win64 -Tier High -Lighting clear -Cameras cab-view-b-fov70 -Width 960 -Height 540 -OutputDir artifacts/codex-game-triage-s25/s25-zapis-przypisan/odbior-clear
