@@ -7351,3 +7351,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g8-ply
 
 B-149 · GIS 162 PASS / 4 FAIL tylko w test_city_budget_s25.py. Slot zwolniony.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g8-plynnosc-s25
+
+B-149 · Win64 PlayMode PASS 1/1, 0 GC.Alloc w 60 renderach. Player i VQA UNVERIFIED. Slot zwolniony.
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g8-plynnosc-s25\WYNIKI.md -Encoding utf8
