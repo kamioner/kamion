@@ -378,7 +378,9 @@ namespace Game.UI.Navigation
             else if (!m_Nav.HasPin) { title = NavText.TapHint; }
             else if (route)
             {
-                timed = m_Nav.Trip?.HasTimedHgv ?? NavTrip.UsesTimedHgv(m_Nav.Graph, m_DisplayedPath);
+                // A new pin can be selected before the local path is recalculated.
+                timed = m_Nav.Trip?.HasTimedHgv ?? (m_DisplayedPath.Destination == m_Nav.PinOnRoad &&
+                    NavTrip.UsesTimedHgv(m_Nav.Graph, m_DisplayedPath));
                 title = NavText.Destination + ": " + NavLayout.Abbreviate(dest);
                 if (m_Nav.Trip != null)
                 {

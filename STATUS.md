@@ -7314,3 +7314,5 @@ B-101 | HEAD = main 37ae4ff05, brak prefabu Tractor4x2_TRAKT, VQA UNVERIFIED. AD
 Dalej: rg 'Edge' game/Assets/_Project/Core/Navigation/RoutePlanner.cs
 B-101 | Składanie trasy sprawdza flagi lokalne, pełna mapa ma osobny tekst o dynamicznej wysokości. Planer bez zmian.
 Dalej: rg 'SyntheticCargo' game/Assets/_Project/Tests/PlayMode/NavTripTests.cs
+B-101 | 2 testy syntetyczne, GIS 77/77 w 99,17 s. Dla lokalnej pinezki pomijam starą trasę po zmianie celu.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g6-warunek-hgv-s25
