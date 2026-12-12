@@ -7280,3 +7280,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### tile-bialystok-pieczurki-s25
 - Przebudowa z regułą dachów i eksport OK. Budżety 77/77.
 - Następny krok: Get-Content artifacts/bialystok-pieczurki/gis-final.log -Tail 5
+
+### tile-bialystok-pieczurki-s25 — przekazanie offline
+- 4998 PASS, 26 FAIL GIS. 20 powtórzonych bez kafla, 5 integracyjnych, 1 brak DK65. SHA kopii derived OK. Raport i dowody w artifacts/tile-bialystok-pieczurki-s25 u lidera.
+- Następny krok lidera po przeglądzie w katalogu integracji: tar -xf artifacts/bialystok-pieczurki/generated.tar
