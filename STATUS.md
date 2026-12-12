@@ -7401,3 +7401,4 @@ Następny krok lidera: git show codex-b1003-s25 -- tools/worldgen/streaming/rout
 ## B-201 — próba przed zmianą
 2 failed, 19 passed in 86.60s (0:01:26) exit=1. Następnie: Get-Content .github/workflows/ci.yml
 B-201 po dodaniu kroku GIS: 1 failed, 20 passed in 71.77s (0:01:11) exit=1. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-201: GIS 19 zaliczonych, 1 błąd atlasu. Budżety 76 zaliczonych, 1 błąd mediany. Oba kody 1. Raport gotowy. Lider: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g11-testy-ci-s25\WYNIKI.md'
