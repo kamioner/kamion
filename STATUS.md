@@ -7442,3 +7442,6 @@ Budżety 77/77 PASS, 8 junctionów, brak BLOCK.
 Następny krok: rg -n far_field_gis_cache tests/gis
 B-1002 potwierdzono dla znikającego cache na atrapach. WYNIKI.md zawiera cztery propozycje B-1011–1014.
 Następny krok lidera: Get-Content artifacts/codex-backlog-r313-s25/WYNIKI.md
+
+B-1012 — testy przed poprawką, 15 błędów i 7 zaliczonych.
+Po walidacji końców i JSON uruchomić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_route_links_paths.py`.
