@@ -7244,3 +7244,12 @@ B-995 walidacja is_pano i izolacja ID, 15 testów celowanych PASS, dodatkowy war
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-995 PASS offline, 262 testy. Obejrzano High clear i overcast. Raport artifacts/codex-b995-s25/WYNIKI.md. Bez odświeżania kafli.
 Lider po publikacji #12: git merge codex-b995-s25
+
+B-222 | d1473aa3d, paczka #12 c4ba86cd503d. W worktree 0 Kamion.exe, brak Tractor4x2_TRAKT.prefab. Win64 UNVERIFIED.
+Następny krok: git grep -n -E 'ClearRoute|SaveDestination|EndTrip|TryLoadDestination|ChooseTrip|PlayerPrefs' c4ba86cd503d -- game/Assets/_Project/UI/Navigation/NavigationService.cs game/Assets/_Project/Gameplay/NavStreamFollower.cs
+
+B-222 | #12: EndTrip zapisuje „-” przed DeleteKey, bez Save po usunięciu. GIS 77/77 w 63,94 s. Brak pomiaru restartów.
+Następny krok: New-Item -ItemType Directory -Force artifacts/s25-g3-anulowanie-gps
+
+B-222 | Raport i 6 scenariuszy w artifacts/s25-g3-anulowanie-gps/WYNIKI.md. Odbiór Win64 UNVERIFIED, lider potrzebuje #12 na izolowanym profilu.
+Następny krok: Get-Content artifacts/s25-g3-anulowanie-gps/WYNIKI.md -Encoding utf8
