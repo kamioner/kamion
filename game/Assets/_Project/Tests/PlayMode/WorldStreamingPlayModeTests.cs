@@ -12,6 +12,7 @@ using Game.World.Streaming;
 using NUnit.Framework;
 using Unity.Profiling;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
@@ -39,6 +40,112 @@ namespace Game.Tests
         // Streaming is opt-in (ADR 0273 §7, launch argument stream=1); the test switches it on for its scene only.
         [SetUp] public void EnableStreaming() => WorldStreamer.EnabledOverride = true;
         [TearDown] public void ResetStreaming() => WorldStreamer.EnabledOverride = null;
+
+        [UnityTest]
+        public IEnumerator PlotGroupsMatchCameraCallbacks([Values(false, true)] bool reverse)
+        {
+            bool enabledBefore = PlotViewCull.Enabled;
+            var host = new GameObject("Plot probes");
+            var tile = SceneManager.CreateScene("Unload plot group");
+            try
+            {
+                PlotViewCull.Enabled = true;
+                GameObject Child(string label)
+                {
+                    var go = new GameObject(label);
+                    go.transform.SetParent(host.transform);
+                    return go;
+                }
+                var cab = Child("Cab").AddComponent<Camera>();
+                var mirror = Child("Mirror").AddComponent<Camera>();
+                cab.enabled = mirror.enabled = false;
+                mirror.gameObject.AddComponent<Game.Rendering.ExtraViewTag>().kind = ExtraViewKind.Mirror;
+                Renderer Probe(float z)
+                {
+                    var go = Child("Plot");
+                    go.transform.position = Vector3.forward * z;
+                    var mesh = go.AddComponent<MeshRenderer>();
+                    mesh.localBounds = new Bounds(Vector3.zero, Vector3.one);
+                    return mesh;
+                }
+                // Keep probes alive across unload so stale membership remains observable.
+                var shortFar = Probe(15);
+                var longNear = Probe(15);
+                var longFar = Probe(30);
+                var hidden = Probe(5);
+                hidden.forceRenderingOff = true;
+                var probes = new[] { shortFar, longNear, longFar, hidden };
+                PlotViewCull Group(float range, params Renderer[] members)
+                {
+                    var go = Child("Group");
+                    go.SetActive(false);
+                    var group = go.AddComponent<PlotViewCull>();
+                    group.extraViewRangeM = range;
+                    group.renderers = members;
+                    return group;
+                }
+                var a = Group(10, shortFar);
+                var b = Group(20, longNear, longFar, hidden);
+                a.transform.SetParent(null);
+                SceneManager.MoveGameObjectToScene(a.gameObject, tile);
+                var first = reverse ? b : a;
+                var second = reverse ? a : b;
+                first.gameObject.SetActive(true);
+                second.gameObject.SetActive(true);
+
+                System.Action<ScriptableRenderContext, Camera> Bind(PlotViewCull group, string method) =>
+                    (System.Action<ScriptableRenderContext, Camera>)typeof(PlotViewCull)
+                        .GetMethod(method, PrivateInstance).CreateDelegate(
+                            typeof(System.Action<ScriptableRenderContext, Camera>), group);
+                var begin = Bind(first, "OnBegin") + Bind(second, "OnBegin");
+                var end = Bind(first, "OnEnd") + Bind(second, "OnEnd");
+                void Check(Camera camera, int visible)
+                {
+                    var predicted = System.Array.ConvertAll(probes, r => PlotViewCull.HiddenFor(camera, r));
+                    begin(default, camera);
+                    try
+                    {
+                        int count = 0;
+                        for (int i = 0; i < probes.Length; i++)
+                        {
+                            Assert.AreEqual(probes[i].forceRenderingOff, predicted[i], $"probe {i}");
+                            if (!predicted[i]) count++;
+                        }
+                        Assert.AreEqual(visible, count);
+                    }
+                    finally { end(default, camera); }
+                    CollectionAssert.AreEqual(new[] { false, false, false, true },
+                        System.Array.ConvertAll(probes, r => r.forceRenderingOff));
+                }
+                Check(mirror, 1);
+                Check(cab, 3);
+                void Drive()
+                {
+                    for (int i = 0; i < 128; i++)
+                    {
+                        var camera = i % 2 == 0 ? cab : mirror;
+                        foreach (var probe in probes) PlotViewCull.HiddenFor(camera, probe);
+                        begin(default, camera);
+                        end(default, camera);
+                    }
+                }
+                GcAllocCounter.AssertZero(Drive, Drive);
+                a.gameObject.SetActive(false);
+                begin = Bind(b, "OnBegin");
+                end = Bind(b, "OnEnd");
+                Check(mirror, 2);
+                a.gameObject.SetActive(true);
+                yield return SceneManager.UnloadSceneAsync(tile);
+                Check(cab, 3);
+                Check(mirror, 2);
+            }
+            finally
+            {
+                PlotViewCull.Enabled = enabledBefore;
+                if (tile.isLoaded) SceneManager.UnloadSceneAsync(tile);
+                Object.Destroy(host);
+            }
+        }
 
         [UnityTest, Timeout(60000)]
         public IEnumerator DestroyWhileNeighbourWaits_ReleasesQueue(

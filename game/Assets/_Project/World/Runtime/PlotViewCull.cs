@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Game.Core;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -24,13 +25,13 @@ namespace Game.World
         /// <summary>Editor / profiler switch: false = plots drawn in extra views as in the main view (ADR 0114 behaviour).</summary>
         public static bool Enabled = true;
 
-        static PlotViewCull s_Active;
+        static readonly List<PlotViewCull> s_Active = new List<PlotViewCull>();
         bool[] m_Off = new bool[0];
         bool m_Dirty;
 
         void OnEnable()
         {
-            s_Active = this;
+            s_Active.Add(this);
             if (m_Off.Length != renderers.Length) m_Off = new bool[renderers.Length];
             RenderPipelineManager.beginCameraRendering += OnBegin;
             RenderPipelineManager.endCameraRendering += OnEnd;
@@ -41,18 +42,23 @@ namespace Game.World
             RenderPipelineManager.beginCameraRendering -= OnBegin;
             RenderPipelineManager.endCameraRendering -= OnEnd;
             Restore();
-            if (s_Active == this) s_Active = null;
+            s_Active.Remove(this);
         }
 
-        /// <summary>True when <paramref name="r"/> is a plot node this component hides for <paramref name="cam"/> (also used
-        /// by the editor's draw estimate, which does not render).</summary>
+        /// <summary>Predict visibility before rendering for SceneStats across all loaded plot groups.</summary>
         public static bool HiddenFor(Camera cam, Renderer r)
         {
-            var a = s_Active != null ? s_Active : FindAnyObjectByType<PlotViewCull>();
-            if (!Enabled || a == null || cam == null || r == null || !cam.TryGetComponent(out IExtraViewCamera _)) return false;
-            if (System.Array.IndexOf(a.renderers, r) < 0) return false;
-            float range = a.extraViewRangeM;
-            return r.bounds.SqrDistance(cam.transform.position) > range * range;
+            if (cam == null || r == null || s_Active.Count == 0) return false;
+            bool extra = Enabled && cam.TryGetComponent(out IExtraViewCamera _);
+            if (!extra && !r.forceRenderingOff) return false;
+            foreach (var group in s_Active)
+            {
+                if (System.Array.IndexOf(group.renderers, r) < 0) continue;
+                if (r.forceRenderingOff) return true;
+                float range = group.extraViewRangeM;
+                if (r.bounds.SqrDistance(cam.transform.position) > range * range) return true;
+            }
+            return false;
         }
 
         void OnBegin(ScriptableRenderContext ctx, Camera cam)
