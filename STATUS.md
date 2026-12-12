@@ -7373,3 +7373,6 @@ Dalej dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs
 
 B-998: test odtwarza zmianę b1 na b2 w jednej wizycie.
 Dalej po poprawce: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_route_links_s23.py
+
+B-998: spójny wybór dla wizyty, regresja i świeżość JSON OK. 93 OK, 3 błędy obecne w rundzie 310.
+Dalej dla lidera: git diff codex-b998-s25~2 codex-b998-s25 -- tools/worldgen/streaming/route_links.py tests/gis/test_route_links_s23.py
