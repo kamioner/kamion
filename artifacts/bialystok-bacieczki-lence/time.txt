@@ -1,0 +1,12 @@
+0 00:00:02.6458078 artifacts/bialystok-bacieczki-lence/offline/tools/worldgen/roads/build_world.py --region bialystok-bacieczki-lence --check-route
+0 00:07:42.7319300 artifacts/bialystok-bacieczki-lence/offline/tools/worldgen/roads/build_world.py --region bialystok-bacieczki-lence --context --refresh-restrictions
+0 00:00:03.2752875 artifacts/bialystok-bacieczki-lence/offline/scripts/export-route.py --region bialystok-bacieczki-lence
+0 00:00:07.0094011 artifacts/bialystok-bacieczki-lence/offline/tools/worldgen/qa_report.py --region bialystok-bacieczki-lence
+0 00:00:04.3225574 artifacts/bialystok-bacieczki-lence/offline/tools/worldgen/qa/route_obstacles.py --tiles bialystok-bacieczki-lence --out artifacts/bialystok-bacieczki-lence/obstacles.json
+1 00:00:01.3309494 artifacts/bialystok-bacieczki-lence/offline/tools/worldgen/qa/junction_topview.py --region bialystok-bacieczki-lence --out artifacts/bialystok-bacieczki-lence/junctions
+1 00:00:01.4790163 artifacts/bialystok-bacieczki-lence/offline/tools/worldgen/qa/seams.py --tiles bialystok-bacieczki-lence,bialystok-bacieczki-polnoc --json artifacts/bialystok-bacieczki-lence/pair.json --md artifacts/bialystok-bacieczki-lence/pair.md
+0 00:01:20.9306831 -m pytest -p no:cacheprovider -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+0 00:03:46.3659610 -m pytest -p no:cacheprovider -q tests/gis/test_seam_z.py tests/gis/test_seams_0224.py tests/gis/test_route_connectivity.py
+0 00:00:03.8381262 artifacts/bialystok-bacieczki-lence/combo.py
+0 00:00:06.1173779 artifacts/bialystok-bacieczki-lence/offline/tools/worldgen/qa/junction_topview.py --region bialystok-bacieczki-lence --out artifacts/bialystok-bacieczki-lence/junctions
+0 00:00:01.5143149 artifacts/bialystok-bacieczki-lence/offline/tools/worldgen/qa/seams.py --tiles bialystok-bacieczki-lence,bialystok-bacieczki-polnoc --json artifacts/bialystok-bacieczki-lence/pair.json --md artifacts/bialystok-bacieczki-lence/pair.md

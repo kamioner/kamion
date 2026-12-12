@@ -1,0 +1,12 @@
+access.jpg (1920, 986)
+bend.jpg (1920, 986)
+prg.jpg (1920, 986)
+south.jpg (1920, 986)
+bialystok-bacieczki-lence_buildings_height_source.png (1012, 1166)
+bialystok-bacieczki-lence_hillshade_roads.png (1012, 1166)
+bialystok-bacieczki-lence_roads_confidence.png (1012, 1166)
+dict_keys(['frame_estimate', 'lod_policy', 'note', 'per_chunk']) dict_keys(['by_category_high', 'by_category_low', 'camera', 'materials_high', 'materials_low', 'tris_high', 'tris_low'])
+dict_keys(['bounds_local_m', 'bytes', 'file', 'forest_cells', 'id', 'instances', 'low', 'materials', 'sha256', 'triangles'])
+128 GLB, R16, ORTO SHA OK
+frame estimate = chunks/instances within 1.6 km in a 120 deg wedge (everything within 200 m), no occlusion culling; forest HLOD cells beyond forest_hlod_m replace their trees; docs/06 par. 6 hypotheses: Low <= 400-600 k tris, High <= 1.5-2 M {'chunk': '0_0', 'instances': 2578, 'materials': 26, 'trees': 2575, 'tris_forest_hlod': 1670, 'tris_high_static': 138545, 'tris_low_static': 34657}
+[('route_s0090', 655145, 209478), ('route_s0271', 777685, 246379), ('route_s0452', 816465, 233481), ('edge-west', 276103, 71709), ('edge-east', 594944, 88963), ('edge-south', 448299, 144759), ('edge-north', 926236, 181102)]
