@@ -13,3 +13,6 @@ Następnie: Get-Content artifacts/research-bialystok-dojlidy-zabludowska-s25/gra
 ## 5. Przekazanie
 README i WYNIKI gotowe, 10 kamer i dwa warianty dostawy. Lider: kontrola obwiedni przy wschodnim szwie.
 Następnie: Get-Content artifacts/research-bialystok-dojlidy-zabludowska-s25/WYNIKI.md
+## Runda 2 — stan początkowy
+32 zdjęcia SE, brak NW. Bbox zgodny z rejestrem, brak ADR 0372 na gałęzi.
+Następnie: Get-ChildItem Data/raw/refs/refs-bialystok-dojlidy-zabludowska
