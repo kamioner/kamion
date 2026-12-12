@@ -32,3 +32,33 @@ def test_west_wing_follows_actual_soffit(monkeypatch, reverse):
             assert np.min(np.linalg.norm(concrete - top, axis=1)) < 1e-4
             assert np.min(np.linalg.norm(concrete - (top - north * .44), axis=1)) < 1e-4
     assert report[0]["tris"]["collision"] == 140
+
+
+def test_active_span_only_mast_clearance_and_ballast():
+    overrides = pipeline.load_overrides("dk65-grajewo-09")
+    config = next(o["set"]["rail_approaches"] for o in overrides if o.get("kind") == "beam_bridge")
+    assert config["span"]["osm_way"] == 1039136843
+    origin = np.array([741131., 631039.])
+    acc = beam_bridge.BM.Acc()
+    buf = beam_bridge.M.MeshBuf()
+    beam_bridge._rail_approaches(acc, config, origin, lambda x, y: 111.3)
+    acc.flush(buf, "test")
+    low, = [p for p in buf.parts if p.layer == "buildings_low"]
+    gravel, = [p for p in buf.parts if p.mat == "shoulder_gravel"]
+    assert sum(len(p.T) for p in buf.parts if p.layer == "buildings") + 1976 <= 13000
+    assert len(low.T) + 776 <= 800
+    for point, toward, station, offset in [
+        ([741256.03, 630330.01], [740523.23, 630715.87], 36., 3.),
+        ([741313.14, 630300.42], [741626.16, 630130.8], 29., 2.75),
+    ]:
+        axis = np.subtract(toward, point)
+        axis /= np.linalg.norm(axis)
+        north = np.array([-axis[1], axis[0]]) * np.sign(axis[0])
+        delta = low.V[:, :2] + origin - point
+        mast = delta[delta @ axis > 0]
+        assert (mast @ axis).mean() == pytest.approx(station)
+        assert min(mast @ north) == pytest.approx(offset - .11)
+        assert min(mast @ north) > 1.435 / 2 + .072
+        bed = gravel.V[:, :2] + origin - point
+        assert np.max(bed @ axis) == pytest.approx(station)
+        assert np.min(np.linalg.norm(bed, axis=1)) == pytest.approx(1.75)

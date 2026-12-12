@@ -7278,3 +7278,6 @@ Następnie pomiar na trójkątach i test kontaktu. cmd /c C:\Users\matma\Documen
 
 B-153 · NW dopasowane do siatki pomostu. Na początku 0,142 → 0 m, +16 tris High/Low. Testy obu kierunków 2/2 i mostów 6/6.
 Dalej audyt osprzętu i kontrola ujęcia. cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-g4-kapa-biebrza-s25/render.py po
+
+B-153 · GUGiK 2025 i OSM potwierdzają dwa pierwsze maszty. Dodano 2 wysięgniki ze stężeniami i 2 pasy podsypki. 86/86 testów GIS.
+Następnie końcowa plansza i profil. cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-g4-kapa-biebrza-s25/render.py po

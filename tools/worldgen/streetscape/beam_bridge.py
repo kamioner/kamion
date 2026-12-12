@@ -385,6 +385,51 @@ def _replace_parapet(buf, chain, ends):
     return removed
 
 
+def _rail_approaches(acc, config, origin, zground):
+    """Short scenery at the two portals of the active span, up to the first masts."""
+    from . import rail
+
+    span = config["span"]
+    crown = rail.SLEEPER_L / 2 + rail.BALLAST_SHOULDER
+    for end, xy, z in zip(config["ends"], span["ends_en"], span["deck_z_m"], strict=True):
+        direction = np.asarray(end["toward_en"]) - xy
+        along = np.r_[direction / np.linalg.norm(direction), 0.]
+        side = np.cross(UP, along)
+        north = side * np.sign(side[1])
+        start = np.r_[xy - origin, z]
+        length = end["station_m"]
+        mast = start + length * along + end["north_m"] * north
+        # WORKING_VALUE sections and height from the silhouette in biebrza_04/06.
+        mast[2] = zground(*mast[:2])
+        for layer in LAYERS:
+            acc.box(layer, "steel_galv", mast + UP * 4., along * .11, north * .11,
+                    UP * 4.5, skip=(0,))
+        arm = mast + UP * 6.2
+        tip = arm - north * end["north_m"]
+        _member(acc, "buildings", "steel_galv", arm, tip, along, .10, .10, skip=(4,))
+        _member(acc, "buildings", "steel_galv", mast + UP * 7.6, tip, along, .07, .07)
+
+        # The NMT drops into the river at the portal. Tie the crown to the deck
+        # there and bury both toes independently on the sloping bank.
+        # WORKING_VALUE: sample at <= 2 m and taper the last row into the NMT.
+        previous = None
+        for distance in np.linspace(0, length, int(np.ceil(length / 2)) + 1):
+            center = start + along * distance
+            center[2] = max(z, zground(*center[:2]) + rail.BED_LIFT)
+            row = []
+            for sign in (-1, 1):
+                edge = center + side * sign * crown
+                if distance == length:
+                    edge[2] = zground(*edge[:2]) - rail.BED_LIFT
+                toe = edge + side * sign * rail.BALLAST_SLOPE * rail.SKIRT_M
+                toe[2] = min(edge[2] - rail.SKIRT_M, zground(*toe[:2]) - rail.BED_LIFT)
+                row.extend((toe, edge) if sign < 0 else (edge, toe))
+            if previous is not None:
+                for k in range(3):
+                    acc.quad("buildings", "shoulder_gravel", previous[k], row[k], row[k + 1], previous[k + 1])
+            previous = row
+
+
 def apply(w, targets, report, zground, log=lambda *args: None):
     for c in w.net.chains:
         if c.id not in targets:
@@ -408,6 +453,8 @@ def apply(w, targets, report, zground, log=lambda *args: None):
             _revetments(acc, style["revetments_en"], w.origin, zground,
                         style.get("revetment_material", "truss_concrete"))
         _joints(w.buf, deck, (joints[0], joints[-1]), src, style.get("finger_joint_width_m"))
+        if style.get("rail_approaches"):
+            _rail_approaches(acc, style["rail_approaches"], w.origin, zground)
         acc.flush(w.buf, src)
         tris = {layer: sum(len(p.T) for p in w.buf.parts if p.src.startswith(src) and p.layer == layer)
                 for layer in (*LAYERS, "markings", "collision")}
