@@ -1,0 +1,9 @@
+gpu.log GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+gpu.log Test run completed. Exiting with code 0 (Ok). Run completed.
+play.log GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+play.log Test run completed. Exiting with code 2 (Failed). One or more tests failed.
+player.log GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+player.log Prefab instance problem. Missing Prefab Asset: 'Tractor4x2_TRAKT (Missing Prefab with guid: 4cd4c98f4f348194ea87e419fbf570d6)'
+player.log Error building Player: 3 errors
+player.log TestLaunchFailedException: Player build failed
+player.log Test run completed. Exiting with code 3 (RunError). An unexpected error happened while running tests.
