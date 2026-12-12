@@ -29,9 +29,9 @@ namespace Game.Tests
                 new WorldInstanceSet.Prototype
                 {
                     name = "prop_m32",
-                    lods = new[] { mesh },
-                    lodEndM = new[] { 1000f },
-                    materialStart = new[] { 0 },
+                    lods = new[] { mesh, mesh },
+                    lodEndM = new[] { 11.5f, 1000f },
+                    materialStart = new[] { 0, 0 },
                     shadowLodMask = 0,
                 }
             };
@@ -42,7 +42,7 @@ namespace Game.Tests
             };
             set.runs = new[] { new WorldInstanceSet.Run { prototype = 0, start = 0, count = 5 } };
             var mats = new Matrix4x4[5];
-            for (int i = 0; i < mats.Length; i++) mats[i] = Matrix4x4.Translate(new Vector3(i, 0f, 0f));
+            for (int i = 0; i < mats.Length; i++) mats[i] = Matrix4x4.Translate(new Vector3(0f, 0f, i));
             set.matrices = mats;
             return set;
         }
@@ -56,7 +56,8 @@ namespace Game.Tests
             wi.set = set;
             var camGo = new GameObject("M32_cam");
             var cam = camGo.AddComponent<Camera>();
-            cam.transform.position = new Vector3(0f, 1f, -10f);
+            cam.transform.position = new Vector3(0f, 0f, -10f);
+            wi.lodRangeScale = 1f / QualitySettings.lodBias;
             cam.farClipPlane = 2000f;
 
             // Warm-up through the real per-camera entry (OnBeginCamera: ReadTier + Allocate, then Render) - Render alone
@@ -66,6 +67,19 @@ namespace Game.Tests
             begin.Invoke(wi, new object[] { default(UnityEngine.Rendering.ScriptableRenderContext), cam });
             wi.Render(cam);
             Assert.Greater(WorldInstances.Last.Draws, 0, "the mini set must actually issue draws");
+            // One run spans 10..14 m. Only the first two quads are inside the near LOD.
+            var stats = WorldInstances.Last;
+            Assert.AreEqual(5, stats.Instances);
+            Assert.AreEqual(4, stats.Props.Lod0);
+            Assert.AreEqual(6, stats.Props.Lod1);
+            Assert.AreEqual(10, stats.Triangles);
+            Assert.AreEqual(stats.Triangles, stats.Props.Total + stats.Trees.Total + stats.HlodTriangles);
+
+            cam.transform.position = new Vector3(0f, 0f, -15f);
+            wi.Render(cam);
+            Assert.AreEqual(0, WorldInstances.Last.Props.Lod0);
+            Assert.AreEqual(10, WorldInstances.Last.Props.Lod1);
+            cam.transform.position = new Vector3(0f, 0f, -10f);
 
             int control = GcAllocCounter.Count(() => GC.KeepAlive(new byte[64]));
             Assert.Greater(control, 0, "control: the GC.Alloc counter must see a 64 B allocation in this run");
