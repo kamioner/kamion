@@ -22,3 +22,6 @@ Następnie ‚pwsh Z:/scripts/visual-qa.ps1 -Scene World_bialystok-dojlidy-zablu
 VQA High 8/8, cztery zestawienia zdjęć i obu pogod, heavy zwolniony  
 Następnie ‚Get-Content artifacts/bialystok-dojlidy-zabludowska/audit-world.py’
 
+DO POPRAWY, potwierdzone cztery próbki E→N poza kaflem, raport i dowody  
+Następnie ‚Get-Content artifacts/odbior-bialystok-dojlidy-zabludowska-s25/WYNIKI.md’
+
