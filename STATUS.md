@@ -7347,3 +7347,5 @@ B-161 | Add-Type OK. Dodano 5 testów NUnit, w tym rzeczywisty RouteTracker i b�
 Dalej: dotnet build artifacts/codex-g8-rozliczenie-s25/Probe.csproj
 B-161 | NUnit 5/5, procesy 8/8. Po exit 71 saldo 100, po 72 saldo 112,25. Oba ponowienia kończą się jednym wpisem.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-161 | GIS 77/77. Raport i dowody w artifacts/codex-g8-rozliczenie-s25. Unity i rampa UNVERIFIED.
+Dalej: git diff --stat 5f339cafc69b HEAD
