@@ -7379,3 +7379,6 @@ Lider: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 B-251 · db3733f3d. Brak lokalnego Win64 z regionami i Tractor4x2_TRAKT. ADR 0266 liczy Single, WorldStreamer ładuje Additive. Archiwalne metadane bez playerExitCode wymagają bieżących fixture.
 Dalej: rg 'OnSceneLoaded|WriteFrames' game/Assets/_Project/Telemetry/PcFrameMetricsRecorder.cs
+
+B-251 · Regresja PlayMode z symulowanymi powiadomieniami Single/Additive, rzeczywistym Update i zapisem plików. Parser 288/288, syntetyczne Boot INVALID, trasa i Loading PASS przed i po.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b251-przejazd
