@@ -7250,3 +7250,4 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest seams`.
 ADR 0372. Scalono main, zachowano manifesty lidera po porownaniu SHA. Dalej: pwsh -File artifacts/bialystok-dojlidy-zabludowska/build-world-offline.ps1
 ADR 0372. Build 64 GLB na tier, eksport 818 punktow. Dalej: pwsh -File artifacts/bialystok-dojlidy-zabludowska/qa-world-offline.ps1
+ADR 0372. QA 75 passed, 2 skipped. Audyt exit 1: cztery probki E-N poza bbox, zero brakow wewnatrz. Dalej: Get-Content artifacts/bialystok-dojlidy-zabludowska/boundaries.log
