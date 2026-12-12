@@ -1,2 +1,4 @@
 GIS 3/3, budżety 76/77, mediana 1,38 m.
 Następny krok — $ pwsh artifacts/odbior-bialystok-bagnowka-sowlany-s25/stage.ps1
+Kopia offline 161 węzłów, 172 krawędzie, 475 budynków.
+Następny krok — $ pwsh artifacts/odbior-bialystok-bagnowka-sowlany-s25/world.ps1
