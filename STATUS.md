@@ -7259,3 +7259,6 @@ Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/CombinationLabTests.cs
 
 B-245 trzy testy PlayMode, płyta poza sceną, 8 progów JSON. Pomiar Unity UNVERIFIED.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner s25-g3-ruszanie-na-skosie
+
+B-245 PASS PlayMode 3/3, GIS 77/77, .NET 424/425 i powtórka 425/425. Raport i CSV skopiowane. VQA UNVERIFIED.
+Dalej: git show --stat 0e61fbeb5
