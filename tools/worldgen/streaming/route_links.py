@@ -317,6 +317,11 @@ def _ends(rid: str, regions: Path, links: list[dict], destination: str = "any"):
     return entries, exits
 
 
+class _Join(dict):
+    """Keep the CLI diagnostic outside the serialized join fields."""
+    bad_gap_m: float | None = None
+
+
 def corridor(c: dict, tiles: dict, links: list[dict], regions: Path) -> dict:
     paths = c.get("paths")
     if paths is not None and (not isinstance(paths, list) or len(paths) != len(c["tiles"])):
@@ -342,13 +347,17 @@ def corridor(c: dict, tiles: dict, links: list[dict], regions: Path) -> dict:
                 if paths is not None and [ka, kb] != paths[index:index + 2]:
                     continue
                 d = math.hypot(pa[0] - pb[0], pa[1] - pb[1])
-                score = (bad + (d > TG.PORTAL_TOL_M), total + d)
+                over_tol = d > TG.PORTAL_TOL_M
+                score = (bad + over_tol, total + d)
                 if kb in scores and scores[kb] <= score:
                     continue
                 scores[kb] = score
-                layer[kb] = {"from": a, "to": b, "side": side or "", "seamM": round(seam, 3),
-                             "exit": ka, "entry": kb, "x": round(pa[0], 3), "y": round(pa[1], 3),
-                             "gapM": round(d, 3)}
+                join = _Join({"from": a, "to": b, "side": side or "", "seamM": round(seam, 3),
+                              "exit": ka, "entry": kb, "x": round(pa[0], 3), "y": round(pa[1], 3),
+                              "gapM": round(d, 3)})
+                if over_tol or len(join["side"]) != 1:
+                    join.bad_gap_m = d
+                layer[kb] = join
         if not scores:
             raise ValueError(f"corridor {c['id']}: no route/link join between {a} and {b} at visit {index + 1}")
         prefixes = scores
@@ -387,8 +396,9 @@ def main(argv: list[str] | None = None) -> int:
     for L in d["links"]:
         print(f"link {L['id']}: {L['tile']} {L['lengthM']:.0f} m, {len(L['e'])} pts")
     for c in d["corridors"]:
-        bad = [j for j in c["joins"] if len(j["side"]) != 1 or j["gapM"] > TG.PORTAL_TOL_M]
-        print(f"corridor {c['id']}: {len(c['tiles'])} tiles, missing {len(c['missing'])}, bad joins {[(j['from'], j['to'], j['gapM']) for j in bad]}")
+        bad = [(j["from"], j["to"], j.bad_gap_m)
+               for j in c["joins"] if j.bad_gap_m is not None]
+        print(f"corridor {c['id']}: {len(c['tiles'])} tiles, missing {len(c['missing'])}, bad joins {bad}")
     print(f"-> {a.out}")
     return 0
 
