@@ -7358,3 +7358,7 @@ Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Regio
 ## Białystok 2 · odbiór
 RegionSelectTests 26/26, zwolniono heavy. ADR 0238 odtworzono na 8821 budynkach, MAE także na 57969. Budżety i wariant 79/79.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-region-catalog.py --check
+
+## Białystok 2 · raport końcowy
+32 kafle, 25 kart, 14 styków bez grafów, dwa FAIL DW678. Raport i dowody skopiowane.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-integ2-s25/WYNIKI.md
