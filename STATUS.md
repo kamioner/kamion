@@ -7415,3 +7415,6 @@ Następnie: Get-Content artifacts/codex-backlog-r312-s25/WYNIKI.md
 
 B-1010 — CheckOnly przyjął oba błędne manifesty w próbie offline.
 Dalej po poprawce: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_stage_tile.py
+
+B-1010 — sprawdzenie product przed pinem, 90 testów zielonych łącznie z budżetami.
+Dalej: git show --check HEAD
