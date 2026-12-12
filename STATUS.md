@@ -7423,3 +7423,7 @@ Następnie lider sprawdza styki: cmd /c C:\Users\matma\Documents\Claude\kamion\s
 Walidacja schematu i granic gotowa. 96/97 testów, budżety 77/77. Po integracji codex-szwy-bialystok-s25 sprawdzić Solniczki.
 
     cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
+
+### B-069 · codex-g12-oko-s25
+DriverSeatCameraTests pokrywa samoczynny powrót, SteerFoldTests funkcję FOV. Brak cyklu URP przez Chase.
+Dalej: Get-Content game/Assets/_Project/Camera/CameraRig.cs
