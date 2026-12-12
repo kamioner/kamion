@@ -28,4 +28,3 @@ if __name__=='__main__':
    except Exception as e: print(k,str(e)[:80])
    time.sleep(.15)
  print(sum(len(json.loads(f.read_text())) for f in D.glob('*.extra')))
-

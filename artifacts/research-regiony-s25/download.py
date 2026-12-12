@@ -46,6 +46,3 @@ if __name__=='__main__':
  batch=[(f,r) for f,r in todo.values() if not valid(f) and not str(r[0]).isdigit()][:int(sys.argv[1])]
  download(batch)
  print(Counter((str(r[0])[:2] if not str(r[0]).isdigit() else 'cm',valid(f)) for f,r in batch))
-
-
-

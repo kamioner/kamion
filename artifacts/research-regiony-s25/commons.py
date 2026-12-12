@@ -23,5 +23,3 @@ for f,r in [(f,r) for f,r in todo.values() if not valid(f)][:int(sys.argv[1])]:
   except Exception as e:print(str(e)[:80])
  time.sleep(.55)
 print(counts)
-
-

@@ -20,3 +20,5 @@ Następny krok → cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 Następny krok → cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/research-regiony-s25/finish.py
 Raport, galeria 183 regionów i weryfikacja 2745 wpisów
 Następny krok → Start-Process artifacts/research-regiony-s25/galeria.html
+Porządek końców plików po kontroli git diff
+Następny krok → git status -sb

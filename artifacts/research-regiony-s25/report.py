@@ -129,5 +129,3 @@ Powiązanie bramy z obiektem na podstawie odległości do 40 m (WORKING_VALUE). 
  (D/'summary.json').write_text(json.dumps(results))
  print(len(results),sum(n for _,n,g,c in results),sum(g for _,n,g,c in results),len(originals))
 if __name__=='__main__':render()
-
-

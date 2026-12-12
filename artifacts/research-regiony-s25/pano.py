@@ -24,4 +24,3 @@ if __name__=='__main__':
    except Exception as e: print(k,str(e)[:70])
  P=pool()
  print(len(P),sum(sum(inside(k,a) for a in P.values())>=15 for k in R))
-

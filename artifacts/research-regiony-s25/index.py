@@ -11,4 +11,3 @@ for f in sorted(Path('Data/Regions').glob('*/region.yaml')):
 import json
 (D/'regions.json').write_text(json.dumps(regions,ensure_ascii=False,indent=1),'utf8')
 print(len(regions))
-

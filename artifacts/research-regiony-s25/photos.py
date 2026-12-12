@@ -36,6 +36,3 @@ if __name__=='__main__':
   except Exception as e: print(str(e)[:100])
   done.append(k)
   time.sleep(6)
-
-
-

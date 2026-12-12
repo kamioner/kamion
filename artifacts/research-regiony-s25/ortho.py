@@ -24,4 +24,3 @@ if __name__=='__main__':
    dest(k).write_bytes(r.content)
   except Exception as e:print(k,str(e)[:70])
  print(sum(dest(k).exists() for k in R))
-
