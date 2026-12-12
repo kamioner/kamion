@@ -1,0 +1,104 @@
+{
+  "build-world": {
+    "exit": 0,
+    "seconds": 4348.5160654,
+    "argv": [
+      "C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-piaski-s25\\artifacts\\bialystok-piaski\\offline/tools/worldgen/roads/build_world.py",
+      "--region",
+      "bialystok-piaski",
+      "--context",
+      "--refresh-restrictions"
+    ]
+  },
+  "export-route": {
+    "exit": 0,
+    "seconds": 20.7322789,
+    "argv": [
+      "C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-piaski-s25\\artifacts\\bialystok-piaski\\offline/scripts/export-route.py",
+      "--region",
+      "bialystok-piaski"
+    ]
+  },
+  "qa-report": {
+    "exit": 0,
+    "seconds": 13.2660658,
+    "argv": [
+      "C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-piaski-s25\\artifacts\\bialystok-piaski\\offline/tools/worldgen/qa_report.py",
+      "--region",
+      "bialystok-piaski"
+    ]
+  },
+  "junction-topview": {
+    "exit": 0,
+    "seconds": 9.4776232,
+    "argv": [
+      "C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-piaski-s25\\artifacts\\bialystok-piaski\\offline/tools/worldgen/qa/junction_topview.py",
+      "--region",
+      "bialystok-piaski",
+      "--out",
+      "C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-piaski-s25\\artifacts\\bialystok-piaski/junctions",
+      "--px",
+      "472"
+    ]
+  },
+  "edge-closures": {
+    "exit": 1,
+    "seconds": 0.5546936,
+    "argv": [
+      "C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-piaski-s25\\artifacts\\bialystok-piaski\\offline/tools/worldgen/qa/edge_closures_check.py",
+      "bialystok-piaski"
+    ]
+  },
+  "route-obstacles": {
+    "exit": 1,
+    "seconds": 0.5255885,
+    "argv": [
+      "C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-piaski-s25\\artifacts\\bialystok-piaski\\offline/tools/worldgen/qa/route_obstacles.py",
+      "--tiles",
+      "bialystok-piaski",
+      "--out",
+      "C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-piaski-s25\\artifacts\\bialystok-piaski/route_obstacles.json"
+    ]
+  },
+  "seam-bialystok-mickiewicza": {
+    "exit": 0,
+    "seconds": 204.4291263,
+    "argv": [
+      "C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-piaski-s25\\artifacts\\bialystok-piaski\\offline/tools/worldgen/qa/seams.py",
+      "--tiles",
+      "bialystok-piaski,bialystok-mickiewicza",
+      "--json",
+      "C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-piaski-s25\\artifacts\\bialystok-piaski/seam-bialystok-mickiewicza.json",
+      "--md",
+      "C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-piaski-s25\\artifacts\\bialystok-piaski/seam-bialystok-mickiewicza.md"
+    ]
+  },
+  "seam-bialystok-krywlany": {
+    "exit": 0,
+    "seconds": 156.8254847,
+    "argv": [
+      "C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-piaski-s25\\artifacts\\bialystok-piaski\\offline/tools/worldgen/qa/seams.py",
+      "--tiles",
+      "bialystok-piaski,bialystok-krywlany",
+      "--json",
+      "C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-piaski-s25\\artifacts\\bialystok-piaski/seam-bialystok-krywlany.json",
+      "--md",
+      "C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-piaski-s25\\artifacts\\bialystok-piaski/seam-bialystok-krywlany.md"
+    ]
+  },
+  "pytest-budzety": {
+    "exit": 0,
+    "seconds": 91.002272,
+    "argv": [
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "tests/gis/test_budget_0221.py",
+      "tests/gis/test_typology_0238.py",
+      "tests/gis/test_world_v31.py",
+      "tests/gis/test_hero_bridge.py"
+    ]
+  }
+}
