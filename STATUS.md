@@ -7339,3 +7339,7 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 R309 | B-997 do zlecenia, wyniki w raporcie. 79 testów OK, brak kafli do odświeżenia.
 Dalej: Get-Content artifacts/codex-backlog-r309-s25/WYNIKI.md
+
+### B-022 · codex-g8-wiadukt-s25
+Dwa wpisy eksportu C mają bridge_soffit_putry. Kamera cm92458760 to EC. Brak Tractor4x2_TRAKT.prefab, VQA UNVERIFIED.
+Następnie: magick identify artifacts/codex-g8-wiadukt-s25/preview.jpg
