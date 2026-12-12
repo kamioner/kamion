@@ -6,3 +6,5 @@ Trzy szwy, 12 dróg, 0 FAIL w analizie statycznej.
 Następny krok — $ Get-Content artifacts/odbior-bialystok-bagnowka-sowlany-s25/world.log -Tail 5
 Prywatny projekt Win64 i polecenia VQA High.
 Następny krok — $ pwsh artifacts/odbior-bialystok-bagnowka-sowlany-s25/unity.ps1
+Zbudowano świat i wyeksportowano trasę. 5 zakończeń pasów do weryfikacji.
+Następny krok — $ pwsh artifacts/odbior-bialystok-bagnowka-sowlany-s25/unity.ps1
