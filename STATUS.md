@@ -7253,3 +7253,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B a
 
 bialystok-dojlidy-solniczki — 1 kolizja s1514, 6 braków przed skrzyżowaniem S i 1 poza granicą. Dodano korekty ADR 0380 na próbę.
 Dalej: pwsh -File artifacts/bialystok-dojlidy-solniczki/world.ps1
+
+bialystok-dojlidy-solniczki — po drugiej próbie 7→1 braków (poza kaflem), kontakt s1514 pozostał. Ciągły przekrój way 256317012 wg strip.png.
+Dalej: pwsh -File artifacts/bialystok-dojlidy-solniczki/world.ps1

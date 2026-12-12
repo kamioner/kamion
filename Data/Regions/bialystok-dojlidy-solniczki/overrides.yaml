@@ -1,11 +1,11 @@
 schema: truck-sim-pl/overrides/1
 overrides:
   - id: solniczki-cross-section-1514
-    target: {edge: "w256317012:10748745217-4576286921"}
+    target: {osm_way: [256317012]}
     reason: >-
       ADR 0380. GUGiK ORTO 2024 0.25 m, profile.png (crop 100x140+3832+5846, x5),
       near row 430 asphalt spans approximately x=195..335 (140 / 5 * 0.25 = 7 m).
-      BDOT 5 m puts the southbound envelope on the kerb at s=1514.
+      See strip.png for continuity across the adjacent links (WORKING_VALUE). BDOT 5 m puts the southbound envelope on the kerb at s=1514.
     confidence: medium
     verify: WORKING_VALUE, check both junctions in player
     set: {width: 7.0}
@@ -18,3 +18,4 @@ overrides:
     confidence: low
     verify: Compare south-gap top view and drive both directions.
     set: {curb_radius: 3.0}
+

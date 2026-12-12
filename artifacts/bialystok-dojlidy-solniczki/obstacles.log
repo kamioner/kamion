@@ -1,19 +1,2 @@
-Traceback (most recent call last):
-  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-dojlidy-solniczki-s25\artifacts\bialystok-dojlidy-solniczki\offline.py", line 27, in <module>
-    runpy.run_path(sys.argv[0],run_name='__main__')
-  File "<frozen runpy>", line 287, in run_path
-  File "<frozen runpy>", line 98, in _run_module_code
-  File "<frozen runpy>", line 88, in _run_code
-  File "tools/worldgen/qa/route_obstacles.py", line 283, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "tools/worldgen/qa/route_obstacles.py", line 253, in main
-    L = json.loads(LINKS.read_text(encoding="utf-8"))
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py", line 1027, in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors) as f:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py", line 1013, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-dojlidy-solniczki-s25\\artifacts\\bialystok-dojlidy-solniczki\\lab\\game\\Assets\\_Project\\World\\Runtime\\Streaming\\Resources\\WorldStreaming\\route_links.json'
+bialystok-dojlidy-solniczki  route_start                         2085 m  colliders 1  visual 0  no-surface 1
+    collider road_collision|collision_curb      s 1514..1514 at [-55.3, -455.0] dz -0.02..0.38 (1 samples)
