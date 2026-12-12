@@ -7333,3 +7333,6 @@ Dalej: git diff --stat 85a82251a codex-game-triage7-s25
 
 B-099 · Kopia wejść C z HEAD i zachowany KRTG v2 (SHA256 6d950ded…).
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/codex-g7-pasy-gps-s25/src/tools/worldgen/navgraph/build_route_graph.py --region bialystok-industrial-c --out-dir artifacts/codex-g7-pasy-gps-s25/run1
+
+B-099 · Eksport C 0e2be04f… potwierdzony z PBF, 3 zmienione osie, 182 bloki, 7 via-node, 0 via-way.
+Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/worldgen/navgraph/tests/test_route_graph.py
