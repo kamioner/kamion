@@ -7400,3 +7400,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 B-250 · 3/3 testy karty OK. Regresja 940 OK, 1 błąd mediany GIS 1,37 vs 1,50 m poza zakresem.
 Dalej: Get-Content artifacts/codex-g11-pamiec-s25/mediana.log -Tail 10
+
+B-250 · osobna próba GIS potwierdziła błąd. Dowody i WYNIKI.md w artifacts/codex-g11-pamiec-s25.
+Dalej dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median
