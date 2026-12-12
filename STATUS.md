@@ -7315,3 +7315,6 @@ Następnie: rg -n 'shelter_variant|bus_stop_rules' tools/worldgen/streetscape/fu
 
 B-042 | shelter_variant_by_node w bus_stop_rules, walidacja modeli i pierwszeństwo shelter=no. 4 testy syntetyczne zielone.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-042 | 23 testy zakresu i 77 testów bramek zielone. VQA i Win64 UNVERIFIED. Bez wpisów bez dowodu P11.
+Następnie (lider): git show 202a5705a -- tools/worldgen/streetscape/furniture.py tests/gis/test_shelter_variant_override.py
