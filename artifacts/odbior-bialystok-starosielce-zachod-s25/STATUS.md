@@ -4,3 +4,5 @@ Szwy E i N łącznie 37 dróg i 2 FAIL poza trasą. Obejrzano O02/O06/O08 z graf
 Następnie po uzyskaniu heavy w trwającym odbior.ps1: Get-Content artifacts/odbior-bialystok-starosielce-zachod-s25/world.log -Tail 10
 Prywatna kopia projektu w run. Preflight kabiny OK. Przygotowano import przez wgpy i VQA Win64 z kontrolą PHONE_RUN.
 Po eksporcie: pwsh -File artifacts/odbior-bialystok-starosielce-zachod-s25/win.ps1
+Rastry zgodne SHA, check-route 8 węzłów, świat 3350,2 s, eksport 403 punkty. Kontrola spójności dróg 33 znaleziska poza trasą.
+Następnie: pwsh -File artifacts/odbior-bialystok-starosielce-zachod-s25/win.ps1
