@@ -1084,7 +1084,12 @@ def speed_signs(pl, net, report, codes):
             # the limit of the section the sign stands on (a chain spans several OSM ways: MA-007 showed 90 where
             # the way under the sign has maxspeed=70)
             sec = c.section(s, net.sec_list)
-            v = sec.maxspeed
+            # Chain construction and oneway=-1 normalization can each reverse the source way.
+            reversed_way = bool(c.meta["rev"][c.idx(s)]) != sec.source_reversed
+            forward = (dn > 0) != reversed_way
+            v = sec.maxspeed_forward if forward else sec.maxspeed_backward
+            if v is None:
+                v = sec.maxspeed
             # Authored speed fallbacks restore a statutory limit; they are not evidence of a posted B-33.
             if not v or int(v) == 50 or sec.maxspeed_src == "authored_override":
                 continue

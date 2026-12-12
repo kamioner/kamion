@@ -97,6 +97,9 @@ class EdgeSection:
     center_offset_profile: list | None = None  # authored: [[t, offset], ...], t = 0..1 along the edge (ADR 0095)
     width_profile: list | None = None          # authored: [[t, width], ...] along the edge (ADR 0095); `width` = max
     maxspeed_src: str | None = None  # ADR 0268: `src` of the graph attribute (osm | default | ...); 'default' = no tag
+    maxspeed_forward: int | None = None
+    maxspeed_backward: int | None = None
+    source_reversed: bool = False  # normalized edge runs against the original OSM way
     # ADR 0233: with a width profile the lanes share the LOCAL width (2 x hw - 2 x edge strip) / lanes instead of keeping
     # the lane width of the widest station - a road whose whole cross-section changes along one graph edge (repaving
     # joint), not a lane that widens beside a gore (ADR 0095, the default)
@@ -168,6 +171,15 @@ def _v(a, k, default=None):
     return a[k]["v"] if k in a and a[k]["v"] is not None else default
 
 
+def _directional_speed(a, key):
+    """Only unconditional numeric OSM limits in km/h are evidence for a plate."""
+    tag = a.get(key) or {}
+    value = str(tag.get("v", "")).strip().removesuffix("km/h").strip()
+    if tag.get("src") == "osm" and value.isascii() and value.isdecimal() and int(value) > 0:
+        return int(value)
+    return None
+
+
 def edge_section(e: dict) -> EdgeSection:
     a = e["attrs"]
     hw = _v(a, "highway")
@@ -229,6 +241,9 @@ def edge_section(e: dict) -> EdgeSection:
         layer=int(_v(a, "layer", 0) or 0), roundabout=roundabout, maxspeed=float(ms) if ms else None,
         turn_fwd=split(tl if oneway else tf), turn_bwd=split(None if oneway else tb), provenance=prov,
         maxspeed_src=(a.get("maxspeed") or {}).get("src"),
+        maxspeed_forward=_directional_speed(a, "maxspeed:forward"),
+        maxspeed_backward=_directional_speed(a, "maxspeed:backward"),
+        source_reversed=e.get("source_reversed", False),
         ref=_v(a, "ref"),
         osm_shoulder={k: _v(a, k) for k in ("shoulder", "shoulder:width", "shoulder:surface") if _v(a, k) is not None} or None,
         surface_osm=surf,
@@ -377,6 +392,7 @@ def load(graph: dict, origin, overrides: list | None = None) -> Network:
         if e["attrs"]["oneway"]["v"] == "-1":      # normalise: geometry runs in travel direction
             g, a, b = g[::-1].copy(), b, a
             e = dict(e)
+            e["source_reversed"] = True
             e["attrs"] = dict(e["attrs"])
             e["attrs"]["oneway"] = {"v": "yes", "src": "derived", "conf": "high"}
         if len(g) < 2:
