@@ -33,8 +33,31 @@ def test_dw669_wiadukt():
     nodes = {"n2429640421", "n5887401131", "n6063790965"}
     graph["edges"] = [e for e in graph["edges"] if nodes.intersection((e["from"], e["to"]))]
     faces = _emit(graph)
-    print(faces)
+    assert len({i["p"] for i in faces.values()}) == 1
     assert set(faces) == {
         "rule:destination:c:w598865197:2429640421-5887401131",
         "rule:destination:c:w318135586:7110803160-6063790965",
     }
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.parametrize("case", ["split", "public", "content", "way", "seam"])
+def test_split_link(reverse, case):
+    nodes = [{"id": k, "x": x, "y": y} for k, x, y in
+             [("a", -70, 0), ("b", 0, 0), ("c", 70, 0), ("d", 0, 50)]]
+
+    def edge(key, start, end, **tags):
+        xy = {n["id"]: [n["x"], n["y"]] for n in nodes}
+        return {"id": key, "from": start, "to": end, "geometry": [xy[start], xy[end]],
+                "attrs": {k: {"v": v} for k, v in tags.items()}}
+
+    link = dict(highway="primary_link", lanes=1, oneway="-1" if reverse else "yes", destination="Warszawa;Ełk")
+    first = edge("w1:1-2", "a", "b", **link)
+    if case == "content":
+        link["destination"] = "Centrum"
+    second = edge("w2:2-3" if case == "way" else "w1:2-3", "b", "c", **link)
+    side = edge("w3:2-4", "b", "d", highway="service", oneway="no", lanes=2, access="yes" if case == "public" else "no")
+    graph = {"nodes": nodes, "edges": [second, side, first], "bbox": [-200, -200, 200, 200]}
+    faces = _emit(graph, "b" if case == "seam" else None)
+    expected = [second if reverse else first] if case in ("split", "seam") else [first, second]
+    assert set(faces) == {"rule:destination:c:" + e["id"] for e in expected}

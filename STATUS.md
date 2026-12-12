@@ -7278,3 +7278,6 @@ Dalej po korekcie w signs_route.py: cmd /c $py -m pytest -q $t
 
 B-136 | Po korekcie test grafu 1 passed. Zostały oba wloty, zniknęła druga para tablica + słup.
 Dalej: cmd /c $py -m pytest -q $t tests/gis/test_direction_signs_0236.py
+
+B-136 | 11 regresji zielonych. Pełne grafy w pamięci, Wiadukt 8 → 7, s8-11 4 → 4, s8-12 3 → 3.
+Dalej: cmd /c $py -m pytest -q $t tests/gis/test_direction_signs_0236.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
