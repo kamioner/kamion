@@ -7313,3 +7313,7 @@ Następny krok lidera — git diff --stat 556f1c590 codex-game-triage6-s25
 ### codex-g6-rzedy-drzew-s25 B-028
 Baza 37ae4ff05 zgodna z main. Audyt C i Maczka powtórzony, brzoza 49CD ma 10,645 m do jezdni. Brak prefabu Tractor4x2_TRAKT.
 Następny krok po dodaniu regresji: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bdot_row_clearance.py
+
+### codex-g6-rzedy-drzew-s25 B-028 — regresja
+98 testów zielonych z czterema bramkami. Minima BDOT C/Maczka 7,15/5,03 m. Bez zmiany generatora. Unity i Win64 UNVERIFIED.
+Następny krok lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bdot_row_clearance.py tests/gis/test_treerows_0222.py
