@@ -7360,3 +7360,5 @@ Brak importu i Tractor4x2_TRAKT.prefab. VQA UNVERIFIED. Manifest redo2 d29f7d2be
 Następnie: Get-FileHash Data/raw/derived/bialystok-dojlidy/world/chunk_[45]_2.glb
 Oba GLB High zgodne SHA256 z redo2. Końce siatki i collision_fence zgodne w rzucie EN. Min. odstęp korytarza testowego 2,038 m (bez pojazdu).
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_kuronia_fence_b047.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-047 GIS OK, łącznie 77 passed / 1 failed (test_base_m_is_the_measured_median 1,37 vs 1,50 m). Przejazd i VQA UNVERIFIED. Bez zmian gry.
+Po dostarczeniu zestawu i importu: if (!(Test-Path C:/Users/matma/Documents/Claude/kamion/artifacts/locks/PHONE_RUN)) { pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g9-wjazd-s25 }
