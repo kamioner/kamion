@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-zawady-zachod-s25\artifacts\bialystok-zawady-zachod\.local/tools/worldgen/build_region.py", line 423, in <module>
+    main()
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-zawady-zachod-s25\artifacts\bialystok-zawady-zachod\.local/tools/worldgen/build_region.py", line 256, in main
+    extra = tuple(c for c in powiaty_for_bbox(region.bbox) if c not in region.powiaty)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-zawady-zachod-s25\artifacts\bialystok-zawady-zachod\.local\tools\worldgen\powiaty.py", line 113, in powiaty_for_bbox
+    shares = powiat_shares(bbox, boundaries, aoi)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-zawady-zachod-s25\artifacts\bialystok-zawady-zachod\.local\tools\worldgen\powiaty.py", line 56, in powiat_shares
+    aoi, boundaries = load()
+                      ^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-zawady-zachod-s25\artifacts\bialystok-zawady-zachod\.local\tools\worldgen\powiaty.py", line 148, in load
+    d = json.loads(Path(path).read_text(encoding="utf-8"))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\Data\\Admin\\powiaty_prg.geojson'
+exit=1 seconds=3.3538434

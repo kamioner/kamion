@@ -137,6 +137,7 @@ namespace Game.UI.Driving
         ParkingBrakeWarningTracker m_ParkWarnTracker;
         float m_LastParkWarnAlpha = -1f;
         Text m_Speed, m_Gear, m_Rpm, m_Park, m_Status, m_Telemetry, m_GyroLabel;
+        public string DisplayedSpeedText => m_Speed != null ? m_Speed.text : null;
         Text m_CamLabel, m_SteerLabel, m_TelLabel, m_RecLabel;
         Image m_RpmBar, m_RecImage, m_DriveBtn, m_NeutralBtn, m_ReverseBtn, m_ParkBtn, m_ManualBtn;
         int m_LastSpeed = int.MinValue, m_LastRpmBucket = int.MinValue, m_LastGyroKey = int.MinValue;

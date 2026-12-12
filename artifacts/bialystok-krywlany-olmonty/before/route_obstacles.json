@@ -1,0 +1,78 @@
+{
+ "schema": "truck-sim-pl/route-obstacles/1",
+ "adr": "0300",
+ "envelope": {
+  "half_width_m": 1.2,
+  "floor_m": 0.35,
+  "top_m": 3.8
+ },
+ "tiles": [
+  {
+   "tile": "bialystok-krywlany-olmonty",
+   "built": true,
+   "routes": [
+    {
+     "route": "route_start",
+     "length_m": 1778.7,
+     "no_surface_samples": 1,
+     "colliders": [
+      {
+       "kind": "collider",
+       "label": "road_collision|collision_building",
+       "s": [
+        1610.0,
+        1614.0
+       ],
+       "first_en": [
+        857.7,
+        -109.4
+       ],
+       "dz": [
+        2.73,
+        2.85
+       ],
+       "samples": 3
+      }
+     ],
+     "visual": [
+      {
+       "kind": "visual",
+       "label": "buildings|roof_tiles_brown",
+       "s": [
+        1610.0,
+        1614.0
+       ],
+       "first_en": [
+        857.7,
+        -109.4
+       ],
+       "dz": [
+        2.73,
+        2.85
+       ],
+       "samples": 3
+      },
+      {
+       "kind": "visual",
+       "label": "buildings|soffit_boards",
+       "s": [
+        1610.0,
+        1614.0
+       ],
+       "first_en": [
+        857.7,
+        -109.4
+       ],
+       "dz": [
+        2.55,
+        3.17
+       ],
+       "samples": 3
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "colliders_total": 1
+}

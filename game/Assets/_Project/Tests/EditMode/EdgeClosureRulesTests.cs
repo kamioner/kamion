@@ -187,5 +187,79 @@ namespace Game.Tests
             var rebased = TilePlacement.For(752048, 590000, 137, 752048, 590000, 155);
             Assert.AreEqual(b.posY + roadElevation, rebased.posY + roadElevation);
         }
+
+        // B-213: planned seam from d67-etap9/szwy.csv. Local centres sampled 60 m back
+        // along dk8-wasilkow-03/roads.graph.json (including degree-two continuations).
+        static TileGraph PlannedSeam(params PortalData[] portals) => new TileGraph(new TileGraphData
+        {
+            tiles = new[]
+            {
+                new TileData { id = "anchor", anchorX = 777995, anchorY = 602367,
+                    neighbors = new[] { new NeighborData { id = "next", side = "E" } } },
+                new TileData { id = "next" }
+            },
+            portals = portals
+        });
+
+        static PortalData MainPortal() => new PortalData
+            { from = "anchor", to = "next", side = "E", x = 779019, y = 603139.875021 };
+
+        static int EastExit(TileGraph graph, int row, RouteCorridorData[] corridors = null) => EdgeClosureRules.ConnectedNeighbour(graph, 0, row,
+            new[] { TileSide.E, TileSide.E }, new[] { 964.371f, 970.341f }, new[] { 779.534f, 446.799f }, corridors);
+
+        [TestCase(TileState.Unloaded, false, false)]
+        [TestCase(TileState.Loading, false, false)]
+        [TestCase(TileState.Activating, false, false)]
+        [TestCase(TileState.Ready, false, true)]
+        [TestCase(TileState.Ready, true, false)]
+        [TestCase(TileState.Unloading, false, false)]
+        public void PlannedSeam_OnlyConnectedRowOpens(TileState state, bool leaving, bool expected)
+        {
+            var graph = PlannedSeam(MainPortal());
+            bool Open(int other) => other >= 0 && EdgeClosureRules.SeamReady(TileState.Ready, state, true, leaving);
+            Assert.AreEqual(expected, Open(EastExit(graph, 0)), "DK19");
+            Assert.IsFalse(Open(EastExit(graph, 1)), "Spacerowa / way 305194000");
+            int single = EdgeClosureRules.ConnectedNeighbour(PlannedSeam(), 0, 0,
+                new[] { TileSide.E }, new[] { 964.371f }, new[] { 779.534f });
+            Assert.AreEqual(expected, Open(single), "legacy single exit");
+        }
+
+        [Test]
+        public void PlannedSeam_ReverseAndSecondConnection()
+        {
+            var reverse = new PortalData { from = "next", to = "anchor", side = "W", x = 779019, y = 602838.883 };
+            Assert.AreEqual(-1, EastExit(PlannedSeam(reverse), 0));
+            Assert.AreEqual(1, EastExit(PlannedSeam(reverse), 1));
+            var both = PlannedSeam(reverse, MainPortal());
+            Assert.AreEqual(1, EastExit(both, 0));
+            Assert.AreEqual(1, EastExit(both, 1));
+        }
+
+        [Test]
+        public void PlannedSeam_MissingWrongOrAmbiguousPortalStaysClosed()
+        {
+            Assert.AreEqual(-1, EastExit(PlannedSeam(), 0));
+            var p = MainPortal();
+            p.to = "elsewhere";
+            Assert.AreEqual(-1, EastExit(PlannedSeam(p), 0));
+            p = MainPortal();
+            p.side = "W";
+            Assert.AreEqual(-1, EastExit(PlannedSeam(p), 0));
+            var graph = PlannedSeam(MainPortal());
+            for (int row = 0; row < 2; row++)
+                Assert.AreEqual(-1, EdgeClosureRules.ConnectedNeighbour(graph, 0, row,
+                    new[] { TileSide.E, TileSide.E }, new[] { 964f, 965f }, new[] { 779f, 775f }));
+        }
+
+        [Test]
+        public void PlannedSeam_BranchJoinWithoutPrimaryPortal()
+        {
+            var p = MainPortal();
+            var join = new RouteJoinData { from = p.from, to = p.to, side = p.side, x = p.x, y = p.y };
+            var corridors = new[] { new RouteCorridorData { joins = new[] { join } } };
+            var graph = PlannedSeam();
+            Assert.AreEqual(1, EastExit(graph, 0, corridors));
+            Assert.AreEqual(-1, EastExit(graph, 1, corridors));
+        }
     }
 }

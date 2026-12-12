@@ -1,0 +1,8 @@
+budgets exit=0 seconds=64.922895 -m pytest -p no:cacheprovider -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+map exit=0 seconds=9.6781827 artifacts/bialystok-starosielce-zachod/map.py --region bialystok-starosielce-zachod
+junctions exit=0 seconds=10.0954739 tools/worldgen/qa/junction_topview.py --region bialystok-starosielce-zachod --out artifacts/bialystok-starosielce-zachod/junctions
+edges exit=1 seconds=0.4390846 tools/worldgen/qa/edge_closures_check.py bialystok-starosielce-zachod
+obstacles exit=0 seconds=5.7782296 tools/worldgen/qa/route_obstacles.py --tiles bialystok-starosielce-zachod --out artifacts/bialystok-starosielce-zachod/route_obstacles.json
+seam-dw669-starosielce exit=0 seconds=153.6627841 tools/worldgen/qa/seams.py --tiles bialystok-starosielce-zachod,dw669-starosielce --json artifacts/bialystok-starosielce-zachod/seam-dw669-starosielce.json --md artifacts/bialystok-starosielce-zachod/seam-dw669-starosielce.md
+seam-bialystok-porosly exit=0 seconds=102.4185607 tools/worldgen/qa/seams.py --tiles bialystok-starosielce-zachod,bialystok-porosly --json artifacts/bialystok-starosielce-zachod/seam-bialystok-porosly.json --md artifacts/bialystok-starosielce-zachod/seam-bialystok-porosly.md
+gis exit=0 seconds=447.9769601 -m pytest -p no:cacheprovider -q tests/gis/test_seams_0224.py tests/gis/test_seam_taper_0275.py tests/gis/test_route_connectivity.py tests/gis/test_effective_graph_readers.py

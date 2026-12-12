@@ -288,6 +288,32 @@ namespace Game.Tests
             Assert.AreEqual(9 * 60, m);
         }
 
+        [TestCase(840, 841, 842, 871, 882, 853)]
+        [TestCase(840, 839, 838, 871, 882, 849)]
+        [TestCase(1439, 0, 1, 30, 41, 12)]
+        [TestCase(0, 1439, 1438, 31, 42, 9)]
+        public void GameClock_SmallSunCorrections_ReanchorOnceAtTwoMinutes(
+            int start, int oneAway, int twoAway, int continued, int continuedEta, int resetEta)
+        {
+            var clock = new GameClock();
+            clock.Advance(0, start);
+            Assert.AreEqual((start + 30) % 1440, clock.Advance(1800, start));
+
+            // NavLayout rounds remaining seconds up. EditMode has no reference to Game.UI.
+            const float remainingSeconds = 601f;
+            void Check(int sun, int expectedClock, int expectedEta)
+            {
+                int shown = clock.Advance(60, sun);
+                Assert.AreEqual(expectedClock, shown, "cab clock");
+                int arrival = shown + UnityEngine.Mathf.CeilToInt(remainingSeconds / 60f);
+                Assert.AreEqual(expectedEta, arrival % 1440, "arrival minute of day");
+            }
+
+            Check(oneAway, continued, continuedEta);
+            Check(twoAway, twoAway, resetEta);
+            Check(twoAway, (twoAway + 1) % 1440, resetEta + 1);
+        }
+
         [Test]
         public void GameClock_WrapsAtMidnight()
         {

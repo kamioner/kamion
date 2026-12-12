@@ -1,0 +1,9 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override, ADR 0375. Pozycje E/N względem kotwicy [775947, 598271]. Parametry ekspozycji i kadrów to WORKING_VALUE.",
+  "cameras": [
+    {"id": "lodowa_szew_s", "pos_en": [-1007.0, -1008.5], "heading_deg": 150.0, "eye_m": 2.5, "fov_deg": 60.0, "pitch_deg": 0.0, "note": "Lodowa w stronę Maczka, way 145631564."},
+    {"id": "zawady_szew_e", "pos_en": [982.0, 378.4], "heading_deg": 75.0, "eye_m": 2.5, "fov_deg": 60.0, "pitch_deg": 0.0, "note": "Ciąg tertiary do Wasilkowa, way 1220009817."},
+    {"id": "zawady_rozplot", "pos_en": [983.0, 343.0], "heading_deg": 160.0, "eye_m": 2.5, "fov_deg": 60.0, "pitch_deg": 0.0, "note": "Way 99900627 w kierunku rozplotu dwóch łącznic przy szwie wschodnim."}
+  ]
+}

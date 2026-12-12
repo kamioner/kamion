@@ -1,0 +1,144 @@
+{
+ "by_source": {
+  "skirt:j:road_asphalt": 9,
+  "skirt:yard_concrete": 1
+ },
+ "count": 10,
+ "cycle_retaining": {
+  "faces": 476,
+  "max_face_dz_m": 0.632
+ },
+ "max_m": 1.04,
+ "p99_m": 1.034,
+ "skirt_area": [
+  {
+   "e": -313.8,
+   "exposed_m2": 13.168,
+   "mat": "road_asphalt",
+   "max_h": 1.04,
+   "n": 565.9,
+   "points": 7,
+   "run_m": 71.755,
+   "src": "j:n13684306655",
+   "visible": true
+  },
+  {
+   "e": -564.3,
+   "exposed_m2": 0.479,
+   "mat": "road_asphalt",
+   "max_h": 0.432,
+   "n": 589.1,
+   "points": 2,
+   "run_m": 4.361,
+   "src": "j:n11460560171",
+   "visible": true
+  },
+  {
+   "e": 559.6,
+   "exposed_m2": 0.088,
+   "mat": "yard_concrete",
+   "max_h": 0.28,
+   "n": 871.5,
+   "points": 1,
+   "run_m": 1.743,
+   "src": "bdot:09f0a496-342b-4c22-96ac-55f33c8bdc2a:0#1:edge",
+   "visible": true
+  }
+ ],
+ "sliver_m2": 0.02,
+ "thin_steep_faces_skipped": 41,
+ "thresh_m": 0.15,
+ "verge_strips": {
+  "max_m": 1.566,
+  "skirt": 1,
+  "steep_grass": 18,
+  "worst": [
+   "steep_grass",
+   "j:n13684306655:corner1:vg",
+   -308.8,
+   573.5
+  ]
+ },
+ "worst": [
+  {
+   "e": -314.0,
+   "h": 1.04,
+   "kind": "skirt",
+   "mat": "road_asphalt",
+   "n": 565.1,
+   "src": "j:n13684306655"
+  },
+  {
+   "e": -313.5,
+   "h": 0.969,
+   "kind": "skirt",
+   "mat": "road_asphalt",
+   "n": 564.8,
+   "src": "j:n13684306655"
+  },
+  {
+   "e": -564.3,
+   "h": 0.432,
+   "kind": "skirt",
+   "mat": "road_asphalt",
+   "n": 589.1,
+   "src": "j:n11460560171"
+  },
+  {
+   "e": -313.4,
+   "h": 0.337,
+   "kind": "skirt",
+   "mat": "road_asphalt",
+   "n": 566.0,
+   "src": "j:n13684306655"
+  },
+  {
+   "e": -561.0,
+   "h": 0.282,
+   "kind": "skirt",
+   "mat": "road_asphalt",
+   "n": 586.2,
+   "src": "j:n11460560171"
+  },
+  {
+   "e": 559.6,
+   "h": 0.28,
+   "kind": "skirt",
+   "mat": "yard_concrete",
+   "n": 871.5,
+   "src": "bdot:09f0a496-342b-4c22-96ac-55f33c8bdc2a:0#1:edge"
+  },
+  {
+   "e": -313.8,
+   "h": 0.264,
+   "kind": "skirt",
+   "mat": "road_asphalt",
+   "n": 565.9,
+   "src": "j:n13684306655"
+  },
+  {
+   "e": -314.8,
+   "h": 0.245,
+   "kind": "skirt",
+   "mat": "road_asphalt",
+   "n": 564.5,
+   "src": "j:n13684306655"
+  },
+  {
+   "e": -314.8,
+   "h": 0.208,
+   "kind": "skirt",
+   "mat": "road_asphalt",
+   "n": 569.5,
+   "src": "j:n13684306655"
+  },
+  {
+   "e": -313.1,
+   "h": 0.153,
+   "kind": "skirt",
+   "mat": "road_asphalt",
+   "n": 565.7,
+   "src": "j:n13684306655"
+  }
+ ]
+}

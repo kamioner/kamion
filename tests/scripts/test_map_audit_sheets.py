@@ -1797,3 +1797,61 @@ def test_matching_across_north_uses_shortest_angle(match, heading, angle):
     assert distance == 0
     assert deviation == 2
     assert match(records, heading, tol=1) is None
+
+
+@pytest.mark.parametrize(("angle", "winner"), [(350, "10"), (350.00000001, "2")])
+def test_montage_breaks_only_exact_ties_by_text_id(angle, winner, tmp_path, monkeypatch, capsys):
+    cameras = ("au_first", "au_next")
+    (tmp_path / "cameras").mkdir()
+    (tmp_path / "cameras/audit_cameras.index.csv").write_text(
+        "id,E,N,heading_deg,kind,lat,lon\n"
+        f"au_first,0,0,0,driver_eye,{LAT},{LON}\n"
+        f"au_next,20,20,0,driver_eye,{LAT + 0.01},{LON}\n", encoding="utf-8",
+    )
+    for camera, color in zip(cameras, ("blue", "orange")):
+        Image.new("RGB", (480, 210), color).save(tmp_path / f"{camera}.png")
+
+    records = []
+    for pid, lat, heading, color in [(10, LAT, 10, "green"), (2, LAT, angle, "red"),
+                                     (3, LAT + 0.01, 0, "gray")]:
+        photo = tmp_path / f"{pid}.jpg"
+        Image.new("RGB", (480, 210), color).save(photo)
+        records.append(dict(id=pid, file=photo.name, lat=lat, lon=LON, compass_angle=heading,
+                            captured_at="2026-01-01", author=f"Author {pid}",
+                            sha256=hashlib.sha256(photo.read_bytes()).hexdigest()))
+
+    main = runpy.run_path(str(SCRIPT))["main"]
+    env = main.__globals__
+    monkeypatch.setitem(env, "AUD", tmp_path)
+    monkeypatch.setitem(env, "raw", lambda path: tmp_path / Path(path).name)
+    monkeypatch.setitem(env, "ortho_crop", lambda *_: (Image.new("RGB", (300, 210), "gray"), 1.0))
+    label = env["label"]
+    captions = []
+
+    def record_label(image, caption, size, **kwargs):
+        if caption.startswith("Mapillary "):
+            captions.append(caption)
+        return label(image, caption, size, **kwargs)
+
+    monkeypatch.setitem(env, "label", record_label)
+    expected = {}
+    for i, rows in enumerate((records, records[::-1])):
+        (tmp_path / "manifest.jsonl").write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
+        for j, ids in enumerate((cameras, cameras[::-1])):
+            out = tmp_path / f"case-{i}-{j}"
+            captions.clear()
+            monkeypatch.setattr(sys, "argv", [
+                str(SCRIPT), "montage", *ids, "--render-dir", str(tmp_path), "--output-dir", str(out),
+            ])
+            assert main() == 0
+            messages = capsys.readouterr()
+            assert messages.err == ""
+            assert sorted(captions) == sorted([
+                f"Mapillary {winner} 2026-01-01 d=0m dh=10 CC BY-SA Author {winner}",
+                "Mapillary 3 2026-01-01 d=0m dh=0 CC BY-SA Author 3",
+            ])
+            for camera, pid in zip(cameras, (winner, "3")):
+                assert any(f"{camera}.jpg coverage=" in line and f"mapillary={pid} (" in line
+                           for line in messages.out.splitlines())
+                data = (out / f"{camera}.jpg").read_bytes()
+                assert data == expected.setdefault(camera, data)

@@ -274,6 +274,55 @@ namespace Game.Tests
         }
 
         [Test]
+        public void Recorder_RateChange_ClosesFirstStereoFormatAndAllowsRestart()
+        {
+            string path = Path.Combine(m_Dir, "rate.wav");
+            GameAudioRecorder.Begin(path, 48000, 2, WavSampleFormat.Float32, 0);
+            var first = new float[480 * 2];
+            for (int i = 0; i < first.Length; i++) first[i] = i / 1024f;
+            var second = new float[441 * 2];
+            second[0] = -0.5f;
+            using var writer = new WavStreamWriter(path, 48000, 2, WavSampleFormat.Float32, GameAudioRecorder.Ring);
+            writer.StartThread();
+            GameAudioRecorder.PushFromBus(first, 2);
+            GameAudioRecorder.CheckOutputRate(44100);
+            GameAudioRecorder.PushFromBus(second, 2);
+            GameAudioRecorder.CheckOutputRate(48000);
+            GameAudioRecorder.PushFromTap(second, 2);
+            Assert.IsFalse(GameAudioRecorder.Active);
+            Assert.AreEqual(-0.5f, second[0]);
+            GameAudioRecorder.FinishRecording(writer);
+
+            var (h, all) = ReadShared(path);
+            Assert.AreEqual(48000u, U32(h, 24));
+            Assert.AreEqual(2, U16(h, 22));
+            Assert.AreEqual(480u, U32(h, 46));
+            Assert.AreEqual(0.01, writer.SecondsWritten, 1e-8);
+            Assert.AreEqual(WavFormat.Float32HeaderSize + first.Length * 4, all.Length);
+            for (int i = 0; i < first.Length; i++)
+                Assert.AreEqual(i / 1024f, BitConverter.ToSingle(all, WavFormat.Float32HeaderSize + i * 4));
+            string sync = File.ReadAllText(path + ".sync.json");
+            StringAssert.Contains("\"sampleRate\": 48000,", sync);
+            StringAssert.Contains("\"framesPushed\": 480,", sync);
+            StringAssert.Contains("\"framesWritten\": 480,", sync);
+            StringAssert.Contains("\"lastPushFramesStart\": 0,", sync);
+            StringAssert.Contains("\"closed\": true", sync);
+
+            string next = Path.Combine(m_Dir, "restart.wav");
+            GameAudioRecorder.Begin(next, 44100, 2, WavSampleFormat.Float32, 0);
+            using var restarted = new WavStreamWriter(next, 44100, 2, WavSampleFormat.Float32, GameAudioRecorder.Ring);
+            restarted.Open();
+            GameAudioRecorder.PushFromTap(second, 2);
+            GameAudioRecorder.CheckOutputRate(44100);
+            Assert.IsTrue(GameAudioRecorder.Active);
+            GameAudioRecorder.PushFromBus(second, 2);
+            GameAudioRecorder.FinishRecording(restarted);
+            Assert.AreEqual(882, restarted.FramesWritten);
+            Assert.AreEqual(44100u, U32(ReadShared(next).header, 24));
+            Assert.AreEqual(0.02, restarted.SecondsWritten, 1e-8);
+        }
+
+        [Test]
         public void Recorder_Arguments()
         {
             var args = new[] { "Kamion.exe", "-scene", "x", "-record_audio", "C:/rec/a.wav", "-record_audio_format", "pcm16" };

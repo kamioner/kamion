@@ -7254,17 +7254,58 @@ Następny krok: New-Item -ItemType Directory -Force artifacts/s25-g3-anulowanie-
 B-222 | Raport i 6 scenariuszy w artifacts/s25-g3-anulowanie-gps/WYNIKI.md. Odbiór Win64 UNVERIFIED, lider potrzebuje #12 na izolowanym profilu.
 Następny krok: Get-Content artifacts/s25-g3-anulowanie-gps/WYNIKI.md -Encoding utf8
 
-B-221: baza 092d75bec, 13 ofert, 0 zatwierdzonych. Przycisk zastępuje cel tekstem skanu.
-Dalej: git grep -n DeliveryAvailable -- game/Assets/_Project
+B-217 · Sprawdzono gałąź 91619b003d9e i różnicę BootMenu względem c4ba86cd503d. Sucha próba #12 wskazuje 326a5ef9fd32. B-216 pominięte.
+Następnie: git show c4ba86cd503d:game/Assets/_Project/Gameplay/GameBootstrap.cs
 
-B-221: osobne pole, kwalifikacja i unieważnianie planów, ponowna kontrola wyboru.
-Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/NavTripTests.cs
+B-217 · Model 68/81 zgadza się z ODBIOR-12 dla 5 startów i Wygody. Player poza worktree, manifest i spawn UNVERIFIED.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 
-B-221: GIS 77 PASS, 67,61 s (gis.txt).
-Dalej: git grep -n SyntheticCargo -- game/Assets/_Project/Tests/PlayMode
+B-217 · Raport gotowy, GIS 77/77 PASS, player #12 UNVERIFIED. Następny krok lidera w katalogu paczki po sprawdzeniu manifestu:
+.\Kamion-okno.cmd
 
-B-221: syntetyczny PlayMode, obsługa menu przed pierwszą pozycją GPS.
-Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner s25-g3-oferty-na-mapie
+## codex-game-triage4-s25 — selekcja na 1a6bc9c24
+Sprawdzono raporty fal 1–3. Wykluczono 45 ID, pomijamy tile-* i decyzje właściciela.
+Dalej: rg 'B-(158|164|178|233|243)' docs/owner/BACKLOG-S21.md
 
-B-221: PlayMode 4/4 PASS, 8 tekstów w XML, slot zwolniony. VQA UNVERIFIED (brak TRAKT). Raport zapisany.
-Dalej dla lidera: Get-Content artifacts/s25-g3-oferty-na-mapie/WYNIKI.md -Encoding utf8
+Dodano 15 kart wdrożeń i regresji, sprawdzono ścieżki zapisu.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Fala 4 gotowa. 15 kart, 36 rozłącznych ścieżek, budżety GIS 77/77. Raport w artifacts/codex-game-triage4-s25/WYNIKI.md.
+Lider: git diff --stat 1a6bc9c24 codex-game-triage4-s25
+
+B-153 · 3d783ddad · Wycinek OSM/NMT 81,91 m. Skrzydło NW zaczyna się na 0,585 m, spód pomostu zmienia szerokość. Brak prefabu TRAKT.
+Następnie pomiar na trójkątach i test kontaktu. cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-g4-kapa-biebrza-s25/base.py
+
+B-153 · NW dopasowane do siatki pomostu. Na początku 0,142 → 0 m, +16 tris High/Low. Testy obu kierunków 2/2 i mostów 6/6.
+Dalej audyt osprzętu i kontrola ujęcia. cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-g4-kapa-biebrza-s25/render.py po
+
+B-153 · GUGiK 2025 i OSM potwierdzają dwa pierwsze maszty. Dodano 2 wysięgniki ze stężeniami i 2 pasy podsypki. 86/86 testów GIS.
+Następnie końcowa plansza i profil. cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-g4-kapa-biebrza-s25/render.py po
+
+B-153 · Odbiór offline 834618caf względem 3d783ddad. Prześwit 204/441 → 0/441, min. zakład 39,99 mm. Identyczne skróty siatek drogi, kolizji, słupków, grodzic i kratownic. Unity UNVERIFIED.
+Lider po imporcie 09 i przywróceniu TRAKT, pod slotem heavy. pwsh scripts/visual-qa.ps1 -Scene WorldC -Tier High -Lighting clear
+
+B-243 | Po git merge main (51f25cb5c) przywrócono test z 88d8523b2. 2 FAIL, 1 PASS przed naprawą.
+Dalej: git apply artifacts/codex-g4-strzalki-gps-s25/network.patch
+
+B-243 | Odczyt kierunkowego tagu OSM na jednokierunkowych według source_reversed. 65 PASS z B-241 i B-242.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-g4-strzalki-gps-s25/audit.py
+
+B-243 | ce99750f3. 65+77 PASS, zamiana wykryta 3/3. C i Dojlidy bez zmian. VQA UNVERIFIED. Raport artifacts/codex-g4-strzalki-gps-s25/WYNIKI.md.
+Lider: git diff 51f25cb5c codex-g4-strzalki-gps-s25 -- tools/worldgen
+
+B-215 | Atrapa z ZIP w Łodzi, obcy cwd: proces 23, CMD 0, oba strumienie puste.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/dist/test_postbuild_windows.py
+
+B-215 | CMD 0 → 23 przy awarii, 1 bez EXE. Postbuild 35/35, budżety zielone. Poza zakresem stary wzorzec D3D12 i katalog regionów.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/dist/test_build_hygiene.py
+
+## codex-game-triage6-s25 · selekcja
+Baza 556f1c590. Wykluczono 75 przydziałów z pięciu tabel. Sprawdzono luki GPS, kabiny, dróg i metryk.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Bramki GIS na bazie bez zmian gry — 77/77, 114,77 s. Log w artifacts/codex-game-triage6-s25/budzety.txt.
+Następny krok — rg -n 'FlagHgvTimed|FirstBrake' game/Assets/_Project tools/physics-runner/Sim
+Gotowe 15 kart w artifacts/codex-game-triage6-s25/zadania. Pliki istniejące i nowe sprawdzone względem bazy.
+Następny krok — Get-ChildItem artifacts/codex-game-triage6-s25/zadania/*.md | Measure-Object
+Zweryfikowano 15 ID, 105 par bez kolizji i 36 ścieżek. Raport i dowody w artifacts/codex-game-triage6-s25.
+Następny krok lidera — git diff --stat 556f1c590 codex-game-triage6-s25

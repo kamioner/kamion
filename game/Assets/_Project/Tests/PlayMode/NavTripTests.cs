@@ -28,6 +28,32 @@ namespace Game.Tests
         readonly List<GameObject> m_Go = new List<GameObject>();
         string m_PreviousTrip;
 
+        [TestCase("ABCDBE", "012345", "BCDBE-", false)]
+        [TestCase("ABCCBBE", "0122445", "BCDDEE-", false)]
+        [TestCase("ABCXXBE", "012--45", "BCD--E-", false)]
+        [TestCase("ABCDBXBE", "01234-45", "BCDBE-E-", false)]
+        [TestCase("ABCDBED", "0123453", "BCDBE-B", false)]
+        [TestCase("ABCBE", "01215", "BCDC-", true)]
+        public void RepeatedTileProgress(string samples, string indices, string nextTiles, bool strict)
+        {
+            var tiles = new[] { "A", "B", "C", "D", "B", "E" };
+            var data = new NavTripData
+            {
+                id = "repeat", tiles = tiles, goalTile = "E",
+                joins = tiles.Zip(tiles.Skip(1), (a, b) => new NavTripJoin { from = a, to = b, side = "E" }).ToArray()
+            };
+            var trip = new NavTrip(data, _ => (true, 0d, 0d), strict);
+            Assert.IsFalse(trip.Failed, trip.FailReason);
+            for (int i = 0; i < samples.Length; i++)
+            {
+                trip.SetCurrent(samples[i].ToString());
+                int leg = trip.Current;
+                string next = leg >= 0 && leg + 1 < trip.Legs.Length ? trip.Legs[leg + 1].RegionId : "-";
+                Assert.AreEqual(indices[i] == '-' ? -1 : indices[i] - '0', leg, $"sample {i}");
+                Assert.AreEqual(nextTiles[i].ToString(), next, $"sample {i}");
+            }
+        }
+
         [SetUp]
         public void SaveTripPreference()
         {
@@ -105,6 +131,59 @@ namespace Game.Tests
             var nav = NavigationService.Install(New("nav"), truck, null, rootA, A);
             Assert.IsTrue(nav.Ready);
             return nav;
+        }
+
+        [Test]
+        public void CargoCatalogFiltersBeforeOfferScanAndSelection()
+        {
+            var asset = Resources.Load<TextAsset>("Nav/cargo_trips.authored");
+            var copy = JsonUtility.FromJson<NavTripsData>(asset.text);
+            Assert.AreEqual(13, copy.trips.Length);
+            Assert.IsFalse(copy.trips.Any(t => t.surveyAccepted));
+            var expected = copy.trips.Where(t => t.id != "etap2-tam").Select(t => t.id).ToArray();
+            int original = System.Array.FindIndex(copy.trips, t => t.id == "etap2-tam");
+            Assert.GreaterOrEqual(original, 0);
+            var bad = JsonUtility.FromJson<NavTripData>(JsonUtility.ToJson(copy.trips[original]));
+            bad.id = "bad-side";
+            bad.joins[1].side = "?";
+            int first = copy.trips.Length;
+            copy.trips = copy.trips.Concat(new[]
+            {
+                new NavTripData { id = "ETAP2-TAM" }, new NavTripData { id = "  " }, bad
+            }).ToArray();
+
+            LogAssert.Expect(LogType.Warning, $"Nav trips[{original}] id='etap2-tam': duplicate id");
+            LogAssert.Expect(LogType.Warning, $"Nav trips[{first}] id='ETAP2-TAM': duplicate id");
+            LogAssert.Expect(LogType.Warning, $"Nav trips[{first + 1}] id='  ': empty id");
+            LogAssert.Expect(LogType.Warning, $"Nav trips[{first + 2}] id='bad-side': unknown joins[1].side='?'");
+            var catalog = JsonUtility.FromJson<NavTripsData>(JsonUtility.ToJson(copy));
+            var scanned = new List<string>();
+            Assert.IsFalse(NavTrip.PlanOffers(catalog.trips, job =>
+            {
+                scanned.Add(job.id);
+                return null;
+            }, Vector2.zero, 0f).Any());
+            CollectionAssert.AreEqual(expected, scanned);
+            Assert.IsNull(catalog.Find("etap2-tam"));
+            Assert.IsNull(catalog.Find("  "));
+            Assert.IsNull(catalog.Find("bad-side"));
+            Assert.AreSame(catalog.trips.Single(t => t.id == "etap3-tam"), catalog.Find("ETAP3-TAM"));
+
+            var trip = new NavTrip(bad, _ => (true, 0d, 0d));
+            Assert.IsTrue(trip.Failed);
+            StringAssert.Contains("bad-side", trip.FailReason);
+            StringAssert.Contains("joins[1].side", trip.FailReason);
+        }
+
+        [Test]
+        public void OnlyExplicitWestPointsWest()
+        {
+            Assert.AreEqual(Vector2.up, NavTrip.SideDir("N"));
+            Assert.AreEqual(Vector2.down, NavTrip.SideDir("S"));
+            Assert.AreEqual(Vector2.right, NavTrip.SideDir("E"));
+            Assert.AreEqual(Vector2.left, NavTrip.SideDir("W"));
+            Assert.AreEqual(Vector2.zero, NavTrip.SideDir("?"));
+            Assert.AreEqual(Vector2.zero, NavTrip.SideDir(null));
         }
 
         [Test]

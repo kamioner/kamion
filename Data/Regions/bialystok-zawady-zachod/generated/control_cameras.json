@@ -1,0 +1,249 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0153",
+   "look_at": [
+    -794.172,
+    210.429,
+    122.159
+   ],
+   "note": "driver eye 2.5 m, control route s = 153 m of 2147 m (unnamed)",
+   "pos": [
+    -835.88,
+    167.244,
+    123.462
+   ],
+   "route_s_m": 153.37,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0460",
+   "look_at": [
+    -541.812,
+    344.868,
+    123.953
+   ],
+   "note": "driver eye 2.5 m, control route s = 460 m of 2147 m (unnamed)",
+   "pos": [
+    -601.319,
+    351.117,
+    126.004
+   ],
+   "route_s_m": 460.11,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0767",
+   "look_at": [
+    -270.692,
+    250.061,
+    125.902
+   ],
+   "note": "driver eye 2.5 m, control route s = 767 m of 2147 m (unnamed)",
+   "pos": [
+    -307.819,
+    291.145,
+    127.84
+   ],
+   "route_s_m": 766.85,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1074",
+   "look_at": [
+    30.804,
+    278.792,
+    118.884
+   ],
+   "note": "driver eye 2.5 m, control route s = 1074 m of 2147 m (unnamed)",
+   "pos": [
+    -27.989,
+    269.769,
+    120.612
+   ],
+   "route_s_m": 1073.59,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1380",
+   "look_at": [
+    332.095,
+    327.354,
+    119.608
+   ],
+   "note": "driver eye 2.5 m, control route s = 1380 m of 2147 m (unnamed)",
+   "pos": [
+    275.518,
+    307.165,
+    119.748
+   ],
+   "route_s_m": 1380.33,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1687",
+   "look_at": [
+    634.771,
+    317.452,
+    122.56
+   ],
+   "note": "driver eye 2.5 m, control route s = 1687 m of 2147 m (unnamed)",
+   "pos": [
+    575.03,
+    322.968,
+    123.41
+   ],
+   "route_s_m": 1687.07,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1994",
+   "look_at": [
+    933.623,
+    366.538,
+    125.331
+   ],
+   "note": "driver eye 2.5 m, control route s = 1994 m of 2147 m (unnamed)",
+   "pos": [
+    876.115,
+    349.471,
+    125.511
+   ],
+   "route_s_m": 1993.81,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "lodowa_szew_s",
+   "look_at": [
+    -957.0,
+    -1095.103,
+    131.725
+   ],
+   "note": "place camera: Lodowa w stronę Maczka, way 145631564.",
+   "pos": [
+    -1007.0,
+    -1008.5,
+    131.725
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "zawady_szew_e",
+   "look_at": [
+    1078.593,
+    404.282,
+    127.658
+   ],
+   "note": "place camera: Ciąg tertiary do Wasilkowa, way 1220009817.",
+   "pos": [
+    982.0,
+    378.4,
+    127.658
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "zawady_rozplot",
+   "look_at": [
+    1017.202,
+    249.031,
+    128.24
+   ],
+   "note": "place camera: Way 99900627 w kierunku rozplotu dwóch łącznic przy szwie wschodnim.",
+   "pos": [
+    983.0,
+    343.0,
+    128.24
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 268.144,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    -14.864,
+    132.089
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -996.724,
+    11.594,
+    130.406
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    268.444,
+    133.569
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    1012.167,
+    275.925,
+    132.735
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -997.841,
+    -1023.0,
+    131.427
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    -1005.117,
+    -1012.039,
+    131.385
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    0.0,
+    1023.0,
+    117.53
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    0.0,
+    986.0,
+    117.5
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "bialystok-zawady-zachod",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

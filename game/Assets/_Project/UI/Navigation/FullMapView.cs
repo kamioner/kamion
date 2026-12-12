@@ -52,6 +52,7 @@ namespace Game.UI.Navigation
         float m_PrevTimeScale = 1f;
         bool m_Paused;
         int m_StateKey = int.MinValue;
+        string[] m_DisplayedTripIds;
         Mesh m_Under;
         bool m_UnderNight;
         int m_UnderVer = -1;
@@ -306,6 +307,8 @@ namespace Game.UI.Navigation
             var ids = m_Nav.TripIds;
             if (ids == null || ids.Length == 0 || m_Nav.RequestTrip == null) return;
             int cur = m_Nav.Trip != null ? System.Array.IndexOf(ids, m_Nav.Trip.Id) : ids.Length;
+            // Pickup offers expire on departure. Keep the current trip until explicitly cleared.
+            if (cur < 0) return;
             int next = (cur + 1) % (ids.Length + 1);
             m_Nav.RequestTrip(next < ids.Length ? ids[next] : null);
             m_StateKey = int.MinValue;
@@ -338,7 +341,7 @@ namespace Game.UI.Navigation
             int key = StateKey();
             bool resized = m_View.Refresh();
             if (resized) EnsureCanvas();
-            if (resized || key != m_StateKey) { m_StateKey = key; Relayout(); }
+            if (resized || key != m_StateKey || m_DisplayedTripIds != m_Nav.TripIds) { m_StateKey = key; Relayout(); }
             else if (m_ShowTripProgress) RefreshTripProgress();
             m_RedrawT += Time.unscaledDeltaTime;
             if (m_Dirty || m_RedrawT > 0.5f) DrawNow();
@@ -411,9 +414,16 @@ namespace Game.UI.Navigation
             m_Title.text = title;
             if (m_ShowTripProgress) RefreshTripProgress(force: true);
             else m_Sub.text = sub;
-            bool trips = m_Nav.TripIds != null && m_Nav.TripIds.Length > 0 && m_Nav.RequestTrip != null;
+            m_DisplayedTripIds = m_Nav.TripIds;
+            bool trips = m_Nav.Trip != null || (m_Nav.TripIds != null && m_Nav.TripIds.Length > 0 && m_Nav.RequestTrip != null);
             m_Trip.gameObject.SetActive(trips);
-            if (trips) m_TripLabel.text = NavText.TripButton + ": " + (m_Nav.Trip != null ? m_Nav.Trip.Label : NavText.TripNone);
+            if (trips)
+            {
+                var active = m_Nav.Trip;
+                m_Trip.interactable = m_Nav.RequestTrip != null && (active == null ||
+                    (m_DisplayedTripIds != null && System.Array.IndexOf(m_DisplayedTripIds, active.Id) >= 0));
+                m_TripLabel.text = NavText.TripButton + ": " + (active != null ? active.Label : NavText.TripNone);
+            }
             m_OfferStatus.transform.parent.gameObject.SetActive(!string.IsNullOrEmpty(m_Nav.CargoOfferStatus));
             m_OfferStatus.text = m_Nav.CargoOfferStatus;
             bool two = pw >= 900f;   // buttons beside the text, otherwise the text gets the top row

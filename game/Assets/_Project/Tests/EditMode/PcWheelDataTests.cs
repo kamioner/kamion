@@ -125,6 +125,66 @@ namespace Game.Tests
                 message: "PC wheel per-step path allocated");
         }
 
+        // Synthetic raw samples. Equal ends expand by one unit in Sanitize.
+        // Steer uses the midpoint when the saved centre is outside the open interval.
+        [TestCase(-1f, 0.25f, 1f, 0f, 0f, 1f, 0.25f)]
+        [TestCase(1f, 0.25f, -1f, 0f, 0f, -1f, 0.25f)]
+        [TestCase(0f, 0f, 0f, 0.5f, 0.5f, 1f, 0.5f)]
+        [TestCase(-1f, 2f, 1f, -1f, 2f, 1f, 0f)]
+        [TestCase(1f, -2f, -1f, 2f, -1f, -1f, 0f)]
+        public void SavedSteeringAndCombinedPedals_AreStableAfterSanitizing(
+            float left, float centre, float right, float low, float high, float stop, float neutral)
+        {
+            foreach (bool invert in new[] { false, true })
+            {
+                var axis = AxisCalibration.Steering(left, centre, right, low);
+                axis.deadZoneHigh = high;
+                axis.invert = invert;
+                var settings = WheelSettings.Defaults();
+                settings.SetCalibration(new WheelCalibrationRecord { profileId = "generic", hasSteer = true, steer = axis });
+                // As in HidWheelDriverInput, combined pedals always come from the profile.
+                var profile = new WheelDeviceProfile {
+                    id = "generic", combinedPedals = true,
+                    combined = new WheelAxisBinding { control = "stick/y", calibration = axis.Clone() }
+                };
+                var profiles = new WheelProfileSet { profiles = new[] { profile } };
+                for (int pass = 0; pass < 2; pass++)
+                {
+                    settings = WheelSettings.FromJson(settings.ToJson());
+                    profiles = WheelProfiles.FromJson(JsonUtility.ToJson(profiles));
+                    profile = profiles.ById("generic");
+                    Assert.IsTrue(profile.combinedPedals);
+                    var record = settings.CalibrationFor(profile.id);
+                    Assert.IsTrue(record.hasSteer);
+                    var combined = profile.combined.calibration;
+                    foreach (var c in new[] { record.steer, combined })
+                    {
+                        Assert.AreEqual(left, c.rawMin);
+                        Assert.AreEqual(stop, c.rawMax);
+                        Assert.AreEqual(Mathf.Clamp(low, 0f, 0.5f), c.deadZoneLow);
+                        Assert.AreEqual(Mathf.Clamp(high, 0f, 0.5f), c.deadZoneHigh);
+                    }
+
+                    float half = low >= 0.5f ? 0f : 0.5f;
+                    Check(left, -1f);
+                    Check((left + neutral) / 2f, -half);
+                    Check(neutral, 0f);
+                    Check((neutral + stop) / 2f, half);
+                    Check(stop, 1f);
+
+                    void Check(float raw, float expected)
+                    {
+                        if (invert) expected = -expected;
+                        WheelAxisMath.SplitCombined(raw, combined, out float gas, out float brake);
+                        string sample = $"pass={pass}, invert={invert}, raw={raw}";
+                        Assert.AreEqual(expected, WheelAxisMath.Steer(raw, record.steer), sample);
+                        Assert.AreEqual(Mathf.Max(0f, expected), gas, sample);
+                        Assert.AreEqual(Mathf.Max(0f, -expected), brake, sample);
+                    }
+                }
+            }
+        }
+
         [Test]
         public void Settings_SetCalibrationReplacesSameProfile()
         {

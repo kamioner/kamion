@@ -53,6 +53,63 @@ namespace Game.World.Streaming
         public static bool IsOpen(TileSide side, TileSide openSides) =>
             side != TileSide.None && (openSides & side) == side;
 
+        // Called once per closure at collection. A road name is not an identifier. Use the
+        // portal of the actual tile pair, in the owner's local frame (independent of rebases).
+        // -1 means outer edge, missing connection data or ambiguous match. Never guess nearest.
+        public static int ConnectedNeighbour(TileGraph graph, int tile, int row, TileSide[] sides, float[] east, float[] north, RouteCorridorData[] corridors = null)
+        {
+            var owner = graph.Tiles[tile];
+            var side = sides[row];
+            int rows = 0, neighbours = 0, single = -1, match = -1;
+            foreach (var s in sides) if (s == side) rows++;
+            for (int k = 0; k < graph.Neighbors[tile].Length; k++)
+            {
+                if (graph.NeighborSides[tile][k] != side) continue;
+                single = graph.Neighbors[tile][k];
+                neighbours++;
+            }
+            if (neighbours == 0) return -1;
+            // Legacy single exit: route portals do not enumerate all ordinary roads.
+            if (rows == 1 && neighbours == 1) return single;
+
+            // WORKING_VALUE: default setback along the road (ADR 0169) + portal gap (ADR 0235).
+            const double reachM = 60.0 + 2.0;
+            bool ambiguous = false;
+            // The primary graph allows one outgoing route. Branches are exported as corridor joins.
+            foreach (var p in graph.Portals)
+                Consider(p.from, p.to, p.side, p.x, p.y);
+            if (corridors != null)
+                foreach (var corridor in corridors)
+                    if (corridor.joins != null)
+                        foreach (var join in corridor.joins)
+                            Consider(join.from, join.to, join.side, join.x, join.y);
+            return ambiguous ? -1 : match;
+
+            void Consider(string from, string to, string edge, double x, double y)
+            {
+                bool forward = from == owner.id;
+                if (!forward && to != owner.id) return;
+                var direction = TileGraph.ParseSide(edge);
+                if ((forward ? direction : TileGraph.Opposite(direction)) != side) return;
+                int other = graph.IndexOf(forward ? to : from);
+                int k = Array.IndexOf(graph.Neighbors[tile], other);
+                if (k < 0 || graph.NeighborSides[tile][k] != side) return;
+
+                int candidate = -1;
+                for (int i = 0; i < sides.Length; i++)
+                {
+                    if (sides[i] != side) continue;
+                    double dx = x - owner.anchorX - east[i], dy = y - owner.anchorY - north[i];
+                    if (!(dx * dx + dy * dy <= reachM * reachM)) continue;
+                    if (candidate >= 0) { candidate = -1; break; }
+                    candidate = i;
+                }
+                if (candidate != row) return;
+                if (match >= 0 && match != other) ambiguous = true;
+                match = other;
+            }
+        }
+
         public static bool SeamReady(TileState owner, TileState neighbour, bool neighbourPresent, bool leaving) =>
             owner == TileState.Ready && neighbour == TileState.Ready && neighbourPresent && !leaving;
 

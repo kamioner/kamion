@@ -97,6 +97,9 @@ class EdgeSection:
     center_offset_profile: list | None = None  # authored: [[t, offset], ...], t = 0..1 along the edge (ADR 0095)
     width_profile: list | None = None          # authored: [[t, width], ...] along the edge (ADR 0095); `width` = max
     maxspeed_src: str | None = None  # ADR 0268: `src` of the graph attribute (osm | default | ...); 'default' = no tag
+    maxspeed_forward: int | None = None
+    maxspeed_backward: int | None = None
+    source_reversed: bool = False  # normalized edge runs against the original OSM way
     # ADR 0233: with a width profile the lanes share the LOCAL width (2 x hw - 2 x edge strip) / lanes instead of keeping
     # the lane width of the widest station - a road whose whole cross-section changes along one graph edge (repaving
     # joint), not a lane that widens beside a gore (ADR 0095, the default)
@@ -124,6 +127,8 @@ class EdgeSection:
     surface_osm: str | None = None
     osm_sidewalk: dict | None = None
     provenance: dict = field(default_factory=dict)
+    lanes_both_ways: int = 0
+    turn_both_ways: list[str] | None = None
 
     def lane_w_at(self, hw):
         """Lane width at half-width hw (scalar or array): `lane_w`, or the local share of the carriageway where the
@@ -168,18 +173,49 @@ def _v(a, k, default=None):
     return a[k]["v"] if k in a and a[k]["v"] is not None else default
 
 
+def _directional_speed(a, key):
+    """Only unconditional numeric OSM limits in km/h are evidence for a plate."""
+    tag = a.get(key) or {}
+    value = str(tag.get("v", "")).strip().removesuffix("km/h").strip()
+    if tag.get("src") == "osm" and value.isascii() and value.isdecimal() and int(value) > 0:
+        return int(value)
+    return None
+
+
+def _shared_partition(a, lanes, fwd, bwd):
+    """Reserve shared lanes only when the explicit counts fit the physical section."""
+    raw = str(_v(a, "lanes:both_ways", "")).strip()
+    if not raw.isdecimal() or not 0 < int(raw) <= lanes:
+        return None
+    shared = int(raw)
+    remaining = lanes - shared
+    if _v(a, "lanes:forward") is None:
+        if _v(a, "lanes:backward") is None:
+            bwd = remaining // 2
+        fwd = remaining - bwd
+    elif _v(a, "lanes:backward") is None:
+        bwd = remaining - fwd
+    if min(fwd, bwd) >= 0 and fwd + bwd == remaining:
+        return fwd, bwd, shared
+    return None
+
+
 def edge_section(e: dict) -> EdgeSection:
     a = e["attrs"]
     hw = _v(a, "highway")
     cls = S.road_class(hw)
     oneway = _v(a, "oneway", "no") != "no"
     lanes = max(1, int(_v(a, "lanes", 1 if oneway else 2)))
+    shared = 0
     if oneway:
         fwd, bwd = lanes, 0
     else:
         fwd = int(_v(a, "lanes:forward", 0) or 0)
         bwd = int(_v(a, "lanes:backward", 0) or 0)
-        if fwd + bwd != lanes:
+        partition = _shared_partition(a, lanes, fwd, bwd)
+        if partition is not None:
+            fwd, bwd, shared = partition
+        elif fwd + bwd != lanes:
             fwd = max(1, lanes // 2 + lanes % 2)
             bwd = max(1, lanes - fwd)
             lanes = fwd + bwd
@@ -220,6 +256,11 @@ def edge_section(e: dict) -> EdgeSection:
     tl = _v(a, "turn:lanes")
     tf = _v(a, "turn:lanes:forward")
     tb = _v(a, "turn:lanes:backward")
+    # Geometry already follows travel. OSM lanes are left-to-right for that direction.
+    if oneway and tl is None:
+        key = "turn:lanes:backward" if e.get("source_reversed") else "turn:lanes:forward"
+        if a.get(key, {}).get("src") == "osm":
+            tl = _v(a, key)
     split = (lambda t: t.split("|") if t else None)
     ms = _v(a, "maxspeed")
     return EdgeSection(
@@ -228,7 +269,11 @@ def edge_section(e: dict) -> EdgeSection:
         surface_mat=SURFACE_MAT.get(surf, "road_asphalt"), bridge=bool(_v(a, "bridge")),
         layer=int(_v(a, "layer", 0) or 0), roundabout=roundabout, maxspeed=float(ms) if ms else None,
         turn_fwd=split(tl if oneway else tf), turn_bwd=split(None if oneway else tb), provenance=prov,
+        lanes_both_ways=shared, turn_both_ways=split(_v(a, "turn:lanes:both_ways")),
         maxspeed_src=(a.get("maxspeed") or {}).get("src"),
+        maxspeed_forward=_directional_speed(a, "maxspeed:forward"),
+        maxspeed_backward=_directional_speed(a, "maxspeed:backward"),
+        source_reversed=e.get("source_reversed", False),
         ref=_v(a, "ref"),
         osm_shoulder={k: _v(a, k) for k in ("shoulder", "shoulder:width", "shoulder:surface") if _v(a, k) is not None} or None,
         surface_osm=surf,
@@ -377,6 +422,7 @@ def load(graph: dict, origin, overrides: list | None = None) -> Network:
         if e["attrs"]["oneway"]["v"] == "-1":      # normalise: geometry runs in travel direction
             g, a, b = g[::-1].copy(), b, a
             e = dict(e)
+            e["source_reversed"] = True
             e["attrs"] = dict(e["attrs"])
             e["attrs"]["oneway"] = {"v": "yes", "src": "derived", "conf": "high"}
         if len(g) < 2:
@@ -600,8 +646,9 @@ def apply_edge_overrides(net: Network, edges, overrides):
         for eid in ids:
             sec = net.sections[eid]
             st = ov.get("set", {})
-            if "lanes" in st:
+            if "lanes" in st and (not sec.lanes_both_ways or int(st["lanes"]) != sec.lanes):
                 sec.lanes = int(st["lanes"])
+                sec.lanes_both_ways = 0
                 if not sec.oneway:
                     sec.lanes_fwd = sec.lanes - sec.lanes // 2
                     sec.lanes_bwd = sec.lanes // 2

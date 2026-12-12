@@ -451,3 +451,36 @@ def test_built_tile_carries_the_approach(rid):
         assert r and all(x["sign"] == "A-9" and x["board"] for x in r)
         man = json.loads((REGIONS_DIR / rid / "generated" / "world_manifest.json").read_text(encoding="utf-8"))
         assert man is not None
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_osowiec_main_track_reaches_tile_edges_once(reverse):
+    """B-207. EPSG:2180 excerpts from rail.extract_osm, podlaskie-261108 (OSM contributors, ODbL).
+
+    The 100 m extraction margins differ per tile. Check the actual clipped plans
+    in their local frames against the unsimplified PBF seam intersections.
+    """
+    from regions import REGIONS
+    from streetscape import rail
+
+    def clipped(tile, way, points, seam):
+        region = REGIONS[f"dk65-grajewo-{tile:02}"]
+        origin = np.asarray(region.origin)
+        bounds = np.asarray(region.bbox) - np.tile(origin, 2)
+        src = {"osm_way": way, "tags": {"railway": "rail"},
+               "coords": points[::-1] if reverse else points}
+        plan = rail.Plan({"osm": {"ways": [src], "nodes": []}}, origin, shapely.box(*bounds))
+        track, = plan.tracks
+        line = LineString(np.asarray(track.line.coords) + origin)
+        assert shapely.box(*region.bbox).covers(line)
+        hit = line.intersection(shapely.box(*region.bbox).boundary)
+        assert hit.geom_type == "Point" and hit.touches(line)
+        assert hit.distance(Point(seam)) < 0.01  # extract_osm rounds coordinates to cm
+        return hit
+
+    seam = (742155, 629732.577511)
+    west = (742091.08, 629790.94)
+    end07 = clipped(7, 1529391756, [west, (742814.72, 629130.29)], seam)
+    start08 = clipped(8, 1529391756, [west, (742255.00, 629641.28)], seam)
+    assert end07.distance(start08) < 0.01
+    clipped(8, 1529391757, [(741838.80, 630003.06), (741788.79, 630037.70)],
+            (741821.558036, 630015))

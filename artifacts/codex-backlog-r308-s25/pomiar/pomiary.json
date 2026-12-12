@@ -1,0 +1,90 @@
+{
+  "clear": {
+    "archive_sha256": {
+      "g3a-eye-s0262": "b7d2919469a1aa1ab6d7d3701c6fdd3839b6790962c506dc81b326fe5402c268",
+      "g3b-eye-s1482": "094af4b2af19f9ebb02b5cb9dd97e8424eb605ece5de4beb2b2f0db92089e8f6"
+    },
+    "montage": {
+      "control": {
+        "code": 0,
+        "stdout": "artifacts\\codex-backlog-r308-s25\\pomiar\\High-clear\\montaz\\kontrola\\montaze\\g3a-eye-s0262.jpg coverage=100% mapillary=fixture-1 (photo-0.jpg, d=0 m, dh=10 deg)\nartifacts\\codex-backlog-r308-s25\\pomiar\\High-clear\\montaz\\kontrola\\montaze\\g3b-eye-s1482.jpg coverage=100% mapillary=fixture-2 (photo-1.jpg, d=0 m, dh=0 deg)\n",
+        "actual_photo_sha256": "3879289d30fe009f00fa96c27f071926f65f338baa2b898908af1dbc298587b1",
+        "manifest_photo_sha256": "3879289d30fe009f00fa96c27f071926f65f338baa2b898908af1dbc298587b1",
+        "stderr": "",
+        "attributed_refs": 2,
+        "outputs": {
+          "g3a-eye-s0262": "36b05ceeecbba8a0362fd2aa06b2a28ca389af0d3a6ba4f2cc042053b9e11303",
+          "g3b-eye-s1482": "682b5d68e5b5004a13a43dec12dd443b5bffb5b33ab1e06b8e9035f093b34c04"
+        }
+      },
+      "swap": {
+        "code": 0,
+        "stdout": "artifacts\\codex-backlog-r308-s25\\pomiar\\High-clear\\montaz\\podmiana\\montaze\\g3a-eye-s0262.jpg coverage=100% mapillary=fixture-3 (alt.jpg, d=0 m, dh=10 deg)\nartifacts\\codex-backlog-r308-s25\\pomiar\\High-clear\\montaz\\podmiana\\montaze\\g3b-eye-s1482.jpg coverage=100% mapillary=fixture-2 (photo-1.jpg, d=0 m, dh=0 deg)\n",
+        "actual_photo_sha256": "3879289d30fe009f00fa96c27f071926f65f338baa2b898908af1dbc298587b1",
+        "manifest_photo_sha256": "3879289d30fe009f00fa96c27f071926f65f338baa2b898908af1dbc298587b1",
+        "stderr": "",
+        "attributed_refs": 2,
+        "outputs": {
+          "g3a-eye-s0262": "647b8879b1e7faca370f12d4b30ae85bc1ff5028c602874198bab7a7d2085026",
+          "g3b-eye-s1482": "682b5d68e5b5004a13a43dec12dd443b5bffb5b33ab1e06b8e9035f093b34c04"
+        }
+      },
+      "reverse": {
+        "code": 0,
+        "stdout": "artifacts\\codex-backlog-r308-s25\\pomiar\\High-clear\\montaz\\odwrotna-kolejnosc\\montaze\\g3b-eye-s1482.jpg coverage=100% mapillary=fixture-2 (photo-1.jpg, d=0 m, dh=0 deg)\nartifacts\\codex-backlog-r308-s25\\pomiar\\High-clear\\montaz\\odwrotna-kolejnosc\\montaze\\g3a-eye-s0262.jpg coverage=100% mapillary=fixture-3 (alt.jpg, d=0 m, dh=10 deg)\n",
+        "actual_photo_sha256": "3879289d30fe009f00fa96c27f071926f65f338baa2b898908af1dbc298587b1",
+        "manifest_photo_sha256": "3879289d30fe009f00fa96c27f071926f65f338baa2b898908af1dbc298587b1",
+        "stderr": "",
+        "attributed_refs": 2,
+        "outputs": {
+          "g3a-eye-s0262": "647b8879b1e7faca370f12d4b30ae85bc1ff5028c602874198bab7a7d2085026",
+          "g3b-eye-s1482": "682b5d68e5b5004a13a43dec12dd443b5bffb5b33ab1e06b8e9035f093b34c04"
+        }
+      }
+    }
+  },
+  "overcast": {
+    "archive_sha256": {
+      "g3a-eye-s0262": "c96890f10d9f383442af492a10c349e7adb795399f77c5eee0770d5bbf956507",
+      "g3b-eye-s1482": "46ac445dedb16d798091ae9c2a363915a96b87bac7be92b38528a1c89063f42b"
+    },
+    "montage": {
+      "control": {
+        "code": 0,
+        "stdout": "artifacts\\codex-backlog-r308-s25\\pomiar\\High-overcast\\montaz\\kontrola\\montaze\\g3a-eye-s0262.jpg coverage=100% mapillary=fixture-1 (photo-0.jpg, d=0 m, dh=10 deg)\nartifacts\\codex-backlog-r308-s25\\pomiar\\High-overcast\\montaz\\kontrola\\montaze\\g3b-eye-s1482.jpg coverage=100% mapillary=fixture-2 (photo-1.jpg, d=0 m, dh=0 deg)\n",
+        "actual_photo_sha256": "3879289d30fe009f00fa96c27f071926f65f338baa2b898908af1dbc298587b1",
+        "manifest_photo_sha256": "3879289d30fe009f00fa96c27f071926f65f338baa2b898908af1dbc298587b1",
+        "stderr": "",
+        "attributed_refs": 2,
+        "outputs": {
+          "g3a-eye-s0262": "4a474fd7a2082600a54b3d95765c4cbaab23feabdcca34323e00d5367be97be6",
+          "g3b-eye-s1482": "8acf5fe6d720ae0195477e88fdb6731b56f12cae55a7f992686a37738408799a"
+        }
+      },
+      "swap": {
+        "code": 0,
+        "stdout": "artifacts\\codex-backlog-r308-s25\\pomiar\\High-overcast\\montaz\\podmiana\\montaze\\g3a-eye-s0262.jpg coverage=100% mapillary=fixture-3 (alt.jpg, d=0 m, dh=10 deg)\nartifacts\\codex-backlog-r308-s25\\pomiar\\High-overcast\\montaz\\podmiana\\montaze\\g3b-eye-s1482.jpg coverage=100% mapillary=fixture-2 (photo-1.jpg, d=0 m, dh=0 deg)\n",
+        "actual_photo_sha256": "3879289d30fe009f00fa96c27f071926f65f338baa2b898908af1dbc298587b1",
+        "manifest_photo_sha256": "3879289d30fe009f00fa96c27f071926f65f338baa2b898908af1dbc298587b1",
+        "stderr": "",
+        "attributed_refs": 2,
+        "outputs": {
+          "g3a-eye-s0262": "dbef90dda148db6b4987c0f385268a0aa43a0ede1540420a3d66b1cd456f9117",
+          "g3b-eye-s1482": "8acf5fe6d720ae0195477e88fdb6731b56f12cae55a7f992686a37738408799a"
+        }
+      },
+      "reverse": {
+        "code": 0,
+        "stdout": "artifacts\\codex-backlog-r308-s25\\pomiar\\High-overcast\\montaz\\odwrotna-kolejnosc\\montaze\\g3b-eye-s1482.jpg coverage=100% mapillary=fixture-2 (photo-1.jpg, d=0 m, dh=0 deg)\nartifacts\\codex-backlog-r308-s25\\pomiar\\High-overcast\\montaz\\odwrotna-kolejnosc\\montaze\\g3a-eye-s0262.jpg coverage=100% mapillary=fixture-3 (alt.jpg, d=0 m, dh=10 deg)\n",
+        "actual_photo_sha256": "3879289d30fe009f00fa96c27f071926f65f338baa2b898908af1dbc298587b1",
+        "manifest_photo_sha256": "3879289d30fe009f00fa96c27f071926f65f338baa2b898908af1dbc298587b1",
+        "stderr": "",
+        "attributed_refs": 2,
+        "outputs": {
+          "g3a-eye-s0262": "dbef90dda148db6b4987c0f385268a0aa43a0ede1540420a3d66b1cd456f9117",
+          "g3b-eye-s1482": "8acf5fe6d720ae0195477e88fdb6731b56f12cae55a7f992686a37738408799a"
+        }
+      }
+    }
+  }
+}
