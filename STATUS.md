@@ -7287,3 +7287,6 @@ Lider po imporcie 09 i przywróceniu TRAKT, pod slotem heavy. pwsh scripts/visua
 
 B-243 | Po git merge main (51f25cb5c) przywrócono test z 88d8523b2. 2 FAIL, 1 PASS przed naprawą.
 Dalej: git apply artifacts/codex-g4-strzalki-gps-s25/network.patch
+
+B-243 | Odczyt kierunkowego tagu OSM na jednokierunkowych według source_reversed. 65 PASS z B-241 i B-242.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-g4-strzalki-gps-s25/audit.py

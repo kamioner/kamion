@@ -256,6 +256,11 @@ def edge_section(e: dict) -> EdgeSection:
     tl = _v(a, "turn:lanes")
     tf = _v(a, "turn:lanes:forward")
     tb = _v(a, "turn:lanes:backward")
+    # Geometry already follows travel. OSM lanes are left-to-right for that direction.
+    if oneway and tl is None:
+        key = "turn:lanes:backward" if e.get("source_reversed") else "turn:lanes:forward"
+        if a.get(key, {}).get("src") == "osm":
+            tl = _v(a, key)
     split = (lambda t: t.split("|") if t else None)
     ms = _v(a, "maxspeed")
     return EdgeSection(
