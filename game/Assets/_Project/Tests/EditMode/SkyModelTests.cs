@@ -82,6 +82,39 @@ namespace Game.Tests
             }
         }
 
+        static Color AntiSolarRgbAtUnitLuminance(float sunElevation, float viewElevation)
+        {
+            // ADR 0043 measured the dome before the D27 white balance, glass and display grading.
+            var sky = new SkyModel(sunElevation, 60f, 3f, 0f, 15f);
+            float az = 240f * Mathf.Deg2Rad, el = viewElevation * Mathf.Deg2Rad;
+            var rgb = sky.ExposedRadiance(new Vector3(Mathf.Cos(el) * Mathf.Sin(az), Mathf.Sin(el), Mathf.Cos(el) * Mathf.Cos(az)));
+            return rgb / (0.2126f * rgb.r + 0.7152f * rgb.g + 0.0722f * rgb.b);
+        }
+
+        [TestCase(1f, 1.06f, 0.99f, 0.87f)]
+        [TestCase(3f, 1.13f, 0.99f, 0.75f)]
+        public void LowSun_AntiSolarProfileMatchesAdr0043(float elevation, float r, float g, float b)
+        {
+            var rgb = AntiSolarRgbAtUnitLuminance(9f, elevation);
+            const float tolerance = 0.0051f; // half a unit in the last published decimal plus float slack
+            Assert.AreEqual(r, rgb.r, tolerance);
+            Assert.AreEqual(g, rgb.g, tolerance);
+            Assert.AreEqual(b, rgb.b, tolerance);
+        }
+
+        [Test]
+        public void AntiSolarHorizon_ChromaIsContinuousAtTwilightOnset()
+        {
+            var boundary = AntiSolarRgbAtUnitLuminance(0.5f, 3f);
+            foreach (float sun in new[] { 0.499f, 0.501f })
+            {
+                var rgb = AntiSolarRgbAtUnitLuminance(sun, 3f);
+                // WORKING_VALUE: peak channel difference measured offline was 0.000404.
+                for (int channel = 0; channel < 3; channel++)
+                    Assert.AreEqual(boundary[channel], rgb[channel], 0.001f, $"sun {sun}, channel {channel}");
+            }
+        }
+
         [Test]
         public void LowSun_AntiSunHorizon_IsNotOlive_AndHillaireMakesItLessWarm()
         {
