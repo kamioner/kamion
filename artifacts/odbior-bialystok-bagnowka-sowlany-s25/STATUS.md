@@ -10,3 +10,5 @@ Zbudowano świat i wyeksportowano trasę. 5 zakończeń pasów do weryfikacji.
 Następny krok — $ pwsh artifacts/odbior-bialystok-bagnowka-sowlany-s25/unity.ps1
 Kontrola obwiedni 2353,3 m, jedna próbka bez nawierzchni.
 Następny krok — $ Get-Content artifacts/odbior-bialystok-bagnowka-sowlany-s25/unity.log -Tail 1
+Uzupełniono lokalny model kabiny po przerwaniu importu.
+Następny krok — $ pwsh artifacts/odbior-bialystok-bagnowka-sowlany-s25/unity.ps1
