@@ -7373,3 +7373,6 @@ Dalej: pwsh Z:/scripts/import-region.ps1 -Region bialystok-zawady-zachod -BuildT
 
 Po imporcie Win64 59+59 PNG, porównania O21/O22/O38. Slot zwolniony. Brak aktywnych route_links.
 Dalej: Get-Content artifacts/odbior-bialystok-zawady-zachod-s25/seams.log
+
+Odbiór DO POPRAWY. Raport i PNG w artifacts/odbior-bialystok-zawady-zachod-s25. Integracja szwów po stronie lidera.
+Dalej: Get-Content artifacts/odbior-bialystok-zawady-zachod-s25/WYNIKI.md
