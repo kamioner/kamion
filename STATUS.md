@@ -7312,3 +7312,6 @@ Następny krok lidera — git diff --stat 556f1c590 codex-game-triage6-s25
 
 B-042 | Baza 37ae4ff05 zgodna z main. P11-001/063/094/056/129 bez jednoznacznego modelu i ID. Brak prefabu Tractor4x2_TRAKT.
 Następnie: rg -n 'shelter_variant|bus_stop_rules' tools/worldgen/streetscape/furniture.py
+
+B-042 | shelter_variant_by_node w bus_stop_rules, walidacja modeli i pierwszeństwo shelter=no. 4 testy syntetyczne zielone.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
