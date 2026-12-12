@@ -7309,3 +7309,7 @@ Gotowe 15 kart w artifacts/codex-game-triage6-s25/zadania. Pliki istniejące i n
 Następny krok — Get-ChildItem artifacts/codex-game-triage6-s25/zadania/*.md | Measure-Object
 Zweryfikowano 15 ID, 105 par bez kolizji i 36 ścieżek. Raport i dowody w artifacts/codex-game-triage6-s25.
 Następny krok lidera — git diff --stat 556f1c590 codex-game-triage6-s25
+
+## B-206 — regresja
+Baza 37ae4ff0594c zgodna z liderem. Przed zmianą 1 failed, 4 passed, stary crossing po zmianie wersji.
+Następny krok po dodaniu wersji do klucza: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_osm_layer_cache.py
