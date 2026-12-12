@@ -7333,3 +7333,6 @@ Dalej: git diff --stat 85a82251a codex-game-triage7-s25
 
 B-035 | Prywatna kopia conform C odtwarza 112 otworów w 13 budynkach, 0/161 parterów. Ponowne apply jako kontrola daje 82 w 8.
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g7-progi-s25/check.py
+
+B-035 | E350, dolny próg +0,229 → -0,050 m. A/B 82 → 81 otworów, 0/161 parterów, keep bez zmian. 80 testów OK.
+Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g7-progi-s25/compare.py

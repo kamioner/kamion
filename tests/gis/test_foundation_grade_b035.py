@@ -40,3 +40,33 @@ def test_cut_limits_footing_and_tile_boundary():
     assert result[8, 3] == 104.5
     assert result[8, 10] == 104.2
     np.testing.assert_array_equal(result[:, 0], z[:, 0])
+
+
+def test_split_hall_door_on_slope_respects_road_and_supports_sill():
+    # E350, local 1 m conform samples relative to the lower target, rounded to mm.
+    hf = SimpleNamespace(x0=-588, y1=255)
+    sill = 137.705114
+    z = np.full((19, 19), sill + 1.0)
+    z[7:12, 7:12] = sill - 0.05 + np.array([
+        [1.894, 1.675, 1.264, 1.126, 1.044],
+        [1.670, 1.485, 1.080, 0.863, 0.840],
+        [1.527, 1.385, 1.029, 0.811, 0.729],
+        [1.521, 1.395, 0.980, 0.759, 0.713],
+        [1.596, 1.122, 0.933, 0.747, 0.725],
+    ])
+    start = np.array([-579.126215, 246.009914])
+    end = np.array([-579.289143, 245.023276])
+    grade = FoundationGrade()
+    grade.add_opening(start, end, sill + 0.45, footing=136.0)
+    grade.add_opening(start, end, sill, footing=136.0)
+    keep = np.zeros_like(z, dtype=bool)
+    keep[:, 6] = True  # road in the blend zone
+    result = grade.apply(z, hf, keep)
+    np.testing.assert_array_equal(result[keep], z[keep])
+    e, n = np.linspace(start, end, 11).T
+    np.testing.assert_allclose(sample_surface(result, hf.x0, hf.y1, e, n), sill - 0.05)
+
+    keep[:, 8] = True  # road crossing the apron prevents a deeper cut
+    guarded = grade.apply(z, hf, keep)
+    np.testing.assert_array_equal(guarded[keep], z[keep])
+    assert np.max(z - guarded) <= 0.8 + 1e-10
