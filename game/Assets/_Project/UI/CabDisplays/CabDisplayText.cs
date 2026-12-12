@@ -49,7 +49,7 @@ namespace Game.UI.CabDisplays
 
         /// <summary>Every character the screens can draw (requested in the font atlas before a refresh).</summary>
         public const string Charset =
-            " 0123456789,.:+-–/°%Ø×()ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzĄĆĘŁŃÓŚŹŻąćęłńóśźż·";
+            " 0123456789,.:+-–/°%Ø×()ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzĄĆĘŁŃÓŚŹŻąćęłńóśźż·\u0022\u0027ü„”’";
         public const string Digits = "0123456789 ,:-";
     }
 }
