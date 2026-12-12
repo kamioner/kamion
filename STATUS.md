@@ -7419,3 +7419,6 @@ Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts/codex-bialystok-pre
 
 S25 staging stage-tile.ps1, 6/6 pozytywnie na E, junctiony odpięte lokalnie. Dane wyjściowe w prywatnych kopiach recovery.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-bialystok-produkty-s25
+
+S25 odzyskano 60 JSON w recovery/ref, zgodność 768/768 wpisów GLB High/Low z sumami ekip. Patch w C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty-s25, bez zapisu do katalogów generated projektu. W kolejce heavy.
+Dalej: git apply --check C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty-s25/manifesty.patch
