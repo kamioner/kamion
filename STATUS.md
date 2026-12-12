@@ -7380,3 +7380,5 @@ Lider: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 ### B-159 · codex-g10-przewoz-s25
 Audyt db3733f3d. Katalog 13 deklaracji, 0 zatwierdzonych. Brak prefabu Tractor4x2_TRAKT, VQA UNVERIFIED.
 Następnie `rg 'Cargo|TripButton' game/Assets/_Project/UI/Navigation/NavText.cs` i aktualizacja §2.7 oraz próby PlayMode.
+§2.7 i NavTripTests obejmują zmianę naczepy, ponowny skan, zwykłe cele i komunikat po utracie trasy. Bez zmian dostępności.
+Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b159-przewoz` po kontroli PHONE_RUN.

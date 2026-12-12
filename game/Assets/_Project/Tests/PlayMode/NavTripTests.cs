@@ -347,6 +347,43 @@ namespace Game.Tests
             Assert.IsTrue(nav.Path.HasRoute);
             Assert.AreEqual(ordinaryId, PlayerPrefs.GetString(NavigationService.TripPref));
             Debug.Log($"[B-154] map accepted={offerId} ordinarySaved={ordinaryId} legalRoute={nav.Path.HasRoute}; uncoupled and outside pickup rejected");
+            string OfferText() => full.GetComponentsInChildren<Text>().Single(t => t.name == "OfferStatus").text;
+            Assert.AreEqual(NavText.CargoReady, OfferText());
+            var ordinary = NavTripsData.LoadDefault().trips.Select(t => t.id).ToArray();
+            full.Close();
+
+            var replacement = New("Loaded trailer").AddComponent<TrailerBody>();
+            replacement.Initialize(vehicleData, CargoPreset.Cargo24t, truck.Model.MassProps.Mass);
+            replacement.enabled = false;
+            replacement.Body.isKinematic = true;
+            truck.ConnectTrailer(replacement, true);
+            Assert.IsTrue(truck.Coupled);
+            full.Open();
+            CollectionAssert.AreEqual(ordinary, nav.TripIds);
+            Assert.AreEqual(NavText.CargoWrongRig, OfferText());
+            // Removing an offer does not cancel the active trip. Clear it before cycling.
+            Assert.AreEqual(offerId, nav.Trip.Id);
+            full.ClearRoute();
+            yield return null;
+            Assert.IsTrue(tripButton.IsInteractable());
+            tripButton.onClick.Invoke();
+            Assert.AreEqual(ordinary[0], nav.Trip.Id);
+            full.Close();
+
+            truck.ConnectTrailer(trailer, true);
+            nav.SetPoseForTest(pickup + Vector2.right * 6f, float.NaN, 0f);
+            full.Open();
+            CollectionAssert.AreEqual(ordinary, nav.TripIds);
+            Assert.AreEqual(NavText.CargoOutside, OfferText());
+            full.Close();
+
+            nav.SetPoseForTest(pickup, float.NaN, 0f);
+            full.Open();
+            for (int i = 0; i < 10 && nav.TripChoicesPlanning; i++) yield return null;
+            Assert.IsFalse(nav.TripChoicesPlanning);
+            yield return null;
+            CollectionAssert.AreEqual(ordinary.Concat(new[] { offerId }), nav.TripIds);
+            Assert.AreEqual(NavText.CargoReady, OfferText());
             full.Close();
         }
 
@@ -527,6 +564,13 @@ namespace Game.Tests
             Assert.IsFalse(nav.HasPin);
             Assert.AreEqual(NavText.CargoNoLegalRoute, nav.TripNotice);
             Assert.AreEqual("monki", PlayerPrefs.GetString(NavigationService.TripPref));
+            var full = FullMapView.Create(nav);
+            m_Go.Add(full.gameObject);
+            full.Open();
+            var texts = full.GetComponentsInChildren<Text>();
+            Assert.AreEqual(NavText.CargoInterrupted, texts.Single(t => t.name == "Title").text);
+            Assert.AreEqual(NavText.CargoNoLegalRoute, texts.Single(t => t.name == "Sub").text);
+            full.Close();
         }
 
         [Test]
