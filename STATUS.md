@@ -7356,3 +7356,6 @@ Następnie: Get-Content Data/SourceManifests/wave-offline-nmt-dw676-suprasl-01.j
 
 Odtworzono prywatny R16 (8396802 B), SHA zgodne z terrain.json.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-dw676-suprasl-01-s25
+
+Graf S 18 i E 12 zgodnych XY/Z i pasów. W brak wysokości sąsiada. Jazda niepotwierdzona.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-dw676-suprasl-01-s25
