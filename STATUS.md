@@ -7363,3 +7363,6 @@ Następnie: Get-Content Data/Regions/bialystok-industrial-c/overrides.yaml | Sel
 
 G9 · dodane G9IslandTests i meta, oba kierunki, rzut końców na cm92458760, kontrola lica. Przekroje źródłowe 4,093 i 3,395 m.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_ec_refuge_b020.py
+
+G9 po · 79 PASS / 1 FAIL jak przed. Roslyn składnia i podzbiór geometryczny bez błędów. PlayMode i VQA UNVERIFIED do czasu migawki C.
+Następnie po dostarczeniu importu: Test-Path C:\Users\matma\Documents\Claude\kamion\artifacts\locks\PHONE_RUN
