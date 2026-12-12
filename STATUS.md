@@ -7445,3 +7445,5 @@ Następny krok lidera: Get-Content artifacts/codex-backlog-r313-s25/WYNIKI.md
 
 G13 lampy — brak testów M59 w tests, §3 przeglądu dotyczy starszej wersji 23 zdjęć. B-128 bez zmian.
 Następny krok — git show 7a902d8a3:research/mistral/p16-truck-lamps/manifest.csv
+G13 lampy — walidator wykrył 21 pól w 7a902d8a3 i 0 w aktualnym CSV.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave13_lampy.py
