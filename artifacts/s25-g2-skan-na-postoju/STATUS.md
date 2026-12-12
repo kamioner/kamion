@@ -6,3 +6,5 @@ Tolerancje WORKING_VALUE 0,02 m i 0,1 stopnia, stała baza i ten sam kafel. Repl
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner s25-g2-skan-na-postoju
 PlayMode Win64 12/12, 0 pominiętych. Slot zwolniony, brak zmian ProjectSettings.
 Następnie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+StandaloneWindows64 kod 3, brak prefabu. Ustawienia przywrócone. Raport gotowy.
+Następnie w pełnym projekcie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
