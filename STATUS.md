@@ -7448,3 +7448,6 @@ Następny krok po dodaniu czytnika — cmd /c C:\Users\matma\Documents\Claude\ka
 
 G13 raport — czytnik NUnit rozdziela wykonane i pominięte. 8 testów przeszło.
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+G13 raport — budżety 77/77, demo 1 wykonana i 1 pominięta. Dowody w artifacts/g13-raport-s25.
+Następny krok lidera — git diff 59a762ef4^ HEAD -- tools/perf/wave13_raport.py tests/gis/test_wave13_raport.py
