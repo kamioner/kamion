@@ -16,3 +16,5 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 Dalej: pwsh artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialystok-skorupy -Root $PWD
 Staging prywatny 15 plików 605046035 B.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -X utf8 tools/worldgen/build_region.py --region bialystok-skorupy --offline-index
+Teren odtworzony, 784 krawędzie, 3638 budynków.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-skorupy-s25
