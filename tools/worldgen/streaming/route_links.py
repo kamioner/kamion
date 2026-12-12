@@ -334,6 +334,11 @@ def corridor(c: dict, tiles: dict, links: list[dict], regions: Path) -> dict:
     prefixes = {}
     layers = []
     dest = c.get("destination", "any")
+    # A single present visit has no join to validate its explicit path.
+    if paths is not None and len(present) == 1:
+        entries, _ = _ends(present[0], regions, links, dest)
+        if not any(key == paths[0] for key, _ in entries):
+            raise ValueError(f"corridor {c['id']}: unavailable path {paths[0]!r} on {present[0]} at visit 1")
     for index, (a, b) in enumerate(zip(present, present[1:])):
         side, seam = TG.side_of(tiles[a], tiles[b])
         _, exits = _ends(a, regions, links, dest)
