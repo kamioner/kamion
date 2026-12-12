@@ -7432,3 +7432,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 B-095 G12 — budżety GIS 77/77, raport WYNIKI.md w artifacts/codex-g12-oktawa-s25
 Następny krok: git show 766802f47
+
+S25 szwy — odtworzono błąd CSV Bema–Piaski (indeks 15). Dowody w artifacts/codex-seams-odswiez-s25.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-bialystok-seams.py
