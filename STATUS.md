@@ -7442,3 +7442,6 @@ Budżety 77/77 PASS, 8 junctionów, brak BLOCK.
 Następny krok: rg -n far_field_gis_cache tests/gis
 B-1002 potwierdzono dla znikającego cache na atrapach. WYNIKI.md zawiera cztery propozycje B-1011–1014.
 Następny krok lidera: Get-Content artifacts/codex-backlog-r313-s25/WYNIKI.md
+
+G13 B-074 zamknięte. BrakeWindowTests pokrywa całkę i urwanie, bez przesunięcia fazy. Metrics.Compute działa poza Unity.
+Następny krok: dotnet test tools/physics-runner/Tests --filter FullyQualifiedName~BrakeWindowTests
