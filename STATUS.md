@@ -7330,3 +7330,6 @@ Dalej: Get-ChildItem artifacts/codex-game-triage7-s25/zadania/*.md
 
 Triage7 | Karty e50d1cdc0, raport i log. Zgodność SHA 17 plików w katalogu dowodów. Unity i PNG poza triage.
 Dalej: git diff --stat 85a82251a codex-game-triage7-s25
+
+B-035 | Prywatna kopia conform C odtwarza 112 otworów w 13 budynkach, 0/161 parterów. Ponowne apply jako kontrola daje 82 w 8.
+Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g7-progi-s25/check.py
