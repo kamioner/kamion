@@ -7275,3 +7275,6 @@ Lider: git diff --stat 1a6bc9c24 codex-game-triage4-s25
 
 B-243 | 3d783ddadf0d. KRTG ma fallback kierunkowy, network.edge_section pomija go na jednokierunkowych. Zgłoszono potrzebę rozszerzenia zakresu.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/worldgen/navgraph/tests/test_route_graph.py -k p8
+
+B-243 | Test siatki P-8 i dekodowanych masek. Dodatni zwykły tag OK, -1 z :backward bez strzałek przy [1,4,16]. Szerokie pasy syntetyczne izolują filtr szerokości.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
