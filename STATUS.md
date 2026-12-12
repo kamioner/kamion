@@ -7450,3 +7450,5 @@ Indeks CLI gotowy. Manifest ma 1 wersję, II 4, IV 3, pozostałe 8, CMS 0, bez w
 Następnie po dopisaniu testów: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave13_lustra.py`
 5 testów syntetycznych przeszło, przykład CLI w example.json. Trwa kontrola budżetów.
 Następnie: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\g13-lustra-s25\budgets.log -Tail 10`
+Budżety 77/77, raport i dowody w artifacts/g13-lustra-s25 oraz artifacts/codex-g13-lustra-s25.
+Następnie lider może odtworzyć indeks: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/refs/wave13_lustra.py`
