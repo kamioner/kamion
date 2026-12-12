@@ -7336,3 +7336,6 @@ Dalej: dotnet test tools/nav-runner/Tests --filter FullyQualifiedName~NavTruckLi
 
 DK65-01: 167 ways PBF, 229 krawędzi, 184 × 4,50 m i 45 × 5 m. Eksport identyczny bajtowo.
 Dalej: dotnet test tools/nav-runner/Tests --filter FullyQualifiedName~NavTruckLimitsTests
+
+DK65-01: nav-runner 24/24 z shim.targets poza repo (Sim CS0246). Trasa 632,30 m bez zmian, testy 399/400/0 cm.
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
