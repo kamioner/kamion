@@ -291,6 +291,22 @@ def _follow_single_lane_wear(c, sections, st, lat, coord):
 def build_ribbon(buf: MeshBuf, net, c, coarse=False):
     if c.meta.get("absorbed"):
         return
+    if c.bridge.any():
+        # roadgraph marks synthetic cuts only. A real OSM endpoint can lie
+        # exactly on the same bbox line. Keep this topology for the later
+        # support pass, which receives the chain without its network.
+        cuts = tuple(bool(net.nodes[node].get("boundary")) for node in (c.node_a, c.node_b))
+        c.meta["bridge_cuts"] = cuts
+        for i, cut in zip((0, -1), cuts):
+            if not cut or not c.bridge[i]:
+                continue
+            # Smoothing can see an approach on only one tile. Use the
+            # designed cap section at the cut; side_params still applies
+            # shared-carriageway limits on both sides.
+            for side in c.side.values():
+                if side["kind"][i] == BRIDGE:
+                    for key in ("h", "w", "depth"):
+                        side[key][i] = side["raw"][key][i]
     s0, s1 = c.t_a, c.length - c.t_b
     st = stations(c, s0, s1, coarse)
     if len(st) < 2:
@@ -362,7 +378,7 @@ def build_ribbon(buf: MeshBuf, net, c, coarse=False):
         build_side_strip(buf, c, st, side, sgn, P, NL if sgn > 0 else NR, hw, br, coarse,
                          kerb_landings=getattr(net, "kerb_landings", ()))
     if not coarse:
-        build_bridge_extras(buf, c, st, P, N, hw, br)
+        build_bridge_extras(buf, c, st, P, NL, NR, hw, br)
     # dead-end skirts (not at tile-boundary cuts)
     for end, s in (("a", s0), ("b", s1)):
         node = c.node_a if end == "a" else c.node_b
@@ -914,7 +930,7 @@ def wall_end_cone(rim, z_toe, wall_prev, out):
     return V, T
 
 
-def build_bridge_extras(buf, c, st, P, N, hw, br):
+def build_bridge_extras(buf, c, st, P, NL, NR, hw, br):
     if not br.any():
         return
     style = bridge_style(c)
@@ -944,7 +960,9 @@ def build_bridge_extras(buf, c, st, P, N, hw, br):
         outer = {}
         for side, sgn in (("L", 1.0), ("R", -1.0)):
             pts, tops = [], []
-            for s, p, nn, h in zip(ss, P[sel], N[sel], hw[sel]):
+            # Match the side strips, including asymmetric shear on short cuts.
+            normals = NL if side == "L" else NR
+            for s, p, nn, h in zip(ss, P[sel], normals[sel], hw[sel]):
                 kind, kh, w, depth, mat = side_params(c, side, s)
                 prof = side_profile(kind, kh, w, depth, mat)
                 u_end = prof[-1][2]
@@ -1236,7 +1254,7 @@ def box(buf, layer, mat, center_xy, along, half_l, half_w, z0, z1, src):
 
 
 def build_bridge_supports(buf, c, hf, ground_footprint, report, *, skip_run=None, carriageway_floor=None):
-    """Abutments at both ends of each bridge run and piers every <= BRIDGE_PIER_SPACING (low confidence)."""
+    """Abutments at physical span ends and rule-based piers (low confidence)."""
     if not c.bridge.any() or c.meta.get("absorbed"):
         return
     s = c.line.s
@@ -1249,13 +1267,18 @@ def build_bridge_supports(buf, c, hf, ground_footprint, report, *, skip_run=None
         sa, sb = s[run[0]], s[run[-1]]
         if skip_run is not None and sa <= max(skip_run) and sb >= min(skip_run):
             continue
-        if sb - sa < 4:
+        cut_a, cut_b = c.meta.get("bridge_cuts", (False, False))
+        cut_a = cut_a and run[0] == 0
+        cut_b = cut_b and run[-1] == len(s) - 1
+        if sb - sa < 4 and not (cut_a or cut_b):
             continue
         hwmax = float(c.hw[run].max())
         width = 2 * (hwmax + S.KERB_TOP_W + bridge_cap_w(c))
         style = bridge_style(c)
         blocked_abutments = []
-        for s_end in (sa, sb):
+        for s_end, cut in ((sa, cut_a), (sb, cut_b)):
+            if cut:
+                continue
             p = c.line.point(s_end)
             t, _ = c.line.frame(s_end)
             zt = float(c.zc(s_end)) - S.BRIDGE_DECK_THICKNESS
