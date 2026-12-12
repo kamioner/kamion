@@ -45,7 +45,20 @@ def test_city_registration_requires_manifest_and_both_scenes(tmp_path):
         assert not cat["regions"] and not variant["regions"]
         path = tmp_path / rid / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text("{}", encoding="utf-8")
+        path.write_text(json.dumps({"region": rid}) if name.endswith(".json") else "%YAML 1.1", encoding="utf-8")
+    manifest = tmp_path / rid / "generated/world_manifest.json"
+    for content, reason in [
+        ("{", "invalid JSON"),
+        ("[]", "JSON object"),
+        ("{}", "region"),
+        ('{"region":"other"}', "other"),
+    ]:
+        manifest.write_text(content, encoding="utf-8")
+        with pytest.raises(SystemExit, match=rf"{rid}: world_manifest\.json.*{reason}"):
+            sync(cat, variant, [rid])
+        assert cat == dict(regions=[])
+        assert variant == dict(regions=[], candidates=[rid])
+    manifest.write_text(json.dumps({"region": rid}), encoding="utf-8")
     sync(cat, variant, [rid])
     assert variant == dict(regions=[rid], candidates=[])
     assert cat["regions"][0]["id"] == rid and not cat["candidates"]
