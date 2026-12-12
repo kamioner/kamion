@@ -52,7 +52,7 @@ extent = box(769000,583000,787000,603000)
 for obj in osmium.FileProcessor(pbf).with_areas(osmium.filter.KeyFilter("boundary","place")).with_filter(
         osmium.filter.KeyFilter("boundary","place","highway")):
     name = obj.tags.get("name")
-    if obj.is_area() and name and (obj.tags.get("admin_level") in {"9","10","11"} or
+    if obj.is_area() and name and obj.tags.get("boundary") == "administrative" and (obj.tags.get("admin_level") in {"9","10","11"} or
                                     obj.tags.get("place") in {"suburb","quarter","neighbourhood"}):
         try:
             poly = transform(from_wkb(factory.create_multipolygon(obj)), project, interleaved=False)
@@ -81,3 +81,46 @@ print(len(roads),len(streets),len(areas),union_all(list(areas.values())).area)
 for rid,tile in pending.items():
     print(rid, [n for n,p in areas.items() if p.intersection(tile).area],sum(v[rid]>0 for v in streets.values()))
 
+
+
+def save(filename, rows):
+    with (out/filename).open("w", newline="", encoding="utf-8-sig") as f:
+        csv.writer(f,lineterminator="\n").writerows(rows)
+
+def inventory(filename, values, unit):
+    rows = [["nazwa","w_PRG_"+unit,"brak_"+unit,"status",*pending]]
+    for n,v in sorted(values.items()):
+        missing = sum(v[r] for r in pending)
+        if missing > 0:
+            status = "całość" if abs(v["city"]-missing)<1e-6 else "część"
+            rows.append([n,round(v["city"],3),round(missing,3),status,*[round(v[r],3) for r in pending]])
+    save(filename, rows)
+    print(filename,len(rows)-1,sum(row[3]=="całość" for row in rows))
+    return rows[1:]
+
+districts = inventory("osiedla.csv",{
+    n:dict(city=p.area,**{r:p.intersection(gap).intersection(t).area for r,t in pending.items()})
+    for n,p in areas.items()}, "m2")
+inventory("ulice.csv",streets,"m")
+print("outside districts",gap.difference(union_all(list(areas.values()))).area)
+print(sorted(areas))
+save("pola.csv",[["rid","stan","xmin","ymin","xmax","ymax","PRG_m2"]]+[
+    [r,"YAML" if r in regions else "plan 1",*t.bounds,round(city.intersection(t).area,3)]
+    for r,t in (regions|pending).items() if city.intersection(t).area])
+
+links = list(csv.DictReader(Path("Data/Streaming/route_links.bialystok-candidates.csv").read_text().splitlines()))
+for i,(rid,tile) in enumerate(pending.items()):
+    edges = [l for l in links if rid in (l["tile"],l["neighbor"])]
+    neighbors = [l["tile"] if rid==l["neighbor"] else l["neighbor"] for l in edges]
+    assert set(neighbors)=={r for r,t in (regions|pending).items() if r!=rid and tile.intersection(t).length>0}
+    names = [row[0] for row in districts if row[4+i]]
+    lines = [f"# {rid} — odbiór {i+1} z 5", "",
+             "Kontynuacja planu 1. Sprawdź stan u właściciela pola przed wznowieniem. Nie zakładaj drugiego zlecenia.",
+             "", "Osiedla OSM w luce PRG — "+", ".join(names)+".",
+             f"Ulice w luce — {sum(v[rid]>0 for v in streets.values())} nazw. Długości w kolumnie tego ID w [wykazie](../ulice.csv).",
+             "", "## route_links", "",
+             "Pary z Data/Streaming/route_links.bialystok-candidates.csv. Bok dotyczy pierwszego ID. Sprawdź końce tras i legalność przejazdu przed wpisem lidera do route_links.yaml.", ""]
+    lines += ["- {tile} ({side}) ↔ {neighbor} — {route_status}".format(**l) for l in edges]
+    card = (first/"zadania"/(rid+".md")).read_text(encoding="utf-8-sig").split("\n",1)[1]
+    card = card.replace("../PRZEPIS.md","../../"+first.name+"/PRZEPIS.md").replace("na mapie.","na mapie planu 1.")
+    (out/"zadania"/(rid+".md")).write_text("\n".join(lines)+"\n"+card,encoding="utf-8")
