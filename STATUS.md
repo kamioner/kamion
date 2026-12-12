@@ -7276,3 +7276,7 @@ Lider: git diff --stat 1a6bc9c24 codex-game-triage4-s25
 ### B-031 SSW | 3d783ddad
 ADR 0128 i wpis biezenstwa-n-slip-nose potwierdzają spocznik bez kerb_drop. GO.plan poprzedza pavements.run. Region C nie włącza crossing_tactile.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -s tests/gis/test_putry_tactile.py
+
+### B-031 SSW | geometria
+pipeline.build + P-10J w pamięci, 7 pasów przed i po. Wyspa 0,13 → 0,02 m na osi dojścia, 1,964 m² płyty, 20 trójkątów. Bez zebry 0. Dowody before.txt i after.txt.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_putry_tactile.py
