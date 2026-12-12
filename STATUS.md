@@ -7345,3 +7345,6 @@ Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-b
 
 B-149 · GLB Low B 359355 (kamera z fe71042b3, brak w #12), High A 941789. Dowód przed.json.
 Następnie: Get-Content game/Assets/_Project/World/Runtime/WorldInstances.cs | Select-Object -Last 80
+
+B-149 · WorldInstances.Last rozdziela drzewa i propsy wg LOD oraz HLOD. Test przechodzi przez granicę 11,5 m. Bez zmian zasięgu.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g8-plynnosc-s25

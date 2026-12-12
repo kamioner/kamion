@@ -54,10 +54,26 @@ namespace Game.World
         public struct Stats
         {
             public int Draws, Instances, Triangles, VisibleCells, HlodCells;
+            // Submitted triangles, including both draws during a fade. Merged forest meshes are separate.
+            public int HlodTriangles;
+            public LodTriangles Trees, Props;
             /// <summary>ADR 0240: instanced submesh draws / triangles submitted as main-light shadow casters (before the
             /// shadow-distance culling of the pipeline; props cast from LOD0 only).</summary>
             public int ShadowDraws, ShadowTriangles;
         }
+        public struct LodTriangles
+        {
+            public int Lod0, Lod1, Lod2Plus;
+            public int Total => Lod0 + Lod1 + Lod2Plus;
+
+            internal void Add(int lod, int triangles)
+            {
+                if (lod == 0) Lod0 += triangles;
+                else if (lod == 1) Lod1 += triangles;
+                else Lod2Plus += triangles;
+            }
+        }
+
         /// <summary>Counters of the last camera rendered (visual QA / diagnostics).</summary>
         public static Stats Last;
 
@@ -770,7 +786,9 @@ namespace Game.World
                 };
                 Graphics.RenderMesh(rp, mesh, s, trs);
                 Last.Draws++;
-                Last.Triangles += (int)(mesh.GetIndexCount(s) / 3);
+                int triangles = (int)(mesh.GetIndexCount(s) / 3);
+                Last.Triangles += triangles;
+                Last.HlodTriangles += triangles;
             }
         }
 
@@ -836,8 +854,11 @@ namespace Game.World
                     rp.renderingLayerMask = StreetLamps.ArchedLampSteelRenderingLayer;
                 Graphics.RenderMeshInstanced(rp, mesh, s, m_Batch[slot], n);
                 Last.Draws++;
-                Last.Triangles += (int)(mesh.GetIndexCount(s) / 3) * n;
-                if (rp.shadowCastingMode != ShadowCastingMode.Off) { Last.ShadowDraws++; Last.ShadowTriangles += (int)(mesh.GetIndexCount(s) / 3) * n; }
+                int triangles = (int)(mesh.GetIndexCount(s) / 3) * n;
+                Last.Triangles += triangles;
+                if (m_Thin[proto]) Last.Trees.Add(lod, triangles);
+                else Last.Props.Add(lod, triangles);
+                if (rp.shadowCastingMode != ShadowCastingMode.Off) { Last.ShadowDraws++; Last.ShadowTriangles += triangles; }
             }
             Last.Instances += n;
             m_BatchCount[slot] = 0;
