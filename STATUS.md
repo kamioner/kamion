@@ -7284,3 +7284,7 @@ Następnie końcowa plansza i profil. cmd /c C:\Users\matma\Documents\Claude\kam
 
 B-153 · Odbiór offline 834618caf względem 3d783ddad. Prześwit 204/441 → 0/441, min. zakład 39,99 mm. Identyczne skróty siatek drogi, kolizji, słupków, grodzic i kratownic. Unity UNVERIFIED.
 Lider po imporcie 09 i przywróceniu TRAKT, pod slotem heavy. pwsh scripts/visual-qa.ps1 -Scene WorldC -Tier High -Lighting clear
+
+## codex-game-triage5-s25 · selekcja (51f25cb5c)
+Porównano 4 × 15 zleceń z BACKLOG-S21 i kodem. B-179 ma już kontrolę względem LOD0.
+Dalej: git grep -n SeamReady -- game/Assets/_Project/World
