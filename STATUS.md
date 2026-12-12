@@ -7309,3 +7309,6 @@ Gotowe 15 kart w artifacts/codex-game-triage6-s25/zadania. Pliki istniejące i n
 Następny krok — Get-ChildItem artifacts/codex-game-triage6-s25/zadania/*.md | Measure-Object
 Zweryfikowano 15 ID, 105 par bez kolizji i 36 ścieżek. Raport i dowody w artifacts/codex-game-triage6-s25.
 Następny krok lidera — git diff --stat 556f1c590 codex-game-triage6-s25
+
+B-066 chwyt | HEAD = main 37ae4ff0594c. Data0.x = wear, Col.a = roughness bazowe, Data1.x = perforacja. Brak prefabu TRAKT.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
