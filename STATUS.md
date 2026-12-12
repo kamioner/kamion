@@ -7247,3 +7247,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - codex-g-odbior-s25 — GIS 77/77, PBR High 245 plików, brak zdjęcia detalu
 - Następny krok pod heavy pwsh scripts/import-region.ps1 -Region dk65-07 -BuildTarget Win64 -MaterialTier High
+
+- codex-g-odbior-s25 — 8/8 IMPORT_RESULT OK, High B31
+- Następny krok pod heavy pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -Tier High -BuildTarget Win64
