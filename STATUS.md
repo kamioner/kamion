@@ -7296,3 +7296,5 @@ Lider: git diff 51f25cb5c codex-g4-strzalki-gps-s25 -- tools/worldgen
 
 B-233 | Audyt offline 3/3 po dodaniu interfejsu do kompilacji Sim w artifacts. PlanBand 98, manifest i SHA WAV 100, dodatkowe B14_01/02.
 Następny krok: Get-Content game/Assets/_Project/Editor/Audio/GpsVoiceImporter.cs
+B-233 | Import sprawdza PlanBand, duplikaty, RIFF i SHA-256 przed zmianą banku. Próby na kopii B07_02.
+Następny krok: Get-Content game/Assets/_Project/Core/Navigation/NavVoicePlayer.cs
