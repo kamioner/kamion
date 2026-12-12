@@ -7423,3 +7423,6 @@ Następnie lider sprawdza styki: cmd /c C:\Users\matma\Documents\Claude\kamion\s
 Walidacja schematu i granic gotowa. 96/97 testów, budżety 77/77. Po integracji codex-szwy-bialystok-s25 sprawdzić Solniczki.
 
     cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
+
+B-078: przegląd ADR 0134/0201b i testów, filtr przed zmianą 0 dopasowań. Brak pomiaru jerk w runnerze.
+Dalej po dodaniu testu: dotnet test tools/physics-runner/Tests/Tests.csproj --filter FullyQualifiedName~G12ShiftJerkTests
