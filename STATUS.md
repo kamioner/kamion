@@ -7317,3 +7317,5 @@ B-135 | Regresja przed poprawką: 4 failed, 11 passed (red.txt). RoutePlanner od
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_stage_maxspeed.py
 B-135 | edge_attrs zachowuje liczbowe maxspeed:forward/backward w kierunku OSM. 15 passed. Bez zmiany wspólnego limitu.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-135 | 77/77 bramek, 15/15 zakresu. 28 wierszy DW678 bez zmian, 4/4 tagi DW671 odzyskane w grafie. VQA/Win64 i teren UNVERIFIED.
+Następny krok lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/lipowa_speed.py C:\Users\matma\Documents\Claude\kamion\artifacts\codex-maxspeed-etap-s25\odcinki.csv
