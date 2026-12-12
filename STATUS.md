@@ -7342,3 +7342,6 @@ Dalej: Get-Content artifacts/codex-backlog-r309-s25/WYNIKI.md
 
 B-024 audyt źródeł. Brak Tractor4x2_TRAKT.prefab, VQA UNVERIFIED. Dostępne kadry archiwalne.
 Następny krok: Get-Content tools/worldgen/roads/meshing.py
+
+B-024 test rozdzielenia materiałów, pionu lica i fazy spoin. 86 passed. Bez potwierdzenia przecieku UV.
+Następny krok: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g8-mur-s25/pytest.log'

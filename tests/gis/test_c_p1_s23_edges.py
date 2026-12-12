@@ -156,6 +156,21 @@ def test_walled_mask_spares_ground_from_deck_clamp():
     assert out2[j0, int(round(10 - hf.x0))] == 101.2     # span part untouched by this pass
 
 
+def test_putry_fascia_and_wall_materials():
+    """B-024: the painted strip has no texture, the two wall types tile independently."""
+    from streetscape.materials import M as materials
+
+    red = materials["bridge_fascia_red"]
+    assert not red.get("texture_set")
+    r, g, b = red["color"]
+    assert r > max(g, b)
+    wall = materials["ramp_wall_putry"]
+    control = materials["ramp_wall_blocks"]
+    assert wall["set_tile"] and control["set_tile"]
+    assert wall["texture_set"] == "concrete_panels_putry"
+    assert wall["texture_set"] != control["texture_set"]
+
+
 def test_ramp_wall_courses_level():
     buf = M.MeshBuf()
     A = np.array([[0, 0, 100.0], [5, 0, 99.0], [10, 0, 100.5]])      # foot follows a dipping ground
@@ -171,7 +186,12 @@ def test_ramp_wall_courses_level():
     M._strip(buf, "bridge", "ramp_wall_putry", A[[0, 2]], B[[0, 2]],
              "x:ramp_wall", both=False, v_abs=True)
     for wall in buf.parts[-2:]:
-        assert np.allclose(wall.UV[:, 1] - wall.V[:, 2], d[0])
+        np.testing.assert_allclose(wall.UV[:, 1] - wall.V[:, 2], d[0], rtol=0, atol=1e-5)
+        # A horizontal shelf would have a nonzero vertical normal component.
+        a, b, c = wall.V[wall.T].transpose(1, 0, 2)
+        normals = np.cross(b - a, c - a)
+        assert np.all(np.linalg.norm(normals, axis=1) > 0)
+        np.testing.assert_allclose(normals[:, 2], 0)
     M._strip(buf, "bridge", "ramp_wall_blocks", A, B, "x:ramp_wall", both=False)
     q = buf.parts[-1]
     assert np.allclose(q.UV[:3, 1], 0.0)                 # default unchanged (v from the foot)
