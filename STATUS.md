@@ -7376,3 +7376,6 @@ Po dodaniu porównania size_bytes: cmd /c C:\Users\matma\Documents\Claude\kamion
 
 B-999: porównanie size_bytes, regresja 3/3 PASS. GIS 76/77, mediana 1,37 zamiast 1,50 także bez poprawki.
 Lider: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median
+
+B-014 codex-g10-maszt-s25 — BLOKADA. Brak importu C i sceny WorldC.unity. Wersja redo 6_6 UNVERIFIED.
+Po udostępnieniu sceny i potwierdzeniu wersji przez lidera: Get-ChildItem game/Assets -Recurse -Filter WorldC.unity; Test-Path game/Assets/_Generated/World/C
