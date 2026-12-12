@@ -7375,3 +7375,5 @@ B-179 | 6adcb60bf. Brak prefabu TRAKT i importu LOD0. Eksport A6 zawiera trzy FB
 Dalej: blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/interior/check_export.py
 B-179 | Blender 8/8, fixture tylko LOD1 EYE_POINT +25,000095 mm. Regresja PlayMode na surowych importach.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b179-kabina
+B-179 | Win64 2/2, 8/8 bez odchyleń. Fixture tylko LOD1 EYE_POINT +25,000100 mm Y. GIS 76/77 (mediana 1,37 m). Brak TRAKT, VQA UNVERIFIED. Slot zwolniony.
+Dalej po przygotowaniu TRAKT i sprawdzeniu PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b179-kabina
