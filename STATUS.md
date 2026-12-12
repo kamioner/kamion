@@ -7325,3 +7325,7 @@ Dalej: & 'C:/Program Files/Blender Foundation/Blender 4.2/blender.exe' -b --fact
 ## codex-bialystok-integ2-s25 · inwentaryzacja
 32 katalogi, brak lokalnych scen. Osiem ADR miejskich 0361–0385 w tej bazie.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-bialystok-integ2-s25
+
+## Białystok 2 · szwy ADR 0224
+25 grafów, 27 par, 345 przecięć, 9 FAIL w 4 parach. Szczegóły w seams.md.
+Dalej: pwsh scripts/visual-qa.ps1 -Scene Boot -Tier High -Lighting clear (po uzyskaniu slotu).
