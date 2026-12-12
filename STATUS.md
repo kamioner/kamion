@@ -7370,3 +7370,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd a
 
 Po zmianie kamer build 690,2 s, te same 2 przypadki poza trasą.
 Dalej: pwsh Z:/scripts/import-region.ps1 -Region bialystok-zawady-zachod -BuildTarget Win64 -MaterialTier High
+
+Po imporcie Win64 59+59 PNG, porównania O21/O22/O38. Slot zwolniony. Brak aktywnych route_links.
+Dalej: Get-Content artifacts/odbior-bialystok-zawady-zachod-s25/seams.log
