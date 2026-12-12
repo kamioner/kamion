@@ -7360,3 +7360,6 @@ Następnie: Get-Content tests/gis/test_ec_refuge_b020.py
 
 G9 przed · 79 PASS, 1 FAIL typology_0238:524 (1,37 vs 1,50 m), before.txt. Bez zmian GIS.
 Następnie: Get-Content Data/Regions/bialystok-industrial-c/overrides.yaml | Select-String 'id: ec-refuge$' -Context 0,18
+
+G9 · dodane G9IslandTests i meta, oba kierunki, rzut końców na cm92458760, kontrola lica. Przekroje źródłowe 4,093 i 3,395 m.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_ec_refuge_b020.py
