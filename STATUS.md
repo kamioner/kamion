@@ -7400,3 +7400,6 @@ Następny krok lidera: git show codex-b1003-s25 -- tools/worldgen/streaming/rout
 
 B-170 | Przed zmianą 1/2. README i ZIP różne dla dwóch dat, wersja widoczna.
 Następny krok po usunięciu daty — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_g11_170.py
+
+B-170 | Usunięto datę z szablonu. README i ZIP identyczne, testy 2/2. tests/dist 644/646 (D3D12 i katalog regionów). Raport artifacts/codex-g11-readme-s25/WYNIKI.md.
+Następny krok lidera — git diff 926394992^ codex-g11-readme-s25 -- dist/windows/README.txt.in tests/dist/test_g11_170.py
