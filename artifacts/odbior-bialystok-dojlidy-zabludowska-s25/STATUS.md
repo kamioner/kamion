@@ -7,3 +7,6 @@ Następnie ‚Get-Content scripts/import-region.ps1’
 GIS 18 OK i 2 błędy DW678, prywatny NMT 2049² zgodny SHA  
 Następnie ‚pwsh scripts/unity-slot.ps1 -Status -Pool heavy’
 
+Raport offline i 4 referencje z atrybucją, trwa kolejka heavy  
+Następnie ‚Get-Content artifacts/odbior-bialystok-dojlidy-zabludowska-s25/WYNIKI.md’
+
