@@ -9,10 +9,12 @@ centers={k:((x+u)/2,(y+v)/2) for k,(_,x,y,u,v) in R.items()}
 def fetch(k):
  x,y=centers[k]
  lon,lat=T.transform(x,y,direction='INVERSE')
- q=dict(action='query',generator='geosearch',ggsnamespace=6,ggscoord=f'{lat:.6f}|{lon:.6f}',ggsradius=10000,ggslimit=50,prop='coordinates|imageinfo',iiprop='url|extmetadata|mime',iiextmetadatafilter='Artist|LicenseShortName|LicenseUrl|DateTimeOriginal',format='json')
+ q=dict(action='query',generator='geosearch',ggsnamespace=6,ggscoord=f'{lat:.6f}|{lon:.6f}',ggsradius=10000,ggslimit=50,colimit=50,prop='coordinates|imageinfo',iiprop='url|extmetadata|mime',iiextmetadatafilter='Artist|LicenseShortName|LicenseUrl|DateTimeOriginal',format='json')
  res=S.get('https://commons.wikimedia.org/w/api.php',params=q,timeout=12)
+ if res.status_code==429:time.sleep(int(res.headers.get('Retry-After',60))+1)
+ if not res.ok:print(res.status_code,res.text[:120],res.headers.get('Retry-After'));return
  data=res.json()
- if 'query' not in data: print(str(data)[:160]);return
+ if 'query' not in data: print(k,data.get('error',{}).get('code'));return
  out=[]
  for p in data['query']['pages'].values():
   i=p.get('imageinfo',[{}])[0]
@@ -33,4 +35,7 @@ if __name__=='__main__':
   try:fetch(k)
   except Exception as e: print(str(e)[:100])
   done.append(k)
-  time.sleep(.35)
+  time.sleep(6)
+
+
+
