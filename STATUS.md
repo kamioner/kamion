@@ -7333,3 +7333,6 @@ Dalej: git diff --stat 85a82251a codex-game-triage7-s25
 
 B-037 Reprodukcja 0 aut, kontrola street_side 1. PBF 5 dróg bez szerokości.
 Dalej po zmianie generatora: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -qs tests/gis/test_roadside_parking_b037.py
+
+B-037 Generator i odczyt OSM, 4 testy zielone, dodatnia 1 auto, 0 m² kolizji.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_roadside_parking_b037.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

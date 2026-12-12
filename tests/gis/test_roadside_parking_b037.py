@@ -74,10 +74,10 @@ def test_half_kerb_clearance(monkeypatch):
     monkeypatch.setattr(life, "hf", lambda *_: 0.0)
     monkeypatch.setattr(life, "_parking_proto", lambda *_: ("car_hatch_white", 2.18))
     road = shapely.box(0, -3, 20, 3)
-    strip = shapely.box(0, -7.5, 20, -3)
-    passage = shapely.box(0, -7.5, 20, -6)
+    strip = shapely.box(0, -7.7, 20, -3)
+    passage = shapely.box(0, -7.7, 20, -6.2)
     paved = [{"poly": strip, "mat": "yard_asphalt", "source": "bdot10k_PTPL"}]
-    kerb = {"type": "LineString", "coordinates": [[0, -4.5], [20, -4.5]]}
+    kerb = {"type": "LineString", "coordinates": [[0, -4.7], [20, -4.7]]}
 
     def run(kind="half_on_kerb", width="3", clear="1.5", kerbs=(kerb,), obstacle=None):
         tags = {"parking:right": kind, "parking:right:orientation": "parallel"}
@@ -97,14 +97,14 @@ def test_half_kerb_clearance(monkeypatch):
                 items.append(center)
 
         life.roadside_parking(Placer(), paved, sp, {}, [way], np.zeros(2), road, shapely.Polygon())
-        cars = shapely.union_all([life.rect(c, [1, 0], 2.18, 0.95) for c in items])
+        cars = shapely.union_all([life.rect(c, [1, 0], 2.18, 0.95 if kind == "street_side" else 1.2) for c in items])
         print(kind, width, clear, len(items), cars.intersection(road).area, cars.intersection(passage).area)
         return items, cars
 
     street, _ = run("street_side")
     assert len(street) == 1 and np.isclose(street[0][1], -4.37)
     items, car = run()
-    assert len(items) == 1 and np.isclose(items[0][1], -4.5)
+    assert len(items) == 1 and np.isclose(items[0][1], -4.7)
     assert strip.covers(car) and car.disjoint(road.union(passage))
     assert not run(width="2.4")[0]
     assert not run(width=None)[0]
