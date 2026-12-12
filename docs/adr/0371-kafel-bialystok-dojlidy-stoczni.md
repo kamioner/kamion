@@ -16,3 +16,4 @@ Pole (3, −3), 2048 × 2048 m. EPSG:2180 [783115, 589055, 785163, 591103]. Kotw
 ## Odbiór
 
 Graf i rastry zbudowano lokalnie. Pomiary oraz stan bramek są w raporcie zadania i załączonych logach.
+Po teście GIS zastosowano miejską regułę roof_weathering i ponowiono generację. Szew południowy przeszedł porównanie sieci. Zachodni wymaga grafu Kolonii. Produkty i wyniki opisuje artifacts/bialystok-dojlidy-stoczni/WYNIKI.md.

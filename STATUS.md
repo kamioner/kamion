@@ -7255,3 +7255,4 @@ Stoczni — 1128,7 m, 0 kolizji, 3 próbki do sprawdzenia. Dalej wgpy.cmd -B -m 
 Stoczni — szew S 4 drogi bez alarmów, budżety 75 passed 2 skipped. Dalej wgpy.cmd -B -m pytest -q tests/gis w artifacts/bialystok-dojlidy-stoczni/offline
 Stoczni — 20/26 odtworzono na bazie, 5 integracyjnych, poprawka dachów. Dalej wgpy.cmd -B tools/worldgen/roads/build_world.py --region bialystok-dojlidy-stoczni --context --refresh-restrictions w artifacts/bialystok-dojlidy-stoczni/offline
 Stoczni — przebudowa 765,55 s. Dalej pwsh -File ../offline-qa.ps1 w artifacts/bialystok-dojlidy-stoczni/offline
+Stoczni — raport artifacts/bialystok-dojlidy-stoczni/WYNIKI.md, slot zwolniony. Po integracji przez lidera wgpy.cmd -B tools/worldgen/qa/seams.py --tiles bialystok-dojlidy-stoczni,bialystok-dojlidy-kolonia

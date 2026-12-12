@@ -1,3 +1,4 @@
+wgpy.cmd -B tools/worldgen/qa/seams.py --tiles bialystok-dojlidy-stoczni,bialystok-dojlidy-zabludowska --json ../seam-bialystok-dojlidy-zabludowska.json --md ../seam-bialystok-dojlidy-zabludowska.md
 ## Szwy — podsumowanie
 
 | para | szew | dróg | na trasie | FAIL | UWAGA | PRZEJŚCIE |
@@ -32,3 +33,4 @@
 | bialystok-dojlidy-stoczni / bialystok-dojlidy-zabludowska | w1279979837 trunk (trasa) | położenie osi na szwie [m] | (783980.97, 589055.00) | (783980.97, 589055.00) | 0 | OK | derived:network |
 
 seams 1, roads 4, FAIL rows 0, PRZEJŚCIE rows 0
+Exit 0, seconds 31.5312926
