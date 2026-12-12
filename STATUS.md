@@ -7448,3 +7448,5 @@ Przed zmianą 273 testy zielone. Brakuje przejścia od dodatniej wartości przez
 Następny krok po dodaniu regresji — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/pcperf/tests/test_wave13_przyciecia.py
 Regresja CPU 4% → brak → 0% przeszła w obu wariantach (P0 i P8). Razem 275 testów zielonych, przykłady JSON w artifacts/g13-przyciecia-s25.
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Budżety GIS 77/77. B-252 pozostaje zamknięte. Dowody i WYNIKI.md w artifacts/g13-przyciecia-s25.
+Następny krok lidera — git diff d7eb57d4c..codex-g13-przyciecia-s25 -- tools/pcperf/tests/test_wave13_przyciecia.py
