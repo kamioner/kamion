@@ -7418,3 +7418,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 Solniczki mają graf. CSV zmienił 1 wiersz, test miasta 2 PASS, przed.md odtwarza 11 FAIL.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles bialystok-bojary,bialystok-pieczurki,bialystok-porosly,bialystok-starosielce-zachod,dw669-starosielce,bialystok-wygoda,dw676-suprasl-01,dw676-suprasl-02,dw676-suprasl-03 --base none --md artifacts/codex-szwy-bialystok-s25/po.md
+
+Cztery pliki overrides.yaml. Próba lokalna potwierdza zgodność pasów dzielących na 3 parach, do weryfikacji pełny graf.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/edge_closures_check.py bialystok-porosly
