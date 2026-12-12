@@ -7354,3 +7354,7 @@ Fala 9 | 15 kart, 7 S i 8 M. Wspólne pliki administracyjne poza zakresem kodu.
 Następnie uruchom Get-ChildItem artifacts/codex-game-triage9-s25/zadania/*.md
 Fala 9 | Raport i 15 kart zweryfikowane, 26 ścieżek rozłącznych. GIS 76/77, szczegóły w raporcie.
 Następnie uruchom git diff --stat 0bc2fcda2 codex-game-triage9-s25
+
+### codex-g9-serwis-s25 · B-034
+Przeczytano ADR 0126/0129. Manifest C obecny, brak prefabu Tractor4x2_TRAKT i lokalnego eksportu 3_5. VQA UNVERIFIED.
+Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -rs tests/gis/test_g3b_frontage.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
