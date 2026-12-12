@@ -7363,3 +7363,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 B-107 · 76 PASS, 1 FAIL test_base_m_is_the_measured_median (1,37 vs 1,50 m). WYNIKI.md w artifacts/codex-g9-auta-s25. Player, GPU i VQA UNVERIFIED.
 Następny krok dla lidera: pwsh -NoProfile -File artifacts/codex-g9-auta-s25/probe.ps1
+
+### codex-backlog-r310-s25 — rozpoznanie
+Baza 8fd142d30. Sprawdzono zasady, r309 i ścieżki zapisu. Data/raw/derived to junction. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-backlog-r310-s25/proba.py
