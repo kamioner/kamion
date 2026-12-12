@@ -30,3 +30,10 @@ for c in json.loads((a/'control_cameras.json').read_bytes())['cameras']:
  for j,l in enumerate(('clear','overcast')):put(out,a/l/(name+'.png'),480,j*222,480,222)
  ImageDraw.Draw(out).text((488,450),f"{name}   High clear / overcast   {r['id']}   d = {dist(r):.0f} m",'white')
  out.save(a/(name+'.png'))
+for key,cam in [('7451024','route-s1681'),('8405936','qa-bridge'),('O16','qa-return')]:
+ out=Image.new('RGB',(960,480))
+ put(out,ref/(key+'.jpg'),0,0,480,450)
+ for j,l in enumerate(('clear','overcast')):put(out,a/(('final-' if cam.startswith('qa') else '')+l)/(cam+'.png'),480,j*222,480,222)
+ label='GUGiK 2024' if key=='O16' else 'Athantor / Wikimedia Commons / CC BY-SA 4.0'
+ ImageDraw.Draw(out).text((5,454),label+'  '+key+'                         '+cam+'   High clear / overcast','white')
+ out.save(a/('ref-'+key+'.png'))
