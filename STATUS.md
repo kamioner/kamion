@@ -7250,3 +7250,6 @@ Następny krok: git grep -n -E 'ClearRoute|SaveDestination|EndTrip|TryLoadDestin
 
 B-222 | #12: EndTrip zapisuje „-” przed DeleteKey, bez Save po usunięciu. GIS 77/77 w 63,94 s. Brak pomiaru restartów.
 Następny krok: New-Item -ItemType Directory -Force artifacts/s25-g3-anulowanie-gps
+
+B-222 | Raport i 6 scenariuszy w artifacts/s25-g3-anulowanie-gps/WYNIKI.md. Odbiór Win64 UNVERIFIED, lider potrzebuje #12 na izolowanym profilu.
+Następny krok: Get-Content artifacts/s25-g3-anulowanie-gps/WYNIKI.md -Encoding utf8
