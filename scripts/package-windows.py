@@ -255,38 +255,22 @@ def logged_build_scenes(info: dict) -> list[str] | None:
 
 
 def build_scenes(info: dict, warnings: list[str], logged_scenes: list[str] | None) -> list[str] | None:
-    """Scene paths for launchers, estimated from requested regions and EditorBuildSettings if the log is unavailable."""
+    """Prefer the final log. Only postbuild regionIds confirm Low scenes without it."""
     if logged_scenes is not None:
         return logged_scenes
     if not info:
         warnings.append("no build.json: scenes of the build unknown, scene launchers (-scene) left out")
         return None
+    # regions and regionsFile are requests. Older builds do not record RegionsAllowMissing.
+    ids = info.get("regionIds")
+    scenes = []
+    if isinstance(ids, list):
+        scenes = [postbuild.scene_path(r) for r in ids
+                  if isinstance(r, str) and postbuild.REGION_ID_RE.fullmatch(r)]
     try:
-        spec = info.get("regions") or ""
-        rf = info.get("regionsFile") or ""
-        if rf:
-            p = Path(rf) if Path(rf).is_absolute() else REPO / rf
-            doc = json.loads(p.read_text(encoding="utf-8-sig"))
-            spec = ",".join(x for x in (spec, ",".join(doc.get("regions", []))) if x)
-        errors: list[str] = []
-        regions = resolve_regions(_catalog(), spec, errors) if spec.strip() else []
-        if errors:
-            warnings.append("regions of build.json not resolvable (" + "; ".join(errors) + "): scene launchers left out")
-            return None
-        scenes = _base_scenes()
-    except (OSError, ValueError, KeyError) as e:
-        warnings.append(f"scenes of the build unknown ({e}): scene launchers (-scene) left out")
-        return None
-    high = info.get("worldHigh") is not False
-    for r in regions:
-        name = "WorldC" if r == "bialystok-industrial-c" else "World_" + r      # RegionScenes.SceneNameFor
-        for n in (name, name + "_High") if high else (name,):
-            path = f"{WORLD_ROOT}{r}/{n}.unity"
-            if path not in scenes:
-                scenes.append(path)
-    if regions:
-        warnings.append("region scenes taken from build.json regions/regionsFile (build log not found): "
-                        "a region skipped by -RegionsAllowMissing would not be noticed")
+        scenes.extend(s for s in _base_scenes() if not s.startswith(WORLD_ROOT))
+    except (OSError, ValueError) as e:
+        warnings.append(f"base scenes unknown ({e})")
     return scenes
 
 
@@ -310,7 +294,7 @@ def launcher_ships(rel: Path, build_dir: Path, scenes: list[str] | None) -> bool
     except (OSError, ValueError):
         rid = None
     if rid is not None:
-        return any(s.startswith(f"{WORLD_ROOT}{rid}/") for s in scenes)
+        return postbuild.scene_path(rid) in scenes
     return any(Path(s).stem.lower() == token.lower() for s in scenes)
 
 
@@ -500,6 +484,9 @@ def plan_package(build_dir: Path, version: str | None = None, sha: str | None = 
             continue
         if len(rel.parts) == 1 and rel.suffix.lower() == ".cmd" and (
                 not launcher_ships(rel, build_dir, scenes)):
+            if plan.logged_scenes is None:
+                plan.warnings.append(f"{rel.name} excluded: build log unavailable, target unconfirmed "
+                                     "(RegionsAllowMissing may skip requested regions)")
             plan.excluded.append(rel.as_posix())
             continue
         if len(rel.parts) == 1 and rel.name in DEV_MARKERS:

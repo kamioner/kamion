@@ -7296,3 +7296,6 @@ Lider: git diff 51f25cb5c codex-g4-strzalki-gps-s25 -- tools/worldgen
 
 B-169 | ZIP przed poprawką 3 błędne z 4 (brak logu, regionIds, tylko High).
 Dalej po zmianie pakera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_package_windows.py
+
+B-169 | Log > regionIds, wymagany Low. Poprawne ZIP 2/5 → 5/5, 223 testy zielone. VQA UNVERIFIED.
+Dalej: git show --stat codex-g5-skroty-s25
