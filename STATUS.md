@@ -7313,3 +7313,5 @@ B-106: HEAD = main 37ae4ff05. ADR 0157, brak wspólnego pomiaru po powrocie do k
 Następny krok — Get-Content game/Assets/_Project/Tests/PlayMode/TyreScrubTests.cs
 B-106: dodano pomiar Cab → Chase → Cab, kontrolę 64 B i osobne liczniki przełączeń. Produkcja bez zmian.
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g6-plynnosc-kabiny-s25
+B-106: PlayMode Win64 1/1, kontrola 1, wszystkie fazy 0 GC.Alloc, GIS 77/77. Brak TRAKT, Win64 Player i VQA UNVERIFIED. Dowody artifacts/codex-g6-plynnosc-kabiny-s25/WYNIKI.md.
+Następny krok lidera — git show 3c25e820e -- game/Assets/_Project/Tests/PlayMode/DriveHotPathGcTests.cs
