@@ -7436,3 +7436,5 @@ Następny krok: git show 766802f47
 ### codex-backlog-r313-s25 · 245f561b3
 Przegląd zasad i rund 310–312. Przygotowano blokadę zapisów pytest z r312.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B artifacts/codex-backlog-r313-s25/guard.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Odtworzono B-1011–1014 w czterech plikach. Zapisano pomiar.txt.
+Następny krok: Get-Content artifacts/codex-backlog-r313-s25/pomiar.txt
