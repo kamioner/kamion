@@ -7352,3 +7352,5 @@ odbior-bialystok-krywlany-olmonty-s25 — eksport 881 punktów bez różnic. Szw
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-krywlany-olmonty-s25
 odbior-bialystok-krywlany-olmonty-s25 — sprawdzone 4 SHA NMT, obejrzane A01 i A18 z rzutami GIS. Slot w kolejce.
 Dalej: Get-Content artifacts/odbior-bialystok-krywlany-olmonty-s25/build.log -Tail 10
+odbior-bialystok-krywlany-olmonty-s25 — prywatna kopia Unity i obsługa importu pod heavy. Kontrola kabiny OK.
+Dalej: Get-Content artifacts/odbior-bialystok-krywlany-olmonty-s25/import.log -Tail 10

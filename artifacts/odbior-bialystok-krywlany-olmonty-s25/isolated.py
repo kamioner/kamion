@@ -35,3 +35,6 @@ derived=root/"Data/raw/derived"/rid
 Path.__truediv__=mapped
 from roads import build_world as bw
 bw.build(rid,out_root=raw/"world",route_graph=False)
+import subprocess
+subprocess.run(["pwsh","-File",str(ev/"view.ps1")],check=True)
+
