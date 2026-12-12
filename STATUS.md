@@ -7339,3 +7339,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 R309 | B-997 do zlecenia, wyniki w raporcie. 79 testów OK, brak kafli do odświeżenia.
 Dalej: Get-Content artifacts/codex-backlog-r309-s25/WYNIKI.md
+
+B-151 | 5f339cafc. Obie kotwice -0,875 m, szerokość 9,95 m. Przejrzano ADR 0095/0275/0288 i odbiór B-151.
+Dalej: Get-Content Data/Regions/s8-0[56]/ortho.json
