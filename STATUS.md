@@ -7250,3 +7250,6 @@ Get-Content artifacts/bialystok-bacieczki-lence/time.txt
 
 bialystok-bacieczki-lence | Potwierdzono 9646,03 m² na PRG z planu. ADR 0382, pomiar toru kół w bloku heavy.
 Get-Content artifacts/bialystok-bacieczki-lence/world.log -Tail 10
+
+bialystok-bacieczki-lence | World 462,73 s, eksport 543 m, 0 kolizji, 77+61 testów OK. Slot zwolniony. Produkty w artifacts/bialystok-bacieczki-lence/offline.
+Get-Content artifacts/bialystok-bacieczki-lence/combo.log
