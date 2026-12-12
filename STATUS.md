@@ -7367,3 +7367,6 @@ Dalej: pwsh Z:/scripts/visual-qa.ps1 -Scene World_bialystok-zawady-zachod_High -
 
 VQA 56+56. Znak w kadrze Lodowej, skrzyżowanie za kamerą na E. Dodano 3 kamery do porównania z orto.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/odbior-bialystok-zawady-zachod-s25/lab/tools/worldgen/roads/build_world.py --region bialystok-zawady-zachod
+
+Po zmianie kamer build 690,2 s, te same 2 przypadki poza trasą.
+Dalej: pwsh Z:/scripts/import-region.ps1 -Region bialystok-zawady-zachod -BuildTarget Win64 -MaterialTier High
