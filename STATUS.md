@@ -7242,3 +7242,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' arti
 
 bialystok-dojlidy-izabelin — region 126/132, 596 budynków, 11 portali, QA Mickiewicza 810,103 m.
 Dalej: pwsh -File artifacts/bialystok-dojlidy-izabelin/world.ps1
+
+bialystok-dojlidy-izabelin — 77 passed, pierwsza kontrola zatrzymana przed trasą (brak lod_policy), dodano art-source/world do kopii.
+Dalej: pwsh -File artifacts/bialystok-dojlidy-izabelin/world.ps1

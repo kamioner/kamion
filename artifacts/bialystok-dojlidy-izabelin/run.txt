@@ -1,0 +1,4 @@
+2026-12-12T01:55:35 artifacts/bialystok-dojlidy-izabelin/offline/tools/worldgen/roads/build_world.py --region bialystok-dojlidy-izabelin --check-route
+2026-12-12T01:55:37 check exit=1
+2026-12-12T01:55:37 -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+2026-12-12T01:56:53 budgets exit=0
