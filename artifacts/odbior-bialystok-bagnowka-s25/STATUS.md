@@ -4,3 +4,5 @@ NMT 2049 × 2049 odtworzony w tmp, zgodny SHA-256 z terrain.json.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-bagnowka-s25
 Szwy XY i OSM 55/55, dz 0 m dla 32 par, brak Z Wygody. Brak aktywnych route_links.
 Dalej: Get-Content artifacts/odbior-bialystok-bagnowka-s25/world.log -Tail 15
+build_world 64 GLB, 737/369 MiB. Eksport 265 punktów, zgodny po normalizacji EOL. Cofnięto uboczny zapis manifestu far-field.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-bagnowka-s25
