@@ -7403,3 +7403,6 @@ Następny krok po poprawce evaluate: cmd /c C:\Users\matma\Documents\Claude\kami
 
 B-249 · evaluate unieważnia konflikt w oknie gry, zachowuje archiwa bez inGame. 6/6 testów odbioru zielonych.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/pcperf/tests/test_pc_metrics.py
+
+B-249 · Parser 288/288, GIS 76/77. Znana już na 9da0e30ef mediana 1,37 m vs BASE_M 1,50 m poza zakresem. Dowody w artifacts/codex-g11-zgodnosc-s25.
+Następny krok lidera: git diff 9da0e30ef..codex-g11-zgodnosc-s25 -- tools/pcperf
