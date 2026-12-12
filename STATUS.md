@@ -7337,3 +7337,6 @@ Następny krok po wdrożeniu: cmd /c C:\Users\matma\Documents\Claude\kamion\scri
 
 B-228 — wdrożono -LogFile, oznaczenie źródła, czasu UTC i buildu. 6/6 prób OK.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_collect_logs.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-228 — GIS 77/77, kolektor 39/40 + 1/1 po powtórzeniu timeoutu. Dowody w artifacts/codex-g7-log-sesji-s25/WYNIKI.md.
+Następny krok lidera: git diff 3e25dd261^..codex-g7-log-sesji-s25 -- scripts/collect-logs.ps1 tests/dist/test_collect_logs.py
