@@ -7260,3 +7260,4 @@ Piaski 0366 — check-route OK, 25 węzłów. Obejrzano orto-graf, odrzucono pry
 Piaski 0366 — eksport 1099 punktów, 77/77. Awaria None na piasku, lokalny wyjątek 679731791. Dalej: pwsh -File artifacts/bialystok-piaski/build-world.ps1
 Piaski 0366 — świat 64+64, szwy E/S 0 FAIL, 77/77. Sienkiewicza i Legionowa wymagają poprawki importera (oba odcinki krótkie). Dalej: Get-Content artifacts/bialystok-piaski/obstacles.log
 Piaski 0366 — 0 kolizji, brak nawierzchni tylko w próbce 0 na S, 0,621 m za granicą. Dalej: Get-Content artifacts/bialystok-piaski/pytest-gis.log -Tail 10
+Piaski 0366 — GIS 4993 pass, 28 fail, 170 skip, 1 xfail. Włączono facade_rules.roof_weathering. Dalej: pwsh -File artifacts/bialystok-piaski/final-build.ps1
