@@ -7382,3 +7382,7 @@ Dalej: 1..3 | ForEach-Object { cmd /c C:\Users\matma\Documents\Claude\kamion\scr
 
 B-999: 3 × 3/3 PASS. GIS 76/77, znana mediana 1,37 wobec 1,50. Logi w artifacts/codex-b999-fix-s25.
 Lider: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median
+
+## B-019 codex-g10-zywoplot-s25
+BLOKADA — brak importu WorldC i prefabu Tractor4x2_TRAKT. GIS 76/77, znany błąd mediany 1,37 wobec 1,50 m.
+Po potwierdzeniu wersji importu przez lidera i udostępnieniu sceny w tym worktree: Get-ChildItem game/Assets -Recurse -File -Include WorldC.unity,Tractor4x2_TRAKT.prefab
