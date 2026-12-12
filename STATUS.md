@@ -7367,3 +7367,5 @@ Następny krok dla lidera: pwsh -NoProfile -File artifacts/codex-g9-auta-s25/pro
 ### codex-unity-zielono-s25
 Runner 39/39, wzorce z 8fd142d30. EditMode sprawdza izolowane kopie Lit. D67 już poprawione 5dd72129c.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-region-catalog.py
+S8-06: authored start 94,65 m po zamknięciu 69,645 m. Eksport zmienił 1 pole.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-region-catalog.py --check
