@@ -7445,3 +7445,5 @@ Następny krok lidera: Get-Content artifacts/codex-backlog-r313-s25/WYNIKI.md
 
 g13-elewacje — test_block_colours_of_m53_rows_match_the_palette_source sprawdza paletę. Brak testu bilansu. Manifest ma 55 wierszy, 30 z przyjętym statusem.
 Następny krok: git diff -- tools/refs/wave13_elewacje.py
+Licznik M53 po erracie wskazuje 28 ID i 24 kadry. Do 30 brakuje 6 kadrów.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave13_elewacje.py
