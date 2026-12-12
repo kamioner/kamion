@@ -1,0 +1,94 @@
+artifacts/bialystok-zawady-zachod/.local/tools/worldgen/qa_report.py --region bialystok-zawady-zachod
+{
+ "terrain": {
+  "max": 155.31,
+  "mean": 127.77,
+  "min": 113.49,
+  "missing_samples": 0,
+  "slope_deg_p50": 3.16,
+  "slope_deg_p99": 18.32,
+  "route_ground_min_max_m": [
+   117.0,
+   125.6
+  ]
+ },
+ "buildings": {
+  "count": 502,
+  "height_source": {
+   "gugik_lod1_2024": 428,
+   "bdot10k_storeys": 31,
+   "default": 37,
+   "osm_levels": 6
+  },
+  "footprint_source": {
+   "bdot10k": 460,
+   "osm": 42
+  },
+  "roof_only": 1,
+  "lod1_minus_lod2_m": {
+   "n": 217,
+   "p10": -2.78,
+   "p50": -1.91,
+   "p90": -0.83
+  },
+  "height_m": {
+   "p50": 6.14,
+   "max": 12.43
+  }
+ }
+}
+[
+ {
+  "edge": "w1363868377:1590086831-2274001504",
+  "name": null,
+  "highway": "tertiary",
+  "samples": 6,
+  "offset_median_m": -8.62,
+  "offset_iqr_m": 3.94,
+  "pavement_width_median_m": 13.2,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.65,
+  "bdot10k_width_m": 6.0,
+  "mid": [
+   776020.0,
+   598551.7
+  ]
+ },
+ {
+  "edge": "w1368501452:12001614476-12001614478",
+  "name": null,
+  "highway": "tertiary",
+  "samples": 5,
+  "offset_median_m": -11.25,
+  "offset_iqr_m": 0.5,
+  "pavement_width_median_m": 17.5,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.52,
+  "bdot10k_width_m": 6.0,
+  "mid": [
+   776787.6,
+   598612.0
+  ]
+ },
+ {
+  "edge": "w1363868384:13285784027-5421205870",
+  "name": null,
+  "highway": "tertiary",
+  "samples": 7,
+  "offset_median_m": 5.62,
+  "offset_iqr_m": 0.5,
+  "pavement_width_median_m": 6.5,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.28,
+  "bdot10k_width_m": 4.0,
+  "mid": [
+   775073.7,
+   598403.8
+  ]
+ }
+]
+{'bialystok-zawady-zachod_hillshade_roads.png': 347211, 'bialystok-zawady-zachod_buildings_height_source.png': 139678, 'bialystok-zawady-zachod_roads_confidence.png': 105999, 'bialystok-zawady-zachod_ortho_alignment.png': 149760}
+exit=0 seconds=8.5163653

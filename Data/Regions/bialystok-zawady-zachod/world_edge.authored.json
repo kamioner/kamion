@@ -1,0 +1,13 @@
+{
+  "schema": "truck-sim-pl/world-edge-authored/1",
+  "note": "ADR 0375. Local EN from 775947,598271.",
+  "closures": [{
+    "id": "east-link-204927487",
+    "near_en": [1024,268.44],
+    "radius_m": 2,
+    "setback_m": 8,
+    "reason": "WORKING_VALUE. Default rows for 204927487 and 99899724 intersect at 60 m (gap 0 m, headings differ by 27 degrees). Select only the southern link, 6.83 m from the other exit.",
+    "confidence": "medium",
+    "verify": "edge_closures_check and Win64 streaming to dk8-wasilkow-01"
+  }]
+}

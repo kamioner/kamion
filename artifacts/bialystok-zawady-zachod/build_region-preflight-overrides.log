@@ -1,0 +1,20 @@
+[build] OSM layers
+[osm_extract] parsing podlaskie-261108.osm.pbf (one-off, cached afterwards)
+[build] road graph
+Traceback (most recent call last):
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-zawady-zachod-s25\artifacts\bialystok-zawady-zachod\.local/tools/worldgen/build_region.py", line 423, in <module>
+    main()
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-zawady-zachod-s25\artifacts\bialystok-zawady-zachod\.local/tools/worldgen/build_region.py", line 308, in main
+    authored_speeds = roadgraph.load_authored_speeds()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-zawady-zachod-s25\artifacts\bialystok-zawady-zachod\.local\tools\worldgen\roadgraph.py", line 128, in load_authored_speeds
+    data = json.loads(path.read_text(encoding="utf-8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\Data\\Overrides\\maxspeed.authored.json'
+exit=1 seconds=86.3085767
