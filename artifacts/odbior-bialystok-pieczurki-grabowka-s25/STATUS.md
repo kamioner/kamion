@@ -4,3 +4,5 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-pieczurki-grabowka-s25
 Odtworzono prywatne wejścia w tmp, obie sumy SHA-256 zgodne. Kolejka heavy.
 Następnie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+Pierwszy build zapisał 128 GLB, zabrakło PRG w kopii. Dodano Data/Admin do kopii.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-pieczurki-grabowka-s25
