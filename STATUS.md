@@ -7256,3 +7256,6 @@ Następny krok: Get-Content artifacts/s25-g3-anulowanie-gps/WYNIKI.md -Encoding 
 
 B-217 · Sprawdzono gałąź 91619b003d9e i różnicę BootMenu względem c4ba86cd503d. Sucha próba #12 wskazuje 326a5ef9fd32. B-216 pominięte.
 Następnie: git show c4ba86cd503d:game/Assets/_Project/Gameplay/GameBootstrap.cs
+
+B-217 · Model 68/81 zgadza się z ODBIOR-12 dla 5 startów i Wygody. Player poza worktree, manifest i spawn UNVERIFIED.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
