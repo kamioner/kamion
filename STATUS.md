@@ -7259,3 +7259,4 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 Scalono main i zachowano oba dzienniki. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dw676-suprasl-03-s25
 - dw676-suprasl-03 build_world i eksport OK, 771,27 m, 64 GLB na tier. Dalej: pwsh -File artifacts/dw676-suprasl-03/qa.ps1 -All
 - dw676-suprasl-03 testy budżetowe 75 OK, 2 pominięte. GIS 28 błędów. Obejrzano orto–GLB, trasa bez przeszkód. Dalej: git -C artifacts/dw676-suprasl-03/.qa-repo checkout --detach 6de22588538e2364f42b692b3c1420649150d898
+- dw676-suprasl-03 porównano 27 testów z bazą. Raport artifacts/dw676-suprasl-03/WYNIKI.md. Dalej po integracji: wgpy.cmd tools/worldgen/qa/seams.py --tiles dw676-suprasl-03,dw676-suprasl-02 --json artifacts/dw676-suprasl-03/seam-west.json --md artifacts/dw676-suprasl-03/seam-west.md
