@@ -7299,3 +7299,6 @@ Następny krok: Get-Content game/Assets/_Project/Tests/EditMode/WorldEdgeClosure
 
 B-090 | Dodano 2 przypadki kompilacji D3D11, oczekiwanie na heavy. Wynik Unity UNVERIFIED.
 Następny krok po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter WorldEdgeClosureSkylineTests
+
+B-090 | Win64 EditMode D3D11 9/9 bez X8000, GIS 77/77. WARP PASS, player i VQA UNVERIFIED. Shader i kamera bez zmian.
+Następny krok lidera po PHONE_RUN i heavy na pełnym imporcie: pwsh scripts/build-windows.ps1 -Development
