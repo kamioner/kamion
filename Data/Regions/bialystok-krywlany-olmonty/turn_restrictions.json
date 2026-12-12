@@ -1,0 +1,36 @@
+{
+ "schema": "truck-sim-pl/turn-restrictions/1",
+ "source": "podlaskie-261108.osm.pbf",
+ "source_sha256": "0ff26cd42f175a5711c69b6d3087a9dcd3bb93367eda16809c75a11ce6c3869d",
+ "license": "ODbL 1.0, © OpenStreetMap contributors",
+ "note": "OSM type=restriction relations touching the region's ways. Turns without a relation are NOT verified (UNVERIFIED): absence in OSM does not mean the turn is legal.",
+ "restrictions": [
+  {
+   "id": 19795533,
+   "restriction": "no_u_turn",
+   "hgv_only": false,
+   "from_way": 278260370,
+   "to_way": 538821234,
+   "via_node": 2203166243,
+   "via_is_way": false
+  },
+  {
+   "id": 19795534,
+   "restriction": "no_left_turn",
+   "hgv_only": false,
+   "from_way": 538821236,
+   "to_way": 538821237,
+   "via_node": 833297786,
+   "via_is_way": false
+  },
+  {
+   "id": 19795535,
+   "restriction": "no_left_turn",
+   "hgv_only": false,
+   "from_way": 208413721,
+   "to_way": 538821232,
+   "via_node": 2203166251,
+   "via_is_way": false
+  }
+ ]
+}
