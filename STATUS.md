@@ -7296,3 +7296,6 @@ Lider: git diff 51f25cb5c codex-g4-strzalki-gps-s25 -- tools/worldgen
 
 B-090 | D3D11 WARP 6/6, 77 par bez różnic kolejności i prepass, 71 klatek nocnych. Brak WorldC i playera, pełne URP UNVERIFIED.
 Następny krok: Get-Content game/Assets/_Project/Tests/EditMode/WorldEdgeClosureSkylineTests.cs
+
+B-090 | Dodano 2 przypadki kompilacji D3D11, oczekiwanie na heavy. Wynik Unity UNVERIFIED.
+Następny krok po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter WorldEdgeClosureSkylineTests
