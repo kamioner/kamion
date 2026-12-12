@@ -7253,3 +7253,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Antoniuk: Trasa 27 węzłów przez Zwycięstwa, 0 braków nawierzchni, GIS 40 OK 3 skip
 - Dalej `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-antoniuk-s25`
+
+- Antoniuk: Przebudowa kamer i świata na docelowej trasie
+- Dalej `Get-Content artifacts/bialystok-antoniuk/world2.log -Tail 6`
