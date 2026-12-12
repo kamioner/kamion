@@ -7396,3 +7396,6 @@ Następnie po walidacji filtra uruchom `cmd /c C:\Users\matma\Documents\Claude\k
 
 B-197 | Filtr kolejki i aktualizacji przed cache, 6/6 OK. Budżety 76/77, mediana 1,37 m.
 Następnie na pierwotnym wave_inputs.py uruchom `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median`.
+
+B-197 | Mediana 1,37 m również na pierwotnym wave_inputs.py z 25b419156. Przywrócono poprawkę, git diff --check OK. Raport w artifacts/codex-g11-kolejka-s25/WYNIKI.md.
+Lider — odtwórz błąd poza zakresem B-197 poleceniem `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median`.
