@@ -102,6 +102,7 @@ namespace Game.Editor.Setup
         {
             var ext = Json.Obj(Json.Parse(File.ReadAllText(Path.Combine(EditorTools.RepoRoot, ExtManifest))));
             var inn = Json.Obj(Json.Parse(File.ReadAllText(Path.Combine(EditorTools.RepoRoot, IntManifest))));
+            ValidateCabSources(inn);
             DrivingVehiclePrefabs.PinGuid(PrefabPath, DrivingVehiclePrefabs.TractorGuid);   // D84: DrivingLab.unity (git) references this prefab
             CopySources(ext, inn);
             ConfigureImporters();
@@ -393,6 +394,67 @@ namespace Game.Editor.Setup
             ["Medium/T_Cab_Rubber_Normal.png"] = "e512aba902e706d6085a4e4f70c3c6d7b2941052c8d0c5790247c6dce47de65c",
         };
 
+        const string CabTextures = "art-source/truck/interior/export/textures";
+
+        static string CabAoKey(string tier) =>
+            $"{(tier == "Low" ? "Medium" : tier)}/T_Cab_AO_LOD{TruckVisualRig.InteriorLodFor(tier)}.png";
+
+        static string CabGrimeKey(string tier) => $"{tier}/T_Cab_GlassGrime.png";
+
+        static void ValidateCabBytes(string root)
+        {
+            var errors = new List<string>();
+            using var sha = System.Security.Cryptography.SHA256.Create();
+            foreach (var pair in CabPngHashes)
+            {
+                string path = Path.Combine(root, pair.Key);
+                using var stream = File.OpenRead(path);
+                string hash = BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "");
+                if (!string.Equals(hash, pair.Value, StringComparison.OrdinalIgnoreCase))
+                    errors.Add(pair.Key);
+            }
+            if (errors.Count != 0)
+                throw new InvalidDataException($"Cab PNG SHA-256 mismatch in {root}: " + string.Join(", ", errors));
+        }
+
+        // Reject bad inputs before CopySources can change textures used by existing materials.
+        static void ValidateCabSources(Dictionary<string, object> inn)
+        {
+            void RequirePath(string role, object value, string key)
+            {
+                if (Json.Str(value) != $"{CabTextures}/{key}")
+                    throw new InvalidDataException($"{role}: got {value}, expected {CabTextures}/{key}");
+            }
+
+            if (Json.Str(inn["textures_root"]) != CabTextures)
+                throw new InvalidDataException("Expected cab textures_root " + CabTextures);
+            var glass = Json.Obj(Json.Obj(inn["materials"])["MI_Cab_Glass"]);
+            foreach (var tier in Tiers)
+            {
+                foreach (string lod in new[] { "LOD0", "LOD1", "LOD2" })
+                {
+                    var atlas = Json.Obj(Json.Obj(Json.Obj(inn["lods"])[lod])["ao_atlas"]);
+                    RequirePath($"{lod}/{tier}/_AO", Json.Obj(atlas[tier])["path"], $"{tier}/T_Cab_AO_{lod}.png");
+                }
+                if (glass.TryGetValue("textures", out var maps) && Json.Obj(maps).TryGetValue(tier, out var entry)
+                    && Json.Obj(entry).TryGetValue("grime", out var grime))
+                    RequirePath($"MI_Cab_Glass/{tier}/_GrimeMap", grime, CabGrimeKey(tier));
+            }
+            ValidateCabBytes(Path.Combine(EditorTools.RepoRoot, CabTextures));
+        }
+
+        static Texture2D CabMask(Shader shader, string property, string key)
+        {
+            string path = $"{SrcInt}/Textures/{key}";
+            int index = shader.FindPropertyIndex(property);
+            if (index < 0 || shader.GetPropertyType(index) != ShaderPropertyType.Texture
+                || shader.GetPropertyTextureDimension(index) != TextureDimension.Tex2D
+                || !(AssetImporter.GetAtPath(path) is TextureImporter importer)
+                || importer.sRGBTexture || importer.textureType != TextureImporterType.Default)
+                throw new InvalidDataException($"{shader.name}/{property}: expected linear 2D mask {path}");
+            return Tex<Texture2D>(path);
+        }
+
         static Material Mat(string dir, string name, Shader shader)
         {
             string p = $"{dir}/{name}.mat";
@@ -414,6 +476,11 @@ namespace Game.Editor.Setup
             var display = Shader.Find("Kamion/Cab Display");
             var lit = Shader.Find("Universal Render Pipeline/Lit");
             if (ext == null || glass == null || cab == null || display == null) throw new InvalidOperationException("truck shaders not compiled (Kamion/Truck Exterior, Truck Glass, Cab Interior)");
+            // CopySources can skip files by timestamp. Check actual copies and resolve ALL tiers before Mat mutates assets.
+            ValidateCabBytes(Path.Combine(EditorTools.ProjectRoot, SrcInt, "Textures"));
+            var masks = Tiers.ToDictionary(t => t, t => (
+                ao: CabMask(cab, "_AO", CabAoKey(t)),
+                grime: CabMask(glass, "_GrimeMap", CabGrimeKey(t))));
             Directory.CreateDirectory(Path.Combine(EditorTools.ProjectRoot, ResDir));
             var sets = new Dictionary<string, TruckMaterialSet>();
             foreach (var tier in Tiers)
@@ -513,13 +580,11 @@ namespace Game.Editor.Setup
                 mp.SetFloat("_Metallic", 1f); mp.SetFloat("_Smoothness", 0.93f);
                 Add("MI_Ext_MirrorProbe", mp);
 
-                // Interior: tier = LOD (High LOD0, Medium LOD1, Low LOD2); AO atlas of that LOD at the tier size.
-                int il = TruckVisualRig.InteriorLodFor(tier);
                 string it = $"{SrcInt}/Textures/{tier}";
                 // AO atlas no smaller than Medium (1024): the LOD0 atlas is packed for 4096, and at the Low 512 the thin
                 // islands (A-pillar trim, steering-wheel rim) fall into the black gutter - review r4 L1, Low cab-dash
                 // overcast < 3 %: 12.1 % of the frame (512) vs 2.1 % (1024). Cost on Low: +0.26 MB (ASTC 8x8 with mips).
-                var ao = Tex<Texture2D>($"{SrcInt}/Textures/{(tier == "Low" ? "Medium" : tier)}/T_Cab_AO_LOD{il}.png");
+                var ao = masks[tier].ao;
                 foreach (var slot in new[] { "Plastic", "Leather", "Fabric", "Rubber", "Metal" })
                 {
                     var m = Mat(dir, "MI_Cab_" + slot, cab);
@@ -543,7 +608,7 @@ namespace Game.Editor.Setup
                 Add("MI_Cab_Decal", dec);
                 var cg = Mat(dir, "MI_Cab_Glass", glass);
                 cg.SetFloat("_UseVertexColor", 1f); cg.SetFloat("_Opacity", 0.06f); cg.SetFloat("_Smoothness", 0.95f);
-                cg.SetTexture("_GrimeMap", Tex<Texture2D>($"{it}/T_Cab_GlassGrime.png"));
+                cg.SetTexture("_GrimeMap", masks[tier].grime);
                 // Cluster cover glass: no grime - the haze texture over the screen read as a grey noisy slab (review r3 C1).
                 cg.SetFloat("_Grime", 0f);
                 cg.renderQueue = (int)RenderQueue.Transparent;
