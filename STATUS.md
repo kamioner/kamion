@@ -7358,3 +7358,5 @@ Następnie uruchom git diff --stat 0bc2fcda2 codex-game-triage9-s25
 ### codex-g9-wiadukt-s25 · B-108
 ADR 0155, region C, viaduct_biezenstwa. Brak Tractor4x2_TRAKT.prefab, 19 plików JSON w generated. Przejazd PC i VQA UNVERIFIED.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/rendering/thin_shadow_audit.py --check --out artifacts/codex-g9-wiadukt-s25/audit.json
+Audyt GLB (domyślny normal bias 1,0) wykazał 2 rozbieżności na 173 prototypy. Związek z przejazdem UNVERIFIED.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/rendering/thin_shadow_audit.py --normal-bias 0.3 --check --out artifacts/codex-g9-wiadukt-s25/low.json
