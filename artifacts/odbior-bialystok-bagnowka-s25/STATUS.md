@@ -6,3 +6,5 @@ Szwy XY i OSM 55/55, dz 0 m dla 32 par, brak Z Wygody. Brak aktywnych route_link
 Dalej: Get-Content artifacts/odbior-bialystok-bagnowka-s25/world.log -Tail 15
 build_world 64 GLB, 737/369 MiB. Eksport 265 punktów, zgodny po normalizacji EOL. Cofnięto uboczny zapis manifestu far-field.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-bagnowka-s25
+Win64 High OK, 59+59 PNG przed. 4 kamery poza mapą w obu pogodach. Przeliczono EPSG:2180 na lokalne E/N.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-bagnowka-s25
