@@ -7256,3 +7256,5 @@ Następny krok: Get-Content artifacts/s25-g3-anulowanie-gps/WYNIKI.md -Encoding 
 
 B-085 | 092d75bec — brak Tractor4x2_TRAKT.prefab, WorldC.unity i lokalnego playera. VQA UNVERIFIED. Shader zgodny z 6da433c56 i c4ba86cd503d.
 Następny krok: rg -n -A 50 KamionRearLampsRed game/Assets/_Project/Rendering/Shaders/KamionLampPools.hlsl
+B-085 | GIS PASS 77/77, brak podstaw do korekty shadera. RGB i Win64 UNVERIFIED. Raport i gis.log przekazane liderowi.
+Następny krok lidera: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g3-swiatlo-za-naczepa-s25\WYNIKI.md -Encoding utf8
