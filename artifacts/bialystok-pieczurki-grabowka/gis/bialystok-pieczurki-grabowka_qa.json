@@ -1,0 +1,264 @@
+{
+ "region": "bialystok-pieczurki-grabowka",
+ "bbox": [
+  783115.0,
+  593151.0,
+  785163.0,
+  595199.0
+ ],
+ "terrain": {
+  "max": 193.4,
+  "mean": 165.196,
+  "min": 151.38,
+  "missing_samples": 0,
+  "slope_deg_p50": 2.71,
+  "slope_deg_p99": 31.08,
+  "route_ground_min_max_m": [
+   162.05,
+   173.47
+  ]
+ },
+ "graph": {
+  "nodes": 394,
+  "edges": 453,
+  "length_km": 37.66,
+  "length_by_class_m": {
+   "living_street": 1673,
+   "residential": 22391,
+   "service": 7795,
+   "tertiary": 5075,
+   "unclassified": 722
+  },
+  "boundary_nodes": 32,
+  "weak_components": 3,
+  "largest_component_nodes": 384,
+  "small_components": [
+   [
+    "Bw444265038:3868641258-4417524387:0s",
+    "n3868641260",
+    "n4417524317",
+    "..."
+   ],
+   [
+    "Bw197637148:2078423913-5487115553:0s",
+    "n2078423739",
+    "n5487115553",
+    "..."
+   ]
+  ],
+  "strong_largest_nodes": 384,
+  "degree_hist": {
+   "1": 120,
+   "2": 49,
+   "3": 212,
+   "4": 13
+  },
+  "dangling_non_boundary_nodes": 88,
+  "zero_length_edges": [
+   "w163054275:1748305189-1748305173"
+  ],
+  "sharp_vertices_gt100deg": [],
+  "sharp_count": 0,
+  "bridges": 0,
+  "bridge_without_layer": [],
+  "low_confidence_counts": {
+   "design_clearance_m": 453,
+   "lanes": 386,
+   "maxspeed": 348,
+   "turn:lanes": 65,
+   "surface": 32
+  },
+  "major_coverage_by_length_osm": {
+   "lanes": 0.954,
+   "maxspeed": 0.862,
+   "surface": 1.0,
+   "turn:lanes": 0.0
+  },
+  "major_length_m": 5075,
+  "route_coverage_by_length_osm": {
+   "lanes": 1.0,
+   "maxspeed": 0.929,
+   "surface": 1.0,
+   "turn:lanes": 0.0
+  },
+  "route_length_m": 2754.6,
+  "route_edges": 24,
+  "width_from": {
+   "bdot10k": 310,
+   "osm": 2
+  },
+  "bdot10k_matched_edges": 374,
+  "bdot10k_width_per_osm_lane_major_m": {
+   "p10": 2.8,
+   "p50": 3.2,
+   "p90": 4.1,
+   "n": 58
+  },
+  "width_osm_vs_bdot10k_disagree_gt2m": []
+ },
+ "buildings": {
+  "count": 1874,
+  "height_source": {
+   "gugik_lod1_2024": 1366,
+   "bdot10k_storeys": 280,
+   "default": 134,
+   "osm_levels": 94
+  },
+  "footprint_source": {
+   "bdot10k": 1650,
+   "osm": 224
+  },
+  "roof_only": 0,
+  "lod1_minus_lod2_m": {
+   "n": 794,
+   "p10": -2.78,
+   "p50": -1.84,
+   "p90": -0.78
+  },
+  "height_m": {
+   "p50": 6.43,
+   "max": 12.83
+  }
+ },
+ "alignment": {
+  "method": "see tools/worldgen/qa_report.py docstring",
+  "ortho": "wave-offline-orto-bialystok-pieczurki-grabowka",
+  "edges_tested": [
+   "w436230904:8973697001-1800089059",
+   "w168650478:12857966512-6412426307",
+   "w81710303:5248536523-9118392146",
+   "w198290332:9118392195-2186149184",
+   "w198290337:13328872984-9519006639",
+   "w27317992:13301927894-2186276825",
+   "w198290336:508594484-299848987",
+   "w820382927:7660416272-7021337939"
+  ],
+  "results": [
+   {
+    "edge": "w436230904:8973697001-1800089059",
+    "name": null,
+    "highway": "tertiary",
+    "samples": 126,
+    "offset_median_m": 0.38,
+    "offset_iqr_m": 4.56,
+    "pavement_width_median_m": 8.8,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.34,
+    "bdot10k_width_m": 5.5,
+    "mid": [
+     783772.5,
+     594095.3
+    ]
+   },
+   {
+    "edge": "w168650478:12857966512-6412426307",
+    "name": "Białostocka",
+    "highway": "tertiary",
+    "samples": 42,
+    "offset_median_m": 3.62,
+    "offset_iqr_m": 2.78,
+    "pavement_width_median_m": 9.4,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.33,
+    "bdot10k_width_m": 7.0,
+    "mid": [
+     784727.4,
+     593307.0
+    ]
+   },
+   {
+    "edge": "w198290332:9118392195-2186149184",
+    "name": "Białostocka",
+    "highway": "tertiary",
+    "samples": 14,
+    "offset_median_m": -0.12,
+    "offset_iqr_m": 0.12,
+    "pavement_width_median_m": 5.9,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.81,
+    "bdot10k_width_m": 5.6,
+    "mid": [
+     784643.7,
+     594170.5
+    ]
+   },
+   {
+    "edge": "w198290337:13328872984-9519006639",
+    "name": null,
+    "highway": "tertiary",
+    "samples": 22,
+    "offset_median_m": -0.69,
+    "offset_iqr_m": 4.62,
+    "pavement_width_median_m": 8.1,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.07,
+    "bdot10k_width_m": 6.5,
+    "mid": [
+     783199.2,
+     594535.2
+    ]
+   },
+   {
+    "edge": "w27317992:13301927894-2186276825",
+    "name": "Konstantego Ciołkowskiego",
+    "highway": "tertiary",
+    "samples": 6,
+    "offset_median_m": 0.31,
+    "offset_iqr_m": 0.22,
+    "pavement_width_median_m": 5.5,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.78,
+    "bdot10k_width_m": 6.0,
+    "mid": [
+     783244.0,
+     593741.5
+    ]
+   },
+   {
+    "edge": "w198290336:508594484-299848987",
+    "name": null,
+    "highway": "tertiary",
+    "samples": 18,
+    "offset_median_m": 1.44,
+    "offset_iqr_m": 3.38,
+    "pavement_width_median_m": 8.6,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.43,
+    "bdot10k_width_m": 6.4,
+    "mid": [
+     784228.2,
+     594449.0
+    ]
+   },
+   {
+    "edge": "w820382927:7660416272-7021337939",
+    "name": null,
+    "highway": "tertiary",
+    "samples": 56,
+    "offset_median_m": -2.19,
+    "offset_iqr_m": 3.34,
+    "pavement_width_median_m": 12.4,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.52,
+    "bdot10k_width_m": 6.0,
+    "mid": [
+     783654.3,
+     594633.1
+    ]
+   }
+  ]
+ },
+ "png_bytes": {
+  "bialystok-pieczurki-grabowka_hillshade_roads.png": 383727,
+  "bialystok-pieczurki-grabowka_buildings_height_source.png": 279033,
+  "bialystok-pieczurki-grabowka_roads_confidence.png": 156983,
+  "bialystok-pieczurki-grabowka_ortho_alignment.png": 255486
+ }
+}

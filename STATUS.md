@@ -7247,3 +7247,4 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Audyt plików regionu potwierdził SHA wszystkich produktów i manifestów, bbox zgodny z kartą, 0 braków NMT i ORTO oraz kotwicę Z 172,71 m. Zapisano lokalne rzędne i przekroje 32 węzłów cięcia.
 - Następny krok po generacji `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/bialystok-pieczurki-grabowka/audit-tile.py`.
 - Wznowiono po scaleniu main. Dalej: pwsh -NoProfile -File artifacts/bialystok-pieczurki-grabowka/build-offline.ps1
+- Grabówka: 64+64 GLB zweryfikowane, 2752,61 m, 0 przeszkód, budżety 75 OK / 2 skip, 2 pary zapór S do odbioru. Dalej: git checkout-index --all --prefix=artifacts/bialystok-pieczurki-grabowka/private/

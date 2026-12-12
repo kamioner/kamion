@@ -1,0 +1,127 @@
+{
+  "bbox_epsg2180": [
+    783115,
+    593151,
+    785163,
+    595199
+  ],
+  "origin": {
+    "x": 784139.0,
+    "y": 594175.0,
+    "z": 172.71,
+    "note": "floating-origin anchor: Unity (0,0,0) = this point; z = NMT height at the point (EVRF2007)"
+  },
+  "nodes": 394,
+  "edges": 453,
+  "buildings": 1874,
+  "nmt": {
+    "size": [
+      2049,
+      2049
+    ],
+    "missing": 0,
+    "anchor_decoded_m": 172.70977340352482,
+    "bytes": 8396802,
+    "sha256": "0bed905df5ab59a3391856fdc869732d0e6574f0cfb36c4800c01e71c9b0fd3b"
+  },
+  "ortho": {
+    "size": [
+      8192,
+      8192
+    ],
+    "pixel_m": 0.25,
+    "missing_source_pixels": 0,
+    "bytes": 16604170,
+    "sha256": "4f9516e2595f2fc92d0b62b358e881782724368b0cb5a387d9dbfd36731c74d4"
+  },
+  "boundary_counts": {
+    "N": 5,
+    "E": 7,
+    "S": 15,
+    "W": 5
+  },
+  "world": {
+    "chunks_high": 64,
+    "chunks_low": 64,
+    "bytes": {
+      "high": 696709028,
+      "low": 312051768
+    },
+    "derived_bytes": 1122113889,
+    "peak_frame_estimate": {
+      "high": {
+        "by_category_high": {
+          "buildings": 182467,
+          "forest_hlod": 64835,
+          "furniture": 519249,
+          "props": 6176,
+          "roads": 385185,
+          "terrain": 867777,
+          "trees_lod0": 470390,
+          "trees_lod1": 702664,
+          "trees_lod2": 21756
+        },
+        "by_category_low": {
+          "buildings": 127764,
+          "forest_hlod": 34812,
+          "furniture": 952,
+          "props": 925,
+          "roads": 385185,
+          "terrain": 222066,
+          "trees_lod1": 159274,
+          "trees_lod2": 6228
+        },
+        "camera": "roundabout_01_above",
+        "materials_high": 92,
+        "materials_low": 92,
+        "tris_high": 3220499,
+        "tris_low": 937206
+      },
+      "low": {
+        "by_category_high": {
+          "buildings": 182467,
+          "forest_hlod": 64835,
+          "furniture": 519249,
+          "props": 6176,
+          "roads": 385185,
+          "terrain": 867777,
+          "trees_lod0": 470390,
+          "trees_lod1": 702664,
+          "trees_lod2": 21756
+        },
+        "by_category_low": {
+          "buildings": 127764,
+          "forest_hlod": 34812,
+          "furniture": 952,
+          "props": 925,
+          "roads": 385185,
+          "terrain": 222066,
+          "trees_lod1": 159274,
+          "trees_lod2": 6228
+        },
+        "camera": "roundabout_01_above",
+        "materials_high": 92,
+        "materials_low": 92,
+        "tris_high": 3220499,
+        "tris_low": 937206
+      }
+    }
+  },
+  "route": {
+    "region": "bialystok-pieczurki-grabowka",
+    "length_m": 2752.61,
+    "fields": [
+      "edge",
+      "frame",
+      "graph_nodes",
+      "length_m",
+      "maxspeed_kmh",
+      "note",
+      "points_en",
+      "region",
+      "route",
+      "schema",
+      "step_m"
+    ]
+  }
+}
