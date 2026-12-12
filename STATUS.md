@@ -7360,3 +7360,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-110 | 76 PASS, 1 FAIL typology_0238:524 mediana 1,37 vs BASE_M 1,5 na bazie bez zmian gry.
 Następnie: rg -n 'DownIntensityCd|s_On =' game/Assets/_Project/Rendering/Runtime/Sky/StreetLamps.cs
+
+B-110 | Model WORKING_VALUE pod oprawą +1,070704 cd/m², 12 m dalej +0,440639. Brak reprodukcji w kadrze.
+Następnie: Get-Content artifacts/codex-g9-zmierzch-s25/WYNIKI.md
