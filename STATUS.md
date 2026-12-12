@@ -7311,3 +7311,5 @@ Zweryfikowano 15 ID, 105 par bez kolizji i 36 ścieżek. Raport i dowody w artif
 Następny krok lidera — git diff --stat 556f1c590 codex-game-triage6-s25
 B-135 | Baza main = HEAD 37ae4ff05. Odtworzono utratę forward/backward (before.txt). Na Lipowej raport wskazuje wspólne 90.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/lipowa_speed.py
+B-135 | Profil przed.csv z PBF i binarnego GPS. D-42 km 14,593801, 30,290 m do 50. DW671 traci cztery wartości.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_stage_maxspeed.py
