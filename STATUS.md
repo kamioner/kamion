@@ -7427,3 +7427,5 @@ B-100: GraphLength_ScalesPartialEdgesAndKeepsGeometricDistance obejmuje 4 warian
 Następny krok: dotnet test tools/nav-runner/Tests/Tests.csproj --filter FullyQualifiedName~GraphLength
 B-100: 4 nowe przypadki wyboru objazdu, 14/14 z Compat.targets w dowodach. Standardowo nadal CS0246.
 Następny krok: git diff HEAD~1 --check
+B-100: GIS 77/77, git diff --check OK, raport artifacts/codex-g12-trasa-s25/WYNIKI.md. Lider po naprawie Sim:
+dotnet test tools/nav-runner/Tests/Tests.csproj --filter FullyQualifiedName~G12PartialCostTests
