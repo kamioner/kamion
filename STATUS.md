@@ -7316,3 +7316,7 @@ Następny krok — Get-Content artifacts/codex-regen-generatory-s25/bialystok-mi
 ### codex-regen-generatory-s25 · dw669-wiadukt
 High 64 GLB, 929935604 B, SHA błędy 0. Budżety 77 passed in 88.92s (0:01:28). GIS 1 failed in 16.59s PATCH OK
 Następny krok — Get-Content artifacts/codex-regen-generatory-s25/dw669-wiadukt.gis.log -Tail 12
+
+### codex-regen-generatory-s25 · bialystok-industrial-c
+High 64 GLB, 542177884 B, SHA błędy 0. Budżety 77 passed in 65.65s (0:01:05). GIS 1 failed in 5.80s PATCH OK
+Następny krok — Get-Content artifacts/codex-regen-generatory-s25/bialystok-industrial-c.gis.log -Tail 12
