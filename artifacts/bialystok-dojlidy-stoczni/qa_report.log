@@ -1,0 +1,162 @@
+wgpy.cmd -B -c import sys;from pathlib import Path;sys.path.insert(0,'tools/worldgen');import qa_report;q=Path('../qa').resolve();qa_report.OUT=q;qa_report.main() --region bialystok-dojlidy-stoczni
+{
+ "terrain": {
+  "max": 154.65,
+  "mean": 144.103,
+  "min": 133.1,
+  "missing_samples": 0,
+  "slope_deg_p50": 2.23,
+  "slope_deg_p99": 20.2,
+  "route_ground_min_max_m": [
+   144.4,
+   154.22
+  ]
+ },
+ "buildings": {
+  "count": 690,
+  "height_source": {
+   "bdot10k_storeys": 136,
+   "gugik_lod1_2024": 494,
+   "osm_levels": 19,
+   "default": 41
+  },
+  "footprint_source": {
+   "bdot10k": 630,
+   "osm": 60
+  },
+  "roof_only": 0,
+  "lod1_minus_lod2_m": {
+   "n": 310,
+   "p10": -2.8,
+   "p50": -1.92,
+   "p90": -0.77
+  },
+  "height_m": {
+   "p50": 6.0,
+   "max": 11.06
+  }
+ }
+}
+[
+ {
+  "edge": "w349660708:2849499394-2076000635",
+  "name": "Zab�udowska",
+  "highway": "trunk",
+  "samples": 37,
+  "offset_median_m": -0.25,
+  "offset_iqr_m": 4.0,
+  "pavement_width_median_m": 9.2,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.67,
+  "bdot10k_width_m": 10.0,
+  "mid": [
+   783673.3,
+   589320.8
+  ]
+ },
+ {
+  "edge": "w210488456:4075373700-2849565620",
+  "name": "Zab�udowska",
+  "highway": "trunk",
+  "samples": 7,
+  "offset_median_m": -4.38,
+  "offset_iqr_m": 0.25,
+  "pavement_width_median_m": 5.5,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 1.54,
+  "bdot10k_width_m": 10.0,
+  "mid": [
+   783198.3,
+   589712.3
+  ]
+ },
+ {
+  "edge": "w349660708:2203723189-2203757233",
+  "name": "Zab�udowska",
+  "highway": "trunk",
+  "samples": 15,
+  "offset_median_m": -2.62,
+  "offset_iqr_m": 8.06,
+  "pavement_width_median_m": 13.2,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.91,
+  "bdot10k_width_m": 10.0,
+  "mid": [
+   783417.3,
+   589537.0
+  ]
+ },
+ {
+  "edge": "w347897304:5906196936-2076000643",
+  "name": "Stoczni Gda�skiej",
+  "highway": "tertiary",
+  "samples": 24,
+  "offset_median_m": 0.5,
+  "offset_iqr_m": 4.81,
+  "pavement_width_median_m": 8.0,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.09,
+  "bdot10k_width_m": 6.0,
+  "mid": [
+   783174.6,
+   589571.5
+  ]
+ },
+ {
+  "edge": "w349660708:2203757233-2849499396",
+  "name": "Zab�udowska",
+  "highway": "trunk",
+  "samples": 24,
+  "offset_median_m": -4.25,
+  "offset_iqr_m": 6.66,
+  "pavement_width_median_m": 11.4,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.1,
+  "bdot10k_width_m": 10.0,
+  "mid": [
+   783499.7,
+   589468.1
+  ]
+ },
+ {
+  "edge": "w984078935:2076000635-2185515370",
+  "name": "Zab�udowska",
+  "highway": "trunk",
+  "samples": 5,
+  "offset_median_m": -0.38,
+  "offset_iqr_m": 8.38,
+  "pavement_width_median_m": 7.8,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.36,
+  "bdot10k_width_m": 10.0,
+  "mid": [
+   783816.5,
+   589198.5
+  ]
+ },
+ {
+  "edge": "w349660708:2849565341-2203723189",
+  "name": "Zab�udowska",
+  "highway": "trunk",
+  "samples": 14,
+  "offset_median_m": -1.69,
+  "offset_iqr_m": 4.59,
+  "pavement_width_median_m": 7.2,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 1.06,
+  "bdot10k_width_m": 10.0,
+  "mid": [
+   783340.7,
+   589598.7
+  ]
+ }
+]
+{'bialystok-dojlidy-stoczni_hillshade_roads.png': 331368, 'bialystok-dojlidy-stoczni_buildings_height_source.png': 174775, 'bialystok-dojlidy-stoczni_roads_confidence.png': 119571, 'bialystok-dojlidy-stoczni_ortho_alignment.png': 285542}
+Exit 0, seconds 8.8740047
