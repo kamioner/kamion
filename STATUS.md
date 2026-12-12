@@ -7336,3 +7336,6 @@ Dalej: Get-ChildItem 'C:\Users\matma\Documents\Claude\kamion\artifacts/pc/DOM/*/
 
 B-224 · 6 archiwów WindowsPlayer z ujemnym startem. Przy focusLost=1 odstęp w 1974, czas w 1975. Obecny BeginWindow(now) używa tego samego zegara.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/pcperf/tests/test_pc_metrics.py -k coverage
+
+B-224 · 4 kontrole CLI rozdzielają fokus, opóźnienie i klatkę przekraczającą koniec. Bez reprodukcji pominięcia w bieżącym recorderze.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

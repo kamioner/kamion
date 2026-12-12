@@ -427,6 +427,43 @@ def test_coverage_long_frame_vs_missing_samples(tmp_path, accounted, verdict):
     assert rep["verdict"] == verdict
 
 
+@pytest.mark.parametrize("focus_lost,delayed,verdict,code", [
+    (0, False, "FAIL", 1),
+    (1, False, "INVALID", 2),
+    (1, True, "INVALID", 2),
+    (0, True, "INVALID", 2),
+])
+def test_coverage_hitch_crossing_window_end(tmp_path, focus_lost, delayed, verdict, code):
+    # WindowsPlayer DOM 20261118-103258, frames 1973–1975. Replay the two
+    # intervals at the end of a synthetic window, varying focus independently.
+    tail = [33.333, 3721.954] if delayed else [3721.954]
+    d = make_run(tmp_path, steady(601, 15) + tail, warmup=0,
+                 seconds=12.75 if delayed else 10, focus_lost=focus_lost)
+    path = d / "frames.csv"
+    with path.open(encoding="utf-8") as f:
+        rows = list(csv.reader(f))
+    for row, elapsed in zip(rows[-len(tail):], ["12.7465", "12.7513"]):
+        row[1] = elapsed
+    with path.open("w", encoding="utf-8", newline="") as f:
+        csv.writer(f).writerows(rows)
+    meta = d / "run.json"
+    data = json.loads(meta.read_text(encoding="utf-8"))
+    data["recording"]["windowElapsed_s"] = float(rows[-1][1])
+    data["inGame"].update(samples=len(rows) - 1, maxMs=tail[-1], p50Ms=15, p95Ms=15,
+                          p99Ms=15, over33Ms=1, over50Ms=1, over100Ms=1,
+                          meanFps=1000 * (len(rows) - 1) / (601 * 15 + sum(tail)))
+    meta.write_text(json.dumps(data), encoding="utf-8")
+
+    assert pm.main([str(d), "--class", "zalecany"]) == code
+    report = json.loads((d / "pc-report.json").read_text(encoding="utf-8"))
+    assert report["verdict"] == verdict
+    assert report["metrics"]["frames_window"] == data["recording"]["frames"]
+    assert report["metrics"]["frame_ms"]["max"] == tail[-1]
+    reasons = report["invalid_reasons"]
+    assert any("straciło fokus" in reason for reason in reasons) == bool(focus_lost)
+    assert any("luka czasowa" in reason for reason in reasons) == delayed
+
+
 @pytest.mark.parametrize("recorded_load,expected_valid", [(True, True), (False, False)])
 def test_coverage_scene_change_only_excuses_recorded_skip(tmp_path, recorded_load, expected_valid):
     run = pm.load_run(make_coverage_run(tmp_path, "gapped"))
