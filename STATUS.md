@@ -7339,3 +7339,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 R309 | B-997 do zlecenia, wyniki w raporcie. 79 testów OK, brak kafli do odświeżenia.
 Dalej: Get-Content artifacts/codex-backlog-r309-s25/WYNIKI.md
+
+B-220 | 12/12 kafli S8 w zakresach 68 i 81, 0/13 zatwierdzonych ofert. Brak ZIP #12 w artifacts. Bez zmian katalogu.
+Następnie: rg -n 'CycleTrip|SwitchRegion' game/Assets/_Project/UI/Navigation
