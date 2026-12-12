@@ -7330,3 +7330,7 @@ Dalej: Get-ChildItem artifacts/codex-game-triage7-s25/zadania/*.md
 
 Triage7 | Karty e50d1cdc0, raport i log. Zgodność SHA 17 plików w katalogu dowodów. Unity i PNG poza triage.
 Dalej: git diff --stat 85a82251a codex-game-triage7-s25
+
+### B-223 codex-g7-start-s25
+Kontrola Boot i ADR 0266, 55 testów przed zmianą. Brak playera i prefabu, live INCOMPLETE.
+Następnie po dodaniu kontroli brakujących klatek i duplikatu wyboru: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tools/pcperf/tests/test_startup_trace.py
