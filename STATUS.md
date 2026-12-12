@@ -7336,3 +7336,6 @@ Dalej: Get-Content scripts/export-region-catalog.py | Select-Object -Skip 237 -F
 
 R309 | sync_city przyjęło 3 błędne niepuste manifesty na 3. Zapisano próbę i pomiar.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
+
+R309 | B-997 do zlecenia, wyniki w raporcie. 79 testów OK, brak kafli do odświeżenia.
+Dalej: Get-Content artifacts/codex-backlog-r309-s25/WYNIKI.md
