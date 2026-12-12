@@ -7272,3 +7272,7 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 Fala 4 gotowa. 15 kart, 36 rozłącznych ścieżek, budżety GIS 77/77. Raport w artifacts/codex-game-triage4-s25/WYNIKI.md.
 Lider: git diff --stat 1a6bc9c24 codex-game-triage4-s25
+
+### B-164 · 3d783ddadf0d
+PCM przed zmianą w artifacts/codex-g4-szum-opon-s25/przed. Wspólny WAV −0,032 dB w środku względem końców.
+Następnie po zmianie miksu i modelu uruchom: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/audio/b164_perspective_ab.py --output-dir artifacts/codex-g4-szum-opon-s25/po
