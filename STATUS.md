@@ -7400,3 +7400,7 @@ Następny krok — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/dk
 ### codex-regen-generatory-s25 · dk19-sokolka-03 after
 VQA High clear i overcast, 4 PNG w screens/dk19-sokolka-03/after.
 Następny krok — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/dk19-sokolka-03/after -Recurse -Filter *.png
+
+### codex-regen-generatory-s25 · s8-zambrow-16 after
+VQA High clear i overcast, 4 PNG w screens/s8-zambrow-16/after.
+Następny krok — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/s8-zambrow-16/after -Recurse -Filter *.png
