@@ -7356,3 +7356,5 @@ odbior-bialystok-dojlidy-stoczni-s25 — build_world 970,5 s i eksport 565 punkt
 odbior-bialystok-dojlidy-stoczni-s25 — Win64 High 207,8 MB Low 94,6 MB. Dalej: pwsh scripts/visual-qa.ps1 -Scene WorldC_High -Tier High -BuildTarget Win64 -Lighting clear
 
 odbior-bialystok-dojlidy-stoczni-s25 — VQA przed, 54 PNG na pogodę. Dalej: wgpy.cmd -B tools/worldgen/qa/seams.py --help
+
+odbior-bialystok-dojlidy-stoczni-s25 — kamery M03 M13 M25. Dalej: pwsh scripts/accept-import.ps1 -Region bialystok-dojlidy-stoczni -ControlCameras matched.json -BuildTarget Win64 -MaterialTier High
