@@ -7415,3 +7415,6 @@ Następnie: Get-Content artifacts/codex-backlog-r312-s25/WYNIKI.md
 
 B-1008: Test offline przed poprawką: 3 failed, 2 passed. Brak kontroli ścieżki pojedynczej wizyty.
 Następny krok po poprawce: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_route_links_paths.py
+
+B-1008: Walidacja jednej obecnej wizyty przez _ends. Testy tras 10/10, budżety 77/77.
+Następny krok lidera: git diff codex-b1008-s25~2 codex-b1008-s25 -- tools/worldgen/streaming/route_links.py tests/gis/test_route_links_paths.py
