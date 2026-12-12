@@ -7246,3 +7246,7 @@ Następny krok: New-Item -ItemType Directory -Force artifacts/codex-game-triage3
 ### codex-game-triage3-s25 · karty
 15 kart, 30 odwołań do istniejących plików, 45 unikalnych ścieżek zapisu, zero powtórzeń ID z dwóch fal.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+### codex-game-triage3-s25 · przekazanie
+77/77 testów budżetowych GIS. Raport i 15 kart w artifacts/codex-game-triage3-s25. Brak zmian gry.
+Następny krok lidera: git diff --stat 6da433c56 codex-game-triage3-s25
