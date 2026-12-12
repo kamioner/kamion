@@ -7244,3 +7244,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - tile-bialystok-sienkiewicza-s25 Budżety 75+2 skip. Dalej wgpy.cmd tools/worldgen/qa/junction_topview.py --region bialystok-sienkiewicza --out artifacts/bialystok-sienkiewicza/junctions
 
 - tile-bialystok-sienkiewicza-s25 GIS 272, dwa szwy, KRTG. Dalej Get-Content artifacts/bialystok-sienkiewicza/closures.log
+
+- tile-bialystok-sienkiewicza-s25 ADR 0364, blokada zapór. Lider po poprawce: wgpy.cmd tools/worldgen/qa/edge_closures_check.py bialystok-sienkiewicza
