@@ -7253,3 +7253,6 @@ Następny krok: New-Item -ItemType Directory -Force artifacts/s25-g3-anulowanie-
 
 B-222 | Raport i 6 scenariuszy w artifacts/s25-g3-anulowanie-gps/WYNIKI.md. Odbiór Win64 UNVERIFIED, lider potrzebuje #12 na izolowanym profilu.
 Następny krok: Get-Content artifacts/s25-g3-anulowanie-gps/WYNIKI.md -Encoding utf8
+
+B-104 | 092d75bec6 | Brak Tractor4x2_TRAKT.prefab w game. Kabina UNVERIFIED, bez startu Unity.
+Następny krok: dotnet test tools/nav-runner/NavRunner.sln -c Release --filter FullyQualifiedName~NoReturnWarning
