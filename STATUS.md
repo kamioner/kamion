@@ -7342,3 +7342,6 @@ Dalej: Get-Content artifacts/codex-backlog-r309-s25/WYNIKI.md
 
 B-209 · Baza 5f339caf, 2 oferty zamknięte, 7 szwów na kierunek. Wpisy authored zawierają identyfikatory POI.
 Następnie: Get-Content Data/Plans/d67-etap5/hgv.csv
+
+B-209 · OSM i orto GUGiK 2024: dwa punkty placów wpisane symetrycznie, surveyAccepted=false, brak promienia. 7/7 szwów na DK8.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_b209_dock.py
