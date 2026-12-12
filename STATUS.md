@@ -7346,3 +7346,5 @@ B-032 | Obejrzano 4 × 2 pary Blender High, referencje 4/4 SHA zgodne. Osobny of
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_sbs_report.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-032 | 203/203 testy zielone. Raport i PNG w artifacts/codex-g8-rozpoznanie-s25. Win64 UNVERIFIED.
 Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g8-rozpoznanie-s25/WYNIKI.md
+odbior-bialystok-krywlany-olmonty-s25 — GIS 94 OK, 3 błędy. Brak aktywnych route_links kafla.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles bialystok-krywlany-olmonty,bialystok-krywlany
