@@ -7350,3 +7350,6 @@ Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g
 ### odbior-dw676-suprasl-01-s25
 ADR 0383 i zasady przeczytane. Brak katalogu derived dla 01.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_d67_etap4.py
+
+01 test rejestru i trasy patrz region.txt. Zestaw 85 PASS, 3 FAIL (02/03 powiaty, typologia BASE_M).
+Następnie: Get-Content Data/SourceManifests/wave-offline-nmt-dw676-suprasl-01.json
