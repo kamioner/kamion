@@ -7296,3 +7296,6 @@ Lider: git diff 51f25cb5c codex-g4-strzalki-gps-s25 -- tools/worldgen
 
 B-025: syntetyczny pełny rząd, wymuszone wyczerpanie losowań. Test czerwony przed korektą.
 Następnie po zmianie life.py: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -s tests/gis/test_van_rows_b025.py
+
+B-025: wariant po akceptacji, osobna historia rzędu. Pary 78→0, wśród kolejnych vanów 3→0 (19/179). 5 testów OK.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -s tests/gis/test_van_rows_b025.py tests/gis/test_roadside_parking_b037.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py --tb=short -rs

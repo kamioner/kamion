@@ -568,6 +568,25 @@ def _parking_proto(key, t):
     return f"car_{body}_{pick(CAR_SHARE, hf(*key, 'col', t))}", LP.CARS[body]["L"] / 2 + 0.05
 
 
+def _display_van(proto, row_key, k, history):
+    """Keep the original draws for placement, vary only accepted vans in stall order."""
+    if not proto.startswith("van_"):
+        return proto
+    if history:
+        last = history[-1][1]
+        avoid = {v for j, v in history if k - j < REPEAT_GAP}
+        avoid.add(last)  # consecutive vans even across empty stalls or passenger cars
+        if proto in avoid:
+            variants = ("van_white", "van_silver", "van_white2")
+            choices = [v for v in variants if v not in avoid]
+            if not choices:  # three paints cannot cover four vans without a repeat
+                choices = [v for v in variants if v != last]
+            proto = max(choices, key=lambda v: hf(*row_key, k, "van_paint", v))
+    history.append((k, proto))
+    del history[:-REPEAT_GAP]
+    return proto
+
+
 def _street_parking(tags, side):
     """Resolve modern and legacy side tags in OSM way direction."""
     def value(key, suffix=""):
@@ -618,6 +637,7 @@ def roadside_parking(pl, paved, sp, report, ways, origin, carriage, excluded):
             if policy != "parallel":
                 continue
             recent = {}
+            van_history = []
             for i, t in enumerate(np.arange(8.0, line.length - 8.0, 6.0)):
                 a = np.asarray(line.interpolate(t - 1.0).coords[0])
                 b = np.asarray(line.interpolate(t + 1.0).coords[0])
@@ -652,7 +672,8 @@ def roadside_parking(pl, paved, sp, report, ways, origin, carriage, excluded):
                 row["bays"] += 1
                 if hf(*key, "occ") > sum(OCC_ROW) / 2:
                     continue
-                pl.add(proto, center, yaw_of(-nose if side == "left" else nose), src=src)
+                display = _display_van(proto, (src,), i, van_history)
+                pl.add(display, center, yaw_of(-nose if side == "left" else nose), src=src)
                 sp.take(footprint)
                 new.append(footprint)
                 recent[i] = proto
@@ -701,6 +722,7 @@ def parking(pl, paved, sp, report, buf=None, zsurf=None, park_union=None, docks=
         else:
             layout = [(c, n, rk, k, False) for c, n, rk, k in _bays(poly, rid)]
         item = {"id": rid}
+        van_rows = {}
         recent = {}                     # row key -> {stall index: prototype} (REVIEW r6 W-N7: no neighbour repeats)
         for i, (c, nose, rk, k, strip_bay) in enumerate(layout):
             bays += 1
@@ -733,7 +755,8 @@ def parking(pl, paved, sp, report, buf=None, zsurf=None, park_union=None, docks=
             fp = rect(c2, nose2, hl - (0.45 if strip_bay else 0.0), 1.05 if proto.startswith("van") else 0.95)
             if not sp.free(fp, need_paved=not strip_bay):
                 continue
-            pl.add(proto, c2, yaw, src=f"life:parking:{item['id']}")
+            display = _display_van(proto, (rid, *rk), k, van_rows.setdefault(rk, []))
+            pl.add(display, c2, yaw, src=f"life:parking:{item['id']}")
             sp.take(fp)
             row[k] = proto
             if nose2 is not nose:
