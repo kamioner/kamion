@@ -1,0 +1,7 @@
+overrides:
+  - id: bialystok-starosielce-klepacze-weathering-s24
+    kind: facade_rules
+    roof_weathering: true
+    reason: "ADR 0381. Wspólna dla Białegostoku reguła zróżnicowania zużycia dachów skośnych."
+    confidence: high
+    verify: "High clear i overcast po imporcie"

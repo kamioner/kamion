@@ -1,0 +1,127 @@
+{
+ "terrain": {
+  "max": 150.58,
+  "mean": 135.29,
+  "min": 121.93,
+  "missing_samples": 0,
+  "slope_deg_p50": 2.7,
+  "slope_deg_p99": 16.7,
+  "route_ground_min_max_m": [
+   125.8,
+   131.01
+  ]
+ },
+ "buildings": {
+  "count": 767,
+  "height_source": {
+   "bdot10k_storeys": 78,
+   "gugik_lod1_2024": 630,
+   "gugik_lod2_2017": 4,
+   "osm_levels": 3,
+   "default": 52
+  },
+  "footprint_source": {
+   "bdot10k": 712,
+   "osm": 55
+  },
+  "roof_only": 0,
+  "lod1_minus_lod2_m": {
+   "n": 378,
+   "p10": -2.75,
+   "p50": -1.91,
+   "p90": -1.04
+  },
+  "height_m": {
+   "p50": 6.0,
+   "max": 11.17
+  }
+ }
+}
+[
+ {
+  "edge": "w239913129:457689577-2070819512",
+  "name": "Niewodnicka",
+  "highway": "tertiary",
+  "samples": 7,
+  "offset_median_m": -2.75,
+  "offset_iqr_m": 4.62,
+  "pavement_width_median_m": 6.8,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.32,
+  "bdot10k_width_m": 6.0,
+  "mid": [
+   772050.4,
+   589801.6
+  ]
+ },
+ {
+  "edge": "w1442577506:8850450471-457689595",
+  "name": "Niewodnicka",
+  "highway": "tertiary",
+  "samples": 10,
+  "offset_median_m": -1.06,
+  "offset_iqr_m": 4.75,
+  "pavement_width_median_m": 10.1,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.13,
+  "bdot10k_width_m": 6.0,
+  "mid": [
+   772703.6,
+   590359.3
+  ]
+ },
+ {
+  "edge": "w239913129:10075117290-2367916188",
+  "name": "Niewodnicka",
+  "highway": "tertiary",
+  "samples": 6,
+  "offset_median_m": -0.94,
+  "offset_iqr_m": 4.47,
+  "pavement_width_median_m": 8.4,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 1.15,
+  "bdot10k_width_m": 6.0,
+  "mid": [
+   771787.8,
+   589103.4
+  ]
+ },
+ {
+  "edge": "w641551118:457689573-9532843095",
+  "name": "Niewodnicka",
+  "highway": "tertiary",
+  "samples": 11,
+  "offset_median_m": 0.5,
+  "offset_iqr_m": 0.31,
+  "pavement_width_median_m": 5.5,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.23,
+  "bdot10k_width_m": 6.0,
+  "mid": [
+   772344.0,
+   590133.3
+  ]
+ },
+ {
+  "edge": "w239913129:708115120-3938569130",
+  "name": "Niewodnicka",
+  "highway": "tertiary",
+  "samples": 19,
+  "offset_median_m": 2.0,
+  "offset_iqr_m": 5.0,
+  "pavement_width_median_m": 6.8,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.0,
+  "bdot10k_width_m": 6.0,
+  "mid": [
+   771892.7,
+   589505.3
+  ]
+ }
+]
+{'bialystok-starosielce-klepacze_hillshade_roads.png': 374845, 'bialystok-starosielce-klepacze_buildings_height_source.png': 205511, 'bialystok-starosielce-klepacze_roads_confidence.png': 138186, 'bialystok-starosielce-klepacze_ortho_alignment.png': 242167}
