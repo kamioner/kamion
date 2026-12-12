@@ -7313,3 +7313,5 @@ B-060 Baza 37ae4ff05 zgodna z liderem. Brak Tractor4x2_TRAKT.prefab, VQA UNVERIF
 Następnie: Get-ChildItem Data/raw/derived/bialystok-dojlidy/world
 B-060 P11-056 offline 40 sektorów, MAE 0,1802°, największy niedobór 0,6157°. 8577 trójkątów.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-g6-okap-krywlany-s25/profile.py after
+B-060 Korekta wnętrza obniżonej czaszy, MAE w symulacji 0,1589°, maksimum bez zmian.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_forest_0187.py
