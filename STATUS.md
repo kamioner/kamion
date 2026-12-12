@@ -7275,3 +7275,5 @@ Lider: git diff --stat 1a6bc9c24 codex-game-triage4-s25
 
 B-093 | 3d783ddad — brak Tractor4x2_TRAKT.prefab i WorldC.unity. ADR 0299 już ogranicza wyjątek do High FSR. VQA UNVERIFIED.
 Następny krok — git diff 1a6bc9c24 HEAD -- game/Assets/_Project/Tests/EditMode/LightPostPolicyTests.cs
+B-093 | Wydzielono zastosowanie ustawień kamery i nieba, rozszerzono QUALITY_STATE, dodano regresję EditMode dla 2 kamer. Bez zmiany parametrów.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
