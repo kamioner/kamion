@@ -7245,3 +7245,4 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Starosielce Zachód: build_world OK, 805 m, 403 punkty. Dalej: pwsh -File artifacts/bialystok-starosielce-zachod/checks.ps1
 - Starosielce Zachód: SHA i 64+64 GLB, dwa kadry ponad szacunkiem, ciasny skręt w próbce 119. W toku: pwsh -File artifacts/bialystok-starosielce-zachod/checks.ps1
 - Starosielce Zachód: 75+84 passed, 2 skipped. Dwa FAIL poza trasą, ostatnia próbka 0,614 m na północ od pola. Dalej: git diff --stat 9eadcb402 HEAD
+- Starosielce Zachód: ADR 0369 i WYNIKI.md, odbiór warunkowy. Po uzgodnieniu szwów i dołączeniu Klepacz: pwsh -File artifacts/bialystok-starosielce-zachod/checks.ps1
