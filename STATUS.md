@@ -7329,3 +7329,7 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-bialystok-i
 ## Białystok 2 · szwy ADR 0224
 25 grafów, 27 par, 345 przecięć, 9 FAIL w 4 parach. Szczegóły w seams.md.
 Dalej: pwsh scripts/visual-qa.ps1 -Scene Boot -Tier High -Lighting clear (po uzyskaniu slotu).
+
+## Białystok 2 · katalog
+Zaadaptowano lokalnie wcześniejszy wariant 0ea73e5d3. 16 aktywnych, 25 oczekujących, 49 styków do kontroli tras. Boot przed 8 PNG.
+Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
