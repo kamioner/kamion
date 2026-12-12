@@ -7336,3 +7336,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 G3 przed zmianą 14/14. Lane trl_2 R −0,45 m przy 366 m, wide minimum +0,50 m przy 265–266 m. Obejrzano oba rzuty.
 Dalej: Get-Content tests/physics/test_swept_path_gate3.py
+
+B-150 kontrola osi i narożników na obu torach. Po zmianie 93/93 (G3 16 i GIS 77), TOL bez zmian.
+Dalej: Get-FileHash artifacts/codex-g7-wyjazd-s25/*/swept0/summary.json
