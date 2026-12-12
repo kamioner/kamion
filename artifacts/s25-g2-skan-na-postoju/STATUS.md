@@ -8,3 +8,5 @@ PlayMode Win64 12/12, 0 pominiętych. Slot zwolniony, brak zmian ProjectSettings
 Następnie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
 StandaloneWindows64 kod 3, brak prefabu. Ustawienia przywrócone. Raport gotowy.
 Następnie w pełnym projekcie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+Uzupełniono ścieżki komendy lidera.
+Kontrola: git diff --check 5f2bc53ad HEAD

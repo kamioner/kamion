@@ -29,6 +29,9 @@ StandaloneWindows64 UNVERIFIED. Próba budowy playera testowego zakończona kode
 
 W pełnym projekcie z prefabem ponowić próbę playera, zarejestrować realny postój i wykonać VQA High clear/overcast na obu SHA w tym samym kadrze.
 
+    $root='C:/Users/matma/Documents/Claude/kamion'
+    $a='artifacts/s25-g2-skan-na-postoju'
+    New-Item -ItemType Directory -Force $a | Out-Null
     $owner='s25-g2-skan-na-postoju'; $env:KAMION_ARTIFACTS_DIR=(Resolve-Path $a).Path
     while(Test-Path "$root/artifacts/locks/PHONE_RUN"){Start-Sleep -Seconds 60}
     pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner $owner
