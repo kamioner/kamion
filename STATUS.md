@@ -7412,3 +7412,7 @@ Następnie: Get-Content artifacts/codex-backlog-r312-s25/pomiar.txt
 
 R312 — raport gotowy, B-1007–1010, cztery różne pliki. Lider: przegląd B-1002 i B-1010.
 Następnie: Get-Content artifacts/codex-backlog-r312-s25/WYNIKI.md
+
+## S25 produkty Białystok — audyt
+6 grafów bez manifestu, 0 plików w 6 wspólnych katalogach derived. Pięć pinów osobno.
+Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Root . -Region bialystok-bacieczki-dobrzyniewo -CheckOnly
