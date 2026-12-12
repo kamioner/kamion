@@ -7311,3 +7311,5 @@ Zweryfikowano 15 ID, 105 par bez kolizji i 36 ścieżek. Raport i dowody w artif
 Następny krok lidera — git diff --stat 556f1c590 codex-game-triage6-s25
 B-030 HEAD = main 37ae4ff0. Lokalne ORTO 0,25 m, brak Tractor4x2_TRAKT.prefab.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_aprons.py
+ORTO i GLB 3_5: s lokalne 3 m, kostka od 7,261 m, na NW 65 m od 6,696 m. Testy aprons 2/2.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-g6-koncowki-zatoki-s25/ortho.py po
