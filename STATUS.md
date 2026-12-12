@@ -7348,3 +7348,6 @@ Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Vehic
 
 B-244: PlayMode 2/2, 20 przejść, 0 błędów materiału. Dodano asercje symetrii i porównanie ABS.
 Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter VehicleLabTests.SplitBrake
+
+B-244: 3 identyczne logi, 2/2 i 2 × 9/9, slot zwolniony. Raport artifacts/codex-g7-hamowanie-s25/WYNIKI.md. Kąt pustego +5,003° względem runnera.
+Dalej: Get-Content artifacts/codex-g7-hamowanie-s25/WYNIKI.md -Encoding utf8
