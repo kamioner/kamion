@@ -7321,3 +7321,7 @@ Dalej: & 'C:/Program Files/Blender Foundation/Blender 4.2/blender.exe' -b --fact
 
 B-066 | 3b018e1bc. 77 PASS po zmianie. check_export PASS z przypiętym AO, próbny AO FAIL SHA. VQA/Win64 UNVERIFIED, brak prefabu. Raport i PNG w artifacts/codex-g6-chwyt-kierownicy-s25.
 Dalej: & 'C:/Program Files/Blender Foundation/Blender 4.2/blender.exe' -b --factory-startup --python-exit-code 1 --python tools/blender/truck/interior/check_export.py -- --manifest artifacts/codex-g6-chwyt-kierownicy-s25/export/pinned.json
+
+## codex-bialystok-integ2-s25 · inwentaryzacja
+32 katalogi, brak lokalnych scen. Osiem ADR miejskich 0361–0385 w tej bazie.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-bialystok-integ2-s25
