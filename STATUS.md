@@ -7260,3 +7260,4 @@ bialystok-dojlidy-gorne — check-route OK, 21 węzłów, trwa build_world. Nast
 bialystok-dojlidy-gorne — build_world i eksport OK, 739 punktów. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-dojlidy-gorne-s25
 bialystok-dojlidy-gorne — 77 testów OK, 0 kolizji, do lokalizacji 3 próbki bez nawierzchni. Następny krok: Get-Content artifacts/bialystok-dojlidy-gorne/route_obstacles.json
 bialystok-dojlidy-gorne — szwy 30 dróg bez FAIL/UWAGA, braki nawierzchni wyłącznie poza bbox. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-dojlidy-gorne-s25
+bialystok-dojlidy-gorne — uzupełniono prywatną kopię po 35 błędach kolekcji. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-dojlidy-gorne-s25
