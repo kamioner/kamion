@@ -7339,3 +7339,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 R309 | B-997 do zlecenia, wyniki w raporcie. 79 testów OK, brak kafli do odświeżenia.
 Dalej: Get-Content artifacts/codex-backlog-r309-s25/WYNIKI.md
+
+B-018 | 5f339cafc: świerk ogrodowy używa World PlotKit. Brak WorldC_High i Tractor4x2_TRAKT, VQA UNVERIFIED.
+Dalej: Get-Content tools/worldgen/streetscape/preview_kit.py
