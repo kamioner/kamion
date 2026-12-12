@@ -7275,3 +7275,6 @@ Lider: git diff --stat 1a6bc9c24 codex-game-triage4-s25
 
 B-152 • 3d783ddad • OSM w61216958, fixture 122 m. Odsłonięte czoła 3,27/2,27 m, LOD 4538/2122, otwarte końce profili. Dowód artifacts/codex-g4-kladka-suprasl-s25/before.png.
 NASTĘPNY KROK po dodaniu zakończeń: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_hero_bridge.py -k suprasl
+
+B-152 • Powroty i stożki z approach w DW676. Fixture OSM po zmianie 4826/2302 trójkąty, 5,33 m pod stężeniami. Obejrzano oba profile.
+NASTĘPNY KROK: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_truss_bridge_0320.py tests/gis/test_hero_bridge.py
