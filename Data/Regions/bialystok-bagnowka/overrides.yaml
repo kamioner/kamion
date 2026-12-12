@@ -1,2 +1,8 @@
 # ADR 0368. Korekty geometrii wymagają wyniku porównania z ortofoto.
-overrides: []
+overrides:
+  - id: bialystok-bagnowka-weathering-s24
+    kind: facade_rules
+    roof_weathering: true
+    reason: Apply the city roof weathering policy (ADR 0238, 0348).
+    confidence: high
+    verify: High clear and overcast after import

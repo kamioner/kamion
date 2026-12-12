@@ -5,6 +5,8 @@
 overrides:
   - id: krywlany-hlod-match-wall-height
     kind: forest_hlod_match_wall_height
+    confidence: low
+    verify: Compare canopy silhouettes after import (B-052).
     reason: >-
       B-052 / M68. Cap the baked crown silhouette against the canopy instances of the same cell.
       The atlas scaling from its understorey-weighted median overstates the crown height near the airfield
@@ -186,6 +188,7 @@ overrides:
     verify: High clear and overcast after import
   - id: krywlany-runway-meadow
     kind: mown_meadow
+    reason: Maintained runway grass extent estimated from K64-015 (UNVERIFIED).
     # Same full ring in bialystok-krywlany. Estimated extent of maintained sward from K64-015, ±10 m.
     polygon_epsg2180: [[778535.0, 589763.0], [779970.0, 589801.0], [779971.0, 589978.0], [778535.0, 589940.0]]
     feather_m: 22.0

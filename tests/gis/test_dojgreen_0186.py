@@ -34,9 +34,10 @@ class _Buf:
         self.V.append(np.asarray(V, float))
 
 
-def test_region_c_uses_none_of_it():
+def test_region_c_authored_plantings():
     ov = _ov(C)
-    assert not [o["id"] for o in ov if o.get("kind") == "tree_groups" and o.get("points_en")]
+    assert {o["id"] for o in ov if o.get("kind") == "tree_groups" and o.get("points_en")} == {
+        "andersa-putry-wall-saplings", "tysiaclecia-staked-saplings", "andersa-rail-viaduct-skyline-poplars"}
     assert not [o["id"] for o in ov if "signalized" in (o.get("set") or {})]
     assert not [o["id"] for o in ov if o.get("kind") == "plantings"
                 and any(b.get("plant") == "thicket" for b in o.get("beds", []))]

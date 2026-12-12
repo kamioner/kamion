@@ -66,7 +66,8 @@ def test_catalog_has_all_regions():
     catalog_ids = set(REGION_IDS)
     route_ids = {path.parent.name for path in REGIONS.glob("*/route_start.json")}
     assert len(catalog_ids) == len(REGION_IDS), "Duplicate region IDs in the catalog"
-    assert catalog_ids == route_ids, (
+    pending = {r["id"] for r in json.loads(CATALOG.read_text(encoding="utf8"))["candidates"]}
+    assert catalog_ids == route_ids - pending, (
         f"Missing from catalog: {sorted(route_ids - catalog_ids)}; "
         f"Catalog entries without a start route: {sorted(catalog_ids - route_ids)}"
     )

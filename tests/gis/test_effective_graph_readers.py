@@ -264,6 +264,7 @@ RAW_OK = {      # ingested graph on purpose (reason in ADR 0274 "Czytniki grafu"
     "tools/worldgen/qa/median_lamp_row.py": "OSM axes of the opposite carriageway by name",
     "tools/worldgen/qa/junction_lane_widths.py": "research on the OSM source",
     "tools/worldgen/qa/junction_lane_stations.py": "research on the OSM source",
+    "tools/worldgen/qa/dk8_service_section.py": "orthophoto section at named raw OSM edges in C",
     "tools/worldgen/qa/depot_ortho.py": "orthophoto probe (region C, no split)",
     "tools/worldgen/qa/region_landmarks.py": "OSM source audit",
     "tools/worldgen/qa/lamp_family_audit.py": "attrs by street (docstring only)",

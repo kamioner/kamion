@@ -7350,3 +7350,5 @@ GIS s25 | HEAD = main 74ffce484. Izolacja zapisów build_world przed testami (ws
 Następnie po zajęciu heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -p no:cacheprovider -q tests/gis
 GIS | full.log 35 failed, 5276 passed. Przekierowano build_region, KRTG i test pigmentów. Odświeżono DK65, materiały i graf 99 kafli.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -p no:cacheprovider -q tests/gis/test_build_idempotence.py
+GIS | Zgodność z kontraktami S25, rejestr TERYT wg PRG, jawna próba ADR 0238 i polityka dachów.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -p no:cacheprovider -q tests/gis/test_typology_0238.py

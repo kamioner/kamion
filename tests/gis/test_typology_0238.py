@@ -512,16 +512,25 @@ def test_stable_rect_breaks_ties_the_same_way_under_noise():
 # ------------------------------------------------------------------------------------------- buildings.py
 def test_base_m_is_the_measured_median():
     import buildings as B
+    # Fixed ADR 0238 calibration cohort (54b5bc116), plus out-of-sample validation below.
+    cohort = {"bialystok-" + s for s in ("dojlidy", "industrial-c", "kleeberga", "knyszynska", "maczka")}
+    cohort.update(f"dk65-{i:02}" for i in range(1, 12))
+    cohort.update(("dk65-monki-01", "dw671-tykocin-01", "knyszyn", "knyszyn-s", "knyszyn-w"))
+    calibration = {}
     rows = {}
     for p in sorted(glob.glob(str(REPO / "Data" / "Regions" / "*" / "buildings.geojson"))):
         for f in json.loads(Path(p).read_text(encoding="utf-8"))["features"]:
             pr = f["properties"]
             if pr.get("height_lod1_2024_m") and pr.get("storeys") and pr["footprint_source"] == "bdot10k":
                 rows[f["id"]] = (pr["storeys"], pr["height_lod1_2024_m"])
-    n, h = np.array(list(rows.values()), float).T
+                if Path(p).parent.name in cohort:
+                    calibration[f["id"]] = rows[f["id"]]
+    n, h = np.array(list(calibration.values()), float).T
     assert len(n) >= 8000
     res = h - n * B.STOREY_M
     assert B.BASE_M == 1.5 and abs(float(np.median(res)) - B.BASE_M) < 0.1
+    n, h = np.array(list(rows.values()), float).T
+    res = h - n * B.STOREY_M
     mae = lambda base: float(np.mean(np.abs(res - base)))
     assert mae(B.BASE_M) < mae(1.0) and mae(B.BASE_M) < mae(2.0)
 

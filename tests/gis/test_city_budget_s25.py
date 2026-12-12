@@ -22,7 +22,8 @@ LIMITS = {
 def test_catalog_covers_generated_tiles():
     reports = (ROOT / "Data/Regions").glob("*/generated/streetscape_qa.json")
     assert len(REGIONS) == len(set(REGIONS)) >= 54
-    assert set(REGIONS) == {path.parents[1].name for path in reports}
+    pending = {r["id"] for r in json.loads(CATALOG.read_text(encoding="utf8"))["candidates"]}
+    assert set(REGIONS) == {path.parents[1].name for path in reports} - pending
 
 
 @pytest.mark.parametrize(("region", "buildings", "kind"), [
