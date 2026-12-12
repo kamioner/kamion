@@ -7339,3 +7339,4 @@ Następny krok: git --no-optional-locks -C D:/kamion-wt/codex-build12-integ3-s25
 98/98 regenerowalnych JSON, 19 311 661 B, 0 zmian autorskich. 6 konfliktów z 120249e5a (5 Jeroniki, 1 Mońki). GIS 77/77.
 Raport i zweryfikowany patch względem 42e6d2961 w artifacts/codex-integ3-przeglad-s25/ także u lidera. Źródło bez zmian.
 Następny krok lidera: pwsh scripts/cli-jobs/rmwt.ps1 -Names codex-build12-integ3-s25 -DryRun
+Sprawdzono numerację 1–98 w obu kopiach raportu. Następny krok lidera: pwsh scripts/cli-jobs/rmwt.ps1 -Names codex-build12-integ3-s25 -DryRun
