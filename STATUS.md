@@ -7348,3 +7348,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-209 · 80/80 testów GIS (120,76 s), w tym mutacje celu i kierunku dla obu kursów.
 Następnie: Get-Content artifacts/codex-g8-plac-dk8-s25/pytest.txt
+
+B-209 · Po oględzinach przesunięcie na zachód o 1 m przy magazynie, obrys na wprost WORKING_VALUE, ponownie 80/80. Bramy i planer UNVERIFIED.
+Następnie: Get-Content artifacts/codex-g8-plac-dk8-s25/WYNIKI.md

@@ -15,7 +15,7 @@ FOOD, STORE = "n12544025166", "w1246216306"
 # N-34-107-A-b-3-3 i N-34-95-C-c-4-4. Wąskie wycinki wewnątrz placów.
 STRIPS = {
     FOOD: LineString([(776271, 607048.5), (776308.5, 607048.5)]).buffer(2.75, cap_style=2),
-    STORE: LineString([(772631, 616237.5), (772625.75, 616211.25)]).buffer(1.75, cap_style=2),
+    STORE: LineString([(772630, 616237.5), (772624.75, 616211.25)]).buffer(1.75, cap_style=2),
 }
 
 
