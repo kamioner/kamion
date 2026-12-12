@@ -7284,3 +7284,7 @@ Następnie końcowa plansza i profil. cmd /c C:\Users\matma\Documents\Claude\kam
 
 B-153 · Odbiór offline 834618caf względem 3d783ddad. Prześwit 204/441 → 0/441, min. zakład 39,99 mm. Identyczne skróty siatek drogi, kolizji, słupków, grodzic i kratownic. Unity UNVERIFIED.
 Lider po imporcie 09 i przywróceniu TRAKT, pod slotem heavy. pwsh scripts/visual-qa.ps1 -Scene WorldC -Tier High -Lighting clear
+
+### codex-regen-generatory-s25 · rozpoznanie 51f25cb5c
+Raporty i git wskazują 12 kandydatów, w tym 7 bez grafu. B-243 wycofano w 06e4d2f57. Lista i stan źródeł w artifacts/codex-regen-generatory-s25/input.txt.
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-regen-generatory-s25
