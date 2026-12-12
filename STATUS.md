@@ -7296,3 +7296,6 @@ Lider: git diff 51f25cb5c codex-g4-strzalki-gps-s25 -- tools/worldgen
 
 B-089 | Offline High, baza b8f0a527e. Na 2 km Clear 82,23%, Overcast 82,63%. Dla V oba 2,000046%. VQA UNVERIFIED (brak Tractor4x2_TRAKT).
 Następny krok po dodaniu regresji: git diff --check -- game/Assets/_Project/Tests/EditMode/SkyModelTests.cs
+
+B-089 | SkyModelTests sprawdza oba LP i osobno wygaszanie High. GIS 77/77, git diff --check OK.
+Następny krok po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.SkyModelTests.SummerVisibility
