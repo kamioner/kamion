@@ -7272,3 +7272,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 Fala 4 gotowa. 15 kart, 36 rozłącznych ścieżek, budżety GIS 77/77. Raport w artifacts/codex-game-triage4-s25/WYNIKI.md.
 Lider: git diff --stat 1a6bc9c24 codex-game-triage4-s25
+
+B-093 | 3d783ddad — brak Tractor4x2_TRAKT.prefab i WorldC.unity. ADR 0299 już ogranicza wyjątek do High FSR. VQA UNVERIFIED.
+Następny krok — git diff 1a6bc9c24 HEAD -- game/Assets/_Project/Tests/EditMode/LightPostPolicyTests.cs
