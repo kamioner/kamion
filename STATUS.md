@@ -7354,3 +7354,12 @@ Fala 9 | 15 kart, 7 S i 8 M. Wspólne pliki administracyjne poza zakresem kodu.
 Następnie uruchom Get-ChildItem artifacts/codex-game-triage9-s25/zadania/*.md
 Fala 9 | Raport i 15 kart zweryfikowane, 26 ścieżek rozłącznych. GIS 76/77, szczegóły w raporcie.
 Następnie uruchom git diff --stat 0bc2fcda2 codex-game-triage9-s25
+
+B-107 · codex-g9-auta-s25 — brak Tractor4x2_TRAKT.prefab w Assets i lokalnego Builds. VQA UNVERIFIED. PC Low ma bias 0,5 i mnożnik 0,8 dla aut i vanów.
+Następny krok: rg -n 'LodAt|VehicleCullFactor' game/Assets/_Project/World/Runtime/WorldInstances.cs
+
+B-107 · test EditMode czterech klas, próba offline LodAt co 1 cm w obu kierunkach PASS. 16/34 m, kontrola 20 m, koniec par 150 m. Bez zmiany runtime.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-107 · 76 PASS, 1 FAIL test_base_m_is_the_measured_median (1,37 vs 1,50 m). WYNIKI.md w artifacts/codex-g9-auta-s25. Player, GPU i VQA UNVERIFIED.
+Następny krok dla lidera: pwsh -NoProfile -File artifacts/codex-g9-auta-s25/probe.ps1
