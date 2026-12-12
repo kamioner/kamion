@@ -70,15 +70,24 @@ def find_manifest(prefix: str, suffix: str = "") -> str:
 
 
 def extract_from_zip(zpath: Path, member_substr: str, out_dir: Path) -> Path:
+    import shutil
     import zipfile
+
     with zipfile.ZipFile(zpath) as zf:
         name = next(n for n in zf.namelist() if member_substr in n)
         dest = out_dir / Path(name).name
-        if not dest.exists():
-            out_dir.mkdir(parents=True, exist_ok=True)
-            import shutil
-            with atomic_output(dest) as tmp, zf.open(name) as src, tmp.open("wb") as stream:
-                shutil.copyfileobj(src, stream)
+        if dest.is_file() and dest.stat().st_size == zf.getinfo(name).file_size:
+            # Compare actual bytes in bounded chunks, including layers from older builds.
+            with zf.open(name) as src, dest.open("rb") as cached:
+                while chunk := src.read(1024 * 1024):
+                    if cached.read(len(chunk)) != chunk:
+                        break
+                else:
+                    return dest
+
+        out_dir.mkdir(parents=True, exist_ok=True)
+        with atomic_output(dest) as tmp, zf.open(name) as src, tmp.open("wb") as stream:
+            shutil.copyfileobj(src, stream)
     return dest
 
 

@@ -7393,3 +7393,6 @@ Następny krok: git diff --stat ee6fe09be codex-game-triage11-s25
 
 B-195 | 25b419156 zawiera ee6fe09be. Próba przed: 2 błędy (stara treść, pominięty CRC), 1 sukces. Log: artifacts/codex-g11-archiwum-s25/przed.log.
 Dalej po poprawce: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_g11_195.py
+
+B-195 | Porównanie blokami, publikacja przez atomic_output. 3/3 po zmianie (artifacts/codex-g11-archiwum-s25/po.log).
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
