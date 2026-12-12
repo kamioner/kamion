@@ -7252,3 +7252,4 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 Stoczni — check-route OK, 15 węzłów w artifacts/bialystok-dojlidy-stoczni/offline. Dalej wgpy.cmd -B tools/worldgen/roads/build_world.py --region bialystok-dojlidy-stoczni --context --refresh-restrictions
 Stoczni — świat 849,89 s, wyniki w artifacts/bialystok-dojlidy-stoczni/generated. Dalej wgpy.cmd -B scripts/export-route.py --region bialystok-dojlidy-stoczni w artifacts/bialystok-dojlidy-stoczni/offline
 Stoczni — 1128,7 m, 0 kolizji, 3 próbki do sprawdzenia. Dalej wgpy.cmd -B -m pytest -q tests/gis w artifacts/bialystok-dojlidy-stoczni/offline
+Stoczni — szew S 4 drogi bez alarmów, budżety 75 passed 2 skipped. Dalej wgpy.cmd -B -m pytest -q tests/gis w artifacts/bialystok-dojlidy-stoczni/offline
