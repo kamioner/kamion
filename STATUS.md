@@ -7346,3 +7346,5 @@ B-032 | Obejrzano 4 × 2 pary Blender High, referencje 4/4 SHA zgodne. Osobny of
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_sbs_report.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-032 | 203/203 testy zielone. Raport i PNG w artifacts/codex-g8-rozpoznanie-s25. Win64 UNVERIFIED.
 Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g8-rozpoznanie-s25/WYNIKI.md
+Odbiór bialystok-bacieczki-polnoc • ADR 0374, staging 15 plików w artifacts/odbior-bialystok-bacieczki-polnoc-s25/o, porównanie granic w szwy.csv. Testy w kolejce heavy.
+Następnie: Get-Content artifacts/odbior-bialystok-bacieczki-polnoc-s25/offline.log -Tail 10
