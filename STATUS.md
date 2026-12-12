@@ -7296,3 +7296,5 @@ Lider: git diff 51f25cb5c codex-g4-strzalki-gps-s25 -- tools/worldgen
 
 B-182 baza b8f0a527ec35: runner 4/4, drugi rebase 0,5 → 0,5, koniec A 959/1. Brak prefabu Tractor4x2_TRAKT, VQA UNVERIFIED.
 Następny krok: rg -n 'photoCoverage|clearCover|CloudTilePhase' game/Assets/_Project/Rendering/Runtime/Sky
+B-182: dodano dwa przypadki EditMode A–B–A (1 i 3 s), kontrola tekstury i krycia. Runner 4/4 po zmianie, CSV identyczny.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g5-chmury-s25
