@@ -7256,3 +7256,6 @@ Następny krok: Get-Content artifacts/s25-g3-anulowanie-gps/WYNIKI.md -Encoding 
 
 B-166 | 092d75bec63f | Pomiar A/B offline, różnica energii K tick minus tock +6,45 dB w nagraniu i -1,41 dB w syntezie kabiny. Brak prefabu.
 Następny krok: Get-Content tools/audio/cab_mix.py
+
+B-166 | Kabina, nagrany tock ×1,5 WORKING_VALUE. 8 WAV, 64 okna, testy GIS 77 PASS, audio 2 PASS.
+Następny krok: Import-Csv artifacts/codex-g3-dwutakt-migacza-s25/kabina.csv | Select-Object -First 2
