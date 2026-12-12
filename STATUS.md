@@ -7256,3 +7256,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Antoniuk: Przebudowa kamer i świata na docelowej trasie
 - Dalej `Get-Content artifacts/bialystok-antoniuk/world2.log -Tail 6`
+
+- Antoniuk: Końcowy eksport 2067,3 m, skan bez kolizji, budżety 75 OK 2 skip
+- Dalej `Get-Content artifacts/bialystok-antoniuk/finalaudit.log`
