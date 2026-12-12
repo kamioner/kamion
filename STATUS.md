@@ -7367,3 +7367,5 @@ Następny krok dla lidera: pwsh -NoProfile -File artifacts/codex-g9-auta-s25/pro
 ## codex-game-triage10-s25 · selekcja
 Baza 8fd142d30. Z 253 ID po wyłączeniu 135 z dziewięciu tabel zostało 118. B-159, B-179 i B-248 mają już wynik offline. Do rozpisania pozostaje integracja PC.
 Następny krok — `Get-Content docs/owner/BACKLOG-S21.md | Select-String 'B-159|B-179|B-248|czeka-na-redo'`
+Budżety GIS 76/77. Mediana 1,37 m wobec BASE_M 1,50 m. Bez zmian w danych i kodzie.
+Następny krok — `Get-Content artifacts/codex-game-triage10-s25/budzety.txt -Tail 10`
