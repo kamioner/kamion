@@ -7278,3 +7278,5 @@ PCM przed zmianą w artifacts/codex-g4-szum-opon-s25/przed. Wspólny WAV −0,03
 Następnie po zmianie miksu i modelu uruchom: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/audio/b164_perspective_ab.py --output-dir artifacts/codex-g4-szum-opon-s25/po
 B-164 · Jeden głos dla wspólnego WAV, gain i spatialBlend interpolowane. PCM w po/ −18,391 dBFS we wszystkich punktach, 4 pliki pary bitowo zgodne.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-164 · 77 testów GIS PASS, C# z atrapami PASS, wykresy PCM sprawdzone. Unity i odsłuch UNVERIFIED. Raport w artifacts/codex-g4-szum-opon-s25/WYNIKI.md.
+Lider po przywróceniu prefabu i zajęciu slotu: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
