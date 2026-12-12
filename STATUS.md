@@ -7350,3 +7350,5 @@ Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g
 odbior-bialystok-dojlidy-stoczni-s25 — GIS 81 PASS, globalny test mediany FAIL. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-dojlidy-stoczni-s25
 
 odbior-bialystok-dojlidy-stoczni-s25 — build_region offline, 15 SHA zgodnych. Dalej: wgpy.cmd -B tools/worldgen/roads/build_world.py --region bialystok-dojlidy-stoczni --context --refresh-restrictions
+
+odbior-bialystok-dojlidy-stoczni-s25 — build_world 970,5 s i eksport 565 punktów. Dalej: pwsh scripts/import-region.ps1 -Region bialystok-dojlidy-stoczni -BuildTarget Win64 -MaterialTier High
