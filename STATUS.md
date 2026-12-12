@@ -7272,3 +7272,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 Fala 4 gotowa. 15 kart, 36 rozłącznych ścieżek, budżety GIS 77/77. Raport w artifacts/codex-game-triage4-s25/WYNIKI.md.
 Lider: git diff --stat 1a6bc9c24 codex-game-triage4-s25
+
+B-153 · 3d783ddad · Wycinek OSM/NMT 81,91 m. Skrzydło NW zaczyna się na 0,585 m, spód pomostu zmienia szerokość. Brak prefabu TRAKT.
+Następnie pomiar na trójkątach i test kontaktu. cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-g4-kapa-biebrza-s25/base.py
