@@ -7439,3 +7439,6 @@ Następny krok: git ls-files '*Tests.cs' 'tests/gis/*.py'
 
 Fala 13 · 5 propozycji narzędzi i 10 rezerw bez ponownego otwierania zadań.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Fala 13 · 77/77 budżetów, raport i 15 kart zastępczych, bez potwierdzonych nowych wdrożeń gry.
+Następny krok: git diff --stat 245f561b3 codex-game-triage13-s25
