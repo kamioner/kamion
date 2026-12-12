@@ -7330,3 +7330,6 @@ Dalej: Get-ChildItem artifacts/codex-game-triage7-s25/zadania/*.md
 
 Triage7 | Karty e50d1cdc0, raport i log. Zgodność SHA 17 plików w katalogu dowodów. Unity i PNG poza triage.
 Dalej: git diff --stat 85a82251a codex-game-triage7-s25
+
+R309 | main aktualny, bez odrębnego WIP. B-996 scalone (8a96a2017). Audyt rejestracji Białegostoku.
+Dalej: Get-Content scripts/export-region-catalog.py | Select-Object -Skip 237 -First 28
