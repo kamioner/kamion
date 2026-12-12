@@ -110,8 +110,13 @@ $verifiedBySha = @{}
 $cacheManifests = $null
 foreach ($record in $records) {
     $rel = $record.local_path
-    if (!(Test-RawPath $rel) -or $record.sha256 -notmatch '^[0-9a-f]{64}$' -or [long]$record.size_bytes -le 0) {
+    if (!(Test-RawPath $rel) -or $record.sha256 -notmatch '^[0-9a-f]{64}$') {
         throw "Nieprawidłowy rekord stagingu: $rel"
+    }
+    if (!$record.PSObject.Properties['size_bytes'] -or
+            ($record.size_bytes -isnot [long] -and $record.size_bytes -isnot [int]) -or
+            $record.size_bytes -le 0) {
+        throw "Pole size_bytes musi być dodatnią liczbą całkowitą JSON w zakresie Int64: $rel"
     }
     if ($copies.ContainsKey($rel)) {
         if ($copies[$rel].Record.sha256 -ne $record.sha256) { throw "Dwa różne SHA dla $rel." }
