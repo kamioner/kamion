@@ -7357,3 +7357,5 @@ Następnie uruchom git diff --stat 0bc2fcda2 codex-game-triage9-s25
 
 G9 B-061 | 6_2 i 6_3 zgodne z manifestem, trzy sygnały GIS, brak sceny i TRAKT. Przejazd UNVERIFIED.
 Następnie: Get-Content game/Assets/_Project/Gameplay/DrivingLabBootstrap.cs
+G9 B-061 | Dodano 5 przejazdów × 2 pogody, zapis PNG i azymutu, wymagany przegląd. Brak wyniku PlayMode.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
