@@ -7305,3 +7305,6 @@ Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter PlotG
 
 B-176: 0/2 przed (ukryta sonda kabiny), 2/2 po. Lustro sprawdzane pierwsze dla izolacji błędu grup.
 Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter PlotGroupsMatchCameraCallbacks
+
+B-176: lustro 0/2 → 2/2, GIS 77/77. Slot zwolniony. VQA i GC playera UNVERIFIED.
+Dalej: git diff b8f0a527e..HEAD -- game/Assets/_Project/World/Runtime/PlotViewCull.cs
