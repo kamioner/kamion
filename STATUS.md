@@ -7256,3 +7256,6 @@ Następny krok: Get-Content artifacts/s25-g3-anulowanie-gps/WYNIKI.md -Encoding 
 
 B-145 | 092d75bec63f. Runner .NET działa, audyt odrzuca pierwszy krok 1 ms po zmianie WiperDrive. Brak prefabu TRAKT.
 Następnie: Get-Content tools/audio/wiper_timing.py
+
+B-145 | Skorygowano indeksy kroku runnera, 153 testy PASS (audio i 4 pliki GIS). Bez zmiany kontrolera.
+Następnie: Get-Content tools/audio/wiper-runner/Program.cs
