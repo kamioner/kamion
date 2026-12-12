@@ -7247,3 +7247,6 @@ Lider po publikacji #12: git merge codex-b995-s25
 
 B-222 | d1473aa3d, paczka #12 c4ba86cd503d. W worktree 0 Kamion.exe, brak Tractor4x2_TRAKT.prefab. Win64 UNVERIFIED.
 Następny krok: git grep -n -E 'ClearRoute|SaveDestination|EndTrip|TryLoadDestination|ChooseTrip|PlayerPrefs' c4ba86cd503d -- game/Assets/_Project/UI/Navigation/NavigationService.cs game/Assets/_Project/Gameplay/NavStreamFollower.cs
+
+B-222 | #12: EndTrip zapisuje „-” przed DeleteKey, bez Save po usunięciu. GIS 77/77 w 63,94 s. Brak pomiaru restartów.
+Następny krok: New-Item -ItemType Directory -Force artifacts/s25-g3-anulowanie-gps
