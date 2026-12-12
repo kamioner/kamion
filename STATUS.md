@@ -7272,3 +7272,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### tile-bialystok-pieczurki-s25
 - 77 testów OK, brak przeszkód na trasie, szew Bojary 5 → 1 FAIL. Pakiet generated w artifacts zgodnie z zakazem zapisu bezpośredniego.
 - Następny krok: Get-Content artifacts/bialystok-pieczurki/gis.log -Tail 10
+
+### tile-bialystok-pieczurki-s25
+- Po GIS dodano regułę dachów. Pierwszy pomiar 4880 OK, 69 FAIL i 7 błędów, w tym 50 braków plików.
+- Następny krok: pwsh artifacts/bialystok-pieczurki/build-world-local.ps1

@@ -13,3 +13,5 @@ Na Matejki stosujemy lokalne cofnięcie zapory o 8 m (WORKING_VALUE, world_edge.
 Porównanie granic OSM z grafem i ORTO 2024 wskazuje kontakt Komunalnej z obszarem 236098696. Minimalne odległości osi grafu od granic 236098700 i 759184241 wynoszą odpowiednio 0 i 2,44 m. Granica użytkowania terenu nie wyznacza bramy. Brakuje potwierdzonych szerokości wjazdów, promieni, ograniczeń i obwiedni skrętu zestawu. Wszystkie trzy place pozostają UNVERIFIED, bez aktywnego zlecenia. Przed aktywacją sprawdzić oznakowanie, przeprowadzić próbę wjazdu i wyjazdu oraz użyć fikcyjnej nazwy.
 
 Dowody w artifacts/bialystok-pieczurki obejmują place-candidates.json, ortofoto z grafem, route-graph.json, pomiary szwów i budgets.csv. Integrację z sąsiadami i decyzję o udostępnieniu trasy podejmuje lider.
+
+Po kontroli GIS włączono roof_weathering w facade_rules zgodnie z regułą miejską z Bojar. Dla 2207 sklasyfikowanych budynków stosujemy progi city_dense z test_city_budget_s25.py (3 600 000 High i 1 550 000 Low).
