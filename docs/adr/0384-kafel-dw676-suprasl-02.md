@@ -16,3 +16,5 @@ Trasa startowa W→E wykorzystuje DW676 i prawą jezdnię. Współrzędne autors
 - Graf źródłowy po obu stronach daje zgodność XY, ID i kierunku dla 12/12 portali W, 7/7 E oraz 14/14 S. Na N są dwa odcinki residential i dwa service. Raport szwów źródłowych nie obejmuje siatek sąsiednich kafli.
 - Oś ronda Janusza Kochana ma promień dopasowania 15,722 m z 27 wierzchołków OSM. Promień toru zestawu, wjazd na działkę i oznakowanie przy drodze pozostają UNVERIFIED. Miejski opis przebudowy potwierdza dwie jezdnie Raginisa i nowe skrzyżowania. Lista tonażu PZDW nie wykazuje DW676. Aktualna organizacja ruchu na obu jezdniach wymaga sprawdzenia znaków na miejscu. [Miasto Białystok](https://www.bialystok.pl/pl/aktualnosci/przebudowa-ulicy-raginisa-zakonczona.html), [PZDW](https://www.pzdw.bialystok.pl/?page_id=38).
 - Odbiór wygenerowanego świata, testów i obrazu w raporcie zadania.
+
+Po wznowieniu zbudowano 64 chunki na tier. Odbiór warunkowy ze względu na kolejność TERYT, progi rural_corridor oraz brak siatek sąsiadów. [Pomiary i procedura](../../artifacts/dw676-suprasl-02/WYNIKI.md).

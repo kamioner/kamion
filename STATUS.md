@@ -7252,3 +7252,5 @@ DW676-02 WIP. Scalono main i zachowano oba wpisy. Dalej: pwsh -File artifacts/dw
 DW676-02 WIP. Build 2691,13 s, eksport 1378 punktów. Dalej: pwsh -File artifacts/dw676-suprasl-02/run-offline.ps1 -Step review
 
 DW676-02 WIP. Sumy 192 plików OK, 0 kolizji, 1 próbka bez nawierzchni. Braki w kopii testów, rozbieżna kolejność TERYT. Dalej: pwsh -File artifacts/dw676-suprasl-02/retest.ps1
+
+DW676-02. Eksport i SHA OK, budżety 77/77. GIS 4975 zaliczonych, 57 niezaliczonych i 2 błędy. Lider przejmuje staging przed usunięciem worktree. Dalej: Get-Content artifacts/dw676-suprasl-02/WYNIKI.md
