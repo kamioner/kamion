@@ -7260,3 +7260,7 @@ Dalej: pwsh artifacts/bialystok-bema/final.ps1
 ## tile-bialystok-bema-s25
 Regeneracja po korekcie dachów, 78 zaliczeń i 2 pominięcia.
 Dalej: Get-Content artifacts/bialystok-bema/audit.txt
+
+## tile-bialystok-bema-s25
+ADR 0365, pomiary placów, raport offline i meta KRTG.
+Dalej: git diff --stat main...tile-bialystok-bema-s25

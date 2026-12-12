@@ -38,3 +38,20 @@ files=sorted(p for p in d.rglob("*") if p.is_file())
 print("derived",len(files),sum(p.stat().st_size for p in files))
 with Path(__file__).with_name("sha256.txt").open("w") as f:
  for p in files:print(hashlib.sha256(p.read_bytes()).hexdigest(),p,file=f)
+import osmium
+wanted={228404366,1192582191,1167321217,220322802,210298223,760754660,55805648}|{e["osm_way"] for e in route}
+class Tags(osmium.SimpleHandler):
+ def way(self,w):
+  if w.id in wanted:
+   data={t.k:t.v for t in w.tags if t.k in "access hgv vehicle motor_vehicle maxweight maxheight maxwidth maxlength width service landuse barrier railway".split()}
+   if data:print(w.id,data)
+Tags().apply_file(str(next(Path("Data/raw/osm").glob("*.pbf"))))
+for k in (220322802,210298223,760754660):
+ for e in edges.values():
+  if e["osm_way"]!=k:continue
+  pts=[complex(*xy) for xy in e["geometry"]]
+  radii=[]
+  for a,m,z in zip(pts,pts[1:],pts[2:]):
+   cross=abs(((m-a).conjugate()*(z-a)).imag)
+   if cross>0:radii.append(abs(m-a)*abs(z-m)*abs(z-a)/(2*cross))
+  print(e["id"],"min sampled circumradius",round(min(radii),2) if radii else "UNVERIFIED")
