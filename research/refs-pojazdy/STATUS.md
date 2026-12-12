@@ -1,2 +1,4 @@
 1. Sprawdzono gałąź, D43, docs/06, ADR 0182 i 0297 oraz dostęp do API Commons przez curl.exe.
 Dalej: uv run --no-project python research/refs-pojazdy/commons.py
+2. Zebrano metadane API i przejrzano pierwsze dwie plansze. Odrzucono m.in. kadry wtórne c3 i c5. Miniatury zostają poza Git.
+Dalej: Get-ChildItem Data/raw/refs/refs-pojazdy/*.json
