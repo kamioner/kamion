@@ -7442,3 +7442,6 @@ Budżety 77/77 PASS, 8 junctionów, brak BLOCK.
 Następny krok: rg -n far_field_gis_cache tests/gis
 B-1002 potwierdzono dla znikającego cache na atrapach. WYNIKI.md zawiera cztery propozycje B-1011–1014.
 Następny krok lidera: Get-Content artifacts/codex-backlog-r313-s25/WYNIKI.md
+
+g13-zmierzch-s25: B-086 zamknięte. AntiSolarHorizon_ChromaIsContinuousAtTwilightOnset obejmuje +0,5°, krok 0,001°, jeden kierunek. Brakuje końca rampy i kontroli skoku.
+Następny krok: Get-Content game/Assets/_Project/Rendering/Runtime/Sky/SkyModel.cs | Select-Object -Skip 759 -First 18
