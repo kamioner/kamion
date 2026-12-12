@@ -7368,3 +7368,5 @@ Następny krok dla lidera: pwsh -NoProfile -File artifacts/codex-g9-auta-s25/pro
 Baza 8fd142d30. Sprawdzono zasady, r309 i ścieżki zapisu. Data/raw/derived to junction. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-backlog-r310-s25/proba.py
 
 R310: 94 PASS, 3 FAIL na bazie (typologia i dwa DW678), brak BLOCK. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-backlog-r310-s25/proba.py
+
+R310: odtworzono niespójny przebieg, puste menu, duplikaty planu i sprzeczne rozmiary. Dalej: Get-Content artifacts/codex-backlog-r310-s25/pomiar.txt
