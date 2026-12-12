@@ -7348,3 +7348,5 @@ B-032 | 203/203 testy zielone. Raport i PNG w artifacts/codex-g8-rozpoznanie-s25
 Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g8-rozpoznanie-s25/WYNIKI.md
 GIS s25 | HEAD = main 74ffce484. Izolacja zapisów build_world przed testami (wspólny derived).
 Następnie po zajęciu heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -p no:cacheprovider -q tests/gis
+GIS | full.log 35 failed, 5276 passed. Przekierowano build_region, KRTG i test pigmentów. Odświeżono DK65, materiały i graf 99 kafli.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -p no:cacheprovider -q tests/gis/test_build_idempotence.py

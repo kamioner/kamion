@@ -38,7 +38,7 @@ def world(tmp_path_factory):
 
     # Blender derives its output directory from the script location. Copy the
     # scripts as well as assets so a stale spec never rebuilds in the checkout.
-    root = out.parent / "isolated"
+    root = tmp_path_factory.mktemp("isolated")
     for rel in ("art-source/world/landmarks", "tools/blender/world/landmarks",
                 "art-source/world/materials/fire_station", "art-source/world/textures"):
         if (REPO / rel).is_dir():
@@ -51,6 +51,8 @@ def world(tmp_path_factory):
             shutil.copyfile(src, dest)
 
     with pytest.MonkeyPatch.context() as patch:
+        from navgraph import build_route_graph
+        patch.setattr(build_route_graph, "OUT_DIR", str(root / "nav"))
         patch.setattr(standards, "GAMEPLAY_LANE_WIDEN_M", standards.GAMEPLAY_LANE_WIDEN_DEFAULT_M)
         for mod in (build_world, far_field):
             patch.setattr(mod, "OUTPUT_ROOT", root)

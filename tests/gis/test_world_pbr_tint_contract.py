@@ -26,6 +26,8 @@ def test_tint_migration_keeps_metric_and_weather_contracts():
 def test_plaster_palette_change_cannot_recolour_roof_trim_or_glass(monkeypatch):
     sys.path.insert(0, str(ROOT / "art-source/world/materials/_src"))
     import sets_fire_station as station
+    from PIL import Image
+    monkeypatch.setattr(station, "_conifer_sprite", lambda: Image.new("RGBA", (32, 32), (45, 65, 30, 255)))
     # Keep this a pure generator-contract test in a clean public clone: source
     # acquisition is covered separately, and no network/download is permitted.
     def scan(asset, context, mask, relief, *args, **kwargs):
