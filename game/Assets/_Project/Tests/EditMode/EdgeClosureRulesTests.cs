@@ -204,8 +204,8 @@ namespace Game.Tests
         static PortalData MainPortal() => new PortalData
             { from = "anchor", to = "next", side = "E", x = 779019, y = 603139.875021 };
 
-        static int EastExit(TileGraph graph, int row) => EdgeClosureRules.ConnectedNeighbour(graph, 0, row,
-            new[] { TileSide.E, TileSide.E }, new[] { 964.371f, 970.341f }, new[] { 779.534f, 446.799f });
+        static int EastExit(TileGraph graph, int row, RouteCorridorData[] corridors = null) => EdgeClosureRules.ConnectedNeighbour(graph, 0, row,
+            new[] { TileSide.E, TileSide.E }, new[] { 964.371f, 970.341f }, new[] { 779.534f, 446.799f }, corridors);
 
         [TestCase(TileState.Unloaded, false, false)]
         [TestCase(TileState.Loading, false, false)]
@@ -249,6 +249,17 @@ namespace Game.Tests
             for (int row = 0; row < 2; row++)
                 Assert.AreEqual(-1, EdgeClosureRules.ConnectedNeighbour(graph, 0, row,
                     new[] { TileSide.E, TileSide.E }, new[] { 964f, 965f }, new[] { 779f, 775f }));
+        }
+
+        [Test]
+        public void PlannedSeam_BranchJoinWithoutPrimaryPortal()
+        {
+            var p = MainPortal();
+            var join = new RouteJoinData { from = p.from, to = p.to, side = p.side, x = p.x, y = p.y };
+            var corridors = new[] { new RouteCorridorData { joins = new[] { join } } };
+            var graph = PlannedSeam();
+            Assert.AreEqual(1, EastExit(graph, 0, corridors));
+            Assert.AreEqual(-1, EastExit(graph, 1, corridors));
         }
     }
 }
