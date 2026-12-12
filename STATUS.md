@@ -7317,3 +7317,7 @@ Następny krok po dodaniu wersji do klucza: cmd /c C:\Users\matma\Documents\Clau
 ## B-206 — wersja parsera
 Wspólny klucz warstw ma PARSE_VERSION. Zachowane SHA, tagi, bbox i atomic_output. Wynik w po.log.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## B-206 — odbiór offline
+5/5 testów cache i 77/77 bramek. VQA i Win64 UNVERIFIED. Raport w artifacts/codex-g6-warstwy-osm-s25/WYNIKI.md.
+Lider po integracji: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_osm_layer_cache.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
