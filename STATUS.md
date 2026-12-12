@@ -7334,3 +7334,8 @@ Dalej: git diff --stat 85a82251a codex-game-triage7-s25
 ### codex-integ3-przeglad-s25 — spis
 Źródło D:/kamion-wt/codex-build12-integ3-s25, 42e6d2961 jest przodkiem main. 98 zmian w generated, derived jest junction.
 Następny krok: git --no-optional-locks -C D:/kamion-wt/codex-build12-integ3-s25 diff --numstat main -- Data/Regions
+
+### codex-integ3-przeglad-s25 — wynik
+98/98 regenerowalnych JSON, 19 311 661 B, 0 zmian autorskich. 6 konfliktów z 120249e5a (5 Jeroniki, 1 Mońki). GIS 77/77.
+Raport i zweryfikowany patch względem 42e6d2961 w artifacts/codex-integ3-przeglad-s25/ także u lidera. Źródło bez zmian.
+Następny krok lidera: pwsh scripts/cli-jobs/rmwt.ps1 -Names codex-build12-integ3-s25 -DryRun
