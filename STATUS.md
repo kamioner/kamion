@@ -7244,3 +7244,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - codex-g-odbior-s25 — B-181 usuń dodatkowe 10 ms w teście fazy, bez zmian runtime
 - Następny krok pod heavy pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+- codex-g-odbior-s25 — GIS 77/77, PBR High 245 plików, brak zdjęcia detalu
+- Następny krok pod heavy pwsh scripts/import-region.ps1 -Region dk65-07 -BuildTarget Win64 -MaterialTier High
