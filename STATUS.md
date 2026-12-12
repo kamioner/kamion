@@ -7344,3 +7344,7 @@ Następny krok — Get-Content artifacts/codex-regen-generatory-s25/s8-zambrow-1
 ### codex-regen-generatory-s25 · dw676-suprasl-08
 build_region FAIL no manifest matching gugik-nmt-*-dw676-suprasl-08; run ingest.py first
 Następny krok — Get-Content artifacts/codex-regen-generatory-s25/dw676-suprasl-08.region.log -Tail 15
+
+### codex-regen-generatory-s25 · dk65-grajewo-09
+build_world FAIL TypeError: unsupported operand type(s) for -: 'list' and 'tuple'
+Następny krok — Get-Content artifacts/codex-regen-generatory-s25/dk65-grajewo-09.world.log -Tail 15
