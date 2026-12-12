@@ -38,6 +38,13 @@ namespace Game.UI.Navigation
         public const string TripButton = "Cel trasy";
         public const string TripNone = "brak";
         public const string TripPlanning = "Wyznaczanie trasy…";
+        public const string CargoAbsent = "Brak ofert przewozu w tym wydaniu.";
+        public const string CargoWaiting = "Oczekiwanie na pozycję pojazdu.";
+        public const string CargoOutside = "Jesteś poza placem odbioru.";
+        public const string CargoWrongRig = "Na tym placu potrzebujesz innego zestawu.";
+        public const string CargoChanged = "Warunki przewozu się zmieniły. Otwórz mapę ponownie.";
+        public const string CargoRouteFailed = "Nie udało się wyznaczyć trasy przewozu.";
+        public const string CargoReady = "Dostępna oferta przewozu.";
         public const string CargoOfferSearch = "Sprawdzanie ofert…";
         public const string CargoInterrupted = "Przewóz przerwany";
         public const string CargoOffCorridor = "Zestaw opuścił korytarz przewozu";

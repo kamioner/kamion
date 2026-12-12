@@ -7256,3 +7256,6 @@ Następny krok: Get-Content artifacts/s25-g3-anulowanie-gps/WYNIKI.md -Encoding 
 
 B-221: baza 092d75bec, 13 ofert, 0 zatwierdzonych. Przycisk zastępuje cel tekstem skanu.
 Dalej: git grep -n DeliveryAvailable -- game/Assets/_Project
+
+B-221: osobne pole, kwalifikacja i unieważnianie planów, ponowna kontrola wyboru.
+Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/NavTripTests.cs

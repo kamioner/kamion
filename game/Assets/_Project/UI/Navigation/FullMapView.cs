@@ -61,6 +61,7 @@ namespace Game.UI.Navigation
         Button m_Primary, m_Secondary;
         Button m_Trip;                 // ADR 0302: destination of the multi-tile trip
         Text m_TripLabel;
+        Text m_OfferStatus;
         Text m_PrimaryLabel, m_SecondaryLabel;
         Action m_PrimaryAction, m_SecondaryAction;
         bool m_ShowTripProgress, m_TripArrived;
@@ -122,6 +123,15 @@ namespace Game.UI.Navigation
             Btn(m_SafeRt, "ZoomOut", new Vector2(1f, 1f), new Vector2(-Margin - 88f, -Margin - 184f), new Vector2(88f, 88f), NavText.ZoomOut, 40, k_Button, () => ZoomBy(1f / 1.6f), out _);
             Btn(m_SafeRt, "Recenter", new Vector2(1f, 1f), new Vector2(-Margin - 132f, -Margin - 280f), new Vector2(132f, 80f), NavText.Recenter, 24, k_Button, Recenter, out _);
             m_Trip = Btn(m_SafeRt, "Trip", new Vector2(0f, 1f), new Vector2(Margin, -Margin - 176f), new Vector2(380f, 80f), "", 24, k_Button, CycleTrip, out m_TripLabel);
+            var offers = NewRect("CargoOffers", m_SafeRt);
+            offers.anchorMin = offers.anchorMax = offers.pivot = new Vector2(0f, 1f);
+            offers.anchoredPosition = new Vector2(Margin, -Margin - 184f);
+            offers.sizeDelta = new Vector2(380f, 80f);
+            var background = offers.gameObject.AddComponent<Image>();
+            background.color = k_Panel;
+            background.raycastTarget = false;
+            m_OfferStatus = Label(offers, "OfferStatus", "", 22, TextAnchor.MiddleCenter, k_Text);
+            Stretch(m_OfferStatus.rectTransform);
             var pn = NewRect("PauseNote", m_SafeRt);
             pn.anchorMin = pn.anchorMax = new Vector2(0.5f, 1f); pn.pivot = new Vector2(0.5f, 1f);
             pn.anchoredPosition = new Vector2(0f, -Margin); pn.sizeDelta = new Vector2(560f, 48f);
@@ -339,7 +349,7 @@ namespace Game.UI.Navigation
             int k = m_Nav.HasPin ? 1 : 0;
             k |= m_Nav.Trip != null ? 1 << 30 : 0;
             k |= m_Nav.TripPlanning ? 1 << 29 : 0;
-            k |= m_Nav.TripChoicesPlanning ? 1 << 28 : 0;
+            k ^= m_Nav.CargoOfferStatus?.GetHashCode() ?? 0;
             k |= m_Nav.Path != null && m_Nav.Path.HasRoute ? 2 : 0;
             k |= (int)m_Nav.LastStatus << 2;
             return k ^ (m_Nav.Path != null ? m_Nav.Path.Version << 8 : 0) ^ (m_Nav.Pin.GetHashCode() << 3) ^
@@ -404,8 +414,9 @@ namespace Game.UI.Navigation
             else m_Sub.text = sub;
             bool trips = m_Nav.TripIds != null && m_Nav.TripIds.Length > 0 && m_Nav.RequestTrip != null;
             m_Trip.gameObject.SetActive(trips);
-            if (trips) m_TripLabel.text = m_Nav.TripChoicesPlanning ? NavText.CargoOfferSearch :
-                NavText.TripButton + ": " + (m_Nav.Trip != null ? m_Nav.Trip.Label : NavText.TripNone);
+            if (trips) m_TripLabel.text = NavText.TripButton + ": " + (m_Nav.Trip != null ? m_Nav.Trip.Label : NavText.TripNone);
+            m_OfferStatus.transform.parent.gameObject.SetActive(!string.IsNullOrEmpty(m_Nav.CargoOfferStatus));
+            m_OfferStatus.text = m_Nav.CargoOfferStatus;
             bool two = pw >= 900f;   // buttons beside the text, otherwise the text gets the top row
             SetBtn(m_Primary, m_PrimaryLabel, pl, new Vector2(-Margin - 280f, 22f));
             SetBtn(m_Secondary, m_SecondaryLabel, sl, new Vector2(-Margin - 280f - 16f - 240f, 22f));
