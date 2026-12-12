@@ -7300,3 +7300,5 @@ B-233 | Import sprawdza PlanBand, duplikaty, RIFF i SHA-256 przed zmianą banku.
 Następny krok: Get-Content game/Assets/_Project/Core/Navigation/NavVoicePlayer.cs
 B-233 | Kolejka odrzuca całość przy braku klipu lub miejsca. Testy obejmują Missing i następny skręt.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-233 | GIS 77/77. Próba .NET z atrapami Unity: urwane rondo 2→0, następny skręt 1→1, pełny bank Missing=0. Odsłuch WAV w artifacts/codex-g5-glos-gps-s25. Unity UNVERIFIED (brak Library, wolne <1 GB).
+Następny krok lidera po sprawdzeniu PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter NavVoicePlayer0328Tests
