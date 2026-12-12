@@ -7382,3 +7382,11 @@ Dalej: 1..3 | ForEach-Object { cmd /c C:\Users\matma\Documents\Claude\kamion\scr
 
 B-999: 3 × 3/3 PASS. GIS 76/77, znana mediana 1,37 wobec 1,50. Logi w artifacts/codex-b999-fix-s25.
 Lider: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median
+
+## codex-game-triage11-s25 · filtr
+253 ID minus 150 z tabel fal 1–10 daje 103 do oceny. Po kontroli kodu wybieram narzędzia offline, bez odbiorów regionalnych.
+Następny krok po zapisaniu kart: git status --short --ignored artifacts/codex-game-triage11-s25
+
+## codex-game-triage11-s25 · przekazanie
+15 kart offline, 30 rozłącznych ścieżek, 15 sprawdzonych linków. GIS 76/77, znana różnica mediany B-typology w test_typology_0238.py:524.
+Następny krok: git diff --stat ee6fe09be codex-game-triage11-s25
