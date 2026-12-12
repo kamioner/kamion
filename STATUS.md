@@ -7256,3 +7256,6 @@ Dalej: pwsh -File artifacts/bialystok-dojlidy-solniczki/world.ps1
 
 bialystok-dojlidy-solniczki — po drugiej próbie 7→1 braków (poza kaflem), kontakt s1514 pozostał. Ciągły przekrój way 256317012 wg strip.png.
 Dalej: pwsh -File artifacts/bialystok-dojlidy-solniczki/world.ps1
+
+bialystok-dojlidy-solniczki — po korekcie 0 kolizji, 0 wizualnych, 1 próbka 0,081 m poza S. 12 lane_blind_end, 1 w pasie kontroli.
+Dalej: pwsh -File artifacts/bialystok-dojlidy-solniczki/gis.ps1
