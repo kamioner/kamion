@@ -7394,3 +7394,6 @@ Następny krok: git diff --stat ee6fe09be codex-game-triage11-s25
 ### B-250 · próba przed
 Sprawdzono ADR 0266 i analyze. Pełne maksima bez czasu, granica włączna.
 Dalej po dodaniu CLI: uv run --no-project python tools/pcperf/memory_windows.py artifacts/codex-g11-pamiec-s25/proba
+
+B-250 · CLI JSON dla obu CSV, oba okna i czasy. Próba w po.json.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/pcperf/tests/test_g11_250.py
