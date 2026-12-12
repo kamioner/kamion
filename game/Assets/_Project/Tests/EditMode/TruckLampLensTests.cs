@@ -4,6 +4,7 @@ using System.IO;
 using Game.Editor.Build;
 using Game.Editor.Setup;
 using Game.Editor.VisualQA;
+using Game.Vehicle.Runtime;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -146,6 +147,65 @@ namespace Game.Tests
         static string Lens(float w, float h, int style, float u, float v) =>
             $"KamionLensEval(float2({F(w + 0.02f + 0.96f * u)}, {F(style * 256 + h + 0.02f + 0.96f * v)}))";
         static float Probe(string expr) => TruckPaintProbe.Read(TruckPaintProbe.BuildProbeShader("(" + expr + ").xxx"), 1f, false, true, out _);
+
+        // B-067: isolate the lens pass from additive glare and neighbouring chambers.
+        [Test]
+        public void Shader_Dusk_HazardsKeepAmberAndDoNotExtinguishTailWithFog()
+        {
+            if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) Assert.Ignore("GPU readback requires a graphics device");
+            var texture = Shader.GetGlobalTexture("_TruckLightState");
+            float scale = Shader.GetGlobalFloat("_TruckLightNitsScale");
+            float exposure = Shader.GetGlobalFloat("_KamionExposure");
+            var rearMin = Shader.GetGlobalVector("_KamionRearMin");
+            var go = new GameObject("B-067 dusk lens");
+            try
+            {
+                var lights = go.AddComponent<TruckLights>();
+                Shader.SetGlobalFloat("_KamionExposure", 1f / (1.2f * Mathf.Pow(2f, 3.7f))); // LP_Dusk EV100
+                string lens = Lens(120f, 126f, Pillow, 0.5f, 0.5f);
+                float Channel(int group, string channel)
+                {
+                    string u = F((group + 0.5f) / LampPhotometry.StateTexels);
+                    string s = $"SAMPLE_TEXTURE2D_LOD(_TruckLightState, sampler_point_clamp, float2({u},0.5),0)";
+                    return Probe($"TruckLampHueLimitRef(TruckLampRadiance({s}.rgb) * {lens}.hdr, " +
+                        $"TruckLampRadiance({s}.aaa).x * {lens}.hdr, _LampHueKnee, _LampHueCeiling).{channel} * {lens}.disp");
+                }
+
+                lights.forceLowBeamOff = true;
+                lights.Refresh();
+                Assert.That(Channel(TailBrake, "r"), Is.EqualTo(0f).Within(1e-4f));
+                lights.forceLowBeamOff = false;
+                lights.forceLowBeam = true;
+                lights.Refresh();
+                float tail = Channel(TailBrake, "r");
+                Assert.That(tail, Is.Positive);
+                Assert.That(Channel(LampPhotometry.FogRear, "r"), Is.EqualTo(0f).Within(1e-4f));
+                lights.indicatorLever = 2;
+                lights.flasherLit = lights.rearFog = true;
+                lights.Refresh();
+                Assert.That(Channel(LampPhotometry.FogRear, "r"), Is.GreaterThan(tail));
+                foreach (int group in new[] { IndL, LampPhotometry.IndR })
+                {
+                    float red = Channel(group, "r");
+                    Assert.That(red, Is.GreaterThan(tail));
+                    Assert.That(Channel(group, "g") / red, Is.EqualTo(0.22f).Within(0.001f));
+                    Assert.That(Channel(group, "b"), Is.EqualTo(0f).Within(1e-4f));
+                }
+                Assert.That(Channel(TailBrake, "r"), Is.EqualTo(tail).Within(1e-4f));
+                lights.flasherLit = false;
+                lights.Refresh();
+                Assert.That(Channel(IndL, "r"), Is.EqualTo(0f).Within(1e-4f));
+                Assert.That(Channel(Tail, "r"), Is.EqualTo(tail).Within(1e-4f));
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+                Shader.SetGlobalTexture("_TruckLightState", texture);
+                Shader.SetGlobalFloat("_TruckLightNitsScale", scale);
+                Shader.SetGlobalFloat("_KamionExposure", exposure);
+                Shader.SetGlobalVector("_KamionRearMin", rearMin);
+            }
+        }
 
         [Test]
         public void Shader_PlateFrame_ReceivesOnlyDownwardSpill()

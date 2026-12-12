@@ -7296,3 +7296,6 @@ Lider: git diff 51f25cb5c codex-g4-strzalki-gps-s25 -- tools/worldgen
 
 B-067 codex-g5-klosze-s25 — pomiar FBX Dusk Low/High, 18 stanów na pojazd. Brak Tractor4x2_TRAKT.prefab, URP UNVERIFIED.
 Następny krok: dotnet test tools/lamp-check
+
+B-067 — dodano próbę GPU soczewki Dusk. FBX 396 ROI, 0/44622 próbek ≥1 bez halo. Model rdzenia High R=1,057, B=0,008. Brak dowodu bielenia. .NET 187/187, GIS+ROI 84/84.
+Następny krok po zapewnieniu miejsca, kontroli PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.TruckLampLensTests
