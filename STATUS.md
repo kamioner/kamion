@@ -7257,3 +7257,4 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest seams`.
 WIP bialystok-dojlidy-gorne — wznowiono po merge main, zachowano oba dzienniki. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-dojlidy-gorne-s25
 bialystok-dojlidy-gorne — check-route OK, 21 węzłów, trwa build_world. Następny krok: Get-Content artifacts/bialystok-dojlidy-gorne/build_world.log -Tail 10
+bialystok-dojlidy-gorne — build_world i eksport OK, 739 punktów. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-dojlidy-gorne-s25
