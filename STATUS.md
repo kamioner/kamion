@@ -7339,3 +7339,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 R309 | B-997 do zlecenia, wyniki w raporcie. 79 testów OK, brak kafli do odświeżenia.
 Dalej: Get-Content artifacts/codex-backlog-r309-s25/WYNIKI.md
+
+B-058 | 3_2 zawiera 4 × bollard_rw_chain, 3 × bollard_rw_chain_b i 1 × bollard_rw. Brak _Generated/World, Tractor4x2_TRAKT.prefab i Kamion.exe. VQA UNVERIFIED.
+Następny krok: Get-FileHash Data/raw/derived/bialystok-dojlidy/props/street_props.glb
