@@ -1,0 +1,32 @@
+
+=================================== ERRORS ====================================
+________________ ERROR collecting tests/gis/test_d67_etap2.py _________________
+tests\gis\test_d67_etap2.py:29: in <module>
+    route = next(r for r in read_json(ROOT / "artifacts/codex-road-synthesis-s25/pomiary.json")["routes"]
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\gis\test_d67_etap2.py:21: in read_json
+    return json.loads(path.read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-dojlidy-solniczki-s25\\artifacts\\bialystok-dojlidy-solniczki\\lab\\artifacts\\codex-road-synthesis-s25\\pomiary.json'
+_____________ ERROR collecting tests/gis/test_summer_cd_0216b.py ______________
+tests\gis\test_summer_cd_0216b.py:21: in <module>
+    TED = json.loads((ROOT / "research/led-tenders-0216b/ted_notices.json").read_text(encoding="utf-8"))["notices"]
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-dojlidy-solniczki-s25\\artifacts\\bialystok-dojlidy-solniczki\\lab\\research\\led-tenders-0216b\\ted_notices.json'
+=========================== short test summary info ===========================
+ERROR tests/gis/test_d67_etap2.py - FileNotFoundError: [Errno 2] No such file...
+ERROR tests/gis/test_summer_cd_0216b.py - FileNotFoundError: [Errno 2] No suc...
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!
+2 errors in 23.05s

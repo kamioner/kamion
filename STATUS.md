@@ -7259,3 +7259,6 @@ Dalej: pwsh -File artifacts/bialystok-dojlidy-solniczki/world.ps1
 
 bialystok-dojlidy-solniczki — po korekcie 0 kolizji, 0 wizualnych, 1 próbka 0,081 m poza S. 12 lane_blind_end, 1 w pasie kontroli.
 Dalej: pwsh -File artifacts/bialystok-dojlidy-solniczki/gis.ps1
+
+bialystok-dojlidy-solniczki — pierwsza kolekcja GIS przerwana, dwa brakujące pliki referencyjne w lab. Dodano research i artifacts.
+Dalej: pwsh -File artifacts/bialystok-dojlidy-solniczki/gis.ps1
