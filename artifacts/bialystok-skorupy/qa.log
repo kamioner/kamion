@@ -1,0 +1,127 @@
+{
+ "terrain": {
+  "max": 159.3,
+  "mean": 142.024,
+  "min": 132.0,
+  "missing_samples": 0,
+  "slope_deg_p50": 2.18,
+  "slope_deg_p99": 25.02,
+  "route_ground_min_max_m": [
+   141.91,
+   151.57
+  ]
+ },
+ "buildings": {
+  "count": 3638,
+  "height_source": {
+   "gugik_lod1_2024": 3191,
+   "bdot10k_storeys": 103,
+   "default": 304,
+   "gugik_lod2_2017": 13,
+   "osm_levels": 27
+  },
+  "footprint_source": {
+   "bdot10k": 3309,
+   "osm": 329
+  },
+  "roof_only": 4,
+  "lod1_minus_lod2_m": {
+   "n": 2459,
+   "p10": -2.37,
+   "p50": -1.15,
+   "p90": -0.35
+  },
+  "height_m": {
+   "p50": 6.0,
+   "max": 23.32
+  }
+ }
+}
+[
+ {
+  "edge": "w172672964:4760148288-299848994",
+  "name": "Konstantego Ciołkowskiego",
+  "highway": "trunk",
+  "samples": 46,
+  "offset_median_m": -1.38,
+  "offset_iqr_m": 0.75,
+  "pavement_width_median_m": 5.9,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.95,
+  "bdot10k_width_m": 7.0,
+  "mid": [
+   781311.1,
+   592501.8
+  ]
+ },
+ {
+  "edge": "w210488455:2840546584-2840497090",
+  "name": "Księdza Stanisława Suchowolca",
+  "highway": "secondary",
+  "samples": 47,
+  "offset_median_m": -0.12,
+  "offset_iqr_m": 4.12,
+  "pavement_width_median_m": 29.8,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.23,
+  "bdot10k_width_m": 7.5,
+  "mid": [
+   781369.0,
+   591174.1
+  ]
+ },
+ {
+  "edge": "w253839998:4296623611-1563770317",
+  "name": "Plażowa",
+  "highway": "tertiary",
+  "samples": 12,
+  "offset_median_m": 3.44,
+  "offset_iqr_m": 8.06,
+  "pavement_width_median_m": 14.8,
+  "osm_lanes": 3,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.57,
+  "bdot10k_width_m": 9.0,
+  "mid": [
+   782109.9,
+   591882.7
+  ]
+ },
+ {
+  "edge": "w173432402:299849006-1848555891",
+  "name": "Baranowicka",
+  "highway": "tertiary",
+  "samples": 11,
+  "offset_median_m": 0.5,
+  "offset_iqr_m": 0.25,
+  "pavement_width_median_m": 6.2,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.47,
+  "bdot10k_width_m": 6.9,
+  "mid": [
+   782561.8,
+   592595.4
+  ]
+ },
+ {
+  "edge": "w618622527:5847049470-2203280925",
+  "name": "Baranowicka",
+  "highway": "tertiary",
+  "samples": 8,
+  "offset_median_m": -0.56,
+  "offset_iqr_m": 3.28,
+  "pavement_width_median_m": 8.9,
+  "osm_lanes": 1,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.2,
+  "bdot10k_width_m": 10.0,
+  "mid": [
+   781859.6,
+   592469.3
+  ]
+ }
+]
+{'bialystok-skorupy_hillshade_roads.png': 357901, 'bialystok-skorupy_buildings_height_source.png': 135788, 'bialystok-skorupy_roads_confidence.png': 225709, 'bialystok-skorupy_ortho_alignment.png': 238729}
