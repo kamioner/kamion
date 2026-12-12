@@ -1,0 +1,160 @@
+{
+ "terrain": {
+  "max": 162.34,
+  "mean": 153.349,
+  "min": 144.96,
+  "missing_samples": 0,
+  "slope_deg_p50": 2.02,
+  "slope_deg_p99": 13.23,
+  "route_ground_min_max_m": [
+   148.82,
+   156.61
+  ]
+ },
+ "buildings": {
+  "count": 639,
+  "height_source": {
+   "bdot10k_storeys": 129,
+   "gugik_lod1_2024": 431,
+   "osm_levels": 26,
+   "default": 53
+  },
+  "footprint_source": {
+   "bdot10k": 560,
+   "osm": 79
+  },
+  "roof_only": 0,
+  "lod1_minus_lod2_m": {
+   "n": 241,
+   "p10": -2.72,
+   "p50": -1.64,
+   "p90": -0.96
+  },
+  "height_m": {
+   "p50": 6.0,
+   "max": 10.68
+  }
+ }
+}
+[
+ {
+  "edge": "w256316807:2619812218-12095067117",
+  "name": "Białostocka",
+  "highway": "tertiary",
+  "samples": 13,
+  "offset_median_m": -0.5,
+  "offset_iqr_m": 5.0,
+  "pavement_width_median_m": 9.2,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.07,
+  "bdot10k_width_m": 5.0,
+  "mid": [
+   781845.1,
+   586400.0
+  ]
+ },
+ {
+  "edge": "w726996804:610441880-2619811688",
+  "name": null,
+  "highway": "tertiary",
+  "samples": 8,
+  "offset_median_m": -8.0,
+  "offset_iqr_m": 10.84,
+  "pavement_width_median_m": 18.2,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.06,
+  "bdot10k_width_m": 5.0,
+  "mid": [
+   782000.6,
+   585707.1
+  ]
+ },
+ {
+  "edge": "w256316807:7089371572-6577443604",
+  "name": "Białostocka",
+  "highway": "tertiary",
+  "samples": 23,
+  "offset_median_m": -4.12,
+  "offset_iqr_m": 4.75,
+  "pavement_width_median_m": 9.5,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.15,
+  "bdot10k_width_m": 5.0,
+  "mid": [
+   781729.7,
+   586923.6
+  ]
+ },
+ {
+  "edge": "w846884972:2201477717-7437678822",
+  "name": null,
+  "highway": "tertiary",
+  "samples": 13,
+  "offset_median_m": 0.75,
+  "offset_iqr_m": 4.75,
+  "pavement_width_median_m": 19.0,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.14,
+  "bdot10k_width_m": 5.0,
+  "mid": [
+   782048.5,
+   585386.7
+  ]
+ },
+ {
+  "edge": "w256316807:2181141912-2181213115",
+  "name": "Białostocka",
+  "highway": "tertiary",
+  "samples": 9,
+  "offset_median_m": -6.0,
+  "offset_iqr_m": 14.88,
+  "pavement_width_median_m": 17.5,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.15,
+  "bdot10k_width_m": 5.0,
+  "mid": [
+   781914.8,
+   586092.8
+  ]
+ },
+ {
+  "edge": "w1527541346:13920170968-13920170967",
+  "name": null,
+  "highway": "tertiary",
+  "samples": 6,
+  "offset_median_m": 4.31,
+  "offset_iqr_m": 3.41,
+  "pavement_width_median_m": 13.9,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.05,
+  "bdot10k_width_m": 5.0,
+  "mid": [
+   782059.0,
+   585192.9
+  ]
+ },
+ {
+  "edge": "w256316807:6577443604-2619812237",
+  "name": "Białostocka",
+  "highway": "tertiary",
+  "samples": 34,
+  "offset_median_m": 0.0,
+  "offset_iqr_m": 6.22,
+  "pavement_width_median_m": 24.4,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.08,
+  "bdot10k_width_m": 5.0,
+  "mid": [
+   781760.9,
+   586781.9
+  ]
+ }
+]
+{'bialystok-dojlidy-solniczki_hillshade_roads.png': 311978, 'bialystok-dojlidy-solniczki_buildings_height_source.png': 201653, 'bialystok-dojlidy-solniczki_roads_confidence.png': 151233, 'bialystok-dojlidy-solniczki_ortho_alignment.png': 269524}

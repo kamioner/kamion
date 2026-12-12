@@ -1,0 +1,20 @@
+schema: truck-sim-pl/overrides/1
+overrides:
+  - id: solniczki-cross-section-1514
+    target: {edge: "w256317012:10748745217-4576286921"}
+    reason: >-
+      ADR 0380. GUGiK ORTO 2024 0.25 m, profile.png (crop 100x140+3832+5846, x5),
+      near row 430 asphalt spans approximately x=195..335 (140 / 5 * 0.25 = 7 m).
+      BDOT 5 m puts the southbound envelope on the kerb at s=1514.
+    confidence: medium
+    verify: WORKING_VALUE, check both junctions in player
+    set: {width: 7.0}
+  - id: solniczki-south-returns
+    target: {node: n4576285066}
+    reason: >-
+      ADR 0380. Two staggered junctions 3.44 m apart. Default returns pinch off the through
+      carriageway on the north approach (six missing samples). GUGiK ORTO 2024, south-gap
+      shows a continuous carriageway and short returns. Radius WORKING_VALUE.
+    confidence: low
+    verify: Compare south-gap top view and drive both directions.
+    set: {curb_radius: 3.0}
