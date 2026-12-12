@@ -93,6 +93,7 @@
     "check_source_and_compressed_footprint": true,
     "excluded_buildings": 4157,
     "inputs_sha256": {
+      "Data/Regions/bialystok-bacieczki-polnoc/route_start.json": "22bd3bec4cc4c7e7aaddd3f14379ee30cd9bfa39f9194e60ca1b10f9380121c1",
       "Data/Regions/bialystok-bojary/route_start.json": "59956efc261e8fd964160d5c72b23b2a9c2bbf9c2c8d2a98a8ac0543b8092f96",
       "Data/Regions/bialystok-dojlidy/route_start.json": "b1a4cda462bfd6b2c21449ce38166bf59e68c874e341d4bd2d9316cf0e445c20",
       "Data/Regions/bialystok-industrial-c/route_start.json": "ed72f24c73f105a6f726ff8b462829a8f9e63f816953b607a4609f3c81d06a90",
@@ -185,7 +186,7 @@
   },
   "tiers": {
     "High": {
-      "bytes": 4557108,
+      "bytes": 4557104,
       "file": "Data/raw/derived/bialystok-bacieczki-polnoc/world/far_field.glb",
       "power_lod": {
         "pylons": 49,
@@ -230,7 +231,7 @@
           "vertices": 7084
         }
       },
-      "sha256": "13c14d929abee162927225df7e87bbc2821a9a4ab7a00a232ed11f0eb8a9647d",
+      "sha256": "fb76693b02c37aaa4617f4dd58352b9ddceca1a4d5a6524a0a8fa5356cd1607f",
       "skyline": {
         "landmark_stack_proxies": [],
         "min_building_h_m": 24.0,
@@ -288,7 +289,7 @@
           "vertices": 704
         }
       },
-      "sha256": "699ba72137846bf954d91dce0aad502bcb0afcd7e3d240c7965a6fed40c82738",
+      "sha256": "f2fb2b859acbec024b0ed0bbec213b765e568fbacd93ee67590b8dd5ed7bae52",
       "skyline": {
         "landmark_stack_proxies": [],
         "min_building_h_m": 24.0,

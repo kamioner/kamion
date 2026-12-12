@@ -1613,6 +1613,29 @@
    ]
   },
   {
+   "axis_smoothing_dev_max_m": 0.04,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "tertiary"
+   ],
+   "id": "c:w552414355:5421180740-2178985542",
+   "lanes": [
+    2
+   ],
+   "length_m": 22.3,
+   "max_grade": 0.0057,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.005,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    6.5
+   ],
+   "width_src": [
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+   ]
+  },
+  {
    "axis_smoothing_dev_max_m": 0.0,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
@@ -2140,7 +2163,7 @@
    "p95": 0.029
   },
   "bridges": [],
-  "chains": 92,
+  "chains": 93,
   "clearance_by_class_m": {
    "A": 5.0,
    "D": 4.5,
@@ -2153,25 +2176,25 @@
   "compact_roundabouts": [],
   "crossings_in_junction": [
    5477868622,
-   4034543372,
-   5477868631
+   5477868631,
+   5477868627
   ],
   "crossings_merged": 0,
   "crossings_p11": 0,
   "crossings_skipped": [],
-  "crossings_snapped": 5,
+  "crossings_snapped": 6,
   "decals": {
    "gullies": 417,
-   "oil": 63,
+   "oil": 65,
    "patches": 226,
    "seal_cracks": {
-    "longitudinal": 156,
-    "transverse": 317,
-    "tris": 6294
+    "longitudinal": 157,
+    "transverse": 318,
+    "tris": 6344
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 201963,
+  "footprint_nodes": 202060,
   "fork_abreast": [],
   "fork_shifts": [],
   "fork_tapers": [
@@ -2253,14 +2276,11 @@
   ],
   "junction_patches": {
    "delaunay": 7,
-   "polar": 33,
-   "repaired": 1
+   "polar": 35
   },
-  "junctions": 41,
+  "junctions": 42,
   "junctions_earclip": [],
-  "junctions_repaired": [
-   "j:n2178985542"
-  ],
+  "junctions_repaired": [],
   "low_confidence": [
    "bridge deck heights interpolated between abutments (NMT = ground under deck); piers by rule",
    "sidewalks inferred from parallel OSM footways (≤ 1.4 m from the sidewalk centre line)",
@@ -2268,15 +2288,22 @@
    "carriageway width: BDOT10k clamped to PTB2022 §17 ranges, else class standard"
   ],
   "markings": {
-   "P-1 centre line": 11,
-   "P-10 crossing": 5,
+   "P-1 centre line": 12,
+   "P-10 crossing": 6,
    "P-10 crossing in junction": 3,
    "P-12": 1
   },
   "markings_overlap_removed_tris": 0,
   "median_fills": [],
   "nmt_nodes_replaced_under_decks": 0,
-  "overrides_applied": [],
+  "overrides_applied": [
+   {
+    "id": "lodowa-oddzielne-skrzyzowania",
+    "targets": [
+     "n2178985542"
+    ]
+   }
+  ],
   "overrides_stale": [],
   "paint_clear_tris": {},
   "paint_erased_in_zones_tris": 0,
@@ -2303,22 +2330,22 @@
   ],
   "sides_on_carriageway_culled": {
    "kerb_tris": 10,
-   "parts": 14,
-   "side_tris": 78
+   "parts": 10,
+   "side_tris": 0
   },
   "signalised_junctions": 0,
   "through_lines": {
-   "crossing_pairs_skipped": 24,
-   "junctions": 8,
+   "crossing_pairs_skipped": 23,
+   "junctions": 9,
    "lines": {
-    "lane": 8
+    "lane": 9
    },
-   "pairs": 30,
+   "pairs": 31,
    "unmatched": 2
   },
   "verge_strips": {
    "chunks": 25,
-   "tris": 17765
+   "tris": 17794
   },
   "walled_ramps": []
  }

@@ -1,6 +1,6 @@
 {
  "by_kind": {
-  "lane_blind_end": 5
+  "lane_blind_end": 3
  },
  "cases": [
   {
@@ -62,49 +62,9 @@
    "to_chain": "c:w272709636:2178953533-5421180546",
    "turn_lanes": null,
    "what": "none"
-  },
-  {
-   "chain": "c:w552414355:4034543378-5421180740",
-   "dist_from_stop_m": 16.0,
-   "e": 1002.77,
-   "junction": "j:n2178985542",
-   "kind": "lane_blind_end",
-   "lane": 0,
-   "lanes_in": 1,
-   "lanes_out": 1,
-   "lat": 53.1699936,
-   "lon": 23.1146636,
-   "n": -951.13,
-   "on_route": false,
-   "osm_ways": [
-    552414355
-   ],
-   "to_chain": "c:w145631564:2178985542-1399730990",
-   "turn_lanes": null,
-   "what": "verge_grass"
-  },
-  {
-   "chain": "c:w145631564:2178985542-1399730990",
-   "dist_from_stop_m": 15.5,
-   "e": 1015.79,
-   "junction": "j:n2178985542",
-   "kind": "lane_blind_end",
-   "lane": 0,
-   "lanes_in": 1,
-   "lanes_out": 1,
-   "lat": 53.1698829,
-   "lon": 23.1148479,
-   "n": -962.72,
-   "on_route": false,
-   "osm_ways": [
-    145631564
-   ],
-   "to_chain": "c:w552414355:4034543378-5421180740",
-   "turn_lanes": null,
-   "what": "none"
   }
  ],
- "count": 5,
+ "count": 3,
  "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
  "on_route": {},
  "params": {
@@ -119,14 +79,19 @@
  },
  "region": "bialystok-bacieczki-polnoc",
  "route_band_m": 30.0,
- "route_segments_s_m": null,
+ "route_segments_s_m": [
+  [
+   0.0,
+   1034.0
+  ]
+ ],
  "schema": "truck-sim-pl/road-consistency-qa/1",
  "stats": {
-  "approach_lanes": 136,
-  "kerb_tris": 25351,
-  "lane_samples": 25014,
+  "approach_lanes": 138,
+  "kerb_tris": 25332,
+  "lane_samples": 25062,
   "lane_samples_beyond_tile": 34,
-  "marking_tris": 308,
-  "props_checked": 380
+  "marking_tris": 333,
+  "props_checked": 382
  }
 }
