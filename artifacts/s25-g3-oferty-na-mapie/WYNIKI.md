@@ -37,3 +37,12 @@ Katalog C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g3-oferty-na-mapi
 - git diff --check 092d75bec HEAD — PASS. Bez zmian ustawień, pakietów, scen, prefabów, asmdef i danych.
 
 Brak Tractor4x2_TRAKT.prefab w worktree. VQA przed/po High clear i overcast, oględziny PNG, odbiór w playerze i na telefonie UNVERIFIED. Lider powinien na pełnej paczce porównać ujęcia przed i po, sprawdzić zawijanie najdłuższego komunikatu i dostęp do przycisku na małym ekranie.
+
+## Odbiór po scaleniu B-155 i B-221 · 12.12
+
+PASS. Scalono 05205ec9d z lokalnym main 37ae4ff0594c43a0f3fd1cd122791006202ab38b. Testowany commit 984db425388f39e2e604df8f549fc212b22be181. STATUS.md przyjęto z main, następnie dopisano wyniki. W FullMapView.cs zachowano widoczność i blokadę aktywnego przewozu poza listą. Podczas skanu zwykły cel nadal można zmienić, a tekst „Sprawdzanie ofert…” trafia do osobnego pola.
+
+- PlayMode Win64, PHONE_RUN nieobecny, heavy zwolniony w finally. ActiveCargoMapTests.ReopenOutsidePickup(False/True) 2/2 PASS, B221Wave3Tests.OfferStatusAndOrdinaryButtonAcrossRescans 1/1 PASS. Łącznie 3/3, 0 pominiętych, Unity exit 0. Filtr po scaleniu obejmował te dwie klasy. NavTripTests wykonano we wcześniejszej próbie.
+- Cztery budżety GIS przez wgpy.cmd przed i po scaleniu 77/77 PASS, po scaleniu 120,77 s. git diff --check względem 37ae4ff05 PASS.
+- Nowe dowody w podanym wyżej katalogu — tests/playmode-20261212-084104.xml, logs/test-playmode-20261212-084104.log i gis-merge.txt.
+- Nadal brak Tractor4x2_TRAKT.prefab. VQA High clear i overcast oraz PNG UNVERIFIED. Lider powinien dodatkowo otworzyć mapę poza placem z aktywnym przewozem i sprawdzić jednoczesną czytelność nazwy i statusu.
