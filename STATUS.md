@@ -7421,3 +7421,5 @@ Następnie lider sprawdza styki: cmd /c C:\Users\matma\Documents\Claude\kamion\s
 
 G12 B-077 — znaleziono 3 przebiegi PlayMode (KerbStrikeParityTests i CombinationLabTests). Brakuje kontroli i wspólnej telemetrii.
 Następny krok: git grep -n RoadContactForce -- game/Assets/_Project/Vehicle/Runtime
+G12 B-077 — 4 warianty, CSV co 10 ms, granice ADR 0228. Przygotowano test, brak pomiaru.
+Następny krok po kontroli PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g12-kontakt-s25
