@@ -7246,3 +7246,4 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Skorupy QA. Budżety 75 PASS i 2 SKIP, szwy 58 PASS, W 18 dróg 0 FAIL, 2 no-surface do zbadania. Dalej `Get-Content artifacts/bialystok-skorupy/route_obstacles.json`.
 - Skorupy. 135 SHA zgodnych, 12 punktów zgodnych, S 6 dróg 0 FAIL. Próbki 1005 i 1307 poza powierzchnią. Dalej `Get-Content artifacts/bialystok-skorupy/audit.txt` i decyzja ADR 0361.
 - Skorupy offline, ADR 0361 i raport gotowe. Lider po dostarczeniu N `wgpy.cmd tools/worldgen/qa/seams.py --tiles bialystok-skorupy,bialystok-pieczurki`. Zachować prywatne derived.
+- Dowody skopiowane, usunięto puste końce raportów. Kontrola `git diff --check 1b7a5da77 HEAD`.

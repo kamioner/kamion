@@ -14,4 +14,3 @@
 
 | para | droga / id | parametr | lewa | prawa | Δ | wynik | źródło |
 |---|---|---|---|---|---|---|---|
-
