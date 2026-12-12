@@ -7348,3 +7348,5 @@ B-032 | 203/203 testy zielone. Raport i PNG w artifacts/codex-g8-rozpoznanie-s25
 Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g8-rozpoznanie-s25/WYNIKI.md
 odbior-bialystok-krywlany-olmonty-s25 — GIS 94 OK, 3 błędy. Brak aktywnych route_links kafla.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles bialystok-krywlany-olmonty,bialystok-krywlany
+odbior-bialystok-krywlany-olmonty-s25 — eksport 881 punktów bez różnic. Szwy N/E/W 1/5/7, raport zapisany przed błędem konsoli cp1250.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-krywlany-olmonty-s25
