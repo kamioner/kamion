@@ -7262,3 +7262,7 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-217 · Raport gotowy, GIS 77/77 PASS, player #12 UNVERIFIED. Następny krok lidera w katalogu paczki po sprawdzeniu manifestu:
 .\Kamion-okno.cmd
+
+## codex-game-triage4-s25 — selekcja na 1a6bc9c24
+Sprawdzono raporty fal 1–3. Wykluczono 45 ID, pomijamy tile-* i decyzje właściciela.
+Dalej: rg 'B-(158|164|178|233|243)' docs/owner/BACKLOG-S21.md
