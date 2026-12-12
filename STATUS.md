@@ -7445,3 +7445,6 @@ Następny krok lidera: Get-Content artifacts/codex-backlog-r313-s25/WYNIKI.md
 
 G13 plac — ADR 0195, B-068 zamknięte. DrivingScenesFullTruckTests sprawdza GUID prefabów, brak próby dwóch zapisów siatek.
 Następnie: git grep -n SavePrefab -- '*DrivingLabFileIds.cs'
+
+G13 plac — 2 zapisy prefabu, 4 cele, porównanie GUID i lokalnych ID.
+Następnie po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g13-plac-s25
