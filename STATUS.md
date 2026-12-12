@@ -7272,3 +7272,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 Fala 4 gotowa. 15 kart, 36 rozłącznych ścieżek, budżety GIS 77/77. Raport w artifacts/codex-game-triage4-s25/WYNIKI.md.
 Lider: git diff --stat 1a6bc9c24 codex-game-triage4-s25
+
+B-092 | 3d783ddadf0d. ADR 0043 i D27 już wdrożone, brak różnic w trzech plikach względem 1a6bc9c24. Brak prefabu, VQA UNVERIFIED.
+Następny krok: Get-Content game/Assets/_Project/Rendering/Settings/Lighting/LP_LowSun.asset
