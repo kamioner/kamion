@@ -21,7 +21,7 @@ Sanitize rozszerza równe końce o jednostkę. Steer używa połowy zakresu dla 
 
 ## Weryfikacja
 
-Unity 6000.3.28f1 EditMode Win64, filtr Game.Tests.PcWheelDataTests, kod wyjścia 0. Wynik 12/12, 0 pominiętych. Próba funkcjonalna po zmianie sprawdza WheelSettings.FromJson dla skrętu i WheelProfiles.FromJson dla osi sprzężonej. Pięć konfiguracji × dwa kierunki × pięć próbek × dwa cykle JSON daje 100 porównań trójek z oczekiwanymi wartościami. Drugi zapis zachował wyniki. Dowody edit.xml i wyciąg nunit.log. Unity pozostawiło pusty edit.log. Cztery wskazane bramki GIS przez wgpy.cmd, 77/77 w 75,76 s, gis.log.
+Unity 6000.3.28f1 EditMode Win64, filtr Game.Tests.PcWheelDataTests, kod wyjścia 0. Wynik 12/12, 0 pominiętych. Próba funkcjonalna po zmianie sprawdza WheelSettings.FromJson dla skrętu i WheelProfiles.FromJson dla osi sprzężonej. Pięć konfiguracji × dwa kierunki × pięć próbek × dwa cykle JSON daje 100 porównań trójek z oczekiwanymi wartościami. Drugi zapis zachował wyniki. Dowody edit.xml i wyciąg nunit.log. Po opóźnionym zapisie Unity w edit.log zachowano wyciąg dotyczący uruchomienia testów. Cztery wskazane bramki GIS przez wgpy.cmd, 77/77 w 75,76 s, gis.log.
 
 UNVERIFIED — osobny odtwarzacz Win64, sprzęt HID oraz PNG High clear i overcast przed i po. Brakuje Tractor4x2_TRAKT.prefab w tym worktree. Odbiór wizualny i sprzętowy po stronie lidera na kompletnym projekcie. Po sprawdzeniu PHONE_RUN następna komenda dla lidera to:
 
