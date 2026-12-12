@@ -7238,3 +7238,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - codex-g-odbior-s25 — TRAKT i Curtainsider z meta 2/2
 - Następny krok pod heavy pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+- codex-g-odbior-s25 — Win64 Edit 1789/1955, 6 FAIL; Play 270/291, 4 FAIL
+- Następny krok pod heavy pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
