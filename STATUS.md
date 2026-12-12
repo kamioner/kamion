@@ -7299,3 +7299,6 @@ Następny krok po dodaniu regresji: git diff --check -- game/Assets/_Project/Tes
 
 B-089 | SkyModelTests sprawdza oba LP i osobno wygaszanie High. GIS 77/77, git diff --check OK.
 Następny krok po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.SkyModelTests.SummerVisibility
+
+B-089 | Win64 EditMode 2/2 PASS na e70c793f1, heavy zwolniony. Raport artifacts/codex-g5-widzialnosc-s25/WYNIKI.md. VQA terenu UNVERIFIED.
+Następny krok lidera po przywróceniu Tractor4x2_TRAKT i kontroli PHONE_RUN przed VQA High Clear/Overcast: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g5-widzialnosc-s25
