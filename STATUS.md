@@ -7272,3 +7272,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 Fala 4 gotowa. 15 kart, 36 rozłącznych ścieżek, budżety GIS 77/77. Raport w artifacts/codex-game-triage4-s25/WYNIKI.md.
 Lider: git diff --stat 1a6bc9c24 codex-game-triage4-s25
+
+B-158 | 3d783ddadf0d | Offline: 13 wpisów, 0 aktywnych. Kopia: Find wybiera pierwszy duplikat, ? = W, puste ID na liście.
+Następny krok: Get-Content game/Assets/_Project/UI/Navigation/NavTrip.cs | Select-String 'SideDir|NavTripsData'
