@@ -8,3 +8,5 @@ Eksport izolowany 1308 → 1309 punktów. Koniec 1,699 m poza N.
 Dalej: pwsh artifacts/odbior-bialystok-skorupy-s25/pairs.ps1
 Obejrzano O06, O05 i O11. O05 wymaga kontroli przy wyspie.
 Dalej: Get-Content artifacts/odbior-bialystok-skorupy-s25/seams.md
+DO POPRAWY. Raport i pary PNG gotowe. Wznowienie po zapewnieniu prywatnych produktów i zgody na zapis.
+Dalej: Test-Path Data/raw/derived/bialystok-skorupy/world
