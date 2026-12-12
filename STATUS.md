@@ -7348,3 +7348,5 @@ B-032 | 203/203 testy zielone. Raport i PNG w artifacts/codex-g8-rozpoznanie-s25
 Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g8-rozpoznanie-s25/WYNIKI.md
 
 odbior-bialystok-dojlidy-stoczni-s25 — GIS 81 PASS, globalny test mediany FAIL. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-dojlidy-stoczni-s25
+
+odbior-bialystok-dojlidy-stoczni-s25 — build_region offline, 15 SHA zgodnych. Dalej: wgpy.cmd -B tools/worldgen/roads/build_world.py --region bialystok-dojlidy-stoczni --context --refresh-restrictions
