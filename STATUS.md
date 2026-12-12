@@ -7418,3 +7418,8 @@ Następnie popraw sync_city i uruchom cmd /c C:\Users\matma\Documents\Claude\kam
 
 B-1004/1007: walidacja ID i etapu przed rejestracją. 8/8 nowych testów i budżety OK. 274 OK, 1 błąd seams odtworzony na pierwotnym teście (indeks 24).
 Następnie lider sprawdza styki: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py::test_city_membership_and_seams
+
+## B-1006 / B-1009 po scaleniu main (026ded245)
+Walidacja schematu i granic gotowa. 96/97 testów, budżety 77/77. Po integracji codex-szwy-bialystok-s25 sprawdzić Solniczki.
+
+    cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
