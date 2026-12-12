@@ -7379,3 +7379,6 @@ Lider: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 B-248 db3733f3d | Deska i HUD czytają flagę trzech obwodów. Brak lokalnego Win64 i prefabu TRAKT.
 Dalej: Get-Content tools/physics-runner/Sim/Drivers.cs
+
+B-248 | Regresja PlayMode na rampie, CSV i próba ParkTrailer. Bez zmian produkcji.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b248-powietrze
