@@ -7390,3 +7390,6 @@ Następny krok po zapisaniu kart: git status --short --ignored artifacts/codex-g
 ## codex-game-triage11-s25 · przekazanie
 15 kart offline, 30 rozłącznych ścieżek, 15 sprawdzonych linków. GIS 76/77, znana różnica mediany B-typology w test_typology_0238.py:524.
 Następny krok: git diff --stat ee6fe09be codex-game-triage11-s25
+
+B-199 próba bazowa inputs na tmp_path. 1 test OK, 6 odczytów, 5 ścieżek, 48 B.
+Dalej: Get-Content tools/worldgen/wave_preflight.py | Select-Object -Skip 192 -First 17
