@@ -7293,3 +7293,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd a
 
 B-243 | ce99750f3. 65+77 PASS, zamiana wykryta 3/3. C i Dojlidy bez zmian. VQA UNVERIFIED. Raport artifacts/codex-g4-strzalki-gps-s25/WYNIKI.md.
 Lider: git diff 51f25cb5c codex-g4-strzalki-gps-s25 -- tools/worldgen
+
+B-182 baza b8f0a527ec35: runner 4/4, drugi rebase 0,5 → 0,5, koniec A 959/1. Brak prefabu Tractor4x2_TRAKT, VQA UNVERIFIED.
+Następny krok: rg -n 'photoCoverage|clearCover|CloudTilePhase' game/Assets/_Project/Rendering/Runtime/Sky
