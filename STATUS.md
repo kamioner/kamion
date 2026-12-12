@@ -7393,3 +7393,6 @@ Następny krok: git diff --stat ee6fe09be codex-game-triage11-s25
 
 B-253: sprawdzono ADR 0266/0269 i format sweep. Próba przed zmianą: brak compare_runs.py.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/pcperf/tests/test_g11_253.py
+
+B-253: CLI odczytuje parę przez analyze, brak katalogów zwrócił UNVERIFIED (2).
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/pcperf/tests/test_g11_253.py
