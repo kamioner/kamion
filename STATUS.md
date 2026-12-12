@@ -7367,3 +7367,6 @@ Następny krok dla lidera: pwsh -NoProfile -File artifacts/codex-g9-auta-s25/pro
 ## B-997
 Test offline odtworzył brak walidacji manifestu (1 failed).
 Dalej po zmianie sync_city: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py -k registration
+
+B-997: sync_city sprawdza obiekt JSON i region przed rejestracją. Miasto 2/2, razem 265 OK, 2 błędy odtworzone na bazie (katalog i typologia).
+Dalej dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_region_catalog_0267.py::test_refresh_replaces_stale_derived_fields_and_set tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median
