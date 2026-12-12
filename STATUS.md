@@ -7445,3 +7445,6 @@ Następny krok lidera: Get-Content artifacts/codex-backlog-r313-s25/WYNIKI.md
 
 B-1012 — testy przed poprawką, 15 błędów i 7 zaliczonych.
 Po walidacji końców i JSON uruchomić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_route_links_paths.py`.
+
+B-1012 — walidacja punktów styku i ścisły JSON. Przeszły 22 testy ścieżek i 77 budżetowych.
+Lider — przegląd obu commitów przez `git diff 51580c154^ codex-b1012-s25`.
