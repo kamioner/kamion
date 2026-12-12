@@ -7358,3 +7358,7 @@ Następnie uruchom git diff --stat 0bc2fcda2 codex-game-triage9-s25
 ### codex-g9-serwis-s25 · B-034
 Przeczytano ADR 0126/0129. Manifest C obecny, brak prefabu Tractor4x2_TRAKT i lokalnego eksportu 3_5. VQA UNVERIFIED.
 Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -rs tests/gis/test_g3b_frontage.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+### B-034 · korekta po bezpośrednim odczycie ścieżek
+Oba GLB 3_5 i biblioteka istnieją. skylight OPAQUE w obu LOD, brak zmiany mapowania. 91 PASS, 1 FAIL typologii (0,13 m). Bez zmian gry. VQA UNVERIFIED.
+Następny krok lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g9-serwis-s25\WYNIKI.md`
