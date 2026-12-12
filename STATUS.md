@@ -7313,3 +7313,7 @@ Następny krok lidera — git diff --stat 556f1c590 codex-game-triage6-s25
 ## B-206 — regresja
 Baza 37ae4ff0594c zgodna z liderem. Przed zmianą 1 failed, 4 passed, stary crossing po zmianie wersji.
 Następny krok po dodaniu wersji do klucza: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_osm_layer_cache.py
+
+## B-206 — wersja parsera
+Wspólny klucz warstw ma PARSE_VERSION. Zachowane SHA, tagi, bbox i atomic_output. Wynik w po.log.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

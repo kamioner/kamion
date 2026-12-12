@@ -28,14 +28,13 @@ def read_kind():
 
 
 def test_new_point_rule_invalidates_cache(parser, monkeypatch):
-    monkeypatch.setattr(osm, "PARSE_VERSION", 1, raising=False)
     assert read_kind() == "crossing"
     assert read_kind() == "crossing"
     assert parser.call_count == 1
 
     # Same PBF, but the revised point filter now selects a street lamp.
     parser.return_value = points("street_lamp")
-    monkeypatch.setattr(osm, "PARSE_VERSION", 2)
+    monkeypatch.setattr(osm, "PARSE_VERSION", osm.PARSE_VERSION + 1)
     assert read_kind() == "street_lamp"
     assert read_kind() == "street_lamp"
     assert parser.call_count == 2
