@@ -7363,3 +7363,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 B-115: izolacja prób, maksima per lustro. Offline II 2/2, IV 3/4 klatki (syntetyczne). GIS 76 PASS, 1 FAIL typology_0238:524.
 Dalej: Get-Content artifacts/codex-g9-lustra-s25/pytest.txt
+
+B-115: dowody offline i raport w artifacts/codex-g9-lustra-s25. VQA i PC UNVERIFIED do odtworzenia TRAKT. Lider: sprawdzić medianę GIS.
+Dalej: pwsh -NoProfile -File artifacts/codex-g9-lustra-s25/offline.ps1
