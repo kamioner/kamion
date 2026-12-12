@@ -1,0 +1,24 @@
+
+Region    : dw676-suprasl-02
+Files     : 15
+Bytes     : 609259243
+CheckOnly : True
+Plan      : C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-dw676-suprasl-02-s25\Data\Plans\d67-etap4
+
+[build] OSM layers
+[build] road graph
+[build] terrain
+[build] buildings
+[buildings] parsing 2061_lod1_2024.zip (LoD1) for tile
+[buildings] parsing 2061_lod2_gml.zip (LoD2) for tile
+[buildings] parsing 2002_lod1_2024.zip (LoD1) for tile
+[buildings] parsing 2002_lod2_gml.zip (LoD2) for tile
+[build] ortho
+[build] done: 424 nodes, 455 edges, 1268 buildings
+  b20bf8e2f1aacf8b  buildings.geojson
+  3b4ff368294eaae4  heightmap.r16 (not in git)
+  ed9c38ee71732f3d  ortho.json
+  1907f1390906b373  region.yaml
+  cba545ad5ee1ff16  roads.graph.json
+  dd3b8ed4464dfb17  terrain.json
+build_region seconds=89.1692619; exit=0

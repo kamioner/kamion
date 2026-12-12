@@ -1,0 +1,30 @@
+wgpy.cmd -B -m pytest -q tests/gis/test_d67_etap4.py tests/gis/test_crs.py
+.F...............                                                        [100%]
+================================== FAILURES ===================================
+_____ test_region_definition_matches_registry_and_route[dw676-suprasl-02] _____
+
+rid = 'dw676-suprasl-02'
+
+    @pytest.mark.parametrize("rid", TILES)
+    def test_region_definition_matches_registry_and_route(rid):
+        folder = REGION_DIR / rid
+        data = read_yaml(folder / "region.yaml")
+        reg = REGIONS[rid]
+        assert data["id"] == rid
+        assert data["crs"]["horizontal"].startswith("EPSG:2180")
+        assert "EPSG:9651" in data["crs"]["vertical"]
+        assert tuple(data["bbox"][key] for key in ("xmin", "ymin", "xmax", "ymax")) == reg.bbox
+        assert data["bbox"]["width_m"] == data["bbox"]["height_m"] == reg.width == reg.height == TILE_SIZE_M
+        assert (data["origin"]["x"], data["origin"]["y"]) == reg.origin
+        counties = (data["teryt_powiat"], *data.get("teryt_powiat_extra", ()))
+>       assert counties == reg.powiaty == powiaty_for_bbox(reg.bbox)
+E       AssertionError: assert ('2061', '2002') == ('2002', '2061')
+E         
+E         At index 0 diff: '2061' != '2002'
+E         Use -v to get more diff
+
+tests\gis\test_d67_etap4.py:58: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/gis/test_d67_etap4.py::test_region_definition_matches_registry_and_route[dw676-suprasl-02]
+1 failed, 16 passed in 8.56s
+seconds=9.5320292; exit=1
