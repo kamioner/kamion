@@ -959,6 +959,36 @@ def test_other_scene_launcher_ships_only_when_region_in_build(tmp_path):
     assert "Start-knyszyn-w.cmd" in excluded and "Start-knyszyn-w.cmd" not in shipped
 
 
+@pytest.mark.parametrize("mode", ["full", "partial", "missing", "saved"])
+def test_region_launcher_zip(tmp_path, mode):
+    log = tmp_path / "build-win.log"
+    requested = ["knyszyn", "knyszyn-w"]
+    info = {"version": "0.1.0", "sha": SHA, "regions": ",".join(requested), "log": str(log)}
+    if mode in ("full", "partial"):
+        scenes = [pw.postbuild.scene_path(r) for r in requested]
+        if mode == "partial":
+            scenes[1] = pw.postbuild.scene_path(requested[1], high=True)
+            info["regionIds"] = requested  # conflicting metadata must lose
+        log.write_text(f"[BUILD] Windows x64 → C:/a/Kamion.exe (development=False, worldHigh=True) "
+                       f"scenes=[{', '.join(scenes)}]\n", encoding="utf-8")
+    elif mode == "saved":
+        info["regionIds"] = ["knyszyn"]
+    b = _with_launchers(make_build(tmp_path, build_json=info))
+    out = tmp_path / "dist"
+    plan = pw.plan_package(b)
+    pw.write_package(plan, out, pw.extras(plan))
+    cmds = sorted(Path(n).name for n in names(out / f"{zname(b)}.zip") if n.endswith(".cmd"))
+    print(mode, cmds)
+    expected = ["Kamion-okno.cmd", "Zbierz-logi.cmd"]
+    if mode != "missing":
+        expected.append("Kamion-knyszyn.cmd")
+    if mode == "full":
+        expected.append("Kamion-knyszyn-w.cmd")
+    assert cmds == sorted(expected)
+    if mode in ("missing", "saved"):
+        assert any("Kamion-knyszyn-w.cmd" in w for w in plan.warnings)
+
+
 def test_region_launcher_build_log_wins(tmp_path):
     # -RegionsAllowMissing: knyszyn-w asked for but not imported -> the build log's scene list is the truth
     log = tmp_path / "build-win.log"
