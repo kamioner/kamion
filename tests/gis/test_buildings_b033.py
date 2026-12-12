@@ -52,3 +52,44 @@ def test_bin_row_rejects_last_lid_on_paving_fence_or_collision_plane():
     assert PL.bin_row_position(gate, 1, 3, plot, Polygon(), [fence], []) is None
     assert PL.bin_row_position(gate, 1, 3, plot, Polygon(), [], collision) is None
     assert PL.bin_row_position(gate, -1, 3, plot, paving, [fence], collision) is not None
+
+def test_approach_profiles():
+    from types import SimpleNamespace
+    from roads.meshing import MeshBuf
+    from roads import standards as S
+    from streetscape import buildings_mesh as BM, paved as PV, plots as PL
+
+    # approaches.csv: sill and terrain at the step front. Flat sampled grid,
+    # 8 m walk and sidewalk elevation are synthetic WORKING_VALUE controls.
+    for sill, ground in [(131.35012955, 131.57998947), (128.12255747, 126.43987604),
+                         (None, 129.23069995), (130., 130.)]:
+        road, house = box(-5, -2, 5, 0), box(-4, 8, 4, 14)
+        p, n = np.array([0., 8.]), np.array([0., -1.])
+        step = dict(p=p, n=n, front=p + n * PL.STEP_ZONE_M[1])
+        wicket = dict(m=np.array([0., 1.]), n=n)
+        plot = dict(id="lot", poly=box(-5, 1, 5, 15), foot=house, house_polys=[house],
+                    houses=["house"], steps=[step], lay=dict(gate=None, wicket=wicket, wickets=[]))
+        plan = dict(plots=[plot], roads_poly=road)
+        items = PL.paved_items(plan, road, house, [])
+        drive, = [i for i in items if i["mat"] != "plot_lawn"]
+        buf = MeshBuf()
+        if sill is not None:
+            acc = BM.Acc()
+            BM.wall_with_openings(acc, "buildings", "plaster_light", np.array([-4., 8.]),
+                                  np.array([1., 0.]), n, 8., 124., 137.,
+                                  [(3.5, 4.5, sill, sill + 2.25, .15, "door", "door")])
+            acc.flush(buf, "house")
+        PV.build_meshes(buf, [drive], np.full((20, 20), ground - S.PAVED_LIFT),
+                        SimpleNamespace(x0=-10, y1=15), roads_poly=road,
+                        road_surface=SimpleNamespace(top=lambda x, y: ground))
+        PL._grade_approaches(buf, plan)
+        visible, collider = [part for part in buf.parts if part.src == drive["id"]]
+        np.testing.assert_array_equal(visible.V, collider.V)
+        x, y, z = visible.V.T
+        target = ground if sill is None else sill
+        print("profile", sill, sorted(set(zip(y.tolist(), z.tolist()))),
+              "gaps XY/Z", 8-y.max(), max(abs(z[y == y.max()]-target)),
+              y.min(), max(abs(z[y == y.min()]-ground)))
+        assert abs(y.min()) <= PV.EDGE_TOL_XY_M
+        assert abs(y.max() - 8) <= PV.EDGE_TOL_XY_M
+        np.testing.assert_allclose(z, ground + (target-ground)*y/8, atol=PV.EDGE_TOL_Z_M, rtol=0)
