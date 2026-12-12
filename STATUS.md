@@ -7372,3 +7372,7 @@ Następny krok — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/kn
 ### codex-regen-generatory-s25 · bialystok-mickiewicza after
 VQA High clear i overcast, 4 PNG w screens/bialystok-mickiewicza/after.
 Następny krok — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/bialystok-mickiewicza/after -Recurse -Filter *.png
+
+### codex-regen-generatory-s25 · bialystok-mickiewicza before
+VQA High clear i overcast, 4 PNG w screens/bialystok-mickiewicza/before.
+Następny krok — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/bialystok-mickiewicza/before -Recurse -Filter *.png
