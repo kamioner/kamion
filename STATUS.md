@@ -7406,3 +7406,6 @@ Następny krok lidera — git diff 926394992^ codex-g11-readme-s25 -- dist/windo
 
 R312 — odtworzono B-1007–1010 na prywatnych danych, bez Unity. Sprawdzono junction derived.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B artifacts/codex-backlog-r312-s25/guard.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+R312 — budżety 76/77, znana mediana 1,37 m. Próba _restore z atrapami operacji plikowych dla B-1002.
+Następnie: Get-Content artifacts/codex-backlog-r312-s25/pomiar.txt

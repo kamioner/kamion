@@ -16,7 +16,7 @@ def guard(event, args):
     for name in args[:2 if event == "os.rename" else 1]:
         if isinstance(name, (bytes, str)):
             p = Path(os.fsdecode(name)).resolve()
-            if any(p.is_relative_to(base) for base in shared) or p.is_relative_to(raw):
+            if (p.is_relative_to(root / "Data/Regions") and "generated" in p.parts) or any(p.is_relative_to(base) for base in shared) or p.is_relative_to(raw):
                 print("BLOCK", event, p, file=sys.__stderr__)
                 raise PermissionError(p)
 
