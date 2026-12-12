@@ -7236,3 +7236,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-bialystok-integ-s25 — audyt
 Plan PRG: 16 tras bazowych + 3 DW676 + 22 nowe. Brak lokalnych scen World.
 Dalej po zajęciu heavy: pwsh scripts/visual-qa.ps1 -Scene Boot -Tier High -Lighting clear -BuildTarget Win64
+
+Menu S25: +22 wiersze z etapem 0 poza D67, DW676 używa etapu 4. Wariant 16 aktywnych i 25 oczekujących.
+Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-region-catalog.py
