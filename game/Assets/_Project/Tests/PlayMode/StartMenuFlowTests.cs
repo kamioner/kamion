@@ -16,6 +16,73 @@ using UnityEngine.UI;
 
 namespace Game.Tests
 {
+    // Separate fixture so the flow tests' setup never clears unrelated control settings.
+    public class StartMenuProfileTests
+    {
+        [Test]
+        public void Reopen_ReadsAppliedProfile_WithoutPersistingLaunchOverrides()
+        {
+            const string light = StartMenuOptions.PrefLighting;
+            const string tier = QualityTiers.SavedTierKey;
+            const string fps = "diag.targetFps";
+            int? oldLight = PlayerPrefs.HasKey(light) ? PlayerPrefs.GetInt(light) : (int?)null;
+            int? oldCap = PlayerPrefs.HasKey(fps) ? PlayerPrefs.GetInt(fps) : (int?)null;
+            string oldTier = QualityTiers.SavedTier;
+            string activeTier = QualityTiers.Current;
+            int target = Application.targetFrameRate, sync = QualitySettings.vSyncCount;
+            try
+            {
+                PlayerPrefs.DeleteKey(light);
+                PlayerPrefs.DeleteKey(tier);
+                PlayerPrefs.DeleteKey(fps);
+                CheckMenu("High", 60, false); // A, synthetic hardware choice
+
+                PlayerPrefs.SetInt(light, 1);
+                PlayerPrefs.SetString(tier, "Low");
+                PlayerPrefs.SetInt(fps, 30);
+                CheckMenu("Low", 30, true);  // B
+                CheckMenu("High", 60, true); // C, effective values after launch flags
+                CheckMenu("Low", 30, true);  // next launch without flags
+                CheckMenu("Low", -1, true);  // uncapped or paced by VSync
+            }
+            finally
+            {
+                if (oldLight.HasValue) PlayerPrefs.SetInt(light, oldLight.Value); else PlayerPrefs.DeleteKey(light);
+                if (oldCap.HasValue) PlayerPrefs.SetInt(fps, oldCap.Value); else PlayerPrefs.DeleteKey(fps);
+                if (oldTier != null) PlayerPrefs.SetString(tier, oldTier); else PlayerPrefs.DeleteKey(tier);
+                QualityTiers.Apply(activeTier);
+                QualitySettings.vSyncCount = sync;
+                Application.targetFrameRate = target;
+            }
+        }
+
+        static void CheckMenu(string tier, int target, bool migrated)
+        {
+            Assert.IsTrue(QualityTiers.Apply(tier));
+            Application.targetFrameRate = target;
+            string lighting = migrated ? "lowsun" : "overcast";
+            for (int open = 0; open < 2; open++)
+            {
+                var menu = BootMenu.Create(null, StartMenuOptions.Load(), new List<(string, Action)> { ("A", () => { }) }, null);
+                try
+                {
+                    Assert.AreEqual($"[CONTROLS] menu-start scene=A light={lighting} tier={tier} fps={target}",
+                        menu.Options.StartLine("A"));
+                    Assert.AreEqual(migrated ? 1 : -1, PlayerPrefs.GetInt(StartMenuOptions.PrefLighting, -1));
+                    Assert.AreEqual(migrated ? "Low" : null, QualityTiers.SavedTier);
+                    Assert.AreEqual(migrated ? 30 : -1, PlayerPrefs.GetInt("diag.targetFps", -1));
+                    if (target == -1)
+                    {
+                        var buttons = menu.GetComponentsInChildren<Button>(true);
+                        Assert.AreEqual(buttons.Single(b => b.name == "60 FPS").image.color,
+                            buttons.Single(b => b.name == "30 FPS").image.color, "Neither cap should be highlighted");
+                    }
+                }
+                finally { UnityEngine.Object.DestroyImmediate(menu.gameObject); }
+            }
+        }
+    }
+
     /// <summary>Owner feel-test flow: start menu options, [CONTROLS] logging, settings (camera), return to the menu.</summary>
     public class StartMenuFlowTests
     {
