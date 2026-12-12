@@ -7259,3 +7259,6 @@ Dalej: git grep -n DeliveryAvailable -- game/Assets/_Project
 
 B-221: osobne pole, kwalifikacja i unieważnianie planów, ponowna kontrola wyboru.
 Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/NavTripTests.cs
+
+B-221: GIS 77 PASS, 67,61 s (gis.txt).
+Dalej: git grep -n SyntheticCargo -- game/Assets/_Project/Tests/PlayMode
