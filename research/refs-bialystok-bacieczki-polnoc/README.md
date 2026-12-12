@@ -61,3 +61,20 @@ ESTIMATED pozycje robocze EPSG:2180, azymut od północy siatki zgodnie z ruchem
 |773325|599167|55|wylot północny|
 |773156|597325|18|pętla, kamera techniczna|
 |772948|596650|34|wjazd od Produkcyjnej poza polem|
+
+## Runda 2
+
+**W polu nadal 0 potwierdzonych zdjęć ulicznych.** Manifest wzrósł z 39 do 69 pozycji. Wszystkie 30 nowych zdjęć to kontekst poza granicą. Nie przenosić ich geometrii na Lodową.
+
+### Co da się wykorzystać
+
+- SOURCED [C7516419, C7516587] W 2009 r. nad łąką widać jasne cylindry spięte pomostami, niższą halę i osobno komin w pasy przy ceglastych bryłach. Oba zdjęcia mają ten sam geotag 773046/596606, około 107 m od kamery wlotu 772948/596650. To punkt obserwacji. Nie ustawiać tam zbiorników ani przypisywać komina oczyszczalni. ESTIMATED do kontroli sylwety z południa. UNVERIFIED stan obecny i widok bramy 773016/596763.
+- SOURCED [C9924771, C128963490] Na Produkcyjnej widać spadek, serię smukłych lamp i przewody. Głazy i ażurowe ogrodzenie na drugim zdjęciu należą do otoczenia cmentarza. Nie używać tej furtki jako wzorca wjazdu przemysłowego.
+- SOURCED [C34607405] W Osowiczach za wschodnim szwem widać nierówną krawędź asfaltu, gruntowe pobocze, przewody i gniazdo na słupie. UNVERIFIED rodzaj i położenie ostrzeżenia na samej osi kafla. Geotag z extmetadata różni się od punktu geosearch (53.180811, 23.120546). Oba leżą za E.
+- SOURCED [M315711376615069, M111496044347413, M297681221901696, M765819660793649, PBF 305889466 i 29093583] Seria M pokazuje dolny ciąg Kleeberga–Maczka w obu kierunkach. Na dojeździe rosną ściany oporowe z zieloną krawędzią, pod stropem biegną rzędy ciepłych lamp. Do porównania wlotów użyć M111496044347413 i M751537372178886. To przejazd pod poprzeczną ulicą. Nie łączyć poziomów w grafie na podstawie przecięcia w planie. Kadry nie dokumentują skrętu na Produkcyjną. Zlecenie pozostaje wyłączone.
+
+### Zakres wyszukiwania i odtworzenie
+
+Mapillary Graph API, bbox WGS84 23.084,53.169–23.117,53.189 oraz pas południowy 23.080,53.162–23.120,53.1691 dały po 0 wyników. [Panoramax](https://api.panoramax.xyz/api/search?bbox=23.08,53.162,23.12,53.19&limit=100) również 0. KartaView v2 w promieniu 500 m przy 774830/597980, 774920/598650, 773150/597400, 774200/597380, 773040/596840 oraz 53.165/23.085 i 53.172/23.114 zwróciło puste listy. Flickr CC (4,5,9) dla Bacieczki, Osowicze i Lodowa Bialystok nie udostępnił w pobranym HTML weryfikowalnych kadrów. To ograniczenie metody. Openverse CC0/BY/BY-SA dla tych haseł i „oczyszczalnia Bialystok” doprowadził do materiałów Commons. Zdjęcia zweryfikowano w Commons przez geosearch wokół 53.175,23.1 i metadane plików.
+
+C oznacza miniatury Commons, nowe E/N z GPS extmetadata. M oznacza podglądy Mapillary 2048, computed_geometry w EPSG:2180, data UTC, compass_angle w stopniach bez korekty do północy siatki (odniesienie geograficzne lub magnetyczne UNVERIFIED). Do kalibracji sprawdzić GPS i kierunek. Licencje [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) i [4.0](https://creativecommons.org/licenses/by-sa/4.0/), autorzy i linki w manifeście. Tylko porównanie wizualne, bez pikseli i marek w grze. Arkusze commons.jpg i sheet.jpg w artifacts/research2-bialystok-bacieczki-polnoc-s25 odpowiadają kolejno ostatnim 5 rekordom C i 25 rekordom M, numeracja od zera.
