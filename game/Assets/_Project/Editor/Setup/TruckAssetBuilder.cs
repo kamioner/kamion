@@ -102,6 +102,7 @@ namespace Game.Editor.Setup
         {
             var ext = Json.Obj(Json.Parse(File.ReadAllText(Path.Combine(EditorTools.RepoRoot, ExtManifest))));
             var inn = Json.Obj(Json.Parse(File.ReadAllText(Path.Combine(EditorTools.RepoRoot, IntManifest))));
+            ValidateCabSources(inn);
             DrivingVehiclePrefabs.PinGuid(PrefabPath, DrivingVehiclePrefabs.TractorGuid);   // D84: DrivingLab.unity (git) references this prefab
             CopySources(ext, inn);
             ConfigureImporters();
@@ -342,6 +343,118 @@ namespace Game.Editor.Setup
             return t;
         }
 
+        // B-180: reviewed PNG bytes at b8f0a527e. Shared with check_export.py.
+        // Update only after reviewing a deliberate source re-export.
+        static readonly Dictionary<string, string> CabPngHashes = new Dictionary<string, string>
+        {
+            ["High/T_Cab_AO_LOD0.png"] = "bcd650b35863a68ffd4d689ae8ca4a7e09ce5697ebe1aa3f8d89541ca79e8e76",
+            ["High/T_Cab_AO_LOD1.png"] = "f7a9aa1892b2f273ef885856ac9f88f9361a499304af65698b2ae535646330e8",
+            ["High/T_Cab_AO_LOD2.png"] = "f46a72f6d338af63110bedb26294516f1bc604d7fe49919226e722445fd58f26",
+            ["High/T_Cab_Decal.png"] = "8b1a991c10c2519cca287a59778f4293258d3fa6806f9497f277c996febfc267",
+            ["High/T_Cab_Fabric_Detail.png"] = "593f63363a59afc338e0080f29c13e6567ff1b71f91844af6daf5cb7b009c6d1",
+            ["High/T_Cab_Fabric_Normal.png"] = "813503bee391832c92f1686e1262d60542f957050c9410e36b6a381e55d0cb54",
+            ["High/T_Cab_GlassGrime.png"] = "ccd9d6d3c5db408b0049f0cb8f1af4544e179e3ab550724f5a362e06467306b3",
+            ["High/T_Cab_Leather_Detail.png"] = "54b542082be0d3113e45259ee61462960b12515cd85b992f5e0fc53adf983cbb",
+            ["High/T_Cab_Leather_Normal.png"] = "26f58dfa43bf130fedf9bd9b8c9f78fd95d711c148e9db163a96b9ee31f956ad",
+            ["High/T_Cab_Metal_Detail.png"] = "6147d4941851e7da7b9f8bfc8a8f262dc50f77dcbbf9053daedcab2f7d7c4650",
+            ["High/T_Cab_Metal_Normal.png"] = "999fd7a3fcb68ddb04829af83d59f73fdfa4856776fdad1e2feaed1dbdb6d84f",
+            ["High/T_Cab_Plastic_Detail.png"] = "1d9a3c8584987f5a3e9cfab8bfd966e08958ad90fe91b78ca88f71c01c172a9b",
+            ["High/T_Cab_Plastic_Normal.png"] = "97d960f4bd3cfa4051cbcd57e01362992ef68eb005d35184f8e340668c5dc8ca",
+            ["High/T_Cab_Rubber_Detail.png"] = "e1becd9c55c14d83df70b039cdffb5a425847a5d9bf05180fa7312de7f72b29c",
+            ["High/T_Cab_Rubber_Normal.png"] = "5bd3692b5cb8605ad4fa5d0e47d36f3eb88fe582804bbbd3e08cea5c4f38d86e",
+            ["Low/T_Cab_AO_LOD0.png"] = "4161dfb10a6e0d828ede5a74f22e07dae62fd51e3563aca4a0aa7ea44f74a1b8",
+            ["Low/T_Cab_AO_LOD1.png"] = "8baef686b604b709ed0240f21ad9cc1cf8ad1c95e3fe7968e6a9ed93f6ec34e2",
+            ["Low/T_Cab_AO_LOD2.png"] = "2676b0b38220fba5bb15bd3b5581ca18918962b88f441a18ad673dcff67536b8",
+            ["Low/T_Cab_Decal.png"] = "fcd05c9167bcadc4f3b909b92cacfa8fa8f6259eb78d3623abf002f52d1ecfd3",
+            ["Low/T_Cab_Fabric_Detail.png"] = "5871ffa1371e8daa4a38c4c816e0f351daf6f96deaeab46a7cc0bc0c84dbc990",
+            ["Low/T_Cab_Fabric_Normal.png"] = "ed3f80f0253b00aad6c2ec078592d0ac4fa70072577cd6033b75d16a0c05caef",
+            ["Low/T_Cab_GlassGrime.png"] = "10e7336bc6a6800e099acd9a9cf578a7ad6de06ff385025d694ce0939f88c05b",
+            ["Low/T_Cab_Leather_Detail.png"] = "9d83af53b4ee05274328cebbce3bec83a038031dc389f48dd9e19b2b19af2fda",
+            ["Low/T_Cab_Leather_Normal.png"] = "0788c58221f835c0f0c450a5ef24621145b915623dad2dbfd59bb36b8760c780",
+            ["Low/T_Cab_Metal_Detail.png"] = "401da26528f3087c43543efcc3c3926ee9467405abfec46a8c7d3551099b1887",
+            ["Low/T_Cab_Metal_Normal.png"] = "f5da381d884c46763c1f5e23e240a921591d7c73b4d0882f55b5e1ac1ed15c62",
+            ["Low/T_Cab_Plastic_Detail.png"] = "b90caf029a5ea6ff9d73b8ba23b59c8caaaeb45c2aca6867af5856797f6be57c",
+            ["Low/T_Cab_Plastic_Normal.png"] = "b907a7201b24da9ea5c944937de4b6400fe6db7d2954314b4bc97dcbd3417d64",
+            ["Low/T_Cab_Rubber_Detail.png"] = "1f9c5727ebd0a32077b9544e859a09ca8215f8a5be33603650f844169b0582a0",
+            ["Low/T_Cab_Rubber_Normal.png"] = "e3ab19bf8943381fc5682ce29e8f3c5608e005d87c754e417683a78e0571f751",
+            ["Medium/T_Cab_AO_LOD0.png"] = "6686d530e849c375147e5942a424a6036ffb11a7792bce7faeb804f439a1e053",
+            ["Medium/T_Cab_AO_LOD1.png"] = "86e59ff72ab6d7b6b83898f94c7cb2f7651336f4a7b614b9c3e723a6144c0891",
+            ["Medium/T_Cab_AO_LOD2.png"] = "2676b0b38220fba5bb15bd3b5581ca18918962b88f441a18ad673dcff67536b8",
+            ["Medium/T_Cab_Decal.png"] = "3fc5f1b3748dc38c3a7ea326dc75778acd472595d6315cb8e13bf74fc9c196a6",
+            ["Medium/T_Cab_Fabric_Detail.png"] = "de48117a92f69f889fcc72e76ab93aeae61e63e5c47a5be41d93930c8646ca1b",
+            ["Medium/T_Cab_Fabric_Normal.png"] = "ced8d178aa6f0a65d13fd39ac8d72ca911189387cf31457dd2ff7cb24f10985d",
+            ["Medium/T_Cab_GlassGrime.png"] = "cd208aaf5b1f2d9e7860186f3b18bf320081aa5c36b0164376134916419d7b53",
+            ["Medium/T_Cab_Leather_Detail.png"] = "689cecca8ddfa04a612125e1dc3cb81a7af028a2040ff0057eafbae88b60f1b9",
+            ["Medium/T_Cab_Leather_Normal.png"] = "ef40ad01f7af5f356671a2bacc1745b3962c76d4af0c2a093ee0c9c8fed4c87f",
+            ["Medium/T_Cab_Metal_Detail.png"] = "af77505ada9c21ee2c446082fcbe250cc8ff4f79233e18f3b44d51f225d4cb6a",
+            ["Medium/T_Cab_Metal_Normal.png"] = "038887a4ec3ac38522287b03f8d1af772cb57f05c7a9b6de07b1d2ea98b7084d",
+            ["Medium/T_Cab_Plastic_Detail.png"] = "3571ee144facecf364b045808e805f13359e794a17ea12b941cbdc68051a0837",
+            ["Medium/T_Cab_Plastic_Normal.png"] = "de820cdbe341dc5680397c048ba39138bded933c1737f410bf2fed135ebd26e7",
+            ["Medium/T_Cab_Rubber_Detail.png"] = "9fc8bfa5cc10b7d4bfb5bd3cf7863b5c1db450ac76b64229e58bebb361d8ae87",
+            ["Medium/T_Cab_Rubber_Normal.png"] = "e512aba902e706d6085a4e4f70c3c6d7b2941052c8d0c5790247c6dce47de65c",
+        };
+
+        const string CabTextures = "art-source/truck/interior/export/textures";
+
+        static string CabAoKey(string tier) =>
+            $"{(tier == "Low" ? "Medium" : tier)}/T_Cab_AO_LOD{TruckVisualRig.InteriorLodFor(tier)}.png";
+
+        static string CabGrimeKey(string tier) => $"{tier}/T_Cab_GlassGrime.png";
+
+        static void ValidateCabBytes(string root)
+        {
+            var errors = new List<string>();
+            using var sha = System.Security.Cryptography.SHA256.Create();
+            foreach (var pair in CabPngHashes)
+            {
+                string path = Path.Combine(root, pair.Key);
+                using var stream = File.OpenRead(path);
+                string hash = BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "");
+                if (!string.Equals(hash, pair.Value, StringComparison.OrdinalIgnoreCase))
+                    errors.Add(pair.Key);
+            }
+            if (errors.Count != 0)
+                throw new InvalidDataException($"Cab PNG SHA-256 mismatch in {root}: " + string.Join(", ", errors));
+        }
+
+        // Reject bad inputs before CopySources can change textures used by existing materials.
+        static void ValidateCabSources(Dictionary<string, object> inn)
+        {
+            void RequirePath(string role, object value, string key)
+            {
+                if (Json.Str(value) != $"{CabTextures}/{key}")
+                    throw new InvalidDataException($"{role}: got {value}, expected {CabTextures}/{key}");
+            }
+
+            if (Json.Str(inn["textures_root"]) != CabTextures)
+                throw new InvalidDataException("Expected cab textures_root " + CabTextures);
+            var glass = Json.Obj(Json.Obj(inn["materials"])["MI_Cab_Glass"]);
+            foreach (var tier in Tiers)
+            {
+                foreach (string lod in new[] { "LOD0", "LOD1", "LOD2" })
+                {
+                    var atlas = Json.Obj(Json.Obj(Json.Obj(inn["lods"])[lod])["ao_atlas"]);
+                    RequirePath($"{lod}/{tier}/_AO", Json.Obj(atlas[tier])["path"], $"{tier}/T_Cab_AO_{lod}.png");
+                }
+                if (glass.TryGetValue("textures", out var maps) && Json.Obj(maps).TryGetValue(tier, out var entry)
+                    && Json.Obj(entry).TryGetValue("grime", out var grime))
+                    RequirePath($"MI_Cab_Glass/{tier}/_GrimeMap", grime, CabGrimeKey(tier));
+            }
+            ValidateCabBytes(Path.Combine(EditorTools.RepoRoot, CabTextures));
+        }
+
+        static Texture2D CabMask(Shader shader, string property, string key)
+        {
+            string path = $"{SrcInt}/Textures/{key}";
+            int index = shader.FindPropertyIndex(property);
+            if (index < 0 || shader.GetPropertyType(index) != ShaderPropertyType.Texture
+                || shader.GetPropertyTextureDimension(index) != TextureDimension.Tex2D
+                || !(AssetImporter.GetAtPath(path) is TextureImporter importer)
+                || importer.sRGBTexture || importer.textureType != TextureImporterType.Default)
+                throw new InvalidDataException($"{shader.name}/{property}: expected linear 2D mask {path}");
+            return Tex<Texture2D>(path);
+        }
+
         static Material Mat(string dir, string name, Shader shader)
         {
             string p = $"{dir}/{name}.mat";
@@ -363,6 +476,11 @@ namespace Game.Editor.Setup
             var display = Shader.Find("Kamion/Cab Display");
             var lit = Shader.Find("Universal Render Pipeline/Lit");
             if (ext == null || glass == null || cab == null || display == null) throw new InvalidOperationException("truck shaders not compiled (Kamion/Truck Exterior, Truck Glass, Cab Interior)");
+            // CopySources can skip files by timestamp. Check actual copies and resolve ALL tiers before Mat mutates assets.
+            ValidateCabBytes(Path.Combine(EditorTools.ProjectRoot, SrcInt, "Textures"));
+            var masks = Tiers.ToDictionary(t => t, t => (
+                ao: CabMask(cab, "_AO", CabAoKey(t)),
+                grime: CabMask(glass, "_GrimeMap", CabGrimeKey(t))));
             Directory.CreateDirectory(Path.Combine(EditorTools.ProjectRoot, ResDir));
             var sets = new Dictionary<string, TruckMaterialSet>();
             foreach (var tier in Tiers)
@@ -462,13 +580,11 @@ namespace Game.Editor.Setup
                 mp.SetFloat("_Metallic", 1f); mp.SetFloat("_Smoothness", 0.93f);
                 Add("MI_Ext_MirrorProbe", mp);
 
-                // Interior: tier = LOD (High LOD0, Medium LOD1, Low LOD2); AO atlas of that LOD at the tier size.
-                int il = TruckVisualRig.InteriorLodFor(tier);
                 string it = $"{SrcInt}/Textures/{tier}";
                 // AO atlas no smaller than Medium (1024): the LOD0 atlas is packed for 4096, and at the Low 512 the thin
                 // islands (A-pillar trim, steering-wheel rim) fall into the black gutter - review r4 L1, Low cab-dash
                 // overcast < 3 %: 12.1 % of the frame (512) vs 2.1 % (1024). Cost on Low: +0.26 MB (ASTC 8x8 with mips).
-                var ao = Tex<Texture2D>($"{SrcInt}/Textures/{(tier == "Low" ? "Medium" : tier)}/T_Cab_AO_LOD{il}.png");
+                var ao = masks[tier].ao;
                 foreach (var slot in new[] { "Plastic", "Leather", "Fabric", "Rubber", "Metal" })
                 {
                     var m = Mat(dir, "MI_Cab_" + slot, cab);
@@ -492,7 +608,7 @@ namespace Game.Editor.Setup
                 Add("MI_Cab_Decal", dec);
                 var cg = Mat(dir, "MI_Cab_Glass", glass);
                 cg.SetFloat("_UseVertexColor", 1f); cg.SetFloat("_Opacity", 0.06f); cg.SetFloat("_Smoothness", 0.95f);
-                cg.SetTexture("_GrimeMap", Tex<Texture2D>($"{it}/T_Cab_GlassGrime.png"));
+                cg.SetTexture("_GrimeMap", masks[tier].grime);
                 // Cluster cover glass: no grime - the haze texture over the screen read as a grey noisy slab (review r3 C1).
                 cg.SetFloat("_Grime", 0f);
                 cg.renderQueue = (int)RenderQueue.Transparent;

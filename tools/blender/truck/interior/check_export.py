@@ -11,7 +11,9 @@ channel layouts and power-of-two square sizes, including AO. Each exported LOD m
 in cab-local space, within 1 mm on each axis. Exit code 1 on any failure.
 """
 import argparse
+import hashlib
 import json
+import re
 import os
 from pathlib import Path
 import sys
@@ -57,7 +59,14 @@ def compare_anchors(anchors_by_lod, reference_names):
     return errors
 
 
-def check_texture(label, path, size, expected, layouts, errors, *, allow_missing_size=False):
+def cab_png_hashes():
+    # Keep one pinned reference outside the export being validated, including for custom manifests.
+    builder = Path(REPO) / "game/Assets/_Project/Editor/Setup/TruckAssetBuilder.cs"
+    table = builder.read_text(encoding="utf-8").split(" CabPngHashes =", 1)[1].split("};", 1)[0]
+    return dict(re.findall(r'\["([^"]+)"\]\s*=\s*"([0-9a-f]{64})"', table))
+
+
+def check_texture(label, path, size, expected, layouts, errors, hashes, *, allow_missing_size=False):
     if not isinstance(path, str) or not path:
         errors.append(f"{label}: missing or invalid path; expected {expected}")
         return False
@@ -67,6 +76,12 @@ def check_texture(label, path, size, expected, layouts, errors, *, allow_missing
     try:
         with source.open("rb") as stream:
             header = stream.read(29)
+            digest = hashlib.sha256(header)
+            for block in iter(lambda: stream.read(65536), b""):
+                digest.update(block)
+            key = f"{expected.parent.name}/{expected.name}"
+            if digest.hexdigest() != hashes.get(key):
+                errors.append(f"{label}: {path}: SHA-256 differs from pinned source {key}")
     except OSError as exc:
         errors.append(f"{label}: {path}: {exc.strerror}")
         return False
@@ -95,6 +110,7 @@ def check_texture(label, path, size, expected, layouts, errors, *, allow_missing
 
 
 def check_textures(manifest, errors):
+    hashes = cab_png_hashes()
     root = Path(REPO) / manifest["textures_root"]
     materials = manifest.get("materials", {})
     slots = {
@@ -114,12 +130,12 @@ def check_textures(manifest, errors):
                 implicit_grime = role == "grime" and role not in entry
                 path = str(expected) if implicit_grime else entry.get(role)
                 count += check_texture(f"{slot}/{tier}/{role}", path, entry.get("size"),
-                                       expected, layouts, errors, allow_missing_size=implicit_grime)
+                                       expected, layouts, errors, hashes, allow_missing_size=implicit_grime)
     for lod, info in sorted(manifest["lods"].items()):
         for tier in TIERS:
             entry = info.get("ao_atlas", {}).get(tier, {})
             count += check_texture(f"{lod}/{tier}/ao_atlas", entry.get("path"), entry.get("size"),
-                                   root / tier / f"T_Cab_AO_{lod}.png", (0, 2), errors)
+                                   root / tier / f"T_Cab_AO_{lod}.png", (0, 2), errors, hashes)
     print(f"CHECK textures: {count} PNG files read")
 
 
