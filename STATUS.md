@@ -7253,3 +7253,6 @@ Następny krok: New-Item -ItemType Directory -Force artifacts/s25-g3-anulowanie-
 
 B-222 | Raport i 6 scenariuszy w artifacts/s25-g3-anulowanie-gps/WYNIKI.md. Odbiór Win64 UNVERIFIED, lider potrzebuje #12 na izolowanym profilu.
 Następny krok: Get-Content artifacts/s25-g3-anulowanie-gps/WYNIKI.md -Encoding utf8
+
+B-218 | Sprawdzono instrukcję i ADR 0264/0283. W worktree brak Kamion.exe i build-id.json. Próby 0/12.
+Następny krok: git grep -n -E 'ParkingBrake|Neutral|Throttle' c4ba86cd503d -- game/Assets/_Project/Input/DrivingActionCatalog.cs
