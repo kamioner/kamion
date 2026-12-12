@@ -7259,3 +7259,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - codex-g-odbior-s25 — TrailerAssetBuilder exit 0, oba cienie PASS, mapa 1/1, finał 6+2 FAIL
 - Następny krok pod heavy Get-Content artifacts/codex-g-odbior-s25/final/*Mode.txt
+
+- codex-g-odbior-s25 raport WYNIKI.md, 8 bazowych FAIL, 82 PNG obejrzane.
+- Następny krok lidera pod heavy pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.StartClearanceTests
