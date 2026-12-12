@@ -22,7 +22,7 @@ def test_b151_left_edge(monkeypatch):
         net = nets[tile.id]
         crossing, = [x for x in seams.crossings(tile, pairs[0][2], net) if x.osm_way == 251431118]
         params = crossing.params
-        chain, = [c for c in net.chains if c.id == crossing.geo["taper"]["chain"]]
+        chain, = [c for c in net.chains if c.id == crossing.chain]
         end = min((0, -1), key=lambda i: np.linalg.norm(chain.line.p[i] + tile.origin - cut))
         axis = (chain.line.p[end] + tile.origin - cut) @ normal
         sec = net.sec_list[int(chain.sec_idx[end])]
@@ -30,8 +30,9 @@ def test_b151_left_edge(monkeypatch):
         direction = int(chain.dirn[end])
         lines = seams.MK.edge_lines(sec, hw, direction, chain.edge_line_spacing_delta_at(chain.line.s[end]))
         paint = sorted(axis + direction * float(lat) for lat, kind in lines if kind == "P-7b")
-        print(tile.id, axis, hw, paint, sec.lane_edges_at(hw))
+        assert direction in (-1, 1)
         assert axis == pytest.approx(-0.875, abs=0.002)
+        assert np.dot(chain.line.t[end] * direction, [normal[1], -normal[0]]) > 0.99999
         assert hw == pytest.approx(4.975)
         assert paint == pytest.approx([-3.22, 3.78], abs=0.002)
         assert sec.lanes == 2
@@ -40,4 +41,4 @@ def test_b151_left_edge(monkeypatch):
         left, right = ("L", "P") if pairs[0][2]["normal_ab"][1] > 0 else ("P", "L")
         assert axis + params[f"krawędź asfaltu {left} [m od osi]"][0] == pytest.approx(4.60, abs=0.002)
         assert axis - params[f"krawędź asfaltu {right} [m od osi]"][0] == pytest.approx(-5.90, abs=0.002)
-        assert seams.ST.shoulder_at(chain, "R" if direction > 0 else "L", end)[:2] == pytest.approx([0.05, 1.0])
+        assert seams.ST.shoulder_at(chain, "R" if direction > 0 else "L", end) == pytest.approx([0.05, 1.0])
