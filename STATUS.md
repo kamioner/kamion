@@ -7309,3 +7309,6 @@ Gotowe 15 kart w artifacts/codex-game-triage6-s25/zadania. Pliki istniejące i n
 Następny krok — Get-ChildItem artifacts/codex-game-triage6-s25/zadania/*.md | Measure-Object
 Zweryfikowano 15 ID, 105 par bez kolizji i 36 ścieżek. Raport i dowody w artifacts/codex-game-triage6-s25.
 Następny krok lidera — git diff --stat 556f1c590 codex-game-triage6-s25
+
+B-214 · main 37ae4ff05, menu zgodne z #12. Sonda offline A/B/C 12/12, VSync i bez limitu 0/4 (30 zamiast -1).
+Następnie po poprawce: pwsh artifacts/codex-g6-profil-startowy-s25/probe.ps1
