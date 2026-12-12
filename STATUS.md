@@ -7335,3 +7335,5 @@ B-246 — przed zmianą oba warianty PASS, 21 kontroli. Stara miara wyznacza kie
 Następny krok — dotnet test tools/physics-runner -c Release --filter FullyQualifiedName~HillStartCrossSlopeTests
 B-246 — kontrola potwierdziła 0 kontra 0,08 m. Dodano pięć przypadków, w tym obrót i ruch boczny.
 Następny krok — dotnet run -c Release --project tools/physics-runner/Runner -- --only launch_6pct_uphill_comb
+B-246 — launch_rollback_m, próg nadal 0,05 m. Pusty 1,9942 mm, 40 t 2,4539 mm. 21/21 PASS.
+Następny krok — dotnet test tools/physics-runner -c Release
