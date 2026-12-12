@@ -7406,3 +7406,6 @@ Następny krok lidera — git diff 926394992^ codex-g11-readme-s25 -- dist/windo
 
 codex-game-triage12-s25 — przejrzano 11 raportów i identyfikatory 165 kart. Z 253 numerów pozostaje 88 przed filtrem stanu i zależności.
 Następny krok — git log -10 --oneline -- scripts/package-windows.py tools/pcperf/pacing_attribution.py
+
+Fala 12 — 15 kart, w tym 1 otwarte wdrożenie, 8 uzupełnień i 6 rezerw. Nie zmieniano gry.
+Następny krok — git diff HEAD^ HEAD --check
