@@ -7348,3 +7348,6 @@ Następny krok po dopisaniu regresji: dotnet test tools/physics-runner/Tests/Tes
 
 B-143 | Dodane testy EditMode progu, chłodzenia i obu startów. .NET CoolantModelTests 6/6 PASS.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-143 | GIS 77/77, wyodrębnione przypadki NUnit offline 3/3. Dowody w artifacts/codex-g8-temperatura-s25. VQA i Win64 UNVERIFIED.
+Następny krok lidera po sprawdzeniu PHONE_RUN i zajęciu slotu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
