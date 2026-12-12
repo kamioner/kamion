@@ -4,3 +4,5 @@ Dalej: uv run --no-project python research/refs-pojazdy/commons.py
 Dalej: Get-ChildItem Data/raw/refs/refs-pojazdy/*.json
 3. Przejrzano plansze, sprawdzono opisy 4×2 i lokalizacje w Commons. Manifest i lokalny indeks dla artystów gotowe.
 Dalej: uv run --no-project python research/refs-pojazdy/commons.py
+4. Audyt czterech archiwalnych kamer, sześć zadań i raport WYNIKI.md. Testy GIS 77/77.
+Dalej: Start-Process Data/raw/refs/refs-pojazdy/index.html
