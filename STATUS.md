@@ -7418,3 +7418,6 @@ Następnie popraw sync_city i uruchom cmd /c C:\Users\matma\Documents\Claude\kam
 
 B-1004/1007: walidacja ID i etapu przed rejestracją. 8/8 nowych testów i budżety OK. 274 OK, 1 błąd seams odtworzony na pierwotnym teście (indeks 24).
 Następnie lider sprawdza styki: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py::test_city_membership_and_seams
+
+B-133 — test-agent-worktree.ps1 sprawdza skróty, lecz tworzy worktree. Próba wyizolowanego bloku bez źródeł pokazuje tylko licznik dla materiałów.
+Następny krok po wydzieleniu funkcji i dodaniu testu: pwsh -NoProfile -File tests/scripts/test-g12-material-copy.ps1
