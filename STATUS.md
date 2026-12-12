@@ -7330,3 +7330,6 @@ Dalej: Get-ChildItem artifacts/codex-game-triage7-s25/zadania/*.md
 
 Triage7 | Karty e50d1cdc0, raport i log. Zgodność SHA 17 plików w katalogu dowodów. Unity i PNG poza triage.
 Dalej: git diff --stat 85a82251a codex-game-triage7-s25
+
+B-009 DK65-01: ADR 0358, kopia wejść i KRTG (20966 B) w artifacts/codex-g7-skrajnia-s25. Brak prefabu TRAKT.
+Dalej: dotnet test tools/nav-runner/Tests --filter FullyQualifiedName~NavTruckLimitsTests
