@@ -7345,3 +7345,6 @@ Następnie: rg -n 'CycleTrip|SwitchRegion' game/Assets/_Project/UI/Navigation
 
 B-220 | Regresja PlayMode cyklu mapy i utrzymania celu przez szwy do s8-05. Bez korekty sekwencji.
 Następnie pod slotem heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter FullMapS8FromIndustrialC
+
+B-220 | 165 testów offline OK, w tym 4 zestawy GIS. Log lidera bez pełnej listy scen.
+Następnie po PHONE_RUN i slotach: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter FullMapS8FromIndustrialC
