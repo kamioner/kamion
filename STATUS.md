@@ -7343,3 +7343,5 @@ B-161 | Baza 5f339cafc69b. GPS i nav.trip bez księgowania. Kryteria 1–8 z dok
 Dalej: git status --short -- game/Assets/_Project/Gameplay/DeliveryLedger.cs
 B-161 | Jeden plik profilu z saldem otwarcia i opcjonalną wypłatą na D. Zapis po Flush(true) przez File.Replace.
 Dalej: pwsh -NoProfile -Command 'Add-Type -Path game/Assets/_Project/Gameplay/DeliveryLedger.cs'
+B-161 | Add-Type OK. Dodano 5 testów NUnit, w tym rzeczywisty RouteTracker i błąd zapisu.
+Dalej: dotnet build artifacts/codex-g8-rozliczenie-s25/Probe.csproj
