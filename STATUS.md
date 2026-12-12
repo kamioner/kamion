@@ -7385,3 +7385,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b248-powietrze
 
 B-248 | GIS 76 PASS, test_base_m_is_the_measured_median 1,37 vs 1,5 m poza zakresem.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b248-powietrze
+
+B-248 | PlayMode Win64 3/3 na 4855354a9, 141,86→307,62 s, 13,964/14,155 m. Slot oddany. VQA i player UNVERIFIED.
+Dalej po udostępnieniu TRAKT i sprawdzeniu PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b248-powietrze
