@@ -7399,3 +7399,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-253: 19/19 testów CLI przeszło. GIS 76/77, test_base_m_is_the_measured_median 1,37 vs 1,50 m.
 Następnie: Get-Content artifacts/codex-g11-porownanie-s25/budget.log
+
+B-253: raport i trzy logi skopiowane do artifacts/codex-g11-porownanie-s25. GIS do osobnej weryfikacji lidera.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median
