@@ -480,6 +480,8 @@ def _unique_mapillary_object(pairs):
 def _read_mapillary_manifest():
     path = raw(f"Data/raw/mapillary/{REGION}/manifest.jsonl")
     by_id = {}
+    invalid_pano_ids = set()
+    diagnostics = []
     try:
         with path.open("rb") as source:
             for line_number, line in enumerate(source, 1):
@@ -489,8 +491,16 @@ def _read_mapillary_manifest():
                     record = json.loads(line.decode("utf-8"), object_pairs_hook=_unique_mapillary_object)
                     if not isinstance(record, dict):
                         raise ValueError("expected a JSON object")
-                    directional = _mapillary_directional(record)
                     photo_id = record.get("id")
+                    if "is_pano" in record and not isinstance(record["is_pano"], bool):
+                        diagnostics.append(
+                            f'"{path}" at line {line_number}: Mapillary ID "{photo_id}": '
+                            "is_pano must be a JSON boolean"
+                        )
+                        if type(photo_id) in (str, int):
+                            invalid_pano_ids.add(str(photo_id))
+                        continue
+                    directional = _mapillary_directional(record)
                     if not directional and type(photo_id) not in (str, int):
                         continue
                     if type(photo_id) not in (str, int):
@@ -517,8 +527,10 @@ def _read_mapillary_manifest():
                 by_id.setdefault(record["id"], []).append((line_number, record))
     except OSError as error:
         raise MapillaryManifestError(f'"{path}": {error.strerror or error}') from error
-    references, excluded, diagnostics = [], [], []
+    references, excluded = [], []
     for photo_id, entries in by_id.items():
+        if photo_id in invalid_pano_ids:
+            continue
         _, first = entries[0]
         if any(record != first for _, record in entries[1:]):
             lines = ", ".join(str(line_number) for line_number, _ in entries)
