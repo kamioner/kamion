@@ -1,0 +1,8 @@
+wgpy.cmd -B -m pytest -q -ra tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+..........................................s.........................s... [ 93%]
+.....                                                                    [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\gis\test_world_v31.py:42: world instances not built (Data/raw is gitignored)
+SKIPPED [1] tests\gis\test_hero_bridge.py:138: world chunks not generated here
+75 passed, 2 skipped in 91.25s (0:01:31)
+exit=0 seconds=92.4424508
