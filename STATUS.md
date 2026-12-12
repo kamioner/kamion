@@ -7422,3 +7422,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-bialystok-p
 
 S25 odzyskano 60 JSON w recovery/ref, zgodność 768/768 wpisów GLB High/Low z sumami ekip. Patch w C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty-s25, bez zapisu do katalogów generated projektu. W kolejce heavy.
 Dalej: git apply --check C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty-s25/manifesty.patch
+
+S25 build_region offline dla 6/6 kafli. 36/36 zgodnych SHA w regions.csv. Patch z 60 plikami bez usunięć, bez zapisu w docelowym generated. Trwa oczekiwanie heavy.
+Dalej: git apply --check artifacts/codex-bialystok-produkty-s25/manifesty.patch
