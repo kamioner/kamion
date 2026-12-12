@@ -31,7 +31,13 @@ def test_city_membership_and_seams():
     for rid in active:
         assert (ROOT / "Data/Regions" / rid / "generated/world_manifest.json").stat().st_size
     with export["OUT"].open(encoding="utf-8") as stream:
-        assert list(csv.reader(stream))[1:] == [list(row) for row in export["seams"](city)]
+        rows = list(csv.reader(stream))[1:]
+        assert rows == [list(row) for row in export["seams"](city)]
+    # Solniczki now has a graph. A shared side alone does not verify a drivable link.
+    north, south = "bialystok-dojlidy-gorne", "bialystok-dojlidy-solniczki"
+    if {north, south}.intersection(pending):
+        missing = north if not (ROOT / "Data/Regions" / north / "roads.graph.json").exists() else ""
+        assert [north, "S", south, "UNVERIFIED", missing] in rows
 
 
 def test_city_registration_requires_manifest_and_both_scenes(tmp_path):
