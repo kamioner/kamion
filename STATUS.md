@@ -7431,3 +7431,5 @@ Scalono main 677ac1b29 do gałęzi zadania. Zachowano oba wpisy STATUS.
 Dalej pod heavy: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Lighting clear -BuildTarget Win64
 Integracja main 217dbf1ec do gałęzi zadania. Zachowano obie historie.
 Dalej pod heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+WORLD_MEMORY z 11 importów Win64. Limit PC bez zmian. Katalog 81, bez dodawania kandydatów przy aktualizacji pamięci.
+Dalej pod heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
