@@ -7330,3 +7330,7 @@ Dalej: Get-ChildItem artifacts/codex-game-triage7-s25/zadania/*.md
 
 Triage7 | Karty e50d1cdc0, raport i log. Zgodność SHA 17 plików w katalogu dowodów. Unity i PNG poza triage.
 Dalej: git diff --stat 85a82251a codex-game-triage7-s25
+
+### codex-g7-latarnie-s25 · B-094
+Oba lamp_rows.json bez różnic względem 2c0bcbfce. Brak Tractor4x2_TRAKT.prefab, VQA UNVERIFIED.
+Następny krok: `rg -n -m 2 --max-columns 180 lamp_double_10m Data/Regions/bialystok-maczka/generated/world_manifest.json`
