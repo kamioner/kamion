@@ -48,3 +48,19 @@ E/N w metrach, azymut od północy siatki zgodnie z ruchem wskazówek zegara.
 |773639|600949|128|rozjazd L10|
 |774923|601127|285|leśna oś z E|
 |773173|601343|127|wjazd N 1150529199|
+
+## Runda 2
+
+**12.12.2026 • 0/30 zdjęć ulicznych w polu.** Wzmianka o braku zdjęć powyżej dotyczy pierwszej rundy. Wszystkie pięć nowych kadrów to porównania spoza pola. Nie potwierdzają wyglądu Leńc ani dostępu do posesji.
+
+SOURCED [rejestr zapytań](../../artifacts/research2-bialystok-bacieczki-lence-s25/WYNIKI.md). Mapillary i Panoramax zwróciły puste listy. KartaView tym razem odpowiedziało poprawnie, także dla zjazdów L26. Wyszukiwanie nazw w serwisach Flickr i Openverse nie dało potwierdzonych ujęć lokalnych.
+
+|SOURCED • obejrzane porównania|ESTIMATED • zastosowanie|
+|---|---|
+|R2-01 i R2-02, Nowe Aleksandrowo. Na obu zdjęciach lampy są na słupach z przewodami. Przy ogrodzeniach widać różne kolory kostki.|Warianty słupów i zjazdów dla zabudowy zwartej. Nie przenosić chodników na L25–30 bez potwierdzenia.|
+|R2-03, Nowe Aleksandrowo. Gęste pionowe sztachety i murowane słupki zasłaniają podwórze.|Wzór przesłonięcia posesji. Szerokość i sposób otwierania bramy UNVERIFIED.|
+|R2-04 i R2-05, Podleńce i widok ku Letnikom. Widać przerwy między domami, zieleń i pasy odsłoniętej gleby.|Dla L01–12 sprawdzić widok przez polanę. Zachować przerwy wynikające z orto. R2-04 przydatne do pobocza asfaltu, nie do materiału drogi gruntowej.|
+
+Miniatury zmniejszono i zapisano jako PNG. Wyłącznie referencje. R2-01/02/04/05 © Krzysztof Kundzicz [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), R2-03 © Kedzio89r [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Linki do oryginałów w manifest.csv. E/N z GPS aparatu w metadanych Commons po transformacji do EPSG:2180, zaokrąglone do metra. Kierunki z nazw plików, odniesienie północy nieznane.
+
+**Priorytet dogrywki** — od kamery 774086 / 599474 / 60° obejrzeć osobno obie strony drogi przy L26. Dla każdej odnogi potrzebne są widoki krawędzi zjazdu, znaków i miejsca do zawracania. Na północy od 773639 / 600949 / 128° sprawdzić rozjazd i obie bramy z [P]. Przejazd HGV i oba zlecenia pozostają UNVERIFIED.
