@@ -7291,3 +7291,6 @@ Dalej: git grep -n SeamReady -- game/Assets/_Project/World
 
 Bramki GIS 77/77 w 75,01 s. Log w budzety.md.
 Dalej: git ls-files game/Assets/_Project/Tests/EditMode/*Closure*
+
+Fala 5 gotowa. 15 kart, 35 rozłącznych ścieżek, 0 powtórzeń z fal 1–4. Raport w artifacts/codex-game-triage5-s25/WYNIKI.md.
+Dalej: git diff --stat 51f25cb5c codex-game-triage5-s25
