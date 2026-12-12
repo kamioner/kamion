@@ -7268,3 +7268,6 @@ Dalej: pwsh -File artifacts/bialystok-dojlidy-solniczki/world.ps1
 
 bialystok-dojlidy-solniczki — po dachach 77/77, 21 błędów także bez regionu, 5 integracyjnych. Zweryfikowane SHA obu LOD, 247 plików.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/bialystok-dojlidy-solniczki/verify.py
+
+bialystok-dojlidy-solniczki — ADR 0380 i raport gotowe. Odbiór częściowy, szew N i Unity u lidera.
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/bialystok-dojlidy-solniczki/verify.py
