@@ -7412,3 +7412,5 @@ Następnie: Get-Content artifacts/codex-backlog-r312-s25/pomiar.txt
 
 R312 — raport gotowy, B-1007–1010, cztery różne pliki. Lider: przegląd B-1002 i B-1010.
 Następnie: Get-Content artifacts/codex-backlog-r312-s25/WYNIKI.md
+odbior-bialystok-dojlidy-solniczki-s25 — 81 PASS, 1 FAIL CSV szwów przed generacją
+Następnie: pwsh artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialystok-dojlidy-solniczki -Root .
