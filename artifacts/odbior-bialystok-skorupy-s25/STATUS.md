@@ -6,3 +6,5 @@ Szwy offline 31 dróg, 0 FAIL, 0 UWAGA, 6 przejść. Bez Unity.
 Dalej: Get-Content scripts/export-route.py
 Eksport izolowany 1308 → 1309 punktów. Koniec 1,699 m poza N.
 Dalej: pwsh artifacts/odbior-bialystok-skorupy-s25/pairs.ps1
+Obejrzano O06, O05 i O11. O05 wymaga kontroli przy wyspie.
+Dalej: Get-Content artifacts/odbior-bialystok-skorupy-s25/seams.md
