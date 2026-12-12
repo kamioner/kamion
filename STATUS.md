@@ -7445,3 +7445,5 @@ Następny krok lidera: Get-Content artifacts/codex-backlog-r313-s25/WYNIKI.md
 
 G13 kadry — brak pełnego testu B-125. Manifest zawiera 117 wpisów, 56 wzmianek JPG i 24 kadry Jaroszówki bez ścieżki.
 Następny krok: git diff -- tests/gis/test_wave13_kadry.py tools/refs/wave13_kadry.py
+G13 — dodano CLI SHA-256 i syntetyczny test z dwoma kopiami, innym plikiem i brakiem.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave13_kadry.py
