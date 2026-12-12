@@ -7318,3 +7318,6 @@ Dalej: rg -n 'rim_wear|leather_wheel' tools/blender/truck/interior/build_interio
 
 B-066 | Maska chwytu i podgląd Cycles. LOD0 przy neutralnym detalu 10/2/12 = 0.257/0.324/0.580. LOD2 = 0.250/0.318/0.580.
 Dalej: & 'C:/Program Files/Blender Foundation/Blender 4.2/blender.exe' -b --factory-startup --python-exit-code 1 --python artifacts/codex-g6-chwyt-kierownicy-s25/probe.py -- export
+
+B-066 | 3b018e1bc. 77 PASS po zmianie. check_export PASS z przypiętym AO, próbny AO FAIL SHA. VQA/Win64 UNVERIFIED, brak prefabu. Raport i PNG w artifacts/codex-g6-chwyt-kierownicy-s25.
+Dalej: & 'C:/Program Files/Blender Foundation/Blender 4.2/blender.exe' -b --factory-startup --python-exit-code 1 --python tools/blender/truck/interior/check_export.py -- --manifest artifacts/codex-g6-chwyt-kierownicy-s25/export/pinned.json
