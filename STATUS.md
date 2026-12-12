@@ -7412,3 +7412,6 @@ Następnie: Get-Content artifacts/codex-backlog-r312-s25/pomiar.txt
 
 R312 — raport gotowy, B-1007–1010, cztery różne pliki. Lider: przegląd B-1002 i B-1010.
 Następnie: Get-Content artifacts/codex-backlog-r312-s25/WYNIKI.md
+
+Szwy S25 po git merge main (938b19e76). Raport integ2 zawiera 11 FAIL na 5 parach.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-bialystok-seams.py
