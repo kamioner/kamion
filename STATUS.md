@@ -7304,3 +7304,7 @@ Następny krok — Get-Content artifacts/codex-regen-generatory-s25/knyszyn-w.gi
 ### codex-regen-generatory-s25 · knyszyn
 build_region FAIL KeyError: 'datasets'
 Następny krok — Get-Content artifacts/codex-regen-generatory-s25/knyszyn.region.log -Tail 15
+
+### codex-regen-generatory-s25 · knyszyn
+High 64 GLB, 612015668 B, SHA błędy 0. Budżety 77 passed in 81.49s (0:01:21). GIS 1 failed, 370 passed, 2 skipped in 1179.57s (0:19:39) PATCH OK
+Następny krok — Get-Content artifacts/codex-regen-generatory-s25/knyszyn.gis.log -Tail 12
