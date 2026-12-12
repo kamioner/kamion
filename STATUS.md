@@ -7354,3 +7354,7 @@ Fala 9 | 15 kart, 7 S i 8 M. Wspólne pliki administracyjne poza zakresem kodu.
 Następnie uruchom Get-ChildItem artifacts/codex-game-triage9-s25/zadania/*.md
 Fala 9 | Raport i 15 kart zweryfikowane, 26 ścieżek rozłącznych. GIS 76/77, szczegóły w raporcie.
 Następnie uruchom git diff --stat 0bc2fcda2 codex-game-triage9-s25
+
+### codex-g9-wjazd-s25 B-047
+Brak importu i Tractor4x2_TRAKT.prefab. VQA UNVERIFIED. Manifest redo2 d29f7d2be, dowód preflight.txt.
+Następnie: Get-FileHash Data/raw/derived/bialystok-dojlidy/world/chunk_[45]_2.glb
