@@ -7296,3 +7296,6 @@ Lider: git diff 51f25cb5c codex-g4-strzalki-gps-s25 -- tools/worldgen
 
 B-180 | b8f0a527e: kopia High Rubber Detail ↔ Normal, 45 PNG, błędny PASS. Brak prefabu TRAKT.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/blender/test_cab_export.py
+
+B-180 | 45 wzorców SHA-256, 10 testów PASS, zamiana Rubber wykryta dla obu ról.
+Następny krok: rg -n 'CopySources|BuildMaterials' game/Assets/_Project/Editor/Setup/TruckAssetBuilder.cs
