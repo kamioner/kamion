@@ -7324,3 +7324,7 @@ Następny krok — Get-Content artifacts/codex-regen-generatory-s25/bialystok-in
 ### codex-regen-generatory-s25 · dk19-sokolka-02
 High 64 GLB, 543445048 B, SHA błędy 0. Budżety 1 failed, 76 passed in 65.26s (0:01:05). GIS 1 failed in 5.44s PATCH OK
 Następny krok — Get-Content artifacts/codex-regen-generatory-s25/dk19-sokolka-02.gis.log -Tail 12
+
+### codex-regen-generatory-s25 · dk19-sokolka-03
+High 64 GLB, 338102652 B, SHA błędy 0. Budżety 1 failed, 76 passed in 97.34s (0:01:37). GIS 1 failed in 7.59s PATCH OK
+Następny krok — Get-Content artifacts/codex-regen-generatory-s25/dk19-sokolka-03.gis.log -Tail 12
