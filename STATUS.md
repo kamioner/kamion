@@ -7342,3 +7342,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g7-hamowani
 
 B-244: ponowiono 8/8, różnica 0 do 5 miejsc, ABS identyczny.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g7-hamowanie-s25
+
+B-244: GIS 77/77 w 88,54 s, slot heavy zajęty.
+Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter VehicleLabTests.SplitBrake
