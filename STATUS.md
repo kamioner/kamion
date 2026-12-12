@@ -7382,3 +7382,6 @@ Dalej: Get-Content tools/physics-runner/Sim/Drivers.cs
 
 B-248 | Regresja PlayMode na rampie, CSV i próba ParkTrailer. Bez zmian produkcji.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b248-powietrze
+
+B-248 | GIS 76 PASS, test_base_m_is_the_measured_median 1,37 vs 1,5 m poza zakresem.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b248-powietrze
