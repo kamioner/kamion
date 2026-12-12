@@ -7371,3 +7371,5 @@ S8-06: authored start 94,65 m po zamknięciu 69,645 m. Eksport zmienił 1 pole.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-region-catalog.py --check
 Maczka: C-9 na osi trasy (odstęp 0.726093995448131 m), filtr pary przed koliderem.
 Dalej: rg -n 'BuildBatch|ContactShadowCaster' game/Assets/_Project/Editor/Setup/TrailerAssetBuilder.cs
+TruckBuild sprawdza prefab naczepy i odbudowuje go przy braku castera. Sprawdzenie zapisu w TrailerAssetBuilder.
+Dalej pod heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
