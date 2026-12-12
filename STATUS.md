@@ -7412,3 +7412,7 @@ Następny krok — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/s8
 ### codex-regen-generatory-s25 · s8-zambrow-18 after
 VQA High clear i overcast, 4 PNG w screens/s8-zambrow-18/after.
 Następny krok — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/s8-zambrow-18/after -Recurse -Filter *.png
+
+### codex-regen-generatory-s25 · dw676-suprasl-08 after
+VQA High clear i overcast, 4 PNG w screens/dw676-suprasl-08/after.
+Następny krok — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/dw676-suprasl-08/after -Recurse -Filter *.png
