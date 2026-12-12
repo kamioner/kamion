@@ -68,3 +68,49 @@ def test_only_full_footprints_on_correct_side(monkeypatch):
         assert center[1] < -3 and src.endswith(":right")
         assert strip.covers(footprint)
         assert footprint.disjoint(road.union(sidewalk).union(building).union(exclusion))
+
+
+def test_half_kerb_clearance(monkeypatch):
+    monkeypatch.setattr(life, "hf", lambda *_: 0.0)
+    monkeypatch.setattr(life, "_parking_proto", lambda *_: ("car_hatch_white", 2.18))
+    road = shapely.box(0, -3, 20, 3)
+    strip = shapely.box(0, -7.5, 20, -3)
+    passage = shapely.box(0, -7.5, 20, -6)
+    paved = [{"poly": strip, "mat": "yard_asphalt", "source": "bdot10k_PTPL"}]
+    kerb = {"type": "LineString", "coordinates": [[0, -4.5], [20, -4.5]]}
+
+    def run(kind="half_on_kerb", width="3", clear="1.5", kerbs=(kerb,), obstacle=None):
+        tags = {"parking:right": kind, "parking:right:orientation": "parallel"}
+        if width:
+            tags["sidewalk:right:width"] = width
+        if clear:
+            tags["sidewalk:right:width:effective"] = clear
+        way = {"osm_way": 21, "part": 0, "tags": tags, "kerbs": kerbs,
+               "geometry": {"type": "LineString", "coordinates": [[0, 0], [20, 0]]}}
+        sp = life.Space(strip, road, shapely.Polygon(), None)
+        if obstacle is not None:
+            sp.take(obstacle)
+        items = []
+
+        class Placer:
+            def add(self, proto, center, yaw, *, src):
+                items.append(center)
+
+        life.roadside_parking(Placer(), paved, sp, {}, [way], np.zeros(2), road, shapely.Polygon())
+        cars = shapely.union_all([life.rect(c, [1, 0], 2.18, 0.95) for c in items])
+        print(kind, width, clear, len(items), cars.intersection(road).area, cars.intersection(passage).area)
+        return items, cars
+
+    street, _ = run("street_side")
+    assert len(street) == 1 and np.isclose(street[0][1], -4.37)
+    items, car = run()
+    assert len(items) == 1 and np.isclose(items[0][1], -4.5)
+    assert strip.covers(car) and car.disjoint(road.union(passage))
+    assert not run(width="2.4")[0]
+    assert not run(width=None)[0]
+    assert not run(clear=None)[0]
+    assert not run(clear="1.49")[0]
+    assert not run(kerbs=[])[0]
+    assert not run(obstacle=shapely.box(10, -7, 11, -6.8))[0]
+    assert not run(obstacle=shapely.box(10, -5.4, 11, -5.3))[0]
+    assert not run("on_kerb")[0]
