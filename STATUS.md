@@ -7312,3 +7312,6 @@ Następny krok lidera — git diff --stat 556f1c590 codex-game-triage6-s25
 
 B-066 chwyt | HEAD = main 37ae4ff0594c. Data0.x = wear, Col.a = roughness bazowe, Data1.x = perforacja. Brak prefabu TRAKT.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-066 baza | 77 testów PASS. Blender LOD0/2 neutralny detal, 10/12/2 wszystkie na progu 0.12. PNG i FBX w artifacts/codex-g6-chwyt-kierownicy-s25.
+Dalej: rg -n 'rim_wear|leather_wheel' tools/blender/truck/interior/build_interior.py
