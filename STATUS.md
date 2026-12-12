@@ -7333,3 +7333,6 @@ Dalej: git diff --stat 85a82251a codex-game-triage7-s25
 
 Triage8 | Baza 120249e5a. Z 253 ID po wykluczeniu 105 przydziałów fal 1–7 zostało 148 do oceny. Sprawdzono późniejsze wdrożenia, m.in. B-179 i B-248.
 Dalej: Get-Content docs/owner/B-161-ODBIOR-DOSTAWY.md
+
+Triage8 | 15 kart w artifacts/codex-game-triage8-s25/zadania. Sprawdzono ID z backlogu i 31 ścieżek zapisu wraz z nowymi .meta, bez kolizji.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
