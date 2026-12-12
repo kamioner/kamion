@@ -7284,3 +7284,6 @@ Następnie końcowa plansza i profil. cmd /c C:\Users\matma\Documents\Claude\kam
 
 B-153 · Odbiór offline 834618caf względem 3d783ddad. Prześwit 204/441 → 0/441, min. zakład 39,99 mm. Identyczne skróty siatek drogi, kolizji, słupków, grodzic i kratownic. Unity UNVERIFIED.
 Lider po imporcie 09 i przywróceniu TRAKT, pod slotem heavy. pwsh scripts/visual-qa.ps1 -Scene WorldC -Tier High -Lighting clear
+
+B-243 | Po git merge main (51f25cb5c) przywrócono test z 88d8523b2. 2 FAIL, 1 PASS przed naprawą.
+Dalej: git apply artifacts/codex-g4-strzalki-gps-s25/network.patch
