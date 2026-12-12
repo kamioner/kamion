@@ -235,6 +235,36 @@ def register_stage(cat: dict, stage: int) -> None:
         known[rid].update(metadata)
 
 
+def sync_city(cat, variant, requested):
+    """Keep pending tiles outside both Unity regions arrays, even after a partial route export."""
+    with MENU_TEXT.open(encoding="utf-8", newline="") as stream:
+        menu = {row["id"]: row for row in csv.DictReader(stream)}
+    pending = variant["candidates"]
+    if set(requested) - set(pending):
+        raise SystemExit("Only pending Białystok tiles can be registered")
+    known = {r["id"] for r in cat["regions"]}
+    candidates = []
+    for rid in pending:
+        row = menu[rid]
+        # Stage 0 is the city extension outside D67. DW676 retains its stage 4 menu.
+        stage = int(row["stage"])
+        entry = dict(id=rid, label=row["label"], description=row["description"],
+                     group="DW676" if stage else "Białystok", stage=stage)
+        if rid not in requested and rid not in known:
+            candidates.append(entry)
+            continue
+        files = [REGIONS / rid / "generated/world_manifest.json",
+                 *(SCENES / rid / f"World_{rid}{suffix}.unity" for suffix in ("", "_Tile"))]
+        for path in files:
+            if not path.is_file() or not path.stat().st_size:
+                raise SystemExit(f"{rid}: missing or empty {path.name}")
+        if rid not in known:
+            cat["regions"].append(entry)
+        variant["regions"].append(rid)
+    variant["candidates"] = [r["id"] for r in candidates]
+    cat["candidates"] = candidates
+
+
 def ordinal_ignore_case_key(value: str) -> str:
     """Match the ordinal, case-insensitive comparison in RegionCatalog."""
     letters = []
@@ -253,6 +283,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true")
+    mode.add_argument("--register-city", nargs="+", metavar="TILE",
+                      help="Register accepted Białystok tiles after scene import")
     stages = [int(suffix) for path in sorted(PLANS.glob("d67-etap*/queue.csv"))
               if (suffix := path.parent.name.removeprefix("d67-etap")).isdigit()]
     mode.add_argument("--register-stage", type=int, choices=stages)
@@ -278,13 +310,29 @@ def main(argv: list[str] | None = None) -> int:
     if a.register_stage is not None:
         register_stage(cat, a.register_stage)
     changes: list[str] = []
+    city = REPO / "Data/build_regions.bialystok-full.json"
+    city_data = None
+    pending = set()
+    if city.is_file() and CATALOG.is_relative_to(REPO / "game"):
+        variant = json.loads(city.read_text(encoding="utf-8"))
+        before = variant["regions"].copy()
+        previous = cat.get("candidates")
+        sync_city(cat, variant, a.register_city or [])
+        pending = set(variant["candidates"])
+        if previous != cat["candidates"]:
+            changes.append("Białystok: refresh catalog candidates")
+        if before != variant["regions"]:
+            changes.append("Białystok: refresh build variant")
+            city_data = json.dumps(variant, ensure_ascii=False, indent=2) + "\n"
+    elif a.register_city:
+        raise SystemExit("missing Białystok build variant")
     errors = apply_derived_sets(cat, changes)
     ids = [r["id"] for r in cat["regions"]]
     known_ids = set(ids)
     ids_by_alias_key = {ordinal_ignore_case_key(rid): rid for rid in ids}
     on_disk = sorted(p.name for p in REGIONS.iterdir() if (p / "route_start.json").exists())
     for rid in on_disk:
-        if rid not in known_ids:
+        if rid not in known_ids and rid not in pending:
             errors.append(f"region {rid} has route_start.json but no catalog entry (add id + label by hand)")
     if len(known_ids) != len(ids):
         errors.append("duplicate region ids in the catalog")
@@ -327,6 +375,8 @@ def main(argv: list[str] | None = None) -> int:
         tmp = CATALOG.with_suffix(".tmp")
         tmp.write_text(data, encoding="utf-8", newline="\n")
         tmp.replace(CATALOG)
+    if city_data:
+        city.write_text(city_data, encoding="utf-8", newline="\n")
     print(f"wrote {CATALOG.relative_to(REPO)} ({len(ids)} regions)")
     return 0
 
