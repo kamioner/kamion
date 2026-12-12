@@ -7348,3 +7348,6 @@ Następnie: Get-Content game/Assets/_Project/World/Runtime/WorldInstances.cs | S
 
 B-149 · WorldInstances.Last rozdziela drzewa i propsy wg LOD oraz HLOD. Test przechodzi przez granicę 11,5 m. Bez zmian zasięgu.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g8-plynnosc-s25
+
+B-149 · GIS 162 PASS / 4 FAIL tylko w test_city_budget_s25.py. Slot zwolniony.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g8-plynnosc-s25
