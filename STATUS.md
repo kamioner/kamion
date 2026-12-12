@@ -7423,3 +7423,12 @@ Następnie lider sprawdza styki: cmd /c C:\Users\matma\Documents\Claude\kamion\s
 Walidacja schematu i granic gotowa. 96/97 testów, budżety 77/77. Po integracji codex-szwy-bialystok-s25 sprawdzić Solniczki.
 
     cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
+
+B-095 G12 — 17/17 testów odniesienia, brak kombinacji faz i przesunięć
+Następny krok: $cache="$env:LOCALAPPDATA/uv/cache/archive-v0"; $env:PYTHONPATH="$cache/bG-mytFP-Z_TfbK2;$cache/7O-N7kqqQ9uaNpWs"; $env:PYTHONDONTWRITEBYTECODE="1"; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/audio/tests/test_g12_phase.py
+
+B-095 G12 — B-095 fazy i kontrola 6/6, legacy myli oktawę w 9/9 okien z silną drugą harmoniczną
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-095 G12 — budżety GIS 77/77, raport WYNIKI.md w artifacts/codex-g12-oktawa-s25
+Następny krok: git show 766802f47
