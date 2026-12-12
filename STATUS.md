@@ -7339,3 +7339,6 @@ Dalej: Get-Content artifacts/codex-g7-hamowanie-s25/before.txt
 
 B-244: PlayMode, 2 masy × 4 pary materiałów, log kontaktów i ABS. Progi WORKING_VALUE.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g7-hamowanie-s25
+
+B-244: ponowiono 8/8, różnica 0 do 5 miejsc, ABS identyczny.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g7-hamowanie-s25
