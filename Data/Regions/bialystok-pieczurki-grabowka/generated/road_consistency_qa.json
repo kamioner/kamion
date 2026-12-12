@@ -15,7 +15,7 @@
    "lat": 53.1327222,
    "lon": 23.2339847,
    "n": -531.47,
-   "on_route": false,
+   "on_route": true,
    "osm_ways": [
     444265038
    ],
@@ -35,7 +35,7 @@
    "lat": 53.1327734,
    "lon": 23.2342627,
    "n": -524.68,
-   "on_route": false,
+   "on_route": true,
    "osm_ways": [
     444265038
    ],
@@ -512,7 +512,9 @@
  ],
  "count": 25,
  "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
- "on_route": {},
+ "on_route": {
+  "lane_blind_end": 2
+ },
  "params": {
   "dz_m": 0.8,
   "kerb_ring_m": 0.3,
@@ -525,7 +527,12 @@
  },
  "region": "bialystok-pieczurki-grabowka",
  "route_band_m": 30.0,
- "route_segments_s_m": null,
+ "route_segments_s_m": [
+  [
+   0.0,
+   2752.0
+  ]
+ ],
  "schema": "truck-sim-pl/road-consistency-qa/1",
  "stats": {
   "approach_lanes": 572,

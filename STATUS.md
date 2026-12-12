@@ -7250,3 +7250,4 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Grabówka: 64+64 GLB zweryfikowane, 2752,61 m, 0 przeszkód, budżety 75 OK / 2 skip, 2 pary zapór S do odbioru. Dalej: git checkout-index --all --prefix=artifacts/bialystok-pieczurki-grabowka/private/
 - Grabówka: szwy W i N po 5 dróg, 0 FAIL, 0 UWAGA. Dalej pod heavy w private: wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis
 - Grabówka: GIS 5005 OK, 27 FAIL w kopii z sąsiadami. Dodano regułę dachów ADR 0373. Dalej: pwsh -NoProfile -File artifacts/bialystok-pieczurki-grabowka/build-offline.ps1
+- Grabówka po regeneracji: SHA OK, 75 OK/2 skip, 0 przeszkód. Wyjątki GIS i zapory w raporcie. Lider: Get-Content artifacts/bialystok-pieczurki-grabowka/WYNIKI.md
