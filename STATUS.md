@@ -7350,3 +7350,5 @@ Fala 9 | Baza 0bc2fcda2, osiem tabel po 15 przydziałów. Sprawdzam pozostałe z
 Następnie uruchom git log -80 --oneline
 Fala 9 | GIS 76/77. Błąd bazowy test_base_m_is_the_measured_median, 1,38 wobec 1,50 m. Bez zmian GIS.
 Następnie uruchom Get-Content docs/owner/BACKLOG-S21.md | Select-String "B-115|B-110|B-113"
+Fala 9 | 15 kart, 7 S i 8 M. Wspólne pliki administracyjne poza zakresem kodu.
+Następnie uruchom Get-ChildItem artifacts/codex-game-triage9-s25/zadania/*.md
