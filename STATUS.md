@@ -7309,3 +7309,15 @@ Gotowe 15 kart w artifacts/codex-game-triage6-s25/zadania. Pliki istniejące i n
 Następny krok — Get-ChildItem artifacts/codex-game-triage6-s25/zadania/*.md | Measure-Object
 Zweryfikowano 15 ID, 105 par bez kolizji i 36 ścieżek. Raport i dowody w artifacts/codex-game-triage6-s25.
 Następny krok lidera — git diff --stat 556f1c590 codex-game-triage6-s25
+
+B-066 chwyt | HEAD = main 37ae4ff0594c. Data0.x = wear, Col.a = roughness bazowe, Data1.x = perforacja. Brak prefabu TRAKT.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-066 baza | 77 testów PASS. Blender LOD0/2 neutralny detal, 10/12/2 wszystkie na progu 0.12. PNG i FBX w artifacts/codex-g6-chwyt-kierownicy-s25.
+Dalej: rg -n 'rim_wear|leather_wheel' tools/blender/truck/interior/build_interior.py
+
+B-066 | Maska chwytu i podgląd Cycles. LOD0 przy neutralnym detalu 10/2/12 = 0.257/0.324/0.580. LOD2 = 0.250/0.318/0.580.
+Dalej: & 'C:/Program Files/Blender Foundation/Blender 4.2/blender.exe' -b --factory-startup --python-exit-code 1 --python artifacts/codex-g6-chwyt-kierownicy-s25/probe.py -- export
+
+B-066 | 3b018e1bc. 77 PASS po zmianie. check_export PASS z przypiętym AO, próbny AO FAIL SHA. VQA/Win64 UNVERIFIED, brak prefabu. Raport i PNG w artifacts/codex-g6-chwyt-kierownicy-s25.
+Dalej: & 'C:/Program Files/Blender Foundation/Blender 4.2/blender.exe' -b --factory-startup --python-exit-code 1 --python tools/blender/truck/interior/check_export.py -- --manifest artifacts/codex-g6-chwyt-kierownicy-s25/export/pinned.json

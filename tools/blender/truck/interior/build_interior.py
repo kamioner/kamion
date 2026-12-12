@@ -407,11 +407,10 @@ def build_materials(a):
     # B2.1: koniak leather inserts (passenger dash, door cards, armrests, stack flank), stitched; slight wear
     M.pbr("leather_trim", tuple(c * 1.05 for c in trim), "leather", 0.12, nstr=0.9, wear=(0.20, 1.6))
     M.pbr("leather", (0.034, 0.033, 0.032), "leather", 0.12, nstr=1.0, wear=(0.26, 2.3), coat=0.0)
-    # B2.2: rim leather has a soft satin sheen (hand oils), polished smoother at 10 and 2 o'clock
-    M.pbr("leather_wheel", (0.030, 0.029, 0.028), "leather", 0.05, rough_mul=0.82, nstr=0.8, wear=(0.15, 2.1))
-    # r8: perforated grip leather on the rim sides (3 / 9 o'clock up to the cross seams), same hide
-    M.pbr("leather_wheel_perf", (0.030, 0.029, 0.028), "leather", 0.05, rough_mul=0.82, nstr=0.8,
-          wear=(0.15, 2.1), perforate=0.04)
+    # Same matte hide across both seams. Only Data0.x polishes the hand contact areas.
+    for name, holes in (("leather_wheel", None), ("leather_wheel_perf", 0.04)):
+        M.pbr(name, (0.030, 0.029, 0.028), "leather", 0.05, nstr=0.8, wear=(0.12, 2.1),
+              perforate=holes, cab_polish=True)
     # r8: hub wordmark embossed tone-on-tone (graphite satin, a step above the soft cover, not chrome)
     M.simple("emboss", (0.120, 0.120, 0.124), rough=0.34)
     centre = (0.040, 0.039, 0.038) if a.trim == "grafit" else tuple(c * 0.85 for c in trim)
@@ -1924,23 +1923,22 @@ def build_wheel(badge):
         return 1 if -0.03 < x < RIM_XSEAM[0] else 0
     rim = loft("wheel_rim", loops, ["leather_wheel", "leather_wheel_perf"], closed=True, sharp=None, mat_seg=perf_seg)
 
-    # r6b (review r6 C-R2): hand patches. Leather polished where the palms sit: 10 and 2 o'clock down to the thumb
-    # rests (plateau ~17 cm of rim each, 6 deg soft edge), a lighter one-hand patch at 12; strongest on the face and
-    # the outer side of the section (palm), least on the finger side at the back. r8: the thumb rests polish too.
+    # ADR 0044 / D84: 10 and 2 down to the thumb rests, longer contact on the left.
+    # WORKING_VALUE: keep peaks below CabInterior's neutral-detail saturation (1 / 2.4).
+    # side_x and adiff wrap at the closing loop and stay in the rotating wheel frame.
     def rim_wear(co):
         d = co - C
         a = math.atan2(d.dot(v), d.dot(u))
         sb = d.dot(n) / RIM_R[0]
         cb = (math.hypot(d.dot(u), d.dot(v)) - WHEEL_R) / RIM_R[1]
 
-        def patch(a0, half, soft=0.10):
-            return 1 - smooth(half, half + soft, abs(math.atan2(math.sin(a - a0), math.cos(a - a0))))
-        # D84 polish: not mirror-symmetric - the left hand stays on the rim (longer, stronger patch), the right one leaves
-        # for the stalks and the stack (shorter, lighter patch)
-        hands = max(patch(math.radians(150), 0.42), 0.72 * patch(math.radians(36), 0.28))
-        sec = 0.30 + 0.70 * smooth(-0.6, 0.5, 0.75 * sb + 0.45 * cb)
-        th = max(patch(t, 0.10, 0.08) for t in thumb) * smooth(-0.2, 0.5, sb) * smooth(0.0, 0.8, -cb)
-        return max(0.95 * sec * max(hands, 0.45 * patch(math.radians(90), 0.20)), 0.8 * th)
+        left = math.cos(a) < 0
+        x = side_x(a)
+        palm = smooth(0.0 if left else 0.12, 0.46, x) * (1 - smooth(0.54, RIM_XSEAM[0], x))
+        face = smooth(-0.55, 0.75, 0.75 * sb + 0.45 * cb)
+        rest = 1 - smooth(0.04, 0.24, abs(adiff(a, thumb[int(left)])))
+        inner = smooth(-0.2, 0.5, sb) * smooth(0.0, 0.8, -cb)
+        return (0.34 if left else 0.27) * grip_zone(a) * max(palm * face, 0.7 * rest * inner)
     set_wear(rim, rim_wear)
 
     # Seam thread. LOD0: every stitch is a small ridge of geometry in an opaque thread material (r8: the alpha-tested

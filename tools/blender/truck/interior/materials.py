@@ -89,7 +89,7 @@ def _attr(nt, name):
 
 
 def pbr(name, tint, tset, tile_m, rough_mul=1.0, rough_add=0.0, nstr=1.0, metal=0.0, wear=None,
-        dust=None, spec=0.5, coat=0.0, sheen=0.0, uv_rot=0.0, perforate=None):
+        dust=None, spec=0.5, coat=0.0, sheen=0.0, uv_rot=0.0, perforate=None, cab_polish=False):
     """Tiled detail-set material. wear = (rough_target, tint_mul) driven by the 'wear' colour attribute.
     dust = (amount, rgb) accumulated in cavities (Cycles AO node; baked to the AO atlas for the game)."""
     m, nt, out = _new(name)
@@ -118,7 +118,13 @@ def pbr(name, tint, tset, tile_m, rough_mul=1.0, rough_add=0.0, nstr=1.0, metal=
         base = _mix_rgb(nt, 1.0, base, pt.outputs["Color"], "MULTIPLY")
     if wear:
         w = _attr(nt, "wear")
-        rough = _mix_rgb(nt, w, rough, (wear[0], wear[0], wear[0]))
+        if cab_polish:
+            # CabInterior.shader at neutral detail, wheel WEAR_MUL=2.5 maps wear to Data0.x 1:1.
+            wk = _math(nt, "MULTIPLY", w, 2.4, clamp=True)
+            drop = _math(nt, "ADD", _math(nt, "MULTIPLY", w, 0.25), _math(nt, "MULTIPLY", wk, 0.3))
+            rough = _math(nt, "MAXIMUM", wear[0], _math(nt, "SUBTRACT", rough, drop))
+        else:
+            rough = _mix_rgb(nt, w, rough, (wear[0], wear[0], wear[0]))
         base = _mix_rgb(nt, w, base, _mix_rgb(nt, 1.0, base, (wear[1], wear[1], wear[1]), "MULTIPLY"))
     if dust:
         aon = nt.nodes.new("ShaderNodeAmbientOcclusion")
