@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="31" result="Passed" total="31" passed="31" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-12 01:55:52Z" end-time="2026-12-12 01:55:53Z" duration="0,2701984">
+  <test-suite type="TestSuite" id="1000" name="Kamion" fullname="Kamion" runstate="Runnable" testcasecount="1962" result="Passed" start-time="2026-12-12 01:55:52Z" end-time="2026-12-12 01:55:53Z" duration="0.270198" total="31" passed="31" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="3272" name="Game.Tests.EditMode.dll" fullname="C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-g2-kopia-ustawien-s25/game/Library/ScriptAssemblies/Game.Tests.EditMode.dll" runstate="Runnable" testcasecount="1962" result="Passed" start-time="2026-12-12 01:55:52Z" end-time="2026-12-12 01:55:53Z" duration="0.250359" total="31" passed="31" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="48072" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="3273" name="Game" fullname="Game" runstate="Runnable" testcasecount="1962" result="Passed" start-time="2026-12-12 01:55:52Z" end-time="2026-12-12 01:55:53Z" duration="0.237784" total="31" passed="31" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3274" name="Tests" fullname="Game.Tests" runstate="Runnable" testcasecount="1962" result="Passed" start-time="2026-12-12 01:55:52Z" end-time="2026-12-12 01:55:53Z" duration="0.225418" total="31" passed="31" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1921" name="PcSettingsTests" fullname="Game.Tests.PcSettingsTests" classname="Game.Tests.PcSettingsTests" runstate="Runnable" testcasecount="31" result="Passed" start-time="2026-12-12 01:55:52Z" end-time="2026-12-12 01:55:53Z" duration="0.196919" total="31" passed="31" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1953" name="AudioMixLevels_ClampAndVersion" fullname="Game.Tests.PcSettingsTests.AudioMixLevels_ClampAndVersion" methodname="AudioMixLevels_ClampAndVersion" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="841139545" result="Passed" start-time="2026-12-12 01:55:52Z" end-time="2026-12-12 01:55:52Z" duration="0.021542" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1949" name="ConfirmTimer_ExpiresOnce_AndReverts" fullname="Game.Tests.PcSettingsTests.ConfirmTimer_ExpiresOnce_AndReverts" methodname="ConfirmTimer_ExpiresOnce_AndReverts" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="1171554747" result="Passed" start-time="2026-12-12 01:55:52Z" end-time="2026-12-12 01:55:52Z" duration="0.002707" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1950" name="ConfirmTimer_KeepStopsTheCountdown" fullname="Game.Tests.PcSettingsTests.ConfirmTimer_KeepStopsTheCountdown" methodname="ConfirmTimer_KeepStopsTheCountdown" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="1543965710" result="Passed" start-time="2026-12-12 01:55:52Z" end-time="2026-12-12 01:55:52Z" duration="0.001185" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1922" name="Defaults_MatchAdr0261DesktopBehaviour" fullname="Game.Tests.PcSettingsTests.Defaults_MatchAdr0261DesktopBehaviour" methodname="Defaults_MatchAdr0261DesktopBehaviour" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="1827854608" result="Passed" start-time="2026-12-12 01:55:52Z" end-time="2026-12-12 01:55:52Z" duration="0.002955" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1937" name="Downgrade_TwoSavesKeepFutureValuesAndSchema" fullname="Game.Tests.PcSettingsTests.Downgrade_TwoSavesKeepFutureValuesAndSchema" classname="Game.Tests.PcSettingsTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-12 01:55:52Z" end-time="2026-12-12 01:55:52Z" duration="0.046000" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1935" name="Downgrade_TwoSavesKeepFutureValuesAndSchema(False)" fullname="Game.Tests.PcSettingsTests.Downgrade_TwoSavesKeepFutureValuesAndSchema(False)" methodname="Downgrade_TwoSavesKeepFutureValuesAndSchema" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="289974444" result="Passed" start-time="2026-12-12 01:55:52Z" end-time="2026-12-12 01:55:52Z" duration="0.034162" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1936" name="Downgrade_TwoSavesKeepFutureValuesAndSchema(True)" fullname="Game.Tests.PcSettingsTests.Downgrade_TwoSavesKeepFutureValuesAndSchema(True)" methodname="Downgrade_TwoSavesKeepFutureValuesAndSchema" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="1524723232" result="Passed" start-time="2026-12-12 01:55:52Z" end-time="2026-12-12 01:55:52Z" duration="0.009604" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1952" name="ExclusiveFullscreen_NotOnD3D12_UnlessAllowed" fullname="Game.Tests.PcSettingsTests.ExclusiveFullscreen_NotOnD3D12_UnlessAllowed" methodname="ExclusiveFullscreen_NotOnD3D12_UnlessAllowed" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="1578929403" result="Passed" start-time="2026-12-12 01:55:52Z" end-time="2026-12-12 01:55:53Z" duration="0.001572" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1948" name="FpsCaps_ContainAdr0270List" fullname="Game.Tests.PcSettingsTests.FpsCaps_ContainAdr0270List" methodname="FpsCaps_ContainAdr0270List" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="543218580" result="Passed" start-time="2026-12-12 01:55:53Z" end-time="2026-12-12 01:55:53Z" duration="0.001389" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1947" name="FramePacing_FromRuntime_UnknownRateKeepsFallback" fullname="Game.Tests.PcSettingsTests.FramePacing_FromRuntime_UnknownRateKeepsFallback" methodname="FramePacing_FromRuntime_UnknownRateKeepsFallback" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="1372828748" result="Passed" start-time="2026-12-12 01:55:53Z" end-time="2026-12-12 01:55:53Z" duration="0.001728" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1946" name="FramePacing_MapsCapAndVsync" fullname="Game.Tests.PcSettingsTests.FramePacing_MapsCapAndVsync" methodname="FramePacing_MapsCapAndVsync" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="791086347" result="Passed" start-time="2026-12-12 01:55:53Z" end-time="2026-12-12 01:55:53Z" duration="0.002064" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1923" name="Json_RoundTrip_KeepsEveryField" fullname="Game.Tests.PcSettingsTests.Json_RoundTrip_KeepsEveryField" methodname="Json_RoundTrip_KeepsEveryField" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="148308081" result="Passed" start-time="2026-12-12 01:55:53Z" end-time="2026-12-12 01:55:53Z" duration="0.002499" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1931" name="Migration_FileWinsOverLegacy" fullname="Game.Tests.PcSettingsTests.Migration_FileWinsOverLegacy" methodname="Migration_FileWinsOverLegacy" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="535873011" result="Passed" start-time="2026-12-12 01:55:53Z" end-time="2026-12-12 01:55:53Z" duration="0.008086" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1930" name="Migration_FromLegacy_InvalidValuesBecomeDefaults" fullname="Game.Tests.PcSettingsTests.Migration_FromLegacy_InvalidValuesBecomeDefaults" methodname="Migration_FromLegacy_InvalidValuesBecomeDefaults" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="756214033" result="Passed" start-time="2026-12-12 01:55:53Z" end-time="2026-12-12 01:55:53Z" duration="0.002623" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1929" name="Migration_FromLegacyPlayerPrefs" fullname="Game.Tests.PcSettingsTests.Migration_FromLegacyPlayerPrefs" methodname="Migration_FromLegacyPlayerPrefs" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="207790764" result="Passed" start-time="2026-12-12 01:55:53Z" end-time="2026-12-12 01:55:53Z" duration="0.001497" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1933" name="Migration_NewerSchema_ReadsKnownFields_AndSaysSo" fullname="Game.Tests.PcSettingsTests.Migration_NewerSchema_ReadsKnownFields_AndSaysSo" methodname="Migration_NewerSchema_ReadsKnownFields_AndSaysSo" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="866534324" result="Passed" start-time="2026-12-12 01:55:53Z" end-time="2026-12-12 01:55:53Z" duration="0.001125" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1932" name="Migration_SchemaZero_MissingFieldsKeepDefaults" fullname="Game.Tests.PcSettingsTests.Migration_SchemaZero_MissingFieldsKeepDefaults" methodname="Migration_SchemaZero_MissingFieldsKeepDefaults" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="913854968" result="Passed" start-time="2026-12-12 01:55:53Z" end-time="2026-12-12 01:55:53Z" duration="0.001068" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1934" name="Parse_RejectsNonObjects" fullname="Game.Tests.PcSettingsTests.Parse_RejectsNonObjects" methodname="Parse_RejectsNonObjects" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="321970385" result="Passed" start-time="2026-12-12 01:55:53Z" end-time="2026-12-12 01:55:53Z" duration="0.001043" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1943" name="Resolutions_Deduplicated_Filtered_Sorted" fullname="Game.Tests.PcSettingsTests.Resolutions_Deduplicated_Filtered_Sorted" methodname="Resolutions_Deduplicated_Filtered_Sorted" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="268212194" result="Passed" start-time="2026-12-12 01:55:53Z" end-time="2026-12-12 01:55:53Z" duration="0.005189" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1944" name="Resolutions_IndexOf_ExactNearestRefreshAndFallback" fullname="Game.Tests.PcSettingsTests.Resolutions_IndexOf_ExactNearestRefreshAndFallback" methodname="Resolutions_IndexOf_ExactNearestRefreshAndFallback" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="548434177" result="Passed" start-time="2026-12-12 01:55:53Z" end-time="2026-12-12 01:55:53Z" duration="0.001371" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1945" name="Resolutions_Label_PolishDecimalComma" fullname="Game.Tests.PcSettingsTests.Resolutions_Label_PolishDecimalComma" methodname="Resolutions_Label_PolishDecimalComma" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="805761258" result="Passed" start-time="2026-12-12 01:55:53Z" end-time="2026-12-12 01:55:53Z" duration="0.001218" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1939" name="Sanitize_BoundsAreInside_AndBadRefreshIsDropped" fullname="Game.Tests.PcSettingsTests.Sanitize_BoundsAreInside_AndBadRefreshIsDropped" methodname="Sanitize_BoundsAreInside_AndBadRefreshIsDropped" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="1508031313" result="Passed" start-time="2026-12-12 01:55:53Z" end-time="2026-12-12 01:55:53Z" duration="0.001098" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1940" name="Sanitize_NullBlocks_AreRebuilt" fullname="Game.Tests.PcSettingsTests.Sanitize_NullBlocks_AreRebuilt" methodname="Sanitize_NullBlocks_AreRebuilt" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="48224189" result="Passed" start-time="2026-12-12 01:55:53Z" end-time="2026-12-12 01:55:53Z" duration="0.000867" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1938" name="Sanitize_OutOfRange_BecomesDefault" fullname="Game.Tests.PcSettingsTests.Sanitize_OutOfRange_BecomesDefault" methodname="Sanitize_OutOfRange_BecomesDefault" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="1746515911" result="Passed" start-time="2026-12-12 01:55:53Z" end-time="2026-12-12 01:55:53Z" duration="0.002215" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1951" name="StartupDisplay_OnlyFromFile_AndNotAgainstWindowArguments" fullname="Game.Tests.PcSettingsTests.StartupDisplay_OnlyFromFile_AndNotAgainstWindowArguments" methodname="StartupDisplay_OnlyFromFile_AndNotAgainstWindowArguments" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="1270136173" result="Passed" start-time="2026-12-12 01:55:53Z" end-time="2026-12-12 01:55:53Z" duration="0.001182" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1941" name="Step_ClampsAndDoesNotDrift" fullname="Game.Tests.PcSettingsTests.Step_ClampsAndDoesNotDrift" methodname="Step_ClampsAndDoesNotDrift" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="1258010868" result="Passed" start-time="2026-12-12 01:55:53Z" end-time="2026-12-12 01:55:53Z" duration="0.001126" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1926" name="Store_CorruptFile_FallsBackToBackup_AndKeepsBadCopy" fullname="Game.Tests.PcSettingsTests.Store_CorruptFile_FallsBackToBackup_AndKeepsBadCopy" methodname="Store_CorruptFile_FallsBackToBackup_AndKeepsBadCopy" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="462230042" result="Passed" start-time="2026-12-12 01:55:53Z" end-time="2026-12-12 01:55:53Z" duration="0.017899" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1927" name="Store_CorruptFile_NoBackup_NoLegacy_GivesDefaults" fullname="Game.Tests.PcSettingsTests.Store_CorruptFile_NoBackup_NoLegacy_GivesDefaults" methodname="Store_CorruptFile_NoBackup_NoLegacy_GivesDefaults" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="1864337061" result="Passed" start-time="2026-12-12 01:55:53Z" end-time="2026-12-12 01:55:53Z" duration="0.008049" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1928" name="Store_Save_SanitizesWhatItWrites" fullname="Game.Tests.PcSettingsTests.Store_Save_SanitizesWhatItWrites" methodname="Store_Save_SanitizesWhatItWrites" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="593414479" result="Passed" start-time="2026-12-12 01:55:53Z" end-time="2026-12-12 01:55:53Z" duration="0.008061" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1924" name="Store_SaveLoad_RoundTrip_AndAtomicFiles" fullname="Game.Tests.PcSettingsTests.Store_SaveLoad_RoundTrip_AndAtomicFiles" methodname="Store_SaveLoad_RoundTrip_AndAtomicFiles" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="1195415982" result="Passed" start-time="2026-12-12 01:55:53Z" end-time="2026-12-12 01:55:53Z" duration="0.012877" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1925" name="Store_SaveWithCorruptMain_PreservesBackupAndDiagnosticsAcrossRestart" fullname="Game.Tests.PcSettingsTests.Store_SaveWithCorruptMain_PreservesBackupAndDiagnosticsAcrossRestart" methodname="Store_SaveWithCorruptMain_PreservesBackupAndDiagnosticsAcrossRestart" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="1814320958" result="Passed" start-time="2026-12-12 01:55:53Z" end-time="2026-12-12 01:55:53Z" duration="0.017738" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1942" name="TierChoices_MapToQualityLevels" fullname="Game.Tests.PcSettingsTests.TierChoices_MapToQualityLevels" methodname="TierChoices_MapToQualityLevels" classname="Game.Tests.PcSettingsTests" runstate="Runnable" seed="1766924825" result="Passed" start-time="2026-12-12 01:55:53Z" end-time="2026-12-12 01:55:53Z" duration="0.001093" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/matma/AppData/LocalLow/woogitsugames/Kamion\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

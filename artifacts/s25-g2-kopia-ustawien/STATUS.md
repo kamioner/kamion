@@ -2,3 +2,4 @@ Baza 49e99845a490cd856d6cfcef67fd4998707821a0. Próba .NET z odmową Replace, dw
 Następnie po zmianie rotacji: pwsh -NoProfile -File artifacts/s25-g2-kopia-ustawien/probe.ps1
 Rotacja do .bad dla uszkodzonego pliku, test EditMode i 6/6 prób .NET OK. Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner s25-g2-kopia-ustawien
 GIS exit 0. Następnie w zajętym slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.PcSettingsTests
+GIS 77/77, EditMode Win64 31/31. Slot zwolniony, brak zmian ubocznych. Następnie: pwsh -NoProfile -File artifacts/s25-g2-kopia-ustawien/probe.ps1
