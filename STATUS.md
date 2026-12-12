@@ -7250,3 +7250,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 DW676-02 WIP. Scalono main i zachowano oba wpisy. Dalej: pwsh -File artifacts/dw676-suprasl-02/run-offline.ps1 -Step world
 
 DW676-02 WIP. Build 2691,13 s, eksport 1378 punktów. Dalej: pwsh -File artifacts/dw676-suprasl-02/run-offline.ps1 -Step review
+
+DW676-02 WIP. Sumy 192 plików OK, 0 kolizji, 1 próbka bez nawierzchni. Braki w kopii testów, rozbieżna kolejność TERYT. Dalej: pwsh -File artifacts/dw676-suprasl-02/retest.ps1
