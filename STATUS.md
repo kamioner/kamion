@@ -7393,3 +7393,6 @@ Następny krok: git diff --stat ee6fe09be codex-game-triage11-s25
 
 B-197 | Próba przed na 25b419156. Tymczasowy plan pilot, 3 błędy i 3 zaliczone próby. Oba błędne filtry bez wyjątku, preflight czyta cache.
 Następnie po walidacji filtra uruchom `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_g11_197.py`.
+
+B-197 | Filtr kolejki i aktualizacji przed cache, 6/6 OK. Budżety 76/77, mediana 1,37 m.
+Następnie na pierwotnym wave_inputs.py uruchom `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median`.
