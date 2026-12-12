@@ -7290,3 +7290,6 @@ Dalej: git apply artifacts/codex-g4-strzalki-gps-s25/network.patch
 
 B-243 | Odczyt kierunkowego tagu OSM na jednokierunkowych według source_reversed. 65 PASS z B-241 i B-242.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-g4-strzalki-gps-s25/audit.py
+
+B-243 | ce99750f3. 65+77 PASS, zamiana wykryta 3/3. C i Dojlidy bez zmian. VQA UNVERIFIED. Raport artifacts/codex-g4-strzalki-gps-s25/WYNIKI.md.
+Lider: git diff 51f25cb5c codex-g4-strzalki-gps-s25 -- tools/worldgen
