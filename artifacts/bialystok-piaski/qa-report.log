@@ -1,0 +1,161 @@
+{
+ "terrain": {
+  "max": 161.48,
+  "mean": 146.237,
+  "min": 127.53,
+  "missing_samples": 0,
+  "slope_deg_p50": 2.25,
+  "slope_deg_p99": 22.53,
+  "route_ground_min_max_m": [
+   147.08,
+   151.34
+  ]
+ },
+ "buildings": {
+  "count": 1483,
+  "height_source": {
+   "gugik_lod1_2024": 1265,
+   "bdot10k_storeys": 29,
+   "gugik_lod2_2017": 8,
+   "default": 154,
+   "osm_levels": 27
+  },
+  "footprint_source": {
+   "bdot10k": 1303,
+   "osm": 180
+  },
+  "roof_only": 41,
+  "lod1_minus_lod2_m": {
+   "n": 1004,
+   "p10": -2.82,
+   "p50": -1.35,
+   "p90": -0.26
+  },
+  "height_m": {
+   "p50": 6.75,
+   "max": 55.23
+  }
+ }
+}
+[
+ {
+  "edge": "w1019693866:583541395-9404709048",
+  "name": "11 Listopada",
+  "highway": "tertiary",
+  "samples": 163,
+  "offset_median_m": -0.88,
+  "offset_iqr_m": 3.81,
+  "pavement_width_median_m": 10.2,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.54,
+  "bdot10k_width_m": 6.0,
+  "mid": [
+   778063.3,
+   591432.7
+  ]
+ },
+ {
+  "edge": "w396566345:1875970202-1563734437",
+  "name": "Jana Klemensa Branickiego",
+  "highway": "secondary",
+  "samples": 9,
+  "offset_median_m": -4.38,
+  "offset_iqr_m": 7.38,
+  "pavement_width_median_m": 17.5,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.37,
+  "bdot10k_width_m": 7.0,
+  "mid": [
+   778912.1,
+   593127.2
+  ]
+ },
+ {
+  "edge": "w258699578:2273930625-2273930697",
+  "name": "Oskara Sosnowskiego",
+  "highway": "tertiary",
+  "samples": 28,
+  "offset_median_m": 0.75,
+  "offset_iqr_m": 0.25,
+  "pavement_width_median_m": 7.0,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.68,
+  "bdot10k_width_m": 9.0,
+  "mid": [
+   777198.8,
+   592944.9
+  ]
+ },
+ {
+  "edge": "w249649188:2562270908-274281960",
+  "name": "Świętego Ojca Pio",
+  "highway": "secondary",
+  "samples": 11,
+  "offset_median_m": -1.5,
+  "offset_iqr_m": 0.94,
+  "pavement_width_median_m": 11.2,
+  "osm_lanes": 3,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.38,
+  "bdot10k_width_m": 6.0,
+  "mid": [
+   778991.2,
+   591890.6
+  ]
+ },
+ {
+  "edge": "w55805648:701007191-538489964",
+  "name": "Pogodna",
+  "highway": "tertiary",
+  "samples": 12,
+  "offset_median_m": 2.69,
+  "offset_iqr_m": 4.62,
+  "pavement_width_median_m": 12.2,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.84,
+  "bdot10k_width_m": 12.0,
+  "mid": [
+   777105.0,
+   591570.8
+  ]
+ },
+ {
+  "edge": "w207923560:263703258-2434923256",
+  "name": "Legionowa",
+  "highway": "secondary",
+  "samples": 16,
+  "offset_median_m": -0.31,
+  "offset_iqr_m": 2.19,
+  "pavement_width_median_m": 7.6,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 1.3,
+  "bdot10k_width_m": 6.0,
+  "mid": [
+   778039.8,
+   593020.6
+  ]
+ },
+ {
+  "edge": "w678712652:6355042235-497996095",
+  "name": "Jerzego Waszyngtona",
+  "highway": "tertiary",
+  "samples": 8,
+  "offset_median_m": -3.94,
+  "offset_iqr_m": 0.88,
+  "pavement_width_median_m": 5.6,
+  "osm_lanes": 3,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 1.4,
+  "bdot10k_width_m": 7.0,
+  "mid": [
+   777658.6,
+   592378.7
+  ]
+ }
+]
+{'bialystok-piaski_hillshade_roads.png': 374982, 'bialystok-piaski_buildings_height_source.png': 142189, 'bialystok-piaski_roads_confidence.png': 389007, 'bialystok-piaski_ortho_alignment.png': 283357}
