@@ -7442,3 +7442,6 @@ Budżety 77/77 PASS, 8 junctionów, brak BLOCK.
 Następny krok: rg -n far_field_gis_cache tests/gis
 B-1002 potwierdzono dla znikającego cache na atrapach. WYNIKI.md zawiera cztery propozycje B-1011–1014.
 Następny krok lidera: Get-Content artifacts/codex-backlog-r313-s25/WYNIKI.md
+
+g13-retarder-s25 | B-096 pozostaje zamknięte. DrivelineSfxTests bada osobne punkty, brak cyklu obu warstw.
+Następnie: Get-Content game/Assets/_Project/Tests/PlayMode/DrivelineSfxTests.cs.meta
