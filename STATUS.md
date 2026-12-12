@@ -7371,3 +7371,5 @@ Budżety GIS 76/77. Mediana 1,37 m wobec BASE_M 1,50 m. Bez zmian w danych i kod
 Następny krok — `Get-Content artifacts/codex-game-triage10-s25/budzety.txt -Tail 10`
 Przygotowano 15 kart w zadania/, w tym 5 regresji po imporcie bez zapisu w produkcji.
 Następny krok — `Get-ChildItem artifacts/codex-game-triage10-s25/zadania/*.md | Select-String '^# B-'`
+Weryfikacja 15 ID, 0 powtórek z fal 1–9, 41 unikalnych ścieżek. Raport i dowody w artifacts/codex-game-triage10-s25.
+Następny krok — `git diff --stat 8fd142d30 codex-game-triage10-s25`
