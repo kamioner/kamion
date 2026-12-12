@@ -7256,3 +7256,7 @@ Dalej: Get-Content artifacts/bialystok-bema/gis.log
 ## tile-bialystok-bema-s25
 Dodano miejską regułę dachów według testu GIS.
 Dalej: pwsh artifacts/bialystok-bema/final.ps1
+
+## tile-bialystok-bema-s25
+Regeneracja po korekcie dachów, 78 zaliczeń i 2 pominięcia.
+Dalej: Get-Content artifacts/bialystok-bema/audit.txt
