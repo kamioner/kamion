@@ -1,0 +1,3 @@
+# codex-bialystok-plan2-s25
+8fd142d30 • 213 plików region.yaml, w planie 1 pięć ID bez YAML. Sprawdzić sumę pól i ulice PRG.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-bialystok-plan2-s25/plan.py
