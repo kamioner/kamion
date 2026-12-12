@@ -117,6 +117,17 @@ def city_menu(tmp_path):
     return prepare
 
 
+def test_city_menu_missing_row(city_menu):
+    rid = "bialystok-bagnowka"
+    sync = city_menu("")
+    cat = dict(regions=[], candidates=[{"id": rid}])
+    variant = dict(regions=[], candidates=[rid])
+    with pytest.raises(SystemExit, match=rf"{rid}: missing row in menu\.csv"):
+        sync(cat, variant, [])
+    assert cat == dict(regions=[], candidates=[{"id": rid}])
+    assert variant == dict(regions=[], candidates=[rid])
+
+
 @pytest.mark.parametrize("labels", ["AB", "BA"])
 def test_city_menu_duplicate(city_menu, labels):
     rid = "bialystok-bagnowka"
