@@ -35,7 +35,7 @@ namespace Game.Tests
             var settings = WheelSettings.Defaults();
             settings.SetCalibration(new WheelCalibrationRecord
             {
-                profileId = b.id, hasThrottle = true, throttle = new AxisCalibration { rawMax = 0.5f }
+                profileId = b.id, hasThrottle = true, throttle = new AxisCalibration { rawMax = 2f }
             });
             using var wheel = new HidWheelDriverInput(settings, new WheelProfileSet { profiles = new[] { a, b } });
             InputDevice device = null;
@@ -89,24 +89,24 @@ namespace Game.Tests
                 for (int cycle = 0; cycle < 2; cycle++)
                 {
                     Connect(a);
-                    SetState(0.25f, 1, true);
-                    Sample(a, 1, 0.25f, 1);
+                    SetState(1f, 1, true);
+                    Sample(a, 1, 1f, 1);
                     Assert.Greater(intent.Steer, 0);
-                    Sample(a, 1, 0.25f, 0);
+                    Sample(a, 1, 1f, 0);
                     Disconnect();
 
                     Connect(b);
                     SetState(0, 1, false);
                     Sample(b, 0, 1, 0);
                     Assert.AreEqual(0, wheel.DeviceRateDegS);
-                    SetState(0.25f, 0, true);
+                    SetState(1f, 0, true);
                     Sample(b, 0.5f, 0, 1);
                     Disconnect();
                 }
 
                 Connect(a);
-                SetState(0, 0.25f, false);
-                Sample(a, 0.25f, 0, 0);
+                SetState(0, 1f, false);
+                Sample(a, 1f, 0, 0);
                 wheel.Dispose();
                 InputSystem.RemoveDevice(device);
                 device = null;

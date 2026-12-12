@@ -1,3 +1,4 @@
 B-190 | 5f2bc53ad6adeff08e4535d66af49243697a56c5 | Release pozostawia RawThrottle i DeviceDeg. Brak Tractor4x2_TRAKT.prefab. Następnie: git diff -- game/Assets/_Project/Tests/EditMode/PcWheelInputTests.cs
 Regresja A/bez HID/B/bez HID x2 i A. Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner s25-g2-powrot-kierownicy
 GIS: 77 passed in 182.55s (0:03:02). Następnie: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.PcWheelInputTests (slot heavy)
+EditMode 30/31, martwa strefa osi testowej 0.25 -> 0.15625. Zmieniono bodźce na końce osi. Następnie pod heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.PcWheelInputTests
