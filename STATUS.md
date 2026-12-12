@@ -7312,3 +7312,5 @@ Następny krok lidera — git diff --stat 556f1c590 codex-game-triage6-s25
 
 B-101 | HEAD = main 37ae4ff05, brak prefabu Tractor4x2_TRAKT, VQA UNVERIFIED. ADR 0164 tylko informacyjnie.
 Dalej: rg 'Edge' game/Assets/_Project/Core/Navigation/RoutePlanner.cs
+B-101 | Składanie trasy sprawdza flagi lokalne, pełna mapa ma osobny tekst o dynamicznej wysokości. Planer bez zmian.
+Dalej: rg 'SyntheticCargo' game/Assets/_Project/Tests/PlayMode/NavTripTests.cs
