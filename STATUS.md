@@ -7376,3 +7376,6 @@ Po dodaniu porównania size_bytes: cmd /c C:\Users\matma\Documents\Claude\kamion
 
 B-999: porównanie size_bytes, regresja 3/3 PASS. GIS 76/77, mediana 1,37 zamiast 1,50 także bez poprawki.
 Lider: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median
+
+B-251 · db3733f3d. Brak lokalnego Win64 z regionami i Tractor4x2_TRAKT. ADR 0266 liczy Single, WorldStreamer ładuje Additive. Archiwalne metadane bez playerExitCode wymagają bieżących fixture.
+Dalej: rg 'OnSceneLoaded|WriteFrames' game/Assets/_Project/Telemetry/PcFrameMetricsRecorder.cs
