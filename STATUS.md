@@ -7339,3 +7339,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 R309 | B-997 do zlecenia, wyniki w raporcie. 79 testów OK, brak kafli do odświeżenia.
 Dalej: Get-Content artifacts/codex-backlog-r309-s25/WYNIKI.md
+
+B-006 · baza 5f339cafc69b. Źródła s16/s17 rozróżniają A i N/C. Test składa słownik po ID i może ukryć duplikat. Brak wersjonowanego Tractor4x2_TRAKT.prefab.
+Następny krok: rg -n 'approach-gantry|tysiaclecia-s-putry-portal' Data/Regions/bialystok-industrial-c/overrides.yaml
