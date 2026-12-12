@@ -1,0 +1,302 @@
+{
+ "region": "bialystok-skorupy",
+ "bbox": [
+  781067.0,
+  591103.0,
+  783115.0,
+  593151.0
+ ],
+ "terrain": {
+  "max": 159.3,
+  "mean": 142.024,
+  "min": 132.0,
+  "missing_samples": 0,
+  "slope_deg_p50": 2.18,
+  "slope_deg_p99": 25.02,
+  "route_ground_min_max_m": [
+   141.91,
+   151.57
+  ]
+ },
+ "graph": {
+  "nodes": 702,
+  "edges": 784,
+  "length_km": 50.71,
+  "length_by_class_m": {
+   "living_street": 2602,
+   "primary": 1673,
+   "primary_link": 128,
+   "residential": 24557,
+   "secondary": 871,
+   "service": 12351,
+   "tertiary": 4395,
+   "trunk": 3116,
+   "trunk_link": 371,
+   "unclassified": 646
+  },
+  "boundary_nodes": 48,
+  "weak_components": 17,
+  "largest_component_nodes": 640,
+  "small_components": [
+   [
+    "Bw210488455:2840546584-2840497090:0e",
+    "Bw221209012:2814000983-3002663029:0s",
+    "Bw229136624:1897874090-282075068:0s",
+    "..."
+   ],
+   [
+    "Bw482265720:4751530126-4751083653:0s",
+    "n11502709804",
+    "n11502709857",
+    "..."
+   ],
+   [
+    "n2440866506",
+    "n2440866612",
+    "n5846921319",
+    "..."
+   ],
+   [
+    "Bw1551261169:14109555755-14109555756:0s",
+    "n14109555756",
+    "n14109555757",
+    "..."
+   ],
+   [
+    "n12106688950",
+    "n12106688954",
+    "n12106688955",
+    "..."
+   ],
+   [
+    "Bw1445449071:13261759564-13261759566:0s",
+    "n13261759566"
+   ],
+   [
+    "Bw1445449072:13261759567-13261759572:0s",
+    "n13261759572"
+   ],
+   [
+    "Bw200401616:2103947108-2103947116:0e",
+    "n2103947108"
+   ],
+   [
+    "Bw484612099:4751530126-2302675199:0e",
+    "Bw484612099:4751530126-2302675199:0s"
+   ],
+   [
+    "Bw522917677:5091893799-5091893798:0s",
+    "n5091893798"
+   ],
+   [
+    "Bw570759207:5487115575-5487115574:0e",
+    "n5487115575"
+   ],
+   [
+    "n12106688927",
+    "n2440866684"
+   ],
+   [
+    "n12106688930",
+    "n12106688931"
+   ],
+   [
+    "n12106688972",
+    "n2440866741"
+   ],
+   [
+    "n2467726305",
+    "n2471034610"
+   ],
+   [
+    "n5846920992",
+    "n5846920996"
+   ]
+  ],
+  "strong_largest_nodes": 598,
+  "degree_hist": {
+   "1": 225,
+   "2": 123,
+   "3": 320,
+   "4": 33,
+   "5": 1
+  },
+  "dangling_non_boundary_nodes": 177,
+  "zero_length_edges": [],
+  "sharp_vertices_gt100deg": [
+   {
+    "edge": "w481550834:4744701010-4744701010",
+    "vertex": 2,
+    "turn_deg": 101.2
+   }
+  ],
+  "sharp_count": 1,
+  "bridges": 9,
+  "bridge_without_layer": [],
+  "low_confidence_counts": {
+   "design_clearance_m": 784,
+   "lanes": 547,
+   "maxspeed": 560,
+   "surface": 98,
+   "turn:lanes": 144
+  },
+  "major_coverage_by_length_osm": {
+   "lanes": 0.973,
+   "maxspeed": 0.698,
+   "surface": 0.991,
+   "turn:lanes": 0.117
+  },
+  "major_length_m": 10555,
+  "route_coverage_by_length_osm": {
+   "lanes": 1.0,
+   "maxspeed": 0.648,
+   "surface": 1.0,
+   "turn:lanes": 0.098
+  },
+  "route_length_m": 2618.9,
+  "route_edges": 50,
+  "width_from": {
+   "bdot10k": 583
+  },
+  "bdot10k_matched_edges": 658,
+  "bdot10k_width_per_osm_lane_major_m": {
+   "p10": 3.0,
+   "p50": 4.0,
+   "p90": 8.24,
+   "n": 168
+  },
+  "width_osm_vs_bdot10k_disagree_gt2m": []
+ },
+ "buildings": {
+  "count": 3638,
+  "height_source": {
+   "gugik_lod1_2024": 3191,
+   "bdot10k_storeys": 103,
+   "default": 304,
+   "gugik_lod2_2017": 13,
+   "osm_levels": 27
+  },
+  "footprint_source": {
+   "bdot10k": 3309,
+   "osm": 329
+  },
+  "roof_only": 4,
+  "lod1_minus_lod2_m": {
+   "n": 2459,
+   "p10": -2.37,
+   "p50": -1.15,
+   "p90": -0.35
+  },
+  "height_m": {
+   "p50": 6.0,
+   "max": 23.32
+  }
+ },
+ "alignment": {
+  "method": "see tools/worldgen/qa_report.py docstring",
+  "ortho": "wave-offline-orto-bialystok-skorupy",
+  "edges_tested": [
+   "w172672964:4760148288-299848994",
+   "w175716261:2407666788-1862778899",
+   "w210488455:2840546584-2840497090",
+   "w253839998:4296623611-1563770317",
+   "w637509052:5994077085-1862676360",
+   "w173432402:299849006-1848555891",
+   "w618622527:5847049470-2203280925",
+   "w229136624:1897874090-282075068"
+  ],
+  "results": [
+   {
+    "edge": "w172672964:4760148288-299848994",
+    "name": "Konstantego Ciołkowskiego",
+    "highway": "trunk",
+    "samples": 46,
+    "offset_median_m": -1.38,
+    "offset_iqr_m": 0.75,
+    "pavement_width_median_m": 5.9,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.95,
+    "bdot10k_width_m": 7.0,
+    "mid": [
+     781311.1,
+     592501.8
+    ]
+   },
+   {
+    "edge": "w210488455:2840546584-2840497090",
+    "name": "Księdza Stanisława Suchowolca",
+    "highway": "secondary",
+    "samples": 47,
+    "offset_median_m": -0.12,
+    "offset_iqr_m": 4.12,
+    "pavement_width_median_m": 29.8,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.23,
+    "bdot10k_width_m": 7.5,
+    "mid": [
+     781369.0,
+     591174.1
+    ]
+   },
+   {
+    "edge": "w253839998:4296623611-1563770317",
+    "name": "Plażowa",
+    "highway": "tertiary",
+    "samples": 12,
+    "offset_median_m": 3.44,
+    "offset_iqr_m": 8.06,
+    "pavement_width_median_m": 14.8,
+    "osm_lanes": 3,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.57,
+    "bdot10k_width_m": 9.0,
+    "mid": [
+     782109.9,
+     591882.7
+    ]
+   },
+   {
+    "edge": "w173432402:299849006-1848555891",
+    "name": "Baranowicka",
+    "highway": "tertiary",
+    "samples": 11,
+    "offset_median_m": 0.5,
+    "offset_iqr_m": 0.25,
+    "pavement_width_median_m": 6.2,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.47,
+    "bdot10k_width_m": 6.9,
+    "mid": [
+     782561.8,
+     592595.4
+    ]
+   },
+   {
+    "edge": "w618622527:5847049470-2203280925",
+    "name": "Baranowicka",
+    "highway": "tertiary",
+    "samples": 8,
+    "offset_median_m": -0.56,
+    "offset_iqr_m": 3.28,
+    "pavement_width_median_m": 8.9,
+    "osm_lanes": 1,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.2,
+    "bdot10k_width_m": 10.0,
+    "mid": [
+     781859.6,
+     592469.3
+    ]
+   }
+  ]
+ },
+ "png_bytes": {
+  "bialystok-skorupy_hillshade_roads.png": 357901,
+  "bialystok-skorupy_buildings_height_source.png": 135788,
+  "bialystok-skorupy_roads_confidence.png": 225709,
+  "bialystok-skorupy_ortho_alignment.png": 238729
+ }
+}
