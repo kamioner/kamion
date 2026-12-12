@@ -7412,3 +7412,6 @@ Następnie: Get-Content artifacts/codex-backlog-r312-s25/pomiar.txt
 
 R312 — raport gotowy, B-1007–1010, cztery różne pliki. Lider: przegląd B-1002 i B-1010.
 Następnie: Get-Content artifacts/codex-backlog-r312-s25/WYNIKI.md
+
+B-105 | GcAllocCounter.AssertZero ma kontrolę 64 B, NavHudTests wymaga regionu. Brak pustego okna z raportem i syntetycznym HUD.
+Następny krok po dodaniu testu: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g12-alokacje-s25
