@@ -7333,3 +7333,6 @@ Dalej: git diff --stat 85a82251a codex-game-triage7-s25
 
 B-001 g7: brak Tractor4x2_TRAKT oraz WorldC i WorldC_High. VQA UNVERIFIED. Fixture celuje w B-33_70.
 Następnie: rg -n 'U-4a|T-1' Data -g '*landmark*.y*ml'
+
+B-001: GLB zawiera sign_g3_G3518e7fb6 (38/32), bez plate_T-1. U-4a poza listą typu 2. Obejrzano atlas i dzienne PNG B-001 z Blendera.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_signs_pl_audit.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
