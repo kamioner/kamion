@@ -7363,3 +7363,7 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 B-107 · 76 PASS, 1 FAIL test_base_m_is_the_measured_median (1,37 vs 1,50 m). WYNIKI.md w artifacts/codex-g9-auta-s25. Player, GPU i VQA UNVERIFIED.
 Następny krok dla lidera: pwsh -NoProfile -File artifacts/codex-g9-auta-s25/probe.ps1
+
+### codex-unity-zielono-s25
+Runner 39/39, wzorce z 8fd142d30. EditMode sprawdza izolowane kopie Lit. D67 już poprawione 5dd72129c.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-region-catalog.py
