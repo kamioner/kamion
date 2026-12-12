@@ -7265,3 +7265,6 @@ Dalej: pwsh -File artifacts/bialystok-dojlidy-solniczki/gis.ps1
 
 bialystok-dojlidy-solniczki — GIS 5001 passed, 27 failed, budżety 77/77. Dodano wymagane roof_weathering.
 Dalej: pwsh -File artifacts/bialystok-dojlidy-solniczki/world.ps1
+
+bialystok-dojlidy-solniczki — po dachach 77/77, 21 błędów także bez regionu, 5 integracyjnych. Zweryfikowane SHA obu LOD, 247 plików.
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/bialystok-dojlidy-solniczki/verify.py
