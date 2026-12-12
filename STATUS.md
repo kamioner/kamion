@@ -7370,3 +7370,6 @@ Dalej po zmianie sync_city: cmd /c C:\Users\matma\Documents\Claude\kamion\script
 
 B-997: sync_city sprawdza obiekt JSON i region przed rejestracją. Miasto 2/2, razem 265 OK, 2 błędy odtworzone na bazie (katalog i typologia).
 Dalej dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_region_catalog_0267.py::test_refresh_replaces_stale_derived_fields_and_set tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median
+
+B-999: test offline -CheckOnly przed poprawką: 2 PASS, 1 FAIL dla [1,2].
+Po dodaniu porównania size_bytes: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_stage_tile.py
