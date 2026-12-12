@@ -7432,3 +7432,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 ## odbior-bialystok-starosielce-klepacze-s25 — build_region OK, 3 testy ogólne OK
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-starosielce-klepacze-s25
+
+## odbior-bialystok-starosielce-klepacze-s25 — Szwy grafów N i E, kontrola XY i wysokości
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-starosielce-klepacze (po przydziale heavy)
