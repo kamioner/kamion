@@ -7364,6 +7364,45 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 B-107 · 76 PASS, 1 FAIL test_base_m_is_the_measured_median (1,37 vs 1,50 m). WYNIKI.md w artifacts/codex-g9-auta-s25. Player, GPU i VQA UNVERIFIED.
 Następny krok dla lidera: pwsh -NoProfile -File artifacts/codex-g9-auta-s25/probe.ps1
 
+## B-997
+Test offline odtworzył brak walidacji manifestu (1 failed).
+Dalej po zmianie sync_city: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py -k registration
+
+B-997: sync_city sprawdza obiekt JSON i region przed rejestracją. Miasto 2/2, razem 265 OK, 2 błędy odtworzone na bazie (katalog i typologia).
+Dalej dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_region_catalog_0267.py::test_refresh_replaces_stale_derived_fields_and_set tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median
+
+B-999: test offline -CheckOnly przed poprawką: 2 PASS, 1 FAIL dla [1,2].
+Po dodaniu porównania size_bytes: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_stage_tile.py
+
+B-999: porównanie size_bytes, regresja 3/3 PASS. GIS 76/77, mediana 1,37 zamiast 1,50 także bez poprawki.
+Lider: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median
+
+B-999: test toleruje bajty spoza UTF-8 i sprawdza oba strumienie pwsh.
+Dalej: 1..3 | ForEach-Object { cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_stage_tile.py }
+
+B-999: 3 × 3/3 PASS. GIS 76/77, znana mediana 1,37 wobec 1,50. Logi w artifacts/codex-b999-fix-s25.
+Lider: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median
+
+## codex-game-triage11-s25 · filtr
+253 ID minus 150 z tabel fal 1–10 daje 103 do oceny. Po kontroli kodu wybieram narzędzia offline, bez odbiorów regionalnych.
+Następny krok po zapisaniu kart: git status --short --ignored artifacts/codex-game-triage11-s25
+
+## codex-game-triage11-s25 · przekazanie
+15 kart offline, 30 rozłącznych ścieżek, 15 sprawdzonych linków. GIS 76/77, znana różnica mediany B-typology w test_typology_0238.py:524.
+Następny krok: git diff --stat ee6fe09be codex-game-triage11-s25
+
+B-1003 | Test CLI przed poprawką 2/4 OK. 2,0004 pominięte, 2,0006 pokazane jako 2,001.
+Następny krok po poprawce: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_route_links_s23.py -k main_join_diagnostics
+
+B-1003 | Diagnostyka pełnej odległości i strony styku bez zmiany JSON. Testy celowane 5/5, budżety 76/77.
+test_base_m_is_the_measured_median także na bazie 1,37 m vs 1,50 m. Raport artifacts/codex-b1003-s25/WYNIKI.md.
+Następny krok lidera: git show codex-b1003-s25 -- tools/worldgen/streaming/route_links.py
+
+B-170 | Przed zmianą 1/2. README i ZIP różne dla dwóch dat, wersja widoczna.
+Następny krok po usunięciu daty — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_g11_170.py
+
+B-170 | Usunięto datę z szablonu. README i ZIP identyczne, testy 2/2. tests/dist 644/646 (D3D12 i katalog regionów). Raport artifacts/codex-g11-readme-s25/WYNIKI.md.
+Następny krok lidera — git diff 926394992^ codex-g11-readme-s25 -- dist/windows/README.txt.in tests/dist/test_g11_170.py
 ### codex-unity-zielono-s25
 Runner 39/39, wzorce z 8fd142d30. EditMode sprawdza izolowane kopie Lit. D67 już poprawione 5dd72129c.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-region-catalog.py
@@ -7373,3 +7412,5 @@ Maczka: C-9 na osi trasy (odstęp 0.726093995448131 m), filtr pary przed kolider
 Dalej: rg -n 'BuildBatch|ContactShadowCaster' game/Assets/_Project/Editor/Setup/TrailerAssetBuilder.cs
 TruckBuild sprawdza prefab naczepy i odbudowuje go przy braku castera. Sprawdzenie zapisu w TrailerAssetBuilder.
 Dalej pod heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Scalono main 677ac1b29 do gałęzi zadania. Zachowano oba wpisy STATUS.
+Dalej pod heavy: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Lighting clear -BuildTarget Win64
