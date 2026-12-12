@@ -7364,3 +7364,6 @@ Dalej: pwsh Z:/scripts/import-region.ps1 -Region bialystok-zawady-zachod -BuildT
 
 Win64 import OK Low i High, 64 fragmenty, High 181,8 MB.
 Dalej: pwsh Z:/scripts/visual-qa.ps1 -Scene World_bialystok-zawady-zachod_High -Tier High -Pc -BuildTarget Win64 -Lighting clear
+
+VQA 56+56. Znak w kadrze Lodowej, skrzyżowanie za kamerą na E. Dodano 3 kamery do porównania z orto.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/odbior-bialystok-zawady-zachod-s25/lab/tools/worldgen/roads/build_world.py --region bialystok-zawady-zachod
