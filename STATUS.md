@@ -7343,3 +7343,7 @@ Dalej: Get-Content artifacts/codex-backlog-r309-s25/WYNIKI.md
 ## codex-krtg-repro-s25 — diagnoza
 Na c6127bb14 izolowany test przeszedł (1/1). Plik C pochodzi z d29f7d2be. Bez zmian w danych.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_shared_lane_network.py tests/gis/test_b241_sign_direction.py tools/worldgen/navgraph/tests/test_route_graph.py
+
+## codex-krtg-repro-s25 — weryfikacja
+111/111 PASS. Dwa eksporty identyczne z Git (56366 B). Próba B-009 tylko w RAM: goods=delivery na w178208423 daje 5 różnic, pierwsza 16810 (4 → 32). Bez zmian danych ani generatora.
+Dalej u lidera: git diff HEAD -- Data/Regions/bialystok-industrial-c/roads.graph.json
