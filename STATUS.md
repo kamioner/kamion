@@ -7312,3 +7312,7 @@ Następny krok — Get-Content artifacts/codex-regen-generatory-s25/knyszyn.gis.
 ### codex-regen-generatory-s25 · bialystok-mickiewicza
 High 64 GLB, 1147264304 B, SHA błędy 0. Budżety 77 passed in 87.83s (0:01:27). GIS 1 failed in 9.22s PATCH OK
 Następny krok — Get-Content artifacts/codex-regen-generatory-s25/bialystok-mickiewicza.gis.log -Tail 12
+
+### codex-regen-generatory-s25 · dw669-wiadukt
+High 64 GLB, 929935604 B, SHA błędy 0. Budżety 77 passed in 88.92s (0:01:28). GIS 1 failed in 16.59s PATCH OK
+Następny krok — Get-Content artifacts/codex-regen-generatory-s25/dw669-wiadukt.gis.log -Tail 12
