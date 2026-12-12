@@ -7400,3 +7400,5 @@ Następny krok lidera: git show codex-b1003-s25 -- tools/worldgen/streaming/rout
 
 B-210 | Odczytano plan i patch bez zastosowania. Kafle 07–09 przesuwają się o 32 m E, NMPT ma dwa układy wysokości.
 Następny krok po implementacji — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_g11_210.py
+B-210 | CLI --help działa. CSV obejmuje 4 maski, luki w pikselach i zmiany powiatów rdzenia oraz otoczenia.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_g11_210.py
