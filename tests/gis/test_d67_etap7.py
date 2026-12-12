@@ -97,7 +97,8 @@ def test_directional_visits_have_distinct_paths_and_seam_points():
     assert "dk8-s8-jeroniki" not in direction_tiles["powrot"]
 
 
-def test_corridor_audit_uses_both_explicit_directions(monkeypatch):
+@pytest.fixture
+def passage(monkeypatch):
     scheme = proposal()
     files = rows(PLAN / "szwy.csv")
     portals = {}
@@ -118,9 +119,56 @@ def test_corridor_audit_uses_both_explicit_directions(monkeypatch):
     monkeypatch.setattr(wave_corridors.links, "_ends",
                         lambda tile, _, links, dest: tuple(p.items() for p in portals[tile, dest]))
     tiles = {tile: tile_bounds(tile) for corridor in directions for tile in corridor["tiles"]}
+    return directions, tiles, portals
+
+
+def test_corridor_audit_uses_both_explicit_directions(passage):
+    directions, tiles, _ = passage
     wave_corridors.audit(7, dict(links=[], corridors=directions), tiles, REGIONS)
     with pytest.raises(ValueError, match="dk65-06 → s8-02"):
         wave_corridors.audit(7, dict(links=[], corridors=directions[:1]), tiles, REGIONS)
+
+
+@pytest.mark.parametrize("change,visit", [
+    ("portals", "w25-tam-04-dk8-s8-jeroniki"),
+    ("links", "w25-tam-03-dk65-01"),
+    ("shortcut", "w25-tam-04-dk8-s8-jeroniki"),
+])
+def test_wrong_visit(passage, change, visit):
+    directions, tiles, portals = passage
+    out = directions[0]
+    joins, paths = out["joins"], out["paths"]
+    dest = out["destination"]
+    if change == "portals":
+        entries, exits = portals["dk8-s8-jeroniki", dest]
+        entries[paths[3]], exits[paths[3]] = exits[paths[3]], entries[paths[3]]
+    elif change == "links":
+        # Keep every gap and the continuity of each renamed link intact.
+        first, second = paths[2], paths[4]
+        for ends in portals["dk65-01", dest]:
+            ends[first], ends[second] = ends[second], ends[first]
+        paths[2], paths[4] = second, first
+        for i in (2, 4):
+            joins[i - 1]["entry"] = joins[i]["exit"] = paths[i]
+    else:
+        del joins[2:4], paths[3:5], out["tiles"][3:5]
+        joins[2]["exit"] = paths[2]
+    with pytest.raises(ValueError, match=visit):
+        wave_corridors.audit(7, dict(links=[], corridors=directions), tiles, REGIONS)
+
+
+def test_variant_a_fasty_control_routes():
+    source = yaml.safe_load((DATA / "Streaming/route_links.yaml").read_text(encoding="utf-8"))
+    legacy = next(c for c in source["corridors"] if c["id"] == "bialystok-tykocin")
+    start = legacy["tiles"].index("dk65-04")
+    leg = legacy["tiles"][start:start + 4]
+    assert leg == ["dk65-04", "dk65-05", "dk65-06", "dk65-07"]
+    tiles = {tile: tile_bounds(tile) for tile in leg}
+    result = wave_corridors.links.corridor(dict(legacy, tiles=leg), tiles, [], REGIONS)
+    assert len(result["joins"]) == 3
+    for join in result["joins"]:
+        assert join["side"] in wave_corridors.OPPOSITE
+        assert join["gapM"] <= wave_corridors.tg.PORTAL_TOL_M
 
 
 def tile_bounds(tile):
