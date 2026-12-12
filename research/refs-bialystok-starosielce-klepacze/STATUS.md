@@ -12,3 +12,4 @@ Następnie: Get-Content artifacts/research-bialystok-starosielce-klepacze-s25/WY
 ## Runda 2 — kwerenda
 30 okien orto, 0 ulicznych. Mapillary i Panoramax bez trafień w bbox. Flickr CC (4,5,9) Klepacze 0. Openverse 38 wyników dla Klepacze, Kolejowa z 2010 poza polem. Następnie sprawdzenie kadrów przy szwie i KartaView. Komenda: Get-Content research/refs-bialystok-starosielce-klepacze/manifest.csv -Tail 1
 Obejrzano K01–K03, dopisano kontekst i luki. Następnie kontrola CSV: (Import-Csv research/refs-bialystok-starosielce-klepacze/manifest.csv).Count
+CSV i miniatury sprawdzone, 77 testów GIS zielonych. Raport dla lidera: Get-Content -Encoding UTF8 artifacts/research2-bialystok-starosielce-klepacze-s25/WYNIKI.md
