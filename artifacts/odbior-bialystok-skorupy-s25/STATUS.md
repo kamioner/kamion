@@ -12,3 +12,5 @@ DO POPRAWY. Raport i pary PNG gotowe. Wznowienie po zapewnieniu prywatnych produ
 Dalej: Test-Path Data/raw/derived/bialystok-skorupy/world
 Scalono main do 406c560e5.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
+3 failed, 150 passed in 949.79s (0:15:49)
+Dalej: pwsh artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialystok-skorupy -Root $PWD
