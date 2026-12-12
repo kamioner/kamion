@@ -7360,3 +7360,6 @@ Dalej: Get-Content game/Assets/_Project/Editor/VisualQA/MirrorBudgetProfiler.cs
 
 B-115: dodano A/B 3/2, odstępy II i IV, ślad każdej klatki i budżet 1000/fps.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-115: izolacja prób, maksima per lustro. Offline II 2/2, IV 3/4 klatki (syntetyczne). GIS 76 PASS, 1 FAIL typology_0238:524.
+Dalej: Get-Content artifacts/codex-g9-lustra-s25/pytest.txt

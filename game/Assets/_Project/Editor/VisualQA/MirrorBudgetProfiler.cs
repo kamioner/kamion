@@ -54,16 +54,19 @@ namespace Game.Editor.VisualQA
             if (mirrors.Length == 0) { Debug.LogError("MIRRORBUDGET no mirrors"); return false; }
             var qa = UnityEngine.Object.FindObjectsByType<ControlCamera>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault(c => c.id == "cab-driver");
             if (qa == null) { Debug.LogError("MIRRORBUDGET no cab-driver camera"); return false; }
+            var body = UnityEngine.Object.FindAnyObjectByType<TrailerBody>();
+            if (body == null) throw new InvalidOperationException("MIRRORBUDGET no trailer");
+            var trailer = body.transform;
             qa.gameObject.SetActive(true);
             var cam = qa.GetComponent<Camera>();
             var rt = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { antiAliasing = Mathf.Max(1, QualitySettings.antiAliasing) };
+            var previousTarget = cam.targetTexture;
             cam.targetTexture = rt;
             var one = new Texture2D(1, 1, TextureFormat.RGBA32, false);
             void Sync() { RenderTexture.active = rt; one.ReadPixels(new Rect(0, 0, 1, 1), 0, 0); one.Apply(); RenderTexture.active = null; }
-            foreach (var m in mirrors) m.RenderNow();   // targets + warm-up
-            cam.Render(); Sync();
 
-            var trailer = UnityEngine.Object.FindAnyObjectByType<TrailerBody>().transform;
+
+
             var straight = trailer.rotation;
             var gaze = cam.transform.rotation;
             float oldAngle = RenderTextureMirror.TrailerArticulationLeftDeg;
@@ -85,7 +88,9 @@ namespace Game.Editor.VisualQA
             bool valid = true;
             sb.AppendLine($"# tier={tierName} scene={sceneName} weather={weather} {w}x{h} msaa={rt.antiAliasing} frames={frames} fps={fps} budget_ms={budget:F4} due={due} gpu={SystemInfo.graphicsDeviceName} editor unpaced, phone UNVERIFIED");
             sb.AppendLine("# WORKING_VALUE left articulation 0..35..0 deg, gaze 0..-45..0 deg, physical glass frustum only, no HUD or occlusion");
-            sb.AppendLine("run\tcap\trenders_per_frame\tcap_violations\tmirror_ms_p50\tmirror_ms_p95\tframe_ms_p50\tframe_ms_p95\tframe_ms_p99\tframes_over_budget\tII_max_frames\tIV_max_frames\tII_max_nominal_ms\tIV_max_nominal_ms");
+            sb.Append("run\tcap\trenders_per_frame\tcap_violations\tmirror_ms_p50\tmirror_ms_p95\tframe_ms_p50\tframe_ms_p95\tframe_ms_p99\tframes_over_budget\tII_max_frames\tIV_max_frames\tII_max_nominal_ms\tIV_max_nominal_ms");
+            foreach (var m in mirrors) sb.Append($"\tc{m.Class}_p{m.phase}_max_frames");
+            sb.AppendLine();
             trace.Append("run\tcap\tframe\tturn_deg\trenders\tover_cap\tframe_ms\tover_budget\tselected");
             foreach (var m in mirrors)
                 trace.Append($"\tc{m.Class}_p{m.phase}_visible\tc{m.Class}_p{m.phase}_renders\tc{m.Class}_p{m.phase}_gap_frames");
@@ -94,11 +99,17 @@ namespace Game.Editor.VisualQA
             var mirrorMs = new double[frames];
             var frameMs = new double[frames];
             var sw = new System.Diagnostics.Stopwatch();
-            UnityEngine.Rendering.RenderPipelineManager.endCameraRendering += Count;
+
             try
             {
                 for (int run = 1; run <= 4; run++)
                 {
+                    // Reset stale textures from the previous run outside the measured frames.
+                    trailer.rotation = straight;
+                    cam.transform.rotation = gaze;
+                    RenderTextureMirror.TrailerArticulationLeftDeg = 0;
+                    foreach (var m in mirrors) m.RenderNow();
+                    cam.Render(); Sync();
                     int cap = run % 2 == 1 ? 3 : 2;
                     var entries = mirrors.Select(m => new MirrorRefreshSchedule.Entry {
                         phase = m.phase, main = m.main, weight = m.weight, fill = m.Class <= 4,
@@ -106,6 +117,7 @@ namespace Game.Editor.VisualQA
                     }).ToArray();
                     var gaps = mirrors.Select(m => new Gap()).ToArray();
                     int total = 0, violations = 0;
+                    UnityEngine.Rendering.RenderPipelineManager.endCameraRendering += Count;
                     for (int f = 0; f < frames; f++)
                     {
                         // TrailerBody origin is below the kingpin. Replay absolute poses, independent of render time.
@@ -149,11 +161,13 @@ namespace Game.Editor.VisualQA
                         }
                         trace.AppendLine();
                     }
+                    UnityEngine.Rendering.RenderPipelineManager.endCameraRendering -= Count;
                     int MaxGap(int cls) => gaps.Where((g, i) => mirrors[i].Class == cls).Select(g => g.Max).DefaultIfEmpty().Max();
                     int ii = MaxGap(2), iv = MaxGap(4);
                     valid &= violations == 0 && ii > 0 && iv > 0;
                     string Nominal(int n) => n > 0 ? (n * budget).ToString("F3") : "NA";
                     string line = $"{run}\t{cap}\t{total / (double)frames:F3}\t{violations}\t{P(mirrorMs, 50):F3}\t{P(mirrorMs, 95):F3}\t{P(frameMs, 50):F3}\t{P(frameMs, 95):F3}\t{P(frameMs, 99):F3}\t{frameMs.Count(t => t > budget)}\t{Frames(ii)}\t{Frames(iv)}\t{Nominal(ii)}\t{Nominal(iv)}";
+                    foreach (var gap in gaps) line += "\t" + Frames(gap.Max);
                     sb.AppendLine(line);
                     Debug.Log("MIRRORBUDGET " + line);
                 }
@@ -164,9 +178,9 @@ namespace Game.Editor.VisualQA
                 trailer.rotation = straight;
                 cam.transform.rotation = gaze;
                 RenderTextureMirror.TrailerArticulationLeftDeg = oldAngle;
+                cam.targetTexture = previousTarget;
+                rt.Release(); UnityEngine.Object.DestroyImmediate(rt); UnityEngine.Object.DestroyImmediate(one);
             }
-            cam.targetTexture = null;
-            rt.Release(); UnityEngine.Object.DestroyImmediate(rt); UnityEngine.Object.DestroyImmediate(one);
             string outDir = Path.Combine(EditorTools.RepoRoot, "artifacts", "perf");
             Directory.CreateDirectory(outDir);
             string file = Path.Combine(outDir, $"mirrorbudget-{tierName}-{weather}-{DateTime.Now:yyyyMMdd-HHmmss}.tsv");
