@@ -7393,3 +7393,6 @@ Następny krok: git diff --stat ee6fe09be codex-game-triage11-s25
 
 B-198 · Próba przed wdrożeniem na tmp_path, 13 niepowodzeń (brak CLI). regional_inputs bierze ostatni manifest.
 Następnie po dodaniu CLI wykonaj cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_g11_198.py
+
+B-198 · Audyt CLI według indeksu NMT/ORTO i regionu, 13/13 testów zielonych.
+Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -rs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
