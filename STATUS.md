@@ -7309,3 +7309,6 @@ Gotowe 15 kart w artifacts/codex-game-triage6-s25/zadania. Pliki istniejące i n
 Następny krok — Get-ChildItem artifacts/codex-game-triage6-s25/zadania/*.md | Measure-Object
 Zweryfikowano 15 ID, 105 par bez kolizji i 36 ścieżek. Raport i dowody w artifacts/codex-game-triage6-s25.
 Następny krok lidera — git diff --stat 556f1c590 codex-game-triage6-s25
+
+B-196: baza 37ae4ff0594c = main. Dwa GeoTIFF w tmp_path, po +1 m X nadal 500001 zamiast 500002.
+Dalej po zmianie stamp_value: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -qs tests/gis/test_ortho_cache_extent.py
