@@ -7414,3 +7414,5 @@ R312 — raport gotowy, B-1007–1010, cztery różne pliki. Lider: przegląd B-
 Następnie: Get-Content artifacts/codex-backlog-r312-s25/WYNIKI.md
 odbior-bialystok-dojlidy-solniczki-s25 — 81 PASS, 1 FAIL CSV szwów przed generacją
 Następnie: pwsh artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialystok-dojlidy-solniczki -Root .
+odbior-bialystok-dojlidy-solniczki-s25 — Staging prywatny E, 15 plików
+Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region bialystok-dojlidy-solniczki --offline-index
