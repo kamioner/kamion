@@ -7244,3 +7244,5 @@ pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-bacieczki
 pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-bacieczki-dobrzyniewo-s25
 0379 — 77/77, szwy bez FAIL. Dodano kadry QA po błędzie braku konfiguracji, ponowienie GIS w kopii.
 pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-bacieczki-dobrzyniewo-s25
+0379 — 258 SHA zgodnych, 0 przeszkód. Dwie próbki poza kaflem, sześć porównań GLB i cztery PNG sprawdzone. Następnie
+Get-Content artifacts/bialystok-bacieczki-dobrzyniewo/gis2.log -Tail 10
