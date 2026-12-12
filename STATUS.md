@@ -7426,3 +7426,6 @@ Walidacja schematu i granic gotowa. 96/97 testów, budżety 77/77. Po integracji
 
 B-078: przegląd ADR 0134/0201b i testów, filtr przed zmianą 0 dopasowań. Brak pomiaru jerk w runnerze.
 Dalej po dodaniu testu: dotnet test tools/physics-runner/Tests/Tests.csproj --filter FullyQualifiedName~G12ShiftJerkTests
+
+B-078: 6/6 PASS, 2→4, szczyty w przerwie empty 42,017 i laden40 50,146 m/s³.
+Dalej: dotnet test tools/physics-runner/Tests/Tests.csproj --filter FullyQualifiedName~G12ShiftJerkTests
