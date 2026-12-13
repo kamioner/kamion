@@ -7479,3 +7479,5 @@ Odtworzono błąd w wierszu Izabelina. Regeneracja CSV po dodaniu grafu Dojlid G
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
 Eksporter sprawdza pliki grafów z planu. Test porównuje pełną regenerację CSV bez stałej liczby kafli. Oba grafy ma 45 → 49 par, wszystkie UNVERIFIED. Miasto i budżety 114/114.
 Następny krok dla lidera — git diff codex-seams-odswiez2-s25~2 codex-seams-odswiez2-s25
+B-304 | UnloadGate ocenia 4 sygnały, tylko Ready pozwala potwierdzić. Brak wywołań rozładunku.
+Następny krok — Get-Content game/Assets/_Project/Gameplay/UnloadGate.cs
