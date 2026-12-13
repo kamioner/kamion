@@ -7468,3 +7468,6 @@ Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.c
 
 ## odbior-bialystok-starosielce-klepacze-s25 — build_world exit 1
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region bialystok-starosielce-klepacze
+
+## odbior-bialystok-starosielce-klepacze-s25 — build_world --context exit 0
+Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region bialystok-starosielce-klepacze
