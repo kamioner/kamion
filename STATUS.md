@@ -7680,3 +7680,5 @@ regen — bialystok-industrial-c High clear i overcast, putry_above,route_putry_
 Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/bialystok-industrial-c/current -Recurse
 regen — knyszyn-w High clear i overcast, dw671_seam_east_lines,seam_east_above
 Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/knyszyn-w/current -Recurse
+regen — s8-zambrow-17 High clear i overcast, route_s0036,edge-west
+Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/s8-zambrow-17/current -Recurse
