@@ -7467,3 +7467,4 @@ R314 — raport gotowy. B-1017 po odrzuceniu duplikatu B-1001 bada typ list. Nas
 odbior-bialystok-dojlidy-kolonia-s25 WIP scalono main, zachowano oba wpisy. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok*.py
 odbior-bialystok-dojlidy-kolonia-s25 WIP staging i kontrola grafów 23/23, S brak 7, SHA 34/34. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-dojlidy-kolonia-s25
 odbior-bialystok-dojlidy-kolonia-s25 WIP 18 alertów, trzy na trasie. Dalej po heavy cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py tests/gis/test_bialystok_seams_s25.py
+odbior-bialystok-dojlidy-kolonia-s25 WIP 114 OK, 2 pominięte, 4 błędy integracji, budżety bez porażek. Dalej pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\odbior-bialystok-dojlidy-kolonia-s25/qa.ps1
