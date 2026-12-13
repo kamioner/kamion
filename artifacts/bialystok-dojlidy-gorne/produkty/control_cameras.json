@@ -1,0 +1,247 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0148",
+   "look_at": [
+    -930.364,
+    116.494,
+    156.363
+   ],
+   "note": "driver eye 2.5 m, control route s = 148 m of 1476 m (Adama Mickiewicza)",
+   "pos": [
+    -958.678,
+    169.412,
+    158.341
+   ],
+   "route_s_m": 147.622,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0443",
+   "look_at": [
+    -797.025,
+    -146.915,
+    156.916
+   ],
+   "note": "driver eye 2.5 m, control route s = 443 m of 1476 m (unnamed)",
+   "pos": [
+    -824.604,
+    -93.614,
+    157.49
+   ],
+   "route_s_m": 442.866,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0738",
+   "look_at": [
+    -663.443,
+    -410.195,
+    156.893
+   ],
+   "note": "driver eye 2.5 m, control route s = 738 m of 1476 m (unnamed)",
+   "pos": [
+    -692.26,
+    -357.551,
+    157.572
+   ],
+   "route_s_m": 738.11,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1033",
+   "look_at": [
+    -531.524,
+    -674.315,
+    155.138
+   ],
+   "note": "driver eye 2.5 m, control route s = 1033 m of 1476 m (unnamed)",
+   "pos": [
+    -559.379,
+    -621.151,
+    157.114
+   ],
+   "route_s_m": 1033.355,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1329",
+   "look_at": [
+    -401.694,
+    -939.439,
+    155.514
+   ],
+   "note": "driver eye 2.5 m, control route s = 1329 m of 1476 m (unnamed)",
+   "pos": [
+    -428.074,
+    -885.532,
+    156.212
+   ],
+   "route_s_m": 1328.599,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "w-mickiewicza",
+   "look_at": [
+    -1061.0,
+    366.603,
+    154.159
+   ],
+   "note": "place camera: Wlot zachodni na Adama Mickiewicza.",
+   "pos": [
+    -1011.0,
+    280.0,
+    159.4
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "w-olmoncka",
+   "look_at": [
+    -1083.603,
+    -61.0,
+    150.369
+   ],
+   "note": "place camera: Styk Olmonckiej na zachodzie.",
+   "pos": [
+    -997.0,
+    -11.0,
+    155.61
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "n-dojlidy-gorne",
+   "look_at": [
+    -215.436,
+    1096.126,
+    151.089
+   ],
+   "note": "place camera: Styk ulicy Dojlidy Górne na północy.",
+   "pos": [
+    -243.0,
+    1000.0,
+    156.33
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "s-bialostocka",
+   "look_at": [
+    -364.919,
+    -1098.163,
+    153.079
+   ],
+   "note": "place camera: Białostocka w stronę Solniczek.",
+   "pos": [
+    -384.0,
+    -1000.0,
+    158.32
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "brzoskwiniowa-dojlidy-gorne",
+   "look_at": [
+    -178.519,
+    385.635,
+    153.359
+   ],
+   "note": "place camera: Skrzyżowanie Brzoskwiniowej z Dojlidami Górnymi.",
+   "pos": [
+    -277.0,
+    403.0,
+    158.6
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 305.102,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    301.8,
+    158.861
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -1006.778,
+    267.927,
+    158.715
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    -114.73,
+    156.981
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    986.031,
+    -116.247,
+    156.708
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -379.454,
+    -1023.0,
+    158.06
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    -387.284,
+    -986.816,
+    157.369
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    -236.524,
+    1023.0,
+    154.966
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -235.806,
+    986.008,
+    155.631
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "bialystok-dojlidy-gorne",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
