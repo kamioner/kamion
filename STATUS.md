@@ -7477,3 +7477,6 @@ Następnie pwsh scripts/import-region.ps1 -Region bialystok-starosielce-klepacze
 
 ## odbior-bialystok-starosielce-klepacze-s25 — import Win64 exit 0
 Następnie pwsh scripts/visual-qa.ps1 -Scene WorldC_High -Tier High -BuildTarget Win64 -Lighting clear
+
+## odbior-bialystok-starosielce-klepacze-s25 — VQA High 102 PNG, 5 par orto i kontrola 21 punktów szwów
+Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/odbior-bialystok-starosielce-klepacze-s25/seams.py
