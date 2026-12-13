@@ -7626,3 +7626,5 @@ regen 4408c2d07 — bialystok-industrial-c budżety 77 passed in 60.17s (0:01:00
 Dalej — Get-Content artifacts/codex-regen-generatory-s25/bialystok-industrial-c.new.*.log -Tail 4
 regen — po synchronizacji 64 wejść sąsiadów test C odrzucił stary kształt osi przy 11759, wynik z gałęzi w neighbor-pass.log. Ponawiam C.
 Dalej — Get-Content artifacts/codex-regen-generatory-s25/neighbor-pass.log
+regen 4408c2d07 — bialystok-industrial-c High 41/64 zmienionych SHA, 542241408 B
+Dalej — Get-Content artifacts/codex-regen-generatory-s25/bialystok-industrial-c.new.*.log -Tail 4
