@@ -6,3 +6,5 @@ Obejrzano 12 par orto i grafu z trasą, brak wpisów route_links
 Dalej: Get-Content artifacts/odbior-bialystok-antoniuk-s25/seams.md
 Szwy 4 granice 77 dróg 0 FAIL 2 UWAGA, błąd cp1250 po zapisie raportów
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_city_budget_s25.py -k antoniuk
+Test punktów referencyjnych i raport GIS przed odbiorem Win64
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -s artifacts/odbior-bialystok-antoniuk-s25/test_antoniuk.py
