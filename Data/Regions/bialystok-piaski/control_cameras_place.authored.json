@@ -1,0 +1,10 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override (ADR 0366), współrzędne lokalne w metrach; kadr WORKING_VALUE",
+  "cameras": [
+    {"id": "piaski_kopernika_w", "pos_en": [-1006.509, 112.925], "heading_deg": 130, "eye_m": 2.5, "fov_deg": 45, "pitch_deg": -3, "note": "Kopernika, wjazd od szwu W"},
+    {"id": "piaski_rondo", "pos_en": [-714.158, -133.146], "heading_deg": 118, "eye_m": 2.5, "fov_deg": 45, "pitch_deg": -3, "note": "Rondo Nowakowskiego w stronę Zwierzynieckiej"},
+    {"id": "piaski_lacznik_11_listopada", "pos_en": [210.548, -285.37], "heading_deg": 133, "eye_m": 2.5, "fov_deg": 45, "pitch_deg": -3, "note": "Zwierzyniecka, łącznica w stronę 11 Listopada"},
+    {"id": "piaski_11_listopada_s", "pos_en": [-68.119, -1024], "heading_deg": 24, "eye_m": 2.5, "fov_deg": 45, "pitch_deg": -3, "note": "Szew S 11 Listopada, widok do wnętrza kafla"}
+  ]
+}
