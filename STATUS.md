@@ -7660,3 +7660,5 @@ regen 4408c2d07 — knyszyn High 31/64 zmienionych SHA, 611865120 B
 Dalej — Get-Content artifacts/codex-regen-generatory-s25/knyszyn.new.*.log -Tail 4
 regen 4408c2d07 — knyszyn budżety 77 passed in 58.77s, GIS 1 failed in 5.23s
 Dalej — Get-Content artifacts/codex-regen-generatory-s25/knyszyn.new.*.log -Tail 4
+regen 4408c2d07 — dw676-suprasl-08 High 24/64 zmienionych SHA, 565170612 B
+Dalej — Get-Content artifacts/codex-regen-generatory-s25/dw676-suprasl-08.new.*.log -Tail 4
