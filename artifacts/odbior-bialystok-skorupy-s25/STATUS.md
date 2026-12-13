@@ -24,3 +24,4 @@ Eksport 1309 próbek zgodny SHA256 z kopią.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-skorupy-s25
 Scalono main do ef9615067. Zachowane 130 GLB. Brak aktywnego łącznika Skorup. Dalej po zajęciu heavy: pwsh artifacts/odbior-bialystok-skorupy-s25/import.ps1
 Uaktualniono pomiary i listę węzłów. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -X utf8 tools/worldgen/qa/route_obstacles.py --tiles bialystok-skorupy --out artifacts/odbior-bialystok-skorupy-s25/obstacles.json
+Win64 High OK, 64 chunks, 469,3 MB. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-skorupy-s25
