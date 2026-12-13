@@ -36,3 +36,12 @@ def test_control_route():
     assert len(points) == len(ROUTE["edge"])
     assert all(abs(x) <= 1024 and abs(y) <= 1024 for x, y in points)
     print("nodes", len(nodes), "samples", len(points), "length_m", ROUTE["length_m"])
+
+def test_city_budget_for_candidate():
+    import runpy
+    suite = runpy.run_path(str(ROOT / "tests/gis/test_city_budget_s25.py"))
+    frames = json.loads((TILE / "generated/streetscape_qa.json").read_bytes())["mesh_budget"]["frame_estimate"]
+    for tier in ("tris_high", "tris_low"):
+        worst = max(frames, key=lambda row: row[tier])
+        print(tier, worst[tier], worst["camera"])
+    suite["test_tile_frame_budget"](TILE.name)

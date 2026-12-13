@@ -10,3 +10,5 @@ Test punktów referencyjnych i raport GIS przed odbiorem Win64
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -s artifacts/odbior-bialystok-antoniuk-s25/test_antoniuk.py
 GIS i budżety 77 OK 2 skip, 24 punkty do 5 mm, city bez selekcji
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region bialystok-antoniuk --offline-index
+build_region 1307 węzłów 1558 krawędzi, zachowano graf HEAD bez nowego maxspeed:backward na w166604066
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-antoniuk --context --refresh-restrictions
