@@ -177,3 +177,161 @@ uv cache prune nie znalazł zbędnych wpisów. W pomiarze nie znaleziono cli-try
 - codex-g10-przewoz-s25/tools/worldgen/terrain_mesh/__pycache__ — 67292 B
 - codex-g10-przewoz-s25/tools/worldgen/__pycache__ — 28470 B
 - codex-g10-przewoz-s25/game/Library — 2587361926 B
+
+## Wynik
+
+Usunięte rozmiary logiczne według pomiarów w B. C — drzewa 48918322441, cache 27560700, razem 48945883141. E — cache 2591704429. D — 0. Zmiana wolnego miejsca obejmuje również inne procesy, współdzielone pliki i zmiany w czasie pomiaru.
+
+| Dysk | Przed (B) | Po (B) | Zmiana (GB dziesiętne) |
+|---|---:|---:|---:|
+| C | 47166013440 | 71681413120 | 24.515 |
+| D | 220019982336 | 220019982336 | 0 |
+| E | 197035704320 | 195514097664 | -1.522 |
+
+## Do decyzji lidera
+Sprawdzić najpierw wyniki z worktree (11), scalić zaakceptowane i ponowić kontrolę statusów przed usuwaniem. Zachować prywatny kafel do potwierdzenia kopii. Dalsza możliwość to archiwizacja największych zakończonych artifacts po ustaleniu retencji.
+
+- codex-b1015-s25 — exit=0
+- codex-b1016-s25 — exit=0
+- codex-b1017-s25 — exit=0
+- codex-b1018-s25 — exit=0
+- codex-g10-przewoz-s25 — exit=0
+- codex-g11-polskie-nazwy-s25 — exit=0
+- codex-g14-zrodla-s25 — exit=0
+- codex-post12-integ3-s25 — exit=0
+- codex-post12-integ4-s25 — exit=0
+- codex-seams-odswiez-s25 — exit=0
+- odbior-bialystok-dojlidy-zabludowska-s25 — exit=0
+
+## Wszystkie zakończone gałęzie poza historią main
+Punkt odniesienia 4408c2d07f12e0ecbbda368e5dac50e0d302b84d. Liczba lokalnych gałęzi z końcowym exit= poza wyłączeniami wynosi 127. Lista obejmuje również starsze gałęzie bez katalogów. Przed scaleniem sprawdzić, czy zmiany nie trafiły już do main w innych commitach.
+
+- codex-b092-s25 — exit=0
+- codex-b092fix-s25 — exit=0
+- codex-b1015-s25 — exit=0
+- codex-b1016-s25 — exit=0
+- codex-b1017-s25 — exit=0
+- codex-b1018-s25 — exit=0
+- codex-b103-s25 — exit=0
+- codex-b106-s25 — exit=0
+- codex-b113-s25 — exit=0
+- codex-b113fix-s25 — exit=0
+- codex-b116-s25 — exit=0
+- codex-b116fix-s25 — exit=0
+- codex-b131-s25 — exit=0
+- codex-b134-s25 — exit=0
+- codex-b135-s25 — exit=0
+- codex-b135fix-s25 — exit=0
+- codex-b136-s25 — exit=0
+- codex-b136fix-s25 — exit=0
+- codex-b137-s25 — exit=0
+- codex-b137fix-s25 — exit=0
+- codex-b138-s25 — exit=0
+- codex-b139-s25 — exit=0
+- codex-b141-s25 — exit=0
+- codex-b142-s25 — exit=0
+- codex-b144-s25 — exit=0
+- codex-b146-s25 — exit=0
+- codex-b147-s25 — exit=0
+- codex-b152-s25 — exit=0
+- codex-b153-s25 — exit=0
+- codex-b154-s25 — exit=0
+- codex-b155-s25 — exit=0
+- codex-b155fix-s25 — exit=0
+- codex-b156-s25 — exit=0
+- codex-b156fix-s25 — exit=0
+- codex-b157-s25 — exit=0
+- codex-b157fix-s25 — exit=0
+- codex-b158-s25 — exit=0
+- codex-b158fix-s25 — exit=0
+- codex-b162-s25 — exit=0
+- codex-b163-s25 — exit=0
+- codex-b165-s25 — exit=0
+- codex-b165fix-s25 — exit=0
+- codex-b167-s25 — exit=0
+- codex-b168-s25 — exit=0
+- codex-b169-s25 — exit=0
+- codex-b169fix-s25 — exit=0
+- codex-b170-s25 — exit=0
+- codex-b171-s25 — exit=0
+- codex-b171fix-s25 — exit=0
+- codex-b172-s25 — exit=0
+- codex-b173-s25 — exit=0
+- codex-b174-s25 — exit=0
+- codex-b175-s25 — exit=0
+- codex-b176-s25 — exit=0
+- codex-b177-s25 — exit=0
+- codex-b181-s25 — exit=0
+- codex-b186-s25 — exit=0
+- codex-b188-s25 — exit=0
+- codex-b189-s25 — exit=0
+- codex-b189fix-s25 — exit=0
+- codex-b190-s25 — exit=0
+- codex-b191-s25 — exit=0
+- codex-b192-s25 — exit=0
+- codex-b193-s25 — exit=0
+- codex-b194-s25 — exit=0
+- codex-b195-s25 — exit=0
+- codex-b195fix-s25 — exit=0
+- codex-b196-s25 — exit=0
+- codex-b197-s25 — exit=0
+- codex-b198-s25 — exit=0
+- codex-b199-s25 — exit=0
+- codex-b199fix-s25 — exit=0
+- codex-b200-s25 — exit=0
+- codex-b201-s25 — exit=0
+- codex-b206-s25 — exit=0
+- codex-b207-s25 — exit=0
+- codex-b208-s25 — exit=0
+- codex-b209-s25 — exit=0
+- codex-b210-s25 — exit=0
+- codex-b211-s25 — exit=0
+- codex-b212-s25 — exit=0
+- codex-b213-s25 — exit=0
+- codex-b229-s25 — exit=0
+- codex-b231-s25 — exit=0
+- codex-b234-s25 — exit=0
+- codex-b239-s25 — exit=0
+- codex-b240-s25 — exit=0
+- codex-b241-s25 — exit=0
+- codex-b243-s25 — exit=0
+- codex-b246-s25 — exit=0
+- codex-b247-s25 — exit=0
+- codex-b249-s25 — exit=0
+- codex-b250-s25 — exit=0
+- codex-b252-s25 — exit=0
+- codex-b254-s25 — exit=0
+- codex-b255-s25 — exit=0
+- codex-b256-s25 — exit=0
+- codex-b257-s25 — exit=0
+- codex-b258-s25 — exit=0
+- codex-b259-s25 — exit=0
+- codex-b260-s25 — exit=0
+- codex-b261-s25 — exit=0
+- codex-b262-s25 — exit=0
+- codex-b263-s25 — exit=0
+- codex-b264-s25 — exit=0
+- codex-b266-s25 — exit=0
+- codex-b267-s25 — exit=0
+- codex-b268-s25 — exit=0
+- codex-b269-s25 — exit=0
+- codex-b270-s25 — exit=0
+- codex-b271-s25 — exit=0
+- codex-b272-s25 — exit=0
+- codex-b455-s25 — exit=0
+- codex-b549-s25 — exit=0
+- codex-b551-s25 — exit=0
+- codex-b556-s25 — exit=0
+- codex-g10-przewoz-s25 — exit=0
+- codex-g11-polskie-nazwy-s25 — exit=0
+- codex-g14-zrodla-s25 — exit=0
+- codex-post12-integ-s25 — exit=0
+- codex-post12-integ2-s25 — exit=0
+- codex-post12-integ3-s25 — exit=0
+- codex-post12-integ4-s25 — exit=0
+- codex-seams-odswiez-s25 — exit=0
+- mistral-review-integration2-s25 — exit=0
+- mistral-review-w20-vqa-s25 — exit=0
+- odbior-bialystok-dojlidy-zabludowska-s25 — exit=0
+
+Nie usuwano gałęzi. Bez zmian gry, Unity, build_world, visual-qa i testów budżetowych. Weryfikacja obejmowała listę Git, statusy, kolejki, kontrolę ścieżek, próbę rmwt i pomiary dysków.
