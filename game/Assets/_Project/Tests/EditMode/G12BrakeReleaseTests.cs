@@ -42,15 +42,18 @@ namespace Game.Tests.EditMode
                 lights.forceLowBeam = true;
                 lights.indicatorLever = indicating ? -1 : 0;
                 lights.flasherLit = indicating;
-                Shader.SetGlobalFloat("_KamionExposure", exposure);
-
-                // Raw vector selects one point-sampled texel per zone. No amber in the red mask.
-                const string state = "SAMPLE_TEXTURE2D_LOD(_TruckLightState, sampler_point_clamp, " +
-                    "float2((_PaintColor.r + 0.5)/KAMION_LAMP_TEXELS,0.5),0)";
-                var probe = TruckPaintProbe.BuildProbeShader(
-                    $"TruckLampHueLimitRef(TruckLampRadiance({state}.rgb), TruckLampRadiance({state}.aaa).x, " +
-                    "_LampHueKnee, _LampHueCeiling).rrr");
-                float Red(int group) => TruckPaintProbe.Read(probe, group, false, false, out _);
+                // One constant texel centre per mask, independent of paint colour conversion.
+                float Red(int group)
+                {
+                    string u = ((group + 0.5) / P.StateTexels).ToString("R", System.Globalization.CultureInfo.InvariantCulture);
+                    string state = $"SAMPLE_TEXTURE2D_LOD(_TruckLightState, sampler_point_clamp, float2({u},0.5),0)";
+                    var probe = TruckPaintProbe.BuildProbeShader(
+                        $"TruckLampHueLimitRef(TruckLampRadiance({state}.rgb), TruckLampRadiance({state}.aaa).x, " +
+                        "_LampHueKnee, _LampHueCeiling).rrr");
+                    Shader.SetGlobalFloat("_KamionExposure", exposure);
+                    Assert.That(Shader.GetGlobalTexture("_TruckLightState"), Is.EqualTo(lights.StateTexture));
+                    return TruckPaintProbe.Read(probe, 1f, false, true, out _);
+                }
 
                 (float combined, float tail, float stop, float left) Sample(bool brake)
                 {

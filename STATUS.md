@@ -7461,3 +7461,6 @@ B-064 G12: wznowiono po merge main, zachowano oba wpisy STATUS. Następny krok: 
 
 G12 B-064: 77 passed w 243,65 s (budget.log).
 Następny krok po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g12-stop-s25
+
+G12: 1/5, wszystkie maski R=0. Ustawiono stałe UV jak w LampRegulationTests i ekspozycję po imporcie sondy.
+Następny krok po PHONE_RUN i heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter G12BrakeReleaseTests
