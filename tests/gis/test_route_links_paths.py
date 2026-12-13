@@ -8,6 +8,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools/worldgen/str
 import route_links as RL  # noqa: E402
 
 
+@pytest.mark.parametrize("fields", [{}, {"tiles": None}, {"tiles": "a"}, {"tiles": []}, {"tiles": [], "paths": []}])
+def test_corridor_requires_nonempty_tile_list(tmp_path, fields):
+    with pytest.raises(ValueError, match=r"corridor empty: tiles"):
+        RL.corridor({"id": "empty", **fields}, {}, [], tmp_path)
+
+
+@pytest.mark.parametrize("visits,missing", [(["a"], []), (["b", "a"], ["b", "a"])])
+def test_corridor_without_paths_keeps_missing_suffix(tmp_path, visits, missing):
+    result = RL.corridor({"id": "trip", "tiles": visits}, {"a": {}}, [], tmp_path)
+    assert result["tiles"] == ([] if missing else ["a"])
+    assert result["missing"] == missing
+    assert result["joins"] == []
+
+
 @pytest.mark.parametrize("path", [None, "link:absent", "route"])
 def test_single_visit_rejects_unavailable_path(tmp_path, path):
     config = {"id": "solo", "tiles": ["a"], "paths": [path]}

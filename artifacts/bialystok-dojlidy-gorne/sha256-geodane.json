@@ -1,0 +1,71 @@
+{
+  "bbox": [
+    781067,
+    587007,
+    783115,
+    589055
+  ],
+  "origin": {
+    "x": 782091.0,
+    "y": 588031.0,
+    "z": 152.66,
+    "note": "floating-origin anchor: Unity (0,0,0) = this point; z = NMT height at the point (EVRF2007)"
+  },
+  "r16": {
+    "file": "Data/raw/derived/bialystok-dojlidy-gorne/heightmap_2049.r16",
+    "sha256": "aca8423a9d198c02fe017f37280f1a6fd1bbd9726d78ef35115738668293b62a",
+    "bytes": 8396802
+  },
+  "ortho": {
+    "file": "Data/raw/derived/bialystok-dojlidy-gorne/ortho_0p25m.tif",
+    "sha256": "cc87f70c6fcc5a6f12753a0e9ac48f6642722c811ce2230df968315388f17e87",
+    "bytes": 17252101
+  },
+  "build_region_source_manifests": [
+    {
+      "file": "Data/SourceManifests/osm-geofabrik-podlaskie.json",
+      "sha256": "dc6d5828b063d6b395b7b071e0a4674d61ce74649bcc739ed5ef375374684a90",
+      "bytes": 1329
+    },
+    {
+      "file": "Data/SourceManifests/wave-offline-nmt-bialystok-dojlidy-gorne.json",
+      "sha256": "371c4df2fbe6d2e32566ab7da90a6078919d62cfca69a55bfae40e2e9705ec15",
+      "bytes": 3337
+    },
+    {
+      "file": "Data/SourceManifests/wave-offline-orto-bialystok-dojlidy-gorne.json",
+      "sha256": "e42e08e647f03cca68b45327accb76465222aaf1d59a97d9875cb97531288460",
+      "bytes": 2895
+    },
+    {
+      "file": "Data/SourceManifests/gugik-bdot10k-2061.json",
+      "sha256": "a8f0f31b701953f8718d55592c817a8d737d74ed9ef42ad9136d190e0d9fe303",
+      "bytes": 1295
+    },
+    {
+      "file": "Data/SourceManifests/gugik-lod1-2024-2061.json",
+      "sha256": "da3a0e254a8e4076d29469a92a167e18b8b769d80560eafe99f50ef3a8aebb7b",
+      "bytes": 1414
+    },
+    {
+      "file": "Data/SourceManifests/gugik-lod2-2017-2061.json",
+      "sha256": "e33f858b3afcd65150b12b7eaf990c8da4fd02e5891210f53f0bed24ad3ad2d5",
+      "bytes": 1411
+    },
+    {
+      "file": "Data/SourceManifests/gugik-bdot10k-2002.json",
+      "sha256": "550a4ca928a47b0cdd25282a46ee71f8973fcb1f3fedca850a48508253edf143",
+      "bytes": 1280
+    },
+    {
+      "file": "Data/SourceManifests/gugik-lod1-2024-2002.json",
+      "sha256": "f1e73b0d1556eba660c75c3fe6340b8674b78b7d9f22d7495a9f3d12d441098d",
+      "bytes": 1399
+    },
+    {
+      "file": "Data/SourceManifests/gugik-lod2-2017-2002.json",
+      "sha256": "e6805b9986e80e66df4a55d0173e1cf65f002614bb49daece804d913421a9842",
+      "bytes": 1396
+    }
+  ]
+}

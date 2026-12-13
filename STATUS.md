@@ -7448,6 +7448,37 @@ Następny krok po dodaniu walidacji — cmd /c C:\Users\matma\Documents\Claude\k
 
 B-1011 — SystemExit z nazwą CSV i ID. Menu 9/9, budżety zielone. Łącznie 97 zaliczonych, 1 błąd seams odtworzony też przed poprawką.
 Następny krok lidera — git show codex-b1011-s25
+
+R314 — wznowienie, git merge main FF do c66324cee. Brak osobnego WIP w HEAD. Przygotowano ochronę zapisów z r313. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B artifacts/codex-backlog-r314-s25/guard.py tests/gis/test_budget_0221.py
+
+R314 — 77/77 testów budżetowych. Następnie: rg -n 'build_world\(' tests/gis
+
+R314 — cztery próby i symulacja unlink B-1002. Następnie: Get-Content artifacts/codex-backlog-r314-s25/pomiar.txt
+
+R314 — raport gotowy. B-1017 po odrzuceniu duplikatu B-1001 bada typ list. Następnie: Get-Content artifacts/codex-backlog-r314-s25/WYNIKI.md -Encoding utf8
+
+G13 zapytania 13.12 — kod 63a6a4328 i test a095f470b już na main. Ponowny odbiór offline 1/1 i refs 59/59. Raport w artifacts/codex-g13-zapytania-s25/WYNIKI.md.
+Następny krok lidera — git show 63a6a4328 -- tools/refs/open_sources.py
+
+## B-237 — codex-g14-trend-s25
+Przegląd test_sbs_report.py i test_sbs_photometry.py wykazał brak testu mieszanej pary po zmianie kolejności i pustych median przy braku par.
+Następny krok po dodaniu testu: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_regression_237.py`
+Dodano dwa testy B-237. Wynik 2/2 PASS, 0,36 s. Brak błędu produkcyjnego.
+Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+Budżety 77/77 PASS w 84,03 s. Raport i logi w artifacts/codex-g14-trend-s25.
+Następny krok lidera: `git show 3974eccd8 -- tests/gis/test_regression_237.py`
+B-1016 testy przed poprawką: 5 błędów, 24 zaliczone. Do dodania walidacja tiles przed paths.
+Następny krok po poprawce: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_route_links_paths.py`
+B-1016: corridor wymaga niepustej listy tiles. Po zmianie 29/29 PASS.
+Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+B-1016: budżety 77/77 PASS. Dowody w artifacts/codex-b1016-s25.
+Następny krok lidera: `git diff e031c7c2e^..e54542e9c -- tools/worldgen/streaming/route_links.py tests/gis/test_route_links_paths.py`
+
+### codex-seams-odswiez2-s25
+Odtworzono błąd w wierszu Izabelina. Regeneracja CSV po dodaniu grafu Dojlid Górnych.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
+Eksporter sprawdza pliki grafów z planu. Test porównuje pełną regenerację CSV bez stałej liczby kafli. Oba grafy ma 45 → 49 par, wszystkie UNVERIFIED. Miasto i budżety 114/114.
+Następny krok dla lidera — git diff codex-seams-odswiez2-s25~2 codex-seams-odswiez2-s25
 GIS s25 | HEAD = main 74ffce484. Izolacja zapisów build_world przed testami (wspólny derived).
 Następnie po zajęciu heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -p no:cacheprovider -q tests/gis
 GIS | full.log 35 failed, 5276 passed. Przekierowano build_region, KRTG i test pigmentów. Odświeżono DK65, materiały i graf 99 kafli.
@@ -7456,3 +7487,5 @@ GIS | Zgodność z kontraktami S25, rejestr TERYT wg PRG, jawna próba ADR 0238 
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -p no:cacheprovider -q tests/gis/test_typology_0238.py
 GIS | Synchronizacja main, zachowano nowsze testy Dojlid i kalibracji.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-gis-zielono-s25
+GIS | resume.log 5437 OK, 15 błędów, czysty git. Integracja odświeżenia szwów.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/streaming/tile_graph.py

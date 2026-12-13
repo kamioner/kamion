@@ -1,0 +1,77 @@
+.......................................F................................ [ 80%]
+......FF..........                                                       [100%]
+================================== FAILURES ===================================
+_____________________ test_base_m_is_the_measured_median ______________________
+
+    def test_base_m_is_the_measured_median():
+        import buildings as B
+        rows = {}
+        for p in sorted(glob.glob(str(REPO / "Data" / "Regions" / "*" / "buildings.geojson"))):
+            for f in json.loads(Path(p).read_text(encoding="utf-8"))["features"]:
+                pr = f["properties"]
+                if pr.get("height_lod1_2024_m") and pr.get("storeys") and pr["footprint_source"] == "bdot10k":
+                    rows[f["id"]] = (pr["storeys"], pr["height_lod1_2024_m"])
+        n, h = np.array(list(rows.values()), float).T
+        assert len(n) >= 8000
+        res = h - n * B.STOREY_M
+>       assert B.BASE_M == 1.5 and abs(float(np.median(res)) - B.BASE_M) < 0.1
+E       AssertionError: assert (1.5 == 1.5 and 0.1200000000000001 < 0.1)
+E        +  where 1.5 = <module 'buildings' from 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\odbior-dw676-suprasl-03-s25\\tools\\worldgen\\buildings.py'>.BASE_M
+E        +  and   0.1200000000000001 = abs((1.38 - 1.5))
+E        +    where 1.38 = float(np.float64(1.38))
+E        +      where np.float64(1.38) = <function median at 0x000001B90545F0F0>(array([ 1.15,  0.93,  1.87, ...,  6.27,  2.08, -0.37], shape=(57640,)))
+E        +        where <function median at 0x000001B90545F0F0> = np.median
+E        +    and   1.5 = <module 'buildings' from 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\odbior-dw676-suprasl-03-s25\\tools\\worldgen\\buildings.py'>.BASE_M
+
+tests\gis\test_typology_0238.py:524: AssertionError
+_____ test_region_definition_matches_registry_and_route[dw676-suprasl-02] _____
+
+rid = 'dw676-suprasl-02'
+
+    @pytest.mark.parametrize("rid", TILES)
+    def test_region_definition_matches_registry_and_route(rid):
+        folder = REGION_DIR / rid
+        data = read_yaml(folder / "region.yaml")
+        reg = REGIONS[rid]
+        assert data["id"] == rid
+        assert data["crs"]["horizontal"].startswith("EPSG:2180")
+        assert "EPSG:9651" in data["crs"]["vertical"]
+        assert tuple(data["bbox"][key] for key in ("xmin", "ymin", "xmax", "ymax")) == reg.bbox
+        assert data["bbox"]["width_m"] == data["bbox"]["height_m"] == reg.width == reg.height == TILE_SIZE_M
+        assert (data["origin"]["x"], data["origin"]["y"]) == reg.origin
+        counties = (data["teryt_powiat"], *data.get("teryt_powiat_extra", ()))
+>       assert counties == reg.powiaty == powiaty_for_bbox(reg.bbox)
+E       AssertionError: assert ('2061', '2002') == ('2002', '2061')
+E         
+E         At index 0 diff: '2061' != '2002'
+E         Use -v to get more diff
+
+tests\gis\test_d67_etap4.py:58: AssertionError
+_____ test_region_definition_matches_registry_and_route[dw676-suprasl-03] _____
+
+rid = 'dw676-suprasl-03'
+
+    @pytest.mark.parametrize("rid", TILES)
+    def test_region_definition_matches_registry_and_route(rid):
+        folder = REGION_DIR / rid
+        data = read_yaml(folder / "region.yaml")
+        reg = REGIONS[rid]
+        assert data["id"] == rid
+        assert data["crs"]["horizontal"].startswith("EPSG:2180")
+        assert "EPSG:9651" in data["crs"]["vertical"]
+        assert tuple(data["bbox"][key] for key in ("xmin", "ymin", "xmax", "ymax")) == reg.bbox
+        assert data["bbox"]["width_m"] == data["bbox"]["height_m"] == reg.width == reg.height == TILE_SIZE_M
+        assert (data["origin"]["x"], data["origin"]["y"]) == reg.origin
+        counties = (data["teryt_powiat"], *data.get("teryt_powiat_extra", ()))
+>       assert counties == reg.powiaty == powiaty_for_bbox(reg.bbox)
+E       AssertionError: assert ('2061', '2002') == ('2002', '2061')
+E         
+E         At index 0 diff: '2061' != '2002'
+E         Use -v to get more diff
+
+tests\gis\test_d67_etap4.py:58: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median - ...
+FAILED tests/gis/test_d67_etap4.py::test_region_definition_matches_registry_and_route[dw676-suprasl-02]
+FAILED tests/gis/test_d67_etap4.py::test_region_definition_matches_registry_and_route[dw676-suprasl-03]
+3 failed, 87 passed in 151.01s (0:02:31)

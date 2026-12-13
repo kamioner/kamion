@@ -1,0 +1,140 @@
+16 assets, 80 files, 0 problems
+PBR Medium: 245 produced files, 245 missing, 0 older than _src, 0 sets not built; 2 files skipped (not produced by build_all with current inputs: asphalt_detail_photo)
+  missing: asphalt_cracks_layer/Medium/T_asphalt_cracks_layer_Mask.png
+  missing: asphalt_cracks_layer/Medium/T_asphalt_cracks_layer_Normal.png
+  missing: asphalt_patch/Medium/T_asphalt_patch_BaseColor.png
+  missing: asphalt_patch/Medium/T_asphalt_patch_MaskMap.png
+  missing: asphalt_patch/Medium/T_asphalt_patch_Normal.png
+  missing: asphalt_patch/Medium/T_asphalt_patch_Var.png
+  missing: asphalt_sma_fresh/Medium/T_asphalt_sma_fresh_BaseColor.png
+  missing: asphalt_sma_fresh/Medium/T_asphalt_sma_fresh_MaskMap.png
+  missing: asphalt_sma_fresh/Medium/T_asphalt_sma_fresh_Normal.png
+  missing: asphalt_sma_fresh/Medium/T_asphalt_sma_fresh_Var.png
+PBR sets stale for Medium - running art-source/world/materials/_src/build_all.py
+set asphalt_sma_fresh
+  58.0 s
+set asphalt_worn
+  20.8 s
+set asphalt_patch
+  44.1 s
+set concrete_cast_5m_joints
+  71.0 s
+set concrete_slab_3x1.5
+  49.7 s
+set kerb_concrete_1m
+  26.3 s
+set behaton_i_grey
+  59.2 s
+set paving_20x10_grey
+  39.3 s
+set grass_verge
+  47.9 s
+set gravel_compacted
+  42.2 s
+set oil_stain_alpha
+  16.2 s
+set viaduct_concrete
+  71.6 s
+set fire_station
+  67.3 s
+facade set sandwich_ribbed
+  12.4 s
+facade set sandwich_smooth
+  1.9 s
+facade set cladding_vertical
+  1.9 s
+facade set trapezoid_sheet
+  21.2 s
+facade set concrete_precast
+  33.8 s
+facade set sectional_door
+  3.7 s
+facade set plaster
+  7.7 s
+facade set large_panel_joints
+  37.2 s
+facade set brick
+  25.7 s
+facade set concrete_blocks_split
+  1.5 s
+facade set concrete_panels_wall
+  3.5 s
+facade set concrete_panels_putry
+  1.2 s
+facade set retaining_wall_cast
+  41.6 s
+facade set roof_metal_tile
+  1.1 s
+facade set curtain_folds
+  9.9 s
+facade set container_corrugation
+  3.5 s
+facade set barrier_galv
+  0.8 s
+facade set noise_cassette
+  4.8 s
+facade set concrete_fence_panel
+  2.9 s
+facade set hedge_foliage
+  0.9 s
+facade set soil_bed
+  1.0 s
+facade set car_grime_clean
+  2.6 s
+facade set car_grime
+  2.4 s
+facade set box_panel
+  2.1 s
+facade set log_whitewash
+  3.8 s
+facade set fieldstone
+  1.4 s
+facade set wood_shingles
+  5.0 s
+facade set boards_painted
+  8.8 s
+facade set roof_tiles
+  9.5 s
+facade set roof_tiles_old
+  9.5 s
+facade set roof_karpiowka
+  8.0 s
+facade set roof_zakladkowa
+  8.0 s
+building set facade_atlas
+  49.0 s
+building set facade_far
+  16.7 s
+building set fence_concrete
+  30.0 s
+building set sett_lattice_tykocin
+  29.9 s
+building set sett_rows_tint
+  6.2 s
+building set granite_honed_tint
+  12.7 s
+building set sandstone_weathered_tint
+  11.2 s
+building set bronze_cast_tint
+  5.5 s
+scan-only set sidewalk_slab_35
+scan-only set sett_granite
+scan-only set cobble_fieldstone
+scan-only set asphalt_tint
+scan-only set paving_20x10_tint
+scan-only set wood_siding
+scan-only set bark_pine
+layer asphalt_cracks_layer
+layer macro_variation
+layer parapet_runoff
+layer asphalt_detail_photo
+  SKIP asphalt_detail_photo: source photo not found (C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-dw676-suprasl-03-s25\artifacts\odbior-dw676-suprasl-03-s25\tmp\Data\photos\nowe\Worn_cracked_asphalt_pavement.jpg); pass --photo
+wrote C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-dw676-suprasl-03-s25\artifacts\odbior-dw676-suprasl-03-s25\tmp\art-source\world\materials\materials_spec.json total 1402 s
+[cab-lod0] OK C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-dw676-suprasl-03-s25\artifacts\odbior-dw676-suprasl-03-s25\tmp\art-source\truck\interior\export\SM_CabInterior_LOD0.fbx
+unity: C:\Program Files\Unity\Hub\Editor\6000.3.28f1\Editor\Unity.exe -batchmode -projectPath C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-dw676-suprasl-03-s25\artifacts\odbior-dw676-suprasl-03-s25\tmp\game -logFile C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-dw676-suprasl-03-s25\artifacts\odbior-dw676-suprasl-03-s25\logs\import-region-dw676-suprasl-03-20261212-191025.log -buildTarget Win64 -quit -executeMethod Game.World.Import.RegionImporter.ImportBatch -region dw676-suprasl-03 -tiers Low,High -materialTier Medium -cityBudget B
+VBCSCompilerServerWatchdog: watching VBCSCompiler (PID 43696)
+IMPORT_RESULT: OK region=dw676-suprasl-03 chunks=64 corridor=10 tiers=Low+High
+WORLD_MEMORY: tier=Low render_meshes=49.1 MB instances=33.8 MB collision_src=13.6 MB total=96.5 MB [terrain 27,1, road 5,1, markings 0,6, paved 0,3, plot_ground 2,5, buildings 4,6, plots 7,1, wires 0,2, furniture 1,1, far_field 0,5]
+WORLD_MEMORY: tier=High render_meshes=159.6 MB instances=33.8 MB collision_src=13.6 MB total=207.1 MB [terrain 111,4, road 5,1, markings 0,6, paved 0,3, plot_ground 2,5, buildings 24,6, plots 8,9, wires 0,2, banks 1,0, furniture 1,1, far_field 4,0]
+WORLD_TERRAIN_BAND: fine fraction Low 25 % High 31 %
+log: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-dw676-suprasl-03-s25\artifacts\odbior-dw676-suprasl-03-s25\logs\import-region-dw676-suprasl-03-20261212-191025.log

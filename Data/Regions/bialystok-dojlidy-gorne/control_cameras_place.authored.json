@@ -1,0 +1,11 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override (ADR 0370), lokalne E/N. Kadrowanie WORKING_VALUE.",
+  "cameras": [
+    {"id": "w-mickiewicza", "pos_en": [-1011.0, 280.0], "heading_deg": 330, "eye_m": 2.8, "fov_deg": 55, "pitch_deg": -3, "note": "Wlot zachodni na Adama Mickiewicza."},
+    {"id": "w-olmoncka", "pos_en": [-997.0, -11.0], "heading_deg": 240, "eye_m": 2.8, "fov_deg": 55, "pitch_deg": -3, "note": "Styk Olmonckiej na zachodzie."},
+    {"id": "n-dojlidy-gorne", "pos_en": [-243.0, 1000.0], "heading_deg": 16, "eye_m": 2.8, "fov_deg": 55, "pitch_deg": -3, "note": "Styk ulicy Dojlidy Górne na północy."},
+    {"id": "s-bialostocka", "pos_en": [-384.0, -1000.0], "heading_deg": 169, "eye_m": 2.8, "fov_deg": 55, "pitch_deg": -3, "note": "Białostocka w stronę Solniczek."},
+    {"id": "brzoskwiniowa-dojlidy-gorne", "pos_en": [-277.0, 403.0], "heading_deg": 100, "eye_m": 2.8, "fov_deg": 55, "pitch_deg": -3, "note": "Skrzyżowanie Brzoskwiniowej z Dojlidami Górnymi."}
+  ]
+}
