@@ -7460,3 +7460,5 @@ R314 — raport gotowy. B-1017 po odrzuceniu duplikatu B-1001 bada typ list. Nas
 ### B-065 · codex-g14-skrzynia-s25
 6 definicji JSON. ValidationTests sprawdza liczbę biegów, brak odpowiednika kontroli nazw i ID.
 Następny krok — git diff --check
+B-065 — dodano Regression065Tests, 2 warianty próbki w pamięci. Budżety GIS 77/77.
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g14-skrzynia-s25
