@@ -7491,3 +7491,14 @@ Następnie po sprawdzeniu PHONE_RUN i zajęciu slotu: pwsh scripts/test.ps1 -Pla
 
 B-303 | NUnit offline 16/16 PASS (offline.xml), oczekiwanie na slot heavy.
 Następnie: Get-ChildItem artifacts/tests/*xml
+
+B-303 | EditMode Win64 zatrzymany przy rozpakowywaniu pakietów (ENOSPC, exit 1, brak XML Unity). Slot zwolniony. Raport i wyciąg logu w artifacts/g15-rampa-s25 i artifacts/codex-g15-rampa-s25.
+Po zwolnieniu miejsca przez lidera, w tym worktree:
+$phone='C:\Users\matma\Documents\Claude\kamion\artifacts\locks\PHONE_RUN'
+while(Test-Path $phone){Start-Sleep -Seconds 60}
+pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g15-rampa-s25
+if($LASTEXITCODE -ne 0){throw 'slot'}
+try {
+while(Test-Path $phone){Start-Sleep -Seconds 60}
+pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Wave15DockEnvelopeTests
+} finally {pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner g15-rampa-s25}
