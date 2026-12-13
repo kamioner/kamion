@@ -7474,3 +7474,6 @@ Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialys
 
 S25 bialystok-dojlidy-izabelin build_world offline i export-route zakończone w recovery/3. Logi C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty-s25.
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty-s25/3-world.log -Tail 5
+
+S25 bialystok-dojlidy-stoczni build_world offline i export-route zakończone w recovery/4. Logi C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty-s25.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty-s25/4-world.log -Tail 5
