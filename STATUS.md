@@ -7700,3 +7700,5 @@ regen — bialystok-mickiewicza High clear i overcast, dk19_pl_antonowicza,dw678
 Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/bialystok-mickiewicza/current -Recurse
 regen — 42 pary PNG, 95/95 na gałęzi. GIS w prywatnej kopii 5288 zaliczeń, 94 porażki, 9 błędów. Zsynchronizowano skrypty i dane pozostałych regionów.
 Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q .s25/tests/gis --tb=short
+regen — 11 świeżych eksportów, 308/704 zmienionych High, 95/95, pełny GIS 5350 zaliczonych i 41 błędów. Blokada DK65, regresje DW669 i S8-17.
+Dalej — Get-Content artifacts/codex-regen-generatory-s25/WYNIKI.md

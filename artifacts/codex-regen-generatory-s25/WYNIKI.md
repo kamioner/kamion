@@ -1,39 +1,17 @@
-# codex-regen-generatory-s25 · wynik częściowy
-
-Scalenie main 05219c3e6, dane 56669ba9a. Z 12 kandydatów 11 eksportów High w prywatnej kopii przed scaleniem. Zakres i źródła w zakresie opisanym w pliku zakres.md. Po scaleniu wykorzystano te eksporty bez ponownego build_world. Main zmienił m.in. roadgraph.py i roads/network.py, więc zgodność eksportów z nowym generatorem pozostaje UNVERIFIED.
-
-## Dane i pomiary
-
-Zapisano grafy, manifesty, konfigurację i pozostałe dane regionów poza generated w Data/Regions i Data/SourceManifests. Wykaz paczek w files.tsv. Zgodnie z zakazem zapisu do generated wyniki dla tego katalogu są w commitach jako pliki patch w artifacts/codex-regen-generatory-s25. GLB lokalnie w products w worktree. Nie stosować całych paczek drugi raz. Sprawdzenie pozostałej części po scaleniu zakończone powodzeniem.
-
-|Kafel|High przed [B]|High po [B]|
-|---|---:|---:|
-|bialystok-industrial-c|542192528|542177884|
-|bialystok-mickiewicza|1147261284|1147264304|
-|dw669-wiadukt|929935088|929935604|
-|knyszyn-w|410574528|410567276|
-|knyszyn|614358812|612015668|
-|dk19-sokolka-02|brak|543445048|
-|dk19-sokolka-03|brak|338102652|
-|dw676-suprasl-08|brak|565180964|
-|s8-zambrow-16|brak|430924876|
-|s8-zambrow-17|brak|359506648|
-|s8-zambrow-18|brak|365488600|
-
-Każdy ukończony eksport ma 64 GLB, zero niezgodności SHA w kontroli eksportu. Wzrost o 3020 B na Mickiewicza i 516 B na wiadukcie. Szwy 17 → 20, FAIL 0 → 0, po zmianach 156 dróg i 0 WARN. Dowody network-before.json i network-after.json. High clear i overcast w screens, 62 PNG, w tym 20 par na pięciu kaflach z bazą. Dwie pary dw678-seam-dojlidy identyczne, największa różnica w pixels.txt na knyszyn-w, dw671-seam-east-lines clear. Brak potwierdzonej regresji wizualnej, sześć nowych kafli bez porównania przed. Zrzuty dotyczą eksportów sprzed scalenia.
-
-## Testy i blokady
-
-- Po scaleniu test odtwarzalności wskazał bajt 11759. Jedyny region tego testu to bialystok-industrial-c. Odtworzono game/Assets/_Project/UI/Resources/CabDisplay/Nav/bialystok-industrial-c_route.bytes, 56366 → 56382 B. Po zmianie 18/18 tras i 77/77 wymaganych budżetów na gałęzi (resume.log). W kopii przejściowy błąd test_asset_matches_spec ustąpił po odtworzeniu metadanych wiaduktu, 77/77 (final.budget.log).
-- Dodatkowe testy szwów Białegostoku i Knyszyna oraz budżetów miejskich po scaleniu 94 zaliczone, 4 błędy (seams.log). Wszystkie cztery występowały już w knyszyn-w.gis.log. Katalog nie obejmuje wszystkich raportów. High ponad 2000000 trójkątów na dk8-wasilkow-02 (2025864), dw671-jezewo-02 (2102422), dw678-01 (2113103). Poza jedenastką. Brak podstaw, by przypisać je regeneracji.
-- Pełny GIS w kopii po knyszyn-w miał 32 błędy, 5085 zaliczeń, 127 pominiętych i 1 xfailed. Kolejne próby GIS per kafel zatrzymywały się na pierwszym błędzie. Końcowy final.gis.log przerwany przy 97%. Pełnej zielonej serii po scaleniu nie potwierdzono.
-- dk65-grajewo-09 bez eksportu. beam_bridge.py w _rail_approaches odejmuje tuple od list (wiersz 399, dk65-grajewo-09.world.log). Bez zmian generatorów. Nie potwierdzono naprawy B-207 ani działania strzałek w grze.
-
-## Następny krok lidera
-
-Zlecić naprawę B-153 i rozstrzygnąć integrację chronionych wyników po zmianach main. Przed integracją sprawdzić w PowerShell pozostały zakres paczek z katalogu worktree.
-
+# codex-regen-generatory-s25 — wstrzymać integrację
+Gałąź codex-regen-generatory-s25. Scalenie cb791f5f0 z main 4408c2d07. Ostatni eksport b00879a36, obrazy a90e4507b. Porównanie z wcześniejszymi eksportami z 3cd172eb1. Zakres w zakres.md.
+Ponowiono build_region i build_world pod heavy dla 12 kandydatów. 11 ukończonych, 704 High GLB, 308 zmienionych SHA, 0 błędów SHA. Łącznie 6 244 609 524 → 6 243 773 376 B. Wyniki per kafel w check-final.txt.
+DK65-Grajewo-09 blokuje TypeError list - tuple na beam_bridge.py:399 w _rail_approaches. Szczegóły w dk65-grajewo-09.new.world.log. Brak eksportu, zrzutów i potwierdzenia B-153 oraz B-207. Generator bez zmian.
+## Regresje kontroli drogowej
+- dw669-wiadukt 73 → 74. Krawężnik na jezdni poza trasą OSM 355151588, 53.1138048 N 23.1213686 E. Ślepe pasy 53 → 54, przeszkody 8 → 7. Na trasie liczby bez zmian.
+- s8-zambrow-17 5 → 6. Nowa przeszkoda poza trasą na w1195195098, 53.0454298 N 22.3678013 E. Na pozostałych 9 kaflach suma uwag bez zmian. Klasyfikacja na trasie zależy od obecności route_start, m.in. DK19-03 ma teraz 125 uwag na trasie przy 126 łącznie w obu przebiegach.
+## Weryfikacja
+- 2483/2483 dróg w PBF. Przekroje network bez zmian na wcześniejszych grafach. roadgraph przywraca 70/90 km/h na DK19-03 w569433548. Dowody audit.txt i speed.txt.
+- Jedyny region testu KRTG to bialystok-industrial-c. Plik game/Assets/_Project/UI/Resources/CabDisplay/Nav/bialystok-industrial-c_route.bytes względem 4408c2d07 ma 56 366 → 56 382 B. Zmiana osi 10 krawędzi po aktualizacji sąsiadów, 3909 → 3911 punktów po 8 B. Na 5 krawędziach 152–156 zakaz ciężarówek → dojazd do celu, maski pasów identyczne. Bajt 11759 odtworzony w neighbor-route.log. Końcowy eksport zgodny bajtowo z gałęzią. Zob. krtg.txt i neighbor-pass.log. Brak potwierdzenia strzałek w grze.
+- Szwy 17 → 20, drogi 135 → 156, obecnie 0 FAIL i 0 WARN, tak samo jak przed scaleniem na 20 szwach. Porównanie network-before.json, network-after.json i network-new.json.
+- High clear/overcast w screens, 42 pary after/current ze wszystkich 11 kafli. Obejrzano zestawienia *.current.png. Największa różnica MAE 0,0425803 na knyszyn-w, dw671-seam-east-lines overcast, widać zabudowę sąsiada. Na DK19-03 liście nadal ograniczają ocenę skrajni. Brak oczywistej nowej usterki w kadrach. Pierwotne before dostępne dla 5 kafli.
+- Każdy eksport 77/77 budżetów, GIS -x zatrzymany na test_catalog_covers_generated_tiles. Na gałęzi 95/95 łącznie z trasami. Pełny GIS w kopii po synchronizacji skryptów i danych 5350 zaliczonych, 41 niepowodzeń, 118 pominiętych, 1 xfailed. Lista w gis-final.log. Obejmuje m.in. dwa testy niedokończonego DK65, katalog, szczelność skrzyżowań i trzy budżety poza zakresem (dk8-wasilkow-02, dw671-jezewo-02, dw678-01). Nie przypisano całej listy regeneracji.
+## Integracja przez lidera
+Dane w Data/Regions i Data/SourceManifests oraz KRTG w Git. Chronione generated wyłącznie w paczkach *.patch w katalogu zadania, GLB w lokalnym products. Nie stosować całych paczek ponownie. Kontrola poniżej przeszła w worktree. Najpierw naprawić B-153, zbadać oba wzrosty i błędy GIS. Dopiero potem powtórzyć DK65 i sprawdzić paczki.
     $patches=(Get-ChildItem artifacts/codex-regen-generatory-s25/*.patch).FullName
     git apply --check --whitespace=nowarn '--include=Data/Regions/*/generated/*' '--include=art-source/*' @patches
-
-Następnie ponowić eksport w prywatnej kopii pod heavy i pełny GIS. Nie traktować gałęzi jako gotowej do wydania.
