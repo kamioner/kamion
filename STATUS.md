@@ -7466,3 +7466,5 @@ G12: 1/5, wszystkie maski R=0. Ustawiono stałe UV jak w LampRegulationTests i e
 Następny krok po PHONE_RUN i heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter G12BrakeReleaseTests
 
 G12 B-064: EditMode 5/5, ΔR=0, gpu.txt i XML zapisane. Następny krok po PHONE_RUN i heavy: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Lighting clear -TruckLamps matrix,low -Cameras lamp-truck,lamp-trailer
+
+G12: DrivingLab bez prefabu Tractor4x2_TRAKT, cab-lod0 OK. Następny krok po PHONE_RUN i heavy: . ./scripts/env.ps1; Invoke-UnityBatch -LogFile 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g12-stop-s25/vehicles.log' -Arguments @('-executeMethod','Game.Editor.Setup.TruckAssetBuilder.BuildBatch') -BuildTarget Android
