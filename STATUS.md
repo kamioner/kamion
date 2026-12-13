@@ -7451,3 +7451,6 @@ Następny krok lidera — git show codex-b1011-s25
 
 G13 HUD — 4d3cd26e8 obecny na main i gałęzi. DesktopTelemetry_AllocationAndText liczy zdarzenia, Wave13hudTests dodaje bajty i kontrolę.
 Następny krok po PHONE_RUN — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g13-hud-s25
+
+G13 HUD — Pierwszy PlayMode 1/2, brak próbek w widoku bieżącym. Odczyt zapisu binarnego z Temp
+Następny krok po PHONE_RUN — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g13-hud-s25
