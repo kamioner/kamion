@@ -7488,3 +7488,6 @@ Następnie po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner
 
 B-303 | GIS 77/77 PASS.
 Następnie po sprawdzeniu PHONE_RUN i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Wave15DockEnvelopeTests
+
+B-303 | NUnit offline 16/16 PASS (offline.xml), oczekiwanie na slot heavy.
+Następnie: Get-ChildItem artifacts/tests/*xml
