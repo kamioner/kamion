@@ -11,3 +11,5 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 Następnie: pwsh artifacts/odbior-bialystok-pieczurki-s25/resume.ps1
 Far field i trasa 3272 m. Win64 przerwany po błędach zapisu przy 0 B wolnych.
 Następnie: pwsh artifacts/odbior-bialystok-pieczurki-s25/resume.ps1
+Drugi import Win64 FAIL, 0 B. Kontrola 25 kadrów i 3 par referencji offline.
+Następnie: Get-PSDrive C
