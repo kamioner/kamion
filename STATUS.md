@@ -7457,3 +7457,6 @@ Dalej — Get-Content artifacts/codex-game-triage14-s25/pula.txt -Encoding utf8
 
 Fala 14 — 15 propozycji regresji, oddzielone od otwartych wdrożeń.
 Dalej — Get-ChildItem artifacts/codex-game-triage14-s25/zadania/*.md
+
+Fala 14 — raport i 15 kart rezerwy, 18 plików dowodowych zgodnych z kopią lidera. Brak potwierdzonych nowych wdrożeń.
+Dalej — git diff --stat c66324cee codex-game-triage14-s25
