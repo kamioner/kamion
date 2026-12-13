@@ -255,6 +255,8 @@ def city_menu(pending):
         dw676 = {row["tile"] for row in csv.DictReader(stream) if row["chain"] == "DW676"}
     entries = {}
     for rid in pending:
+        if rid not in menu:
+            raise SystemExit(f"{rid}: missing row in {MENU_TEXT.name}")
         row = menu[rid]
         stage, group = (4, "DW676") if rid in dw676 else (0, "Białystok")
         if row["stage"] != str(stage):

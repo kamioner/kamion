@@ -7438,3 +7438,20 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 S25 CSV — 41/49 par z oboma grafami (było 35). QA 58 szwów, 699 dróg, 4 FAIL Mickiewicza–Piaski.
 Następny krok: Select-String artifacts/codex-seams-odswiez-s25/przed.md -Pattern FAIL
+### codex-backlog-r313-s25 · 245f561b3
+Przegląd zasad i rund 310–312. Przygotowano blokadę zapisów pytest z r312.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B artifacts/codex-backlog-r313-s25/guard.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Odtworzono B-1011–1014 w czterech plikach. Zapisano pomiar.txt.
+Następny krok: Get-Content artifacts/codex-backlog-r313-s25/pomiar.txt
+Budżety 77/77 PASS, 8 junctionów, brak BLOCK.
+Następny krok: rg -n far_field_gis_cache tests/gis
+B-1002 potwierdzono dla znikającego cache na atrapach. WYNIKI.md zawiera cztery propozycje B-1011–1014.
+Następny krok lidera: Get-Content artifacts/codex-backlog-r313-s25/WYNIKI.md
+
+B-1011 — test z samym nagłówkiem CSV odtworzył KeyError (1 failed).
+Następny krok po dodaniu walidacji — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
+
+B-1011 — SystemExit z nazwą CSV i ID. Menu 9/9, budżety zielone. Łącznie 97 zaliczonych, 1 błąd seams odtworzony też przed poprawką.
+Następny krok lidera — git show codex-b1011-s25
+S25 wznowienie — scalono main z Antoniukiem, zachowano oba wpisy STATUS.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-bialystok-seams.py
