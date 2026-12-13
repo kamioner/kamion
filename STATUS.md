@@ -7462,3 +7462,6 @@ Następny krok lidera — git show codex-b1011-s25
 
 ## odbior-bialystok-starosielce-klepacze-s25 — scalono main, zachowano oba dzienniki.
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
+
+## odbior-bialystok-starosielce-klepacze-s25 — 98 OK, 2 pominięte, 1 błąd listy kandydatów
+Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-starosielce-klepacze
