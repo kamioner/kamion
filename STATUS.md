@@ -7457,3 +7457,5 @@ S25 wznowienie — scalono main z Antoniukiem, zachowano oba wpisy STATUS.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-bialystok-seams.py
 S25 — 45/49 par z grafami, test wylicza braki obu stron. Po pierwszej próbie 2 FAIL. Korekta prawego pobocza OSM obu jezdni do sprawdzenia.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.qa.seams --tiles bialystok-mickiewicza,bialystok-piaski
+S25 finał — 62 szwy, 776 przecięć, 0 FAIL, 9 UWAGA. Testy 98/98. Raport artifacts/codex-seams-odswiez-s25/WYNIKI.md.
+Następny krok po dodaniu Dojlid Górnych: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-bialystok-seams.py
