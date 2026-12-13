@@ -7668,3 +7668,5 @@ regen 4408c2d07 — dw669-wiadukt High 61/64 zmienionych SHA, 929825180 B
 Dalej — Get-Content artifacts/codex-regen-generatory-s25/dw669-wiadukt.new.*.log -Tail 4
 regen 4408c2d07 — dw669-wiadukt budżety 77 passed in 53.34s, GIS 1 failed in 4.64s
 Dalej — Get-Content artifacts/codex-regen-generatory-s25/dw669-wiadukt.new.*.log -Tail 4
+regen 4408c2d07 — bialystok-mickiewicza High 64/64 zmienionych SHA, 1147148052 B
+Dalej — Get-Content artifacts/codex-regen-generatory-s25/bialystok-mickiewicza.new.*.log -Tail 4
