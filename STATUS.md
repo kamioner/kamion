@@ -7463,3 +7463,6 @@ Następny krok lidera — git show 63a6a4328 -- tools/refs/open_sources.py
 ### B-003 codex-g14-zapory-s25
 Przegląd ADR 0169 i testów ResolveClosures. Brak permutacji duplikatu z podobnie nazwanym wyjazdem.
 Dalej po dodaniu testu: git diff --cached --check
+
+B-003. Dodano Regression003Tests.cs i .meta. Sześć permutacji indeksów, porównanie dwóch struktur Closure z uwzględnieniem liczności.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
