@@ -7459,3 +7459,6 @@ R314 — raport gotowy. B-1017 po odrzuceniu duplikatu B-1001 bada typ list. Nas
 
 B-029 — brak testu łączącego dwie kolejności pomostów z lokalnym wyłączeniem. ADR 0198 zachowuje autorskie rzędy i raportuje kolizje.
 Następny krok po dodaniu testu: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_regression_029.py
+
+B-029 — test_regression_029.py przeszedł, budżety 77/77. Drugi pomost zachował 4 kolumny w obu kolejnościach. Raport w C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g14-podpory-s25.
+Następny krok lidera: git show codex-g14-podpory-s25 -- tests/gis/test_regression_029.py
