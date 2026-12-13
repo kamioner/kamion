@@ -10,3 +10,5 @@ Szwy offline W 7/7, N porównano start 04. Brak aktywnych linków.
 Dalej pod heavy: pwsh artifacts/odbior-dw676-suprasl-03-s25/kamery.ps1
 VQA High Win64 12+12 OK, obejrzano planszę i rondo. Heavy zwolniony.
 Dalej: git diff --stat main...HEAD
+DO POPRAWY. Raport i dowody zapisane. Po integracji ponowić kontrolę szwów.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_d67_etap4.py tests/gis/test_route_links_paths.py
