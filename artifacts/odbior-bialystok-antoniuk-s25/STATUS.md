@@ -14,3 +14,5 @@ build_region 1307 węzłów 1558 krawędzi, zachowano graf HEAD bez nowego maxsp
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-antoniuk --context --refresh-restrictions
 build_world Errno 28 na chunk_3_1.low.glb, usunięto 52 własne częściowe GLB, slot zwolniony
 Dalej: Get-PSDrive C,D,E
+Eksport trasy 1034 próbki 2067,72 m, 27 węzłów
+Dalej: Get-PSDrive C,D,E
