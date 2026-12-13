@@ -7448,3 +7448,6 @@ Następny krok po dodaniu walidacji — cmd /c C:\Users\matma\Documents\Claude\k
 
 B-1011 — SystemExit z nazwą CSV i ID. Menu 9/9, budżety zielone. Łącznie 97 zaliczonych, 1 błąd seams odtworzony też przed poprawką.
 Następny krok lidera — git show codex-b1011-s25
+
+G13 plac — b91b968dd już na main. Wave13placTests porównuje 2 zapisy i 4 cele siatek. Brak XML w dowodach.
+Następny krok po sprawdzeniu PHONE_RUN — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g13-plac-s25
