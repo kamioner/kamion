@@ -7473,3 +7473,6 @@ Dalej po walidacji par: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cl
 
 B-1018 | Wykaz z 30 kafli, sprawdzenie przed pinami, 26/26 testów skryptu OK.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-1018 | Budżety 77/77 OK, raport i logi w artifacts/codex-b1018-s25.
+Lider: git diff 4408c2d07..codex-b1018-s25 -- artifacts/codex-bialystok-prep-s25/stage-tile.ps1 tests/scripts/test_stage_tile.py
