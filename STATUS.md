@@ -7676,3 +7676,5 @@ regen — szwy seams 20, roads 156, FAIL rows 0, PRZEJŚCIE rows 66, testy 95 pa
 Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens
 regen — dk19-sokolka-03 High clear i overcast, wiadukt-od-polnocy,wiadukt-skrajnia
 Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/dk19-sokolka-03/current -Recurse
+regen — bialystok-industrial-c High clear i overcast, putry_above,route_putry_approach
+Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/bialystok-industrial-c/current -Recurse
