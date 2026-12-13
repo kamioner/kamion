@@ -7459,3 +7459,6 @@ R314 — raport gotowy. B-1017 po odrzuceniu duplikatu B-1001 bada typ list. Nas
 
 G13 retarder — fc056089c na main pokrywa cały cykl obu warstw. Budżety 77/77.
 Następnie po sprawdzeniu PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+G13 retarder — 4/4 testy Retarder zielone. PlayMode 303/378 zaliczonych, 34 błędy, 3 nierozstrzygnięte, 38 pominiętych. Slot zwolniony.
+Następnie: Get-Content artifacts/g13-retarder-s25/WYNIKI.md -Encoding utf8
