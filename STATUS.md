@@ -7610,3 +7610,5 @@ Budżety 77/77 PASS w 84,03 s. Raport i logi w artifacts/codex-g14-trend-s25.
 Następny krok lidera: `git show 3974eccd8 -- tests/gis/test_regression_237.py`
 regen — scalono 4408c2d07, zachowano oba dzienniki.
 Dalej — git diff 51f25cb5c HEAD --stat -- tools/worldgen
+regen — KRTG względem 4408c2d07 zmienia geometrię 10 krawędzi i flagi 5 (4 → 32), 3909 → 3911 punktów. Testy tras 18/18.
+Dalej — Get-Content artifacts/codex-regen-generatory-s25/dk65-grajewo-09.new.world.log -Tail 10
