@@ -16,3 +16,5 @@ build_world w stagingu kod 0
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/odbior-bialystok-pieczurki-grabowka-s25/tmp/scripts/export-route.py --region bialystok-pieczurki-grabowka
 Eksport trasy kod 0
 Następnie: pwsh artifacts/odbior-bialystok-pieczurki-grabowka-s25/tmp/scripts/import-region.ps1 -Region bialystok-pieczurki-grabowka -BuildTarget Win64 -MaterialTier High
+Import Win64 kod 1
+Następnie: Get-Content artifacts/odbior-bialystok-pieczurki-grabowka-s25/import2.log -Tail 12
