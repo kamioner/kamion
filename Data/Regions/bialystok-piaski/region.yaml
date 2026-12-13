@@ -1,0 +1,68 @@
+id: bialystok-piaski
+title: Białystok — Piaski
+status: WORKING_ASSUMPTION (Białystok city coverage, ADR 0203)
+candidate: bialystok-piaski
+crs:
+  horizontal: EPSG:2180 (ETRF2000-PL / CS92)
+  vertical: PL-EVRF2007-NH (EPSG:9651)
+  axes_unity: X = east (EPSG:2180 x), Y = up, Z = north (EPSG:2180 y)  [ADR 0003]
+bbox:
+  xmin: 776971.0
+  ymin: 591103.0
+  xmax: 779019.0
+  ymax: 593151.0
+  width_m: 2048.0
+  height_m: 2048.0
+origin:
+  x: 777995.0
+  y: 592127.0
+  z: 147.79
+  note: 'floating-origin anchor: Unity (0,0,0) = this point; z = NMT height at the point (EVRF2007)'
+teryt_powiat: '2061'
+products:
+  buildings.geojson: Data/Regions/bialystok-piaski/buildings.geojson
+  ortho.json: Data/Regions/bialystok-piaski/ortho.json
+  roads.graph.json: Data/Regions/bialystok-piaski/roads.graph.json
+  terrain.json: Data/Regions/bialystok-piaski/terrain.json
+big_products_not_in_git:
+- Data/raw/derived/bialystok-piaski/heightmap_2049.r16
+- Data/raw/derived/bialystok-piaski/ortho_0p25m.tif
+sources:
+- id: osm-geofabrik-podlaskie
+  license: ODbL 1.0
+  attribution: © OpenStreetMap contributors
+  manifest: Data/SourceManifests/osm-geofabrik-podlaskie.json
+  manifest_sha256: dc6d5828b063d6b395b7b071e0a4674d61ce74649bcc739ed5ef375374684a90
+- id: wave-offline-nmt-bialystok-piaski
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/wave-offline-nmt-bialystok-piaski.json
+  manifest_sha256: 4f63f80dcc585ec95f49b8e999b63b63db81ad6b3d4fe7a3cf88f3a82366554d
+- id: wave-offline-orto-bialystok-piaski
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/wave-offline-orto-bialystok-piaski.json
+  manifest_sha256: 9e15ffa4b8e182f2a7b199ecbbb1a2196bdf953ff77535b24363b87bacaf89f9
+- id: gugik-bdot10k-2061
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/gugik-bdot10k-2061.json
+  manifest_sha256: a8f0f31b701953f8718d55592c817a8d737d74ed9ef42ad9136d190e0d9fe303
+- id: gugik-lod1-2024-2061
+  license: 'CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: ''dostępne
+    bezpłatnie i możliwe do dowolnego wykorzystania'''
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0'
+  manifest: Data/SourceManifests/gugik-lod1-2024-2061.json
+  manifest_sha256: da3a0e254a8e4076d29469a92a167e18b8b769d80560eafe99f50ef3a8aebb7b
+- id: gugik-lod2-2017-2061
+  license: 'CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: ''dostępne
+    bezpłatnie i możliwe do dowolnego wykorzystania'''
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0'
+  manifest: Data/SourceManifests/gugik-lod2-2017-2061.json
+  manifest_sha256: e33f858b3afcd65150b12b7eaf990c8da4fd02e5891210f53f0bed24ad3ad2d5
+rebuild:
+- uv run --project tools/worldgen tools/worldgen/ingest.py --region bialystok-piaski
+- uv run --project tools/worldgen tools/worldgen/build_region.py --region bialystok-piaski

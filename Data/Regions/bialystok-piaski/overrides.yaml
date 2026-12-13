@@ -1,0 +1,15 @@
+# ADR 0366
+overrides:
+  - id: piaski-sand-679731791
+    kind: cycleway
+    target: {osm_way: [679731791]}
+    build: false
+    reason: "OSM footway:surface=sand, cycleway:surface=asphalt. Generator emituje pusty materiał dla pieszych. Pomiń parę do czasu rozdzielenia powierzchni."
+    confidence: high
+    verify: none
+  - id: piaski-weathering-s24
+    kind: facade_rules
+    roof_weathering: true
+    reason: "Miejska reguła starzenia dachów Białegostoku, ADR 0348 i 0366."
+    confidence: high
+    verify: none

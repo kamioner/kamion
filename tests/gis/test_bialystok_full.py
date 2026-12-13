@@ -3,6 +3,7 @@ import csv
 import json
 import runpy
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
 
@@ -30,7 +31,13 @@ def test_city_membership_and_seams():
     for rid in active:
         assert (ROOT / "Data/Regions" / rid / "generated/world_manifest.json").stat().st_size
     with export["OUT"].open(encoding="utf-8") as stream:
-        assert list(csv.reader(stream))[1:] == [list(row) for row in export["seams"](city)]
+        rows = list(csv.reader(stream))[1:]
+        assert rows == [list(row) for row in export["seams"](city)]
+    # Solniczki now has a graph. A shared side alone does not verify a drivable link.
+    north, south = "bialystok-dojlidy-gorne", "bialystok-dojlidy-solniczki"
+    if {north, south}.intersection(pending):
+        missing = north if not (ROOT / "Data/Regions" / north / "roads.graph.json").exists() else ""
+        assert [north, "S", south, "UNVERIFIED", missing] in rows
 
 
 def test_city_registration_requires_manifest_and_both_scenes(tmp_path):
@@ -64,6 +71,39 @@ def test_city_registration_requires_manifest_and_both_scenes(tmp_path):
     assert cat["regions"][0]["id"] == rid and not cat["candidates"]
 
 
+@pytest.mark.parametrize("schema", [None, "truck-sim-pl/build-regions/999"])
+def test_invalid_schema_stops_before_reading_tiles(schema):
+    export = runpy.run_path(str(ROOT / "scripts/export-bialystok-seams.py"))
+    plan = {} if schema is None else {"schema": schema}
+    output = Mock()
+    with pytest.raises(ValueError, match="schema"):
+        export["export_csv"](plan, output)
+    output.open.assert_not_called()
+
+
+@pytest.mark.parametrize("bbox", [
+    (float("-inf"), 0, 1, 1),
+    (0, float("nan"), 1, 1),
+    (0, 0, float("inf"), 1),
+    (0, 0, 1, float("inf")),
+    (1, 0, 1, 1),
+    (2, 0, 1, 1),
+    (0, 1, 1, 1),
+    (0, 2, 1, 1),
+])
+def test_invalid_bbox_stops_even_without_pairs(monkeypatch, bbox):
+    from types import SimpleNamespace
+
+    export = runpy.run_path(str(ROOT / "scripts/export-bialystok-seams.py"))
+    rid = "bialystok-bagnowka"
+    monkeypatch.setitem(export["REGIONS"], rid, SimpleNamespace(bbox=bbox))
+    plan = dict(schema="truck-sim-pl/build-regions/1", regions=[rid], candidates=[])
+    output = Mock()
+    with pytest.raises(ValueError, match=rid):
+        export["export_csv"](plan, output)
+    output.open.assert_not_called()
+
+
 @pytest.fixture
 def city_menu(tmp_path):
     sync = runpy.run_path(str(ROOT / "scripts/export-region-catalog.py"))["sync_city"]
@@ -75,6 +115,17 @@ def city_menu(tmp_path):
         return sync
 
     return prepare
+
+
+def test_city_menu_missing_row(city_menu):
+    rid = "bialystok-bagnowka"
+    sync = city_menu("")
+    cat = dict(regions=[], candidates=[{"id": rid}])
+    variant = dict(regions=[], candidates=[rid])
+    with pytest.raises(SystemExit, match=rf"{rid}: missing row in menu\.csv"):
+        sync(cat, variant, [])
+    assert cat == dict(regions=[], candidates=[{"id": rid}])
+    assert variant == dict(regions=[], candidates=[rid])
 
 
 @pytest.mark.parametrize("labels", ["AB", "BA"])
