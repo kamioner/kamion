@@ -7459,3 +7459,6 @@ R314 — raport gotowy. B-1017 po odrzuceniu duplikatu B-1001 bada typ list. Nas
 
 B-086 zamknięte. 0c0d9243b już w bazie, 2 granice i kontrola skoku. Budżety 7/7.
 Następnie po kontroli PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-086 regresja 3/3, maks. ΔB 9,53674316e-7. EditMode 1848 zaliczonych, 189 pominiętych, 2 błędy poza zakresem. Slot zwolniony.
+Następnie: Get-Content artifacts/codex-g13-zmierzch-s25/WYNIKI.md
