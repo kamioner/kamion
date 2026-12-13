@@ -7468,3 +7468,6 @@ Następny krok po PHONE_RUN i heavy: pwsh scripts/test.ps1 -Platform EditMode -B
 G12 B-064: EditMode 5/5, ΔR=0, gpu.txt i XML zapisane. Następny krok po PHONE_RUN i heavy: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Lighting clear -TruckLamps matrix,low -Cameras lamp-truck,lamp-trailer
 
 G12: DrivingLab bez prefabu Tractor4x2_TRAKT, cab-lod0 OK. Następny krok po PHONE_RUN i heavy: . ./scripts/env.ps1; Invoke-UnityBatch -LogFile 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g12-stop-s25/vehicles.log' -Arguments @('-executeMethod','Game.Editor.Setup.TruckAssetBuilder.BuildBatch') -BuildTarget Android
+
+G12 B-064: 5/5 EditMode, 77/77 GIS, 12 PNG DrivingLab High clear/overcast. Powrót ΔR=0, w czerwonym polu ciągnika 0 zmienionych pikseli. Slot zwolniony.
+Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g12-stop-s25/WYNIKI.md'
