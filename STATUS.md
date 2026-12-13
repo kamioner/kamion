@@ -7648,3 +7648,5 @@ regen 4408c2d07 — s8-zambrow-18 High 6/64 zmienionych SHA, 365489008 B
 Dalej — Get-Content artifacts/codex-regen-generatory-s25/s8-zambrow-18.new.*.log -Tail 4
 regen 4408c2d07 — s8-zambrow-18 budżety 77 passed in 54.17s, GIS 1 failed in 4.72s
 Dalej — Get-Content artifacts/codex-regen-generatory-s25/s8-zambrow-18.new.*.log -Tail 4
+regen 4408c2d07 — s8-zambrow-16 High 12/64 zmienionych SHA, 430921652 B
+Dalej — Get-Content artifacts/codex-regen-generatory-s25/s8-zambrow-16.new.*.log -Tail 4
