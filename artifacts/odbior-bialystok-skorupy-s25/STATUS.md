@@ -26,3 +26,4 @@ Scalono main do ef9615067. Zachowane 130 GLB. Brak aktywnego łącznika Skorup. 
 Uaktualniono pomiary i listę węzłów. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -X utf8 tools/worldgen/qa/route_obstacles.py --tiles bialystok-skorupy --out artifacts/odbior-bialystok-skorupy-s25/obstacles.json
 Win64 High OK, 64 chunks, 469,3 MB. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-skorupy-s25
 High clear i overcast po 13 PNG. Testy 153 PASS, 5 SKIP. Dalej: Get-Content artifacts/odbior-bialystok-skorupy-s25/obstacles.json
+DO POPRAWY. Jedyny brak powierzchni za N. Bez aktywnych route_links. Dalej po integracji: pwsh artifacts/odbior-bialystok-skorupy-s25/verify.ps1
