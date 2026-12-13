@@ -1,12 +1,14 @@
 # Białystok Skorupy — DO POPRAWY
 
-Odbiór częściowy na odbior-bialystok-skorupy-s25, ADR 0361. Brak podstaw do aktywacji zlecenia. Bez zmian kafla i plików wspólnych.
+Odbiór częściowy według ADR 0361. Nie aktywować zlecenia. Wyniki generacji dotyczą prywatnego stagingu sprzed scalenia ef9615067.
 
 ## Co blokuje odbiór
 
-1. W worktree nie ma Data/raw/derived/bialystok-skorupy, w tym heightmap_2049.r16 i świata GLB. Manifest opisuje 64 fragmenty. Data/raw/derived jest junction. build_region odtwarza tam teren, build_world zapisuje także Data/Regions/bialystok-skorupy/generated, import-region wymaga GLB pod ścieżką derived. Oba miejsca zapisu wyłączone w zleceniu. Nie uruchomiono build_world, importu Win64 ani Unity. Przerwano oczekiwanie na heavy przed przydziałem. High clear i overcast przed/po, przejazd, kolizje i FPS UNVERIFIED.
-2. [Testy GIS](pytest.txt) dały 150 PASS i 3 FAIL na wejściu. Spośród czterech plików budżetowych zawiódł test_typology_0238.py:524. Mediana dla 57 640 rekordów wszystkich regionów wynosi 1,38 m przy BASE_M 1,50 m, różnica 0,12 m przy wymaganej poniżej 0,10 m. W test_route_links_s23.py:250 i :292 odchylenie wysokości dw678-01 → dw669-wiadukt wyniosło 0,213 m wobec limitu 0,10 m, a dw678-06-to-krywlany ma 5 próbek prawej strony naczepy poza twardą nawierzchnią. Przekazać właścicielom typologii i DW678. Brak dedykowanego testu pytest Skorup.
+1. [Teren](terrain.log) odtworzony, 784 krawędzie, 3638 budynków. [build_world](world.log) ukończony w 9478,1 s. Na dysku 130 GLB. [Eksport](reexport.log) zgodny SHA256 z kopią. Pierwszy [import High Win64](import.log) przerwany na materiałach. Ponowna próba czeka na heavy. VQA, przejazd i FPS UNVERIFIED.
+2. [Testy przed generacją](retest.txt) 150 PASS i 3 FAIL, tak jak [wcześniej](pytest.txt). Mediana 1,38 → 1,37 m dla odpowiednio 57 640 i 57 969 rekordów przy BASE_M 1,50 m. To znany problem typologii 0238 poza kaflem. Pozostałe trzy pliki budżetowe przeszły. Na DW678 skok wysokości 0,213 m i 5 próbek naczepy poza nawierzchnią.
 3. Brak Skorup w aktywnym YAML i runtime JSON. Dla codex-bialystok-integ2-s25 pozostają trzy kandydatury z route_links.bialystok-candidates.csv. Sprawdzić kierunki i połączenia W Mickiewicza → Skorupy → N Pieczurki oraz osobny S Dojlidy-Kolonia. Przed aktywacją w katalogu i menu sprawdzić przejazd zestawu, ograniczenia HGV i zgodność zasobu Nav po eksporcie.
+
+4. Z 42 ostrzeżeń spójności dróg 4 leżą na trasie. Węzeł n2203280918 ma strzałkę w lewo bez wyjazdu i urwany pas. W n1848555845 i n11985958965 sprawdzić kontynuację pasa. Generator wykrył też 6 ścian terenu powyżej 0,15 m, maksymalnie 1,128 m. To sygnały do oględzin. Potwierdzić dostęp HGV na podstawie oznakowania przed zmianą overrides.
 
 ## Pomiary
 
@@ -32,4 +34,4 @@ O11 — koniec przy prawej krawędzi kadru. Widać tylko fragment dojazdu. Potrz
 
 ## Następny krok lidera
 
-Udostępnić prywatne produkty Skorup z poprzedniej generacji lub dopuścić zapis do izolowanych derived i generated. Po uzgodnieniu łączników z integratorem pod heavy odtworzyć świat, eksport i import Win64, porównać obie pogody z kamer kontrolnych, sprawdzić obie jezdnie i szwy w playerze. Polecenia kontroli offline w STATUS.md.
+Integrator powinien uzgodnić łączniki z sąsiadami i ponowić próbę zestawem w Win64. Sprawdzić nawierzchnię na rondach, przebieg kół naczepy i północny koniec trasy.
