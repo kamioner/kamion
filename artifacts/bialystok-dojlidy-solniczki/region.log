@@ -1,0 +1,42 @@
+[build] OSM layers
+[osm_extract] parsing podlaskie-261108.osm.pbf (one-off, cached afterwards)
+[build] road graph
+Traceback (most recent call last):
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-dojlidy-solniczki-s25\artifacts\bialystok-dojlidy-solniczki\offline.py", line 27, in <module>
+    runpy.run_path(sys.argv[0],run_name='__main__')
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "tools/worldgen/build_region.py", line 423, in <module>
+    main()
+  File "tools/worldgen/build_region.py", line 308, in main
+    authored_speeds = roadgraph.load_authored_speeds()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-dojlidy-solniczki-s25\artifacts\bialystok-dojlidy-solniczki\lab\tools\worldgen\roadgraph.py", line 128, in load_authored_speeds
+    data = json.loads(path.read_text(encoding="utf-8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-dojlidy-solniczki-s25\\artifacts\\bialystok-dojlidy-solniczki\\lab\\Data\\Overrides\\maxspeed.authored.json'
+83,6250176
+[build] OSM layers
+[build] road graph
+[build] terrain
+[build] buildings
+[buildings] parsing 2061_lod1_2024.zip (LoD1) for tile
+[buildings] parsing 2061_lod2_gml.zip (LoD2) for tile
+[buildings] parsing 2002_lod1_2024.zip (LoD1) for tile
+[buildings] parsing 2002_lod2_gml.zip (LoD2) for tile
+[build] ortho
+[build] done: 220 nodes, 222 edges, 639 buildings
+  6da2b7bf595668fe  buildings.geojson
+  e183598bb30f1e02  heightmap.r16 (not in git)
+  c05019ca8077a0a1  ortho.json
+  fe01f77f8c6c1fcf  region.yaml
+  f3dd74b7ccc5aa1b  roads.graph.json
+  406e1bec25b8ec4a  terrain.json
+24,6429982
