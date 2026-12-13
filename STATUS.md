@@ -7465,3 +7465,5 @@ Przegląd test_sbs_report.py i test_sbs_photometry.py wykazał brak testu miesza
 Następny krok po dodaniu testu: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_regression_237.py`
 Dodano dwa testy B-237. Wynik 2/2 PASS, 0,36 s. Brak błędu produkcyjnego.
 Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+Budżety 77/77 PASS w 84,03 s. Raport i logi w artifacts/codex-g14-trend-s25.
+Następny krok lidera: `git show 3974eccd8 -- tests/gis/test_regression_237.py`
