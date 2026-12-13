@@ -7468,3 +7468,6 @@ B-1011 — SystemExit z nazwą CSV i ID. Menu 9/9, budżety zielone. Łącznie 9
 Następny krok lidera — git show codex-b1011-s25
 
 S25 po merge main nadal brak produktów 6 kafli we wspólnym derived. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-bialystok-produkty-s25
+
+S25 bialystok-bagnowka-sowlany build_world offline i export-route zakończone w recovery/2. Logi C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty-s25.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty-s25/2-world.log -Tail 5
