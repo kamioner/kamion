@@ -7448,3 +7448,6 @@ Następny krok po dodaniu walidacji — cmd /c C:\Users\matma\Documents\Claude\k
 
 B-1011 — SystemExit z nazwą CSV i ID. Menu 9/9, budżety zielone. Łącznie 97 zaliczonych, 1 błąd seams odtworzony też przed poprawką.
 Następny krok lidera — git show codex-b1011-s25
+
+G13 B-074 — brak pełnego duplikatu. BrakeWindowTests ma stałą fazę, StraightRunPilotTests używa oporu zależnego od prędkości. HEAD = main c66324cee.
+Następny krok po dodaniu próby — git diff --cached --check
