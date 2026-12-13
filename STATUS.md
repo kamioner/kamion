@@ -7482,3 +7482,6 @@ Następny krok dla lidera — git diff codex-seams-odswiez2-s25~2 codex-seams-od
 
 B-310 codex-g15-paliwo-s25: dodano RefuelVolume.Calculate, przed zmianą brak RefuelVolume w kodzie gry.
 Następnie: git diff --check po dodaniu Wave15RefuelVolumeTests.
+
+B-310: 8 przypadków EditMode (WORKING_VALUE).
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
