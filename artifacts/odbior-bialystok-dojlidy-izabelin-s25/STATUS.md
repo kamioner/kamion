@@ -14,3 +14,5 @@ Obejrzano atlas G01/G16/G19/G24. Brak Izabelina w route_links. Na N brak Z sąsi
 Dalej: Get-Content artifacts/odbior-bialystok-dojlidy-izabelin-s25/retest.log -Tail 6
 Po scaleniu 94/94 w sześciu plikach pytest, w tym budżety.
 Dalej: pwsh artifacts/odbior-bialystok-dojlidy-izabelin-s25/unity.ps1
+CC0 80/80. C: pełny podczas PBR. Prywatny staging D:\odbior-bialystok-dojlidy-izabelin-s25, 6810 plików. Duże duplikaty art-source i wejść raw na C: zwolnione po SHA256.
+Dalej: pwsh artifacts/odbior-bialystok-dojlidy-izabelin-s25/unity.ps1

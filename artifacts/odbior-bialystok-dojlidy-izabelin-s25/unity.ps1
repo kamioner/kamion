@@ -2,7 +2,11 @@ $ErrorActionPreference='Stop'
 $r='bialystok-dojlidy-izabelin'
 $n="odbior-$r-s25"
 $a=$PSScriptRoot
-$x="$a/offline"
+$x="D:\$n"
+$env:TEMP=$env:TMP="$x/temp"
+New-Item $env:TEMP -ItemType Directory -Force | Out-Null
+$a="$x/evidence"
+New-Item $a -ItemType Directory -Force | Out-Null
 $base='C:\Users\matma\Documents\Claude\kamion'
 $env:KAMION_ARTIFACTS_DIR=$a
 $env:PYTHONUTF8='1'
@@ -22,3 +26,4 @@ try{
  Get-Content "$a/$sky.txt" -Tail 5
  }
 }finally{pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner $n}
+
