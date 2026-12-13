@@ -7483,3 +7483,6 @@ Dalej: Get-Content artifacts/codex-bialystok-integ3-s25/seams.md -First 70
 
 integ3 · 77 testów PASS, 15 manifestów świata na 25, 0 katalogów derived kandydatów. Górne w stagingu 64/64 rozmiary GLB zgodne.
 Dalej: Get-Content artifacts/codex-bialystok-integ3-s25/stan.json
+
+integ3 · Raport 25/25, 10 DO POPRAWY, 15 bez werdyktu. Kopia i surowy pomiar w artifacts lidera. Bez aktywacji.
+Dalej dla lidera: Get-Content artifacts/codex-bialystok-integ3-s25/WYNIKI.md -Encoding utf8
