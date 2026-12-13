@@ -7459,3 +7459,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b251-przejazd
 
 B-251 · Po scaleniu parser zwraca 2/0/0 (Boot/trasa/Loading). Win64 f7075d4b6c ma 0 regionów. Kolejka heavy.
 Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter B251IntegrationTests
+
+B-251 · 991/991 offline, PlayMode Win64 1/1, slot zwolniony. Przejazd i VQA UNVERIFIED. Brak zmian produkcyjnych.
+Dalej po udostępnieniu playera z regionami: pwsh scripts/pc-metrics.ps1 -Exe $exe -Scene dk65-07 -Tier High -Fps 60 -VSync 0 -Class zalecany -Extra autopilot=route,speed=50 -OutDir artifacts/b251-live/dk65
