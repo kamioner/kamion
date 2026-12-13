@@ -7456,3 +7456,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b251-przejazd
 
 B-251 · Wznowienie z main c66324cee. Brak prefabu Tractor4x2_TRAKT.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b251-przejazd
+
+B-251 · Po scaleniu parser zwraca 2/0/0 (Boot/trasa/Loading). Win64 f7075d4b6c ma 0 regionów. Kolejka heavy.
+Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter B251IntegrationTests
