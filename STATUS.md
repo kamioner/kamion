@@ -7488,3 +7488,5 @@ B-315 | NUnit offline 13/13, nunit-offline.xml. C zgłasza 0 B.
 Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g15-klatki-s25
 B-315 | Unity EditMode Win64 13/13. DrivingLab po: NullReferenceException w DrivingLabSceneBuilder.cs:300.
 Dalej po PHONE_RUN i rezerwacji: pwsh scripts/visual-qa.ps1 -Scene Boot -Tier High -Lighting clear
+B-315 | Boot High clear/overcast przed i po 16 PNG, 8/8 par identycznych. GIS po 77/77. Raport w artifacts/codex-g15-klatki-s25/WYNIKI.md.
+Lider: git diff a70abda28..codex-g15-klatki-s25 -- game/Assets/_Project/Telemetry game/Assets/_Project/Tests/EditMode
