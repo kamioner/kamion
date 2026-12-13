@@ -7484,3 +7484,5 @@ B-315 | a70abda28 bez DeliveryFrameWindow. Sprawdzono kartę i budżety (budgets
 Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g15-klatki-s25
 B-315 | 77/77 GIS. DrivingLab High clear/overcast przed: ENOSPC. Dodano DeliveryFrameWindow i testy granic.
 Dalej po PHONE_RUN i rezerwacji heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Wave15DeliveryFrameWindowTests
+B-315 | NUnit offline 13/13, nunit-offline.xml. C zgłasza 0 B.
+Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g15-klatki-s25
