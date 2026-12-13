@@ -7451,3 +7451,6 @@ Następny krok lidera — git show codex-b1011-s25
 
 B-088 / g13-cienie — HEAD = main c66324cee. ThinShadowCasterTests sprawdza profile osobno, brak przełączeń na jednej parze.
 Następny krok — Get-Content game/Assets/_Project/World/Runtime/WorldInstances.cs
+
+B-088 — dodane dwie kolejności, świeże High i Low, osobne liczniki Flush. Bez zapisu ustawień.
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g13-cienie-s25
