@@ -1,0 +1,13 @@
+{
+  "schema": "truck-sim-pl/junction-checks/1",
+  "provenance": "authored_override (ADR 0373). Punkty kontrolne z karty pola i inwentaryzacji PBF, rozmiary kadrów WORKING_VALUE.",
+  "junctions": [
+    {"id": "szew_n_przemyslowa", "center_2180": [783711.11, 595145], "size_m": 160, "note": "Way 81710303, północ do Bagnówki–Sowlan."},
+    {"id": "szew_w_ciolkowskiego", "center_2180": [783162, 593655.29], "size_m": 160, "note": "Way 614216220, zachód do Pieczurek."},
+    {"id": "szew_w_tertiary", "center_2180": [783162, 594542.33], "size_m": 160, "note": "Way 1453402568, zachód do Pieczurek."},
+    {"id": "szew_s_bialostocka", "center_2180": [784741.35, 593198], "size_m": 160, "note": "Way 430998458, południe poza bieżącym planem."},
+    {"id": "plac_764576064", "center_2180": [783616, 594934], "size_m": 420, "note": "Kandydat na fikcyjne zlecenie. Wjazd i manewr UNVERIFIED."},
+    {"id": "plac_686846915", "center_2180": [784071, 595037], "size_m": 300, "note": "Kandydat na fikcyjne zlecenie. Wjazd i manewr UNVERIFIED."},
+    {"id": "plac_686846911", "center_2180": [784173, 594771], "size_m": 180, "note": "Kandydat na fikcyjne zlecenie. Wjazd i manewr UNVERIFIED."}
+  ]
+}

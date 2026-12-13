@@ -19,6 +19,17 @@ namespace Game.Tests
         static Material[] Bound(WorldInstances world) =>
             (Material[])typeof(WorldInstances).GetField("m_Mats",PrivateInstance).GetValue(world);
 
+        // CopySharedEditorMaterials isolates even Lit bindings during EditMode rendering.
+        static void AssertEditorCopy(Material bound,Material source)
+        {
+            Assert.That(bound,Is.Not.SameAs(source));
+            Assert.That(bound.hideFlags,Is.EqualTo(HideFlags.DontSave));
+            Assert.That(bound.shader,Is.SameAs(source.shader));
+            Assert.That(bound.name,Is.EqualTo(source.name));
+            Assert.That(bound.GetColor("_BaseColor"),Is.EqualTo(source.GetColor("_BaseColor")));
+            Assert.That(bound.GetTexture("_BaseMap"),Is.SameAs(source.GetTexture("_BaseMap")));
+        }
+
         [Test]
         public void HeroRuntimeCopyTracksHighLowWithSameSimpleFlagAndNeverMutatesSharedAssets()
         {
@@ -53,7 +64,7 @@ namespace Game.Tests
                     set.materials=new[]{hero,hedge,text};world.set=set;
                     var stored=hero.GetColor("_BaseColor");string sourceBefore=EditorJsonUtility.ToJson(hero,true);
                     SetTier(low,true);build.Invoke(world,new object[]{true});
-                    Assert.That(Bound(world)[0],Is.SameAs(hero));
+                    AssertEditorCopy(Bound(world)[0],hero);
                     SetTier(high,true);read.Invoke(world,null); // simpleFoliage is STILL true: quality cache must rebuild.
                     var copy=Bound(world)[0];
                     Assert.That(copy,Is.Not.SameAs(hero));
@@ -66,9 +77,9 @@ namespace Game.Tests
                     Assert.That(copy.GetFloat("_Cull"),Is.Zero);
                     Assert.That(copy.GetFloat("_Transmission"),Is.EqualTo(.25f));
                     Assert.That(copy.GetFloat("_CrownShade"),Is.Zero);
-                    Assert.That(Bound(world)[1],Is.SameAs(hedge));Assert.That(Bound(world)[2],Is.SameAs(text));
+                    AssertEditorCopy(Bound(world)[1],hedge);AssertEditorCopy(Bound(world)[2],text);
                     SetTier(low,true);read.Invoke(world,null); // High -> Low with unchanged simple flag.
-                    Assert.That(Bound(world)[0],Is.SameAs(hero));
+                    AssertEditorCopy(Bound(world)[0],hero);
                     Assert.That(hero.shader.name,Is.EqualTo("Universal Render Pipeline/Lit"));
                     Assert.That(EditorJsonUtility.ToJson(hero,true),Is.EqualTo(sourceBefore));
                 }

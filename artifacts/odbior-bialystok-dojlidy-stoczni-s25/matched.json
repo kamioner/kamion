@@ -1,0 +1,262 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0141",
+   "look_at": [
+    -866.519,
+    -425.533,
+    147.963
+   ],
+   "note": "driver eye 2.5 m, control route s = 141 m of 1129 m (ZabĹ‚udowska)",
+   "pos": [
+    -914.891,
+    -389.951,
+    148.516
+   ],
+   "route_s_m": 141.077,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0423",
+   "look_at": [
+    -647.801,
+    -603.754,
+    151.752
+   ],
+   "note": "driver eye 2.5 m, control route s = 423 m of 1129 m (ZabĹ‚udowska)",
+   "pos": [
+    -694.938,
+    -566.616,
+    152.719
+   ],
+   "route_s_m": 423.232,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0705",
+   "look_at": [
+    -432.79,
+    -786.443,
+    151.601
+   ],
+   "note": "driver eye 2.5 m, control route s = 705 m of 1129 m (ZabĹ‚udowska)",
+   "pos": [
+    -479.629,
+    -748.891,
+    152.886
+   ],
+   "route_s_m": 705.386,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0988",
+   "look_at": [
+    -219.079,
+    -970.648,
+    153.635
+   ],
+   "note": "driver eye 2.5 m, control route s = 988 m of 1129 m (ZabĹ‚udowska)",
+   "pos": [
+    -266.293,
+    -933.458,
+    153.616
+   ],
+   "route_s_m": 987.541,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 45.0,
+   "id": "stoczni_w_dk19",
+   "look_at": [
+    -1081.928,
+    -254.461,
+    141.847
+   ],
+   "note": "place camera: DK19 ku szwowi W.",
+   "pos": [
+    -1003.645,
+    -316.685,
+    147.088
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 45.0,
+   "id": "stoczni_w",
+   "look_at": [
+    -1083.616,
+    -595.331,
+    148.299
+   ],
+   "note": "place camera: Stoczni GdaĹ„skiej ku szwowi W.",
+   "pos": [
+    -1003.054,
+    -536.087,
+    153.54
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 45.0,
+   "id": "stoczni_s_dk19",
+   "look_at": [
+    -102.345,
+    -1072.735,
+    151.027
+   ],
+   "note": "place camera: DK19 ku szwowi S.",
+   "pos": [
+    -177.598,
+    -1006.879,
+    156.268
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 45.0,
+   "id": "stoczni_dk19_wlot",
+   "look_at": [
+    -809.896,
+    -376.622,
+    143.922
+   ],
+   "note": "place camera: Wlot Stoczni GdaĹ„skiej na DK19.",
+   "pos": [
+    -881.903,
+    -446.012,
+    149.163
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 300.52,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    -300.508,
+    146.539
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -994.251,
+    -324.151,
+    146.863
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    855.166,
+    148.39
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    1000.002,
+    855.476,
+    148.333
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -158.031,
+    -1023.0,
+    156.408
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    -186.673,
+    -999.028,
+    155.601
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    0.0,
+    1023.0,
+    142.08
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    0.0,
+    986.0,
+    142.32
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 45.0,
+   "id": "stoczni_ref_m03",
+   "look_at": [
+    -884.223,
+    -417.665,
+    142.52
+   ],
+   "note": "place camera: research/refs-bialystok-dojlidy-stoczni/manifest.csv M03 (pozycja i azymut przybliżone).",
+   "pos": [
+    -958.84,
+    -351.09,
+    147.761
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 45.0,
+   "id": "stoczni_ref_m13",
+   "look_at": [
+    -594.885,
+    -654.538,
+    147.713
+   ],
+   "note": "place camera: research/refs-bialystok-dojlidy-stoczni/manifest.csv M13 (pozycja i azymut przybliżone).",
+   "pos": [
+    -667.59,
+    -585.88,
+    152.953
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 45.0,
+   "id": "stoczni_ref_m25",
+   "look_at": [
+    -260.19,
+    -952.543,
+    147.792
+   ],
+   "note": "place camera: research/refs-bialystok-dojlidy-stoczni/manifest.csv M25 (pozycja i azymut przybliżone).",
+   "pos": [
+    -322.25,
+    -874.13,
+    153.033
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "bialystok-dojlidy-stoczni",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
