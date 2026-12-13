@@ -7678,3 +7678,5 @@ regen — dk19-sokolka-03 High clear i overcast, wiadukt-od-polnocy,wiadukt-skra
 Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/dk19-sokolka-03/current -Recurse
 regen — bialystok-industrial-c High clear i overcast, putry_above,route_putry_approach
 Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/bialystok-industrial-c/current -Recurse
+regen — knyszyn-w High clear i overcast, dw671_seam_east_lines,seam_east_above
+Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/knyszyn-w/current -Recurse
