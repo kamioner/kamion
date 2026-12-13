@@ -7491,3 +7491,6 @@ pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-310: Unity Win64 przerwane, błąd 112 SourceAssetDB (0 B wolne), slot zwolniony. NUnit offline Mono 8/8, nunit-offline.xml.
 Następnie: Get-PSDrive C
+
+B-310: druga próba Unity ENOSPC PackageCache, slot zwolniony. Raport i XML offline w artifacts/codex-g15-paliwo-s25 oraz artifacts/g15-paliwo-s25.
+Lider po zapewnieniu miejsca, kontroli telefonu i zajęciu slotu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
