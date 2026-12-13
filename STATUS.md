@@ -7485,3 +7485,5 @@ Przed zmianą brak TrailerMatch i jego prób. FifthWheel.Coupled jest wejściem 
 Następnie sprawdź blokadę i dostępność — pwsh scripts/unity-slot.ps1 -Status -Pool heavy
 B-302 — TrailerMatch.IsReady i 12 prób WORKING_VALUE, porównanie ordinal. Budżety 77/77. Boot przed clear przerwany przez ENOSPC.
 Następnie po PHONE_RUN — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g15-sprzeg-s25
+B-302 — NUnit offline 12/12, GIS 77/77. Unity import przerwany przy 0 B na C, brak XML edytora i PNG. Slot zwolniony. Raport artifacts/codex-g15-sprzeg-s25/WYNIKI.md.
+Następnie po odzyskaniu miejsca i sprawdzeniu PHONE_RUN — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g15-sprzeg-s25
