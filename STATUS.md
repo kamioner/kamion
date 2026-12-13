@@ -7456,3 +7456,6 @@ R314 — 77/77 testów budżetowych. Następnie: rg -n 'build_world\(' tests/gis
 R314 — cztery próby i symulacja unlink B-1002. Następnie: Get-Content artifacts/codex-backlog-r314-s25/pomiar.txt
 
 R314 — raport gotowy. B-1017 po odrzuceniu duplikatu B-1001 bada typ list. Następnie: Get-Content artifacts/codex-backlog-r314-s25/WYNIKI.md -Encoding utf8
+
+B-029 — brak testu łączącego dwie kolejności pomostów z lokalnym wyłączeniem. ADR 0198 zachowuje autorskie rzędy i raportuje kolizje.
+Następny krok po dodaniu testu: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_regression_029.py
