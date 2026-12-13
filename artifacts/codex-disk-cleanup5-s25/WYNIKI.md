@@ -1,0 +1,104 @@
+# Porządki na dyskach 13.12.2026
+
+## Wolne miejsce przed sprzątaniem (B)
+- C 47166013440
+- D 220019982336
+- E 197035704320
+
+Rozmiary logiczne w bajtach. Pomiar w trakcie pracy innych zleceń, bez dowiązań i nazw z bezwzględnym zakazem dostępu. C oznacza .claude/worktrees, D i E oznaczają kamion-wt. Library zawiera się w rozmiarze worktree.
+D:/kamion-archive nie istnieje.
+
+## C — do 30 największych (B)
+- codex-regen-generatory-s25 — 32560589217
+- codex-unity-zielono-s25 — 15536474105
+- odbior-bialystok-bacieczki-polnoc-s25 — 14910853899
+- odbior-dw676-suprasl-02-s25 — 14882970548
+- odbior-bialystok-bagnowka-s25 — 14354116668
+- odbior-bialystok-dojlidy-zabludowska-s25 — 13409172054
+- odbior-dw676-suprasl-03-s25 — 12592468765
+- odbior-bialystok-dojlidy-izabelin-s25 — 10008021680
+- odbior-bialystok-starosielce-zachod-s25 — 8877763274
+- odbior-bialystok-bema-s25 — 8405788869
+- odbior-bialystok-pieczurki-grabowka-s25 — 8097169320
+- odbior-bialystok-krywlany-olmonty-s25 — 7885097146
+- odbior-bialystok-skorupy-s25 — 7700883583
+- odbior-bialystok-sienkiewicza-s25 — 7697584078
+- odbior-bialystok-pieczurki-s25 — 7258455975
+- odbior-bialystok-bagnowka-sowlany-s25 — 7128962925
+- codex-g13-cienie-s25 — 6687677358
+- tile-bialystok-dojlidy-stoczni-s25 — 6597786578
+- odbior-bialystok-antoniuk-s25 — 5649275860
+- odbior-bialystok-dojlidy-kolonia-s25 — 5633318709
+- codex-gis-zielono-s25 — 5053004481
+- codex-g14-zrodla-s25 — 5051097104
+- codex-b1015-s25 — 5050972972
+- codex-g14-zapory-s25 — 5050849000
+- codex-disk-cleanup5-s25 — 5046513626
+- codex-b1016-s25 — 5046513544
+- codex-seams-odswiez-s25 — 5037310892
+- codex-g14-skrzynia-s25 — 5033577788
+- codex-g14-lustra-s25 — 5033577387
+- codex-g14-ruszanie-s25 — 5033576762
+
+## D — do 30 największych (B)
+- codex-post12-integ4-s25 — 4759104328
+- codex-post12-integ3-s25 — 4751441118
+
+## E — do 30 największych (B)
+- codex-bialystok-produkty-s25 — 31707973522
+- codex-g10-przewoz-s25 — 7624893267
+- codex-g12-oko-s25 — 7297697582
+- codex-g12-kontakt-s25 — 7292590501
+- codex-g12-klosze-s25 — 7263817768
+- odbior-bialystok-dojlidy-solniczki-s25 — 6008379911
+- odbior-bialystok-starosielce-klepacze-s25 — 5970092009
+- odbior-bialystok-piaski-s25 — 5658792592
+- codex-g12-stop-s25 — 5033533084
+- codex-g12-lustra-s25 — 5033524474
+- codex-g11-polskie-nazwy-s25 — 4949317221
+- codex-g2-kalibracja-osi-s25 — 4346353610
+
+## artifacts — do 30 największych (B)
+- regen-wave-20-s25 — 14523318211
+- regen-wave-19-s25 — 13879171996
+- codex-slope2-w669-s25 — 5830495486
+- regen-wave-14-s24 — 4201925233
+- drive-feel-s24 — 3486543423
+- odbior-bialystok-dojlidy-kolonia-s25 — 3032124056
+- codex-w19-seams-s25 — 2798496305
+- codex-gis-fix-s24 — 2461195814
+- patches2-s24 — 2090744830
+- vqa-wave5 — 1903314021
+- fields4-s24 — 1687873739
+- budget-w7-s24 — 1638993631
+- fields-s24 — 1483576783
+- s8-north-s24 — 1393570120
+- banks-verges-s24 — 1248827546
+- tile-bialystok-pieczurki-s25 — 1196130782
+- plaza-barn-fix-s24 — 1136364102
+- regen-wave-15-s25 — 1005138678
+- vegetation-r3 — 970987956
+- impostor-rebake-s24 — 919332808
+- klattow-s24 — 904681767
+- odbior-bialystok-zawady-zachod-s25 — 891055711
+- full-build-3-s24 — 870736887
+- road-surface-s24 — 852185885
+- full-build-4-s24 — 816253066
+- odbior-bialystok-dojlidy-stoczni-s25 — 813216793
+- hv-wires-s24 — 804663286
+- dk8-s8-s24 — 799120117
+- bialystok-bacieczki-polnoc — 730802696
+- regen-wave-s24 — 718573892
+
+## Library — do 30 największych (B)
+- codex-unity-zielono-s25 — 2949798607
+- codex-g10-przewoz-s25 — 2588783841
+- codex-g12-oko-s25 — 2261386469
+- codex-g12-kontakt-s25 — 2260660991
+- codex-g12-klosze-s25 — 2227253202
+- codex-g2-kalibracja-osi-s25 — 2225117858
+- codex-g13-cienie-s25 — 1654154179
+- codex-g13-hamowanie-s25 — 1491976522
+
+## backup — do 30 największych (B)
+- kamion-backup — 3858118441
