@@ -7463,3 +7463,5 @@ B-069 — pierwsze EditMode 0/3, asercja ShouldRunBehaviour w SendMessage. Oko p
 Dalej po slocie: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Tier High -Lighting clear -Cameras cab-driver
 B-069 — DrivingLab: brak danych w data.CreateModel() przed renderem. Test wywołuje LateUpdate przez refleksję bez SendMessage.
 Dalej w zajętym slocie: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter G12SeatReturnTests
+B-069 — EditMode 3/3, budżety 77/77. Po powrocie 0,00014 mm i 0,00000°, FOV 70°. Boot 4 identyczne PNG. DrivingLab 4 próby z null w PlaceVehiclesForPreview.
+Dalej u lidera po zapewnieniu VehicleDataAsset i slotu: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Tier High -Lighting clear -Cameras cab-driver
