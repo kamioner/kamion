@@ -7485,3 +7485,6 @@ Dalej: git diff --check HEAD~1 HEAD
 
 B-306: 12 przypadków WORKING_VALUE, JSON, zmiana kotwicy, kąt i odrzucenia. Diff produkcji czysty.
 Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+
+B-306 GIS 77/77. Unity error 112 (C: 0 B), brak XML, slot zwolniony. Raport artifacts/codex-g15-pozycja-s25/WYNIKI.md.
+Po odzyskaniu miejsca: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
