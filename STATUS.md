@@ -7462,3 +7462,5 @@ odbior-bialystok-dojlidy-solniczki-s25 — Brak aktywnego szwu i grafu północn
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region bialystok-dojlidy-solniczki
 odbior-bialystok-dojlidy-solniczki-s25 — Pomiary granic i log offline
 Następnie: Get-Content artifacts/odbior-bialystok-dojlidy-solniczki-s25/world2.log -Tail 10
+odbior-bialystok-dojlidy-solniczki-s25 — build_world exit 0
+Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' scripts/export-route.py --region bialystok-dojlidy-solniczki
