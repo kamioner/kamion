@@ -7488,3 +7488,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-310: GIS 77/77, 131.08 s. Następnie po kontroli PHONE_RUN i zajęciu slotu heavy w try/finally:
 pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-310: Unity Win64 przerwane, błąd 112 SourceAssetDB (0 B wolne), slot zwolniony. NUnit offline Mono 8/8, nunit-offline.xml.
+Następnie: Get-PSDrive C
