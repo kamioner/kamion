@@ -10,3 +10,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialy
 Szwy offline 30 dróg, 0 FAIL, 3 przejścia, brak route_links
 Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-dojlidy-gorne --check-route
 
+Oceniono 32 pary ortofoto i osi OSM, zmierzono odległości kamer
+Następnie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+
