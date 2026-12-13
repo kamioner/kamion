@@ -7462,3 +7462,5 @@ test_failed_publication_restores_previous_output sprawdza podmianę pliku. Braku
 Następny krok po dopisaniu testu — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_regression_171.py`
 B-171 — nowy test przeszedł (1/1). Po awarii zachowane 3 pliki, po ponowieniu zgodne SHA-256 i zawartość DLL.
 Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+B-171 — 77/77 testów budżetowych GIS przeszło. Dowody w artifacts/codex-g14-paczka-s25/.
+Następny krok lidera — `git show 8a21e16e5 -- tests/dist/test_regression_171.py`
