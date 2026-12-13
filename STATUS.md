@@ -7456,3 +7456,6 @@ R314 — 77/77 testów budżetowych. Następnie: rg -n 'build_world\(' tests/gis
 R314 — cztery próby i symulacja unlink B-1002. Następnie: Get-Content artifacts/codex-backlog-r314-s25/pomiar.txt
 
 R314 — raport gotowy. B-1017 po odrzuceniu duplikatu B-1001 bada typ list. Następnie: Get-Content artifacts/codex-backlog-r314-s25/WYNIKI.md -Encoding utf8
+
+B-160 (codex-g14-przypisania-s25) — brak wspólnego przypadku w StartupPersistenceTests i PadKeyboardInputTests. Dodano 1 test dwóch cykli z pustym slotem klaksonu.
+Następny krok po kontroli PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
