@@ -280,11 +280,16 @@ Po zmianie sterowania sprawdź odpowiedni wiersz w **Przypisania i czułość…
    Dostępne przewozy pojawiają się po zwykłych celach korytarza pod nazwą ładunku i miejsc przewozu.
    **Cel trasy: brak** oznacza, że w tej chwili nie wybrano celu.
 
-Oferta pojawi się, gdy plac i przebieg przewozu są zatwierdzone, wydanie zawiera wszystkie wymagane sceny etapu
-i korytarza, ciężarówka stoi w zasięgu odbioru z podpiętą naczepą w wymaganym wariancie ładunku, a GPS wyznaczy
-dozwoloną trasę dla tego zestawu na wszystkich odcinkach. Gdy któryś warunek nie jest spełniony, oferta jest
-pomijana. Jeśli widzisz same zwykłe cele, możesz nadal użyć ich do jazdy korytarzem. Dostępność przewozów
-w wydaniu #12 pozostaje **UNVERIFIED**.
+Po otwarciu mapy sprawdź komunikat pod przyciskiem **Cel trasy**.
+
+- **Dostępna oferta przewozu.** Klikaj **Cel trasy**, aż zobaczysz nazwę kursu.
+- **Brak ofert przewozu w tym wydaniu.** Wybierz zwykły cel. Gra wymaga zatwierdzonego przewozu i wszystkich wymaganych scen etapu oraz korytarza.
+- **Jesteś poza placem odbioru.** Podjedź do punktu odbioru i ponownie otwórz mapę.
+- **Na tym placu potrzebujesz innego zestawu.** Podepnij naczepę z wymaganym wariantem ładunku i otwórz mapę ponownie.
+- **Nie udało się wyznaczyć trasy przewozu.** GPS sprawdza wszystkie odcinki. Sprawdź ograniczenia dla swojego zestawu.
+
+Po zmianie naczepy oferta może zniknąć z listy, choć wybrany kurs pozostaje aktywny.
+Jeśli **Cel trasy** jest nieaktywny, wybierz **Wyczyść trasę**, a potem **Cel trasy**, aby wrócić do zwykłych celów.
 
 Jeśli po rozpoczęciu przewozu GPS nie może wyznaczyć dozwolonej dalszej trasy, np. po zmianie masy zestawu,
 kończy prowadzenie dla tego przewozu. Na pełnej mapie zobaczysz **Przewóz przerwany** oraz
