@@ -7473,3 +7473,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 B-1017 Walidacja przed łączeniem list. CSV 49 styków identyczny przed i po. 35/36, istniejąca rozbieżność missing_graphs.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-1017 Budżety 77/77, nowe testy 15/15. Raport artifacts/codex-b1017-s25/WYNIKI.md. Lider sprawdza rozbieżność CSV.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py::test_city_membership_and_seams
