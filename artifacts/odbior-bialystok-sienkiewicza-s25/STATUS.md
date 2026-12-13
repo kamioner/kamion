@@ -8,3 +8,4 @@ NMT 2049² SHA256 zgodny z terrain.json, prywatny staging w b/.
 Następnie: pwsh artifacts/odbior-bialystok-sienkiewicza-s25/run.ps1
 128 GLB, KRTG. Brak Admin w stagingu na etapie far_field. Usunięto błędne junctions C:\b.
 Następnie pod heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' artifacts/odbior-bialystok-sienkiewicza-s25/resume.py
+Scalono main. far_field High 57473, Low 8522 trójkątów. Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_seams_s25.py
