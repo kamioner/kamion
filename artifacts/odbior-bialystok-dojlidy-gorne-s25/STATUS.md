@@ -25,3 +25,6 @@ Następnie: pwsh scripts/import-region.ps1 -Region bialystok-dojlidy-gorne -Buil
 Win64 OK 64 chunki, 19 korytarz, High 322,4 MB
 Następnie: pwsh D:/odbior-bialystok-dojlidy-gorne-s25/stage/scripts/visual-qa.ps1 -Scene World_bialystok-dojlidy-gorne_High -BuildTarget Win64 -Tier High -Lighting clear
 
+VQA przed 2 x 56, kamery za ogrodzeniem i przy budynku
+Następnie: Get-Content Data/Regions/bialystok-dojlidy-gorne/control_cameras_place.authored.json
+
