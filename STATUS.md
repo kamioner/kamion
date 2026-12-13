@@ -7684,3 +7684,5 @@ regen — s8-zambrow-17 High clear i overcast, route_s0036,edge-west
 Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/s8-zambrow-17/current -Recurse
 regen — s8-zambrow-18 High clear i overcast, route_s0167,edge-east
 Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/s8-zambrow-18/current -Recurse
+regen — s8-zambrow-16 High clear i overcast, route_s2489,edge-west
+Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/s8-zambrow-16/current -Recurse
