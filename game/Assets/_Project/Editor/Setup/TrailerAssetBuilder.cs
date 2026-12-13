@@ -41,6 +41,12 @@ namespace Game.Editor.Setup
         static readonly string[] Tiers = { "High", "Medium", "Low" };
         static readonly string[] Slots = { "Paint", "Curtain", "Trim", "Metal", "Lights" };
 
+        internal static bool NeedsBuild()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
+            return prefab == null || prefab.GetComponent<ContactShadowCaster>() == null;
+        }
+
         public static void BuildBatch()
         {
             int exit = 0;
@@ -58,6 +64,7 @@ namespace Game.Editor.Setup
             ConfigureImporters();
             var sets = BuildMaterials(man);
             BuildPrefab(man, sets);
+            if (NeedsBuild()) throw new InvalidOperationException($"{PrefabPath}: missing ContactShadowCaster after rebuild");
             AssetDatabase.SaveAssets();
         }
 

@@ -75,6 +75,23 @@ namespace Game.Tests.EditMode
             Assert.That(ThinShadowCasterPolicy.IsThin("edge", new Vector3(w - 0.01f, 3f, w - 0.01f)), Is.True);
         }
 
+        // B-108: synthetic cross-sections around the ADR 0240 threshold, not measured bridge geometry.
+        [TestCase("Low", true)]
+        [TestCase("High", false)]
+        public void Viaduct_OnlyLowFiltersTheSmallerCrossSection(string tierName, bool filterSmall)
+        {
+            var tier = QualityProfile.Defaults().Single(t => t.name == tierName);
+            const string prototype = "viaduct_member";
+            float w = ThinShadowCasterPolicy.MaxRodWidthM;
+            bool small = ThinShadowCasterPolicy.IsThin(prototype, new Vector3(w / 2, 4 * w, w / 2));
+            bool large = ThinShadowCasterPolicy.IsThin(prototype, new Vector3(2 * w, 4 * w, 2 * w));
+
+            Assert.That(small, Is.True);
+            Assert.That(large, Is.False);
+            Assert.That(tier.thinCasterShadowsOff && small, Is.EqualTo(filterSmall));
+            Assert.That(tier.thinCasterShadowsOff && large, Is.False);
+        }
+
         [Test]
         public void RodWidth_IsTheMiddleDimension_InAnyAxisOrder()
         {
@@ -100,6 +117,7 @@ namespace Game.Tests.EditMode
         [TestCase("barrier_housing", false)]
         [TestCase("noise_panel", false)]
         [TestCase("bridge_concrete", false)]
+        [TestCase("bridge_kerb", false)]
         [TestCase("road_asphalt", false)]
         [TestCase("", false)]
         public void ChunkMaterials_ThinFurnitureOnly(string id, bool thin)
