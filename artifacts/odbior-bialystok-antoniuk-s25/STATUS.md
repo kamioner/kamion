@@ -8,3 +8,5 @@ Szwy 4 granice 77 dróg 0 FAIL 2 UWAGA, błąd cp1250 po zapisie raportów
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_city_budget_s25.py -k antoniuk
 Test punktów referencyjnych i raport GIS przed odbiorem Win64
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -s artifacts/odbior-bialystok-antoniuk-s25/test_antoniuk.py
+GIS i budżety 77 OK 2 skip, 24 punkty do 5 mm, city bez selekcji
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region bialystok-antoniuk --offline-index
