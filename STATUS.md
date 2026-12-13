@@ -7483,3 +7483,5 @@ Następny krok dla lidera — git diff codex-seams-odswiez2-s25~2 codex-seams-od
 ### B-302 · codex-g15-sprzeg-s25
 Przed zmianą brak TrailerMatch i jego prób. FifthWheel.Coupled jest wejściem bool. Brak lokalnej Library.
 Następnie sprawdź blokadę i dostępność — pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+B-302 — TrailerMatch.IsReady i 12 prób WORKING_VALUE, porównanie ordinal. Budżety 77/77. Boot przed clear przerwany przez ENOSPC.
+Następnie po PHONE_RUN — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g15-sprzeg-s25
