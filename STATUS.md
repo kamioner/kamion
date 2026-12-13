@@ -7480,3 +7480,5 @@ Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialys
 
 S25 bialystok-pieczurki build_world offline i export-route zakończone w recovery/5. Logi C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty-s25.
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty-s25/5-world.log -Tail 5
+
+S25 1501/1501 produktów obecnych, 1045 zgodnych z archiwum. Budżety 75 PASS, 2 SKIP. Dalej po aktualizacji overrides Pieczurek: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-bialystok-produkty-s25
