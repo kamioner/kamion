@@ -7462,3 +7462,6 @@ Następny krok po PHONE_RUN i slocie heavy: pwsh scripts/test.ps1 -Platform Edit
 
 B-219 | Test Passed. EditMode 1849/2040, 189 pominiętych, 2 błędy poza kartą. Slot zwolniony.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g14-postojowy-s25
+
+B-219 | Budżety 77/77. Dowody w artifacts/codex-g14-postojowy-s25/WYNIKI.md.
+Lider: git show 8a6dddb42 -- game/Assets/_Project/Tests/EditMode
