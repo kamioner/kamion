@@ -7461,3 +7461,5 @@ B-063 — cztery zestawy GIS 77/77, budzety.log. Trwa oczekiwanie na heavy.
 Następnie — Get-Content artifacts/logs/test-editmode*.log -Tail 4
 B-063 — WYNIKI.md zawiera przebiegi przed korektą, ΔRGB8 0 i GPU UNVERIFIED. Oczekiwanie na drugą próbę.
 Następnie — Get-ChildItem artifacts/tests/*.xml
+B-063 — po korekcie 4/4, max ΔY High 0,002793863 i Low 0,001425207, powrót i szum 0 RGB8. GPU UNVERIFIED. Sprawdzono PNG High obu pogodowych wariantów. Slot zwolniony.
+Lider — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g12-klosze-s25\WYNIKI.md' przed próbą ruchu i GPU w buildzie.
