@@ -262,6 +262,18 @@ namespace Game.World.Import
             return resolved;
         }
 
+        static bool InsideDrivingLane(Vector2[] route, Vector2 point)
+        {
+            for (int i = 1; i < route.Length; i++)
+            {
+                Vector2 offset = point - route[i - 1], segment = route[i] - route[i - 1];
+                float t = segment.sqrMagnitude > 0f ? Mathf.Clamp01(Vector2.Dot(offset, segment) / segment.sqrMagnitude) : 0f;
+                if ((offset - t * segment).sqrMagnitude <= StartClearance.HalfWidthM * StartClearance.HalfWidthM)
+                    return true;
+            }
+            return false;
+        }
+
         static List<object> ReadInstances(string file)
         {
             if (!File.Exists(file)) throw new FileNotFoundException(file + " missing - rerun build_world.py");
@@ -505,6 +517,15 @@ namespace Game.World.Import
                     var it = Obj(io);
                     string p = Str(it.Get("p"));
                     float e = (float)Num(it.Get("e")), n = (float)Num(it.Get("n")), z = (float)Num(it.Get("z")), yaw = (float)Num(it.Get("yaw"));
+                    // A splitter island inferred from the approach can overlap the through lane.
+                    // Reject the whole synthetic assembly before creating either meshes or colliders.
+                    if ((p == "sign_post" || p == "plate_C-9") &&
+                        it.Get("src") is string source && source.StartsWith("rule:roundabout_island:", StringComparison.Ordinal) &&
+                        InsideDrivingLane(r.RouteEN, new Vector2(e, n)))
+                    {
+                        Debug.LogWarning($"[IMPORT] {r.Region}: skipped {p} from {source} in driving lane at ({e}, {n})");
+                        continue;
+                    }
                     long cellKey = CellKey(e, n);
                     bool forest = false;
                     if (it.Get("fc") is string fc)
