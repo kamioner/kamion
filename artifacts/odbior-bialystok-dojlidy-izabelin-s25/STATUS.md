@@ -16,3 +16,5 @@ Po scaleniu 94/94 w sześciu plikach pytest, w tym budżety.
 Dalej: pwsh artifacts/odbior-bialystok-dojlidy-izabelin-s25/unity.ps1
 CC0 80/80. C: pełny podczas PBR. Prywatny staging D:\odbior-bialystok-dojlidy-izabelin-s25, 6810 plików. Duże duplikaty art-source i wejść raw na C: zwolnione po SHA256.
 Dalej: pwsh artifacts/odbior-bialystok-dojlidy-izabelin-s25/unity.ps1
+Win64 Low+High OK 64 chunki. VQA WorldC nie znalazła sceny. Ustawiono nazwę sceny regionalnej.
+Dalej: pwsh artifacts/odbior-bialystok-dojlidy-izabelin-s25/unity.ps1

@@ -17,13 +17,14 @@ pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner $n
 if($LASTEXITCODE){throw 'heavy'}
 try{
  Wait-PhoneRun
- pwsh $imp -Region $r -BuildTarget Win64 -MaterialTier High *> "$a/import.txt"
+ if(!$env:IZABELIN_RENDER_ONLY){ pwsh $imp -Region $r -BuildTarget Win64 -MaterialTier High *> "$a/import.txt"
  Get-Content "$a/import.txt" -Tail 10
- if($LASTEXITCODE){throw 'import'}
- foreach($sky in 'clear','overcast'){
+ if($LASTEXITCODE){throw 'import'}}
+ foreach( in 'przed','po'){foreach($sky in 'clear','overcast'){
  Wait-PhoneRun
- pwsh "$x/scripts/visual-qa.ps1" -BuildTarget Win64 -Scene WorldC -Tier High -Lighting $sky -OutputDir "$a/$sky" *> "$a/$sky.txt"
- Get-Content "$a/$sky.txt" -Tail 5
+ pwsh "$x/scripts/visual-qa.ps1" -BuildTarget Win64 -Scene "World_${r}_High" -Tier High -Lighting $sky -OutputDir "$a/$phase-$sky" *> "$a/$phase-$sky.txt"
+ Get-Content "$a/$phase-$sky.txt" -Tail 5
  }
-}finally{pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner $n}
+}}finally{pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner $n}
+
 
