@@ -7486,3 +7486,4 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 GIS przed zmianą 77/77. Następnie po PHONE_RUN i rezerwacji heavy: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Lighting clear -BuildTarget Win64 -Cameras cab-driver -Width 960 -Height 540
 Próba High clear przed zmianą bez PNG, brak miejsca na C, slot zwolniony. Następnie: git diff --check
 Dodano lokalny RainTransition, czas symulacji i akumulator double. Następnie: Get-Content game/Assets/_Project/Core/RainTransition.cs
+Dodano 11 przypadków EditMode WORKING_VALUE. Następnie po PHONE_RUN i rezerwacji heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
