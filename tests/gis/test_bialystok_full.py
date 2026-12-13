@@ -84,6 +84,35 @@ def test_invalid_schema_stops_before_reading_tiles(schema):
     output.open.assert_not_called()
 
 
+@pytest.mark.parametrize("field", ["regions", "candidates"])
+@pytest.mark.parametrize("value", [..., None, "", "abc", [None], [" "], ["unknown-tile"]])
+def test_seam_invalid_ids_preserve_csv(tmp_path, field, value):
+    export = runpy.run_path(str(ROOT / "scripts/export-bialystok-seams.py"))
+    plan = dict(schema="truck-sim-pl/build-regions/1", regions=[], candidates=[])
+    if value is ...:
+        del plan[field]
+    else:
+        plan[field] = value
+    output = tmp_path / "seams.csv"
+    output.write_bytes(b"previous export\n")
+    with pytest.raises(ValueError, match=field):
+        export["export_csv"](plan, output)
+    assert output.read_bytes() == b"previous export\n"
+
+
+def test_seam_export_csv(tmp_path):
+    export = runpy.run_path(str(ROOT / "scripts/export-bialystok-seams.py"))
+    plan = json.loads(CITY.read_bytes())
+    output = tmp_path / "seams.csv"
+    export["export_csv"](plan, output)
+    assert output.read_bytes().splitlines()[1:] == [
+        ",".join(row).encode() for row in export["seams"](plan)
+    ]
+    plan["candidates"] = []
+    export["export_csv"](plan, output)
+    assert output.read_bytes() == b"tile,side,neighbor,route_status,missing_graphs\n"
+
+
 @pytest.mark.parametrize("bbox", [
     (float("-inf"), 0, 1, 1),
     (0, float("nan"), 1, 1),
