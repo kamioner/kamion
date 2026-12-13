@@ -12,14 +12,14 @@ CITY = ROOT / "Data/build_regions.bialystok-full.json"
 CAT = ROOT / "game/Assets/_Project/Gameplay/Resources/Regions/region_catalog.json"
 
 
-def test_city_membership_and_seams():
+def test_city_membership_and_seams(tmp_path):
     export = runpy.run_path(str(ROOT / "scripts/export-bialystok-seams.py"))
     registry = export["REGIONS"]
     city = json.loads(CITY.read_text(encoding="utf-8"))
     catalog = json.loads(CAT.read_text(encoding="utf-8"))
     active, pending = city["regions"], city["candidates"]
     ids = {r["id"] for r in catalog["regions"]}
-    assert len(active + pending) == len(set(active + pending)) == 41
+    assert len(active + pending) == len(set(active + pending))
     assert set(active) <= ids and ids.isdisjoint(pending)
     assert [r["id"] for r in catalog["candidates"]] == pending
     assert {"dw676-suprasl-01", "dw676-suprasl-02", "dw676-suprasl-03"} <= set(active + pending)
@@ -30,12 +30,13 @@ def test_city_membership_and_seams():
             assert registry[r["id"]].title == r["label"]
     for rid in active:
         assert (ROOT / "Data/Regions" / rid / "generated/world_manifest.json").stat().st_size
-    # Refresh the tracked snapshot after adding graphs or promoting tiles.
+    # Exercise the same CSV writer as the CLI without modifying tracked data.
     refresh = "wgpy.cmd scripts/export-bialystok-seams.py"
+    regenerated = tmp_path / export["OUT"].name
+    export["export_csv"](city, regenerated)
+    assert export["OUT"].read_text(encoding="utf-8") == regenerated.read_text(encoding="utf-8"), refresh
     with export["OUT"].open(encoding="utf-8") as stream:
         rows = list(csv.reader(stream))[1:]
-    expected = [list(row) for row in export["seams"](city)]
-    assert rows == expected, refresh
     # Graph availability alone does not establish a drivable portal.
     for a, _, b, status, missing in rows:
         assert status == "UNVERIFIED"

@@ -33,8 +33,11 @@ def seams(plan):
             if not isinstance(rid, str) or rid not in REGIONS:
                 raise ValueError(f"{field}[{index}]: invalid region ID {rid!r}")
     tiles = {rid: checked_tile(rid) for rid in sorted(plan["regions"] + plan["candidates"])}
-    graphs = {p.parent.name for p in (ROOT / "Data/Regions").glob("*/roads.graph.json")
-              if p.stat().st_size}
+    graphs = set()
+    for rid in tiles:
+        graph = ROOT / "Data/Regions" / rid / "roads.graph.json"
+        if graph.is_file() and graph.stat().st_size:
+            graphs.add(rid)
     for a, b in combinations(tiles, 2):
         if a in plan["candidates"] or b in plan["candidates"]:
             side, length = side_of(tiles[a], tiles[b])
