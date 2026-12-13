@@ -7465,3 +7465,6 @@ Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.c
 
 ## odbior-bialystok-starosielce-klepacze-s25 — 98 OK, 2 pominięte, 1 błąd listy kandydatów
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-starosielce-klepacze
+
+## odbior-bialystok-starosielce-klepacze-s25 — build_world exit 1
+Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region bialystok-starosielce-klepacze

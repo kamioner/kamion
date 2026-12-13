@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-starosielce-klepacze-s25\tools\worldgen\roads\build_world.py", line 1939, in <module>
+    main()
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-starosielce-klepacze-s25\tools\worldgen\roads\build_world.py", line 1935, in main
+    build(a.region, route_graph=not a.no_route_graph, refresh_restrictions=a.refresh_restrictions)
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-starosielce-klepacze-s25\tools\worldgen\roads\build_world.py", line 1092, in build
+    w, rail0, rail_attach, mk_report = build_road_geometry(region_id, log)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-starosielce-klepacze-s25\tools\worldgen\roads\build_world.py", line 1030, in build_road_geometry
+    w0 = pipeline.build(region_id, collision=False)     # ADR 0281 K1a: pass 1 never reads the collision layer
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\kamion-wt\odbior-bialystok-starosielce-klepacze-s25\tools\worldgen\roads\pipeline.py", line 127, in build
+    ctx = json.loads((rdir / "generated" / "osm_context.json").read_text(encoding="utf-8"))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'E:\\kamion-wt\\odbior-bialystok-starosielce-klepacze-s25\\Data\\Regions\\bialystok-starosielce-klepacze\\generated\\osm_context.json'
