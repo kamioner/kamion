@@ -7585,3 +7585,5 @@ B-1011 — SystemExit z nazwą CSV i ID. Menu 9/9, budżety zielone. Łącznie 9
 Następny krok lidera — git show codex-b1011-s25
 Wznowienie codex-regen-generatory-s25. Scalono main, zachowano oba dzienniki.
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/worldgen/navgraph/tests/test_route_graph.py
+codex-regen-generatory-s25 — 11 regionów poza generated, KRTG C 56366 → 56382 B.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/worldgen/navgraph/tests/test_route_graph.py

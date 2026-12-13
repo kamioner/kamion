@@ -109,9 +109,11 @@
   ],
   "streaming_building_policy": {
     "check_source_and_compressed_footprint": true,
-    "excluded_buildings": 3609,
+    "excluded_buildings": 9140,
     "inputs_sha256": {
+      "Data/Regions/bialystok-bacieczki-lence/route_start.json": "16949f6e44c714b56bf6aa73cf6a24f520d4ff32fe55d6f9b3210f74a56a7b89",
       "Data/Regions/bialystok-bojary/route_start.json": "59956efc261e8fd964160d5c72b23b2a9c2bbf9c2c8d2a98a8ac0543b8092f96",
+      "Data/Regions/bialystok-dojlidy-kolonia/route_start.json": "80c58d7ed04271560384edc5c52acfd86a48db54cea17368222a0289f4cb9d90",
       "Data/Regions/bialystok-dojlidy/route_start.json": "b1a4cda462bfd6b2c21449ce38166bf59e68c874e341d4bd2d9316cf0e445c20",
       "Data/Regions/bialystok-industrial-c/route_start.json": "ed72f24c73f105a6f726ff8b462829a8f9e63f816953b607a4609f3c81d06a90",
       "Data/Regions/bialystok-kleeberga/route_start.json": "e9fbe12bda75cb7c982b5934c321643e37a7e6e0941c5e26910561055b2798d6",
@@ -120,6 +122,7 @@
       "Data/Regions/bialystok-maczka/route_start.json": "9accdf190c111f76ed5cb7002df8aa48b962495efde89fcf22b4ce230b0ba92e",
       "Data/Regions/bialystok-mickiewicza/route_start.json": "21ae484f2be3e877b03c0efc45802032d30bd1dd038a63228af361112a44b814",
       "Data/Regions/bialystok-porosly/route_start.json": "e438ed35341570678912e9c6aec05fd41f0b5311adad3a8b76d664707a30ffa2",
+      "Data/Regions/bialystok-starosielce-zachod/route_start.json": "bf7d2ccdefe4b2940ae237619925e4db66794b34bf7f31998edf025c84e527d2",
       "Data/Regions/bialystok-wygoda/route_start.json": "126695bf146d1748c09ffabe853a06daa534797cae15fbc8d178eb4ae64e1e84",
       "Data/Regions/dk65-01/route_start.json": "6a3c8e49089816fc22947ff7b3dd53fc47a4fb127648aa118ae0c8e8e67de2e2",
       "Data/Regions/dk65-02/route_start.json": "b957b1fd8a1c1a55934f3335d29c4f8fe9acadb97704ad4a3cae8a10dda0b470",
@@ -161,6 +164,7 @@
       "Data/Regions/dw671-tykocin-07/route_start.json": "56fe83030ad9c0b09ddc65a111fa7ef9965872dea8cade34e654448e7777db91",
       "Data/Regions/dw671-tykocin-08/route_start.json": "74b111957f69f0b56cefdc46ae6c31c6d6caff47719ca9ee76800865d7f4d4cf",
       "Data/Regions/dw671-tykocin-09/route_start.json": "099ece93e79a54cab767129a5f13f35d0e4f334d5e6f183a04e1ab63172f7f59",
+      "Data/Regions/dw676-suprasl-01/route_start.json": "3973bf01a08fa3ea933577f8ab2b3d68a0a4ad80d0e0f3094a0fba03875073c4",
       "Data/Regions/dw678-01/route_start.json": "a63c2498c25b7956e41300227d1c456f88faaa6818557ed2f32efee1bdeaa5a9",
       "Data/Regions/dw678-02/route_start.json": "afd13b20a3591fda72ebfd52095fa38b4b7ae3fda37cc877880772462df6c6cd",
       "Data/Regions/dw678-03/route_start.json": "5c8fa022af54b59f2cf3a9bffda44a4c1da452b403f3a90f877f208d366bb160",
@@ -192,10 +196,10 @@
       "Data/Regions/s8-11/route_start.json": "618a2e7ee798292abea02a3f7b1d050a973fec0d2b9c43b62104f5f5d2378efb",
       "Data/Regions/s8-12/route_start.json": "b0aa215b82c659269c39157bd15a347dd256b1f868c2a33cfc944f5b300b83e1",
       "Data/Regions/tykocin/route_start.json": "ea852e83d62a77c0b39b5ded098d4eecfc1e8b01d1a7193f794be1ed94856d7b",
-      "tools/worldgen/regions.py": "da62f9e9ad9ec0518549ad3d07091fccb9aedea22559ef1dc186446f350aaf44"
+      "tools/worldgen/regions.py": "22e9e9408d70d873fd32e5202cef8c03bd1ae32f85f3f4d324f7a3fea3b0c5dd"
     },
     "reserve_all_registered_tiles": true,
-    "retained_buildings": 5531,
+    "retained_buildings": 0,
     "route_clearance_m": 400.0,
     "schema": "far-field-building-ownership/1",
     "source_buildings": 9140,
