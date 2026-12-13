@@ -108,3 +108,11 @@ D:/kamion-archive nie istnieje.
 - codex-g14-linie-s25 — 5030619012 B
 - codex-g14-nazwy-s25 — 5029836091 B
 - codex-game-triage14-s25 — 5033565519 B
+
+## Osierocone katalogi usunięte z C
+- codex-g13-hamowanie-s25 — 1796834709 B
+- codex-unity-zielono-s25 — 15536474105 B
+- odbior-bialystok-bagnowka-sowlany-s25 — 7128962925 B
+- odbior-dw676-suprasl-01-s25 — 4332842660 B
+
+Pozostawiono tile-bialystok-dojlidy-stoczni-s25 (6 597 786 578 B). Prywatny Data/raw/derived/bialystok-dojlidy-stoczni bez odpowiednika w głównym derived. Odbiór 23554e8aa. Lider powinien potwierdzić archiwizację produktu. Na E codex-g2-kalibracja-osi-s25 chronią listy p/p2.
