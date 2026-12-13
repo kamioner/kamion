@@ -7461,3 +7461,5 @@ B-076 | PcHudLayoutTests i Controls0243Tests używają stałego SideReserve = 16
 Następny krok po dodaniu testu: git diff --cached --check
 B-076 | 2 warianty przesunięcia, 3 punkty graniczne i powrót. Bez zmian produkcji.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-076 | GIS 77/77 w 129,67 s.
+Następny krok po kontroli PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g14-lustra-s25
