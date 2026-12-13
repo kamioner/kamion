@@ -7456,3 +7456,6 @@ R314 — 77/77 testów budżetowych. Następnie: rg -n 'build_world\(' tests/gis
 R314 — cztery próby i symulacja unlink B-1002. Następnie: Get-Content artifacts/codex-backlog-r314-s25/pomiar.txt
 
 R314 — raport gotowy. B-1017 po odrzuceniu duplikatu B-1001 bada typ list. Następnie: Get-Content artifacts/codex-backlog-r314-s25/WYNIKI.md -Encoding utf8
+
+B-076 | PcHudLayoutTests i Controls0243Tests używają stałego SideReserve = 162. Brak próby powrotu przez MinHeight.
+Następny krok po dodaniu testu: git diff --cached --check
