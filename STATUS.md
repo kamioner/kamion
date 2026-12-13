@@ -7488,3 +7488,6 @@ Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g15-
 
 B-308 | Katalog v1, dwie firmy WORKING_VALUE i walidacja kluczy
 Dalej: git diff --stat HEAD~1
+
+B-308 | 11 przypadków EditMode w pamięci
+Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
