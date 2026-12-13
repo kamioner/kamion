@@ -8,3 +8,4 @@ Offline-index odtworzył 1226 węzłów i 1382 krawędzie bez zmian w git. Nast�
 Eksport trasy zgodny 2196,08 m. Następnie cmd /c $w tools/worldgen/roads/build_world.py --region bialystok-piaski
 build_world ukończony Następnie pwsh scripts/import-region.ps1 -Region bialystok-piaski -BuildTarget Win64
 Win64 przerwany przez kolizję barier na północy. Następnie Get-Content artifacts/odbior-bialystok-piaski-s25/import-error.txt
+DO POPRAWY. Po naprawie importera i zajęciu heavy: pwsh scripts/import-region.ps1 -Region bialystok-piaski -BuildTarget Win64 -MaterialTier High
