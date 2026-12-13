@@ -7459,3 +7459,5 @@ R314 — raport gotowy. B-1017 po odrzuceniu duplikatu B-1001 bada typ list. Nas
 
 B-227 | Wariant mixed ma tylko dwa identyfikatory. Dodano test trzech wersji z pełnym i obciętym starszym logiem.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_regression_227.py
+B-227 | 4 błędne oczekiwania sufiksu -dirty w pierwszej próbie. Wprowadzono niezależne SHA i skróty logów.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_regression_227.py
