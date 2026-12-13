@@ -7458,3 +7458,5 @@ G12 B-077 — PlayMode 3/4. Ta sama reszta pozycji 30,76 µm na płaskim i progu
 Następnie — Get-Content game/Assets/_Project/Tests/PlayMode/KerbStrikeParityTests.cs
 G12 B-077 — DrivingLab High clear/overcast przerwane w PlaceVehiclesForPreview:300. Pomiar lokalny obu brył, próg 1 µm bez zaokrąglania, wzorzec obciążenia i pochylenia.
 Następnie po blokadach — pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter G12ContactReplayTests
+G12 B-077 — GIS 77/77, runner 23/23, Unity 2/4. Surowe 3,60 µm próg, 3,63 µm płasko. W PhysX mierzę dodatkowy skok wobec dojazdu, absolutny 1 µm sprawdza runner double.
+Następnie po blokadach — pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter G12ContactReplayTests
