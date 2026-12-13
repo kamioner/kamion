@@ -7477,3 +7477,6 @@ Następny krok lidera: `git diff e031c7c2e^..e54542e9c -- tools/worldgen/streami
 ## codex-bialystok-integ3-s25 · 5abc58a41
 Zakres potwierdzony w planie PRG, 22 miejskie i 3 DW676. Staging Górnych istnieje.
 Dalej: Get-Content Data/Streaming/route_links.bialystok-candidates.csv
+
+integ3 · Pomiar 41 pól, 66 szwów, 806 dróg, 0 FAIL, 275 przejść.
+Dalej: Get-Content artifacts/codex-bialystok-integ3-s25/seams.md -First 70
