@@ -7634,3 +7634,5 @@ regen — szwy seams 20, roads 156, FAIL rows 0, PRZEJŚCIE rows 66, testy 95 pa
 Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens
 regen — szwy seams 20, roads 156, FAIL rows 0, PRZEJŚCIE rows 66, testy 95 passed in 70.09s (0:01:10)
 Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens
+regen 4408c2d07 — knyszyn-w High 13/64 zmienionych SHA, 410064892 B
+Dalej — Get-Content artifacts/codex-regen-generatory-s25/knyszyn-w.new.*.log -Tail 4
