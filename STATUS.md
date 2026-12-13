@@ -7483,3 +7483,5 @@ Następny krok dla lidera — git diff codex-seams-odswiez2-s25~2 codex-seams-od
 ### B-313 · codex-g15-plac-s25
 Przed (a70abda28) brak YardGuidance. Dodano 3 kody Core bez UI, brama jeszcze na drodze, granica rampy w strefie postoju.
 Następnie dodaj próbę EditMode i sprawdź różnice poleceniem `git diff --cached --check`.
+Dodano 14 przypadków EditMode (WORKING_VALUE), w tym wyjazd i ponowny wjazd, oba brzegi oraz niepełne dane.
+Następnie po kontroli PHONE_RUN i zajęciu heavy wykonaj `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Wave15YardGuidanceTests`, zwolnij w finally.
