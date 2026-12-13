@@ -7463,3 +7463,4 @@ Następny krok lidera — git show codex-b1011-s25
 
 WIP odbior-bialystok-krywlany-olmonty-s25 – scalono main, zachowano oba dzienniki. Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
 WIP odbior-bialystok-krywlany-olmonty-s25 – po scaleniu 118 PASS, 3 FAIL, budżety zielone. Dalej: pwsh artifacts/odbior-bialystok-krywlany-olmonty-s25/run.ps1
+WIP odbior-bialystok-krywlany-olmonty-s25 – build_world OK 1169,3 s, PBR Errno 28 na C:. Dalej: Get-PSDrive C
