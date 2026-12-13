@@ -7451,3 +7451,6 @@ Następny krok lidera — git show codex-b1011-s25
 
 G13 B-074 — brak pełnego duplikatu. BrakeWindowTests ma stałą fazę, StraightRunPilotTests używa oporu zależnego od prędkości. HEAD = main c66324cee.
 Następny krok po dodaniu próby — git diff --cached --check
+
+G13 — dodano 9 przypadków PlayMode, z kontrolą każdego niezatrzymanego prefiksu.
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g13-hamowanie-s25
