@@ -7454,3 +7454,6 @@ Następny krok po PHONE_RUN — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy
 
 G13 HUD — Pierwszy PlayMode 1/2, brak próbek w widoku bieżącym. Odczyt zapisu binarnego z Temp
 Następny krok po PHONE_RUN — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g13-hud-s25
+
+G13 HUD — budżety GIS 77/77, oczekiwanie na slot heavy.
+Następny krok po przydziale — pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter 'Wave13hudTests;PcHudGc0244Tests.DesktopTelemetry_AllocationAndText'
