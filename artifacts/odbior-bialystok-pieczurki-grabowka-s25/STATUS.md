@@ -18,3 +18,5 @@ Eksport trasy kod 0
 Następnie: pwsh artifacts/odbior-bialystok-pieczurki-grabowka-s25/tmp/scripts/import-region.ps1 -Region bialystok-pieczurki-grabowka -BuildTarget Win64 -MaterialTier High
 Import Win64 kod 1
 Następnie: Get-Content artifacts/odbior-bialystok-pieczurki-grabowka-s25/import2.log -Tail 12
+Import Win64 Q kod 0
+Następnie: Get-Content artifacts/odbior-bialystok-pieczurki-grabowka-s25/import3.log -Tail 10
