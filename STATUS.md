@@ -7473,3 +7473,5 @@ B-1016: corridor wymaga niepustej listy tiles. Po zmianie 29/29 PASS.
 Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 B-1016: budżety 77/77 PASS. Dowody w artifacts/codex-b1016-s25.
 Następny krok lidera: `git diff e031c7c2e^..e54542e9c -- tools/worldgen/streaming/route_links.py tests/gis/test_route_links_paths.py`
+R315 po git merge main (aktualne 5abc58a41). Odtworzono B-1019–1022 i przechwycono zapis B-1002.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B artifacts/codex-backlog-r315-s25/guard.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
