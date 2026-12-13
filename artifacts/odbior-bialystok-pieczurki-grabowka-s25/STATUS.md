@@ -12,3 +12,5 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-pieczurki-grabowka-s25
 Odświeżono prywatny staging i sprawdzono FBX kabiny
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/odbior-bialystok-pieczurki-grabowka-s25/tmp/tools/worldgen/roads/build_world.py --region bialystok-pieczurki-grabowka
+build_world w stagingu kod 0
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/odbior-bialystok-pieczurki-grabowka-s25/tmp/scripts/export-route.py --region bialystok-pieczurki-grabowka
