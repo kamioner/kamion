@@ -7459,3 +7459,6 @@ Następny krok lidera — git show codex-b1011-s25
 
 B-105 wznowienie. Włączono main, zachowano wpisy obu gałęzi. Poprzedni wynik 0/1/0 dotyczył celu.
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g12-alokacje-s25
+
+B-105 PlayMode Win64 1/1. GC.Alloc puste 0, tablica 1, HUD 0. Lewy skręt 361 → 61 m. Slot zwolniony.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
