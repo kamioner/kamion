@@ -17,9 +17,9 @@ namespace Game.Tests
     /// </summary>
     public class StraightRunAutopilotTests
     {
-        // .NET runner reference (straight_0_80_0, commit of ADR 0195): t80 [s], stop distance [m].
-        const float RunnerT80Solo = 13.60f, RunnerT80Empty = 20.54f, RunnerT8040t = 47.52f;
-        const float RunnerStopSolo = 35.69f, RunnerStopEmpty = 39.49f, RunnerStop40t = 40.52f;
+        // .NET runner reference (straight_0_80_0, 8fd142d30, Release): t80 [s], stop distance [m].
+        const float RunnerT80Solo = 14.782f, RunnerT80Empty = 21.796f, RunnerT8040t = 48.186f;
+        const float RunnerStopSolo = 35.381f, RunnerStopEmpty = 39.856f, RunnerStop40t = 41.184f;
 
         DrivingLabBootstrap m_Boot;
         VehicleBody m_Body;

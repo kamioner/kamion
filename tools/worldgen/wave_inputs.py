@@ -20,6 +20,18 @@ def regional_inputs(root, plan, write=False, tiles=(), check_indexes=True):
         from .regions import source_pins
     else:
         from regions import source_pins
+    entries = rows(plan / "queue.csv")
+    updates = plan / "odswiezane.csv"
+    if updates.is_file():
+        entries += rows(updates)
+    available = {entry["tile"] for entry in entries}
+    if len(available) != len(entries):
+        raise ValueError(f"Powtórzony kafel w kolejce lub aktualizacji: {plan}")
+    selected = set(tiles or ())
+    unknown = sorted(selected - available)
+    if unknown:
+        raise ValueError(f"Nieznane kafle w planie {plan}: {', '.join(unknown)}")
+
     directory = root / "Data/SourceManifests"
     pins = rows(plan / "cache.csv")
     sheets = rows(plan / "arkusze.csv")
@@ -35,15 +47,9 @@ def regional_inputs(root, plan, write=False, tiles=(), check_indexes=True):
         if verified[path] != digest or path.stat().st_size != int(record["size_bytes"]):
             raise ValueError(f"Niezgodny cache: {path}")
 
-    entries = rows(plan / "queue.csv")
-    updates = plan / "odswiezane.csv"
-    if updates.is_file():
-        entries += rows(updates)
-    if len({entry["tile"] for entry in entries}) != len(entries):
-        raise ValueError(f"Powtórzony kafel w kolejce lub aktualizacji: {plan}")
     for entry in entries:
         tile = entry["tile"]
-        if tiles and tile not in tiles:
+        if selected and tile not in selected:
             continue
         products = {}
         datasets = {}

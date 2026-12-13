@@ -1,0 +1,23 @@
+# Piaski — ADR 0366, odbiór offline warunkowy
+
+Gałąź tile-bialystok-piaski-s25, scalenie main 83af27038. Świat i trasa zbudowane. Nie zatwierdzać jeszcze importu. Dowody i produkty są wyłącznie w worktree, w artifacts/bialystok-piaski. Ze względu na zakaz zapisu do głównych generated i derived użyto prywatnego katalogu offline. Raport jest w katalogu ID wskazanym w karcie. Nie kopiowano do innych worktree.
+
+## Dane i odtworzenie
+
+- Data/Regions/bialystok-piaski zawiera region, graf, terrain, ortho, budynki, manifest, wejścia QA, trasę, ograniczenia i overrides.yaml. Trzy manifesty w Data/SourceManifests. ADR 0366, STATUS.md oraz dowody w tym katalogu. Bez zmian wspólnych rejestrów.
+- EPSG:2180 [776971,591103,779019,593151], 4 194 304 m², Z kotwicy 147,79 m. 1226 węzłów, 1382 krawędzie, 1483 obiekty budynkowe w danych, 1442 w sumie podtypów generatora. NMT 2049² bez luk, orto 8192². SHA256 zgodne z gis-region.json po ponownym pomiarze plików r16 i tif.
+- Z katalogu worktree przez wgpy.cmd, skrypty build-region.ps1 (198,75 s), check-route.ps1, final-build.ps1. Parametry i czasy w world-commands.json. Końcowy build_world --context --refresh-restrictions 4420,36 s czasu procesu. Prywatne raporty w offline/Data/Regions/bialystok-piaski/generated, GLB i rastry poza Git w offline/Data/raw/derived/bialystok-piaski. Sumy w glb.sha256.
+- Pierwsza próba przerwana w stage.py:425 na pustym materiale 16 m² piaszczystego chodnika (failure.log). Lokalny wyjątek 679731791 usuwa także fragment asfaltowej DDR. Po poprawce generatora przywrócić DDR. Włączono starzenie dachów, 203 new, 79 old, 212 prl. Przed → po regule dachów High 985907548 → 986358556 B, Low 326809836 → 326904008 B. Po 64 GLB na tier w obu przebiegach.
+
+## Odbiór trasy i szwów
+
+- S → W, 11 Listopada, Zwierzyniecka, rondo Nowakowskiego, Kopernika. Check-route 25 węzłów, 2196,32 m osi → 1099 punktów prawego pasa, 2195,9 m. 61 relacji OSM, brak dopasowanego zakazu skrętu. Ograniczenia 8 t na wschodzie, kierunek odwrotny z buspasem i prywatny dojazd do 389182333 omówiono w ADR. Nie uruchamiać dostawy. Legalność dla konkretnego zestawu i obwiednia skrętu UNVERIFIED.
+- route_obstacles.json po uzupełnieniu prywatnej kopii route_links.json daje 0 kolizji i 0 przeszkód wizualnych. Próbka 0 leży 0,621 m poza szwem S (sample.log). Potwierdzić ciągłość po załadowaniu Krywlany. Raport geometrii wskazuje 92 przypadki na kaflu, w tym 5 obstacle_in_lane i 1 prop_on_carriageway poza trasą. W pasie kontrolnym 5 arrow_no_exit i 3 lane_blind_end. Przejrzeć road_consistency_qa.json przed przejazdem. 17 ścian terenu powyżej 0,15 m, maks. 0,349 m.
+- E Mickiewicza 31/31, S Krywlany 8/8, po 2049 próbek NMT, maks. różnice 0,000443 i 0,000489 m. Raporty seam-*.md mają 0 FAIL, 17 i 5 wierszy PRZEJŚCIE. Dla N Sienkiewicza 21 przecięć, W Bema 23, brak drugiej strony w dostarczonej kopii. Obejrzano overview.png i junctions.png z 10 par orto i GLB. Na rondzie widać wyspę i rozdzielenie jezdni, na 11 Listopada przejścia przy skrzyżowaniu. Kadry graniczne urywają się na obrysie pola. Nie potwierdzają ciągłości sąsiada.
+- edge-closures.log zwraca 1. Z sześciu par przed ResolveClosures pięć przewidziano do przycięcia. N 207923556 / 207923561, kąt 51°, odstęp 0 m, NOT CUT. Próba lokalnych setback 8–59 m nie rozdzieliła pary. Importer ogranicza drogę cofnięcia do 80% długości. Nie wycięto prawdziwych ulic. Lider powinien sprawdzić ResolveClosures na styku Legionowej z Sienkiewicza.
+
+## Testy i przekazanie
+
+- Cztery wskazane zestawy 77/77, 91,77 s. Osobna bramka test_city_budget_s25.py klasyfikuje sumę podtypów jako city_outer. Na 18 kamer oszacowanie High przekracza 2 400 000 w 8, maks. 3 382 574. Low przekracza 1 050 000 w 6, maks. 1 318 684. To samo przed starzeniem dachów. Wymaga optymalizacji generatora dla tego profilu. Brak pomiaru FPS.
+- Pełny GIS w prywatnej kopii przez wgpy.cmd -B -m pytest -q -p no:cacheprovider --continue-on-collection-errors tests/gis dał 4993 pass, 170 skip, 1 xfail, 28 fail (5393,18 s). Po uzupełnieniu dwóch brakujących źródeł testowych i reguły dachów ponowiono wyłącznie 28 błędów. 3 pass, 25 fail. W kopii bez katalogu Piasków te same testy dały 8 pass i 20 fail. Lista wspólnych wyjątków w gis-without.log. To porównanie prywatnych kopii, nie pełny test main. Pięć dodatkowych błędów w gis-retest.log dotyczy pokrycia katalogu, dwóch testów region_catalog, start_clear i aktualności tile_graph.
+- Lider integruje region_menu, region_catalog, build_regions, route_links i tile_graph, ponawia GIS, sprawdza profil i bariery oraz szwy N/W. Następnie import Win64 po PHONE_RUN i zajęciu slotu, High clear/overcast przed i po w sąsiedzie oraz po na nowym polu, przejazd szwami. Unity, VQA i przejazdu nie wykonano. Brak sceny bazowej tego pola.
