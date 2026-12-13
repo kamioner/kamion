@@ -7482,3 +7482,6 @@ Następny krok dla lidera — git diff codex-seams-odswiez2-s25~2 codex-seams-od
 
 B-306 od a70abda28: brak DriveCheckpoint. Dodano format v1 i przeliczenie obu pozycji z kotwicy double.
 Dalej: git diff --check HEAD~1 HEAD
+
+B-306: 12 przypadków WORKING_VALUE, JSON, zmiana kotwicy, kąt i odrzucenia. Diff produkcji czysty.
+Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
