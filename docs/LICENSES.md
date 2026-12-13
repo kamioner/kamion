@@ -942,3 +942,7 @@ Obrysy BDOT10k i dane wysokościowe GUGiK, powierzchnie LoD2 na CC BY 4.0 oraz d
 ### Kościół św. Piotra i Pawła i Łuk Papieski w Suchowoli (dw670-20)
 
 Źródło danych GUGiK (geoportal.gov.pl), BDOT10k, NMT, NMPT i ortofoto oraz LoD1 i LoD2 na CC BY 4.0. Oś łuku i pozycja głazu pochodzą z OSM, © OpenStreetMap contributors, ODbL 1.0. Geometria modeli jest autorska i używa współdzielonych materiałów świata. Autorów zdjęć porównawczych, ich licencje i identyfikatory źródeł zawiera [rejestr Suchowoli](../art-source/world/landmarks/suchowola_church/REFERENCJE.md).
+
+### Referencje ulic Białegostoku i DW676 — S25
+
+Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl). [ORTO](https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/) — bezpłatne pobieranie i dowolne wykorzystanie. 90 wycinków RGB JPEG w research, wyłącznie referencje poza grą. [Indeks](../research/ulice-s25.md) prowadzi do dat, adresów arkuszy i manifestów z SHA-256. Dane dróg © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.

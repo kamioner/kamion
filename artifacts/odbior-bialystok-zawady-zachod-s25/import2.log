@@ -1,0 +1,10 @@
+16 assets, 80 files, 0 problems
+PBR High: 245 produced files, 0 missing, 0 older than _src, 0 sets not built; 2 files skipped (not produced by build_all with current inputs: asphalt_detail_photo)
+[cab-lod0] OK Z:\art-source\truck\interior\export\SM_CabInterior_LOD0.fbx
+unity: C:\Program Files\Unity\Hub\Editor\6000.3.28f1\Editor\Unity.exe -batchmode -projectPath Z:\game -logFile Z:\artifacts\logs\import-region-bialystok-zawady-zachod-20261212-140208.log -buildTarget Win64 -quit -executeMethod Game.World.Import.RegionImporter.ImportBatch -region bialystok-zawady-zachod -tiers Low,High -materialTier High -cityBudget B
+VBCSCompilerServerWatchdog: watching VBCSCompiler (PID 6480)
+IMPORT_RESULT: OK region=bialystok-zawady-zachod chunks=64 corridor=33 tiers=Low+High
+WORLD_MEMORY: tier=Low render_meshes=54.7 MB instances=24.3 MB collision_src=12.9 MB total=91.9 MB [terrain 26,0, plot_ground 2,6, buildings 14,6, plots 6,7, wires 0,3, road 3,5, markings 0,4, paved 0,0, far_field 0,4]
+WORLD_MEMORY: tier=High render_meshes=144.6 MB instances=24.3 MB collision_src=12.9 MB total=181.8 MB [terrain 106,4, plot_ground 2,6, buildings 19,1, plots 8,5, wires 0,3, road 3,5, markings 0,4, paved 0,0, far_field 3,7]
+WORLD_TERRAIN_BAND: fine fraction Low 21 % High 25 %
+log: Z:\artifacts\logs\import-region-bialystok-zawady-zachod-20261212-140208.log

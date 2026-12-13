@@ -1,0 +1,304 @@
+........................................................................ [  1%]
+......................................................ss.s.............. [  2%]
+........................................................................ [  4%]
+........................................................................ [  5%]
+.....................................s.............................F.... [  6%]
+.....................................................F..............F.F. [  8%]
+...........s............................................................ [  9%]
+.....................................................................F.. [ 11%]
+................................ss.s.s......................s........... [ 12%]
+.............F..........ss.........................sssssss.............. [ 13%]
+.............F...Fs.....s.................F............................. [ 15%]
+......s................................................................. [ 16%]
+......s................................................................. [ 18%]
+........................................................................ [ 19%]
+...........................ss....................s...................... [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 23%]
+........................................................................ [ 24%]
+.........................sssssssssssssssssssssssssssssssssssssssssssssss [ 26%]
+ssssssssssssssssssssssss................................................ [ 27%]
+....s................................................................... [ 29%]
+........................................................................ [ 30%]
+........................................................................ [ 31%]
+.....................................................F...F.............. [ 33%]
+........................................................................ [ 34%]
+........................................................................ [ 36%]
+........................................................................ [ 37%]
+........................................................................ [ 38%]
+....s................................................................... [ 40%]
+.....................................................ssssss............. [ 41%]
+........................................................................ [ 42%]
+........................................................................ [ 44%]
+........................................................................ [ 45%]
+........................................................................ [ 47%]
+........................................................................ [ 48%]
+.......................................................................F [ 49%]
+........................................................................ [ 51%]
+..................F.................................F................... [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 55%]
+..s............s..s.......s.......................FF............F....... [ 56%]
+..F..F.............x.................................................... [ 58%]
+...............................ss....................................... [ 59%]
+...............................sss...........s.ss....................... [ 60%]
+........................................................................ [ 62%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 66%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+........................................................................ [ 73%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 77%]
+.........................................F.............................. [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 84%]
+........................................................................ [ 85%]
+........................................................................ [ 87%]
+......................................s................................. [ 88%]
+.......................................F............F................F.. [ 90%]
+.................................................................sssssss [ 91%]
+sssssssssssssssssssss................................................... [ 92%]
+........................................................................ [ 94%]
+.........................F..F........................................... [ 95%]
+.........................................................F.............. [ 96%]
+............s......................ssssssssss....sssss.s................ [ 98%]
+......ss..s......F...................................................... [ 99%]
+...s.........                                                            [100%]
+================================== FAILURES ===================================
+_____________________ test_catalog_covers_generated_tiles _____________________
+tests\gis\test_city_budget_s25.py:25: in test_catalog_covers_generated_tiles
+    assert set(REGIONS) == {path.parents[1].name for path in reports}
+E   AssertionError: assert {'bialystok-b...rywlany', ...} == {'bialystok-b...rywlany', ...}
+E     
+E     Extra items in the right set:
+E     'bialystok-starosielce-klepacze'
+E     Use -v to get more diff
+___________________ test_tile_frame_budget[dk8-wasilkow-02] ___________________
+tests\gis\test_city_budget_s25.py:55: in test_tile_frame_budget
+    assert 0 < worst["tris_" + tier] <= limit, (region, tile_type, tier, worst["camera"])
+E   AssertionError: ('dk8-wasilkow-02', 'rural_corridor', 'high', 'route_s0759')
+E   assert 2025864 <= 2000000
+___________________ test_tile_frame_budget[dw671-jezewo-02] ___________________
+tests\gis\test_city_budget_s25.py:55: in test_tile_frame_budget
+    assert 0 < worst["tris_" + tier] <= limit, (region, tile_type, tier, worst["camera"])
+E   AssertionError: ('dw671-jezewo-02', 'rural_corridor', 'high', 'route_s0743')
+E   assert 2102422 <= 2000000
+______________________ test_tile_frame_budget[dw678-01] _______________________
+tests\gis\test_city_budget_s25.py:55: in test_tile_frame_budget
+    assert 0 < worst["tris_" + tier] <= limit, (region, tile_type, tier, worst["camera"])
+E   AssertionError: ('dw678-01', 'rural_corridor', 'high', 'route_s0150')
+E   assert 2113103 <= 2000000
+___________________________ test_local_source_bytes ___________________________
+tests\gis\test_d67_etap7.py:152: in test_local_source_bytes
+    regional_inputs(REPO, PLAN, tiles=NEW)
+tools\worldgen\wave_inputs.py:66: in regional_inputs
+    verify(records[0])
+tools\worldgen\wave_inputs.py:34: in verify
+    verified[path] = sha256_of(path)
+                     ^^^^^^^^^^^^^^^
+tools\worldgen\sources.py:33: in sha256_of
+    with path.open("rb") as f:
+         ^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-starosielce-klepacze-s25\\artifacts\\bialystok-starosielce-klepacze\\scratch\\run\\Data\\raw\\gugik\\gugik-nmt-2025-dk65-04\\83184_1736288_N-34-107-A-c-1-3.asc'
+____________________ test_generated_blocks_match_the_table ____________________
+tests\gis\test_dk65_k1_0220.py:293: in test_generated_blocks_match_the_table
+    assert r.returncode == 0, r.stderr + r.stdout
+E   AssertionError: stale generated block: ['dk65-01', 'dk65-03', 'dk65-04', 'dk65-05']
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['C:\\Users\\matma\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe',...', '--check'], returncode=1, stdout='', stderr="stale generated block: ['dk65-01', 'dk65-03', 'dk65-04', 'dk65-05']\n").returncode
+________________________ test_region_c_uses_none_of_it ________________________
+tests\gis\test_dojgreen_0186.py:39: in test_region_c_uses_none_of_it
+    assert not [o["id"] for o in ov if o.get("kind") == "tree_groups" and o.get("points_en")]
+E   AssertionError: assert not ['andersa-putry-wall-saplings', 'tysiaclecia-staked-saplings', 'andersa-rail-viaduct-skyline-poplars']
+________________________ test_dojlidy_data_and_report _________________________
+tests\gis\test_dojgreen_0186.py:123: in test_dojlidy_data_and_report
+    assert o.get("reason") and o.get("confidence"), o["id"]
+E   AssertionError: krywlany-hlod-match-wall-height
+E   assert ('B-052 / M68. Cap the baked crown silhouette against the canopy instances of the same cell. The atlas scaling from its...ht near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.' and None)
+E    +  where 'B-052 / M68. Cap the baked crown silhouette against the canopy instances of the same cell. The atlas scaling from its...ht near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.' = <built-in method get of dict object at 0x00000251D836B5C0>('reason')
+E    +    where <built-in method get of dict object at 0x00000251D836B5C0> = {'id': 'krywlany-hlod-match-wall-height', 'kind': 'forest_hlod_match_wall_height', 'reason': 'B-052 / M68. Cap the bak...t near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.'}.get
+E    +  and   None = <built-in method get of dict object at 0x00000251D836B5C0>('confidence')
+E    +    where <built-in method get of dict object at 0x00000251D836B5C0> = {'id': 'krywlany-hlod-match-wall-height', 'kind': 'forest_hlod_match_wall_height', 'reason': 'B-052 / M68. Cap the bak...t near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.'}.get
+_______________________ test_dojlidy_overrides_applied ________________________
+tests\gis\test_dojlidy_0179.py:68: in test_dojlidy_overrides_applied
+    assert o.get("reason") and o.get("confidence"), o["id"]
+E   AssertionError: krywlany-hlod-match-wall-height
+E   assert ('B-052 / M68. Cap the baked crown silhouette against the canopy instances of the same cell. The atlas scaling from its...ht near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.' and None)
+E    +  where 'B-052 / M68. Cap the baked crown silhouette against the canopy instances of the same cell. The atlas scaling from its...ht near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.' = <built-in method get of dict object at 0x00000251D48BF000>('reason')
+E    +    where <built-in method get of dict object at 0x00000251D48BF000> = {'id': 'krywlany-hlod-match-wall-height', 'kind': 'forest_hlod_match_wall_height', 'reason': 'B-052 / M68. Cap the bak...t near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.'}.get
+E    +  and   None = <built-in method get of dict object at 0x00000251D48BF000>('confidence')
+E    +    where <built-in method get of dict object at 0x00000251D48BF000> = {'id': 'krywlany-hlod-match-wall-height', 'kind': 'forest_hlod_match_wall_height', 'reason': 'B-052 / M68. Cap the bak...t near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.'}.get
+__________ test_two_powiaty_and_single_powiat_regions_are_unchanged ___________
+tests\gis\test_knyszynska_0208.py:84: in test_two_powiaty_and_single_powiat_regions_are_unchanged
+    assert region.powiaty == expected, rid
+E   AssertionError: bialystok-starosielce-zachod
+E   assert ('2061', '2002') == ('2002', '2061')
+E     
+E     At index 0 diff: '2061' != '2002'
+E     Use -v to get more diff
+___________ test_overrides_are_explained_and_target_existing_edges ____________
+tests\gis\test_knyszynska_0208.py:130: in test_overrides_are_explained_and_target_existing_edges
+    assert t.get("osm_way") or "edge" in t, o["id"]
+E   AssertionError: build12-seam-z-w523816940-595319
+E   assert (None or 'edge' in {'node': 'Bw523816940:2528431600-2070722509:0e'})
+E    +  where None = <built-in method get of dict object at 0x00000251D9B92E00>('osm_way')
+E    +    where <built-in method get of dict object at 0x00000251D9B92E00> = {'node': 'Bw523816940:2528431600-2070722509:0e'}.get
+____________________________ test_stage_is_opt_in _____________________________
+tests\gis\test_rail_0217.py:28: in test_stage_is_opt_in
+    assert on == set(ENABLED) | DK65_NORTH_ENABLED
+E   AssertionError: assert {'dk19-sokolk...dk65-04', ...} == {'dk65-01', '...jewo-08', ...}
+E     
+E     Extra items in the left set:
+E     'dk19-sokolka-09'
+E     'dk19-sokolka-21'
+E     's8-zambrow-17'
+E     's8-zambrow-18'
+E     's8-zambrow-16'
+E     Use -v to get more diff
+_________________ test_check_passes_on_the_committed_catalog __________________
+tests\gis\test_region_catalog_0267.py:42: in test_check_passes_on_the_committed_catalog
+    assert r.returncode == 0, r.stdout + r.stderr
+E   AssertionError: region bialystok-starosielce-klepacze has route_start.json but no catalog entry (add id + label by hand)
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['C:\\Users\\matma\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe',...region bialystok-starosielce-klepacze has route_start.json but no catalog entry (add id + label by hand)\n', stderr='').returncode
+_____________ test_refresh_replaces_stale_derived_fields_and_set ______________
+tests\gis\test_region_catalog_0267.py:199: in test_refresh_replaces_stale_derived_fields_and_set
+    assert mod.main([]) == 0
+E   AssertionError: assert 1 == 0
+E    +  where 1 = <function main at 0x00000251DDD6CEA0>([])
+E    +    where <function main at 0x00000251DDD6CEA0> = <module 'export_region_catalog' from 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-starosielce-klepacze-s25\\artifacts\\bialystok-starosielce-klepacze\\scratch\\run\\scripts\\export-region-catalog.py'>.main
+---------------------------- Captured stdout call -----------------------------
+region bialystok-starosielce-klepacze has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-starosielce-klepacze has route_start.json but no catalog entry (add id + label by hand)
+________ test_authored_files_present_and_consistent[dw671-tykocin-02] _________
+tests\gis\test_ring_0231.py:250: in test_authored_files_present_and_consistent
+    assert o["confidence"] in ("low", "medium", "high")
+E   AssertionError: assert 'WORKING_VALUE (continuity datum from GLB/NMT)' in ('low', 'medium', 'high')
+________ test_authored_files_present_and_consistent[dw671-tykocin-03] _________
+tests\gis\test_ring_0231.py:250: in test_authored_files_present_and_consistent
+    assert o["confidence"] in ("low", "medium", "high")
+E   AssertionError: assert 'WORKING_VALUE (continuity datum from GLB/NMT)' in ('low', 'medium', 'high')
+______________________________ test_tile_ratchet ______________________________
+tests\gis\test_road_consistency.py:48: in test_tile_ratchet
+    assert n <= RATCHET[kind], f"{kind}: {n} > ratchet {RATCHET[kind]}"
+E   AssertionError: obstacle_in_lane: 5 > ratchet 2
+E   assert 5 <= 2
+____________________________ test_report_not_stale ____________________________
+tests\gis\test_road_fidelity.py:46: in test_report_not_stale
+    assert not stale, f"fidelity_qa.json is stale for {stale}: rerun tools/worldgen/fidelity/run.py"
+E   AssertionError: fidelity_qa.json is stale for ['tools/worldgen/roads/__init__.py', 'tools/worldgen/roads/aprons.py', 'tools/worldgen/roads/authored_paint.py', 'tools/worldgen/roads/barrier_audit.py', 'tools/worldgen/roads/build_world.py', 'tools/worldgen/roads/carriageway_split.py', 'tools/worldgen/roads/closures.py', 'tools/worldgen/roads/compact_roundabout.py', 'tools/worldgen/roads/consistency.py', 'tools/worldgen/roads/context.py', 'tools/worldgen/roads/control_camera_clearance.py', 'tools/worldgen/roads/decals.py', 'tools/worldgen/roads/geom.py', 'tools/worldgen/roads/gores.py', 'tools/worldgen/roads/junctions.py', 'tools/worldgen/roads/markings.py', 'tools/worldgen/roads/meshing.py', 'tools/worldgen/roads/network.py', 'tools/worldgen/roads/p21_hatch.py', 'tools/worldgen/roads/pipeline.py', 'tools/worldgen/roads/profile.py', 'tools/worldgen/roads/qa_ortho.py', 'tools/worldgen/roads/route.py', 'tools/worldgen/roads/route_km.py', 'tools/worldgen/roads/seam_p2a.py', 'tools/worldgen/roads/seam_taper.py', 'tools/worldgen/roads/standards.py', 'tools/worldgen/roads/surface_safety.py', 'tools/worldgen/roads/swept_path.py', 'tools/worldgen/roads/through_lines.py', 'tools/worldgen/roads/tunnels.py', 'tools/worldgen/roads/xsec.py']: rerun tools/worldgen/fidelity/run.py
+E   assert not ['tools/worldgen/roads/__init__.py', 'tools/worldgen/roads/aprons.py', 'tools/worldgen/roads/authored_paint.py', 'tool...ldgen/roads/barrier_audit.py', 'tools/worldgen/roads/build_world.py', 'tools/worldgen/roads/carriageway_split.py', ...]
+______________ test_report_lists_every_tracked_generator_module _______________
+tests\gis\test_road_fidelity.py:96: in test_report_lists_every_tracked_generator_module
+    assert "tools/worldgen/roads/build_world.py" in mods and all(m.endswith(".py") for m in mods)
+E   AssertionError: assert ('tools/worldgen/roads/build_world.py' in [])
+________________________ test_catalog_has_all_regions _________________________
+tests\gis\test_start_clear_0262.py:69: in test_catalog_has_all_regions
+    assert catalog_ids == route_ids, (
+E   AssertionError: Missing from catalog: ['bialystok-starosielce-klepacze']; Catalog entries without a start route: []
+E   assert {'bialystok-b...rywlany', ...} == {'bialystok-b...rywlany', ...}
+E     
+E     Extra items in the right set:
+E     'bialystok-starosielce-klepacze'
+E     Use -v to get more diff
+_____________________ test_combination_matches_dims_json ______________________
+tests\gis\test_swept_path_0218.py:19: in test_combination_matches_dims_json
+    dims = json.loads((Path(__file__).resolve().parents[2] / "art-source/truck/dims.json").read_text(encoding="utf-8"))["values"]
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-starosielce-klepacze-s25\\artifacts\\bialystok-starosielce-klepacze\\scratch\\run\\art-source\\truck\\dims.json'
+________________________ test_committed_graph_is_fresh ________________________
+tests\gis\test_tile_graph_0235.py:26: in test_committed_graph_is_fresh
+    assert TG.OUT.read_text(encoding="utf-8") == TG.dumps(_graph()), "tile_graph.json is stale: rerun the generator"
+E   AssertionError: tile_graph.json is stale: rerun the generator
+E   assert '{\n "schema"...n  }\n ]\n}\n' == '{\n "schema"...n  }\n ]\n}\n'
+E     
+E     Skipping 6690 identical leading characters in diff, use -v to show
+E     - bialystok-starosielce-klepacze",
+E     + bialystok-wygoda",
+E          "needsNeighbourContext": false,
+E     -    "xmin": 770827.0,
+E     ?               ^^^...
+E     
+E     ...Full output truncated, use '-vv' to show
+___________________ test_non_adjacent_regions_have_no_link ____________________
+tests\gis\test_tile_graph_0235.py:130: in test_non_adjacent_regions_have_no_link
+    assert {n["id"]: n["side"] for n in by["bialystok-krywlany"]["neighbors"]} == {
+E   AssertionError: assert {'bialystok-d...678-01': 'SW'} == {'bialystok-d...wiadukt': 'W'}
+E     
+E     Omitting 3 identical items, use -vv to show
+E     Left contains 1 more item:
+E     {'dw678-01': 'SW'}
+E     Use -v to get more diff
+______________ test_unity_streetscape_catalog_matches_generator _______________
+tests\gis\test_unity_streetscape_materials.py:15: in test_unity_streetscape_catalog_matches_generator
+    assert not (missing or obsolete or changed), (
+E   AssertionError: Unity streetscape catalog: missing=['hall_wall_kuronia_grey', 'hall_wall_profiled_silver', 'plaster_kuronia_ivory', 'ramp_wall_putry', 'runway_asphalt'], obsolete=[], changed=['car_paint_white2', 'decal_yard_patch_dark', 'decal_yard_patch_light', 'facade_atlas', 'hall_wall_smooth', 'panel_concrete__far_block', 'plaster_accent_green__far_block', 'plaster_accent_grey__far_block', 'plaster_accent_ochre__far_block', 'plaster_accent_terracotta__far_block', 'plaster_beige__far_office', 'plaster_beige__far_ribbon', 'plaster_cream__far_block', 'plaster_grey__far_block', 'plaster_grey__far_office', 'plaster_grey__far_ribbon', 'plaster_light__far_block', 'plaster_light__far_office', 'plaster_light__far_ribbon', 'plaster_pastel_blue__far_block', 'plaster_peach__far_block', 'plaster_peach__far_ribbon', 'plaster_sage__far_block', 'plaster_white__far_block', 'plaster_white__far_office', 'plaster_white__far_ribbon', 'plaster_yellow__far_block', 'plate_back']. Run tools/worldgen/streetscape/export_unity_materials.py with the worldgen interpreter.
+E   assert not (['hall_wall_kuronia_grey', 'hall_wall_profiled_silver', 'plaster_kuronia_ivory', 'ramp_wall_putry', 'runway_asphalt'])
+_____________ test_all_bialystok_cities_opt_in_to_roof_weathering _____________
+tests\gis\test_urban_facades_p2_s25.py:94: in test_all_bialystok_cities_opt_in_to_roof_weathering
+    assert any(o.get("kind") == "facade_rules" and o.get("roof_weathering") is True for o in ovs), p
+E   AssertionError: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-starosielce-klepacze-s25\artifacts\bialystok-starosielce-klepacze\scratch\run\Data\Regions\bialystok-starosielce-klepacze\overrides.yaml
+E   assert False
+E    +  where False = any(<generator object test_all_bialystok_cities_opt_in_to_roof_weathering.<locals>.<genexpr> at 0x00000251D118E4D0>)
+______________ test_terrain_fallback_supplies_only_missing_nodes ______________
+tests\gis\test_wave_offline.py:111: in test_terrain_fallback_supplies_only_missing_nodes
+    assert meta["nmt_fallback"] == {"source_manifest": "fallback", "samples": 1, "margin_m": 0}
+E   AssertionError: assert {'source_mani...'margin_m': 0} == {'source_mani...'margin_m': 0}
+E     
+E     Omitting 3 identical items, use -vv to show
+E     Left contains 1 more item:
+E     {'margin_samples': 0}
+E     Use -v to get more diff
+_______________________ test_sign_faces_and_weathering ________________________
+tests\gis\test_world_v34.py:56: in test_sign_faces_and_weathering
+    assert a.shape[2] == 4 and max(H, W) == 512 and abs(W / H - pw / ph) < 0.01, (code, a.shape)
+E   AssertionError: ('D-19', (600, 1240, 4))
+E   assert (4 == 4 and 1240 == 512)
+E    +  where 1240 = max(600, 1240)
+=========================== short test summary info ===========================
+FAILED tests/gis/test_city_budget_s25.py::test_catalog_covers_generated_tiles
+FAILED tests/gis/test_city_budget_s25.py::test_tile_frame_budget[dk8-wasilkow-02]
+FAILED tests/gis/test_city_budget_s25.py::test_tile_frame_budget[dw671-jezewo-02]
+FAILED tests/gis/test_city_budget_s25.py::test_tile_frame_budget[dw678-01] - ...
+FAILED tests/gis/test_d67_etap7.py::test_local_source_bytes - FileNotFoundErr...
+FAILED tests/gis/test_dk65_k1_0220.py::test_generated_blocks_match_the_table
+FAILED tests/gis/test_dojgreen_0186.py::test_region_c_uses_none_of_it - Asser...
+FAILED tests/gis/test_dojgreen_0186.py::test_dojlidy_data_and_report - Assert...
+FAILED tests/gis/test_dojlidy_0179.py::test_dojlidy_overrides_applied - Asser...
+FAILED tests/gis/test_knyszynska_0208.py::test_two_powiaty_and_single_powiat_regions_are_unchanged
+FAILED tests/gis/test_knyszynska_0208.py::test_overrides_are_explained_and_target_existing_edges
+FAILED tests/gis/test_rail_0217.py::test_stage_is_opt_in - AssertionError: as...
+FAILED tests/gis/test_region_catalog_0267.py::test_check_passes_on_the_committed_catalog
+FAILED tests/gis/test_region_catalog_0267.py::test_refresh_replaces_stale_derived_fields_and_set
+FAILED tests/gis/test_ring_0231.py::test_authored_files_present_and_consistent[dw671-tykocin-02]
+FAILED tests/gis/test_ring_0231.py::test_authored_files_present_and_consistent[dw671-tykocin-03]
+FAILED tests/gis/test_road_consistency.py::test_tile_ratchet - AssertionError...
+FAILED tests/gis/test_road_fidelity.py::test_report_not_stale - AssertionErro...
+FAILED tests/gis/test_road_fidelity.py::test_report_lists_every_tracked_generator_module
+FAILED tests/gis/test_start_clear_0262.py::test_catalog_has_all_regions - Ass...
+FAILED tests/gis/test_swept_path_0218.py::test_combination_matches_dims_json
+FAILED tests/gis/test_tile_graph_0235.py::test_committed_graph_is_fresh - Ass...
+FAILED tests/gis/test_tile_graph_0235.py::test_non_adjacent_regions_have_no_link
+FAILED tests/gis/test_unity_streetscape_materials.py::test_unity_streetscape_catalog_matches_generator
+FAILED tests/gis/test_urban_facades_p2_s25.py::test_all_bialystok_cities_opt_in_to_roof_weathering
+FAILED tests/gis/test_wave_offline.py::test_terrain_fallback_supplies_only_missing_nodes
+FAILED tests/gis/test_world_v34.py::test_sign_faces_and_weathering - Assertio...
+27 failed, 5002 passed, 167 skipped, 1 xfailed in 5395.07s (1:29:55)

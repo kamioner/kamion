@@ -1,0 +1,245 @@
+{
+ "region": "bialystok-starosielce-klepacze",
+ "bbox": [
+  770827.0,
+  589055.0,
+  772875.0,
+  591103.0
+ ],
+ "terrain": {
+  "max": 150.58,
+  "mean": 135.29,
+  "min": 121.93,
+  "missing_samples": 0,
+  "slope_deg_p50": 2.7,
+  "slope_deg_p99": 16.7,
+  "route_ground_min_max_m": [
+   125.8,
+   131.01
+  ]
+ },
+ "graph": {
+  "nodes": 166,
+  "edges": 169,
+  "length_km": 15.27,
+  "length_by_class_m": {
+   "living_street": 469,
+   "residential": 8056,
+   "service": 2722,
+   "tertiary": 3303,
+   "tertiary_link": 27,
+   "unclassified": 695
+  },
+  "boundary_nodes": 23,
+  "weak_components": 9,
+  "largest_component_nodes": 149,
+  "small_components": [
+   [
+    "Bw256206800:2618873181-2618873262:0e",
+    "n2618873181",
+    "n5999109359"
+   ],
+   [
+    "Bw1100857876:10075117288-10075117290:0e",
+    "n10075117288"
+   ],
+   [
+    "Bw1415453434:13007066178-13007066179:0s",
+    "n13007066179"
+   ],
+   [
+    "Bw196855962:2071478082-2071478119:0e",
+    "n2071478082"
+   ],
+   [
+    "Bw224175349:2329997511-2329997508:0e",
+    "n2329997511"
+   ],
+   [
+    "Bw256206799:2618873576-2618873644:0e",
+    "n2618873576"
+   ],
+   [
+    "Bw350284856:3560259020-3560259022:0e",
+    "Bw350284856:3560259020-3560259022:0s"
+   ],
+   [
+    "Bw37745821:442712556-442712559:0e",
+    "n442712556"
+   ]
+  ],
+  "strong_largest_nodes": 149,
+  "degree_hist": {
+   "1": 78,
+   "2": 7,
+   "3": 78,
+   "4": 3
+  },
+  "dangling_non_boundary_nodes": 55,
+  "zero_length_edges": [],
+  "sharp_vertices_gt100deg": [],
+  "sharp_count": 0,
+  "bridges": 1,
+  "bridge_without_layer": [],
+  "low_confidence_counts": {
+   "design_clearance_m": 169,
+   "lanes": 169,
+   "maxspeed": 147,
+   "surface": 12,
+   "turn:lanes": 46
+  },
+  "major_coverage_by_length_osm": {
+   "lanes": 0.0,
+   "maxspeed": 0.583,
+   "surface": 0.992,
+   "turn:lanes": 0.0
+  },
+  "major_length_m": 3330,
+  "route_coverage_by_length_osm": {
+   "lanes": 0.0,
+   "maxspeed": 0.0,
+   "surface": 1.0,
+   "turn:lanes": 0.0
+  },
+  "route_length_m": 1359.7,
+  "route_edges": 24,
+  "width_from": {
+   "bdot10k": 105
+  },
+  "bdot10k_matched_edges": 143,
+  "bdot10k_width_per_osm_lane_major_m": null,
+  "width_osm_vs_bdot10k_disagree_gt2m": []
+ },
+ "buildings": {
+  "count": 767,
+  "height_source": {
+   "bdot10k_storeys": 78,
+   "gugik_lod1_2024": 630,
+   "gugik_lod2_2017": 4,
+   "osm_levels": 3,
+   "default": 52
+  },
+  "footprint_source": {
+   "bdot10k": 712,
+   "osm": 55
+  },
+  "roof_only": 0,
+  "lod1_minus_lod2_m": {
+   "n": 378,
+   "p10": -2.75,
+   "p50": -1.91,
+   "p90": -1.04
+  },
+  "height_m": {
+   "p50": 6.0,
+   "max": 11.17
+  }
+ },
+ "alignment": {
+  "method": "see tools/worldgen/qa_report.py docstring",
+  "ortho": "wave-offline-orto-bialystok-starosielce-klepacze",
+  "edges_tested": [
+   "w239913129:457689577-2070819512",
+   "w196782691:2070819384-13959909099",
+   "w1442577506:8850450471-457689595",
+   "w239913129:10075117290-2367916188",
+   "w641551118:457689573-9532843095",
+   "w196782691:2204332292-13959909103",
+   "w239913129:708115120-3938569130",
+   "w322857121:5998136280-4403361096"
+  ],
+  "results": [
+   {
+    "edge": "w239913129:457689577-2070819512",
+    "name": "Niewodnicka",
+    "highway": "tertiary",
+    "samples": 7,
+    "offset_median_m": -2.75,
+    "offset_iqr_m": 4.62,
+    "pavement_width_median_m": 6.8,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 0.32,
+    "bdot10k_width_m": 6.0,
+    "mid": [
+     772050.4,
+     589801.6
+    ]
+   },
+   {
+    "edge": "w1442577506:8850450471-457689595",
+    "name": "Niewodnicka",
+    "highway": "tertiary",
+    "samples": 10,
+    "offset_median_m": -1.06,
+    "offset_iqr_m": 4.75,
+    "pavement_width_median_m": 10.1,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 0.13,
+    "bdot10k_width_m": 6.0,
+    "mid": [
+     772703.6,
+     590359.3
+    ]
+   },
+   {
+    "edge": "w239913129:10075117290-2367916188",
+    "name": "Niewodnicka",
+    "highway": "tertiary",
+    "samples": 6,
+    "offset_median_m": -0.94,
+    "offset_iqr_m": 4.47,
+    "pavement_width_median_m": 8.4,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 1.15,
+    "bdot10k_width_m": 6.0,
+    "mid": [
+     771787.8,
+     589103.4
+    ]
+   },
+   {
+    "edge": "w641551118:457689573-9532843095",
+    "name": "Niewodnicka",
+    "highway": "tertiary",
+    "samples": 11,
+    "offset_median_m": 0.5,
+    "offset_iqr_m": 0.31,
+    "pavement_width_median_m": 5.5,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 0.23,
+    "bdot10k_width_m": 6.0,
+    "mid": [
+     772344.0,
+     590133.3
+    ]
+   },
+   {
+    "edge": "w239913129:708115120-3938569130",
+    "name": "Niewodnicka",
+    "highway": "tertiary",
+    "samples": 19,
+    "offset_median_m": 2.0,
+    "offset_iqr_m": 5.0,
+    "pavement_width_median_m": 6.8,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 0.0,
+    "bdot10k_width_m": 6.0,
+    "mid": [
+     771892.7,
+     589505.3
+    ]
+   }
+  ]
+ },
+ "png_bytes": {
+  "bialystok-starosielce-klepacze_hillshade_roads.png": 374845,
+  "bialystok-starosielce-klepacze_buildings_height_source.png": 205511,
+  "bialystok-starosielce-klepacze_roads_confidence.png": 138184,
+  "bialystok-starosielce-klepacze_ortho_alignment.png": 242167
+ }
+}
