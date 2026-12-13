@@ -7460,3 +7460,5 @@ R314 — raport gotowy. B-1017 po odrzuceniu duplikatu B-1001 bada typ list. Nas
 ## B-004 · codex-g14-drzewa-s25
 Brak odpowiednika dla dwóch jezdni w test_world_validator.py. Dodano 8 wariantów kolejności i kierunków.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_regression_004.py
+B-004: 8/8 wariantów zgłosiło tylko canopy:inside. Cztery zestawy budżetowe 77/77. Logi w artifacts/codex-g14-drzewa-s25/.
+Następny krok lidera: git show 47e6f1ee1 -- tests/gis/test_regression_004.py
