@@ -9,7 +9,7 @@ base=nodes(tile)
 rows=[]
 for r in csv.reader(Path('Data/Streaming/route_links.bialystok-candidates.csv').read_text().splitlines()):
     if tile not in r: continue
-    a,d,b,status=r
+    a,d,b,status,*extra=r
     t=b if a==tile else a
     i=int(d in 'NS')
     border=(781067 if a!=tile else 783115) if i==0 else (595199 if a!=tile else 593151)
