@@ -13,3 +13,5 @@ Far field i trasa 3272 m. Win64 przerwany po błędach zapisu przy 0 B wolnych.
 Następnie: pwsh artifacts/odbior-bialystok-pieczurki-s25/resume.ps1
 Drugi import Win64 FAIL, 0 B. Kontrola 25 kadrów i 3 par referencji offline.
 Następnie: Get-PSDrive C
+DO POPRAWY. Raport i dowody offline. Po zapewnieniu miejsca na C: wykonaj
+pwsh artifacts/odbior-bialystok-pieczurki-s25/resume.ps1
