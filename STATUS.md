@@ -7454,3 +7454,6 @@ Dalej — Get-Content docs/owner/BACKLOG-S21.md -Encoding utf8
 
 Fala 14 — zapisano pulę i log budżetów, 77/77 PASS. Brak pełnego TOP-15 otwartych wdrożeń.
 Dalej — Get-Content artifacts/codex-game-triage14-s25/pula.txt -Encoding utf8
+
+Fala 14 — 15 propozycji regresji, oddzielone od otwartych wdrożeń.
+Dalej — Get-ChildItem artifacts/codex-game-triage14-s25/zadania/*.md
