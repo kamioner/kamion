@@ -10,3 +10,5 @@ Trasa identyczna po odczycie JSON. Najbliższe próbki tras DW669 i Porosłów o
 Następnie: Get-Content artifacts/odbior-bialystok-starosielce-zachod-s25/import.log -Tail 10
 Scalono main c66324cee. WIP ma eksport i świat w run, import bez potwierdzenia.
 Następnie: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_bialystok_seams_s25.py
+Po merge 100 PASS, 1 FAIL w teście tabeli miasta. Nowy graf i NMT wymagają regeneracji.
+Następnie: pwsh artifacts/odbior-bialystok-starosielce-zachod-s25/refresh.ps1
