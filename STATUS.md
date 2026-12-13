@@ -7479,3 +7479,7 @@ Odtworzono błąd w wierszu Izabelina. Regeneracja CSV po dodaniu grafu Dojlid G
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
 Eksporter sprawdza pliki grafów z planu. Test porównuje pełną regenerację CSV bez stałej liczby kafli. Oba grafy ma 45 → 49 par, wszystkie UNVERIFIED. Miasto i budżety 114/114.
 Następny krok dla lidera — git diff codex-seams-odswiez2-s25~2 codex-seams-odswiez2-s25
+
+### B-313 · codex-g15-plac-s25
+Przed (a70abda28) brak YardGuidance. Dodano 3 kody Core bez UI, brama jeszcze na drodze, granica rampy w strefie postoju.
+Następnie dodaj próbę EditMode i sprawdź różnice poleceniem `git diff --cached --check`.
