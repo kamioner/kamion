@@ -7462,3 +7462,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 B-070 | Budżety GIS 77/77, log w artifacts/codex-g14-ruszanie-s25/budgets.log.
 Następny krok po sprawdzeniu PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g14-ruszanie-s25
+
+B-070 | NUnit bezpośrednio PASS 3→3→2→3. Unity ENOSPC, brak XML, slot zwolniony. Raport artifacts/codex-g14-ruszanie-s25/WYNIKI.md.
+Następny krok po odzyskaniu miejsca, sprawdzeniu PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
