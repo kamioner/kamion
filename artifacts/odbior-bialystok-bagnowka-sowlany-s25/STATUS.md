@@ -15,3 +15,4 @@ Następny krok — $ pwsh artifacts/odbior-bialystok-bagnowka-sowlany-s25/unity.
 Scalono main. Potwierdzono import Win64 High i oba zestawy PNG. Następny krok — pwsh artifacts/odbior-bialystok-bagnowka-sowlany-s25/seams.ps1
 Po merge 80/80. Szwy 12 dróg bez FAIL, brak aktywnych route_links. Następny krok — Get-Content artifacts/odbior-bialystok-bagnowka-sowlany-s25/check.log
 Sześć par CC0 / High, zweryfikowane SHA256 zdjęć. Następny krok — Get-Content artifacts/odbior-bialystok-bagnowka-sowlany-s25/city.log
+DO POPRAWY. Następny krok integratora po aktualizacji CSV — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
