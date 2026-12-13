@@ -7480,3 +7480,6 @@ Następnie pwsh scripts/visual-qa.ps1 -Scene WorldC_High -Tier High -BuildTarget
 
 ## odbior-bialystok-starosielce-klepacze-s25 — VQA High 102 PNG, 5 par orto i kontrola 21 punktów szwów
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/odbior-bialystok-starosielce-klepacze-s25/seams.py
+
+## odbior-bialystok-starosielce-klepacze-s25 — DO POPRAWY — raport, brak aktywnych połączeń N i E
+Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
