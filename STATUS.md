@@ -7672,3 +7672,5 @@ regen 4408c2d07 — bialystok-mickiewicza High 64/64 zmienionych SHA, 1147148052
 Dalej — Get-Content artifacts/codex-regen-generatory-s25/bialystok-mickiewicza.new.*.log -Tail 4
 regen 4408c2d07 — bialystok-mickiewicza budżety 77 passed in 55.82s, GIS 1 failed in 7.41s
 Dalej — Get-Content artifacts/codex-regen-generatory-s25/bialystok-mickiewicza.new.*.log -Tail 4
+regen — szwy seams 20, roads 156, FAIL rows 0, PRZEJŚCIE rows 66, testy 95 passed in 67.61s (0:01:07)
+Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens
