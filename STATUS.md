@@ -7618,3 +7618,5 @@ regen 4408c2d07 — dk65-grajewo-09 eksport FAIL
 Dalej — Get-Content artifacts/codex-regen-generatory-s25/dk65-grajewo-09.new.*.log -Tail 4
 regen 4408c2d07 — dk19-sokolka-03 High 2/64 zmienionych SHA, 338103712 B
 Dalej — Get-Content artifacts/codex-regen-generatory-s25/dk19-sokolka-03.new.*.log -Tail 4
+regen 4408c2d07 — dk19-sokolka-03 budżety 77 passed in 63.11s (0:01:03), GIS 1 failed in 9.84s
+Dalej — Get-Content artifacts/codex-regen-generatory-s25/dk19-sokolka-03.new.*.log -Tail 4
