@@ -7638,3 +7638,5 @@ regen 4408c2d07 — knyszyn-w High 13/64 zmienionych SHA, 410064892 B
 Dalej — Get-Content artifacts/codex-regen-generatory-s25/knyszyn-w.new.*.log -Tail 4
 regen 4408c2d07 — knyszyn-w budżety 77 passed in 56.07s, GIS 1 failed in 8.18s
 Dalej — Get-Content artifacts/codex-regen-generatory-s25/knyszyn-w.new.*.log -Tail 4
+regen — szwy seams 20, roads 156, FAIL rows 0, PRZEJŚCIE rows 66, testy 95 passed in 68.06s (0:01:08)
+Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens
