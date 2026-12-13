@@ -7698,3 +7698,5 @@ regen — dw669-wiadukt High clear i overcast, route_s1224,route_s1574
 Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/dw669-wiadukt/current -Recurse
 regen — bialystok-mickiewicza High clear i overcast, dk19_pl_antonowicza,dw678_seam_dojlidy
 Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/bialystok-mickiewicza/current -Recurse
+regen — 42 pary PNG, 95/95 na gałęzi. GIS w prywatnej kopii 5288 zaliczeń, 94 porażki, 9 błędów. Zsynchronizowano skrypty i dane pozostałych regionów.
+Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q .s25/tests/gis --tb=short
