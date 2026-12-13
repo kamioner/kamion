@@ -7459,3 +7459,5 @@ B-069 wznowiono po scaleniu main. Zachowano oba zestawy wpisów.
 Dalej po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter G12SeatReturnTests
 B-069 — 77/77 testów budżetowych zaliczonych (184,20 s), trwa EditMode Win64.
 Dalej: Get-ChildItem artifacts/tests/editmode-*.xml
+B-069 — pierwsze EditMode 0/3, asercja ShouldRunBehaviour w SendMessage. Oko po powrocie 0,635 m, pionowe FOV 70°.
+Dalej po slocie: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Tier High -Lighting clear -Cameras cab-driver
