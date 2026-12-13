@@ -7457,3 +7457,5 @@ Następnie pod slotem heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarg
 B-063 po wznowieniu — scalono main, zachowano oba wpisy. Następnie pod heavy uruchomić pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter G12LensTravelTests
 B-063 — przed 4/4, High clear ΔY 0,002655044, overcast 0,002729192. Korekta długości fwidth i bufora dla Low. Dowody w przed/.
 Następnie pod heavy — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter G12LensTravelTests
+B-063 — cztery zestawy GIS 77/77, budzety.log. Trwa oczekiwanie na heavy.
+Następnie — Get-Content artifacts/logs/test-editmode*.log -Tail 4
