@@ -7471,3 +7471,6 @@ S25 po merge main nadal brak produktów 6 kafli we wspólnym derived. Dalej: pws
 
 S25 bialystok-bagnowka-sowlany build_world offline i export-route zakończone w recovery/2. Logi C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty-s25.
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty-s25/2-world.log -Tail 5
+
+S25 bialystok-dojlidy-izabelin build_world offline i export-route zakończone w recovery/3. Logi C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty-s25.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty-s25/3-world.log -Tail 5
