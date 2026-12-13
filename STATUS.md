@@ -7487,3 +7487,5 @@ S25 5 kafli w indeksie Git (skip-worktree lokalnie), 650/650 GLB z manifestów z
 
 S25 bialystok-pieczurki build_world offline i export-route zakończone w recovery/5. Logi C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty-s25.
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty-s25/5-world.log -Tail 5
+
+S25 ukończono 6 manifestów, 780/780 GLB zgodnych z nowymi manifestami, 1038/1501 SHA historycznych. Budżety 75 PASS, 2 SKIP. Przed usunięciem worktree zabezpieczyć recovery/evidence na E:. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty-s25/WYNIKI.md
