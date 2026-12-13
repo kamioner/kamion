@@ -30,7 +30,7 @@ namespace Game.Tests
         [Test]
         public void VehicleDefinitionNamesAndIdsAreNeutral()
         {
-            var directory = Path.Combine(Application.dataPath, "_Project/Vehicle/Physics/Definitions/Data");
+            var directory = Path.GetFullPath(Path.Combine(Application.dataPath, "_Project/Vehicle/Physics/Definitions/Data"));
             var files = Directory.GetFiles(directory, "*.json", SearchOption.AllDirectories);
             var gearbox = Path.Combine(directory, Neutral + ".gearbox.json");
             CollectionAssert.Contains(files, gearbox);
