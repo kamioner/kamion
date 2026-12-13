@@ -7454,3 +7454,5 @@ B-1011 — SystemExit z nazwą CSV i ID. Menu 9/9, budżety zielone. Łącznie 9
 Następny krok lidera — git show codex-b1011-s25
 G12 B-077 — wznowienie z main, zachowano oba dzienniki.
 Następnie po PHONE_RUN i slocie heavy — pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter G12ContactReplayTests
+G12 B-077 — PlayMode 3/4. Ta sama reszta pozycji 30,76 µm na płaskim i progu. Slot zwolniony.
+Następnie — Get-Content game/Assets/_Project/Tests/PlayMode/KerbStrikeParityTests.cs
