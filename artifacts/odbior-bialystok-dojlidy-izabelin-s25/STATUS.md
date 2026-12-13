@@ -12,3 +12,5 @@ Scalono main w eb4c7c7ca. Dane kafla bez zmian.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 Obejrzano atlas G01/G16/G19/G24. Brak Izabelina w route_links. Na N brak Z sąsiada. FBX kabiny OK.
 Dalej: Get-Content artifacts/odbior-bialystok-dojlidy-izabelin-s25/retest.log -Tail 6
+Po scaleniu 94/94 w sześciu plikach pytest, w tym budżety.
+Dalej: pwsh artifacts/odbior-bialystok-dojlidy-izabelin-s25/unity.ps1
