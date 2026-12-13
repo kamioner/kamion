@@ -7485,3 +7485,6 @@ Następnie: git add game/Assets/_Project/Tests/EditMode/Wave15DockEnvelopeTests.
 
 B-303 | 16 przypadków WORKING_VALUE, w tym 4 pojedyncze wystające narożniki.
 Następnie po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g15-rampa-s25
+
+B-303 | GIS 77/77 PASS.
+Następnie po sprawdzeniu PHONE_RUN i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Wave15DockEnvelopeTests
