@@ -14,7 +14,7 @@ namespace Game.Tests
     public class G12LensTravelTests
     {
         // WORKING_VALUE fixture: 4 x 2 PILLOW cups, fixed red emitter, perspective travel.
-        const int Size = 256, Steps = 24;
+        const int Size = 320, Steps = 24;
         const float Pitch = 3.5f;
 
         [TestCase("High", "clear")]
@@ -74,7 +74,7 @@ namespace Game.Tests
                 Directory.CreateDirectory(dir);
                 string prefix = Path.Combine(dir, tier + "-" + weather);
                 using var log = new StreamWriter(prefix + ".csv");
-                log.WriteLine("pass,step,z_m,px_period,mean_linear_Y,max_rgb_delta,gpu_counter");
+                log.WriteLine("pass,step,z_m,pitch_over_fw,mean_linear_Y,max_rgb_delta,gpu_counter");
                 var reference = new Color32[Steps + 1][];
                 var noise = new int[Steps + 1];
                 var timings = new FrameTiming[1];
@@ -85,7 +85,8 @@ namespace Game.Tests
                 {
                     int i = pass == 2 ? Steps - j : j;
                     float period = 4.5f - 3f * i / Steps;
-                    float pixelsPerMm = period / (Pitch * scale);
+                    // KamionLampLens uses length(fwidth(p)), so a frontal pixel spans sqrt(2) axis steps.
+                    float pixelsPerMm = period * Mathf.Sqrt(2f) / (Pitch * scale);
                     float z = Size / (2000 * pixelsPerMm * Mathf.Tan(cam.fieldOfView * Mathf.Deg2Rad / 2));
                     lamp.transform.position = Vector3.forward * z;
                     if (j == 0) cam.Render();
@@ -98,7 +99,7 @@ namespace Game.Tests
                     if (pass == 0) reference[i] = pixels;
                     int delta = 0;
                     double sum = 0;
-                    // Central 90 x 30 mm covers whole cups and excludes the gasket.
+                    // Central 90 x 30 mm excludes the gasket.
                     int w = Mathf.RoundToInt(45 * pixelsPerMm), h = Mathf.RoundToInt(15 * pixelsPerMm);
                     for (int k = 0; k < pixels.Length; k++)
                     {

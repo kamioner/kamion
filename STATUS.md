@@ -7455,3 +7455,5 @@ Następnie: Get-Content game/Assets/_Project/Rendering/Shaders/TruckExterior.sha
 B-063: dodano 4 warianty po 25 pozycji, referencja/powtórka/powrót RGB8.
 Następnie pod slotem heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter G12LensTravelTests
 B-063 po wznowieniu — scalono main, zachowano oba wpisy. Następnie pod heavy uruchomić pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter G12LensTravelTests
+B-063 — przed 4/4, High clear ΔY 0,002655044, overcast 0,002729192. Korekta długości fwidth i bufora dla Low. Dowody w przed/.
+Następnie pod heavy — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter G12LensTravelTests
