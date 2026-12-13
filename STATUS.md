@@ -7456,3 +7456,5 @@ B-1011 — SystemExit z nazwą CSV i ID. Menu 9/9, budżety zielone. Łącznie 9
 Następny krok lidera — git show codex-b1011-s25
 odbior-bialystok-dojlidy-solniczki-s25 — merge main, zachowano oba dzienniki.
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py
+odbior-bialystok-dojlidy-solniczki-s25 — 1 failed, 95 passed, 2 skipped in 198.29s (0:03:18)
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-dojlidy-solniczki-s25
