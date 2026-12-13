@@ -7456,3 +7456,4 @@ Następny krok po dodaniu walidacji — cmd /c C:\Users\matma\Documents\Claude\k
 B-1011 — SystemExit z nazwą CSV i ID. Menu 9/9, budżety zielone. Łącznie 97 zaliczonych, 1 błąd seams odtworzony też przed poprawką.
 Następny krok lidera — git show codex-b1011-s25
 B-159 po scaleniu c66324cee. Dalej po kontroli PHONE_RUN wykonaj pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b159-przewoz
+B-159 po scaleniu GIS 77/77. Dalej po PHONE_RUN pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b159-przewoz
