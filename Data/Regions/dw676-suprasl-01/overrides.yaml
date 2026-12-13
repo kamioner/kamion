@@ -16,3 +16,9 @@ overrides:
     reason: Cięcie osi pod kątem 78,42° od normalnej na szwie S (ADR 0319).
     confidence: medium
     verify: Szew E 780345,81 N 597247 w High clear i overcast.
+  - id: dw676-suprasl-01-szew-s25
+    target: {edge: w264218019:2562640043-10914307285}
+    set: {side_left: median_rural}
+    reason: Uzgodnienie przekroju na styku z kaflem Wygoda, w264218019 (WORKING_VALUE).
+    confidence: medium
+    verify: qa.seams oraz High clear i overcast na granicy kafli.

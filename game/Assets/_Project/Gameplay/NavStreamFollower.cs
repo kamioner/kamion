@@ -57,8 +57,8 @@ namespace Game.Gameplay
         // Always compare to the scan origin so small steps cannot accumulate into a departure.
         const float OfferPositionToleranceM = 0.02f;
         const float OfferHeadingToleranceDeg = 0.1f;
-        string m_OfferRegion;
         Vector2 m_OfferStart;
+        string m_OfferRegion, m_OfferPreset;
         float m_OfferHeading;
         TruckLimits m_OfferLimits;
         public string CurrentTile => nav != null ? nav.regionId : "";
@@ -123,6 +123,7 @@ namespace Game.Gameplay
                 if (fr != null) { nav.regionFrame = fr; if (screens != null) screens.regionFrame = fr; }
             }
             if (navTile >= 0) UpdateNeighbours(ws, navTile);
+            if (autoTrip && nav.RefreshTripChoices == null) BindChoices(ws);
             if (!m_TripTried && autoTrip && navTile >= 0 && nav.HasPosition) { m_TripTried = true; AutoStartTrip(ws); }
         }
 
@@ -130,9 +131,8 @@ namespace Game.Gameplay
 
         NavTripsData Trips() => m_Trips ??= NavTripsData.LoadDefault();
 
-        void AutoStartTrip(WorldStreamer ws)
+        void BindChoices(WorldStreamer ws)
         {
-            var trips = Trips();
             var jobs = Resources.Load<TextAsset>("Nav/cargo_trips.authored");
             if (jobs != null) m_Jobs = JsonUtility.FromJson<NavTripsData>(jobs.text);
             nav.RefreshTripChoices = () => RefreshChoices(ws);
@@ -144,7 +144,11 @@ namespace Game.Gameplay
                 var w = WorldStreamer.Active;
                 if (w != null && StartTrip(w, id)) w.routeDestination = id;   // the route autopilot follows the choice too
             };
-            string id = ChooseTrip(System.Environment.GetCommandLineArgs(), PlayerPrefs.GetString(NavigationService.TripPref, ""), ws.routeDestination, trips);
+        }
+
+        void AutoStartTrip(WorldStreamer ws)
+        {
+            string id = ChooseTrip(System.Environment.GetCommandLineArgs(), PlayerPrefs.GetString(NavigationService.TripPref, ""), ws.routeDestination, Trips());
             if (id == null) { Debug.Log("[NAV] trip: none chosen"); return; }
             if (StartTrip(ws, id)) ws.routeDestination = id;
         }
@@ -165,18 +169,38 @@ namespace Game.Gameplay
 
         void RefreshChoices(WorldStreamer ws)
         {
+            int current = ws != null ? ws.Graph.IndexOf(nav.regionId) : -1;
+            ScanOffers(id => ws != null && IsCargoTileAvailable(ws, id), job => CreateJob(ws, job),
+                current < 0 ? 0 : ws.Graph.Tiles[current].anchorX,
+                current < 0 ? 0 : ws.Graph.Tiles[current].anchorY);
+        }
+
+        void ScanOffers(System.Func<string, bool> built, System.Func<NavTripData, NavTrip> create,
+            double anchorX, double anchorY)
+        {
             StopChoices();
             SetOrdinaryChoices();
-            if (m_Jobs?.trips == null || !nav.HasPosition) return;
             m_OfferRegion = nav.regionId;
+            m_OfferPreset = CoupledPreset();
+            var eligible = new List<NavTripData>();
+            nav.CargoOfferStatus = m_Jobs?.QualifyOffers(built,
+                nav.HasPosition, m_OfferRegion, anchorX + nav.Position.x, anchorY + nav.Position.y,
+                m_OfferPreset, eligible) ?? NavText.CargoAbsent;
             m_OfferStart = nav.Position;
             m_OfferHeading = nav.HeadingDeg;
             m_OfferLimits = nav.CurrentTruckLimits();
-            m_OfferSearch = NavTrip.PlanOffers(m_Jobs.trips, job => CreateJob(ws, job), m_OfferStart, m_OfferHeading).GetEnumerator();
-            nav.TripChoicesPlanning = true;
+            m_OfferSearch = NavTrip.PlanOffers(eligible, create, m_OfferStart, m_OfferHeading).GetEnumerator();
+            nav.TripChoicesPlanning = eligible.Count != 0;
+        }
+
+        string CoupledPreset()
+        {
+            var body = vehicle != null ? vehicle.GetComponent<VehicleBody>() : null;
+            return body != null && body.Coupled && body.Trailer != null ? body.Trailer.Preset.ToString() : null;
         }
 
         bool OfferPoseIsCurrent() => nav.HasPosition && nav.regionId == m_OfferRegion &&
+            CoupledPreset() == m_OfferPreset &&
             (nav.Position - m_OfferStart).sqrMagnitude <= OfferPositionToleranceM * OfferPositionToleranceM &&
             Mathf.Abs(Mathf.DeltaAngle(m_OfferHeading, nav.HeadingDeg)) <= OfferHeadingToleranceDeg &&
             nav.CurrentTruckLimits().SameAs(m_OfferLimits);
@@ -184,11 +208,12 @@ namespace Game.Gameplay
         void StepChoices()
         {
             if (m_OfferSearch == null) return;
-            if (!OfferPoseIsCurrent())
+            if (nav.TripChoicesPlanning && !OfferPoseIsCurrent())
             {
                 // The map stays responsive if the combination or local frame changes during the scan.
                 StopChoices();
                 SetOrdinaryChoices();
+                nav.CargoOfferStatus = NavText.CargoChanged;
                 return;
             }
             if (!m_OfferSearch.MoveNext())
@@ -196,10 +221,13 @@ namespace Game.Gameplay
                 m_OfferSearch.Dispose();
                 m_OfferSearch = null;
                 nav.TripChoicesPlanning = false;
+                if (nav.CargoOfferStatus == NavText.CargoOfferSearch) nav.CargoOfferStatus = NavText.CargoRouteFailed;
                 return;
             }
+            nav.TripChoicesPlanning = true;
             var trip = m_OfferSearch.Current;
-            if (trip == null) return;
+            if (trip == null || m_ChoiceIds.Contains(trip.Id)) return;
+            nav.CargoOfferStatus = NavText.CargoReady;
             m_OfferPlans.Add(trip.Id, trip);
             m_ChoiceIds.Add(trip.Id);
             m_ChoiceLabels.Add(trip.Label);
@@ -211,6 +239,7 @@ namespace Game.Gameplay
             m_OfferSearch?.Dispose();
             m_OfferSearch = null;
             m_OfferPlans.Clear();
+            nav.CargoOfferStatus = null;
             nav.TripChoicesPlanning = false;
         }
 
@@ -224,15 +253,11 @@ namespace Game.Gameplay
         bool CanStartJob(WorldStreamer ws, NavTripData job)
         {
             if (!nav.HasPosition || !m_Jobs.DeliveryAvailable(job, nav.regionId, id => IsCargoTileAvailable(ws, id))) return false;
-            var body = vehicle.GetComponent<VehicleBody>();
-            if (body == null || !body.Coupled || body.Trailer == null ||
-                body.Trailer.Preset.ToString() != job.cargoPreset) return false;
+            if (CoupledPreset() != job.cargoPreset) return false;
             int current = ws.Graph.IndexOf(nav.regionId);
             if (current < 0) return false;
             var tile = ws.Graph.Tiles[current];
-            double dx = tile.anchorX + nav.Position.x - job.pickupX;
-            double dy = tile.anchorY + nav.Position.y - job.pickupY;
-            return dx * dx + dy * dy <= job.pickupRadiusM * job.pickupRadiusM;
+            return job.AtPickup(nav.regionId, tile.anchorX + nav.Position.x, tile.anchorY + nav.Position.y);
         }
 
         NavTrip CreateJob(WorldStreamer ws, NavTripData job)
@@ -271,8 +296,7 @@ namespace Game.Gameplay
             {
                 if (m_OfferPlans.TryGetValue(job.id, out trip) && OfferPoseIsCurrent() && CanStartJob(ws, job))
                     m_OfferPlans.Remove(job.id); // The active trip now owns its mutable paths and planning buffers.
-                else
-                    trip = CreateJob(ws, job);
+                else return false;
                 if (trip == null || trip.Failed) return false;
             }
             nav.StartTrip(trip, g.Tiles[cur].anchorX, g.Tiles[cur].anchorY, remember: job == null);

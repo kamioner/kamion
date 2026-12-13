@@ -92,7 +92,7 @@ namespace Game.Tests
             try
             {
                 drive.CycleMode();
-                drive.Step(0.01f);
+                // The first Step already advances the stroke. Start at the quarter-cycle below.
                 for (int i = 1; i <= 3; i++)
                 {
                     drive.Step(WiperDrive.SlowSeconds * 0.25f);
