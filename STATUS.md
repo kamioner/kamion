@@ -7692,3 +7692,5 @@ regen — szwy seams 20, roads 156, FAIL rows 0, PRZEJŚCIE rows 66, testy 95 pa
 Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens
 regen — knyszyn High clear i overcast, tykocka_into_town,tykocka_rynek_junction
 Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/knyszyn/current -Recurse
+regen — dw676-suprasl-08 High clear i overcast, suprasl_most_cab,suprasl_most_rzeka
+Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/dw676-suprasl-08/current -Recurse
