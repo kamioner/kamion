@@ -7456,3 +7456,7 @@ R314 — 77/77 testów budżetowych. Następnie: rg -n 'build_world\(' tests/gis
 R314 — cztery próby i symulacja unlink B-1002. Następnie: Get-Content artifacts/codex-backlog-r314-s25/pomiar.txt
 
 R314 — raport gotowy. B-1017 po odrzuceniu duplikatu B-1001 bada typ list. Następnie: Get-Content artifacts/codex-backlog-r314-s25/WYNIKI.md -Encoding utf8
+
+### B-171 — analiza
+test_failed_publication_restores_previous_output sprawdza podmianę pliku. Brakuje awarii zapisu JSON i ponowienia.
+Następny krok po dopisaniu testu — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_regression_171.py`
