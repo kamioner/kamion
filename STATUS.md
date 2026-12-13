@@ -7458,3 +7458,5 @@ B-062: budżety 77/77.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g12-lustra-s25
 B-062: 0/4, blokada Additive. Single dla czystej sceny bez ścieżki.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g12-lustra-s25
+B-062: EditMode 4/4, High Clear i Overcast, 32 PNG sprawdzone w zestawieniu, budżety 77/77. Slot zwolniony.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g12-lustra-s25\WYNIKI.md
