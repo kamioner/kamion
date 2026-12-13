@@ -7487,3 +7487,5 @@ Dodano 14 przypadków EditMode (WORKING_VALUE), w tym wyjazd i ponowny wjazd, ob
 Następnie po kontroli PHONE_RUN i zajęciu heavy wykonaj `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Wave15YardGuidanceTests`, zwolnij w finally.
 EditMode Win64 14/14 PASS, XML editmode-20261213-132127.xml, heavy zwolniony. Automatyczny bialystok-antoniuk_route.bytes.meta poza commitem.
 Następnie pod heavy `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+GIS po ponowieniu bez cache 77/77 PASS. Raport i XML w artifacts/codex-g15-plac-s25 oraz artifacts/g15-plac-s25. Brak adaptera i warstwy wizualnej.
+Lider przed integracją adaptera: `git diff a70abda28..codex-g15-plac-s25 -- game/Assets/_Project/Core/YardGuidance.cs`.
