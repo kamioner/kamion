@@ -7459,3 +7459,6 @@ R314 — raport gotowy. B-1017 po odrzuceniu duplikatu B-1001 bada typ list. Nas
 
 B-091: Brak równoważnego testu. Dodano 24 azymuty co 15 stopni, promień 4200 m, half=0.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_regression_091.py
+
+B-091: 24/24 przypadki regresji i 77/77 testów budżetowych przeszło. Logi w artifacts/codex-g14-kominy-s25.
+Następny krok lidera: git show f14785734 -- tests/gis/test_regression_091.py
