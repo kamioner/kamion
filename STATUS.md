@@ -7485,3 +7485,7 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd a
 ### codex-podlasie-plan-s25 — zlecenia
 20 kart i 20 szwów z przecięciami DK19/S19. Budżety D74 oznaczone jako VRAM.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+### codex-podlasie-plan-s25 — odbiór
+77/77 testów, WYNIKI.md i dowody w artifacts/codex-podlasie-plan-s25. Bez generacji regionów.
+Dalej dla lidera: Get-Content artifacts/codex-podlasie-plan-s25/zadania/01-tile-podlaskie-104-096-s25/task.md

@@ -43,7 +43,7 @@ for phase in range(1,5):
 rank={k:n for n,k in enumerate(order,1-len(old))}
 assert len(rank)==len(order)==len(R)==len(set(r['id'] for r in R.values()))
 for k in order:
-    R[k].update(etap=stage(k),priorytet=max(0,rank[k]),szwy=' '.join(R[p]['id'] for p in near(k)),wczesniej=' '.join(R[p]['id'] for p in near(k) if rank[p]<rank[k] or p in old),High_VRAM_GB=5,Low_VRAM_GB=1.8,High_tekstury_MB=256)
+    R[k].update(etap=stage(k),priorytet=max(0,rank[k]),szwy=' '.join(R[p]['id'] for p in near(k)),wczesniej=' '.join(R[p]['id'] for p in near(k) if rank[p]<rank[k] or p in old),High_VRAM_GB=5,Low_VRAM_GB=1.8,High_tekstury_MB=256,tekstury_pola_MB_WORKING_VALUE=round((256-64)/9,2))
 save('plan',[R[k] for k in order])
 for n in range(5):
     group=[R[k] for k in order if stage(k)==n]
@@ -52,4 +52,5 @@ def summary(name,keys):
     return dict(nazwa=name,istnieje=len(set(keys)&old.keys()),nowe=len(set(keys)-old.keys()),stan=' '.join(R[k]['id'] for k in keys if k in old),plan=' '.join(R[k]['id'] for k in keys if k not in old))
 save('miasta',[dict(summary(n,[k for k in order if n in R[k]['miasto'] or n in R[k]['przemysl']]),centrum=r['id'],etap=r['etap'],strefy=' '.join(R[k]['id'] for k in order if n in R[k]['przemysl'])) for r in R.values() if (n:=r['centrum'])])
 save('drogi',[summary(n,[k for k in order if n+'=' in R[k]['osie_m']]) for n in sorted({'DK61'}|{x.split('=')[0] for r in R.values() for x in r['osie_m'].split()})])
+
 
