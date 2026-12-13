@@ -7482,3 +7482,6 @@ Następny krok dla lidera — git diff codex-seams-odswiez2-s25~2 codex-seams-od
 
 B-301 | Przed zmianą brak DeliveryFlow, 77/77 testów GIS. GUID z DeliveryLedger.Accept oddzielony od DefinitionId w planowanym API.
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g15-flow-s25
+
+B-301 | Dodaj przebieg jednego przyjęcia i ochronę przed powtórkami. Boot High przed zmianą 2 PNG.
+Następny krok — git grep -n DeliveryFlow -- game/Assets/_Project/Gameplay
