@@ -7460,3 +7460,6 @@ Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g13-c
 
 B-088 — budżety 77/77. Drugi EditMode zatrzymany przy zapisie DLL (0 B na C, CS8104/CS0016). Raport w artifacts/codex-g13-cienie-s25.
 Następny krok — Get-PSDrive C
+
+B-088 — Wave13cienieTests 2/2, budżety 77/77. EditMode 1850 zaliczonych, 189 pominiętych, błędy PadKeyboardInputTests i TrailerAxleSyncTests. XML w artifacts/codex-g13-cienie-s25/tests.
+Następny krok lidera — git diff c66324cee..codex-g13-cienie-s25 -- game/Assets/_Project/Tests/EditMode/Wave13cienieTests.cs
