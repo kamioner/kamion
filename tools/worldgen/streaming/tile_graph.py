@@ -154,6 +154,24 @@ WORLD_MEMORY_HIGH_MB = {
     "bialystok-wygoda": (491.6, "D81 DK19 tile, import dk19-tiles-s24 r4 2026-11-19 (Win64)"),
     "bialystok-krywlany": (254.0, "ADR 0314 tile 4, import krywlany-s24 r3 2026-11-20 (Win64)"),
 }
+# WORLD_MEMORY totals [MB] from RegionImporter, Low and High in the same run.
+_S25_SOURCE = "codex-unity-zielono-s25, import Win64 2026-12-12 (cityBudget B, Medium materials)"
+_S25_MEMORY = {
+    "dw669-paderewskiego": (102.6, 216.5),
+    "dw669-wiadukt": (184.3, 447.2),
+    "dw671-jezewo-01": (59.1, 145.0),
+    "dw678-03": (115.3, 244.7),
+    "dw678-04": (99.2, 209.4),
+    "dw678-07": (67.0, 153.3),
+    "dw678-09": (51.4, 123.4),
+    "dw678-12": (55.1, 127.3),
+    "s8-08": (63.6, 152.6),
+    "s8-09": (74.5, 160.7),
+    "s8-11": (67.7, 157.2),
+}
+WORLD_MEMORY_LOW_MB.update({key: (low, _S25_SOURCE) for key, (low, _) in _S25_MEMORY.items()})
+WORLD_MEMORY_HIGH_MB.update({key: (high, _S25_SOURCE) for key, (_, high) in _S25_MEMORY.items()})
+
 UNKNOWN_MEMORY_MB = 252.4   # a region without a measurement counts as the heaviest measured one (conservative; bojary since D81)
 UNKNOWN_MEMORY_HIGH_MB = 622.4   # same rule for High: the heaviest measured High import (bojary since D81; was Maczka 420.4)
 
