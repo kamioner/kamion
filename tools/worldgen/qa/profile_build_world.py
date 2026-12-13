@@ -19,6 +19,7 @@ the far field is skipped, so the numbers are a lower bound of the lead build.
 
 Output: a table of the wrapped stages (calls, total s, share of the build), sorted by total; nested stages are
 counted in their parent too (pipeline.build contains assign_sides, build_ribbon, ...), so the shares do not add up.
+JSON self_s excludes direct wrapped children. Each children entry counts only calls under this parent.
 Read the cProfile dump with:
     uv run --project tools/worldgen python -c "import pstats; pstats.Stats('bw_c.prof').sort_stats('cumulative').print_stats(40)"
     uv run --project tools/worldgen python -c "import pstats; pstats.Stats('bw_c.prof').sort_stats('tottime').print_stats(40)"
@@ -35,6 +36,7 @@ import json
 import subprocess
 import sys
 import time
+from contextlib import ExitStack
 from pathlib import Path
 
 import numpy as np
@@ -123,30 +125,54 @@ STAGES = [
     ("roads.build_world", "_src_tally"),
 ]
 
+# Keep the original calls and inclusive seconds at indices 0 and 1.
 TIMES: dict[str, list] = {}
+_STACK: list[str] = []  # synchronous calls in the profiled build
+
+
+def _rows(total):
+    rows = []
+    for key, (calls, elapsed, children) in TIMES.items():
+        own = elapsed - sum(seconds for _, seconds in children.values())
+        rows.append({
+            "stage": key, "calls": calls, "total_s": round(elapsed, 3),
+            "share": round(elapsed / total, 4) if total else 0.0,
+            "self_s": round(own, 3),
+            "children": {name: {"calls": count, "total_s": round(seconds, 3)}
+                         for name, (count, seconds) in children.items()},
+        })
+    return sorted(rows, key=lambda row: -row["total_s"])
 
 
 def _wrap(key, fn):
     @functools.wraps(fn)
     def inner(*a, **k):
         t = time.perf_counter()
+        _STACK.append(key)
         try:
             return fn(*a, **k)
         finally:
-            rec = TIMES.setdefault(key, [0, 0.0])
+            _STACK.pop()
+            elapsed = time.perf_counter() - t
+            rec = TIMES.setdefault(key, [0, 0.0, {}])
             rec[0] += 1
-            rec[1] += time.perf_counter() - t
+            rec[1] += elapsed
+            if _STACK:
+                parent = TIMES.setdefault(_STACK[-1], [0, 0.0, {}])
+                edge = parent[2].setdefault(key, [0, 0.0])
+                edge[0] += 1
+                edge[1] += elapsed
     inner.__wrapped_stage__ = fn
     return inner
 
 
-def install(stages):
+def install(stages, *, cleanup=None):
     undo, missing = [], []
     for mod_name, attr in stages:
         try:
             mod = importlib.import_module(mod_name)
         except Exception as e:                   # noqa: BLE001 - a module may need optional deps; report and go on
-            missing.append(f"{mod_name} ({type(e).__name__}: {e})")
+            missing.append(f"{mod_name}.{attr} ({type(e).__name__}: {e})")
             continue
         owner, name = mod, attr
         if "." in attr:
@@ -159,6 +185,8 @@ def install(stages):
         key = f"{mod_name}.{attr}"
         setattr(owner, name, _wrap(key, fn))
         undo.append((owner, name, fn))
+        if cleanup is not None:
+            cleanup.callback(setattr, owner, name, fn)
     # modules that did `from x import f` keep the original binding: build_world imports modules, not functions, so
     # only these aliases matter (sys.modules["roads.build_world"] vs "build_world" are the same file, two names)
     return undo, missing
@@ -177,7 +205,7 @@ def synthetic_nmt(kind):
             jj, ii = np.mgrid[0:h, 0:w].astype(np.float64)
             z = z0 + 3.0 * np.sin(ii / 157.0) * np.cos(jj / 211.0) + 1.5 * np.sin((ii + jj) / 97.0)
         return P.Heightfield(z, bb, origin)
-    P.load_heightfield = load
+    return load
 
 
 def main():
@@ -201,40 +229,44 @@ def main():
               f"--i-know-generated-is-dirtied (checkout: {top.stdout.strip()})")
         return 2
 
-    if a.nmt != "raw":
-        synthetic_nmt(a.nmt)
-    from roads import build_world as BW
-    if a.skip_far_field:
-        from streetscape import far_field as FF
-        FF.build_far_field = lambda region_id, out_root=None: {"tiers": {}}
-    undo, missing = install(STAGES)
-    if missing:
-        print("not wrapped:", ", ".join(missing), flush=True)
+    TIMES.clear()
+    with ExitStack() as cleanup:
+        if a.nmt != "raw":
+            from roads import profile as P
+            cleanup.callback(setattr, P, "load_heightfield", P.load_heightfield)
+            P.load_heightfield = synthetic_nmt(a.nmt)
+        from roads import build_world as BW
+        if a.skip_far_field:
+            from streetscape import far_field as FF
+            cleanup.callback(setattr, FF, "build_far_field", FF.build_far_field)
+            FF.build_far_field = lambda region_id, out_root=None: {"tiers": {}}
+        _, missing = install(STAGES, cleanup=cleanup)
+        if missing:
+            print("not wrapped:", ", ".join(missing), flush=True)
 
-    out_root = Path(a.out_root).resolve()
-    out_root.mkdir(parents=True, exist_ok=True)
-    prof = cProfile.Profile() if a.prof else None
-    t0 = time.perf_counter()
-    err = None
-    try:
-        if prof:
-            prof.enable()
-        BW.build(a.region, out_root=out_root, verbose=True, route_graph=False)
-    except Exception as e:                       # noqa: BLE001 - report the stages reached so far
-        err = f"{type(e).__name__}: {e}"
-        import traceback
-        traceback.print_exc()
-    finally:
-        if prof:
-            prof.disable()
-        total = time.perf_counter() - t0
-        for owner, name, fn in undo:
-            setattr(owner, name, fn)
+        out_root = Path(a.out_root).resolve()
+        out_root.mkdir(parents=True, exist_ok=True)
+        prof = cProfile.Profile() if a.prof else None
+        t0 = time.perf_counter()
+        err = None
+        try:
+            if prof:
+                prof.enable()
+            BW.build(a.region, out_root=out_root, verbose=True, route_graph=False)
+        except Exception as e:                       # noqa: BLE001 - report the stages reached so far
+            err = f"{type(e).__name__}: {e}"
+            import traceback
+            traceback.print_exc()
+        finally:
+            if prof:
+                prof.disable()
+            total = time.perf_counter() - t0
     if prof:
         Path(a.prof).parent.mkdir(parents=True, exist_ok=True)
         prof.dump_stats(a.prof)
-    rows = sorted(({"stage": k, "calls": v[0], "total_s": round(v[1], 3), "share": round(v[1] / total, 4)}
-                   for k, v in TIMES.items()), key=lambda r: -r["total_s"])
+    rows = _rows(total)
+    unavailable = {message.partition(" ")[0] for message in missing}
+    unreached = sorted({f"{mod}.{attr}" for mod, attr in STAGES} - TIMES.keys() - unavailable)
     print(f"\nbuild_world.build total {total:.1f} s (nmt={a.nmt}, far_field={'skipped' if a.skip_far_field else 'on'})"
           + (f"  FAILED: {err}" if err else ""))
     print(f"{'stage':55s} {'calls':>7s} {'total s':>9s} {'share':>6s}")
@@ -243,7 +275,8 @@ def main():
     if a.json:
         Path(a.json).parent.mkdir(parents=True, exist_ok=True)
         Path(a.json).write_text(json.dumps({"region": a.region, "nmt": a.nmt, "total_s": round(total, 2),
-                                            "error": err, "stages": rows}, indent=1), encoding="utf-8")
+                                            "skip_far_field": a.skip_far_field, "missing": missing,
+                                            "unreached": unreached, "error": err, "stages": rows}, indent=1), encoding="utf-8")
     return 1 if err else 0
 
 

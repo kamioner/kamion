@@ -9,3 +9,9 @@ overrides:
       fences with one texture. WORKING_VALUE strengths and shares (refs Data/raw/refs/posesje; no pixels used, no Google).
     confidence: medium
     verify: visual-qa High clear + overcast on the rural control cameras of the tile
+  - id: dw676-suprasl-03-szew-s25
+    target: {edge: w674080046:5693610416-5058710052}
+    set: {side_left: median_rural}
+    reason: Uzgodnienie przekroju na styku z kaflem DW676-02, w674080046 (WORKING_VALUE).
+    confidence: medium
+    verify: qa.seams oraz High clear i overcast na granicy kafli.
