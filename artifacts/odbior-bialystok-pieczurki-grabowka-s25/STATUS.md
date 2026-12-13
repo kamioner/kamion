@@ -22,3 +22,5 @@ Import Win64 Q kod 0
 Następnie: Get-Content artifacts/odbior-bialystok-pieczurki-grabowka-s25/import3.log -Tail 10
 High clear kod 0
 Następnie: Get-ChildItem C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25/clear/*.png
+High overcast kod 0
+Następnie: Get-ChildItem C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25/overcast/*.png
