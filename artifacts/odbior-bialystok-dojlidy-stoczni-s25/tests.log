@@ -1,0 +1,27 @@
+.......................................F................................ [ 87%]
+..........                                                               [100%]
+================================== FAILURES ===================================
+_____________________ test_base_m_is_the_measured_median ______________________
+
+    def test_base_m_is_the_measured_median():
+        import buildings as B
+        rows = {}
+        for p in sorted(glob.glob(str(REPO / "Data" / "Regions" / "*" / "buildings.geojson"))):
+            for f in json.loads(Path(p).read_text(encoding="utf-8"))["features"]:
+                pr = f["properties"]
+                if pr.get("height_lod1_2024_m") and pr.get("storeys") and pr["footprint_source"] == "bdot10k":
+                    rows[f["id"]] = (pr["storeys"], pr["height_lod1_2024_m"])
+        n, h = np.array(list(rows.values()), float).T
+        assert len(n) >= 8000
+        res = h - n * B.STOREY_M
+>       assert B.BASE_M == 1.5 and abs(float(np.median(res)) - B.BASE_M) < 0.1
+E       AssertionError: assert (1.5 == 1.5 and 0.1200000000000001 < 0.1)
+E        +  where 1.5 = <module 'buildings' from 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\odbior-bialystok-dojlidy-stoczni-s25\\tools\\worldgen\\buildings.py'>.BASE_M
+E        +  and   0.1200000000000001 = abs((1.38 - 1.5))
+E        +    where 1.38 = float(np.float64(1.38))
+E        +      where np.float64(1.38) = <function median at 0x000002A893ACD2F0>(array([ 1.15,  0.93,  1.87, ...,  6.27,  2.08, -0.37], shape=(57640,)))
+E        +        where <function median at 0x000002A893ACD2F0> = np.median
+E        +    and   1.5 = <module 'buildings' from 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\odbior-bialystok-dojlidy-stoczni-s25\\tools\\worldgen\\buildings.py'>.BASE_M
+
+tests\gis\test_typology_0238.py:524: AssertionError
+1 failed, 81 passed in 118.31s (0:01:58)

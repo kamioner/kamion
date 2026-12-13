@@ -42,7 +42,9 @@ def anchor_files(tile, *, verify=False):
     if data["region"] != tile or len(data["points_en"]) < 2:
         raise ValueError(f"{tile}: niekompletna trasa kotwicy")
     manifest = read(require(region / "generated/world_manifest.json"))
-    if manifest["sources_sha256"].get("roads.graph.json") != sha256_of(graph):
+    # Match roads/build_world.py (ADR 0173) regardless of checkout line endings.
+    graph_sha = hashlib.sha256(graph.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    if manifest["sources_sha256"].get("roads.graph.json") != graph_sha:
         raise ValueError(f"{tile}: GLB z innego grafu; zintegruj spójne dane kotwicy")
     if not manifest["chunks"]:
         raise ValueError(f"{tile}: pusty manifest GLB")

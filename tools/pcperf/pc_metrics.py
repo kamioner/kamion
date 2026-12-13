@@ -708,9 +708,13 @@ def cross_check(in_game: dict[str, Any] | None, ft: dict[str, Any] | None, tol_m
     if not in_game or not ft or int(in_game.get("samples", 0)) <= 0:
         return None
     diffs = {k: abs(float(in_game[f"{k}Ms"]) - float(ft[k])) for k in ("p50", "p95", "p99")}
+    conflicts = []
+    if in_game["samples"] != ft["samples"]:
+        conflicts.append("samples")
+    conflicts.extend(f"{k}Ms" for k, diff in diffs.items() if not diff <= tol_ms)
     return {"samples_game": int(in_game["samples"]), "samples_parser": ft["samples"],
             "max_diff_ms": round(max(diffs.values()), 4),
-            "ok": max(diffs.values()) <= tol_ms and int(in_game["samples"]) == ft["samples"]}
+            "conflicts": conflicts, "ok": not conflicts}
 
 
 def is_reference_machine(run: dict[str, Any], budget: dict[str, Any]) -> bool:
@@ -820,19 +824,33 @@ def evaluate(r: Run, budget: dict[str, Any] | None, cls_name: str | None, warmup
     a = analyze(r, warmup_s)
     a["_ms_window"] = [f["frame_ms"] for f in r.frames if f["t_s"] >= a["warmup_s"]]
     invalid_recording, unconfirmed_recording = recording_issues(r.run)
+    # --warmup zmienia okno budżetu, ale gra podsumowała okno z run.json.
+    in_game = r.run.get("inGame")
+    producer_ft = a["frame_ms"]
+    producer_warmup = (r.run.get("options") or {}).get("warmupSeconds", a["warmup_s"])
+    if in_game and producer_warmup != a["warmup_s"]:
+        producer_ft = summarize([f["frame_ms"] for f in r.frames if f["t_s"] >= float(producer_warmup)])
+    cc = cross_check(in_game, producer_ft)
+    if cc:
+        cc["warmup_s"] = producer_warmup
+        for field in cc["conflicts"]:
+            key = field.removesuffix("Ms")
+            invalid_recording.append(
+                f"run.json inGame.{field}={in_game[field]} nie zgadza się z frames.csv ({producer_ft[key]})"
+            )
     report: dict[str, Any] = {
         "format": "kamion/pc-report/1",
         "run": {k: r.run.get(k) for k in ("label", "buildLabel", "development", "isEditor", "unityVersion", "endReason", "platform")},
         "system": r.run.get("system"),
         "display": r.run.get("display"),
         "options": r.run.get("options"),
-        "in_game": r.run.get("inGame"),
+        "in_game": in_game,
         "player_process": {"exit_code": r.player_exit_code,
                            "timed_out": r.player_timed_out if r.player_exit_code is not None else None},
         "metrics": {k: v for k, v in a.items() if not k.startswith("_")},
         "invalid_reasons": validity(r, a, budget) + invalid_recording,
         "recording_warnings": unconfirmed_recording,
-        "cross_check": cross_check(r.run.get("inGame"), a.get("frame_ms")),
+        "cross_check": cc,
     }
     verdict = "NO_BUDGET"
     checks = []
@@ -1034,7 +1052,8 @@ def render_md(rep: dict[str, Any]) -> str:
     ig = rep.get("in_game")
     cc = rep.get("cross_check")
     if ig and cc:
-        L.append(f"- Kontrola krzyżowa (percentyle liczone w grze): p50 {_f(ig.get('p50Ms'))} / p95 {_f(ig.get('p95Ms'))} / p99 {_f(ig.get('p99Ms'))} ms"
+        L.append(f"- Kontrola krzyżowa (rozgrzewka {cc['warmup_s']} s, próbki gra/CSV {cc['samples_game']}/{cc['samples_parser']}): "
+                 f"p50 {_f(ig.get('p50Ms'))} / p95 {_f(ig.get('p95Ms'))} / p99 {_f(ig.get('p99Ms'))} ms"
                  f" — {'zgodne' if cc['ok'] else 'NIEZGODNE'} z parserem (maks. różnica {_f(cc['max_diff_ms'], 3)} ms)")
     if rep["checks"]:
         L.append("")
