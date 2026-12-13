@@ -331,7 +331,16 @@ def test_new_gantry_boards_build_from_the_override():
 
 
 def test_putry_boards_follow_the_2024_layout():
-    gantries = {o["id"]: o for o in _overrides() if o.get("kind") == "sign_gantry"}
+    entries = [o for o in _overrides() if o.get("kind") == "sign_gantry"]
+    gantries = {o["id"]: o for o in entries}
+    assert len(gantries) == len(entries), "duplicate gantry ID"
+    # A renamed copy at the same road station would still draw a second portal.
+    for oid in ("andersa-putry-approach-gantry", "andersa-putry-e1-link-portal", "tysiaclecia-s-putry-portal"):
+        portal = gantries[oid]
+        matches = [o["id"] for o in entries
+                   if all(o.get(k) == portal[k] for k in ("osm_way", "before_node", "distance_m"))
+                   or o.get("columns_en") == portal["columns_en"]]
+        assert matches == [oid], matches
     assert "andersa-putry-cantilever-p37" not in gantries
     link = gantries["andersa-putry-e1-link-portal"]
     assert link.get("form", "portal") == "portal" and len(link["columns_en"]) == 2
@@ -340,12 +349,15 @@ def test_putry_boards_follow_the_2024_layout():
     assert diagram["left"] == [[["675"], "Centrum"]]
     left, right = gantries["andersa-putry-approach-gantry"]["boards"]
     assert left["lanes"] == [0, 1] and left["arrow"] == "up2"
+    assert left["rows"] == [[["8", "E67"], "Warszawa"], [["65"], "Ełk"]]
+    assert "panels" not in left
     assert right["lanes"] == [2] and right["arrow"] == "up_right"
     assert right["rows"] == [[["8", "E67"], "Augustów"], [["19"], "Kuźnica PL BY"], [["675"], "Centrum"]]
     assert "panels" not in right
     north = gantries["tysiaclecia-s-putry-portal"]["boards"]
     assert [b["lanes"] for b in north] == [[0], [1], [2]]
     assert north[1]["arrow"] == "up" and north[1]["rows"] == [[["675"], "Centrum"]]
+    assert "panels" not in north[1]
     p40 = gantries["andersa-putry-portal-p40"]["boards"]
     assert len(p40) == 2 and p40[0]["panels"][1] == {"arrow": "left", "rows": [[["675"], "Centrum"]]}
 

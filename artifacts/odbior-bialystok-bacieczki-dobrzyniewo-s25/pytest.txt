@@ -1,0 +1,63 @@
+................F.F...........................................F......... [ 72%]
+............................                                             [100%]
+================================== FAILURES ===================================
+_________________ test_link_seams_route_and_height_continuous _________________
+
+seams = [{'corridor': 'bialystok-tykocin', 'a': 'bialystok-industrial-c', 'b': 'bialystok-maczka', 'exit': 'link:c-dk8-to-macz...or': 'bialystok-s8', 'a': 'bialystok-industrial-c', 'b': 'bialystok-maczka', 'exit': 'link:c-dk8-to-maczka', ...}, ...]
+
+    def test_link_seams_route_and_height_continuous(seams):
+        assert {(r["a"], r["b"]) for r in seams} >= {("knyszyn", "knyszyn-w"), ("knyszyn-w", "dw671-tykocin-01")}
+        for r in seams:
+>           assert abs(r["delta_route_lat"]) <= 0.1, r          # autopilot polyline does not step sideways
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: {'corridor': 'dw678-to-krywlany', 'a': 'dw678-01', 'b': 'dw669-wiadukt', 'exit': 'link:dw678-01-to-krywlany', ...}
+E           assert 0.213 <= 0.1
+E            +  where 0.213 = abs(-0.213)
+
+tests\gis\test_route_links_s23.py:250: AssertionError
+____________________ test_links_keep_tyres_on_hard_surface ____________________
+
+    def test_links_keep_tyres_on_hard_surface():
+        """knyszyn-r24 (ADR 0289 'Recenzja s24', Codex P1): tractor + 13.6 m semitrailer following each link exactly
+        (kinematic swept path, qa/link_swept_check.py) has 0 tyre edge points off the built hard surface (asphalt, kerbs,
+        paving, apron; not grass / verge / roundabout island). Links of tiles not built on this machine are skipped."""
+        SW = _swept()
+        checked = 0
+        for L in _links()["links"]:
+            if not SW.built(L["tile"]):
+                continue
+            r = SW.check(L["id"])
+            assert r["tyre_points"] > 100, L["id"]
+>           assert r["off_hard"] == 0, (L["id"], r["off_hard"], r["first_off"])
+E           AssertionError: ('dw678-06-to-krywlany', 5, [(2128.0, 'trailer', 'right', [1008.94, 469.37]), (2129.0, 'trailer', 'right', [1008.66, 4...t', [1009.4, 468.96]), (2130.0, 'trailer', 'right', [1008.4, 469.8]), (2131.0, 'trailer', 'right', [1009.15, 469.19])])
+E           assert 5 == 0
+
+tests\gis\test_route_links_s23.py:292: AssertionError
+_____________________ test_base_m_is_the_measured_median ______________________
+
+    def test_base_m_is_the_measured_median():
+        import buildings as B
+        rows = {}
+        for p in sorted(glob.glob(str(REPO / "Data" / "Regions" / "*" / "buildings.geojson"))):
+            for f in json.loads(Path(p).read_text(encoding="utf-8"))["features"]:
+                pr = f["properties"]
+                if pr.get("height_lod1_2024_m") and pr.get("storeys") and pr["footprint_source"] == "bdot10k":
+                    rows[f["id"]] = (pr["storeys"], pr["height_lod1_2024_m"])
+        n, h = np.array(list(rows.values()), float).T
+        assert len(n) >= 8000
+        res = h - n * B.STOREY_M
+>       assert B.BASE_M == 1.5 and abs(float(np.median(res)) - B.BASE_M) < 0.1
+E       AssertionError: assert (1.5 == 1.5 and 0.1299999999999999 < 0.1)
+E        +  where 1.5 = <module 'buildings' from 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\odbior-bialystok-bacieczki-dobrzyniewo-s25\\tools\\worldgen\\buildings.py'>.BASE_M
+E        +  and   0.1299999999999999 = abs((1.37 - 1.5))
+E        +    where 1.37 = float(np.float64(1.37))
+E        +      where np.float64(1.37) = <function median at 0x00000290CE048D30>(array([ 3.17,  0.65,  2.03, ...,  6.27,  2.08, -0.37], shape=(57969,)))
+E        +        where <function median at 0x00000290CE048D30> = np.median
+E        +    and   1.5 = <module 'buildings' from 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\odbior-bialystok-bacieczki-dobrzyniewo-s25\\tools\\worldgen\\buildings.py'>.BASE_M
+
+tests\gis\test_typology_0238.py:524: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/gis/test_route_links_s23.py::test_link_seams_route_and_height_continuous
+FAILED tests/gis/test_route_links_s23.py::test_links_keep_tyres_on_hard_surface
+FAILED tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median - ...
+3 failed, 97 passed in 862.81s (0:14:22)

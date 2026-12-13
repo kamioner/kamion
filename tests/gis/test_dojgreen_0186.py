@@ -1,7 +1,7 @@
 """ADR 0186 - greenery of the frame P11-063 (Mickiewicza / Kuronia, region bialystok-dojlidy): the `thicket` shrub
 mass, traced tree stems (`points_en`), the node override `signalized` and the camera of the frame.
 
-Everything is opt-in: region C has no such data, so its output cannot change (asserted on the data)."""
+Region C may have independent point plantings, but must not reuse the P11-063 groups."""
 import json
 import math
 import sys
@@ -19,6 +19,8 @@ sys.path.insert(0, str(REPO / "tools" / "worldgen"))
 DOJ = REPO / "Data" / "Regions" / "bialystok-dojlidy"
 C = REPO / "Data" / "Regions" / "bialystok-industrial-c"
 SHRUB_STRIP = "mickiewicza-kuronia-shrub-strip-no-rule-trees"
+CORNER = "mickiewicza-kuronia-corner-trees"
+SKYLINE = "kuronia-north-park-skyline-trees"
 
 
 def _ov(d):
@@ -34,10 +36,14 @@ class _Buf:
         self.V.append(np.asarray(V, float))
 
 
-def test_region_c_authored_plantings():
+def test_region_c_uses_none_of_it():
     ov = _ov(C)
-    assert {o["id"] for o in ov if o.get("kind") == "tree_groups" and o.get("points_en")} == {
-        "andersa-putry-wall-saplings", "tysiaclecia-staked-saplings", "andersa-rail-viaduct-skyline-poplars"}
+    protected = {CORNER, SKYLINE}
+    stems = {tuple(p[:2]) for group in _ov(DOJ) if group["id"] in protected for p in group["points_en"]}
+    for o in ov:
+        assert o["id"] not in protected, o["id"]
+        if o.get("kind") == "tree_groups":
+            assert not any(tuple(p[:2]) in stems for p in o.get("points_en", [])), o["id"]
     assert not [o["id"] for o in ov if "signalized" in (o.get("set") or {})]
     assert not [o["id"] for o in ov if o.get("kind") == "plantings"
                 and any(b.get("plant") == "thicket" for b in o.get("beds", []))]
@@ -110,12 +116,12 @@ def test_dojlidy_data_and_report():
     # review B-r3 P1-1: smooth height transitions along both staggered rows (T1..T15 and T16..T31)
     assert max(abs(hs[i + 1] - hs[i]) for i in range(14)) <= 0.30
     assert max(abs(hs[i + 1] - hs[i]) for i in range(15, len(hs) - 1)) <= 0.30
-    trees = ov["mickiewicza-kuronia-corner-trees"]
+    trees = ov[CORNER]
     assert trees["form"] == "kit" and 3 <= len(trees["points_en"]) <= 6
     assert sum(1 for p in trees["points_en"] if 9.0 <= p[2] <= 11.0 and 5.5 <= p[3] <= 8.0) >= 2      # the grown ones
     assert any(len(p) >= 5 and p[4] == "berberis_red" and p[2] <= 3.2 for p in trees["points_en"])    # review B-r3 P1-3
     assert sum(1 for p in trees["points_en"] if p[2] <= 5.5) >= 3                                     # low/mid shrubs on left
-    skyline = ov["kuronia-north-park-skyline-trees"]
+    skyline = ov[SKYLINE]
     assert skyline["form"] == "kit" and len(skyline["points_en"]) >= 2
     strip = ov[SHRUB_STRIP]
     assert strip["kind"] == "open_ground"

@@ -1,0 +1,11 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override (ADR 0373). Lokalne E/N względem 784139,594175. Kierunki z geometrii grafu, parametry kamery WORKING_VALUE.",
+  "cameras": [
+    {"id": "szew_w_ciolkowskiego", "pos_en": [-981.86, -492.02], "heading_deg": 237, "eye_m": 2.5, "fov_deg": 60, "pitch_deg": 0, "note": "Ciołkowskiego w stronę Pieczurek."},
+    {"id": "szew_w_tertiary", "pos_en": [-984, 363.8], "heading_deg": 275, "eye_m": 2.5, "fov_deg": 60, "pitch_deg": 0, "note": "Drugi zachodni portal tertiary do Pieczurek."},
+    {"id": "szew_n_przemyslowa", "pos_en": [-430.94, 964.11], "heading_deg": 3, "eye_m": 2.5, "fov_deg": 60, "pitch_deg": 0, "note": "Przemysłowa w stronę Bagnówki–Sowlan."},
+    {"id": "szew_s_bialostocka", "pos_en": [594.58, -991.28], "heading_deg": 166, "eye_m": 2.5, "fov_deg": 60, "pitch_deg": 0, "note": "Białostocka, południowy wylot poza aktualny zakres."},
+    {"id": "dojazd_przemyslowa", "pos_en": [-488, 426], "heading_deg": 8, "eye_m": 2.5, "fov_deg": 60, "pitch_deg": 0, "note": "Łącznik w stronę Przemysłowej od południa."}
+  ]
+}
