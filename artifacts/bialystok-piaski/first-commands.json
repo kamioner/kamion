@@ -1,0 +1,37 @@
+{
+  "build-world": {
+    "exit": 1,
+    "seconds": 3827.994163,
+    "argv": [
+      "C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-piaski-s25\\artifacts\\bialystok-piaski\\offline/tools/worldgen/roads/build_world.py",
+      "--region",
+      "bialystok-piaski",
+      "--context",
+      "--refresh-restrictions"
+    ]
+  },
+  "export-route": {
+    "exit": 0,
+    "seconds": 11.2810442,
+    "argv": [
+      "C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-piaski-s25\\artifacts\\bialystok-piaski\\offline/scripts/export-route.py",
+      "--region",
+      "bialystok-piaski"
+    ]
+  },
+  "pytest-budzety": {
+    "exit": 0,
+    "seconds": 72.3927755,
+    "argv": [
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "tests/gis/test_budget_0221.py",
+      "tests/gis/test_typology_0238.py",
+      "tests/gis/test_world_v31.py",
+      "tests/gis/test_hero_bridge.py"
+    ]
+  }
+}

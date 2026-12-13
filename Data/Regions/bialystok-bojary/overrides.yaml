@@ -38,3 +38,9 @@ overrides:
       dla kafli miejskich Bialegostoku.
     confidence: high
     verify: none
+  - id: bialystok-bojary-szew-s25
+    target: {edge: w223704943:1856801526-1857023340}
+    set: {shoulder_right: {kind: kerb}}
+    reason: Uzgodnienie przekroju na styku z kaflem Pieczurki, zewnetrzna krawedz przy rownoleglej jezdni (WORKING_VALUE).
+    confidence: medium
+    verify: qa.seams oraz High clear i overcast na granicy kafli.

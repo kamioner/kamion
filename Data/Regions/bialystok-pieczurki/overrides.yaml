@@ -5,3 +5,9 @@ overrides:
     roof_weathering: true
     reason: "ADR 0367. Wspólna reguła zużycia dachów skośnych Białegostoku, zgodna z Bojarami."
     confidence: high
+  - id: bialystok-pieczurki-szew-s25
+    target: {edge: [w175054472:1857023329-1856801521, w223704943:1856801526-1857023340]}
+    set: {shoulder_right: {kind: kerb}}
+    reason: Uzgodnienie przekroju na styku z kaflem Bojary, pas dzielacy z kraweznikiem przy obu jezdniach (WORKING_VALUE).
+    confidence: medium
+    verify: qa.seams oraz High clear i overcast na granicy kafli.

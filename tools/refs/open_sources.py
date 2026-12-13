@@ -12,6 +12,7 @@ counted. Results: Data/raw/refs/<source>/ (outside git) + manifest.jsonl; montag
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from hashlib import sha256
@@ -290,21 +291,27 @@ def openverse_candidates_for_query(http, q, page_size=20):
 
 # ---------------------------------------------------------------- text-driven sources (no coordinates)
 
-def fetch_text_source(source, items, fn, http, outdir, per_item=8, max_total=150, now=None, log=print):
+def fetch_text_source(source, items, fn, http, outdir, per_item=8, max_total=150, now=None, log=print,
+                      *, report_dir=None):
     """items: [(label, fn(http) -> [cand])]. Pseudo shots (nr 100+i) = query/category; manifest as usual."""
     outdir = Path(outdir)
     manifest_path = outdir / "manifest.jsonl"
     entries = rc.load_manifest(manifest_path)
     resolve_id = _resolve_commons_id if source == "commons" else None
     pseudo, n_rej, n_new = [], 0, 0
+    results = []
     for i, (label, getter) in enumerate(items):
         shot = {"nr": 100 + i, "type": "query", "place": label}
         pseudo.append(shot)
         try:
             cands = getter(http)
         except rc.SourceError as e:
+            results.append({"shot": shot["nr"], "status": "error", "candidates": None})
             log(f"[{source}] {label}: {e}")
             continue
+        # Count search hits before filtering and download limits. Labels may contain URLs.
+        results.append({"shot": shot["nr"], "status": "success" if cands else "empty",
+                        "candidates": len(cands)})
         taken = 0
         for c in cands:
             key = rc.normalize_license(c.get("license"))
@@ -325,6 +332,10 @@ def fetch_text_source(source, items, fn, http, outdir, per_item=8, max_total=150
             if n_new % 3 == 0:
                 rc.write_manifest(manifest_path, entries)
     rc.write_manifest(manifest_path, entries)
+    if report_dir is not None:
+        report_dir = Path(report_dir)
+        report_dir.mkdir(parents=True, exist_ok=True)
+        (report_dir / "query_results.json").write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
     log(f"[{source}] licence-rejected {n_rej}, new downloads {n_new}, requests {http.requests_made}")
     return entries, pseudo
 
@@ -356,13 +367,15 @@ def run(args, http=None, points=None, now=None):
             cats = []
             for c in args.category or COMMONS_CATEGORIES:
                 cats.append((f"Category:{c}", lambda h, c=c: commons_category_candidates(h, c)[1]))
-            entries, pseudo = fetch_text_source("commons", cats, None, http, outdir, per_item=args.per_item, max_total=args.max, now=now)
+            entries, pseudo = fetch_text_source("commons", cats, None, http, outdir, per_item=args.per_item,
+                                                max_total=args.max, now=now, report_dir=art)
             print(f"category montages: {rc.montages_for('commons-cat', pseudo, entries, outdir, art / 'categories')}")
         return entries
     if src == "openverse":
         qs = args.query or OPENVERSE_QUERIES
         items = [(q, lambda h, q=q: openverse_candidates_for_query(h, q)) for q in qs]
-        entries, pseudo = fetch_text_source("openverse", items, None, http, outdir, per_item=args.per_item, max_total=args.max, now=now)
+        entries, pseudo = fetch_text_source("openverse", items, None, http, outdir, per_item=args.per_item,
+                                            max_total=args.max, now=now, report_dir=art)
         print(f"montages: {rc.montages_for('openverse', pseudo, entries, outdir, art)} -> {art}")
         return entries
     raise SystemExit(f"unknown source {src}")

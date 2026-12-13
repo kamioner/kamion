@@ -1,6 +1,7 @@
 """List city seams to inspect for route links. A shared edge is not a drivable portal."""
 import csv
 import json
+import math
 import sys
 from itertools import combinations
 from pathlib import Path
@@ -13,11 +14,20 @@ from streaming.tile_graph import side_of
 OUT = ROOT / "Data/Streaming/route_links.bialystok-candidates.csv"
 
 
+def checked_tile(rid):
+    bbox = REGIONS[rid].bbox
+    xmin, ymin, xmax, ymax = bbox
+    if not (all(map(math.isfinite, bbox)) and xmin < xmax and ymin < ymax):
+        raise ValueError(f"{rid}: invalid bbox {bbox}, expected finite xmin < xmax and ymin < ymax")
+    return dict(id=rid, xmin=xmin, ymin=ymin, xmax=xmax, ymax=ymax)
+
+
 def seams(plan):
+    if not isinstance(plan, dict) or plan.get("schema") != "truck-sim-pl/build-regions/1":
+        raise ValueError("Expected plan schema truck-sim-pl/build-regions/1")
+    tiles = {rid: checked_tile(rid) for rid in sorted(plan["regions"] + plan["candidates"])}
     graphs = {p.parent.name for p in (ROOT / "Data/Regions").glob("*/roads.graph.json")
               if p.stat().st_size}
-    tiles = {rid: dict(id=rid, **dict(zip(("xmin", "ymin", "xmax", "ymax"), REGIONS[rid].bbox)))
-             for rid in sorted(plan["regions"] + plan["candidates"])}
     for a, b in combinations(tiles, 2):
         if a in plan["candidates"] or b in plan["candidates"]:
             side, length = side_of(tiles[a], tiles[b])
@@ -26,10 +36,17 @@ def seams(plan):
                 yield a, side, b, "UNVERIFIED", " ".join(missing)
 
 
-if __name__ == "__main__":
-    plan = json.loads((ROOT / "Data/build_regions.bialystok-full.json").read_text(encoding="utf-8"))
+def export_csv(plan, output):
     rows = list(seams(plan))
-    with OUT.open("w", encoding="utf-8", newline="") as stream:
+    with output.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(["tile", "side", "neighbor", "route_status", "missing_graphs"])
         writer.writerows(rows)
+
+
+if __name__ == "__main__":
+    plan = json.loads((ROOT / "Data/build_regions.bialystok-full.json").read_text(encoding="utf-8"))
+    try:
+        export_csv(plan, OUT)
+    except ValueError as error:
+        sys.exit(str(error))
