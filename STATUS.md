@@ -7452,3 +7452,5 @@ Następny krok lidera — git show codex-b1011-s25
 R314 — wznowienie, git merge main FF do c66324cee. Brak osobnego WIP w HEAD. Przygotowano ochronę zapisów z r313. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B artifacts/codex-backlog-r314-s25/guard.py tests/gis/test_budget_0221.py
 
 R314 — 77/77 testów budżetowych. Następnie: rg -n 'build_world\(' tests/gis
+
+R314 — cztery próby i symulacja unlink B-1002. Następnie: Get-Content artifacts/codex-backlog-r314-s25/pomiar.txt
