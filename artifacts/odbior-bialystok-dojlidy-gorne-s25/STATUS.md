@@ -37,3 +37,6 @@ Następnie: pwsh D:/odbior-bialystok-dojlidy-gorne-s25/stage/scripts/import-regi
 Ponowny import Win64 po korekcie kamer
 Następnie: pwsh D:/odbior-bialystok-dojlidy-gorne-s25/stage/scripts/visual-qa.ps1 -Scene World_bialystok-dojlidy-gorne_High -BuildTarget Win64 -Tier High -Lighting clear
 
+DO POPRAWY, 224 PNG, 4 sesje VQA OK, brak linków, slot zwolniony
+Następnie: git grep bialystok-dojlidy-gorne -- game/Assets/_Project/World/Runtime/Streaming/Resources/WorldStreaming/route_links.json
+
