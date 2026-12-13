@@ -7481,3 +7481,5 @@ Eksporter sprawdza pliki grafów z planu. Test porównuje pełną regenerację C
 Następny krok dla lidera — git diff codex-seams-odswiez2-s25~2 codex-seams-odswiez2-s25
 B-304 | UnloadGate ocenia 4 sygnały, tylko Ready pozwala potwierdzić. Brak wywołań rozładunku.
 Następny krok — Get-Content game/Assets/_Project/Gameplay/UnloadGate.cs
+B-304 | 9 przypadków EditMode. Offline Add-Type sprawdził 16 kombinacji, 1 zgoda.
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g15-postoj-s25
