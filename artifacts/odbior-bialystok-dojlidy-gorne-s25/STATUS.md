@@ -4,3 +4,6 @@ Następnie: pwsh artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialy
 Staging 15 plików 596839333 B
 Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region bialystok-dojlidy-gorne --offline-index
 
+Odtworzono region zgodnie z ADR 0370
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-dojlidy-gorne-s25
+
