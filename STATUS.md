@@ -7485,3 +7485,6 @@ Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g15-f
 
 B-301 | Dodaj przebieg jednego przyjęcia i ochronę przed powtórkami. Boot High przed zmianą 2 PNG.
 Następny krok — git grep -n DeliveryFlow -- game/Assets/_Project/Gameplay
+
+B-301 | Dodaj 6 przypadków EditMode dla B-301
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g15-flow-s25
