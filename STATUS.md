@@ -7469,3 +7469,4 @@ R314 — raport gotowy. B-1017 po odrzuceniu duplikatu B-1001 bada typ list. Nas
 Bacieczki Północ: scalono main. Dalej: Get-Content artifacts/odbior-bialystok-bacieczki-polnoc-s25/import.log -Tail 20
 Bacieczki Północ po merge: 100 PASS, FAIL CSV Antoniuk–Bema. IMPORT_RESULT OK. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-bacieczki-polnoc-s25
 Bacieczki Północ: High clear/overcast 55+55 PNG, 20/20 styków grafu. Dalej: Get-Content artifacts/odbior-bialystok-bacieczki-polnoc-s25/WYNIKI.md
+Bacieczki Północ DO POPRAWY: brak aktywnych portali. Lider integracji: uv run --no-project python scripts/export-bialystok-seams.py
