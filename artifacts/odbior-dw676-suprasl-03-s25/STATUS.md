@@ -4,3 +4,5 @@ Odtworzono NMT 2049² (SHA zgodny), eksport 386 pkt. Pierwszy build zatrzymany n
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-dw676-suprasl-03-s25
 Build i eksport w kopii. route dw676-suprasl-03: 386 points, 771 m -> Data\Regions\dw676-suprasl-03\route_start.json
 Dalej: pwsh artifacts/odbior-dw676-suprasl-03-s25/tmp/scripts/import-region.ps1 -Region dw676-suprasl-03 -BuildTarget Win64 (pod slotem heavy)
+Po merge main 87/88, błąd TERYT 02. Import Win64 OK, 64 chunki. Błędna nazwa sceny w poprzednim VQA.
+Dalej pod heavy: pwsh artifacts/odbior-dw676-suprasl-03-s25/tmp/scripts/visual-qa.ps1 -Scene World_dw676-suprasl-03_High -BuildTarget Win64 -Tier High -Pc
