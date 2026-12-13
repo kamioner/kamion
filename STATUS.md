@@ -7493,3 +7493,5 @@ GIS | Graf 106 kafli, Piaski, ADR 0274, kolej definicyjna i dachy Dobrzyniewa.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -p no:cacheprovider -q tests/gis/test_tile_graph_0235.py
 GIS | Graf i łączniki 43/43 OK. Postój przed zwężeniem Krywlan, łuk DW678 i wspólny koniec na DW669.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-gis-zielono-s25
+GIS | B-020: oddalono osie jezdni od obrysu azylu. Próbki co metr, min. +0,11 m zamiast -0,62 m.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -p no:cacheprovider -q tests/gis

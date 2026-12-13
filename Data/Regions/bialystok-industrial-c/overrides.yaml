@@ -2643,23 +2643,23 @@ overrides:
     target: {edge: "w177903961:1882953821-1883043017"}
     reason: >-
       GUGiK ORTO HighResolution, measured between visible outer and refuge kerbs at the EC crossing.
-      The exit widens toward the access junction. Profiles interpolated to the edge ends (WORKING_VALUE).
+      The exit widens toward the access junction. Keep the ribbon outside the traced refuge (0.53 m overlap at s=7). Profiles interpolated to the edge ends (WORKING_VALUE).
     confidence: medium
     verify: High visual QA at cm92458760 after import
     set:
       width: [[0.0, 5.45], [0.35, 5.9], [0.65, 6.6], [1.0, 7.25]]
-      center_offset: [[0.0, 0.0], [0.35, 0.1], [0.65, 0.30], [1.0, 0.40]]
+      center_offset: [[0.0, 0.0], [0.24, -0.75], [0.52, -0.18], [0.75, 0.30], [1.0, 0.40]]
       lanes_follow_width: true
   - id: ec-east-carriageway-ortho
     target: {edge: "w177903962:1883043012-1882953792"}
     reason: >-
       GUGiK ORTO HighResolution: move the inner lane toward the measured refuge kerb through the crossing.
-      Blend into the existing roundabout and service-road junctions (WORKING_VALUE).
+      Keep the ribbon outside the refuge (0.62 m overlap at s=12). Blend into both junctions (WORKING_VALUE).
     confidence: medium
     verify: High visual QA at cm92458760 after import
     set:
       width: [[0.0, 6.5], [0.40, 8.0], [0.70, 8.15], [1.0, 7.5]]
-      center_offset: [[0.0, 0.0], [0.3, 0.8], [0.6, 1.0], [1.0, 0.0]]
+      center_offset: [[0.0, 0.0], [0.3, 0.34], [0.54, 0.13], [0.76, 0.0], [1.0, 0.0]]
       lanes_follow_width: true
   - id: ec-east-cycle-crossing-clear
     kind: paint_clear
