@@ -8,3 +8,5 @@ Po merge main 87/88, błąd TERYT 02. Import Win64 OK, 64 chunki. Błędna nazwa
 Dalej pod heavy: pwsh artifacts/odbior-dw676-suprasl-03-s25/tmp/scripts/visual-qa.ps1 -Scene World_dw676-suprasl-03_High -BuildTarget Win64 -Tier High -Pc
 Szwy offline W 7/7, N porównano start 04. Brak aktywnych linków.
 Dalej pod heavy: pwsh artifacts/odbior-dw676-suprasl-03-s25/kamery.ps1
+VQA High Win64 12+12 OK, obejrzano planszę i rondo. Heavy zwolniony.
+Dalej: git diff --stat main...HEAD

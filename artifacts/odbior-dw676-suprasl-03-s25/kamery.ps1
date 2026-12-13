@@ -1,6 +1,6 @@
 $ErrorActionPreference='Stop'
 $scene='World_dw676-suprasl-03_High'
-$cams='dw676-zachod,dw676-rondo,dw676-polnoc,karakule-polnoc,karakule-poludnie,route-s0129,route-s0386,route-s0644,edge-west,edge-north,edge-south,edge-east,ortho-tile'
+$cams='dw676-zachod,dw676-rondo,dw676-polnoc,karakule-polnoc,karakule-poludnie,route-s0129,route-s0386,route-s0644,edge-west,edge-north,edge-south,edge-east'
 Push-Location "$PSScriptRoot/tmp"
 try {
   foreach($light in 'clear','overcast'){
