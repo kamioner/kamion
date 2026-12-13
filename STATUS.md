@@ -7474,3 +7474,5 @@ odbior-bialystok-dojlidy-solniczki-s25 — 75 passed, 2 skipped in 101.98s (0:01
 Następnie: Get-ChildItem artifacts/odbior-bialystok-dojlidy-solniczki-s25/clear/*.png
 odbior-bialystok-dojlidy-solniczki-s25 — High clear exit 0
 Następnie: Get-ChildItem artifacts/odbior-bialystok-dojlidy-solniczki-s25/clear/*.png
+odbior-bialystok-dojlidy-solniczki-s25 — High overcast exit 0
+Następnie: Get-ChildItem artifacts/odbior-bialystok-dojlidy-solniczki-s25/overcast/*.png
