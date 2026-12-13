@@ -7476,3 +7476,5 @@ odbior-bialystok-dojlidy-solniczki-s25 — High clear exit 0
 Następnie: Get-ChildItem artifacts/odbior-bialystok-dojlidy-solniczki-s25/clear/*.png
 odbior-bialystok-dojlidy-solniczki-s25 — High overcast exit 0
 Następnie: Get-ChildItem artifacts/odbior-bialystok-dojlidy-solniczki-s25/overcast/*.png
+odbior-bialystok-dojlidy-solniczki-s25 — Przegląd 106 PNG, porównania z GUGiK i M01
+Następnie: Get-Content artifacts/odbior-bialystok-dojlidy-solniczki-s25/links.txt
