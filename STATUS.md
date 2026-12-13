@@ -7459,3 +7459,5 @@ R314 — raport gotowy. B-1017 po odrzuceniu duplikatu B-1001 bada typ list. Nas
 
 B-076 | PcHudLayoutTests i Controls0243Tests używają stałego SideReserve = 162. Brak próby powrotu przez MinHeight.
 Następny krok po dodaniu testu: git diff --cached --check
+B-076 | 2 warianty przesunięcia, 3 punkty graniczne i powrót. Bez zmian produkcji.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
