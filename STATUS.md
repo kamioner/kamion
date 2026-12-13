@@ -7466,3 +7466,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 B-238 | Test wybiera kamerę sbs-test, bo fixture zawiera też odrzuconą pozę. Wynik 1 passed.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_regression_238.py tests/gis/test_sbs_report.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-238 | 204 passed (94,25 s), w tym raport SBS i cztery zestawy budżetowe. Brak błędu produkcyjnego.
+Następny krok dla lidera: git show 2227dc3c5:tests/gis/test_regression_238.py
