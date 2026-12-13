@@ -1,0 +1,139 @@
+16 assets, 80 files, 0 problems
+PBR High: 245 produced files, 245 missing, 0 older than _src, 0 sets not built; 2 files skipped (not produced by build_all with current inputs: asphalt_detail_photo)
+  missing: asphalt_cracks_layer/High/T_asphalt_cracks_layer_Mask.png
+  missing: asphalt_cracks_layer/High/T_asphalt_cracks_layer_Normal.png
+  missing: asphalt_patch/High/T_asphalt_patch_BaseColor.png
+  missing: asphalt_patch/High/T_asphalt_patch_MaskMap.png
+  missing: asphalt_patch/High/T_asphalt_patch_Normal.png
+  missing: asphalt_patch/High/T_asphalt_patch_Var.png
+  missing: asphalt_sma_fresh/High/T_asphalt_sma_fresh_BaseColor.png
+  missing: asphalt_sma_fresh/High/T_asphalt_sma_fresh_MaskMap.png
+  missing: asphalt_sma_fresh/High/T_asphalt_sma_fresh_Normal.png
+  missing: asphalt_sma_fresh/High/T_asphalt_sma_fresh_Var.png
+PBR sets stale for High - running art-source/world/materials/_src/build_all.py
+set asphalt_sma_fresh
+  41.6 s
+set asphalt_worn
+  17.6 s
+set asphalt_patch
+  39.6 s
+set concrete_cast_5m_joints
+  68.3 s
+set concrete_slab_3x1.5
+  47.8 s
+set kerb_concrete_1m
+  24.8 s
+set behaton_i_grey
+  54.4 s
+set paving_20x10_grey
+  34.8 s
+set grass_verge
+  38.7 s
+set gravel_compacted
+  39.0 s
+set oil_stain_alpha
+  15.0 s
+set viaduct_concrete
+  74.6 s
+set fire_station
+  61.5 s
+facade set sandwich_ribbed
+  11.8 s
+facade set sandwich_smooth
+  1.9 s
+facade set cladding_vertical
+  1.9 s
+facade set trapezoid_sheet
+  20.9 s
+facade set concrete_precast
+  27.3 s
+facade set sectional_door
+  3.6 s
+facade set plaster
+  6.4 s
+facade set large_panel_joints
+  34.2 s
+facade set brick
+  25.1 s
+facade set concrete_blocks_split
+  1.7 s
+facade set concrete_panels_wall
+  3.7 s
+facade set concrete_panels_putry
+  1.1 s
+facade set retaining_wall_cast
+  38.8 s
+facade set roof_metal_tile
+  0.9 s
+facade set curtain_folds
+  8.6 s
+facade set container_corrugation
+  2.7 s
+facade set barrier_galv
+  0.6 s
+facade set noise_cassette
+  4.0 s
+facade set concrete_fence_panel
+  2.4 s
+facade set hedge_foliage
+  0.7 s
+facade set soil_bed
+  0.8 s
+facade set car_grime_clean
+  2.0 s
+facade set car_grime
+  1.9 s
+facade set box_panel
+  1.7 s
+facade set log_whitewash
+  3.2 s
+facade set fieldstone
+  1.2 s
+facade set wood_shingles
+  4.7 s
+facade set boards_painted
+  7.3 s
+facade set roof_tiles
+  8.6 s
+facade set roof_tiles_old
+  10.3 s
+facade set roof_karpiowka
+  8.3 s
+facade set roof_zakladkowa
+  7.8 s
+building set facade_atlas
+  42.5 s
+building set facade_far
+  15.6 s
+building set fence_concrete
+  27.9 s
+building set sett_lattice_tykocin
+  27.0 s
+building set sett_rows_tint
+  5.9 s
+building set granite_honed_tint
+  4.7 s
+building set sandstone_weathered_tint
+  4.3 s
+building set bronze_cast_tint
+  4.4 s
+scan-only set sidewalk_slab_35
+scan-only set sett_granite
+scan-only set cobble_fieldstone
+scan-only set asphalt_tint
+scan-only set paving_20x10_tint
+scan-only set wood_siding
+scan-only set bark_pine
+layer asphalt_cracks_layer
+layer macro_variation
+layer parapet_runoff
+layer asphalt_detail_photo
+  SKIP asphalt_detail_photo: source photo not found (E:\kamion-wt\odbior-bialystok-dojlidy-solniczki-s25\Data\photos\nowe\Worn_cracked_asphalt_pavement.jpg); pass --photo
+wrote E:\kamion-wt\odbior-bialystok-dojlidy-solniczki-s25\art-source\world\materials\materials_spec.json total 1267 s
+[cab-lod0] OK C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-dojlidy-solniczki-s25\art-source\truck\interior\export\SM_CabInterior_LOD0.fbx
+unity: C:\Program Files\Unity\Hub\Editor\6000.3.28f1\Editor\Unity.exe -batchmode -projectPath C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-dojlidy-solniczki-s25\game -logFile C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-dojlidy-solniczki-s25\artifacts\logs\import-region-bialystok-dojlidy-solniczki-20261213-130721.log -buildTarget Win64 -quit -executeMethod Game.World.Import.RegionImporter.ImportBatch -region bialystok-dojlidy-solniczki -tiers Low,High -materialTier High -cityBudget B
+IMPORT_RESULT: OK region=bialystok-dojlidy-solniczki chunks=64 corridor=31 tiers=Low+High
+WORLD_MEMORY: tier=Low render_meshes=57.9 MB instances=18.8 MB collision_src=14.3 MB total=91.0 MB [terrain 29,0, road 6,4, markings 0,8, buildings 9,4, plot_ground 3,0, plots 7,9, wires 0,3, furniture 0,2, paved 0,4, bridge 0,1, far_field 0,5]
+WORLD_MEMORY: tier=High render_meshes=172.2 MB instances=18.8 MB collision_src=14.3 MB total=205.2 MB [terrain 121,6, road 6,4, markings 0,8, buildings 24,8, plot_ground 3,0, plots 9,9, wires 0,3, furniture 0,2, paved 0,4, bridge 0,1, far_field 4,8]
+WORLD_TERRAIN_BAND: fine fraction Low 33 % High 40 %
+log: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-dojlidy-solniczki-s25\artifacts\logs\import-region-bialystok-dojlidy-solniczki-20261213-130721.log

@@ -7468,3 +7468,5 @@ odbior-bialystok-dojlidy-solniczki-s25 — Eksport trasy po build_world
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-dojlidy-solniczki-s25
 odbior-bialystok-dojlidy-solniczki-s25 — Import Win64 exit 0
 Następnie: pwsh scripts/visual-qa.ps1 -Scene WorldC_High -Tier High -BuildTarget Win64 -Lighting clear
+odbior-bialystok-dojlidy-solniczki-s25 — 130 GLB prywatnie, manifest i QA, 64 chunki Win64
+Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q -rs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
