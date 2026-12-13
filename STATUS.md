@@ -7690,3 +7690,5 @@ regen — dk19-sokolka-02 High clear i overcast, wiadukt-od-poludnia
 Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/dk19-sokolka-02/current -Recurse
 regen — szwy seams 20, roads 156, FAIL rows 0, PRZEJŚCIE rows 66, testy 95 passed in 66.10s (0:01:06)
 Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens
+regen — knyszyn High clear i overcast, tykocka_into_town,tykocka_rynek_junction
+Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/knyszyn/current -Recurse
