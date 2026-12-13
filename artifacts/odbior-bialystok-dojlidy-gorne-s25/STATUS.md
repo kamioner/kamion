@@ -13,3 +13,6 @@ Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd t
 Oceniono 32 pary ortofoto i osi OSM, zmierzono odległości kamer
 Następnie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
 
+Trasa OK, po ENOSPC prywatny staging na D po kontroli SHA256
+Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-dojlidy-gorne --context --refresh-restrictions
+
