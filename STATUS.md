@@ -7459,3 +7459,6 @@ R314 — raport gotowy. B-1017 po odrzuceniu duplikatu B-1001 bada typ list. Nas
 
 B-219 | Dodano 1 test EditMode po aktywnym alarmie. PlayMode sprawdzał reset bez alarmu.
 Następny krok po PHONE_RUN i slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-219 | Test Passed. EditMode 1849/2040, 189 pominiętych, 2 błędy poza kartą. Slot zwolniony.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g14-postojowy-s25
