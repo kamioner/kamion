@@ -7483,3 +7483,5 @@ Następny krok dla lidera — git diff codex-seams-odswiez2-s25~2 codex-seams-od
 ### B-314 codex-g15-klik-s25
 Przed zmianą brak CouplingCueGate i testu. Dodano Step(bool) i Reset() dla FifthWheel.Coupled.
 Następnie sprawdź bramkę offline poleceniem `Add-Type -Path game/Assets/_Project/Gameplay/CouplingCueGate.cs` i dodaj testy EditMode.
+Offline WORKING_VALUE 01101 → 01001. Dodano trzy przypadki EditMode, także wczytanie i reset.
+Następnie po kontroli PHONE_RUN wykonaj `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g15-klik-s25`.
