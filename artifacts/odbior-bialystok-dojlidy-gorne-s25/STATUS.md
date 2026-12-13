@@ -22,3 +22,6 @@ Następnie: pwsh scripts/import-region.ps1 -Region bialystok-dojlidy-gorne -Buil
 ENOSPC przy teksturach, przeniesiono 55 katalogów cache na D
 Następnie: pwsh scripts/import-region.ps1 -Region bialystok-dojlidy-gorne -BuildTarget Win64 -MaterialTier High
 
+Win64 OK 64 chunki, 19 korytarz, High 322,4 MB
+Następnie: pwsh D:/odbior-bialystok-dojlidy-gorne-s25/stage/scripts/visual-qa.ps1 -Scene World_bialystok-dojlidy-gorne_High -BuildTarget Win64 -Tier High -Lighting clear
+
