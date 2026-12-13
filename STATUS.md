@@ -7630,3 +7630,5 @@ regen 4408c2d07 — bialystok-industrial-c High 41/64 zmienionych SHA, 542241408
 Dalej — Get-Content artifacts/codex-regen-generatory-s25/bialystok-industrial-c.new.*.log -Tail 4
 regen 4408c2d07 — bialystok-industrial-c budżety 77 passed in 70.29s (0:01:10), GIS 1 failed in 8.73s
 Dalej — Get-Content artifacts/codex-regen-generatory-s25/bialystok-industrial-c.new.*.log -Tail 4
+regen — szwy seams 20, roads 156, FAIL rows 0, PRZEJŚCIE rows 66, testy 95 passed in 100.86s (0:01:40)
+Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens
