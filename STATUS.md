@@ -7457,3 +7457,4 @@ R314 — cztery próby i symulacja unlink B-1002. Następnie: Get-Content artifa
 
 R314 — raport gotowy. B-1017 po odrzuceniu duplikatu B-1001 bada typ list. Następnie: Get-Content artifacts/codex-backlog-r314-s25/WYNIKI.md -Encoding utf8
 g13-siatka-s25 — HEAD zgodny z main. c5a953ad8 zawiera pełną próbę, brak XML. Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+g13-siatka-s25 — budżety 77/77. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g13-siatka-s25 przed EditMode Win64 po kontroli PHONE_RUN
