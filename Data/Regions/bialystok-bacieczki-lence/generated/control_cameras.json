@@ -1,0 +1,133 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0090",
+   "look_at": [
+    -99.652,
+    -974.364,
+    123.989
+   ],
+   "note": "driver eye 2.5 m, control route s = 90 m of 543 m (unnamed)",
+   "pos": [
+    -155.736,
+    -995.754,
+    125.528
+   ],
+   "route_s_m": 90.481,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0271",
+   "look_at": [
+    71.072,
+    -914.361,
+    123.876
+   ],
+   "note": "driver eye 2.5 m, control route s = 271 m of 543 m (unnamed)",
+   "pos": [
+    14.88,
+    -935.459,
+    125.166
+   ],
+   "route_s_m": 271.444,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0452",
+   "look_at": [
+    225.857,
+    -826.766,
+    126.283
+   ],
+   "note": "driver eye 2.5 m, control route s = 452 m of 543 m (unnamed)",
+   "pos": [
+    176.042,
+    -857.921,
+    126.139
+   ],
+   "route_s_m": 452.407,
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 272.699,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    0.0,
+    137.22
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -986.0,
+    0.0,
+    138.8
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    -190.226,
+    129.106
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    989.304,
+    -205.724,
+    126.653
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -241.711,
+    -1023.0,
+    125.716
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    -205.828,
+    -1011.493,
+    125.616
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    -725.72,
+    1023.0,
+    142.343
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -695.836,
+    1000.528,
+    141.758
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "bialystok-bacieczki-lence",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
