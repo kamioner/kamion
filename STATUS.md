@@ -7482,3 +7482,4 @@ Następny krok lidera — git show codex-b1011-s25
 WIP Dojlidy Górne — scalono main, oba dzienniki zachowane. Dalej: pwsh -NoProfile -File artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialystok-dojlidy-gorne -Root . -CheckOnly
 WIP Dojlidy Górne — 15 wejść, SHA i 77 testów OK. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/bialystok-dojlidy-gorne/staging/tools/worldgen/qa/seams.py --tiles bialystok-dojlidy-gorne,bialystok-dojlidy-kolonia,bialystok-dojlidy-zabludowska
 WIP Dojlidy Górne — 30 dróg, 0 FAIL, 3 przejścia. Dalej: Get-Content artifacts/bialystok-dojlidy-gorne/catalog-main.log
+Dojlidy Górne — przekazano offline, WYNIKI.md. Lider przed integracją: Get-Content artifacts/bialystok-dojlidy-gorne/WYNIKI.md -Encoding utf8
