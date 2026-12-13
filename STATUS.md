@@ -7466,3 +7466,5 @@ odbior-bialystok-dojlidy-solniczki-s25 — build_world exit 0
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' scripts/export-route.py --region bialystok-dojlidy-solniczki
 odbior-bialystok-dojlidy-solniczki-s25 — Eksport trasy po build_world
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-dojlidy-solniczki-s25
+odbior-bialystok-dojlidy-solniczki-s25 — Import Win64 exit 0
+Następnie: pwsh scripts/visual-qa.ps1 -Scene WorldC_High -Tier High -BuildTarget Win64 -Lighting clear
