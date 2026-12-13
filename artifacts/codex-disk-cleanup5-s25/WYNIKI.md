@@ -178,15 +178,24 @@ uv cache prune nie znalazł zbędnych wpisów. W pomiarze nie znaleziono cli-try
 - codex-g10-przewoz-s25/tools/worldgen/__pycache__ — 28470 B
 - codex-g10-przewoz-s25/game/Library — 2587361926 B
 
+- codex-seams-odswiez-s25/.pytest_cache — 9098 B
+- codex-seams-odswiez-s25/tests/gis/__pycache__ — 463293 B
+- codex-seams-odswiez-s25/tools/worldgen/qa/__pycache__ — 79528 B
+- codex-seams-odswiez-s25/tools/worldgen/roads/__pycache__ — 1122180 B
+- codex-seams-odswiez-s25/tools/worldgen/streaming/__pycache__ — 22337 B
+- codex-seams-odswiez-s25/tools/worldgen/streetscape/__pycache__ — 2691767 B
+- codex-seams-odswiez-s25/tools/worldgen/terrain_mesh/__pycache__ — 67476 B
+- codex-seams-odswiez-s25/tools/worldgen/__pycache__ — 97864 B
+
 ## Wynik
 
-Usunięte rozmiary logiczne według pomiarów w B. C — drzewa 48918322441, cache 27560700, razem 48945883141. E — cache 2591704429. D — 0. Zmiana wolnego miejsca obejmuje również inne procesy, współdzielone pliki i zmiany w czasie pomiaru.
+Usunięte rozmiary logiczne według pomiarów w B. C — drzewa 48918322441, cache 32114243, razem 48950436684. E — cache 2591704429. D — 0. Zmiana wolnego miejsca obejmuje również inne procesy, współdzielone pliki i zmiany w czasie pomiaru.
 
 | Dysk | Przed (B) | Po (B) | Zmiana (GB dziesiętne) |
 |---|---:|---:|---:|
-| C | 47166013440 | 71681413120 | 24.515 |
+| C | 47166013440 | 71641063424 | 24.475 |
 | D | 220019982336 | 220019982336 | 0 |
-| E | 197035704320 | 195514097664 | -1.522 |
+| E | 197035704320 | 195460993024 | -1.575 |
 
 ## Do decyzji lidera
 Sprawdzić najpierw wyniki z worktree (11), scalić zaakceptowane i ponowić kontrolę statusów przed usuwaniem. Zachować prywatny kafel do potwierdzenia kopii. Dalsza możliwość to archiwizacja największych zakończonych artifacts po ustaleniu retencji.
