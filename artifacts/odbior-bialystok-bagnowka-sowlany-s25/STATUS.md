@@ -13,3 +13,4 @@ Następny krok — $ Get-Content artifacts/odbior-bialystok-bagnowka-sowlany-s25
 Uzupełniono lokalny model kabiny po przerwaniu importu.
 Następny krok — $ pwsh artifacts/odbior-bialystok-bagnowka-sowlany-s25/unity.ps1
 Scalono main. Potwierdzono import Win64 High i oba zestawy PNG. Następny krok — pwsh artifacts/odbior-bialystok-bagnowka-sowlany-s25/seams.ps1
+Po merge 80/80. Szwy 12 dróg bez FAIL, brak aktywnych route_links. Następny krok — Get-Content artifacts/odbior-bialystok-bagnowka-sowlany-s25/check.log
