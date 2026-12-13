@@ -9,3 +9,5 @@ GIS po scaleniu 374 PASS, 6 FAIL poza czterema wymaganymi zestawami.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B artifacts/odbior-bialystok-pieczurki-s25/stage/tools/worldgen/roads/build_world.py --region bialystok-pieczurki --context (heavy)
 64 fragmenty, brak końcowego far_field. Uzupełniono Admin.
 Następnie: pwsh artifacts/odbior-bialystok-pieczurki-s25/resume.ps1
+Far field i trasa 3272 m. Win64 przerwany po błędach zapisu przy 0 B wolnych.
+Następnie: pwsh artifacts/odbior-bialystok-pieczurki-s25/resume.ps1
