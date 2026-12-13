@@ -7462,3 +7462,4 @@ B-1011 — SystemExit z nazwą CSV i ID. Menu 9/9, budżety zielone. Łącznie 9
 Następny krok lidera — git show codex-b1011-s25
 
 WIP odbior-bialystok-krywlany-olmonty-s25 – scalono main, zachowano oba dzienniki. Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
+WIP odbior-bialystok-krywlany-olmonty-s25 – po scaleniu 118 PASS, 3 FAIL, budżety zielone. Dalej: pwsh artifacts/odbior-bialystok-krywlany-olmonty-s25/run.ps1
