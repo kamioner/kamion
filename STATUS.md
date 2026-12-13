@@ -7483,3 +7483,5 @@ B-304 | UnloadGate ocenia 4 sygnały, tylko Ready pozwala potwierdzić. Brak wyw
 Następny krok — Get-Content game/Assets/_Project/Gameplay/UnloadGate.cs
 B-304 | 9 przypadków EditMode. Offline Add-Type sprawdził 16 kombinacji, 1 zgoda.
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g15-postoj-s25
+B-304 | Budżety 77/77, NUnit offline 9/9. Unity Win64 przerwane przez ENOSPC przy instalacji pakietów, slot zwolniony.
+Po odzyskaniu miejsca i sprawdzeniu PHONE_RUN — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g15-postoj-s25
