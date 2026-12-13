@@ -7464,3 +7464,5 @@ Następny krok po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -O
 
 G12: 1/5, wszystkie maski R=0. Ustawiono stałe UV jak w LampRegulationTests i ekspozycję po imporcie sondy.
 Następny krok po PHONE_RUN i heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter G12BrakeReleaseTests
+
+G12 B-064: EditMode 5/5, ΔR=0, gpu.txt i XML zapisane. Następny krok po PHONE_RUN i heavy: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Lighting clear -TruckLamps matrix,low -Cameras lamp-truck,lamp-trailer
