@@ -8,3 +8,5 @@ Rastry zgodne SHA, check-route 8 węzłów, świat 3350,2 s, eksport 403 punkty.
 Następnie: pwsh -File artifacts/odbior-bialystok-starosielce-zachod-s25/win.ps1
 Trasa identyczna po odczycie JSON. Najbliższe próbki tras DW669 i Porosłów oddalone od końców o 507,824 i 1928,072 m. Brak route_links.
 Następnie: Get-Content artifacts/odbior-bialystok-starosielce-zachod-s25/import.log -Tail 10
+Scalono main c66324cee. WIP ma eksport i świat w run, import bez potwierdzenia.
+Następnie: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_bialystok_seams_s25.py
