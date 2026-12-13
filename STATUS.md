@@ -7696,3 +7696,5 @@ regen — dw676-suprasl-08 High clear i overcast, suprasl_most_cab,suprasl_most_
 Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/dw676-suprasl-08/current -Recurse
 regen — dw669-wiadukt High clear i overcast, route_s1224,route_s1574
 Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/dw669-wiadukt/current -Recurse
+regen — bialystok-mickiewicza High clear i overcast, dk19_pl_antonowicza,dw678_seam_dojlidy
+Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/bialystok-mickiewicza/current -Recurse
