@@ -16,3 +16,5 @@ build_world Errno 28 na chunk_3_1.low.glb, usunięto 52 własne częściowe GLB,
 Dalej: Get-PSDrive C,D,E
 Eksport trasy 1034 próbki 2067,72 m, 27 węzłów
 Dalej: Get-PSDrive C,D,E
+DO POPRAWY raport po Errno 28, brak Win64 i VQA, 1,19 GiB na C
+Dalej: Get-PSDrive C,D,E
