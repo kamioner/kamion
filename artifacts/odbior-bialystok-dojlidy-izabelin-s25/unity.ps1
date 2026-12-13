@@ -20,11 +20,12 @@ try{
  if(!$env:IZABELIN_RENDER_ONLY){ pwsh $imp -Region $r -BuildTarget Win64 -MaterialTier High *> "$a/import.txt"
  Get-Content "$a/import.txt" -Tail 10
  if($LASTEXITCODE){throw 'import'}}
- foreach( in 'przed','po'){foreach($sky in 'clear','overcast'){
+ foreach($phase in 'przed','po'){foreach($sky in 'clear','overcast'){
  Wait-PhoneRun
  pwsh "$x/scripts/visual-qa.ps1" -BuildTarget Win64 -Scene "World_${r}_High" -Tier High -Lighting $sky -OutputDir "$a/$phase-$sky" *> "$a/$phase-$sky.txt"
  Get-Content "$a/$phase-$sky.txt" -Tail 5
  }
 }}finally{pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner $n}
+
 
 
