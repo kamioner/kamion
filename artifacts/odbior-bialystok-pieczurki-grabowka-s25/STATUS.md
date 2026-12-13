@@ -8,3 +8,5 @@ Pierwszy build zapisał 128 GLB, zabrakło PRG w kopii. Dodano Data/Admin do kop
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-pieczurki-grabowka-s25
 Scalono main do gałęzi odbioru
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q artifacts/odbior-bialystok-pieczurki-grabowka-s25/test_tile.py
+83 testy zielone po scaleniu
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-pieczurki-grabowka-s25
