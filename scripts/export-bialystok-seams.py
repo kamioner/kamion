@@ -25,6 +25,13 @@ def checked_tile(rid):
 def seams(plan):
     if not isinstance(plan, dict) or plan.get("schema") != "truck-sim-pl/build-regions/1":
         raise ValueError("Expected plan schema truck-sim-pl/build-regions/1")
+    for field in ("regions", "candidates"):
+        ids = plan.get(field)
+        if not isinstance(ids, list):
+            raise ValueError(f"{field}: expected a list of region IDs")
+        for index, rid in enumerate(ids):
+            if not isinstance(rid, str) or rid not in REGIONS:
+                raise ValueError(f"{field}[{index}]: invalid region ID {rid!r}")
     tiles = {rid: checked_tile(rid) for rid in sorted(plan["regions"] + plan["candidates"])}
     graphs = {p.parent.name for p in (ROOT / "Data/Regions").glob("*/roads.graph.json")
               if p.stat().st_size}

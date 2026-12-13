@@ -7470,3 +7470,6 @@ Następny krok lidera: `git show 3974eccd8 -- tests/gis/test_regression_237.py`
 
 B-1017 Testy walidacji list przed zmianą i eksport bazowy w artifacts/codex-b1017-s25.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py -k seam_
+
+B-1017 Walidacja przed łączeniem list. CSV 49 styków identyczny przed i po. 35/36, istniejąca rozbieżność missing_graphs.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
