@@ -28,3 +28,6 @@ Następnie: pwsh D:/odbior-bialystok-dojlidy-gorne-s25/stage/scripts/visual-qa.p
 VQA przed 2 x 56, kamery za ogrodzeniem i przy budynku
 Następnie: Get-Content Data/Regions/bialystok-dojlidy-gorne/control_cameras_place.authored.json
 
+Dwie kamery na osiach OSM 208415200 i 349660706
+Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-dojlidy-gorne --context --refresh-restrictions
+
