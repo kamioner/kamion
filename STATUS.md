@@ -7466,3 +7466,7 @@ Dalej po dodaniu testu: git diff --cached --check
 
 B-003. Dodano Regression003Tests.cs i .meta. Sześć permutacji indeksów, porównanie dwóch struktur Closure z uwzględnieniem liczności.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-003. Budżety GIS 77/77, PHONE_RUN nieobecny.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g14-zapory-s25
+Po kontroli PHONE_RUN: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
