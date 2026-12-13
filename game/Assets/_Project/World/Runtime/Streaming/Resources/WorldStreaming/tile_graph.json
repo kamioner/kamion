@@ -5,6 +5,108 @@
  "memoryNote": "worldMemoryMB / worldMemoryHighMB = WORLD_MEMORY Low / High of the region import as quoted in ADR 0229 / ADR 0234 §7; ESTIMATED",
  "tiles": [
   {
+   "id": "bialystok-antoniuk",
+   "needsNeighbourContext": false,
+   "xmin": 774923.0,
+   "ymin": 593151.0,
+   "xmax": 776971.0,
+   "ymax": 595199.0,
+   "anchorX": 775947.0,
+   "anchorY": 594175.0,
+   "anchorZ": 123.72,
+   "worldMemoryMB": 252.4,
+   "worldMemoryHighMB": 622.4,
+   "memorySource": "UNKNOWN: conservative default",
+   "neighbors": [
+    {
+     "id": "bialystok-sienkiewicza",
+     "side": "E",
+     "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-maczka",
+     "side": "N",
+     "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-bema",
+     "side": "S",
+     "seamM": 2048.0
+    },
+    {
+     "id": "dw669-bacieczki",
+     "side": "W",
+     "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-industrial-c",
+     "side": "NE",
+     "seamM": 0.0
+    },
+    {
+     "id": "bialystok-kleeberga",
+     "side": "NW",
+     "seamM": 0.0
+    },
+    {
+     "id": "bialystok-piaski",
+     "side": "SE",
+     "seamM": 0.0
+    },
+    {
+     "id": "dw669-starosielce",
+     "side": "SW",
+     "seamM": 0.0
+    }
+   ]
+  },
+  {
+   "id": "bialystok-bacieczki-dobrzyniewo",
+   "needsNeighbourContext": false,
+   "xmin": 770827.0,
+   "ymin": 597247.0,
+   "xmax": 772875.0,
+   "ymax": 599295.0,
+   "anchorX": 771851.0,
+   "anchorY": 598271.0,
+   "anchorZ": 113.09,
+   "worldMemoryMB": 252.4,
+   "worldMemoryHighMB": 622.4,
+   "memorySource": "UNKNOWN: conservative default",
+   "neighbors": [
+    {
+     "id": "bialystok-bacieczki-polnoc",
+     "side": "E",
+     "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-knyszynska",
+     "side": "S",
+     "seamM": 2048.0
+    },
+    {
+     "id": "dk65-02",
+     "side": "W",
+     "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-bacieczki-lence",
+     "side": "NE",
+     "seamM": 0.0
+    },
+    {
+     "id": "bialystok-kleeberga",
+     "side": "SE",
+     "seamM": 0.0
+    },
+    {
+     "id": "dk65-01",
+     "side": "SW",
+     "seamM": 0.0
+    }
+   ]
+  },
+  {
    "id": "bialystok-bacieczki-lence",
    "needsNeighbourContext": false,
    "xmin": 772875.0,
@@ -26,6 +128,11 @@
     {
      "id": "bialystok-zawady-zachod",
      "side": "SE",
+     "seamM": 0.0
+    },
+    {
+     "id": "bialystok-bacieczki-dobrzyniewo",
+     "side": "SW",
      "seamM": 0.0
     }
    ]
@@ -57,6 +164,11 @@
     {
      "id": "bialystok-kleeberga",
      "side": "S",
+     "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-bacieczki-dobrzyniewo",
+     "side": "W",
      "seamM": 2048.0
     },
     {
@@ -116,6 +228,11 @@
      "seamM": 0.0
     },
     {
+     "id": "bialystok-pieczurki-grabowka",
+     "side": "SE",
+     "seamM": 0.0
+    },
+    {
      "id": "bialystok-bojary",
      "side": "SW",
      "seamM": 0.0
@@ -139,6 +256,11 @@
     {
      "id": "dw676-suprasl-03",
      "side": "N",
+     "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-pieczurki-grabowka",
+     "side": "S",
      "seamM": 2048.0
     },
     {
@@ -172,6 +294,16 @@
    "worldMemoryHighMB": 622.4,
    "memorySource": "UNKNOWN: conservative default",
    "neighbors": [
+    {
+     "id": "bialystok-piaski",
+     "side": "E",
+     "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-antoniuk",
+     "side": "N",
+     "seamM": 2048.0
+    },
     {
      "id": "dw669-wiadukt",
      "side": "S",
@@ -252,6 +384,11 @@
      "id": "bialystok-skorupy",
      "side": "SE",
      "seamM": 0.0
+    },
+    {
+     "id": "bialystok-piaski",
+     "side": "SW",
+     "seamM": 0.0
     }
    ]
   },
@@ -295,8 +432,64 @@
      "seamM": 0.0
     },
     {
+     "id": "bialystok-piaski",
+     "side": "NW",
+     "seamM": 0.0
+    },
+    {
+     "id": "bialystok-dojlidy-gorne",
+     "side": "SE",
+     "seamM": 0.0
+    },
+    {
      "id": "bialystok-krywlany-olmonty",
      "side": "SW",
+     "seamM": 0.0
+    }
+   ]
+  },
+  {
+   "id": "bialystok-dojlidy-gorne",
+   "needsNeighbourContext": false,
+   "xmin": 781067.0,
+   "ymin": 587007.0,
+   "xmax": 783115.0,
+   "ymax": 589055.0,
+   "anchorX": 782091.0,
+   "anchorY": 588031.0,
+   "anchorZ": 152.66,
+   "worldMemoryMB": 252.4,
+   "worldMemoryHighMB": 622.4,
+   "memorySource": "UNKNOWN: conservative default",
+   "neighbors": [
+    {
+     "id": "bialystok-dojlidy-zabludowska",
+     "side": "E",
+     "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-dojlidy-kolonia",
+     "side": "N",
+     "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-dojlidy-solniczki",
+     "side": "S",
+     "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-dojlidy-izabelin",
+     "side": "W",
+     "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-dojlidy-stoczni",
+     "side": "NE",
+     "seamM": 0.0
+    },
+    {
+     "id": "bialystok-dojlidy",
+     "side": "NW",
      "seamM": 0.0
     }
    ]
@@ -316,6 +509,11 @@
    "memorySource": "UNKNOWN: conservative default",
    "neighbors": [
     {
+     "id": "bialystok-dojlidy-gorne",
+     "side": "E",
+     "seamM": 2048.0
+    },
+    {
      "id": "bialystok-dojlidy",
      "side": "N",
      "seamM": 2048.0
@@ -333,6 +531,11 @@
     {
      "id": "bialystok-krywlany",
      "side": "NW",
+     "seamM": 0.0
+    },
+    {
+     "id": "bialystok-dojlidy-solniczki",
+     "side": "SE",
      "seamM": 0.0
     }
    ]
@@ -362,6 +565,11 @@
      "seamM": 2048.0
     },
     {
+     "id": "bialystok-dojlidy-gorne",
+     "side": "S",
+     "seamM": 2048.0
+    },
+    {
      "id": "bialystok-dojlidy",
      "side": "W",
      "seamM": 2048.0
@@ -379,6 +587,37 @@
     {
      "id": "bialystok-dojlidy-izabelin",
      "side": "SW",
+     "seamM": 0.0
+    }
+   ]
+  },
+  {
+   "id": "bialystok-dojlidy-solniczki",
+   "needsNeighbourContext": false,
+   "xmin": 781067.0,
+   "ymin": 584959.0,
+   "xmax": 783115.0,
+   "ymax": 587007.0,
+   "anchorX": 782091.0,
+   "anchorY": 585983.0,
+   "anchorZ": 155.29,
+   "worldMemoryMB": 252.4,
+   "worldMemoryHighMB": 622.4,
+   "memorySource": "UNKNOWN: conservative default",
+   "neighbors": [
+    {
+     "id": "bialystok-dojlidy-gorne",
+     "side": "N",
+     "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-dojlidy-zabludowska",
+     "side": "NE",
+     "seamM": 0.0
+    },
+    {
+     "id": "bialystok-dojlidy-izabelin",
+     "side": "NW",
      "seamM": 0.0
     }
    ]
@@ -411,6 +650,11 @@
      "id": "bialystok-skorupy",
      "side": "NW",
      "seamM": 0.0
+    },
+    {
+     "id": "bialystok-dojlidy-gorne",
+     "side": "SW",
+     "seamM": 0.0
     }
    ]
   },
@@ -434,8 +678,18 @@
      "seamM": 2048.0
     },
     {
+     "id": "bialystok-dojlidy-gorne",
+     "side": "W",
+     "seamM": 2048.0
+    },
+    {
      "id": "bialystok-dojlidy-kolonia",
      "side": "NW",
+     "seamM": 0.0
+    },
+    {
+     "id": "bialystok-dojlidy-solniczki",
+     "side": "SW",
      "seamM": 0.0
     }
    ]
@@ -488,6 +742,11 @@
      "id": "bialystok-bojary",
      "side": "SE",
      "seamM": 0.0
+    },
+    {
+     "id": "bialystok-antoniuk",
+     "side": "SW",
+     "seamM": 0.0
     }
    ]
   },
@@ -531,6 +790,16 @@
      "seamM": 0.0
     },
     {
+     "id": "bialystok-bacieczki-dobrzyniewo",
+     "side": "NW",
+     "seamM": 0.0
+    },
+    {
+     "id": "bialystok-antoniuk",
+     "side": "SE",
+     "seamM": 0.0
+    },
+    {
      "id": "bialystok-porosly",
      "side": "SW",
      "seamM": 0.0
@@ -554,6 +823,11 @@
     {
      "id": "bialystok-kleeberga",
      "side": "E",
+     "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-bacieczki-dobrzyniewo",
+     "side": "N",
      "seamM": 2048.0
     },
     {
@@ -605,6 +879,11 @@
     {
      "id": "bialystok-dojlidy",
      "side": "E",
+     "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-piaski",
+     "side": "N",
      "seamM": 2048.0
     },
     {
@@ -705,6 +984,11 @@
      "seamM": 2048.0
     },
     {
+     "id": "bialystok-antoniuk",
+     "side": "S",
+     "seamM": 2048.0
+    },
+    {
      "id": "bialystok-kleeberga",
      "side": "W",
      "seamM": 2048.0
@@ -761,6 +1045,11 @@
      "seamM": 2048.0
     },
     {
+     "id": "bialystok-piaski",
+     "side": "W",
+     "seamM": 2048.0
+    },
+    {
      "id": "bialystok-pieczurki",
      "side": "NE",
      "seamM": 0.0
@@ -783,6 +1072,62 @@
    ]
   },
   {
+   "id": "bialystok-piaski",
+   "needsNeighbourContext": false,
+   "xmin": 776971.0,
+   "ymin": 591103.0,
+   "xmax": 779019.0,
+   "ymax": 593151.0,
+   "anchorX": 777995.0,
+   "anchorY": 592127.0,
+   "anchorZ": 147.79,
+   "worldMemoryMB": 252.4,
+   "worldMemoryHighMB": 622.4,
+   "memorySource": "UNKNOWN: conservative default",
+   "neighbors": [
+    {
+     "id": "bialystok-mickiewicza",
+     "side": "E",
+     "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-sienkiewicza",
+     "side": "N",
+     "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-krywlany",
+     "side": "S",
+     "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-bema",
+     "side": "W",
+     "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-bojary",
+     "side": "NE",
+     "seamM": 0.0
+    },
+    {
+     "id": "bialystok-antoniuk",
+     "side": "NW",
+     "seamM": 0.0
+    },
+    {
+     "id": "bialystok-dojlidy",
+     "side": "SE",
+     "seamM": 0.0
+    },
+    {
+     "id": "dw669-wiadukt",
+     "side": "SW",
+     "seamM": 0.0
+    }
+   ]
+  },
+  {
    "id": "bialystok-pieczurki",
    "needsNeighbourContext": false,
    "xmin": 781067.0,
@@ -796,6 +1141,11 @@
    "worldMemoryHighMB": 622.4,
    "memorySource": "UNKNOWN: conservative default",
    "neighbors": [
+    {
+     "id": "bialystok-pieczurki-grabowka",
+     "side": "E",
+     "seamM": 2048.0
+    },
     {
      "id": "bialystok-bagnowka",
      "side": "N",
@@ -823,6 +1173,42 @@
     },
     {
      "id": "bialystok-mickiewicza",
+     "side": "SW",
+     "seamM": 0.0
+    }
+   ]
+  },
+  {
+   "id": "bialystok-pieczurki-grabowka",
+   "needsNeighbourContext": false,
+   "xmin": 783115.0,
+   "ymin": 593151.0,
+   "xmax": 785163.0,
+   "ymax": 595199.0,
+   "anchorX": 784139.0,
+   "anchorY": 594175.0,
+   "anchorZ": 172.71,
+   "worldMemoryMB": 252.4,
+   "worldMemoryHighMB": 622.4,
+   "memorySource": "UNKNOWN: conservative default",
+   "neighbors": [
+    {
+     "id": "bialystok-bagnowka-sowlany",
+     "side": "N",
+     "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-pieczurki",
+     "side": "W",
+     "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-bagnowka",
+     "side": "NW",
+     "seamM": 0.0
+    },
+    {
+     "id": "bialystok-skorupy",
      "side": "SW",
      "seamM": 0.0
     }
@@ -904,6 +1290,16 @@
      "seamM": 2048.0
     },
     {
+     "id": "bialystok-piaski",
+     "side": "S",
+     "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-antoniuk",
+     "side": "W",
+     "seamM": 2048.0
+    },
+    {
      "id": "bialystok-wygoda",
      "side": "NE",
      "seamM": 0.0
@@ -955,6 +1351,11 @@
      "seamM": 2048.0
     },
     {
+     "id": "bialystok-pieczurki-grabowka",
+     "side": "NE",
+     "seamM": 0.0
+    },
+    {
      "id": "bialystok-bojary",
      "side": "NW",
      "seamM": 0.0
@@ -967,6 +1368,42 @@
     {
      "id": "bialystok-dojlidy",
      "side": "SW",
+     "seamM": 0.0
+    }
+   ]
+  },
+  {
+   "id": "bialystok-starosielce-klepacze",
+   "needsNeighbourContext": false,
+   "xmin": 770827.0,
+   "ymin": 589055.0,
+   "xmax": 772875.0,
+   "ymax": 591103.0,
+   "anchorX": 771851.0,
+   "anchorY": 590079.0,
+   "anchorZ": 128.9,
+   "worldMemoryMB": 252.4,
+   "worldMemoryHighMB": 622.4,
+   "memorySource": "UNKNOWN: conservative default",
+   "neighbors": [
+    {
+     "id": "dw669-paderewskiego",
+     "side": "E",
+     "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-starosielce-zachod",
+     "side": "N",
+     "seamM": 2048.0
+    },
+    {
+     "id": "dw669-starosielce",
+     "side": "NE",
+     "seamM": 0.0
+    },
+    {
+     "id": "dw678-02",
+     "side": "SE",
      "seamM": 0.0
     }
    ]
@@ -993,6 +1430,11 @@
     {
      "id": "bialystok-porosly",
      "side": "N",
+     "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-starosielce-klepacze",
+     "side": "S",
      "seamM": 2048.0
     },
     {
@@ -1154,6 +1596,11 @@
      "seamM": 2048.0
     },
     {
+     "id": "bialystok-bacieczki-dobrzyniewo",
+     "side": "NE",
+     "seamM": 0.0
+    },
+    {
      "id": "dk65-03",
      "side": "NW",
      "seamM": 0.0
@@ -1179,6 +1626,11 @@
    "worldMemoryHighMB": 139.3,
    "memorySource": "ADR 0210 via ADR 0229",
    "neighbors": [
+    {
+     "id": "bialystok-bacieczki-dobrzyniewo",
+     "side": "E",
+     "seamM": 2048.0
+    },
     {
      "id": "dk65-01",
      "side": "S",
@@ -1947,6 +2399,11 @@
    "memorySource": "UNKNOWN: conservative default",
    "neighbors": [
     {
+     "id": "bialystok-antoniuk",
+     "side": "E",
+     "seamM": 2048.0
+    },
+    {
      "id": "bialystok-kleeberga",
      "side": "N",
      "seamM": 2048.0
@@ -2013,6 +2470,11 @@
      "seamM": 2048.0
     },
     {
+     "id": "bialystok-starosielce-klepacze",
+     "side": "W",
+     "seamM": 2048.0
+    },
+    {
      "id": "bialystok-bema",
      "side": "NE",
      "seamM": 0.0
@@ -2064,6 +2526,11 @@
      "seamM": 2048.0
     },
     {
+     "id": "bialystok-antoniuk",
+     "side": "NE",
+     "seamM": 0.0
+    },
+    {
      "id": "bialystok-porosly",
      "side": "NW",
      "seamM": 0.0
@@ -2071,6 +2538,11 @@
     {
      "id": "dw669-wiadukt",
      "side": "SE",
+     "seamM": 0.0
+    },
+    {
+     "id": "bialystok-starosielce-klepacze",
+     "side": "SW",
      "seamM": 0.0
     }
    ]
@@ -2108,6 +2580,11 @@
      "id": "dw669-paderewskiego",
      "side": "W",
      "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-piaski",
+     "side": "NE",
+     "seamM": 0.0
     },
     {
      "id": "dw669-starosielce",
@@ -2775,6 +3252,11 @@
     {
      "id": "dw669-wiadukt",
      "side": "NE",
+     "seamM": 0.0
+    },
+    {
+     "id": "bialystok-starosielce-klepacze",
+     "side": "NW",
      "seamM": 0.0
     },
     {
@@ -3747,6 +4229,22 @@
    "gapM": 0.318
   },
   {
+   "from": "bialystok-dojlidy-gorne",
+   "to": "bialystok-dojlidy-solniczki",
+   "side": "S",
+   "x": 781711.546,
+   "y": 587007.0,
+   "gapM": 0.0
+  },
+  {
+   "from": "bialystok-dojlidy-izabelin",
+   "to": "bialystok-dojlidy-gorne",
+   "side": "E",
+   "x": 781067.0,
+   "y": 588332.8,
+   "gapM": 0.0
+  },
+  {
    "from": "bialystok-dojlidy-kolonia",
    "to": "bialystok-dojlidy-stoczni",
    "side": "E",
@@ -3792,6 +4290,14 @@
    "side": "W",
    "x": 774923.0,
    "y": 596185.7,
+   "gapM": 0.0
+  },
+  {
+   "from": "bialystok-pieczurki-grabowka",
+   "to": "bialystok-bagnowka-sowlany",
+   "side": "N",
+   "x": 783711.11,
+   "y": 595199.0,
    "gapM": 0.0
   },
   {
@@ -4317,6 +4823,14 @@
  ],
  "corridors": [
   {
+   "id": "bialystok-dojlidy-izabelin..bialystok-dojlidy-solniczki",
+   "tiles": [
+    "bialystok-dojlidy-izabelin",
+    "bialystok-dojlidy-gorne",
+    "bialystok-dojlidy-solniczki"
+   ]
+  },
+  {
    "id": "bialystok-industrial-c..knyszyn",
    "tiles": [
     "bialystok-industrial-c",
@@ -4346,6 +4860,13 @@
     "bialystok-dojlidy-kolonia",
     "bialystok-dojlidy-stoczni",
     "bialystok-dojlidy-zabludowska"
+   ]
+  },
+  {
+   "id": "bialystok-pieczurki-grabowka..bialystok-bagnowka-sowlany",
+   "tiles": [
+    "bialystok-pieczurki-grabowka",
+    "bialystok-bagnowka-sowlany"
    ]
   },
   {

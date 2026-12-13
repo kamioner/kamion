@@ -35,9 +35,12 @@ def test_stage_is_opt_in():
         ry = yaml.safe_load((d / "region.yaml").read_text(encoding="utf-8"))
         if rid in on:
             assert RL.enabled(ry)
+            if rid in PLANNED_RAIL:
+                assert ry["definition_only"] and ry["rail"] == {"enabled": True}
+                continue
             assert ry["rail"]["sources"] == f"Data/Regions/{rid}/generated/rail_sources.json"
             if ry.get("definition_only"):
-                assert rid in DK65_NORTH_ENABLED | PLANNED_RAIL
+                assert rid in DK65_NORTH_ENABLED
                 continue
             assert (d / "generated" / "rail_sources.json").exists()
             man = json.loads((d / "generated" / "world_manifest.json").read_text(encoding="utf-8"))

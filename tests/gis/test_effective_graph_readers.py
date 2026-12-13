@@ -270,6 +270,8 @@ RAW_OK = {      # ingested graph on purpose (reason in ADR 0274 "Czytniki grafu"
     "tools/worldgen/qa/lamp_family_audit.py": "attrs by street (docstring only)",
     "tools/worldgen/photolist/build_photo_list.py": "photo list map of region C (no split), OSM reference",
     "tools/worldgen/photolist/photo_cameras.py": "Mapillary pose snap to OSM way (region C, no split)",
+    "tools/worldgen/bialystok_seams.py": "rebuilds ingested edges before the effective split",
+    "scripts/export-bialystok-seams.py": "lists regions with an ingested graph by filename",
     "tools/worldgen/build_region.py": "writes the ingested graph",
     "tools/worldgen/wave_preflight.py": "GLB provenance, input fingerprints and restriction coverage of the raw OSM ways",
     "tools/refs/veg0163_cameras.py": "one-off reference cameras, region C (no split)",

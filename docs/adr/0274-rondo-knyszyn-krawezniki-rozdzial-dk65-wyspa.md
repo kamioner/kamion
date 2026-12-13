@@ -139,3 +139,5 @@ knyszyn węzeł ↔ geometria rośnie do **1,73 m na 8 krawędziach pierścienia
 pierścienia z pliku na r OSM 8,65 m; recenzja #169 P2-7). `test_knyszyn_route_graph_has_the_dk65_splits_and_consistent_geometry`
 (próg 1,0 m) czerwony w integracji — OTWARTE (do decyzji lidera: przeniesienie węzłów pierścienia na promień
 z override'u w grafie efektywnym albo próg dla krawędzi pierścienia).
+
+Czytniki szwów S25: tools/worldgen/bialystok_seams.py przebudowuje surowe krawędzie przed podziałem jezdni. scripts/export-bialystok-seams.py sprawdza jedynie obecność pliku grafu.

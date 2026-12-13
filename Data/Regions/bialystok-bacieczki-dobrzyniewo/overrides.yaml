@@ -1,1 +1,7 @@
-overrides: []
+overrides:
+  - id: bialystok-bacieczki-dobrzyniewo-weathering-s25
+    kind: facade_rules
+    roof_weathering: true
+    reason: Apply the city roof weathering policy (ADR 0238, 0348).
+    confidence: high
+    verify: High clear and overcast after import
