@@ -11,3 +11,4 @@ Następnie pod heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs
 Scalono main. far_field High 57473, Low 8522 trójkątów. Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_seams_s25.py
 Prywatny import u/ z Data z b/. Poprawiono listę modułów pytest po błędzie glob. Następnie pwsh artifacts/odbior-bialystok-sienkiewicza-s25/accept.ps1
 100 pass, 1 fail Antoniuk–Bema. 1/7 par zapór NOT CUT. Dodano tools/worldgen dla PBR. Następnie pwsh artifacts/odbior-bialystok-sienkiewicza-s25/accept.ps1
+PBR 731 PNG, 1237 s. Uzupełniono cab-lod0.ps1. Następnie pwsh artifacts/odbior-bialystok-sienkiewicza-s25/accept.ps1

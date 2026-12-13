@@ -11,7 +11,7 @@ foreach($d in 'tools/worldgen','game/ProjectSettings','game/Packages','game/Asse
  robocopy $d "$u/$d" /E /XJ /XD _Generated .venv __pycache__ /R:1 /W:1 /NFL /NDL /NJH /NJS
  if($LASTEXITCODE -gt 7){throw "copy $d"}
 }
-Copy-Item scripts/env.ps1,scripts/visual-qa.ps1 "$u/scripts"
+Copy-Item scripts/cab-lod0.ps1,scripts/env.ps1,scripts/visual-qa.ps1 "$u/scripts"
 (Get-Content scripts/import-region.ps1 -Raw).Replace("& uv run --project (Join-Path `$RepoRoot 'tools/worldgen') python","& '$w'").Replace("& uv run --project (Join-Path `$RepoRoot 'tools/worldgen')","& '$w'") | Set-Content "$u/scripts/import-region.ps1"
 $t=Split-Path $a -Leaf
 pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner $t
