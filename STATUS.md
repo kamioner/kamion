@@ -7486,3 +7486,5 @@ B-315 | 77/77 GIS. DrivingLab High clear/overcast przed: ENOSPC. Dodano Delivery
 Dalej po PHONE_RUN i rezerwacji heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Wave15DeliveryFrameWindowTests
 B-315 | NUnit offline 13/13, nunit-offline.xml. C zgłasza 0 B.
 Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g15-klatki-s25
+B-315 | Unity EditMode Win64 13/13. DrivingLab po: NullReferenceException w DrivingLabSceneBuilder.cs:300.
+Dalej po PHONE_RUN i rezerwacji: pwsh scripts/visual-qa.ps1 -Scene Boot -Tier High -Lighting clear
