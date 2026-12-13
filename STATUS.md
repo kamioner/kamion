@@ -7614,3 +7614,5 @@ regen — KRTG względem 4408c2d07 zmienia geometrię 10 krawędzi i flagi 5 (4 
 Dalej — Get-Content artifacts/codex-regen-generatory-s25/dk65-grajewo-09.new.world.log -Tail 10
 regen — 704 SHA zgodne, network bez delty. Z 2483 dróg PBF różnica na w569433548 (DK19-03, 70/90).
 Dalej — pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+regen 4408c2d07 — dk65-grajewo-09 eksport FAIL
+Dalej — Get-Content artifacts/codex-regen-generatory-s25/dk65-grajewo-09.new.*.log -Tail 4
