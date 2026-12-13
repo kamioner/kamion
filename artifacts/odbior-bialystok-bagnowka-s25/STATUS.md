@@ -12,3 +12,5 @@ Merge 800931878. 97 PASS, 1 FAIL test_city_membership_and_seams (Antoniuk/Bema).
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-bagnowka-s25
 Import Win64 High i VQA PC High po korekcie, clear i overcast po 59 PNG. Slot zwolniony.
 Dalej: Get-Content research/refs-bialystok-bagnowka/README.md
+DO POPRAWY. Pary i raport gotowe. Po integracji przez lidera sprawdzić linki i wykonać przejazd Win64.
+Dalej: rg bialystok-bagnowka Data/Streaming/route_links.yaml
