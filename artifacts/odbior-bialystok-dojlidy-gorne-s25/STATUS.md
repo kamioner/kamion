@@ -16,3 +16,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
 Trasa OK, po ENOSPC prywatny staging na D po kontroli SHA256
 Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-dojlidy-gorne --context --refresh-restrictions
 
+Build 2206,5 s i eksport 739 punktów, 15 uwag poza trasą
+Następnie: pwsh scripts/import-region.ps1 -Region bialystok-dojlidy-gorne -BuildTarget Win64 -MaterialTier High
+
