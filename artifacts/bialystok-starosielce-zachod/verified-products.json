@@ -1,0 +1,64 @@
+{
+  "bbox": [
+    770827,
+    591103,
+    772875,
+    593151
+  ],
+  "origin": {
+    "x": 771851.0,
+    "y": 592127.0,
+    "z": 127.61,
+    "note": "floating-origin anchor: Unity (0,0,0) = this point; z = NMT height at the point (EVRF2007)"
+  },
+  "nmt_height_m": [
+    117.62,
+    150.18
+  ],
+  "nmt_dimensions": [
+    2049,
+    2049
+  ],
+  "orthophoto_dimensions": [
+    8192,
+    8192
+  ],
+  "raw_nmt_seams": {
+    "bialystok-porosly": {
+      "status": "measured_nmt",
+      "samples": 2049,
+      "median_abs_m": 0.0001,
+      "p95_abs_m": 0.0004,
+      "max_abs_m": 0.0005
+    },
+    "dw669-starosielce": {
+      "status": "measured_nmt",
+      "samples": 2049,
+      "median_abs_m": 0.0004,
+      "p95_abs_m": 0.1596,
+      "max_abs_m": 0.6301
+    }
+  },
+  "raw_products": [
+    {
+      "path": "Data/raw/derived/bialystok-starosielce-zachod/heightmap_2049.png",
+      "bytes": 3893668,
+      "sha256": "9ca2ec62f99aca364c4b53557f63f5134e751f7904f0887eec248f3f997baa92"
+    },
+    {
+      "path": "Data/raw/derived/bialystok-starosielce-zachod/heightmap_2049.r16",
+      "bytes": 8396802,
+      "sha256": "28533c2a6d6fb193273ab4385d49d9cf576f01445692f057fb7b12e5f93e41a6"
+    },
+    {
+      "path": "Data/raw/derived/bialystok-starosielce-zachod/ortho_0p25m.src",
+      "bytes": 77,
+      "sha256": "1c741c6367ffeb9f1d2062aae861f03d3046d69eaf39b229dc163097e64735d8"
+    },
+    {
+      "path": "Data/raw/derived/bialystok-starosielce-zachod/ortho_0p25m.tif",
+      "bytes": 18214563,
+      "sha256": "928b8fa182aff36e15cc3cd67e20aab31b118a1e316ae2cc9ca3303630dffd80"
+    }
+  ]
+}

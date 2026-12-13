@@ -1,0 +1,17 @@
+budgets exit=0 seconds=69.5474905 wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+report exit=0 seconds=9.2764146 wgpy.cmd tools/worldgen/qa_report.py --region bialystok-pieczurki
+obstacles exit=0 seconds=9.8825181 wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles bialystok-pieczurki --out C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-pieczurki-s25\artifacts\bialystok-pieczurki/route_obstacles.json
+closures exit=1 seconds=0.530068 wgpy.cmd tools/worldgen/qa/edge_closures_check.py bialystok-pieczurki
+junctions exit=0 seconds=11.3973379 wgpy.cmd tools/worldgen/qa/junction_topview.py --region bialystok-pieczurki --out C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-pieczurki-s25\artifacts\bialystok-pieczurki/junctions
+seam-bialystok-bojary exit=0 seconds=149.3384986 wgpy.cmd tools/worldgen/qa/seams.py --tiles bialystok-pieczurki,bialystok-bojary --json C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-pieczurki-s25\artifacts\bialystok-pieczurki/seam-bialystok-bojary.json --md C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-pieczurki-s25\artifacts\bialystok-pieczurki/seam-bialystok-bojary.md
+gis exit=1 seconds=4217.0715132 wgpy.cmd -m pytest -q tests/gis --tb=short --continue-on-collection-errors
+check-route exit=0 seconds=2.4156552 wgpy.cmd C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-pieczurki-s25\artifacts\bialystok-pieczurki/local/tools/worldgen/roads/build_world.py --region bialystok-pieczurki --check-route
+build_world exit=0 seconds=3168.1072657 wgpy.cmd -u C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-pieczurki-s25\artifacts\bialystok-pieczurki/local/tools/worldgen/roads/build_world.py --region bialystok-pieczurki --context --refresh-restrictions
+export-route exit=0 seconds=13.5532314 wgpy.cmd C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-pieczurki-s25\artifacts\bialystok-pieczurki/local/scripts/export-route.py --region bialystok-pieczurki
+budgets exit=0 seconds=107.5294495 wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+report exit=0 seconds=12.6537089 wgpy.cmd tools/worldgen/qa_report.py --region bialystok-pieczurki
+obstacles exit=0 seconds=10.2711425 wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles bialystok-pieczurki --out C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-pieczurki-s25\artifacts\bialystok-pieczurki/route_obstacles.json
+closures exit=1 seconds=0.7030923 wgpy.cmd tools/worldgen/qa/edge_closures_check.py bialystok-pieczurki
+junctions exit=0 seconds=14.8631891 wgpy.cmd tools/worldgen/qa/junction_topview.py --region bialystok-pieczurki --out C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-pieczurki-s25\artifacts\bialystok-pieczurki/junctions
+seam-bialystok-bojary exit=0 seconds=221.2011403 wgpy.cmd tools/worldgen/qa/seams.py --tiles bialystok-pieczurki,bialystok-bojary --json C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-pieczurki-s25\artifacts\bialystok-pieczurki/seam-bialystok-bojary.json --md C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-pieczurki-s25\artifacts\bialystok-pieczurki/seam-bialystok-bojary.md
+gis-final exit=1 seconds=4626.2458668 wgpy.cmd -m pytest -q tests/gis --tb=short --continue-on-collection-errors

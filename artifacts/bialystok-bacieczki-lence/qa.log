@@ -1,0 +1,41 @@
+{
+ "terrain": {
+  "max": 159.75,
+  "mean": 134.593,
+  "min": 113.37,
+  "missing_samples": 0,
+  "slope_deg_p50": 3.28,
+  "slope_deg_p99": 22.48,
+  "route_ground_min_max_m": [
+   122.53,
+   126.75
+  ]
+ },
+ "buildings": {
+  "count": 227,
+  "height_source": {
+   "gugik_lod1_2024": 176,
+   "gugik_lod2_2017": 3,
+   "bdot10k_storeys": 24,
+   "osm_levels": 7,
+   "default": 17
+  },
+  "footprint_source": {
+   "bdot10k": 203,
+   "osm": 24
+  },
+  "roof_only": 0,
+  "lod1_minus_lod2_m": {
+   "n": 113,
+   "p10": -2.56,
+   "p50": -1.71,
+   "p90": -0.85
+  },
+  "height_m": {
+   "p50": 5.13,
+   "max": 9.74
+  }
+ }
+}
+[]
+{'bialystok-bacieczki-lence_hillshade_roads.png': 373212, 'bialystok-bacieczki-lence_buildings_height_source.png': 111429, 'bialystok-bacieczki-lence_roads_confidence.png': 102278}

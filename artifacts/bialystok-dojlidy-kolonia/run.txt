@@ -1,0 +1,50 @@
+wgpy -B tools/worldgen/wave_inputs.py artifacts/codex-bialystok-prep-s25/wejscia --tiles bialystok-dojlidy-kolonia --write
+index exit=0 2.0609226s
+wgpy -B tools/worldgen/build_region.py --region bialystok-dojlidy-kolonia --offline-index
+region exit=0 96.427804s
+wgpy -B tools/worldgen/roads/build_world.py --region bialystok-dojlidy-kolonia --check-route
+check exit=0 33.5317729s
+wgpy -B tools/worldgen/roads/build_world.py --region bialystok-dojlidy-kolonia --context --refresh-restrictions
+world exit=0 2324.8338693s
+wgpy -B scripts/export-route.py --region bialystok-dojlidy-kolonia
+export exit=0 5.2829004s
+wgpy -B tools/worldgen/qa_report.py --region bialystok-dojlidy-kolonia
+qa exit=0 10.4696686s
+wgpy -B tools/worldgen/qa/junction_topview.py --region bialystok-dojlidy-kolonia --out artifacts/bialystok-dojlidy-kolonia/junctions
+junction exit=1 1.8197773s
+wgpy -B tools/worldgen/qa/junction_topview.py --region bialystok-dojlidy-kolonia --out artifacts/bialystok-dojlidy-kolonia/junctions
+junction exit=0 17.4442064s
+wgpy -B tools/worldgen/qa/edge_closures_check.py bialystok-dojlidy-kolonia
+closures exit=1 0.5809276s
+wgpy -B tools/worldgen/qa/route_obstacles.py --tiles bialystok-dojlidy-kolonia --out artifacts/bialystok-dojlidy-kolonia/route_obstacles.json
+obstacles exit=0 8.2799298s
+wgpy -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+budgets exit=0 82.1354872s
+wgpy -B tools/worldgen/qa/seams.py --tiles bialystok-dojlidy-kolonia,bialystok-dojlidy --json artifacts/bialystok-dojlidy-kolonia/seam.json --md artifacts/bialystok-dojlidy-kolonia/seam.md
+seam exit=0 72.5357593s
+wgpy -B artifacts/bialystok-dojlidy-kolonia/yards.py
+yards exit=1 0.7021334s
+wgpy -B artifacts/bialystok-dojlidy-kolonia/yards.py
+yards exit=1 36.0086116s
+wgpy -B artifacts/bialystok-dojlidy-kolonia/yards.py
+yards exit=0 36.5092468s
+wgpy -B tools/worldgen/roads/build_world.py --region bialystok-dojlidy-kolonia --check-route
+check exit=0 54.7152682s
+wgpy -B tools/worldgen/roads/build_world.py --region bialystok-dojlidy-kolonia --context --refresh-restrictions
+world exit=0 2698.8417909s
+wgpy -B scripts/export-route.py --region bialystok-dojlidy-kolonia
+export exit=0 62.5644138s
+wgpy -B tools/worldgen/qa/junction_topview.py --region bialystok-dojlidy-kolonia --out artifacts/bialystok-dojlidy-kolonia/junctions
+junction exit=0 26.9938507s
+wgpy -B tools/worldgen/qa/edge_closures_check.py bialystok-dojlidy-kolonia
+closures exit=1 2.1623777s
+wgpy -B tools/worldgen/qa/route_obstacles.py --tiles bialystok-dojlidy-kolonia --out artifacts/bialystok-dojlidy-kolonia/route_obstacles.json
+obstacles exit=0 7.6537031s
+wgpy -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+budgets exit=0 139.4014005s
+wgpy -B tools/worldgen/qa/seams.py --tiles bialystok-dojlidy-kolonia,bialystok-dojlidy --json artifacts/bialystok-dojlidy-kolonia/seam.json --md artifacts/bialystok-dojlidy-kolonia/seam.md
+seam exit=0 95.0354705s
+wgpy -B -m pytest -q -rs tests/gis/test_seams_0224.py tests/gis/test_seam_z.py tests/gis/test_route_corridor.py tests/gis/test_route_connectivity.py tests/gis/test_stage_turn_restrictions.py
+gis exit=0 295.7759386s
+wgpy -B artifacts/bialystok-dojlidy-kolonia/surface.py --tiles bialystok-dojlidy-kolonia
+surface exit=0 4.7066974s

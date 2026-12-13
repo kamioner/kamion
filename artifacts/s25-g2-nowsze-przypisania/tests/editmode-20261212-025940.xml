@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-12 02:20:11Z" end-time="2026-12-12 02:20:12Z" duration="0,1170931">
+  <test-suite type="TestSuite" id="1000" name="Kamion" fullname="Kamion" runstate="Runnable" testcasecount="1963" result="Passed" start-time="2026-12-12 02:20:11Z" end-time="2026-12-12 02:20:12Z" duration="0.117093" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="3274" name="Game.Tests.EditMode.dll" fullname="C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-g2-nowsze-przypisania-s25/game/Library/ScriptAssemblies/Game.Tests.EditMode.dll" runstate="Runnable" testcasecount="1963" result="Passed" start-time="2026-12-12 02:20:11Z" end-time="2026-12-12 02:20:12Z" duration="0.100629" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="29204" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="3275" name="Game" fullname="Game" runstate="Runnable" testcasecount="1963" result="Passed" start-time="2026-12-12 02:20:12Z" end-time="2026-12-12 02:20:12Z" duration="0.091813" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3276" name="Tests" fullname="Game.Tests" runstate="Runnable" testcasecount="1963" result="Passed" start-time="2026-12-12 02:20:12Z" end-time="2026-12-12 02:20:12Z" duration="0.081724" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1444" name="FutureBindingsTests" fullname="Game.Tests.FutureBindingsTests" classname="Game.Tests.FutureBindingsTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-12 02:20:12Z" end-time="2026-12-12 02:20:12Z" duration="0.047245" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1446" name="BareBindingsMigrateOnce" fullname="Game.Tests.FutureBindingsTests.BareBindingsMigrateOnce" methodname="BareBindingsMigrateOnce" classname="Game.Tests.FutureBindingsTests" runstate="Runnable" seed="1391706662" result="Passed" start-time="2026-12-12 02:20:12Z" end-time="2026-12-12 02:20:12Z" duration="0.024583" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1445" name="FutureEnvelopeSurvivesTwoEdits" fullname="Game.Tests.FutureBindingsTests.FutureEnvelopeSurvivesTwoEdits" methodname="FutureEnvelopeSurvivesTwoEdits" classname="Game.Tests.FutureBindingsTests" runstate="Runnable" seed="878488585" result="Passed" start-time="2026-12-12 02:20:12Z" end-time="2026-12-12 02:20:12Z" duration="0.006112" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/matma/AppData/LocalLow/woogitsugames/Kamion\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

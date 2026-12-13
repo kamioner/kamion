@@ -6,7 +6,7 @@
 //   decision is fixed per window, frame after frame (no flicker); derivative noise is ~1e-4 m, so a window sits
 //   within reach of a lattice edge with p ~ 1e-4.
 // - Lit or dark: windows of one flat (6 m x one storey cell) switch together (P(window | flat lit) 0.75, stray rooms
-//   0.06); offices by floor (20 m cells), halls by 30 m cells; stairwells alone. Shares per class come from
+//   0.06); offices per window (ADR 0199 clock), halls by 30 m cells; stairwells alone. Shares per class come from
 //   NightWindows.cs (sun elevation), the switch-on is progressive (h < p x on): no checkerboard, no global pulse.
 // - Light: colour temperature per window (2700 / 3200 / 4000 K by class), luminance x 0.55-1.45 per window,
 //   x pane transmission (clear glass shows the room, net curtains glow, blinds / drapes mostly block and tint).
@@ -52,22 +52,27 @@ float3 KamionNwColour(float cls, float u)
 
 // Emitted display colour of one window pixel. anchor: window centre (object space); cls 1 flat, 2 stairwell,
 // 3 office, 4 hall (float); trn: pane transmission (0 frame / wall); cov: fabric coverage (tints by the albedo there).
-float3 KamionNightWindow(float3 anchor, float cls, float trn, float cov, float3 albedo)
+float3 KamionNightWindowEmission(float3 anchor, float cls, float trn, float cov, float3 albedo, float pane)
 {
     if (cls < 0.5 || trn <= 0.004) return 0;   // cls is a float: an int next to float math hits D3D11 X8000 (min-precision int)
     float3 w = floor(anchor);
     float hw = KamionNwHash(w, 1.0);
-    float p, inLit = 0.75, stray = 0.06;
-    float3 group = float3(6.0, 2.8, 6.0);
-    if (cls < 1.5) p = _KamionWindows.x;
-    else if (cls < 2.5) { p = _KamionWindows.w; group = float3(1.0, 1.0, 1.0); inLit = 1.0; stray = 0.0; }
-    else if (cls < 3.5) { p = _KamionWindows.y; group = float3(20.0, 3.3, 20.0); inLit = 0.85; stray = 0.04; }
-    else { p = _KamionWindows.z; group = float3(30.0, 6.0, 30.0); inLit = 0.8; stray = 0.0; }
-    // flat / floor lit with q so that the window share stays p: p = q inLit + (1 - q) stray
-    float q = saturate((p - stray) / max(inLit - stray, 1e-3));
-    float hg = KamionNwHash(floor(anchor / group), 2.0 + cls);
-    bool lit = hg < q ? hw < inLit : hw < stray * saturate(p * 4.0);
-    if (!lit) return 0;
+    // B-087: use the same object-space key as brightness and colour. At night the
+    // old floor/stray mixture also undershot the clock share (stray scaled after q).
+    if (cls == 3.0 && (pane <= 0.004 || hw >= _KamionWindows.y)) return 0;
+    if (cls != 3.0)
+    {
+        float p, inLit = 0.75, stray = 0.06;
+        float3 group = float3(6.0, 2.8, 6.0);
+        if (cls < 1.5) p = _KamionWindows.x;
+        else if (cls < 2.5) { p = _KamionWindows.w; group = float3(1.0, 1.0, 1.0); inLit = 1.0; stray = 0.0; }
+        else { p = _KamionWindows.z; group = float3(30.0, 6.0, 30.0); inLit = 0.8; stray = 0.0; }
+        // group lit with q so that the window share stays p: p = q inLit + (1 - q) stray
+        float q = saturate((p - stray) / max(inLit - stray, 1e-3));
+        float hg = KamionNwHash(floor(anchor / group), 2.0 + cls);
+        bool lit = hg < q ? hw < inLit : hw < stray * saturate(p * 4.0);
+        if (!lit) return 0;
+    }
     float3 c = KamionNwColour(cls, KamionNwHash(w, 7.0));
     float k = 0.55 + 0.9 * KamionNwHash(w, 9.0);
     // fabric in front of the lamp passes its own colour (red drapes glow red), normalised to luminance 1
@@ -75,5 +80,16 @@ float3 KamionNightWindow(float3 anchor, float cls, float trn, float cov, float3 
     float3 tint = lerp(float3(1, 1, 1), clamp(albedo / la, 0.0, 2.5), cov * 0.8);
     return c * tint * (trn * k * _KamionWindowsLum.x);
 }
+
+#if defined(_NIGHTWIN)
+// WorldPBR declares the textures after this include. Expand at its call site,
+// where auv, ts (ID grid) and farRows are available. Both transmission maps
+// have twice the ID resolution. Keep filtered light, veto opaque office texels.
+#define KAMION_NW_PANE_TX int2(auv * (2.0 * ts.zw))
+#define KamionNightWindow(anchor, cls, trn, cov, albedo) \
+    KamionNightWindowEmission(anchor, cls, trn, cov, albedo, (cls) == 3.0 ? \
+        (farRows ? LOAD_TEXTURE2D(_KamionNightFarT, KAMION_NW_PANE_TX).r \
+                 : LOAD_TEXTURE2D(_KamionNightAtlasT, KAMION_NW_PANE_TX).r) : 1.0)
+#endif
 
 #endif

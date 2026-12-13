@@ -8,7 +8,7 @@ Layers:
                 door=loading_dock, amenity=fuel, etc. (nodes)
 
 The parsed result is cached as GeoParquet-free pickles in Data/raw/derived/ (gitignored)
-keyed by the extract sha256, so re-runs are fast and deterministic.
+keyed by extract SHA, parser version, road/building tags and bbox.
 """
 
 from __future__ import annotations
@@ -60,6 +60,12 @@ CACHE_DIR = REPO_ROOT / "Data" / "raw" / "derived"
 def _in_bbox(lon: float, lat: float) -> bool:
     x0, y0, x1, y1 = BBOX_WGS84
     return x0 <= lon <= x1 and y0 <= lat <= y1
+
+
+# Bump when selection rules (including POINT_KEYS and AREA_KEYS_LANDUSE),
+# geometry handling or output fields change for any layer. Road/building
+# tag lists and bbox already have their own cache key components.
+PARSE_VERSION = 1
 
 
 def _parse(pbf: Path) -> dict[str, list[dict]]:
@@ -139,7 +145,7 @@ def load_layers() -> dict[str, gpd.GeoDataFrame]:
     # the kept tag list is part of the key (ADR 0069 added destination:ref; a stale pickle silently dropped it)
     tags_key = hashlib.sha1(repr((ROAD_TAGS, BUILDING_TAGS) if BUILDING_TAGS else ROAD_TAGS).encode()).hexdigest()[:8]
     bbox_key = hashlib.sha1(repr(BBOX_WGS84).encode()).hexdigest()[:8]
-    cache = CACHE_DIR / f"bialystok_layers_{sha[:16]}_{tags_key}_{bbox_key}.pkl"
+    cache = CACHE_DIR / f"bialystok_layers_{sha[:16]}_{tags_key}_{bbox_key}_v{PARSE_VERSION}.pkl"
     if cache.exists():
         raw = pickle.loads(cache.read_bytes())
     else:

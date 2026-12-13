@@ -10,6 +10,62 @@ namespace Game.Tests
     public class LightPostPolicyTests
     {
         [Test]
+        public void CameraReplacementReappliesSkyAndOutputDitherIndependentlyOfMsaa()
+        {
+            const string sky = "_KamionSkyDitherOff";
+            float previousSky = Shader.GetGlobalFloat(sky);
+            var msaa = RenderOverrides.Msaa;
+            var output = RenderOverrides.Dither;
+            var preLut = RenderOverrides.SkyDither;
+            var first = new GameObject("First").AddComponent<Camera>();
+            var next = new GameObject("Replacement").AddComponent<Camera>();
+            try
+            {
+                var high = QualityProfile.Defaults().Single(t => t.name == "High");
+                var low = QualityProfile.Defaults().Single(t => t.name == "Low");
+                var pc = PcGraphicsTiers.Overlay(high);
+                Assert.AreEqual(UpscalingFilterSelection.Auto, pc.upscalingFilter);
+                Assert.AreEqual(4, pc.msaa);
+
+                void Check(Camera camera, QualityProfile.Tier tier, bool final, float skyOff, bool allowMsaa)
+                {
+                    QualityProfileApplier.ApplyCameraAndSky(RenderOverrides.ApplyTo(tier), camera);
+                    var data = camera.GetUniversalAdditionalCameraData();
+                    Assert.AreEqual(final, data.dithering);
+                    Assert.AreEqual(skyOff, Shader.GetGlobalFloat(sky));
+                    Assert.AreEqual(allowMsaa, camera.allowMSAA);
+                    Assert.AreEqual(AntialiasingMode.None, data.antialiasing);
+                }
+
+                RenderOverrides.Msaa = null;
+                RenderOverrides.Dither = RenderOverrides.SkyDither = null;
+                Check(first, pc, true, 1f, true);
+                RenderOverrides.Msaa = 1;
+                Check(first, pc, true, 1f, false);
+                RenderOverrides.Msaa = null;
+                RenderOverrides.Dither = false;
+                Check(first, pc, false, 1f, true);
+                RenderOverrides.Dither = null;
+                RenderOverrides.SkyDither = true;
+                Check(first, pc, true, 0f, true);
+                RenderOverrides.SkyDither = null;
+                Check(next, low, false, 0f, true);
+                Check(next, pc, true, 1f, true);
+                Check(next, high, false, 1f, true);
+                Check(next, PcGraphicsTiers.Overlay(low), true, 1f, true);
+            }
+            finally
+            {
+                RenderOverrides.Msaa = msaa;
+                RenderOverrides.Dither = output;
+                RenderOverrides.SkyDither = preLut;
+                Shader.SetGlobalFloat(sky, previousSky);
+                Object.DestroyImmediate(first.gameObject);
+                Object.DestroyImmediate(next.gameObject);
+            }
+        }
+
+        [Test]
         public void LowSunFilterOptInIsRestrictedToHighAndResetsForOtherPresets()
         {
             var lowSun = LightingPreset.CreateLowSun();

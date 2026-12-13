@@ -1,0 +1,1443 @@
+{
+  "bbox": [
+    779019,
+    597247,
+    781067,
+    599295
+  ],
+  "origin": {
+    "x": 780043,
+    "y": 598271,
+    "z": 143.09,
+    "note": "floating-origin anchor: Unity (0,0,0) = this point; z = NMT height at the point (EVRF2007)"
+  },
+  "terrain_bytes": 8396802,
+  "ortho_bytes": 17485536,
+  "ortho_sha256": "b6ad22b63e582db4027ae0685032b0b784a8f400ca8b7562abd5428b7101636a",
+  "verified_products": {
+    "buildings.geojson": "df1e718276ac9cbb4175f00b79e70d38ee6f3fc3d625172dc5cf09c2a84da713",
+    "heightmap.r16 (not in git)": "08569622500506f2a6aac47d4fc22fc458ddcb92460d21acf55571d9084992ca",
+    "ortho.json": "fa47c5fac0e3308d396213aef8bd73cfe07466c056ddfb6dbf590753d98a13a0",
+    "region.yaml": "7555dbbdba3793ffda41dbdbeb21b791cc12101a6f86750ac51ea1f6d945fe5e",
+    "roads.graph.json": "ef1e677a2a9741a62b08f1d7b515676473a1d89033d1c6ed7b19657b658135dd",
+    "terrain.json": "94cfb977cb34ff8b6007234b6fc236460784e8d424caae1490dff054d83d6392"
+  },
+  "nodes": 217,
+  "edges": 220,
+  "buildings": 584,
+  "seams": {
+    "W": [
+      {
+        "edge": "w207984398:13299400853-3119279116",
+        "endpoint": "to",
+        "way": 207984398,
+        "xy": [
+          779019.0,
+          599109.695
+        ],
+        "z_nmt": 124.29,
+        "name": "Nadawki",
+        "highway": "residential",
+        "lanes": 2,
+        "width": 6.0,
+        "oneway": "no"
+      }
+    ],
+    "S": [
+      {
+        "edge": "w672184936:6480661782-6480661795",
+        "endpoint": "to",
+        "way": 672184936,
+        "xy": [
+          779715.216,
+          597247.0
+        ],
+        "z_nmt": 152.83,
+        "name": "Władysława Wysockiego",
+        "highway": "tertiary",
+        "lanes": 1,
+        "width": 6.0,
+        "oneway": "yes"
+      },
+      {
+        "edge": "w634965587:391997400-2256003599",
+        "endpoint": "from",
+        "way": 634965587,
+        "xy": [
+          779723.965,
+          597247.0
+        ],
+        "z_nmt": 152.65,
+        "name": "Władysława Wysockiego",
+        "highway": "tertiary",
+        "lanes": 2,
+        "width": 6.0,
+        "oneway": "yes"
+      },
+      {
+        "edge": "w264218019:2562640043-10914307285",
+        "endpoint": "to",
+        "way": 264218019,
+        "xy": [
+          779902.308,
+          597247.0
+        ],
+        "z_nmt": 150.08,
+        "name": "Bolesława Krzywoustego",
+        "highway": "secondary",
+        "lanes": 2,
+        "width": 7.0,
+        "oneway": "yes"
+      },
+      {
+        "edge": "w1174569458:9706906600-2562640077",
+        "endpoint": "from",
+        "way": 1174569458,
+        "xy": [
+          779920.056,
+          597247.0
+        ],
+        "z_nmt": 150.22,
+        "name": "Bolesława Krzywoustego",
+        "highway": "secondary",
+        "lanes": 2,
+        "width": 7.0,
+        "oneway": "yes"
+      },
+      {
+        "edge": "w231618930:2206439870-2201574633",
+        "endpoint": "from",
+        "way": 231618930,
+        "xy": [
+          779933.858,
+          597247.0
+        ],
+        "z_nmt": 149.01,
+        "name": null,
+        "highway": "service",
+        "lanes": 2,
+        "width": 4.5,
+        "oneway": "no"
+      },
+      {
+        "edge": "w264218021:2177245834-322526657",
+        "endpoint": "from",
+        "way": 264218021,
+        "xy": [
+          780035.337,
+          597247.0
+        ],
+        "z_nmt": 148.4,
+        "name": "Rycerska",
+        "highway": "residential",
+        "lanes": 2,
+        "width": 5.8,
+        "oneway": "no"
+      },
+      {
+        "edge": "w319619514:322526719-2177245834",
+        "endpoint": "to",
+        "way": 319619514,
+        "xy": [
+          780041.157,
+          597247.0
+        ],
+        "z_nmt": 148.25,
+        "name": "Czerwonego Kapturka",
+        "highway": "residential",
+        "lanes": 2,
+        "width": 5.0,
+        "oneway": "no"
+      },
+      {
+        "edge": "w264218020:322526719-322526730",
+        "endpoint": "to",
+        "way": 264218020,
+        "xy": [
+          780313.489,
+          597247.0
+        ],
+        "z_nmt": 147.93,
+        "name": "Krasnoludków",
+        "highway": "residential",
+        "lanes": 2,
+        "width": 5.0,
+        "oneway": "no"
+      },
+      {
+        "edge": "w319619514:322526716-322526719",
+        "endpoint": "from",
+        "way": 319619514,
+        "xy": [
+          780345.813,
+          597247.0
+        ],
+        "z_nmt": 147.12,
+        "name": "Czerwonego Kapturka",
+        "highway": "residential",
+        "lanes": 2,
+        "width": 5.0,
+        "oneway": "no"
+      },
+      {
+        "edge": "w544184633:5260478025-322526716",
+        "endpoint": "to",
+        "way": 544184633,
+        "xy": [
+          780371.424,
+          597247.0
+        ],
+        "z_nmt": 146.66,
+        "name": "Rumcajsa",
+        "highway": "residential",
+        "lanes": 2,
+        "width": 5.0,
+        "oneway": "no"
+      },
+      {
+        "edge": "w35002092:410541109-410541110",
+        "endpoint": "from",
+        "way": 35002092,
+        "xy": [
+          780425.078,
+          597247.0
+        ],
+        "z_nmt": 145.09,
+        "name": "Cypiska",
+        "highway": "residential",
+        "lanes": 2,
+        "width": 4.5,
+        "oneway": "no"
+      },
+      {
+        "edge": "w35002091:410541107-410541108",
+        "endpoint": "from",
+        "way": 35002091,
+        "xy": [
+          780484.313,
+          597247.0
+        ],
+        "z_nmt": 143.07,
+        "name": "Hanki",
+        "highway": "residential",
+        "lanes": 2,
+        "width": 4.5,
+        "oneway": "no"
+      },
+      {
+        "edge": "w35002090:391997394-410541106",
+        "endpoint": "from",
+        "way": 35002090,
+        "xy": [
+          780538.139,
+          597247.0
+        ],
+        "z_nmt": 145.45,
+        "name": "Gościnna",
+        "highway": "residential",
+        "lanes": 2,
+        "width": 5.0,
+        "oneway": "no"
+      },
+      {
+        "edge": "w210008059:2201574607-2201574610",
+        "endpoint": "to",
+        "way": 210008059,
+        "xy": [
+          780820.487,
+          597247.0
+        ],
+        "z_nmt": 143.46,
+        "name": "Obłoków",
+        "highway": "residential",
+        "lanes": 2,
+        "width": 5.0,
+        "oneway": "no"
+      },
+      {
+        "edge": "w210008059:2201574621-2201574607",
+        "endpoint": "from",
+        "way": 210008059,
+        "xy": [
+          780827.956,
+          597247.0
+        ],
+        "z_nmt": 143.42,
+        "name": "Obłoków",
+        "highway": "residential",
+        "lanes": 2,
+        "width": 4.0,
+        "oneway": "no"
+      },
+      {
+        "edge": "w264218030:2698863762-13198533006",
+        "endpoint": "to",
+        "way": 264218030,
+        "xy": [
+          780869.001,
+          597247.0
+        ],
+        "z_nmt": 143.5,
+        "name": null,
+        "highway": "service",
+        "lanes": 2,
+        "width": null,
+        "oneway": "no"
+      },
+      {
+        "edge": "w249686131:11361595611-11880926658",
+        "endpoint": "to",
+        "way": 249686131,
+        "xy": [
+          780989.175,
+          597247.0
+        ],
+        "z_nmt": 146.87,
+        "name": "Władysława Raginisa",
+        "highway": "secondary",
+        "lanes": 2,
+        "width": 7.0,
+        "oneway": "yes"
+      },
+      {
+        "edge": "w1225165147:11361595592-12254822599",
+        "endpoint": "from",
+        "way": 1225165147,
+        "xy": [
+          781007.582,
+          597247.0
+        ],
+        "z_nmt": 147.3,
+        "name": "Władysława Raginisa",
+        "highway": "secondary",
+        "lanes": 2,
+        "width": 7.0,
+        "oneway": "yes"
+      }
+    ],
+    "E": [
+      {
+        "edge": "w1328547583:12254822599-11361595598",
+        "endpoint": "to",
+        "way": 1328547583,
+        "xy": [
+          781067.0,
+          597297.561
+        ],
+        "z_nmt": 150.32,
+        "name": "Władysława Raginisa",
+        "highway": "secondary",
+        "lanes": 2,
+        "width": 7.0,
+        "oneway": "yes"
+      },
+      {
+        "edge": "w249686131:11361595611-11880926658",
+        "endpoint": "from",
+        "way": 249686131,
+        "xy": [
+          781067.0,
+          597313.216
+        ],
+        "z_nmt": 150.62,
+        "name": "Władysława Raginisa",
+        "highway": "secondary",
+        "lanes": 2,
+        "width": 7.0,
+        "oneway": "yes"
+      },
+      {
+        "edge": "w207883160:11361595624-2181267683",
+        "endpoint": "from",
+        "way": 207883160,
+        "xy": [
+          781067.0,
+          597363.464
+        ],
+        "z_nmt": 150.73,
+        "name": "Uśmiechu",
+        "highway": "residential",
+        "lanes": 2,
+        "width": 7.0,
+        "oneway": "no"
+      },
+      {
+        "edge": "w207883155:2181267758-2181267683",
+        "endpoint": "from",
+        "way": 207883155,
+        "xy": [
+          781067.0,
+          597383.809
+        ],
+        "z_nmt": 150.69,
+        "name": "Róży Wiatrów",
+        "highway": "residential",
+        "lanes": 2,
+        "width": 5.0,
+        "oneway": "no"
+      },
+      {
+        "edge": "w210362451:2181267698-2204409984",
+        "endpoint": "to",
+        "way": 210362451,
+        "xy": [
+          781067.0,
+          597459.922
+        ],
+        "z_nmt": 152.12,
+        "name": "Kameralna",
+        "highway": "residential",
+        "lanes": 2,
+        "width": 3.0,
+        "oneway": "no"
+      },
+      {
+        "edge": "w1035757089:2181267763-2181267752",
+        "endpoint": "to",
+        "way": 1035757089,
+        "xy": [
+          781067.0,
+          597535.854
+        ],
+        "z_nmt": 152.5,
+        "name": "Dyngusowa",
+        "highway": "residential",
+        "lanes": 2,
+        "width": null,
+        "oneway": "no"
+      },
+      {
+        "edge": "w207883142:2181267760-2181267779",
+        "endpoint": "from",
+        "way": 207883142,
+        "xy": [
+          781067.0,
+          597615.78
+        ],
+        "z_nmt": 154.88,
+        "name": "Gwiazdkowa",
+        "highway": "residential",
+        "lanes": 2,
+        "width": null,
+        "oneway": "no"
+      },
+      {
+        "edge": "w207883157:4427723332-2181267801",
+        "endpoint": "to",
+        "way": 207883157,
+        "xy": [
+          781067.0,
+          597676.669
+        ],
+        "z_nmt": 154.89,
+        "name": "Skrajna",
+        "highway": "residential",
+        "lanes": 2,
+        "width": 4.0,
+        "oneway": "no"
+      },
+      {
+        "edge": "w207883151:2181267814-7099557068",
+        "endpoint": "from",
+        "way": 207883151,
+        "xy": [
+          781067.0,
+          597747.286
+        ],
+        "z_nmt": 156.42,
+        "name": "Ogrodowa",
+        "highway": "residential",
+        "lanes": 2,
+        "width": 4.0,
+        "oneway": "no"
+      },
+      {
+        "edge": "w453368663:14130837627-4501087657",
+        "endpoint": "to",
+        "way": 453368663,
+        "xy": [
+          781067.0,
+          597807.615
+        ],
+        "z_nmt": 153.89,
+        "name": null,
+        "highway": "service",
+        "lanes": 2,
+        "width": null,
+        "oneway": "no"
+      },
+      {
+        "edge": "w1035757091:9542905789-5849968535",
+        "endpoint": "to",
+        "way": 1035757091,
+        "xy": [
+          781067.0,
+          597889.074
+        ],
+        "z_nmt": 151.27,
+        "name": null,
+        "highway": "residential",
+        "lanes": 2,
+        "width": null,
+        "oneway": "no"
+      },
+      {
+        "edge": "w760052168:7100126434-7100126435",
+        "endpoint": "from",
+        "way": 760052168,
+        "xy": [
+          781067.0,
+          598084.403
+        ],
+        "z_nmt": 138.75,
+        "name": null,
+        "highway": "residential",
+        "lanes": 2,
+        "width": null,
+        "oneway": "no"
+      }
+    ],
+    "N": [
+      {
+        "edge": "w41532612:2244464482-770181552",
+        "endpoint": "to",
+        "way": 41532612,
+        "xy": [
+          779768.776,
+          599295.0
+        ],
+        "z_nmt": 120.85,
+        "name": "Białostocka",
+        "highway": "secondary",
+        "lanes": 2,
+        "width": 8.0,
+        "oneway": "no"
+      },
+      {
+        "edge": "w760066857:7100261647-3099134087",
+        "endpoint": "from",
+        "way": 760066857,
+        "xy": [
+          780845.126,
+          599295.0
+        ],
+        "z_nmt": 120.44,
+        "name": "Stawowa",
+        "highway": "residential",
+        "lanes": 2,
+        "width": null,
+        "oneway": "no"
+      }
+    ]
+  },
+  "seam_counts": {
+    "W": 1,
+    "S": 18,
+    "E": 12,
+    "N": 2
+  },
+  "dw676": [
+    {
+      "attrs": {
+        "design_clearance_m": {
+          "conf": "low",
+          "src": "default",
+          "v": 4.5
+        },
+        "highway": {
+          "conf": "high",
+          "src": "osm",
+          "v": "secondary"
+        },
+        "lanes": {
+          "conf": "high",
+          "src": "osm",
+          "v": 2
+        },
+        "maxspeed": {
+          "conf": "high",
+          "src": "osm",
+          "v": 50
+        },
+        "name": {
+          "conf": "high",
+          "src": "osm",
+          "v": "Władysława Raginisa"
+        },
+        "oneway": {
+          "conf": "high",
+          "src": "osm",
+          "v": "yes"
+        },
+        "ref": {
+          "conf": "high",
+          "src": "osm",
+          "v": "676"
+        },
+        "surface": {
+          "conf": "high",
+          "src": "osm",
+          "v": "asphalt"
+        },
+        "turn:lanes": {
+          "conf": "low",
+          "src": "default",
+          "v": null
+        },
+        "width": {
+          "conf": "medium",
+          "src": "bdot10k",
+          "v": 7.0
+        }
+      },
+      "bdot10k": {
+        "dist_m": 0.2,
+        "klasa": "droga główna",
+        "lokalny_id": "8037ed9e-a825-11ef-9a45-1866da21c735",
+        "material": "masa bitumiczna",
+        "width_m": 7.0
+      },
+      "clipped": true,
+      "from": "Bw1225165147:11361595592-12254822599:0s",
+      "geometry": [
+        [
+          781007.582,
+          597247.0
+        ],
+        [
+          781024.787,
+          597261.356
+        ]
+      ],
+      "id": "w1225165147:11361595592-12254822599",
+      "length_m": 22.408,
+      "low_confidence": [
+        "design_clearance_m",
+        "turn:lanes"
+      ],
+      "osm_way": 1225165147,
+      "to": "n12254822599"
+    },
+    {
+      "attrs": {
+        "design_clearance_m": {
+          "conf": "low",
+          "src": "default",
+          "v": 4.5
+        },
+        "highway": {
+          "conf": "high",
+          "src": "osm",
+          "v": "secondary"
+        },
+        "lanes": {
+          "conf": "high",
+          "src": "osm",
+          "v": 2
+        },
+        "maxspeed": {
+          "conf": "high",
+          "src": "osm",
+          "v": 50
+        },
+        "name": {
+          "conf": "high",
+          "src": "osm",
+          "v": "Władysława Raginisa"
+        },
+        "oneway": {
+          "conf": "high",
+          "src": "osm",
+          "v": "yes"
+        },
+        "ref": {
+          "conf": "high",
+          "src": "osm",
+          "v": "676"
+        },
+        "surface": {
+          "conf": "high",
+          "src": "osm",
+          "v": "asphalt"
+        },
+        "turn:lanes": {
+          "conf": "high",
+          "src": "osm",
+          "v": "through;left|through;right"
+        },
+        "width": {
+          "conf": "medium",
+          "src": "bdot10k",
+          "v": 7.0
+        }
+      },
+      "bdot10k": {
+        "dist_m": 0.68,
+        "klasa": "droga główna",
+        "lokalny_id": "8037ed9e-a825-11ef-9a45-1866da21c735",
+        "material": "masa bitumiczna",
+        "width_m": 7.0
+      },
+      "clipped": true,
+      "from": "n12254822599",
+      "geometry": [
+        [
+          781024.787,
+          597261.356
+        ],
+        [
+          781064.421,
+          597295.571
+        ],
+        [
+          781067.0,
+          597297.561
+        ]
+      ],
+      "id": "w1328547583:12254822599-11361595598",
+      "length_m": 55.617,
+      "low_confidence": [
+        "design_clearance_m"
+      ],
+      "osm_way": 1328547583,
+      "to": "Bw1328547583:12254822599-11361595598:0e"
+    },
+    {
+      "attrs": {
+        "design_clearance_m": {
+          "conf": "low",
+          "src": "default",
+          "v": 4.5
+        },
+        "destination": {
+          "conf": "high",
+          "src": "osm",
+          "v": "Centrum"
+        },
+        "highway": {
+          "conf": "high",
+          "src": "osm",
+          "v": "secondary"
+        },
+        "lanes": {
+          "conf": "high",
+          "src": "osm",
+          "v": 2
+        },
+        "maxspeed": {
+          "conf": "high",
+          "src": "osm",
+          "v": 50
+        },
+        "name": {
+          "conf": "high",
+          "src": "osm",
+          "v": "Władysława Raginisa"
+        },
+        "oneway": {
+          "conf": "high",
+          "src": "osm",
+          "v": "yes"
+        },
+        "ref": {
+          "conf": "high",
+          "src": "osm",
+          "v": "676"
+        },
+        "surface": {
+          "conf": "high",
+          "src": "osm",
+          "v": "asphalt"
+        },
+        "turn:lanes": {
+          "conf": "low",
+          "src": "default",
+          "v": null
+        },
+        "width": {
+          "conf": "medium",
+          "src": "bdot10k",
+          "v": 7.0
+        }
+      },
+      "bdot10k": {
+        "dist_m": 0.14,
+        "klasa": "droga główna",
+        "lokalny_id": "8037c693-a825-11ef-8103-1866da21c735",
+        "material": "masa bitumiczna",
+        "width_m": 7.0
+      },
+      "clipped": true,
+      "from": "Bw249686131:11361595611-11880926658:0s",
+      "geometry": [
+        [
+          781067.0,
+          597313.216
+        ],
+        [
+          781033.14,
+          597284.295
+        ],
+        [
+          780994.234,
+          597251.25
+        ],
+        [
+          780989.175,
+          597247.0
+        ]
+      ],
+      "id": "w249686131:11361595611-11880926658",
+      "length_m": 102.182,
+      "low_confidence": [
+        "design_clearance_m",
+        "turn:lanes"
+      ],
+      "osm_way": 249686131,
+      "to": "Bw249686131:11361595611-11880926658:0e"
+    }
+  ],
+  "neighbors": {
+    "bialystok-wygoda": {
+      "graph": true,
+      "terrain": true,
+      "ortho": true
+    },
+    "dw676-suprasl-02": {
+      "graph": false,
+      "terrain": false,
+      "ortho": false
+    },
+    "dk8-wasilkow-01": {
+      "graph": true,
+      "terrain": true,
+      "ortho": true
+    }
+  },
+  "rondo": {
+    "way": 513377576,
+    "bounds": [
+      781470.1917856205,
+      597610.2512090765,
+      781495.7812118747,
+      597617.1183368871
+    ],
+    "distance_to_east_seam_m": 403.1917856205255,
+    "intersection_with_tile_m": 0.0,
+    "lane_tags": {
+      "lanes": "2",
+      "junction": "roundabout",
+      "turn:lanes": "through|right"
+    },
+    "roundabouts_within_120m_of_seam": [
+      {
+        "way": 1316349874,
+        "east_seam_m": 13.337476943037473,
+        "bounds": [
+          781080.337476943,
+          597312.912889814,
+          781095.1438440211,
+          597330.6111145038
+        ]
+      },
+      {
+        "way": 1324881300,
+        "east_seam_m": 28.514449637383223,
+        "bounds": [
+          781095.5144496374,
+          597329.2893031482,
+          781111.7301195416,
+          597344.291954278
+        ]
+      },
+      {
+        "way": 1324881301,
+        "east_seam_m": 28.14384402113501,
+        "bounds": [
+          781095.1438440211,
+          597312.912889814,
+          781111.7301195416,
+          597329.2893031482
+        ]
+      },
+      {
+        "way": 1324881305,
+        "east_seam_m": 13.391180065460503,
+        "bounds": [
+          781080.3911800655,
+          597330.6111145038,
+          781095.5144496374,
+          597344.291954278
+        ]
+      }
+    ],
+    "touching_ways": [
+      513377576,
+      513377578,
+      671106594,
+      671106596,
+      939390993,
+      939390994
+    ],
+    "ortho_sources": [
+      "Data\\raw\\gugik\\gugik-orto-2024-rgb-0p25-bialystok-industrial-c\\81427_1393375_N-34-107-A-d-3-4.tif",
+      "Data\\raw\\gugik\\gugik-orto-2022-rgb-0p25-bialystok-wygoda\\76751_1151576_N-34-107-A-d-4-3.tif",
+      "Data\\raw\\gugik\\gugik-orto-2024-rgb-0p25-bialystok-bojary\\81427_1393447_N-34-107-C-b-1-2.tif",
+      "Data\\raw\\gugik\\gugik-orto-2024-rgb-0p25-bialystok-bojary\\81427_1393450_N-34-107-C-b-2-1.tif",
+      "C:\\Users\\matma\\Documents\\Claude\\kamion\\Data\\raw\\gugik\\gugik-orto-2024-rgb-0p25-d67-etap4\\81427_1393379_N-34-107-A-d-4-4.tif",
+      "C:\\Users\\matma\\Documents\\Claude\\kamion\\Data\\raw\\gugik\\gugik-orto-2024-rgb-0p25-d67-etap4\\81427_1393451_N-34-107-C-b-2-2.tif"
+    ]
+  },
+  "plac": {
+    "way": 236399421,
+    "landuse": "industrial",
+    "area_in_tile_m2": 186941.19290841036,
+    "possible_access": [
+      {
+        "edge": "w1378347592:3665963539-3665963542",
+        "highway": "service",
+        "service": null,
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 27.62
+      },
+      {
+        "edge": "w1378347593:2229796550-3665966708",
+        "highway": "service",
+        "service": null,
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 24.67
+      },
+      {
+        "edge": "w1378347594:3665963539-3665963542",
+        "highway": "service",
+        "service": null,
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 22.5
+      },
+      {
+        "edge": "w1378347594:3665963542-2229796550",
+        "highway": "service",
+        "service": null,
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 15.8
+      },
+      {
+        "edge": "w1378347595:2229796426-2229796550",
+        "highway": "service",
+        "service": null,
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 39.04
+      },
+      {
+        "edge": "w1378347596:2229796426-3665963539",
+        "highway": "service",
+        "service": null,
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 20.41
+      },
+      {
+        "edge": "w213244857:6480782870-2229796426",
+        "highway": "service",
+        "service": null,
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 43.56
+      },
+      {
+        "edge": "w229271472:2378951388-2378951390",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 38.54
+      },
+      {
+        "edge": "w229271472:2378951390-2378951392",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 94.9
+      },
+      {
+        "edge": "w229271472:2378951392-2378951396",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 116.41
+      },
+      {
+        "edge": "w229271473:2378951392-8410124153",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 37.57
+      },
+      {
+        "edge": "w229271473:2378951397-2378951399",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 137.58
+      },
+      {
+        "edge": "w229271473:2378951399-8410124175",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 15.93
+      },
+      {
+        "edge": "w229271473:2378951400-2378951392",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 135.32
+      },
+      {
+        "edge": "w229271473:8410124153-2378951397",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 31.5
+      },
+      {
+        "edge": "w229271473:8410124175-8410124187",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 22.17
+      },
+      {
+        "edge": "w229271473:8410124187-2378951400",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 37.09
+      },
+      {
+        "edge": "w229271474:2378951400-2378951404",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 152.18
+      },
+      {
+        "edge": "w229271474:2378951404-2378951405",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 50.88
+      },
+      {
+        "edge": "w229271474:2378951405-2378951390",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 77.56
+      },
+      {
+        "edge": "w266102519:2716922235-2716922299",
+        "highway": "service",
+        "service": null,
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 7.13
+      },
+      {
+        "edge": "w275335215:2799748502-2799748507",
+        "highway": "service",
+        "service": null,
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 39.03
+      },
+      {
+        "edge": "w275335215:2799748507-2799748510",
+        "highway": "service",
+        "service": null,
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 78.78
+      },
+      {
+        "edge": "w275335215:2799748508-2799748504",
+        "highway": "service",
+        "service": null,
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 8.59
+      },
+      {
+        "edge": "w275335215:2799748510-2799748508",
+        "highway": "service",
+        "service": null,
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 54.55
+      },
+      {
+        "edge": "w275335216:2799748400-2799748510",
+        "highway": "service",
+        "service": null,
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 52.03
+      },
+      {
+        "edge": "w275335218:2799748529-2799748524",
+        "highway": "service",
+        "service": null,
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 87.52
+      },
+      {
+        "edge": "w275335219:2799748399-2799748400",
+        "highway": "service",
+        "service": null,
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 24.77
+      },
+      {
+        "edge": "w275335219:2799748400-2799748501",
+        "highway": "service",
+        "service": null,
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 21.38
+      },
+      {
+        "edge": "w275335220:6480782855-6480782856",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 65.68
+      },
+      {
+        "edge": "w275335220:6480782856-2799748519",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 321.5
+      },
+      {
+        "edge": "w275335221:2799748507-2799748514",
+        "highway": "service",
+        "service": null,
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 22.25
+      },
+      {
+        "edge": "w275335221:2799748514-2799748514",
+        "highway": "service",
+        "service": null,
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 235.59
+      },
+      {
+        "edge": "w275335222:2799748524-2799748519",
+        "highway": "service",
+        "service": null,
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 162.82
+      },
+      {
+        "edge": "w275335222:2799748528-2799748524",
+        "highway": "service",
+        "service": null,
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 87.15
+      },
+      {
+        "edge": "w362255869:2229796426-2229796550",
+        "highway": "service",
+        "service": null,
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 43.38
+      },
+      {
+        "edge": "w545307309:5270454800-5270454799",
+        "highway": "service",
+        "service": "driveway",
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 50.63
+      },
+      {
+        "edge": "w690707303:6480668515-6480668514",
+        "highway": "service",
+        "service": null,
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 6.03
+      },
+      {
+        "edge": "w690716730:2799748519-2799748508",
+        "highway": "service",
+        "service": null,
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 35.41
+      },
+      {
+        "edge": "w690716731:6480782873-6480782872",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 45.35
+      },
+      {
+        "edge": "w690716731:6480782874-6480782873",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 37.66
+      },
+      {
+        "edge": "w690716732:6480661824-8410124199",
+        "highway": "service",
+        "service": null,
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 25.35
+      },
+      {
+        "edge": "w690716732:8410124199-2378951388",
+        "highway": "service",
+        "service": null,
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 23.53
+      },
+      {
+        "edge": "w690716734:6480782856-6480782850",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 93.85
+      },
+      {
+        "edge": "w690716736:6480782874-6480782867",
+        "highway": "service",
+        "service": null,
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 39.67
+      },
+      {
+        "edge": "w690716737:6480782870-6480782868",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 70.22
+      },
+      {
+        "edge": "w690716738:6480782868-6480782871",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 28.08
+      },
+      {
+        "edge": "w690716738:6480782873-6480782868",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 60.46
+      },
+      {
+        "edge": "w690716739:2716922266-2716922299",
+        "highway": "service",
+        "service": null,
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 2.69
+      },
+      {
+        "edge": "w690716739:2716922299-6480782874",
+        "highway": "service",
+        "service": null,
+        "access": null,
+        "hgv": null,
+        "name": null,
+        "inside_m": 26.41
+      },
+      {
+        "edge": "w905615467:2378951397-8410124130",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 77.9
+      },
+      {
+        "edge": "w905615469:2378951404-8410124145",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 27.91
+      },
+      {
+        "edge": "w905615470:2378951405-8410124146",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 80.57
+      },
+      {
+        "edge": "w905615471:8410124153-8410124152",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 29.58
+      },
+      {
+        "edge": "w905615473:2378951399-8410124161",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 19.26
+      },
+      {
+        "edge": "w905615474:8410124175-2378951399",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 54.38
+      },
+      {
+        "edge": "w905615475:8410124178-8410124176",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 21.33
+      },
+      {
+        "edge": "w905615476:8410124178-8410124179",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 10.26
+      },
+      {
+        "edge": "w905615476:8410124187-8410124178",
+        "highway": "service",
+        "service": null,
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 68.09
+      },
+      {
+        "edge": "w905615478:8410124199-8410124197",
+        "highway": "service",
+        "service": "driveway",
+        "access": "private",
+        "hgv": null,
+        "name": null,
+        "inside_m": 26.52
+      }
+    ]
+  },
+  "ortho_empty_pixels": {
+    "szwy-raginisa-osm-orto.png": 0,
+    "rondo-osm-orto.png": 0,
+    "plac-osm-orto.png": 0
+  }
+}

@@ -122,7 +122,7 @@ namespace Game.UI
         }
 
         // ---- region picker (ADR 0229): one row "< region >" + start button; regions missing from the APK are greyed out
-        /// <summary>PlayerPrefs key of the last picked region id.</summary>
+        /// <summary>PlayerPrefs key of the last launched region id.</summary>
         public const string PrefRegion = "menu.region";
         public const string RegionPrevName = "RegionPrev", RegionNextName = "RegionNext", RegionStartName = "RegionStart";
         public const string RegionStartLabel = "Jedź w tym regionie", RegionMissingLabel = "Region niedostępny w tej wersji gry";
@@ -131,6 +131,7 @@ namespace Game.UI
         IReadOnlyList<BootRegionChoice> m_Regions;
         int m_RegionIndex = -1;
         readonly List<int> m_RegionGroupStarts = new List<int>();
+        readonly Dictionary<int, string> m_LastViewedRegionIds = new Dictionary<int, string>();
         int m_RegionGroupIndex;
         Text m_RegionGroup, m_RegionLabel, m_RegionDetail, m_RegionStartText;
         Button m_RegionStart;
@@ -171,9 +172,29 @@ namespace Game.UI
 
         void StepRegionGroup(int delta)
         {
+            m_LastViewedRegionIds[m_RegionGroupIndex] = CurrentRegion.Id;
             m_RegionGroupIndex = Wrap(m_RegionGroupIndex + delta, m_RegionGroupStarts.Count);
-            m_RegionIndex = m_RegionGroupStarts[m_RegionGroupIndex];
+            m_RegionIndex = RegionIndexOnGroupEntry();
             RefreshRegion();
+        }
+
+        int RegionIndexOnGroupEntry()
+        {
+            int first = m_RegionGroupStarts[m_RegionGroupIndex];
+            if (!m_LastViewedRegionIds.TryGetValue(m_RegionGroupIndex, out string viewedId))
+                return first;
+
+            int firstAvailable = -1;
+            int end = RegionGroupEnd;
+            for (int i = first; i < end; i++)
+            {
+                var region = m_Regions[i];
+                if (region.Id == viewedId) return i;
+                if (firstAvailable < 0 && region.Available) firstAvailable = i;
+            }
+
+            // The remembered entry disappeared. Prefer a runnable entry in this group.
+            return firstAvailable >= 0 ? firstAvailable : first;
         }
 
         void StartRegion()

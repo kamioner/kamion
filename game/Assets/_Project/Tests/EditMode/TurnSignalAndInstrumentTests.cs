@@ -4,6 +4,7 @@ using Game.Controls;
 using Game.Vehicle.Physics;
 using Game.Vehicle.Runtime;
 using NUnit.Framework;
+using Color32 = UnityEngine.Color32;
 
 namespace Game.Tests
 {
@@ -225,6 +226,67 @@ namespace Game.Tests
             }
         }
 
+        // Game.UI is outside the EditMode assembly's references.
+        delegate (int degrees, bool hot, Color32 bar, Color32 text) ReadCoolant(float tempC);
+
+        static ReadCoolant ClusterCoolantReader()
+        {
+            var layout = Type.GetType("Game.UI.CabDisplays.ClusterLayout, Game.UI", true);
+            var method = layout.GetMethod("CoolantReading",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+            return (ReadCoolant)Delegate.CreateDelegate(typeof(ReadCoolant), method);
+        }
+
+        [Test]
+        public void Coolant_ThresholdTextBarAndLampChangeTogether()
+        {
+            var read = ClusterCoolantReader();
+            var palette = Type.GetType("Game.UI.CabDisplays.DisplayPalette, Game.UI", true);
+            Color32 Colour(string name) => (Color32)palette.GetField(name).GetValue(null);
+            var red = Colour("TellRed");
+            float warn = (float)CoolantModel.WarnC;
+
+            void Check(float temp, int expected, bool hot)
+            {
+                var value = read(temp);
+                Assert.AreEqual(expected, value.degrees);
+                Assert.AreEqual(hot, value.hot);
+                Assert.AreEqual(hot ? red : Colour("White"), value.bar);
+                Assert.AreEqual(hot ? red : Colour("Grey"), value.text);
+            }
+
+            Check(93.9f, 94, false);
+            Check(warn - 0.1f, 104, false);
+            Check(warn, 105, true);
+            Check(warn + 0.1f, 105, true);
+            Check((float)CoolantModel.Step(warn + 0.1, 5, false, 0, 7), 104, false);
+        }
+
+        [TestCase(0.0, 86)]
+        [TestCase(1.0, 94)]
+        public void Coolant_ColdAndShortStopStartsStayBelowWarning(double load, int target)
+        {
+            var read = ClusterCoolantReader();
+            var type = Type.GetType("Game.UI.CabDisplays.CabDisplaySource, Game.UI", true);
+            var source = Activator.CreateInstance(type);
+            double ambient = (float)type.GetField("OutsideTempC").GetValue(source);
+            double parked = (double)type.GetField("CoolantC").GetValue(source);
+            Assert.AreEqual(7.0, ambient);
+            Assert.AreEqual(55.0, parked);
+            foreach (double start in new[] { ambient, parked })
+            {
+                double temp = start;
+                for (int second = 0; second < 1800; second++)
+                {
+                    temp = CoolantModel.Step(temp, 1, true, load, ambient);
+                    var value = read((float)temp);
+                    Assert.IsFalse(value.hot);
+                    Assert.Less(value.degrees, (int)CoolantModel.WarnC);
+                }
+                Assert.AreEqual(target, read((float)temp).degrees);
+            }
+        }
+
         [Test]
         public void Coolant_WarmsUpFirstOrder_AndRegulatesAtThermostat()
         {
@@ -286,6 +348,32 @@ namespace Game.Tests
             Assert.AreEqual(14 * 60 + 34, (int)c.Minutes, "ticks on with game time (+2 min 5 s)");
             int m = c.Advance(0.0, 9 * 60);                                    // sun jumped (other lighting preset): re-anchor
             Assert.AreEqual(9 * 60, m);
+        }
+
+        [TestCase(840, 841, 842, 871, 882, 853)]
+        [TestCase(840, 839, 838, 871, 882, 849)]
+        [TestCase(1439, 0, 1, 30, 41, 12)]
+        [TestCase(0, 1439, 1438, 31, 42, 9)]
+        public void GameClock_SmallSunCorrections_ReanchorOnceAtTwoMinutes(
+            int start, int oneAway, int twoAway, int continued, int continuedEta, int resetEta)
+        {
+            var clock = new GameClock();
+            clock.Advance(0, start);
+            Assert.AreEqual((start + 30) % 1440, clock.Advance(1800, start));
+
+            // NavLayout rounds remaining seconds up. EditMode has no reference to Game.UI.
+            const float remainingSeconds = 601f;
+            void Check(int sun, int expectedClock, int expectedEta)
+            {
+                int shown = clock.Advance(60, sun);
+                Assert.AreEqual(expectedClock, shown, "cab clock");
+                int arrival = shown + UnityEngine.Mathf.CeilToInt(remainingSeconds / 60f);
+                Assert.AreEqual(expectedEta, arrival % 1440, "arrival minute of day");
+            }
+
+            Check(oneAway, continued, continuedEta);
+            Check(twoAway, twoAway, resetEta);
+            Check(twoAway, (twoAway + 1) % 1440, resetEta + 1);
         }
 
         [Test]

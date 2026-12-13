@@ -65,8 +65,7 @@ namespace Game.UI.Settings
         Text m_Hint;
         GameObject m_Dialog;
         Text m_DialogCountdown;
-        PcDisplaySettings m_RevertWindow;     // window as it was before "Zastosuj" (runtime state)
-        PcDisplaySettings m_RevertSettings;   // display part of the file before "Zastosuj"
+        PcSettingsRuntime.DisplayPreview m_DisplayPreview;
         HudPrefsData m_HudPending, m_HudApplied;
         TouchControlsMode m_TouchPending, m_TouchApplied;
         bool m_MirrorsPending, m_MirrorsApplied;
@@ -126,11 +125,14 @@ namespace Game.UI.Settings
 
         public void Apply()
         {
+            if (m_DisplayPreview != null) return;
             Pending.Sanitize();
-            bool displayChanged = !Pending.display.SameAs(Applied.display);
-            m_RevertWindow = PcSettingsRuntime.ReadCurrentDisplay();
-            m_RevertSettings = Applied.display.Clone();
-            PcSettingsRuntime.Commit(Pending, applyDisplay: displayChanged);
+            if (PcSettingsRuntime.IsDesktopPlayer && !Pending.display.SameAs(Applied.display))
+            {
+                m_DisplayPreview = PcSettingsRuntime.BeginDisplayPreview(Pending);
+                Confirm.Start();
+            }
+            else PcSettingsRuntime.Commit(Pending);
             Applied = PcSettingsRuntime.Current.Clone();
             Pending = Applied.Clone();
             HudPreferences.Set(m_HudPending);
@@ -144,30 +146,41 @@ namespace Game.UI.Settings
                 c.Save();
                 m_MirrorsApplied = m_MirrorsPending;
             }
-            if (displayChanged && PcSettingsRuntime.IsDesktopPlayer) OpenConfirm();
+            if (Confirm.Pending) OpenConfirm();
             RefreshAll();
         }
 
         public void KeepDisplay()
         {
-            Confirm.Keep();
-            Debug.Log("[SETTINGS] display kept");
-            CloseConfirm();
+            FinishDisplayPreview(keep: true, restoreFocus: true);
         }
 
-        /// <summary>Countdown ran out or "Przywróć": the window goes back and the file gets the old display part again.</summary>
+        /// <summary>Countdown ran out or "Przywróć": restore the window captured before the preview.</summary>
         public void RevertDisplay()
         {
-            Confirm.Revert();
-            var s = Applied.Clone();
-            s.display = m_RevertSettings ?? s.display;
-            PcSettingsRuntime.Commit(s, applyDisplay: false);
-            if (m_RevertWindow != null && PcSettingsRuntime.IsDesktopPlayer) PcSettingsRuntime.ApplyDisplay(m_RevertWindow);
+            FinishDisplayPreview(keep: false, restoreFocus: true);
+        }
+
+        void FinishDisplayPreview(bool keep, bool restoreFocus)
+        {
+            var preview = m_DisplayPreview;
+            if (preview == null) return;
+            m_DisplayPreview = null;
+            if (keep && Confirm.Pending && preview.TryKeep())
+            {
+                Confirm.Keep();
+                Debug.Log("[SETTINGS] display kept");
+            }
+            else
+            {
+                Confirm.Revert();
+                preview.Revert();
+                Debug.Log("[SETTINGS] display reverted");
+            }
             Applied = PcSettingsRuntime.Current.Clone();
             Pending = Applied.Clone();
-            Debug.Log("[SETTINGS] display reverted");
-            CloseConfirm();
-            RefreshAll();
+            CloseConfirm(restoreFocus);
+            if (restoreFocus) RefreshAll();
         }
 
         /// <summary>Opens tab <paramref name="index"/> (pending edits of every tab are kept).</summary>
@@ -339,7 +352,6 @@ namespace Game.UI.Settings
                 if (m_Hint != null) { m_Hint.text = dirty ? T.HintDirty : T.HintClean; m_Hint.color = dirty ? P.Accent : P.InkMuted; }
             });
 
-            WireNavigation(m_Rows);
             if (FirstItem == null) FirstItem = tabRow[Tab].gameObject;
             // The first item of the tab content (or the open tab) gets the selection: the pad / keyboard user lands where the
             // settings are. This screen owns the focus while open (start menu below does not take it back, review #136 P2-2).
@@ -513,9 +525,29 @@ namespace Game.UI.Settings
             if (rt.gameObject.activeSelf != on) rt.gameObject.SetActive(on);
         }
 
+        void OnDisable() => FinishDisplayPreview(keep: false, restoreFocus: false);
+
         void OnDestroy() => UiFocus.Pop(this, true);   // the pad selection goes back to the start menu below
 
-        void RefreshAll() { foreach (var r in m_Refresh) r(); }
+        void RefreshAll()
+        {
+            // Unity clears the selection as soon as interactable becomes false.
+            var es = EventSystem.current;
+            var selected = es != null ? es.currentSelectedGameObject : null;
+            var button = selected != null ? selected.GetComponent<Selectable>() : null;
+            foreach (var refresh in m_Refresh) refresh();
+            WireNavigation(m_Rows);
+
+            if (button == null || button.IsInteractable() || Confirm.Pending || !UiFocus.IsTop(this)) return;
+            foreach (var row in m_Rows)
+            {
+                int index = Array.IndexOf(row, button);
+                if (index < 0) continue;
+                var fallback = Pick(row, index, row.Length);
+                es.SetSelectedGameObject(fallback != null ? fallback.gameObject : FirstItem);
+                return;
+            }
+        }
 
         // ------------------------------------------------------------------ values
 
@@ -676,27 +708,53 @@ namespace Game.UI.Settings
                 {
                     // UnityEngine.UI.Navigation spelled out: inside Game.UI.* the simple name is the namespace Game.UI.Navigation (CS0118).
                     var nav = new UnityEngine.UI.Navigation { mode = UnityEngine.UI.Navigation.Mode.Explicit };
-                    nav.selectOnLeft = i > 0 ? row[i - 1] : null;
-                    nav.selectOnRight = i < row.Length - 1 ? row[i + 1] : null;
-                    nav.selectOnUp = r > 0 ? Pick(rows[r - 1], i, row.Length) : null;
-                    nav.selectOnDown = r < rows.Count - 1 ? Pick(rows[r + 1], i, row.Length) : null;
+                    if (Available(row[i]))
+                    {
+                        nav.selectOnLeft = Horizontal(row, i, -1);
+                        nav.selectOnRight = Horizontal(row, i, 1);
+                        nav.selectOnUp = Vertical(rows, r, i, -1);
+                        nav.selectOnDown = Vertical(rows, r, i, 1);
+                    }
                     row[i].navigation = nav;
                 }
             }
+        }
+
+        static bool Available(Selectable item) => item.IsActive() && item.IsInteractable();
+
+        static Selectable Horizontal(Selectable[] row, int i, int direction)
+        {
+            for (i += direction; i >= 0 && i < row.Length; i += direction)
+                if (Available(row[i])) return row[i];
+            return null;
+        }
+
+        static Selectable Vertical(IReadOnlyList<Selectable[]> rows, int r, int i, int direction)
+        {
+            for (int next = r + direction; next >= 0 && next < rows.Count; next += direction)
+            {
+                var target = Pick(rows[next], i, rows[r].Length);
+                if (target != null) return target;
+            }
+            return null;
         }
 
         static Selectable Pick(Selectable[] row, int i, int fromCount)
         {
             if (row.Length == 0) return null;
             int j = fromCount <= 1 ? 0 : Mathf.RoundToInt(i * (row.Length - 1) / (float)(fromCount - 1));
-            return row[Mathf.Clamp(j, 0, row.Length - 1)];
+            for (int d = 0; d < row.Length; d++)
+            {
+                if (j >= d && Available(row[j - d])) return row[j - d];
+                if (j + d < row.Length && Available(row[j + d])) return row[j + d];
+            }
+            return null;
         }
 
         // ------------------------------------------------------------------ confirm dialog
 
         void OpenConfirm()
         {
-            if (!Confirm.Pending) Confirm.Start();
             if (m_Dialog != null) Destroy(m_Dialog);
             var root = Rect("ConfirmDisplay", m_Safe);
             Stretch(root);
@@ -718,12 +776,17 @@ namespace Game.UI.Settings
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(revert.gameObject);
         }
 
-        void CloseConfirm()
+        void CloseConfirm(bool restoreFocus)
         {
-            if (m_Dialog != null) Destroy(m_Dialog);
+            if (m_Dialog != null)
+            {
+                if (m_Dialog.activeInHierarchy) m_Dialog.SetActive(false);
+                Destroy(m_Dialog);
+            }
             m_Dialog = null;
             m_DialogCountdown = null;
-            if (EventSystem.current != null && m_ApplyButton != null) EventSystem.current.SetSelectedGameObject(FirstItem);
+            if (restoreFocus && EventSystem.current != null && m_ApplyButton != null)
+                EventSystem.current.SetSelectedGameObject(FirstItem);
         }
 
         // ------------------------------------------------------------------ helpers

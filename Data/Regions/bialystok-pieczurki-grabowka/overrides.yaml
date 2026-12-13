@@ -1,0 +1,7 @@
+# ADR 0373
+overrides:
+  - id: bialystok-pieczurki-grabowka-weathering-s24
+    kind: facade_rules
+    roof_weathering: true
+    reason: "ADR 0373. Wspólna reguła zużycia dachów skośnych Białegostoku, zgodna z Pieczurkami."
+    confidence: high

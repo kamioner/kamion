@@ -47,10 +47,35 @@ namespace Game.World
     {
         public struct Pose { public Vector3 position; public float yawDeg; public float time; }
 
-        readonly Pose[] m_Poses;
+        // RebaseOffset rounds each anchor difference to float before we see it.
+        // Even a double sum can miss zero on a closed loop. Bound that residual
+        // by binary32 unit roundoff times the distance travelled on each axis.
+        struct AxisShift
+        {
+            public double value;
+            double error;
+
+            public void Add(float delta)
+            {
+                value += delta;
+                error += System.Math.Abs((double)delta) / (1 << 24);
+                if (System.Math.Abs(value) <= error) this = default;
+            }
+        }
+
+        struct Entry
+        {
+            public Pose recorded;
+            public AxisShift x, y, z;
+        }
+
+        readonly Entry[] m_Poses;
         int m_Head, m_Count;
 
-        public SafePoseBuffer(int capacity = 32) { m_Poses = new Pose[Mathf.Max(2, capacity)]; }
+        public SafePoseBuffer(int capacity = 32)
+        {
+            m_Poses = new Entry[Mathf.Max(2, capacity)];
+        }
 
         public int Count => m_Count;
         public void Clear() { m_Head = 0; m_Count = 0; }
@@ -58,12 +83,20 @@ namespace Game.World
         /// <summary>Floating-origin rebase (ADR 0235): the stored world positions move with the world.</summary>
         public void Offset(Vector3 offset)
         {
-            for (int i = 0; i < m_Poses.Length; i++) m_Poses[i].position += offset;
+            for (int i = 0; i < m_Count; i++)
+            {
+                m_Poses[i].x.Add(offset.x);
+                m_Poses[i].y.Add(offset.y);
+                m_Poses[i].z.Add(offset.z);
+            }
         }
 
         public void Record(float time, Vector3 position, float yawDeg)
         {
-            m_Poses[m_Head] = new Pose { position = position, yawDeg = yawDeg, time = time };
+            m_Poses[m_Head] = new Entry
+            {
+                recorded = new Pose { position = position, yawDeg = yawDeg, time = time }
+            };
             m_Head = (m_Head + 1) % m_Poses.Length;
             if (m_Count < m_Poses.Length) m_Count++;
         }
@@ -74,7 +107,13 @@ namespace Game.World
             for (int k = 1; k <= m_Count; k++)
             {
                 int i = (m_Head - k + m_Poses.Length * 2) % m_Poses.Length;
-                if (now - m_Poses[i].time >= minAge) { pose = m_Poses[i]; return true; }
+                ref var entry = ref m_Poses[i];
+                if (now - entry.recorded.time < minAge) continue;
+                pose = entry.recorded;
+                var p = pose.position;
+                pose.position = new Vector3((float)(p.x + entry.x.value), (float)(p.y + entry.y.value),
+                                            (float)(p.z + entry.z.value));
+                return true;
             }
             pose = default;
             return false;

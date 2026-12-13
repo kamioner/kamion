@@ -1,0 +1,11 @@
+save=False trace= tmp write writerFlush flush refuseReplace delete.bad move.bad denyFinal restart=Backup fps=75 schema=9 future=True bad=True
+save=False trace= tmp restart=Backup fps=75 schema=9 future=True bad=True
+save=False trace= tmp write restart=Backup fps=75 schema=9 future=True bad=True
+save=False trace= tmp write writerFlush restart=Backup fps=75 schema=9 future=True bad=True
+save=False trace= tmp write writerFlush flush restart=Backup fps=75 schema=9 future=True bad=True
+save=False trace= tmp write writerFlush flush refuseReplace restart=Backup fps=75 schema=9 future=True bad=True
+save=False trace= tmp write writerFlush flush refuseReplace delete.bad restart=Backup fps=75 schema=9 future=True bad=True
+save=False trace= tmp write writerFlush flush refuseReplace delete.bad move.bad restart=Backup fps=75 schema=9 future=True bad=True
+save=False trace= tmp write writerFlush flush refuseReplace delete.bad move.bad move.json restart=File fps=120 schema=9 future=True bad=True
+save=True trace= tmp write writerFlush flush refuseReplace delete.bad move.bad move.json restart=File fps=120 schema=9 future=True bad=True
+fail=0

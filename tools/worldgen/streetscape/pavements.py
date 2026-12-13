@@ -234,8 +234,48 @@ def built_up_area(src, origin):
     return BU.area(src or {}, origin)
 
 
+_PUTRY_ISLAND = "biezenstwa-n-slip-nose"
+_PUTRY_ZEBRA = "P-10J@c:w177861600:1882953899-4391371827"
+
+
+def _putry_landing(net):
+    """ADR 0128, B-031: complete the authored island before gores.plan builds both render and collision."""
+    import json
+    from roads import pipeline, standards as S
+
+    island = next((o for o in net.authored if o.get("id") == _PUTRY_ISLAND
+                   and o.get("kind") == "traffic_island"), None)
+    if not island or "kerb_drop" in island or not any(
+            p["surface"] == SOURCE_MAT for p in island.get("patches", ())):
+        return
+    path = pipeline.REGIONS / net.region_id / "generated" / "osm_context.json"
+    if not path.exists():
+        return
+    points = json.loads(path.read_text(encoding="utf-8"))["points"]
+    node = next((p for p in points if p.get("osm_node") == 1882953931 and
+                 p.get("kind") == "highway=crossing" and p.get("crossing") not in SKIP_CROSSING), None)
+    if node is None:
+        return
+    # GUGiK c_12_02: first edge of the authored nose faces the slip. Project the
+    # last P-10J stripe midpoint (measured at 3d783ddad) onto that edge.
+    a, b = np.asarray(island["polygon_en"][:2], float)
+    axis = (b - a) / np.linalg.norm(b - a)
+    inward = np.array([axis[1], -axis[0]])
+    stripe = np.array([534.872844, -688.140654])
+    face = a + axis * ((stripe - a) @ axis)
+    center = face + inward * (S.KERB_TOP_W + TACTILE_SETBACK_M)
+    xy = np.array([node["x"], node["y"]]) - net.origin
+    if np.linalg.norm(xy - stripe) > S.P10_WIDTH or not Polygon(island["polygon_en"]).contains(
+            shapely.Point(center)):
+        return
+    island["kerb_drop"] = dict(center_en=center.tolist(), axis_bearing_deg=float(np.degrees(
+        np.arctan2(*axis))), half_width_m=S.P10_WIDTH / 2, ramp_m=CROSSING_RAMP_M, height_m=CROSSING_KERB_M)
+
+
 def implied_plan(net):
-    """(rules, built-up zone) of the network's region, or None when the rule is off."""
+    """Plan the island landing before meshing and return optional implied sidewalk rules and zone."""
+    if getattr(net, "region_id", None) == "bialystok-industrial-c" and getattr(net, "authored", None):
+        _putry_landing(net)
     rules = implied_rules(getattr(net, "authored", None))
     if rules is None:
         return None
@@ -618,6 +658,42 @@ def crossing_tactile_strips(w, overrides) -> dict:
     return {"strips": strips, "tris": tris_tot, "at_en": at}
 
 
+def _putry_tactile(w):
+    """Clip the warning band to each actual paved triangle, retaining its plane under the viaduct."""
+    island = next((i for i in w.gore_plan.islands if i.id == _PUTRY_ISLAND and i.built), None)
+    if not island or not island.kerb_drop:
+        return 0
+    d = island.kerb_drop
+    if not any(p.layer == "markings" and p.src == _PUTRY_ZEBRA and
+               shapely.MultiPoint(p.V[:, :2]).convex_hull.distance(shapely.Point(d.center)) <= d.half_width
+               for p in w.buf.parts):
+        return 0
+    inward = np.array([d.axis[1], -d.axis[0]])
+    basis = np.stack([d.axis, inward])
+    band = shapely.box(-d.half_width, 0, d.half_width, TACTILE_WIDTH_M)
+    vertices, uv, faces = [], [], []
+    for p in w.buf.parts:
+        if p.layer != "road" or p.src != "island:" + island.id or p.mat != SOURCE_MAT:
+            continue
+        for tri in p.V[p.T]:
+            xy = (tri[:, :2] - d.center) @ basis.T
+            piece = Polygon(xy).intersection(band)
+            if piece.area <= 1e-6:
+                continue
+            # The inward basis reverses winding. Keep the world triangles facing up.
+            coords = np.asarray(shapely.orient_polygons(piece, exterior_cw=True).exterior.coords)[:-1]
+            slope = np.linalg.solve(xy[1:] - xy[0], tri[1:, 2] - tri[0, 2])
+            z = tri[0, 2] + (coords - xy[0]) @ slope + TACTILE_LIFT_M
+            start = len(vertices)
+            vertices.extend(np.column_stack([d.center + coords @ basis, z]))
+            uv.extend(coords + [d.half_width, 0])
+            faces.extend((start, k, k + 1) for k in range(start + 1, len(vertices) - 1))
+    if faces:
+        w.buf.add("markings", TACTILE_MAT, vertices, uv, faces, src="crossing:n1882953931:tactile:SSW")
+        return len(w.buf.parts[-1].T)
+    return 0
+
+
 def run(w, region_id: str, log=lambda *a: None) -> dict:
     """build_world hook: plan the zones of the region from its git data and retype the footways of w.buf."""
     import json
@@ -635,6 +711,8 @@ def run(w, region_id: str, log=lambda *a: None) -> dict:
     zones = plan(overrides, w.origin, SRC.load(region_id), _json(rdir / "generated" / "osm_context.json"),
                  _json(rdir / "buildings.geojson"), _json(rdir / "roads.graph.json"))
     rep = retype_sidewalks(w.buf.parts, zones)
+    if region_id == "bialystok-industrial-c":
+        rep["putry_tactile_tris"] = _putry_tactile(w)
     if rules.get("crossing_tactile"):
         rep["tactile"] = crossing_tactile_strips(w, overrides)
         log("crossing tactile strips (ADR 0349):", rep["tactile"])

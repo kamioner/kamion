@@ -446,7 +446,11 @@ namespace Game.Gameplay
             {
                 var pair = ev > 0 ? m_Lib.indicatorTick : m_Lib.indicatorTock;
                 var elp = ev > 0 ? m_Lib.elIndicatorTick : m_Lib.elIndicatorTock;
-                PlaySet(elp, pair.ext, pair.cab, cabView, relayVolume * (cabView ? 1f : extRelayFactor));
+                // B-166 WORKING_VALUE: retain the stronger closing click (ADR 0142).
+                const float recordedCabTockGain = 1.5f;
+                float gain = cabView ? 1f : extRelayFactor;
+                if (cabView && ev < 0 && m_El && elp.IsValid) gain *= recordedCabTockGain;
+                PlaySet(elp, pair.ext, pair.cab, cabView, relayVolume * gain);
             }
         }
 

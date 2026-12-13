@@ -167,6 +167,8 @@ namespace Game.Core.Settings
             string prior = File.Exists(FilePath) ? File.ReadAllText(FilePath) : null;
             var report = new PcSettingsLoadReport();
             var baseline = PcSettingsJson.TryParse(prior, report);
+            // Choose before reading .bak: it may be the only readable version throughout the swap.
+            string previousPath = baseline == null ? CorruptPath : BackupPath;
             if (baseline == null && File.Exists(BackupPath))
             {
                 prior = File.ReadAllText(BackupPath);
@@ -191,12 +193,12 @@ namespace Game.Core.Settings
             }
             if (File.Exists(FilePath))
             {
-                try { File.Replace(TempPath, FilePath, BackupPath, true); return; }
+                try { File.Replace(TempPath, FilePath, previousPath, true); return; }
                 catch (PlatformNotSupportedException) { }
                 catch (IOException) { }
-                // Fallback (file systems without Replace): keep the old file as .bak, then move the new one in.
-                if (File.Exists(BackupPath)) File.Delete(BackupPath);
-                File.Move(FilePath, BackupPath);
+                // Rotate only readable files into .bak. Keep corrupt input in .bad for diagnosis.
+                if (File.Exists(previousPath)) File.Delete(previousPath);
+                File.Move(FilePath, previousPath);
             }
             File.Move(TempPath, FilePath);
         }

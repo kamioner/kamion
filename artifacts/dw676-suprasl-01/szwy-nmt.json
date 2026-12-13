@@ -1,0 +1,36 @@
+{
+  "E": {
+    "region": "dw676-suprasl-02",
+    "common_plan_nmt_sheets_with_equal_sha": [
+      "N-34-107-A-d-4-3",
+      "N-34-107-C-b-2-1"
+    ],
+    "note": " Brak heightmapy w rewizji worktree, pomiar końcowy oczekuje."
+  },
+  "S": {
+    "region": "bialystok-wygoda",
+    "source_neighbor": "gugik-nmt-2025-bialystok-wygoda",
+    "count": 2049,
+    "mean_abs_m": 0.00024908919687656163,
+    "max_abs_m": 0.0007019150072551383,
+    "max_abs_xy": [
+      779625,
+      597247
+    ],
+    "count_gt_5cm": 0,
+    "count_gt_20cm": 0
+  },
+  "W": {
+    "region": "dk8-wasilkow-01",
+    "source_neighbor": "gugik-nmt-2025-dk8-wasilkow-01",
+    "count": 2049,
+    "mean_abs_m": 0.0003004738972610844,
+    "max_abs_m": 0.0008545052262434183,
+    "max_abs_xy": [
+      779019,
+      598361
+    ],
+    "count_gt_5cm": 0,
+    "count_gt_20cm": 0
+  }
+}

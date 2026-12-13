@@ -1,0 +1,42 @@
+{
+  "bbox": [
+    770827,
+    591103,
+    772875,
+    593151
+  ],
+  "origin": {
+    "x": 771851.0,
+    "y": 592127.0,
+    "z": 127.61,
+    "note": "floating-origin anchor: Unity (0,0,0) = this point; z = NMT height at the point (EVRF2007)"
+  },
+  "nmt_height_m": [
+    117.62,
+    150.18
+  ],
+  "nmt_dimensions": [
+    2049,
+    2049
+  ],
+  "orthophoto_dimensions": [
+    8192,
+    8192
+  ],
+  "raw_nmt_seams": {
+    "bialystok-porosly": {
+      "status": "measured_nmt",
+      "samples": 2049,
+      "median_abs_m": 0.0001,
+      "p95_abs_m": 0.0004,
+      "max_abs_m": 0.0005
+    },
+    "dw669-starosielce": {
+      "status": "measured_nmt",
+      "samples": 2049,
+      "median_abs_m": 0.0004,
+      "p95_abs_m": 0.1596,
+      "max_abs_m": 0.6301
+    }
+  }
+}

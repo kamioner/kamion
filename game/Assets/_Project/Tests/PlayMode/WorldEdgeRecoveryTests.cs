@@ -3,6 +3,7 @@ using System.Globalization;
 using System.IO;
 using Game.Cameras;
 using Game.Gameplay;
+using Game.UI.Driving;
 using Game.Vehicle.Runtime;
 using Game.World;
 using NUnit.Framework;
@@ -59,11 +60,13 @@ namespace Game.Tests
             Assert.IsTrue(net.SafePoses.TryGet(Time.time, net.safeMinAge, out _));
             Assert.IsNotNull(boot.route, "WorldC has a directed start route");
 
-            var csv = new System.Text.StringBuilder("t_s,inside_m,x,y,z,speed_kmh,vy_ms,resets,reason\n");
+            var csv = new System.Text.StringBuilder("t_s,inside_m,x,y,z,speed_kmh,vy_ms,resets,reason,frame,v_fwd,hud_speed_kmh,speed_limiter_factor,overrun_brake_active,displayed_text\n");
             var ci = CultureInfo.InvariantCulture;
-            void Row() => csv.AppendFormat(ci, "{0:F2},{1:F1},{2:F2},{3:F2},{4:F2},{5:F1},{6:F2},{7},{8}\n", Time.time - t0, net.LastInsideDistance,
+            // Fixed steps can outnumber rendered frames. Only sample the label after Update.
+            void Row(string displayed = "") => csv.AppendFormat(ci, "{0:F2},{1:F1},{2:F2},{3:F2},{4:F2},{5:F1},{6:F2},{7},{8},{9},{10:R},{11},{12:R},{13},{14}\n", Time.time - t0, net.LastInsideDistance,
                 body.transform.position.x, body.transform.position.y, body.transform.position.z, body.Body.linearVelocity.magnitude * 3.6f,
-                body.Body.linearVelocity.y, net.ResetCount, net.LastReason);
+                body.Body.linearVelocity.y, net.ResetCount, net.LastReason, Time.frameCount, body.Model.SpeedForward,
+                body.HudSpeedKmh, body.Model.SpeedLimiterFactor, body.Model.OverrunBrakeActive ? 1 : 0, displayed);
 
             // The recording: north edge on al. Tysiąclecia, 105 km/h, heading out. The outbound (eastern) carriageway
             // runs (-844.3, 966.4) -> (-856.5, 1024.0) in roads.graph.json; start 25 m before the edge, along the road.
@@ -83,6 +86,17 @@ namespace Game.Tests
             rig.AddLookDelta(new Vector2(400f, -300f));   // the driver's fingers on the look pad during the fall
 
             float lowestY = float.MaxValue, maxSpeed = 0f;
+            var hud = Object.FindAnyObjectByType<DrivingHud>();
+            Assert.IsNotNull(hud);
+            void CheckFrame()
+            {
+                Row(hud.DisplayedSpeedText);
+                int expected = Mathf.RoundToInt(Mathf.Abs((float)(body.Model.SpeedForward * 3.6)));
+                if (expected.ToString(ci) != hud.DisplayedSpeedText)
+                    File.WriteAllText(EvidencePath("world-edge-reset.csv"), csv.ToString());
+                Assert.AreEqual(expected.ToString(ci), hud.DisplayedSpeedText, "HUD frame " + Time.frameCount);
+            }
+            bool checkedMoving = false;
             float tEnd = Time.time + 4f;
             while (Time.time < tEnd && net.ResetCount == 0)
             {
@@ -90,6 +104,12 @@ namespace Game.Tests
                 if (net.ResetCount == 0) lowestY = Mathf.Min(lowestY, body.transform.position.y);   // the pose after the reset is elsewhere
                 maxSpeed = Mathf.Max(maxSpeed, body.Body.linearVelocity.magnitude * 3.6f);
                 Row();
+                if (!checkedMoving && net.ResetCount == 0)
+                {
+                    yield return null;
+                    CheckFrame();
+                    checkedMoving = net.ResetCount == 0 && body.HudSpeedKmh > 0;
+                }
             }
             File.WriteAllText(EvidencePath("world-edge-reset.csv"), csv.ToString());
             Assert.AreEqual(1, net.ResetCount, "reset when the vehicle left the region");
@@ -110,7 +130,9 @@ namespace Game.Tests
             yield return null;
             Assert.AreEqual(0f, rig.LookYaw, 1e-3f);
             Assert.Less(Vector3.Distance(rig.cam.transform.position, eye.position), 0.25f, "camera in the cab at the eye point");
+            CheckFrame();
             File.WriteAllText(EvidencePath("world-edge-reset.csv"), csv.ToString());
+            Assert.IsTrue(checkedMoving, "sampled the HUD before recovery");
         }
 
         [UnityTest]

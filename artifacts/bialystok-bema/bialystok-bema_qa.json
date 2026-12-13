@@ -1,0 +1,418 @@
+{
+ "region": "bialystok-bema",
+ "bbox": [
+  774923.0,
+  591103.0,
+  776971.0,
+  593151.0
+ ],
+ "terrain": {
+  "max": 150.78,
+  "mean": 136.164,
+  "min": 120.55,
+  "missing_samples": 0,
+  "slope_deg_p50": 2.06,
+  "slope_deg_p99": 26.33,
+  "route_ground_min_max_m": [
+   126.32,
+   147.4
+  ]
+ },
+ "graph": {
+  "nodes": 936,
+  "edges": 1044,
+  "length_km": 62.06,
+  "length_by_class_m": {
+   "living_street": 3198,
+   "residential": 11812,
+   "secondary": 9897,
+   "secondary_link": 258,
+   "service": 30094,
+   "tertiary": 4398,
+   "tertiary_link": 76,
+   "unclassified": 2332
+  },
+  "boundary_nodes": 85,
+  "weak_components": 30,
+  "largest_component_nodes": 853,
+  "small_components": [
+   [
+    "Bw226923584:2356555233-2356555235:0e",
+    "Bw226923585:13699079402-2356555233:0s",
+    "Bw28585950:527835087-2441290960:0e",
+    "..."
+   ],
+   [
+    "Bw1300054114:415799181-4002994696:0s",
+    "Bw397508267:4002993486-4002993478:0e",
+    "n4002993472",
+    "..."
+   ],
+   [
+    "n12118894476",
+    "n12118894478",
+    "n2295291782",
+    "..."
+   ],
+   [
+    "n2232499939",
+    "n4214195414",
+    "n4214195420",
+    "..."
+   ],
+   [
+    "Bw927797815:8607385750-8607385752:0s",
+    "n2367137163",
+    "n8607385751",
+    "..."
+   ],
+   [
+    "n12190078032",
+    "n12190078033",
+    "n12190078036",
+    "..."
+   ],
+   [
+    "Bw1475280249:13534387262-13534387264:0s",
+    "n13534387263",
+    "n13534387264"
+   ],
+   [
+    "Bw1475280265:13534387330-13534387332:0e",
+    "n13534387330"
+   ],
+   [
+    "Bw1478670144:6650661978-13565078840:0s",
+    "n13565078840"
+   ],
+   [
+    "Bw234090159:7182460862-2297647025:0s",
+    "n2297647025"
+   ],
+   [
+    "Bw26359485:288795033-288795030:0e",
+    "Bw26359485:288795033-288795030:0s"
+   ],
+   [
+    "Bw40904288:497940547-12855776094:0s",
+    "n12855776094"
+   ],
+   [
+    "Bw43783714:415799186-13699079205:0s",
+    "n13699079205"
+   ],
+   [
+    "Bw591635106:2212013721-2212013714:0e",
+    "Bw591635106:2212013721-2212013714:0s"
+   ],
+   [
+    "Bw915181357:8501210661-2232514132:0s",
+    "n2232514132"
+   ],
+   [
+    "Bw927797813:8607385750-8607385749:0s",
+    "n8607385749"
+   ],
+   [
+    "n10121452359",
+    "n10121452360"
+   ],
+   [
+    "n11792904462",
+    "n11792904465"
+   ],
+   [
+    "n11792904466",
+    "n11792904467"
+   ],
+   [
+    "n12118894519",
+    "n12118894522"
+   ],
+   [
+    "n12118894526",
+    "n12118894528"
+   ],
+   [
+    "n12118894572",
+    "n2295292070"
+   ],
+   [
+    "n12118894739",
+    "n12118894740"
+   ],
+   [
+    "n12855803501",
+    "n2592739684"
+   ],
+   [
+    "n2356516999",
+    "n2356517009"
+   ],
+   [
+    "n4214195406",
+    "n4214195412"
+   ],
+   [
+    "n4395764048",
+    "n4395764049"
+   ],
+   [
+    "n5914302978",
+    "n5914302980"
+   ],
+   [
+    "n9176932091",
+    "n9176932094"
+   ]
+  ],
+  "strong_largest_nodes": 783,
+  "degree_hist": {
+   "1": 315,
+   "2": 144,
+   "3": 427,
+   "4": 47,
+   "5": 2,
+   "6": 1
+  },
+  "dangling_non_boundary_nodes": 230,
+  "zero_length_edges": [
+   "w226923584:2356555233-2356555235",
+   "w226923585:13699079402-2356555233",
+   "w263565369:2503251550-2503251553",
+   "w26360562:2821811372-288807502"
+  ],
+  "sharp_vertices_gt100deg": [
+   {
+    "edge": "w1106119494:10121452359-10121452360",
+    "vertex": 1,
+    "turn_deg": 157.8
+   },
+   {
+    "edge": "w1308643931:12118894563-12118894563",
+    "vertex": 5,
+    "turn_deg": 103.4
+   }
+  ],
+  "sharp_count": 2,
+  "bridges": 1,
+  "bridge_without_layer": [],
+  "low_confidence_counts": {
+   "design_clearance_m": 1044,
+   "lanes": 755,
+   "maxspeed": 842,
+   "surface": 183,
+   "turn:lanes": 169
+  },
+  "major_coverage_by_length_osm": {
+   "lanes": 0.979,
+   "maxspeed": 0.344,
+   "surface": 0.918,
+   "turn:lanes": 0.238
+  },
+  "major_length_m": 14629,
+  "route_coverage_by_length_osm": {
+   "lanes": 1.0,
+   "maxspeed": 0.397,
+   "surface": 1.0,
+   "turn:lanes": 0.265
+  },
+  "route_length_m": 2365.6,
+  "route_edges": 28,
+  "width_from": {
+   "bdot10k": 619,
+   "osm": 3
+  },
+  "bdot10k_matched_edges": 768,
+  "bdot10k_width_per_osm_lane_major_m": {
+   "p10": 2.33,
+   "p50": 3.5,
+   "p90": 4.0,
+   "n": 216
+  },
+  "width_osm_vs_bdot10k_disagree_gt2m": []
+ },
+ "buildings": {
+  "count": 1822,
+  "height_source": {
+   "gugik_lod1_2024": 1595,
+   "bdot10k_storeys": 22,
+   "default": 163,
+   "gugik_lod2_2017": 4,
+   "osm_levels": 38
+  },
+  "footprint_source": {
+   "bdot10k": 1624,
+   "osm": 198
+  },
+  "roof_only": 11,
+  "lod1_minus_lod2_m": {
+   "n": 1178,
+   "p10": -2.62,
+   "p50": -1.04,
+   "p90": -0.31
+  },
+  "height_m": {
+   "p50": 6.0,
+   "max": 37.36
+  }
+ },
+ "alignment": {
+  "method": "see tools/worldgen/qa_report.py docstring",
+  "ortho": "wave-offline-orto-bialystok-bema",
+  "edges_tested": [
+   "w985226451:2374276467-2423372096",
+   "w355151587:2212140927-710893001",
+   "w182849939:2639085746-1932138205",
+   "w218116620:5647981535-2274016217",
+   "w249634250:954899851-2281192122",
+   "w249649182:2269444782-2811316558",
+   "w249634253:2232500013-260020048",
+   "w1277822675:1291759131-583541363"
+  ],
+  "results": [
+   {
+    "edge": "w985226451:2374276467-2423372096",
+    "name": "Mikołaja Kopernika",
+    "highway": "secondary",
+    "samples": 62,
+    "offset_median_m": -0.12,
+    "offset_iqr_m": 0.72,
+    "pavement_width_median_m": 6.8,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 1.07,
+    "bdot10k_width_m": 7.0,
+    "mid": [
+     776073.9,
+     592370.9
+    ]
+   },
+   {
+    "edge": "w355151587:2212140927-710893001",
+    "name": "Octowa",
+    "highway": "tertiary",
+    "samples": 33,
+    "offset_median_m": -2.88,
+    "offset_iqr_m": 5.88,
+    "pavement_width_median_m": 9.5,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.06,
+    "bdot10k_width_m": 6.0,
+    "mid": [
+     775038.7,
+     591499.1
+    ]
+   },
+   {
+    "edge": "w182849939:2639085746-1932138205",
+    "name": "Pogodna",
+    "highway": "tertiary",
+    "samples": 6,
+    "offset_median_m": 6.31,
+    "offset_iqr_m": 5.56,
+    "pavement_width_median_m": 9.5,
+    "osm_lanes": 1,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.28,
+    "bdot10k_width_m": 5.0,
+    "mid": [
+     776323.3,
+     591139.0
+    ]
+   },
+   {
+    "edge": "w218116620:5647981535-2274016217",
+    "name": "Marczukowska",
+    "highway": "tertiary",
+    "samples": 5,
+    "offset_median_m": 1.88,
+    "offset_iqr_m": 1.62,
+    "pavement_width_median_m": 5.5,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.47,
+    "bdot10k_width_m": 8.5,
+    "mid": [
+     775075.0,
+     592911.3
+    ]
+   },
+   {
+    "edge": "w249634250:954899851-2281192122",
+    "name": "Kardynała Stefana Wyszyńskiego",
+    "highway": "tertiary",
+    "samples": 40,
+    "offset_median_m": -3.69,
+    "offset_iqr_m": 7.78,
+    "pavement_width_median_m": 5.6,
+    "osm_lanes": 4,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.51,
+    "bdot10k_width_m": 12.0,
+    "mid": [
+     776846.7,
+     593066.0
+    ]
+   },
+   {
+    "edge": "w249649182:2269444782-2811316558",
+    "name": "Mikołaja Kopernika",
+    "highway": "secondary",
+    "samples": 33,
+    "offset_median_m": 0.12,
+    "offset_iqr_m": 3.38,
+    "pavement_width_median_m": 6.8,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.04,
+    "bdot10k_width_m": 7.0,
+    "mid": [
+     776888.1,
+     592319.8
+    ]
+   },
+   {
+    "edge": "w249634253:2232500013-260020048",
+    "name": "Generała Augusta Emila Fieldorfa \"Nila\"",
+    "highway": "secondary",
+    "samples": 15,
+    "offset_median_m": -1.0,
+    "offset_iqr_m": 1.81,
+    "pavement_width_median_m": 14.2,
+    "osm_lanes": 4,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.3,
+    "bdot10k_width_m": 10.0,
+    "mid": [
+     775358.2,
+     592221.9
+    ]
+   },
+   {
+    "edge": "w1277822675:1291759131-583541363",
+    "name": "Pogodna",
+    "highway": "tertiary",
+    "samples": 11,
+    "offset_median_m": -0.5,
+    "offset_iqr_m": 9.0,
+    "pavement_width_median_m": 13.0,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 1.28,
+    "bdot10k_width_m": 8.0,
+    "mid": [
+     776927.4,
+     591474.7
+    ]
+   }
+  ]
+ },
+ "png_bytes": {
+  "bialystok-bema_hillshade_roads.png": 361707,
+  "bialystok-bema_buildings_height_source.png": 135854,
+  "bialystok-bema_roads_confidence.png": 360126,
+  "bialystok-bema_ortho_alignment.png": 281395
+ }
+}

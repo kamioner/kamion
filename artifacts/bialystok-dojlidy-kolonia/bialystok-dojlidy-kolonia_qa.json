@@ -1,0 +1,296 @@
+{
+ "region": "bialystok-dojlidy-kolonia",
+ "bbox": [
+  781067.0,
+  589055.0,
+  783115.0,
+  591103.0
+ ],
+ "terrain": {
+  "max": 159.69,
+  "mean": 146.043,
+  "min": 133.92,
+  "missing_samples": 0,
+  "slope_deg_p50": 2.31,
+  "slope_deg_p99": 20.44,
+  "route_ground_min_max_m": [
+   141.36,
+   152.01
+  ]
+ },
+ "graph": {
+  "nodes": 405,
+  "edges": 452,
+  "length_km": 38.06,
+  "length_by_class_m": {
+   "living_street": 274,
+   "residential": 17706,
+   "secondary": 433,
+   "service": 10635,
+   "tertiary": 4228,
+   "trunk": 3858,
+   "trunk_link": 10,
+   "unclassified": 915
+  },
+  "boundary_nodes": 30,
+  "weak_components": 10,
+  "largest_component_nodes": 381,
+  "small_components": [
+   [
+    "Bw482265720:4751530126-4738695063:0e",
+    "Bw484612099:4751530126-2302675199:0e",
+    "n11502709792",
+    "..."
+   ],
+   [
+    "Bw210283797:2203723196-2075991212:0e",
+    "n2203723196",
+    "n2203723209",
+    "..."
+   ],
+   [
+    "Bw234428997:2426835936-4296623315:0e",
+    "n2426835936",
+    "n4800690893"
+   ],
+   [
+    "Bw1169551412:9098661879-10875245466:0s",
+    "n10875245466"
+   ],
+   [
+    "Bw296212210:3000013896-2798751968:0e",
+    "n3000013896"
+   ],
+   [
+    "Bw625537065:5673249263-5520313293:0e",
+    "n5673249263"
+   ],
+   [
+    "Bw700408617:6577503929-6577503927:0s",
+    "n6577503927"
+   ],
+   [
+    "Bw959224361:6577503929-8875849722:0s",
+    "n8875849722"
+   ],
+   [
+    "n11842151501",
+    "n11842151502"
+   ]
+  ],
+  "strong_largest_nodes": 376,
+  "degree_hist": {
+   "1": 145,
+   "2": 38,
+   "3": 205,
+   "4": 17
+  },
+  "dangling_non_boundary_nodes": 115,
+  "zero_length_edges": [
+   "w234428997:2426835936-4296623315"
+  ],
+  "sharp_vertices_gt100deg": [],
+  "sharp_count": 0,
+  "bridges": 2,
+  "bridge_without_layer": [],
+  "low_confidence_counts": {
+   "design_clearance_m": 452,
+   "lanes": 410,
+   "maxspeed": 335,
+   "surface": 58,
+   "turn:lanes": 100
+  },
+  "major_coverage_by_length_osm": {
+   "lanes": 0.422,
+   "maxspeed": 0.652,
+   "surface": 0.617,
+   "turn:lanes": 0.1
+  },
+  "major_length_m": 8529,
+  "route_coverage_by_length_osm": {
+   "lanes": 0.116,
+   "maxspeed": 0.379,
+   "surface": 0.638,
+   "turn:lanes": 0.049
+  },
+  "route_length_m": 2374.2,
+  "route_edges": 25,
+  "width_from": {
+   "bdot10k": 322
+  },
+  "bdot10k_matched_edges": 377,
+  "bdot10k_width_per_osm_lane_major_m": {
+   "p10": 3.03,
+   "p50": 3.5,
+   "p90": 4.5,
+   "n": 42
+  },
+  "width_osm_vs_bdot10k_disagree_gt2m": []
+ },
+ "buildings": {
+  "count": 1499,
+  "height_source": {
+   "gugik_lod1_2024": 1358,
+   "bdot10k_storeys": 36,
+   "default": 99,
+   "gugik_lod2_2017": 3,
+   "osm_levels": 3
+  },
+  "footprint_source": {
+   "bdot10k": 1401,
+   "osm": 98
+  },
+  "roof_only": 3,
+  "lod1_minus_lod2_m": {
+   "n": 932,
+   "p10": -2.7,
+   "p50": -1.57,
+   "p90": -0.56
+  },
+  "height_m": {
+   "p50": 6.17,
+   "max": 25.54
+  }
+ },
+ "alignment": {
+  "method": "see tools/worldgen/qa_report.py docstring",
+  "ortho": "wave-offline-orto-bialystok-dojlidy-kolonia",
+  "edges_tested": [
+   "w210488456:2203723208-2205799278",
+   "w171563407:1825752187-1825752184",
+   "w210488455:2205799320-2302675138",
+   "w280925985:2181212882-2181181701",
+   "w210376640:4576214356-4576172863",
+   "w347897304:2076000455-2075991238",
+   "w236885860:2226083899-10875245465",
+   "w279864420:3104649674-3104649653"
+  ],
+  "results": [
+   {
+    "edge": "w210488456:2203723208-2205799278",
+    "name": "Zabłudowska",
+    "highway": "trunk",
+    "samples": 48,
+    "offset_median_m": 7.06,
+    "offset_iqr_m": 11.69,
+    "pavement_width_median_m": 17.0,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 0.82,
+    "bdot10k_width_m": 10.0,
+    "mid": [
+     782610.8,
+     590180.6
+    ]
+   },
+   {
+    "edge": "w171563407:1825752187-1825752184",
+    "name": "Grabowa",
+    "highway": "tertiary",
+    "samples": 47,
+    "offset_median_m": -1.12,
+    "offset_iqr_m": 7.69,
+    "pavement_width_median_m": 17.0,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 0.03,
+    "bdot10k_width_m": 5.0,
+    "mid": [
+     781184.6,
+     589103.4
+    ]
+   },
+   {
+    "edge": "w210488455:2205799320-2302675138",
+    "name": "Księdza Stanisława Suchowolca",
+    "highway": "secondary",
+    "samples": 24,
+    "offset_median_m": 0.5,
+    "offset_iqr_m": 6.47,
+    "pavement_width_median_m": 28.0,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.23,
+    "bdot10k_width_m": 7.5,
+    "mid": [
+     781509.7,
+     591061.4
+    ]
+   },
+   {
+    "edge": "w210376640:4576214356-4576172863",
+    "name": "Dojlidy Górne",
+    "highway": "tertiary",
+    "samples": 15,
+    "offset_median_m": -6.5,
+    "offset_iqr_m": 3.06,
+    "pavement_width_median_m": 15.8,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 0.23,
+    "bdot10k_width_m": 6.0,
+    "mid": [
+     781767.8,
+     589960.3
+    ]
+   },
+   {
+    "edge": "w347897304:2076000455-2075991238",
+    "name": "Stoczni Gdańskiej",
+    "highway": "tertiary",
+    "samples": 7,
+    "offset_median_m": 3.0,
+    "offset_iqr_m": 0.88,
+    "pavement_width_median_m": 9.8,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 0.25,
+    "bdot10k_width_m": 6.0,
+    "mid": [
+     783080.3,
+     589501.7
+    ]
+   },
+   {
+    "edge": "w236885860:2226083899-10875245465",
+    "name": "Jacka Kuronia",
+    "highway": "trunk",
+    "samples": 29,
+    "offset_median_m": 0.0,
+    "offset_iqr_m": 0.12,
+    "pavement_width_median_m": 6.2,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.16,
+    "bdot10k_width_m": 7.0,
+    "mid": [
+     781132.9,
+     590355.1
+    ]
+   },
+   {
+    "edge": "w279864420:3104649674-3104649653",
+    "name": "Księdza Stanisława Suchowolca",
+    "highway": "trunk",
+    "samples": 47,
+    "offset_median_m": -0.12,
+    "offset_iqr_m": 5.25,
+    "pavement_width_median_m": 12.5,
+    "osm_lanes": 3,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.55,
+    "bdot10k_width_m": 10.5,
+    "mid": [
+     782119.5,
+     590572.6
+    ]
+   }
+  ]
+ },
+ "png_bytes": {
+  "bialystok-dojlidy-kolonia_hillshade_roads.png": 338871,
+  "bialystok-dojlidy-kolonia_buildings_height_source.png": 276068,
+  "bialystok-dojlidy-kolonia_roads_confidence.png": 170982,
+  "bialystok-dojlidy-kolonia_ortho_alignment.png": 256273
+ }
+}

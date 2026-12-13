@@ -1,0 +1,35 @@
+{
+ "bbox": [
+  781067.0,
+  595199.0,
+  783115.0,
+  597247.0
+ ],
+ "encoding": {
+  "decode": "z_m = offset_m + value * scale_m_per_unit",
+  "dtype": "uint16 little-endian",
+  "file": "Data/raw/derived/bialystok-bagnowka/heightmap_2049.r16",
+  "offset_m": 141.0,
+  "quantisation_step_mm": 0.3967,
+  "scale_m_per_unit": 0.00039673456931410697,
+  "span_m": 26.0
+ },
+ "height_datum": "PL-EVRF2007-NH (EPSG:9651)",
+ "missing_samples": 0,
+ "node_ij_to_xy": "x = bbox.xmin + i, y = bbox.ymax - j  (row 0 = north edge)",
+ "samples": [
+  2049,
+  2049
+ ],
+ "sampling": "exact: tile nodes coincide with NMT cell centres (xllcenter at integer metres); no interpolation",
+ "sha256_r16": "d80f34a2847d94138591f1a7ed1593e954e29134396fb9b68f63108f2ff2dcfb",
+ "source_crs": "EPSG:2180",
+ "source_manifest": "wave-offline-nmt-bialystok-bagnowka",
+ "spacing_m": 1.0,
+ "stats_m": {
+  "max": 165.8,
+  "mean": 154.622,
+  "min": 142.5
+ },
+ "unity_hint": "Unity Terrain RAW import: 16-bit, Windows byte order, flip vertically (Unity row 0 = south); terrain size x/z = bbox width/height, y = span_m, position y = offset_m - origin_z"
+}

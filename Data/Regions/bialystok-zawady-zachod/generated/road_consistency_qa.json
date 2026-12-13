@@ -1,0 +1,73 @@
+{
+ "by_kind": {
+  "lane_blind_end": 2
+ },
+ "cases": [
+  {
+   "chain": "c:w562326330:5421208840-12509434435",
+   "dist_from_stop_m": 8.2,
+   "e": -191.67,
+   "junction": "j:n5421208840",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.1798522,
+   "lon": 23.1283935,
+   "n": 197.34,
+   "on_route": false,
+   "osm_ways": [
+    562326330
+   ],
+   "to_chain": "c:w562326330:5421208825-5421208840",
+   "turn_lanes": null,
+   "what": "kerb"
+  },
+  {
+   "chain": "c:w99900627:1154981611-2149073334",
+   "dist_from_stop_m": 3.1,
+   "e": 1010.04,
+   "junction": "j:n2149073334",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.1799164,
+   "lon": 23.1463997,
+   "n": 274.09,
+   "on_route": false,
+   "osm_ways": [
+    99900627
+   ],
+   "to_chain": "c:w204927487:2149073334-2149073329",
+   "turn_lanes": null,
+   "what": "kerb"
+  }
+ ],
+ "count": 2,
+ "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
+ "on_route": {},
+ "params": {
+  "dz_m": 0.8,
+  "kerb_ring_m": 0.3,
+  "lane_inset_m": 0.45,
+  "outbound_end_margin_m": 1.0,
+  "outbound_probe_m": 3.0,
+  "prop_inset_m": 0.2,
+  "station_m": 2.0,
+  "through_deg": 35.0
+ },
+ "region": "bialystok-zawady-zachod",
+ "route_band_m": 30.0,
+ "route_segments_s_m": null,
+ "schema": "truck-sim-pl/road-consistency-qa/1",
+ "stats": {
+  "approach_lanes": 142,
+  "kerb_tris": 30491,
+  "lane_samples": 30071,
+  "lane_samples_beyond_tile": 22,
+  "lane_samples_in_taper": 1,
+  "marking_tris": 840,
+  "props_checked": 456
+ }
+}

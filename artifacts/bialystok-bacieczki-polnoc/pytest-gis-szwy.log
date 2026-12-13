@@ -1,0 +1,40 @@
+..............F......................................................... [ 15%]
+........................................................................ [ 30%]
+........................................................................ [ 45%]
+........................................................................ [ 60%]
+........................................................................ [ 75%]
+........................................................................ [ 90%]
+............................................                             [100%]
+================================== FAILURES ===================================
+______________ test_terrain_fallback_supplies_only_missing_nodes ______________
+
+tmp_path = WindowsPath('C:/Users/matma/AppData/Local/Temp/pytest-of-matma/pytest-3295/test_terrain_fallback_supplies0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001E054C16DE0>
+
+    def test_terrain_fallback_supplies_only_missing_nodes(tmp_path, monkeypatch):
+        header = "ncols 2\nnrows 2\nxllcenter 0\nyllcenter 0\ncellsize 1\nNODATA_value -9999\n"
+        primary = tmp_path / "primary.asc"
+        primary.write_text(header + "101 -9999\n103 104\n", encoding="ascii")
+        fallback = tmp_path / "fallback.asc"
+        fallback.write_text(header + "201 202\n203 204\n", encoding="ascii")
+        sheets = {"primary": primary, "fallback": fallback}
+        digest = hashlib.sha256(fallback.read_bytes()).hexdigest()
+        monkeypatch.setattr(build_region, "manifest_files", lambda ident: [sheets[ident]])
+        monkeypatch.setattr(build_region, "load_manifest", lambda ident: {"files": [{"sha256": digest}]})
+        region = SimpleNamespace(id="fixture", bbox=(0, 0, 1, 1))
+    
+        meta, z = build_region.build_terrain(region, tmp_path, tmp_path, "primary", fallback_nmt_id="fallback")
+        assert z.tolist() == [[101, 202], [103, 104]]
+        assert meta["missing_samples"] == 0
+>       assert meta["nmt_fallback"] == {"source_manifest": "fallback", "samples": 1, "margin_m": 0}
+E       AssertionError: assert {'source_mani...'margin_m': 0} == {'source_mani...'margin_m': 0}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Left contains 1 more item:
+E         {'margin_samples': 0}
+E         Use -v to get more diff
+
+tests\gis\test_wave_offline.py:111: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/gis/test_wave_offline.py::test_terrain_fallback_supplies_only_missing_nodes
+1 failed, 475 passed in 427.95s (0:07:07)

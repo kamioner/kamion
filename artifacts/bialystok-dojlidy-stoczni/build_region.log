@@ -1,0 +1,19 @@
+wgpy.cmd -B tools/worldgen/build_region.py --region bialystok-dojlidy-stoczni --offline-index
+[build] OSM layers
+[osm_extract] parsing podlaskie-261108.osm.pbf (one-off, cached afterwards)
+[build] road graph
+[build] terrain
+[build] buildings
+[buildings] parsing 2061_lod1_2024.zip (LoD1) for tile
+[buildings] parsing 2061_lod2_gml.zip (LoD2) for tile
+[buildings] parsing 2002_lod1_2024.zip (LoD1) for tile
+[buildings] parsing 2002_lod2_gml.zip (LoD2) for tile
+[build] ortho
+[build] done: 174 nodes, 190 edges, 690 buildings
+  778e7746c9ac7e52  buildings.geojson
+  b13bb69810eb5485  heightmap.r16 (not in git)
+  69e9640ba79f455b  ortho.json
+  5a1d8e0fa11b75ec  region.yaml
+  6c921eccd575ce0f  roads.graph.json
+  810d2bf9a62e43e6  terrain.json
+Exit 0, seconds 145.2843129

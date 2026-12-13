@@ -1,0 +1,24 @@
+{
+ "main": {
+  "schema": "truck-sim-pl/seams-qa/1",
+  "tolerance_m": 0.1,
+  "overrides_ref": null,
+  "seam_taper": true,
+  "sides_pass": 2,
+  "edge_tolerance_m": 0.02,
+  "tiles": [
+   "bialystok-bacieczki-lence"
+  ],
+  "not_adjacent": [
+   "bialystok-bacieczki-lence"
+  ],
+  "seams": [],
+  "summary": {
+   "seams": 0,
+   "roads": 0,
+   "fail_rows": 0,
+   "warn_rows": 0,
+   "taper_rows": 0
+  }
+ }
+}

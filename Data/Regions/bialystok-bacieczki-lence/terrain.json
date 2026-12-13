@@ -1,0 +1,35 @@
+{
+ "bbox": [
+  772875.0,
+  599295.0,
+  774923.0,
+  601343.0
+ ],
+ "encoding": {
+  "decode": "z_m = offset_m + value * scale_m_per_unit",
+  "dtype": "uint16 little-endian",
+  "file": "Data/raw/derived/bialystok-bacieczki-lence/heightmap_2049.r16",
+  "offset_m": 112.0,
+  "quantisation_step_mm": 0.7477,
+  "scale_m_per_unit": 0.0007476920729381247,
+  "span_m": 49.0
+ },
+ "height_datum": "PL-EVRF2007-NH (EPSG:9651)",
+ "missing_samples": 0,
+ "node_ij_to_xy": "x = bbox.xmin + i, y = bbox.ymax - j  (row 0 = north edge)",
+ "samples": [
+  2049,
+  2049
+ ],
+ "sampling": "exact: tile nodes coincide with NMT cell centres (xllcenter at integer metres); no interpolation",
+ "sha256_r16": "caf06f6bad45bf7c3ba917bff2bcdf30833186306737194500cf8f2279a824d2",
+ "source_crs": "EPSG:2180",
+ "source_manifest": "wave-offline-nmt-bialystok-bacieczki-lence",
+ "spacing_m": 1.0,
+ "stats_m": {
+  "max": 159.75,
+  "mean": 134.593,
+  "min": 113.37
+ },
+ "unity_hint": "Unity Terrain RAW import: 16-bit, Windows byte order, flip vertically (Unity row 0 = south); terrain size x/z = bbox width/height, y = span_m, position y = offset_m - origin_z"
+}

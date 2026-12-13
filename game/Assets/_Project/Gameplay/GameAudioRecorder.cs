@@ -32,6 +32,7 @@ namespace Game.Gameplay
         public const float GapSeconds = 0.25f;
 
         static volatile bool s_On;
+        static int s_InFlight;
         static AudioRingBuffer s_Ring;
         static int s_Channels, s_Rate;
         static float[] s_Zero;
@@ -132,6 +133,12 @@ namespace Game.Gameplay
         /// <summary>Disarms the capture (public for tests).</summary>
         public static void End() => s_On = false;
 
+        // A WAV has a single time base. Never re-arm on a second notification.
+        public static void CheckOutputRate(int rate)
+        {
+            if (rate != s_Rate) End();
+        }
+
         public static AudioRingBuffer Ring => s_Ring;
         public static long FramesPushed => Interlocked.Read(ref s_FramesPushed);
         public static long ChannelMismatchBlocks => Interlocked.Read(ref s_ChannelMismatch);
@@ -142,30 +149,41 @@ namespace Game.Gameplay
         public static void PushFromBusAt(float[] data, int channels, long stopwatchTicks)
         {
             if (!s_On) return;
-            Volatile.Write(ref s_BusTicks, stopwatchTicks);
-            Accept(data, channels, stopwatchTicks);
+            Accept(data, channels, stopwatchTicks, true);
         }
 
         /// <summary>Audio thread, from <see cref="CabinBusFilter"/> after gain + limiter.</summary>
         public static void PushFromBus(float[] data, int channels)
         {
             if (!s_On) return;
-            long now = Stopwatch.GetTimestamp();
-            Volatile.Write(ref s_BusTicks, now);
-            Accept(data, channels, now);
+            Accept(data, channels, Stopwatch.GetTimestamp(), true);
         }
 
         /// <summary>Audio thread, from the own listener tap; skipped while the bus delivered within the last 200 ms.</summary>
         public static void PushFromTap(float[] data, int channels)
         {
             if (!s_On) return;
-            long now = Stopwatch.GetTimestamp();
-            long bus = Volatile.Read(ref s_BusTicks);
-            if (bus != 0 && now - bus < Stopwatch.Frequency / 5) return;
-            Accept(data, channels, now);
+            Accept(data, channels, Stopwatch.GetTimestamp(), false);
         }
 
-        static void Accept(float[] data, int channels, long now)
+        static void Accept(float[] data, int channels, long now, bool fromBus)
+        {
+            Interlocked.Increment(ref s_InFlight);
+            try
+            {
+                if (!s_On) return;
+                if (fromBus) Volatile.Write(ref s_BusTicks, now);
+                else
+                {
+                    long bus = Volatile.Read(ref s_BusTicks);
+                    if (bus != 0 && now - bus < Stopwatch.Frequency / 5) return;
+                }
+                PushBlock(data, channels, now);
+            }
+            finally { Interlocked.Decrement(ref s_InFlight); }
+        }
+
+        static void PushBlock(float[] data, int channels, long now)
         {
             if (data == null || channels != s_Channels)
             {
@@ -206,7 +224,12 @@ namespace Game.Gameplay
 
         void Update()
         {
-            if (!s_On) return;
+            if (m_Closed) return;
+            if (!s_On)
+            {
+                if (Volatile.Read(ref s_InFlight) == 0) Close("sample rate changed");
+                return;
+            }
             float t = Time.realtimeSinceStartup;
             // no listener (it died with its scene): look every frame, so the gap (filled with silence) stays short
             if (t >= m_NextFollow || m_Listener == null)
@@ -243,11 +266,12 @@ namespace Game.Gameplay
 
         void OnConfigChanged(bool deviceWasChanged)
         {
-            var cfg = AudioSettings.GetConfiguration();
-            Debug.LogWarning($"[RECORD] audio configuration changed (device={deviceWasChanged}) rate={AudioSettings.outputSampleRate} speakers={cfg.speakerMode}: blocks with another channel count are skipped");
+            int rate = AudioSettings.outputSampleRate;
+            CheckOutputRate(rate);
+            Debug.LogWarning($"[RECORD] audio configuration changed (device={deviceWasChanged}) rate={rate} recording={Active}");
         }
 
-        void WriteSync(WavStreamWriter w, bool closed)
+        static void WriteSync(WavStreamWriter w, bool closed)
         {
             // writer thread (checkpoints) or main thread (close): small JSON, temp file + move so a crash never leaves half a file
             long first = Interlocked.Read(ref s_FirstTicks), last = Volatile.Read(ref s_LastTicks);
@@ -282,6 +306,16 @@ namespace Game.Gameplay
             File.Move(tmp, target);
         }
 
+        // Main thread only. A producer already past the gate must finish before the final drain.
+        public static void FinishRecording(WavStreamWriter writer)
+        {
+            End();
+            SpinWait.SpinUntil(() => Volatile.Read(ref s_InFlight) == 0);
+            writer.OnCheckpoint = null;
+            writer.Stop();
+            WriteSync(writer, true);
+        }
+
         void Close(string why)
         {
             if (m_Closed) return;
@@ -291,9 +325,7 @@ namespace Game.Gameplay
             if (m_Writer == null) return;
             try
             {
-                m_Writer.OnCheckpoint = null;
-                m_Writer.Stop();
-                WriteSync(m_Writer, true);
+                FinishRecording(m_Writer);
                 Debug.Log(string.Format(CultureInfo.InvariantCulture,
                     "[RECORD] closed ({0}): '{1}' {2:F1} s, frames={3} dropped={4} zeroFilled={5} mismatch={6} full={7} gaps={9} ({10:F2} s){8}",
                     why, m_Path, m_Writer.SecondsWritten, m_Writer.FramesWritten, s_Ring.DroppedSamples, m_Writer.ZeroFilledSamples,

@@ -228,7 +228,12 @@ def compressor_loop(seconds: float = 2.0, seed: int = 63, rate_hz: float = 14.0)
         _add_circ(x, i0 + int(0.011 * FS), tick, 0.30 * a)
         _add_circ(x, i0 + int(0.026 * FS), clack, 0.20 * a)
     hum = _pf(rng, n, chain(hp(45.0), lp(260.0, 0.8), peak(120.0, 1.5, 4.0))) * 0.25
-    return _unit(x) + hum
+    # Remove DC and subsonic drift without changing phase on the periodic signal.
+    spectrum = np.fft.rfft(_unit(x) + hum)
+    spectrum[np.fft.rfftfreq(n, 1 / FS) < 3.0] = 0
+    # WORKING_VALUE: circular cut measured for the default B-144 render.
+    # Balance both 50 ms windows outside and in the cab without fading strokes.
+    return np.roll(np.fft.irfft(spectrum, n=n), -11744)
 
 
 # =========================================================================== PNEUMATIC ONE-SHOTS

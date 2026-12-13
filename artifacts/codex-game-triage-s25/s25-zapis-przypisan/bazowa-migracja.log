@@ -1,0 +1,12 @@
+SHA adaa15fb6474806bfb5853d66922bebbd06eac57; main 94b61132a98bce709a220b70efe679b8c348d6b8
+C# rzeczywiste pliki InputBindingsStore.cs i UserJson.cs, stub PadKeyboardFeel. Mapa LegacyParkingBrake -> ParkingBrake jest danymi testowymi.
+compact | wejscie = "{\"bindings\":[{\"action\":\"DrivingKeyboard/LegacyParkingBrake\"}]}"
+compact | wynik   = "{\"bindings\":[{\"action\":\"DrivingKeyboard/ParkingBrake\"}]}"
+space | wejscie = "{\"bindings\":[{\"action\": \"DrivingKeyboard/LegacyParkingBrake\"}]}"
+space | wynik   = "{\"bindings\":[{\"action\": \"DrivingKeyboard/ParkingBrake\"}]}"
+newline | wejscie = "{\"bindings\":[{\"action\"\t:\n\t \"DrivingKeyboard/LegacyParkingBrake\"}]}"
+newline | wynik   = "{\"bindings\":[{\"action\"\t:\n\t \"DrivingKeyboard/LegacyParkingBrake\"}]}"
+nested | wejscie = "{\"bindings\":[{\"action\":\"DrivingKeyboard/LegacyParkingBrake\",\"extra\":{\"action\":\"DrivingKeyboard/LegacyParkingBrake\"}}]}"
+nested | wynik   = "{\"bindings\":[{\"action\":\"DrivingKeyboard/ParkingBrake\",\"extra\":{\"action\":\"DrivingKeyboard/ParkingBrake\"}}]}"
+damaged | wejscie = "{\"bindings\":[{\"action\":\"DrivingKeyboard/LegacyParkingBrake\""
+damaged | wynik   = "{\"bindings\":[{\"action\":\"DrivingKeyboard/ParkingBrake\""

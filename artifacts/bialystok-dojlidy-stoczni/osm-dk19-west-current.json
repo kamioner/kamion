@@ -1,0 +1,62 @@
+{
+  "url": "https://api.openstreetmap.org/api/0.6/way/210488456/full.json",
+  "retrieved_utc": "2026-12-11T10:30:19.4927660Z",
+  "way": {
+    "id": 210488456,
+    "version": 25,
+    "timestamp": "2026-12-01T23:48:55Z",
+    "nodes": [
+      2849565866,
+      8875849720,
+      4075373700,
+      2075991149,
+      6834170374,
+      2849565620
+    ],
+    "tags": {
+      "bicycle": "use_sidepath",
+      "highway": "trunk",
+      "highway:category:pl": "1",
+      "lanes": "3",
+      "lanes:backward": "1",
+      "lanes:forward": "1",
+      "maxaxleload": "11.5",
+      "maxspeed": "50",
+      "name": "Zabłudowska",
+      "ref": "19",
+      "source:maxaxleload": "Dz.U. 2011 nr 222 poz. 1321 Art. 2 pkt. 11"
+    }
+  },
+  "nodes": [
+    {
+      "id": 2075991149,
+      "lat": 53.0975582,
+      "lon": 23.2315129
+    },
+    {
+      "id": 2849565620,
+      "lat": 53.0972158,
+      "lon": 23.2321427
+    },
+    {
+      "id": 2849565866,
+      "lat": 53.098097,
+      "lon": 23.2305119
+    },
+    {
+      "id": 4075373700,
+      "lat": 53.0976334,
+      "lon": 23.2313715
+    },
+    {
+      "id": 6834170374,
+      "lat": 53.097268,
+      "lon": 23.2320467
+    },
+    {
+      "id": 8875849720,
+      "lat": 53.0978021,
+      "lon": 23.2310587
+    }
+  ]
+}

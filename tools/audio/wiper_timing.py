@@ -52,6 +52,28 @@ def load_pcm(path):
         return wav.getframerate(), samples, hashlib.sha256(data).hexdigest()
 
 
+def event_times(events, cycle_ms):
+    """Convert the carry-over WiperDrive runner's step indices to elapsed ms."""
+    if not events:
+        return events
+    first = events[0]
+    # Legacy traces start at phase zero. The current runner calls Step before
+    # sampling, except for switch_off, which it records before Step.
+    if not (first.kind == "start" and first.ms == 0 and
+            np.isclose(first.phase * cycle_ms, TRACE_STEP_MS, rtol=1e-6)):
+        return events
+    result = [first._replace(phase=0)]
+    for event in events[1:]:
+        if event.kind != "switch_off":
+            event = event._replace(ms=event.ms + TRACE_STEP_MS)
+        # Float step residual at coincident boundaries, bounded by
+        # WiperDrive.BoundaryToleranceSeconds (1 microsecond).
+        if event.kind in ("start", "park") and 0 <= event.phase * cycle_ms <= 0.001:
+            event = event._replace(phase=0)
+        result.append(event)
+    return result
+
+
 def load_cycles(path):
     events = {scenario: [] for scenario in SCENARIOS}
     with path.open(newline="", encoding="utf-8") as trace:
@@ -68,8 +90,9 @@ def load_cycles(path):
         raise ValueError("Off emitted events")
     cycles = {}
     for scenario in SCENARIOS[1:]:
-        switches = [event for event in events[scenario] if event.kind == "switch_off"]
-        phases = [event for event in events[scenario] if event.kind != "switch_off"]
+        timeline = event_times(events[scenario], EXPECTED_CYCLE_MS[scenario])
+        switches = [event for event in timeline if event.kind == "switch_off"]
+        phases = [event for event in timeline if event.kind != "switch_off"]
         complete = []
         for start, reverse, park in zip(phases[::3], phases[1::3], phases[2::3]):
             if ((start.kind, reverse.kind, park.kind) != ("start", "reverse", "park")

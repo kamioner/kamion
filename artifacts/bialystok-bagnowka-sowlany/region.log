@@ -1,0 +1,25 @@
+
+Region    : bialystok-bagnowka-sowlany
+Files     : 13
+Bytes     : 517356594
+CheckOnly : True
+Plan      : C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-bagnowka-sowlany-s25\artifacts\code
+            x-bialystok-prep-s25\wejscia
+
+[build] OSM layers
+[osm_extract] parsing podlaskie-261108.osm.pbf (one-off, cached afterwards)
+[build] road graph
+[build] terrain
+[build] buildings
+[buildings] parsing 2061_lod1_2024.zip (LoD1) for tile
+[buildings] parsing 2061_lod2_gml.zip (LoD2) for tile
+[buildings] parsing 2002_lod1_2024.zip (LoD1) for tile
+[buildings] parsing 2002_lod2_gml.zip (LoD2) for tile
+[build] ortho
+[build] done: 161 nodes, 172 edges, 475 buildings
+  af6a06c8e16a9198  buildings.geojson
+  71188f89b4bbb69f  heightmap.r16 (not in git)
+  ecd2612da6a0e951  ortho.json
+  2d7ba7505fc6134d  region.yaml
+  0cdb29107ff1d6bd  roads.graph.json
+  7bcf269c32f5d84e  terrain.json

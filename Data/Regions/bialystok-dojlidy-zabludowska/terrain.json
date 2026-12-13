@@ -1,0 +1,35 @@
+{
+ "bbox": [
+  783115.0,
+  587007.0,
+  785163.0,
+  589055.0
+ ],
+ "encoding": {
+  "decode": "z_m = offset_m + value * scale_m_per_unit",
+  "dtype": "uint16 little-endian",
+  "file": "Data/raw/derived/bialystok-dojlidy-zabludowska/heightmap_2049.r16",
+  "offset_m": 142.0,
+  "quantisation_step_mm": 0.3204,
+  "scale_m_per_unit": 0.00032043945983062486,
+  "span_m": 21.0
+ },
+ "height_datum": "PL-EVRF2007-NH (EPSG:9651)",
+ "missing_samples": 0,
+ "node_ij_to_xy": "x = bbox.xmin + i, y = bbox.ymax - j  (row 0 = north edge)",
+ "samples": [
+  2049,
+  2049
+ ],
+ "sampling": "exact: tile nodes coincide with NMT cell centres (xllcenter at integer metres); no interpolation",
+ "sha256_r16": "14e3e6e544c9ea4653422c12d680b8c23d4662b580ecdb95a786dc3993e44f1d",
+ "source_crs": "EPSG:2180",
+ "source_manifest": "wave-offline-nmt-bialystok-dojlidy-zabludowska",
+ "spacing_m": 1.0,
+ "stats_m": {
+  "max": 161.68,
+  "mean": 154.949,
+  "min": 143.32
+ },
+ "unity_hint": "Unity Terrain RAW import: 16-bit, Windows byte order, flip vertically (Unity row 0 = south); terrain size x/z = bbox width/height, y = span_m, position y = offset_m - origin_z"
+}

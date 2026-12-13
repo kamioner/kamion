@@ -40,31 +40,36 @@ def db_power(power):
     return 10 * np.log10(np.maximum(power, 1e-30))
 
 
-def mix(ext, cab, blend):
-    # TyreScrub uses fallback gain 1. Isolate Set's law at fixed gain and pitch 1.
+def mix(ext, cab, blend, shared=False, cab_gain=1.0):
+    # Isolate Set's law at fixed gain and pitch 1, before Unity spatialisation.
+    if shared:
+        return ext * (1 + (cab_gain - 1) * blend)
     angle = np.asarray(blend, dtype=np.float32) * np.float32(1.5707964)
-    return ext * np.cos(angle) + cab * np.sin(angle)
+    return ext * np.cos(angle) + cab * cab_gain * np.sin(angle)
 
 
 def blend_name(blend):
     return {0.0: "ext", 0.5: "mid", 1.0: "cab"}[blend]
 
 
-def measure(out, ext, cab, rate, name, envelope_axis, spectrum_axis):
+def measure(out, ext, cab, rate, name, envelope_axis, spectrum_axis, shared, cab_gain):
     ext_fft = np.fft.rfft(ext)
-    cab_fft = np.fft.rfft(cab)
+    cab_fft = np.fft.rfft(cab * cab_gain)
     phase = np.angle(cab_fft * ext_fft.conj(), deg=True)
     freq = np.fft.rfftfreq(len(ext), 1 / rate)
     # At midpoint the uncorrelated reference power is the mean of the endpoints.
-    reference = (np.mean(ext**2) + np.mean(cab**2)) / 2
+    reference = (np.mean(ext**2) + np.mean((cab * cab_gain)**2)) / 2
     spectrum_reference = (abs(ext_fft)**2 + abs(cab_fft)**2) / 2
     rows = []
     for blend in BLENDS:
-        samples = mix(ext, cab, blend)
+        samples = mix(ext, cab, blend, shared, cab_gain)
         path = out / f"{name}_{blend_name(blend)}.wav"
         write_pcm(path, samples, rate)
         # Report the actual exported PCM.
         samples, _ = read_pcm(path)
+        if shared:
+            expected = ext * ((1 - blend) + blend * cab_gain)
+            np.testing.assert_array_equal(samples * 32768, np.rint(expected * 32768))
         power = np.mean(samples**2)
         rows.append({
             "blend": blend,
@@ -87,10 +92,13 @@ def measure(out, ext, cab, rate, name, envelope_axis, spectrum_axis):
     n = len(ext)
     ramp = np.linspace(0, 0.5, n, endpoint=False)
     blend = np.concatenate((np.zeros(n), ramp, np.full(n, 0.5), 0.5 + ramp, np.ones(n)))
-    transition = mix(np.tile(ext, 5), np.tile(cab, 5), blend)
+    transition = mix(np.tile(ext, 5), np.tile(cab, 5), blend, shared, cab_gain)
     transition_path = out / f"{name}_przejscie.wav"
     write_pcm(transition_path, transition, rate)
     transition, _ = read_pcm(transition_path)
+    if shared:
+        expected = np.tile(ext, 5) * ((1 - blend) + blend * cab_gain)
+        np.testing.assert_array_equal(transition * 32768, np.rint(expected * 32768))
     block = rate // 20  # 50 ms RMS windows.
     powers = np.mean(transition[:len(transition) // block * block].reshape(-1, block)**2, axis=1)
     envelopes = db_power(powers)
@@ -134,7 +142,7 @@ def main(output):
         "rate_hz": rate,
         "frames_per_loop": len(ext),
         "rephase_start_frames": [start_ext, start_cab],
-        "shared_wav_all_offsets_mid_vs_endpoint_db": {
+        "legacy_shared_wav_all_offsets_mid_vs_endpoint_db": {
             "min": float(db_power(power_ratios.min())),
             "min_offset_frames": int(np.argmin(power_ratios)),
             "aligned": float(db_power(power_ratios[0])),
@@ -142,19 +150,24 @@ def main(output):
             "max_nonzero_offset_frames": int(np.argmax(power_ratios[1:]) + 1),
         },
     }
-    fig, axes = plt.subplots(2, 2, figsize=(9.6, 6), dpi=100, layout="constrained",
+    cases = (
+        ("przed", np.roll(ext, -start_cab), "Przed · wspólny WAV", False, 1.0),
+        ("wspolny", ext_started, "Po · wspólny WAV", True, 1.0),
+        ("para", np.roll(cab, -start_cab), "Para nagrań", False, 1.0),
+        ("fallback", ext_started, "Brak kabiny · gain 0,5", True, 0.5),
+    )
+    fig, axes = plt.subplots(len(cases), 2, figsize=(9.6, 9.6), dpi=100, layout="constrained",
                              sharey="col")
-    cases = (("para", cab, "Przed · rzeczywista para"), ("fallback", ext, "Po · wspólny WAV"))
-    for row, (name, cab_clip, title) in enumerate(cases):
+    for row, (name, cab_clip, title, shared, cab_gain) in enumerate(cases):
         envelope, spectrum = axes[row]
         envelope.set_title(title + " | obwiednia", loc="left")
         spectrum.set_title(title + " | środek przejścia", loc="left")
-        metrics[name] = measure(output, ext_started, np.roll(cab_clip, -start_cab), rate,
-                                name, envelope, spectrum)
+        metrics[name] = measure(output, ext_started, cab_clip, rate,
+                                name, envelope, spectrum, shared, cab_gain)
     fig.savefig(output / "przed-po.png")
     plt.close(fig)
     with (output / "pcm.csv").open("w", encoding="utf-8", newline="") as stream:
-        rows = [{"case": name, **row} for name, _, _ in cases for row in metrics[name]["points"]]
+        rows = [{"case": name, **row} for name, *_ in cases for row in metrics[name]["points"]]
         writer = csv.DictWriter(stream, fieldnames=rows[0])
         writer.writeheader()
         writer.writerows(rows)

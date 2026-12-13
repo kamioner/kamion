@@ -252,7 +252,34 @@ def tile_regions_from_scenes(scenes: list[str]) -> list[str]:
 def launcher_text(extra_args: str = "", windowed: bool = False) -> str:
     args = " ".join(a for a in (WINDOW_ARGS if windowed else "", extra_args) if a)
     lead = f" {args}" if args else ""
-    return f'@echo off\r\nstart "" "%~dp0{EXE_NAME}"{lead} %*\r\n'
+    # Keep the original argument string out of PowerShell source. Only observe
+    # early exits (750 ms WORKING_VALUE), never wait for the full game session.
+    return "\r\n".join([
+        "@echo off",
+        "setlocal DisableDelayedExpansion",
+        f'set "game=%~dp0{EXE_NAME}"',
+        'if not exist "%game%" goto missing',
+        f'set launch="%~dp0{EXE_NAME}"{lead} %*',
+        r'"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "'
+        "$ErrorActionPreference='Stop'; try { "
+        "$info = New-Object System.Diagnostics.ProcessStartInfo; "
+        "$info.FileName = $env:game; $info.WorkingDirectory = [Environment]::CurrentDirectory; "
+        "$info.Arguments = $env:launch.Substring($env:game.Length + 3); "
+        "$info.UseShellExecute = $true; $p = [Diagnostics.Process]::Start($info); "
+        'if ($p.WaitForExit(750)) { exit $p.ExitCode }; exit 0 } catch { exit 1 }"',
+        'set "rc=%errorlevel%"',
+        'if "%rc%"=="0" exit /b 0',
+        'echo Gra nie wystartowala ^(kod %rc%^). 1>&2',
+        "goto logs",
+        ":missing",
+        'set "rc=1"',
+        f"echo Brak {EXE_NAME} ^(kod 1^). 1>&2",
+        ":logs",
+        "echo Aby zebrac logi, uruchom Zbierz-logi.cmd z folderu gry. 1>&2",
+        r'"%SystemRoot%\System32\timeout.exe" /t 8 >nul 2>nul',
+        "exit /b %rc%",
+        "",
+    ])
 
 
 def launcher_name(region_id: str) -> str:
@@ -269,7 +296,8 @@ def remove_stale_region_launchers(build_dir: Path, written: list[str]) -> None:
             continue
         # A local script can use the same filename. Only remove the original generated command.
         expected = launcher_text(f"-scene {rid}").encode("ascii")
-        if path.stat().st_size == len(expected) and path.read_bytes() == expected:
+        legacy = f'@echo off\r\nstart "" "%~dp0{EXE_NAME}" -scene {rid} %*\r\n'.encode("ascii")
+        if path.stat().st_size in (len(expected), len(legacy)) and path.read_bytes() in (expected, legacy):
             path.unlink(missing_ok=True)
 
 

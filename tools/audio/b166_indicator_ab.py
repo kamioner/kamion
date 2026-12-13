@@ -131,10 +131,66 @@ def run(output: Path) -> None:
     plot(output / "po.png", plots, 1)
 
 
+def cabin_preview(output: Path) -> None:
+    """Offline proxy only. Replay identical background samples before and after."""
+    rate = 48000
+    edge = half_cycle_samples(rate)
+    frames = 8 * edge
+
+    def layer(path: Path) -> np.ndarray:
+        samples, fs = sf.read(path.with_suffix(".wav"))
+        if fs != rate or samples.ndim != 1 or len(samples) < frames:
+            raise ValueError(f"Expected mono 48 kHz layer spanning four cycles: {path}")
+        return samples[:frames]
+
+    sfx = AUDIO / "Generated/Clips/sfx"
+    # WORKING_VALUE: simplified 80 km/h cruise using cab_mix.py layer gains.
+    speed = 80 / 3.6 / 25
+    rows = []
+    for name in ("synteza-kabina", "elevenlabs"):
+        bank, tick, tock = PAIRS[name]
+        clips = AUDIO / bank / "Clips"
+        recorded = name == "elevenlabs"
+        prefix = "el_" if recorded else ""
+        ce, cr, cw, cb = (0.7, 1.35, 1.45, 0.35) if recorded else (1, .55, .35, .50)
+        bed = layer(sfx / "ambient_bed_cab_loop") * .30 * cb
+        drive = (bed * .45 + layer(sfx / "road_roll_cab_loop") * .45 * cr * speed**1.6
+                 + layer(sfx / "wind_cab_loop") * .30 * cw * speed**2.2
+                 + layer(clips / "engine/cab" / f"{prefix}engine_cab_on_1200") * ce)
+        pair = [sf.read(clips / "sfx" / f"{stem}.wav") for stem in (tick, tock)]
+        if any(fs != rate for _, fs in pair):
+            raise ValueError("Cabin preview requires 48 kHz relay clips")
+        for condition, background in (("silnik-off", bed), ("jazda", drive)):
+            for stage in ("przed", "po"):
+                # Mirror TruckAudioController defaults, independent of energy-matched B.
+                gain = 1.5 if recorded and stage == "po" else 1.0
+                relay = .55 * sequence([pair[0][0], pair[1][0] * gain], rate)
+                mix = (background + relay).astype(np.float32)
+                filename = f"{name}-{condition}-{stage}.wav"
+                if not np.isfinite(mix).all() or measure(mix, rate)["true_peak_dbtp"] >= 0:
+                    raise ValueError(f"Invalid or clipped mix: {filename}")
+                wavfile.write(output / filename, rate, mix)
+                for i in range(8):
+                    window = slice(i * edge, (i + 1) * edge)
+                    row = dict(file=filename, index=i, edge=("tick", "tock")[i % 2])
+                    for label, signal in (("relay", relay), ("background", background), ("mix", mix)):
+                        for key, value in measure(signal[window], rate).items():
+                            row[f"{label}_{key}"] = value
+                    rows.append(row)
+    with (output / "kabina.csv").open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     try:
-        run(parser.parse_args().output)
+        parser.add_argument("--cabin", action="store_true", help="Also render offline cabin comparisons")
+        args = parser.parse_args()
+        run(args.output)
+        if args.cabin:
+            cabin_preview(args.output)
     except ValueError as exc:
         parser.exit(2, f"{exc}\n")

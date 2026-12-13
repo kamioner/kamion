@@ -1,0 +1,48 @@
+R min [m] at +/-10 samples 15.571564611073173
+{
+  "tyre_points": 5231,
+  "opposite": 0,
+  "kerb": 14,
+  "apron": 0,
+  "off_hard": 0,
+  "seam_skipped": 76,
+  "events": [
+    {
+      "kind": "kerb",
+      "s0": 478.0,
+      "s1": 484.0,
+      "n": 14,
+      "axles": [
+        "trailer1:right",
+        "trailer2:right",
+        "trailer3:right"
+      ],
+      "en": [
+        188.4,
+        -848.4
+      ]
+    }
+  ],
+  "swing": {
+    "tyre_points": 5231,
+    "opposite": 0,
+    "kerb": 0,
+    "apron": 0,
+    "off_hard": 0,
+    "seam_skipped": 76,
+    "events": [],
+    "swings": [
+      {
+        "s": 474.0,
+        "left_m": 0.75,
+        "half_m": 15.0,
+        "en": [
+          191.23,
+          -843.43
+        ],
+        "cost_before": 14,
+        "cost_after": 0
+      }
+    ]
+  }
+}

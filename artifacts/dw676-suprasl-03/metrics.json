@@ -1,0 +1,1452 @@
+{
+  "nodes": 163,
+  "edges": 169,
+  "buildings": 728,
+  "route_length_m": 771.27,
+  "route_point_count": 386,
+  "route_start_end": [
+    {
+      "boundary": true,
+      "degree": 1,
+      "id": "Bw518601635:6044556334-6605850405:0s",
+      "x": 783115.0,
+      "y": 598880.289,
+      "z_terrain": 146.78
+    },
+    {
+      "boundary": true,
+      "degree": 1,
+      "id": "Bw350968544:7089652449-5058478747:0e",
+      "x": 783745.408,
+      "y": 599295.0,
+      "z_terrain": 142.3
+    }
+  ],
+  "route_edges": [
+    {
+      "id": "w518601635:6044556334-6605850405",
+      "way": 518601635,
+      "length_m": 59.905,
+      "ref": "676",
+      "highway": "secondary",
+      "lanes": 2,
+      "oneway": "yes",
+      "surface": "asphalt"
+    },
+    {
+      "id": "w518601635:6605850405-6312688951",
+      "way": 518601635,
+      "length_m": 8.146,
+      "ref": "676",
+      "highway": "secondary",
+      "lanes": 2,
+      "oneway": "yes",
+      "surface": "asphalt"
+    },
+    {
+      "id": "w674080040:6312688951-6312688950",
+      "way": 674080040,
+      "length_m": 99.235,
+      "ref": "676",
+      "highway": "secondary",
+      "lanes": 2,
+      "oneway": "yes",
+      "surface": "asphalt"
+    },
+    {
+      "id": "w674080041:6312688950-5693610410",
+      "way": 674080041,
+      "length_m": 117.297,
+      "ref": "676",
+      "highway": "secondary",
+      "lanes": 1,
+      "oneway": "yes",
+      "surface": "asphalt"
+    },
+    {
+      "id": "w641948580:5693610410-5058489079",
+      "way": 641948580,
+      "length_m": 7.059,
+      "ref": "676",
+      "highway": "secondary",
+      "lanes": 1,
+      "oneway": "yes",
+      "surface": "asphalt"
+    },
+    {
+      "id": "w846971660:5058489079-5058489071",
+      "way": 846971660,
+      "length_m": 10.642,
+      "ref": "676",
+      "highway": "secondary",
+      "lanes": 1,
+      "oneway": "yes",
+      "surface": "asphalt"
+    },
+    {
+      "id": "w518601629:5058489071-5058489067",
+      "way": 518601629,
+      "length_m": 18.713,
+      "ref": "676",
+      "highway": "secondary",
+      "lanes": 1,
+      "oneway": "yes",
+      "surface": "asphalt"
+    },
+    {
+      "id": "w518601631:5058489067-5058489083",
+      "way": 518601631,
+      "length_m": 32.818,
+      "ref": "676",
+      "highway": "secondary",
+      "lanes": 1,
+      "oneway": "yes",
+      "surface": "asphalt"
+    },
+    {
+      "id": "w672186803:5058489083-5058489085",
+      "way": 672186803,
+      "length_m": 16.109,
+      "ref": "676",
+      "highway": "secondary",
+      "lanes": 2,
+      "oneway": "yes",
+      "surface": "asphalt"
+    },
+    {
+      "id": "w350968544:5058489085-7089652449",
+      "way": 350968544,
+      "length_m": 84.521,
+      "ref": "676",
+      "highway": "secondary",
+      "lanes": 2,
+      "oneway": "no",
+      "surface": "asphalt"
+    },
+    {
+      "id": "w350968544:7089652449-5058478747",
+      "way": 350968544,
+      "length_m": 318.029,
+      "ref": "676",
+      "highway": "secondary",
+      "lanes": 2,
+      "oneway": "no",
+      "surface": "asphalt"
+    }
+  ],
+  "route_radius_sample": {
+    "note": "Geometria polilinii pasa, trzy punkty w rozstawie zbliżonym do 10 m. Nie mierzy wymaganej obwiedni ciężarówki ani wjazdu na działkę.",
+    "step_m": 10.0,
+    "min_radius_m": 15.04,
+    "at_point_en": [
+      -795.401,
+      801.227
+    ]
+  },
+  "restrictions_touching_route_ways": [
+    {
+      "id": 19826926,
+      "restriction": "no_u_turn",
+      "hgv_only": false,
+      "from_way": 672186803,
+      "to_way": 640897811,
+      "via_node": 5058489085,
+      "via_is_way": false
+    }
+  ],
+  "derived": [
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/heightmap_2049.png",
+      "bytes": 4276916,
+      "sha256": "1b720f816ad2816a9258899c93a138c41837cb87186afdc41487b6f707a1ece6"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/heightmap_2049.r16",
+      "bytes": 8396802,
+      "sha256": "0cd2213cadca5b1dc4ebfb0820400000a1c12db976ba19f8487cfac56701668d"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/ortho_0p25m.src",
+      "bytes": 77,
+      "sha256": "25e5de4a0a39c16ee7fd6a043bea77f98eed79c8ce2911292a6d0f81a12fdc43"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/ortho_0p25m.tif",
+      "bytes": 16193891,
+      "sha256": "d7f447376811cb481a50edaed4ec0bcac1abfb776c2eee3fed1d3ec3508b99eb"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/props/props_meta.json",
+      "bytes": 40510,
+      "sha256": "51182f92a31ececc77ea511c870a195a185832abc79f023a65fdf2be0f45f079"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/props/street_props.glb",
+      "bytes": 13356244,
+      "sha256": "1736004c15693fa8f63e05c73e6eca4ed8f7aeee1623b47801d88f255b2af95a"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/signs/A-7.png",
+      "bytes": 11345,
+      "sha256": "51b55e601348b05ddba076d48f5fac3b4321187c08468464f632ec473568fe96"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/signs/A-8.png",
+      "bytes": 21843,
+      "sha256": "8435bff21da9641ccb131641bc3d74af04de6979ad609a7449dc056b042a5fb8"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/signs/B-33_30.png",
+      "bytes": 33513,
+      "sha256": "f32aa6d31c645d0586da2fb9392c6aea20805583d4c5770957f65d35360794f4"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/signs/B-33_60.png",
+      "bytes": 31460,
+      "sha256": "e7932d5058f7a8cdbc8e12b6bbd6fa24a5095abea81c07184a76314c52d1d015"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/signs/B-33_70.png",
+      "bytes": 29946,
+      "sha256": "2ec6df2d6ddb39fbc646e5754096315845882e293b3b5890d863aeb6c97748b3"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/signs/B-33_90.png",
+      "bytes": 34836,
+      "sha256": "7bd731f10637f4cdd8d53f7f28527b8bf1e856a28417485b8d12010db913cfb3"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/signs/C-12.png",
+      "bytes": 28098,
+      "sha256": "640d740e14f461f43c5b47b56d1bbd03f568743b72757dc683389d3d1a5a0799"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/signs/C-9.png",
+      "bytes": 18194,
+      "sha256": "558ae874c3f5f1030d07db4f40f873c0346f6b2e451af6d8aa0ebc12ca4fcecb"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/signs/D-1.png",
+      "bytes": 10972,
+      "sha256": "7f795b42b9e5d35513d9da679802de15284091b7f6c17986b92c0a95554c8885"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/signs/D-6.png",
+      "bytes": 20494,
+      "sha256": "7ae73bef28aabd03d0d9e74b8406f7060fb62a3c0e2d38052c21750d9f1858b2"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/signs/E-2a_01356.png",
+      "bytes": 43887,
+      "sha256": "57d6ed5322288b7587e9b7fda700728e66d8051b076493ecbde535b5062b5acf"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/signs/E-2a_08560.png",
+      "bytes": 29992,
+      "sha256": "fd6dbd661ac5701cffd277f84eea1f73c0f30f15550fe4aa677c76dca12db434"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/signs/facade_biuro.png",
+      "bytes": 5467,
+      "sha256": "40b04400df62b19807cf9b25f119426d21f5bdf6323bd90d7f8324d8cda5926e"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/signs/facade_dostawy.png",
+      "bytes": 9894,
+      "sha256": "935a60014f5e82b80d2ddc5360f044fd155e4bd0cf8ad2c125600bb16ca0db1e"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/signs/facade_hala_a.png",
+      "bytes": 3924,
+      "sha256": "bb069c16dbff6230d9556f6dfc05597cb7248b9136177f4a21466df6ef20e20e"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/signs/facade_hala_b.png",
+      "bytes": 4918,
+      "sha256": "06daac411d78b425862f412e167703090ae0f85e870602835dfcc89257bf17da"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/signs/facade_hala_c.png",
+      "bytes": 5290,
+      "sha256": "139f9f44cad58c13f8f409c611627bbd1daa688c4fe84fde4d56fd5c61914aa0"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/signs/facade_hala_d.png",
+      "bytes": 4883,
+      "sha256": "c67bf956001d6b0f0419c8321513caeed1bace91aaca44082cf53518f341cb73"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/signs/facade_magazyn.png",
+      "bytes": 7593,
+      "sha256": "a3de4cb2c57dc7af4c797ebd753db70c055010fc06681bf2d343998121ffa755"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/signs/facade_portiernia.png",
+      "bytes": 8715,
+      "sha256": "3aaefdce18ad0984fdab61a20f7c598a443852ec84b6e445a8d8975175510293"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/signs/facade_recepcja.png",
+      "bytes": 6623,
+      "sha256": "d51254e68021a0c8aa48c3da2ba8ca0b2a4d4773b8d8479747be0f08e812a7c0"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/signs/facade_serwis.png",
+      "bytes": 7693,
+      "sha256": "f6f821370c6914c769e241e9c3351a0730272f88f6e7074a03b1acbdb8d11ce5"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/signs/facade_serwis_frontage.png",
+      "bytes": 7777,
+      "sha256": "d1886066e645613a0d1a59050f1a3680ea5a0c4410b61002dd4e90d687f66f6f"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/bus_shelter_atlas.png",
+      "bytes": 46729,
+      "sha256": "a35861876bda373321753dfec91f0e0a7fdbcbfdc9043ca1c4f11936943debdb"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/car_dirt.png",
+      "bytes": 97142,
+      "sha256": "2f761fb2ebdc7674755412e392f3283080805977c7aaae2041fef9f2474dfdf1"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/car_plates.png",
+      "bytes": 317666,
+      "sha256": "9bf6239e666489c0dd5bf52307169f74d6415e08907bd70e5f9684bc5a095bd8"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/car_tyre.png",
+      "bytes": 60823,
+      "sha256": "8f40ef59c2c20c726c74c4376617feed0d185d3bb5c260262b0d9cd06b90d5c7"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/chain_bollard.png",
+      "bytes": 95306,
+      "sha256": "e6c7832f2eac618694e8e0ec00cf15724baed71c896f7dcf4276dded958eeea7"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/dock_digits.png",
+      "bytes": 21809,
+      "sha256": "44cbcdebdeedde8d5327f6212f0e4247387a7baa8a38459fab06f9845845199d"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/fence_mesh.png",
+      "bytes": 1970,
+      "sha256": "f6afc90d17a78b15f783a45413fe813581592e4c38c372a637a85941eda6353b"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/field_bale_atlas.png",
+      "bytes": 278270,
+      "sha256": "861dc8fe17aaf90c2bfed4784d5e1ac3f253f39d4662a937d839c263f9ec3797"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/fire_station_alpha.png",
+      "bytes": 957251,
+      "sha256": "6173302ffa392b351d42be7466000fed3b128f876c9844d8d441b0830fbce418"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/furniture_bollard.png",
+      "bytes": 72526,
+      "sha256": "c14e409807ab19a2f0658274ee2d687fc9427c0e91a7a08052de8d1a31a9e47c"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/furniture_concrete.png",
+      "bytes": 109856,
+      "sha256": "005c4b5a50d0cfde6451f0df662156f6bbe08d28819e213347b6b1406ec75e54"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/furniture_footing.png",
+      "bytes": 149505,
+      "sha256": "4d53039f14c08401c89fc95dc5c63b39659a82111877934fd326568ebe0fdfc5"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/furniture_galv.png",
+      "bytes": 42080,
+      "sha256": "9c5d5e54c1dbc0f251344fbf7062335d89aa50e55d044cd7bc88e9d9f308f144"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/furniture_grey.png",
+      "bytes": 48547,
+      "sha256": "7642037254cb1f7c9609aeed9a8974921d64f7f7f680c345410ae598fb650072"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/furniture_plinth.png",
+      "bytes": 50507,
+      "sha256": "6444d3ec3de758218e9c19cdad102164be60259ffd14c404c6e9f26117247993"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/hedge_shell_berberis.png",
+      "bytes": 228020,
+      "sha256": "7fbb91ce355d6b9cd5fab1751b0354aed2dbbe847783c6ad4d0fc54ddd2eb8eb"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/hedge_shell_hornbeam.png",
+      "bytes": 110803,
+      "sha256": "2e838f76f3516f8c0ca8083d36c3630112967a20816cce039644714e53cd6f12"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/hedge_shell_privet.png",
+      "bytes": 173665,
+      "sha256": "94354de769c6de65ed90ed19aa0358afca526b68f14a897b4fde6dfb7916c777"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/hedge_shell_thuja.png",
+      "bytes": 159526,
+      "sha256": "23530a837158bde495313486bd44ef6f89e83c5d126426e8a93f0aa248af0d87"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/hedge_sprig_berberis.png",
+      "bytes": 195540,
+      "sha256": "e8e33ac4ebdfa6edeb7af85377b5d9b8c62559ba6ebcfc308b56c44545ee179a"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/hedge_sprig_hornbeam.png",
+      "bytes": 133809,
+      "sha256": "d571b8e5b5d15f7da6602f356c942dbb67c8e30cba457b77deb445ea66fbea30"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/hedge_sprig_privet.png",
+      "bytes": 165112,
+      "sha256": "460bb3e1220cede04a71a5a6f9e9e5c30bbacae0bfd750976aa6e2b2e77da83d"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/hedge_sprig_thuja.png",
+      "bytes": 193868,
+      "sha256": "19de9f2d58f0fd57c8882398eb37dc8f594c10940f4e51f58e1fcdf8e8951a69"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/plate_back.png",
+      "bytes": 48387,
+      "sha256": "aafb38cb14f31a3e6e5f500324b5d85c0257faf05b16183dce9b03fde261ccca"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/plate_pl.png",
+      "bytes": 6691,
+      "sha256": "b0708b1093ae1fdb07017c26596f1cfe3c8d9122193c521158dd5e05f47e005e"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/plot_kit.png",
+      "bytes": 4694036,
+      "sha256": "c8a127793a333fc353926a0a150cd4d2d1ce52c6428b4aeccc32e42265a1d46d"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/vehicle_lod_details_BaseColor.png",
+      "bytes": 227820,
+      "sha256": "0231023b99845d90ee2fa9469b070b02729fa14c95bdf91984b7461430d6b93f"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/vehicle_lod_details_MaskMap.png",
+      "bytes": 3898,
+      "sha256": "ef3bffa838178246182eeddab1c40d53866df702cbf8356e5883357adcb7a541"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/verge_tufts.png",
+      "bytes": 3663896,
+      "sha256": "bbf7b52ce2ca0017f93b12a02164dedcc3ded8960e715c022cbcf4a7fc998157"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/textures/viaduct_steel.png",
+      "bytes": 185879,
+      "sha256": "8f66df285df96eefe763654a3550dc3fe979c9a1c3615d8349d4d493894b6f34"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_0_0.glb",
+      "bytes": 12210492,
+      "sha256": "903f5f50ed87fe5387ed235950640cbbc408c6af2c3d0cbccacce6d55cb05a32"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_0_0.low.glb",
+      "bytes": 6725316,
+      "sha256": "e5241f27b32775d117763d579f2b46592f9b3ee09e3dd2cc41659647e48ae836"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_0_1.glb",
+      "bytes": 12198292,
+      "sha256": "96e916e74aaf08c56d2e2ea734db24e4063287b3cd092fe58b403190da82b888"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_0_1.low.glb",
+      "bytes": 6756400,
+      "sha256": "20cd4ebd06b9ee654c257ef19e8eadd8fe73b2f7c7a1c63474d6c92a7fabafc8"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_0_2.glb",
+      "bytes": 14166816,
+      "sha256": "6ae8385bbe047364513977173d9b7f77988b28b02194fc0a22f93ded41d10996"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_0_2.low.glb",
+      "bytes": 7352168,
+      "sha256": "6862496a54bcb426b2f68fa6f97b41b0839fa86a75dc740548f4b6346b5e9b4f"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_0_3.glb",
+      "bytes": 12461204,
+      "sha256": "a80fd9d0fe1e6bc0513933d9c185090bbfe5f25f7eaa3faf30285685e5cbd0a5"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_0_3.low.glb",
+      "bytes": 6790596,
+      "sha256": "3c8897e91fbc939bada99502514688e74ddecd9d9edf1191701714f67cf0631e"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_0_4.glb",
+      "bytes": 12111000,
+      "sha256": "76bb3ae88cae601b581768d4b3b074b9843ffedf8fc98e8af35baf34fb0f9967"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_0_4.low.glb",
+      "bytes": 6561556,
+      "sha256": "c9664ff44f3c818c83978f263b53293fe7447202109f3afdef829990af0f5da6"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_0_5.glb",
+      "bytes": 12232968,
+      "sha256": "624d293e2f96c31e9e6666193739c0468bc42ae99c296c29a70f4eb44340ce45"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_0_5.low.glb",
+      "bytes": 6265172,
+      "sha256": "abd8f1777ce690396a900c3709f57dd20512da25064b1701257a0d2b2d8372e8"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_0_6.glb",
+      "bytes": 6181952,
+      "sha256": "3ef97f16d2a526770b6b3d60ce74a0fd55a69e801f3dc18e8af0dc0bc05979f7"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_0_6.low.glb",
+      "bytes": 998424,
+      "sha256": "7b32ec88789fabe996df25e9b2aa15c73669b28401cb2fcacaa42005aaa1f727"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_0_7.glb",
+      "bytes": 6262776,
+      "sha256": "b367b74d27e94eee90e6a2d31adfad50e3531f577027f848dece033b46e34c14"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_0_7.low.glb",
+      "bytes": 806432,
+      "sha256": "add97b37c5489c1a1926d820d94a65f62773168df723f60fbfa1072e383de980"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_1_0.glb",
+      "bytes": 5392872,
+      "sha256": "a9ea069464d84eb0bbe51952eeb5a1a6f6d065d290055418498aaec0ac0be5fc"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_1_0.low.glb",
+      "bytes": 1148636,
+      "sha256": "003ae9bbfe86fcb0f67286c25ee942cedc711761fac1b77ecf60ff22c27adcd2"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_1_1.glb",
+      "bytes": 5173984,
+      "sha256": "b8a1ced1551fe2c28a64723afceccffbfb3532032f8128caafc2dc17f08a028b"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_1_1.low.glb",
+      "bytes": 1071956,
+      "sha256": "7059bda12fc1a180b18561324a2d8b546374cdd57cd40c28253a015b277d6724"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_1_2.glb",
+      "bytes": 6710932,
+      "sha256": "e42c02b6f299bb1ebe3a4f6cbad914fa902bd76a9d83799088500ba0785ae366"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_1_2.low.glb",
+      "bytes": 1736856,
+      "sha256": "d1e0a77b4140b0e0c39f0246a2a6f64aca69b37c4654c6843f7ea26f170772c5"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_1_3.glb",
+      "bytes": 9998092,
+      "sha256": "7ff917ee321b8210c1534e653642adc9ef60a904c8fba3819f56ad20abc70e80"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_1_3.low.glb",
+      "bytes": 5678528,
+      "sha256": "89a414a9cbac3d131ab7056ebfbb211decc503c664562f5b3b8b7720fd4a19d9"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_1_4.glb",
+      "bytes": 4863844,
+      "sha256": "ae07f01aa7a84473784d5332afca14104a0fb13a31f22f6e3246239282661ab2"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_1_4.low.glb",
+      "bytes": 828812,
+      "sha256": "9ad8545618f31092355c62319ab7a6f52e9bcdfb20394c0de92a991f8c597eac"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_1_5.glb",
+      "bytes": 4861232,
+      "sha256": "a388dcf9c599f4e818a565a6fb9f7416a396237e122fec34d8dc10ab9ab979d7"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_1_5.low.glb",
+      "bytes": 826796,
+      "sha256": "94c634a36ce3b670fcf2d9ef9d4c46bd9c35b30f0c90b53dcbac1ff499437390"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_1_6.glb",
+      "bytes": 4854744,
+      "sha256": "787459cebef1179401012b535f533992ffba8754bca3867b73a274da841dcff4"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_1_6.low.glb",
+      "bytes": 820324,
+      "sha256": "0cb3ecc44ec6361319605084b52eed362652c6f9b24952cf208a0c575ddd342a"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_1_7.glb",
+      "bytes": 4889988,
+      "sha256": "2ea8ba569cb2d13975acb17aa0f5034ad5eee26df9cbe1f607a5c6add203ff79"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_1_7.low.glb",
+      "bytes": 849680,
+      "sha256": "4280719a20a2e2f9bc0ccb610b6478242fe545b340bd3f2e8db3a70afc6a1f4e"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_2_0.glb",
+      "bytes": 5196680,
+      "sha256": "706a07d5afc9297b2fb5753c8620e935bc66477d2c00a6cc87b41e12113eaf6b"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_2_0.low.glb",
+      "bytes": 963268,
+      "sha256": "97573dd9344271cd7b509c5cda11e50ab6cebc278e88277ea407decca9249dc8"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_2_1.glb",
+      "bytes": 4918644,
+      "sha256": "fe35f297305abc2053bea1001016b2a9d5b58d4c8ee4436c27e7c01c6e7a2d32"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_2_1.low.glb",
+      "bytes": 877440,
+      "sha256": "cce43d434af95530c2951c93fff1a82eb2ec62f1e173b60b323919d70ee0dddc"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_2_2.glb",
+      "bytes": 5645348,
+      "sha256": "fb9fb21cf5db83969c2e8e7e49ac044dbb067f1197ee81085b903d34a00a6b47"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_2_2.low.glb",
+      "bytes": 1429976,
+      "sha256": "a9b5325337a087a6c8b0ac44d0badf7878cfe9bb9660f0ae15c79f60038d2e6c"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_2_3.glb",
+      "bytes": 5174416,
+      "sha256": "52016d9996fd61528eb326aa667e6b8597e85827a8c3c771539f7b04e83e6fd3"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_2_3.low.glb",
+      "bytes": 1063472,
+      "sha256": "17a99c84a1aa3404639c796cb6a77cc67304e4f4fd99398f47c78e16d58420c0"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_2_4.glb",
+      "bytes": 4863892,
+      "sha256": "1f932240dff86ca5e1d29fa930bdb64a9ef02b273bf6a02c41b8a4e6560372ae"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_2_4.low.glb",
+      "bytes": 828160,
+      "sha256": "95d47abeaf2f5c0053487e557bc9dd76b89c627b01bc000bf1eb4239883869ac"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_2_5.glb",
+      "bytes": 4864112,
+      "sha256": "7b6c35ddcf4cd5c13342a8889a3fee37eb8118074c63387d6966596c746c25db"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_2_5.low.glb",
+      "bytes": 829056,
+      "sha256": "828b2ad4d678a7139a83fe315ace27182c9f3a156003fabff5b9a607799ef144"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_2_6.glb",
+      "bytes": 4861372,
+      "sha256": "5fd8cc9067e5ca880c90de0dc53bc7c10b785e86c29ab7ff6db09a9b92d0fffe"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_2_6.low.glb",
+      "bytes": 826776,
+      "sha256": "ba67d90ff0bc3876076356d627139a83d9f01c9476773b630b0e26aa9e4825c4"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_2_7.glb",
+      "bytes": 5053504,
+      "sha256": "609731bafa97528a06f053374d10130404ca6ed3447e77567249ffbe94e99810"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_2_7.low.glb",
+      "bytes": 972440,
+      "sha256": "e44f745e762874f4bd59aee2922a5e3a763dc6c615fe6760075810e18f2a99a8"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_3_0.glb",
+      "bytes": 10072708,
+      "sha256": "d6602246fc6230e8575a8d1cb04c3b6350370519005017ae239558060f88299d"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_3_0.low.glb",
+      "bytes": 5738020,
+      "sha256": "8114f1873624ba2c0b7a3331f414dbbd50c0d9ccd172ec9b0802416ec33d1b70"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_3_1.glb",
+      "bytes": 4865624,
+      "sha256": "c5ff3ec89eee407044808e7e19f388bae3655637fb200cb7a343f8ca7972aa2a"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_3_1.low.glb",
+      "bytes": 830032,
+      "sha256": "73d9369e48fe3bb3d86da7c65faadb501d622f02c588720c326f3891f8c77725"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_3_2.glb",
+      "bytes": 4916516,
+      "sha256": "5dfd331390abe4f7aa60c79b132c70124955bbb1acbeee06036e3d37097691fd"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_3_2.low.glb",
+      "bytes": 867140,
+      "sha256": "7aca4aff2d1ba7e6d1ee17e23e506cde8de346c388ca8d29060c9ba79454d853"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_3_3.glb",
+      "bytes": 5516412,
+      "sha256": "2610778cea0c057b05ca5317d97429b5ab6f37d50ccbc826be1e69483512560d"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_3_3.low.glb",
+      "bytes": 1185172,
+      "sha256": "6823b5a2f554a4f072b8f44548cd815b746c41194cdf78b934c7889c67f97806"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_3_4.glb",
+      "bytes": 4888220,
+      "sha256": "e2b6af3d9e71fb0f3eaf2de671e312a964c628e411aa55b47a55af403a11880b"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_3_4.low.glb",
+      "bytes": 847528,
+      "sha256": "d3854852fe53166d4c284c7639af9173d2858bd24aa2e04fa618164c7e6c6278"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_3_5.glb",
+      "bytes": 4864312,
+      "sha256": "4dab178144c2276518c14747d17b94eceacca3825bcc3b899503f77c2222b005"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_3_5.low.glb",
+      "bytes": 829068,
+      "sha256": "494c5d42c8d932e2bf9aa5cd4a7a6ba079d1f20691898a0ee1c2bde23e9cf317"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_3_6.glb",
+      "bytes": 4984556,
+      "sha256": "1354ee80c04e051c092bda54f45283209173abfdb7a638f40f2b495e811eec09"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_3_6.low.glb",
+      "bytes": 925432,
+      "sha256": "efa2a36cf031df28b0287bff985c970f197ff52d06c8193593d6f68bf7c035ac"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_3_7.glb",
+      "bytes": 4946900,
+      "sha256": "6c3d83850df7c8a1d7e5b2683744e1c4dd9938afa34e1568fd6eff957cab105b"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_3_7.low.glb",
+      "bytes": 893916,
+      "sha256": "468824c36ad08bb8230fee01c1652aceabaa490bfda0b77beea63ffe92a8e439"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_4_0.glb",
+      "bytes": 10036840,
+      "sha256": "fb2c496f51ba44423571de83f084a86a41b3cd5615100b59d0f33ee2cb093af0"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_4_0.low.glb",
+      "bytes": 5701312,
+      "sha256": "b1b3993ea06d9888169d50ed241c1cc5920744540272506db81322d98935c0b0"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_4_1.glb",
+      "bytes": 4863824,
+      "sha256": "680658becd91e4e9963b96e0b5302546f503dc2aec772e291f3ea72611e94506"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_4_1.low.glb",
+      "bytes": 828548,
+      "sha256": "2cdf88c5fbbb51681483cac23aa098149666a02981853c271867b41aaf197494"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_4_2.glb",
+      "bytes": 4865744,
+      "sha256": "158d26ddf6b0d2a26c5726022611a82f1359c68fb939f05bbf70a1d4095df82b"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_4_2.low.glb",
+      "bytes": 830056,
+      "sha256": "7d2835009d2f61583d0746cc2a698acb4ee83f27747f4a55a210c10694ec4d9c"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_4_3.glb",
+      "bytes": 10081964,
+      "sha256": "0a41dbce876de7f7c3274eb64e8c84d6dc495d14145498349350a0bf9428d61c"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_4_3.low.glb",
+      "bytes": 5606824,
+      "sha256": "61f185874d4391a5abb21e33216fd55a287118fcafe5c14da7c55bc1500ef3ef"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_4_4.glb",
+      "bytes": 4852612,
+      "sha256": "8c3c604faaa95b4b1e2313a2f2af9f1bfc470a7f42b039d7e6bffa42c1f865ef"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_4_4.low.glb",
+      "bytes": 814768,
+      "sha256": "75d9f4cc7988a6cc610b87ff23ade6829dcc97558c17d7fe11dff4dffdf45c94"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_4_5.glb",
+      "bytes": 10772972,
+      "sha256": "b2c8c4f19046706e24ece1cdd065b1803a4f1f71860faa92f30d691456541b46"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_4_5.low.glb",
+      "bytes": 6044192,
+      "sha256": "a99d0d33ca0f33700b83ee24c47093b8ec09235578b480e21d3ff8d4ce4a2797"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_4_6.glb",
+      "bytes": 10397744,
+      "sha256": "fecc5a27cc6f62f762e2b5cd76251aab8e4d9de2beae50c379fde5cfbff87332"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_4_6.low.glb",
+      "bytes": 5987776,
+      "sha256": "b9ae5695a50e1b09cb9b68498c0bd6725921fc8edd3a367a9d6a513d2d366fd4"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_4_7.glb",
+      "bytes": 4938360,
+      "sha256": "55f9411f585ae1bac4327e0a56e76a35fe0b62a9b002a59d45196f993059d832"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_4_7.low.glb",
+      "bytes": 888168,
+      "sha256": "33812de7678b3bea3b189e262561f58257b3239ce29f8d3c024565dafb19b5e2"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_5_0.glb",
+      "bytes": 4834676,
+      "sha256": "60801d5d23dc1860c8f4f402a0031353d2e0400bf580f46c4a2a280a8810d0eb"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_5_0.low.glb",
+      "bytes": 803216,
+      "sha256": "2c456d678ab14687d2fb8551a532da36ba06ddb6f08a34068b8020b332070567"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_5_1.glb",
+      "bytes": 9715096,
+      "sha256": "bead36932c6626c983086058f88d6c16756c21836a13cc0d189b742370ab970c"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_5_1.low.glb",
+      "bytes": 5546568,
+      "sha256": "4f4cf6787742d5beeb4845cd77b979ee6069cfe5257cf50a2df3451e10d787c3"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_5_2.glb",
+      "bytes": 11876744,
+      "sha256": "fd9371cb4b3dfc549f2abf0b0830c1a585dfb2786b5a293de8e0e2422862b9fd"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_5_2.low.glb",
+      "bytes": 6439864,
+      "sha256": "21f52c476f369589df158d320a5b62a52cd499a8ec4dabd75fa463a07a88454d"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_5_3.glb",
+      "bytes": 13800860,
+      "sha256": "2990eb11e600635de41d542b531249656dc2ac10086627f6a4ccb3b0e9b37b04"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_5_3.low.glb",
+      "bytes": 7219744,
+      "sha256": "37dc11f2dcae2360022dd796b34f69da0226792bcc59938280799636e8b3db9f"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_5_4.glb",
+      "bytes": 13720044,
+      "sha256": "7731ac355704729da1e1fd3b44a6b06ae55d7c018ecb7370c4066f7d2878de16"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_5_4.low.glb",
+      "bytes": 7077116,
+      "sha256": "6b831897a47bdd9a6c1c68c01a3afc5879e4cfd866235115457e544e34f0a507"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_5_5.glb",
+      "bytes": 12926476,
+      "sha256": "1e2bc86e7aee3a425a5a2bdfa9496b5ed31d7aef957304b67c558766e16ce852"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_5_5.low.glb",
+      "bytes": 6937792,
+      "sha256": "5b3f56bd8a0a6ef00d4ed4dcc9d5f6dedc4ac00273ef570ddc23e2bfc518cc29"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_5_6.glb",
+      "bytes": 13454356,
+      "sha256": "8ffc69242254317544795972109a4c5b4e3ce3b71419e0c9ea624cc59b26e2f8"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_5_6.low.glb",
+      "bytes": 7285068,
+      "sha256": "fc138ebd344416439e4c35b61d03364051ce18833bf241412fc7aa93d5448f3a"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_5_7.glb",
+      "bytes": 10117236,
+      "sha256": "6d7d274b53db7fc1b049a356cb6e82c3d5f53f55115f556c3f5b612d9f325500"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_5_7.low.glb",
+      "bytes": 5827992,
+      "sha256": "0194b27863d7151b770eccc5fe5e4dd9f036937546b7b7646da506b3639a00c7"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_6_0.glb",
+      "bytes": 14814792,
+      "sha256": "219fc97c1a6be040c094b7a0fbd4851bd1c8d081917eec1f032cb6d4680ee8c7"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_6_0.low.glb",
+      "bytes": 7664296,
+      "sha256": "38c2d4e0711f934796372dd7987595317d527d26ae0d3a16e7973c4d6d01314e"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_6_1.glb",
+      "bytes": 14627564,
+      "sha256": "0e39be85f9e700f4530435a05cc52c260eed9c4a6c55d588310e44ca36852867"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_6_1.low.glb",
+      "bytes": 7541592,
+      "sha256": "b5b69ccacbc2fade8ad5fd3eb60c58651340c9448a1ac5aecc6451c4336a7e49"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_6_2.glb",
+      "bytes": 14126872,
+      "sha256": "db1279c4019b4661907250d368ad06ec007e3dfb3d2be45334e013dda5583b6c"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_6_2.low.glb",
+      "bytes": 7419760,
+      "sha256": "3d071a350690ac8157e564811cfb1f3d049c6e0c0e9b6162c849c397cba3a82e"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_6_3.glb",
+      "bytes": 11265388,
+      "sha256": "a2c0dff43d2473761a8979944e2d2fc1803f3826661e282e20e3f17e29578f1e"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_6_3.low.glb",
+      "bytes": 6212944,
+      "sha256": "b75a11c58e21ab906df278de3eed72f76d4ffbaba17ca0fa48b05b5dd0f0dda7"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_6_4.glb",
+      "bytes": 9841824,
+      "sha256": "9a3046529dd1da5f52315351c5977068ce18963988189828f7006398746e9b7c"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_6_4.low.glb",
+      "bytes": 5562688,
+      "sha256": "a900caf7726f75f2c26e81857b1b56d4ad15ca495376efe333811eddb9fab008"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_6_5.glb",
+      "bytes": 11439592,
+      "sha256": "0743dfd35f3fc4a17569b3c8e18182f0d497d429c41d0848c4c17b5a641b1a52"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_6_5.low.glb",
+      "bytes": 6329920,
+      "sha256": "2539022d292e5e64b78a261fdcd4588ff614c3b1193271d565a84b67a968b2fa"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_6_6.glb",
+      "bytes": 11108180,
+      "sha256": "b93ae85cac24fea7af381cb35521a2b15eafc6de80e407a800afab3b4fe68550"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_6_6.low.glb",
+      "bytes": 6298916,
+      "sha256": "981d200f649b288ce69c06d721f35d92cfb4cc8bf0882921be7a0521145f9c77"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_6_7.glb",
+      "bytes": 10318432,
+      "sha256": "8346700c06e2ad8c9155d0eecc658c2a55518cf5849cec35c1c4aa98ee776d74"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_6_7.low.glb",
+      "bytes": 5920004,
+      "sha256": "919927931791a6daf169c66e9d02b7697609dd0fb1e04afb2772ca0ca1733edf"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_7_0.glb",
+      "bytes": 11726824,
+      "sha256": "55f1aeac09ed4dae8d827b1367c850577deb5538e2c2b1ded3e8fd29480ffcc2"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_7_0.low.glb",
+      "bytes": 6612696,
+      "sha256": "41538132180fc44908eadedf84680130b7a7f594987f66daf28b749adc742b05"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_7_1.glb",
+      "bytes": 11363988,
+      "sha256": "d871c9a1112873a1e19e3e0b8997750e41bc267c95fa82bd2b59b103475c0bb5"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_7_1.low.glb",
+      "bytes": 6334560,
+      "sha256": "feb9f8a45cf6e4fb61488d9bf612a4b72129d097ae09b51cf9c64804e3efbba0"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_7_2.glb",
+      "bytes": 10523916,
+      "sha256": "0811d6a176f0894edef9d976cc0bdf45080c6c2a3f851a078c1ecc3369caee2c"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_7_2.low.glb",
+      "bytes": 5954956,
+      "sha256": "2c8052b68bf94e9f6dddc52ab268341c901878783c4d036f369fa46e7247d82c"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_7_3.glb",
+      "bytes": 9587620,
+      "sha256": "7a6c32a4f37f2c05003066a1ad5939150de041277a7c2c223eb8448ffa2055be"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_7_3.low.glb",
+      "bytes": 5538308,
+      "sha256": "2043155a640fd50592d6b61bd6aa1964dab5f2b13ddda2829240c6c95be9b15f"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_7_4.glb",
+      "bytes": 9822240,
+      "sha256": "4f6450647e752710ba30f3b8818d906b5732c79999d36400ab4ad434aa2f875d"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_7_4.low.glb",
+      "bytes": 5606980,
+      "sha256": "28090c1674690064cd9dec5fc34f1bc884d6bc79e27eb5cbab9e0b50bf9b7884"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_7_5.glb",
+      "bytes": 9637896,
+      "sha256": "31d58361d63d8753aced3e2243a52f8585244ae8334b8ebe09ac3f05a45eb404"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_7_5.low.glb",
+      "bytes": 5518504,
+      "sha256": "ff0882624517e825510248e17f9bb17af12fd23c85fffbe0d1b0ae76f0ef4e81"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_7_6.glb",
+      "bytes": 9888400,
+      "sha256": "f1fb16a70601b0e31c5ddcf65243eee1a95d3bbfa4a0ebc98811457eee37f2d0"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_7_6.low.glb",
+      "bytes": 5681216,
+      "sha256": "de7eb21e3bc1b301bbf64fdf647db2a1dfa1fdd953af550138589f6bea2ba5e2"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_7_7.glb",
+      "bytes": 9676272,
+      "sha256": "881bb30c8753279a7ebc9a4f6aa0b43ea975a755fa46821d2010083ad5c116b4"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/chunk_7_7.low.glb",
+      "bytes": 5587428,
+      "sha256": "ced126cbd25c0023681f6ae2d9459ffdb33678eda22e17c025d4b4a86a5fca25"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/far_field.glb",
+      "bytes": 5986604,
+      "sha256": "a9f6530c405da57ef1682134b5b07da2be1210d91fce9298b7a5572ac23431c0"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/far_field.low.glb",
+      "bytes": 604232,
+      "sha256": "969cdbbe72974351a368385df1be8243644a11d250736e030a38e21f6397e7d6"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/far_field_apron.json",
+      "bytes": 6295,
+      "sha256": "3ffae04e45fc20779a2325ecc525147d8a76334f5d4ba0217d4ff271b1437dda"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/far_field_gis_cache.json",
+      "bytes": 1057407,
+      "sha256": "fca5f5b941405600ea8c1732f67779b357f4f70873a43533c14c725f02a65777"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_0_0.json",
+      "bytes": 184197,
+      "sha256": "eb3452312e165ef2f55ef553c4e35fd58bffae5704a1ea2844d5548e406f016d"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_0_1.json",
+      "bytes": 871438,
+      "sha256": "1a02aa59cd93c5c5d6667e5878a98926f93212728d736d362932abede932f302"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_0_2.json",
+      "bytes": 549624,
+      "sha256": "37de9f94021e9cceb52b8706cc3cc0f9e4c5f6872d7e16b1d23f8baf353f30b7"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_0_3.json",
+      "bytes": 767538,
+      "sha256": "856fc4a551678bef8c872e9d2193e92cc3f5389c788f59dc22aeb1d7b9d5e8b5"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_0_4.json",
+      "bytes": 472158,
+      "sha256": "049be0e12dff3dc00c308559a84b7ed7c0cdd457b0ef49c3e75fa4951252d464"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_0_5.json",
+      "bytes": 273903,
+      "sha256": "55e2125b1e68ed3244657f789156be60d5b9525084a66b683c50bc1f75f71d9d"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_0_6.json",
+      "bytes": 145949,
+      "sha256": "5bc6ffdd1425dac4a5075128f37a72bd05dab0c357fd129c02d333514e9d38f4"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_0_7.json",
+      "bytes": 164856,
+      "sha256": "c1592aeaf3af0d5460e95cc3ed443f7dd242d251709c22471af275e2de5e13c3"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_1_0.json",
+      "bytes": 874126,
+      "sha256": "9d335ef0fe7add14d9412826598a8ffcb44959ccaa28368dfc05d0c7d516d0d3"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_1_1.json",
+      "bytes": 831245,
+      "sha256": "af289ceb6421cb7c4bbc8c8bfb8951154f604d0b7815633ce2b1a0ffdf4f4ea2"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_1_2.json",
+      "bytes": 543650,
+      "sha256": "57da81603c6cb7e8b78903818fa06db658380e52c99db518fa0e37a895a61c97"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_1_3.json",
+      "bytes": 509560,
+      "sha256": "041af37f44c71ed130cd56224ec3775fb302189aa09c536ba146b0a78fad71c2"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_1_4.json",
+      "bytes": 887085,
+      "sha256": "aed1b4a68798546c702896cbff88415b960bc5254af8bfa1db6fcbda93e49246"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_1_5.json",
+      "bytes": 927932,
+      "sha256": "f0a7f13064fd61d4ac6185780313531b01ad7fd261aa8afca8212b2e17e82277"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_1_6.json",
+      "bytes": 523292,
+      "sha256": "fcc85bed829a82bb06193f4148675764511dfee5e9c930aea5069fa9c08a2b6b"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_1_7.json",
+      "bytes": 825797,
+      "sha256": "7779605a70b4f2130327a6a870b6868aaecf108c834a5cc3a70953eb1e1d9b40"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_2_0.json",
+      "bytes": 872741,
+      "sha256": "92fada3ea24bf3cbfcc8395b583599bed10c4146e916a60a5892a0e6c7a245a1"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_2_1.json",
+      "bytes": 800462,
+      "sha256": "8476ff887494be5cb3052481fa3bce27877d91742d463df15b0d14d7e7cbf4d5"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_2_2.json",
+      "bytes": 138994,
+      "sha256": "ba13c8b8aa9724e99ae5c9f40a4d54f6a4d0603eea12453337d48d5383c05785"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_2_3.json",
+      "bytes": 474077,
+      "sha256": "c3b4c1f81e45924807c8c9cde2bb17d1043d3873d1e6a54eaa19e7e5c9a967ea"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_2_4.json",
+      "bytes": 652674,
+      "sha256": "0aff33c532f5310a2bd57d1c3ef496ae86264c6626f4151fc569e173f4b63c46"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_2_5.json",
+      "bytes": 800212,
+      "sha256": "ebd14453814a382ca87110f7eb9e1d049b2942022c0c6d3facb71af34a5b0119"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_2_6.json",
+      "bytes": 830674,
+      "sha256": "2dac0febdcb32b9928a40cc501575a64cf4d86c35a9ee277f5c3b23a92bbe78c"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_2_7.json",
+      "bytes": 792336,
+      "sha256": "57d917382d26f09c0cfcddb22d6a48278cbb15c0f78659a8244ceaece9475124"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_3_0.json",
+      "bytes": 503991,
+      "sha256": "2214053aaf44dad309aa496d504f55a62c35187a4a5c143696a8f70039338d95"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_3_1.json",
+      "bytes": 728903,
+      "sha256": "3de1d0e46523169510078b49652e714d6cdc04c301ded7592cc96a759cd3a0af"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_3_2.json",
+      "bytes": 382878,
+      "sha256": "bac6a8bfa5f38737c588c1168b1bea3c0ff831fb4e8d65dd77fcb0c3fbc8ad49"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_3_3.json",
+      "bytes": 326233,
+      "sha256": "75cd34c38c71a2f20c284fff295cf7340efa6d83522f36f89df3b5e868837c6a"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_3_4.json",
+      "bytes": 603411,
+      "sha256": "6c6cdc33c7e5be3bd7a5b1ea8af2a7949e9d866b1a7114b77d38ad5cef39b349"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_3_5.json",
+      "bytes": 732751,
+      "sha256": "ae4bcdcee60f084983963a0f0cd69ee945ad1d54b37d4931dfac7cc076efeb6c"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_3_6.json",
+      "bytes": 927859,
+      "sha256": "6bc2afe5f09ddea0a1b4e2e9962a682c30d14cb23ad344c42d09da272983966c"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_3_7.json",
+      "bytes": 828944,
+      "sha256": "65ca190bc7bfcb3c1b458bfc708b01457b7ffe521d5813b409963f8245c6a4d9"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_4_0.json",
+      "bytes": 78004,
+      "sha256": "61e776a85328db1b632a58b1608bb5e9a07c2fce98624e13d96085496e3575e3"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_4_1.json",
+      "bytes": 648826,
+      "sha256": "63fa9be42c81f92c432726a41baac3f3c652727502adb689773ea4b0e0acd457"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_4_2.json",
+      "bytes": 697720,
+      "sha256": "c600ba2774ed26513ee1c19f8e88eaf90af1abddabccb367f54b7cc9f73d7afc"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_4_3.json",
+      "bytes": 301621,
+      "sha256": "f701aaaa33ec278b0320fb6ddf74d5459a9c18b6c09a0dfabb8ca1e903bcc625"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_4_4.json",
+      "bytes": 215806,
+      "sha256": "470f9f0d206f609f4b91c058876dfc79e3d80ead5f97ee2e5c0dab1d5c601e27"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_4_5.json",
+      "bytes": 284519,
+      "sha256": "6d0a28b3da9bdb82a1d6c605aaf71f12f6400c63519332176d2749288a23649f"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_4_6.json",
+      "bytes": 758871,
+      "sha256": "1ec6cab2d28964782fc1f50f4b716a51c7a5d3031b598c9ca6afa49a74880447"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_4_7.json",
+      "bytes": 616132,
+      "sha256": "b5d565a0b9ab8173a60971cf48eb5153512424548ff6dcb10220f1edf488de41"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_5_0.json",
+      "bytes": 331305,
+      "sha256": "d96feaee28fe294b8aa2d28ad702e6b837fb23c92ff795fb50fcc9a61c23112b"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_5_1.json",
+      "bytes": 132323,
+      "sha256": "6a63395bcb32a1e5d053417ea31ab85e9513cacf3bb7662d45904354cfa25d12"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_5_2.json",
+      "bytes": 200106,
+      "sha256": "f306ccf87f1e8d3ba54506dbf459be0a3e4590cd6944583ac5075465cca83495"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_5_3.json",
+      "bytes": 65771,
+      "sha256": "587e967238de490e4142763eff719c819e01299821d24ec1be1b16147cb189ee"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_5_4.json",
+      "bytes": 9156,
+      "sha256": "0cac973c9af924743d985c803f9a8b51460587e60cc203653d8a38d9f283c0db"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_5_5.json",
+      "bytes": 18273,
+      "sha256": "83e716af3270cb73e773466264b532c9761ae0934bffb081021001a39165edf4"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_5_6.json",
+      "bytes": 592784,
+      "sha256": "01cbd5a21f94cb552666e59ecf67810d3ee2d0f91a25a8b3b4570f4320eb4678"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_5_7.json",
+      "bytes": 758099,
+      "sha256": "cd320bcf53baca3ea1bad7a2ca3505bb37c3ede8a15d6b412327d4b9d9fb4d5b"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_6_0.json",
+      "bytes": 14498,
+      "sha256": "b9742eb20b6bfddc42b30cd0b4964f35732e24a2e1e993d0301411a1e6c7dfa3"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_6_1.json",
+      "bytes": 10738,
+      "sha256": "de1b835d37f146e398f0c3dd4394d0be5cbb9eb5a6a12897b2d3a7d3c264b899"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_6_2.json",
+      "bytes": 16208,
+      "sha256": "07f694020f2eb7588b3ecf93c4b213a4b40456b70860aff9bdb1955f6741ac0b"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_6_3.json",
+      "bytes": 10009,
+      "sha256": "f9ad9ce9618f333586d05e54e0b2819b20f555c33c17bdd8f96c71fd411282e4"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_6_4.json",
+      "bytes": 93255,
+      "sha256": "e21341d01b4e9024f768ac2f8a84ff8476f006b2cb8516afeaa492665c1b6f18"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_6_5.json",
+      "bytes": 202680,
+      "sha256": "66b597cf57d7cd11f014dbad4cbaf06b1b56ecf6c251b9896fb0137d5794efc9"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_6_6.json",
+      "bytes": 683550,
+      "sha256": "51a6ad6e267c8693036642fdd9e2455a744cebe0575273b88a2adb578d3351c7"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_6_7.json",
+      "bytes": 842421,
+      "sha256": "3aebab273450f96830b7d59b66e49ae082ec32ca939eb84912bb350a625815ca"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_7_0.json",
+      "bytes": 259963,
+      "sha256": "3668b0d576de0e701feb9c19a09528c8eb7eb817d4dda0a1f3d6a171df4fb2b9"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_7_1.json",
+      "bytes": 33708,
+      "sha256": "958451e17d319edf3af1a3e4b429fc4bf118bf166355b34270da24461cae2614"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_7_2.json",
+      "bytes": 435938,
+      "sha256": "4ae84e23c4d4192644263c92b52124d7fa1dd4a1a319173551f550249c426efb"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_7_3.json",
+      "bytes": 479907,
+      "sha256": "422e4a3a701cfd7a1e9d8a67e03313221937e95fc6ee38400e4476dd8c9f8f62"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_7_4.json",
+      "bytes": 629206,
+      "sha256": "3f10ae64ac47d6b44419ff206174b5beca4b43cad6d45258f10e353798dac2c8"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_7_5.json",
+      "bytes": 4993,
+      "sha256": "8de9c415096d1f4c36aa31b97888f9ebb05bd4ff2a108070e8c37fc01b2b4d94"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_7_6.json",
+      "bytes": 204457,
+      "sha256": "80b7d8a84083f96cf04d7d30cf7b3e6cd8ab3f24cf7ef99c246de5ac16f02925"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/instances_7_7.json",
+      "bytes": 723297,
+      "sha256": "617b00e2c18a46b4071cd1d2730cf264f13d59c6b7d8d255f416941f1b35788f"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/road_carriage.wkt",
+      "bytes": 78411,
+      "sha256": "f8c960291a614211596527b83d78d03022a736310e10175842328e5e081d684f"
+    },
+    {
+      "file": "Data/raw/derived/dw676-suprasl-03/world/terrain_conformed.npy",
+      "bytes": 16793732,
+      "sha256": "591fd6242fe7abbd9295ad168d2fd1d97f5b3d885ec89bbca683b23244274b16"
+    }
+  ],
+  "High": {
+    "chunks": 64,
+    "bytes": 551229752
+  },
+  "Low": {
+    "chunks": 64,
+    "bytes": 248748320
+  }
+}

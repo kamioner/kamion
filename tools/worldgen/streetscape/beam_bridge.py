@@ -91,6 +91,48 @@ def _ground_min(zground, center, along, north, half_l, half_w):
                for u in longitudinal for v in lateral)
 
 
+def _north_wing_profile(buf, deck, mid, along, north):
+    """Follow the actual ribbon rows (including the transition before the bridge tag)."""
+    west = (deck.at(0)[0] - mid) @ along
+    for part in buf.parts:
+        if part.src != deck.chain.id + ":soffit" or part.layer != "bridge":
+            continue
+        # meshing.build_ribbon stores pairs of opposite edges, in chain order.
+        pairs = part.V.reshape(-1, 2, 3)
+        stations = (pairs.mean(axis=1) - mid) @ along
+        if stations[0] > stations[-1]:
+            stations, pairs = stations[::-1], pairs[::-1]
+        if stations[0] <= west and stations[-1] >= -0.15:
+            break
+    else:
+        raise ValueError("Missing west approach soffit for " + deck.chain.id)
+    # End inside the abutment body, at the same recess as the standard wing.
+    start = np.searchsorted(stations, west, side="right") - 1
+    stop = np.searchsorted(stations, -0.15)
+    rows = pairs[start:stop + 1]
+    edge = rows[np.arange(len(rows)), np.argmax((rows - mid) @ north, axis=1)]
+    x, y = stations[stop - 1:stop + 1]
+    edge[-1] = edge[-2] + (edge[-1] - edge[-2]) * ((-0.15 - x) / (y - x))
+    # WORKING_VALUE: recess the face and seat the top by the usual 4 cm.
+    return edge - north * 0.04 + UP * 0.04
+
+
+def _wing_mesh(acc, concrete, outer, north, bottom):
+    inner = outer - north * 0.44
+    foot = outer.copy()
+    foot[:, 2] = bottom
+    inside = foot - north * 0.44
+    for layer in LAYERS:
+        for i in range(len(outer) - 1):
+            j = i + 1
+            acc.quad(layer, concrete, foot[i], outer[i], outer[j], foot[j])
+            acc.quad(layer, concrete, inside[i], inside[j], inner[j], inner[i])
+            acc.quad(layer, concrete, inner[i], inner[j], outer[j], outer[i])
+            acc.quad(layer, concrete, inside[i], foot[i], foot[j], inside[j])
+        acc.quad(layer, concrete, inside[0], inner[0], outer[0], foot[0])
+        acc.quad(layer, concrete, inside[-1], foot[-1], outer[-1], inner[-1])
+
+
 def _supports(acc, buf, deck, joints, depth, zground, src, style):
     concrete = style.get("support_material", CONCRETE)
     rows = []
@@ -123,6 +165,18 @@ def _supports(acc, buf, deck, joints, depth, zground, src, style):
             for side, name in ((-1, "south_wing"), (1, "north_wing")):
                 wing = mid + outward * 1.65 + north * side * (half_w - 0.18)
                 ground = _ground_min(zground, wing, along, north, 1.50, 0.22)
+                if i == 0 and side == 1 and style.get("fit_west_north_wing"):
+                    outer = _north_wing_profile(buf, deck, mid, along, north)
+                    for a, b in zip(outer, outer[1:]):
+                        center = (a + b) / 2 - north * 0.22
+                        length = np.linalg.norm(b[:2] - a[:2])
+                        ground = min(ground, _ground_min(zground, center, (b - a) / length, north, length / 2, 0.22))
+                    bottom = seat(name, ground, bearing - FOUNDATION_EMBEDMENT_M)
+                    _wing_mesh(acc, concrete, outer, north, bottom)
+                    # Preserve the existing collision envelope below the carriageway.
+                    M.box(buf, "collision", "collision_building", wing[:2], along[:2], 1.50, 0.22,
+                          bottom, slab, src + ":support")
+                    continue
                 bottom = seat(name, ground, bearing - FOUNDATION_EMBEDMENT_M)
                 part(concrete, wing, 1.50, 0.22, bottom, slab + 0.04, collision_top=slab)
         elif "wall_pier" in style:
@@ -331,6 +385,51 @@ def _replace_parapet(buf, chain, ends):
     return removed
 
 
+def _rail_approaches(acc, config, origin, zground):
+    """Short scenery at the two portals of the active span, up to the first masts."""
+    from . import rail
+
+    span = config["span"]
+    crown = rail.SLEEPER_L / 2 + rail.BALLAST_SHOULDER
+    for end, xy, z in zip(config["ends"], span["ends_en"], span["deck_z_m"], strict=True):
+        direction = np.asarray(end["toward_en"]) - xy
+        along = np.r_[direction / np.linalg.norm(direction), 0.]
+        side = np.cross(UP, along)
+        north = side * np.sign(side[1])
+        start = np.r_[xy - origin, z]
+        length = end["station_m"]
+        mast = start + length * along + end["north_m"] * north
+        # WORKING_VALUE sections and height from the silhouette in biebrza_04/06.
+        mast[2] = zground(*mast[:2])
+        for layer in LAYERS:
+            acc.box(layer, "steel_galv", mast + UP * 4., along * .11, north * .11,
+                    UP * 4.5, skip=(0,))
+        arm = mast + UP * 6.2
+        tip = arm - north * end["north_m"]
+        _member(acc, "buildings", "steel_galv", arm, tip, along, .10, .10, skip=(4,))
+        _member(acc, "buildings", "steel_galv", mast + UP * 7.6, tip, along, .07, .07)
+
+        # The NMT drops into the river at the portal. Tie the crown to the deck
+        # there and bury both toes independently on the sloping bank.
+        # WORKING_VALUE: sample at <= 2 m and taper the last row into the NMT.
+        previous = None
+        for distance in np.linspace(0, length, int(np.ceil(length / 2)) + 1):
+            center = start + along * distance
+            center[2] = max(z, zground(*center[:2]) + rail.BED_LIFT)
+            row = []
+            for sign in (-1, 1):
+                edge = center + side * sign * crown
+                if distance == length:
+                    edge[2] = zground(*edge[:2]) - rail.BED_LIFT
+                toe = edge + side * sign * rail.BALLAST_SLOPE * rail.SKIRT_M
+                toe[2] = min(edge[2] - rail.SKIRT_M, zground(*toe[:2]) - rail.BED_LIFT)
+                row.extend((toe, edge) if sign < 0 else (edge, toe))
+            if previous is not None:
+                for k in range(3):
+                    acc.quad("buildings", "shoulder_gravel", previous[k], row[k], row[k + 1], previous[k + 1])
+            previous = row
+
+
 def apply(w, targets, report, zground, log=lambda *args: None):
     for c in w.net.chains:
         if c.id not in targets:
@@ -354,6 +453,8 @@ def apply(w, targets, report, zground, log=lambda *args: None):
             _revetments(acc, style["revetments_en"], w.origin, zground,
                         style.get("revetment_material", "truss_concrete"))
         _joints(w.buf, deck, (joints[0], joints[-1]), src, style.get("finger_joint_width_m"))
+        if style.get("rail_approaches"):
+            _rail_approaches(acc, style["rail_approaches"], w.origin, zground)
         acc.flush(w.buf, src)
         tris = {layer: sum(len(p.T) for p in w.buf.parts if p.src.startswith(src) and p.layer == layer)
                 for layer in (*LAYERS, "markings", "collision")}

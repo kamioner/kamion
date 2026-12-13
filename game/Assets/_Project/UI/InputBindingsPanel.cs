@@ -226,6 +226,9 @@ namespace Game.UI
             var status = Label(panel, "Status", "", 24, TextAnchor.MiddleLeft, k_Muted);
             TopBand(status.rectTransform, Pad, Pad, 84f, 52f);
             status.horizontalOverflow = HorizontalWrapMode.Wrap;
+            status.resizeTextForBestFit = true;
+            status.resizeTextMinSize = 16;
+            status.resizeTextMaxSize = status.fontSize;
             m_Refresh.Add(() =>
             {
                 status.text = m_Status.Length > 0 ? m_Status
@@ -342,7 +345,10 @@ namespace Game.UI
         void BeginRebind(InputAction action, int index)
         {
             CancelRebind();
-            m_Status = m_GamepadPage ? "Naciśnij przycisk pada (środkowy prawy = anuluj)…" : "Naciśnij klawisz (Backspace = anuluj)…";
+            // Same cancel paths as DrivingActions.StartRebind, formatted exactly like a binding row.
+            string cancelPath = m_GamepadPage ? "<Gamepad>/start" : "<Keyboard>/backspace";
+            string prompt = m_GamepadPage ? "Naciśnij przycisk pada" : "Naciśnij klawisz";
+            m_Status = $"{prompt} ({ControlLabel(action, index, cancelPath)} = anuluj)…";
             m_OpAction = action; m_OpIndex = index;
             m_Op = m_Actions.StartRebind(action, index, m_GamepadPage, changed =>
             {

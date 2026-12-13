@@ -1,0 +1,90 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override, osie i kierunki z grafu PBF. Wysokość oka, pole i pochylenie WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "stoczni_w_dk19",
+      "pos_en": [
+        -1003.645,
+        -316.685
+      ],
+      "heading_deg": 308.48,
+      "eye_m": 2.5,
+      "fov_deg": 45,
+      "pitch_deg": -3,
+      "note": "DK19 ku szwowi W."
+    },
+    {
+      "id": "stoczni_w",
+      "pos_en": [
+        -1003.054,
+        -536.087
+      ],
+      "heading_deg": 233.67,
+      "eye_m": 2.5,
+      "fov_deg": 45,
+      "pitch_deg": -3,
+      "note": "Stoczni Gdańskiej ku szwowi W."
+    },
+    {
+      "id": "stoczni_s_dk19",
+      "pos_en": [
+        -177.598,
+        -1006.879
+      ],
+      "heading_deg": 131.19,
+      "eye_m": 2.5,
+      "fov_deg": 45,
+      "pitch_deg": -3,
+      "note": "DK19 ku szwowi S."
+    },
+    {
+      "id": "stoczni_dk19_wlot",
+      "pos_en": [
+        -881.903,
+        -446.012
+      ],
+      "heading_deg": 46.06,
+      "eye_m": 2.5,
+      "fov_deg": 45,
+      "pitch_deg": -3,
+      "note": "Wlot Stoczni Gdańskiej na DK19."
+    },
+    {
+      "id": "stoczni_ref_m03",
+      "pos_en": [
+        -958.84,
+        -351.09
+      ],
+      "heading_deg": 131.74,
+      "eye_m": 2.5,
+      "fov_deg": 45,
+      "pitch_deg": -3,
+      "note": "research/refs-bialystok-dojlidy-stoczni/manifest.csv M03 (pozycja i azymut przybliżone)."
+    },
+    {
+      "id": "stoczni_ref_m13",
+      "pos_en": [
+        -667.59,
+        -585.88
+      ],
+      "heading_deg": 133.36,
+      "eye_m": 2.5,
+      "fov_deg": 45,
+      "pitch_deg": -3,
+      "note": "research/refs-bialystok-dojlidy-stoczni/manifest.csv M13 (pozycja i azymut przybliżone)."
+    },
+    {
+      "id": "stoczni_ref_m25",
+      "pos_en": [
+        -322.25,
+        -874.13
+      ],
+      "heading_deg": 141.64,
+      "eye_m": 2.5,
+      "fov_deg": 45,
+      "pitch_deg": -3,
+      "note": "research/refs-bialystok-dojlidy-stoczni/manifest.csv M25 (pozycja i azymut przybliżone)."
+    }
+  ]
+}

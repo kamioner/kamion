@@ -1,4 +1,6 @@
 import csv
+import json
+import subprocess
 
 import pytest
 
@@ -105,5 +107,65 @@ def test_measure_rejects_bad_recording_with_its_path(tmp_path, damage, message):
         write_csv(path, rows, header)
 
     with pytest.raises(ValueError, match=message) as error:
+        grip.measure(path, "WindowsPlayer")
+    assert str(path) in str(error.value)
+
+
+def test_laden_lab_coast_and_stop_against_dry_asphalt(tmp_path):
+    """B-079, ADR 0082. Grass is a proxy for loose island fill on a flat slab."""
+    scenarios = tmp_path / "scenarios"
+    scenarios.mkdir()
+    raw = tmp_path / "raw"
+    profiles = {
+        "dry_ref": "dry_asphalt",
+        "cobbles_lab": "lab_cobbles",
+        "gravel_lab": "lab_gravel",
+        "grass_lab": "lab_grass",
+    }
+    grip.build_scenarios(scenarios)
+    selected = tmp_path / "selected"
+    selected.mkdir()
+    for name, surface in profiles.items():
+        path = scenarios / f"{name}.json"
+        case = json.loads(path.read_text(encoding="utf-8"))
+        assert case["ground"] == {"gradePercent": 0, "surface": surface}
+        assert case["initial"]["speedKmh"] == 80
+        assert case["overrides"]["absEnabled"] is True
+        assert "laden40" in case["variants"]
+        case["variants"] = ["laden40"]
+        (selected / path.name).write_text(json.dumps(case), encoding="utf-8")
+
+    subprocess.run(
+        ["dotnet", "run", "-c", "Release", "--project", "tools/physics-runner/Runner",
+         "--", "--no-multi", "--scenarios", str(selected), "--out", str(raw)],
+        cwd=grip.ROOT, check=True,
+    )
+    # Relative ordering of current model profiles, no new calibration bands.
+    results = {}
+    for name in profiles:
+        path = raw / f"{name}@laden40.csv"
+        rows, _ = grip._read_samples(path, None)
+        _, (entry, speed, distance, mfdd, _) = grip.measure(path)
+        assert rows[0]["t"] == grip.SAMPLE_INTERVAL_S
+        assert entry == 0.5
+        with path.open(encoding="utf-8-sig") as file:
+            assert all(float(row["throttle_in"]) == 0 for row in csv.DictReader(file)
+                       if float(row["t"]) <= entry)
+        results[name] = speed, distance, mfdd
+
+    for faster, slower in zip(profiles, list(profiles)[1:]):
+        speed, distance, mfdd = results[faster]
+        other_speed, other_distance, other_mfdd = results[slower]
+        assert speed > other_speed, (faster, slower)
+        assert distance < other_distance, (faster, slower)
+        assert mfdd > other_mfdd, (faster, slower)
+
+
+def test_reject_gap_during_coast(tmp_path):
+    path = tmp_path / "dry_ref@laden40.csv"
+    coast = [[t, 0, 0, z, 20, 0, "WindowsPlayer", 0, 0]
+             for t, z in [(0.47, -0.6), (0.49, -0.2)]]
+    write_csv(path, coast + samples())
+    with pytest.raises(ValueError, match="0.01 s") as error:
         grip.measure(path, "WindowsPlayer")
     assert str(path) in str(error.value)

@@ -1,0 +1,160 @@
+{
+ "terrain": {
+  "max": 161.68,
+  "mean": 154.949,
+  "min": 143.32,
+  "missing_samples": 0,
+  "slope_deg_p50": 1.81,
+  "slope_deg_p99": 14.7,
+  "route_ground_min_max_m": [
+   148.31,
+   156.85
+  ]
+ },
+ "buildings": {
+  "count": 759,
+  "height_source": {
+   "gugik_lod1_2024": 636,
+   "bdot10k_storeys": 84,
+   "osm_levels": 17,
+   "default": 22
+  },
+  "footprint_source": {
+   "bdot10k": 720,
+   "osm": 39
+  },
+  "roof_only": 0,
+  "lod1_minus_lod2_m": {
+   "n": 316,
+   "p10": -2.56,
+   "p50": -1.7,
+   "p90": -0.7
+  },
+  "height_m": {
+   "p50": 5.78,
+   "max": 16.42
+  }
+ }
+}
+[
+ {
+  "edge": "w70546087:6585207519-841922971",
+  "name": "Szosa Zab�udowska",
+  "highway": "trunk",
+  "samples": 47,
+  "offset_median_m": 0.25,
+  "offset_iqr_m": 0.25,
+  "pavement_width_median_m": 7.8,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.18,
+  "bdot10k_width_m": 8.7,
+  "mid": [
+   784569.0,
+   588532.1
+  ]
+ },
+ {
+  "edge": "w70546013:2704963171-2704950455",
+  "name": "Szosa Zab�udowska",
+  "highway": "trunk",
+  "samples": 21,
+  "offset_median_m": 0.25,
+  "offset_iqr_m": 0.5,
+  "pavement_width_median_m": 7.2,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.41,
+  "bdot10k_width_m": 8.7,
+  "mid": [
+   785122.5,
+   587986.2
+  ]
+ },
+ {
+  "edge": "w1279979846:7156586905-282075071",
+  "name": "Szosa Zab�udowska",
+  "highway": "trunk",
+  "samples": 13,
+  "offset_median_m": 0.25,
+  "offset_iqr_m": 4.0,
+  "pavement_width_median_m": 8.8,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.17,
+  "bdot10k_width_m": 8.7,
+  "mid": [
+   784855.2,
+   588277.7
+  ]
+ },
+ {
+  "edge": "w70546087:14120425290-11881883872",
+  "name": "Szosa Zab�udowska",
+  "highway": "trunk",
+  "samples": 24,
+  "offset_median_m": -0.62,
+  "offset_iqr_m": 5.59,
+  "pavement_width_median_m": 14.8,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.51,
+  "bdot10k_width_m": 6.5,
+  "mid": [
+   784301.0,
+   588770.5
+  ]
+ },
+ {
+  "edge": "w1279979846:1900443006-1900442972",
+  "name": "Szosa Zab�udowska",
+  "highway": "trunk",
+  "samples": 32,
+  "offset_median_m": 0.0,
+  "offset_iqr_m": 2.25,
+  "pavement_width_median_m": 8.0,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.01,
+  "bdot10k_width_m": 8.7,
+  "mid": [
+   784715.5,
+   588402.0
+  ]
+ },
+ {
+  "edge": "w70546013:1040783700-6585207528",
+  "name": "Szosa Zab�udowska",
+  "highway": "trunk",
+  "samples": 23,
+  "offset_median_m": 0.25,
+  "offset_iqr_m": 2.56,
+  "pavement_width_median_m": 8.5,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.6,
+  "bdot10k_width_m": 8.7,
+  "mid": [
+   785032.5,
+   588105.0
+  ]
+ },
+ {
+  "edge": "w70546087:11881883872-11881883894",
+  "name": "Szosa Zab�udowska",
+  "highway": "trunk",
+  "samples": 33,
+  "offset_median_m": 1.5,
+  "offset_iqr_m": 8.38,
+  "pavement_width_median_m": 13.8,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.69,
+  "bdot10k_width_m": 6.5,
+  "mid": [
+   784407.5,
+   588675.6
+  ]
+ }
+]
+{'bialystok-dojlidy-zabludowska_hillshade_roads.png': 300823, 'bialystok-dojlidy-zabludowska_buildings_height_source.png': 189374, 'bialystok-dojlidy-zabludowska_roads_confidence.png': 154647, 'bialystok-dojlidy-zabludowska_ortho_alignment.png': 277190}

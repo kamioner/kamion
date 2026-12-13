@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="25" result="Failed(Child)" total="25" passed="24" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-11 21:59:59Z" end-time="2026-12-11 22:00:01Z" duration="2,2404939">
+  <test-suite type="TestSuite" id="1000" name="Kamion" fullname="Kamion" runstate="Runnable" testcasecount="1959" result="Failed" site="Child" start-time="2026-12-11 21:59:59Z" end-time="2026-12-11 22:00:01Z" duration="2.240494" total="25" passed="24" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="3268" name="Game.Tests.EditMode.dll" fullname="C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-g-wybor-odcinka-s25/game/Library/ScriptAssemblies/Game.Tests.EditMode.dll" runstate="Runnable" testcasecount="1959" result="Failed" site="Child" start-time="2026-12-11 21:59:59Z" end-time="2026-12-11 22:00:01Z" duration="2.107838" total="25" passed="24" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="35572" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="3269" name="Game" fullname="Game" runstate="Runnable" testcasecount="1959" result="Failed" site="Child" start-time="2026-12-11 21:59:59Z" end-time="2026-12-11 22:00:01Z" duration="2.096412" total="25" passed="24" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="3270" name="Tests" fullname="Game.Tests" runstate="Runnable" testcasecount="1959" result="Failed" site="Child" start-time="2026-12-11 21:59:59Z" end-time="2026-12-11 22:00:01Z" duration="2.085616" total="25" passed="24" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="2019" name="RegionSelectTests" fullname="Game.Tests.RegionSelectTests" classname="Game.Tests.RegionSelectTests" runstate="Runnable" testcasecount="25" result="Failed" site="Child" start-time="2026-12-11 21:59:59Z" end-time="2026-12-11 22:00:01Z" duration="2.063058" total="25" passed="24" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="ParameterizedMethod" id="2023" name="BootGroupReturn_FindsViewedIdAfterReorder_OrFallsBackWhenRemoved" fullname="Game.Tests.RegionSelectTests.BootGroupReturn_FindsViewedIdAfterReorder_OrFallsBackWhenRemoved" classname="Game.Tests.RegionSelectTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-11 21:59:54Z" end-time="2026-12-11 21:59:54Z" duration="0.183608" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="2020" name="BootGroupReturn_FindsViewedIdAfterReorder_OrFallsBackWhenRemoved(False,True,&quot;a3&quot;)" fullname="Game.Tests.RegionSelectTests.BootGroupReturn_FindsViewedIdAfterReorder_OrFallsBackWhenRemoved(False,True,&quot;a3&quot;)" methodname="BootGroupReturn_FindsViewedIdAfterReorder_OrFallsBackWhenRemoved" classname="Game.Tests.RegionSelectTests" runstate="Runnable" seed="1380223411" result="Passed" start-time="2026-12-11 21:59:54Z" end-time="2026-12-11 21:59:54Z" duration="0.150348" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="2021" name="BootGroupReturn_FindsViewedIdAfterReorder_OrFallsBackWhenRemoved(True,True,&quot;a2&quot;)" fullname="Game.Tests.RegionSelectTests.BootGroupReturn_FindsViewedIdAfterReorder_OrFallsBackWhenRemoved(True,True,&quot;a2&quot;)" methodname="BootGroupReturn_FindsViewedIdAfterReorder_OrFallsBackWhenRemoved" classname="Game.Tests.RegionSelectTests" runstate="Runnable" seed="1899371736" result="Passed" start-time="2026-12-11 21:59:54Z" end-time="2026-12-11 21:59:54Z" duration="0.011828" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="2022" name="BootGroupReturn_FindsViewedIdAfterReorder_OrFallsBackWhenRemoved(True,False,&quot;a1&quot;)" fullname="Game.Tests.RegionSelectTests.BootGroupReturn_FindsViewedIdAfterReorder_OrFallsBackWhenRemoved(True,False,&quot;a1&quot;)" methodname="BootGroupReturn_FindsViewedIdAfterReorder_OrFallsBackWhenRemoved" classname="Game.Tests.RegionSelectTests" runstate="Runnable" seed="466773136" result="Passed" start-time="2026-12-11 21:59:54Z" end-time="2026-12-11 21:59:54Z" duration="0.013474" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="2030" name="BuildRegionsFile_ParsesTokens_RejectsWrongSchema" fullname="Game.Tests.RegionSelectTests.BuildRegionsFile_ParsesTokens_RejectsWrongSchema" methodname="BuildRegionsFile_ParsesTokens_RejectsWrongSchema" classname="Game.Tests.RegionSelectTests" runstate="Runnable" seed="139752402" result="Passed" start-time="2026-12-11 21:59:54Z" end-time="2026-12-11 21:59:54Z" duration="0.002571" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="2024" name="CaptureBootKeyboardAndPad" fullname="Game.Tests.RegionSelectTests.CaptureBootKeyboardAndPad" methodname="CaptureBootKeyboardAndPad" classname="Game.Tests.RegionSelectTests" runstate="Explicit" seed="1571561807" result="Passed" start-time="2026-12-11 21:59:54Z" end-time="2026-12-11 22:00:00Z" duration="6.726709" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="Boot capture with virtual keyboard and pad, requires a GPU" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[B-216] boot-68-klawiatura DW669/S8: 0 dodatkowych zmian odcinka po powrotach; DW678 start=False
+[B-216] boot-68-pad DW669/S8: 0 dodatkowych zmian odcinka po powrotach; DW678 start=False
+[B-216] boot-81-klawiatura DW669/S8: 0 dodatkowych zmian odcinka po powrotach; DW678 start=True
+[B-216] boot-81-pad DW669/S8: 0 dodatkowych zmian odcinka po powrotach; DW678 start=True
+]]></output>
+            </test-case>
+            <test-case id="2036" name="Catalog_BrokenJson_GivesNullWithoutAnException" fullname="Game.Tests.RegionSelectTests.Catalog_BrokenJson_GivesNullWithoutAnException" methodname="Catalog_BrokenJson_GivesNullWithoutAnException" classname="Game.Tests.RegionSelectTests" runstate="Runnable" seed="752234572" result="Passed" start-time="2026-12-11 22:00:00Z" end-time="2026-12-11 22:00:00Z" duration="0.009314" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[REGIONS] region catalog unreadable, no region row: ArgumentException: JSON parse error: Invalid value.
+[REGIONS] region catalog unreadable, no region row: ArgumentException: JSON parse error: Invalid value.
+[REGIONS] region catalog unreadable, no region row: ArgumentException: JSON parse error: Invalid value.
+[REGIONS] region catalog unreadable, no region row: FormatException: region catalog schema 'truck-sim-pl/region-catalog/9', expected truck-sim-pl/region-catalog/1
+[REGIONS] region catalog unreadable, no region row: FormatException: empty region catalog
+]]></output>
+            </test-case>
+            <test-case id="2029" name="Catalog_RejectsWrongSchemaAndDuplicateIds" fullname="Game.Tests.RegionSelectTests.Catalog_RejectsWrongSchemaAndDuplicateIds" methodname="Catalog_RejectsWrongSchemaAndDuplicateIds" classname="Game.Tests.RegionSelectTests" runstate="Runnable" seed="548752355" result="Passed" start-time="2026-12-11 22:00:00Z" end-time="2026-12-11 22:00:00Z" duration="0.003444" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2042" name="ClampStartS_DefaultAndRouteLimits" fullname="Game.Tests.RegionSelectTests.ClampStartS_DefaultAndRouteLimits" methodname="ClampStartS_DefaultAndRouteLimits" classname="Game.Tests.RegionSelectTests" runstate="Runnable" seed="2052281815" result="Passed" start-time="2026-12-11 22:00:00Z" end-time="2026-12-11 22:00:00Z" duration="0.000942" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2037" name="ComposeScenes_AppendsRegions_SkipsDuplicatesAndMissing" fullname="Game.Tests.RegionSelectTests.ComposeScenes_AppendsRegions_SkipsDuplicatesAndMissing" methodname="ComposeScenes_AppendsRegions_SkipsDuplicatesAndMissing" classname="Game.Tests.RegionSelectTests" runstate="Runnable" seed="2101634736" result="Passed" start-time="2026-12-11 22:00:00Z" end-time="2026-12-11 22:00:00Z" duration="0.002546" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2038" name="ComposeScenes_NoRegions_KeepsBuildSettingsListExactly" fullname="Game.Tests.RegionSelectTests.ComposeScenes_NoRegions_KeepsBuildSettingsListExactly" methodname="ComposeScenes_NoRegions_KeepsBuildSettingsListExactly" classname="Game.Tests.RegionSelectTests" runstate="Runnable" seed="1956984332" result="Passed" start-time="2026-12-11 22:00:00Z" end-time="2026-12-11 22:00:00Z" duration="0.000339" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2044" name="FindRoad_NearestNamedEdge_NoneWhenFarOrNoGraph" fullname="Game.Tests.RegionSelectTests.FindRoad_NearestNamedEdge_NoneWhenFarOrNoGraph" methodname="FindRoad_NearestNamedEdge_NoneWhenFarOrNoGraph" classname="Game.Tests.RegionSelectTests" runstate="Runnable" seed="99684759" result="Passed" start-time="2026-12-11 22:00:00Z" end-time="2026-12-11 22:00:00Z" duration="0.006192" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2043" name="LocalPointAt_InterpolatesInRegionFrame" fullname="Game.Tests.RegionSelectTests.LocalPointAt_InterpolatesInRegionFrame" methodname="LocalPointAt_InterpolatesInRegionFrame" classname="Game.Tests.RegionSelectTests" runstate="Runnable" seed="2123008018" result="Passed" start-time="2026-12-11 22:00:00Z" end-time="2026-12-11 22:00:00Z" duration="0.000956" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2025" name="Parse_StageMenuTextAndTransitKeepLegacyCatalogCompatible" fullname="Game.Tests.RegionSelectTests.Parse_StageMenuTextAndTransitKeepLegacyCatalogCompatible" methodname="Parse_StageMenuTextAndTransitKeepLegacyCatalogCompatible" classname="Game.Tests.RegionSelectTests" runstate="Runnable" seed="929056941" result="Passed" start-time="2026-12-11 22:00:00Z" end-time="2026-12-11 22:00:00Z" duration="0.000544" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2035" name="RegionsArg_ValueSplitAtSpaces_IsJoined_SpacesAndSemicolonsSeparate" fullname="Game.Tests.RegionSelectTests.RegionsArg_ValueSplitAtSpaces_IsJoined_SpacesAndSemicolonsSeparate" methodname="RegionsArg_ValueSplitAtSpaces_IsJoined_SpacesAndSemicolonsSeparate" classname="Game.Tests.RegionSelectTests" runstate="Runnable" seed="1656485959" result="Passed" start-time="2026-12-11 22:00:00Z" end-time="2026-12-11 22:00:00Z" duration="0.002021" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2039" name="RegionScenes_NamesMatchImporterAndBuildSettings" fullname="Game.Tests.RegionSelectTests.RegionScenes_NamesMatchImporterAndBuildSettings" methodname="RegionScenes_NamesMatchImporterAndBuildSettings" classname="Game.Tests.RegionSelectTests" runstate="Runnable" seed="1139054216" result="Passed" start-time="2026-12-11 22:00:00Z" end-time="2026-12-11 22:00:00Z" duration="0.000609" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2026" name="Resolve_IdsAliasesPrefixAndEllipsisRange" fullname="Game.Tests.RegionSelectTests.Resolve_IdsAliasesPrefixAndEllipsisRange" methodname="Resolve_IdsAliasesPrefixAndEllipsisRange" classname="Game.Tests.RegionSelectTests" runstate="Runnable" seed="694392631" result="Passed" start-time="2026-12-11 22:00:00Z" end-time="2026-12-11 22:00:00Z" duration="0.000804" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2027" name="Resolve_RangesSetsAllDuplicatesAndSeparators" fullname="Game.Tests.RegionSelectTests.Resolve_RangesSetsAllDuplicatesAndSeparators" methodname="Resolve_RangesSetsAllDuplicatesAndSeparators" classname="Game.Tests.RegionSelectTests" runstate="Runnable" seed="239479524" result="Passed" start-time="2026-12-11 22:00:00Z" end-time="2026-12-11 22:00:00Z" duration="0.001286" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2028" name="Resolve_UnknownNamesAndDanglingEllipsisAreErrors" fullname="Game.Tests.RegionSelectTests.Resolve_UnknownNamesAndDanglingEllipsisAreErrors" methodname="Resolve_UnknownNamesAndDanglingEllipsisAreErrors" classname="Game.Tests.RegionSelectTests" runstate="Runnable" seed="1786166490" result="Passed" start-time="2026-12-11 22:00:00Z" end-time="2026-12-11 22:00:00Z" duration="0.000941" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2034" name="ResolveRegions_NotGiven_IsNull_GivenButEmpty_IsAnError" fullname="Game.Tests.RegionSelectTests.ResolveRegions_NotGiven_IsNull_GivenButEmpty_IsAnError" methodname="ResolveRegions_NotGiven_IsNull_GivenButEmpty_IsAnError" classname="Game.Tests.RegionSelectTests" runstate="Runnable" seed="539365484" result="Passed" start-time="2026-12-11 22:00:00Z" end-time="2026-12-11 22:00:00Z" duration="0.011154" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2032" name="ShippedBuildRegionsFile_IsTheD67Corridor" fullname="Game.Tests.RegionSelectTests.ShippedBuildRegionsFile_IsTheD67Corridor" methodname="ShippedBuildRegionsFile_IsTheD67Corridor" classname="Game.Tests.RegionSelectTests" runstate="Runnable" seed="894505526" result="Passed" start-time="2026-12-11 22:00:00Z" end-time="2026-12-11 22:00:00Z" duration="0.002322" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2040" name="ShippedCatalog_CoversEveryRegionWithAStartRoute_AndStartIsInsideTheRoute" fullname="Game.Tests.RegionSelectTests.ShippedCatalog_CoversEveryRegionWithAStartRoute_AndStartIsInsideTheRoute" methodname="ShippedCatalog_CoversEveryRegionWithAStartRoute_AndStartIsInsideTheRoute" classname="Game.Tests.RegionSelectTests" runstate="Runnable" seed="1829240265" result="Passed" start-time="2026-12-11 22:00:00Z" end-time="2026-12-11 22:00:01Z" duration="0.059328" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2033" name="ShippedCatalog_D67Full_IsEveryCatalogRegion" fullname="Game.Tests.RegionSelectTests.ShippedCatalog_D67Full_IsEveryCatalogRegion" methodname="ShippedCatalog_D67Full_IsEveryCatalogRegion" classname="Game.Tests.RegionSelectTests" runstate="Runnable" seed="1385978256" result="Failed" start-time="2026-12-11 22:00:01Z" end-time="2026-12-11 22:00:01Z" duration="0.005645" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  d67-full carries every catalog region
+  Expected: 81
+  But was:  54
+]]></message>
+                <stack-trace><![CDATA[at Game.Tests.RegionSelectTests.ShippedCatalog_D67Full_IsEveryCatalogRegion () [0x00090] in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-wybor-odcinka-s25\game\Assets\_Project\Tests\EditMode\RegionSelectTests.cs:337
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="2031" name="SpecFromArgs_NoArguments_IsEmpty_FileAndArgumentCombine" fullname="Game.Tests.RegionSelectTests.SpecFromArgs_NoArguments_IsEmpty_FileAndArgumentCombine" methodname="SpecFromArgs_NoArguments_IsEmpty_FileAndArgumentCombine" classname="Game.Tests.RegionSelectTests" runstate="Runnable" seed="917835021" result="Passed" start-time="2026-12-11 22:00:01Z" end-time="2026-12-11 22:00:01Z" duration="0.002347" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2041" name="StartPoint_FromRouteStart_SnapsToTheRegionGraph" fullname="Game.Tests.RegionSelectTests.StartPoint_FromRouteStart_SnapsToTheRegionGraph" methodname="StartPoint_FromRouteStart_SnapsToTheRegionGraph" classname="Game.Tests.RegionSelectTests" runstate="Runnable" seed="1097779105" result="Passed" start-time="2026-12-11 22:00:01Z" end-time="2026-12-11 22:00:01Z" duration="0.346705" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2045" name="StartRequest_RegionIsConsumedOnce_AndPlainStartsClearIt" fullname="Game.Tests.RegionSelectTests.StartRequest_RegionIsConsumedOnce_AndPlainStartsClearIt" methodname="StartRequest_RegionIsConsumedOnce_AndPlainStartsClearIt" classname="Game.Tests.RegionSelectTests" runstate="Runnable" seed="2087400740" result="Passed" start-time="2026-12-11 22:00:01Z" end-time="2026-12-11 22:00:01Z" duration="0.001122" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[START] menu choice 'region knyszyn' route_s=12 route_end=-1 lighting=overcast
+[START] menu choice 'region knyszyn' route_s=12 route_end=-1 lighting=
+[START] menu choice 'G3-A' route_s=12 route_end=450 lighting=
+Saving results to: C:/Users/matma/AppData/LocalLow/woogitsugames/Kamion\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

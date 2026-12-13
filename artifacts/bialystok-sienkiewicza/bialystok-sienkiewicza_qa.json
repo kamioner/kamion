@@ -1,0 +1,521 @@
+{
+ "region": "bialystok-sienkiewicza",
+ "bbox": [
+  776971.0,
+  593151.0,
+  779019.0,
+  595199.0
+ ],
+ "terrain": {
+  "max": 153.41,
+  "mean": 135.033,
+  "min": 123.3,
+  "missing_samples": 0,
+  "slope_deg_p50": 2.29,
+  "slope_deg_p99": 30.63,
+  "route_ground_min_max_m": [
+   125.99,
+   136.7
+  ]
+ },
+ "graph": {
+  "nodes": 1622,
+  "edges": 1808,
+  "length_km": 80.8,
+  "length_by_class_m": {
+   "living_street": 7161,
+   "residential": 16067,
+   "secondary": 12076,
+   "secondary_link": 163,
+   "service": 33080,
+   "tertiary": 11930,
+   "tertiary_link": 187,
+   "unclassified": 140
+  },
+  "boundary_nodes": 88,
+  "weak_components": 49,
+  "largest_component_nodes": 1446,
+  "small_components": [
+   [
+    "Bw1091322731:9995557644-5863150415:0s",
+    "Bw210478929:13429150600-5108425753:0s",
+    "n13429146148",
+    "..."
+   ],
+   [
+    "Bw661367850:2202958338-2202958340:0s",
+    "Bw70535002:2202958344-2873775045:0e",
+    "Bw70535002:841774210-6085439668:0s",
+    "..."
+   ],
+   [
+    "Bw227397915:2360851470-2360851489:0e",
+    "n13429150542",
+    "n2360851408",
+    "..."
+   ],
+   [
+    "Bw235751128:9738318792-2308353467:0e",
+    "Bw422615849:4223570339-9738318791:1s",
+    "n2438073070",
+    "..."
+   ],
+   [
+    "n2543739888",
+    "n6044608028",
+    "n6044608029",
+    "..."
+   ],
+   [
+    "n3664178479",
+    "n3664178481",
+    "n3664178489",
+    "..."
+   ],
+   [
+    "n13460977385",
+    "n13460977386",
+    "n3607182146",
+    "..."
+   ],
+   [
+    "n13766808301",
+    "n13766808303",
+    "n13930572988",
+    "..."
+   ],
+   [
+    "n554776962",
+    "n554776979",
+    "n554777026",
+    "..."
+   ],
+   [
+    "Bw213244866:2229796494-2229796524:0e",
+    "Bw213244866:2229796524-2229796494:0s",
+    "n14311000080",
+    "..."
+   ],
+   [
+    "Bw227397933:3975685463-2360851397:0e",
+    "Bw394581915:3975685463-2360851397:0e",
+    "n2360851400",
+    "..."
+   ],
+   [
+    "n13423927073",
+    "n13423927075",
+    "n13423927078",
+    "..."
+   ],
+   [
+    "n13460977280",
+    "n13460977281",
+    "n13460977282",
+    "..."
+   ],
+   [
+    "n13460977352",
+    "n13460977355",
+    "n13460977356",
+    "..."
+   ],
+   [
+    "n13463286016",
+    "n3664178583",
+    "n3664178596",
+    "..."
+   ],
+   [
+    "n3470371937",
+    "n6103125304",
+    "n6103125305",
+    "..."
+   ],
+   [
+    "n2292985682",
+    "n2292985698",
+    "n5657182132"
+   ],
+   [
+    "n4391776531",
+    "n4391776535",
+    "n4391776542"
+   ],
+   [
+    "Bw1269023513:11786730507-11786730508:0s",
+    "n11786730508"
+   ],
+   [
+    "Bw1463981195:13429150600-13429150597:0e",
+    "Bw1463981195:13429150600-13429150597:0s"
+   ],
+   [
+    "Bw179085780:1899876981-1894217012:0s",
+    "n1894217012"
+   ],
+   [
+    "Bw242391237:7057855329-2211651648:0e",
+    "n7057855329"
+   ],
+   [
+    "Bw244232053:2515686210-2515686216:0s",
+    "n2515686216"
+   ],
+   [
+    "Bw245360816:2525715056-2525715055:0s",
+    "n2525715055"
+   ],
+   [
+    "Bw25434398:277179460-11786730507:0e",
+    "n277179460"
+   ],
+   [
+    "Bw25434401:277179472-277179475:0s",
+    "n277179475"
+   ],
+   [
+    "Bw25434402:277179473-277179476:0s",
+    "n277179476"
+   ],
+   [
+    "Bw262057909:2677018251-2677018247:0e",
+    "n2677018251"
+   ],
+   [
+    "Bw264567311:2699057782-2702319727:0e",
+    "Bw264567311:2699057782-2702319727:0s"
+   ],
+   [
+    "Bw42996404:371143046-415799181:0e",
+    "Bw42996404:371143046-415799181:0s"
+   ],
+   [
+    "Bw626674127:2465147950-2465147952:0e",
+    "n2465147950"
+   ],
+   [
+    "n11078474237",
+    "n11078474240"
+   ],
+   [
+    "n13460977208",
+    "n13460977209"
+   ],
+   [
+    "n13460977211",
+    "n2229796251"
+   ],
+   [
+    "n13460977215",
+    "n3607182245"
+   ],
+   [
+    "n13460977345",
+    "n13460977346"
+   ],
+   [
+    "n1804273343",
+    "n4532930865"
+   ],
+   [
+    "n2229796433",
+    "n3665788837"
+   ],
+   [
+    "n2229796443",
+    "n2235531641"
+   ],
+   [
+    "n2338049779",
+    "n9530764649"
+   ],
+   [
+    "n2422937007",
+    "n3722765418"
+   ],
+   [
+    "n2549404268",
+    "n2549404291"
+   ],
+   [
+    "n3027715783",
+    "n5657182142"
+   ],
+   [
+    "n3279301159",
+    "n3279301184"
+   ],
+   [
+    "n3317004937",
+    "n3317004949"
+   ],
+   [
+    "n3607182306",
+    "n3607182352"
+   ],
+   [
+    "n4872983774",
+    "n7935439829"
+   ],
+   [
+    "n5981010950",
+    "n5981010951"
+   ]
+  ],
+  "strong_largest_nodes": 1318,
+  "degree_hist": {
+   "1": 494,
+   "2": 369,
+   "3": 660,
+   "4": 92,
+   "5": 6,
+   "6": 1
+  },
+  "dangling_non_boundary_nodes": 406,
+  "zero_length_edges": [],
+  "sharp_vertices_gt100deg": [
+   {
+    "edge": "w213244860:3664178398-2229796263",
+    "vertex": 3,
+    "turn_deg": 100.3
+   },
+   {
+    "edge": "w213244881:3665788634-13460977334",
+    "vertex": 4,
+    "turn_deg": 120.3
+   },
+   {
+    "edge": "w258839448:2641538605-2641538615",
+    "vertex": 1,
+    "turn_deg": 131.7
+   },
+   {
+    "edge": "w258841045:8483208353-8483208350",
+    "vertex": 3,
+    "turn_deg": 101.3
+   }
+  ],
+  "sharp_count": 4,
+  "bridges": 11,
+  "bridge_without_layer": [],
+  "low_confidence_counts": {
+   "design_clearance_m": 1808,
+   "lanes": 1250,
+   "maxspeed": 1266,
+   "surface": 375,
+   "turn:lanes": 346
+  },
+  "major_coverage_by_length_osm": {
+   "lanes": 0.941,
+   "maxspeed": 0.599,
+   "surface": 0.955,
+   "turn:lanes": 0.232
+  },
+  "major_length_m": 24355,
+  "route_coverage_by_length_osm": {
+   "lanes": 0.963,
+   "maxspeed": 0.98,
+   "surface": 1.0,
+   "turn:lanes": 0.248
+  },
+  "route_length_m": 2463.7,
+  "route_edges": 62,
+  "width_from": {
+   "bdot10k": 1086,
+   "osm": 1
+  },
+  "bdot10k_matched_edges": 1247,
+  "bdot10k_width_per_osm_lane_major_m": {
+   "p10": 2.33,
+   "p50": 3.17,
+   "p90": 5.0,
+   "n": 467
+  },
+  "width_osm_vs_bdot10k_disagree_gt2m": []
+ },
+ "buildings": {
+  "count": 2222,
+  "height_source": {
+   "gugik_lod1_2024": 1918,
+   "bdot10k_storeys": 23,
+   "gugik_lod2_2017": 7,
+   "default": 243,
+   "osm_levels": 28,
+   "osm_height": 3
+  },
+  "footprint_source": {
+   "bdot10k": 1948,
+   "osm": 274
+  },
+  "roof_only": 26,
+  "lod1_minus_lod2_m": {
+   "n": 1595,
+   "p10": -2.77,
+   "p50": -1.03,
+   "p90": -0.21
+  },
+  "height_m": {
+   "p50": 7.48,
+   "max": 120.0
+  }
+ },
+ "alignment": {
+  "method": "see tools/worldgen/qa_report.py docstring",
+  "ortho": "wave-offline-orto-bialystok-sienkiewicza",
+  "edges_tested": [
+   "w258839420:1877596396-2322924719",
+   "w25447144:2229796521-3954799559",
+   "w178218020:2203821981-9738318765",
+   "w450868490:6627252773-4477606481",
+   "w237968000:260019818-2289652769",
+   "w691831068:2924032557-683713947",
+   "w564768566:841774220-260019807",
+   "w219803150:2181755369-2434923260"
+  ],
+  "results": [
+   {
+    "edge": "w258839420:1877596396-2322924719",
+    "name": "Aleja Józefa Piłsudskiego",
+    "highway": "secondary",
+    "samples": 87,
+    "offset_median_m": -0.38,
+    "offset_iqr_m": 3.44,
+    "pavement_width_median_m": 9.5,
+    "osm_lanes": 3,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 1.33,
+    "bdot10k_width_m": 9.5,
+    "mid": [
+     777841.0,
+     593708.8
+    ]
+   },
+   {
+    "edge": "w25447144:2229796521-3954799559",
+    "name": "Bitwy Białostockiej",
+    "highway": "tertiary",
+    "samples": 15,
+    "offset_median_m": -0.5,
+    "offset_iqr_m": 5.88,
+    "pavement_width_median_m": 7.0,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.03,
+    "bdot10k_width_m": 11.0,
+    "mid": [
+     778319.1,
+     595077.1
+    ]
+   },
+   {
+    "edge": "w178218020:2203821981-9738318765",
+    "name": "Warszawska",
+    "highway": "tertiary",
+    "samples": 7,
+    "offset_median_m": 0.62,
+    "offset_iqr_m": 2.19,
+    "pavement_width_median_m": 6.8,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.54,
+    "bdot10k_width_m": 7.0,
+    "mid": [
+     778998.0,
+     593283.9
+    ]
+   },
+   {
+    "edge": "w450868490:6627252773-4477606481",
+    "name": "Błogosławionego Księdza Michała Sopoćki",
+    "highway": "tertiary",
+    "samples": 13,
+    "offset_median_m": 1.0,
+    "offset_iqr_m": 1.12,
+    "pavement_width_median_m": 9.5,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.5,
+    "bdot10k_width_m": 6.0,
+    "mid": [
+     777002.4,
+     594521.9
+    ]
+   },
+   {
+    "edge": "w237968000:260019818-2289652769",
+    "name": "Henryka Sienkiewicza",
+    "highway": "secondary",
+    "samples": 14,
+    "offset_median_m": 0.88,
+    "offset_iqr_m": 2.88,
+    "pavement_width_median_m": 7.2,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.06,
+    "bdot10k_width_m": 6.0,
+    "mid": [
+     778989.4,
+     594285.1
+    ]
+   },
+   {
+    "edge": "w691831068:2924032557-683713947",
+    "name": "Jana Henryka Dąbrowskiego",
+    "highway": "secondary",
+    "samples": 24,
+    "offset_median_m": -1.0,
+    "offset_iqr_m": 0.16,
+    "pavement_width_median_m": 12.2,
+    "osm_lanes": 4,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.04,
+    "bdot10k_width_m": 9.0,
+    "mid": [
+     777025.2,
+     593655.5
+    ]
+   },
+   {
+    "edge": "w564768566:841774220-260019807",
+    "name": "Poleska",
+    "highway": "secondary",
+    "samples": 20,
+    "offset_median_m": -2.06,
+    "offset_iqr_m": 2.62,
+    "pavement_width_median_m": 8.5,
+    "osm_lanes": 3,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.19,
+    "bdot10k_width_m": 10.0,
+    "mid": [
+     778065.4,
+     594377.4
+    ]
+   },
+   {
+    "edge": "w219803150:2181755369-2434923260",
+    "name": "Legionowa",
+    "highway": "secondary",
+    "samples": 12,
+    "offset_median_m": 0.75,
+    "offset_iqr_m": 3.19,
+    "pavement_width_median_m": 10.6,
+    "osm_lanes": 4,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.56,
+    "bdot10k_width_m": 5.5,
+    "mid": [
+     778274.2,
+     593185.8
+    ]
+   }
+  ]
+ },
+ "png_bytes": {
+  "bialystok-sienkiewicza_hillshade_roads.png": 404874,
+  "bialystok-sienkiewicza_buildings_height_source.png": 176266,
+  "bialystok-sienkiewicza_roads_confidence.png": 107910,
+  "bialystok-sienkiewicza_ortho_alignment.png": 284270
+ }
+}

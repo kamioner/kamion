@@ -88,6 +88,29 @@ for (int wall = 0; wall <= 12 * hour + pauseLength + minute; wall++)
         trace.WriteLine($"{label},{wall},{sim},{currentCab},{preset.Hour:F6},{NightWindows.OfficeShareAtHour(preset.Hour):F6},{currentShare:F6}," +
             $"{sharedMinute:F6},{sharedHour:F6},{NightWindows.OfficeShareAtHour(sharedHour):F6},{targetShare:F6},{elevation:F6},{preset.Id}");
 }
+using (var offices = new StreamWriter(Path.Combine(args[0], "offices.csv")))
+{
+    offices.WriteLine("elapsed_minutes,cab_minute,office_hour,preset_share,session_share");
+    var cab = new GameClock();
+    const int anchor = 17 * 60;
+    double previous = 0;
+    foreach (var (elapsed, expected) in new (double, double)[] {
+        (0,.4), (60,.25), (60.5,.24875), (60.5,.24875), (120,.1), (150,.05), (180,.05),
+        (419,.05), (420,.05), (421,.05), (840,.05), (870,.225), (900,.4) })
+    {
+        int display = cab.Advance((elapsed - previous) * 60, anchor);
+        previous = elapsed;
+        float officeHour = NightWindows.OfficeHour(cab.Minutes, summerHour);
+        float fixedHour = NightWindows.OfficeHour(null, summerHour);
+        var share = Effective(officeHour, dusk.Elevation);
+        Near("cab", display, (int)(anchor + elapsed) % 1440);
+        Near("office minutes", officeHour, ((anchor + elapsed) % 1440) / 60);
+        Near("fixed QA", fixedHour, 21);
+        Near("office", share, expected);
+        offices.WriteLine($"{elapsed},{display},{officeHour:F6},{Effective(fixedHour,dusk.Elevation):F6},{share:F6}");
+    }
+}
+Console.WriteLine("PASS: offices at fixed dusk, fractional minutes, pause, midnight and morning.");
 Console.WriteLine("PASS: fixed QA and long-drive assertions (switch, pause, evening and midnight).");
 
 static float Effective(float hour, float elevation) => NightWindows.BaseShares(elevation, hour).y * NightWindows.SwitchOn(elevation);

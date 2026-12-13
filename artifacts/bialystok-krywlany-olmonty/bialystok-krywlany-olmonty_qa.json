@@ -1,0 +1,227 @@
+{
+ "region": "bialystok-krywlany-olmonty",
+ "bbox": [
+  776971.0,
+  587007.0,
+  779019.0,
+  589055.0
+ ],
+ "terrain": {
+  "max": 161.5,
+  "mean": 145.356,
+  "min": 136.4,
+  "missing_samples": 0,
+  "slope_deg_p50": 2.58,
+  "slope_deg_p99": 15.3,
+  "route_ground_min_max_m": [
+   143.36,
+   153.06
+  ]
+ },
+ "graph": {
+  "nodes": 146,
+  "edges": 154,
+  "length_km": 15.97,
+  "length_by_class_m": {
+   "living_street": 794,
+   "residential": 10148,
+   "service": 2824,
+   "tertiary": 2206
+  },
+  "boundary_nodes": 15,
+  "weak_components": 4,
+  "largest_component_nodes": 128,
+  "small_components": [
+   [
+    "Bw1442580666:13236497346-1907383353:0s",
+    "Bw210218198:2239979073-1907383353:0s",
+    "Bw210218198:3008782869-8500953132:0e",
+    "..."
+   ],
+   [
+    "Bw1442580661:2239978866-2239979073:0e",
+    "n13236497340",
+    "n13236497345",
+    "..."
+   ],
+   [
+    "Bw214454245:2239978779-610438901:0e",
+    "n13236497339",
+    "n2239978779",
+    "..."
+   ]
+  ],
+  "strong_largest_nodes": 128,
+  "degree_hist": {
+   "1": 57,
+   "2": 20,
+   "3": 65,
+   "4": 4
+  },
+  "dangling_non_boundary_nodes": 42,
+  "zero_length_edges": [],
+  "sharp_vertices_gt100deg": [],
+  "sharp_count": 0,
+  "bridges": 1,
+  "bridge_without_layer": [],
+  "low_confidence_counts": {
+   "design_clearance_m": 154,
+   "lanes": 154,
+   "maxspeed": 152,
+   "turn:lanes": 28,
+   "surface": 1
+  },
+  "major_coverage_by_length_osm": {
+   "lanes": 0.0,
+   "maxspeed": 0.22,
+   "surface": 0.525,
+   "turn:lanes": 0.0
+  },
+  "major_length_m": 2206,
+  "route_coverage_by_length_osm": {
+   "lanes": 0.0,
+   "maxspeed": 0.275,
+   "surface": 0.474,
+   "turn:lanes": 0.0
+  },
+  "route_length_m": 1762.1,
+  "route_edges": 16,
+  "width_from": {
+   "bdot10k": 94
+  },
+  "bdot10k_matched_edges": 135,
+  "bdot10k_width_per_osm_lane_major_m": null,
+  "width_osm_vs_bdot10k_disagree_gt2m": []
+ },
+ "buildings": {
+  "count": 755,
+  "height_source": {
+   "gugik_lod1_2024": 606,
+   "bdot10k_storeys": 82,
+   "osm_levels": 22,
+   "default": 45
+  },
+  "footprint_source": {
+   "bdot10k": 688,
+   "osm": 67
+  },
+  "roof_only": 0,
+  "lod1_minus_lod2_m": {
+   "n": 292,
+   "p10": -2.84,
+   "p50": -1.94,
+   "p90": -1.03
+  },
+  "height_m": {
+   "p50": 6.01,
+   "max": 12.06
+  }
+ },
+ "alignment": {
+  "method": "see tools/worldgen/qa_report.py docstring",
+  "ortho": "wave-offline-orto-bialystok-krywlany-olmonty",
+  "edges_tested": [
+   "w425374106:8832868207-2187087008",
+   "w210218198:2457458786-3008782869",
+   "w1390698138:12873104715-2181181828",
+   "w256760223:2623910716-2187086974",
+   "w538821233:2203166251-2181181778",
+   "w256760223:2187086995-2187087004",
+   "w1390698138:2181181828-833297786",
+   "w256760223:2187086982-2187086995"
+  ],
+  "results": [
+   {
+    "edge": "w425374106:8832868207-2187087008",
+    "name": "Wiosenna",
+    "highway": "tertiary",
+    "samples": 24,
+    "offset_median_m": 4.94,
+    "offset_iqr_m": 2.53,
+    "pavement_width_median_m": 8.1,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 1.64,
+    "bdot10k_width_m": 5.0,
+    "mid": [
+     778012.2,
+     588827.1
+    ]
+   },
+   {
+    "edge": "w256760223:2623910716-2187086974",
+    "name": "Ordynacka",
+    "highway": "tertiary",
+    "samples": 5,
+    "offset_median_m": -5.88,
+    "offset_iqr_m": 0.5,
+    "pavement_width_median_m": 6.8,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 0.46,
+    "bdot10k_width_m": 5.0,
+    "mid": [
+     778314.7,
+     588208.6
+    ]
+   },
+   {
+    "edge": "w256760223:2187086995-2187087004",
+    "name": "Ordynacka",
+    "highway": "tertiary",
+    "samples": 16,
+    "offset_median_m": -3.81,
+    "offset_iqr_m": 8.97,
+    "pavement_width_median_m": 7.6,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 0.31,
+    "bdot10k_width_m": 5.0,
+    "mid": [
+     778112.9,
+     588529.1
+    ]
+   },
+   {
+    "edge": "w1390698138:2181181828-833297786",
+    "name": "Olmonty",
+    "highway": "tertiary",
+    "samples": 6,
+    "offset_median_m": 5.0,
+    "offset_iqr_m": 0.44,
+    "pavement_width_median_m": 8.4,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 2.12,
+    "bdot10k_width_m": 5.0,
+    "mid": [
+     778785.9,
+     587913.1
+    ]
+   },
+   {
+    "edge": "w256760223:2187086982-2187086995",
+    "name": "Ordynacka",
+    "highway": "tertiary",
+    "samples": 11,
+    "offset_median_m": 0.0,
+    "offset_iqr_m": 9.06,
+    "pavement_width_median_m": 9.0,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 0.29,
+    "bdot10k_width_m": 5.0,
+    "mid": [
+     778152.9,
+     588417.9
+    ]
+   }
+  ]
+ },
+ "png_bytes": {
+  "bialystok-krywlany-olmonty_hillshade_roads.png": 331452,
+  "bialystok-krywlany-olmonty_buildings_height_source.png": 198665,
+  "bialystok-krywlany-olmonty_roads_confidence.png": 132323,
+  "bialystok-krywlany-olmonty_ortho_alignment.png": 248047
+ }
+}

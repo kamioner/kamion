@@ -19,6 +19,11 @@ overrides:
       truss_out_m: 0.34
       bottom_d_m: 0.85
       landing_taper_m: 7.0
+      # B-152 WORKING_VALUE: powrót pochwytu i umocnienie obu brzegów.
+      approach:
+        return_radius_m: 0.20
+        slope_run_per_rise: 1.5
+        toe_embed_m: 0.15
       walk_out_m: 3.05 # pomost wschodni wg geometrii OSM w658394270; przekrój WORKING_VALUE
   - id: suprasl-dw676-bridge-barrier
     kind: bridge_style

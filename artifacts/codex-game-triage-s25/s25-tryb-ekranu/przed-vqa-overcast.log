@@ -1,0 +1,13 @@
+unity: C:\Program Files\Unity\Hub\Editor\6000.3.28f1\Editor\Unity.exe -batchmode -projectPath C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-tryb-ekranu-s25\game -logFile C:\Users\matma\AppData\Local\Temp\b162-unity-473d811c-3e6f-4649-be83-2a9e21593ac8\logs\visual-qa-DrivingLab-20261211-110054.log -buildTarget Win64 -quit -executeMethod Game.Editor.VisualQA.VisualQaRunner.RenderControlCameras -qaScene DrivingLab -qaWidth 1920 -qaHeight 1080 -qaTier High -qaOutput C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-tryb-ekranu-s25\artifacts\codex-game-triage-s25\s25-tryb-ekranu\przed-overcast -qaLighting overcast -qaPcTiers 1
+VBCSCompilerServerWatchdog: watching VBCSCompiler (PID 22480)
+visual-qa FAILED (Unity exit 1), log: C:\Users\matma\AppData\Local\Temp\b162-unity-473d811c-3e6f-4649-be83-2a9e21593ac8\logs\visual-qa-DrivingLab-20261211-110054.log
+  [Licensing::Module] LicensingClient has failed validation; ignoring
+  [Licensing::Module] Error: Access token is unavailable; failed to update
+  NullReferenceException: Object reference not set to an instance of an object
+  VISUALQA_RESULT: FAILED
+  abort_threads: Failed aborting id: 0000000000000D20, mono_thread_manage will ignore it
+  abort_threads: Failed aborting id: 0000000000007264, mono_thread_manage will ignore it
+  abort_threads: Failed aborting id: 0000000000003A88, mono_thread_manage will ignore it
+  abort_threads: Failed aborting id: 0000000000000D20, mono_thread_manage will ignore it
+  abort_threads: Failed aborting id: 0000000000007264, mono_thread_manage will ignore it
+  abort_threads: Failed aborting id: 0000000000003A88, mono_thread_manage will ignore it

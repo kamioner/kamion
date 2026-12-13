@@ -58,7 +58,8 @@ def boot_line(identity):
 
 
 def run_collector(root, shell, build, current, previous, fault=None, *,
-                  username="fixture-user", computername="fixture-pc", diagnostics=None):
+                  username="fixture-user", computername="fixture-pc", diagnostics=None,
+                  crashes=None, no_crashes=True, log_file=None):
     env = dict(os.environ, USERNAME=username, COMPUTERNAME=computername)
     # Each engine initializes its own module path (the caller may be another PowerShell version).
     env.pop("PSMODULEPATH", None)
@@ -74,11 +75,19 @@ def run_collector(root, shell, build, current, previous, fault=None, *,
     for name, log in (("Player.log", current), ("Player-prev.log", previous)):
         if log is not None:
             (low / name).write_bytes(log.encode("utf-8"))
+    for relative, data in (crashes or {}).items():
+        path = root / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
     out = root / "out"
     out.mkdir()
     script = build / "collect-logs.ps1"
     shutil.copyfile(COLLECTOR, script)
-    args = ["-File", str(script), "-OutDir", str(out), "-NoCrashes"]
+    args = ["-File", str(script), "-OutDir", str(out)]
+    if no_crashes:
+        args.append("-NoCrashes")
+    if log_file is not None:
+        args.extend(["-LogFile", str(log_file)])
     if fault:
         wrapper = root / "inject-fault.ps1"
         wrapper.write_text(FAULT_WRAPPER, encoding="ascii")
@@ -88,6 +97,71 @@ def run_collector(root, shell, build, current, previous, fault=None, *,
         env=env, cwd=root, capture_output=True, timeout=60,
     )
     return result
+
+
+@pytest.mark.parametrize("shell", SHELLS, ids=lambda shell: Path(shell).stem)
+@pytest.mark.parametrize("marker", ["A", "B", "missing"])
+def test_launcher_log(tmp_path, shell, marker):
+    build, _, boot, _ = build_pair(tmp_path)
+    for session in ("A", "B"):
+        path = tmp_path / f"private session [{session}].txt"
+        path.write_bytes(f"{boot}{session} fixture-user FIXTURE-PC\n".encode())
+    selected = tmp_path / f"private session [{marker}].txt"
+    root = tmp_path / "session"
+    result = run_collector(root, shell, build, boot + "old\n", None, log_file=selected)
+    assert result.returncode == 0, (result.stdout, result.stderr)
+    [bundle] = (root / "out").glob("*.zip")
+    with ZipFile(bundle) as archive:
+        report = archive.read("system.txt").decode("utf-8-sig")
+        assert "private session" not in report
+        assert archive.read("logs/Player.log") == (boot + "old\n").encode()
+        name = "logs/Launcher.log"
+        if marker == "missing":
+            assert name not in archive.namelist()
+            assert "Brak logu sesji (-logFile)" in report
+            assert b"Brak logu sesji (-logFile)" in result.stdout
+        else:
+            assert archive.read(name) == f"{boot}{marker} <user> <pc>\n".encode()
+            assert "logs/Launcher.log (-logFile)" in report
+            assert f"FILE_BUILD {name} : git {SHA} content " in report
+
+
+@pytest.mark.parametrize("shell", SHELLS, ids=lambda shell: Path(shell).stem)
+@pytest.mark.parametrize("no_crashes", [True, False])
+@pytest.mark.parametrize("case", ["text-dump", "dump", "empty"])
+def test_missing_session(tmp_path, shell, no_crashes, case):
+    build = make_build(tmp_path / "private-build")
+    root = tmp_path / "private-session"
+    unity = "TEMP/woogitsugames/Kamion/Crashes/Crash_private"
+    crashes = {}
+    expected = {"system.txt", "logs/diag/summary.json"}
+    if case != "empty":
+        crashes[f"{unity}/crash.dmp"] = b"fixture-user"
+        crashes["LOCALAPPDATA/CrashDumps/Kamion.exe.1.dmp"] = b"wer"
+        if case == "text-dump":
+            crashes[f"{unity}/error.log"] = b"fixture-user"
+        if not no_crashes:
+            expected.update({"crashes/Crash_private/crash.dmp", "crashdumps/Kamion.exe.1.dmp"})
+            if case == "text-dump":
+                expected.add("crashes/Crash_private/error.log")
+    result = run_collector(root, shell, build, None, None, crashes=crashes, no_crashes=no_crashes)
+    assert result.returncode == 0, (result.stdout, result.stderr)
+    [bundle] = (root / "out").glob("*.zip")
+    with ZipFile(bundle) as archive:
+        assert {f.filename for f in archive.infolist() if not f.is_dir()} == expected
+        report = archive.read("system.txt").decode("utf-8-sig")
+        if no_crashes:
+            for private in (str(tmp_path), "private-build", "private-session", "Crash_private", "fixture-user"):
+                assert private not in report
+        elif case == "text-dump":
+            assert archive.read("crashes/Crash_private/error.log") == b"<user>"
+            assert archive.read("crashes/Crash_private/crash.dmp") == b"fixture-user"
+    for output in (result.stdout.decode("ascii", errors="replace"), report):
+        assert "Brak Player.log" in output and "danych z sesji" in output
+        assert ("tekst raportu Unity" in output) == no_crashes
+        assert ("Zbierz-logi.cmd bez -NoCrashes" in output) == no_crashes
+        if no_crashes:
+            assert "nieanonimizowane zrzuty" in output
 
 
 def collect(root, shell, build, current, previous):

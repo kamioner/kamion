@@ -399,6 +399,59 @@ def _footway(acc, dk, sgn, prm, spans):
             _plate(acc, "buildings", STEEL, [a, b, c])
 
 
+def _east_return(acc, dk, x, east, radius):
+    """Return the tied_arch handrail to its bottom rail in the terminal post plane."""
+    st = dk.at(x)
+    along = st["t"] * (-1 if x == 0 else 1)
+    side = st["n"] * east
+    up = np.array([0., 0., 1.])
+    # Match the end sections in tied_arch.build, including the narrower bottom rail.
+    base = dk.edge(x, east, -.07)
+    for layer in LAYERS:
+        rings = []
+        for z, sign in ((1.12, 1), (.38, -1)):
+            angles = np.linspace(0, np.pi / 2, 7 if layer == "buildings" else 4)
+            for a in angles[::sign]:
+                radial = along * np.sin(a) + sign * up * np.cos(a)
+                center = base + (z - sign * radius) * up + radius * radial
+                half = .025 if sign < 0 else .04
+                depth = .025 if sign < 0 else .036
+                rings.append([center + i * half * side + j * depth * radial
+                              for i, j in ((1, 1), (-1, 1), (-1, -1), (1, -1))])
+        for a, b in zip(rings, rings[1:]):
+            mid = np.mean(a + b, axis=0)
+            for i in range(4):
+                face = [a[i-1], a[i], b[i], b[i-1]]
+                acc.quad(layer, STEEL, *_facing(face, np.mean(face, axis=0) - mid))
+        if layer == "buildings":
+            p = base + .78 * up
+            _member(acc, layer, STEEL, p, p + radius * along, side, .05, .05)
+        else:
+            acc.quad(layer, STEEL, *_facing(rings[-1], along))
+
+
+def _bank_cone(acc, crest, t, n, half_length, half_width, ground, zground, cfg):
+    """Concrete apron around the rectangular wall, with radial fans at the corners."""
+    drop = crest[2] - ground
+    if drop <= 0:
+        return
+    run = drop * cfg["slope_run_per_rise"]
+    up = np.array([0., 0., 1.])
+    rim = []
+    for i, (a, b) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1))):
+        corner = crest + a * half_length * t + b * half_width * n
+        for angle in np.linspace(i, i + 1, 7) * np.pi / 2:
+            toe = corner + run * (np.cos(angle) * t + np.sin(angle) * n)
+            toe[2] = min(crest[2], float(zground(*toe[:2]))) - cfg["toe_embed_m"]
+            rim.append((corner, toe))
+    for (a, p), (b, q) in zip(rim, rim[1:] + rim[:1]):
+        for layer in LAYERS:
+            if a is b:
+                _plate(acc, layer, CONC, _facing([a, p, q], up), both=False)
+            else:
+                acc.quad(layer, CONC, *_facing([a, p, q, b], up))
+
+
 def _pier(acc, buf, dk, x, prm, zground, upstream_sign, src, abutment=False):
     """Concrete pier under a span joint (or an abutment wall at a bridge end)."""
     st = dk.at(x)
@@ -411,6 +464,8 @@ def _pier(acc, buf, dk, x, prm, zground, upstream_sign, src, abutment=False):
     ht = prm["pier_t_m"] / 2
     if abutment:
         halfa = half + prm["footway_w_m"] + 0.5
+        if prm.get("approach"):
+            _bank_cone(acc, np.array([*c[:2], cap_top]), t, n, 0.6, halfa, zg, zground, prm["approach"])
         for layer in LAYERS:
             acc.box(layer, CONC, [c[0], c[1], (cap_top + zg - 1.0) / 2], t * 0.6, n * halfa,
                     up * (cap_top - zg + 1.0) / 2, skip=(0,))
@@ -523,6 +578,9 @@ def apply(w, overrides, zground, log=lambda *a: None, *, targets=None) -> dict:
 
                 info.append(tied_arch.build(acc, w.buf, dk, arch, 1.0 if east > 0 else -1.0, src))
                 prm = {**prm, **arch, "footway_w_m": arch["walk_out_m"]}
+                if arch.get("approach"):
+                    for x in (0., dk.L):
+                        _east_return(acc, dk, x, 1. if east > 0 else -1., arch["approach"]["return_radius_m"])
             else:
                 for sgn in (1.0, -1.0):
                     _footway(acc, dk, sgn, prm, spans)

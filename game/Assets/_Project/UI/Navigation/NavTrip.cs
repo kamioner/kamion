@@ -7,7 +7,7 @@ namespace Game.UI.Navigation
 {
     /// <summary>JsonUtility shape of Resources/Nav/nav_trips.json (tools/ui/build_nav_trips.py, ADR 0302).</summary>
     [Serializable]
-    public sealed class NavTripsData
+    public sealed class NavTripsData : ISerializationCallbackReceiver
     {
         public string schema;
         public string[] requiredTiles;
@@ -22,24 +22,84 @@ namespace Game.UI.Navigation
             return ta != null ? JsonUtility.FromJson<NavTripsData>(ta.text) : new NavTripsData();
         }
 
+        public void OnBeforeSerialize() { }
+
+        // Both Resources catalogs go through JsonUtility. Keep Find and the offer scan
+        // on the same ordered list, with no first-wins choice for ambiguous IDs.
+        public void OnAfterDeserialize()
+        {
+            trips ??= Array.Empty<NavTripData>();
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var duplicates = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var trip in trips)
+                if (!string.IsNullOrWhiteSpace(trip?.id) && !seen.Add(trip.id))
+                    duplicates.Add(trip.id);
+
+            int count = 0;
+            for (int i = 0; i < trips.Length; i++)
+            {
+                var trip = trips[i];
+                string reason = string.IsNullOrWhiteSpace(trip?.id) ? "empty id" :
+                    duplicates.Contains(trip.id) ? "duplicate id" : InvalidSide(trip);
+                if (reason != null)
+                {
+                    Debug.LogWarning($"Nav trips[{i}] id='{trip?.id}': {reason}");
+                    continue;
+                }
+                trips[count++] = trip;
+            }
+            if (count != trips.Length) Array.Resize(ref trips, count);
+        }
+
+        static string InvalidSide(NavTripData trip)
+        {
+            if (trip.joins != null)
+                for (int i = 0; i < trip.joins.Length; i++)
+                    if (NavTrip.SideDir(trip.joins[i]?.side) == Vector2.zero)
+                        return $"unknown joins[{i}].side='{trip.joins[i]?.side}'";
+            return null;
+        }
+
         public NavTripData Find(string id)
         {
             if (trips != null)
                 foreach (var t in trips)
-                    if (string.Equals(t.id, id, StringComparison.OrdinalIgnoreCase)) return t;
+                    if (t != null && string.Equals(t.id, id, StringComparison.OrdinalIgnoreCase)) return t;
             return null;
         }
 
         public bool DeliveryAvailable(NavTripData job, string region, Func<string, bool> tileInBuild)
         {
-            var required = job.stage == 0 ? requiredTiles : Array.Find(stages ?? Array.Empty<CargoStage>(), s => s.id == job.stage)?.requiredTiles;
+            if (job == null || string.IsNullOrWhiteSpace(job.id) || string.IsNullOrWhiteSpace(job.label) ||
+                string.IsNullOrWhiteSpace(job.cargoPreset)) return false;
+            var required = job.stage == 0 ? requiredTiles : Array.Find(stages ?? Array.Empty<CargoStage>(), s => s != null && s.id == job.stage)?.requiredTiles;
             return job.surveyAccepted && job.tiles != null && job.tiles.Length > 0 &&
                 job.tiles[0] == region && job.goalTile == job.tiles[job.tiles.Length - 1] &&
                 job.joins?.Length == job.tiles.Length - 1 && job.pickupRadiusM > 0 &&
                 job.pickupX > 0 && job.pickupY > 0 && job.goalX > 0 && job.goalY > 0 &&
                 required != null && required.Length > 0 &&
-                Array.TrueForAll(required, id => tileInBuild(id)) &&
-                Array.TrueForAll(job.tiles, id => tileInBuild(id));
+                Array.TrueForAll(required, id => !string.IsNullOrWhiteSpace(id) && tileInBuild(id)) &&
+                Array.TrueForAll(job.tiles, id => !string.IsNullOrWhiteSpace(id) && tileInBuild(id));
+        }
+
+        public string QualifyOffers(Func<string, bool> built, bool positioned, string region,
+            double x, double y, string preset, List<NavTripData> eligible)
+        {
+            eligible.Clear();
+            bool packaged = false, atPickup = false;
+            foreach (var job in trips ?? Array.Empty<NavTripData>())
+            {
+                if (job?.tiles == null || job.tiles.Length == 0 || !DeliveryAvailable(job, job.tiles[0], built) ||
+                    !job.ValidJoins()) continue;
+                packaged = true;
+                if (!positioned || !job.AtPickup(region, x, y)) continue;
+                atPickup = true;
+                if (preset == job.cargoPreset) eligible.Add(job);
+            }
+            if (!packaged) return NavText.CargoAbsent;
+            if (!positioned) return NavText.CargoWaiting;
+            if (!atPickup) return NavText.CargoOutside;
+            return eligible.Count == 0 ? NavText.CargoWrongRig : NavText.CargoOfferSearch;
         }
     }
 
@@ -58,6 +118,19 @@ namespace Game.UI.Navigation
         public int stage;
         public bool surveyAccepted;
         public double pickupX, pickupY, pickupRadiusM;
+
+        internal bool ValidJoins()
+        {
+            for (int i = 0; i < joins.Length; i++)
+                if (joins[i] == null || joins[i].from != tiles[i] || joins[i].to != tiles[i + 1]) return false;
+            return true;
+        }
+
+        public bool AtPickup(string region, double x, double y)
+        {
+            double dx = x - pickupX, dy = y - pickupY;
+            return tiles[0] == region && dx * dx + dy * dy <= pickupRadiusM * pickupRadiusM;
+        }
         public string[] tiles = Array.Empty<string>();
         public NavTripJoin[] joins = Array.Empty<NavTripJoin>();
         /// <summary>Goal, EPSG:2180 (end of the last tile's control route).</summary>
@@ -119,6 +192,15 @@ namespace Game.UI.Navigation
         /// <summary>Leg of the tile the GPS measures in; -1 = the current tile is not on the trip.</summary>
         public int Current { get; private set; } = -1;
         public RoutePath Combined { get; private set; }
+        public bool HasTimedHgv { get; private set; }
+
+        // ADR 0164: directed edge ids are local to the graph. The flag carries no hours.
+        internal static bool UsesTimedHgv(RouteGraph graph, RoutePath path)
+        {
+            for (int i = 0; i < path.DirectedCount; i++)
+                if ((graph.EdgeFlags[path.Directed[i] >> 1] & RouteGraph.FlagHgvTimed) != 0) return true;
+            return false;
+        }
         public bool PlanDone => m_Next >= Legs.Length;
         public bool Failed { get; private set; }
         public string FailReason { get; private set; } = "";
@@ -159,6 +241,12 @@ namespace Game.UI.Navigation
                 var j = i < data.joins.Length ? data.joins[i] : null;
                 if (j == null || j.from != data.tiles[i] || j.to != data.tiles[i + 1]) { Failed = true; FailReason = "join " + i + " does not match the tiles"; break; }
                 Vector2 dir = SideDir(j.side);
+                if (dir == Vector2.zero)
+                {
+                    Failed = true;
+                    FailReason = $"id='{data.id}': unknown joins[{i}].side='{j.side}'";
+                    break;
+                }
                 var a = Legs[i]; var b = Legs[i + 1];
                 a.ExitPortal = new Vector2((float)(j.x - a.AnchorX), (float)(j.y - a.AnchorY));
                 b.EntryPortal = new Vector2((float)(j.x - b.AnchorX), (float)(j.y - b.AnchorY));
@@ -176,7 +264,7 @@ namespace Game.UI.Navigation
             else { Failed = true; FailReason = "no tiles"; }
         }
 
-        /// <summary>Unit vector (east, north) pointing across the seam from the "from" tile.</summary>
+        /// <summary>Unit vector (east, north) across the seam, or zero for an unknown side.</summary>
         public static Vector2 SideDir(string side)
         {
             switch (side)
@@ -184,7 +272,8 @@ namespace Game.UI.Navigation
                 case "N": return new Vector2(0f, 1f);
                 case "S": return new Vector2(0f, -1f);
                 case "E": return new Vector2(1f, 0f);
-                default: return new Vector2(-1f, 0f);
+                case "W": return new Vector2(-1f, 0f);
+                default: return Vector2.zero;
             }
         }
 
@@ -205,9 +294,11 @@ namespace Game.UI.Navigation
             }
         }
 
-        public int IndexOf(string regionId)
+        public int IndexOf(string regionId) => IndexOf(regionId, 0);
+
+        int IndexOf(string regionId, int start)
         {
-            for (int i = 0; i < Legs.Length; i++) if (Legs[i].RegionId == regionId) return i;
+            for (int i = start; i < Legs.Length; i++) if (Legs[i].RegionId == regionId) return i;
             return -1;
         }
 
@@ -215,8 +306,15 @@ namespace Game.UI.Navigation
         public void SetCurrent(string regionId)
         {
             if (Current >= 0 && Legs[Current].RegionId == regionId) return;
-            Current = m_From + 1 < Legs.Length && Legs[m_From + 1].RegionId == regionId
-                ? m_From + 1 : IndexOf(regionId);
+            // Ordinary trips resume at the last known visit or the first match ahead.
+            // Fall back to the original lookup for backtracking and strict cargo trips.
+            if (m_From + 1 < Legs.Length && Legs[m_From + 1].RegionId == regionId)
+                Current = m_From + 1;
+            else
+            {
+                Current = Strict ? -1 : IndexOf(regionId, m_From);
+                if (Current < 0) Current = IndexOf(regionId);
+            }
             if (Current >= 0) m_From = Current;
         }
 
@@ -228,6 +326,7 @@ namespace Game.UI.Navigation
             m_Next = m_From;
             for (int i = m_From; i < Legs.Length; i++) Legs[i].Planned = false;
             Combined?.Clear();
+            HasTimedHgv = false;
             Failed = false;
             FailReason = "";
         }
@@ -370,6 +469,7 @@ namespace Game.UI.Navigation
                 c.Version = ver + 1;
             }
             c.Clear();
+            HasTimedHgv = false;
             int legs = 0;
             float cost = 0f;
             for (int i = from; i < Legs.Length; i++)
@@ -377,6 +477,7 @@ namespace Game.UI.Navigation
                 var leg = Legs[i];
                 if (!leg.Planned) break;
                 var p = leg.Path;
+                HasTimedHgv = HasTimedHgv || UsesTimedHgv(leg.Graph, p);
                 var off = new Vector2((float)(leg.AnchorX - frameX), (float)(leg.AnchorY - frameY));
                 int b = c.Count;
                 // ADR 0307: chainage of the leg's first point in the combined path (after the straight seam join)

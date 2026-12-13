@@ -1,0 +1,9 @@
+unity: C:\Program Files\Unity\Hub\Editor\6000.3.28f1\Editor\Unity.exe -batchmode -projectPath C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-wybor-odcinka-s25\game -logFile C:\Users\matma\AppData\Local\Temp\b216-vqa-boot-przed-03329f80-4d95-4556-b714-6b9fa982a25a\logs\visual-qa-Boot-20261211-111535.log -buildTarget Win64 -quit -executeMethod Game.Editor.VisualQA.VisualQaRunner.RenderControlCameras -qaScene Boot -qaWidth 1920 -qaHeight 1080 -qaTier High -qaOutput C:\Users\matma\AppData\Local\Temp\b216-vqa-boot-przed-03329f80-4d95-4556-b714-6b9fa982a25a\clear -qaLighting clear -qaCameras boot-eye-level -qaPcTiers 1
+VBCSCompilerServerWatchdog: watching VBCSCompiler (PID 23440)
+visual-qa: saved 1/1 fresh main PNGs in C:\Users\matma\AppData\Local\Temp\b216-vqa-boot-przed-03329f80-4d95-4556-b714-6b9fa982a25a\clear
+VISUALQA_RESULT: OK rendered=1 dir=C:\Users\matma\AppData\Local\Temp\b216-vqa-boot-przed-03329f80-4d95-4556-b714-6b9fa982a25a\clear
+  C:\Users\matma\AppData\Local\Temp\b216-vqa-boot-przed-03329f80-4d95-4556-b714-6b9fa982a25a\clear\boot-eye-level.png  1 501 KB
+log: C:\Users\matma\AppData\Local\Temp\b216-vqa-boot-przed-03329f80-4d95-4556-b714-6b9fa982a25a\logs\visual-qa-Boot-20261211-111535.log
+EXIT 0
+tier=High lighting=clear msaa=4 renderScale=1
+boot-eye-level: objects=11 drawsEst=11 shadowDrawsEst=44 trisK=0 trisExact=320 (estimate, before SRP batching)

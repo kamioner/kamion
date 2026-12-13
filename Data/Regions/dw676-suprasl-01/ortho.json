@@ -1,0 +1,31 @@
+{
+ "bounds": [
+  779019.0,
+  597247.0,
+  781067.0,
+  599295.0
+ ],
+ "file": "Data/raw/derived/dw676-suprasl-01/ortho_0p25m.tif",
+ "in_git": false,
+ "res_m": 0.25,
+ "sha256": "b6ad22b63e582db4027ae0685032b0b784a8f400ca8b7562abd5428b7101636a",
+ "size_px": [
+  8192,
+  8192
+ ],
+ "source_crs": [
+  "EPSG:2180"
+ ],
+ "source_manifest": "wave-offline-orto-dw676-suprasl-01",
+ "source_mask": {
+  "missing_pixels": 0,
+  "total_pixels": 67108864
+ },
+ "source_res_m": [
+  [
+   0.25,
+   0.25
+  ]
+ ],
+ "use": "visual reference + alignment QA only (docs/05 §3); never a game texture"
+}

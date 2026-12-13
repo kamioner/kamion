@@ -1,0 +1,231 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0163",
+   "look_at": [
+    8.762,
+    875.407,
+    157.868
+   ],
+   "note": "driver eye 2.5 m, control route s = 163 m of 1634 m (Zabłudowska)",
+   "pos": [
+    -37.211,
+    914.014,
+    158.604
+   ],
+   "route_s_m": 163.404,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0490",
+   "look_at": [
+    253.008,
+    658.279,
+    152.848
+   ],
+   "note": "driver eye 2.5 m, control route s = 490 m of 1634 m (Szosa Zabłudowska)",
+   "pos": [
+    207.13,
+    696.966,
+    155.295
+   ],
+   "route_s_m": 490.211,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0817",
+   "look_at": [
+    497.442,
+    441.358,
+    150.573
+   ],
+   "note": "driver eye 2.5 m, control route s = 817 m of 1634 m (Szosa Zabłudowska)",
+   "pos": [
+    451.044,
+    479.467,
+    151.811
+   ],
+   "route_s_m": 817.018,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1144",
+   "look_at": [
+    741.583,
+    224.107,
+    152.005
+   ],
+   "note": "driver eye 2.5 m, control route s = 1144 m of 1634 m (Szosa Zabłudowska)",
+   "pos": [
+    695.406,
+    262.469,
+    153.077
+   ],
+   "route_s_m": 1143.825,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1471",
+   "look_at": [
+    961.355,
+    -15.777,
+    155.479
+   ],
+   "note": "driver eye 2.5 m, control route s = 1471 m of 1634 m (Szosa Zabłudowska)",
+   "pos": [
+    923.639,
+    30.933,
+    156.62
+   ],
+   "route_s_m": 1470.632,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 58.0,
+   "id": "zabludowska_n_seam",
+   "look_at": [
+    -220.176,
+    1078.796,
+    153.851
+   ],
+   "note": "place camera: Towards Dojlidy-Stoczni seam.",
+   "pos": [
+    -145.165,
+    1012.665,
+    157.343
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 58.0,
+   "id": "zabludowska_e_seam",
+   "look_at": [
+    1007.792,
+    -76.623,
+    153.573
+   ],
+   "note": "place camera: Towards Szosa Zabłudowska east edge.",
+   "pos": [
+    947.193,
+    2.924,
+    157.065
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 58.0,
+   "id": "zabludowska_approach_nw",
+   "look_at": [
+    252.483,
+    658.976,
+    148.865
+   ],
+   "note": "place camera: Reverse direction on the trunk.",
+   "pos": [
+    327.147,
+    592.453,
+    152.357
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 58.0,
+   "id": "zabludowska_approach_se",
+   "look_at": [
+    828.227,
+    147.485,
+    149.457
+   ],
+   "note": "place camera: Forward direction near candidate service accesses.",
+   "pos": [
+    753.679,
+    214.138,
+    152.949
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 299.346,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    -985.728,
+    158.143
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -1007.01,
+    -1002.679,
+    158.393
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    -387.338,
+    154.61
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    988.888,
+    -401.869,
+    154.095
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -524.126,
+    -1023.0,
+    158.815
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    -500.503,
+    -994.235,
+    158.586
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    -158.031,
+    1023.0,
+    156.472
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -147.526,
+    1014.745,
+    156.704
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "bialystok-dojlidy-zabludowska",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

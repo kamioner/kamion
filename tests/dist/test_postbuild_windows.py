@@ -7,7 +7,11 @@ from __future__ import annotations
 import hashlib
 import importlib.util
 import json
+import os
+import shutil
+import subprocess
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -109,10 +113,46 @@ def test_launchers_window_and_one_per_region(tmp_path):
     assert skipped == ["bad id & del *", "okno", "korytarz", "d3d12"]
     k = (b / "Kamion-knyszyn.cmd").read_bytes().decode("ascii")
     # Region launchers force no screen mode (settings file / PlayerSettings: borderless full screen, Alt+Enter).
-    assert k == '@echo off\r\nstart "" "%~dp0Kamion.exe" -scene knyszyn %*\r\n'
+    assert 'set launch="%~dp0Kamion.exe" -scene knyszyn %*\r\n' in k
     w = (b / "Kamion-okno.cmd").read_bytes().decode("ascii")
     # The windowed launcher keeps a 1600x900 starting window (resizable via PlayerSettings.resizableWindow).
-    assert w == '@echo off\r\nstart "" "%~dp0Kamion.exe" -screen-fullscreen 0 -screen-width 1600 -screen-height 900 %*\r\n'
+    assert 'set launch="%~dp0Kamion.exe" -screen-fullscreen 0 -screen-width 1600 -screen-height 900 %*\r\n' in w
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows CMD launcher")
+def test_early_exit_and_live_process(tmp_path):
+    build = tmp_path / "Łódź i żółć"
+    cwd = tmp_path / "obcy katalog"
+    build.mkdir()
+    cwd.mkdir()
+    launcher = build / "test.cmd"
+    launcher.write_bytes(pb.launcher_text(r"/d /c .\stub.cmd").encode("ascii"))
+
+    def run(mode):
+        return subprocess.run(
+            f'cmd.exe /d /s /c ""{launcher}" {mode} "dwa slowa""',
+            cwd=cwd, stdin=subprocess.DEVNULL, capture_output=True, timeout=15,
+        )
+
+    missing = run("missing")
+    assert missing.returncode == 1 and b"Brak Kamion.exe" in missing.stderr
+    assert b"Zbierz-logi.cmd" in missing.stderr
+    shutil.copyfile(os.environ["COMSPEC"], build / pb.EXE_NAME)
+    (cwd / "stub.cmd").write_text(
+        '@echo off\n>>starts.txt echo %1:%~2\nif "%1"=="fail" exit /b 23\n'
+        'ping.exe -n 5 127.0.0.1 >nul\necho done>done.txt\n', encoding="ascii",
+    )
+    failed = run("fail")
+    assert failed.returncode == 23 and b"kod 23" in failed.stderr
+    assert b"Zbierz-logi.cmd" in failed.stderr
+    live = run("live")
+    done = cwd / "done.txt"
+    assert live.returncode == 0 and not live.stderr and not done.exists()
+    deadline = time.monotonic() + 8
+    while not done.exists() and time.monotonic() < deadline:
+        time.sleep(0.1)
+    assert done.exists()
+    assert (cwd / "starts.txt").read_text().splitlines() == ["fail:dwa slowa", "live:dwa slowa"]
 
 
 def test_only_the_window_launcher_forces_a_screen_mode(tmp_path):

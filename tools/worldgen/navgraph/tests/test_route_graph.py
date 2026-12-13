@@ -4,6 +4,8 @@ import os
 import struct
 import sys
 
+import pytest
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import build_route_graph as brg  # noqa: E402
 
@@ -72,31 +74,50 @@ def _region():
 
 
 def test_region_file_is_reproducible(monkeypatch):
-    """The committed game file equals a fresh build exactly as main() writes it (carriageway axes M28 + reachability
-    flags M27, at the file's own format version) - no hand edits.
-
-    Integration r5: until the leader regenerates the .bytes, the committed file predates M27/M28, so the legacy
-    variant (raw OSM axes, M27 bits masked) is accepted too; after regeneration only the full variant matches
-    (remove the legacy branch then)."""
+    """Require the production export, including closures and automatic KRTG version selection."""
     from roads import standards
 
     # GIS suites use measured widths in a session fixture. The shipped bytes use gameplay widths.
     monkeypatch.setattr(standards, "GAMEPLAY_LANE_WIDEN_M", standards.GAMEPLAY_LANE_WIDEN_DEFAULT_M)
-    graph, t_osm = _region()
-    committed = open(os.path.join(brg.OUT_DIR, REGION + "_route.bytes"), "rb").read()
-    (ver,) = struct.unpack_from("<H", committed, 4)
-    assert ver in brg.SUPPORTED_VERSIONS
-    rows = json.load(open(os.path.join(RDIR, "turn_restrictions.json"), encoding="utf-8"))["restrictions"]
-    full = brg.build(graph, brg.read_origin(RDIR), rows, brg.load_carriageway_axes(REGION, graph))
-    import copy
-    legacy = copy.deepcopy(t_osm)
-    legacy["nodes"] = [(e, n, f & ~brg.NF_OFF_REACH) for e, n, f in legacy["nodes"]]
-    for e in legacy["edges"]:
-        e["flags"] &= ~brg.F_OFF_REACH
-    assert committed in (brg.serialize(full, version=ver), brg.serialize(legacy, version=ver))
-    # The fresh build does carry the reachability marks (they are plain flag bits, kept in v1 and v2 alike).
+    graph = brg.load_graph(REGION)
+    with open(os.path.join(RDIR, "turn_restrictions.json"), encoding="utf-8") as source:
+        rows = json.load(source)["restrictions"]
+    full = brg.build(graph, brg.read_origin(RDIR), rows, brg.load_carriageway_axes(REGION, graph),
+                     brg.load_closed_edges(REGION, graph))
+    with open(os.path.join(brg.OUT_DIR, REGION + "_route.bytes"), "rb") as asset:
+        committed = asset.read()
+    assert committed == brg.serialize(full)
     assert any(e["flags"] & brg.F_OFF_REACH for e in full["edges"])
     assert any(nd[2] & brg.NF_OFF_REACH for nd in full["nodes"])
+
+
+def test_region_roundabout_only_straight_on():
+    """OSM 8493193 forbids the first exit from this approach, but allows a full lap."""
+    _, source = _region()
+    with open(os.path.join(brg.OUT_DIR, REGION + "_route.bytes"), "rb") as asset:
+        gps = brg.parse(asset.read())
+    by_id = {e["id"]: i for i, e in enumerate(source["edges"])}
+    route = [by_id[key] for key in (
+        "w257367421:1847044943-4075461271", "w257367428:4075461271-2629251371",
+        "w257367424:2629251371-3890183128", "w257367425:3890183128-2629251364",
+        "w180144451:2629251364-4075461271", "w1360055407:4075461271-1852129061",
+    )]
+    left, straight = brg.LANE_BITS["left"], brg.LANE_BITS["through"]
+    approach = [left, left | straight, straight]
+    expected = [approach, approach, [left, straight], [left, straight], [left, left | straight], [0]]
+    assert [gps["lanes"][i] for i in route] == [(masks, []) for masks in expected]
+    edges = gps["edges"]
+    assert all(edges[i]["flags"] & brg.F_ONEWAY for i in route)
+
+    def allowed(i, j):
+        via = edges[i]["to"]
+        assert via == edges[j]["from"]
+        rules = [(dest, kind) for src, node, dest, kind in gps["restrictions"] if (src, node) == (i, via)]
+        return all((j == dest) == bool(kind) for dest, kind in rules)
+
+    assert (route[0], edges[route[0]]["to"], route[1], 1) in gps["restrictions"]
+    assert not allowed(route[0], route[-1])
+    assert all(allowed(i, j) for i, j in zip(route, route[1:]))
 
 
 def test_parse_osm_limit_values():
@@ -302,3 +323,56 @@ def test_region_graph_sane():
     # Known streets of the region are named in the routing graph.
     for street in ("Generała Władysława Andersa", "Aleja Tysiąclecia Państwa Polskiego", "Sokólska"):
         assert street in t["names"]
+
+
+@pytest.mark.parametrize("oneway,key", [
+    ("yes", "turn:lanes"),
+    ("-1", "turn:lanes:backward"),
+    ("yes", "turn:lanes:forward"),
+])
+def test_p8_matches_krtg_in_travel_order(monkeypatch, oneway, key):
+    """B-243. Synthetic eastbound road, including the same way digitised westbound."""
+    import numpy as np
+
+    monkeypatch.syspath_prepend(os.path.join(brg.REPO, "tools", "worldgen"))
+    from roads import markings, network
+
+    monkeypatch.setattr(markings, "_SECS", [])
+    nodes = [{"id": name, "x": x, "y": 0, "osm_node": i}
+             for i, (name, x) in enumerate((("nA", 0), ("nB", 100)), 1)]
+    a, b = nodes[::-1] if oneway == "-1" else nodes
+    tags = {key: "left|through|right"}
+    if key != "turn:lanes":
+        opposite = "forward" if oneway == "-1" else "backward"
+        tags["turn:lanes:" + opposite] = "right|through|left"
+    road = edge("w1:1-2", a["id"], b["id"], [[a["x"], 0], [b["x"], 0]], 1,
+                highway="primary", oneway=oneway, lanes=3, **tags)
+    graph = {"nodes": nodes, "edges": [road]}
+    gps = brg.parse(brg.serialize(brg.build(graph, (0, 0), [])))
+    assert gps["lanes"][0] == ([1, 4, 16], [])
+    assert gps["edges"][0]["pts"] == [(0, 0), (100, 0)]
+
+    net = network.load(graph, (0, 0))
+    chain, = net.chains
+    # Synthetic wide lanes isolate order from the independent glyph clearance filter.
+    sec = net.sec_list[0]
+    sec.lane_w = 6.0
+    sec.width = sec.lanes * sec.lane_w + 2 * sec.edge_strip
+    chain.hw[:] = sec.width / 2
+    chain.z = np.zeros_like(chain.line.s)
+    chain.e = np.zeros_like(chain.line.s)
+    buf = markings.MeshBuf()
+    markings._build_markings(buf, net, [], [], {})
+    rows = {}
+    for part in buf.parts:
+        if not part.src.startswith("P-8@"):
+            continue
+        # Tail midpoint gives lane position. For eastbound traffic north is left.
+        x, y = part.V[:, :2].T
+        tail = y[x == x.min()].mean()
+        side = (y.max() + y.min()) / 2 - tail
+        mask = 4 if np.isclose(side, 0) else (1 if side > 0 else 16)
+        rows.setdefault(round(x.min(), 5), []).append((tail, mask))
+    assert rows, (oneway, key)
+    for row in rows.values():
+        assert [mask for _, mask in sorted(row, reverse=True)] == gps["lanes"][0][0], key

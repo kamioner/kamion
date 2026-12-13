@@ -1,0 +1,213 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0135",
+   "look_at": [
+    841.935,
+    473.001,
+    140.513
+   ],
+   "note": "driver eye 2.5 m, control route s = 135 m of 808 m (Księdza Jerzego Popiełuszki)",
+   "pos": [
+    900.331,
+    483.487,
+    143.099
+   ],
+   "route_s_m": 134.632,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0404",
+   "look_at": [
+    758.467,
+    694.545,
+    138.176
+   ],
+   "note": "driver eye 2.5 m, control route s = 404 m of 808 m (Elewatorska)",
+   "pos": [
+    774.52,
+    636.667,
+    139.337
+   ],
+   "route_s_m": 403.897,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0673",
+   "look_at": [
+    685.134,
+    953.51,
+    140.952
+   ],
+   "note": "driver eye 2.5 m, control route s = 673 m of 808 m (Elewatorska)",
+   "pos": [
+    706.233,
+    897.253,
+    141.22
+   ],
+   "route_s_m": 673.161,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_01_above",
+   "look_at": [
+    -593.385,
+    614.358,
+    125.871
+   ],
+   "note": "roundabout from ~40 m: Kruszewska",
+   "pos": [
+    -523.385,
+    694.358,
+    167.871
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_02_above",
+   "look_at": [
+    836.309,
+    249.583,
+    137.186
+   ],
+   "note": "roundabout from ~40 m: Rondo Krzysztofa Obłockiego",
+   "pos": [
+    906.309,
+    329.583,
+    179.186
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "seam_e_popieluszki",
+   "look_at": [
+    1075.631,
+    559.262,
+    145.15
+   ],
+   "note": "place camera: Popiełuszki w kierunku szwu E z DW669.",
+   "pos": [
+    985.0,
+    517.0,
+    145.15
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "seam_n_elewatorska",
+   "look_at": [
+    651.635,
+    1080.481,
+    142.7
+   ],
+   "note": "place camera: Elewatorska w kierunku szwu N z Porosłami.",
+   "pos": [
+    669.0,
+    982.0,
+    142.7
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "elewatorska_techniczna",
+   "look_at": [
+    724.098,
+    813.106,
+    139.5
+   ],
+   "note": "place camera: Podejście do skrzyżowania Elewatorska–Techniczna.",
+   "pos": [
+    755.0,
+    718.0,
+    139.5
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 286.875,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    659.312,
+    123.185
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -1010.074,
+    657.874,
+    121.656
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    60.534,
+    138.559
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    1005.222,
+    93.569,
+    138.658
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    326.438,
+    -1023.0,
+    128.164
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    310.457,
+    -989.524,
+    128.335
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    660.616,
+    1023.0,
+    143.207
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    673.056,
+    988.094,
+    142.483
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "bialystok-starosielce-zachod",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

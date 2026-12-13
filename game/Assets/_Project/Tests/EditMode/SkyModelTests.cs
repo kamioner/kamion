@@ -7,6 +7,34 @@ namespace Game.Tests
     /// <summary>Look-development calibration (ADR 0010): the sky model, exposure and the ambient SH agree.</summary>
     public class SkyModelTests
     {
+        [TestCase("Clear", 40000f, 0.057495f)]
+        [TestCase("Overcast", 41000f, 0.057866f)]
+        public void SummerVisibility_HighSeparatesAtmosphereFromFarFade(string weather, float rangeM, float high2700)
+        {
+            var p = UnityEditor.AssetDatabase.LoadAssetAtPath<LightingPreset>(
+                $"Assets/_Project/Rendering/Settings/Lighting/LP_{weather}.asset");
+            Assert.IsNotNull(p);
+            Assert.AreEqual(0f, p.hazeGroundFactor);
+            // EnvironmentLighting at DrivingLab scale 1. Compare against B-089 independently of the rounded 3.912.
+            float beta = 3.912f / (1000f * p.visibilityKm);
+            float Contrast(float depth) => Mathf.Exp(-WorldAtmosphere.FogTau(
+                beta, p.hazeGroundFactor, p.hazeScaleHeightM, 0f, 2.5f, 0f, depth));
+            Assert.AreEqual(0.02f, Contrast(rangeM), 1e-6f, "Atmosphere only, outside camera range");
+            foreach (float depth in new[] { 500f, 1000f, 2000f, 2250f, 2700f, 2900f })
+                Assert.AreEqual(Mathf.Pow(0.02f, depth / rangeM), Contrast(depth), 2e-6f, $"{depth} m");
+
+            // ADR 0332: mirror KamionFogTauExtra for visible terrain on axis, before tone mapping.
+            float far = PcTierTable.Defaults()[(int)PcTier.High].cameraFarClip;
+            var fade = WorldAtmosphere.FarFade(far);
+            Assert.AreEqual(3000f, far);
+            Assert.AreEqual(2250f, fade.x);
+            float High(float depth) => Contrast(depth) *
+                Mathf.Exp(-4f * Mathf.SmoothStep(0f, 1f, (depth - fade.x) * fade.y));
+            Assert.AreEqual(Contrast(2000f), High(2000f));
+            Assert.AreEqual(high2700, High(2700f), 1e-5f);
+            Assert.Less(High(2900f), 0.02f, "Far fade alone pushes remaining contrast below threshold");
+        }
+
         [Test]
         public void ClearSky_IlluminanceMatchesHandbookFits()
         {
@@ -79,6 +107,39 @@ namespace Game.Tests
                     Debug.Log($"[TEST] SH {dirs[i]}: probe {lg:F4} expected {lw:F4} (overcast {m.Overcast})");
                     Assert.AreEqual(lw, lg, lw * 0.12f + 1e-4f, $"ambient for normal {dirs[i]}");
                 }
+            }
+        }
+
+        static Color AntiSolarRgbAtUnitLuminance(float sunElevation, float viewElevation)
+        {
+            // ADR 0043 measured the dome before the D27 white balance, glass and display grading.
+            var sky = new SkyModel(sunElevation, 60f, 3f, 0f, 15f);
+            float az = 240f * Mathf.Deg2Rad, el = viewElevation * Mathf.Deg2Rad;
+            var rgb = sky.ExposedRadiance(new Vector3(Mathf.Cos(el) * Mathf.Sin(az), Mathf.Sin(el), Mathf.Cos(el) * Mathf.Cos(az)));
+            return rgb / (0.2126f * rgb.r + 0.7152f * rgb.g + 0.0722f * rgb.b);
+        }
+
+        [TestCase(1f, 1.06f, 0.99f, 0.87f)]
+        [TestCase(3f, 1.13f, 0.99f, 0.75f)]
+        public void LowSun_AntiSolarProfileMatchesAdr0043(float elevation, float r, float g, float b)
+        {
+            var rgb = AntiSolarRgbAtUnitLuminance(9f, elevation);
+            const float tolerance = 0.0051f; // half a unit in the last published decimal plus float slack
+            Assert.AreEqual(r, rgb.r, tolerance);
+            Assert.AreEqual(g, rgb.g, tolerance);
+            Assert.AreEqual(b, rgb.b, tolerance);
+        }
+
+        [Test]
+        public void AntiSolarHorizon_ChromaIsContinuousAtTwilightOnset()
+        {
+            var boundary = AntiSolarRgbAtUnitLuminance(0.5f, 3f);
+            foreach (float sun in new[] { 0.499f, 0.501f })
+            {
+                var rgb = AntiSolarRgbAtUnitLuminance(sun, 3f);
+                // WORKING_VALUE: peak channel difference measured offline was 0.000404.
+                for (int channel = 0; channel < 3; channel++)
+                    Assert.AreEqual(boundary[channel], rgb[channel], 0.001f, $"sun {sun}, channel {channel}");
             }
         }
 

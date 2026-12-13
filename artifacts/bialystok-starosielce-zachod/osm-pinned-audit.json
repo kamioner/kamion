@@ -1,0 +1,628 @@
+{
+  "pbf": "261108",
+  "graph_stops": [
+    "Bw345701669:2284375309-2398388315:0e",
+    "n2888184677",
+    "n2185197658",
+    "Bw793201202:2549582687-2185197658:0s"
+  ],
+  "control_graph_length_m": 807.79,
+  "control_graph_edges": [
+    "w345701669:2284375309-2398388315",
+    "w345701669:3463178780-2284375309",
+    "w188199680:260019915-3463178780",
+    "w188199670:260019915-2888184677",
+    "w215126866:2888184677-1988255305",
+    "w793201202:2185197658-1988255305",
+    "w793201202:2549582687-2185197658"
+  ],
+  "control_graph_ways": [
+    345701669,
+    188199680,
+    188199670,
+    215126866,
+    793201202
+  ],
+  "pinned_ways": {
+    "188199670": {
+      "version": 20,
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "2",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "node_ids": [
+        260019915,
+        1988255286,
+        1988255284,
+        4362091172,
+        3527119057,
+        2888184677
+      ],
+      "same_ordered_node_ids_as_current": true
+    },
+    "188199680": {
+      "version": 18,
+      "tags": {
+        "highway": "tertiary",
+        "surface": "asphalt"
+      },
+      "node_ids": [
+        260019915,
+        12670582005,
+        3463178780
+      ],
+      "same_ordered_node_ids_as_current": true
+    },
+    "196784107": {
+      "version": 3,
+      "tags": {
+        "highway": "service",
+        "surface": "dirt"
+      },
+      "node_ids": [
+        2070873271,
+        3463178962,
+        3463178961,
+        3463178960,
+        3463178959,
+        3463178958,
+        3463178957,
+        2070873410,
+        3463178956,
+        3463178955,
+        3463178954,
+        3463178953,
+        2070873620,
+        3463178948,
+        2070873287
+      ],
+      "same_ordered_node_ids_as_current": true,
+      "geometry_hausdorff_m": 0.0,
+      "node_access_tags_current": []
+    },
+    "196784131": {
+      "version": 3,
+      "tags": {
+        "landuse": "industrial"
+      },
+      "node_ids": [
+        2070873721,
+        2070873540,
+        2070873653,
+        2070873465,
+        2070873721
+      ],
+      "same_ordered_node_ids_as_current": true,
+      "area_in_tile_m2": 24114.5,
+      "nearby_graph_ways": [
+        {
+          "way": 196784107,
+          "name": null,
+          "class": "service",
+          "distance_to_landuse_polygon_m": 0.0
+        },
+        {
+          "way": 208193928,
+          "name": "Techniczna",
+          "class": "unclassified",
+          "distance_to_landuse_polygon_m": 2.09
+        },
+        {
+          "way": 208193919,
+          "name": "Techniczna",
+          "class": "unclassified",
+          "distance_to_landuse_polygon_m": 5.76
+        },
+        {
+          "way": 815561369,
+          "name": "Kruszewska",
+          "class": "tertiary",
+          "distance_to_landuse_polygon_m": 9.85
+        },
+        {
+          "way": 825878599,
+          "name": "Księdza Jerzego Popiełuszki",
+          "class": "tertiary",
+          "distance_to_landuse_polygon_m": 9.85
+        },
+        {
+          "way": 229216235,
+          "name": "Księdza Jerzego Popiełuszki",
+          "class": "tertiary",
+          "distance_to_landuse_polygon_m": 10.15
+        },
+        {
+          "way": 39744062,
+          "name": "Nowosielska",
+          "class": "residential",
+          "distance_to_landuse_polygon_m": 10.68
+        },
+        {
+          "way": 196784113,
+          "name": "Świerkowa",
+          "class": "residential",
+          "distance_to_landuse_polygon_m": 10.78
+        },
+        {
+          "way": 208193920,
+          "name": null,
+          "class": "unclassified",
+          "distance_to_landuse_polygon_m": 16.8
+        },
+        {
+          "way": 1158220310,
+          "name": null,
+          "class": "service",
+          "distance_to_landuse_polygon_m": 33.78
+        },
+        {
+          "way": 306611734,
+          "name": "Klonowa",
+          "class": "residential",
+          "distance_to_landuse_polygon_m": 68.21
+        },
+        {
+          "way": 306611731,
+          "name": "Klonowa",
+          "class": "residential",
+          "distance_to_landuse_polygon_m": 73.1
+        }
+      ]
+    },
+    "208193918": {
+      "version": 9,
+      "tags": {
+        "highway": "unclassified",
+        "surface": "asphalt"
+      },
+      "node_ids": [
+        2245450380,
+        3867825622,
+        2185197673,
+        2549582695,
+        8695201657,
+        2549582674,
+        8695201665,
+        2305556357,
+        2305556354,
+        13228782704,
+        13228782699,
+        2185197665
+      ],
+      "same_ordered_node_ids_as_current": true,
+      "geometry_hausdorff_m": 0.0,
+      "node_access_tags_current": []
+    },
+    "208193919": {
+      "version": 6,
+      "tags": {
+        "highway": "unclassified",
+        "surface": "asphalt"
+      },
+      "node_ids": [
+        2185197658,
+        10771309674,
+        3867825605,
+        2185197656,
+        2549582455,
+        2549582456,
+        2549582457,
+        2185197655,
+        2549582459,
+        2549582462,
+        3938322578,
+        2185197657
+      ],
+      "same_ordered_node_ids_as_current": true,
+      "geometry_hausdorff_m": 0.347,
+      "node_access_tags_current": []
+    },
+    "213576049": {
+      "version": 8,
+      "tags": {
+        "highway": "living_street",
+        "surface": "paving_stones"
+      },
+      "node_ids": [
+        2493050416,
+        2232514139,
+        5019647579,
+        5019647580,
+        2232514026,
+        2232514022,
+        2232514007
+      ],
+      "same_ordered_node_ids_as_current": true
+    },
+    "215126866": {
+      "version": 11,
+      "tags": {
+        "highway": "tertiary",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "node_ids": [
+        2888184677,
+        2245450331,
+        3245142152,
+        3867825586,
+        2245450333,
+        1988255305
+      ],
+      "same_ordered_node_ids_as_current": true
+    },
+    "215126997": {
+      "version": 11,
+      "tags": {
+        "landuse": "industrial"
+      },
+      "node_ids": [
+        2245451147,
+        3791751977,
+        3791751974,
+        3791751973,
+        3867825631,
+        2245451131,
+        6448452185,
+        6448451783,
+        6448451784,
+        6448451782,
+        2245451148,
+        2367766647,
+        2364308890,
+        5268326939,
+        5268326940,
+        5268326941,
+        2364308889,
+        10771309690,
+        11659503651,
+        2364308865,
+        2364308874,
+        2364308864,
+        2364308862,
+        2364308879,
+        2364308886,
+        2364308859,
+        2070873465,
+        2070873721,
+        2245451140,
+        2245451159,
+        2364308858,
+        12096515846,
+        2245451161,
+        2315612181,
+        2245451137,
+        2245451160,
+        2245451162,
+        2245451147
+      ],
+      "same_ordered_node_ids_as_current": false,
+      "geometry_hausdorff_m": 41.197,
+      "node_access_tags_current": [],
+      "area_in_tile_m2": 191731.8,
+      "nearby_graph_ways": [
+        {
+          "way": 208193918,
+          "name": "Serwisowa",
+          "class": "unclassified",
+          "distance_to_landuse_polygon_m": 0.0
+        },
+        {
+          "way": 208193919,
+          "name": "Techniczna",
+          "class": "unclassified",
+          "distance_to_landuse_polygon_m": 0.0
+        },
+        {
+          "way": 208193920,
+          "name": null,
+          "class": "unclassified",
+          "distance_to_landuse_polygon_m": 0.0
+        },
+        {
+          "way": 221526900,
+          "name": null,
+          "class": "service",
+          "distance_to_landuse_polygon_m": 0.0
+        },
+        {
+          "way": 221526905,
+          "name": null,
+          "class": "service",
+          "distance_to_landuse_polygon_m": 0.0
+        },
+        {
+          "way": 248109972,
+          "name": null,
+          "class": "service",
+          "distance_to_landuse_polygon_m": 0.0
+        },
+        {
+          "way": 248110011,
+          "name": null,
+          "class": "service",
+          "distance_to_landuse_polygon_m": 0.0
+        },
+        {
+          "way": 938595965,
+          "name": null,
+          "class": "service",
+          "distance_to_landuse_polygon_m": 0.0
+        },
+        {
+          "way": 1130708597,
+          "name": null,
+          "class": "service",
+          "distance_to_landuse_polygon_m": 0.0
+        },
+        {
+          "way": 1441743236,
+          "name": null,
+          "class": "service",
+          "distance_to_landuse_polygon_m": 0.0
+        },
+        {
+          "way": 1441743237,
+          "name": null,
+          "class": "service",
+          "distance_to_landuse_polygon_m": 0.0
+        },
+        {
+          "way": 1469301925,
+          "name": null,
+          "class": "service",
+          "distance_to_landuse_polygon_m": 0.23
+        }
+      ]
+    },
+    "221526900": {
+      "version": 3,
+      "tags": {
+        "highway": "service"
+      },
+      "node_ids": [
+        2549582696,
+        2305556380,
+        2305556357
+      ],
+      "same_ordered_node_ids_as_current": true,
+      "geometry_hausdorff_m": 0.0,
+      "node_access_tags_current": []
+    },
+    "248109972": {
+      "version": 4,
+      "tags": {
+        "highway": "service"
+      },
+      "node_ids": [
+        8695201665,
+        10537620619,
+        10537620620,
+        2549582661,
+        2549582656,
+        2549582646,
+        2549582641,
+        2549582634,
+        2549582577,
+        2549582576,
+        2549582579,
+        2549582583,
+        2549582615,
+        2549582656
+      ],
+      "same_ordered_node_ids_as_current": true,
+      "geometry_hausdorff_m": 0.0,
+      "node_access_tags_current": []
+    },
+    "339398420": {
+      "version": 3,
+      "tags": {
+        "landuse": "industrial"
+      },
+      "node_ids": [
+        2364279146,
+        2364279155,
+        3465839306,
+        3465839304,
+        3465839307,
+        3465839314,
+        3465839309,
+        3465839308,
+        3465892972,
+        3465892963,
+        3465892964,
+        3465892967,
+        3465892965,
+        3465892959,
+        2245450388,
+        2364279171,
+        3465917155,
+        3465917163,
+        3465917149,
+        2364279163,
+        3465917153,
+        2305556433,
+        2305556436,
+        3465917161,
+        3465917164,
+        2305556425,
+        2305556423,
+        2305556417,
+        3465917162,
+        3465917156,
+        3465917151,
+        3465917157,
+        3465917148,
+        5046669522,
+        3465917159,
+        3465917160,
+        3465917152,
+        3465917150,
+        2364279146
+      ],
+      "same_ordered_node_ids_as_current": true,
+      "area_in_tile_m2": 23920.1,
+      "nearby_graph_ways": [
+        {
+          "way": 793201202,
+          "name": "Elewatorska",
+          "class": "tertiary",
+          "distance_to_landuse_polygon_m": 9.77
+        },
+        {
+          "way": 213576049,
+          "name": null,
+          "class": "living_street",
+          "distance_to_landuse_polygon_m": 73.15
+        },
+        {
+          "way": 208193919,
+          "name": "Techniczna",
+          "class": "unclassified",
+          "distance_to_landuse_polygon_m": 106.23
+        },
+        {
+          "way": 241714230,
+          "name": null,
+          "class": "living_street",
+          "distance_to_landuse_polygon_m": 115.89
+        },
+        {
+          "way": 513554028,
+          "name": null,
+          "class": "living_street",
+          "distance_to_landuse_polygon_m": 121.83
+        },
+        {
+          "way": 513554026,
+          "name": null,
+          "class": "living_street",
+          "distance_to_landuse_polygon_m": 143.73
+        },
+        {
+          "way": 248110011,
+          "name": null,
+          "class": "service",
+          "distance_to_landuse_polygon_m": 170.37
+        },
+        {
+          "way": 938595965,
+          "name": null,
+          "class": "service",
+          "distance_to_landuse_polygon_m": 223.24
+        },
+        {
+          "way": 1130708597,
+          "name": null,
+          "class": "service",
+          "distance_to_landuse_polygon_m": 223.81
+        },
+        {
+          "way": 215126863,
+          "name": "Elewatorska",
+          "class": "tertiary",
+          "distance_to_landuse_polygon_m": 240.67
+        },
+        {
+          "way": 215126866,
+          "name": "Elewatorska",
+          "class": "tertiary",
+          "distance_to_landuse_polygon_m": 240.67
+        },
+        {
+          "way": 263565974,
+          "name": "Elewatorska",
+          "class": "tertiary",
+          "distance_to_landuse_polygon_m": 275.34
+        }
+      ]
+    },
+    "345701669": {
+      "version": 7,
+      "tags": {
+        "highway": "tertiary",
+        "surface": "asphalt"
+      },
+      "node_ids": [
+        3463178780,
+        2284375309,
+        2398388311,
+        2430413098,
+        3105444682,
+        3105444683,
+        2430413099,
+        3105444685,
+        443194631,
+        3105444686,
+        3105444687,
+        2398388315
+      ],
+      "same_ordered_node_ids_as_current": true
+    },
+    "793201202": {
+      "version": 5,
+      "tags": {
+        "highway": "tertiary"
+      },
+      "node_ids": [
+        2549582765,
+        3682310628,
+        2549582760,
+        2549582759,
+        3867825650,
+        3682310627,
+        5133974398,
+        3791751993,
+        12096515845,
+        4362094527,
+        3791751975,
+        4071166738,
+        2549582755,
+        4362094517,
+        2549582754,
+        3867825643,
+        2245451149,
+        2245451139,
+        2245451153,
+        2245451135,
+        4362094511,
+        4362094510,
+        2305556480,
+        2549582732,
+        260019902,
+        3682310626,
+        6448451967,
+        2549582714,
+        2549582709,
+        2245450380,
+        3682310625,
+        2549582687,
+        2549582682,
+        1988255307,
+        2549582666,
+        2549582654,
+        2549582616,
+        3566143834,
+        1988241976,
+        3682310630,
+        2549582544,
+        5161111757,
+        5161111758,
+        2185197658,
+        3566145369,
+        2549582460,
+        2549582430,
+        3682310629,
+        2549582399,
+        2549582386,
+        2549582382,
+        1988255305
+      ],
+      "same_ordered_node_ids_as_current": false,
+      "geometry_hausdorff_m": 0.003,
+      "node_access_tags_current": []
+    }
+  }
+}

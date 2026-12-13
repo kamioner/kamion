@@ -139,6 +139,14 @@ float KamionHeadlampCone(float3 positionWS, float3 source, out float3 l)
     return KamionHeadlampRelI(h, v)*rangeWindow/d2;
 }
 
+// Cap the radial fade by the selector weight before taking the strongest floor.
+// Zero weight reaches only sky glow, full weight preserves the original distance.
+float KamionFloorDistance2(float distance2, float weight)
+{
+    float reach2 = max(_KamionLampFloor.w * _KamionLampFloor.w, 1.0);
+    return max(distance2, (1.0 - weight) * reach2);
+}
+
 // s20 night-int: night floor irradiance at a point whose nearest chosen luminaire is sqrt(near2) m away (horizontal);
 // sky-facing surfaces get all of it, walls half, undersides a quarter (light from above and around). Smooth fade at
 // _KamionLampFloor.w metres down to the far level _KamionLampColor.w (ADR 0199), so streets away from lamps stay dark
@@ -191,7 +199,7 @@ half3 KamionStreetLampDiffuse(float3 positionWS, half3 n)
             float3 tint = lerp(float3(1.0, 1.0, 1.0), _KamionLampSodium.rgb, ax.z);
             pool += tint * (i * saturate(dot(n, l)) / d2);
             float2 hz = _KamionLampPos[li].xz - positionWS.xz;
-            near2 = min(near2, dot(hz, hz));
+            near2 = min(near2, KamionFloorDistance2(dot(hz, hz), _KamionLampPos[li].w));
         }
         floorLight = KamionLampFloor(near2, n);
     }
@@ -216,7 +224,7 @@ half3 KamionLampPoolsLit(float3 positionWS, half3 n, float3 V, half r, half r2, 
             float3 l; float d2;
             float i = KamionLampIntensity(_KamionLampPos[li], ax, positionWS, l, d2);
             float2 hz = _KamionLampPos[li].xz - positionWS.xz;
-            near2 = min(near2, dot(hz, hz));
+            near2 = min(near2, KamionFloorDistance2(dot(hz, hz), _KamionLampPos[li].w));
             float3 tint = lerp(float3(1.0, 1.0, 1.0), _KamionLampSodium.rgb, ax.z);
             float e = i * saturate(dot(n, l)) / d2;
             dif += tint * e;

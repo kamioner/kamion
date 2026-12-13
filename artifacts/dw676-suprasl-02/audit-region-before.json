@@ -1,0 +1,1543 @@
+{
+  "bbox": [
+    781067,
+    597247,
+    783115,
+    599295
+  ],
+  "anchor": {
+    "x": 782091,
+    "y": 598271,
+    "z": 152.28,
+    "note": "floating-origin anchor: Unity (0,0,0) = this point; z = NMT height at the point (EVRF2007)"
+  },
+  "powiaty": [
+    "2061",
+    "2002"
+  ],
+  "nodes": 424,
+  "edges": 455,
+  "buildings": 1268,
+  "raster": {
+    "pixels": [
+      8192,
+      8192
+    ],
+    "sha256": "26c20346ed23e293e0f2e6976172df6b738ebbb4d58ac2177c01876647988a2b",
+    "mask": {
+      "missing_pixels": 0,
+      "total_pixels": 67108864
+    }
+  },
+  "heightmap": {
+    "shape": [
+      2049,
+      2049
+    ],
+    "bytes": 8396802,
+    "sha256": "3b4ff368294eaae490293c399fe62ddbf3cf902746faa4bd57c7665c637e548d",
+    "missing_samples": 0
+  },
+  "perimeter": {
+    "W": [
+      {
+        "edge": "w1035757089:2181267763-2181267752",
+        "way": 1035757089,
+        "length_m": 7.43,
+        "highway": "residential",
+        "oneway": "no",
+        "lanes": 2,
+        "name": "Dyngusowa",
+        "ref": null,
+        "width": null,
+        "truck_tags": {},
+        "node": "Bw1035757089:2181267763-2181267752:0s",
+        "endpoint": "from",
+        "en": [
+          781067.0,
+          597535.854
+        ],
+        "z_nmt": 152.5
+      },
+      {
+        "edge": "w1035757091:9542905789-5849968535",
+        "way": 1035757091,
+        "length_m": 56.038,
+        "highway": "residential",
+        "oneway": "no",
+        "lanes": 2,
+        "name": null,
+        "ref": null,
+        "width": null,
+        "truck_tags": {},
+        "node": "Bw1035757091:9542905789-5849968535:0s",
+        "endpoint": "from",
+        "en": [
+          781067.0,
+          597889.074
+        ],
+        "z_nmt": 151.27
+      },
+      {
+        "edge": "w1328547583:12254822599-11361595598",
+        "way": 1328547583,
+        "length_m": 32.606,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": "Władysława Raginisa",
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {},
+        "node": "Bw1328547583:12254822599-11361595598:0s",
+        "endpoint": "from",
+        "en": [
+          781067.0,
+          597297.561
+        ],
+        "z_nmt": 150.32
+      },
+      {
+        "edge": "w207883142:2181267769-2181267779",
+        "way": 207883142,
+        "length_m": 37.656,
+        "highway": "residential",
+        "oneway": "no",
+        "lanes": 2,
+        "name": "Gwiazdkowa",
+        "ref": null,
+        "width": 4.0,
+        "truck_tags": {},
+        "node": "Bw207883142:2181267769-2181267779:0e",
+        "endpoint": "to",
+        "en": [
+          781067.0,
+          597615.78
+        ],
+        "z_nmt": 154.88
+      },
+      {
+        "edge": "w207883151:2181267814-7099557068",
+        "way": 207883151,
+        "length_m": 46.39,
+        "highway": "residential",
+        "oneway": "no",
+        "lanes": 2,
+        "name": "Ogrodowa",
+        "ref": null,
+        "width": 4.0,
+        "truck_tags": {},
+        "node": "Bw207883151:2181267814-7099557068:0e",
+        "endpoint": "to",
+        "en": [
+          781067.0,
+          597747.286
+        ],
+        "z_nmt": 156.42
+      },
+      {
+        "edge": "w207883155:2181267732-2181267683",
+        "way": 207883155,
+        "length_m": 186.508,
+        "highway": "residential",
+        "oneway": "no",
+        "lanes": 2,
+        "name": "Róży Wiatrów",
+        "ref": null,
+        "width": 5.0,
+        "truck_tags": {},
+        "node": "Bw207883155:2181267732-2181267683:0e",
+        "endpoint": "to",
+        "en": [
+          781067.0,
+          597383.809
+        ],
+        "z_nmt": 150.69
+      },
+      {
+        "edge": "w207883157:4427723332-2181267801",
+        "way": 207883157,
+        "length_m": 41.431,
+        "highway": "residential",
+        "oneway": "no",
+        "lanes": 2,
+        "name": "Skrajna",
+        "ref": null,
+        "width": 4.0,
+        "truck_tags": {},
+        "node": "Bw207883157:4427723332-2181267801:0s",
+        "endpoint": "from",
+        "en": [
+          781067.0,
+          597676.669
+        ],
+        "z_nmt": 154.89
+      },
+      {
+        "edge": "w207883160:11361595624-2181267683",
+        "way": 207883160,
+        "length_m": 0.229,
+        "highway": "residential",
+        "oneway": "no",
+        "lanes": 2,
+        "name": "Uśmiechu",
+        "ref": null,
+        "width": 7.0,
+        "truck_tags": {},
+        "node": "Bw207883160:11361595624-2181267683:0e",
+        "endpoint": "to",
+        "en": [
+          781067.0,
+          597363.464
+        ],
+        "z_nmt": 150.73
+      },
+      {
+        "edge": "w210362451:2181267698-2204409984",
+        "way": 210362451,
+        "length_m": 94.249,
+        "highway": "residential",
+        "oneway": "no",
+        "lanes": 2,
+        "name": "Kameralna",
+        "ref": null,
+        "width": 3.0,
+        "truck_tags": {},
+        "node": "Bw210362451:2181267698-2204409984:0s",
+        "endpoint": "from",
+        "en": [
+          781067.0,
+          597459.922
+        ],
+        "z_nmt": 152.12
+      },
+      {
+        "edge": "w249686131:11361595611-11880926658",
+        "way": 249686131,
+        "length_m": 22.242,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": "Władysława Raginisa",
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {},
+        "node": "Bw249686131:11361595611-11880926658:0e",
+        "endpoint": "to",
+        "en": [
+          781067.0,
+          597313.216
+        ],
+        "z_nmt": 150.62
+      },
+      {
+        "edge": "w453368663:14130837627-4501087657",
+        "way": 453368663,
+        "length_m": 51.174,
+        "highway": "service",
+        "oneway": "no",
+        "lanes": 2,
+        "name": null,
+        "ref": null,
+        "width": null,
+        "truck_tags": {},
+        "node": "Bw453368663:14130837627-4501087657:0s",
+        "endpoint": "from",
+        "en": [
+          781067.0,
+          597807.615
+        ],
+        "z_nmt": 153.89
+      },
+      {
+        "edge": "w760052168:7100126434-7100126435",
+        "way": 760052168,
+        "length_m": 71.046,
+        "highway": "residential",
+        "oneway": "no",
+        "lanes": 2,
+        "name": null,
+        "ref": null,
+        "width": null,
+        "truck_tags": {},
+        "node": "Bw760052168:7100126434-7100126435:0e",
+        "endpoint": "to",
+        "en": [
+          781067.0,
+          598084.403
+        ],
+        "z_nmt": 138.75
+      }
+    ],
+    "S": [
+      {
+        "edge": "w1155221148:14287348494-7095198296",
+        "way": 1155221148,
+        "length_m": 205.869,
+        "highway": "residential",
+        "oneway": "no",
+        "lanes": 2,
+        "name": "Węgorzewska",
+        "ref": null,
+        "width": null,
+        "truck_tags": {},
+        "node": "Bw1155221148:14287348494-7095198296:0e",
+        "endpoint": "to",
+        "en": [
+          782373.408,
+          597247.0
+        ],
+        "z_nmt": 162.04
+      },
+      {
+        "edge": "w1328197067:12288469438-10875876142",
+        "way": 1328197067,
+        "length_m": 3.536,
+        "highway": "residential",
+        "oneway": "no",
+        "lanes": 2,
+        "name": "Surfiniowa",
+        "ref": null,
+        "width": null,
+        "truck_tags": {},
+        "node": "Bw1328197067:12288469438-10875876142:0e",
+        "endpoint": "to",
+        "en": [
+          782597.205,
+          597247.0
+        ],
+        "z_nmt": 162.62
+      },
+      {
+        "edge": "w1452286744:13318770289-13563631687",
+        "way": 1452286744,
+        "length_m": 13.43,
+        "highway": "residential",
+        "oneway": "no",
+        "lanes": 2,
+        "name": "Szumiących Drzew",
+        "ref": null,
+        "width": null,
+        "truck_tags": {},
+        "node": "Bw1452286744:13318770289-13563631687:0s",
+        "endpoint": "from",
+        "en": [
+          782491.002,
+          597247.0
+        ],
+        "z_nmt": 161.81
+      },
+      {
+        "edge": "w207883131:2181267658-2202075461",
+        "way": 207883131,
+        "length_m": 47.482,
+        "highway": "residential",
+        "oneway": "no",
+        "lanes": 2,
+        "name": "Baśniowa",
+        "ref": null,
+        "width": 6.0,
+        "truck_tags": {},
+        "node": "Bw207883131:2181267658-2202075461:0e",
+        "endpoint": "to",
+        "en": [
+          781158.381,
+          597247.0
+        ],
+        "z_nmt": 147.79
+      },
+      {
+        "edge": "w207883132:2181267647-2181267635",
+        "way": 207883132,
+        "length_m": 19.368,
+        "highway": "residential",
+        "oneway": "no",
+        "lanes": 2,
+        "name": "Berezyńska",
+        "ref": null,
+        "width": 5.5,
+        "truck_tags": {},
+        "node": "Bw207883132:2181267647-2181267635:0e",
+        "endpoint": "to",
+        "en": [
+          781705.059,
+          597247.0
+        ],
+        "z_nmt": 151.89
+      },
+      {
+        "edge": "w207883133:2181267647-3201835921",
+        "way": 207883133,
+        "length_m": 36.23,
+        "highway": "residential",
+        "oneway": "no",
+        "lanes": 2,
+        "name": "Biebrzańska",
+        "ref": null,
+        "width": 5.0,
+        "truck_tags": {},
+        "node": "Bw207883133:2181267647-3201835921:0e",
+        "endpoint": "to",
+        "en": [
+          781748.627,
+          597247.0
+        ],
+        "z_nmt": 153.04
+      },
+      {
+        "edge": "w207883141:2181267654-2181267632",
+        "way": 207883141,
+        "length_m": 59.106,
+        "highway": "residential",
+        "oneway": "no",
+        "lanes": 2,
+        "name": "Dźwińska",
+        "ref": null,
+        "width": 5.0,
+        "truck_tags": {},
+        "node": "Bw207883141:2181267654-2181267632:0e",
+        "endpoint": "to",
+        "en": [
+          781936.767,
+          597247.0
+        ],
+        "z_nmt": 163.19
+      },
+      {
+        "edge": "w207883150:322526647-2181267606",
+        "way": 207883150,
+        "length_m": 43.722,
+        "highway": "residential",
+        "oneway": "no",
+        "lanes": 2,
+        "name": "Odrzańska",
+        "ref": null,
+        "width": 6.0,
+        "truck_tags": {},
+        "node": "Bw207883150:322526647-2181267606:0e",
+        "endpoint": "to",
+        "en": [
+          781406.555,
+          597247.0
+        ],
+        "z_nmt": 148.98
+      },
+      {
+        "edge": "w210073729:2202036174-2181267628",
+        "way": 210073729,
+        "length_m": 24.873,
+        "highway": "service",
+        "oneway": "no",
+        "lanes": 2,
+        "name": null,
+        "ref": null,
+        "width": null,
+        "truck_tags": {
+          "access": "private"
+        },
+        "node": "Bw210073729:2202036174-2181267628:0e",
+        "endpoint": "to",
+        "en": [
+          782090.368,
+          597247.0
+        ],
+        "z_nmt": 163.53
+      },
+      {
+        "edge": "w210356572:2204358418-2202075461",
+        "way": 210356572,
+        "length_m": 107.588,
+        "highway": "residential",
+        "oneway": "no",
+        "lanes": 2,
+        "name": "Dożynkowa",
+        "ref": null,
+        "width": 5.5,
+        "truck_tags": {},
+        "node": "Bw210356572:2204358418-2202075461:0e",
+        "endpoint": "to",
+        "en": [
+          781167.306,
+          597247.0
+        ],
+        "z_nmt": 147.76
+      },
+      {
+        "edge": "w29315420:2181267655-2181274861",
+        "way": 29315420,
+        "length_m": 85.916,
+        "highway": "residential",
+        "oneway": "no",
+        "lanes": 2,
+        "name": "Niemeńska",
+        "ref": null,
+        "width": 7.0,
+        "truck_tags": {},
+        "node": "Bw29315420:2181267655-2181274861:0e",
+        "endpoint": "to",
+        "en": [
+          782139.666,
+          597247.0
+        ],
+        "z_nmt": 162.39
+      },
+      {
+        "edge": "w29315421:2181267635-322526647",
+        "way": 29315421,
+        "length_m": 151.968,
+        "highway": "residential",
+        "oneway": "no",
+        "lanes": 2,
+        "name": "Wiślana",
+        "ref": null,
+        "width": 6.0,
+        "truck_tags": {},
+        "node": "Bw29315421:2181267635-322526647:0s",
+        "endpoint": "from",
+        "en": [
+          781560.242,
+          597247.0
+        ],
+        "z_nmt": 151.71
+      },
+      {
+        "edge": "w314135019:2181267662-2181274863",
+        "way": 314135019,
+        "length_m": 139.619,
+        "highway": "residential",
+        "oneway": "no",
+        "lanes": 2,
+        "name": "Bystrzycka",
+        "ref": null,
+        "width": 6.0,
+        "truck_tags": {},
+        "node": "Bw314135019:2181267662-2181274863:0e",
+        "endpoint": "to",
+        "en": [
+          782254.959,
+          597247.0
+        ],
+        "z_nmt": 163.53
+      },
+      {
+        "edge": "w314137793:3201835982-3201835921",
+        "way": 314137793,
+        "length_m": 14.963,
+        "highway": "service",
+        "oneway": "no",
+        "lanes": 2,
+        "name": null,
+        "ref": null,
+        "width": 3.0,
+        "truck_tags": {},
+        "node": "Bw314137793:3201835982-3201835921:0e",
+        "endpoint": "to",
+        "en": [
+          781775.235,
+          597247.0
+        ],
+        "z_nmt": 154.43
+      }
+    ],
+    "E": [
+      {
+        "edge": "w1423308234:13081838663-13081838665",
+        "way": 1423308234,
+        "length_m": 15.052,
+        "highway": "service",
+        "oneway": "no",
+        "lanes": 2,
+        "name": null,
+        "ref": null,
+        "width": null,
+        "truck_tags": {},
+        "node": "Bw1423308234:13081838663-13081838665:0e",
+        "endpoint": "to",
+        "en": [
+          783115.0,
+          597995.291
+        ],
+        "z_nmt": 162.53
+      },
+      {
+        "edge": "w1452286746:11494470735-3099134058",
+        "way": 1452286746,
+        "length_m": 24.875,
+        "highway": "residential",
+        "oneway": "no",
+        "lanes": 2,
+        "name": null,
+        "ref": null,
+        "width": null,
+        "truck_tags": {},
+        "node": "Bw1452286746:11494470735-3099134058:0s",
+        "endpoint": "from",
+        "en": [
+          783115.0,
+          597878.473
+        ],
+        "z_nmt": 162.27
+      },
+      {
+        "edge": "w199912444:13081838663-2268853968",
+        "way": 199912444,
+        "length_m": 204.607,
+        "highway": "residential",
+        "oneway": "no",
+        "lanes": 2,
+        "name": "Turowska",
+        "ref": null,
+        "width": null,
+        "truck_tags": {},
+        "node": "Bw199912444:13081838663-2268853968:0e",
+        "endpoint": "to",
+        "en": [
+          783115.0,
+          598200.461
+        ],
+        "z_nmt": 163.73
+      },
+      {
+        "edge": "w518601635:6044556334-6312688951",
+        "way": 518601635,
+        "length_m": 648.021,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {},
+        "node": "Bw518601635:6044556334-6312688951:0e",
+        "endpoint": "to",
+        "en": [
+          783115.0,
+          598880.289
+        ],
+        "z_nmt": 146.78
+      },
+      {
+        "edge": "w518628309:2099033883-5693610399",
+        "way": 518628309,
+        "length_m": 147.566,
+        "highway": "residential",
+        "oneway": "no",
+        "lanes": 2,
+        "name": "Supraślska",
+        "ref": null,
+        "width": 7.0,
+        "truck_tags": {},
+        "node": "Bw518628309:2099033883-5693610399:0e",
+        "endpoint": "to",
+        "en": [
+          783115.0,
+          598912.961
+        ],
+        "z_nmt": 147.09
+      },
+      {
+        "edge": "w572171973:2268853968-2099034050",
+        "way": 572171973,
+        "length_m": 90.001,
+        "highway": "residential",
+        "oneway": "no",
+        "lanes": 2,
+        "name": "Grzybowa",
+        "ref": null,
+        "width": null,
+        "truck_tags": {},
+        "node": "Bw572171973:2268853968-2099034050:0s",
+        "endpoint": "from",
+        "en": [
+          783115.0,
+          598358.863
+        ],
+        "z_nmt": 158.57
+      },
+      {
+        "edge": "w674080046:5693610416-5058710052",
+        "way": 674080046,
+        "length_m": 137.844,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {},
+        "node": "Bw674080046:5693610416-5058710052:0s",
+        "endpoint": "from",
+        "en": [
+          783115.0,
+          598895.085
+        ],
+        "z_nmt": 146.93
+      }
+    ],
+    "N": [
+      {
+        "edge": "w1035755151:9542915030-9542915029",
+        "way": 1035755151,
+        "length_m": 190.538,
+        "highway": "service",
+        "oneway": "no",
+        "lanes": 2,
+        "name": null,
+        "ref": null,
+        "width": null,
+        "truck_tags": {},
+        "node": "Bw1035755151:9542915030-9542915029:0e",
+        "endpoint": "to",
+        "en": [
+          782909.783,
+          599295.0
+        ],
+        "z_nmt": 136.4
+      },
+      {
+        "edge": "w1035755157:9542915111-9542915110",
+        "way": 1035755157,
+        "length_m": 39.222,
+        "highway": "service",
+        "oneway": "no",
+        "lanes": 2,
+        "name": null,
+        "ref": null,
+        "width": null,
+        "truck_tags": {},
+        "node": "Bw1035755157:9542915111-9542915110:0e",
+        "endpoint": "to",
+        "en": [
+          782655.955,
+          599295.0
+        ],
+        "z_nmt": 138.28
+      },
+      {
+        "edge": "w199912454:2099033675-2099033873",
+        "way": 199912454,
+        "length_m": 190.311,
+        "highway": "residential",
+        "oneway": "no",
+        "lanes": 2,
+        "name": "3 Maja",
+        "ref": null,
+        "width": 3.0,
+        "truck_tags": {},
+        "node": "Bw199912454:2099033675-2099033873:0e",
+        "endpoint": "to",
+        "en": [
+          782834.003,
+          599295.0
+        ],
+        "z_nmt": 135.26
+      },
+      {
+        "edge": "w588477927:2099033942-3097039999",
+        "way": 588477927,
+        "length_m": 199.213,
+        "highway": "residential",
+        "oneway": "no",
+        "lanes": 2,
+        "name": null,
+        "ref": null,
+        "width": null,
+        "truck_tags": {},
+        "node": "Bw588477927:2099033942-3097039999:0s",
+        "endpoint": "from",
+        "en": [
+          782972.483,
+          599295.0
+        ],
+        "z_nmt": 139.06
+      }
+    ]
+  },
+  "west_to_east": {
+    "nodes": [
+      "Bw1328547583:12254822599-11361595598:0s",
+      "n11361595598",
+      "n10934623731",
+      "n11361595616",
+      "n11880926666",
+      "n10934623727",
+      "n7089652535",
+      "n5693593677",
+      "n5018571144",
+      "n5018571122",
+      "n5018571142",
+      "n5693593681",
+      "n5018571152",
+      "n5018571196",
+      "n5018571197",
+      "n5018571169",
+      "n5018571163",
+      "n5693593668",
+      "n5018571166",
+      "n5018571165",
+      "n5018571164",
+      "n5018571173",
+      "n5693593652",
+      "n5693593656",
+      "n6312688952",
+      "n5018571123",
+      "n5018571133",
+      "n5693593677",
+      "n5018571144",
+      "n5018571122",
+      "n5018571142",
+      "n5693593681",
+      "n5018571152",
+      "n5018571196",
+      "n5018571197",
+      "n5018571169",
+      "n5018571163",
+      "n5693593668",
+      "n6044556334",
+      "Bw518601635:6044556334-6312688951:0e"
+    ],
+    "length_m": 5912.504,
+    "edges": [
+      {
+        "edge": "w1328547583:12254822599-11361595598",
+        "way": 1328547583,
+        "length_m": 32.606,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": "Władysława Raginisa",
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w1324881301:11361595598-10934623731",
+        "way": 1324881301,
+        "length_m": 6.728,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": "Rondo Janusza Kochana",
+        "ref": "676",
+        "width": 6.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w1324881301:10934623731-11361595616",
+        "way": 1324881301,
+        "length_m": 13.35,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": "Rondo Janusza Kochana",
+        "ref": "676",
+        "width": 6.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w1324881301:11361595616-11880926666",
+        "way": 1324881301,
+        "length_m": 6.107,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": "Rondo Janusza Kochana",
+        "ref": "676",
+        "width": 6.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w1216802048:11880926666-10934623727",
+        "way": 1216802048,
+        "length_m": 344.267,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": "Władysława Raginisa",
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w1279869086:10934623727-7089652535",
+        "way": 1279869086,
+        "length_m": 49.844,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": "Władysława Raginisa",
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w640897810:7089652535-5693593677",
+        "way": 640897810,
+        "length_m": 62.525,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": "Supraślska",
+        "ref": "676",
+        "width": 6.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w939390994:5693593677-5018571144",
+        "way": 939390994,
+        "length_m": 9.33,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 10.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w513377576:5018571144-5018571122",
+        "way": 513377576,
+        "length_m": 10.633,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 10.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w513377576:5018571122-5018571142",
+        "way": 513377576,
+        "length_m": 16.92,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 10.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w939390993:5018571142-5693593681",
+        "way": 939390993,
+        "length_m": 29.311,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 10.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w672186808:5693593681-5018571152",
+        "way": 672186808,
+        "length_m": 45.874,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w513377584:5018571152-5018571196",
+        "way": 513377584,
+        "length_m": 1274.37,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w809219475:5018571196-5018571197",
+        "way": 809219475,
+        "length_m": 122.766,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w623402551:5018571197-5018571169",
+        "way": 623402551,
+        "length_m": 9.164,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 10.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w623402551:5018571169-5018571163",
+        "way": 623402551,
+        "length_m": 13.906,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 10.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w623402551:5018571163-5693593668",
+        "way": 623402551,
+        "length_m": 6.275,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 10.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w623402550:5693593668-5018571166",
+        "way": 623402550,
+        "length_m": 26.773,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 1,
+        "name": null,
+        "ref": "676",
+        "width": 10.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w513377583:5018571166-5018571165",
+        "way": 513377583,
+        "length_m": 12.958,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 10.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w513377583:5018571165-5018571164",
+        "way": 513377583,
+        "length_m": 17.54,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 10.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w513377583:5018571164-5018571173",
+        "way": 513377583,
+        "length_m": 48.973,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 10.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w672186807:5018571173-5693593652",
+        "way": 672186807,
+        "length_m": 32.182,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w674080044:5693593652-5693593656",
+        "way": 674080044,
+        "length_m": 353.994,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w513377581:5693593656-6312688952",
+        "way": 513377581,
+        "length_m": 942.694,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w674080043:6312688952-5018571123",
+        "way": 674080043,
+        "length_m": 113.838,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w641948583:5018571123-5018571133",
+        "way": 641948583,
+        "length_m": 46.74,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 10.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w641948581:5018571133-5693593677",
+        "way": 641948581,
+        "length_m": 23.262,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 1,
+        "name": null,
+        "ref": "676",
+        "width": 10.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w939390994:5693593677-5018571144",
+        "way": 939390994,
+        "length_m": 9.33,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 10.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w513377576:5018571144-5018571122",
+        "way": 513377576,
+        "length_m": 10.633,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 10.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w513377576:5018571122-5018571142",
+        "way": 513377576,
+        "length_m": 16.92,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 10.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w939390993:5018571142-5693593681",
+        "way": 939390993,
+        "length_m": 29.311,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 10.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w672186808:5693593681-5018571152",
+        "way": 672186808,
+        "length_m": 45.874,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w513377584:5018571152-5018571196",
+        "way": 513377584,
+        "length_m": 1274.37,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w809219475:5018571196-5018571197",
+        "way": 809219475,
+        "length_m": 122.766,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w623402551:5018571197-5018571169",
+        "way": 623402551,
+        "length_m": 9.164,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 10.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w623402551:5018571169-5018571163",
+        "way": 623402551,
+        "length_m": 13.906,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 10.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w623402551:5018571163-5693593668",
+        "way": 623402551,
+        "length_m": 6.275,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 10.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w672186806:5693593668-6044556334",
+        "way": 672186806,
+        "length_m": 53.004,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w518601635:6044556334-6312688951",
+        "way": 518601635,
+        "length_m": 648.021,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {}
+      }
+    ],
+    "restrictions_from_route_ways": [],
+    "restrictions_to_check": []
+  },
+  "east_to_west": {
+    "nodes": [
+      "Bw674080046:5693610416-5058710052:0s",
+      "n5058710052",
+      "n6312688953",
+      "n5018571166",
+      "n5018571165",
+      "n5018571164",
+      "n5018571173",
+      "n5693593652",
+      "n5693593656",
+      "n6312688952",
+      "n5018571123",
+      "n5018571133",
+      "n322526540",
+      "n6284557854",
+      "n2181267743",
+      "n12291691358",
+      "n11361595604",
+      "n11361595623",
+      "n11361595614",
+      "n11361595611",
+      "Bw249686131:11361595611-11880926658:0e"
+    ],
+    "length_m": 2779.183,
+    "edges": [
+      {
+        "edge": "w674080046:5693610416-5058710052",
+        "way": 674080046,
+        "length_m": 137.844,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w518601634:5058710052-6312688953",
+        "way": 518601634,
+        "length_m": 440.478,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w674080045:6312688953-5018571166",
+        "way": 674080045,
+        "length_m": 124.144,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w513377583:5018571166-5018571165",
+        "way": 513377583,
+        "length_m": 12.958,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 10.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w513377583:5018571165-5018571164",
+        "way": 513377583,
+        "length_m": 17.54,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 10.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w513377583:5018571164-5018571173",
+        "way": 513377583,
+        "length_m": 48.973,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 10.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w672186807:5018571173-5693593652",
+        "way": 672186807,
+        "length_m": 32.182,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w674080044:5693593652-5693593656",
+        "way": 674080044,
+        "length_m": 353.994,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w513377581:5693593656-6312688952",
+        "way": 513377581,
+        "length_m": 942.694,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w674080043:6312688952-5018571123",
+        "way": 674080043,
+        "length_m": 113.838,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w641948583:5018571123-5018571133",
+        "way": 641948583,
+        "length_m": 46.74,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": null,
+        "ref": "676",
+        "width": 10.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w513377579:5018571133-322526540",
+        "way": 513377579,
+        "length_m": 67.909,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": "Supraślska",
+        "ref": "676",
+        "width": 6.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w513377579:322526540-6284557854",
+        "way": 513377579,
+        "length_m": 10.549,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": "Supraślska",
+        "ref": "676",
+        "width": 6.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w350968548:6284557854-2181267743",
+        "way": 350968548,
+        "length_m": 90.98,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": "Władysława Raginisa",
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w350968548:2181267743-12291691358",
+        "way": 350968548,
+        "length_m": 219.978,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": "Władysława Raginisa",
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w1328547584:12291691358-11361595604",
+        "way": 1328547584,
+        "length_m": 74.01,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": "Władysława Raginisa",
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w1324881305:11361595604-11361595623",
+        "way": 1324881305,
+        "length_m": 4.035,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": "Rondo Janusza Kochana",
+        "ref": "676",
+        "width": 6.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w1324881305:11361595623-11361595614",
+        "way": 1324881305,
+        "length_m": 11.047,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": "Rondo Janusza Kochana",
+        "ref": "676",
+        "width": 6.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w1324881305:11361595614-11361595611",
+        "way": 1324881305,
+        "length_m": 7.048,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": "Rondo Janusza Kochana",
+        "ref": "676",
+        "width": 6.0,
+        "truck_tags": {}
+      },
+      {
+        "edge": "w249686131:11361595611-11880926658",
+        "way": 249686131,
+        "length_m": 22.242,
+        "highway": "secondary",
+        "oneway": "yes",
+        "lanes": 2,
+        "name": "Władysława Raginisa",
+        "ref": "676",
+        "width": 7.0,
+        "truck_tags": {}
+      }
+    ],
+    "restrictions_from_route_ways": [],
+    "restrictions_to_check": []
+  }
+}

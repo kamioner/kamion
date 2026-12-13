@@ -1084,7 +1084,12 @@ def speed_signs(pl, net, report, codes):
             # the limit of the section the sign stands on (a chain spans several OSM ways: MA-007 showed 90 where
             # the way under the sign has maxspeed=70)
             sec = c.section(s, net.sec_list)
-            v = sec.maxspeed
+            # Chain construction and oneway=-1 normalization can each reverse the source way.
+            reversed_way = bool(c.meta["rev"][c.idx(s)]) != sec.source_reversed
+            forward = (dn > 0) != reversed_way
+            v = sec.maxspeed_forward if forward else sec.maxspeed_backward
+            if v is None:
+                v = sec.maxspeed
             # Authored speed fallbacks restore a statutory limit; they are not evidence of a posted B-33.
             if not v or int(v) == 50 or sec.maxspeed_src == "authored_override":
                 continue
@@ -1347,8 +1352,16 @@ def shelter_variant(q, rural=False):
 def misc_points(pl, net, src, origin, report, codes, overrides=None):
     cnt = {}
     rural_shelters = rural_shelters_enabled(overrides)
-    respect_shelter_no = any(o.get("kind") == "bus_stop_rules" and o.get("respect_shelter_no")
-                             for o in overrides or [])
+    stop_rules = [o for o in overrides or [] if o.get("kind") == "bus_stop_rules"]
+    respect_shelter_no = any(o.get("respect_shelter_no") for o in stop_rules)
+    # B-042: shelter_variant_by_node maps OSM node IDs (numeric or quoted YAML keys) to existing props.
+    shelter_by_node = {}
+    for rule in stop_rules:
+        for key, model in rule.get("shelter_variant_by_node", {}).items():
+            node_id = int(key)
+            if model not in PP.SHELTER_MODULES and model not in PP.RURAL_SHELTERS and model != "bus_shelter_black":
+                raise ValueError(f"Unknown shelter variant {model!r} for OSM node {node_id}")
+            shelter_by_node[node_id] = model
     authored_gates = {int(o["osm_node"]) for o in overrides or [] if o.get("kind") == "open_sliding_gate"}
     # JSON-safe source metadata only. Actual road/whole-footprint validation happens before decal emission.
     report["bus_stop_wear_candidates"] = [
@@ -1382,6 +1395,8 @@ def misc_points(pl, net, src, origin, report, codes, overrides=None):
             report.setdefault("bus_stops_without_shelter", []).append(node["osm_node"])
         else:
             # ADR 0162: D-15 is built into the shelter rack.
+            if node is not None and shelter_by_node:
+                proto = shelter_by_node.get(int(node["osm_node"]), proto)
             pl.add(proto, p, yaw_of(-nn * sgn), src="bus_stop")
             cnt[proto] = cnt.get(proto, 0) + 1
         half = (PP.RURAL_SHELTER_HALF_M if proto in PP.RURAL_SHELTERS

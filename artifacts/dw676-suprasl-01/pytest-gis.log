@@ -1,0 +1,86 @@
+........................................................................ [ 17%]
+........................................................................ [ 34%]
+...............................................................F........ [ 52%]
+.........................F.............................................. [ 69%]
+........................................................................ [ 86%]
+...................................F................F..                  [100%]
+================================== FAILURES ===================================
+_________________ test_check_passes_on_the_committed_catalog __________________
+
+    def test_check_passes_on_the_committed_catalog():
+        r = subprocess.run([sys.executable, str(SCRIPT), "--check"], capture_output=True, text=True)
+>       assert r.returncode == 0, r.stdout + r.stderr
+E       AssertionError: region dw676-suprasl-01 has route_start.json but no catalog entry (add id + label by hand)
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Users\\matma\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe',...de=1, stdout='region dw676-suprasl-01 has route_start.json but no catalog entry (add id + label by hand)\n', stderr='').returncode
+
+tests\gis\test_region_catalog_0267.py:42: AssertionError
+_____________ test_refresh_replaces_stale_derived_fields_and_set ______________
+
+tmp_path = WindowsPath('C:/Users/matma/AppData/Local/Temp/pytest-of-matma/pytest-3239/test_refresh_replaces_stale_de0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001E0C17C3A40>
+
+    def test_refresh_replaces_stale_derived_fields_and_set(tmp_path, monkeypatch):
+        mod = _module()
+        path = tmp_path / "region_catalog.json"
+        expected = json.loads(CATALOG.read_text(encoding="utf-8"))
+        stale = copy.deepcopy(expected)
+        stale["regions"][0]["routeLengthM"] = -1
+        next(s for s in stale["sets"] if s["name"] == "d67-full")["regions"].append("unknown-region")
+        original = json.dumps(stale).encode("utf-8")
+        path.write_bytes(original)
+        monkeypatch.setattr(mod, "CATALOG", path)
+        monkeypatch.setattr(mod, "REPO", tmp_path)
+    
+        assert mod.main(["--check"]) == 1
+        assert path.read_bytes() == original
+>       assert mod.main([]) == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = <function main at 0x000001E0C18BDD00>([])
+E        +    where <function main at 0x000001E0C18BDD00> = <module 'export_region_catalog' from 'E:\\kamion-wt\\tile-dw676-suprasl-01-s25\\scripts\\export-region-catalog.py'>.main
+
+tests\gis\test_region_catalog_0267.py:199: AssertionError
+---------------------------- Captured stdout call -----------------------------
+region dw676-suprasl-01 has route_start.json but no catalog entry (add id + label by hand)
+region dw676-suprasl-01 has route_start.json but no catalog entry (add id + label by hand)
+________________________ test_committed_graph_is_fresh ________________________
+
+    def test_committed_graph_is_fresh():
+        assert TG.OUT.exists(), "run tools/worldgen/streaming/tile_graph.py"
+>       assert TG.OUT.read_text(encoding="utf-8") == TG.dumps(_graph()), "tile_graph.json is stale: rerun the generator"
+E       AssertionError: tile_graph.json is stale: rerun the generator
+E       assert '{\n "schema"...n  }\n ]\n}\n' == '{\n "schema"...n  }\n ]\n}\n'
+E         
+E         Skipping 2143 identical leading characters in diff, use -v to show
+E         -    "id": "dw676-suprasl-01",
+E         -      "side": "NE",
+E         -      "seamM": 0.0
+E         -     },
+E         -     {...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests\gis\test_tile_graph_0235.py:26: AssertionError
+___________________ test_non_adjacent_regions_have_no_link ____________________
+
+    def test_non_adjacent_regions_have_no_link():
+        g = _graph()
+        by = {t["id"]: t for t in g["tiles"]}
+        # Dojlidy is 4 km south-east of C (ADR 0224 not_adjacent): never a neighbour of C. Since D81 (ADR 0278 tiles 5-7)
+        # C touches Maczka (W) and wygoda (E); Dojlidy touches mickiewicza (N) and, since krywlany-s24 (ADR 0278 tile 4,
+        # ADR 0314), bialystok-krywlany (W); krywlany touches mickiewicza only at a corner. The ring tiles stay apart.
+        # ADR 0315: dk8-wasilkow-01 (DK8 north) touches C on its north seam.
+        assert sorted(n["id"] for n in by["bialystok-dojlidy"]["neighbors"]) == ["bialystok-krywlany", "bialystok-mickiewicza"]
+>       assert {n["id"]: n["side"] for n in by["bialystok-krywlany"]["neighbors"]} == {
+            "bialystok-dojlidy": "E", "bialystok-mickiewicza": "NE", "dw669-wiadukt": "W",
+        }
+E       AssertionError: assert {'bialystok-d...678-01': 'SW'} == {'bialystok-d...wiadukt': 'W'}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Left contains 1 more item:
+E         {'dw678-01': 'SW'}
+E         Use -v to get more diff
+
+tests\gis\test_tile_graph_0235.py:130: AssertionError
+4 failed, 411 passed in 69.26s (0:01:09)

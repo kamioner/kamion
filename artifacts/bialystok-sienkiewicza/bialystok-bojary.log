@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "E:\kamion-wt\tile-bialystok-sienkiewicza-s25\tools\worldgen\qa\seams.py", line 753, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "E:\kamion-wt\tile-bialystok-sienkiewicza-s25\tools\worldgen\qa\seams.py", line 745, in main
+    print(md)
+  File "C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\encodings\cp1250.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u0394' in position 283: character maps to <undefined>

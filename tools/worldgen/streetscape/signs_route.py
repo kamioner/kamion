@@ -263,7 +263,49 @@ def _in_front_of_barrier(edge, p, barriers, clearance=0.6):
     return np.asarray(edge, float) + v / max(L, 1e-9) * max(0.5, dmin - clearance), True
 
 
+def _merge_link_boards(pl, net, graph_attrs, report):
+    """B-136: a closed driveway splits a chain, but creates no public route choice."""
+    faces = {i["src"]: i["p"] for i in pl.items if i["p"].startswith("board_E-2_")
+             and i.get("src", "").startswith("rule:destination:")}
+    if len(faces) < 2:
+        return
+
+    arms = {}
+    incoming, outgoing = {}, {}
+    for c in net.chains:
+        for node, edge in ((c.node_a, c.edges[0][0]), (c.node_b, c.edges[-1][0])):
+            attrs = graph_attrs.get(edge, {})
+            if (attrs.get("access") or {}).get("v") != "no":
+                arms[node] = arms.get(node, 0) + 1
+        src = f"rule:destination:{c.id}"
+        if src not in faces:
+            continue
+        if (c.dirn > 0).all():
+            start, end = c.node_a, c.node_b
+        elif (c.dirn < 0).all():
+            start, end = c.node_b, c.node_a
+        else:
+            continue
+        # A chain can span several ways. Only match the signed way across the split.
+        ways = {edge.partition(":")[0] for edge, _ in c.edges}
+        if len(ways) != 1 or start == end:
+            continue
+        key = (ways.pop(), faces[src])
+        incoming[end, key] = src
+        outgoing[start, key] = src
+
+    gone = set()
+    for node, key in incoming.keys() & outgoing.keys():
+        if arms.get(node) == 2 and not net.nodes[node]["boundary"]:
+            gone.add(outgoing[node, key])
+    if gone:
+        # Same face still used upstream. Remove only the downstream instance and post.
+        pl.items[:] = [i for i in pl.items if i.get("src") not in gone]
+        report["direction_boards"] -= len(gone)
+
+
 def roundabout_signs(pl, net, juncs, graph_attrs, report, codes, boards, src=None, origin=None):
+    _merge_link_boards(pl, net, graph_attrs, report)
     rep = {"c9_islands": 0, "exit_boards": 0, "diagrams": 0, "diagram_at": [], "moved_before_barrier": 0}
     rep["_barriers"] = _barriers(src, origin) if src is not None else None
     for j in juncs:

@@ -52,6 +52,9 @@ namespace Game.UI.Navigation
         float m_PrevTimeScale = 1f;
         bool m_Paused;
         int m_StateKey = int.MinValue;
+        RoutePath m_DisplayedPath;
+        Text m_TimedHgv;
+        string[] m_DisplayedTripIds;
         Mesh m_Under;
         bool m_UnderNight;
         int m_UnderVer = -1;
@@ -61,6 +64,7 @@ namespace Game.UI.Navigation
         Button m_Primary, m_Secondary;
         Button m_Trip;                 // ADR 0302: destination of the multi-tile trip
         Text m_TripLabel;
+        Text m_OfferStatus;
         Text m_PrimaryLabel, m_SecondaryLabel;
         Action m_PrimaryAction, m_SecondaryAction;
         bool m_ShowTripProgress, m_TripArrived;
@@ -122,6 +126,15 @@ namespace Game.UI.Navigation
             Btn(m_SafeRt, "ZoomOut", new Vector2(1f, 1f), new Vector2(-Margin - 88f, -Margin - 184f), new Vector2(88f, 88f), NavText.ZoomOut, 40, k_Button, () => ZoomBy(1f / 1.6f), out _);
             Btn(m_SafeRt, "Recenter", new Vector2(1f, 1f), new Vector2(-Margin - 132f, -Margin - 280f), new Vector2(132f, 80f), NavText.Recenter, 24, k_Button, Recenter, out _);
             m_Trip = Btn(m_SafeRt, "Trip", new Vector2(0f, 1f), new Vector2(Margin, -Margin - 176f), new Vector2(380f, 80f), "", 24, k_Button, CycleTrip, out m_TripLabel);
+            var offers = NewRect("CargoOffers", m_SafeRt);
+            offers.anchorMin = offers.anchorMax = offers.pivot = new Vector2(0f, 1f);
+            offers.anchoredPosition = new Vector2(Margin, -Margin - 184f);
+            offers.sizeDelta = new Vector2(380f, 80f);
+            var background = offers.gameObject.AddComponent<Image>();
+            background.color = k_Panel;
+            background.raycastTarget = false;
+            m_OfferStatus = Label(offers, "OfferStatus", "", 22, TextAnchor.MiddleCenter, k_Text);
+            Stretch(m_OfferStatus.rectTransform);
             var pn = NewRect("PauseNote", m_SafeRt);
             pn.anchorMin = pn.anchorMax = new Vector2(0.5f, 1f); pn.pivot = new Vector2(0.5f, 1f);
             pn.anchoredPosition = new Vector2(0f, -Margin); pn.sizeDelta = new Vector2(560f, 48f);
@@ -135,6 +148,7 @@ namespace Game.UI.Navigation
             var pimg = panel.gameObject.AddComponent<Image>(); pimg.color = k_Panel;
             m_Title = Label(panel, "Title", "", 30, TextAnchor.UpperLeft, k_Text);
             m_Sub = Label(panel, "Sub", "", 23, TextAnchor.UpperLeft, k_Muted);
+            m_TimedHgv = Label(panel, "TimedHgv", "", 23, TextAnchor.MiddleLeft, k_Text);
             m_Primary = Btn(panel, "Primary", new Vector2(1f, 0f), Vector2.zero, new Vector2(280f, BtnH), "", 28, k_Primary, () => m_PrimaryAction?.Invoke(), out m_PrimaryLabel);
             m_Secondary = Btn(panel, "Secondary", new Vector2(1f, 0f), Vector2.zero, new Vector2(240f, BtnH), "", 26, k_Button, () => m_SecondaryAction?.Invoke(), out m_SecondaryLabel);
             EnsureEventSystem();
@@ -296,6 +310,8 @@ namespace Game.UI.Navigation
             var ids = m_Nav.TripIds;
             if (ids == null || ids.Length == 0 || m_Nav.RequestTrip == null) return;
             int cur = m_Nav.Trip != null ? System.Array.IndexOf(ids, m_Nav.Trip.Id) : ids.Length;
+            // Pickup offers expire on departure. Keep the current trip until explicitly cleared.
+            if (cur < 0) return;
             int next = (cur + 1) % (ids.Length + 1);
             m_Nav.RequestTrip(next < ids.Length ? ids[next] : null);
             m_StateKey = int.MinValue;
@@ -328,7 +344,11 @@ namespace Game.UI.Navigation
             int key = StateKey();
             bool resized = m_View.Refresh();
             if (resized) EnsureCanvas();
-            if (resized || key != m_StateKey) { m_StateKey = key; Relayout(); }
+            if (resized || key != m_StateKey || m_DisplayedTripIds != m_Nav.TripIds || m_DisplayedPath != m_Nav.Path)
+            {
+                m_StateKey = key;
+                Relayout();
+            }
             else if (m_ShowTripProgress) RefreshTripProgress();
             m_RedrawT += Time.unscaledDeltaTime;
             if (m_Dirty || m_RedrawT > 0.5f) DrawNow();
@@ -339,11 +359,10 @@ namespace Game.UI.Navigation
             int k = m_Nav.HasPin ? 1 : 0;
             k |= m_Nav.Trip != null ? 1 << 30 : 0;
             k |= m_Nav.TripPlanning ? 1 << 29 : 0;
-            k |= m_Nav.TripChoicesPlanning ? 1 << 28 : 0;
             k |= m_Nav.Path != null && m_Nav.Path.HasRoute ? 2 : 0;
             k |= (int)m_Nav.LastStatus << 2;
             return k ^ (m_Nav.Path != null ? m_Nav.Path.Version << 8 : 0) ^ (m_Nav.Pin.GetHashCode() << 3) ^
-                (m_Nav.TripNotice?.GetHashCode() ?? 0);
+                (m_Nav.TripNotice?.GetHashCode() ?? 0) ^ (m_Nav.CargoOfferStatus?.GetHashCode() ?? 0);
         }
 
         /// <summary>Bottom panel text and buttons for the current state; panel width fits the safe area.</summary>
@@ -353,11 +372,12 @@ namespace Game.UI.Navigation
             float pw = Mathf.Min(1240f, safe.x - 2f * Margin);
             var prt = (RectTransform)m_Panel.transform;
             prt.anchoredPosition = new Vector2(0f, Margin);
-            prt.sizeDelta = new Vector2(pw, PanelH);
+            m_DisplayedPath = m_Nav.Path;
             bool route = m_Nav.Path != null && m_Nav.Path.HasRoute;
             string dest = m_Nav.HasPin ? m_Nav.NameOf(m_Nav.PinName) : "";
             if (dest.Length == 0) dest = NavText.Unnamed;
             string title, sub = "";
+            bool timed = false;
             m_ShowTripProgress = false;
             m_PrimaryAction = null; m_SecondaryAction = null;
             string pl = null, sl = null;
@@ -367,6 +387,9 @@ namespace Game.UI.Navigation
             else if (!m_Nav.HasPin) { title = NavText.TapHint; }
             else if (route)
             {
+                // A new pin can be selected before the local path is recalculated.
+                timed = m_Nav.Trip?.HasTimedHgv ?? (m_DisplayedPath.Destination == m_Nav.PinOnRoad &&
+                    NavTrip.UsesTimedHgv(m_Nav.Graph, m_DisplayedPath));
                 title = NavText.Destination + ": " + NavLayout.Abbreviate(dest);
                 if (m_Nav.Trip != null)
                 {
@@ -402,20 +425,36 @@ namespace Game.UI.Navigation
             m_Title.text = title;
             if (m_ShowTripProgress) RefreshTripProgress(force: true);
             else m_Sub.text = sub;
-            bool trips = m_Nav.TripIds != null && m_Nav.TripIds.Length > 0 && m_Nav.RequestTrip != null;
+            m_DisplayedTripIds = m_Nav.TripIds;
+            bool trips = m_Nav.Trip != null || (m_Nav.TripIds != null && m_Nav.TripIds.Length > 0 && m_Nav.RequestTrip != null);
             m_Trip.gameObject.SetActive(trips);
-            if (trips) m_TripLabel.text = m_Nav.TripChoicesPlanning ? NavText.CargoOfferSearch :
-                NavText.TripButton + ": " + (m_Nav.Trip != null ? m_Nav.Trip.Label : NavText.TripNone);
+            if (trips)
+            {
+                var active = m_Nav.Trip;
+                m_Trip.interactable = m_Nav.RequestTrip != null && (active == null ||
+                    (m_DisplayedTripIds != null && System.Array.IndexOf(m_DisplayedTripIds, active.Id) >= 0));
+                m_TripLabel.text = NavText.TripButton + ": " + (active != null ? active.Label : NavText.TripNone);
+            }
+            m_OfferStatus.transform.parent.gameObject.SetActive(!string.IsNullOrEmpty(m_Nav.CargoOfferStatus));
+            m_OfferStatus.text = m_Nav.CargoOfferStatus;
             bool two = pw >= 900f;   // buttons beside the text, otherwise the text gets the top row
             SetBtn(m_Primary, m_PrimaryLabel, pl, new Vector2(-Margin - 280f, 22f));
             SetBtn(m_Secondary, m_SecondaryLabel, sl, new Vector2(-Margin - 280f - 16f - 240f, 22f));
             float textW = pl == null ? pw - 2f * Margin : two ? pw - 2f * Margin - 560f : pw - 2f * Margin;
+            m_TimedHgv.text = timed ? NavText.TimedHgv : "";
+            var warning = m_TimedHgv.rectTransform;
+            warning.anchorMin = warning.anchorMax = warning.pivot = new Vector2(0f, 1f);
+            warning.anchoredPosition = new Vector2(Margin, -12f);
+            warning.sizeDelta = new Vector2(pw - 2f * Margin, 0f);
+            float extra = timed ? Mathf.Ceil(m_TimedHgv.preferredHeight) + 12f : 0f;
+            warning.sizeDelta = new Vector2(pw - 2f * Margin, extra);
+            prt.sizeDelta = new Vector2(pw, PanelH + extra);
             var trt = (RectTransform)m_Title.transform;
             trt.anchorMin = trt.anchorMax = new Vector2(0f, 1f); trt.pivot = new Vector2(0f, 1f);
-            trt.anchoredPosition = new Vector2(Margin, -18f); trt.sizeDelta = new Vector2(textW, 44f);
+            trt.anchoredPosition = new Vector2(Margin, -18f - extra); trt.sizeDelta = new Vector2(textW, 44f);
             var srt = (RectTransform)m_Sub.transform;
             srt.anchorMin = srt.anchorMax = new Vector2(0f, 1f); srt.pivot = new Vector2(0f, 1f);
-            srt.anchoredPosition = new Vector2(Margin, -64f); srt.sizeDelta = new Vector2(textW, 36f);
+            srt.anchoredPosition = new Vector2(Margin, -64f - extra); srt.sizeDelta = new Vector2(textW, 36f);
             m_Dirty = true;
         }
 
@@ -488,7 +527,7 @@ namespace Game.UI.Navigation
             }
             // Scale bar and attribution, bottom left above the panel (inside the safe area).
             Rect safe = SafeDesignRect();
-            float by = safe.yMax - PanelH - Margin - 16f;
+            float by = safe.yMax - ((RectTransform)m_Panel.transform).rect.height - Margin - 16f;
             ScaleBar(d, safe.xMin + Margin, by - 26f, pal);
             d.Text(NavText.Attribution, safe.xMin + Margin, by, 16f, night ? pal.BarSub : new Color32(70, 72, 76, 255));
             d.End(pal.Bg);

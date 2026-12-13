@@ -214,12 +214,10 @@ Shader "Kamion/Truck Glass"
                 return (d.y < 0.0h ? -t : t) * 57.29578h;
             }
 
-            half ClearedByBlade(float4 pane, float4 x, float4 y, float4 blade, float refill)
+            half ClearedByBlade(float4 pane, float4 x, float4 y, float4 blade, float refill, bool leftBlade)
             {
                 float2 p = float2(dot(x, pane), dot(y, pane));
                 float r2 = dot(p, p);
-                float radial = smoothstep(blade.y - 0.005, blade.y + 0.005, r2)
-                             * (1.0 - smoothstep(blade.z - 0.018, blade.z + 0.018, r2));
                 // Intersect the point's orbit with the parked blade line y = offset. This follows the
                 // blade along its length, even though the rubber is offset from the shaft.
                 float parkX = sqrt(max(r2 - blade.x * blade.x, 0.0));
@@ -230,8 +228,22 @@ Shader "Kamion/Truck Glass"
                 float angle = degrees(atan2(delta.y, delta.x));
             #endif
                 float f = angle * blade.w;
+                // B-141 authored_overrides (WORKING_VALUE), TRAKT cab-driver eye. The rigid left
+                // tip recedes behind the curved pane. Fit the projected outer radius squared
+                // vs. pane angle, independent of the current stroke (also during refill).
+                float outer = blade.z;
+                float end = 1.0;
+                if (leftBlade)
+                {
+                    float u = saturate(f);
+                    outer += u * (0.085 + 0.046 * u);
+                    // Only the outer corner crosses the nominal reversal angle.
+                    end += 3.0 * blade.w * smoothstep(blade.z, blade.z + 0.10, r2);
+                }
+                float radial = smoothstep(blade.y - 0.005, blade.y + 0.005, r2)
+                             * (1.0 - smoothstep(outer - 0.018, outer + 0.018, r2));
                 float edge = 2.0 * blade.w; // WORKING_VALUE, feather in degrees.
-                float sector = smoothstep(-edge, edge, f) * (1.0 - smoothstep(1.0 - edge, 1.0 + edge, f));
+                float sector = smoothstep(-edge, edge, f) * (1.0 - smoothstep(end - edge, end + edge, f));
                 // Inverse of WiperDrive.StrokeFraction. At park, a point's age is the time
                 // from its last crossing on the return stroke plus the time spent parked.
                 float alongSweep = saturate(f);
@@ -270,8 +282,8 @@ Shader "Kamion/Truck Glass"
                 [branch] if (_WetWiperTiming.x > 0 || _WetWiperTiming.w * refill < 1.0)
                 {
                     float4 pane = float4(positionOS, 1.0);
-                    cleared = max(ClearedByBlade(pane, _WetWiperLeftX, _WetWiperLeftY, _WetWiperLeftBlade, refill),
-                                  ClearedByBlade(pane, _WetWiperRightX, _WetWiperRightY, _WetWiperRightBlade, refill));
+                    cleared = max(ClearedByBlade(pane, _WetWiperLeftX, _WetWiperLeftY, _WetWiperLeftBlade, refill, true),
+                                  ClearedByBlade(pane, _WetWiperRightX, _WetWiperRightY, _WetWiperRightBlade, refill, false));
                 }
 
                 float2 grid = positionOS.xy * float2(67.0, 58.0);
