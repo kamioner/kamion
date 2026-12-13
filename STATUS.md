@@ -7460,3 +7460,5 @@ G12 B-077 — DrivingLab High clear/overcast przerwane w PlaceVehiclesForPreview
 Następnie po blokadach — pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter G12ContactReplayTests
 G12 B-077 — GIS 77/77, runner 23/23, Unity 2/4. Surowe 3,60 µm próg, 3,63 µm płasko. W PhysX mierzę dodatkowy skok wobec dojazdu, absolutny 1 µm sprawdza runner double.
 Następnie po blokadach — pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter G12ContactReplayTests
+G12 B-077 — PlayMode 4/4, runner 23/23, GIS 77/77. Bezwzględne 1 µm tylko runner. DrivingLab 4 wyjątki, brak PNG. Raport w artifacts zadania.
+Następnie lider — Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g12-kontakt-s25\WYNIKI.md
