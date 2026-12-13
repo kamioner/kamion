@@ -92,7 +92,13 @@ namespace Game.Editor.Setup
         public static void BuildBatch()
         {
             int exit = 0;
-            try { Build(); Debug.Log("TRUCK_RESULT: OK"); }
+            try
+            {
+                Build();
+                // Batch builds can inherit a pre-contact-shadow trailer from the local asset cache.
+                if (TrailerAssetBuilder.NeedsBuild()) TrailerAssetBuilder.Build();
+                Debug.Log("TRUCK_RESULT: OK");
+            }
             catch (Exception e) { Debug.LogException(e); Debug.Log("TRUCK_RESULT: FAILED"); exit = 1; }
             if (Application.isBatchMode) EditorApplication.Exit(exit);
         }

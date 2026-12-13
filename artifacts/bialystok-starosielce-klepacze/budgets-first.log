@@ -1,0 +1,14 @@
+.............F............................s.........................s... [ 93%]
+.....                                                                    [100%]
+================================== FAILURES ===================================
+___________ test_block_colours_of_m53_rows_match_the_palette_source ___________
+tests\gis\test_typology_0238.py:171: in test_block_colours_of_m53_rows_match_the_palette_source
+    rows = list(csv.DictReader((REPO / "research/mistral/p3-buildings-2/manifest_v2.csv").open(encoding="utf-8-sig"), delimiter=";"))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-starosielce-klepacze-s25\\artifacts\\bialystok-starosielce-klepacze\\scratch\\run\\research\\mistral\\p3-buildings-2\\manifest_v2.csv'
+=========================== short test summary info ===========================
+FAILED tests/gis/test_typology_0238.py::test_block_colours_of_m53_rows_match_the_palette_source
+1 failed, 74 passed, 2 skipped in 124.71s (0:02:04)
