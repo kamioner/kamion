@@ -1,0 +1,1239 @@
+{
+  "nodes": 376,
+  "edges": 395,
+  "buildings": 1581,
+  "osm_ways_by_class": {
+    "residential": 99,
+    "service": 99,
+    "living_street": 6,
+    "unclassified": 5,
+    "tertiary": 8
+  },
+  "seams": {
+    "N": [
+      {
+        "node": "Bw207875307:2076000517-2181181701:0e",
+        "way": 207875307,
+        "EN": [
+          782417.121,
+          589055.0
+        ],
+        "z_nmt": 151.1,
+        "class": "residential",
+        "name": "Skowronkowa",
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w207875307:2076000517-2181181701"
+      },
+      {
+        "node": "Bw208233689:3541165093-2076000529:0s",
+        "way": 208233689,
+        "EN": [
+          782803.487,
+          589055.0
+        ],
+        "z_nmt": 158.11,
+        "class": "residential",
+        "name": "Milowa",
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w208233689:3541165093-2076000529"
+      },
+      {
+        "node": "Bw208272039:2203723199-4576190744:0s",
+        "way": 208272039,
+        "EN": [
+          781716.576,
+          589055.0
+        ],
+        "z_nmt": 155.03,
+        "class": "residential",
+        "name": "Daliowa",
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w208272039:2203723199-4576190744"
+      },
+      {
+        "node": "Bw210286202:2203757212-2076000414:0s",
+        "way": 210286202,
+        "EN": [
+          783069.913,
+          589055.0
+        ],
+        "z_nmt": 155.9,
+        "class": "residential",
+        "name": null,
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w210286202:2203757212-2076000414"
+      },
+      {
+        "node": "Bw349660706:2181181719-4576165590:0s",
+        "way": 349660706,
+        "EN": [
+          781854.476,
+          589055.0
+        ],
+        "z_nmt": 152.83,
+        "class": "tertiary",
+        "name": "Dojlidy Górne",
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w349660706:2181181719-4576165590"
+      },
+      {
+        "node": "Bw379719601:2185848340-2185848337:0s",
+        "way": 379719601,
+        "EN": [
+          781485.089,
+          589055.0
+        ],
+        "z_nmt": 153.4,
+        "class": "residential",
+        "name": "Bajeczna",
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w379719601:2185848340-2185848337"
+      },
+      {
+        "node": "Bw481776959:3830469725-1825752184:0e",
+        "way": 481776959,
+        "EN": [
+          781296.848,
+          589055.0
+        ],
+        "z_nmt": 157.04,
+        "class": "residential",
+        "name": "Solnicka",
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w481776959:3830469725-1825752184"
+      }
+    ],
+    "E": [
+      {
+        "node": "Bw197348494:2076000574-5214814346:0s",
+        "way": 197348494,
+        "EN": [
+          783115.0,
+          588230.5
+        ],
+        "z_nmt": 157.4,
+        "class": "residential",
+        "name": "Holownicza",
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w197348494:2076000574-5214814346"
+      },
+      {
+        "node": "Bw208233682:2185515356-2185515354:0e",
+        "way": 208233682,
+        "EN": [
+          783115.0,
+          587916.27
+        ],
+        "z_nmt": 154.91,
+        "class": "residential",
+        "name": "Brzegowa",
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w208233682:2185515356-2185515354"
+      },
+      {
+        "node": "Bw210287381:9517412018-2203778402:0e",
+        "way": 210287381,
+        "EN": [
+          783115.0,
+          588735.945
+        ],
+        "z_nmt": 158.2,
+        "class": "residential",
+        "name": "Wigierska",
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w210287381:9517412018-2203778402"
+      },
+      {
+        "node": "Bw461131659:5214814013-10235867914:0e",
+        "way": 461131659,
+        "EN": [
+          783115.0,
+          587045.272
+        ],
+        "z_nmt": 156.0,
+        "class": "unclassified",
+        "name": "Wiejska",
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w461131659:5214814013-10235867914"
+      },
+      {
+        "node": "Bw538815014:5214814015-5214814013:0s",
+        "way": 538815014,
+        "EN": [
+          783115.0,
+          587045.725
+        ],
+        "z_nmt": 155.97,
+        "class": "residential",
+        "name": null,
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w538815014:5214814015-5214814013"
+      }
+    ],
+    "S": [
+      {
+        "node": "Bw1066411549:6577443452-6577443461:0s",
+        "way": 1066411549,
+        "EN": [
+          782867.029,
+          587007.0
+        ],
+        "z_nmt": 155.81,
+        "class": "residential",
+        "name": "Zimowa",
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w1066411549:6577443452-6577443461"
+      },
+      {
+        "node": "Bw1066411550:6577443449-6577443447:0e",
+        "way": 1066411550,
+        "EN": [
+          782943.397,
+          587007.0
+        ],
+        "z_nmt": 156.34,
+        "class": "service",
+        "name": null,
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w1066411550:6577443449-6577443447"
+      },
+      {
+        "node": "Bw1134437663:7089371572-10576026388:0s",
+        "way": 1134437663,
+        "EN": [
+          781783.574,
+          587007.0
+        ],
+        "z_nmt": 156.65,
+        "class": "service",
+        "name": null,
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w1134437663:7089371572-10576026388"
+      },
+      {
+        "node": "Bw1163003140:10816100978-4576250847:0e",
+        "way": 1163003140,
+        "EN": [
+          782009.812,
+          587007.0
+        ],
+        "z_nmt": 160.32,
+        "class": "service",
+        "name": null,
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w1163003140:10816100978-4576250847"
+      },
+      {
+        "node": "Bw1428931793:13135723413-6577443616:0e",
+        "way": 1428931793,
+        "EN": [
+          782204.902,
+          587007.0
+        ],
+        "z_nmt": 161.72,
+        "class": "residential",
+        "name": "Tymiankowa",
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w1428931793:13135723413-6577443616"
+      },
+      {
+        "node": "Bw208232951:6577443616-2185508922:0s",
+        "way": 208232951,
+        "EN": [
+          782254.886,
+          587007.0
+        ],
+        "z_nmt": 161.79,
+        "class": "residential",
+        "name": "Pszeniczna",
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w208232951:6577443616-2185508922"
+      },
+      {
+        "node": "Bw256316807:7089371571-7089371572:0e",
+        "way": 256316807,
+        "EN": [
+          781711.546,
+          587007.0
+        ],
+        "z_nmt": 155.95,
+        "class": "tertiary",
+        "name": "Białostocka",
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w256316807:7089371571-7089371572"
+      },
+      {
+        "node": "Bw256317009:2619812322-2619812337:0s",
+        "way": 256317009,
+        "EN": [
+          781507.511,
+          587007.0
+        ],
+        "z_nmt": 153.05,
+        "class": "residential",
+        "name": null,
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w256317009:2619812322-2619812337"
+      },
+      {
+        "node": "Bw462217538:6577444486-2185508921:0e",
+        "way": 462217538,
+        "EN": [
+          782157.0,
+          587007.0
+        ],
+        "z_nmt": 161.52,
+        "class": "residential",
+        "name": "Zielone Jabłuszko",
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w462217538:6577444486-2185508921"
+      },
+      {
+        "node": "Bw462217540:4576250852-4576251037:0s",
+        "way": 462217540,
+        "EN": [
+          782323.676,
+          587007.0
+        ],
+        "z_nmt": 161.24,
+        "class": "service",
+        "name": null,
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w462217540:4576250852-4576251037"
+      },
+      {
+        "node": "Bw700400166:6577443452-6577443449:0s",
+        "way": 700400166,
+        "EN": [
+          782930.612,
+          587007.0
+        ],
+        "z_nmt": 156.16,
+        "class": "residential",
+        "name": "Letnia",
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w700400166:6577443452-6577443449"
+      },
+      {
+        "node": "Bw700400169:6577443455-6577443466:0s",
+        "way": 700400169,
+        "EN": [
+          783071.521,
+          587007.0
+        ],
+        "z_nmt": 156.28,
+        "class": "residential",
+        "name": "Wiosenna",
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w700400169:6577443455-6577443466"
+      },
+      {
+        "node": "Bw926385511:9792516645-6577443455:0e",
+        "way": 926385511,
+        "EN": [
+          783017.839,
+          587007.0
+        ],
+        "z_nmt": 155.56,
+        "class": "residential",
+        "name": "Majowa",
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w926385511:9792516645-6577443455"
+      }
+    ],
+    "W": [
+      {
+        "node": "Bw1447656739:13282655190-13282655191:0s",
+        "way": 1447656739,
+        "EN": [
+          781067.0,
+          588049.35
+        ],
+        "z_nmt": 153.49,
+        "class": "service",
+        "name": null,
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w1447656739:13282655190-13282655191"
+      },
+      {
+        "node": "Bw1447656740:13282655192-13282655193:0s",
+        "way": 1447656740,
+        "EN": [
+          781067.0,
+          588027.332
+        ],
+        "z_nmt": 153.39,
+        "class": "service",
+        "name": null,
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w1447656740:13282655192-13282655193"
+      },
+      {
+        "node": "Bw208415200:3296986970-2187086857:0e",
+        "way": 208415200,
+        "EN": [
+          781067.0,
+          588000.101
+        ],
+        "z_nmt": 153.47,
+        "class": "tertiary",
+        "name": "Olmoncka",
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w208415200:3296986970-2187086857"
+      },
+      {
+        "node": "Bw208415202:2187097988-2187097990:0s",
+        "way": 208415202,
+        "EN": [
+          781067.0,
+          587904.757
+        ],
+        "z_nmt": 153.95,
+        "class": "residential",
+        "name": null,
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w208415202:2187097988-2187097990"
+      },
+      {
+        "node": "Bw977514049:9045029617-833297772:0s",
+        "way": 977514049,
+        "EN": [
+          781067.0,
+          588332.8
+        ],
+        "z_nmt": 156.71,
+        "class": "tertiary",
+        "name": "Adama Mickiewicza",
+        "oneway": "no",
+        "lanes": 2,
+        "edge": "w977514049:9045029617-833297772"
+      }
+    ]
+  },
+  "major_ways": {
+    "1017091076": {
+      "attrs": {
+        "design_clearance_m": 4.5,
+        "highway": "residential",
+        "lanes": 2,
+        "maxspeed": 50,
+        "name": "Brzoskwiniowa",
+        "oneway": "no",
+        "surface": "asphalt",
+        "width": 6.0
+      },
+      "length_m": 996.219
+    },
+    "208415200": {
+      "attrs": {
+        "design_clearance_m": 4.5,
+        "highway": "tertiary",
+        "lanes": 2,
+        "maxspeed": 30,
+        "name": "Olmoncka",
+        "oneway": "no",
+        "surface": "asphalt",
+        "turn:lanes": null,
+        "width": 5.0
+      },
+      "length_m": 151.073
+    },
+    "256316807": {
+      "attrs": {
+        "design_clearance_m": 4.5,
+        "highway": "tertiary",
+        "lanes": 2,
+        "maxspeed": 50,
+        "name": "Białostocka",
+        "oneway": "no",
+        "surface": "asphalt",
+        "turn:lanes": null,
+        "width": 5.0
+      },
+      "length_m": 74.393
+    },
+    "335052158": {
+      "attrs": {
+        "design_clearance_m": 4.5,
+        "highway": "residential",
+        "lanes": 2,
+        "maxspeed": 50,
+        "name": "Dojlidy Górne",
+        "oneway": "no",
+        "surface": "asphalt",
+        "width": 5.4
+      },
+      "length_m": 1028.7530000000002
+    },
+    "349660706": {
+      "attrs": {
+        "design_clearance_m": 4.5,
+        "highway": "tertiary",
+        "lanes": 2,
+        "maxspeed": 50,
+        "name": "Dojlidy Górne",
+        "oneway": "no",
+        "surface": "asphalt",
+        "turn:lanes": null,
+        "width": 5.0
+      },
+      "length_m": 625.757
+    },
+    "41526812": {
+      "attrs": {
+        "design_clearance_m": 4.5,
+        "highway": "tertiary",
+        "lanes": 2,
+        "maxspeed": 50,
+        "name": "Brzoskwiniowa",
+        "oneway": "no",
+        "surface": "asphalt",
+        "turn:lanes": null,
+        "width": 7.0
+      },
+      "length_m": 229.263
+    },
+    "47999634": {
+      "attrs": {
+        "design_clearance_m": 4.5,
+        "highway": "tertiary",
+        "lanes": 2,
+        "maxspeed": 50,
+        "oneway": "no",
+        "surface": "asphalt",
+        "turn:lanes": null,
+        "width": 5.0
+      },
+      "length_m": 1294.6909999999998
+    },
+    "553340156": {
+      "attrs": {
+        "design_clearance_m": 4.5,
+        "highway": "tertiary",
+        "lanes": 2,
+        "maxspeed": 50,
+        "name": "Adama Mickiewicza",
+        "oneway": "no",
+        "surface": "asphalt",
+        "turn:lanes": null,
+        "width": 5.3
+      },
+      "length_m": 7.533
+    },
+    "614216216": {
+      "attrs": {
+        "design_clearance_m": 4.5,
+        "highway": "tertiary",
+        "lanes": 2,
+        "maxspeed": 50,
+        "name": "Brzoskwiniowa",
+        "oneway": "no",
+        "surface": "asphalt",
+        "turn:lanes": null,
+        "width": 7.0
+      },
+      "length_m": 549.303
+    },
+    "977514049": {
+      "attrs": {
+        "design_clearance_m": 4.5,
+        "highway": "tertiary",
+        "lanes": 2,
+        "maxspeed": 70,
+        "name": "Adama Mickiewicza",
+        "oneway": "no",
+        "surface": "asphalt",
+        "turn:lanes": null,
+        "width": 5.0
+      },
+      "length_m": 99.602
+    }
+  },
+  "paths": {
+    "208415200->256316807": {
+      "length_m": 1320.17,
+      "ways": {
+        "208415200": {
+          "name": "Olmoncka",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 92.658
+        },
+        "759006725": {
+          "name": null,
+          "class": "service",
+          "surface": "asphalt",
+          "limits": {
+            "access": "private"
+          },
+          "length_m": 27.049999999999997
+        },
+        "759006724": {
+          "name": null,
+          "class": "service",
+          "surface": "asphalt",
+          "limits": {
+            "access": "private"
+          },
+          "length_m": 75.434
+        },
+        "47999634": {
+          "name": null,
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 1050.6309999999999
+        },
+        "256316807": {
+          "name": "Białostocka",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 74.393
+        }
+      },
+      "nodes": [
+        "Bw208415200:3296986970-2187086857:0e",
+        "n3296986970",
+        "n2187097992",
+        "n7089371541",
+        "n7089371540",
+        "n7089371536",
+        "n7089371534",
+        "n13997097734",
+        "n13997097740",
+        "n6498230637",
+        "n5214865472",
+        "n7089371567",
+        "n9517308273",
+        "n2181212894",
+        "n2619812658",
+        "n2619812369",
+        "n6577443595",
+        "n12095067122",
+        "n2619812339",
+        "n7089371571",
+        "Bw256316807:7089371571-7089371572:0e"
+      ]
+    },
+    "208415200->349660706": {
+      "length_m": 1760.29,
+      "ways": {
+        "208415200": {
+          "name": "Olmoncka",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 151.073
+        },
+        "47999634": {
+          "name": null,
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 197.363
+        },
+        "553340156": {
+          "name": "Adama Mickiewicza",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 7.533
+        },
+        "41526812": {
+          "name": "Brzoskwiniowa",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 229.263
+        },
+        "614216216": {
+          "name": "Brzoskwiniowa",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 549.303
+        },
+        "349660706": {
+          "name": "Dojlidy Górne",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 625.7570000000001
+        }
+      },
+      "nodes": [
+        "Bw208415200:3296986970-2187086857:0e",
+        "n3296986970",
+        "n2187097992",
+        "n7089371541",
+        "n833297610",
+        "n12095067165",
+        "n3541204136",
+        "n2203166268",
+        "n833297772",
+        "n2181213086",
+        "n2185848287",
+        "n2450404689",
+        "n2450410687",
+        "n2185848286",
+        "n833297622",
+        "n2450430231",
+        "n6577485071",
+        "n4576165840",
+        "n6577505749",
+        "n4576165590",
+        "Bw349660706:2181181719-4576165590:0s"
+      ]
+    },
+    "256316807->208415200": {
+      "length_m": 1320.17,
+      "ways": {
+        "256316807": {
+          "name": "Białostocka",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 74.393
+        },
+        "47999634": {
+          "name": null,
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 1050.6309999999999
+        },
+        "759006725": {
+          "name": null,
+          "class": "service",
+          "surface": "asphalt",
+          "limits": {
+            "access": "private"
+          },
+          "length_m": 27.049999999999997
+        },
+        "759006724": {
+          "name": null,
+          "class": "service",
+          "surface": "asphalt",
+          "limits": {
+            "access": "private"
+          },
+          "length_m": 75.434
+        },
+        "208415200": {
+          "name": "Olmoncka",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 92.658
+        }
+      },
+      "nodes": [
+        "Bw256316807:7089371571-7089371572:0e",
+        "n7089371571",
+        "n2619812339",
+        "n12095067122",
+        "n6577443595",
+        "n2619812369",
+        "n2619812658",
+        "n2181212894",
+        "n9517308273",
+        "n7089371567",
+        "n5214865472",
+        "n6498230637",
+        "n13997097740",
+        "n13997097734",
+        "n7089371534",
+        "n7089371536",
+        "n7089371540",
+        "n7089371541",
+        "n2187097992",
+        "n3296986970",
+        "Bw208415200:3296986970-2187086857:0e"
+      ]
+    },
+    "256316807->349660706": {
+      "length_m": 2703.92,
+      "ways": {
+        "256316807": {
+          "name": "Białostocka",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 74.393
+        },
+        "47999634": {
+          "name": null,
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 457.757
+        },
+        "197438167": {
+          "name": "Słonecznikowa",
+          "class": "unclassified",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 344.375
+        },
+        "553271186": {
+          "name": "Halicka",
+          "class": "unclassified",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 172.882
+        },
+        "335052158": {
+          "name": "Dojlidy Górne",
+          "class": "residential",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 1028.753
+        },
+        "349660706": {
+          "name": "Dojlidy Górne",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 625.7570000000001
+        }
+      },
+      "nodes": [
+        "Bw256316807:7089371571-7089371572:0e",
+        "n7089371571",
+        "n2619812339",
+        "n12095067122",
+        "n6577443595",
+        "n2619812369",
+        "n2619812658",
+        "n2181212894",
+        "n5214865523",
+        "n2619813001",
+        "n6552555872",
+        "n2619813010",
+        "n6552555871",
+        "n2619813004",
+        "n3452276788",
+        "n6577444493",
+        "n2181212931",
+        "n6624979201",
+        "n2185848247",
+        "n3541204111",
+        "n2185848251",
+        "n2185848254",
+        "n2204332297",
+        "n2185848258",
+        "n2185848259",
+        "n2185848264",
+        "n2185848267",
+        "n6577508910",
+        "n3541204155",
+        "n2185848277",
+        "n833297622",
+        "n2450430231",
+        "n6577485071",
+        "n4576165840",
+        "n6577505749",
+        "n4576165590",
+        "Bw349660706:2181181719-4576165590:0s"
+      ]
+    },
+    "256316807->977514049": {
+      "length_m": 1476.22,
+      "ways": {
+        "256316807": {
+          "name": "Białostocka",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 74.393
+        },
+        "47999634": {
+          "name": null,
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 1294.6909999999998
+        },
+        "553340156": {
+          "name": "Adama Mickiewicza",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 7.533
+        },
+        "977514049": {
+          "name": "Adama Mickiewicza",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 99.602
+        }
+      },
+      "nodes": [
+        "Bw256316807:7089371571-7089371572:0e",
+        "n7089371571",
+        "n2619812339",
+        "n12095067122",
+        "n6577443595",
+        "n2619812369",
+        "n2619812658",
+        "n2181212894",
+        "n9517308273",
+        "n7089371567",
+        "n5214865472",
+        "n6498230637",
+        "n13997097740",
+        "n13997097734",
+        "n7089371534",
+        "n833297610",
+        "n12095067165",
+        "n3541204136",
+        "n2203166268",
+        "n833297772",
+        "Bw977514049:9045029617-833297772:0s"
+      ]
+    },
+    "349660706->208415200": {
+      "length_m": 1760.29,
+      "ways": {
+        "349660706": {
+          "name": "Dojlidy Górne",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 625.7570000000001
+        },
+        "614216216": {
+          "name": "Brzoskwiniowa",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 549.303
+        },
+        "41526812": {
+          "name": "Brzoskwiniowa",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 229.263
+        },
+        "553340156": {
+          "name": "Adama Mickiewicza",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 7.533
+        },
+        "47999634": {
+          "name": null,
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 197.363
+        },
+        "208415200": {
+          "name": "Olmoncka",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 151.073
+        }
+      },
+      "nodes": [
+        "Bw349660706:2181181719-4576165590:0s",
+        "n4576165590",
+        "n6577505749",
+        "n4576165840",
+        "n6577485071",
+        "n2450430231",
+        "n833297622",
+        "n2185848286",
+        "n2450410687",
+        "n2450404689",
+        "n2185848287",
+        "n2181213086",
+        "n833297772",
+        "n2203166268",
+        "n3541204136",
+        "n12095067165",
+        "n833297610",
+        "n7089371541",
+        "n2187097992",
+        "n3296986970",
+        "Bw208415200:3296986970-2187086857:0e"
+      ]
+    },
+    "349660706->256316807": {
+      "length_m": 2703.92,
+      "ways": {
+        "349660706": {
+          "name": "Dojlidy Górne",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 625.7570000000001
+        },
+        "335052158": {
+          "name": "Dojlidy Górne",
+          "class": "residential",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 1028.753
+        },
+        "553271186": {
+          "name": "Halicka",
+          "class": "unclassified",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 172.882
+        },
+        "197438167": {
+          "name": "Słonecznikowa",
+          "class": "unclassified",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 344.375
+        },
+        "47999634": {
+          "name": null,
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 457.757
+        },
+        "256316807": {
+          "name": "Białostocka",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 74.393
+        }
+      },
+      "nodes": [
+        "Bw349660706:2181181719-4576165590:0s",
+        "n4576165590",
+        "n6577505749",
+        "n4576165840",
+        "n6577485071",
+        "n2450430231",
+        "n833297622",
+        "n2185848277",
+        "n3541204155",
+        "n6577508910",
+        "n2185848267",
+        "n2185848264",
+        "n2185848259",
+        "n2185848258",
+        "n2204332297",
+        "n2185848254",
+        "n2185848251",
+        "n3541204111",
+        "n2185848247",
+        "n6624979201",
+        "n2181212931",
+        "n6577444493",
+        "n3452276788",
+        "n2619813004",
+        "n6552555871",
+        "n2619813010",
+        "n6552555872",
+        "n2619813001",
+        "n5214865523",
+        "n2181212894",
+        "n2619812658",
+        "n2619812369",
+        "n6577443595",
+        "n12095067122",
+        "n2619812339",
+        "n7089371571",
+        "Bw256316807:7089371571-7089371572:0e"
+      ]
+    },
+    "349660706->977514049": {
+      "length_m": 1503.92,
+      "ways": {
+        "349660706": {
+          "name": "Dojlidy Górne",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 625.7570000000001
+        },
+        "614216216": {
+          "name": "Brzoskwiniowa",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 549.303
+        },
+        "41526812": {
+          "name": "Brzoskwiniowa",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 229.263
+        },
+        "977514049": {
+          "name": "Adama Mickiewicza",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 99.602
+        }
+      },
+      "nodes": [
+        "Bw349660706:2181181719-4576165590:0s",
+        "n4576165590",
+        "n6577505749",
+        "n4576165840",
+        "n6577485071",
+        "n2450430231",
+        "n833297622",
+        "n2185848286",
+        "n2450410687",
+        "n2450404689",
+        "n2185848287",
+        "n2181213086",
+        "n833297772",
+        "Bw977514049:9045029617-833297772:0s"
+      ]
+    },
+    "977514049->256316807": {
+      "length_m": 1476.22,
+      "ways": {
+        "977514049": {
+          "name": "Adama Mickiewicza",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 99.602
+        },
+        "553340156": {
+          "name": "Adama Mickiewicza",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 7.533
+        },
+        "47999634": {
+          "name": null,
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 1294.6909999999998
+        },
+        "256316807": {
+          "name": "Białostocka",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 74.393
+        }
+      },
+      "nodes": [
+        "Bw977514049:9045029617-833297772:0s",
+        "n833297772",
+        "n2203166268",
+        "n3541204136",
+        "n12095067165",
+        "n833297610",
+        "n7089371534",
+        "n13997097734",
+        "n13997097740",
+        "n6498230637",
+        "n5214865472",
+        "n7089371567",
+        "n9517308273",
+        "n2181212894",
+        "n2619812658",
+        "n2619812369",
+        "n6577443595",
+        "n12095067122",
+        "n2619812339",
+        "n7089371571",
+        "Bw256316807:7089371571-7089371572:0e"
+      ]
+    },
+    "977514049->349660706": {
+      "length_m": 1503.92,
+      "ways": {
+        "977514049": {
+          "name": "Adama Mickiewicza",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 99.602
+        },
+        "41526812": {
+          "name": "Brzoskwiniowa",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 229.263
+        },
+        "614216216": {
+          "name": "Brzoskwiniowa",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 549.303
+        },
+        "349660706": {
+          "name": "Dojlidy Górne",
+          "class": "tertiary",
+          "surface": "asphalt",
+          "limits": {},
+          "length_m": 625.7570000000001
+        }
+      },
+      "nodes": [
+        "Bw977514049:9045029617-833297772:0s",
+        "n833297772",
+        "n2181213086",
+        "n2185848287",
+        "n2450404689",
+        "n2450410687",
+        "n2185848286",
+        "n833297622",
+        "n2450430231",
+        "n6577485071",
+        "n4576165840",
+        "n6577505749",
+        "n4576165590",
+        "Bw349660706:2181181719-4576165590:0s"
+      ]
+    }
+  }
+}

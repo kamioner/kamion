@@ -1,0 +1,40 @@
+.FFF                                                                     [100%]
+================================== FAILURES ===================================
+________________________ test_catalog_has_all_regions _________________________
+tests\gis\test_start_clear_0262.py:69: in test_catalog_has_all_regions
+    assert catalog_ids == route_ids, (
+E   AssertionError: Missing from catalog: ['bialystok-antoniuk', 'bialystok-bacieczki-dobrzyniewo', 'bialystok-bacieczki-lence', 'bialystok-bacieczki-polnoc', 'bialystok-bagnowka', 'bialystok-bagnowka-sowlany', 'bialystok-bema', 'bialystok-dojlidy-gorne', 'bialystok-dojlidy-izabelin', 'bialystok-dojlidy-kolonia', 'bialystok-dojlidy-solniczki', 'bialystok-dojlidy-stoczni', 'bialystok-dojlidy-zabludowska', 'bialystok-krywlany-olmonty', 'bialystok-piaski', 'bialystok-pieczurki', 'bialystok-pieczurki-grabowka', 'bialystok-sienkiewicza', 'bialystok-skorupy', 'bialystok-starosielce-klepacze', 'bialystok-starosielce-zachod', 'bialystok-zawady-zachod', 'dw676-suprasl-01', 'dw676-suprasl-02', 'dw676-suprasl-03']; Catalog entries without a start route: []
+E   assert {'bialystok-b...rywlany', ...} == {'bialystok-a...sowlany', ...}
+E     
+E     Extra items in the right set:
+E     'dw676-suprasl-03'
+E     'bialystok-dojlidy-zabludowska'
+E     'bialystok-piaski'
+E     'bialystok-bacieczki-polnoc'
+E     'dw676-suprasl-02'...
+E     
+E     ...Full output truncated, use '-vv' to show
+_____________ test_all_bialystok_cities_opt_in_to_roof_weathering _____________
+tests\gis\test_urban_facades_p2_s25.py:94: in test_all_bialystok_cities_opt_in_to_roof_weathering
+    assert any(o.get("kind") == "facade_rules" and o.get("roof_weathering") is True for o in ovs), p
+E   AssertionError: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-dojlidy-gorne-s25\Data\Regions\bialystok-bacieczki-dobrzyniewo\overrides.yaml
+E   assert False
+E    +  where False = any(<generator object test_all_bialystok_cities_opt_in_to_roof_weathering.<locals>.<genexpr> at 0x0000020DD2103440>)
+_____________________ test_catalog_covers_generated_tiles _____________________
+tests\gis\test_city_budget_s25.py:25: in test_catalog_covers_generated_tiles
+    assert set(REGIONS) == {path.parents[1].name for path in reports}
+E   AssertionError: assert {'bialystok-b...rywlany', ...} == {'bialystok-a...dojlidy', ...}
+E     
+E     Extra items in the right set:
+E     'bialystok-krywlany-olmonty'
+E     'bialystok-antoniuk'
+E     'dw676-suprasl-03'
+E     'bialystok-zawady-zachod'
+E     'dw676-suprasl-02'...
+E     
+E     ...Full output truncated, use '-vv' to show
+=========================== short test summary info ===========================
+FAILED tests/gis/test_start_clear_0262.py::test_catalog_has_all_regions - Ass...
+FAILED tests/gis/test_urban_facades_p2_s25.py::test_all_bialystok_cities_opt_in_to_roof_weathering
+FAILED tests/gis/test_city_budget_s25.py::test_catalog_covers_generated_tiles
+3 failed, 1 passed in 11.29s
