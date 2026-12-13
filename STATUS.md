@@ -7457,3 +7457,6 @@ Następny krok po PHONE_RUN — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy
 
 G13 HUD — budżety GIS 77/77, oczekiwanie na slot heavy.
 Następny krok po przydziale — pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter 'Wave13hudTests;PcHudGc0244Tests.DesktopTelemetry_AllocationAndText'
+
+G13 HUD — PlayMode 2/2, 32 próby na serię. Zmienny skręt 1136 → 0 B po ukryciu, stały 0 → 0, kontrola 96 B. XML i raport w artifacts/g13-hud-s25 oraz artifacts/codex-g13-hud-s25.
+Następny krok lidera — git show a26dd727a
