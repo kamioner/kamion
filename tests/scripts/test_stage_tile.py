@@ -1,3 +1,4 @@
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -72,6 +73,7 @@ def prepare_plan(tmp_path, sizes=(1, 1), valid_sha=True):
     (tmp_path / "arkusze.csv").write_text(
         "region,produkt,godło_1_5000,status\ntest,NMT,A,LOKALNIE\ntest,ORTO,A,LOKALNIE\n", encoding="utf-8"
     )
+    (tmp_path / "approved-sheets.csv").write_bytes((tmp_path / "arkusze.csv").read_bytes())
     pins = ["godlo,manifest,local_path,sha256"]
     for product, size in zip(("nmt", "orto"), sizes):
         manifest = f"gugik-{product}-test"
@@ -88,7 +90,7 @@ def prepare_plan(tmp_path, sizes=(1, 1), valid_sha=True):
 def check_plan(tmp_path, region="test"):
     return subprocess.run(
         ["pwsh", "-NoProfile", "-Command", "$ErrorActionPreference='Stop'; & '" +
-         str(SCRIPT).replace("'", "''") + "' -Region " + region + " -ApprovedPackages approved.csv -Root . -Plan . -CacheRoot . -CheckOnly | ConvertTo-Json"],
+         str(SCRIPT).replace("'", "''") + "' -Region " + region + " -ApprovedPackages approved.csv -ApprovedSheets approved-sheets.csv -Root . -Plan . -CacheRoot . -CheckOnly | ConvertTo-Json"],
         cwd=tmp_path, capture_output=True, encoding="utf-8", errors="replace",
     )
 
@@ -105,12 +107,48 @@ def test_single_county(tmp_path):
     check_county_packages(tmp_path, "dw676-suprasl-06", PAIRS[:3], None)
 
 
-def check_county_packages(tmp_path, region, pairs, removed):
+BAGNOWKA = [
+    ("NMT", "N-34-107-A-d-4-3"),
+    ("NMT", "N-34-107-C-b-2-1"),
+    ("NMT", "N-34-107-C-b-2-2"),
+    ("ORTO", "N-34-107-C-b-2-1"),
+    ("ORTO", "N-34-107-C-b-2-2"),
+]
+
+
+@pytest.mark.parametrize("missing", BAGNOWKA)
+def test_missing_sheet(tmp_path, missing):
+    check_county_packages(tmp_path, "bialystok-bagnowka", PAIRS, None, missing)
+
+
+def check_county_packages(tmp_path, region, pairs, removed, missing=None):
     prepare_plan(tmp_path)
-    for name in ("queue.csv", "arkusze.csv"):
-        path = tmp_path / name
-        path.write_text(path.read_text(encoding="utf-8").replace("test", region), encoding="utf-8")
+    (tmp_path / "queue.csv").write_text(f"tile\n{region}\n")
     catalog = tmp_path / "Data/SourceManifests"
+    plan = SCRIPT.parent / "wejscia" if region.startswith("bialystok") else SCRIPT.parents[2] / "Data/Plans/d67-etap4"
+    with (plan / "arkusze.csv").open(encoding="utf-8-sig") as source:
+        sheets = [(r["produkt"], r["godło_1_5000"]) for r in csv.DictReader(source) if r["region"] == region]
+    if region == "bialystok-bagnowka":
+        assert sorted(sheets) == sorted(BAGNOWKA)
+    rows = ["region,produkt,godło_1_5000,status"]
+    pins = ["godlo,manifest,local_path,sha256"]
+    for product in ("NMT", "ORTO"):
+        manifest = f"gugik-{product.lower()}-test"
+        path = catalog / f"{manifest}.json"
+        data = json.loads(path.read_text())
+        record = data["files"][0]
+        data["files"] = []
+        for pair in sheets:
+            if pair[0] != product:
+                continue
+            godlo = pair[1]
+            if pair != missing:
+                rows.append(f"{region},{product},{godlo},LOKALNIE")
+            data["files"].append(dict(record, godlo=godlo))
+            pins.append(f"{godlo},{manifest},{record['local_path']},{record['sha256']}")
+        path.write_text(json.dumps(data))
+    (tmp_path / "arkusze.csv").write_text("\n".join(rows), encoding="utf-8")
+    (tmp_path / "cache.csv").write_text("\n".join(pins))
     sample = (catalog / "gugik-test-01.json").read_bytes()
     rows = ["region,teryt,paczka,status"]
     for code, name in pairs:
@@ -119,7 +157,10 @@ def check_county_packages(tmp_path, region, pairs, removed):
             (catalog / f"gugik-{name}-{code}.json").write_bytes(sample)
     (tmp_path / "paczki-powiatowe.csv").write_text("\n".join(rows))
     result = check_plan(tmp_path, region)
-    if removed:
+    if missing:
+        assert result.returncode != 0
+        assert "/".join(missing) in result.stderr
+    elif removed:
         assert result.returncode != 0
         assert "/".join(removed) in result.stderr
     else:
