@@ -7448,3 +7448,6 @@ Następny krok po dodaniu walidacji — cmd /c C:\Users\matma\Documents\Claude\k
 
 B-1011 — SystemExit z nazwą CSV i ID. Menu 9/9, budżety zielone. Łącznie 97 zaliczonych, 1 błąd seams odtworzony też przed poprawką.
 Następny krok lidera — git show codex-b1011-s25
+
+G13 HUD — 4d3cd26e8 obecny na main i gałęzi. DesktopTelemetry_AllocationAndText liczy zdarzenia, Wave13hudTests dodaje bajty i kontrolę.
+Następny krok po PHONE_RUN — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g13-hud-s25
