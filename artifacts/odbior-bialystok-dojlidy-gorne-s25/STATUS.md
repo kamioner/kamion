@@ -31,3 +31,6 @@ Następnie: Get-Content Data/Regions/bialystok-dojlidy-gorne/control_cameras_pla
 Dwie kamery na osiach OSM 208415200 i 349660706
 Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-dojlidy-gorne --context --refresh-restrictions
 
+Po zmianie kamer build 2275,8 s i eksport 739 punktów
+Następnie: pwsh D:/odbior-bialystok-dojlidy-gorne-s25/stage/scripts/import-region.ps1 -Region bialystok-dojlidy-gorne -BuildTarget Win64 -MaterialTier High
+
