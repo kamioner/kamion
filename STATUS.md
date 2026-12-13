@@ -7482,3 +7482,6 @@ Następny krok dla lidera — git diff codex-seams-odswiez2-s25~2 codex-seams-od
 
 B-303 | Przed zmianą brak DockEnvelope i prób B-303. Dodano Fits, rzut 4 narożników i kierunek tyłu.
 Następnie: git add game/Assets/_Project/Tests/EditMode/Wave15DockEnvelopeTests.cs*
+
+B-303 | 16 przypadków WORKING_VALUE, w tym 4 pojedyncze wystające narożniki.
+Następnie po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g15-rampa-s25
