@@ -7474,3 +7474,6 @@ Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.c
 
 ## odbior-bialystok-starosielce-klepacze-s25 — export-route exit 0
 Następnie pwsh scripts/import-region.ps1 -Region bialystok-starosielce-klepacze -BuildTarget Win64
+
+## odbior-bialystok-starosielce-klepacze-s25 — import Win64 exit 0
+Następnie pwsh scripts/visual-qa.ps1 -Scene WorldC_High -Tier High -BuildTarget Win64 -Lighting clear
