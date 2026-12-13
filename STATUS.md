@@ -7485,3 +7485,5 @@ Przed zmianą brak CouplingCueGate i testu. Dodano Step(bool) i Reset() dla Fift
 Następnie sprawdź bramkę offline poleceniem `Add-Type -Path game/Assets/_Project/Gameplay/CouplingCueGate.cs` i dodaj testy EditMode.
 Offline WORKING_VALUE 01101 → 01001. Dodano trzy przypadki EditMode, także wczytanie i reset.
 Następnie po kontroli PHONE_RUN wykonaj `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g15-klik-s25`.
+B-314 GIS 77/77, NUnit offline 3/3. Unity Win64 ENOSPC na C przed testami, slot zwolniony. XML offline i opis w WYNIKI.md.
+Następnie po zwolnieniu miejsca i kontroli PHONE_RUN powtórz próbę według `Get-Content artifacts/codex-g15-klik-s25/WYNIKI.md`.
