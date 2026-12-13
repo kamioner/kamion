@@ -21,5 +21,7 @@ try{
  Get-Content "$a/gis.log" -Tail 6
  & $w tools/worldgen/qa/edge_closures_check.py $r *> "$a/edges.log"
  pwsh "$u/scripts/import-region.ps1" -Region $r -BuildTarget Win64 -MaterialTier High *> "$a/import.log"
+ $result=$LASTEXITCODE
  Get-Content "$a/import.log" -Tail 12
+ if($result){throw "import Win64 exit $result"}
 }finally{pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner $t}

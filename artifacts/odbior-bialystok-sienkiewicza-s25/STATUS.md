@@ -13,3 +13,4 @@ Prywatny import u/ z Data z b/. Poprawiono listę modułów pytest po błędzie 
 100 pass, 1 fail Antoniuk–Bema. 1/7 par zapór NOT CUT. Dodano tools/worldgen dla PBR. Następnie pwsh artifacts/odbior-bialystok-sienkiewicza-s25/accept.ps1
 PBR 731 PNG, 1237 s. Uzupełniono cab-lod0.ps1. Następnie pwsh artifacts/odbior-bialystok-sienkiewicza-s25/accept.ps1
 Win64 exit 1 ENOSPC. Szwy GIS 4/4, 88 dróg bez FAIL i UWAGA. Następnie Get-PSDrive C
+DO POPRAWY. Raport i referencje w WYNIKI.md. Po odzyskaniu miejsca: pwsh artifacts/odbior-bialystok-sienkiewicza-s25/accept.ps1
