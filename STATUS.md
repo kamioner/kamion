@@ -7477,3 +7477,7 @@ Następny krok lidera: `git diff e031c7c2e^..e54542e9c -- tools/worldgen/streami
 ## codex-game-backlog22-s25 · rozpoznanie
 Sprawdzono 253 opisy S21 i punkty integracji księgi. Ustalono ograniczenia D101.
 Dalej — `rg -n 'Accept|ConfirmUnload' game/Assets/_Project/Gameplay/DeliveryLedger.cs` i rozpisanie S22.
+
+## codex-game-backlog22-s25 · plan
+45 pozycji B-301–345, sprawdzono 32 istniejące ścieżki źródłowe. Wskazano różnice względem S21.
+Dalej — `rg '^\| B-3' docs/owner/BACKLOG-S22.md -c` i przygotowanie 15 kart.
