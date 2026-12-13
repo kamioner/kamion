@@ -128,7 +128,7 @@ def test_non_adjacent_regions_have_no_link():
     # ADR 0315: dk8-wasilkow-01 (DK8 north) touches C on its north seam.
     assert {n["id"]: n["side"] for n in by["bialystok-dojlidy"]["neighbors"]} == {
         "bialystok-krywlany": "W", "bialystok-mickiewicza": "N", "bialystok-dojlidy-kolonia": "E",
-        "bialystok-dojlidy-izabelin": "S", "bialystok-skorupy": "NE", "bialystok-piaski": "NW", "bialystok-krywlany-olmonty": "SW",
+        "bialystok-dojlidy-izabelin": "S", "bialystok-skorupy": "NE", "bialystok-dojlidy-gorne": "SE", "bialystok-piaski": "NW", "bialystok-krywlany-olmonty": "SW",
     }
     assert {n["id"]: n["side"] for n in by["bialystok-krywlany"]["neighbors"]} == {
         "bialystok-dojlidy": "E", "bialystok-piaski": "N", "bialystok-mickiewicza": "NE", "dw669-wiadukt": "W",
