@@ -7462,3 +7462,6 @@ Następny krok po kontroli PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Pl
 
 B-160 PASS. EditMode Win64: 1849/2040 zaliczonych, 189 pominiętych, 2 błędy poza B-160. Slot zwolniony.
 Dalej po zajęciu heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-160 — 77/77 GIS PASS, heavy zwolniony. XML, log i raport w artifacts/codex-g14-przypisania-s25. Dwa błędy EditMode do osobnej analizy.
+Lider: git diff a4c3a587c^ HEAD -- game/Assets/_Project/Tests/EditMode/Regression160Tests.cs
