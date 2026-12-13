@@ -7485,3 +7485,6 @@ Dalej: git grep -n GlobalPosition -- game/Assets/_Project
 
 B-308 | DrivingLab High clear i overcast: 0/2, brak data w PlaceVehiclesForPreview:300. Slot zwolniony. Unity dodało nieśledzone .meta nawigacji.
 Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g15-brama-s25
+
+B-308 | Katalog v1, dwie firmy WORKING_VALUE i walidacja kluczy
+Dalej: git diff --stat HEAD~1
