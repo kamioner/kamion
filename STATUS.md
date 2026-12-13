@@ -7470,3 +7470,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 B-003. Budżety GIS 77/77, PHONE_RUN nieobecny.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g14-zapory-s25
 Po kontroli PHONE_RUN: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-003. 6/6 nowych przypadków przeszło. EditMode 1854 zaliczone, 189 pominiętych, 2 błędy poza B-003 (PadKeyboardInputTests, TrailerAxleSyncTests). Slot zwolniony.
+Dalej dla lidera: git diff 02946a294^ codex-g14-zapory-s25 -- game/Assets/_Project/Tests/EditMode/Regression003Tests.cs
