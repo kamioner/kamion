@@ -55,7 +55,15 @@ namespace Game.Tests.EditMode
             var active = SceneManager.GetActiveScene();
             var previous = RenderTexture.active;
             bool asyncShaders = ShaderUtil.allowAsyncCompilation;
-            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+            // Batch EditMode starts with an untitled scene that prevents additive loading.
+            bool single = string.IsNullOrEmpty(active.path);
+            if (single)
+            {
+                Assert.AreEqual(1, SceneManager.sceneCount);
+                Assert.IsFalse(active.isDirty, "Refusing to replace unsaved changes");
+            }
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,
+                single ? NewSceneMode.Single : NewSceneMode.Additive);
             Material marker = null, black = null;
             Texture2D pixels = null;
             RenderTexture rt = null;
@@ -167,8 +175,12 @@ namespace Game.Tests.EditMode
             finally
             {
                 RenderTexture.active = previous;
-                SceneManager.SetActiveScene(active);
-                EditorSceneManager.CloseScene(scene, true);
+if (single) EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                else
+                {
+                    SceneManager.SetActiveScene(active);
+                    EditorSceneManager.CloseScene(scene, true);
+                }
                 if (rt != null) RenderTexture.ReleaseTemporary(rt);
                 Object.DestroyImmediate(pixels);
                 Object.DestroyImmediate(marker);
