@@ -35,4 +35,3 @@ def test_log_builds_after_collector_update(tmp_path, shell, truncated):
         f"FILE_BUILD logs/Player.log : git {current_sha} content {current_hash} (differs from collector)",
         f"FILE_BUILD logs/Player-prev.log : {expected_previous}",
     ]
-

@@ -7461,3 +7461,5 @@ B-227 | Wariant mixed ma tylko dwa identyfikatory. Dodano test trzech wersji z p
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_regression_227.py
 B-227 | 4 błędne oczekiwania sufiksu -dirty w pierwszej próbie. Wprowadzono niezależne SHA i skróty logów.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_regression_227.py
+B-227 | PASS 4/4 regresji i 77/77 testów budżetowych. Brak zmian produkcyjnych.
+Następnie: Get-Content artifacts/codex-g14-logi-s25/WYNIKI.md -Encoding utf8
