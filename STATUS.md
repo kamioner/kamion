@@ -7457,3 +7457,6 @@ Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g13-c
 
 B-088 — usunięty atrybut niedostępny w NUnit Unity (CS0246), brak XML z pierwszej próby.
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g13-cienie-s25
+
+B-088 — budżety 77/77. Drugi EditMode zatrzymany przy zapisie DLL (0 B na C, CS8104/CS0016). Raport w artifacts/codex-g13-cienie-s25.
+Następny krok — Get-PSDrive C
