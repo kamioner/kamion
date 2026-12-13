@@ -7491,3 +7491,6 @@ Dalej: git diff --stat HEAD~1
 
 B-308 | 11 przypadków EditMode w pamięci
 Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-308 | XML 11/11, pełny EditMode 1859 OK, 189 pominiętych, 2 błędy poza kartą. GIS 77/77. Boot clear 4/4 bez zmian, po overcast zabrakło miejsca.
+Dalej: Get-PSDrive C
