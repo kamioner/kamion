@@ -6,3 +6,4 @@ NMT 4/4 zgodne, R16 SHA zgodna. Eksport prywatny 1182 punkty, zgodny z repo.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-bema-s25
 Pierwsza budowa 64 pary GLB, wyjątek przy far_field (brak Data/Admin w kopii). Uzupełniono wejścia.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-bema-s25
+Po merge main budżety 77/77. Pełny GIS przerwany po zmianach w industrial-c, przywrócono te pliki. Testy miasta w city.log. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-bema-s25
