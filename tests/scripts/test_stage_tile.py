@@ -55,6 +55,7 @@ def test_sheet_product(tmp_path, required, declared):
 
 
 def prepare_plan(tmp_path, sizes=(1, 1), valid_sha=True):
+    (tmp_path / "approved.csv").write_text("region,teryt,paczka\ntest,01,test\n")
     scripts = tmp_path / "scripts"
     scripts.mkdir()
     (scripts / "worktree-paths.ps1").write_text("function Get-RegisteredWorktreePaths($Repo) { $Repo }")
@@ -84,9 +85,42 @@ def prepare_plan(tmp_path, sizes=(1, 1), valid_sha=True):
     return rel
 
 
-def check_plan(tmp_path):
+def check_plan(tmp_path, region="test"):
     return subprocess.run(
         ["pwsh", "-NoProfile", "-Command", "$ErrorActionPreference='Stop'; & '" +
-         str(SCRIPT).replace("'", "''") + "' -Region test -Root . -Plan . -CacheRoot . -CheckOnly | ConvertTo-Json"],
+         str(SCRIPT).replace("'", "''") + "' -Region " + region + " -ApprovedPackages approved.csv -Root . -Plan . -CacheRoot . -CheckOnly | ConvertTo-Json"],
         cwd=tmp_path, capture_output=True, encoding="utf-8", errors="replace",
     )
+
+
+PAIRS = [(code, name) for code in ("2002", "2061") for name in ("bdot10k", "lod1-2024", "lod2-2017")]
+
+
+@pytest.mark.parametrize("removed", PAIRS + [None])
+def test_bagnowka_packages(tmp_path, removed):
+    check_county_packages(tmp_path, "bialystok-bagnowka", PAIRS, removed)
+
+
+def test_single_county(tmp_path):
+    check_county_packages(tmp_path, "dw676-suprasl-06", PAIRS[:3], None)
+
+
+def check_county_packages(tmp_path, region, pairs, removed):
+    prepare_plan(tmp_path)
+    for name in ("queue.csv", "arkusze.csv"):
+        path = tmp_path / name
+        path.write_text(path.read_text(encoding="utf-8").replace("test", region), encoding="utf-8")
+    catalog = tmp_path / "Data/SourceManifests"
+    sample = (catalog / "gugik-test-01.json").read_bytes()
+    rows = ["region,teryt,paczka,status"]
+    for code, name in pairs:
+        if (code, name) != removed:
+            rows.append(f"{region},{code},{name},LOKALNIE")
+            (catalog / f"gugik-{name}-{code}.json").write_bytes(sample)
+    (tmp_path / "paczki-powiatowe.csv").write_text("\n".join(rows))
+    result = check_plan(tmp_path, region)
+    if removed:
+        assert result.returncode != 0
+        assert "/".join(removed) in result.stderr
+    else:
+        assert result.returncode == 0, result.stderr

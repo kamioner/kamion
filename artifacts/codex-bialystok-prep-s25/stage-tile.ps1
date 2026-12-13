@@ -5,7 +5,8 @@ param(
     [Parameter(Mandatory)][string]$Root,
     [string]$Plan,
     [string]$CacheRoot = 'C:\Users\matma\Documents\Claude\kamion',
-    [switch]$CheckOnly
+    [switch]$CheckOnly,
+    [string]$ApprovedPackages
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -61,12 +62,43 @@ function Test-RawPath([string]$Path) {
         $Path -notmatch '(?:^|/)(?:CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9])(?:[./]|$)|\.(?:/|$)'
 }
 
+# Frozen from wejscia (including nmt-2022) and Data/Plans/d67-etap4.
+# Never infer coverage from the candidate plan, even for the default -Plan.
+$twoCounties = @(
+    'bialystok-antoniuk','bialystok-bacieczki-dobrzyniewo','bialystok-bacieczki-lence',
+    'bialystok-bacieczki-polnoc','bialystok-bagnowka','bialystok-bagnowka-sowlany',
+    'bialystok-bema','bialystok-dojlidy-gorne','bialystok-dojlidy-izabelin',
+    'bialystok-dojlidy-kolonia','bialystok-dojlidy-solniczki','bialystok-dojlidy-stoczni',
+    'bialystok-dojlidy-zabludowska','bialystok-krywlany-olmonty','bialystok-piaski',
+    'bialystok-pieczurki','bialystok-pieczurki-grabowka','bialystok-sienkiewicza',
+    'bialystok-skorupy','bialystok-starosielce-klepacze','bialystok-starosielce-zachod',
+    'bialystok-zawady-zachod'
+)
+$packagePath = Join-Path $Plan 'paczki-powiatowe.csv'
+$expected = @(
+    if ($Region -in $twoCounties -or $Region -match '^dw676-suprasl-0[1-5]$') {
+        '2002/bdot10k','2002/lod1-2024','2002/lod2-2017'
+        '2061/bdot10k','2061/lod1-2024','2061/lod2-2017'
+    } elseif ($Region -match '^dw676-suprasl-0[6-8]$') {
+        '2002/bdot10k','2002/lod1-2024','2002/lod2-2017'
+    } elseif ($ApprovedPackages -and
+              (Resolve-Path -LiteralPath $ApprovedPackages).ProviderPath -ne (Resolve-Path -LiteralPath $packagePath).ProviderPath) {
+        Import-Csv -LiteralPath $ApprovedPackages | Where-Object region -eq $Region |
+            ForEach-Object { "$($_.teryt)/$($_.paczka)" }
+    }
+)
+if (!$expected.Count) { throw "$($Region): podaj niezależną listę -ApprovedPackages (region,teryt,paczka)." }
+$packages = @(Import-Csv -LiteralPath $packagePath | Where-Object region -eq $Region)
+$actual = @($packages | ForEach-Object { "$($_.teryt)/$($_.paczka)" })
+$missing = @($expected | Where-Object { $_ -cnotin $actual })
+if ($missing.Count) { throw "$($Region): brakujące pary TERYT/paczka: $($missing -join ', ')" }
+if ($actual.Count -ne $expected.Count -or @($actual | Where-Object { $_ -cnotin $expected }).Count -or
+    @($actual | Sort-Object -Unique).Count -ne $actual.Count -or
+    @($packages | Where-Object status -ne 'LOKALNIE').Count) {
+    throw "$($Region): nadmiarowe, powtórzone lub niezaakceptowane paczki powiatowe."
+}
 $pins = @(Import-Csv -LiteralPath (Join-Path $Plan 'cache.csv'))
 $sheets = @(Import-Csv -LiteralPath (Join-Path $Plan 'arkusze.csv') | Where-Object region -eq $Region)
-$packages = @(Import-Csv -LiteralPath (Join-Path $Plan 'paczki-powiatowe.csv') | Where-Object region -eq $Region)
-if (!$packages.Count -or @($packages | Where-Object status -ne 'LOKALNIE').Count) {
-    throw "$($Region): brak zaakceptowanych paczek powiatowych."
-}
 $records = @(
     foreach ($product in 'NMT','ORTO') {
         $selection = @($sheets | Where-Object produkt -eq $product)

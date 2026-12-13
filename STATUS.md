@@ -7430,3 +7430,30 @@ Dalej: Get-Content game/Assets/_Project/Camera/CameraRig.cs
 
 B-069: dodano G12SeatReturnTests URP, 3 proporcje, pomiar względem H oraz DriverHead przed i po Chase.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g12-oko-s25
+B-095 G12 — 17/17 testów odniesienia, brak kombinacji faz i przesunięć
+Następny krok: $cache="$env:LOCALAPPDATA/uv/cache/archive-v0"; $env:PYTHONPATH="$cache/bG-mytFP-Z_TfbK2;$cache/7O-N7kqqQ9uaNpWs"; $env:PYTHONDONTWRITEBYTECODE="1"; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/audio/tests/test_g12_phase.py
+
+B-095 G12 — B-095 fazy i kontrola 6/6, legacy myli oktawę w 9/9 okien z silną drugą harmoniczną
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-095 G12 — budżety GIS 77/77, raport WYNIKI.md w artifacts/codex-g12-oktawa-s25
+Następny krok: git show 766802f47
+
+### codex-backlog-r313-s25 · 245f561b3
+Przegląd zasad i rund 310–312. Przygotowano blokadę zapisów pytest z r312.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B artifacts/codex-backlog-r313-s25/guard.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Odtworzono B-1011–1014 w czterech plikach. Zapisano pomiar.txt.
+Następny krok: Get-Content artifacts/codex-backlog-r313-s25/pomiar.txt
+Budżety 77/77 PASS, 8 junctionów, brak BLOCK.
+Następny krok: rg -n far_field_gis_cache tests/gis
+B-1002 potwierdzono dla znikającego cache na atrapach. WYNIKI.md zawiera cztery propozycje B-1011–1014.
+Następny krok lidera: Get-Content artifacts/codex-backlog-r313-s25/WYNIKI.md
+
+B-1011 — test z samym nagłówkiem CSV odtworzył KeyError (1 failed).
+Następny krok po dodaniu walidacji — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
+
+B-1011 — SystemExit z nazwą CSV i ID. Menu 9/9, budżety zielone. Łącznie 97 zaliczonych, 1 błąd seams odtworzony też przed poprawką.
+Następny krok lidera — git show codex-b1011-s25
+
+B-069 wznowiono po scaleniu main. Zachowano oba zestawy wpisów.
+Dalej po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter G12SeatReturnTests
