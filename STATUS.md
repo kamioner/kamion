@@ -7487,3 +7487,4 @@ GIS przed zmianą 77/77. Następnie po PHONE_RUN i rezerwacji heavy: pwsh script
 Próba High clear przed zmianą bez PNG, brak miejsca na C, slot zwolniony. Następnie: git diff --check
 Dodano lokalny RainTransition, czas symulacji i akumulator double. Następnie: Get-Content game/Assets/_Project/Core/RainTransition.cs
 Dodano 11 przypadków EditMode WORKING_VALUE. Następnie po PHONE_RUN i rezerwacji heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+NUnit offline na Mono Unity z rzeczywistym RoadWetness 11/11, offline.xml. Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g15-deszcz-s25 (po PHONE_RUN).
