@@ -7455,3 +7455,5 @@ B-1011 — SystemExit z nazwą CSV i ID. Menu 9/9, budżety zielone. Łącznie 9
 Następny krok lidera — git show codex-b1011-s25
 S25 wznowienie — scalono main z Antoniukiem, zachowano oba wpisy STATUS.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-bialystok-seams.py
+S25 — 45/49 par z grafami, test wylicza braki obu stron. Po pierwszej próbie 2 FAIL. Korekta prawego pobocza OSM obu jezdni do sprawdzenia.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.qa.seams --tiles bialystok-mickiewicza,bialystok-piaski

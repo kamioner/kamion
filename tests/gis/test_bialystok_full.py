@@ -30,14 +30,17 @@ def test_city_membership_and_seams():
             assert registry[r["id"]].title == r["label"]
     for rid in active:
         assert (ROOT / "Data/Regions" / rid / "generated/world_manifest.json").stat().st_size
+    # Refresh the tracked snapshot after adding graphs or promoting tiles.
+    refresh = "wgpy.cmd scripts/export-bialystok-seams.py"
     with export["OUT"].open(encoding="utf-8") as stream:
         rows = list(csv.reader(stream))[1:]
-        assert rows == [list(row) for row in export["seams"](city)]
-    # Solniczki now has a graph. A shared side alone does not verify a drivable link.
-    north, south = "bialystok-dojlidy-gorne", "bialystok-dojlidy-solniczki"
-    if {north, south}.intersection(pending):
-        missing = north if not (ROOT / "Data/Regions" / north / "roads.graph.json").exists() else ""
-        assert [north, "S", south, "UNVERIFIED", missing] in rows
+    expected = [list(row) for row in export["seams"](city)]
+    assert rows == expected, refresh
+    # Graph availability alone does not establish a drivable portal.
+    for a, _, b, status, missing in rows:
+        assert status == "UNVERIFIED"
+        graphs = (ROOT / "Data/Regions" / rid / "roads.graph.json" for rid in (a, b))
+        assert missing.split() == [g.parent.name for g in graphs if not g.is_file() or not g.stat().st_size]
 
 
 def test_city_registration_requires_manifest_and_both_scenes(tmp_path):
