@@ -1,3 +1,4 @@
+using System.Reflection;
 using Game.Cameras;
 using Game.Controls;
 using Game.Vehicle.Runtime;
@@ -68,15 +69,17 @@ namespace Game.Tests
                 rig.UpdateCab(dt);
                 CheckCab("side", sideYaw);
 
-                // Dispatch the real mode switch, including the private Chase update.
+                // SendMessage asserts ShouldRunBehaviour in EditMode. Invoke the real dispatcher directly.
+                var lateUpdate = typeof(CameraRig).GetMethod("LateUpdate", BindingFlags.Instance | BindingFlags.NonPublic);
+                Assert.That(lateUpdate, Is.Not.Null);
                 rig.SetMode(CameraMode.Chase);
-                rig.SendMessage("LateUpdate");
+                lateUpdate.Invoke(rig, null);
                 Assert.That(cam.fieldOfView, Is.EqualTo(rig.chaseFov).Within(1e-4f));
                 Assert.That(Vector3.Distance(cam.transform.position, eye.position), Is.GreaterThan(1f));
 
                 rig.SetMode(CameraMode.Cab);
                 rig.ResetView();
-                rig.SendMessage("LateUpdate");
+                lateUpdate.Invoke(rig, null);
                 CheckCab("center", 0f);
                 for (int i = 0; i < 400; i++) rig.UpdateCab(dt);
                 CheckCab("settled", 0f);
