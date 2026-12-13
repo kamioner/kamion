@@ -7458,3 +7458,6 @@ B-1011 — SystemExit z nazwą CSV i ID. Menu 9/9, budżety zielone. Łącznie 9
 Następny krok lidera — git show codex-b1011-s25
 
 B-064 G12: wznowiono po merge main, zachowano oba wpisy STATUS. Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
+
+G12 B-064: 77 passed w 243,65 s (budget.log).
+Następny krok po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g12-stop-s25
