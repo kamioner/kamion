@@ -13,3 +13,13 @@ overrides:
     reason: "Miejska reguła starzenia dachów Białegostoku, ADR 0348 i 0366."
     confidence: high
     verify: none
+  - id: piaski-ojca-pio-szew
+    target: {osm_way: [44838273, 249649188]}
+    source: "qa/seams.py ADR 0224, Piaski / Mickiewicza, x = 779019"
+    reason: >-
+      Na obu jezdniach ul. Świętego Ojca Pio prawe pobocze w kierunku OSM
+      decyduje o profilu pasa dzielącego po lewej. Przyjmujemy krawężnik
+      jak na Mickiewicza, aby usunąć skok krawędzi asfaltu o 0,5 m.
+    confidence: low
+    verify: "WORKING_VALUE — potwierdzić krawężnik na zdjęciu terenowym."
+    set: {shoulder_right: {kind: kerb}}
