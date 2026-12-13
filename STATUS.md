@@ -7465,3 +7465,4 @@ R314 — cztery próby i symulacja unlink B-1002. Następnie: Get-Content artifa
 
 R314 — raport gotowy. B-1017 po odrzuceniu duplikatu B-1001 bada typ list. Następnie: Get-Content artifacts/codex-backlog-r314-s25/WYNIKI.md -Encoding utf8
 odbior-bialystok-dojlidy-kolonia-s25 WIP scalono main, zachowano oba wpisy. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok*.py
+odbior-bialystok-dojlidy-kolonia-s25 WIP staging i kontrola grafów 23/23, S brak 7, SHA 34/34. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-dojlidy-kolonia-s25
