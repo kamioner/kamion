@@ -749,6 +749,77 @@ namespace Game.Tests
             Assert.AreEqual(0, a1 - a0, "zero GC in the driving loop");
         }
 
+        [UnityTest]
+        public IEnumerator FullMapS8FromIndustrialCKeepsDestinationAcrossEverySeam()
+        {
+            const string start = "bialystok-industrial-c";
+            var graph = Graph();
+            int current = graph.IndexOf(start);
+            var origin = graph.Tiles[current];
+            var root = New(start).AddComponent<WorldRegionRoot>();
+            root.regionId = start;
+            root.anchorX = origin.anchorX;
+            root.anchorY = origin.anchorY;
+            var streamer = New("Streamer").AddComponent<WorldStreamer>();
+            streamer.source = new BuildTileSource(_ => false);
+            streamer.Init(graph, current, root);
+
+            var host = New("Navigation");
+            var truck = New("Truck").transform;
+            var nav = NavigationService.Install(host, truck, null, root.transform, start);
+            Assert.IsTrue(nav.Ready);
+            nav.enabled = false;
+            // Westbound on Kombatantów, the same road sample as NavHudTests.
+            nav.SetPoseForTest(new Vector2(-1.7f, -897.8f), 270f, 0f);
+            PlayerPrefs.SetString(NavigationService.TripPref, "-");
+            var follower = NavStreamFollower.Install(host, nav, null, truck);
+            follower.Step(streamer);
+            var map = FullMapView.Create(nav);
+            m_Go.Add(map.gameObject);
+            map.Open();
+            for (int i = 0; i < 10 && nav.TripChoicesPlanning; i++) yield return null;
+            Assert.IsFalse(nav.TripChoicesPlanning);
+            var button = map.GetComponentsInChildren<Button>().Single(b => b.name == "Trip");
+            foreach (var id in new[] { "tykocin", "monki", "s8", "wasilkow", null, "tykocin", "monki", "s8" })
+            {
+                button.onClick.Invoke();
+                Assert.AreEqual(id, nav.Trip?.Id);
+            }
+            Assert.AreEqual("s8", PlayerPrefs.GetString(NavigationService.TripPref));
+            map.Close();
+
+            var data = NavTripsData.LoadDefault().Find("s8");
+            Assert.AreEqual(start, data.tiles[0]);
+            Assert.AreEqual("bialystok-maczka", data.tiles[1]);
+            Assert.AreEqual("s8-05", data.tiles.Last());
+            Assert.AreEqual("s8-05", data.goalTile);
+            var trip = nav.Trip;
+            nav.StepTripForTest();
+            Assert.IsFalse(trip.Failed, trip.FailReason);
+            for (int i = 0; i < data.tiles.Length; i++)
+            {
+                string id = data.tiles[i];
+                if (i > 0)
+                {
+                    var tile = graph.Tiles[graph.IndexOf(id)];
+                    var frame = New(id).transform;
+                    frame.position = new Vector3((float)(tile.anchorX - origin.anchorX), 0f, (float)(tile.anchorY - origin.anchorY));
+                    var shift = new Vector2((float)(nav.AnchorX - tile.anchorX), (float)(nav.AnchorY - tile.anchorY));
+                    Assert.IsTrue(nav.SwitchRegion(id, frame, shift), id);
+                }
+                Assert.AreSame(trip, nav.Trip, id);
+                Assert.AreEqual(i, trip.Current, id);
+                Assert.IsTrue(nav.HasPin, id);
+                Assert.Less(Vector2.Distance(nav.Pin, Local(graph, id, data.goalX, data.goalY)), 0.01f, id);
+                Assert.IsTrue(nav.Path.HasRoute, id);
+                if (i < data.joins.Length)
+                {
+                    var seam = data.joins[i];
+                    Assert.Less(DistToPath(nav.Path, Local(graph, id, seam.x, seam.y)), 2f * NavTrip.SeamInsetM, id);
+                }
+            }
+        }
+
         [Test]
         public void WholeTykocinTripFromKleeberga()
         {

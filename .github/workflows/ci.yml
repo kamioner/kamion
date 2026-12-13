@@ -79,6 +79,13 @@ jobs:
           KAMION_LFS_REQUIRED: ${{ env.LFS_GIS }}
         run: uv run --project tools/worldgen pytest tests/gis -q -m "not unit" --durations=10
 
+      - name: Worldgen determinism, performance and profiling regressions
+        run: >-
+          uv run --project tools/worldgen pytest -q
+          tools/worldgen/tests/test_determinism_0173.py
+          tools/worldgen/tests/test_perf_0281.py
+          tools/worldgen/tests/test_profile_build_world.py
+
   audio-tests:
     runs-on: ubuntu-latest
     steps:

@@ -1,0 +1,18 @@
+{
+  "provenance": "authored_override ADR 0292, ADR 0369. Apply tools/worldgen/bialystok_seams.py after ingest.",
+  "tiles": ["bialystok-porosly", "bialystok-starosielce-zachod"],
+  "service_way": 248109972,
+  "junction_edges": [
+    "w208193918:2549582674-2305556357",
+    "w208193918:2549582674-8695201665",
+    "w208193918:8695201665-2305556357"
+  ],
+  "omit_segment": [2549582656, 2549582646],
+  "reason": "Two closures meet at the loop entrance. Retain the arm crossing at E 772230.233 and the connection to node 8695201665. End the return arm at the last OSM vertex inside Starosielce.",
+  "east_nmt": {
+    "source": "wave-offline-nmt-dw669-starosielce",
+    "sheet": "N-34-107-C-a-4-1",
+    "blend_m": 32,
+    "reason": "Match the 2025 survey on the east seam, taper into the pinned 2022 grid over the offline margin width (WORKING_VALUE). Preserve the south corner."
+  }
+}
