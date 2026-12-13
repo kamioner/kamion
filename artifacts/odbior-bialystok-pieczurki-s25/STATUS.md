@@ -1,3 +1,5 @@
 GIS 282 PASS, 4 FAIL (gis.txt). Brak heightmap_2049.r16. Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-pieczurki-s25
 Prywatny stage. SHA-256 NMT zgodny. Następnie: wgpy.cmd -B stage/tools/worldgen/roads/build_world.py --region bialystok-pieczurki --context (heavy)
 Szwy offline 35/35 XY, 25/35 Z, brak Z Bojar. Następnie po build_world: wgpy.cmd -B stage/scripts/export-route.py --region bialystok-pieczurki
+Scalono main ffa1ada57, brak GLB po przerwaniu.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
