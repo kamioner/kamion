@@ -7454,3 +7454,6 @@ Następny krok — Get-Content game/Assets/_Project/World/Runtime/WorldInstances
 
 B-088 — dodane dwie kolejności, świeże High i Low, osobne liczniki Flush. Bez zapisu ustawień.
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g13-cienie-s25
+
+B-088 — usunięty atrybut niedostępny w NUnit Unity (CS0246), brak XML z pierwszej próby.
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g13-cienie-s25

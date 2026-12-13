@@ -7,7 +7,6 @@ using UnityEngine;
 
 namespace Game.Tests.EditMode
 {
-    [NonParallelizable]
     public class Wave13cienieTests
     {
         const BindingFlags PrivateInstance = BindingFlags.Instance | BindingFlags.NonPublic;
