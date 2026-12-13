@@ -16,3 +16,5 @@ Następnie: pwsh artifacts/odbior-bialystok-starosielce-zachod-s25/refresh.ps1
 Następnie: pwsh artifacts/odbior-bialystok-starosielce-zachod-s25/win.ps1
 Win64 exit 1 ENOSPC. Pomiary E/N/S 18+17+7 dróg, 0 FAIL. Brak jazdy.
 Następnie: pwsh artifacts/odbior-bialystok-starosielce-zachod-s25/win.ps1
+Drugi import ENOSPC, heavy zwolniony. DO POPRAWY, raport WYNIKI.md i pary PNG.
+Po odzyskaniu miejsca: pwsh artifacts/odbior-bialystok-starosielce-zachod-s25/win.ps1
