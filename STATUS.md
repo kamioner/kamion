@@ -7694,3 +7694,5 @@ regen — knyszyn High clear i overcast, tykocka_into_town,tykocka_rynek_junctio
 Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/knyszyn/current -Recurse
 regen — dw676-suprasl-08 High clear i overcast, suprasl_most_cab,suprasl_most_rzeka
 Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/dw676-suprasl-08/current -Recurse
+regen — dw669-wiadukt High clear i overcast, route_s1224,route_s1574
+Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/dw669-wiadukt/current -Recurse
