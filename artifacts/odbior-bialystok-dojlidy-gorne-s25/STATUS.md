@@ -19,3 +19,6 @@ Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd t
 Build 2206,5 s i eksport 739 punktów, 15 uwag poza trasą
 Następnie: pwsh scripts/import-region.ps1 -Region bialystok-dojlidy-gorne -BuildTarget Win64 -MaterialTier High
 
+ENOSPC przy teksturach, przeniesiono 55 katalogów cache na D
+Następnie: pwsh scripts/import-region.ps1 -Region bialystok-dojlidy-gorne -BuildTarget Win64 -MaterialTier High
+

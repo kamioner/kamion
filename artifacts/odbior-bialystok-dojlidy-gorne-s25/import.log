@@ -1,0 +1,153 @@
+16 assets, 80 files, 0 problems
+PBR High: 245 produced files, 245 missing, 0 older than _src, 0 sets not built; 2 files skipped (not produced by build_all with current inputs: asphalt_detail_photo)
+  missing: asphalt_cracks_layer/High/T_asphalt_cracks_layer_Mask.png
+  missing: asphalt_cracks_layer/High/T_asphalt_cracks_layer_Normal.png
+  missing: asphalt_patch/High/T_asphalt_patch_BaseColor.png
+  missing: asphalt_patch/High/T_asphalt_patch_MaskMap.png
+  missing: asphalt_patch/High/T_asphalt_patch_Normal.png
+  missing: asphalt_patch/High/T_asphalt_patch_Var.png
+  missing: asphalt_sma_fresh/High/T_asphalt_sma_fresh_BaseColor.png
+  missing: asphalt_sma_fresh/High/T_asphalt_sma_fresh_MaskMap.png
+  missing: asphalt_sma_fresh/High/T_asphalt_sma_fresh_Normal.png
+  missing: asphalt_sma_fresh/High/T_asphalt_sma_fresh_Var.png
+PBR sets stale for High - running art-source/world/materials/_src/build_all.py
+set asphalt_sma_fresh
+  39.2 s
+set asphalt_worn
+  16.5 s
+set asphalt_patch
+  38.3 s
+set concrete_cast_5m_joints
+  62.3 s
+set concrete_slab_3x1.5
+  44.7 s
+set kerb_concrete_1m
+  23.8 s
+set behaton_i_grey
+  54.5 s
+set paving_20x10_grey
+  34.3 s
+set grass_verge
+  36.7 s
+set gravel_compacted
+  41.0 s
+set oil_stain_alpha
+  15.0 s
+set viaduct_concrete
+  61.5 s
+set fire_station
+  52.7 s
+facade set sandwich_ribbed
+  10.0 s
+facade set sandwich_smooth
+  1.8 s
+facade set cladding_vertical
+  1.7 s
+facade set trapezoid_sheet
+  19.8 s
+facade set concrete_precast
+  24.8 s
+facade set sectional_door
+  3.1 s
+facade set plaster
+  6.0 s
+facade set large_panel_joints
+  33.9 s
+facade set brick
+  24.7 s
+facade set concrete_blocks_split
+  1.4 s
+facade set concrete_panels_wall
+  3.2 s
+facade set concrete_panels_putry
+  1.0 s
+facade set retaining_wall_cast
+  49.8 s
+facade set roof_metal_tile
+  1.0 s
+facade set curtain_folds
+  15.4 s
+facade set container_corrugation
+  3.9 s
+facade set barrier_galv
+  1.1 s
+facade set noise_cassette
+  6.5 s
+facade set concrete_fence_panel
+  3.5 s
+facade set hedge_foliage
+  1.0 s
+facade set soil_bed
+  1.2 s
+facade set car_grime_clean
+  3.3 s
+facade set car_grime
+  3.2 s
+facade set box_panel
+  2.6 s
+facade set log_whitewash
+  3.8 s
+facade set fieldstone
+  1.3 s
+facade set wood_shingles
+  4.6 s
+facade set boards_painted
+  7.4 s
+facade set roof_tiles
+  11.8 s
+facade set roof_tiles_old
+  13.3 s
+facade set roof_karpiowka
+  7.7 s
+facade set roof_zakladkowa
+  7.4 s
+building set facade_atlas
+  48.6 s
+building set facade_far
+  13.7 s
+building set fence_concrete
+  26.5 s
+building set sett_lattice_tykocin
+  25.3 s
+building set sett_rows_tint
+  5.3 s
+building set granite_honed_tint
+  4.3 s
+building set sandstone_weathered_tint
+  4.2 s
+building set bronze_cast_tint
+  4.5 s
+scan-only set sidewalk_slab_35
+scan-only set sett_granite
+Traceback (most recent call last):
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\PIL\ImageFile.py", line 669, in _save
+    fh = fp.fileno()
+         ^^^^^^^^^
+AttributeError: '_idat' object has no attribute 'fileno'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-dojlidy-gorne-s25\art-source\world\materials\_src\build_all.py", line 482, in <module>
+    sys.exit(main() or 0)
+             ^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-dojlidy-gorne-s25\art-source\world\materials\_src\build_all.py", line 423, in main
+    info = K.write_set(s, OUT, tiers=TIERS_SEL)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-dojlidy-gorne-s25\art-source\world\materials\_src\pbrkit.py", line 255, in write_set
+    save_png(d / f"{base}_BaseColor.png", srgb_encode(alb), "RGB")
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-dojlidy-gorne-s25\art-source\world\materials\_src\pbrkit.py", line 188, in save_png
+    Image.fromarray(a, mode).save(path, compress_level=7)
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\PIL\Image.py", line 2712, in save
+    save_handler(self, fp, filename)
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\PIL\PngImagePlugin.py", line 1560, in _save
+    ImageFile._save(
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\PIL\ImageFile.py", line 673, in _save
+    _encode_tile(im, fp, tile, bufsize, None, exc)
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\PIL\ImageFile.py", line 700, in _encode_tile
+    fp.write(data)
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\PIL\PngImagePlugin.py", line 1165, in write
+    self.chunk(self.fp, b"IDAT", data)
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\PIL\PngImagePlugin.py", line 1152, in putchunk
+    fp.write(byte_data)
+OSError: [Errno 28] No space left on device
