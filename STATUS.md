@@ -7481,3 +7481,7 @@ Dalej — `rg -n 'Accept|ConfirmUnload' game/Assets/_Project/Gameplay/DeliveryLe
 ## codex-game-backlog22-s25 · plan
 45 pozycji B-301–345, sprawdzono 32 istniejące ścieżki źródłowe. Wskazano różnice względem S21.
 Dalej — `rg '^\| B-3' docs/owner/BACKLOG-S22.md -c` i przygotowanie 15 kart.
+
+## codex-game-backlog22-s25 · fala 15
+15 kart, 60 rozłącznych ścieżek, 77 testów GIS przeszło. Reguła placu w Core, zegar w Input zgodnie z zależnościami EditMode.
+Lider — `Get-ChildItem artifacts/codex-game-backlog22-s25/zadania/*.md` i przydział B-301–315.
