@@ -4,3 +4,4 @@ Następnie pwsh artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialys
 Scalono main bez konfliktów. Następnie pwsh artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialystok-piaski -Root $PWD
 77 testów przeszło, ponowiono audyt. Następnie pwsh artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialystok-piaski -Root $PWD
 Staging 15 plików w prywatnym katalogu E. Następnie cmd /c $w tools/worldgen/build_region.py --region bialystok-piaski
+Offline-index odtworzył 1226 węzłów i 1382 krawędzie bez zmian w git. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-piaski-s25
