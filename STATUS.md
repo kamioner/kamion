@@ -7622,3 +7622,5 @@ regen 4408c2d07 — dk19-sokolka-03 budżety 77 passed in 63.11s (0:01:03), GIS 
 Dalej — Get-Content artifacts/codex-regen-generatory-s25/dk19-sokolka-03.new.*.log -Tail 4
 regen 4408c2d07 — bialystok-industrial-c High 42/64 zmienionych SHA, 542198240 B
 Dalej — Get-Content artifacts/codex-regen-generatory-s25/bialystok-industrial-c.new.*.log -Tail 4
+regen 4408c2d07 — bialystok-industrial-c budżety 77 passed in 60.17s (0:01:00), GIS 1 failed in 5.20s
+Dalej — Get-Content artifacts/codex-regen-generatory-s25/bialystok-industrial-c.new.*.log -Tail 4
