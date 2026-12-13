@@ -334,6 +334,11 @@ def corridor(c: dict, tiles: dict, links: list[dict], regions: Path) -> dict:
     prefixes = {}
     layers = []
     dest = c.get("destination", "any")
+    # A single present visit has no join to validate its explicit path.
+    if paths is not None and len(present) == 1:
+        entries, _ = _ends(present[0], regions, links, dest)
+        if not any(key == paths[0] for key, _ in entries):
+            raise ValueError(f"corridor {c['id']}: unavailable path {paths[0]!r} on {present[0]} at visit 1")
     for index, (a, b) in enumerate(zip(present, present[1:])):
         side, seam = TG.side_of(tiles[a], tiles[b])
         _, exits = _ends(a, regions, links, dest)
@@ -346,6 +351,10 @@ def corridor(c: dict, tiles: dict, links: list[dict], regions: Path) -> dict:
             for kb, pb in entries:
                 if paths is not None and [ka, kb] != paths[index:index + 2]:
                     continue
+                for visit, key, point in ((index + 1, ka, pa), (index + 2, kb, pb)):
+                    if not all(map(math.isfinite, point)):
+                        raise ValueError(f"corridor {c['id']}: non-finite endpoint at visit {visit} "
+                                         f"on path {key}: {point}")
                 d = math.hypot(pa[0] - pb[0], pa[1] - pb[1])
                 over_tol = d > TG.PORTAL_TOL_M
                 score = (bad + over_tol, total + d)
@@ -374,7 +383,7 @@ def corridor(c: dict, tiles: dict, links: list[dict], regions: Path) -> dict:
 
 
 def dumps(d: dict) -> str:
-    return json.dumps(d, ensure_ascii=False, indent=1) + "\n"
+    return json.dumps(d, ensure_ascii=False, indent=1, allow_nan=False) + "\n"
 
 
 def main(argv: list[str] | None = None) -> int:
