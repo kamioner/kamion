@@ -7459,3 +7459,5 @@ B-063 — przed 4/4, High clear ΔY 0,002655044, overcast 0,002729192. Korekta d
 Następnie pod heavy — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter G12LensTravelTests
 B-063 — cztery zestawy GIS 77/77, budzety.log. Trwa oczekiwanie na heavy.
 Następnie — Get-Content artifacts/logs/test-editmode*.log -Tail 4
+B-063 — WYNIKI.md zawiera przebiegi przed korektą, ΔRGB8 0 i GPU UNVERIFIED. Oczekiwanie na drugą próbę.
+Następnie — Get-ChildItem artifacts/tests/*.xml
