@@ -1,27 +1,3 @@
-diff --git a/Data/Regions/s8-zambrow-17/build_manifest.json b/Data/Regions/s8-zambrow-17/build_manifest.json
-new file mode 100644
-index 000000000..590bdacd4
---- /dev/null
-+++ b/Data/Regions/s8-zambrow-17/build_manifest.json
-@@ -0,0 +1,11 @@
-+{
-+ "region": "s8-zambrow-17",
-+ "sha256": {
-+  "buildings.geojson": "f4be98ec3ab7fae7ee73343399eebff69b6648073346d031f29f387778388541",
-+  "heightmap.r16 (not in git)": "5d09a8b0f441bee73bd2398971b47efe51fb345caf00d515b49137a53c5e9f18",
-+  "ortho.json": "07442aa220866981f25e74490030d18fc7588018d8ac87bf088f4dfcd3aac74d",
-+  "region.yaml": "022f17888fbd45942fdfb6f8c62187541ff95157767b26387532c439b99a9005",
-+  "roads.graph.json": "813fc18fdb756220fad231da77208486744db56a1c7483286871e19feea07bb7",
-+  "terrain.json": "3540ffd5c328c3c14b416884a3f256111381dc3fa0e340272a94f085d26766db"
-+ }
-+}
-diff --git a/Data/Regions/s8-zambrow-17/buildings.geojson b/Data/Regions/s8-zambrow-17/buildings.geojson
-new file mode 100644
-index 000000000..8be1d6965
---- /dev/null
-+++ b/Data/Regions/s8-zambrow-17/buildings.geojson
-@@ -0,0 +1 @@
-+{"crs":{"properties":{"name":"urn:ogc:def:crs:EPSG::2180"},"type":"name"},"features":[{"geometry":{"coordinates":[[[[725010.67,581497.55],[725020.19,581472.4],[725028.37,581475.49],[725018.86,581500.65],[725010.67,581497.55]]]],"type":"MultiPolygon"},"id":"bdot:31b13aa9-357c-11ef-a2a3-480fcf3c9bd7","properties":{"area_m2":235.3,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:31b13aa9-357c-11ef-a2a3-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725681.75,582621.46],[725693.45,582617.79],[725693.64,582618.41],[725698.89,582616.74],[725701.65,582625.42],[725696.4,582627.09],[725696.59,582627.69],[725684.94,582631.33],[725681.75,582621.46]]]],"type":"MultiPolygon"},"id":"bdot:31d27e54-357c-11ef-b382-480fcf3c9bd7","properties":{"area_m2":177.1,"footprint_source":"bdot10k","function":"budynek jednorodzinny","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":7.5,"height_source":"bdot10k_storeys","id":"bdot:31d27e54-357c-11ef-b382-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":2},"type":"Feature"},{"geometry":{"coordinates":[[[[725707.26,582584.58],[725718.2,582583.52],[725718.64,582587.57],[725720.15,582587.41],[725720.56,582591.31],[725719.06,582591.47],[725719.55,582595.91],[725709.06,582596.97],[725708.32,582589.31],[725707.73,582589.37],[725707.26,582584.58]]]],"type":"MultiPolygon"},"id":"bdot:31ecbd1e-357c-11ef-b8ed-480fcf3c9bd7","properties":{"area_m2":139.5,"footprint_source":"bdot10k","function":"budynek jednorodzinny","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":10.5,"height_source":"bdot10k_storeys","id":"bdot:31ecbd1e-357c-11ef-b8ed-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":3},"type":"Feature"},{"geometry":{"coordinates":[[[[724120.69,581013.84],[724124.02,581005.57],[724134.7,581009.88],[724131.36,581018.14],[724120.69,581013.84]]]],"type":"MultiPolygon"},"id":"bdot:31fb14e3-357c-11ef-a682-480fcf3c9bd7","properties":{"area_m2":102.6,"footprint_source":"bdot10k","function":"budynek jednorodzinny","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":7.5,"height_source":"bdot10k_storeys","id":"bdot:31fb14e3-357c-11ef-a682-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"osm_building":"house","roof_type_lod2":null,"state":"eksploatowany","storeys":2},"type":"Feature"},{"geometry":{"coordinates":[[[[725125.5,582820.71],[725136.31,582818.27],[725138.29,582827.01],[725127.5,582829.44],[725125.5,582820.71]]]],"type":"MultiPolygon"},"id":"bdot:320e27cb-357c-11ef-8d53-480fcf3c9bd7","properties":{"area_m2":99.2,"footprint_source":"bdot10k","function":"budynek jednorodzinny","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:320e27cb-357c-11ef-8d53-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725580.4,581076.49],[725589.92,581053.37],[725608.44,581060.99],[725605.15,581068.99],[725598.92,581084.11],[725580.4,581076.49]]]],"type":"MultiPolygon"},"id":"bdot:322ab069-357c-11ef-8770-480fcf3c9bd7","properties":{"area_m2":500.8,"footprint_source":"bdot10k","function":"produkcyjny","ground_z_evrf2007":null,"height_confidence":"low","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":6.0,"height_source":"default","id":"bdot:322ab069-357c-11ef-8770-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":null},"type":"Feature"},{"geometry":{"coordinates":[[[[724957.77,581472.69],[724961.22,581461.14],[724970.89,581464.02],[724967.44,581475.57],[724957.77,581472.69]]]],"type":"MultiPolygon"},"id":"bdot:325ce40d-357c-11ef-b9a1-480fcf3c9bd7","properties":{"area_m2":121.6,"footprint_source":"bdot10k","function":"budynek jednorodzinny","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":7.5,"height_source":"bdot10k_storeys","id":"bdot:325ce40d-357c-11ef-b9a1-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":2},"type":"Feature"},{"geometry":{"coordinates":[[[[725503.86,582518.65],[725513.36,582517.34],[725514.5,582525.57],[725504.99,582526.87],[725503.86,582518.65]]]],"type":"MultiPolygon"},"id":"bdot:3280989c-357c-11ef-8bfa-480fcf3c9bd7","properties":{"area_m2":79.7,"footprint_source":"bdot10k","function":"budynek jednorodzinny","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":7.5,"height_source":"bdot10k_storeys","id":"bdot:3280989c-357c-11ef-8bfa-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":2},"type":"Feature"},{"geometry":{"coordinates":[[[[725577.89,581105.18],[725582.04,581097.44],[725592.01,581102.75],[725587.85,581110.52],[725577.89,581105.18]]]],"type":"MultiPolygon"},"id":"bdot:328a0e93-357c-11ef-8a11-480fcf3c9bd7","properties":{"area_m2":99.4,"footprint_source":"bdot10k","function":"budynek jednorodzinny","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":7.5,"height_source":"bdot10k_storeys","id":"bdot:328a0e93-357c-11ef-8a11-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":2},"type":"Feature"},{"geometry":{"coordinates":[[[[725566.9,581177.9],[725567.16,581164.17],[725574.86,581164.35],[725574.61,581178.17],[725566.9,581177.9]]]],"type":"MultiPolygon"},"id":"bdot:32b5162e-357c-11ef-93cb-480fcf3c9bd7","properties":{"area_m2":106.2,"footprint_source":"bdot10k","function":"budynek jednorodzinny","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":7.5,"height_source":"bdot10k_storeys","id":"bdot:32b5162e-357c-11ef-93cb-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"osm_building":"house","roof_type_lod2":null,"state":"eksploatowany","storeys":2},"type":"Feature"},{"geometry":{"coordinates":[[[[723884.07,581333.13],[723886.71,581323.49],[723890.75,581324.59],[723891.88,581320.5],[723899.4,581322.55],[723895.64,581336.3],[723884.07,581333.13]]]],"type":"MultiPolygon"},"id":"bdot:33061c5a-357c-11ef-88ed-480fcf3c9bd7","properties":{"area_m2":153.1,"footprint_source":"bdot10k","function":"budynek jednorodzinny","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":7.5,"height_source":"bdot10k_storeys","id":"bdot:33061c5a-357c-11ef-88ed-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"osm_building":"house","roof_type_lod2":null,"state":"eksploatowany","storeys":2},"type":"Feature"},{"geometry":{"coordinates":[[[[725589.3,582460.24],[725600.31,582459.98],[725600.58,582471.73],[725589.58,582472.13],[725589.3,582460.24]]]],"type":"MultiPolygon"},"id":"bdot:33120339-357c-11ef-95c5-480fcf3c9bd7","properties":{"area_m2":130.2,"footprint_source":"bdot10k","function":"budynek jednorodzinny","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":7.5,"height_source":"bdot10k_storeys","id":"bdot:33120339-357c-11ef-95c5-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"osm_building":"house","roof_type_lod2":null,"state":"eksploatowany","storeys":2},"type":"Feature"},{"geometry":{"coordinates":[[[[724129.27,581048.27],[724132.73,581039.74],[724138.39,581042.03],[724134.93,581050.56],[724129.27,581048.27]]]],"type":"MultiPolygon"},"id":"bdot:3322cc0a-357c-11ef-a068-480fcf3c9bd7","properties":{"area_m2":56.2,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":7.5,"height_source":"bdot10k_storeys","id":"bdot:3322cc0a-357c-11ef-a068-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"osm_building":"house","roof_type_lod2":null,"state":"eksploatowany","storeys":2},"type":"Feature"},{"geometry":{"coordinates":[[[[725033.71,582834.5],[725045.49,582831.79],[725047.79,582841.56],[725035.96,582844.28],[725033.71,582834.5]]]],"type":"MultiPolygon"},"id":"bdot:3335dee4-357c-11ef-b7a9-480fcf3c9bd7","properties":{"area_m2":121.6,"footprint_source":"bdot10k","function":"budynek jednorodzinny","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":7.5,"height_source":"bdot10k_storeys","id":"bdot:3335dee4-357c-11ef-b7a9-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":2},"type":"Feature"},{"geometry":{"coordinates":[[[[725549.08,582030.7],[725550.35,582020.37],[725555.71,582021.08],[725555.58,582022.08],[725563.02,582023.0],[725562.0,582031.33],[725557.14,582030.74],[725556.98,582031.97],[725553.9,582031.6],[725553.94,582031.3],[725549.08,582030.7]]]],"type":"MultiPolygon"},"id":"bdot:338b9feb-357c-11ef-8247-480fcf3c9bd7","properties":{"area_m2":122.4,"footprint_source":"bdot10k","function":"budynek jednorodzinny","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":10.5,"height_source":"bdot10k_storeys","id":"bdot:338b9feb-357c-11ef-8247-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"osm_building":"house","roof_type_lod2":null,"state":"eksploatowany","storeys":3},"type":"Feature"},{"geometry":{"coordinates":[[[[725598.9,581033.28],[725599.38,581015.22],[725614.42,581015.62],[725613.94,581033.68],[725598.9,581033.28]]]],"type":"MultiPolygon"},"id":"bdot:33af548e-357c-11ef-9725-480fcf3c9bd7","properties":{"area_m2":271.8,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":7.5,"height_source":"bdot10k_storeys","id":"bdot:33af548e-357c-11ef-9725-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":2},"type":"Feature"},{"geometry":{"coordinates":[[[[725626.44,582615.86],[725638.5,582611.06],[725642.21,582620.36],[725630.09,582625.19],[725626.44,582615.86]]]],"type":"MultiPolygon"},"id":"bdot:33e18839-357c-11ef-8223-480fcf3c9bd7","properties":{"area_m2":130.3,"footprint_source":"bdot10k","function":"budynek jednorodzinny","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":7.5,"height_source":"bdot10k_storeys","id":"bdot:33e18839-357c-11ef-8223-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":2},"type":"Feature"},{"geometry":{"coordinates":[[[[725027.94,582864.71],[725033.93,582864.34],[725035.0,582880.38],[725028.97,582880.75],[725027.94,582864.71]]]],"type":"MultiPolygon"},"id":"bdot:34243671-357c-11ef-98fd-480fcf3c9bd7","properties":{"area_m2":96.8,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:34243671-357c-11ef-98fd-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725594.51,581112.64],[725596.94,581105.02],[725611.99,581109.83],[725612.66,581107.74],[725617.48,581109.28],[725615.65,581115.0],[725615.17,581114.84],[725613.38,581120.04],[725609.2,581118.71],[725609.59,581117.47],[725609.36,581117.39],[725599.5,581114.24],[725594.51,581112.64]]]],"type":"MultiPolygon"},"id":"bdot:34374960-357c-11ef-b116-480fcf3c9bd7","properties":{"area_m2":181.4,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:34374960-357c-11ef-b116-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725460.2,582649.45],[725473.99,582647.61],[725475.27,582657.22],[725461.48,582659.07],[725460.2,582649.45]]]],"type":"MultiPolygon"},"id":"bdot:34433019-357c-11ef-9385-480fcf3c9bd7","properties":{"area_m2":135.0,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:34433019-357c-11ef-9385-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725576.23,582062.35],[725576.53,582051.0],[725593.27,582051.45],[725593.05,582062.69],[725576.23,582062.35]]]],"type":"MultiPolygon"},"id":"bdot:347c688a-357c-11ef-9c3e-480fcf3c9bd7","properties":{"area_m2":189.6,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:347c688a-357c-11ef-9c3e-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"osm_building":"outbuilding","roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[724096.1,581052.12],[724102.16,581036.41],[724106.92,581038.24],[724100.85,581053.96],[724096.1,581052.12]]]],"type":"MultiPolygon"},"id":"bdot:349dd338-357c-11ef-9763-480fcf3c9bd7","properties":{"area_m2":85.9,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:349dd338-357c-11ef-9763-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"osm_building":"outbuilding","roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725769.91,582566.36],[725781.5,582564.19],[725787.19,582594.66],[725775.59,582596.83],[725771.93,582577.21],[725769.91,582566.36]]]],"type":"MultiPolygon"},"id":"bdot:34ba5bec-357c-11ef-bd5d-480fcf3c9bd7","properties":{"area_m2":365.7,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:34ba5bec-357c-11ef-bd5d-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[724123.64,581062.17],[724127.49,581052.67],[724129.27,581048.27],[724134.93,581050.56],[724129.29,581064.46],[724123.64,581062.17]]]],"type":"MultiPolygon"},"id":"bdot:34de37b3-357c-11ef-bf9d-480fcf3c9bd7","properties":{"area_m2":91.5,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:34de37b3-357c-11ef-bf9d-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"osm_building":"outbuilding","roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725577.88,581143.2],[725578.16,581136.31],[725594.1,581136.94],[725593.82,581143.84],[725577.88,581143.2]]]],"type":"MultiPolygon"},"id":"bdot:35128e24-357c-11ef-9704-480fcf3c9bd7","properties":{"area_m2":110.1,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:35128e24-357c-11ef-9704-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725622.96,582662.4],[725630.57,582660.3],[725637.32,582684.73],[725629.7,582686.84],[725622.96,582662.4]]]],"type":"MultiPolygon"},"id":"bdot:3520e5ea-357c-11ef-9fa6-480fcf3c9bd7","properties":{"area_m2":200.3,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:3520e5ea-357c-11ef-9fa6-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[723883.36,581276.89],[723886.75,581266.95],[723891.54,581268.57],[723888.14,581278.51],[723883.36,581276.89]]]],"type":"MultiPolygon"},"id":"bdot:352356e4-357c-11ef-b2ac-480fcf3c9bd7","properties":{"area_m2":53.1,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:352356e4-357c-11ef-b2ac-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"osm_building":"outbuilding","roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[724993.37,581477.15],[724994.44,581473.82],[725006.62,581477.76],[725005.54,581481.09],[724993.37,581477.15]]]],"type":"MultiPolygon"},"id":"bdot:352f3dc6-357c-11ef-9621-480fcf3c9bd7","properties":{"area_m2":44.8,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:352f3dc6-357c-11ef-9621-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725542.01,581092.21],[725545.88,581086.57],[725560.79,581096.72],[725556.93,581102.38],[725542.01,581092.21]]]],"type":"MultiPolygon"},"id":"bdot:355c8f71-357c-11ef-93b1-480fcf3c9bd7","properties":{"area_m2":123.5,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:355c8f71-357c-11ef-93b1-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725694.28,582680.25],[725711.02,582675.29],[725722.52,582671.88],[725725.87,582683.2],[725697.54,582691.6],[725694.28,582680.25]]]],"type":"MultiPolygon"},"id":"bdot:35662c4a-357c-11ef-986f-480fcf3c9bd7","properties":{"area_m2":348.3,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:35662c4a-357c-11ef-986f-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[723870.83,581290.14],[723876.08,581275.2],[723882.35,581277.39],[723877.11,581292.35],[723870.83,581290.14]]]],"type":"MultiPolygon"},"id":"bdot:3576ce11-357c-11ef-9fc4-480fcf3c9bd7","properties":{"area_m2":105.4,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:3576ce11-357c-11ef-9fc4-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"osm_building":"outbuilding","roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725721.2,582566.75],[725731.99,582564.68],[725733.63,582573.19],[725722.83,582575.22],[725721.2,582566.75]]]],"type":"MultiPolygon"},"id":"bdot:3582b518-357c-11ef-a76b-480fcf3c9bd7","properties":{"area_m2":95.0,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:3582b518-357c-11ef-a76b-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[724093.18,581067.49],[724097.41,581056.09],[724126.49,581066.88],[724122.27,581078.27],[724093.18,581067.49]]]],"type":"MultiPolygon"},"id":"bdot:358525fc-357c-11ef-9640-480fcf3c9bd7","properties":{"area_m2":377.0,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:358525fc-357c-11ef-9640-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"osm_building":"outbuilding","roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725452.14,582590.68],[725492.8,582585.32],[725494.37,582597.19],[725465.12,582601.05],[725453.71,582602.55],[725452.14,582590.68]]]],"type":"MultiPolygon"},"id":"bdot:358c2add-357c-11ef-a425-480fcf3c9bd7","properties":{"area_m2":491.1,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:358c2add-357c-11ef-a425-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725600.89,581085.63],[725607.36,581069.9],[725605.15,581068.99],[725608.44,581060.99],[725616.76,581064.42],[725606.99,581088.14],[725600.89,581085.63]]]],"type":"MultiPolygon"},"id":"bdot:358c2af9-357c-11ef-9228-480fcf3c9bd7","properties":{"area_m2":190.1,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:358c2af9-357c-11ef-9228-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725633.07,582656.21],[725647.11,582648.96],[725649.48,582653.52],[725635.43,582660.78],[725633.07,582656.21]]]],"type":"MultiPolygon"},"id":"bdot:358e9be7-357c-11ef-81c6-480fcf3c9bd7","properties":{"area_m2":81.3,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:358e9be7-357c-11ef-81c6-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[724992.27,581504.2],[724994.2,581497.99],[725009.34,581502.69],[725007.41,581508.9],[724992.27,581504.2]]]],"type":"MultiPolygon"},"id":"bdot:35e93efa-357c-11ef-8de6-480fcf3c9bd7","properties":{"area_m2":103.1,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:35e93efa-357c-11ef-8de6-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725742.53,582571.47],[725769.91,582566.36],[725771.93,582577.21],[725744.59,582582.39],[725742.53,582571.47]]]],"type":"MultiPolygon"},"id":"bdot:36654cc6-357c-11ef-abb9-480fcf3c9bd7","properties":{"area_m2":308.3,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:36654cc6-357c-11ef-abb9-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725621.85,582449.76],[725646.52,582449.74],[725646.53,582459.75],[725634.09,582459.76],[725621.86,582459.77],[725621.85,582449.76]]]],"type":"MultiPolygon"},"id":"bdot:367aa992-357c-11ef-9b18-480fcf3c9bd7","properties":{"area_m2":246.9,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:367aa992-357c-11ef-9b18-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725706.66,582660.57],[725713.99,582658.4],[725718.16,582657.16],[725722.52,582671.88],[725711.02,582675.29],[725706.66,582660.57]]]],"type":"MultiPolygon"},"id":"bdot:36890169-357c-11ef-908d-480fcf3c9bd7","properties":{"area_m2":184.1,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:36890169-357c-11ef-908d-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725037.84,582882.49],[725062.48,582878.16],[725064.05,582887.0],[725039.39,582891.33],[725037.84,582882.49]]]],"type":"MultiPolygon"},"id":"bdot:3689017b-357c-11ef-ba15-480fcf3c9bd7","properties":{"area_m2":224.7,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:3689017b-357c-11ef-ba15-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725148.69,582840.28],[725154.6,582839.18],[725157.85,582856.6],[725151.93,582857.7],[725148.69,582840.28]]]],"type":"MultiPolygon"},"id":"bdot:368dbc71-357c-11ef-8bbe-480fcf3c9bd7","properties":{"area_m2":106.6,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:368dbc71-357c-11ef-8bbe-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725453.71,582602.55],[725465.12,582601.05],[725466.7,582613.01],[725455.29,582614.51],[725454.49,582608.47],[725453.71,582602.55]]]],"type":"MultiPolygon"},"id":"bdot:36975960-357c-11ef-89f0-480fcf3c9bd7","properties":{"area_m2":138.8,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:36975960-357c-11ef-89f0-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725634.09,582459.76],[725646.53,582459.75],[725646.55,582479.27],[725634.59,582479.54],[725634.09,582459.76]]]],"type":"MultiPolygon"},"id":"bdot:3699a33a-357c-11ef-8fcc-480fcf3c9bd7","properties":{"area_m2":239.8,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:3699a33a-357c-11ef-8fcc-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[723888.14,581278.51],[723891.54,581268.57],[723924.76,581279.92],[723915.12,581308.17],[723910.81,581306.69],[723904.69,581304.61],[723910.86,581286.27],[723888.14,581278.51]]]],"type":"MultiPolygon"},"id":"bdot:36d06a9e-357c-11ef-89ee-480fcf3c9bd7","properties":{"area_m2":582.8,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:36d06a9e-357c-11ef-89ee-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"osm_building":"outbuilding","roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725630.82,582651.72],[725644.93,582644.54],[725647.11,582648.96],[725633.07,582656.21],[725630.82,582651.72]]]],"type":"MultiPolygon"},"id":"bdot:36dec2a6-357c-11ef-b33a-480fcf3c9bd7","properties":{"area_m2":78.7,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:36dec2a6-357c-11ef-b33a-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"osm_building":"outbuilding","roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725528.78,581034.64],[725564.09,581027.84],[725566.8,581041.93],[725530.93,581048.76],[725528.78,581034.64]]]],"type":"MultiPolygon"},"id":"bdot:36f90146-357c-11ef-ad9e-480fcf3c9bd7","properties":{"area_m2":518.6,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:36f90146-357c-11ef-ad9e-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725568.74,582026.09],[725568.9,582020.09],[725594.09,582020.76],[725593.93,582026.75],[725568.74,582026.09]]]],"type":"MultiPolygon"},"id":"bdot:3715b118-357c-11ef-a777-480fcf3c9bd7","properties":{"area_m2":151.1,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:3715b118-357c-11ef-a777-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"osm_building":"outbuilding","roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725593.05,582062.69],[725593.27,582051.45],[725593.93,582026.75],[725594.09,582020.76],[725605.94,582021.08],[725604.82,582062.94],[725593.05,582062.69]]]],"type":"MultiPolygon"},"id":"bdot:373965a0-357c-11ef-a9ec-480fcf3c9bd7","properties":{"area_m2":496.3,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:373965a0-357c-11ef-a9ec-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"osm_building":"outbuilding","roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725491.41,582619.98],[725501.66,582605.31],[725507.48,582609.4],[725497.23,582624.06],[725491.41,582619.98]]]],"type":"MultiPolygon"},"id":"bdot:3777590b-357c-11ef-9601-480fcf3c9bd7","properties":{"area_m2":127.2,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:3777590b-357c-11ef-9601-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725597.81,581119.53],[725599.5,581114.24],[725609.36,581117.39],[725607.67,581122.69],[725597.81,581119.53]]]],"type":"MultiPolygon"},"id":"bdot:377e84f2-357c-11ef-a390-480fcf3c9bd7","properties":{"area_m2":57.5,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:377e84f2-357c-11ef-a390-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725126.5,582866.95],[725148.65,582862.31],[725150.24,582870.0],[725128.09,582874.59],[725126.5,582866.95]]]],"type":"MultiPolygon"},"id":"bdot:37882200-357c-11ef-9fa7-480fcf3c9bd7","properties":{"area_m2":177.1,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:37882200-357c-11ef-9fa7-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[723864.22,581309.02],[723870.83,581290.14],[723877.11,581292.35],[723870.49,581311.22],[723864.22,581309.02]]]],"type":"MultiPolygon"},"id":"bdot:37d6b735-357c-11ef-9561-480fcf3c9bd7","properties":{"area_m2":133.0,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:37d6b735-357c-11ef-9561-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"osm_building":"outbuilding","roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725705.98,582635.61],[725708.19,582634.95],[725711.72,582633.91],[725716.62,582650.51],[725712.1,582652.01],[725710.93,582652.38],[725705.98,582635.61]]]],"type":"MultiPolygon"},"id":"bdot:37dde308-357c-11ef-bdec-480fcf3c9bd7","properties":{"area_m2":104.2,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:37dde308-357c-11ef-bdec-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725629.7,582686.84],[725637.32,582684.73],[725664.89,582677.13],[725668.01,582688.41],[725632.82,582698.12],[725629.7,582686.84]]]],"type":"MultiPolygon"},"id":"bdot:37f366d9-357c-11ef-8872-480fcf3c9bd7","properties":{"area_m2":427.4,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:37f366d9-357c-11ef-8872-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725658.9,582628.33],[725670.38,582624.87],[725682.01,582662.7],[725670.57,582666.23],[725658.9,582628.33]]]],"type":"MultiPolygon"},"id":"bdot:3814aa76-357c-11ef-94b5-480fcf3c9bd7","properties":{"area_m2":474.6,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:3814aa76-357c-11ef-94b5-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725740.56,582561.22],[725769.5,582555.99],[725775.98,582556.72],[725779.18,582556.0],[725781.5,582564.19],[725769.91,582566.36],[725742.53,582571.47],[725740.93,582563.12],[725740.56,582561.22]]]],"type":"MultiPolygon"},"id":"bdot:3814aa7a-357c-11ef-b193-480fcf3c9bd7","properties":{"area_m2":393.1,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:3814aa7a-357c-11ef-b193-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725683.33,582530.54],[725701.02,582526.23],[725710.58,582565.41],[725692.9,582569.73],[725683.33,582530.54]]]],"type":"MultiPolygon"},"id":"bdot:3814aa94-357c-11ef-b98e-480fcf3c9bd7","properties":{"area_m2":734.3,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:3814aa94-357c-11ef-b98e-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[725712.1,582652.01],[725716.27,582650.79],[725718.16,582657.16],[725713.99,582658.4],[725712.1,582652.01]]]],"type":"MultiPolygon"},"id":"bdot:3846de04-357c-11ef-8066-480fcf3c9bd7","properties":{"area_m2":28.9,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:3846de04-357c-11ef-8066-480fcf3c9bd7","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[723899.04,581355.35],[723907.77,581328.5],[723921.58,581332.97],[723912.83,581359.82],[723899.04,581355.35]]]],"type":"MultiPolygon"},"id":"osm:way/1442770862","properties":{"area_m2":409.6,"footprint_source":"osm","function":"yes","ground_z_evrf2007":null,"height_confidence":"low","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":6.0,"height_source":"default","id":"osm:way/1442770862","is_roof_only":false,"lod2_eave_rel_m":null,"name":null,"osm_overlap_with_bdot":0.0,"roof_type_lod2":null,"state":null,"storeys":null},"type":"Feature"},{"geometry":{"coordinates":[[[[725686.32,582642.78],[725691.87,582641.6],[725695.07,582656.63],[725689.53,582657.81],[725686.32,582642.78]]]],"type":"MultiPolygon"},"id":"osm:way/327403099","properties":{"area_m2":87.1,"footprint_source":"osm","function":"yes","ground_z_evrf2007":null,"height_confidence":"low","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":6.0,"height_source":"default","id":"osm:way/327403099","is_roof_only":false,"lod2_eave_rel_m":null,"name":null,"osm_overlap_with_bdot":0.0,"roof_type_lod2":null,"state":null,"storeys":null},"type":"Feature"},{"geometry":{"coordinates":[[[[725766.82,582676.43],[725789.19,582666.81],[725792.5,582675.17],[725770.41,582684.8],[725766.82,582676.43]]]],"type":"MultiPolygon"},"id":"osm:way/327403119","properties":{"area_m2":219.2,"footprint_source":"osm","function":"yes","ground_z_evrf2007":null,"height_confidence":"low","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":6.0,"height_source":"default","id":"osm:way/327403119","is_roof_only":false,"lod2_eave_rel_m":null,"name":null,"osm_overlap_with_bdot":0.0,"roof_type_lod2":null,"state":null,"storeys":null},"type":"Feature"},{"geometry":{"coordinates":[[[[725524.25,582442.55],[725529.92,582442.31],[725530.52,582455.89],[725524.86,582456.13],[725524.25,582442.55]]]],"type":"MultiPolygon"},"id":"osm:way/327403126","properties":{"area_m2":77.1,"footprint_source":"osm","function":"yes","ground_z_evrf2007":null,"height_confidence":"low","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":6.0,"height_source":"default","id":"osm:way/327403126","is_roof_only":false,"lod2_eave_rel_m":null,"name":null,"osm_overlap_with_bdot":0.0,"roof_type_lod2":null,"state":null,"storeys":null},"type":"Feature"},{"geometry":{"coordinates":[[[[725763.96,582626.01],[725773.87,582622.95],[725776.27,582630.71],[725766.36,582633.77],[725763.96,582626.01]]]],"type":"MultiPolygon"},"id":"osm:way/327403138","properties":{"area_m2":84.2,"footprint_source":"osm","function":"yes","ground_z_evrf2007":null,"height_confidence":"low","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":6.0,"height_source":"default","id":"osm:way/327403138","is_roof_only":false,"lod2_eave_rel_m":null,"name":null,"osm_overlap_with_bdot":0.0,"roof_type_lod2":null,"state":null,"storeys":null},"type":"Feature"},{"geometry":{"coordinates":[[[[725520.26,582489.34],[725528.51,582488.38],[725529.3,582495.18],[725521.04,582496.13],[725520.26,582489.34]]]],"type":"MultiPolygon"},"id":"osm:way/327403146","properties":{"area_m2":56.9,"footprint_source":"osm","function":"yes","ground_z_evrf2007":null,"height_confidence":"low","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":6.0,"height_source":"default","id":"osm:way/327403146","is_roof_only":false,"lod2_eave_rel_m":null,"name":null,"osm_overlap_with_bdot":0.0,"roof_type_lod2":null,"state":null,"storeys":null},"type":"Feature"},{"geometry":{"coordinates":[[[[725058.97,582861.82],[725064.44,582860.65],[725067.68,582875.69],[725062.21,582876.89],[725058.97,582861.82]]]],"type":"MultiPolygon"},"id":"osm:way/480929403","properties":{"area_m2":86.2,"footprint_source":"osm","function":"yes","ground_z_evrf2007":null,"height_confidence":"low","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":6.0,"height_source":"default","id":"osm:way/480929403","is_roof_only":false,"lod2_eave_rel_m":null,"name":null,"osm_overlap_with_bdot":0.0,"roof_type_lod2":null,"state":null,"storeys":null},"type":"Feature"}],"name":"buildings","sources":{"citygml_srs":{"lod1":["urn:ogc:def:crs,crs:EPSG::2180,crs:EPSG::9651"],"lod2":["urn:ogc:def:crs,crs:EPSG::2180,crs:PL-KRON86-NH"]},"footprints":"gugik-bdot10k-2014","heights":["gugik-lod1-2024-2014","gugik-lod2-2017-2014"],"osm_only":"osm-geofabrik-podlaskie"},"type":"FeatureCollection"}
 diff --git a/Data/Regions/s8-zambrow-17/generated/control_cameras.json b/Data/Regions/s8-zambrow-17/generated/control_cameras.json
 new file mode 100644
 index 000000000..e421a0602
@@ -163,10 +139,10 @@ index 000000000..e421a0602
 +}
 diff --git a/Data/Regions/s8-zambrow-17/generated/far_field_qa.json b/Data/Regions/s8-zambrow-17/generated/far_field_qa.json
 new file mode 100644
-index 000000000..a746c73c7
+index 000000000..b95e3baf0
 --- /dev/null
 +++ b/Data/Regions/s8-zambrow-17/generated/far_field_qa.json
-@@ -0,0 +1,300 @@
+@@ -0,0 +1,306 @@
 +{
 +  "appearance_policy": {
 +    "classification": "declared function; height alone does not imply an energy plant",
@@ -252,7 +228,7 @@ index 000000000..a746c73c7
 +  "schema": "truck-sim-pl/far-field-qa/1",
 +  "streaming_building_policy": {
 +    "check_source_and_compressed_footprint": true,
-+    "excluded_buildings": 404,
++    "excluded_buildings": 415,
 +    "inputs_sha256": {
 +      "Data/Regions/bialystok-bacieczki-lence/route_start.json": "16949f6e44c714b56bf6aa73cf6a24f520d4ff32fe55d6f9b3210f74a56a7b89",
 +      "Data/Regions/bialystok-bojary/route_start.json": "59956efc261e8fd964160d5c72b23b2a9c2bbf9c2c8d2a98a8ac0543b8092f96",
@@ -267,6 +243,8 @@ index 000000000..a746c73c7
 +      "Data/Regions/bialystok-porosly/route_start.json": "e438ed35341570678912e9c6aec05fd41f0b5311adad3a8b76d664707a30ffa2",
 +      "Data/Regions/bialystok-starosielce-zachod/route_start.json": "bf7d2ccdefe4b2940ae237619925e4db66794b34bf7f31998edf025c84e527d2",
 +      "Data/Regions/bialystok-wygoda/route_start.json": "126695bf146d1748c09ffabe853a06daa534797cae15fbc8d178eb4ae64e1e84",
++      "Data/Regions/dk19-sokolka-02/route_start.json": "978cd8c3e9df8a3a0d1878f9c43257ef1721e8ea7b46cb4da0f61ea30b900aba",
++      "Data/Regions/dk19-sokolka-03/route_start.json": "3dc0fda32cc9644e21cd80a406de25f42460691233a892dc0fe82fca7796f359",
 +      "Data/Regions/dk65-01/route_start.json": "6a3c8e49089816fc22947ff7b3dd53fc47a4fb127648aa118ae0c8e8e67de2e2",
 +      "Data/Regions/dk65-02/route_start.json": "b957b1fd8a1c1a55934f3335d29c4f8fe9acadb97704ad4a3cae8a10dda0b470",
 +      "Data/Regions/dk65-03/route_start.json": "19089c3524921719a2533b1eaa489b3a7e616b010780d0f20078647e4c14e59e",
@@ -308,6 +286,7 @@ index 000000000..a746c73c7
 +      "Data/Regions/dw671-tykocin-08/route_start.json": "74b111957f69f0b56cefdc46ae6c31c6d6caff47719ca9ee76800865d7f4d4cf",
 +      "Data/Regions/dw671-tykocin-09/route_start.json": "099ece93e79a54cab767129a5f13f35d0e4f334d5e6f183a04e1ab63172f7f59",
 +      "Data/Regions/dw676-suprasl-01/route_start.json": "3973bf01a08fa3ea933577f8ab2b3d68a0a4ad80d0e0f3094a0fba03875073c4",
++      "Data/Regions/dw676-suprasl-08/route_start.json": "0b136372708dc336560b298a5bb08f5e5e2cd1b62d39d63fa5be7a96e28db455",
 +      "Data/Regions/dw678-01/route_start.json": "a63c2498c25b7956e41300227d1c456f88faaa6818557ed2f32efee1bdeaa5a9",
 +      "Data/Regions/dw678-02/route_start.json": "afd13b20a3591fda72ebfd52095fa38b4b7ae3fda37cc877880772462df6c6cd",
 +      "Data/Regions/dw678-03/route_start.json": "5c8fa022af54b59f2cf3a9bffda44a4c1da452b403f3a90f877f208d366bb160",
@@ -338,11 +317,14 @@ index 000000000..a746c73c7
 +      "Data/Regions/s8-10/route_start.json": "ca3d3c8b0b824548ae8bf7e4769c04109db12d2a96bcb2921ac1a7c0598e6684",
 +      "Data/Regions/s8-11/route_start.json": "618a2e7ee798292abea02a3f7b1d050a973fec0d2b9c43b62104f5f5d2378efb",
 +      "Data/Regions/s8-12/route_start.json": "b0aa215b82c659269c39157bd15a347dd256b1f868c2a33cfc944f5b300b83e1",
++      "Data/Regions/s8-zambrow-16/route_start.json": "cc7f2fcff4ddc205e0176f1e1b8c190ea87ad929b1bd71cef96d4d475e39bdb7",
++      "Data/Regions/s8-zambrow-17/route_start.json": "bf16cffdc0d7a456aa8219d3de94e4d91b7e8bc58d1ee3622fa9d9f77d52e260",
++      "Data/Regions/s8-zambrow-18/route_start.json": "cf07f2d4baebec68f50a59be7eb53830b4eba60c3c53ddeb517e274964b91ed6",
 +      "Data/Regions/tykocin/route_start.json": "ea852e83d62a77c0b39b5ded098d4eecfc1e8b01d1a7193f794be1ed94856d7b",
 +      "tools/worldgen/regions.py": "22e9e9408d70d873fd32e5202cef8c03bd1ae32f85f3f4d324f7a3fea3b0c5dd"
 +    },
 +    "reserve_all_registered_tiles": true,
-+    "retained_buildings": 619,
++    "retained_buildings": 608,
 +    "route_clearance_m": 400.0,
 +    "schema": "far-field-building-ownership/1",
 +    "source_buildings": 1023,
@@ -350,7 +332,7 @@ index 000000000..a746c73c7
 +  },
 +  "tiers": {
 +    "High": {
-+      "bytes": 3334820,
++      "bytes": 3322592,
 +      "file": "Data/raw/derived/s8-zambrow-17/world/far_field.glb",
 +      "power_lod": {
 +        "pylons": 20,
@@ -360,12 +342,12 @@ index 000000000..a746c73c7
 +      "sectors": {
 +        "far_east": {
 +          "by_material": {
-+            "far_field_buildings": 2353,
++            "far_field_buildings": 2235,
 +            "forest_edge_mixed_far_atlas": 12728
 +          },
 +          "submeshes": 2,
-+          "triangles": 15081,
-+          "vertices": 22363
++          "triangles": 14963,
++          "vertices": 22123
 +        },
 +        "far_north": {
 +          "by_material": {
@@ -395,7 +377,7 @@ index 000000000..a746c73c7
 +          "vertices": 11791
 +        }
 +      },
-+      "sha256": "3c8592364a28e98c7c48c8f527fd19934069fccc58399ce84c0903c8b3ec0018",
++      "sha256": "dc63ca1b1d941be9f3c623dbe950a563b0065b4eb613d8ba963ac15b5cc14867",
 +      "skyline": {
 +        "landmark_stack_proxies": [],
 +        "min_building_h_m": 24.0,
@@ -404,11 +386,11 @@ index 000000000..a746c73c7
 +        "submeshes": 0,
 +        "triangles": 0
 +      },
-+      "total_triangles": 48521,
-+      "total_vertices": 72221
++      "total_triangles": 48403,
++      "total_vertices": 71981
 +    },
 +    "Low": {
-+      "bytes": 317644,
++      "bytes": 315544,
 +      "file": "Data/raw/derived/s8-zambrow-17/world/far_field.low.glb",
 +      "power_lod": {
 +        "pylons": 0,
@@ -418,12 +400,12 @@ index 000000000..a746c73c7
 +      "sectors": {
 +        "far_east": {
 +          "by_material": {
-+            "far_field_buildings": 196,
++            "far_field_buildings": 170,
 +            "forest_edge_mixed_far_atlas": 1444
 +          },
 +          "submeshes": 2,
-+          "triangles": 1640,
-+          "vertices": 2238
++          "triangles": 1614,
++          "vertices": 2184
 +        },
 +        "far_north": {
 +          "by_material": {
@@ -453,7 +435,7 @@ index 000000000..a746c73c7
 +          "vertices": 1772
 +        }
 +      },
-+      "sha256": "1b56788b914f6cebc788ef1e632175f1c574f77a7248bfe09123e069ea202571",
++      "sha256": "e4ee45d5f7d6c0cad75c68459d3c7a155e4e04793a470a8ceb8504bc7ecc960b",
 +      "skyline": {
 +        "landmark_stack_proxies": [],
 +        "min_building_h_m": 24.0,
@@ -462,8 +444,8 @@ index 000000000..a746c73c7
 +        "submeshes": 0,
 +        "triangles": 0
 +      },
-+      "total_triangles": 5954,
-+      "total_vertices": 8212
++      "total_triangles": 5928,
++      "total_vertices": 8158
 +    }
 +  }
 +}
@@ -626,17 +608,80 @@ index 000000000..205f67fa9
 +{"bbox":[723723.0,580863.0,725771.0,582911.0],"crs":"EPSG:2180","license":{"osm":"ODbL 1.0, © OpenStreetMap contributors"},"margin_m":100.0,"osm":{"nodes":[{"osm_node":3092777226,"tags":{"crossing:barrier":"no","railway":"level_crossing","ref":"036 051 880"},"xy":[725802.78,580860.43]},{"osm_node":3092777241,"tags":{"crossing:barrier":"no","railway":"level_crossing","ref":"036 049 873"},"xy":[723872.62,580948.32]},{"osm_node":11876596580,"tags":{"railway":"milestone"},"xy":[724981.1,580882.53]},{"osm_node":11876596581,"tags":{"railway":"milestone"},"xy":[723997.78,580928.98]}],"ways":[{"coords":[[723623.0,580986.99],[724613.52,580833.84],[724655.98,580828.29],[724687.46,580826.16],[724719.66,580825.28],[724747.03,580826.06],[724771.05,580827.38],[724810.56,580831.69],[724846.26,580838.28],[724872.06,580844.2],[724905.92,580853.35],[724939.58,580865.17],[724967.42,580876.34],[725025.7,580902.67],[725107.48,580940.08],[725143.41,580955.84],[725169.0,580966.32],[725198.67,580976.85],[725226.24,580984.98],[725256.08,580992.61],[725282.53,580997.79],[725311.08,581002.36],[725339.58,581005.35],[725370.66,581007.47],[725402.02,581007.94],[725432.37,581006.83],[725471.37,581003.47],[725504.35,580998.52],[725533.88,580992.88],[725557.54,580987.1],[725581.11,580980.24],[725606.2,580971.94],[725631.73,580962.36],[725679.23,580941.23],[725705.95,580927.11],[725731.08,580912.22],[725781.7,580877.17],[725802.78,580860.43],[725833.46,580834.9],[725855.63,580812.61],[725871.0,580793.68]],"osm_way":672037204,"part":0,"tags":{"electrified":"no","gauge":"1435","maxspeed":"80","railway":"rail","railway:track_ref":"1","ref":"36","usage":"branch"}}]},"provenance":{"file":"podlaskie-261108.osm.pbf","manifest":"Data/SourceManifests/osm-geofabrik-podlaskie.json","source":"osm-pbf"},"schema":"truck-sim-pl/rail-sources/1"}
 diff --git a/Data/Regions/s8-zambrow-17/generated/road_consistency_qa.json b/Data/Regions/s8-zambrow-17/generated/road_consistency_qa.json
 new file mode 100644
-index 000000000..a1b7e8144
+index 000000000..6000403e2
 --- /dev/null
 +++ b/Data/Regions/s8-zambrow-17/generated/road_consistency_qa.json
-@@ -0,0 +1,118 @@
+@@ -0,0 +1,142 @@
 +{
 + "by_kind": {
 +  "lane_blind_end": 1,
 +  "marking_off_carriageway": 1,
-+  "obstacle_in_lane": 3
++  "obstacle_in_lane": 4
 + },
 + "cases": [
++  {
++   "chain": "c:w372723840:3762724654-3762724653",
++   "e": 1023.9,
++   "junction": null,
++   "kind": "marking_off_carriageway",
++   "lat": 53.0457535,
++   "lon": 22.3692828,
++   "n": -983.31,
++   "on_route": true,
++   "osm_ways": [
++    372723840
++   ],
++   "surface": "none",
++   "what": "P-7b"
++  },
++  {
++   "chain": "c:w372723840:3762724654-3762724653",
++   "e": 969.85,
++   "junction": null,
++   "kind": "obstacle_in_lane",
++   "lane": 0,
++   "lat": 53.0454125,
++   "lon": 22.3684493,
++   "n": -1023.83,
++   "on_route": true,
++   "osm_ways": [
++    372723840
++   ],
++   "s": 0.5,
++   "what": "none"
++  },
++  {
++   "chain": "c:w372723840:3762724654-3762724653",
++   "e": 972.46,
++   "junction": null,
++   "kind": "obstacle_in_lane",
++   "lane": 0,
++   "lat": 53.0454116,
++   "lon": 22.3684881,
++   "n": -1023.81,
++   "on_route": true,
++   "osm_ways": [
++    372723840
++   ],
++   "s": 2.5,
++   "what": "none"
++  },
++  {
++   "chain": "c:w372723840:3762724654-3762724653",
++   "e": 1023.9,
++   "junction": null,
++   "kind": "obstacle_in_lane",
++   "lane": 0,
++   "lat": 53.0457613,
++   "lon": 22.3692834,
++   "n": -982.43,
++   "on_route": true,
++   "osm_ways": [
++    372723840
++   ],
++   "s": 68.5,
++   "what": "none"
++  },
 +  {
 +   "chain": "c:w1353652543:1130438221-12526244138",
 +   "dist_from_stop_m": 13.7,
@@ -659,72 +704,28 @@ index 000000000..a1b7e8144
 +   "what": "kerb"
 +  },
 +  {
-+   "chain": "c:w372723840:3762724654-3762724653",
-+   "e": 1023.9,
-+   "junction": null,
-+   "kind": "marking_off_carriageway",
-+   "lat": 53.0457535,
-+   "lon": 22.3692828,
-+   "n": -983.31,
-+   "on_route": false,
-+   "osm_ways": [
-+    372723840
-+   ],
-+   "surface": "none",
-+   "what": "P-7b"
-+  },
-+  {
-+   "chain": "c:w372723840:3762724654-3762724653",
-+   "e": 969.85,
++   "chain": "c:w1195195098:6455363252-11093053540",
++   "e": 926.35,
 +   "junction": null,
 +   "kind": "obstacle_in_lane",
 +   "lane": 0,
-+   "lat": 53.0454125,
-+   "lon": 22.3684493,
-+   "n": -1023.83,
++   "lat": 53.0454298,
++   "lon": 22.3678013,
++   "n": -1023.96,
 +   "on_route": false,
 +   "osm_ways": [
-+    372723840
++    1195195098
 +   ],
 +   "s": 0.5,
 +   "what": "none"
-+  },
-+  {
-+   "chain": "c:w372723840:3762724654-3762724653",
-+   "e": 972.46,
-+   "junction": null,
-+   "kind": "obstacle_in_lane",
-+   "lane": 0,
-+   "lat": 53.0454116,
-+   "lon": 22.3684881,
-+   "n": -1023.81,
-+   "on_route": false,
-+   "osm_ways": [
-+    372723840
-+   ],
-+   "s": 2.5,
-+   "what": "none"
-+  },
-+  {
-+   "chain": "c:w372723840:3762724654-3762724653",
-+   "e": 1023.9,
-+   "junction": null,
-+   "kind": "obstacle_in_lane",
-+   "lane": 0,
-+   "lat": 53.0457613,
-+   "lon": 22.3692834,
-+   "n": -982.43,
-+   "on_route": false,
-+   "osm_ways": [
-+    372723840
-+   ],
-+   "s": 68.5,
-+   "what": "none"
 +  }
 + ],
-+ "count": 5,
++ "count": 6,
 + "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
-+ "on_route": {},
++ "on_route": {
++  "marking_off_carriageway": 1,
++  "obstacle_in_lane": 3
++ },
 + "params": {
 +  "dz_m": 0.8,
 +  "kerb_ring_m": 0.3,
@@ -737,23 +738,28 @@ index 000000000..a1b7e8144
 + },
 + "region": "s8-zambrow-17",
 + "route_band_m": 30.0,
-+ "route_segments_s_m": null,
++ "route_segments_s_m": [
++  [
++   0.0,
++   70.0
++  ]
++ ],
 + "schema": "truck-sim-pl/road-consistency-qa/1",
 + "stats": {
 +  "approach_lanes": 21,
 +  "kerb_tris": 8950,
 +  "lane_samples": 9972,
-+  "lane_samples_beyond_tile": 42,
++  "lane_samples_beyond_tile": 41,
 +  "marking_tris": 239,
 +  "props_checked": 112
 + }
 +}
 diff --git a/Data/Regions/s8-zambrow-17/generated/roads_qa.json b/Data/Regions/s8-zambrow-17/generated/roads_qa.json
 new file mode 100644
-index 000000000..a25ed91f9
+index 000000000..dd5c36841
 --- /dev/null
 +++ b/Data/Regions/s8-zambrow-17/generated/roads_qa.json
-@@ -0,0 +1,596 @@
+@@ -0,0 +1,609 @@
 +{
 + "chains": [
 +  {
@@ -953,7 +959,7 @@ index 000000000..a25ed91f9
 +   "lanes": [
 +    2
 +   ],
-+   "length_m": 52.1,
++   "length_m": 52.2,
 +   "max_grade": 0.0878,
 +   "overrides": [],
 +   "profile_rms_vs_nmt_m": 0.254,
@@ -1278,7 +1284,7 @@ index 000000000..a25ed91f9
 +   }
 +  },
 +  "emergency_signal_junctions": [],
-+  "footprint_nodes": 28596,
++  "footprint_nodes": 28587,
 +  "fork_abreast": [],
 +  "fork_shifts": [],
 +  "fork_tapers": [],
@@ -1329,7 +1335,20 @@ index 000000000..a25ed91f9
 +   "in_chain_ramps": 0,
 +   "seam_sides": 0
 +  },
-+  "seam_tapers": [],
++  "seam_tapers": [
++   {
++    "axis_offset_m": 0.25,
++    "chain": "c:w1195195098:6455363252-11093053540",
++    "end": "a",
++    "in_tile_m": 12.5,
++    "length_m": 25.0,
++    "neighbour": "s8-zambrow-18",
++    "step_m": 0.25,
++    "width_other": 5.5,
++    "width_own": 5.5,
++    "width_seam": 5.5
++   }
++  ],
 +  "sides_on_carriageway_culled": {
 +   "kerb_tris": 0,
 +   "parts": 0,
@@ -1352,7 +1371,7 @@ index 000000000..a25ed91f9
 +}
 diff --git a/Data/Regions/s8-zambrow-17/generated/streetscape_qa.json b/Data/Regions/s8-zambrow-17/generated/streetscape_qa.json
 new file mode 100644
-index 000000000..dbd528402
+index 000000000..18cd3fdb6
 --- /dev/null
 +++ b/Data/Regions/s8-zambrow-17/generated/streetscape_qa.json
 @@ -0,0 +1,3560 @@
@@ -3926,8 +3945,8 @@ index 000000000..dbd528402
 +    "materials": 35,
 +    "trees": 717,
 +    "tris_forest_hlod": 527,
-+    "tris_high_static": 143554,
-+    "tris_low_static": 40042
++    "tris_high_static": 143538,
++    "tris_low_static": 40026
 +   },
 +   {
 +    "chunk": "5_1",
@@ -4007,8 +4026,8 @@ index 000000000..dbd528402
 +    "materials": 32,
 +    "trees": 89,
 +    "tris_forest_hlod": 51,
-+    "tris_high_static": 140696,
-+    "tris_low_static": 38503
++    "tris_high_static": 140692,
++    "tris_low_static": 38499
 +   },
 +   {
 +    "chunk": "6_2",
@@ -4079,8 +4098,8 @@ index 000000000..dbd528402
 +    "materials": 44,
 +    "trees": 377,
 +    "tris_forest_hlod": 350,
-+    "tris_high_static": 154760,
-+    "tris_low_static": 47192
++    "tris_high_static": 154758,
++    "tris_low_static": 47190
 +   },
 +   {
 +    "chunk": "7_2",
@@ -4097,8 +4116,8 @@ index 000000000..dbd528402
 +    "materials": 30,
 +    "trees": 900,
 +    "tris_forest_hlod": 566,
-+    "tris_high_static": 140658,
-+    "tris_low_static": 37849
++    "tris_high_static": 140661,
++    "tris_low_static": 37852
 +   },
 +   {
 +    "chunk": "7_4",
@@ -4129,12 +4148,12 @@ index 000000000..dbd528402
 +   },
 +   {
 +    "chunk": "7_7",
-+    "instances": 3962,
++    "instances": 3959,
 +    "materials": 42,
-+    "trees": 3948,
++    "trees": 3945,
 +    "tris_forest_hlod": 2144,
-+    "tris_high_static": 146408,
-+    "tris_low_static": 43339
++    "tris_high_static": 146403,
++    "tris_low_static": 43334
 +   }
 +  ]
 + },
@@ -4848,7 +4867,7 @@ index 000000000..dbd528402
 +   "b_mean_before": 0.6237,
 +   "b_std_after": 0.2264,
 +   "b_std_before": 0.2618,
-+   "cells_m2": 3034517,
++   "cells_m2": 3034515,
 +   "encoding": "COLOR_0.b flag (0.00 grassland, 1.00 arable), mosaic per pixel (ADR 0298 / 0334 r3)",
 +   "garden_b_mean_after": 0.2703,
 +   "garden_b_mean_before": 0.6024,
@@ -4868,7 +4887,7 @@ index 000000000..dbd528402
 +   "applied": [],
 +   "stale": []
 +  },
-+  "forest_floor": 9264,
++  "forest_floor": 9261,
 +  "forest_hlod": {
 +   "cell_m": 64.0,
 +   "cells": 320,
@@ -4904,7 +4923,7 @@ index 000000000..dbd528402
 +   "tree_alder": 1616,
 +   "tree_birch": 5768,
 +   "tree_birchyoung": 4583,
-+   "tree_floor": 9264,
++   "tree_floor": 9261,
 +   "tree_linden": 1256,
 +   "tree_maple": 2916,
 +   "tree_oak": 7,
@@ -4956,7 +4975,7 @@ index 000000000..0bad9566c
 +}
 diff --git a/Data/Regions/s8-zambrow-17/generated/world_manifest.json b/Data/Regions/s8-zambrow-17/generated/world_manifest.json
 new file mode 100644
-index 000000000..476d90f5d
+index 000000000..3d06640c4
 --- /dev/null
 +++ b/Data/Regions/s8-zambrow-17/generated/world_manifest.json
 @@ -0,0 +1,13274 @@
@@ -7928,7 +7947,7 @@ index 000000000..476d90f5d
 +    "z_max_evrf2007": 136.8,
 +    "z_min_evrf2007": 119.64
 +   },
-+   "bytes": 11499660,
++   "bytes": 11498872,
 +   "file": "Data/raw/derived/s8-zambrow-17/world/chunk_5_0.glb",
 +   "forest_cells": [
 +    {
@@ -7975,9 +7994,9 @@ index 000000000..476d90f5d
 +    "sha256": "5dbeb616727545723c098f840ad6bdb5e687936da86cf1b7f48c401ed945ea43"
 +   },
 +   "low": {
-+    "bytes": 5705052,
++    "bytes": 5704384,
 +    "file": "Data/raw/derived/s8-zambrow-17/world/chunk_5_0.low.glb",
-+    "sha256": "18ac9ee13091ff5c9fb5ad84705f7ef772761f613020af266716d3316ff0706b"
++    "sha256": "e50bc8b983bcd457e3e02a05142fe6a706eb605ae516306a5b704652f11f11d6"
 +   },
 +   "materials": [
 +    "brick_red",
@@ -8016,7 +8035,7 @@ index 000000000..476d90f5d
 +    "yard_gravel",
 +    "yard_paving"
 +   ],
-+   "sha256": "511927b6548f3f67a64e051fd3b0e0259de9832d4566ffd82a3ed7b91a311e04",
++   "sha256": "42a16c4828446027af83030592f5bbaaa1085fa17414006c28e139c5f16e7eeb",
 +   "triangles": {
 +    "banks": 17020,
 +    "banks_low": 0,
@@ -8024,11 +8043,11 @@ index 000000000..476d90f5d
 +    "buildings_lod1": 306,
 +    "forest_hlod": 527,
 +    "markings": 26,
-+    "plot_ground": 822,
++    "plot_ground": 806,
 +    "plots": 1234,
 +    "plots_low": 948,
 +    "road": 3480,
-+    "road_collision": 1582,
++    "road_collision": 1576,
 +    "terrain_lod0": 135836,
 +    "terrain_lod1": 34460,
 +    "terrain_lod2": 8704,
@@ -9064,7 +9083,7 @@ index 000000000..476d90f5d
 +    "z_max_evrf2007": 137.58,
 +    "z_min_evrf2007": 121.0
 +   },
-+   "bytes": 11528248,
++   "bytes": 11528080,
 +   "file": "Data/raw/derived/s8-zambrow-17/world/chunk_6_1.glb",
 +   "forest_cells": [
 +    {
@@ -9087,9 +9106,9 @@ index 000000000..476d90f5d
 +    "sha256": "a3ea23657873b0d3941f65663e4eef29955493209d9ed2d0ad612b55d81b0538"
 +   },
 +   "low": {
-+    "bytes": 5598036,
++    "bytes": 5597900,
 +    "file": "Data/raw/derived/s8-zambrow-17/world/chunk_6_1.low.glb",
-+    "sha256": "70e648be9953a9bbb74b7dc57755cdc29a1710191ca4804b689fee17f2a7538e"
++    "sha256": "1b16b669ea1caff34e34a2ed01356442b6caac9313d0490f4242fe61a847c565"
 +   },
 +   "materials": [
 +    "chimney_brick",
@@ -9125,7 +9144,7 @@ index 000000000..476d90f5d
 +    "window_sill",
 +    "yard_paving"
 +   ],
-+   "sha256": "19461faf6508ec302fd6fbf86cbc493eb683ccd8f5fc868cd9aabaa4b66d7251",
++   "sha256": "125610bb63ad778cfb51f796b2080af789a37d6948b3a935d544fba226be2e55",
 +   "triangles": {
 +    "banks": 20220,
 +    "banks_low": 0,
@@ -9133,7 +9152,7 @@ index 000000000..476d90f5d
 +    "buildings_lod1": 132,
 +    "forest_hlod": 51,
 +    "markings": 44,
-+    "plot_ground": 294,
++    "plot_ground": 290,
 +    "plots": 382,
 +    "plots_low": 332,
 +    "road": 3113,
@@ -10304,7 +10323,7 @@ index 000000000..476d90f5d
 +    "z_max_evrf2007": 139.61,
 +    "z_min_evrf2007": 121.0
 +   },
-+   "bytes": 10823736,
++   "bytes": 10823960,
 +   "file": "Data/raw/derived/s8-zambrow-17/world/chunk_7_1.glb",
 +   "forest_cells": [
 +    {
@@ -10339,9 +10358,9 @@ index 000000000..476d90f5d
 +    "sha256": "d8796a7be6bb1d76bc957134f6dbd74e0ff343e837deb93fe6925db8e23e14e5"
 +   },
 +   "low": {
-+    "bytes": 6008208,
++    "bytes": 6008416,
 +    "file": "Data/raw/derived/s8-zambrow-17/world/chunk_7_1.low.glb",
-+    "sha256": "3e8a4c0cc9c09b2527231e66a808313feebf2ef0fffac02182d4682ba28bec64"
++    "sha256": "499e0a50ad8bbaaa640acbcd574e05983cde96d7bfea47cb45244eb1b67c89ed"
 +   },
 +   "materials": [
 +    "brick_red",
@@ -10389,17 +10408,17 @@ index 000000000..476d90f5d
 +    "yard_gravel",
 +    "yard_paving"
 +   ],
-+   "sha256": "a44865f36f1ae22a5f75c1cc926250fbbb247a738ed6ce7c644c8b84db1f0173",
++   "sha256": "c560caabba996885ade18abe91645f41d5917c44ca7b47d1e4f516a68dae5185",
 +   "triangles": {
 +    "buildings": 6797,
 +    "buildings_lod1": 977,
 +    "forest_hlod": 350,
 +    "markings": 240,
-+    "plot_ground": 1973,
++    "plot_ground": 1971,
 +    "plots": 2026,
 +    "plots_low": 1654,
 +    "road": 7474,
-+    "road_collision": 3432,
++    "road_collision": 3438,
 +    "terrain_lod0": 136082,
 +    "terrain_lod1": 34706,
 +    "terrain_lod2": 8704,
@@ -10459,7 +10478,7 @@ index 000000000..476d90f5d
 +    "z_max_evrf2007": 148.31,
 +    "z_min_evrf2007": 125.86
 +   },
-+   "bytes": 9814588,
++   "bytes": 9814764,
 +   "file": "Data/raw/derived/s8-zambrow-17/world/chunk_7_3.glb",
 +   "forest_cells": [
 +    {
@@ -10530,9 +10549,9 @@ index 000000000..476d90f5d
 +    "sha256": "3f8a9839fc393b38c4aca8bee03edb5bcc348634a8211ca28f5b091f2396df47"
 +   },
 +   "low": {
-+    "bytes": 5606128,
++    "bytes": 5606280,
 +    "file": "Data/raw/derived/s8-zambrow-17/world/chunk_7_3.low.glb",
-+    "sha256": "541932fb6e5e7f44776515a78d59f0284856c86b333eb2990bce912d3e334700"
++    "sha256": "1d8a159e71bb088360ecaa176eac3d252553aa98ca92a5de6a21f6432a711638"
 +   },
 +   "materials": [
 +    "brick_red",
@@ -10566,18 +10585,18 @@ index 000000000..476d90f5d
 +    "window_sill",
 +    "yard_gravel"
 +   ],
-+   "sha256": "7d3ec2b63a36928065b798274bb82032bafec831bce78b89d2893a26619d4acf",
++   "sha256": "20d7cdfce64bbf78f1bcad3e577bb597f6276d47fe715902810fbcf7531a8fa5",
 +   "triangles": {
 +    "buildings": 1414,
 +    "buildings_lod1": 217,
 +    "forest_hlod": 566,
 +    "furniture": 460,
 +    "markings": 308,
-+    "plot_ground": 411,
++    "plot_ground": 414,
 +    "plots": 464,
 +    "plots_low": 228,
 +    "road": 2183,
-+    "road_collision": 1111,
++    "road_collision": 1112,
 +    "terrain_lod0": 135418,
 +    "terrain_lod1": 34042,
 +    "terrain_lod2": 8704,
@@ -10798,7 +10817,7 @@ index 000000000..476d90f5d
 +   "low": {
 +    "bytes": 952764,
 +    "file": "Data/raw/derived/s8-zambrow-17/world/chunk_7_4.low.glb",
-+    "sha256": "eb13407279e32f65a36ce8c37894c77bdaf18052c935ed4c09f811da2825c14c"
++    "sha256": "46fe6d79b090134e2063d7a11a72b0a1964d0565ba98b2141eb0fe5a316ec506"
 +   },
 +   "materials": [
 +    "collision_asphalt",
@@ -10810,7 +10829,7 @@ index 000000000..476d90f5d
 +    "road_asphalt",
 +    "terrain_grass"
 +   ],
-+   "sha256": "3e650f09cd35adf939e8aa0ff99126274a55a8d19401e2e069ad655df01ebbdb",
++   "sha256": "5ae7f962bf42c462b4b3d80593309702cbce65ace7d8068392ed2bb5e9ec7a16",
 +   "triangles": {
 +    "forest_hlod": 2771,
 +    "markings": 332,
@@ -11048,7 +11067,7 @@ index 000000000..476d90f5d
 +    "road_asphalt",
 +    "terrain_grass"
 +   ],
-+   "sha256": "3bc1df95e4dd7e2922d9254239120e04ea401c91c63037f7cbf56bb86075fafc",
++   "sha256": "33bccc8d6bdb6c87c7e7756edf6b0f493db0ebdc8ddb28f46f96025bc9efd04e",
 +   "triangles": {
 +    "forest_hlod": 2833,
 +    "markings": 209,
@@ -11262,7 +11281,7 @@ index 000000000..476d90f5d
 +   "low": {
 +    "bytes": 5835496,
 +    "file": "Data/raw/derived/s8-zambrow-17/world/chunk_7_6.low.glb",
-+    "sha256": "29b3c38db35a809a03981fa41fbdfda2835b693dfe816594da2e8ca1622e2c52"
++    "sha256": "eeb0fdfd09fed6f661a81e81076a36ba71e2c6663dbcf710a91bf7f6f8ac9a5b"
 +   },
 +   "materials": [
 +    "chimney_brick",
@@ -11298,7 +11317,7 @@ index 000000000..476d90f5d
 +    "window_sill",
 +    "yard_paving"
 +   ],
-+   "sha256": "367547f6003bc1b30eae88ea29995d4f78a964e48f42acd9e648bbaa45a92370",
++   "sha256": "39f106b3d15533be9dd823f936040faf6eca2fc64db54ab01366f935f2abbcb3",
 +   "triangles": {
 +    "buildings": 780,
 +    "buildings_lod1": 105,
@@ -11324,7 +11343,7 @@ index 000000000..476d90f5d
 +    "z_max_evrf2007": 154.64,
 +    "z_min_evrf2007": 134.78
 +   },
-+   "bytes": 10456896,
++   "bytes": 10456696,
 +   "file": "Data/raw/derived/s8-zambrow-17/world/chunk_7_7.glb",
 +   "forest_cells": [
 +    {
@@ -11486,14 +11505,14 @@ index 000000000..476d90f5d
 +   ],
 +   "id": "7_7",
 +   "instances": {
-+    "count": 3962,
++    "count": 3959,
 +    "file": "Data/raw/derived/s8-zambrow-17/world/instances_7_7.json",
-+    "sha256": "35942f9ae94d226109166c8ec0174d2eeac76e6369704f06a4dca1f0955a378f"
++    "sha256": "b1f24ed93e4d54571589fd9ac7dfbf0f8574e6472b199de2ce2fbe7a67728110"
 +   },
 +   "low": {
-+    "bytes": 5948688,
++    "bytes": 5948520,
 +    "file": "Data/raw/derived/s8-zambrow-17/world/chunk_7_7.low.glb",
-+    "sha256": "16ca88f734087909066f3571475e86a23dfb626c4162fee549818302a8f3aae7"
++    "sha256": "e6ffbb3b61c43d87baffd0d23c7b1e32d87f66e811715e025f2a990aaf56f60c"
 +   },
 +   "materials": [
 +    "barrier_steel",
@@ -11539,21 +11558,21 @@ index 000000000..476d90f5d
 +    "wire",
 +    "yard_gravel"
 +   ],
-+   "sha256": "2bd4cbb05aa651a8e69ae2cf11abc4559f677cf888a3140eddd061eff2d5aae6",
++   "sha256": "1ef519a6fde95de8624b76baecf383d3d75232bc3033cbb22cf6963c3ecdb9da",
 +   "triangles": {
 +    "bridge": 3732,
 +    "buildings": 1724,
 +    "buildings_lod1": 265,
 +    "forest_hlod": 2144,
 +    "markings": 471,
-+    "plot_ground": 266,
++    "plot_ground": 261,
 +    "plots": 658,
 +    "plots_low": 424,
 +    "rail_lod0": 3837,
 +    "rail_lod1": 513,
 +    "rail_lod2": 28,
 +    "road": 3675,
-+    "road_collision": 2762,
++    "road_collision": 2759,
 +    "terrain_lod0": 135774,
 +    "terrain_lod1": 34398,
 +    "terrain_lod2": 8704,
@@ -11564,7 +11583,7 @@ index 000000000..476d90f5d
 + ],
 + "far_field": {
 +  "High": {
-+   "bytes": 3334820,
++   "bytes": 3322592,
 +   "file": "Data/raw/derived/s8-zambrow-17/world/far_field.glb",
 +   "power_lod": {
 +    "pylons": 20,
@@ -11574,12 +11593,12 @@ index 000000000..476d90f5d
 +   "sectors": {
 +    "far_east": {
 +     "by_material": {
-+      "far_field_buildings": 2353,
++      "far_field_buildings": 2235,
 +      "forest_edge_mixed_far_atlas": 12728
 +     },
 +     "submeshes": 2,
-+     "triangles": 15081,
-+     "vertices": 22363
++     "triangles": 14963,
++     "vertices": 22123
 +    },
 +    "far_north": {
 +     "by_material": {
@@ -11609,7 +11628,7 @@ index 000000000..476d90f5d
 +     "vertices": 11791
 +    }
 +   },
-+   "sha256": "3c8592364a28e98c7c48c8f527fd19934069fccc58399ce84c0903c8b3ec0018",
++   "sha256": "dc63ca1b1d941be9f3c623dbe950a563b0065b4eb613d8ba963ac15b5cc14867",
 +   "skyline": {
 +    "landmark_stack_proxies": [],
 +    "min_building_h_m": 24.0,
@@ -11618,11 +11637,11 @@ index 000000000..476d90f5d
 +    "submeshes": 0,
 +    "triangles": 0
 +   },
-+   "total_triangles": 48521,
-+   "total_vertices": 72221
++   "total_triangles": 48403,
++   "total_vertices": 71981
 +  },
 +  "Low": {
-+   "bytes": 317644,
++   "bytes": 315544,
 +   "file": "Data/raw/derived/s8-zambrow-17/world/far_field.low.glb",
 +   "power_lod": {
 +    "pylons": 0,
@@ -11632,12 +11651,12 @@ index 000000000..476d90f5d
 +   "sectors": {
 +    "far_east": {
 +     "by_material": {
-+      "far_field_buildings": 196,
++      "far_field_buildings": 170,
 +      "forest_edge_mixed_far_atlas": 1444
 +     },
 +     "submeshes": 2,
-+     "triangles": 1640,
-+     "vertices": 2238
++     "triangles": 1614,
++     "vertices": 2184
 +    },
 +    "far_north": {
 +     "by_material": {
@@ -11667,7 +11686,7 @@ index 000000000..476d90f5d
 +     "vertices": 1772
 +    }
 +   },
-+   "sha256": "1b56788b914f6cebc788ef1e632175f1c574f77a7248bfe09123e069ea202571",
++   "sha256": "e4ee45d5f7d6c0cad75c68459d3c7a155e4e04793a470a8ceb8504bc7ecc960b",
 +   "skyline": {
 +    "landmark_stack_proxies": [],
 +    "min_building_h_m": 24.0,
@@ -11676,8 +11695,8 @@ index 000000000..476d90f5d
 +    "submeshes": 0,
 +    "triangles": 0
 +   },
-+   "total_triangles": 5954,
-+   "total_vertices": 8212
++   "total_triangles": 5928,
++   "total_vertices": 8158
 +  }
 + },
 + "field_crops": {
@@ -18233,173 +18252,4 @@ index 000000000..476d90f5d
 +  "sections": 0,
 +  "triangles": 0
 + }
-+}
-diff --git a/Data/Regions/s8-zambrow-17/ortho.json b/Data/Regions/s8-zambrow-17/ortho.json
-new file mode 100644
-index 000000000..c4811a9a4
---- /dev/null
-+++ b/Data/Regions/s8-zambrow-17/ortho.json
-@@ -0,0 +1,31 @@
-+{
-+ "bounds": [
-+  723723.0,
-+  580863.0,
-+  725771.0,
-+  582911.0
-+ ],
-+ "file": "Data/raw/derived/s8-zambrow-17/ortho_0p25m.tif",
-+ "in_git": false,
-+ "res_m": 0.25,
-+ "sha256": "60e0e9472228680bfccf2aed0c4bbb8b5c625726caf3eaabc12f9c4a8897faed",
-+ "size_px": [
-+  8192,
-+  8192
-+ ],
-+ "source_crs": [
-+  "EPSG:2180"
-+ ],
-+ "source_manifest": "wave-offline-orto-s8-zambrow-17",
-+ "source_mask": {
-+  "missing_pixels": 0,
-+  "total_pixels": 67108864
-+ },
-+ "source_res_m": [
-+  [
-+   0.25,
-+   0.25
-+  ]
-+ ],
-+ "use": "visual reference + alignment QA only (docs/05 §3); never a game texture"
-+}
-diff --git a/Data/Regions/s8-zambrow-17/region.yaml b/Data/Regions/s8-zambrow-17/region.yaml
-index b1566c2f3..94a39f942 100644
---- a/Data/Regions/s8-zambrow-17/region.yaml
-+++ b/Data/Regions/s8-zambrow-17/region.yaml
-@@ -2,7 +2,6 @@ id: s8-zambrow-17
- title: S8 Jeżewo – Zambrów, odcinek 17
- status: WORKING_ASSUMPTION (etap 8, ADR 0203, komórka (-26,-7))
- candidate: S8_etap8
--definition_only: true
- crs:
-   horizontal: EPSG:2180 (ETRF2000-PL / CS92)
-   vertical: PL-EVRF2007-NH (EPSG:9651)
-@@ -12,24 +11,62 @@ bbox:
-   ymin: 580863.0
-   xmax: 725771.0
-   ymax: 582911.0
--  width_m: 2048
--  height_m: 2048
-+  width_m: 2048.0
-+  height_m: 2048.0
- origin:
-   x: 724747.0
-   y: 581887.0
--  z: null
--  note: UNVERIFIED — rzędną wyznaczy build_region z NMT
-+  z: 138.95
-+  note: 'floating-origin anchor: Unity (0,0,0) = this point; z = NMT height at the point (EVRF2007)'
- teryt_powiat: '2014'
--products: {}
--big_products_not_in_git: []
-+products:
-+  buildings.geojson: Data/Regions/s8-zambrow-17/buildings.geojson
-+  ortho.json: Data/Regions/s8-zambrow-17/ortho.json
-+  roads.graph.json: Data/Regions/s8-zambrow-17/roads.graph.json
-+  terrain.json: Data/Regions/s8-zambrow-17/terrain.json
-+big_products_not_in_git:
-+- Data/raw/derived/s8-zambrow-17/heightmap_2049.r16
-+- Data/raw/derived/s8-zambrow-17/ortho_0p25m.tif
- sources:
- - id: osm-geofabrik-podlaskie
-   license: ODbL 1.0
-   attribution: © OpenStreetMap contributors
-   manifest: Data/SourceManifests/osm-geofabrik-podlaskie.json
--  manifest_sha256: 3a63ebb442f2e09904c18a62cbf1eec9bce2fccf8c8d0dfd6264bef37843b3c0
-+  manifest_sha256: dc6d5828b063d6b395b7b071e0a4674d61ce74649bcc739ed5ef375374684a90
-+- id: wave-offline-nmt-s8-zambrow-17
-+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
-+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
-+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
-+  manifest: Data/SourceManifests/wave-offline-nmt-s8-zambrow-17.json
-+  manifest_sha256: 991335e457dd6f1fc7e9f6501634b01923ce9ed5aa6428e279d00e4525affd06
-+- id: wave-offline-orto-s8-zambrow-17
-+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
-+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
-+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
-+  manifest: Data/SourceManifests/wave-offline-orto-s8-zambrow-17.json
-+  manifest_sha256: 0388902430ad1b0c4a486aae78efd30419ec24465714a1adc2d786bd65229edc
-+- id: gugik-bdot10k-2014
-+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
-+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
-+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
-+  manifest: Data/SourceManifests/gugik-bdot10k-2014.json
-+  manifest_sha256: 7ee078db9c86b2984a7d243685133f8aa6214ec81db31da85b0f7dfc3e37e5c1
-+- id: gugik-lod1-2024-2014
-+  license: 'CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: ''dostępne
-+    bezpłatnie i możliwe do dowolnego wykorzystania'''
-+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0'
-+  manifest: Data/SourceManifests/gugik-lod1-2024-2014.json
-+  manifest_sha256: 14765c234ce44daed29a0460f44706a14899b5c76c9b3a85b399aedea6c4ee3e
-+- id: gugik-lod2-2017-2014
-+  license: 'CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: ''dostępne
-+    bezpłatnie i możliwe do dowolnego wykorzystania'''
-+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0'
-+  manifest: Data/SourceManifests/gugik-lod2-2017-2014.json
-+  manifest_sha256: 22c77fb146cc14a181131aa59944c67d8ea73f24a78ac832cdd6e71077041ca2
- rebuild:
--- wgpy.cmd tools/worldgen/ingest.py --region s8-zambrow-17
--- wgpy.cmd tools/worldgen/build_region.py --region s8-zambrow-17 --offline-index
-+- uv run --project tools/worldgen tools/worldgen/ingest.py --region s8-zambrow-17
-+- uv run --project tools/worldgen tools/worldgen/build_region.py --region s8-zambrow-17
- rail:
-   enabled: true
-+  sources: Data/Regions/s8-zambrow-17/generated/rail_sources.json
-+  note: OSM railway=rail + railway=level_crossing (ADR 0217)
-diff --git a/Data/Regions/s8-zambrow-17/roads.graph.json b/Data/Regions/s8-zambrow-17/roads.graph.json
-new file mode 100644
-index 000000000..69eb74193
---- /dev/null
-+++ b/Data/Regions/s8-zambrow-17/roads.graph.json
-@@ -0,0 +1 @@
-+{"bbox":[723723.0,580863.0,725771.0,582911.0],"crs":"EPSG:2180","edges":[{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"service"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"medium","src":"bdot10k","v":"ground"}},"bdot10k":{"dist_m":0.69,"klasa":"droga wewnętrzna","lokalny_id":"a071e3ed-357c-11ef-a7f3-480fcf3c9bd7","material":"grunt naturalny"},"clipped":false,"from":"n9604226291","geometry":[[725616.702,581228.847],[725642.088,581231.188],[725661.966,581232.312],[725675.625,581231.228],[725695.292,581224.7],[725718.446,581211.842]],"id":"w1043565434:9604226291-1130438221","length_m":106.313,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":1043565434,"to":"n1130438221"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"service"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"low","src":"default","v":"asphalt"}},"clipped":false,"from":"n9604226289","geometry":[[725621.328,581045.497],[725612.676,581045.48],[725597.591,581044.191],[725588.043,581043.364],[725578.264,581043.472],[725502.513,581056.555]],"id":"w1043565435:9604226289-9604226284","length_m":120.028,"low_confidence":["design_clearance_m","lanes","maxspeed","surface"],"osm_way":1043565435,"to":"n9604226284"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"service"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"low","src":"default","v":"asphalt"}},"clipped":false,"from":"n9604226289","geometry":[[725621.328,581045.497],[725622.244,581009.022]],"id":"w1043565436:9604226289-9604226290","length_m":36.486,"low_confidence":["design_clearance_m","lanes","maxspeed","surface"],"osm_way":1043565436,"to":"n9604226290"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"service"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"low","src":"default","v":"asphalt"}},"clipped":false,"from":"n9604226291","geometry":[[725616.702,581228.847],[725621.328,581045.497]],"id":"w1043565436:9604226291-9604226289","length_m":183.409,"low_confidence":["design_clearance_m","lanes","maxspeed","surface"],"osm_way":1043565436,"to":"n9604226289"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"service"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"service":{"conf":"high","src":"osm","v":"driveway"},"surface":{"conf":"high","src":"osm","v":"unpaved"}},"bdot10k":{"dist_m":0.89,"klasa":"droga wewnętrzna","lokalny_id":"ab65b168-357c-11ef-abc1-480fcf3c9bd7","material":"grunt naturalny"},"clipped":false,"from":"n1130332458","geometry":[[725079.164,582864.893],[725073.276,582860.372],[725065.921,582858.089],[725058.481,582857.74],[725045.403,582859.878]],"id":"w1059894491:1130332458-9737882615","length_m":35.824,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":1059894491,"to":"n9737882615"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"service"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"service":{"conf":"high","src":"osm","v":"driveway"},"surface":{"conf":"high","src":"osm","v":"unpaved"}},"bdot10k":{"dist_m":0.19,"klasa":"droga wewnętrzna","lokalny_id":"a18b4325-357c-11ef-b9e0-480fcf3c9bd7","material":"grunt naturalny"},"clipped":false,"from":"n9737886330","geometry":[[725091.144,582904.735],[725095.5,582898.3],[725101.52,582890.985],[725108.612,582885.002],[725114.58,582878.821],[725121.907,582867.835],[725129.801,582858.503],[725133.039,582851.692],[725136.52,582839.724]],"id":"w1059894492:9737886330-9737886319","length_m":80.549,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":1059894492,"to":"n9737886319"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"service"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"service":{"conf":"high","src":"osm","v":"driveway"},"surface":{"conf":"medium","src":"bdot10k","v":"ground"}},"bdot10k":{"dist_m":0.37,"klasa":"droga wewnętrzna","lokalny_id":"9eacdb6e-357c-11ef-9ab0-480fcf3c9bd7","material":"grunt naturalny"},"clipped":false,"from":"n9737886515","geometry":[[725584.474,582536.059],[725586.598,582532.271],[725586.818,582527.591],[725588.848,582491.28],[725591.972,582483.507],[725597.085,582478.244],[725605.967,582472.189]],"id":"w1059894508:9737886515-9737886509","length_m":71.86,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":1059894508,"to":"n9737886509"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"service"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"service":{"conf":"high","src":"osm","v":"driveway"},"surface":{"conf":"medium","src":"bdot10k","v":"ground"}},"bdot10k":{"dist_m":0.27,"klasa":"droga wewnętrzna","lokalny_id":"ad07055e-357c-11ef-aa59-480fcf3c9bd7","material":"grunt naturalny"},"clipped":false,"from":"n9737886558","geometry":[[725516.362,582446.129],[725510.573,582445.055],[725505.557,582444.819],[725500.061,582444.394],[725496.575,582446.168],[725492.539,582449.22],[725491.371,582453.365],[725491.105,582459.023],[725492.388,582476.551],[725495.792,582504.216],[725497.312,582523.549],[725498.28,582537.509],[725502.736,582556.646],[725506.275,582574.447],[725506.968,582587.257],[725505.372,582593.655],[725503.592,582596.969],[725493.679,582607.832]],"id":"w1059894511:9737886558-9737886541","length_m":189.888,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":1059894511,"to":"n9737886541"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"unclassified"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"width":{"conf":"medium","src":"bdot10k","v":4.3}},"bdot10k":{"dist_m":0.96,"klasa":"droga lokalna","lokalny_id":"a05a1615-357c-11ef-a164-480fcf3c9bd7","material":"żwir","width_m":4.3},"clipped":true,"from":"n1130389187","geometry":[[725737.572,582604.622],[725771.0,582603.651]],"id":"w1150668860:1130389187-2248938648","length_m":33.442,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":1150668860,"to":"Bw1150668860:1130389187-2248938648:0e"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"service"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"high","src":"osm","v":"unpaved"}},"bdot10k":{"dist_m":0.99,"klasa":"droga wewnętrzna","lokalny_id":"ad3dccca-357c-11ef-a517-480fcf3c9bd7","material":"grunt naturalny"},"clipped":true,"from":"Bw1195195098:6455363252-11093053540:0s","geometry":[[725719.242,580863.0],[725705.161,580872.277],[725694.868,580874.02],[725686.362,580872.451],[725678.023,580867.19],[725672.757,580863.0]],"id":"w1195195098:6455363252-11093053540","length_m":52.541,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":1195195098,"to":"Bw1195195098:6455363252-11093053540:0e"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"unclassified"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"width":{"conf":"medium","src":"bdot10k","v":3.5}},"bdot10k":{"dist_m":1.68,"klasa":"droga lokalna","lokalny_id":"ac4f4e00-357c-11ef-a100-480fcf3c9bd7","material":"masa bitumiczna","width_m":3.5},"clipped":true,"from":"Bw1353652543:1130363312-1130438221:0s","geometry":[[725771.0,581085.991],[725768.308,581096.759],[725751.368,581140.912],[725729.655,581186.925],[725720.904,581205.83],[725718.446,581211.842]],"id":"w1353652543:1130363312-1130438221","length_m":136.596,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":1353652543,"to":"n1130438221"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"unclassified"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"width":{"conf":"medium","src":"bdot10k","v":4.5}},"bdot10k":{"dist_m":7.63,"klasa":"droga lokalna","lokalny_id":"ad724a41-357c-11ef-ac79-480fcf3c9bd7","material":"masa bitumiczna","width_m":4.5},"clipped":false,"from":"n1130438221","geometry":[[725718.446,581211.842],[725714.201,581226.158],[725712.839,581238.715],[725712.435,581247.308],[725708.081,581529.641]],"id":"w1353652543:1130438221-12526244138","length_m":318.532,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":1353652543,"to":"n12526244138"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"unclassified"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"width":{"conf":"medium","src":"bdot10k","v":3.8}},"bdot10k":{"dist_m":0.08,"klasa":"droga lokalna","lokalny_id":"ac246d99-357c-11ef-866a-480fcf3c9bd7","material":"masa bitumiczna","width_m":3.8},"clipped":true,"from":"Bw1353959797:1130382174-12529409567:0s","geometry":[[723816.985,580863.0],[723860.679,580924.451],[723866.627,580935.389],[723872.622,580948.324],[723876.588,580956.986],[723885.216,580971.926],[723886.597,580979.009],[723887.311,580989.758],[723885.283,580999.556],[723860.0,581068.814]],"id":"w1353959797:1130382174-12529409567","length_m":230.612,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":1353959797,"to":"n12529409567"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"service"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"service":{"conf":"high","src":"osm","v":"driveway"},"surface":{"conf":"medium","src":"bdot10k","v":"gravel"},"width":{"conf":"medium","src":"bdot10k","v":2.1}},"bdot10k":{"dist_m":0.36,"klasa":"droga wewnętrzna","lokalny_id":"9fba53cc-357c-11ef-9ab3-480fcf3c9bd7","material":"żwir","width_m":2.1},"clipped":false,"from":"n9606347226","geometry":[[723909.459,581324.198],[723892.865,581315.859],[723863.886,581314.719],[723773.448,581305.053]],"id":"w327438825:9606347226-3342221814","length_m":138.526,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":327438825,"to":"n3342221814"},{"attrs":{"bridge":{"conf":"high","src":"osm","v":"viaduct"},"design_clearance_m":{"conf":"low","src":"default","v":5.0},"highway":{"conf":"high","src":"osm","v":"motorway"},"lanes":{"conf":"high","src":"osm","v":2},"layer":{"conf":"high","src":"osm","v":1},"maxaxleload":{"conf":"high","src":"osm","v":"11.5"},"maxspeed":{"conf":"high","src":"osm","v":120},"oneway":{"conf":"high","src":"osm","v":"yes"},"ref":{"conf":"high","src":"osm","v":"S8"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"toll:hgv":{"conf":"medium","override":"s8-etoll-mainline-to-choroszcz-dp2287b","src":"authored_override","v":"yes"},"toll:hgv:osm":{"conf":"high","src":"osm","v":"yes"},"width":{"conf":"medium","src":"bdot10k","v":10.0}},"bdot10k":{"dist_m":0.25,"klasa":"droga ekspresowa","lokalny_id":"ac3eac49-357c-11ef-983d-480fcf3c9bd7","material":"masa bitumiczna","width_m":10.0},"clipped":true,"from":"Bw372723840:3762724654-3762724653:0s","geometry":[[725771.0,580909.311],[725716.336,580863.0]],"id":"w372723840:3762724654-3762724653","length_m":71.643,"low_confidence":["design_clearance_m"],"osm_way":372723840,"to":"Bw372723840:3762724654-3762724653:0e"},{"attrs":{"bridge":{"conf":"high","src":"osm","v":"viaduct"},"design_clearance_m":{"conf":"low","src":"default","v":5.0},"highway":{"conf":"high","src":"osm","v":"motorway"},"lanes":{"conf":"high","src":"osm","v":2},"layer":{"conf":"high","src":"osm","v":1},"maxaxleload":{"conf":"high","src":"osm","v":"11.5"},"maxspeed":{"conf":"high","src":"osm","v":120},"oneway":{"conf":"high","src":"osm","v":"yes"},"ref":{"conf":"high","src":"osm","v":"S8"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"toll:hgv":{"conf":"medium","override":"s8-etoll-mainline-to-choroszcz-dp2287b","src":"authored_override","v":"yes"},"toll:hgv:osm":{"conf":"high","src":"osm","v":"yes"},"width":{"conf":"medium","src":"bdot10k","v":10.0}},"bdot10k":{"dist_m":0.08,"klasa":"droga ekspresowa","lokalny_id":"ac3eac47-357c-11ef-a99f-480fcf3c9bd7","material":"masa bitumiczna","width_m":10.0},"clipped":true,"from":"Bw372723841:3762724651-3762724652:0s","geometry":[[725745.831,580863.0],[725771.0,580884.15]],"id":"w372723841:3762724651-3762724652","length_m":32.875,"low_confidence":["design_clearance_m"],"osm_way":372723841,"to":"Bw372723841:3762724651-3762724652:0e"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"unclassified"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"width":{"conf":"medium","src":"bdot10k","v":3.8}},"bdot10k":{"dist_m":0.7,"klasa":"droga lokalna","lokalny_id":"ab740926-357c-11ef-997c-480fcf3c9bd7","material":"masa bitumiczna","width_m":3.8},"clipped":false,"from":"n12529409567","geometry":[[723860.0,581068.814],[723815.092,581191.82],[723773.448,581305.053]],"id":"w97644550:12529409567-3342221814","length_m":251.595,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":97644550,"to":"n3342221814"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"unclassified"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"width":{"conf":"medium","src":"bdot10k","v":3.8}},"bdot10k":{"dist_m":0.32,"klasa":"droga lokalna","lokalny_id":"ab740922-357c-11ef-a196-480fcf3c9bd7","material":"masa bitumiczna","width_m":3.8},"clipped":true,"from":"n3342221814","geometry":[[723773.448,581305.053],[723723.0,581444.062]],"id":"w97644550:3342221814-9737622598","length_m":147.88,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":97644550,"to":"Bw97644550:3342221814-9737622598:0e"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"unclassified"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"high","src":"osm","v":"unpaved"}},"bdot10k":{"dist_m":0.64,"klasa":"droga wewnętrzna","lokalny_id":"ab65b166-357c-11ef-80bf-480fcf3c9bd7","material":"grunt naturalny"},"clipped":true,"from":"Bw97645099:2248938677-9737886330:0s","geometry":[[725092.23,582911.0],[725091.144,582904.735]],"id":"w97645099:2248938677-9737886330","length_m":6.358,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":97645099,"to":"n9737886330"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"unclassified"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"high","src":"osm","v":"unpaved"}},"bdot10k":{"dist_m":0.27,"klasa":"droga wewnętrzna","lokalny_id":"ab65b168-357c-11ef-abc1-480fcf3c9bd7","material":"grunt naturalny"},"clipped":false,"from":"n9737886330","geometry":[[725091.144,582904.735],[725085.401,582881.974],[725079.164,582864.893]],"id":"w97645099:9737886330-1130332458","length_m":41.659,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":97645099,"to":"n1130332458"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"unclassified"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"width":{"conf":"medium","src":"bdot10k","v":5.0}},"bdot10k":{"dist_m":0.53,"klasa":"droga lokalna","lokalny_id":"9ec98b04-357c-11ef-b7d6-480fcf3c9bd7","material":"masa bitumiczna","width_m":5.0},"clipped":false,"from":"n12526244138","geometry":[[725708.081,581529.641],[725707.891,581541.819],[725703.552,581566.569],[725697.82,581588.803],[725674.515,581648.287],[725616.211,581809.862],[725590.735,581885.565],[725576.574,581927.945],[725558.81,581972.138],[725547.66,581998.718],[725542.614,582011.949],[725538.231,582029.1],[725516.179,582128.536],[725512.643,582149.213],[725510.226,582169.642],[725510.652,582197.847],[725512.786,582322.183],[725513.129,582383.848],[725514.631,582435.253],[725516.362,582446.129]],"id":"w97646494:12526244138-9737886558","length_m":948.871,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":97646494,"to":"n9737886558"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"unclassified"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"width":{"conf":"medium","src":"bdot10k","v":4.5}},"bdot10k":{"dist_m":0.12,"klasa":"droga lokalna","lokalny_id":"ab7d7f1c-357c-11ef-9249-480fcf3c9bd7","material":"żwir","width_m":4.5},"clipped":false,"from":"n9737886515","geometry":[[725584.474,582536.059],[725611.401,582566.992],[725622.875,582578.148],[725632.503,582583.781],[725641.539,582587.86],[725676.377,582601.976],[725684.393,582603.902],[725696.277,582604.784],[725737.572,582604.622]],"id":"w97646494:9737886515-1130389187","length_m":177.129,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":97646494,"to":"n1130389187"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"unclassified"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"width":{"conf":"medium","src":"bdot10k","v":4.5}},"bdot10k":{"dist_m":0.08,"klasa":"droga lokalna","lokalny_id":"a118d24c-357c-11ef-abe3-480fcf3c9bd7","material":"żwir","width_m":4.5},"clipped":false,"from":"n9737886558","geometry":[[725516.362,582446.129],[725518.642,582452.876],[725525.06,582464.095],[725584.474,582536.059]],"id":"w97646494:9737886558-9737886515","length_m":113.368,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":97646494,"to":"n9737886515"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"unclassified"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"width":{"conf":"medium","src":"bdot10k","v":4.0}},"bdot10k":{"dist_m":1.61,"klasa":"droga lokalna","lokalny_id":"acd9b3c9-357c-11ef-a336-480fcf3c9bd7","material":"masa bitumiczna","width_m":4.0},"clipped":true,"from":"Bw97648498:1123764343-1130389187:0s","geometry":[[725771.0,582698.351],[725756.088,582667.211],[725738.808,582612.579],[725737.572,582604.622]],"id":"w97648498:1123764343-1130389187","length_m":99.878,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":97648498,"to":"n1130389187"}],"nodes":[{"boundary":true,"degree":1,"id":"Bw1150668860:1130389187-2248938648:0e","x":725771.0,"y":582603.651,"z_terrain":128.6},{"boundary":true,"degree":1,"id":"Bw1195195098:6455363252-11093053540:0e","x":725672.757,"y":580863.0,"z_terrain":144.17},{"boundary":true,"degree":1,"id":"Bw1195195098:6455363252-11093053540:0s","x":725719.242,"y":580863.0,"z_terrain":145.32},{"boundary":true,"degree":1,"id":"Bw1353652543:1130363312-1130438221:0s","x":725771.0,"y":581085.991,"z_terrain":138.95},{"boundary":true,"degree":1,"id":"Bw1353959797:1130382174-12529409567:0s","x":723816.985,"y":580863.0,"z_terrain":130.91},{"boundary":true,"degree":1,"id":"Bw372723840:3762724654-3762724653:0e","x":725716.336,"y":580863.0,"z_terrain":146.24},{"boundary":true,"degree":1,"id":"Bw372723840:3762724654-3762724653:0s","x":725771.0,"y":580909.311,"z_terrain":142.13},{"boundary":true,"degree":1,"id":"Bw372723841:3762724651-3762724652:0e","x":725771.0,"y":580884.15,"z_terrain":142.52},{"boundary":true,"degree":1,"id":"Bw372723841:3762724651-3762724652:0s","x":725745.831,"y":580863.0,"z_terrain":143.25},{"boundary":true,"degree":1,"id":"Bw97644550:3342221814-9737622598:0e","x":723723.0,"y":581444.062,"z_terrain":131.71},{"boundary":true,"degree":1,"id":"Bw97645099:2248938677-9737886330:0s","x":725092.23,"y":582911.0,"z_terrain":122.49},{"boundary":true,"degree":1,"id":"Bw97648498:1123764343-1130389187:0s","x":725771.0,"y":582698.351,"z_terrain":133.4},{"degree":2,"id":"n1130332458","osm_node":1130332458,"x":725079.164,"y":582864.893,"z_terrain":124.74},{"degree":3,"id":"n1130389187","osm_node":1130389187,"x":725737.572,"y":582604.622,"z_terrain":127.58},{"degree":3,"id":"n1130438221","osm_node":1130438221,"x":725718.446,"y":581211.842,"z_terrain":136.85},{"degree":2,"id":"n12526244138","osm_node":12526244138,"x":725708.081,"y":581529.641,"z_terrain":135.64},{"degree":2,"id":"n12529409567","osm_node":12529409567,"x":723860.0,"y":581068.814,"z_terrain":133.28},{"degree":3,"id":"n3342221814","osm_node":3342221814,"x":723773.448,"y":581305.053,"z_terrain":133.87},{"degree":1,"id":"n9604226284","osm_node":9604226284,"x":725502.513,"y":581056.555,"z_terrain":137.51},{"degree":3,"id":"n9604226289","osm_node":9604226289,"x":725621.328,"y":581045.497,"z_terrain":138.79},{"degree":1,"id":"n9604226290","osm_node":9604226290,"x":725622.244,"y":581009.022,"z_terrain":138.54},{"degree":2,"id":"n9604226291","osm_node":9604226291,"x":725616.702,"y":581228.847,"z_terrain":135.62},{"degree":1,"id":"n9606347226","osm_node":9606347226,"x":723909.459,"y":581324.198,"z_terrain":134.83},{"degree":1,"id":"n9737882615","osm_node":9737882615,"x":725045.403,"y":582859.878,"z_terrain":124.95},{"degree":1,"id":"n9737886319","osm_node":9737886319,"x":725136.52,"y":582839.724,"z_terrain":125.05},{"degree":3,"id":"n9737886330","osm_node":9737886330,"x":725091.144,"y":582904.735,"z_terrain":122.8},{"degree":1,"id":"n9737886509","osm_node":9737886509,"x":725605.967,"y":582472.189,"z_terrain":125.84},{"degree":3,"id":"n9737886515","osm_node":9737886515,"x":725584.474,"y":582536.059,"z_terrain":125.25},{"degree":1,"id":"n9737886541","osm_node":9737886541,"x":725493.679,"y":582607.832,"z_terrain":123.96},{"degree":3,"id":"n9737886558","osm_node":9737886558,"x":725516.362,"y":582446.129,"z_terrain":127.34}],"notes":["z_terrain is NMT ground height at the node; on bridges/overpasses it is the ground BELOW the deck, not the road surface (see edge attrs bridge/layer).","Database derived from OSM: ODbL 1.0, © OpenStreetMap contributors (docs/LICENSES.md)."],"schema":"truck-sim-pl/road-graph/1","sources":{"osm":"osm-geofabrik-podlaskie","width_fallback":"gugik-bdot10k-2014","z_terrain":"wave-offline-nmt-s8-zambrow-17"}}
-diff --git a/Data/Regions/s8-zambrow-17/terrain.json b/Data/Regions/s8-zambrow-17/terrain.json
-new file mode 100644
-index 000000000..3d6e1b062
---- /dev/null
-+++ b/Data/Regions/s8-zambrow-17/terrain.json
-@@ -0,0 +1,35 @@
-+{
-+ "bbox": [
-+  723723.0,
-+  580863.0,
-+  725771.0,
-+  582911.0
-+ ],
-+ "encoding": {
-+  "decode": "z_m = offset_m + value * scale_m_per_unit",
-+  "dtype": "uint16 little-endian",
-+  "file": "Data/raw/derived/s8-zambrow-17/heightmap_2049.r16",
-+  "offset_m": 119.0,
-+  "quantisation_step_mm": 0.473,
-+  "scale_m_per_unit": 0.0004730296787975891,
-+  "span_m": 31.0
-+ },
-+ "height_datum": "PL-EVRF2007-NH (EPSG:9651)",
-+ "missing_samples": 0,
-+ "node_ij_to_xy": "x = bbox.xmin + i, y = bbox.ymax - j  (row 0 = north edge)",
-+ "samples": [
-+  2049,
-+  2049
-+ ],
-+ "sampling": "exact: tile nodes coincide with NMT cell centres (xllcenter at integer metres); no interpolation",
-+ "sha256_r16": "5d09a8b0f441bee73bd2398971b47efe51fb345caf00d515b49137a53c5e9f18",
-+ "source_crs": "EPSG:2180",
-+ "source_manifest": "wave-offline-nmt-s8-zambrow-17",
-+ "spacing_m": 1.0,
-+ "stats_m": {
-+  "max": 148.13,
-+  "mean": 132.385,
-+  "min": 120.37
-+ },
-+ "unity_hint": "Unity Terrain RAW import: 16-bit, Windows byte order, flip vertically (Unity row 0 = south); terrain size x/z = bbox width/height, y = span_m, position y = offset_m - origin_z"
 +}
