@@ -7448,3 +7448,6 @@ Następny krok po dodaniu walidacji — cmd /c C:\Users\matma\Documents\Claude\k
 
 B-1011 — SystemExit z nazwą CSV i ID. Menu 9/9, budżety zielone. Łącznie 97 zaliczonych, 1 błąd seams odtworzony też przed poprawką.
 Następny krok lidera — git show codex-b1011-s25
+
+Fala 14 — fast-forward do c66324cee, 195 przydziałów z 13 fal, zostało 58 różnych ID.
+Dalej — Get-Content docs/owner/BACKLOG-S21.md -Encoding utf8
