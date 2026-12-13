@@ -7477,3 +7477,7 @@ Następny krok lidera: `git diff e031c7c2e^..e54542e9c -- tools/worldgen/streami
 ### codex-podlasie-plan-s25 — inwentarz
 218 definicji, 5065 pól PRG, 914,358272 km² pokrycia. OSM + 9 archiwów BDOT10k.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-podlasie-plan-s25/etapy.py
+
+### codex-podlasie-plan-s25 — plan i mapa
+4847 nowych pól w czterech etapach, mapa PNG obejrzana. Pierwsze 20 od Dojlid do S19.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-podlasie-plan-s25/karty.py
