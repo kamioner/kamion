@@ -7448,3 +7448,6 @@ Następny krok po dodaniu walidacji — cmd /c C:\Users\matma\Documents\Claude\k
 
 B-1011 — SystemExit z nazwą CSV i ID. Menu 9/9, budżety zielone. Łącznie 97 zaliczonych, 1 błąd seams odtworzony też przed poprawką.
 Następny krok lidera — git show codex-b1011-s25
+
+B-088 / g13-cienie — HEAD = main c66324cee. ThinShadowCasterTests sprawdza profile osobno, brak przełączeń na jednej parze.
+Następny krok — Get-Content game/Assets/_Project/World/Runtime/WorldInstances.cs
