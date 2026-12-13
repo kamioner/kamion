@@ -7488,3 +7488,6 @@ Następny krok — git grep -n DeliveryFlow -- game/Assets/_Project/Gameplay
 
 B-301 | Dodaj 6 przypadków EditMode dla B-301
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g15-flow-s25
+
+B-301 | EditMode Win64 6/6 w izolacji i pełnej próbie. Pełna 1854 PASS, 189 pominiętych, 2 FAIL poza kartą (PadKeyboardInputTests, TrailerAxleSyncTests). GIS 77/77, Boot 4 identyczne PNG. XML i raport w artifacts/codex-g15-flow-s25.
+Następny krok lidera — git diff 7e490aba1~1 codex-g15-flow-s25
