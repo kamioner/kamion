@@ -29,6 +29,7 @@
   pwsh scripts/gate12-phone.ps1 -Apk artifacts/apk/kamion-0.1.0-<sha>.apk -UseExistingLock            # A16 only
   pwsh scripts/gate12-phone.ps1 -Apk artifacts/apk/kamion-0.1.0-<sha>.apk -UseExistingLock -IncludeS24 # + S24+ (short set)
   pwsh scripts/gate12-phone.ps1 -SkipInstall -UseExistingLock -Only c50_40t                           # one run, installed APK
+  pwsh -File scripts/gate12-phone.ps1 -PlanOnly -Only boot_idle,c50_40t  # offline, no APK or adb
 #>
 param(
     [string]$Apk = '',
@@ -41,20 +42,11 @@ param(
     [switch]$UseExistingLock,
     [string]$Owner = 'gate12',
     [string]$OutDir = '',
+    [switch]$PlanOnly,
     [switch]$DryRun
 )
 $ErrorActionPreference = 'Stop'
-. "$PSScriptRoot/env.ps1"
-$main = 'C:\Users\matma\Documents\Claude\kamion'
-$lock = Join-Path $main 'artifacts\locks\PHONE_RUN'
 $A16 = 'RFGL34SJYDZ'; $S24 = 'RZCX60VE8ZY'
-$ts = Get-Timestamp
-if (-not $OutDir) { $OutDir = Join-Path $ArtifactsDir "gate12/$ts" }
-if (-not [IO.Path]::IsPathRooted($OutDir)) { $OutDir = Join-Path $RepoRoot $OutDir }
-if ($Apk -and -not [IO.Path]::IsPathRooted($Apk)) { $Apk = Join-Path $RepoRoot $Apk }
-New-Item -ItemType Directory -Force $OutDir | Out-Null
-$log = Join-Path $OutDir 'gate12-phone.log'
-function L($m) { $s = "$(Get-Date -Format 'HH:mm:ss') $m"; Write-Host $s; Add-Content $log $s }
 
 # name, scene ('' = Boot), autopilot, speed, trailer, seconds, warmup
 $A16Runs = @(
@@ -82,7 +74,45 @@ $S24Runs = @(
 $plan = @()
 if (-not $S24Only) { $plan += , @{ serial = $A16; tier = $A16Tier; fps = $A16Fps; runs = $A16Runs; cool = 34.0; owner = $false } }
 if ($IncludeS24 -or $S24Only) { $plan += , @{ serial = $S24; tier = $S24Tier; fps = $S24Fps; runs = $S24Runs; cool = 36.0; owner = $true } }
-if ($Only.Count) { foreach ($p in $plan) { $p.runs = @($p.runs | Where-Object { $Only -contains $_.n }) } }
+function Resolve-OnlyNames([string[]]$Names, [string[]]$Available) {
+    foreach ($item in $Names) {
+        foreach ($part in $item.Split(',')) {
+            $name = $part.Trim()
+            if (-not $name -or $name -notin $Available) {
+                throw "Unknown -Only maneuver '$name'. Available: $($Available -join ', ')"
+            }
+            $name
+        }
+    }
+}
+
+if ($Only.Count) {
+    $names = @(Resolve-OnlyNames $Only ($plan.runs.n | Select-Object -Unique))
+    foreach ($p in $plan) {
+        $p.runs = @($p.runs | Where-Object { $_.n -in $names })
+    }
+    $plan = @($plan | Where-Object { $_.runs.Count })
+}
+if ($PlanOnly) {
+    foreach ($p in $plan) {
+        $device = if ($p.owner) { 'S24' } else { 'A16' }
+        foreach ($run in $p.runs) {
+            "$device $($p.tier)/$($p.fps) $($run.n) $($run.s)s"
+        }
+    }
+    return
+}
+
+. "$PSScriptRoot/env.ps1"
+$main = 'C:\Users\matma\Documents\Claude\kamion'
+$lock = Join-Path $main 'artifacts\locks\PHONE_RUN'
+$ts = Get-Timestamp
+if (-not $OutDir) { $OutDir = Join-Path $ArtifactsDir "gate12/$ts" }
+if (-not [IO.Path]::IsPathRooted($OutDir)) { $OutDir = Join-Path $RepoRoot $OutDir }
+if ($Apk -and -not [IO.Path]::IsPathRooted($Apk)) { $Apk = Join-Path $RepoRoot $Apk }
+New-Item -ItemType Directory -Force $OutDir | Out-Null
+$log = Join-Path $OutDir 'gate12-phone.log'
+function L($m) { $s = "$(Get-Date -Format 'HH:mm:ss') $m"; Write-Host $s; Add-Content $log $s }
 
 # APK identity (clean build required for gate evidence).
 $apkInfo = [ordered]@{ path = $Apk; sha256 = $null; dirty = $null; shaFileMatch = $null }

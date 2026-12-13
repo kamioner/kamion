@@ -1,0 +1,3 @@
+1. Baza cbd8bbd05c597f74491e894ee3bf73d7bb83e209. Przeczytano zasady, ADR 0162 i kod importu. Brak WorldC.unity i Tractor4x2_TRAKT.prefab. Następnie: git diff --check po dodaniu próby PlayMode.
+2. Dodano próbę LOD0 i przypadki kontrolne. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_furniture_b008.py
+3. Pytest 86/87, poza zakresem mediana 0238. Po imporcie lidera, pod slotem heavy: pwsh scripts/test.ps1 -Platform PlayMode -Filter Game.Tests.G9SignalClearanceTests

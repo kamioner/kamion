@@ -60,6 +60,7 @@ namespace Game.UI.Navigation
         public System.Action RefreshTripChoices;
         public System.Action StopTripChoiceRefresh;
         public bool TripChoicesPlanning { get; set; }
+        public string CargoOfferStatus { get; set; }
         public System.Action<string> RequestTrip;
 
         /// <summary>ADR 0307 (D91): the combination the road limits are compared with. The weight follows

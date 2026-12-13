@@ -1,0 +1,16 @@
+[build] OSM layers
+[osm_extract] parsing podlaskie-261108.osm.pbf (one-off, cached afterwards)
+[build] road graph
+[build] terrain
+[build] buildings
+[buildings] parsing 2061_lod1_2024.zip (LoD1) for tile
+[buildings] parsing 2061_lod2_gml.zip (LoD2) for tile
+[build] ortho
+[build] done: 1226 nodes, 1382 edges, 1483 buildings
+  f3967136acd109e9  buildings.geojson
+  15cd178be9cfda92  heightmap.r16 (not in git)
+  95446810f6a515dc  ortho.json
+  65334c1ddc633113  region.yaml
+  46a59fdff62292c0  roads.graph.json
+  b27bfb66e9103f2d  terrain.json
+seconds=198.7472831

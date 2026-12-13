@@ -1,0 +1,12 @@
+{
+ "schema": "truck-sim-pl/junction-checks/1",
+ "provenance": "authored_override ADR 0379. EPSG:2180, roads.graph.json i PBF. Rozmiary kadrów WORKING_VALUE.",
+ "junctions": [
+  {"id":"south","center_2180":[771509.03,597247],"size_m":150,"note":"Knyszyńska, 1393121148"},
+  {"id":"alternating","center_2180":[771512.257,597376.721],"size_m":220,"note":"Ruch wahadłowy 76084099"},
+  {"id":"north","center_2180":[771117.572,599295],"size_m":150,"note":"Królewska 260806577"},
+  {"id":"east","center_2180":[772875,598963.815],"size_m":150,"note":"Bacieczki Północ 260806576"},
+  {"id":"west","center_2180":[770827,599213.428],"size_m":150,"note":"DK65-02 552900552"},
+  {"id":"service","center_2180":[772867,597330],"size_m":150,"note":"Wjazd 222579338, UNVERIFIED"}
+ ]
+}
