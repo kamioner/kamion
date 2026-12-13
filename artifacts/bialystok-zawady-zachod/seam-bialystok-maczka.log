@@ -1,0 +1,21 @@
+artifacts/bialystok-zawady-zachod/.local/tools/worldgen/qa/seams.py --tiles bialystok-zawady-zachod,bialystok-maczka --json artifacts/bialystok-zawady-zachod/seam-bialystok-maczka.json --md artifacts/bialystok-zawady-zachod/seam-bialystok-maczka.md
+## Szwy — podsumowanie
+
+| para | szew | dróg | na trasie | FAIL | UWAGA | PRZEJŚCIE |
+|---|---|---|---|---|---|---|
+| bialystok-zawady-zachod / bialystok-maczka | y = 597247 | 4 | 0 | 0 | 0 | 0 |
+
+## FAIL / UWAGA / PRZEJŚCIE
+
+| para | droga / id | parametr | lewa | prawa | Δ | wynik | źródło |
+|---|---|---|---|---|---|---|---|
+
+
+## Drogi trasy — wszystkie parametry
+
+| para | droga / id | parametr | lewa | prawa | Δ | wynik | źródło |
+|---|---|---|---|---|---|---|---|
+
+
+seams 1, roads 4, FAIL rows 0, PRZEJŚCIE rows 0
+exit=0 seconds=64.9172592

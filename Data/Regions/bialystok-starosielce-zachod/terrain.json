@@ -21,8 +21,14 @@
   2049,
   2049
  ],
- "sampling": "exact: tile nodes coincide with NMT cell centres (xllcenter at integer metres); no interpolation",
- "sha256_r16": "28533c2a6d6fb193273ab4385d49d9cf576f01445692f057fb7b12e5f93e41a6",
+ "sampling": "Exact NMT nodes except the east survey transition documented in seam_override.",
+ "seam_override": {
+  "blend_m": 32,
+  "reason": "Match the 2025 survey on the east seam, taper into the pinned 2022 grid over the offline margin width (WORKING_VALUE). Preserve the south corner.",
+  "sheet": "N-34-107-C-a-4-1",
+  "source": "wave-offline-nmt-dw669-starosielce"
+ },
+ "sha256_r16": "c589036bf39aa1350aeb865576001c4ef651f4d4f7ccee7bf7ed47cdc9a5562a",
  "source_crs": "EPSG:2180",
  "source_manifest": "wave-offline-nmt-bialystok-starosielce-zachod",
  "spacing_m": 1.0,

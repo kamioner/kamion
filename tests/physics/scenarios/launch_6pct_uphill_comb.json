@@ -36,7 +36,7 @@
   },
   "checks": [
     {
-      "metric": "rollback_m",
+      "metric": "launch_rollback_m",
       "status": "WORKING_VALUE",
       "source": "docs/04 s6.2 'bez cofania sie'; 5 cm for tire/suspension/kingpin compliance",
       "max": 0.05

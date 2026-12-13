@@ -31,6 +31,17 @@ namespace Game.Rendering
         /// <summary>ADR 0216: clock hour of a preset in this region (the dusk preset takes the region's summer/winter hour).</summary>
         public float ClockHourOf(LightingPreset p) => p != null && duskClockHour >= 0f && p.name == "LP_Dusk" ? duskClockHour : (p != null ? p.clockHour : 12f);
 
+        double? m_SessionMinutes;
+
+        /// <summary>Supply local simulation minutes (including fractions). Null restores fixed preset QA.</summary>
+        public void SetOfficeSessionMinutes(double? minutes)
+        {
+            if (minutes == m_SessionMinutes) return;
+            m_SessionMinutes = minutes;
+            if (Instance == this && Model != null && Active != null)
+                NightWindows.UpdateOfficeHour(NightWindows.OfficeHour(minutes, ClockHourOf(Active)));
+        }
+
         public static EnvironmentLighting Instance { get; private set; }
         /// <summary>ADR 0043 option (c) A/B renders only: &lt; 0 = the preset's value (0 for every preset). Not a default.</summary>
         public static float WhiteBalanceOverride = -1f;
@@ -165,7 +176,7 @@ namespace Game.Rendering
             // Display value per cd/m^2: emissive surfaces (truck lamps, A7) are authored in physical luminance.
             Shader.SetGlobalFloat(k_Exposure, m.Exposure);
             StreetLamps.SetSunElevation(m.TrueSunElevationDeg, m.Overcast);   // ADR 0199: far floor by cloud cover
-            NightWindows.Apply(m.TrueSunElevationDeg, m.Exposure, ClockHourOf(p));   // ADR 0192, ADR 0199 offices by clock, ADR 0216 per region
+            NightWindows.Apply(m.TrueSunElevationDeg, m.Exposure, NightWindows.OfficeHour(m_SessionMinutes, ClockHourOf(p)));   // ADR 0192, ADR 0199 offices by clock, ADR 0216 per region
             StreetLamps.SetLedColour(ledColour);   // ADR 0216
 
             // ---- sun ----

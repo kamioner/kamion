@@ -39,6 +39,45 @@ namespace Game.Core.Navigation
             return m_OpenAnn;
         }
 
+        // Only a complete announcement may replace waiting guidance. Preserve the playing tail.
+        public bool TryEnqueue(VoiceClip[] clips, int count)
+        {
+            if (clips == null || count <= 0 || count > clips.Length || count > Capacity) return false;
+            int playing = 0;
+            while (playing < m_Count && m_Ann[(m_Head + playing) % Capacity] == m_PlayingAnn) playing++;
+            if (playing + count > Capacity) { Dropped += count; return false; }
+            for (int i = 0; i < count; i++)
+                if (clips[i].Block == 0 || clips[i].Index == 0) return false;
+            Begin();
+            for (int i = 0; i < count; i++) Add(clips[i]);
+            return true;
+        }
+
+        // Recheck before the first syllable in case the bank changed while waiting.
+        public int CountMissingTail(NavVoiceBank bank)
+        {
+            int missing = 0;
+            int length = 0;
+            while (length < m_Count)
+            {
+                int slot = (m_Head + length) % Capacity;
+                if (m_Ann[slot] != m_PlayingAnn) break;
+                if (bank == null || bank.Get(m_Clip[slot]) == null) missing++;
+                length++;
+            }
+            return missing;
+        }
+
+        public void DropTail()
+        {
+            while (m_Count > 0 && m_Ann[m_Head] == m_PlayingAnn)
+            {
+                m_Head = (m_Head + 1) % Capacity;
+                m_Count--;
+                Dropped++;
+            }
+        }
+
         /// <summary>Adds a clip to the open announcement (one is begun implicitly). False when full or the key is empty.</summary>
         public bool Add(VoiceClip c)
         {
@@ -88,7 +127,7 @@ namespace Game.Core.Navigation
 
         public NavVoiceBank Bank { get; private set; }
         public readonly NavVoiceClipQueue Queue = new NavVoiceClipQueue();
-        /// <summary>Clips ordered but missing from the bank (skipped).</summary>
+        /// <summary>Missing clips. A single missing clip rejects its entire announcement.</summary>
         public int Missing { get; private set; }
         public int Played { get; private set; }
         public bool Speaking => m_Src != null && m_Src.isPlaying;
@@ -145,8 +184,12 @@ namespace Game.Core.Navigation
         public void Enqueue(VoiceClip[] clips, int n)
         {
             if (Muted || clips == null || !AudioMixLevels.GpsVoice) return;
-            Queue.Begin();
-            for (int i = 0; i < n && i < clips.Length; i++) Queue.Add(clips[i]);
+            if (n <= 0 || n > clips.Length || n > NavVoiceClipQueue.Capacity) return;
+            int missing = 0;
+            for (int i = 0; i < n; i++)
+                if (Bank == null || Bank.Get(clips[i]) == null) missing++;
+            if (missing > 0) { Missing += missing; return; }
+            Queue.TryEnqueue(clips, n);
         }
 
         public void Stop()
@@ -181,7 +224,13 @@ namespace Game.Core.Navigation
             while (m_Pending == null && Queue.TryNext(out VoiceClip c, out bool newAnn))
             {
                 var clip = Bank != null ? Bank.Get(c) : null;
-                if (clip == null) { Missing++; continue; }
+                int missing = newAnn ? Queue.CountMissingTail(Bank) : 0;
+                if (clip == null || missing > 0)
+                {
+                    Missing += missing + (clip == null ? 1 : 0);
+                    Queue.DropTail();
+                    continue;
+                }
                 m_Pending = clip;
                 m_PendingGap = newAnn && Played > 0 ? AnnouncementGapS : ClipGapS;
             }

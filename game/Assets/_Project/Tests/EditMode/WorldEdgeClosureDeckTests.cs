@@ -20,6 +20,54 @@ namespace Game.Tests.EditMode
         static T Call<T>(string method, params object[] args) =>
             (T)Builder.GetMethod(method, BindingFlags.Public | BindingFlags.Static).Invoke(null, args);
 
+        [TestCase(0f)]
+        [TestCase(6f)]
+        public void ClosureOnRoad_BoardAndBothLensesFollowRoadSurface(float roadY)
+        {
+            // Synthetic flat tile, translated vertically to exercise region-local coordinates.
+            var root = new GameObject("Closure test tile");
+            var mesh = new Mesh();
+            try
+            {
+                root.transform.position = Vector3.up * 20f;
+                void Surface(string name, float y)
+                {
+                    var surface = new GameObject(name);
+                    surface.transform.SetParent(root.transform, false);
+                    surface.transform.localPosition = Vector3.up * (y - 0.5f);
+                    surface.AddComponent<BoxCollider>().size = new Vector3(20f, 1f, 20f);
+                }
+
+                Surface("col_terrain", 0f);
+                Surface("col_asphalt", roadY);
+                Physics.SyncTransforms();
+                object[] args = { root.transform, Vector2.zero, 0f };
+                Assert.IsTrue(Call<bool>("RoadY", args));
+                float y = (float)args[2];
+                Assert.That(y, Is.EqualTo(roadY).Within(0.001f));
+
+                var closure = new WorldBoundary.Closure { localPos = Vector3.up * y, widthM = 7f };
+                Call<object>("BuildClosureGroupMesh", mesh, new[] { closure });
+                var vertices = mesh.vertices;
+                var flags = mesh.uv2;
+                var uv = mesh.uv;
+                var front = vertices.Where(v => Mathf.Abs(v.z + 0.75f) < 0.001f).ToArray();
+                Assert.IsNotEmpty(front);
+                Assert.That(front.Min(v => v.y) - roadY, Is.EqualTo(0.5f).Within(0.001f));
+
+                var centres = vertices.Where((v, i) => flags[i].x == -8f && uv[i] == Vector2.one * 0.5f).ToArray();
+                Assert.AreEqual(2, centres.Length);
+                Assert.Less(centres[0].x * centres[1].x, 0f);
+                foreach (var lens in centres)
+                    Assert.That(lens.y - roadY, Is.EqualTo(1.14f).Within(0.001f));
+            }
+            finally
+            {
+                Object.DestroyImmediate(mesh);
+                Object.DestroyImmediate(root);
+            }
+        }
+
         [Test]
         public void Dk8Wasilkow01_TertiaryUnderTheViaduct_ClosesWestOfTheDeck()
         {

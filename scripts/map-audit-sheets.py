@@ -559,7 +559,7 @@ def _near_mapillary(records, lat, lon, heading, max_d=40.0, tol=50.0):
 def mapillary_near(records, lat, lon, heading, max_d=40.0, tol=50.0):
     """Return the best directional match from eligible, deduplicated records."""
     return min(_near_mapillary(records, lat, lon, heading, max_d, tol),
-               key=lambda match: match[0], default=None)
+               key=lambda match: (match[0], match[1]["id"]), default=None)
 
 
 def montage(ids, tag=None, render_dir=None, *, output_dir: Path | None = None) -> int:

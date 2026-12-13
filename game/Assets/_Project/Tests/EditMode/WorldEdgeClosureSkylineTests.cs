@@ -3,6 +3,7 @@ using System.Linq;
 using System.Reflection;
 using Game.World;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -147,6 +148,33 @@ namespace Game.Tests.EditMode
                 Assert.That(lens.Max(v => v.y) - lens.Min(v => v.y), Is.EqualTo(0.2f).Within(0.001f));
             }
             finally { Object.DestroyImmediate(mesh); }
+        }
+
+        [TestCase("ForwardLit")]
+        [TestCase("DepthOnly")]
+        public void FarFacade_D3D11_CompilesWithoutX8000(string passName)
+        {
+            if (SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Direct3D11)
+                Assert.Ignore("B-090 requires a D3D11 graphics device.");
+
+            var shader = AssetDatabase.LoadAssetAtPath<Shader>("Assets/_Project/Rendering/Shaders/WorldSurface.shader");
+            Assert.That(shader, Is.Not.Null);
+            var material = new Material(shader);
+            try
+            {
+                var pass = material.FindPass(passName);
+                Assert.That(pass, Is.GreaterThanOrEqualTo(0), passName);
+                Assert.That(shader.keywordSpace.FindKeyword("_FAR_FACADE").isValid, Is.True);
+                material.EnableKeyword("_FAR_FACADE");
+                ShaderUtil.CompilePass(material, pass, true);
+                var messages = string.Join("\n", ShaderUtil.GetShaderMessages(shader)
+                    .Select(m => $"{m.platform} {m.file}:{m.line} {m.message}"));
+                TestContext.WriteLine($"{passName} _FAR_FACADE D3D11\n{messages}");
+                Assert.That(messages, Does.Not.Contain("X8000").IgnoreCase);
+                Assert.That(ShaderUtil.ShaderHasError(shader), Is.False, messages);
+                Assert.That(ShaderUtil.IsPassCompiled(material, pass), Is.True, passName);
+            }
+            finally { Object.DestroyImmediate(material); }
         }
 
         [Test]

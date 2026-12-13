@@ -109,23 +109,28 @@ namespace PhysicsRunner.Sim
                     return name == "brake_start_speed_kmh" ? Math.Abs(s[ib - 1].SpeedFwd) * 3.6 : s[ib].ClutchCmd;
                 }
                 case "stop_distance_m":
-                {
-                    int ib = FirstBrake(s);
-                    if (ib < 0) return double.NaN;
-                    Vec3 pb = ib > 0 ? s[ib - 1].Pos : s[ib].Pos;
-                    for (int i = ib; i < s.Count; i++)
-                        if (Math.Abs(s[i].SpeedFwd) < 0.05) return (s[i].Pos - pb).Magnitude;
-                    return double.NaN;
-                }
                 case "mfdd_ms2":
                 {
-                    // Mean fully developed deceleration, UN R13 Annex 4 definition: between 0.8 v0 and 0.1 v0.
-                    int ib = FirstBrake(s);
+                    // IndexAt rounds up. Do not include a sample past a fractional upper bound.
+                    if (to > 0 && s[i1].T > to + 1e-9) i1--;
+                    int ib = FirstBrake(s, i0, i1);
                     if (ib < 0) return double.NaN;
-                    double v0 = Math.Abs(s[Math.Max(ib - 1, 0)].SpeedFwd);
+                    var start = s[Math.Max(ib - 1, 0)];
+                    // Both metrics require the same complete stop, even if v already crossed 10%.
+                    int stop = ib;
+                    while (stop <= i1 && Math.Abs(s[stop].SpeedFwd) >= 0.05)
+                    {
+                        if (s[stop].BrakeIn <= 0.05) return double.NaN;
+                        stop++;
+                    }
+                    if (stop > i1) return double.NaN;
+                    if (name == "stop_distance_m") return (s[stop].Pos - start.Pos).Magnitude;
+
+                    // Mean fully developed deceleration, UN R13 Annex 4 definition: between 0.8 v0 and 0.1 v0.
+                    double v0 = Math.Abs(start.SpeedFwd);
                     double vb = 0.8 * v0, ve = 0.1 * v0;
                     int ia = -1, ie = -1;
-                    for (int i = ib; i < s.Count; i++)
+                    for (int i = ib; i <= stop; i++)
                     {
                         double v = Math.Abs(s[i].SpeedFwd);
                         if (ia < 0 && v <= vb) ia = i;
@@ -651,11 +656,15 @@ namespace PhysicsRunner.Sim
         /// first sample (settle before a launch, ADR 0195 straight run) is not an onset; when the pedal is never released
         /// the first applied sample is used (unchanged for the brake_* scenarios, which all start released).
         /// </summary>
-        static int FirstBrake(List<Sample> s)
+        static int FirstBrake(List<Sample> s) => FirstBrake(s, 0, s.Count - 1);
+
+        static int FirstBrake(List<Sample> s, int first, int last)
         {
-            for (int i = 1; i < s.Count; i++) if (s[i].BrakeIn > 0.05 && s[i - 1].BrakeIn <= 0.05) return i;
-            for (int i = 0; i < s.Count; i++) if (s[i].BrakeIn > 0.05) return i;
-            return -1;
+            // The released sample supplies both the initial speed and position inside the window.
+            for (int i = first + 1; i <= last; i++)
+                if (s[i].BrakeIn > 0.05 && s[i - 1].BrakeIn <= 0.05) return i;
+            // Only a recording starting under braking can use the original fallback.
+            return first == 0 && last >= 0 && s[0].BrakeIn > 0.05 ? 0 : -1;
         }
 
         static int IndexAt(RunResult r, double t)

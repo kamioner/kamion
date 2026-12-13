@@ -1,0 +1,22 @@
+12/12/2026 02:21:58 tools/worldgen/roads/build_world.py --region bialystok-krywlany-olmonty --check-route exit=0 seconds=3.5537184
+12/12/2026 02:22:01 tools/worldgen/roads/build_world.py --region bialystok-krywlany-olmonty --context --refresh-restrictions exit=0 seconds=983.6170415
+12/12/2026 02:38:25 scripts/export-route.py --region bialystok-krywlany-olmonty exit=0 seconds=7.6092658
+12/12/2026 02:38:35 tools/worldgen/qa_report.py --region bialystok-krywlany-olmonty exit=0 seconds=8.4150069
+12/12/2026 02:38:44 tools/worldgen/qa/junction_topview.py --region bialystok-krywlany-olmonty --out artifacts/bialystok-krywlany-olmonty/junctions exit=0 seconds=5.789347
+12/12/2026 02:38:50 tools/worldgen/qa/edge_closures_check.py bialystok-krywlany-olmonty exit=0 seconds=0.4913092
+12/12/2026 02:38:50 tools/worldgen/qa/route_obstacles.py --tiles bialystok-krywlany-olmonty --out artifacts/bialystok-krywlany-olmonty/route_obstacles.json exit=1 seconds=6.1184845
+12/12/2026 02:38:56 tools/worldgen/qa/seams.py --tiles bialystok-krywlany-olmonty,bialystok-krywlany --json artifacts/bialystok-krywlany-olmonty/seam-bialystok-krywlany.json --md artifacts/bialystok-krywlany-olmonty/seam-bialystok-krywlany.md exit=1 seconds=43.7979168
+12/12/2026 02:39:40 tools/worldgen/qa/seams.py --tiles bialystok-krywlany-olmonty,dw678-01 --json artifacts/bialystok-krywlany-olmonty/seam-dw678-01.json --md artifacts/bialystok-krywlany-olmonty/seam-dw678-01.md exit=1 seconds=50.9116343
+12/12/2026 02:40:31 -m pytest -p no:cacheprovider -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py exit=0 seconds=69.4770609
+12/12/2026 05:46:46 tools/worldgen/roads/build_world.py --region bialystok-krywlany-olmonty --check-route exit=0 seconds=3.0159944
+12/12/2026 05:46:49 tools/worldgen/roads/build_world.py --region bialystok-krywlany-olmonty --context --refresh-restrictions exit=0 seconds=923.361289
+12/12/2026 06:02:12 scripts/export-route.py --region bialystok-krywlany-olmonty exit=0 seconds=5.3316454
+12/12/2026 06:02:19 tools/worldgen/qa_report.py --region bialystok-krywlany-olmonty exit=0 seconds=6.8678886
+12/12/2026 06:02:26 tools/worldgen/qa/junction_topview.py --region bialystok-krywlany-olmonty --out artifacts/bialystok-krywlany-olmonty/junctions exit=0 seconds=5.1738432
+12/12/2026 06:02:31 tools/worldgen/qa/edge_closures_check.py bialystok-krywlany-olmonty exit=0 seconds=0.3876997
+12/12/2026 06:02:31 tools/worldgen/qa/route_obstacles.py --tiles bialystok-krywlany-olmonty --out artifacts/bialystok-krywlany-olmonty/route_obstacles.json exit=0 seconds=4.4075554
+12/12/2026 06:02:36 tools/worldgen/qa/seams.py --tiles bialystok-krywlany-olmonty,bialystok-krywlany --json artifacts/bialystok-krywlany-olmonty/seam-bialystok-krywlany.json --md artifacts/bialystok-krywlany-olmonty/seam-bialystok-krywlany.md exit=0 seconds=42.2845389
+12/12/2026 06:03:18 tools/worldgen/qa/seams.py --tiles bialystok-krywlany-olmonty,dw678-01 --json artifacts/bialystok-krywlany-olmonty/seam-dw678-01.json --md artifacts/bialystok-krywlany-olmonty/seam-dw678-01.md exit=0 seconds=50.5713662
+12/12/2026 06:04:09 -m pytest -rs -p no:cacheprovider -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py exit=0 seconds=63.485922
+12/12/2026 06:05:12 artifacts/bialystok-krywlany-olmonty/measure.py exit=0 seconds=7.1644203
+12/12/2026 06:05:19 -m pytest -rs -p no:cacheprovider -q tests/gis/test_seams_0224.py tests/gis/test_seam_taper_0275.py tests/gis/test_stage_turn_restrictions.py exit=0 seconds=322.452429

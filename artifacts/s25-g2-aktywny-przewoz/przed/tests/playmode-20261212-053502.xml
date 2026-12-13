@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Failed(Child)" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-12 04:38:20Z" end-time="2026-12-12 04:38:22Z" duration="1,5411744">
+  <test-suite type="TestSuite" id="1379" name="Kamion" fullname="Kamion" runstate="Runnable" testcasecount="299" result="Failed" site="Child" start-time="2026-12-12 04:38:20Z" end-time="2026-12-12 04:38:22Z" duration="1.541174" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1373" name="Game.Tests.PlayMode.dll" fullname="C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-g2-aktywny-przewoz-s25/game/Library/ScriptAssemblies/Game.Tests.PlayMode.dll" runstate="Runnable" testcasecount="299" result="Failed" site="Child" start-time="2026-12-12 04:38:20Z" end-time="2026-12-12 04:38:22Z" duration="1.525323" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="39432" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1374" name="Game" fullname="Game" runstate="Runnable" testcasecount="299" result="Failed" site="Child" start-time="2026-12-12 04:38:20Z" end-time="2026-12-12 04:38:22Z" duration="1.524035" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1375" name="Tests" fullname="Game.Tests" runstate="Runnable" testcasecount="299" result="Failed" site="Child" start-time="2026-12-12 04:38:20Z" end-time="2026-12-12 04:38:22Z" duration="1.523428" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1001" name="ActiveCargoMapTests" fullname="Game.Tests.ActiveCargoMapTests" classname="Game.Tests.ActiveCargoMapTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-12-12 04:38:20Z" end-time="2026-12-12 04:38:22Z" duration="1.515090" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="ParameterizedMethod" id="1004" name="ReopenOutsidePickup" fullname="Game.Tests.ActiveCargoMapTests.ReopenOutsidePickup" classname="Game.Tests.ActiveCargoMapTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-12-12 04:38:20Z" end-time="2026-12-12 04:38:22Z" duration="1.509104" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1002" name="ReopenOutsidePickup(False)" fullname="Game.Tests.ActiveCargoMapTests.ReopenOutsidePickup(False)" methodname="ReopenOutsidePickup" classname="Game.Tests.ActiveCargoMapTests" runstate="Runnable" seed="350040669" result="Failed" start-time="2026-12-12 04:38:20Z" end-time="2026-12-12 04:38:22Z" duration="1.311925" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at Game.Tests.ActiveCargoMapTests.ReopenOutsidePickup (System.Boolean ordinary) [0x002e3] in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g2-aktywny-przewoz-s25\game\Assets\_Project\Tests\PlayMode\ActiveCargoMapTests.cs:103
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[[NAV] ready region=bialystok-kleeberga nodes=670 edges=766 restrictions=9 map=True
+[NAV] trip cargo (Dostawa): 1 tiles, current bialystok-kleeberga = leg 1
+[NAV] trip cargo planned: legs 1..1, length 1950 m, ETA 176 s, points 3, manoeuvres 1, planning 9.3 ms over 1 frames (max leg 9.31 ms), legs over a truck limit 0
+[NAV] map open (simulation paused)
+[NAV] map open (simulation paused)
+]]></output>
+              </test-case>
+              <test-case id="1003" name="ReopenOutsidePickup(True)" fullname="Game.Tests.ActiveCargoMapTests.ReopenOutsidePickup(True)" methodname="ReopenOutsidePickup" classname="Game.Tests.ActiveCargoMapTests" runstate="Runnable" seed="1570532779" result="Failed" start-time="2026-12-12 04:38:22Z" end-time="2026-12-12 04:38:22Z" duration="0.175916" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: False
+  But was:  True
+]]></message>
+                  <stack-trace><![CDATA[at Game.Tests.ActiveCargoMapTests.ReopenOutsidePickup (System.Boolean ordinary) [0x002f4] in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g2-aktywny-przewoz-s25\game\Assets\_Project\Tests\PlayMode\ActiveCargoMapTests.cs:104
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[[NAV] ready region=bialystok-kleeberga nodes=670 edges=766 restrictions=9 map=True
+[NAV] trip cargo (Dostawa): 1 tiles, current bialystok-kleeberga = leg 1
+[NAV] trip cargo planned: legs 1..1, length 1950 m, ETA 176 s, points 3, manoeuvres 1, planning 0.0 ms over 1 frames (max leg 0.02 ms), legs over a truck limit 0
+[NAV] map open (simulation paused)
+[NAV] map open (simulation paused)
+Saving results to: C:/Users/matma/AppData/LocalLow/woogitsugames/Kamion\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

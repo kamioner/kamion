@@ -7420,3 +7420,168 @@ Następny krok — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/dw
 ### codex-regen-generatory-s25 · integracja w kopii
 Po odtworzeniu metadanych wiaduktu GLB identyczny, budżety 77/77. 11 paczek i uzupełnienie przechodzą git apply --check. Szwy 17→20, FAIL 0→0. Obejrzano 62 kadry, w tym 20 par.
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q .s25/tests/gis --tb=short
+B-243 | Po git merge main (51f25cb5c) przywrócono test z 88d8523b2. 2 FAIL, 1 PASS przed naprawą.
+Dalej: git apply artifacts/codex-g4-strzalki-gps-s25/network.patch
+
+B-243 | Odczyt kierunkowego tagu OSM na jednokierunkowych według source_reversed. 65 PASS z B-241 i B-242.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-g4-strzalki-gps-s25/audit.py
+
+B-243 | ce99750f3. 65+77 PASS, zamiana wykryta 3/3. C i Dojlidy bez zmian. VQA UNVERIFIED. Raport artifacts/codex-g4-strzalki-gps-s25/WYNIKI.md.
+Lider: git diff 51f25cb5c codex-g4-strzalki-gps-s25 -- tools/worldgen
+
+B-215 | Atrapa z ZIP w Łodzi, obcy cwd: proces 23, CMD 0, oba strumienie puste.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/dist/test_postbuild_windows.py
+
+B-215 | CMD 0 → 23 przy awarii, 1 bez EXE. Postbuild 35/35, budżety zielone. Poza zakresem stary wzorzec D3D12 i katalog regionów.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/dist/test_build_hygiene.py
+
+## codex-game-triage6-s25 · selekcja
+Baza 556f1c590. Wykluczono 75 przydziałów z pięciu tabel. Sprawdzono luki GPS, kabiny, dróg i metryk.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Bramki GIS na bazie bez zmian gry — 77/77, 114,77 s. Log w artifacts/codex-game-triage6-s25/budzety.txt.
+Następny krok — rg -n 'FlagHgvTimed|FirstBrake' game/Assets/_Project tools/physics-runner/Sim
+Gotowe 15 kart w artifacts/codex-game-triage6-s25/zadania. Pliki istniejące i nowe sprawdzone względem bazy.
+Następny krok — Get-ChildItem artifacts/codex-game-triage6-s25/zadania/*.md | Measure-Object
+Zweryfikowano 15 ID, 105 par bez kolizji i 36 ścieżek. Raport i dowody w artifacts/codex-game-triage6-s25.
+Następny krok lidera — git diff --stat 556f1c590 codex-game-triage6-s25
+
+B-066 chwyt | HEAD = main 37ae4ff0594c. Data0.x = wear, Col.a = roughness bazowe, Data1.x = perforacja. Brak prefabu TRAKT.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-066 baza | 77 testów PASS. Blender LOD0/2 neutralny detal, 10/12/2 wszystkie na progu 0.12. PNG i FBX w artifacts/codex-g6-chwyt-kierownicy-s25.
+Dalej: rg -n 'rim_wear|leather_wheel' tools/blender/truck/interior/build_interior.py
+
+B-066 | Maska chwytu i podgląd Cycles. LOD0 przy neutralnym detalu 10/2/12 = 0.257/0.324/0.580. LOD2 = 0.250/0.318/0.580.
+Dalej: & 'C:/Program Files/Blender Foundation/Blender 4.2/blender.exe' -b --factory-startup --python-exit-code 1 --python artifacts/codex-g6-chwyt-kierownicy-s25/probe.py -- export
+
+B-066 | 3b018e1bc. 77 PASS po zmianie. check_export PASS z przypiętym AO, próbny AO FAIL SHA. VQA/Win64 UNVERIFIED, brak prefabu. Raport i PNG w artifacts/codex-g6-chwyt-kierownicy-s25.
+Dalej: & 'C:/Program Files/Blender Foundation/Blender 4.2/blender.exe' -b --factory-startup --python-exit-code 1 --python tools/blender/truck/interior/check_export.py -- --manifest artifacts/codex-g6-chwyt-kierownicy-s25/export/pinned.json
+
+Triage7 | 85a82251a, 253 wiersze backlogu, 90 różnych ID wyłączonych z fal 1–6. Sprawdzono późniejsze scalenia fizyki i kabiny.
+Dalej: rg -n 'B-150|B-179|B-244|B-246' docs/owner/BACKLOG-S21.md
+
+Triage7 | 15 kart, 31 istniejących ścieżek, 0 kolizji, GIS 77 PASS w 85,08 s. Bez zmian gry.
+Dalej: Get-ChildItem artifacts/codex-game-triage7-s25/zadania/*.md
+
+Triage7 | Karty e50d1cdc0, raport i log. Zgodność SHA 17 plików w katalogu dowodów. Unity i PNG poza triage.
+Dalej: git diff --stat 85a82251a codex-game-triage7-s25
+
+R309 | main aktualny, bez odrębnego WIP. B-996 scalone (8a96a2017). Audyt rejestracji Białegostoku.
+Dalej: Get-Content scripts/export-region-catalog.py | Select-Object -Skip 237 -First 28
+
+R309 | sync_city przyjęło 3 błędne niepuste manifesty na 3. Zapisano próbę i pomiar.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
+
+R309 | B-997 do zlecenia, wyniki w raporcie. 79 testów OK, brak kafli do odświeżenia.
+Dalej: Get-Content artifacts/codex-backlog-r309-s25/WYNIKI.md
+
+B-032 | Sprawdzono ADR i GATE-3. Są trzy archiwalne zestawy Blender High. Brak lokalnej sceny C i prefabu Tractor4x2_TRAKT.
+Następnie: Get-FileHash C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b032-sbs-s25/*-po-*.png
+B-032 | Obejrzano 4 × 2 pary Blender High, referencje 4/4 SHA zgodne. Osobny offline_review_g8, D51 bez zmian.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_sbs_report.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-032 | 203/203 testy zielone. Raport i PNG w artifacts/codex-g8-rozpoznanie-s25. Win64 UNVERIFIED.
+Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g8-rozpoznanie-s25/WYNIKI.md
+Fala 9 | Baza 0bc2fcda2, osiem tabel po 15 przydziałów. Sprawdzam pozostałe zakresy z kodem.
+Następnie uruchom git log -80 --oneline
+Fala 9 | GIS 76/77. Błąd bazowy test_base_m_is_the_measured_median, 1,38 wobec 1,50 m. Bez zmian GIS.
+Następnie uruchom Get-Content docs/owner/BACKLOG-S21.md | Select-String "B-115|B-110|B-113"
+Fala 9 | 15 kart, 7 S i 8 M. Wspólne pliki administracyjne poza zakresem kodu.
+Następnie uruchom Get-ChildItem artifacts/codex-game-triage9-s25/zadania/*.md
+Fala 9 | Raport i 15 kart zweryfikowane, 26 ścieżek rozłącznych. GIS 76/77, szczegóły w raporcie.
+Następnie uruchom git diff --stat 0bc2fcda2 codex-game-triage9-s25
+
+B-107 · codex-g9-auta-s25 — brak Tractor4x2_TRAKT.prefab w Assets i lokalnego Builds. VQA UNVERIFIED. PC Low ma bias 0,5 i mnożnik 0,8 dla aut i vanów.
+Następny krok: rg -n 'LodAt|VehicleCullFactor' game/Assets/_Project/World/Runtime/WorldInstances.cs
+
+B-107 · test EditMode czterech klas, próba offline LodAt co 1 cm w obu kierunkach PASS. 16/34 m, kontrola 20 m, koniec par 150 m. Bez zmiany runtime.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-107 · 76 PASS, 1 FAIL test_base_m_is_the_measured_median (1,37 vs 1,50 m). WYNIKI.md w artifacts/codex-g9-auta-s25. Player, GPU i VQA UNVERIFIED.
+Następny krok dla lidera: pwsh -NoProfile -File artifacts/codex-g9-auta-s25/probe.ps1
+
+## B-997
+Test offline odtworzył brak walidacji manifestu (1 failed).
+Dalej po zmianie sync_city: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py -k registration
+
+B-997: sync_city sprawdza obiekt JSON i region przed rejestracją. Miasto 2/2, razem 265 OK, 2 błędy odtworzone na bazie (katalog i typologia).
+Dalej dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_region_catalog_0267.py::test_refresh_replaces_stale_derived_fields_and_set tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median
+
+B-999: test offline -CheckOnly przed poprawką: 2 PASS, 1 FAIL dla [1,2].
+Po dodaniu porównania size_bytes: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_stage_tile.py
+
+B-999: porównanie size_bytes, regresja 3/3 PASS. GIS 76/77, mediana 1,37 zamiast 1,50 także bez poprawki.
+Lider: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median
+
+B-999: test toleruje bajty spoza UTF-8 i sprawdza oba strumienie pwsh.
+Dalej: 1..3 | ForEach-Object { cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_stage_tile.py }
+
+B-999: 3 × 3/3 PASS. GIS 76/77, znana mediana 1,37 wobec 1,50. Logi w artifacts/codex-b999-fix-s25.
+Lider: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py::test_base_m_is_the_measured_median
+
+## codex-game-triage11-s25 · filtr
+253 ID minus 150 z tabel fal 1–10 daje 103 do oceny. Po kontroli kodu wybieram narzędzia offline, bez odbiorów regionalnych.
+Następny krok po zapisaniu kart: git status --short --ignored artifacts/codex-game-triage11-s25
+
+## codex-game-triage11-s25 · przekazanie
+15 kart offline, 30 rozłącznych ścieżek, 15 sprawdzonych linków. GIS 76/77, znana różnica mediany B-typology w test_typology_0238.py:524.
+Następny krok: git diff --stat ee6fe09be codex-game-triage11-s25
+
+B-1003 | Test CLI przed poprawką 2/4 OK. 2,0004 pominięte, 2,0006 pokazane jako 2,001.
+Następny krok po poprawce: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_route_links_s23.py -k main_join_diagnostics
+
+B-1003 | Diagnostyka pełnej odległości i strony styku bez zmiany JSON. Testy celowane 5/5, budżety 76/77.
+test_base_m_is_the_measured_median także na bazie 1,37 m vs 1,50 m. Raport artifacts/codex-b1003-s25/WYNIKI.md.
+Następny krok lidera: git show codex-b1003-s25 -- tools/worldgen/streaming/route_links.py
+
+B-170 | Przed zmianą 1/2. README i ZIP różne dla dwóch dat, wersja widoczna.
+Następny krok po usunięciu daty — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_g11_170.py
+
+B-170 | Usunięto datę z szablonu. README i ZIP identyczne, testy 2/2. tests/dist 644/646 (D3D12 i katalog regionów). Raport artifacts/codex-g11-readme-s25/WYNIKI.md.
+Następny krok lidera — git diff 926394992^ codex-g11-readme-s25 -- dist/windows/README.txt.in tests/dist/test_g11_170.py
+
+R312 — odtworzono B-1007–1010 na prywatnych danych, bez Unity. Sprawdzono junction derived.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B artifacts/codex-backlog-r312-s25/guard.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+R312 — budżety 76/77, znana mediana 1,37 m. Próba _restore z atrapami operacji plikowych dla B-1002.
+Następnie: Get-Content artifacts/codex-backlog-r312-s25/pomiar.txt
+
+R312 — raport gotowy, B-1007–1010, cztery różne pliki. Lider: przegląd B-1002 i B-1010.
+Następnie: Get-Content artifacts/codex-backlog-r312-s25/WYNIKI.md
+
+B-1004/1007: przed poprawką 6 porażek i 2 sukcesy w nowych testach menu.
+Następnie popraw sync_city i uruchom cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
+
+B-1004/1007: walidacja ID i etapu przed rejestracją. 8/8 nowych testów i budżety OK. 274 OK, 1 błąd seams odtworzony na pierwotnym teście (indeks 24).
+Następnie lider sprawdza styki: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py::test_city_membership_and_seams
+
+## B-1006 / B-1009 po scaleniu main (026ded245)
+Walidacja schematu i granic gotowa. 96/97 testów, budżety 77/77. Po integracji codex-szwy-bialystok-s25 sprawdzić Solniczki.
+
+    cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
+
+B-095 G12 — 17/17 testów odniesienia, brak kombinacji faz i przesunięć
+Następny krok: $cache="$env:LOCALAPPDATA/uv/cache/archive-v0"; $env:PYTHONPATH="$cache/bG-mytFP-Z_TfbK2;$cache/7O-N7kqqQ9uaNpWs"; $env:PYTHONDONTWRITEBYTECODE="1"; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/audio/tests/test_g12_phase.py
+
+B-095 G12 — B-095 fazy i kontrola 6/6, legacy myli oktawę w 9/9 okien z silną drugą harmoniczną
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-095 G12 — budżety GIS 77/77, raport WYNIKI.md w artifacts/codex-g12-oktawa-s25
+Następny krok: git show 766802f47
+
+### codex-backlog-r313-s25 · 245f561b3
+Przegląd zasad i rund 310–312. Przygotowano blokadę zapisów pytest z r312.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B artifacts/codex-backlog-r313-s25/guard.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Odtworzono B-1011–1014 w czterech plikach. Zapisano pomiar.txt.
+Następny krok: Get-Content artifacts/codex-backlog-r313-s25/pomiar.txt
+Budżety 77/77 PASS, 8 junctionów, brak BLOCK.
+Następny krok: rg -n far_field_gis_cache tests/gis
+B-1002 potwierdzono dla znikającego cache na atrapach. WYNIKI.md zawiera cztery propozycje B-1011–1014.
+Następny krok lidera: Get-Content artifacts/codex-backlog-r313-s25/WYNIKI.md
+
+B-1011 — test z samym nagłówkiem CSV odtworzył KeyError (1 failed).
+Następny krok po dodaniu walidacji — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
+
+B-1011 — SystemExit z nazwą CSV i ID. Menu 9/9, budżety zielone. Łącznie 97 zaliczonych, 1 błąd seams odtworzony też przed poprawką.
+Następny krok lidera — git show codex-b1011-s25
+Wznowienie codex-regen-generatory-s25. Scalono main, zachowano oba dzienniki.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/worldgen/navgraph/tests/test_route_graph.py

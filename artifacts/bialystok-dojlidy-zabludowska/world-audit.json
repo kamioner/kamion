@@ -1,0 +1,119 @@
+{
+  "chunks": {
+    "high_chunks": 64,
+    "low_chunks": 64,
+    "high_bytes": 601075948,
+    "low_bytes": 295418292,
+    "instances": 48370,
+    "verified_products": 192,
+    "worst_high": {
+      "by_category_high": {
+        "buildings": 75239,
+        "forest_hlod": 10053,
+        "furniture": 114666,
+        "props": 13670,
+        "roads": 152907,
+        "terrain": 758649,
+        "trees_lod0": 10936,
+        "trees_lod1": 94272,
+        "trees_lod2": 4246,
+        "water": 5376
+      },
+      "by_category_low": {
+        "buildings": 27385,
+        "forest_hlod": 7723,
+        "furniture": 9814,
+        "props": 5493,
+        "roads": 152907,
+        "terrain": 197351,
+        "trees_lod1": 2894,
+        "trees_lod2": 916,
+        "water": 0
+      },
+      "camera": "route_s0163",
+      "materials_high": 75,
+      "materials_low": 75,
+      "tris_high": 1240014,
+      "tris_low": 404483
+    },
+    "worst_low": {
+      "by_category_high": {
+        "buildings": 75239,
+        "forest_hlod": 10053,
+        "furniture": 114666,
+        "props": 13670,
+        "roads": 152907,
+        "terrain": 758649,
+        "trees_lod0": 10936,
+        "trees_lod1": 94272,
+        "trees_lod2": 4246,
+        "water": 5376
+      },
+      "by_category_low": {
+        "buildings": 27385,
+        "forest_hlod": 7723,
+        "furniture": 9814,
+        "props": 5493,
+        "roads": 152907,
+        "terrain": 197351,
+        "trees_lod1": 2894,
+        "trees_lod2": 916,
+        "water": 0
+      },
+      "camera": "route_s0163",
+      "materials_high": 75,
+      "materials_low": 75,
+      "tris_high": 1240014,
+      "tris_low": 404483
+    },
+    "frames_above_2m_high": [],
+    "frames_above_600k_low": []
+  },
+  "osm_restrictions": 0,
+  "directions": [
+    {
+      "direction": "N-E",
+      "nodes": 24,
+      "edges": 23,
+      "mapped_turn_conflicts": [],
+      "unmapped_restrictions": [],
+      "max_axle_load_t": [
+        11.5
+      ],
+      "length_m": 1634.03,
+      "points": 818
+    },
+    {
+      "direction": "E-N",
+      "nodes": 24,
+      "edges": 23,
+      "mapped_turn_conflicts": [],
+      "unmapped_restrictions": [],
+      "max_axle_load_t": [
+        11.5
+      ],
+      "length_m": 1635.41,
+      "points": 818
+    }
+  ],
+  "obstacles": {
+    "tile": "bialystok-dojlidy-zabludowska",
+    "built": true,
+    "routes": [
+      {
+        "route": "route_start",
+        "length_m": 1633.8,
+        "no_surface_samples": 0,
+        "colliders": [],
+        "visual": []
+      },
+      {
+        "route": "link:reverse-control",
+        "length_m": 1634.5,
+        "no_surface_samples": 4,
+        "colliders": [],
+        "visual": []
+      }
+    ]
+  }
+}

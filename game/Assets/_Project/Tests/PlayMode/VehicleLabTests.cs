@@ -97,6 +97,149 @@ namespace Game.Tests
 
         // ------------------------------------------------------------------ tests
 
+        sealed class BrakeTrace
+        {
+            public double Distance, X, TrailerX, Angle;
+            public readonly int[] Abs = new int[2];
+            public readonly double[] Slip = new double[2];
+            public int Crossings;
+        }
+
+        // PHYSICS_VALIDATION §6j. Positive X is right. Compare fresh pairs of colliders
+        // even on uniform controls, so only the material assignment changes.
+        [TestCase(CargoPreset.Empty, 39.03, 55.18, 45.44, 2.84, 3.27, 24.38, 1327, 1488)]
+        [TestCase(CargoPreset.Gross40t, 41.38, 56.83, 47.98, 4.09, 4.30, 9.18, 1717, 1705)]
+        public void SplitBrake(CargoPreset cargo, double dry, double wet, double split,
+            double x, double trailerX, double angle, int wetSideAbs, int drySideAbs)
+        {
+            const SurfaceKind D = SurfaceKind.DryAsphalt, W = SurfaceKind.WetAsphalt;
+            float previous = Game.Core.RoadWetness.Value;
+            Game.Core.RoadWetness.Set(0);
+            try
+            {
+                var a = RunBrake(cargo, D, D);
+                var b = RunBrake(cargo, W, W);
+                var l = RunBrake(cargo, W, D);
+                var r = RunBrake(cargo, D, W);
+                // WORKING_VALUE cross-engine bands. Win64 vs runner: up to 0.37 m
+                // distance, 0.23 m lateral, 5.01 degrees empty, 46 ABS wheel samples.
+                Assert.AreEqual(dry, a.Distance, 0.5);
+                Assert.AreEqual(wet, b.Distance, 0.5);
+                Assert.AreEqual(l.Distance, r.Distance, 0.02);
+                Assert.AreEqual(l.X, -r.X, 0.02);
+                Assert.AreEqual(l.TrailerX, -r.TrailerX, 0.02);
+                Assert.AreEqual(l.Angle, r.Angle, 0.1);
+                for (int i = 0; i < 2; i++)
+                {
+                    Assert.AreEqual(l.Slip[i], r.Slip[1 - i], 0.005);
+                    Assert.AreEqual(l.Abs[i], r.Abs[1 - i], 5);
+                }
+                foreach (var control in new[] { a, b })
+                {
+                    Assert.Less(Math.Abs(control.X), 0.1);
+                    Assert.Less(Math.Abs(control.TrailerX), 0.1);
+                    Assert.Less(control.Angle, 3);
+                }
+                foreach (var trace in new[] { l, r })
+                {
+                    int sign = trace == l ? 1 : -1;
+                    Assert.AreEqual(5, trace.Crossings, "Two tractor and three trailer wheel ends change lanes");
+                    Assert.Greater(trace.Distance, a.Distance);
+                    Assert.Less(trace.Distance, b.Distance);
+                    Assert.AreEqual(split, trace.Distance, 0.5);
+                    Assert.AreEqual(sign * x, trace.X, 0.3);
+                    Assert.AreEqual(sign * trailerX, trace.TrailerX, 0.3);
+                    Assert.AreEqual(angle, trace.Angle, cargo == CargoPreset.Empty ? 5.5 : 1.0);
+                    Assert.AreEqual(wetSideAbs, trace.Abs[trace == l ? 0 : 1], 60);
+                    Assert.AreEqual(drySideAbs, trace.Abs[trace == l ? 1 : 0], 60);
+                }
+            }
+            finally { Game.Core.RoadWetness.Set(previous); }
+        }
+
+        BrakeTrace RunBrake(CargoPreset cargo, SurfaceKind left, SurfaceKind right)
+        {
+            var a = Box("Left", new Vector3(-50, -0.5f, 0), new Vector3(100, 1, 300), Quaternion.identity, left);
+            var b = Box("Right", new Vector3(50, -0.5f, 0), new Vector3(100, 1, 300), Quaternion.identity, right);
+            TrailerBody trailer = null;
+            try
+            {
+                var data = VehicleDataAsset.LoadDefault();
+                var mats = GrayboxMaterials.CreateRuntime();
+                m_Body = GrayboxTractorBuilder.Build(data, null, mats);
+                trailer = GrayboxTrailerBuilder.Build(data, null, mats);
+                m_Body.ResetPose(O, Quaternion.identity);
+                trailer.Initialize(data, cargo, m_Body.Model.MassProps.Mass);
+                m_Body.ConnectTrailer(trailer, true);
+                CombinationPlacement.Tractor(m_Body.Model, O, Quaternion.identity, out var p, out var q);
+                m_Body.SetPose(p, q);
+                CombinationPlacement.Coupled(m_Body.Model, p, q, trailer.Model, 0, out var tp, out var tq);
+                trailer.SetPose(tp, tq);
+                m_Body.Model.InitParking(false);
+                m_Body.SetMoving(80f / 3.6f, 11);
+                Physics.SyncTransforms();
+                m_Body.Input = new DriverInput { Selector = GearSelector.Drive };
+                Step(50);
+                var start = m_Body.Body.position;
+                var trailerStart = trailer.Body.position;
+                m_Body.Input = new DriverInput { Selector = GearSelector.Drive, Brake = 1 };
+                var result = new BrakeTrace();
+                var sides = new System.Collections.Generic.Dictionary<WheelState, int>();
+                string label = $"[B244] {cargo} {left}/{right}";
+
+                void Sample(WheelState[] wheels, string body, int tick)
+                {
+                    foreach (var w in wheels)
+                    {
+                        if (!w.Contact) continue;
+                        double hitX = w.ContactPoint.x;
+                        int side = w.Side < 0 ? 0 : 1;
+                        if (m_Body.Model.SpeedForward >= 2)
+                        {
+                            if (w.AbsActive) result.Abs[side]++;
+                            result.Slip[side] = Math.Max(result.Slip[side], -w.SlipRatio);
+                        }
+                        // Exactly on the shared edge PhysX can return either box.
+                        if (hitX == 0) continue;
+                        int lane = Math.Sign(hitX);
+                        var expected = SurfaceTable.Get(lane < 0 ? left : right);
+                        if (!sides.TryGetValue(w, out int last) || last != lane)
+                        {
+                            if (last != 0) result.Crossings++;
+                            sides[w] = lane;
+                            Debug.Log($"{label} tick={tick} {body}/{w.Name} x={hitX:F6} id={w.SurfaceId} mu={w.FrictionScale}");
+                        }
+                        if (w.SurfaceId != expected.Id || w.FrictionScale != expected.Friction)
+                            Assert.Fail($"{label} tick={tick} {body}/{w.Name} x={hitX} id={w.SurfaceId} expected={expected.Id}");
+                    }
+                }
+
+                for (int tick = 0; tick < 1950; tick++)
+                {
+                    Step(1);
+                    Sample(m_Body.Model.Wheels, "tractor", tick);
+                    Sample(trailer.Model.Wheels, "trailer", tick);
+                    result.Angle = Math.Max(result.Angle, Math.Abs(m_Body.Combination.FifthWheel.Articulation * MathUtil.Rad2Deg));
+                    if (Math.Abs(m_Body.Model.SpeedForward) >= 0.05) continue;
+                    result.Distance = (m_Body.Body.position - start).magnitude;
+                    result.X = m_Body.Body.position.x - start.x;
+                    result.TrailerX = trailer.Body.position.x - trailerStart.x;
+                    Debug.Log($"{label} m={result.Distance:F5} x={result.X:F5}/{result.TrailerX:F5} deg={result.Angle:F5} " +
+                              $"ABS={result.Abs[0]}/{result.Abs[1]} slip={result.Slip[0]:F5}/{result.Slip[1]:F5}");
+                    Assert.AreEqual(m_Body.Model.Wheels.Length + trailer.Model.Wheels.Length, sides.Count);
+                    return result;
+                }
+                throw new AssertionException($"{label} did not stop");
+            }
+            finally
+            {
+                if (m_Body != null) Object.DestroyImmediate(m_Body.gameObject);
+                if (trailer != null) Object.DestroyImmediate(trailer.gameObject);
+                Object.DestroyImmediate(a);
+                Object.DestroyImmediate(b);
+            }
+        }
+
         [Test]
         public void MassProperties_FromDefinition_NotFromColliders()
         {

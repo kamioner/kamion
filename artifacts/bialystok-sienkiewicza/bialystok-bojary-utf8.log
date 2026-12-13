@@ -1,0 +1,34 @@
+## Szwy — podsumowanie
+
+| para | szew | dróg | na trasie | FAIL | UWAGA | PRZEJŚCIE |
+|---|---|---|---|---|---|---|
+| bialystok-sienkiewicza / bialystok-bojary | x = 779019 | 28 | 0 | 0 | 0 | 16 |
+
+## FAIL / UWAGA / PRZEJŚCIE
+
+| para | droga / id | parametr | lewa | prawa | Δ | wynik | źródło |
+|---|---|---|---|---|---|---|---|
+| bialystok-sienkiewicza / bialystok-bojary | w70535002 residential | szer. jezdni ostatni build [m] | 4.25 | 5.25 | 1 | PRZEJŚCIE | generated:roads_qa — szerokości sekcji (nominalne) — różnicę niesie przejście ADR 0275 |
+| bialystok-sienkiewicza / bialystok-bojary | w70535002 residential | przejście szerokości (ADR 0275) | jezdnia 4.25 → 4.75 m na 24.4 m; oś do środka między osiami nominalnymi (odsunięcie 0.125 m, np. D94) | jezdnia 5.25 → 4.75 m na 24.4 m; oś do środka między osiami nominalnymi (odsunięcie 0.125 m, np. D94) | 0.625 | PRZEJŚCIE | derived:seam_taper — przekroje nominalne różnią się (największy skok krawędzi 0.625 m); krzywa S 48.8 m, połowa w każdym kaflu |
+| bialystok-sienkiewicza / bialystok-bojary | w235751128 service | szer. jezdni ostatni build [m] | 5.5 | 5 | -0.5 | PRZEJŚCIE | generated:roads_qa — szerokości sekcji (nominalne) — różnicę niesie przejście ADR 0275 |
+| bialystok-sienkiewicza / bialystok-bojary | w235751128 service | przejście szerokości (ADR 0275) | jezdnia 5.50 → 5.25 m na 10.2 m | jezdnia 5.00 → 5.25 m na 10.2 m | 0.25 | PRZEJŚCIE | derived:seam_taper — przekroje nominalne różnią się (największy skok krawędzi 0.250 m); krzywa S 20.5 m, połowa w każdym kaflu |
+| bialystok-sienkiewicza / bialystok-bojary | w237968000 secondary | szer. jezdni ostatni build [m] | 7 | 8.5 | 1.5 | PRZEJŚCIE | generated:roads_qa — szerokości sekcji (nominalne) — różnicę niesie przejście ADR 0275 |
+| bialystok-sienkiewicza / bialystok-bojary | w237968000 secondary | przejście szerokości (ADR 0275) | jezdnia 7.00 → 7.75 m na 37.5 m | jezdnia 8.50 → 7.75 m na 37.5 m | 0.75 | PRZEJŚCIE | derived:seam_taper — przekroje nominalne różnią się (największy skok krawędzi 0.750 m); krzywa S 75.0 m, połowa w każdym kaflu |
+| bialystok-sienkiewicza / bialystok-bojary | w244216847 secondary | przejście szerokości (ADR 0275) | jezdnia 7.00 → 7.10 m na 3.7 m; oś do środka między osiami nominalnymi (odsunięcie 0.199 m, np. D94) | jezdnia 7.20 → 7.10 m na 3.7 m; oś do środka między osiami nominalnymi (odsunięcie 0.199 m, np. D94) | 0.301 | PRZEJŚCIE | derived:seam_taper — przekroje nominalne różnią się (największy skok krawędzi 0.301 m); krzywa S 7.5 m, połowa w każdym kaflu |
+| bialystok-sienkiewicza / bialystok-bojary | w370701712 residential | przejście szerokości (ADR 0275) | jezdnia 6.00 → 6.00 m na 12.5 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | jezdnia 6.00 → 6.00 m na 12.5 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | 0.25 | PRZEJŚCIE | derived:seam_taper — przekroje nominalne różnią się (największy skok krawędzi 0.250 m); krzywa S 25.0 m, połowa w każdym kaflu |
+| bialystok-sienkiewicza / bialystok-bojary | w394581915 service | przejście szerokości (ADR 0275) | jezdnia 5.50 → 5.50 m na 6.1 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | jezdnia 5.50 → 5.50 m na 6.1 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | 0.25 | PRZEJŚCIE | derived:seam_taper — przekroje nominalne różnią się (największy skok krawędzi 0.250 m); krzywa S 12.1 m, połowa w każdym kaflu |
+| bialystok-sienkiewicza / bialystok-bojary | w422615849 service | przejście szerokości (ADR 0275) | jezdnia 5.50 → 5.50 m na 6.8 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | jezdnia 5.50 → 5.50 m na 6.8 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | 0.25 | PRZEJŚCIE | derived:seam_taper — przekroje nominalne różnią się (największy skok krawędzi 0.250 m); krzywa S 13.5 m, połowa w każdym kaflu |
+| bialystok-sienkiewicza / bialystok-bojary | w422615849 service | przejście szerokości (ADR 0275) | jezdnia 5.50 → 5.50 m na 17.4 m; oś do środka między osiami nominalnymi (odsunięcie 0.500 m, np. D94) | jezdnia 5.50 → 5.50 m na 17.4 m; oś do środka między osiami nominalnymi (odsunięcie 0.500 m, np. D94) | 0.5 | PRZEJŚCIE | derived:seam_taper — przekroje nominalne różnią się (największy skok krawędzi 0.500 m); krzywa S 34.8 m, połowa w każdym kaflu |
+| bialystok-sienkiewicza / bialystok-bojary | w641955388 service | przejście szerokości (ADR 0275) | jezdnia 5.50 → 5.50 m na 5.7 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | jezdnia 5.50 → 5.50 m na 5.7 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | 0.25 | PRZEJŚCIE | derived:seam_taper — przekroje nominalne różnią się (największy skok krawędzi 0.250 m); krzywa S 11.4 m, połowa w każdym kaflu |
+| bialystok-sienkiewicza / bialystok-bojary | w641955393 service | przejście szerokości (ADR 0275) | jezdnia 5.50 → 5.50 m na 2.5 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | jezdnia 5.50 → 5.50 m na 2.5 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | 0.25 | PRZEJŚCIE | derived:seam_taper — przekroje nominalne różnią się (największy skok krawędzi 0.250 m); krzywa S 5.0 m, połowa w każdym kaflu |
+| bialystok-sienkiewicza / bialystok-bojary | w1091322731 service | przejście szerokości (ADR 0275) | jezdnia 5.50 → 5.50 m na 12.5 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | jezdnia 5.50 → 5.50 m na 12.5 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | 0.25 | PRZEJŚCIE | derived:seam_taper — przekroje nominalne różnią się (największy skok krawędzi 0.250 m); krzywa S 25.0 m, połowa w każdym kaflu |
+| bialystok-sienkiewicza / bialystok-bojary | w1463981195 service | przejście szerokości (ADR 0275) | jezdnia 5.50 → 5.50 m na 20.1 m; oś do środka między osiami nominalnymi (odsunięcie 0.500 m, np. D94) | jezdnia 5.50 → 5.50 m na 20.1 m; oś do środka między osiami nominalnymi (odsunięcie 0.500 m, np. D94) | 0.5 | PRZEJŚCIE | derived:seam_taper — przekroje nominalne różnią się (największy skok krawędzi 0.500 m); krzywa S 40.3 m, połowa w każdym kaflu |
+| bialystok-sienkiewicza / bialystok-bojary | w1463981195 service | przejście szerokości (ADR 0275) | jezdnia 5.50 → 5.50 m na 7.5 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | jezdnia 5.50 → 5.50 m na 7.5 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94) | 0.25 | PRZEJŚCIE | derived:seam_taper — przekroje nominalne różnią się (największy skok krawędzi 0.250 m); krzywa S 14.9 m, połowa w każdym kaflu |
+
+## Drogi trasy — wszystkie parametry
+
+| para | droga / id | parametr | lewa | prawa | Δ | wynik | źródło |
+|---|---|---|---|---|---|---|---|
+
+
+seams 1, roads 28, FAIL rows 0, PRZEJŚCIE rows 16

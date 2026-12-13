@@ -1,17 +1,127 @@
 using Game.Controls;
 using NUnit.Framework;
+#if UNITY_EDITOR
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Layouts;
+using UnityEngine.InputSystem.LowLevel;
+#endif
 
 namespace Game.Tests
 {
     /// <summary>
     /// PC wheel / pedals / H-shifter layer (ADR 0263), without hardware: calibration, rotation range and soft lock,
     /// inverted pedals, dead zones, steering direction in both mappings, shifter commands, mixer integration.
-    /// Pure logic (no Unity API) — also compiled and run outside Unity (docs/status/wheel-0263-STATUS.md).
+    /// Except for the editor-only HID test, pure logic also run outside Unity (docs/status/wheel-0263-STATUS.md).
     /// </summary>
     public class PcWheelInputTests
     {
         const float Eps = 1e-4f;
 
+#if UNITY_EDITOR
+        [Test]
+        public void HidWheel_UnplugUnderLoad_RebindsOnlyCurrentProfile()
+        {
+            WheelDeviceProfile Profile(string id, string gas, string brake) => new WheelDeviceProfile
+            {
+                id = id, productContains = id, paddleUp = "trigger",
+                steer = new WheelAxisBinding { control = "stick/x", calibrated = true,
+                    calibration = new AxisCalibration { rawMin = -1, rawCentre = 0 } },
+                throttle = new WheelAxisBinding { control = gas, calibrated = true },
+                brake = new WheelAxisBinding { control = brake, calibrated = true }
+            };
+
+            var a = Profile("TestWheelA", "stick/y", "stick/x");
+            var b = Profile("TestWheelB", "stick/x", "stick/y");
+            var settings = WheelSettings.Defaults();
+            settings.SetCalibration(new WheelCalibrationRecord
+            {
+                profileId = b.id, hasThrottle = true, throttle = new AxisCalibration { rawMax = 2f }
+            });
+            using var wheel = new HidWheelDriverInput(settings, new WheelProfileSet { profiles = new[] { a, b } });
+            InputDevice device = null;
+            DriverIntent intent = default;
+            int stale = 0;
+
+            void Sample(WheelDeviceProfile expected, float gas, float brake, int shift)
+            {
+                intent.ClearCommands(); // DriverInputMixer reuses the same scratch intent.
+                wheel.Sample(0.02f, default, ref intent);
+                TestContext.WriteLine($"profile={wheel.Profile?.id ?? "-"} steer={intent.Steer} gas={intent.Throttle} brake={intent.Brake} clutch={intent.Clutch} hands={intent.HandsOn} shift={intent.ShiftDelta} rawGas={wheel.RawThrottle} deg={wheel.DeviceDeg}");
+                Assert.AreSame(expected, wheel.Profile);
+                Assert.AreSame(device, wheel.Device);
+                Assert.AreEqual(expected != null, wheel.Connected);
+                Assert.AreEqual(expected != null, intent.SteerActive);
+                Assert.AreEqual(expected != null, intent.DirectSteer);
+                Assert.AreEqual(gas, intent.Throttle, Eps);
+                Assert.AreEqual(brake, intent.Brake, Eps);
+                Assert.AreEqual(0, intent.Clutch);
+                Assert.AreEqual(shift, intent.ShiftDelta);
+            }
+
+            void Connect(WheelDeviceProfile profile)
+            {
+                device = InputSystem.AddDevice(new InputDeviceDescription { deviceClass = "Joystick", product = profile.id });
+            }
+
+            void SetState(float x, float y, bool pressed)
+            {
+                var stick = (Joystick)device;
+                using (StateEvent.From(stick, out var evt))
+                {
+                    stick.stick.WriteValueIntoEvent(new UnityEngine.Vector2(x, y), evt);
+                    stick.trigger.WriteValueIntoEvent(pressed ? 1f : 0f, evt);
+                    InputState.Change(stick, evt);
+                }
+            }
+
+            void Disconnect()
+            {
+                InputSystem.RemoveDevice(device);
+                device = null;
+                Sample(null, 0, 0, 0);
+                if (intent.Steer != 0 || intent.HandsOn || wheel.DeviceDeg != 0 || wheel.DeviceRateDegS != 0 ||
+                    wheel.RawSteer != 0 || wheel.RawThrottle != 0 || wheel.RawBrake != 0 || wheel.RawClutch != 0)
+                    stale++;
+            }
+
+            try
+            {
+                for (int cycle = 0; cycle < 2; cycle++)
+                {
+                    Connect(a);
+                    SetState(1f, 1, true);
+                    Sample(a, 1, 1f, 1);
+                    Assert.Greater(intent.Steer, 0);
+                    Sample(a, 1, 1f, 0);
+                    Disconnect();
+
+                    Connect(b);
+                    SetState(0, 1, false);
+                    Sample(b, 0, 1, 0);
+                    Assert.AreEqual(0, wheel.DeviceRateDegS);
+                    SetState(1f, 0, true);
+                    Sample(b, 0.5f, 0, 1);
+                    Disconnect();
+                }
+
+                Connect(a);
+                SetState(0, 1f, false);
+                Sample(a, 1f, 0, 0);
+                wheel.Dispose();
+                InputSystem.RemoveDevice(device);
+                device = null;
+                // Any duplicate subscription would mark the disposed instance dirty again.
+                var dirty = typeof(HidWheelDriverInput).GetField("m_DevicesDirty",
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                Assert.IsFalse((bool)dirty.GetValue(wheel));
+                Assert.AreEqual(0, stale, "Disconnected samples retaining wheel state");
+            }
+            finally
+            {
+                if (device != null && device.added) InputSystem.RemoveDevice(device);
+            }
+        }
+#endif
         // ---------------- calibration ----------------
 
         [Test]

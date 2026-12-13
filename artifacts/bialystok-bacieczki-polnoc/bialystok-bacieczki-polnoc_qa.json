@@ -1,0 +1,175 @@
+{
+ "region": "bialystok-bacieczki-polnoc",
+ "bbox": [
+  772875.0,
+  597247.0,
+  774923.0,
+  599295.0
+ ],
+ "terrain": {
+  "max": 145.9,
+  "mean": 116.508,
+  "min": 112.05,
+  "missing_samples": 0,
+  "slope_deg_p50": 2.23,
+  "slope_deg_p99": 19.75,
+  "route_ground_min_max_m": [
+   122.56,
+   131.76
+  ]
+ },
+ "graph": {
+  "nodes": 103,
+  "edges": 106,
+  "length_km": 10.08,
+  "length_by_class_m": {
+   "living_street": 265,
+   "residential": 4447,
+   "service": 3204,
+   "tertiary": 1036,
+   "unclassified": 1132
+  },
+  "boundary_nodes": 20,
+  "weak_components": 4,
+  "largest_component_nodes": 86,
+  "small_components": [
+   [
+    "Bw1450213836:2185996810-2315344651:0s",
+    "Bw208195563:8200220674-5414910478:0e",
+    "Bw208704164:5497476848-2189742388:0s",
+    "..."
+   ],
+   [
+    "Bw222579337:2315344465-2315344591:0s",
+    "Bw222579337:2315344563-2315344515:0e",
+    "n2315344563",
+    "..."
+   ],
+   [
+    "Bw561597626:5414910480-5414910478:0e",
+    "n5414910480"
+   ]
+  ],
+  "strong_largest_nodes": 86,
+  "degree_hist": {
+   "1": 48,
+   "2": 6,
+   "3": 44,
+   "4": 5
+  },
+  "dangling_non_boundary_nodes": 28,
+  "zero_length_edges": [],
+  "sharp_vertices_gt100deg": [],
+  "sharp_count": 0,
+  "bridges": 0,
+  "bridge_without_layer": [],
+  "low_confidence_counts": {
+   "design_clearance_m": 106,
+   "lanes": 106,
+   "maxspeed": 99,
+   "surface": 5,
+   "turn:lanes": 13
+  },
+  "major_coverage_by_length_osm": {
+   "lanes": 0.0,
+   "maxspeed": 0.264,
+   "surface": 1.0,
+   "turn:lanes": 0.0
+  },
+  "major_length_m": 1036,
+  "route_coverage_by_length_osm": {
+   "lanes": 0.0,
+   "maxspeed": 0.264,
+   "surface": 1.0,
+   "turn:lanes": 0.0
+  },
+  "route_length_m": 1036.5,
+  "route_edges": 13,
+  "width_from": {
+   "bdot10k": 57
+  },
+  "bdot10k_matched_edges": 94,
+  "bdot10k_width_per_osm_lane_major_m": null,
+  "width_osm_vs_bdot10k_disagree_gt2m": []
+ },
+ "buildings": {
+  "count": 336,
+  "height_source": {
+   "gugik_lod1_2024": 282,
+   "bdot10k_storeys": 30,
+   "gugik_lod2_2017": 1,
+   "osm_levels": 2,
+   "default": 21
+  },
+  "footprint_source": {
+   "bdot10k": 313,
+   "osm": 23
+  },
+  "roof_only": 0,
+  "lod1_minus_lod2_m": {
+   "n": 120,
+   "p10": -2.9,
+   "p50": -1.85,
+   "p90": -0.58
+  },
+  "height_m": {
+   "p50": 6.29,
+   "max": 14.59
+  }
+ },
+ "alignment": {
+  "method": "see tools/worldgen/qa_report.py docstring",
+  "ortho": "wave-offline-orto-bialystok-bacieczki-polnoc",
+  "edges_tested": [
+   "w218115064:2274001659-9582560786",
+   "w1363868386:5421180725-2256099545",
+   "w552414355:4034543378-5421180740",
+   "w1363868388:5421180733-5421180732",
+   "w1363868390:9582560786-9582560788",
+   "w552414355:2776405611-5421180737",
+   "w1363868387:5421180732-5421180725"
+  ],
+  "results": [
+   {
+    "edge": "w218115064:2274001659-9582560786",
+    "name": null,
+    "highway": "tertiary",
+    "samples": 15,
+    "offset_median_m": 5.75,
+    "offset_iqr_m": 3.44,
+    "pavement_width_median_m": 7.2,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 0.34,
+    "bdot10k_width_m": 4.5,
+    "mid": [
+     774793.3,
+     597659.8
+    ]
+   },
+   {
+    "edge": "w1363868388:5421180733-5421180732",
+    "name": null,
+    "highway": "tertiary",
+    "samples": 6,
+    "offset_median_m": 3.69,
+    "offset_iqr_m": 7.56,
+    "pavement_width_median_m": 11.4,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 0.84,
+    "bdot10k_width_m": 4.5,
+    "mid": [
+     774832.4,
+     597981.0
+    ]
+   }
+  ]
+ },
+ "png_bytes": {
+  "bialystok-bacieczki-polnoc_hillshade_roads.png": 333239,
+  "bialystok-bacieczki-polnoc_buildings_height_source.png": 106627,
+  "bialystok-bacieczki-polnoc_roads_confidence.png": 86330,
+  "bialystok-bacieczki-polnoc_ortho_alignment.png": 297184
+ }
+}

@@ -31,6 +31,91 @@ namespace Game.Tests
 
         static TileGraph Graph() { var g = TileGraph.LoadDefault(); Assert.NotNull(g, "Resources/WorldStreaming/tile_graph"); return g; }
 
+        // Replay a synthetic stationary GPS trace (WORKING_VALUE), with a northbound road.
+        // Substitute only the job factory so this test needs no streamed scene or tractor prefab.
+        [TestCase("stationary")]
+        [TestCase("vibration")]
+        [TestCase("departure")]
+        [TestCase("rotation")]
+        [TestCase("tile")]
+        [TestCase("limits")]
+        public void OfferScanTracksItsOriginalPose(string scenario)
+        {
+            m_Host = new GameObject("nav");
+            m_Truck = new GameObject("truck");
+            m_RootA = new GameObject("frame");
+            var nav = NavigationService.Install(m_Host, m_Truck.transform, null, m_RootA.transform, From);
+            var follower = NavStreamFollower.Install(m_Host, nav, null, m_Truck.transform);
+            var start = new Vector2(0, 25);
+            const float heading = 359.96f;
+            nav.SetPoseForTest(start, heading, 0);
+            const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance |
+                System.Reflection.BindingFlags.NonPublic;
+            var type = typeof(NavStreamFollower);
+            type.GetField("m_Jobs", flags).SetValue(follower, new NavTripsData());
+            type.GetMethod("RefreshChoices", flags).Invoke(follower, new object[] { null });
+            var ordinary = nav.TripIds;
+            var step = type.GetMethod("StepChoices", flags);
+            var current = type.GetMethod("OfferPoseIsCurrent", flags);
+
+            var road = new RouteGraph
+            {
+                NodePos = new[] { Vector2.zero, Vector2.up * 50, Vector2.up * 100 },
+                NodeFlags = new[] { RouteGraph.FlagNodeBoundary, (byte)0, RouteGraph.FlagNodeBoundary },
+                EdgeFrom = new[] { 0, 1 }, EdgeTo = new[] { 1, 2 }, EdgeLength = new[] { 50f, 50f },
+                EdgeClass = new byte[2], EdgeFlags = new byte[2], EdgeName = new ushort[2],
+                EdgeMaxSpeed = new byte[] { 50, 50 }, EdgeMaxSpeedOsm = new bool[2],
+                EdgeStart = new[] { 0, 2, 4 }, Names = new[] { "" },
+                Points = new[] { Vector2.zero, Vector2.up * 50, Vector2.up * 50, Vector2.up * 100 },
+            };
+            road.BuildAdjacency();
+            var jobs = new[] { new NavTripData { id = "scan-a" }, new NavTripData { id = "scan-b" } };
+            int creates = 0;
+            NavTrip Create(NavTripData job)
+            {
+                creates++;
+                job.tiles = new[] { From };
+                job.goalTile = From;
+                job.goalY = 75;
+                var trip = new NavTrip(job, _ => (true, 0d, 0d), strict: true);
+                trip.Legs[0].Graph = road;
+                trip.SetCurrent(From);
+                return trip;
+            }
+            var scan = type.GetField("m_OfferSearch", flags);
+            ((System.IDisposable)scan.GetValue(follower)).Dispose();
+            scan.SetValue(follower, NavTrip.PlanOffers(jobs, Create, start, heading).GetEnumerator());
+            step.Invoke(follower, null);
+            Assert.AreEqual(1, creates);
+            CollectionAssert.Contains(nav.TripIds, "scan-a");
+            switch (scenario)
+            {
+                case "vibration": nav.SetPoseForTest(start + new Vector2(.012f, -.009f), .04f, 0); break;
+                case "departure": nav.SetPoseForTest(start + Vector2.up, heading, 1); break;
+                case "rotation": nav.SetPoseForTest(start, 1, 0); break;
+                case "tile": nav.regionId = To; break;
+                case "limits": nav.Truck.WeightCt++; break;
+            }
+            bool valid = scenario == "stationary" || scenario == "vibration";
+            bool reusable = (bool)current.Invoke(follower, null);
+            step.Invoke(follower, null);
+            int steps = 2;
+            if (nav.TripChoicesPlanning)
+            {
+                if (scenario == "vibration") nav.SetPoseForTest(start - new Vector2(.012f, -.009f), 359.9f, 0);
+                step.Invoke(follower, null);
+                steps++;
+            }
+            Debug.Log($"[B-156] {scenario} steps={steps} creates={creates} reusable={reusable} ids={string.Join(",", nav.TripIds)}");
+            Assert.IsFalse(nav.TripChoicesPlanning);
+            Assert.AreEqual(valid, reusable);
+            Assert.AreEqual(valid ? 3 : 2, steps);
+            Assert.AreEqual(valid ? 2 : 1, creates);
+            var expected = new System.Collections.Generic.List<string>(ordinary);
+            if (valid) expected.AddRange(new[] { "scan-a", "scan-b" });
+            CollectionAssert.AreEqual(expected, nav.TripIds);
+        }
+
         [Test]
         public void EveryCorridorTileHasARoutingGraphAndAMap()
         {

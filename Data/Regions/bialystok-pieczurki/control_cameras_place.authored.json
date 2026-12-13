@@ -1,0 +1,90 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override (ADR 0367), graf z przypiętego PBF; kierunki i wysokość kamer WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "szew_w_42pp",
+      "pos_en": [
+        -956.795,
+        548.363
+      ],
+      "heading_deg": 281,
+      "eye_m": 2.5,
+      "fov_deg": 60.0,
+      "pitch_deg": 0.0,
+      "note": "42 Pułku Piechoty w stronę Bojar"
+    },
+    {
+      "id": "szew_w_sulika",
+      "pos_en": [
+        -906.694,
+        89.419
+      ],
+      "heading_deg": 274,
+      "eye_m": 2.5,
+      "fov_deg": 60.0,
+      "pitch_deg": 0.0,
+      "note": "Zachodni szew Sulika i łącznice"
+    },
+    {
+      "id": "szew_s",
+      "pos_en": [
+        335.966,
+        -947.372
+      ],
+      "heading_deg": 185,
+      "eye_m": 2.5,
+      "fov_deg": 60.0,
+      "pitch_deg": 0.0,
+      "note": "Rozdzielone jezdnie na południowej krawędzi"
+    },
+    {
+      "id": "szew_e",
+      "pos_en": [
+        960.598,
+        -562.112
+      ],
+      "heading_deg": 56,
+      "eye_m": 2.5,
+      "fov_deg": 60.0,
+      "pitch_deg": 0.0,
+      "note": "Ciołkowskiego w stronę Grabówki"
+    },
+    {
+      "id": "szew_n",
+      "pos_en": [
+        -518.0,
+        961.0
+      ],
+      "heading_deg": 351,
+      "eye_m": 2.5,
+      "fov_deg": 60.0,
+      "pitch_deg": 0.0,
+      "note": "Brzechwy w stronę ronda Pasławskiego"
+    },
+    {
+      "id": "sulika_komunalna",
+      "pos_en": [
+        -632.738,
+        80.276
+      ],
+      "heading_deg": 274,
+      "eye_m": 2.5,
+      "fov_deg": 60.0,
+      "pitch_deg": 0.0,
+      "note": "Dojazd od Sulika w stronę skrętu w Komunalną"
+    },
+    {
+      "id": "komunalna_42pp",
+      "pos_en": [
+        -735.603,
+        307.982
+      ],
+      "heading_deg": 5,
+      "eye_m": 2.5,
+      "fov_deg": 60.0,
+      "pitch_deg": 0.0,
+      "note": "Dojazd Komunalną do ul. 42 Pułku Piechoty"
+    }
+  ]
+}

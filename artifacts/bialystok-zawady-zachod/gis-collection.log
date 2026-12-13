@@ -1,0 +1,259 @@
+-m pytest -q tests/gis --tb=short
+
+=================================== ERRORS ====================================
+_____________ ERROR collecting tests/gis/test_city_budget_s25.py ______________
+tests\gis\test_city_budget_s25.py:13: in <module>
+    REGIONS = [entry["id"] for entry in json.loads(CATALOG.read_text(encoding="utf8"))["regions"]]
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\game\\Assets\\_Project\\Gameplay\\Resources\\Regions\\region_catalog.json'
+________________ ERROR collecting tests/gis/test_d67_etap1.py _________________
+tests\gis\test_d67_etap1.py:30: in <module>
+    STAGE = read_json(DATA / "build_regions.d67-etap1.json")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\gis\test_d67_etap1.py:23: in read_json
+    return json.loads(path.read_text(encoding="utf-8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\Data\\build_regions.d67-etap1.json'
+________________ ERROR collecting tests/gis/test_d67_etap2.py _________________
+tests\gis\test_d67_etap2.py:29: in <module>
+    route = next(r for r in read_json(ROOT / "artifacts/codex-road-synthesis-s25/pomiary.json")["routes"]
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\gis\test_d67_etap2.py:21: in read_json
+    return json.loads(path.read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\artifacts\\codex-road-synthesis-s25\\pomiary.json'
+________________ ERROR collecting tests/gis/test_d67_etap4.py _________________
+tests\gis\test_d67_etap4.py:30: in <module>
+    STAGE = read_json(DATA / "build_regions.d67-etap4.json")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\gis\test_d67_etap4.py:23: in read_json
+    return json.loads(path.read_text(encoding="utf-8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\Data\\build_regions.d67-etap4.json'
+________________ ERROR collecting tests/gis/test_d67_etap5.py _________________
+tests\gis\test_d67_etap5.py:30: in <module>
+    STAGE = read_json(DATA / "build_regions.d67-etap5.json")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\gis\test_d67_etap5.py:23: in read_json
+    return json.loads(path.read_text(encoding="utf-8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\Data\\build_regions.d67-etap5.json'
+_________ ERROR collecting tests/gis/test_effective_graph_readers.py __________
+tests\gis\test_effective_graph_readers.py:46: in <module>
+    NAV = _load("build_nav_map_t", ROOT / "tools" / "ui" / "build_nav_map.py")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\gis\test_effective_graph_readers.py:42: in _load
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+<frozen importlib._bootstrap_external>:1190: in get_data
+    ???
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\tools\\ui\\build_nav_map.py'
+_______________ ERROR collecting tests/gis/test_fields_0334.py ________________
+tests\gis\test_fields_0334.py:12: in <module>
+    HLSL = (ROOT / "game/Assets/_Project/Environment/Shaders/KamionFieldMosaic.hlsl").read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\game\\Assets\\_Project\\Environment\\Shaders\\KamionFieldMosaic.hlsl'
+______________ ERROR collecting tests/gis/test_fields_r3_0334.py ______________
+tests\gis\test_fields_r3_0334.py:17: in <module>
+    HLSL = (ROOT / "game/Assets/_Project/Environment/Shaders/KamionFieldMosaic.hlsl").read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\game\\Assets\\_Project\\Environment\\Shaders\\KamionFieldMosaic.hlsl'
+______________ ERROR collecting tests/gis/test_fields_r4_0334.py ______________
+tests\gis\test_fields_r4_0334.py:16: in <module>
+    import test_fields_r3_0334 as R3
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+..\..\..\..\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\_pytest\assertion\rewrite.py:185: in exec_module
+    exec(co, module.__dict__)
+tests\gis\test_fields_r3_0334.py:17: in <module>
+    HLSL = (ROOT / "game/Assets/_Project/Environment/Shaders/KamionFieldMosaic.hlsl").read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\game\\Assets\\_Project\\Environment\\Shaders\\KamionFieldMosaic.hlsl'
+___________ ERROR collecting tests/gis/test_maize_silhouette_s25.py ___________
+tests\gis\test_maize_silhouette_s25.py:15: in <module>
+    import test_fields_r3_0334 as R3
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+..\..\..\..\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\_pytest\assertion\rewrite.py:185: in exec_module
+    exec(co, module.__dict__)
+tests\gis\test_fields_r3_0334.py:17: in <module>
+    HLSL = (ROOT / "game/Assets/_Project/Environment/Shaders/KamionFieldMosaic.hlsl").read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\game\\Assets\\_Project\\Environment\\Shaders\\KamionFieldMosaic.hlsl'
+__________ ERROR collecting tests/gis/test_nav_map_simplification.py __________
+tests\gis\test_nav_map_simplification.py:12: in <module>
+    SPEC.loader.exec_module(NAV)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+<frozen importlib._bootstrap_external>:1190: in get_data
+    ???
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\tools\\ui\\build_nav_map.py'
+________________ ERROR collecting tests/gis/test_sbs_gate3.py _________________
+tests\gis\test_sbs_gate3.py:17: in <module>
+    spec.loader.exec_module(sbs)
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+<frozen importlib._bootstrap_external>:1190: in get_data
+    ???
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\tools\\refs\\sbs_gate3.py'
+________________ ERROR collecting tests/gis/test_sbs_pairs.py _________________
+ImportError while importing test module 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-zawady-zachod-s25\artifacts\bialystok-zawady-zachod\.local\tests\gis\test_sbs_pairs.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\importlib\__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\gis\test_sbs_pairs.py:15: in <module>
+    import sbs_pairs as S  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'sbs_pairs'
+______________ ERROR collecting tests/gis/test_sbs_photometry.py ______________
+ImportError while importing test module 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-zawady-zachod-s25\artifacts\bialystok-zawady-zachod\.local\tests\gis\test_sbs_photometry.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\importlib\__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\gis\test_sbs_photometry.py:8: in <module>
+    import sbs_photometry as photometry
+E   ModuleNotFoundError: No module named 'sbs_photometry'
+________________ ERROR collecting tests/gis/test_sbs_report.py ________________
+ImportError while importing test module 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-zawady-zachod-s25\artifacts\bialystok-zawady-zachod\.local\tests\gis\test_sbs_report.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\importlib\__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\gis\test_sbs_report.py:10: in <module>
+    import sbs_report as report
+E   ModuleNotFoundError: No module named 'sbs_report'
+_____________ ERROR collecting tests/gis/test_start_clear_0262.py _____________
+tests\gis\test_start_clear_0262.py:40: in <module>
+    REGION_IDS = [r["id"] for r in _catalog()]
+                                   ^^^^^^^^^^
+tests\gis\test_start_clear_0262.py:37: in _catalog
+    return json.loads(CATALOG.read_text(encoding="utf-8"))["regions"]
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\game\\Assets\\_Project\\Gameplay\\Resources\\Regions\\region_catalog.json'
+_____________ ERROR collecting tests/gis/test_summer_cd_0216b.py ______________
+tests\gis\test_summer_cd_0216b.py:21: in <module>
+    TED = json.loads((ROOT / "research/led-tenders-0216b/ted_notices.json").read_text(encoding="utf-8"))["notices"]
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\research\\led-tenders-0216b\\ted_notices.json'
+________________ ERROR collecting tests/gis/test_trees_0347.py ________________
+tests\gis\test_trees_0347.py:101: in <module>
+    @pytest.mark.parametrize("tile", _corridor_tiles())
+                                     ^^^^^^^^^^^^^^^^^
+tests\gis\test_trees_0347.py:97: in _corridor_tiles
+    trips = json.loads((REPO / "game/Assets/_Project/Gameplay/Resources/Nav/nav_trips.json").read_text(encoding="utf-8"))["trips"]
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\game\\Assets\\_Project\\Gameplay\\Resources\\Nav\\nav_trips.json'
+=========================== short test summary info ===========================
+ERROR tests/gis/test_city_budget_s25.py - FileNotFoundError: [Errno 2] No suc...
+ERROR tests/gis/test_d67_etap1.py - FileNotFoundError: [Errno 2] No such file...
+ERROR tests/gis/test_d67_etap2.py - FileNotFoundError: [Errno 2] No such file...
+ERROR tests/gis/test_d67_etap4.py - FileNotFoundError: [Errno 2] No such file...
+ERROR tests/gis/test_d67_etap5.py - FileNotFoundError: [Errno 2] No such file...
+ERROR tests/gis/test_effective_graph_readers.py - FileNotFoundError: [Errno 2...
+ERROR tests/gis/test_fields_0334.py - FileNotFoundError: [Errno 2] No such fi...
+ERROR tests/gis/test_fields_r3_0334.py - FileNotFoundError: [Errno 2] No such...
+ERROR tests/gis/test_fields_r4_0334.py - FileNotFoundError: [Errno 2] No such...
+ERROR tests/gis/test_maize_silhouette_s25.py - FileNotFoundError: [Errno 2] N...
+ERROR tests/gis/test_nav_map_simplification.py - FileNotFoundError: [Errno 2]...
+ERROR tests/gis/test_sbs_gate3.py - FileNotFoundError: [Errno 2] No such file...
+ERROR tests/gis/test_sbs_pairs.py
+ERROR tests/gis/test_sbs_photometry.py
+ERROR tests/gis/test_sbs_report.py
+ERROR tests/gis/test_start_clear_0262.py - FileNotFoundError: [Errno 2] No su...
+ERROR tests/gis/test_summer_cd_0216b.py - FileNotFoundError: [Errno 2] No suc...
+ERROR tests/gis/test_trees_0347.py - FileNotFoundError: [Errno 2] No such fil...
+!!!!!!!!!!!!!!!!!! Interrupted: 18 errors during collection !!!!!!!!!!!!!!!!!!!
+18 errors in 20.97s
+exit=2 seconds=22.2557174

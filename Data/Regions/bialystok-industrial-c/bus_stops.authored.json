@@ -1,0 +1,411 @@
+{
+  "region": "bialystok-industrial-c",
+  "crs": "EPSG:2180",
+  "bbox": [
+    776971.0,
+    595199.0,
+    779019.0,
+    597247.0
+  ],
+  "source": "podlaskie-261108.osm.pbf",
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+  "fields": "name and pole_ref from OSM name/ref. xy east/north in metres. road_distance_m to nearest roads.graph.json edge. side relative to edge geometry. direction clockwise degrees from grid north inferred from tangent and right-hand traffic. Null means UNVERIFIED.",
+  "gtfs": {
+    "status": "UNVERIFIED",
+    "reason": "docs/LICENSES.md #19"
+  },
+  "p9": {
+    "manifest_nodes": 52,
+    "missing_in_pbf": [],
+    "readme_bbox_count": 48,
+    "outside_readme_bbox": [
+      3664178609,
+      5801171023,
+      5801276757,
+      11880661566
+    ],
+    "common": 18,
+    "outside_region": [
+      1590691787,
+      1590691796,
+      1590691826,
+      1590691833,
+      1606810034,
+      1606810037,
+      1606815204,
+      1717092267,
+      1717092268,
+      1717092269,
+      3109810774,
+      3298141978,
+      3664178609,
+      5645815269,
+      5645815271,
+      5801171023,
+      5801171029,
+      5801276447,
+      5801276450,
+      5801276452,
+      5801276754,
+      5801276757,
+      5802408783,
+      5802408784,
+      6044556285,
+      6044556286,
+      6044556313,
+      9224916272,
+      9365260500,
+      11880661566,
+      11921635707,
+      11942903629,
+      11942903630,
+      11942903633
+    ],
+    "region_only": [
+      3132202649,
+      11942903636
+    ]
+  },
+  "stops": [
+    {
+      "osm_node": 2485648140,
+      "osm_version": 8,
+      "osm_updated": "2024-05-29T19:33:39+00:00",
+      "name": "1000-lecia PP/Wileńska",
+      "pole_ref": "499",
+      "xy": [
+        777523.78,
+        595850.921
+      ],
+      "road_distance_m": 6.163,
+      "edge_id": "w913217363:6337303563-8473985979",
+      "street": "Aleja Tysiąclecia Państwa Polskiego",
+      "side": "right",
+      "direction": 334.5,
+      "direction_status": "WORKING_VALUE"
+    },
+    {
+      "osm_node": 3132202648,
+      "osm_version": 5,
+      "osm_updated": "2026-07-02T16:34:44+00:00",
+      "name": "1000-lecia PP/Gen. Maczka NŻ",
+      "pole_ref": "500",
+      "xy": [
+        777429.94,
+        596081.323
+      ],
+      "road_distance_m": 9.351,
+      "edge_id": "w257367419:7149122199-7149122194",
+      "street": "Aleja Tysiąclecia Państwa Polskiego",
+      "side": "right",
+      "direction": 175.0,
+      "direction_status": "WORKING_VALUE"
+    },
+    {
+      "osm_node": 3132202649,
+      "osm_version": 7,
+      "osm_updated": "2026-07-02T16:34:44+00:00",
+      "name": "1000-lecia PP/Wodociągi (B) NŻ",
+      "pole_ref": "503",
+      "xy": [
+        777162.143,
+        597052.248
+      ],
+      "road_distance_m": 8.007,
+      "edge_id": "w771649420:2256069832-2081020087",
+      "street": "Aleja Tysiąclecia Państwa Polskiego",
+      "side": "right",
+      "direction": 161.8,
+      "direction_status": "WORKING_VALUE"
+    },
+    {
+      "osm_node": 3248029037,
+      "osm_version": 5,
+      "osm_updated": "2026-07-02T17:10:53+00:00",
+      "name": "Bitwy Białostockiej/Kombatantów NŻ",
+      "pole_ref": "558",
+      "xy": [
+        778426.003,
+        595260.148
+      ],
+      "road_distance_m": 7.243,
+      "edge_id": "w178208423:3954799593-5312688222",
+      "street": "Bitwy Białostockiej",
+      "side": "right",
+      "direction": 27.5,
+      "direction_status": "WORKING_VALUE"
+    },
+    {
+      "osm_node": 3248029038,
+      "osm_version": 4,
+      "osm_updated": "2026-07-03T07:13:56+00:00",
+      "name": "Kombatantów NŻ",
+      "pole_ref": "214",
+      "xy": [
+        777940.412,
+        595346.311
+      ],
+      "road_distance_m": 5.942,
+      "edge_id": "w163070528:2229796540-13358260850",
+      "street": "Kombatantów",
+      "side": "right",
+      "direction": 117.8,
+      "direction_status": "WORKING_VALUE"
+    },
+    {
+      "osm_node": 5802408799,
+      "osm_version": 2,
+      "osm_updated": "2024-05-29T19:33:39+00:00",
+      "name": "Gen. Andersa/Bitwy Białostockiej",
+      "pole_ref": "473",
+      "xy": [
+        778424.376,
+        595546.501
+      ],
+      "road_distance_m": 5.545,
+      "edge_id": "w606396459:5749429981-1882953825",
+      "street": null,
+      "side": "right",
+      "direction": 119.0,
+      "direction_status": "WORKING_VALUE"
+    },
+    {
+      "osm_node": 5802408800,
+      "osm_version": 3,
+      "osm_updated": "2025-02-26T10:01:43+00:00",
+      "name": "Gen. Andersa/Fabryka Dywanów",
+      "pole_ref": "471",
+      "xy": [
+        778009.299,
+        595756.733
+      ],
+      "road_distance_m": 5.753,
+      "edge_id": "w613026593:3563106394-1881569035",
+      "street": null,
+      "side": "right",
+      "direction": 116.0,
+      "direction_status": "WORKING_VALUE"
+    },
+    {
+      "osm_node": 5802408811,
+      "osm_version": 3,
+      "osm_updated": "2026-07-02T19:02:04+00:00",
+      "name": "Gen. Andersa/1000-lecia PP NŻ",
+      "pole_ref": "470",
+      "xy": [
+        777500.43,
+        596151.161
+      ],
+      "road_distance_m": 9.614,
+      "edge_id": "w268473387:1847044945-1847263308",
+      "street": null,
+      "side": "right",
+      "direction": 128.7,
+      "direction_status": "WORKING_VALUE"
+    },
+    {
+      "osm_node": 5802408812,
+      "osm_version": 6,
+      "osm_updated": "2026-07-02T19:02:04+00:00",
+      "name": "Gen. Andersa/1000-lecia PP NŻ",
+      "pole_ref": "465",
+      "xy": [
+        777556.65,
+        596187.221
+      ],
+      "road_distance_m": 5.906,
+      "edge_id": "w173956083:2840742310-1852129066",
+      "street": null,
+      "side": "right",
+      "direction": 313.7,
+      "direction_status": "WORKING_VALUE"
+    },
+    {
+      "osm_node": 5802408813,
+      "osm_version": 4,
+      "osm_updated": "2024-06-12T09:41:30+00:00",
+      "name": "Elektociepłownia/Pętla",
+      "pole_ref": "472",
+      "xy": [
+        778469.615,
+        595585.155
+      ],
+      "road_distance_m": 5.898,
+      "edge_id": "w560802659:3563106398-3563106397",
+      "street": null,
+      "side": "right",
+      "direction": 118.3,
+      "direction_status": "WORKING_VALUE"
+    },
+    {
+      "osm_node": 5802408814,
+      "osm_version": 3,
+      "osm_updated": "2025-02-26T10:01:43+00:00",
+      "name": "Gen. Andersa/Fabryka Dywanów",
+      "pole_ref": "464",
+      "xy": [
+        778132.141,
+        595752.355
+      ],
+      "road_distance_m": 11.986,
+      "edge_id": "w560802658:2367445386-1882690822",
+      "street": "Generała Władysława Andersa",
+      "side": "right",
+      "direction": 298.3,
+      "direction_status": "WORKING_VALUE"
+    },
+    {
+      "osm_node": 7069293112,
+      "osm_version": 6,
+      "osm_updated": "2024-05-29T19:33:39+00:00",
+      "name": "1000-lecia PP/Wileńska",
+      "pole_ref": "651",
+      "xy": [
+        777551.805,
+        595723.081
+      ],
+      "road_distance_m": 7.439,
+      "edge_id": "w744388589:7069321044-8498370708",
+      "street": "Aleja Tysiąclecia Państwa Polskiego",
+      "side": "right",
+      "direction": 157.6,
+      "direction_status": "WORKING_VALUE"
+    },
+    {
+      "osm_node": 9224916259,
+      "osm_version": 8,
+      "osm_updated": "2025-11-24T14:33:11+00:00",
+      "name": "1000-lecia PP/Sokólska",
+      "pole_ref": "501",
+      "xy": [
+        777703.034,
+        595285.552
+      ],
+      "road_distance_m": 10.718,
+      "edge_id": "w999223605:9224916297-9224916311",
+      "street": "Aleja Tysiąclecia Państwa Polskiego",
+      "side": "right",
+      "direction": 157.1,
+      "direction_status": "WORKING_VALUE"
+    },
+    {
+      "osm_node": 9224916286,
+      "osm_version": 5,
+      "osm_updated": "2024-05-29T12:37:13+00:00",
+      "name": "Kombatantów/1000-lecia PP",
+      "pole_ref": "361",
+      "xy": [
+        777736.653,
+        595338.23
+      ],
+      "road_distance_m": 6.966,
+      "edge_id": "w999223596:9224916296-9224916300",
+      "street": "Kombatantów",
+      "side": "right",
+      "direction": 65.3,
+      "direction_status": "WORKING_VALUE"
+    },
+    {
+      "osm_node": 9224916302,
+      "osm_version": 9,
+      "osm_updated": "2024-05-29T19:33:39+00:00",
+      "name": "1000-lecia PP/Kombatantów",
+      "pole_ref": "498",
+      "xy": [
+        777698.609,
+        595385.671
+      ],
+      "road_distance_m": 8.218,
+      "edge_id": "w536419697:2641555454-9224961524",
+      "street": "Aleja Tysiąclecia Państwa Polskiego",
+      "side": "right",
+      "direction": 341.5,
+      "direction_status": "WORKING_VALUE"
+    },
+    {
+      "osm_node": 9224916303,
+      "osm_version": 5,
+      "osm_updated": "2024-05-29T15:55:10+00:00",
+      "name": "Sokólska/1000-lecia PP",
+      "pole_ref": "353",
+      "xy": [
+        777662.732,
+        595327.566
+      ],
+      "road_distance_m": 8.465,
+      "edge_id": "w188396757:2677012128-6311661182",
+      "street": "Sokólska",
+      "side": "right",
+      "direction": 230.0,
+      "direction_status": "WORKING_VALUE"
+    },
+    {
+      "osm_node": 11942903626,
+      "osm_version": 3,
+      "osm_updated": "2024-06-12T09:41:30+00:00",
+      "name": "Elektociepłownia/Pętla",
+      "pole_ref": "477",
+      "xy": [
+        778443.115,
+        595600.024
+      ],
+      "road_distance_m": 5.363,
+      "edge_id": "w560802659:3563106398-3563106397",
+      "street": null,
+      "side": "right",
+      "direction": 118.3,
+      "direction_status": "WORKING_VALUE"
+    },
+    {
+      "osm_node": 11942903627,
+      "osm_version": 2,
+      "osm_updated": "2026-07-02T19:02:04+00:00",
+      "name": "Gen. Andersa/Bitwy Białostockiej NŻ",
+      "pole_ref": "462",
+      "xy": [
+        778668.088,
+        595470.213
+      ],
+      "road_distance_m": 5.8,
+      "edge_id": "w177895172:5749429979-1882953865",
+      "street": null,
+      "side": "right",
+      "direction": 298.1,
+      "direction_status": "WORKING_VALUE"
+    },
+    {
+      "osm_node": 11942903628,
+      "osm_version": 2,
+      "osm_updated": "2026-07-02T19:02:04+00:00",
+      "name": "Gen. Andersa/Elektrociepłownia NŻ",
+      "pole_ref": "474",
+      "xy": [
+        778621.411,
+        595437.272
+      ],
+      "road_distance_m": 8.053,
+      "edge_id": "w182399965:1882953794-1883469502",
+      "street": null,
+      "side": "right",
+      "direction": 118.5,
+      "direction_status": "WORKING_VALUE"
+    },
+    {
+      "osm_node": 11942903636,
+      "osm_version": 3,
+      "osm_updated": "2026-07-02T16:34:44+00:00",
+      "name": "1000-lecia PP/Wodociągi (S) NŻ",
+      "pole_ref": "506",
+      "xy": [
+        777169.779,
+        597151.796
+      ],
+      "road_distance_m": 11.228,
+      "edge_id": "w882366263:2256069809-2595397180",
+      "street": "Aleja Tysiąclecia Państwa Polskiego",
+      "side": "right",
+      "direction": 348.1,
+      "direction_status": "WORKING_VALUE"
+    }
+  ]
+}

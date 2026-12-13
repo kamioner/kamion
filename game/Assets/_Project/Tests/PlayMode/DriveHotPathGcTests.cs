@@ -2,6 +2,10 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
+using Game.Cameras;
+using Game.Controls;
+using Game.Gameplay;
+using Game.Vehicle.Physics;
 using Game.Core;
 using Game.Rendering;
 using Game.Vehicle.Runtime;
@@ -15,6 +19,117 @@ namespace Game.Tests
     public sealed class DriveHotPathGcTests
     {
         const int FrameSteps = 500;
+
+        static Action Callback(MonoBehaviour component, string name)
+        {
+            var method = component.GetType().GetMethod(name, BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.IsNotNull(method, name);
+            return (Action)Delegate.CreateDelegate(typeof(Action), component, method);
+        }
+
+        [UnityTest]
+        public IEnumerator MovingCombination_CabChaseCab_SteadyStepsZeroGc()
+        {
+            const float dt = 0.01f;
+            var previous = Physics.simulationMode;
+            var ground = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            var view = new GameObject("GC camera");
+            VehicleBody truck = null;
+            TrailerBody trailer = null;
+            try
+            {
+                Physics.simulationMode = SimulationMode.Script;
+                var origin = Vector3.down * 600f;
+                ground.transform.position = origin + Vector3.down * 0.5f;
+                ground.transform.localScale = new Vector3(900, 1, 900);
+                ground.AddComponent<GroundSurface>().kind = SurfaceKind.DryAsphalt;
+                Physics.SyncTransforms();
+                var data = VehicleDataAsset.LoadDefault();
+                var mats = GrayboxMaterials.CreateRuntime();
+                truck = GrayboxTractorBuilder.Build(data, null, mats);
+                trailer = GrayboxTrailerBuilder.Build(data, null, mats);
+                truck.ResetPose(origin, Quaternion.identity);
+                trailer.Initialize(truck.Data, CargoPreset.Gross40t, truck.Model.MassProps.Mass);
+                truck.ConnectTrailer(trailer, true);
+                CombinationPlacement.Tractor(truck.Model, origin, Quaternion.identity, out var p, out var q);
+                truck.SetPose(p, q);
+                CombinationPlacement.Coupled(truck.Model, p, q, trailer.Model, 0f, out var tp, out var tq);
+                trailer.SetPose(tp, tq);
+                truck.Model.InitParking(false);
+                truck.Input = new DriverInput { Selector = GearSelector.Drive };
+                truck.SetMoving(30f / 3.6f, 0);
+                Physics.SyncTransforms();
+
+                var rig = view.AddComponent<CameraRig>();
+                rig.cam = view.AddComponent<Camera>();
+                rig.cam.enabled = false;
+                rig.target = truck.transform;
+                rig.targetBody = truck.Body;
+                rig.SetCombination(true);
+                var audio = truck.gameObject.AddComponent<TruckAudioController>();
+                audio.vehicle = truck;
+                audio.rig = rig;
+                yield return null; // Start creates the engine and loops.
+                Assert.IsTrue(audio.HasAudio, "VehicleAudioLibrary required for B-106");
+                var engine = audio.Engine;
+                var engineUpdate = Callback(engine, "Update");
+                var cameraStep = Callback(rig, "LateUpdate");
+                var visuals = truck.GetComponent<VehicleVisuals>();
+                Action physicsStep = () =>
+                {
+                    truck.Input.Throttle = Mathf.Clamp01((30f - (float)truck.SpeedKmh) * 0.15f);
+                    truck.Tick(dt);
+                    Physics.Simulate(dt);
+                    visuals.Capture(dt);
+                };
+                Action audioStep = () => { audio.AudioStep(dt); engineUpdate(); };
+                int control = GcAllocCounter.Count(() => GC.KeepAlive(new byte[64]));
+                Debug.Log($"[B-106] GC.Alloc control={control}");
+                Assert.Greater(control, 0);
+
+                int total = 0;
+                foreach (var mode in new[] { CameraMode.Cab, CameraMode.Chase, CameraMode.Cab })
+                {
+                    if (mode != rig.mode)
+                    {
+                        int change = GcAllocCounter.Count(() => rig.SetMode(mode));
+                        int firstAudio = GcAllocCounter.Count(audioStep);
+                        int firstCamera = GcAllocCounter.Count(cameraStep);
+                        Debug.Log($"[B-106] switch to {mode} GC.Alloc set={change} audio={firstAudio} camera={firstCamera}");
+                    }
+                    for (int i = 0; i < 100; i++)
+                    {
+                        physicsStep();
+                        audioStep();
+                        cameraStep();
+                    }
+                    // Keep the pose and engine load changing, but exclude the runner and other callbacks.
+                    int physics = 0, sound = 0, camera = 0;
+                    for (int i = 0; i < FrameSteps; i++)
+                    {
+                        physics += GcAllocCounter.Count(physicsStep);
+                        sound += GcAllocCounter.Count(audioStep);
+                        camera += GcAllocCounter.Count(cameraStep);
+                    }
+                    Debug.Log($"[B-106] {mode} x{FrameSteps} GC.Alloc physics={physics} audio={sound} camera={camera} rpm={audio.Rpm} km/h={truck.SpeedKmh}");
+                    total += physics + sound + camera;
+                    Assert.IsTrue(truck.Coupled);
+                    Assert.Greater(audio.Rpm, 0f);
+                    Assert.Greater(truck.Model.SpeedForward, 0d);
+                    Assert.AreSame(engine, audio.Engine);
+                    Assert.AreEqual(mode == CameraMode.Cab ? 1f : 0f, audio.InteriorBlend);
+                }
+                Assert.AreEqual(0, total, "Steady GC.Alloc samples by phase in [B-106] log");
+            }
+            finally
+            {
+                Physics.simulationMode = previous;
+                if (truck != null) Object.DestroyImmediate(truck.gameObject);
+                if (trailer != null) Object.DestroyImmediate(trailer.gameObject);
+                Object.DestroyImmediate(view);
+                Object.DestroyImmediate(ground);
+            }
+        }
 
         [UnityTest]
         public IEnumerator MirrorLateUpdate_WithoutAndWithCameraData_ZeroGcAlloc()

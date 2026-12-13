@@ -385,6 +385,71 @@ namespace Game.Tests
             return trip;
         }
 
+        [Test]
+        public void TimedHgvOnSecondLegAppearsOnceAlongsideHardLimitAndClearsWithPinOrCancellation()
+        {
+            var nav = Setup(Graph(), out _, out _, out _, out _);
+            var first = Eastbound();
+            nav.SetGraphForTest(first);
+            nav.SetPoseForTest(new Vector2(25, 0), 90, 0);
+            void Plan()
+            {
+                var second = Eastbound(first: RouteGraph.FlagHgvTimed, second: RouteGraph.FlagHgvTimed);
+                nav.StartTrip(SyntheticCargo(first, second), 0, 0, remember: false);
+                nav.StepTripForTest();
+                Assert.IsTrue(nav.Path.HasRoute);
+                Assert.IsFalse(nav.TripPlanning);
+            }
+            Plan();
+            // Inject a separate panel warning without relaxing the cargo planner.
+            nav.Path.Restr[0] = new RouteRestriction { Exceeded = LimitKind.Height, MaxHeightCm = 350 };
+            nav.Path.RestrCount = 1;
+            var full = FullMapView.Create(nav);
+            m_Go.Add(full.gameObject);
+            full.Open();
+            int Notices() => full.GetComponentsInChildren<Text>().Count(t => t.text == NavText.TimedHgv);
+            Assert.AreEqual(1, Notices());
+            StringAssert.Contains(NavText.LimitHeight, full.GetComponentsInChildren<Text>().Single(t => t.name == "Sub").text);
+            Assert.IsTrue(nav.SetPin(new Vector2(75, 0)));
+            full.SendMessage("LateUpdate");
+            Assert.AreEqual(0, Notices());
+            Plan();
+            full.SendMessage("LateUpdate");
+            Assert.AreEqual(1, Notices());
+            full.ClearRoute();
+            full.SendMessage("LateUpdate");
+            Assert.AreEqual(0, Notices());
+            full.Close();
+        }
+
+        [Test]
+        public void LocalMapIgnoresTimedEdgeBeyondDestinationAndRefreshesWithPin()
+        {
+            var nav = Setup(Graph(), out _, out _, out _, out _);
+            var graph = Road(Vector2.zero, new Vector2(50, 0), new Vector2(100, 0), second: RouteGraph.FlagHgvTimed);
+            nav.SetGraphForTest(graph);
+            nav.SetPoseForTest(new Vector2(5, 0), 90, 0);
+            var planner = new RoutePlanner(graph);
+            void Plan(float x)
+            {
+                Assert.IsTrue(nav.SetPin(new Vector2(x, 0)));
+                Assert.AreEqual(PlanStatus.Ok, planner.Plan(nav.Position, 90, nav.PinOnRoad, nav.Path));
+            }
+            Plan(40);
+            var full = FullMapView.Create(nav);
+            m_Go.Add(full.gameObject);
+            full.Open();
+            var warning = full.GetComponentsInChildren<Text>().Single(t => t.name == "TimedHgv");
+            Assert.IsEmpty(warning.text);
+            Plan(80);
+            full.SendMessage("LateUpdate");
+            Assert.AreEqual(NavText.TimedHgv, warning.text);
+            Assert.IsTrue(nav.SetPin(new Vector2(40, 0)));
+            full.SendMessage("LateUpdate");
+            Assert.IsEmpty(warning.text);
+            full.Close();
+        }
+
         [TestCase(RouteGraph.FlagNoTruck, PlanStatus.NoPath)]
         [TestCase(RouteGraph.FlagHgvDestination, PlanStatus.Ok)]
         public void CargoEndObeysAbsoluteAccessAndAllowsDeliveryOnlyAccess(byte restriction, PlanStatus expected)
@@ -682,6 +747,77 @@ namespace Game.Tests
             long a1 = System.GC.GetAllocatedBytesForCurrentThread();
             Debug.Log($"[TEST] tracking on the {p.Length:F0} m trip ({p.Count} points): {sw.Elapsed.TotalMilliseconds * 1000.0 / n:F1} us/step over {n} steps, {a1 - a0} B allocated");
             Assert.AreEqual(0, a1 - a0, "zero GC in the driving loop");
+        }
+
+        [UnityTest]
+        public IEnumerator FullMapS8FromIndustrialCKeepsDestinationAcrossEverySeam()
+        {
+            const string start = "bialystok-industrial-c";
+            var graph = Graph();
+            int current = graph.IndexOf(start);
+            var origin = graph.Tiles[current];
+            var root = New(start).AddComponent<WorldRegionRoot>();
+            root.regionId = start;
+            root.anchorX = origin.anchorX;
+            root.anchorY = origin.anchorY;
+            var streamer = New("Streamer").AddComponent<WorldStreamer>();
+            streamer.source = new BuildTileSource(_ => false);
+            streamer.Init(graph, current, root);
+
+            var host = New("Navigation");
+            var truck = New("Truck").transform;
+            var nav = NavigationService.Install(host, truck, null, root.transform, start);
+            Assert.IsTrue(nav.Ready);
+            nav.enabled = false;
+            // Westbound on Kombatantów, the same road sample as NavHudTests.
+            nav.SetPoseForTest(new Vector2(-1.7f, -897.8f), 270f, 0f);
+            PlayerPrefs.SetString(NavigationService.TripPref, "-");
+            var follower = NavStreamFollower.Install(host, nav, null, truck);
+            follower.Step(streamer);
+            var map = FullMapView.Create(nav);
+            m_Go.Add(map.gameObject);
+            map.Open();
+            for (int i = 0; i < 10 && nav.TripChoicesPlanning; i++) yield return null;
+            Assert.IsFalse(nav.TripChoicesPlanning);
+            var button = map.GetComponentsInChildren<Button>().Single(b => b.name == "Trip");
+            foreach (var id in new[] { "tykocin", "monki", "s8", "wasilkow", null, "tykocin", "monki", "s8" })
+            {
+                button.onClick.Invoke();
+                Assert.AreEqual(id, nav.Trip?.Id);
+            }
+            Assert.AreEqual("s8", PlayerPrefs.GetString(NavigationService.TripPref));
+            map.Close();
+
+            var data = NavTripsData.LoadDefault().Find("s8");
+            Assert.AreEqual(start, data.tiles[0]);
+            Assert.AreEqual("bialystok-maczka", data.tiles[1]);
+            Assert.AreEqual("s8-05", data.tiles.Last());
+            Assert.AreEqual("s8-05", data.goalTile);
+            var trip = nav.Trip;
+            nav.StepTripForTest();
+            Assert.IsFalse(trip.Failed, trip.FailReason);
+            for (int i = 0; i < data.tiles.Length; i++)
+            {
+                string id = data.tiles[i];
+                if (i > 0)
+                {
+                    var tile = graph.Tiles[graph.IndexOf(id)];
+                    var frame = New(id).transform;
+                    frame.position = new Vector3((float)(tile.anchorX - origin.anchorX), 0f, (float)(tile.anchorY - origin.anchorY));
+                    var shift = new Vector2((float)(nav.AnchorX - tile.anchorX), (float)(nav.AnchorY - tile.anchorY));
+                    Assert.IsTrue(nav.SwitchRegion(id, frame, shift), id);
+                }
+                Assert.AreSame(trip, nav.Trip, id);
+                Assert.AreEqual(i, trip.Current, id);
+                Assert.IsTrue(nav.HasPin, id);
+                Assert.Less(Vector2.Distance(nav.Pin, Local(graph, id, data.goalX, data.goalY)), 0.01f, id);
+                Assert.IsTrue(nav.Path.HasRoute, id);
+                if (i < data.joins.Length)
+                {
+                    var seam = data.joins[i];
+                    Assert.Less(DistToPath(nav.Path, Local(graph, id, seam.x, seam.y)), 2f * NavTrip.SeamInsetM, id);
+                }
+            }
         }
 
         [Test]

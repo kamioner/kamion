@@ -1,0 +1,7 @@
+overrides:
+  - id: bialystok-dojlidy-stoczni-weathering-s24
+    kind: facade_rules
+    roof_weathering: true
+    reason: Spójne z Dojlidami cieniowanie dachów skośnych według reguły miejskiej P2.5.
+    confidence: high
+    verify: Porównać dachy przy Stoczni Gdańskiej w High clear i overcast.

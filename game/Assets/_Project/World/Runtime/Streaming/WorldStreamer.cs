@@ -134,7 +134,7 @@ namespace Game.World.Streaming
             public int readyCorners;        // ready diagonal neighbours (EdgeSides.CornerBit mask, ADR 0308)
             public bool apronCorners;       // the scene has Apron_NE / SE / SW / NW pieces
             // edge objects (ADR 0169 closures, ADR 0085 far field, apron)
-            public GameObject edgeRoot; public GameObject[] closures; public TileSide[] closureSide; public float[] closureE, closureN; public bool[] closureOpen;
+            public GameObject edgeRoot; public GameObject[] closures; public TileSide[] closureSide; public int[] closureNeighbour; public float[] closureE, closureN; public bool[] closureOpen;
             public GameObject[] groups; public Vector4[] groupBounds;   // (minE, minN, maxE, maxN)
             public GameObject[] farSectors; public TileSide[] farSide;
             public Vector4[] farLocal;            // far-sector mesh bounds, region-local (minE, minN, maxE, maxN) (ADR 0354)
@@ -438,6 +438,7 @@ namespace Game.World.Streaming
             var t = m_Tiles[startTile];
             t.fromStartScene = true;
             t.scene = start.gameObject.scene;
+            SetRouteLinks(RouteLinks.LoadDefault(graph));
             Register(t, start, FindStartRoute(start.gameObject.scene));
             t.nextChunk = t.chunks.Length;   // already active
             Policy.InitResident(startTile);
@@ -445,7 +446,7 @@ namespace Game.World.Streaming
                 if (i != startTile && !source.IsAvailable(graph.Tiles[i].id, contentTier)) Policy.SetUnavailable(i);
             Policy.SetPinned(startTile);
             Place(t);
-            SetRouteLinks(RouteLinks.LoadDefault(graph));
+
             PushFarRects();
         }
 
@@ -453,6 +454,13 @@ namespace Game.World.Streaming
         public void SetRouteLinks(RouteLinks links)
         {
             Links = links;
+            if (m_Tiles != null)
+                foreach (var t in m_Tiles)
+                    if (t.root != null && t.closureSide != null)
+                    {
+                        BindClosures(t);
+                        RefreshEdges(t.index, -1);
+                    }
             m_LinkChained = new bool[links != null ? links.Count : 0];
             m_StartRouteChecked = false;
         }
@@ -1055,6 +1063,17 @@ namespace Game.World.Streaming
             CollectEdge(t, edge);
         }
 
+        void BindClosures(Tile t)
+        {
+            var sides = t.closureSide;
+            for (int i = 0; i < sides.Length; i++)
+            {
+                t.closureNeighbour[i] = EdgeClosureRules.ConnectedNeighbour(Graph, t.index, i, sides, t.closureE, t.closureN, Links?.Corridors);
+                if (t.closureNeighbour[i] < 0 && Graph.NeighborOn(t.index, sides[i]) >= 0)
+                    Debug.LogWarning($"[STREAM] connection data gap: {Graph.Tiles[t.index].id} {sides[i]} {t.closures[i].name} has no unique portal, keeping closed");
+            }
+        }
+
         void CollectEdge(Tile t, Transform edge)
         {
             var closures = new List<GameObject>(); var cs = new List<TileSide>(); var ce = new List<float>(); var cn = new List<float>();
@@ -1105,6 +1124,8 @@ namespace Game.World.Streaming
             }
             t.closures = closures.ToArray(); t.closureSide = cs.ToArray(); t.closureE = ce.ToArray(); t.closureN = cn.ToArray();
             t.closureOpen = new bool[t.closures.Length];
+            t.closureNeighbour = new int[t.closures.Length];
+            BindClosures(t);
             t.groups = groups.ToArray(); t.groupBounds = gb.ToArray();
             t.farSectors = far.ToArray(); t.farSide = fs.ToArray(); t.farLocal = fl.ToArray();
             t.apronPieces = pieces.ToArray(); t.apronSide = ps.ToArray();
@@ -1290,7 +1311,9 @@ namespace Game.World.Streaming
             t.openSides = open; t.readyCorners = corners; t.coveredSides = covered;
             for (int i = 0; i < t.closures.Length; i++)
             {
-                t.closureOpen[i] = EdgeClosureRules.IsOpen(t.closureSide[i], open);
+                int other = t.closureNeighbour[i];
+                t.closureOpen[i] = other >= 0 && EdgeClosureRules.SeamReady(Policy.StateOf(tile),
+                    Policy.StateOf(other), m_Tiles[other].root != null, other == leaving);
                 if (t.closures[i] != null) t.closures[i].SetActive(!t.closureOpen[i]);
             }
             for (int i = 0; i < t.groups.Length; i++)
@@ -1311,7 +1334,7 @@ namespace Game.World.Streaming
                 t.warnedApron = true;
                 Debug.LogWarning($"[STREAM] {Graph.Tiles[tile].id}: scene has no Apron_N/E/S/W pieces (imported before ADR 0235) - the apron overlaps the neighbour; reimport with scripts/import-region.ps1");
             }
-            Debug.Log($"[STREAM] edges {Graph.Tiles[tile].id}: open {open}, covered {covered}, diagonal mask {corners}");
+            Debug.Log($"[STREAM] edges {Graph.Tiles[tile].id}: ready sides {open}, covered {covered}, diagonal mask {corners}");
         }
 
         // ------------------------------------------------------------------ queries (safety net, tests)

@@ -1,0 +1,5 @@
+wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+........................................................................ [ 93%]
+.....                                                                    [100%]
+77 passed in 69.71s (0:01:09)
+seconds=70.9752442; exit=0

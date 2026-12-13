@@ -1,0 +1,91 @@
+case,gpu,vram_mb,ram_mb,phase,flag,expected,actual,model_tier,saved_tier,cap,vsync
+D74-1660,GeForce GTX 1660,6144,12000,fresh-auto,,High,High,auto,,60,0
+D74-1660,GeForce GTX 1660,6144,12000,fresh-forced-high,High,High,High,auto,,60,0
+D74-1660,GeForce GTX 1660,6144,12000,fresh-after-forced,,High,High,auto,,60,0
+D74-1660,GeForce GTX 1660,6144,12000,saved-low,,Low,Low,low,Low,60,0
+D74-1660,GeForce GTX 1660,6144,12000,forced-high,High,High,High,low,Low,60,0
+D74-1660,GeForce GTX 1660,6144,12000,return-to-boot,High,High,High,low,Low,60,0
+D74-1660,GeForce GTX 1660,6144,12000,hud-only,High,High,High,low,Low,60,0
+D74-1660,GeForce GTX 1660,6144,12000,restart-without-flag,,Low,Low,low,Low,60,0
+D74-1660,GeForce GTX 1660,6144,12000,restart-after-menu-auto,,High,High,auto,,60,0
+D74-590,Radeon RX 590,8192,12000,fresh-auto,,High,High,auto,,60,0
+D74-590,Radeon RX 590,8192,12000,fresh-forced-high,High,High,High,auto,,60,0
+D74-590,Radeon RX 590,8192,12000,fresh-after-forced,,High,High,auto,,60,0
+D74-590,Radeon RX 590,8192,12000,saved-low,,Low,Low,low,Low,60,0
+D74-590,Radeon RX 590,8192,12000,forced-high,High,High,High,low,Low,60,0
+D74-590,Radeon RX 590,8192,12000,return-to-boot,High,High,High,low,Low,60,0
+D74-590,Radeon RX 590,8192,12000,hud-only,High,High,High,low,Low,60,0
+D74-590,Radeon RX 590,8192,12000,restart-without-flag,,Low,Low,low,Low,60,0
+D74-590,Radeon RX 590,8192,12000,restart-after-menu-auto,,High,High,auto,,60,0
+VRAM-3499,Fixture dGPU,3499,12000,fresh-auto,,Low,Low,auto,,60,0
+VRAM-3499,Fixture dGPU,3499,12000,fresh-forced-high,High,High,High,auto,,60,0
+VRAM-3499,Fixture dGPU,3499,12000,fresh-after-forced,,Low,Low,auto,,60,0
+VRAM-3499,Fixture dGPU,3499,12000,saved-low,,Low,Low,low,Low,60,0
+VRAM-3499,Fixture dGPU,3499,12000,forced-high,High,High,High,low,Low,60,0
+VRAM-3499,Fixture dGPU,3499,12000,return-to-boot,High,High,High,low,Low,60,0
+VRAM-3499,Fixture dGPU,3499,12000,hud-only,High,High,High,low,Low,60,0
+VRAM-3499,Fixture dGPU,3499,12000,restart-without-flag,,Low,Low,low,Low,60,0
+VRAM-3499,Fixture dGPU,3499,12000,restart-after-menu-auto,,Low,Low,auto,,60,0
+VRAM-3500,Fixture dGPU,3500,12000,fresh-auto,,Medium,Medium,auto,,60,0
+VRAM-3500,Fixture dGPU,3500,12000,fresh-forced-high,High,High,High,auto,,60,0
+VRAM-3500,Fixture dGPU,3500,12000,fresh-after-forced,,Medium,Medium,auto,,60,0
+VRAM-3500,Fixture dGPU,3500,12000,saved-low,,Low,Low,low,Low,60,0
+VRAM-3500,Fixture dGPU,3500,12000,forced-high,High,High,High,low,Low,60,0
+VRAM-3500,Fixture dGPU,3500,12000,return-to-boot,High,High,High,low,Low,60,0
+VRAM-3500,Fixture dGPU,3500,12000,hud-only,High,High,High,low,Low,60,0
+VRAM-3500,Fixture dGPU,3500,12000,restart-without-flag,,Low,Low,low,Low,60,0
+VRAM-3500,Fixture dGPU,3500,12000,restart-after-menu-auto,,Medium,Medium,auto,,60,0
+VRAM-5499,Fixture dGPU,5499,12000,fresh-auto,,Medium,Medium,auto,,60,0
+VRAM-5499,Fixture dGPU,5499,12000,fresh-forced-high,High,High,High,auto,,60,0
+VRAM-5499,Fixture dGPU,5499,12000,fresh-after-forced,,Medium,Medium,auto,,60,0
+VRAM-5499,Fixture dGPU,5499,12000,saved-low,,Low,Low,low,Low,60,0
+VRAM-5499,Fixture dGPU,5499,12000,forced-high,High,High,High,low,Low,60,0
+VRAM-5499,Fixture dGPU,5499,12000,return-to-boot,High,High,High,low,Low,60,0
+VRAM-5499,Fixture dGPU,5499,12000,hud-only,High,High,High,low,Low,60,0
+VRAM-5499,Fixture dGPU,5499,12000,restart-without-flag,,Low,Low,low,Low,60,0
+VRAM-5499,Fixture dGPU,5499,12000,restart-after-menu-auto,,Medium,Medium,auto,,60,0
+VRAM-5500,Fixture dGPU,5500,12000,fresh-auto,,High,High,auto,,60,0
+VRAM-5500,Fixture dGPU,5500,12000,fresh-forced-high,High,High,High,auto,,60,0
+VRAM-5500,Fixture dGPU,5500,12000,fresh-after-forced,,High,High,auto,,60,0
+VRAM-5500,Fixture dGPU,5500,12000,saved-low,,Low,Low,low,Low,60,0
+VRAM-5500,Fixture dGPU,5500,12000,forced-high,High,High,High,low,Low,60,0
+VRAM-5500,Fixture dGPU,5500,12000,return-to-boot,High,High,High,low,Low,60,0
+VRAM-5500,Fixture dGPU,5500,12000,hud-only,High,High,High,low,Low,60,0
+VRAM-5500,Fixture dGPU,5500,12000,restart-without-flag,,Low,Low,low,Low,60,0
+VRAM-5500,Fixture dGPU,5500,12000,restart-after-menu-auto,,High,High,auto,,60,0
+RAM-10999,Fixture dGPU,5500,10999,fresh-auto,,Medium,Medium,auto,,60,0
+RAM-10999,Fixture dGPU,5500,10999,fresh-forced-high,High,High,High,auto,,60,0
+RAM-10999,Fixture dGPU,5500,10999,fresh-after-forced,,Medium,Medium,auto,,60,0
+RAM-10999,Fixture dGPU,5500,10999,saved-low,,Low,Low,low,Low,60,0
+RAM-10999,Fixture dGPU,5500,10999,forced-high,High,High,High,low,Low,60,0
+RAM-10999,Fixture dGPU,5500,10999,return-to-boot,High,High,High,low,Low,60,0
+RAM-10999,Fixture dGPU,5500,10999,hud-only,High,High,High,low,Low,60,0
+RAM-10999,Fixture dGPU,5500,10999,restart-without-flag,,Low,Low,low,Low,60,0
+RAM-10999,Fixture dGPU,5500,10999,restart-after-menu-auto,,Medium,Medium,auto,,60,0
+RAM-11000,Fixture dGPU,5500,11000,fresh-auto,,High,High,auto,,60,0
+RAM-11000,Fixture dGPU,5500,11000,fresh-forced-high,High,High,High,auto,,60,0
+RAM-11000,Fixture dGPU,5500,11000,fresh-after-forced,,High,High,auto,,60,0
+RAM-11000,Fixture dGPU,5500,11000,saved-low,,Low,Low,low,Low,60,0
+RAM-11000,Fixture dGPU,5500,11000,forced-high,High,High,High,low,Low,60,0
+RAM-11000,Fixture dGPU,5500,11000,return-to-boot,High,High,High,low,Low,60,0
+RAM-11000,Fixture dGPU,5500,11000,hud-only,High,High,High,low,Low,60,0
+RAM-11000,Fixture dGPU,5500,11000,restart-without-flag,,Low,Low,low,Low,60,0
+RAM-11000,Fixture dGPU,5500,11000,restart-after-menu-auto,,High,High,auto,,60,0
+VRAM-0,Fixture dGPU,0,12000,fresh-auto,,Medium,Medium,auto,,60,0
+VRAM-0,Fixture dGPU,0,12000,fresh-forced-high,High,High,High,auto,,60,0
+VRAM-0,Fixture dGPU,0,12000,fresh-after-forced,,Medium,Medium,auto,,60,0
+VRAM-0,Fixture dGPU,0,12000,saved-low,,Low,Low,low,Low,60,0
+VRAM-0,Fixture dGPU,0,12000,forced-high,High,High,High,low,Low,60,0
+VRAM-0,Fixture dGPU,0,12000,return-to-boot,High,High,High,low,Low,60,0
+VRAM-0,Fixture dGPU,0,12000,hud-only,High,High,High,low,Low,60,0
+VRAM-0,Fixture dGPU,0,12000,restart-without-flag,,Low,Low,low,Low,60,0
+VRAM-0,Fixture dGPU,0,12000,restart-after-menu-auto,,Medium,Medium,auto,,60,0
+iGPU-shared,Intel(R) HD Graphics 630,6144,12000,fresh-auto,,Low,Low,auto,,60,0
+iGPU-shared,Intel(R) HD Graphics 630,6144,12000,fresh-forced-high,High,High,High,auto,,60,0
+iGPU-shared,Intel(R) HD Graphics 630,6144,12000,fresh-after-forced,,Low,Low,auto,,60,0
+iGPU-shared,Intel(R) HD Graphics 630,6144,12000,saved-low,,Low,Low,low,Low,60,0
+iGPU-shared,Intel(R) HD Graphics 630,6144,12000,forced-high,High,High,High,low,Low,60,0
+iGPU-shared,Intel(R) HD Graphics 630,6144,12000,return-to-boot,High,High,High,low,Low,60,0
+iGPU-shared,Intel(R) HD Graphics 630,6144,12000,hud-only,High,High,High,low,Low,60,0
+iGPU-shared,Intel(R) HD Graphics 630,6144,12000,restart-without-flag,,Low,Low,low,Low,60,0
+iGPU-shared,Intel(R) HD Graphics 630,6144,12000,restart-after-menu-auto,,Low,Low,auto,,60,0

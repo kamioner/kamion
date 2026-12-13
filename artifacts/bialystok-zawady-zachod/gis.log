@@ -1,0 +1,746 @@
+-m pytest -q tests/gis --tb=short --continue-on-collection-errors
+........................................................................ [  1%]
+......................................................ss.s.............. [  2%]
+........................................................................ [  4%]
+........................................................................ [  5%]
+.....................................sF............................F.... [  6%]
+.....................................................F..............F.F. [  8%]
+...........s............................................................ [  9%]
+.....................................................................FF. [ 11%]
+....F......................ss...ss.s.s......................s....F.....F [ 12%]
+F............F.F........ss.........................sssssss.............. [ 13%]
+.............F...Fs.....s.................F............................. [ 15%]
+......s................................................................. [ 16%]
+......s................................................................. [ 18%]
+.................................................F...................... [ 19%]
+...........................ss....................s...................... [ 20%]
+........................................................................ [ 22%]
+..................EE.................................................... [ 23%]
+........................................................................ [ 24%]
+.........................sssssssssssssssssssssssssssssssssssssssssssssss [ 26%]
+ssssssssssssssssssssssss................................................ [ 27%]
+....s................................................................... [ 29%]
+........................................................................ [ 30%]
+.....FFFFF.............................................................. [ 31%]
+...............................................FFFFF.F...F.............. [ 33%]
+........................................................................ [ 34%]
+........................................................................ [ 36%]
+........................................................................ [ 37%]
+........................................................................ [ 38%]
+....s................................................................... [ 40%]
+.....................................................ssssss............. [ 41%]
+........................................................................ [ 42%]
+........................................................................ [ 44%]
+........................................................................ [ 45%]
+........................................................................ [ 47%]
+........................................................................ [ 48%]
+.......................................................................F [ 49%]
+........................................................................ [ 51%]
+..................F.................................F................... [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 55%]
+..s............s..s.......s.......................FF............F....... [ 56%]
+..F..F.............x.................................................... [ 58%]
+...............................ss....................................... [ 59%]
+...............F...............sss...........s.ss....................... [ 60%]
+........................................F..............F................ [ 62%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 66%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+........................................................................ [ 73%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 77%]
+.........................................F.............................. [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 84%]
+........................................................................ [ 85%]
+........................................................................ [ 87%]
+......................................s................................. [ 88%]
+.......................................F............F................F.. [ 90%]
+..................................................FF.............sssssss [ 91%]
+sssssssssssssssssssss.F................................................. [ 92%]
+................F....................................................... [ 94%]
+.........................F..F........................................... [ 95%]
+...........FFF...........................................F..........F... [ 96%]
+............s......................ssssssssss....sssss.s................ [ 98%]
+......ss..s......F...................................................... [ 99%]
+..Fs.........                                                            [100%]
+=================================== ERRORS ====================================
+_ ERROR at setup of test_new_geometry_keeps_two_low_slots_and_original_plant_budget _
+tests\gis\test_fire_station_r7.py:106: in geometry_namespace
+    tree = ast.parse(source.read_text(encoding="utf-8"))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\tools\\blender\\world\\landmarks\\make_fire_station.py'
+_ ERROR at setup of test_gable_runoff_starts_at_curved_flashing_without_an_extra_material _
+tests\gis\test_fire_station_r7.py:106: in geometry_namespace
+    tree = ast.parse(source.read_text(encoding="utf-8"))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\tools\\blender\\world\\landmarks\\make_fire_station.py'
+================================== FAILURES ===================================
+_______________________ test_manifest_is_cc0_and_pinned _______________________
+tests\gis\test_cc0_scans.py:34: in test_manifest_is_cc0_and_pinned
+    lic = LICENSES.read_text(encoding="utf-8")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\docs\\LICENSES.md'
+_____________________ test_catalog_covers_generated_tiles _____________________
+tests\gis\test_city_budget_s25.py:25: in test_catalog_covers_generated_tiles
+    assert set(REGIONS) == {path.parents[1].name for path in reports}
+E   AssertionError: assert {'bialystok-b...rywlany', ...} == {'bialystok-b...rywlany', ...}
+E     
+E     Extra items in the right set:
+E     'bialystok-zawady-zachod'
+E     Use -v to get more diff
+___________________ test_tile_frame_budget[dk8-wasilkow-02] ___________________
+tests\gis\test_city_budget_s25.py:55: in test_tile_frame_budget
+    assert 0 < worst["tris_" + tier] <= limit, (region, tile_type, tier, worst["camera"])
+E   AssertionError: ('dk8-wasilkow-02', 'rural_corridor', 'high', 'route_s0759')
+E   assert 2025864 <= 2000000
+___________________ test_tile_frame_budget[dw671-jezewo-02] ___________________
+tests\gis\test_city_budget_s25.py:55: in test_tile_frame_budget
+    assert 0 < worst["tris_" + tier] <= limit, (region, tile_type, tier, worst["camera"])
+E   AssertionError: ('dw671-jezewo-02', 'rural_corridor', 'high', 'route_s0743')
+E   assert 2102422 <= 2000000
+______________________ test_tile_frame_budget[dw678-01] _______________________
+tests\gis\test_city_budget_s25.py:55: in test_tile_frame_budget
+    assert 0 < worst["tris_" + tier] <= limit, (region, tile_type, tier, worst["camera"])
+E   AssertionError: ('dw678-01', 'rural_corridor', 'high', 'route_s0150')
+E   assert 2113103 <= 2000000
+___________________________ test_local_source_bytes ___________________________
+tests\gis\test_d67_etap7.py:152: in test_local_source_bytes
+    regional_inputs(REPO, PLAN, tiles=NEW)
+tools\worldgen\wave_inputs.py:66: in regional_inputs
+    verify(records[0])
+tools\worldgen\wave_inputs.py:34: in verify
+    verified[path] = sha256_of(path)
+                     ^^^^^^^^^^^^^^^
+tools\worldgen\sources.py:33: in sha256_of
+    with path.open("rb") as f:
+         ^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\Data\\raw\\gugik\\gugik-nmt-2025-dk65-04\\83184_1736288_N-34-107-A-c-1-3.asc'
+______________ test_merge_keeps_earlier_links_and_is_idempotent _______________
+tests\gis\test_d67_etap7.py:165: in test_merge_keeps_earlier_links_and_is_idempotent
+    merge = run_path(str(script))["merge"]
+            ^^^^^^^^^^^^^^^^^^^^^
+<frozen runpy>:286: in run_path
+    ???
+<frozen runpy>:254: in _get_code_from_file
+    ???
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\artifacts\\regen-wave-25-s25\\linki.py'
+__________________ test_sources_and_measured_raster_coverage __________________
+tests\gis\test_d67_etap8.py:166: in test_sources_and_measured_raster_coverage
+    heights = rows(PLAN / "rzędne-szwów.csv")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools\worldgen\wave_inputs.py:14: in rows
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\Data\\Plans\\d67-etap8\\rzędne-szwów.csv'
+___________ test_merge_is_identity_on_the_committed_dk19_overrides ____________
+tests\gis\test_dk19_qa_s24.py:54: in test_merge_is_identity_on_the_committed_dk19_overrides
+    measured = XO.entries(seams=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+tools\worldgen\qa\dk19_xsec_overrides.py:80: in entries
+    rows = [r for f in G["files"] for r in json.loads((XS / f).read_text(encoding="utf-8")) if r["way"] in ways]
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\artifacts\\dk19-tiles-s23\\xsec\\bojary40.json'
+_______________________ test_km_points_match_k1_samples _______________________
+tests\gis\test_dk65_k1_0220.py:47: in test_km_points_match_k1_samples
+    pts = json.loads((K1 / "data" / "km_points.json").read_text(encoding="utf-8"))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\research\\dk65-knyszyn-refs\\data\\km_points.json'
+___________________________ test_tiles_of_k1_points ___________________________
+tests\gis\test_dk65_k1_0220.py:55: in test_tiles_of_k1_points
+    pts = {round(p["km"], 2): p["tile"] for p in json.loads((K1 / "data" / "km_points.json").read_text(encoding="utf-8"))}
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\research\\dk65-knyszyn-refs\\data\\km_points.json'
+____________________ test_generated_blocks_match_the_table ____________________
+tests\gis\test_dk65_k1_0220.py:293: in test_generated_blocks_match_the_table
+    assert r.returncode == 0, r.stderr + r.stdout
+E   AssertionError: stale generated block: ['dk65-01', 'dk65-03', 'dk65-04', 'dk65-05']
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['C:\\Users\\matma\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe',...', '--check'], returncode=1, stdout='', stderr="stale generated block: ['dk65-01', 'dk65-03', 'dk65-04', 'dk65-05']\n").returncode
+__________________ test_k1_spacing_readings_within_tolerance __________________
+tests\gis\test_dk65_k1_0220.py:319: in test_k1_spacing_readings_within_tolerance
+    rows = [r for r in csv.DictReader((K1 / "manifest.csv").open(encoding="utf-8"))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\research\\dk65-knyszyn-refs\\manifest.csv'
+________________________ test_region_c_uses_none_of_it ________________________
+tests\gis\test_dojgreen_0186.py:39: in test_region_c_uses_none_of_it
+    assert not [o["id"] for o in ov if o.get("kind") == "tree_groups" and o.get("points_en")]
+E   AssertionError: assert not ['andersa-putry-wall-saplings', 'tysiaclecia-staked-saplings', 'andersa-rail-viaduct-skyline-poplars']
+________________________ test_dojlidy_data_and_report _________________________
+tests\gis\test_dojgreen_0186.py:123: in test_dojlidy_data_and_report
+    assert o.get("reason") and o.get("confidence"), o["id"]
+E   AssertionError: krywlany-hlod-match-wall-height
+E   assert ('B-052 / M68. Cap the baked crown silhouette against the canopy instances of the same cell. The atlas scaling from its...ht near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.' and None)
+E    +  where 'B-052 / M68. Cap the baked crown silhouette against the canopy instances of the same cell. The atlas scaling from its...ht near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.' = <built-in method get of dict object at 0x00000192807D4B00>('reason')
+E    +    where <built-in method get of dict object at 0x00000192807D4B00> = {'id': 'krywlany-hlod-match-wall-height', 'kind': 'forest_hlod_match_wall_height', 'reason': 'B-052 / M68. Cap the bak...t near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.'}.get
+E    +  and   None = <built-in method get of dict object at 0x00000192807D4B00>('confidence')
+E    +    where <built-in method get of dict object at 0x00000192807D4B00> = {'id': 'krywlany-hlod-match-wall-height', 'kind': 'forest_hlod_match_wall_height', 'reason': 'B-052 / M68. Cap the bak...t near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.'}.get
+_______________________ test_dojlidy_overrides_applied ________________________
+tests\gis\test_dojlidy_0179.py:68: in test_dojlidy_overrides_applied
+    assert o.get("reason") and o.get("confidence"), o["id"]
+E   AssertionError: krywlany-hlod-match-wall-height
+E   assert ('B-052 / M68. Cap the baked crown silhouette against the canopy instances of the same cell. The atlas scaling from its...ht near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.' and None)
+E    +  where 'B-052 / M68. Cap the baked crown silhouette against the canopy instances of the same cell. The atlas scaling from its...ht near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.' = <built-in method get of dict object at 0x00000192FAB91940>('reason')
+E    +    where <built-in method get of dict object at 0x00000192FAB91940> = {'id': 'krywlany-hlod-match-wall-height', 'kind': 'forest_hlod_match_wall_height', 'reason': 'B-052 / M68. Cap the bak...t near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.'}.get
+E    +  and   None = <built-in method get of dict object at 0x00000192FAB91940>('confidence')
+E    +    where <built-in method get of dict object at 0x00000192FAB91940> = {'id': 'krywlany-hlod-match-wall-height', 'kind': 'forest_hlod_match_wall_height', 'reason': 'B-052 / M68. Cap the bak...t near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.'}.get
+______________________ test_fab_items_listed_in_licenses ______________________
+tests\gis\test_fab_not_tracked.py:25: in test_fab_items_listed_in_licenses
+    lic = (ROOT / "docs/LICENSES.md").read_text(encoding="utf-8")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\docs\\LICENSES.md'
+____________ test_blueprint_is_deterministic_and_three_dimensional ____________
+tests\gis\test_knyszyn_linden_study_0227.py:34: in test_blueprint_is_deterministic_and_three_dimensional
+    make=isolated()["park_linden_blueprint"]
+         ^^^^^^^^^^
+tests\gis\test_knyszyn_linden_study_0227.py:16: in isolated
+    source=ast.parse(SCRIPT.read_text(encoding="utf8"))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\tools\\blender\\world\\make_trees.py'
+____________ test_lod1_is_exact_subset_and_materials_are_existing _____________
+tests\gis\test_knyszyn_linden_study_0227.py:45: in test_lod1_is_exact_subset_and_materials_are_existing
+    grow=isolated()["grow_park_linden"]; high=Geometry(); low=Geometry()
+         ^^^^^^^^^^
+tests\gis\test_knyszyn_linden_study_0227.py:16: in isolated
+    source=ast.parse(SCRIPT.read_text(encoding="utf8"))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\tools\\blender\\world\\make_trees.py'
+___________________ test_study_is_opt_in_and_artifact_only ____________________
+tests\gis\test_knyszyn_linden_study_0227.py:57: in test_study_is_opt_in_and_artifact_only
+    text=SCRIPT.read_text(encoding="utf8")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\tools\\blender\\world\\make_trees.py'
+_____________ test_r2_lod1_preserves_all_sectors_and_height_bands _____________
+tests\gis\test_knyszyn_linden_study_0227.py:64: in test_r2_lod1_preserves_all_sectors_and_height_bands
+    ns=isolated(); make=ns["park_linden_blueprint_r2"]; grow=ns["grow_park_linden_r2"]
+       ^^^^^^^^^^
+tests\gis\test_knyszyn_linden_study_0227.py:16: in isolated
+    source=ast.parse(SCRIPT.read_text(encoding="utf8"))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\tools\\blender\\world\\make_trees.py'
+___________ test_r3_preserves_dense_lod_subset_and_changes_contour ____________
+tests\gis\test_knyszyn_linden_study_0227.py:82: in test_r3_preserves_dense_lod_subset_and_changes_contour
+    ns=isolated(); make=ns["park_linden_blueprint_r3"]; grow=ns["grow_park_linden_r3"]
+       ^^^^^^^^^^
+tests\gis\test_knyszyn_linden_study_0227.py:16: in isolated
+    source=ast.parse(SCRIPT.read_text(encoding="utf8"))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\tools\\blender\\world\\make_trees.py'
+__________ test_blueprint_is_deterministic_drooping_and_ground_clear __________
+tests\gis\test_knyszyn_willow_generator_0227.py:31: in test_blueprint_is_deterministic_drooping_and_ground_clear
+    make=isolated()["willow_blueprint"]
+         ^^^^^^^^^^
+tests\gis\test_knyszyn_willow_generator_0227.py:14: in isolated
+    tree=ast.parse(SCRIPT.read_text(encoding="utf8"))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\tools\\blender\\world\\make_trees.py'
+_________ test_low_cards_are_exact_subset_and_use_existing_materials __________
+tests\gis\test_knyszyn_willow_generator_0227.py:46: in test_low_cards_are_exact_subset_and_use_existing_materials
+    grow=isolated()["grow_willow"]
+         ^^^^^^^^^^
+tests\gis\test_knyszyn_willow_generator_0227.py:14: in isolated
+    tree=ast.parse(SCRIPT.read_text(encoding="utf8"))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\tools\\blender\\world\\make_trees.py'
+_______ test_willow_leaf_atlas_is_deterministic_transparent_and_sparse ________
+tests\gis\test_knyszyn_willow_generator_0227.py:64: in test_willow_leaf_atlas_is_deterministic_transparent_and_sparse
+    make=isolated()["willow_leaf_atlas"]
+         ^^^^^^^^^^
+tests\gis\test_knyszyn_willow_generator_0227.py:14: in isolated
+    tree=ast.parse(SCRIPT.read_text(encoding="utf8"))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\tools\\blender\\world\\make_trees.py'
+_______ test_upper_foliage_follows_branches_and_opening_is_willow_only ________
+tests\gis\test_knyszyn_willow_generator_0227.py:77: in test_upper_foliage_follows_branches_and_opening_is_willow_only
+    ns=isolated(); high=Geometry(); ns["grow_willow"](high,13.5,0,0)
+       ^^^^^^^^^^
+tests\gis\test_knyszyn_willow_generator_0227.py:14: in isolated
+    tree=ast.parse(SCRIPT.read_text(encoding="utf8"))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\tools\\blender\\world\\make_trees.py'
+________________ test_export_registration_is_explicitly_opt_in ________________
+tests\gis\test_knyszyn_willow_generator_0227.py:95: in test_export_registration_is_explicitly_opt_in
+    source=SCRIPT.read_text(encoding="utf8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\tools\\blender\\world\\make_trees.py'
+__________ test_two_powiaty_and_single_powiat_regions_are_unchanged ___________
+tests\gis\test_knyszynska_0208.py:84: in test_two_powiaty_and_single_powiat_regions_are_unchanged
+    assert region.powiaty == expected, rid
+E   AssertionError: bialystok-starosielce-zachod
+E   assert ('2061', '2002') == ('2002', '2061')
+E     
+E     At index 0 diff: '2061' != '2002'
+E     Use -v to get more diff
+___________ test_overrides_are_explained_and_target_existing_edges ____________
+tests\gis\test_knyszynska_0208.py:130: in test_overrides_are_explained_and_target_existing_edges
+    assert t.get("osm_way") or "edge" in t, o["id"]
+E   AssertionError: build12-seam-z-w523816940-595319
+E   assert (None or 'edge' in {'node': 'Bw523816940:2528431600-2070722509:0e'})
+E    +  where None = <built-in method get of dict object at 0x0000019281ABDF00>('osm_way')
+E    +    where <built-in method get of dict object at 0x0000019281ABDF00> = {'node': 'Bw523816940:2528431600-2070722509:0e'}.get
+____________________________ test_stage_is_opt_in _____________________________
+tests\gis\test_rail_0217.py:28: in test_stage_is_opt_in
+    assert on == set(ENABLED) | DK65_NORTH_ENABLED
+E   AssertionError: assert {'dk19-sokolk...dk65-04', ...} == {'dk65-01', '...jewo-08', ...}
+E     
+E     Extra items in the left set:
+E     's8-zambrow-18'
+E     'dk19-sokolka-09'
+E     's8-zambrow-16'
+E     'dk19-sokolka-21'
+E     's8-zambrow-17'
+E     Use -v to get more diff
+_________________ test_check_passes_on_the_committed_catalog __________________
+tests\gis\test_region_catalog_0267.py:42: in test_check_passes_on_the_committed_catalog
+    assert r.returncode == 0, r.stdout + r.stderr
+E   AssertionError: region bialystok-zawady-zachod has route_start.json but no catalog entry (add id + label by hand)
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['C:\\Users\\matma\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe',...tdout='region bialystok-zawady-zachod has route_start.json but no catalog entry (add id + label by hand)\n', stderr='').returncode
+_____________ test_refresh_replaces_stale_derived_fields_and_set ______________
+tests\gis\test_region_catalog_0267.py:199: in test_refresh_replaces_stale_derived_fields_and_set
+    assert mod.main([]) == 0
+E   AssertionError: assert 1 == 0
+E    +  where 1 = <function main at 0x0000019285589080>([])
+E    +    where <function main at 0x0000019285589080> = <module 'export_region_catalog' from 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\scripts\\export-region-catalog.py'>.main
+---------------------------- Captured stdout call -----------------------------
+region bialystok-zawady-zachod has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-zawady-zachod has route_start.json but no catalog entry (add id + label by hand)
+________ test_authored_files_present_and_consistent[dw671-tykocin-02] _________
+tests\gis\test_ring_0231.py:250: in test_authored_files_present_and_consistent
+    assert o["confidence"] in ("low", "medium", "high")
+E   AssertionError: assert 'WORKING_VALUE (continuity datum from GLB/NMT)' in ('low', 'medium', 'high')
+________ test_authored_files_present_and_consistent[dw671-tykocin-03] _________
+tests\gis\test_ring_0231.py:250: in test_authored_files_present_and_consistent
+    assert o["confidence"] in ("low", "medium", "high")
+E   AssertionError: assert 'WORKING_VALUE (continuity datum from GLB/NMT)' in ('low', 'medium', 'high')
+______________________________ test_tile_ratchet ______________________________
+tests\gis\test_road_consistency.py:48: in test_tile_ratchet
+    assert n <= RATCHET[kind], f"{kind}: {n} > ratchet {RATCHET[kind]}"
+E   AssertionError: obstacle_in_lane: 5 > ratchet 2
+E   assert 5 <= 2
+____________________________ test_report_not_stale ____________________________
+tests\gis\test_road_fidelity.py:46: in test_report_not_stale
+    assert not stale, f"fidelity_qa.json is stale for {stale}: rerun tools/worldgen/fidelity/run.py"
+E   AssertionError: fidelity_qa.json is stale for ['tools/worldgen/roads/__init__.py', 'tools/worldgen/roads/aprons.py', 'tools/worldgen/roads/authored_paint.py', 'tools/worldgen/roads/barrier_audit.py', 'tools/worldgen/roads/build_world.py', 'tools/worldgen/roads/carriageway_split.py', 'tools/worldgen/roads/closures.py', 'tools/worldgen/roads/compact_roundabout.py', 'tools/worldgen/roads/consistency.py', 'tools/worldgen/roads/context.py', 'tools/worldgen/roads/control_camera_clearance.py', 'tools/worldgen/roads/decals.py', 'tools/worldgen/roads/geom.py', 'tools/worldgen/roads/gores.py', 'tools/worldgen/roads/junctions.py', 'tools/worldgen/roads/markings.py', 'tools/worldgen/roads/meshing.py', 'tools/worldgen/roads/network.py', 'tools/worldgen/roads/p21_hatch.py', 'tools/worldgen/roads/pipeline.py', 'tools/worldgen/roads/profile.py', 'tools/worldgen/roads/qa_ortho.py', 'tools/worldgen/roads/route.py', 'tools/worldgen/roads/route_km.py', 'tools/worldgen/roads/seam_p2a.py', 'tools/worldgen/roads/seam_taper.py', 'tools/worldgen/roads/standards.py', 'tools/worldgen/roads/surface_safety.py', 'tools/worldgen/roads/swept_path.py', 'tools/worldgen/roads/through_lines.py', 'tools/worldgen/roads/tunnels.py', 'tools/worldgen/roads/xsec.py']: rerun tools/worldgen/fidelity/run.py
+E   assert not ['tools/worldgen/roads/__init__.py', 'tools/worldgen/roads/aprons.py', 'tools/worldgen/roads/authored_paint.py', 'tool...ldgen/roads/barrier_audit.py', 'tools/worldgen/roads/build_world.py', 'tools/worldgen/roads/carriageway_split.py', ...]
+______________ test_report_lists_every_tracked_generator_module _______________
+tests\gis\test_road_fidelity.py:96: in test_report_lists_every_tracked_generator_module
+    assert "tools/worldgen/roads/build_world.py" in mods and all(m.endswith(".py") for m in mods)
+E   AssertionError: assert ('tools/worldgen/roads/build_world.py' in [])
+_______________ test_knyszyn_overrides_and_probe_are_consistent _______________
+tests\gis\test_roundabout_0274.py:638: in test_knyszyn_overrides_and_probe_are_consistent
+    probe = json.loads((ROOT / "docs/reports/roundabout-0274/knyszyn_ortho_probe.json").read_text(encoding="utf-8"))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\docs\\reports\\roundabout-0274\\knyszyn_ortho_probe.json'
+_________ test_ortho_measurements_in_git_give_the_numbers_of_the_adr __________
+tests\gis\test_rural_xsec_0272.py:485: in test_ortho_measurements_in_git_give_the_numbers_of_the_adr
+    elcka = ox.summarise(rows("dk65-04_elcka.json", "dk65-05_elcka.json"))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\gis\test_rural_xsec_0272.py:484: in <lambda>
+    rows = lambda *names: [r for nm in names for r in json.loads((d / nm).read_text(encoding="utf-8"))]  # noqa: E731
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\docs\\reports\\ortho-xsec-0272\\dk65-04_elcka.json'
+___________ test_knyszyn_canopies_stand_apart_by_the_measured_gaps ____________
+tests\gis\test_rynek_p1_0227.py:232: in test_knyszyn_canopies_stand_apart_by_the_measured_gaps
+    meas = json.loads((ROOT / "docs/reports/rynek-p1/market_canopies_ortho.json").read_text(encoding="utf-8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\docs\\reports\\rynek-p1\\market_canopies_ortho.json'
+________________________ test_catalog_has_all_regions _________________________
+tests\gis\test_start_clear_0262.py:69: in test_catalog_has_all_regions
+    assert catalog_ids == route_ids, (
+E   AssertionError: Missing from catalog: ['bialystok-zawady-zachod']; Catalog entries without a start route: []
+E   assert {'bialystok-b...rywlany', ...} == {'bialystok-b...rywlany', ...}
+E     
+E     Extra items in the right set:
+E     'bialystok-zawady-zachod'
+E     Use -v to get more diff
+_____________________ test_combination_matches_dims_json ______________________
+tests\gis\test_swept_path_0218.py:19: in test_combination_matches_dims_json
+    dims = json.loads((Path(__file__).resolve().parents[2] / "art-source/truck/dims.json").read_text(encoding="utf-8"))["values"]
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\art-source\\truck\\dims.json'
+________________________ test_committed_graph_is_fresh ________________________
+tests\gis\test_tile_graph_0235.py:26: in test_committed_graph_is_fresh
+    assert TG.OUT.read_text(encoding="utf-8") == TG.dumps(_graph()), "tile_graph.json is stale: rerun the generator"
+E   AssertionError: tile_graph.json is stale: rerun the generator
+E   assert '{\n "schema"...n  }\n ]\n}\n' == '{\n "schema"...n  }\n ]\n}\n'
+E     
+E     Skipping 2153 identical leading characters in diff, use -v to show
+E     - bialystok-zawady-zachod",
+E     -      "side": "NW",
+E     -      "seamM": 0.0
+E     -     },
+E     -     {...
+E     
+E     ...Full output truncated, use '-vv' to show
+___________________ test_non_adjacent_regions_have_no_link ____________________
+tests\gis\test_tile_graph_0235.py:130: in test_non_adjacent_regions_have_no_link
+    assert {n["id"]: n["side"] for n in by["bialystok-krywlany"]["neighbors"]} == {
+E   AssertionError: assert {'bialystok-d...678-01': 'SW'} == {'bialystok-d...wiadukt': 'W'}
+E     
+E     Omitting 3 identical items, use -vv to show
+E     Left contains 1 more item:
+E     {'dw678-01': 'SW'}
+E     Use -v to get more diff
+___________ test_atlas_uvs_agree_between_generator_and_tree_builder ___________
+tests\gis\test_trees_0308.py:66: in test_atlas_uvs_agree_between_generator_and_tree_builder
+    ns = isolated()
+         ^^^^^^^^^^
+tests\gis\test_trees_0308.py:26: in isolated
+    tree = ast.parse(SCRIPT.read_text(encoding="utf8"))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\tools\\blender\\world\\make_trees.py'
+____________ test_crown_envelopes_are_closed_and_species_specific _____________
+tests\gis\test_trees_0308.py:75: in test_crown_envelopes_are_closed_and_species_specific
+    ns = isolated()
+         ^^^^^^^^^^
+tests\gis\test_trees_0308.py:26: in isolated
+    tree = ast.parse(SCRIPT.read_text(encoding="utf8"))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\tools\\blender\\world\\make_trees.py'
+_____________ test_oak_crown_form_is_the_broadest_of_the_library ______________
+tests\gis\test_trees_0352.py:62: in test_oak_crown_form_is_the_broadest_of_the_library
+    ns = _tables()
+         ^^^^^^^^^
+tests\gis\test_trees_0352.py:28: in _tables
+    tree = ast.parse(SCRIPT.read_text(encoding="utf8"))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\tools\\blender\\world\\make_trees.py'
+______________ test_czarniecki_hero_asset_budget_and_provenance _______________
+tests\gis\test_truss_bridge_0320.py:345: in test_czarniecki_hero_asset_budget_and_provenance
+    assert meta["generator_sha256"] == sha(gen), "re-run make_czarniecki.py (generator changed after the asset was built)"
+                                       ^^^^^^^^
+tests\gis\test_truss_bridge_0320.py:344: in <lambda>
+    sha = lambda f: hashlib.sha256(f.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+                                   ^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\tools\\blender\\world\\landmarks\\make_czarniecki.py'
+______________ test_unity_streetscape_catalog_matches_generator _______________
+tests\gis\test_unity_streetscape_materials.py:15: in test_unity_streetscape_catalog_matches_generator
+    assert not (missing or obsolete or changed), (
+E   AssertionError: Unity streetscape catalog: missing=['hall_wall_kuronia_grey', 'hall_wall_profiled_silver', 'plaster_kuronia_ivory', 'ramp_wall_putry', 'runway_asphalt'], obsolete=[], changed=['car_paint_white2', 'decal_yard_patch_dark', 'decal_yard_patch_light', 'facade_atlas', 'hall_wall_smooth', 'panel_concrete__far_block', 'plaster_accent_green__far_block', 'plaster_accent_grey__far_block', 'plaster_accent_ochre__far_block', 'plaster_accent_terracotta__far_block', 'plaster_beige__far_office', 'plaster_beige__far_ribbon', 'plaster_cream__far_block', 'plaster_grey__far_block', 'plaster_grey__far_office', 'plaster_grey__far_ribbon', 'plaster_light__far_block', 'plaster_light__far_office', 'plaster_light__far_ribbon', 'plaster_pastel_blue__far_block', 'plaster_peach__far_block', 'plaster_peach__far_ribbon', 'plaster_sage__far_block', 'plaster_white__far_block', 'plaster_white__far_office', 'plaster_white__far_ribbon', 'plaster_yellow__far_block', 'plate_back']. Run tools/worldgen/streetscape/export_unity_materials.py with the worldgen interpreter.
+E   assert not (['hall_wall_kuronia_grey', 'hall_wall_profiled_silver', 'plaster_kuronia_ivory', 'ramp_wall_putry', 'runway_asphalt'])
+_____________ test_all_bialystok_cities_opt_in_to_roof_weathering _____________
+tests\gis\test_urban_facades_p2_s25.py:94: in test_all_bialystok_cities_opt_in_to_roof_weathering
+    assert any(o.get("kind") == "facade_rules" and o.get("roof_weathering") is True for o in ovs), p
+E   AssertionError: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-zawady-zachod-s25\artifacts\bialystok-zawady-zachod\.local\Data\Regions\bialystok-zawady-zachod\overrides.yaml
+E   assert False
+E    +  where False = any(<generator object test_all_bialystok_cities_opt_in_to_roof_weathering.<locals>.<genexpr> at 0x00000192AF7BD970>)
+_______ test_generated_entries_target_graph_edges[dw671-tykocin-03-15] ________
+tests\gis\test_village_street_0349.py:136: in test_generated_entries_target_graph_edges
+    rep = json.loads((REPO / "docs" / "reports" / "village-street-0349" / f"{region_id}.json").read_text(encoding="utf-8"))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\docs\\reports\\village-street-0349\\dw671-tykocin-03.json'
+________ test_generated_entries_target_graph_edges[dw671-tykocin-04-2] ________
+tests\gis\test_village_street_0349.py:136: in test_generated_entries_target_graph_edges
+    rep = json.loads((REPO / "docs" / "reports" / "village-street-0349" / f"{region_id}.json").read_text(encoding="utf-8"))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\docs\\reports\\village-street-0349\\dw671-tykocin-04.json'
+_____________ test_no_generated_sidewalks_on_the_open_road_tiles ______________
+tests\gis\test_village_street_0349.py:144: in test_no_generated_sidewalks_on_the_open_road_tiles
+    rep = json.loads((REPO / "docs" / "reports" / "village-street-0349" / f"{rid}.json").read_text(encoding="utf-8"))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\docs\\reports\\village-street-0349\\dw671-tykocin-01.json'
+______________ test_terrain_fallback_supplies_only_missing_nodes ______________
+tests\gis\test_wave_offline.py:111: in test_terrain_fallback_supplies_only_missing_nodes
+    assert meta["nmt_fallback"] == {"source_manifest": "fallback", "samples": 1, "margin_m": 0}
+E   AssertionError: assert {'source_mani...'margin_m': 0} == {'source_mani...'margin_m': 0}
+E     
+E     Omitting 3 identical items, use -vv to show
+E     Left contains 1 more item:
+E     {'margin_samples': 0}
+E     Use -v to get more diff
+_ test_wave_chain_records_baseline_before_any_write_and_rechecks_prepared_anchor _
+tests\gis\test_wave_preflight.py:63: in test_wave_chain_records_baseline_before_any_write_and_rechecks_prepared_anchor
+    assert result.returncode == 0, result.stdout + result.stderr
+E   AssertionError: .: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-zawady-zachod-s25\artifacts\bialystok-zawady-zachod\.local\tests\gis\wave-baseline-test.ps1:3
+E     Line |
+E        3 |  . "$PSScriptRoot/../../artifacts/regen-wave-20-s25/wave-runtime.ps1"
+E          |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+E          | Termin
+E          | „C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-zawady-zachod-s25\artifacts\bialystok-zawady-zachod\.local\tests\gis/../../artifacts/regen-wave-20-s25/wave-runtime.ps1” nie jest rozpoznawany jako nazwa polecenia cmdlet, funkcji, pliku skryptu lub programu wykonywalnego. Sprawdź pisownię nazwy lub sprawdź, czy ścieżka została dołączona, sprawdź, czy ścieżka jest poprawna, i spróbuj ponownie.
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['pwsh', '-NoProfile', '-File', 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees... pisownię nazwy lub sprawdź, czy ścieżka została dołączona, sprawdź, czy ścieżka jest poprawna, i spróbuj ponownie.\n').returncode
+_______________________ test_sign_faces_and_weathering ________________________
+tests\gis\test_world_v34.py:56: in test_sign_faces_and_weathering
+    assert a.shape[2] == 4 and max(H, W) == 512 and abs(W / H - pw / ph) < 0.01, (code, a.shape)
+E   AssertionError: ('D-19', (600, 1240, 4))
+E   assert (4 == 4 and 1240 == 512)
+E    +  where 1240 = max(600, 1240)
+_________________________ test_hero_wall_is_weathered _________________________
+tests\gis\test_yard_wear.py:210: in test_hero_wall_is_weathered
+    src = (REPO / "tools/blender/world/landmarks/make_depot.py").read_text(encoding="utf-8")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-zawady-zachod-s25\\artifacts\\bialystok-zawady-zachod\\.local\\tools\\blender\\world\\landmarks\\make_depot.py'
+============================== warnings summary ===============================
+tests/gis/test_chain_bollards_0183.py::test_material_and_export_wiring
+tests/gis/test_furniture_0162.py::test_lamp_heights_door_and_grey_base
+  C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-zawady-zachod-s25\artifacts\bialystok-zawady-zachod\.local\tools\worldgen\streetscape\furniture_textures.py:95: UserWarning: ADR0102 scan missing: corrugated_iron_03; flat furniture texture fallback
+    out = {**{f"furniture_{k}": pole_texture(k) for k in ("galv", "grey", "concrete", "bollard", "footing")},
+
+tests/gis/test_chain_bollards_0183.py::test_material_and_export_wiring
+tests/gis/test_furniture_0162.py::test_lamp_heights_door_and_grey_base
+  C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-zawady-zachod-s25\artifacts\bialystok-zawady-zachod\.local\tools\worldgen\streetscape\furniture_textures.py:95: UserWarning: ADR0102 scan missing: brushed_concrete; flat furniture texture fallback
+    out = {**{f"furniture_{k}": pole_texture(k) for k in ("galv", "grey", "concrete", "bollard", "footing")},
+
+tests/gis/test_chain_bollards_0183.py::test_material_and_export_wiring
+tests/gis/test_furniture_0162.py::test_lamp_heights_door_and_grey_base
+  C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-zawady-zachod-s25\artifacts\bialystok-zawady-zachod\.local\tools\worldgen\streetscape\furniture_textures.py:96: UserWarning: ADR0120 concrete scan missing; neutral plinth fallback
+    "furniture_plinth": plinth_texture()}
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/gis/test_cc0_scans.py::test_manifest_is_cc0_and_pinned - FileNot...
+FAILED tests/gis/test_city_budget_s25.py::test_catalog_covers_generated_tiles
+FAILED tests/gis/test_city_budget_s25.py::test_tile_frame_budget[dk8-wasilkow-02]
+FAILED tests/gis/test_city_budget_s25.py::test_tile_frame_budget[dw671-jezewo-02]
+FAILED tests/gis/test_city_budget_s25.py::test_tile_frame_budget[dw678-01] - ...
+FAILED tests/gis/test_d67_etap7.py::test_local_source_bytes - FileNotFoundErr...
+FAILED tests/gis/test_d67_etap7.py::test_merge_keeps_earlier_links_and_is_idempotent
+FAILED tests/gis/test_d67_etap8.py::test_sources_and_measured_raster_coverage
+FAILED tests/gis/test_dk19_qa_s24.py::test_merge_is_identity_on_the_committed_dk19_overrides
+FAILED tests/gis/test_dk65_k1_0220.py::test_km_points_match_k1_samples - File...
+FAILED tests/gis/test_dk65_k1_0220.py::test_tiles_of_k1_points - FileNotFound...
+FAILED tests/gis/test_dk65_k1_0220.py::test_generated_blocks_match_the_table
+FAILED tests/gis/test_dk65_k1_0220.py::test_k1_spacing_readings_within_tolerance
+FAILED tests/gis/test_dojgreen_0186.py::test_region_c_uses_none_of_it - Asser...
+FAILED tests/gis/test_dojgreen_0186.py::test_dojlidy_data_and_report - Assert...
+FAILED tests/gis/test_dojlidy_0179.py::test_dojlidy_overrides_applied - Asser...
+FAILED tests/gis/test_fab_not_tracked.py::test_fab_items_listed_in_licenses
+FAILED tests/gis/test_knyszyn_linden_study_0227.py::test_blueprint_is_deterministic_and_three_dimensional
+FAILED tests/gis/test_knyszyn_linden_study_0227.py::test_lod1_is_exact_subset_and_materials_are_existing
+FAILED tests/gis/test_knyszyn_linden_study_0227.py::test_study_is_opt_in_and_artifact_only
+FAILED tests/gis/test_knyszyn_linden_study_0227.py::test_r2_lod1_preserves_all_sectors_and_height_bands
+FAILED tests/gis/test_knyszyn_linden_study_0227.py::test_r3_preserves_dense_lod_subset_and_changes_contour
+FAILED tests/gis/test_knyszyn_willow_generator_0227.py::test_blueprint_is_deterministic_drooping_and_ground_clear
+FAILED tests/gis/test_knyszyn_willow_generator_0227.py::test_low_cards_are_exact_subset_and_use_existing_materials
+FAILED tests/gis/test_knyszyn_willow_generator_0227.py::test_willow_leaf_atlas_is_deterministic_transparent_and_sparse
+FAILED tests/gis/test_knyszyn_willow_generator_0227.py::test_upper_foliage_follows_branches_and_opening_is_willow_only
+FAILED tests/gis/test_knyszyn_willow_generator_0227.py::test_export_registration_is_explicitly_opt_in
+FAILED tests/gis/test_knyszynska_0208.py::test_two_powiaty_and_single_powiat_regions_are_unchanged
+FAILED tests/gis/test_knyszynska_0208.py::test_overrides_are_explained_and_target_existing_edges
+FAILED tests/gis/test_rail_0217.py::test_stage_is_opt_in - AssertionError: as...
+FAILED tests/gis/test_region_catalog_0267.py::test_check_passes_on_the_committed_catalog
+FAILED tests/gis/test_region_catalog_0267.py::test_refresh_replaces_stale_derived_fields_and_set
+FAILED tests/gis/test_ring_0231.py::test_authored_files_present_and_consistent[dw671-tykocin-02]
+FAILED tests/gis/test_ring_0231.py::test_authored_files_present_and_consistent[dw671-tykocin-03]
+FAILED tests/gis/test_road_consistency.py::test_tile_ratchet - AssertionError...
+FAILED tests/gis/test_road_fidelity.py::test_report_not_stale - AssertionErro...
+FAILED tests/gis/test_road_fidelity.py::test_report_lists_every_tracked_generator_module
+FAILED tests/gis/test_roundabout_0274.py::test_knyszyn_overrides_and_probe_are_consistent
+FAILED tests/gis/test_rural_xsec_0272.py::test_ortho_measurements_in_git_give_the_numbers_of_the_adr
+FAILED tests/gis/test_rynek_p1_0227.py::test_knyszyn_canopies_stand_apart_by_the_measured_gaps
+FAILED tests/gis/test_start_clear_0262.py::test_catalog_has_all_regions - Ass...
+FAILED tests/gis/test_swept_path_0218.py::test_combination_matches_dims_json
+FAILED tests/gis/test_tile_graph_0235.py::test_committed_graph_is_fresh - Ass...
+FAILED tests/gis/test_tile_graph_0235.py::test_non_adjacent_regions_have_no_link
+FAILED tests/gis/test_trees_0308.py::test_atlas_uvs_agree_between_generator_and_tree_builder
+FAILED tests/gis/test_trees_0308.py::test_crown_envelopes_are_closed_and_species_specific
+FAILED tests/gis/test_trees_0352.py::test_oak_crown_form_is_the_broadest_of_the_library
+FAILED tests/gis/test_truss_bridge_0320.py::test_czarniecki_hero_asset_budget_and_provenance
+FAILED tests/gis/test_unity_streetscape_materials.py::test_unity_streetscape_catalog_matches_generator
+FAILED tests/gis/test_urban_facades_p2_s25.py::test_all_bialystok_cities_opt_in_to_roof_weathering
+FAILED tests/gis/test_village_street_0349.py::test_generated_entries_target_graph_edges[dw671-tykocin-03-15]
+FAILED tests/gis/test_village_street_0349.py::test_generated_entries_target_graph_edges[dw671-tykocin-04-2]
+FAILED tests/gis/test_village_street_0349.py::test_no_generated_sidewalks_on_the_open_road_tiles
+FAILED tests/gis/test_wave_offline.py::test_terrain_fallback_supplies_only_missing_nodes
+FAILED tests/gis/test_wave_preflight.py::test_wave_chain_records_baseline_before_any_write_and_rechecks_prepared_anchor
+FAILED tests/gis/test_world_v34.py::test_sign_faces_and_weathering - Assertio...
+FAILED tests/gis/test_yard_wear.py::test_hero_wall_is_weathered - FileNotFoun...
+ERROR tests/gis/test_fire_station_r7.py::test_new_geometry_keeps_two_low_slots_and_original_plant_budget
+ERROR tests/gis/test_fire_station_r7.py::test_gable_runoff_starts_at_curved_flashing_without_an_extra_material
+57 failed, 4968 passed, 169 skipped, 1 xfailed, 6 warnings, 2 errors in 4668.81s (1:17:48)
+exit=1 seconds=4670.9192846

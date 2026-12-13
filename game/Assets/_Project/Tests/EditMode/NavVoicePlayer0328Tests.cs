@@ -17,60 +17,36 @@ namespace Game.Tests
     /// </summary>
     public sealed class NavVoicePlayer0328Tests
     {
-        static readonly string[] Streets =
-        {
-            "Generała Władysława Andersa", "Generała Stanisława Maczka", "Aleja Tysiąclecia Państwa Polskiego", "Bitwy Białostockiej",
-            "Białostoczek", "Kombatantów", "Michała Motoszko", "Stefana Batorego", "Władysława Bełzy", "Wileńska", "Sokólska",
-            "Grodzieńska", "Brzeska", "Buska", "Kowieńska", "Lidzka", "Olsztyńska", "Racławicka", "Sitarska", "Skidelska",
-            "Wołkowyska", "Łańcucka", "Świsłocka",
-        };
-
-        /// <summary>Every key the NavVoice functions can return (same choice as <see cref="NavVoice.PlanBand"/>).</summary>
-        static HashSet<VoiceClip> OrderableKeys()
-        {
-            var s = new HashSet<VoiceClip>();
-            foreach (Maneuver m in System.Enum.GetValues(typeof(Maneuver)))
-            {
-                for (int band = 0; band <= NavVoice.NowBand; band++)
-                {
-                    if (m == Maneuver.Arrive) { s.Add(new VoiceClip(10, 11)); continue; }
-                    if (m == Maneuver.Continue) { s.Add(new VoiceClip(10, 5)); continue; }
-                    byte blk = NavVoice.BandBlock[band];
-                    int idx;
-                    if (blk == 6)
-                    {
-                        idx = NavVoice.ManIndexKm(m, band == 0);
-                        if (idx == 0) { blk = 5; idx = NavVoice.ManIndex(m); }
-                    }
-                    else idx = NavVoice.ManIndex(m);
-                    if (idx > 0) s.Add(new VoiceClip(blk, (byte)idx));
-                }
-                var t = NavVoice.ThenClip(m);
-                if (t.Block != 0) s.Add(t);
-            }
-            foreach (float turn in new[] { 0f, 90f, 179f })
-                for (byte exit = 0; exit <= 7; exit++) s.Add(NavVoice.RoundaboutExitClip(turn, exit));
-            for (byte lanes = 1; lanes <= 6; lanes++)
-                for (uint mask = 1; mask < (1u << lanes); mask++)
-                {
-                    var l = NavVoice.LaneClip(lanes, mask);
-                    if (l.Block != 0) s.Add(l);
-                }
-            foreach (var n in Streets) { var c = NavVoice.StreetClip(n); Assert.AreNotEqual(0, c.Block, n); s.Add(c); }
-            s.Add(NavVoice.RoundaboutNameClip("Rondo Krzysztofa Jakuba Putry"));
-            s.Add(NavVoice.RoundaboutNameClip("Rondo Pamięci Bieżeństwa"));
-            s.Add(NavVoice.RoundaboutNominativeClip("Rondo Krzysztofa Jakuba Putry"));
-            s.Add(NavVoice.RoundaboutNominativeClip("Rondo Pamięci Bieżeństwa"));
-            s.Add(NavVoice.RoundaboutNominativeClip("Rondo Jana Nowaka-Jeziorańskiego"));
-            s.Add(NavVoice.RoundaboutNominativeClip("Rondo Pamięci Męczeństwa Kresowian"));
-            return s;
-        }
-
         [Test]
-        public void Orderable_Keys_Count_Is_100()
+        public void Invalid_Manifest_Copy_Leaves_The_Previous_Bank_Intact()
         {
-            // B01..B05 x 8, B06 x 10, B07 x 7, B08 x 7, B09 x 5, B10 #5 #11, B12 x 12, B13 x 11, B14 x 2, B15 x 4 (tools/audio/gps/pack.py)
-            Assert.AreEqual(100, OrderableKeys().Count);
+            Assert.IsTrue(GpsVoiceImporter.Import());
+            var bank = AssetDatabase.LoadAssetAtPath<NavVoiceBank>(GpsVoiceImporter.BankPath);
+            var original = bank.clips;
+            var copy = GpsVoiceImporter.ReadManifest();
+            var entries = new List<GpsVoiceImporter.Clip>(copy.clips);
+            const string key = "GPS_B07_02";
+            int index = entries.FindIndex(c => c.key == key);
+            var middle = entries[index];
+            entries.RemoveAt(index);
+            Reject("Missing");
+            entries.Add(middle);
+            entries.Add(middle);
+            Reject("Duplicate");
+            entries.RemoveAt(entries.Count - 1);
+            middle.sha256 = "bad";
+            Reject("SHA-256");
+
+            void Reject(string reason)
+            {
+                copy.clips = entries.ToArray();
+                copy.clip_count = entries.Count;
+                var error = Assert.Throws<InvalidDataException>(() => GpsVoiceImporter.ImportManifest(copy));
+                StringAssert.Contains(reason, error.Message);
+                StringAssert.Contains(key, error.Message);
+                Assert.AreSame(original, bank.clips);
+                Assert.IsNotNull(bank.Get(7, 2));
+            }
         }
 
         [Test]
@@ -88,7 +64,7 @@ namespace Game.Tests
                 Assert.IsFalse(string.IsNullOrEmpty(c.text), c.key);
                 Assert.That(c.lufs, Is.InRange(-17.5f, -15.5f), c.key + " loudness");
             }
-            foreach (var k in OrderableKeys())
+            foreach (var k in GpsVoiceImporter.RequiredKeys())
             {
                 Assert.IsTrue(have.TryGetValue(k, out var c), "no clip for " + k);
                 string wav = Path.Combine(EditorTools.ProjectRoot, GpsVoiceImporter.VoiceDir, c.file);
@@ -99,7 +75,11 @@ namespace Game.Tests
                 string hex = System.BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant();
                 Assert.AreEqual(c.sha256, hex, wav);
             }
-            Assert.AreEqual(OrderableKeys().Count, man.clips.Length, "pack has clips the code never orders");
+            var required = GpsVoiceImporter.RequiredKeys();
+            Assert.AreEqual(98, required.Count);
+            var extra = new HashSet<VoiceClip>(have.Keys);
+            extra.ExceptWith(required);
+            CollectionAssert.AreEquivalent(new[] { new VoiceClip(14, 1), new VoiceClip(14, 2) }, extra);
         }
 
         [Test]
@@ -110,7 +90,20 @@ namespace Game.Tests
             Assert.IsNotNull(bank);
             Assert.IsNotNull(MonoScript.FromScriptableObject(bank), "NavVoiceBank must live in NavVoiceBank.cs (player serialisation)");
             bank.Build();
-            foreach (var k in OrderableKeys())
+            var host = new GameObject("gps-complete");
+            try
+            {
+                var player = NavVoicePlayer.Install(host, new NavVoiceAnnouncer(), bank);
+                foreach (var key in GpsVoiceImporter.RequiredKeys())
+                {
+                    player.Enqueue(new[] { key }, 1);
+                    Assert.AreEqual(1, player.Queue.Count, key.ToString());
+                    player.Queue.Clear();
+                }
+                Assert.Zero(player.Missing);
+            }
+            finally { Object.DestroyImmediate(host); }
+            foreach (var k in GpsVoiceImporter.RequiredKeys())
             {
                 var clip = bank.Get(k);
                 Assert.IsNotNull(clip, "bank misses " + k);
@@ -154,7 +147,19 @@ namespace Game.Tests
         }
 
         [Test]
-        public void Player_Hooks_Announcer_And_Plays_Clips_In_Order_Without_Overlap()
+        public void Overflow_Preserves_Playing_Tail_Without_Adding_A_Prefix()
+        {
+            var q = new NavVoiceClipQueue();
+            var full = new VoiceClip[NavVoiceClipQueue.Capacity];
+            for (int i = 0; i < full.Length; i++) full[i] = new VoiceClip(1, 1);
+            Assert.IsTrue(q.TryEnqueue(full, full.Length));
+            Assert.IsTrue(q.TryNext(out _, out _));
+            Assert.IsFalse(q.TryEnqueue(full, 2));
+            Assert.AreEqual(full.Length - 1, q.Count);
+        }
+
+        [Test]
+        public void Player_Rejects_Broken_Announcement_And_Plays_Next_Turn_Once()
         {
             var bank = ScriptableObject.CreateInstance<NavVoiceBank>();
             var a = AudioClip.Create("a", 4410, 1, 44100, false);
@@ -167,18 +172,24 @@ namespace Game.Tests
                 var p = NavVoicePlayer.Install(go, ann, bank);
                 Assert.IsNotNull(p);
                 Assert.IsTrue(ann.Active, "player subscribes to Spoken");
-                var buf = new[] { new VoiceClip(4, 1), new VoiceClip(7, 99), new VoiceClip(12, 1) };
-                p.Enqueue(buf, 3);
+                var buf = new[] { new VoiceClip(4, 1), new VoiceClip(7, 2), new VoiceClip(12, 1) };
+                ann.Spoken(buf, 3);
+                p.Step(0.02f);
+                Assert.Zero(p.Played);
+                Assert.Zero(p.Queue.Count);
+                Assert.IsNull(p.Pending);
+                Assert.Zero(p.Duck01);
+                ann.Spoken(new[] { buf[0], buf[2] }, 2);
                 var seen = new List<AudioClip>();
                 AudioClip last = null;
-                for (int i = 0; i < 200 && seen.Count < 2; i++)
+                for (int i = 0; i < 200; i++)
                 {
                     p.Step(0.02f);
                     if (p.Source.clip != last) { last = p.Source.clip; seen.Add(last); }
                     if (p.Speaking) p.Source.Stop();   // EditMode: end the clip at once, the gap logic still applies
                 }
                 CollectionAssert.AreEqual(new[] { a, b }, seen);
-                Assert.AreEqual(1, p.Missing, "unknown key skipped");
+                Assert.AreEqual(1, p.Missing, "one missing middle clip");
                 Assert.AreEqual(2, p.Played);
                 Assert.AreEqual(0f, p.Source.spatialBlend, "2D cab voice");
             }

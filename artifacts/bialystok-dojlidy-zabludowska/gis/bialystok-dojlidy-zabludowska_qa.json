@@ -1,0 +1,299 @@
+{
+ "region": "bialystok-dojlidy-zabludowska",
+ "bbox": [
+  783115.0,
+  587007.0,
+  785163.0,
+  589055.0
+ ],
+ "terrain": {
+  "max": 161.68,
+  "mean": 154.949,
+  "min": 143.32,
+  "missing_samples": 0,
+  "slope_deg_p50": 1.81,
+  "slope_deg_p99": 14.7,
+  "route_ground_min_max_m": [
+   148.31,
+   156.85
+  ]
+ },
+ "graph": {
+  "nodes": 238,
+  "edges": 241,
+  "length_km": 24.53,
+  "length_by_class_m": {
+   "living_street": 631,
+   "residential": 13201,
+   "service": 5083,
+   "trunk": 1634,
+   "unclassified": 3977
+  },
+  "boundary_nodes": 24,
+  "weak_components": 11,
+  "largest_component_nodes": 161,
+  "small_components": [
+   [
+    "Bw210286205:2205723931-2849499394:0e",
+    "Bw210287381:2076000458-2875215489:0s",
+    "n12374132626",
+    "..."
+   ],
+   [
+    "Bw1305898174:1040783704-2076776019:0s",
+    "Bw1305898174:1426870635-12094864207:0e",
+    "Bw197438157:2076776025-6585207562:0s",
+    "..."
+   ],
+   [
+    "Bw197348494:8722620903-2076000415:0e",
+    "n10811026556",
+    "n13042831883",
+    "..."
+   ],
+   [
+    "Bw461131659:13282773794-6577421468:0e",
+    "Bw461131659:5214814013-13282773791:0s",
+    "n13282773789",
+    "..."
+   ],
+   [
+    "Bw538815014:13282773787-5214814013:0e",
+    "n13282773785",
+    "n13282773786",
+    "..."
+   ],
+   [
+    "Bw1279979857:11881883946-11881883943:0s",
+    "n11881883943"
+   ],
+   [
+    "Bw1314551524:12167414189-12167414191:0s",
+    "n12167414191"
+   ],
+   [
+    "Bw1447681026:7734934729-5214813967:0e",
+    "n7734934729"
+   ],
+   [
+    "Bw208233682:5214814156-2185515354:0s",
+    "n2185515354"
+   ],
+   [
+    "Bw700400174:6577421468-6577421466:0s",
+    "n6577421466"
+   ]
+  ],
+  "strong_largest_nodes": 161,
+  "degree_hist": {
+   "1": 112,
+   "2": 14,
+   "3": 106,
+   "4": 6
+  },
+  "dangling_non_boundary_nodes": 88,
+  "zero_length_edges": [],
+  "sharp_vertices_gt100deg": [],
+  "sharp_count": 0,
+  "bridges": 1,
+  "bridge_without_layer": [],
+  "low_confidence_counts": {
+   "design_clearance_m": 241,
+   "lanes": 234,
+   "maxspeed": 212,
+   "surface": 39,
+   "turn:lanes": 20
+  },
+  "major_coverage_by_length_osm": {
+   "lanes": 0.238,
+   "maxspeed": 0.996,
+   "surface": 0.876,
+   "turn:lanes": 0.0
+  },
+  "major_length_m": 1634,
+  "route_coverage_by_length_osm": {
+   "lanes": 0.238,
+   "maxspeed": 0.996,
+   "surface": 0.876,
+   "turn:lanes": 0.0
+  },
+  "route_length_m": 1634.0,
+  "route_edges": 23,
+  "width_from": {
+   "bdot10k": 117
+  },
+  "bdot10k_matched_edges": 186,
+  "bdot10k_width_per_osm_lane_major_m": {
+   "p10": 3.33,
+   "p50": 4.35,
+   "p90": 4.35,
+   "n": 7
+  },
+  "width_osm_vs_bdot10k_disagree_gt2m": []
+ },
+ "buildings": {
+  "count": 759,
+  "height_source": {
+   "gugik_lod1_2024": 636,
+   "bdot10k_storeys": 84,
+   "osm_levels": 17,
+   "default": 22
+  },
+  "footprint_source": {
+   "bdot10k": 720,
+   "osm": 39
+  },
+  "roof_only": 0,
+  "lod1_minus_lod2_m": {
+   "n": 316,
+   "p10": -2.56,
+   "p50": -1.7,
+   "p90": -0.7
+  },
+  "height_m": {
+   "p50": 5.78,
+   "max": 16.42
+  }
+ },
+ "alignment": {
+  "method": "see tools/worldgen/qa_report.py docstring",
+  "ortho": "wave-offline-orto-bialystok-dojlidy-zabludowska",
+  "edges_tested": [
+   "w70546087:6585207519-841922971",
+   "w70546013:2704963171-2704950455",
+   "w1279979842:11881883886-11881883887",
+   "w1279979846:7156586905-282075071",
+   "w70546087:14120425290-11881883872",
+   "w1279979846:1900443006-1900442972",
+   "w70546013:1040783700-6585207528",
+   "w70546087:11881883872-11881883894"
+  ],
+  "results": [
+   {
+    "edge": "w70546087:6585207519-841922971",
+    "name": "Szosa Zabłudowska",
+    "highway": "trunk",
+    "samples": 47,
+    "offset_median_m": 0.25,
+    "offset_iqr_m": 0.25,
+    "pavement_width_median_m": 7.8,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 0.18,
+    "bdot10k_width_m": 8.7,
+    "mid": [
+     784569.0,
+     588532.1
+    ]
+   },
+   {
+    "edge": "w70546013:2704963171-2704950455",
+    "name": "Szosa Zabłudowska",
+    "highway": "trunk",
+    "samples": 21,
+    "offset_median_m": 0.25,
+    "offset_iqr_m": 0.5,
+    "pavement_width_median_m": 7.2,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.41,
+    "bdot10k_width_m": 8.7,
+    "mid": [
+     785122.5,
+     587986.2
+    ]
+   },
+   {
+    "edge": "w1279979846:7156586905-282075071",
+    "name": "Szosa Zabłudowska",
+    "highway": "trunk",
+    "samples": 13,
+    "offset_median_m": 0.25,
+    "offset_iqr_m": 4.0,
+    "pavement_width_median_m": 8.8,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 0.17,
+    "bdot10k_width_m": 8.7,
+    "mid": [
+     784855.2,
+     588277.7
+    ]
+   },
+   {
+    "edge": "w70546087:14120425290-11881883872",
+    "name": "Szosa Zabłudowska",
+    "highway": "trunk",
+    "samples": 24,
+    "offset_median_m": -0.62,
+    "offset_iqr_m": 5.59,
+    "pavement_width_median_m": 14.8,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 0.51,
+    "bdot10k_width_m": 6.5,
+    "mid": [
+     784301.0,
+     588770.5
+    ]
+   },
+   {
+    "edge": "w1279979846:1900443006-1900442972",
+    "name": "Szosa Zabłudowska",
+    "highway": "trunk",
+    "samples": 32,
+    "offset_median_m": 0.0,
+    "offset_iqr_m": 2.25,
+    "pavement_width_median_m": 8.0,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 0.01,
+    "bdot10k_width_m": 8.7,
+    "mid": [
+     784715.5,
+     588402.0
+    ]
+   },
+   {
+    "edge": "w70546013:1040783700-6585207528",
+    "name": "Szosa Zabłudowska",
+    "highway": "trunk",
+    "samples": 23,
+    "offset_median_m": 0.25,
+    "offset_iqr_m": 2.56,
+    "pavement_width_median_m": 8.5,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.6,
+    "bdot10k_width_m": 8.7,
+    "mid": [
+     785032.5,
+     588105.0
+    ]
+   },
+   {
+    "edge": "w70546087:11881883872-11881883894",
+    "name": "Szosa Zabłudowska",
+    "highway": "trunk",
+    "samples": 33,
+    "offset_median_m": 1.5,
+    "offset_iqr_m": 8.38,
+    "pavement_width_median_m": 13.8,
+    "osm_lanes": 2,
+    "lanes_src": "default",
+    "bdot10k_dist_m": 0.69,
+    "bdot10k_width_m": 6.5,
+    "mid": [
+     784407.5,
+     588675.6
+    ]
+   }
+  ]
+ },
+ "png_bytes": {
+  "bialystok-dojlidy-zabludowska_hillshade_roads.png": 300823,
+  "bialystok-dojlidy-zabludowska_buildings_height_source.png": 189374,
+  "bialystok-dojlidy-zabludowska_roads_confidence.png": 154647,
+  "bialystok-dojlidy-zabludowska_ortho_alignment.png": 277190
+ }
+}

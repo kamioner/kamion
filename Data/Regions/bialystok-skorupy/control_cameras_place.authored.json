@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "ADR 0361 WORKING_VALUE, local EN, QA only",
+  "cameras": [
+    {
+      "id": "skorupy_west",
+      "pos_en": [
+        -964,
+        212
+      ],
+      "heading_deg": 75,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Cio\u0142kowskiego i Baranowicka"
+    },
+    {
+      "id": "skorupy_north",
+      "pos_en": [
+        322,
+        973
+      ],
+      "heading_deg": 155,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Sulika i Cio\u0142kowskiego"
+    },
+    {
+      "id": "skorupy_east",
+      "pos_en": [
+        744,
+        616
+      ],
+      "heading_deg": 51,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Baranowicka i Szosa Baranowicka"
+    },
+    {
+      "id": "skorupy_south",
+      "pos_en": [
+        -174,
+        -997
+      ],
+      "heading_deg": 0,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Pla\u017cowa"
+    }
+  ]
+}

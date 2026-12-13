@@ -1,0 +1,68 @@
+id: bialystok-bagnowka
+title: Białystok — Bagnówka
+status: WORKING_ASSUMPTION (Białystok city coverage, ADR 0203)
+candidate: bialystok-bagnowka
+crs:
+  horizontal: EPSG:2180 (ETRF2000-PL / CS92)
+  vertical: PL-EVRF2007-NH (EPSG:9651)
+  axes_unity: X = east (EPSG:2180 x), Y = up, Z = north (EPSG:2180 y)  [ADR 0003]
+bbox:
+  xmin: 781067.0
+  ymin: 595199.0
+  xmax: 783115.0
+  ymax: 597247.0
+  width_m: 2048.0
+  height_m: 2048.0
+origin:
+  x: 782091.0
+  y: 596223.0
+  z: 153.1
+  note: 'floating-origin anchor: Unity (0,0,0) = this point; z = NMT height at the point (EVRF2007)'
+teryt_powiat: '2061'
+products:
+  buildings.geojson: Data/Regions/bialystok-bagnowka/buildings.geojson
+  ortho.json: Data/Regions/bialystok-bagnowka/ortho.json
+  roads.graph.json: Data/Regions/bialystok-bagnowka/roads.graph.json
+  terrain.json: Data/Regions/bialystok-bagnowka/terrain.json
+big_products_not_in_git:
+- Data/raw/derived/bialystok-bagnowka/heightmap_2049.r16
+- Data/raw/derived/bialystok-bagnowka/ortho_0p25m.tif
+sources:
+- id: osm-geofabrik-podlaskie
+  license: ODbL 1.0
+  attribution: © OpenStreetMap contributors
+  manifest: Data/SourceManifests/osm-geofabrik-podlaskie.json
+  manifest_sha256: dc6d5828b063d6b395b7b071e0a4674d61ce74649bcc739ed5ef375374684a90
+- id: wave-offline-nmt-bialystok-bagnowka
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/wave-offline-nmt-bialystok-bagnowka.json
+  manifest_sha256: ebdfa026e4d6e7877c0eb725f0feb4f2988bb1823936575494ec160398b00a96
+- id: wave-offline-orto-bialystok-bagnowka
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/wave-offline-orto-bialystok-bagnowka.json
+  manifest_sha256: 05b5f5769690977230b3c300545a411e8e4099fb88f32c5fdd1941182b5bfd44
+- id: gugik-bdot10k-2061
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/gugik-bdot10k-2061.json
+  manifest_sha256: a8f0f31b701953f8718d55592c817a8d737d74ed9ef42ad9136d190e0d9fe303
+- id: gugik-lod1-2024-2061
+  license: 'CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: ''dostępne
+    bezpłatnie i możliwe do dowolnego wykorzystania'''
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0'
+  manifest: Data/SourceManifests/gugik-lod1-2024-2061.json
+  manifest_sha256: da3a0e254a8e4076d29469a92a167e18b8b769d80560eafe99f50ef3a8aebb7b
+- id: gugik-lod2-2017-2061
+  license: 'CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: ''dostępne
+    bezpłatnie i możliwe do dowolnego wykorzystania'''
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0'
+  manifest: Data/SourceManifests/gugik-lod2-2017-2061.json
+  manifest_sha256: e33f858b3afcd65150b12b7eaf990c8da4fd02e5891210f53f0bed24ad3ad2d5
+rebuild:
+- uv run --project tools/worldgen tools/worldgen/ingest.py --region bialystok-bagnowka
+- uv run --project tools/worldgen tools/worldgen/build_region.py --region bialystok-bagnowka

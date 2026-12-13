@@ -43,12 +43,13 @@ namespace Game.UI.CabDisplays
         {
             m_K = s.Night ? P.ClusterNight : 1f;
             d.Begin();
-            Telltales(d, s);
+            var coolant = CoolantReading(s.CoolantC);
+            Telltales(d, s, coolant.hot);
             RevCounter(d, s);
             Speed(d, s);
             Gear(d, s);
             TripComputer(d, s);
-            Levels(d, s);
+            Levels(d, s, coolant);
             Air(d, s);
             d.End(P.ClusterBg);
         }
@@ -195,18 +196,27 @@ namespace Game.UI.CabDisplays
 
         // ------------------------------------------------------------------ fuel / exhaust fluid AUS 32 (left bottom)
 
-        void Levels(DisplayCanvas d, in CabDisplayState s)
+        static (int degrees, bool hot, Color32 bar, Color32 text) CoolantReading(float tempC)
+        {
+            bool hot = tempC >= (float)CoolantModel.WarnC;
+            int degrees = Mathf.RoundToInt(tempC);
+            // Keep normal rounding unless it would announce the warning before the lamp lights.
+            if (!hot && degrees >= CoolantModel.WarnC) degrees = Mathf.FloorToInt(tempC);
+            return (degrees, hot, hot ? P.TellRed : P.White, hot ? P.TellRed : P.Grey);
+        }
+
+        void Levels(DisplayCanvas d, in CabDisplayState s,
+            (int degrees, bool hot, Color32 bar, Color32 text) coolant)
         {
             float fuel = s.FuelCapacityLitres > 0f ? Mathf.Clamp01(s.FuelLitres / s.FuelCapacityLitres) : 0f;
             Bar(d, 446f, T.Fuel, fuel, fuel < 0.1f ? P.TellAmber : P.White);
             float ad = Mathf.Clamp01(s.ScrFluidFraction);
             Bar(d, 494f, T.ScrFluid, ad, ad < 0.1f ? P.TellAmber : P.ScrFluid);
-            // Coolant temperature: gauge range 40..120 C, red above the overheat threshold (CoolantModel, WORKING_VALUE).
-            bool hot = s.CoolantC >= (float)CoolantModel.WarnC;
+            // Coolant temperature: gauge range 40..120 C, red at or above the overheat threshold (CoolantModel, WORKING_VALUE).
             float cf = Mathf.Clamp01((s.CoolantC - (float)CoolantModel.GaugeMinC) / (float)(CoolantModel.GaugeMaxC - CoolantModel.GaugeMinC));
-            Bar(d, 542f, T.Coolant, cf, hot ? P.TellRed : P.White);
-            m_B.Clear().Append(Mathf.RoundToInt(s.CoolantC)).Append(T.DegC);
-            d.Text(m_B, 368f, 559f, 26f, C(hot ? P.TellRed : P.Grey));
+            Bar(d, 542f, T.Coolant, cf, coolant.bar);
+            m_B.Clear().Append(coolant.degrees).Append(T.DegC);
+            d.Text(m_B, 368f, 559f, 26f, C(coolant.text));
         }
 
         void Bar(DisplayCanvas d, float y, string label, float frac, Color32 col)
@@ -243,7 +253,7 @@ namespace Game.UI.CabDisplays
         const float TY = 12f, TS = 44f, TP = 72f, TW = 4f;
         enum Lamp { Park, Brake, Air, Abs, TrailerAbs, Retarder, Mil, Preheat, Battery, Oil, Coolant, Belt, Beam }
 
-        void Telltales(DisplayCanvas d, in CabDisplayState s)
+        void Telltales(DisplayCanvas d, in CabDisplayState s, bool coolantHot)
         {
             float x0 = (Width - TP * 12f - TS) * 0.5f;
             float X(Lamp l) => x0 + (int)l * TP;
@@ -262,7 +272,7 @@ namespace Game.UI.CabDisplays
                 BatteryLamp(d, X(Lamp.Battery), C(P.TellRed));
                 OilLamp(d, X(Lamp.Oil), C(P.TellRed));
             }
-            if (s.CoolantC >= (float)CoolantModel.WarnC) CoolantLamp(d, X(Lamp.Coolant), C(P.TellRed));
+            if (coolantHot) CoolantLamp(d, X(Lamp.Coolant), C(P.TellRed));
             if (s.HighBeam) BeamLamp(d, X(Lamp.Beam), C(P.TellBlue), true);
             else if (s.LowBeam) BeamLamp(d, X(Lamp.Beam), C(P.TellGreen), false);
             // Turn signals: green arrows at both ends of the row, flashing with the relay.

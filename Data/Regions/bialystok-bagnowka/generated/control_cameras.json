@@ -1,0 +1,293 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0088",
+   "look_at": [
+    -644.991,
+    -984.396,
+    150.158
+   ],
+   "note": "driver eye 2.5 m, control route s = 88 m of 528 m (Józefa Chełmońskiego)",
+   "pos": [
+    -584.923,
+    -986.62,
+    150.792
+   ],
+   "route_s_m": 87.975,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0264",
+   "look_at": [
+    -820.703,
+    -976.744,
+    151.097
+   ],
+   "note": "driver eye 2.5 m, control route s = 264 m of 528 m (Józefa Chełmońskiego)",
+   "pos": [
+    -760.798,
+    -978.245,
+    151.972
+   ],
+   "route_s_m": 263.924,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0440",
+   "look_at": [
+    -996.112,
+    -962.96,
+    152.511
+   ],
+   "note": "driver eye 2.5 m, control route s = 440 m of 528 m (Józefa Chełmońskiego)",
+   "pos": [
+    -936.148,
+    -965.784,
+    153.379
+   ],
+   "route_s_m": 439.874,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_01_above",
+   "look_at": [
+    -532.72,
+    -1010.634,
+    147.931
+   ],
+   "note": "roundabout from ~40 m: Rondo Generała Brygady Stefana Wiktora Pasławskiego",
+   "pos": [
+    -462.72,
+    -930.634,
+    189.931
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_02_above",
+   "look_at": [
+    823.552,
+    -736.038,
+    161.738
+   ],
+   "note": "roundabout from ~40 m: ring_c:w1413587715:11750817009-12990598195",
+   "pos": [
+    893.552,
+    -656.038,
+    203.738
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_03_above",
+   "look_at": [
+    812.093,
+    -707.473,
+    161.833
+   ],
+   "note": "roundabout from ~40 m: ring_c:w1413587715:11750817010-11750817011",
+   "pos": [
+    882.093,
+    -627.473,
+    203.833
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_04_above",
+   "look_at": [
+    801.705,
+    -712.561,
+    161.989
+   ],
+   "note": "roundabout from ~40 m: ring_c:w1413587715:11750817011-12990598198",
+   "pos": [
+    871.705,
+    -632.561,
+    203.989
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_05_above",
+   "look_at": [
+    811.497,
+    -740.711,
+    161.856
+   ],
+   "note": "roundabout from ~40 m: ring_c:w1413587715:11750817013-11750817009",
+   "pos": [
+    881.497,
+    -660.711,
+    203.856
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_06_above",
+   "look_at": [
+    800.667,
+    -734.26,
+    162.002
+   ],
+   "note": "roundabout from ~40 m: ring_c:w1413587715:12990598194-11750817013",
+   "pos": [
+    870.667,
+    -654.26,
+    204.002
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "wygoda-seam-west",
+   "look_at": [
+    781070.381,
+    595259.716,
+    163.08
+   ],
+   "note": "place camera: Chełmońskiego w stronę szwu W.",
+   "pos": [
+    781170.0,
+    595251.0,
+    163.08
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "paslawski-roundabout",
+   "look_at": [
+    781613.295,
+    595181.053,
+    163.08
+   ],
+   "note": "place camera: Rondo Pasławskiego od strony Chełmońskiego, obserwacja wlotu Brzechwy i szwu S.",
+   "pos": [
+    781525.0,
+    595228.0,
+    163.08
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "sowlany-seam-east",
+   "look_at": [
+    783117.452,
+    596955.453,
+    163.08
+   ],
+   "note": "place camera: Bagnówka-Kolonia do szwu E.",
+   "pos": [
+    783018.0,
+    596945.0,
+    163.08
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "suprasl-seam-north",
+   "look_at": [
+    782374.976,
+    597255.756,
+    163.08
+   ],
+   "note": "place camera: Węgorzewska do szwu N.",
+   "pos": [
+    782368.0,
+    597156.0,
+    163.08
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 299.504,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    -960.763,
+    153.599
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -986.117,
+    -963.747,
+    153.385
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    -282.231,
+    158.889
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    986.091,
+    -279.759,
+    159.411
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    784.783,
+    -1023.0,
+    158.804
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    790.698,
+    -986.463,
+    160.208
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    48.666,
+    1023.0,
+    164.492
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    66.419,
+    990.402,
+    164.246
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "bialystok-bagnowka",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

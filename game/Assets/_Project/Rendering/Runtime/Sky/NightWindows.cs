@@ -78,6 +78,20 @@ namespace Game.Rendering
             Shader.SetGlobalVector(k_Lum, new Vector4(MeanLuminance * exposure, On > 0f && s_Bound ? 1f : 0f, 0f, 0f));
         }
 
+        public static float OfficeHour(double? sessionMinutes, float presetHour) =>
+            sessionMinutes.HasValue ? (float)(sessionMinutes.Value / 60.0) : presetHour;
+
+        // Only the office channel follows the clock. Keep the latest hour even with windows disabled.
+        internal static void UpdateOfficeHour(float hour)
+        {
+            if (!s_Applied) return;
+            s_LastHour = hour;
+            float office = OfficeShareAtHour(hour) * On;
+            if (office == Shares.y) return;
+            Shares = new Vector4(Shares.x, office, Shares.z, Shares.w);
+            Shader.SetGlobalVector(k_Windows, Shares);
+        }
+
         static void Bind()
         {
             if (s_Bound) return;

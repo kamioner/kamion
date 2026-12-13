@@ -79,7 +79,8 @@ namespace Game.Controls
             m_Steer = m_Throttle = m_Brake = m_Clutch = m_Combined = null;
             m_Reverse = m_RangeHeld = m_PaddleUp = m_PaddleDown = null;
             m_HasPrevDeg = false;
-            DeviceRateDegS = 0f;
+            RawSteer = RawThrottle = RawBrake = RawClutch = 0f;
+            DeviceDeg = DeviceRateDegS = 0f;
         }
 
         public void Sample(float dt, in VehicleFeedback fb, ref DriverIntent intent)
@@ -168,6 +169,7 @@ namespace Game.Controls
 
         void Idle(ref DriverIntent intent)
         {
+            intent.Steer = 0f; intent.HandsOn = false;
             intent.SteerActive = false; intent.DirectSteer = false;
             intent.Throttle = 0f; intent.Brake = 0f; intent.Clutch = 0f;
             DeviceRateDegS = 0f;

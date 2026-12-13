@@ -41,6 +41,74 @@ namespace Game.Tests
 
         // ------------------------------------------------------------------ pure logic
 
+        sealed class NoGround : IGroundQuery
+        {
+            public bool Raycast(Vec3 origin, Vec3 direction, double maxDistance, out GroundHit hit)
+            {
+                hit = default;
+                return false;
+            }
+        }
+
+        [TestCase(1)]
+        [TestCase(8)]
+        public void Trip_SameSolverProfileMatchesIntegral(int readEvery)
+        {
+            var model = VehicleDataAsset.LoadDefault().CreateModel();
+            var ground = new NoGround();
+            var source = new CabDisplaySource();
+            double start = source.OdometerKm;
+            CabDisplayState state = default;
+            source.Sample(model, null, false, null, null, null, 0, ref state);
+
+            // Synthetic 8 Hz trace. Each read closes an interval of constant speed.
+            const int hz = 8;
+            for (int tick = 1; tick <= 72 * hz; tick++)
+            {
+                double speed = tick <= 60 * hz ? 20 : tick <= 68 * hz ? 0 : -5;
+                var chassis = new ChassisState { Rotation = Quat.Identity, LinearVelocity = Vec3.Forward * speed };
+                model.Step(1.0 / hz, chassis, default, ground);
+                if (tick % readEvery == 0)
+                    source.Sample(model, null, false, null, null, null, model.Time, ref state);
+            }
+
+            const double km = (60 * 20 + 4 * 5) / 1000.0;
+            Assert.AreEqual(km, state.TripKm, 1e-12);
+            // Accumulating small increments on the six-digit odometer loses more precision.
+            Assert.AreEqual(km, state.OdometerKm - start, 1e-8);
+            Assert.AreEqual(64, source.DrivingSeconds);
+            Assert.AreEqual(1, state.DrivingMinutes);
+        }
+
+        [Test]
+        public void Trip_GapCapsAtOneSecond_PauseAndRewindOnlyRebaseTime()
+        {
+            var model = VehicleDataAsset.LoadDefault().CreateModel();
+            const double speed = 20;
+            var chassis = new ChassisState { Rotation = Quat.Identity, LinearVelocity = Vec3.Forward * speed };
+            model.Step(0.02, chassis, default, new NoGround());
+            var source = new CabDisplaySource();
+            double start = source.OdometerKm;
+            CabDisplayState state = default;
+
+            void Check(double time, double seconds)
+            {
+                source.Sample(model, null, false, null, null, null, time, ref state);
+                Assert.AreEqual(seconds, source.DrivingSeconds);
+                Assert.AreEqual(speed * seconds / 1000, state.TripKm, 1e-12);
+                Assert.AreEqual(speed * seconds / 1000, state.OdometerKm - start, 1e-10);
+            }
+
+            Check(10, 0);
+            Check(13, 1);
+            Assert.AreEqual(40, 3 * speed - state.TripKm * 1000, 1e-9, "metres lost to the gap");
+            Check(13, 1);
+            Check(11, 1);
+            Check(11.5, 1.5);
+            source = new CabDisplaySource();
+            Check(20, 0);
+        }
+
         [Test]
         public void TextBuffer_PolishNumberStyle()
         {

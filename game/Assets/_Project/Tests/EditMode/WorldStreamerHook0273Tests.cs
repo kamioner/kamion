@@ -1,3 +1,4 @@
+using WorldAtmosphere = Game.Rendering.WorldAtmosphere;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -29,6 +30,81 @@ namespace Game.Tests
             WorldStreamer.EnabledOverride = null;
             foreach (var go in m_Objects) if (go != null) UnityEngine.Object.DestroyImmediate(go);
             m_Objects.Clear();
+        }
+
+        // B-182 / ADR 0332. Same EPSG:2180 anchors and scaled seconds as cloud-tile-runner.
+        [TestCase(1f, 959)]
+        [TestCase(3f, 958)]
+        public void CloudReturn_PreservesVisiblePhaseAndShaderCoverage(float returnAt, int visible)
+        {
+            var go = new GameObject("Cloud return");
+            m_Objects.Add(go);
+            go.SetActive(false); // Leave the scene lighting singleton and render callbacks alone.
+            var env = go.AddComponent<Game.Rendering.EnvironmentLighting>();
+            var preset = ScriptableObject.CreateInstance<Game.Rendering.LightingPreset>();
+            env.presets = new[] { preset };
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            var start = env.GetType().GetField("m_CloudTileChangedAt", flags);
+            var read = env.GetType().GetMethod("CloudTilePhase", flags);
+            var saved = (WorldAtmosphere.CloudOverride, WorldAtmosphere.ClearCloudCoverOverride,
+                WorldAtmosphere.CloudVariantOverride, WorldAtmosphere.CloudMirrorOverride);
+            const string cover = "_KamionClearCloudCover", photo = "_KamionClearCloudPhoto", tex = "_KamionClearCloudTex";
+            var oldCover = Shader.GetGlobalFloat(cover);
+            var oldPhoto = Shader.GetGlobalFloat(photo);
+            var oldTex = Shader.GetGlobalTexture(tex);
+            var oldRotation = Shader.GetGlobalMatrix("_KamionClearCloudRotation");
+
+            Texture Frame(float elapsed, int phase, float weight)
+            {
+                // Seek within this leg without sleeping or changing the editor clock.
+                if (elapsed > 0f) start.SetValue(env, Time.time - elapsed);
+                object[] args = { 0f };
+                Assert.AreEqual(phase, read.Invoke(env, args));
+                Assert.AreEqual(weight, (float)args[0], 1e-5f);
+                WorldAtmosphere.Push(env, Color.black);
+                Assert.AreEqual(1f, Shader.GetGlobalFloat(photo));
+                Assert.AreEqual(preset.clearCloudCover * weight, Shader.GetGlobalFloat(cover), 1e-5f);
+                var texture = Shader.GetGlobalTexture(tex);
+                Assert.IsNotNull(texture);
+                TestContext.WriteLine($"leg={elapsed} phase={phase} weight={args[0]} cover={Shader.GetGlobalFloat(cover)} tex={texture.name}");
+                return texture;
+            }
+
+            try
+            {
+                WorldAtmosphere.CloudOverride = 1;
+                WorldAtmosphere.ClearCloudCoverOverride = null;
+                WorldAtmosphere.CloudVariantOverride = null;
+                WorldAtmosphere.CloudMirrorOverride = null;
+                preset.clearCloudCover = 0.8f; // Synthetic non-unit cover checks multiplication.
+                env.SetCloudTile(769803, 598271);
+                var a = Frame(0, 959, 1);
+                env.SetCloudTile(767755, 598271, fade: true);
+                Frame(0, 959, 1);
+                if (returnAt > 2f) Assert.AreNotSame(a, Frame(2, 958, 0));
+                var before = Frame(returnAt, visible, 0.5f);
+                if (visible == 959) Assert.AreSame(a, before);
+                env.SetCloudTile(769803, 598271, fade: true);
+                Assert.AreSame(before, Frame(0, visible, 0.5f));
+                Assert.AreSame(before, Frame(1, visible, 0.25f));
+                Assert.AreSame(a, Frame(2, 959, 0));
+                Assert.AreSame(a, Frame(3, 959, 0.5f));
+                Assert.AreSame(a, Frame(4, 959, 1));
+                preset.clearCloudCover = 0f;
+                WorldAtmosphere.Push(env, Color.black);
+                Assert.AreEqual(0f, Shader.GetGlobalFloat(cover));
+                Assert.AreEqual(0f, Shader.GetGlobalFloat(photo));
+            }
+            finally
+            {
+                (WorldAtmosphere.CloudOverride, WorldAtmosphere.ClearCloudCoverOverride,
+                    WorldAtmosphere.CloudVariantOverride, WorldAtmosphere.CloudMirrorOverride) = saved;
+                Shader.SetGlobalFloat(cover, oldCover);
+                Shader.SetGlobalFloat(photo, oldPhoto);
+                Shader.SetGlobalTexture(tex, oldTex);
+                Shader.SetGlobalMatrix("_KamionClearCloudRotation", oldRotation);
+                UnityEngine.Object.DestroyImmediate(preset);
+            }
         }
 
         /// <summary>Tiles t0, t1, t2 west to east (2048 m), anchors in the tile centres.</summary>

@@ -1,0 +1,229 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0173",
+   "look_at": [
+    902.856,
+    -782.712,
+    127.722
+   ],
+   "note": "driver eye 2.5 m, control route s = 173 m of 1036 m (Lodowa)",
+   "pos": [
+    936.116,
+    -832.678,
+    130.128
+   ],
+   "route_s_m": 172.743,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0518",
+   "look_at": [
+    914.448,
+    -444.234,
+    125.675
+   ],
+   "note": "driver eye 2.5 m, control route s = 518 m of 1036 m (unnamed)",
+   "pos": [
+    908.822,
+    -503.994,
+    126.047
+   ],
+   "route_s_m": 518.229,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0864",
+   "look_at": [
+    954.842,
+    -101.134,
+    132.276
+   ],
+   "note": "driver eye 2.5 m, control route s = 864 m of 1036 m (unnamed)",
+   "pos": [
+    949.508,
+    -160.888,
+    130.985
+   ],
+   "route_s_m": 863.715,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "lodowa-east-seam",
+   "look_at": [
+    1058.724,
+    -1032.427,
+    131.422
+   ],
+   "note": "place camera: Lodowa od strony Bacieczek w kierunku wschodniego szwu.",
+   "pos": [
+    1004.26,
+    -948.56,
+    131.422
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "lodowa-osowicze",
+   "look_at": [
+    863.921,
+    -703.809,
+    129.234
+   ],
+   "note": "place camera: Dojazd od Lodowej w kierunku odgałęzienia do Osowicz.",
+   "pos": [
+    909.32,
+    -792.91,
+    129.234
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "osowicze-east-seam",
+   "look_at": [
+    1027.75,
+    -11.935,
+    134.035
+   ],
+   "note": "place camera: Drugi wschodni wylot, way 1363868385.",
+   "pos": [
+    959.55,
+    -85.07,
+    134.035
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "kleeberga-szyszkowa",
+   "look_at": [
+    333.71,
+    -994.609,
+    121.247
+   ],
+   "note": "place camera: Lokalny szew Szyszkowej od północy.",
+   "pos": [
+    330.22,
+    -894.67,
+    121.247
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "spacerowa-west-seam",
+   "look_at": [
+    -913.282,
+    728.633,
+    123.987
+   ],
+   "note": "place camera: Zachodni wylot Spacerowej.",
+   "pos": [
+    -818.73,
+    761.19,
+    123.987
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "lence-north-seam",
+   "look_at": [
+    -496.583,
+    1024.14,
+    126.164
+   ],
+   "note": "place camera: Lokalny dojazd do północnego szwu.",
+   "pos": [
+    -525.82,
+    928.51,
+    126.164
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 273.579,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    692.815,
+    123.677
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -986.366,
+    694.186,
+    123.408
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    -14.864,
+    132.205
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    996.724,
+    -41.322,
+    133.411
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    334.461,
+    -1023.0,
+    121.055
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    333.216,
+    -986.02,
+    121.268
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    -241.711,
+    1023.0,
+    125.82
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -277.77,
+    1012.013,
+    125.671
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "bialystok-bacieczki-polnoc",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

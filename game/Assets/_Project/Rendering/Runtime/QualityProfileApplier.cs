@@ -104,6 +104,33 @@ namespace Game.Rendering
             if (cam != null && RenderOverrides.CullMask.HasValue && Application.isPlaying) cam.cullingMask &= RenderOverrides.CullMask.Value;   // ADR 0106
         }
 
+        /// <summary>Apply a resolved tier to the view and sky, including independent diagnostic overrides.</summary>
+        public static void ApplyCameraAndSky(QualityProfile.Tier t, Camera cam)
+        {
+            if (cam != null)
+            {
+                cam.farClipPlane = t.cameraFarClip;
+                cam.allowMSAA = t.msaa > 1;
+                cam.allowHDR = t.hdr;
+                var data = cam.GetUniversalAdditionalCameraData();
+                data.renderPostProcessing = t.postProcessing;
+                data.antialiasing = t.postProcessing ? t.postAntialiasing : AntialiasingMode.None;
+                if (PcGraphicsTiers.Enabled && PcTierTable.TryParse(t.name, out var pcTier))   // ADR 0269: SMAA quality of the PC tier
+                    data.antialiasingQuality = (AntialiasingQuality)PcTierTable.Get(pcTier).smaaQuality;
+                // ADR 0108: High RCAS uses a final pass whose dither raises clean-sky RMS above the review limit.
+                // Measured native PNG A/B: sky 0.64 -> 0.14, asphalt detail retained. Other tiers keep their policy.
+                // ADR 0299: the RCAS exception is the phone High tier (FSR), not every tier called High (PC High: no FSR).
+                data.dithering = RenderOverrides.Dither ?? FinalDither(t);
+                // pc-visual-s23: t.ssao was not read anywhere (SSAO = renderer 0 of the tier's URP asset), so rq_ssao=0 was a
+                // no-op. A tier / override with ssao off on an asset whose default renderer has SSAO uses the plain renderer
+                // (index 1, the same one VehicleReflectionCapture uses, ADR 0152); otherwise the asset default.
+                data.SetRenderer(!t.ssao && DefaultRendererHasSsao() ? 1 : -1);
+            }
+            // Pre-LUT sky noise is amplified by grading/RCAS; post tiers keep the final URP dither instead.
+            bool skyDither = RenderOverrides.SkyDither ?? !t.postProcessing;
+            Shader.SetGlobalFloat(k_SkyDitherOff, skyDither ? 0f : 1f);
+        }
+
         /// <summary>
         /// Profiling overrides that live on the URP asset (baked per tier by the editor): written to the active asset at
         /// run time only (player builds / play mode with launch arguments), never saved.
@@ -157,25 +184,7 @@ namespace Game.Rendering
             else Shader.DisableKeyword(NearPlotCrownKeyword);
             Current = t;
             HasCurrent = true;
-            if (cam != null)
-            {
-                cam.farClipPlane = t.cameraFarClip;
-                cam.allowMSAA = t.msaa > 1;
-                cam.allowHDR = t.hdr;
-                var data = cam.GetUniversalAdditionalCameraData();
-                data.renderPostProcessing = t.postProcessing;
-                data.antialiasing = t.postProcessing ? t.postAntialiasing : AntialiasingMode.None;
-                if (PcGraphicsTiers.Enabled && PcTierTable.TryParse(t.name, out var pcTier))   // ADR 0269: SMAA quality of the PC tier
-                    data.antialiasingQuality = (AntialiasingQuality)PcTierTable.Get(pcTier).smaaQuality;
-                // ADR 0108: High RCAS uses a final pass whose dither raises clean-sky RMS above the review limit.
-                // Measured native PNG A/B: sky 0.64 -> 0.14, asphalt detail retained. Other tiers keep their policy.
-                // ADR 0299: the RCAS exception is the phone High tier (FSR), not every tier called High (PC High: no FSR).
-                data.dithering = RenderOverrides.Dither ?? FinalDither(t);
-                // pc-visual-s23: t.ssao was not read anywhere (SSAO = renderer 0 of the tier's URP asset), so rq_ssao=0 was a
-                // no-op. A tier / override with ssao off on an asset whose default renderer has SSAO uses the plain renderer
-                // (index 1, the same one VehicleReflectionCapture uses, ADR 0152); otherwise the asset default.
-                data.SetRenderer(!t.ssao && DefaultRendererHasSsao() ? 1 : -1);
-            }
+            ApplyCameraAndSky(t, cam);
             if (volume != null)
             {
                 var prof = Application.isPlaying ? volume.profile : volume.sharedProfile;
@@ -188,12 +197,9 @@ namespace Game.Rendering
                 }
             }
             if (t.worldDetail) Shader.EnableKeyword(WorldDetailKeyword); else Shader.DisableKeyword(WorldDetailKeyword);
-            // Pre-LUT sky noise is amplified by grading/RCAS; post tiers keep the final URP dither instead.
-            bool skyDither = RenderOverrides.SkyDither ?? !t.postProcessing;
-            Shader.SetGlobalFloat(k_SkyDitherOff, skyDither ? 0f : 1f);
             Shader.SetGlobalFloat(k_GlassShadowBias, ArchitecturalGlassBias(t, RenderOverrides.GlassShadowBias));
 #if UNITY_EDITOR
-            Debug.Log($"[QUALITY_STATE] tier={t.name} cameraDither={(cam != null ? cam.GetUniversalAdditionalCameraData().dithering.ToString() : "none")} skyDitherOff={Shader.GetGlobalFloat(k_SkyDitherOff)} glassShadowBias={Shader.GetGlobalFloat(k_GlassShadowBias)}");
+            Debug.Log($"[QUALITY_STATE] tier={t.name} cameraDither={(cam != null ? cam.GetUniversalAdditionalCameraData().dithering.ToString() : "none")} skyDitherOff={Shader.GetGlobalFloat(k_SkyDitherOff)} glassShadowBias={Shader.GetGlobalFloat(k_GlassShadowBias)} requestedMsaa={t.msaa} postAA={t.postAntialiasing} filter={t.upscalingFilter} scale={t.renderScale}");
             if (RenderOverrides.GlassShadowBias.HasValue)
                 foreach (var m in Resources.FindObjectsOfTypeAll<Material>())
                     if (m.name == "M_kp_glass_block") Debug.Log($"[RQ_GLASS] name={m.name} shader={m.shader.name} flag={m.GetFloat("_ArchitecturalGlass")} receive={m.GetFloat("_ReceiveShadows")}");

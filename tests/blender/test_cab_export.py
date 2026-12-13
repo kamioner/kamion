@@ -21,32 +21,25 @@ def cab_export(tmp_path):
     root = tmp_path / "textures"
     manifest["textures_root"] = root.as_posix()
 
-    def write_map(tier, original, mode, color):
+    def copy_map(tier, original):
         path = root / tier / Path(original).name
         path.parent.mkdir(parents=True, exist_ok=True)
-        Image.new(mode, (8, 8), color).save(path)
+        shutil.copyfile(REPO / original, path)
         return path.as_posix()
 
-    for slot, material in manifest["materials"].items():
+    for material in manifest["materials"].values():
         for tier, entry in material.get("textures", {}).items():
             for role in entry.keys() - {"size"}:
-                if role == "normal":
-                    mode = "RGB" if slot in ("MI_Cab_Plastic", "MI_Cab_Leather") else "RGBA"
-                    color = (128, 128, 255) if mode == "RGB" else (128, 128, 255, 255)
-                else:
-                    mode, color = "RGBA", (96, 182, 63, 193)
-                entry[role] = write_map(tier, entry[role], mode, color)
-            entry["size"] = 8
+                entry[role] = copy_map(tier, entry[role])
     for info in manifest["lods"].values():
         for tier, entry in info["ao_atlas"].items():
-            entry["path"] = write_map(tier, entry["path"], "RGB", (140, 140, 140))
-            entry["size"] = 8
+            entry["path"] = copy_map(tier, entry["path"])
     return manifest
 
 
 @pytest.mark.skipif(BLENDER is None, reason="Blender is required for the cab export check")
 @pytest.mark.parametrize("case", [
-    "valid", "wrong_channels", "wrong_role", "wrong_ao", "missing_grime_entry",
+    "valid", "swap_content", "wrong_channels", "wrong_role", "wrong_ao", "missing_grime_entry",
     "missing_grime_file", "missing_grime_entry_and_file", "wrong_implicit_grime_channels", "absent_detail",
 ])
 def test_cab_export_texture_contract(cab_export, tmp_path, case):
@@ -56,7 +49,15 @@ def test_cab_export_texture_contract(cab_export, tmp_path, case):
     rubber = materials["MI_Cab_Rubber"]["textures"]["High"]
     glass = materials["MI_Cab_Glass"]
     expected_error = None
-    if case == "wrong_channels":
+    if case == "swap_content":
+        detail, normal = Path(rubber["detail"]), Path(rubber["normal"])
+        with Image.open(detail) as a, Image.open(normal) as b:
+            assert a.mode == b.mode == "RGBA" and a.size == b.size
+        first = detail.read_bytes()
+        detail.write_bytes(normal.read_bytes())
+        normal.write_bytes(first)
+        expected_error = ("MI_Cab_Rubber/High/detail", "SHA-256")
+    elif case == "wrong_channels":
         # Rename the RGB normal as Detail, preserving the filename and square size under test.
         shutil.copyfile(plastic["normal"], plastic["detail"])
         expected_error = ("MI_Cab_Plastic/High/detail", "T_Cab_Plastic_Detail.png", "RGB (3 channels); expected 8-bit RGBA")
@@ -98,3 +99,5 @@ def test_cab_export_texture_contract(cab_export, tmp_path, case):
     else:
         assert result.returncode == 1 and "CHECK FAIL" in result.stdout, result.stdout
         assert any(all(fragment in line for fragment in expected_error) for line in result.stdout.splitlines()), result.stdout
+        if case == "swap_content":
+            assert "MI_Cab_Rubber/High/normal" in result.stdout

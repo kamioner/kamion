@@ -568,6 +568,25 @@ def _parking_proto(key, t):
     return f"car_{body}_{pick(CAR_SHARE, hf(*key, 'col', t))}", LP.CARS[body]["L"] / 2 + 0.05
 
 
+def _display_van(proto, row_key, k, history):
+    """Keep the original draws for placement, vary only accepted vans in stall order."""
+    if not proto.startswith("van_"):
+        return proto
+    if history:
+        last = history[-1][1]
+        avoid = {v for j, v in history if k - j < REPEAT_GAP}
+        avoid.add(last)  # consecutive vans even across empty stalls or passenger cars
+        if proto in avoid:
+            variants = ("van_white", "van_silver", "van_white2")
+            choices = [v for v in variants if v not in avoid]
+            if not choices:  # three paints cannot cover four vans without a repeat
+                choices = [v for v in variants if v != last]
+            proto = max(choices, key=lambda v: hf(*row_key, k, "van_paint", v))
+    history.append((k, proto))
+    del history[:-REPEAT_GAP]
+    return proto
+
+
 def _street_parking(tags, side):
     """Resolve modern and legacy side tags in OSM way direction."""
     def value(key, suffix=""):
@@ -580,7 +599,7 @@ def _street_parking(tags, side):
         kind = value("parking:lane", f":{orientation}")
         if kind == "on_street":
             kind = "lane"
-    if kind not in ("street_side", "lane"):
+    if kind not in ("street_side", "lane", "half_on_kerb"):
         return None
     if tags.get("bridge") not in (None, "no") or tags.get("tunnel") not in (None, "no") or tags.get("layer", "0") != "0":
         return kind, "grade_separated"
@@ -591,6 +610,26 @@ def _street_parking(tags, side):
     if kind == "lane":
         return kind, "in_carriageway"
     return kind, "parallel" if orientation == "parallel" else "unverified_orientation"
+
+
+def _kerb_evidence(way, side, origin):
+    tags = way["tags"]
+
+    def sidewalk(suffix):
+        return tags.get(f"sidewalk:{side}{suffix}", tags.get(f"sidewalk:both{suffix}"))
+
+    if sidewalk("") == "no" or (sidewalk("") is None and tags.get("sidewalk") in
+                                ("no", "right" if side == "left" else "left")):
+        return None
+    try:
+        width, clear = (float(sidewalk(s)) for s in (":width", ":width:effective"))
+    except (TypeError, ValueError):
+        return None
+    # WORKING_VALUE: require a documented 1.5 m clear strip, independently of total width.
+    if not (1.5 <= clear < width < np.inf) or not way.get("kerbs"):
+        return None
+    lines = [LineString(np.asarray(g["coordinates"]) - origin) for g in way["kerbs"]]
+    return width, clear, shapely.union_all(lines)
 
 
 def roadside_parking(pl, paved, sp, report, ways, origin, carriage, excluded):
@@ -617,7 +656,14 @@ def roadside_parking(pl, paved, sp, report, ways, origin, carriage, excluded):
             rows.append(row)
             if policy != "parallel":
                 continue
+            evidence = None
+            if kind == "half_on_kerb":
+                evidence = _kerb_evidence(way, side, origin)
+                if evidence is None:
+                    row["policy"] = "unverified_sidewalk_or_kerb"
+                    continue
             recent = {}
+            van_history = []
             for i, t in enumerate(np.arange(8.0, line.length - 8.0, 6.0)):
                 a = np.asarray(line.interpolate(t - 1.0).coords[0])
                 b = np.asarray(line.interpolate(t + 1.0).coords[0])
@@ -644,17 +690,36 @@ def roadside_parking(pl, paved, sp, report, ways, origin, carriage, excluded):
                     continue
                 hw = 1.05 if proto.startswith("van") else 0.95
                 center = p + lateral * (edge.length + hw + 0.42)
+                if evidence:
+                    width, clear, kerbs = evidence
+                    hit = ray.intersection(kerbs)
+                    if hit.is_empty or hit.geom_type != "Point" or hit.distance(c) <= edge.length:
+                        continue
+                    center = np.asarray(hit.coords[0])
+                    # WORKING_VALUE: include mirrors beyond the body. Require a straight
+                    # kerb across the entire 6 m bay (2 cm tolerance for rounded coordinates).
+                    hw += 0.25
+                    axis = LineString([center - 3 * nose, center + 3 * nose])
+                    if width - clear <= hw or not kerbs.buffer(0.02).covers(axis):
+                        continue
                 footprint = rect(center, nose, hl, hw)
-                if (not support.covers(footprint) or excluded.intersects(footprint)
-                        or not sp.free(footprint) or taken.query(footprint, predicate="intersects").size
-                        or any(prev.intersects(footprint) for prev in new)):
+                check = footprint
+                if evidence:
+                    # Reserve through the outer sidewalk edge, including the passage.
+                    check = footprint.union(rect(center + lateral * width / 2, nose, 3, width / 2))
+                    if carriage.intersects(check):
+                        continue
+                if (not support.covers(check) or excluded.intersects(check)
+                        or not sp.free(check) or taken.query(check, predicate="intersects").size
+                        or any(prev.intersects(check) for prev in new)):
                     continue
                 row["bays"] += 1
                 if hf(*key, "occ") > sum(OCC_ROW) / 2:
                     continue
-                pl.add(proto, center, yaw_of(-nose if side == "left" else nose), src=src)
+                display = _display_van(proto, (src,), i, van_history)
+                pl.add(display, center, yaw_of(-nose if side == "left" else nose), src=src)
                 sp.take(footprint)
-                new.append(footprint)
+                new.append(check)
                 recent[i] = proto
                 row["placed"] += 1
 
@@ -701,6 +766,7 @@ def parking(pl, paved, sp, report, buf=None, zsurf=None, park_union=None, docks=
         else:
             layout = [(c, n, rk, k, False) for c, n, rk, k in _bays(poly, rid)]
         item = {"id": rid}
+        van_rows = {}
         recent = {}                     # row key -> {stall index: prototype} (REVIEW r6 W-N7: no neighbour repeats)
         for i, (c, nose, rk, k, strip_bay) in enumerate(layout):
             bays += 1
@@ -733,7 +799,8 @@ def parking(pl, paved, sp, report, buf=None, zsurf=None, park_union=None, docks=
             fp = rect(c2, nose2, hl - (0.45 if strip_bay else 0.0), 1.05 if proto.startswith("van") else 0.95)
             if not sp.free(fp, need_paved=not strip_bay):
                 continue
-            pl.add(proto, c2, yaw, src=f"life:parking:{item['id']}")
+            display = _display_van(proto, (rid, *rk), k, van_rows.setdefault(rk, []))
+            pl.add(display, c2, yaw, src=f"life:parking:{item['id']}")
             sp.take(fp)
             row[k] = proto
             if nose2 is not nose:

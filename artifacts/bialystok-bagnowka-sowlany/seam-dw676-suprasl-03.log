@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-bagnowka-sowlany-s25\artifacts\bialystok-bagnowka-sowlany\p\tools\worldgen\qa\seams.py", line 753, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-bagnowka-sowlany-s25\artifacts\bialystok-bagnowka-sowlany\p\tools\worldgen\qa\seams.py", line 726, in main
+    rep = run(tiles, a.overrides_ref, a.tol, base=base, taper=not a.no_taper, trims=not a.pass1)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-bagnowka-sowlany-s25\artifacts\bialystok-bagnowka-sowlany\p\tools\worldgen\qa\seams.py", line 601, in run
+    nets = build_nets([t for t in ts if t.id in used], pairs, taper=taper, trims=trims)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-bagnowka-sowlany-s25\artifacts\bialystok-bagnowka-sowlany\p\tools\worldgen\qa\seams.py", line 202, in build_nets
+    nets = {t.id: build_plain(t) for t in ts}
+                  ^^^^^^^^^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-bagnowka-sowlany-s25\artifacts\bialystok-bagnowka-sowlany\p\tools\worldgen\qa\seams.py", line 177, in build_plain
+    return ST.plain_network(t.graph, t.origin, t.overrides)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-bagnowka-sowlany-s25\artifacts\bialystok-bagnowka-sowlany\p\tools\worldgen\roads\seam_taper.py", line 365, in plain_network
+    net = Nw.load(graph, origin, overrides)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-bagnowka-sowlany-s25\artifacts\bialystok-bagnowka-sowlany\p\tools\worldgen\roads\network.py", line 362, in load
+    bbox = graph.get("bbox")
+           ^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'

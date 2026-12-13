@@ -2009,8 +2009,13 @@ overrides:
   - id: andersa-bay-apron-east
     kind: paved_apron
     surface: sett
-    polygon_en: [[-66.0, -356.9], [-48.0, -368.95], [-46.0, -368.0], [-46.0, -358.0], [-66.0, -350.0]]
-    reason: Same bay, east end (asphalt ear E -63...-56 north of the edge line; sett on the orthophoto to E -50).
+    polygon_en: [[-66.0, -356.9], [-63.1, -359.2], [-56.0, -365.1], [-48.9, -370.11],
+                 [-48.0, -368.95], [-46.0, -368.0], [-46.0, -358.0], [-66.0, -350.0]]
+    reason: >-
+      B-030, GUGiK ORTO 2024-05-27 RGB 0.25 m, bialystok-industrial-c. At 3 m along
+      w249640399:131612943-1852176912 the transition is about 6.0 m right of the way.
+      Follow andersa-bay-s1060-edge-dashed-se through its bend (6.29 m right here)
+      to remove the asphalt wedge while keeping sett on the bay side of P-7a.
     confidence: medium
     verify: owner drive
   # ---------------------------------------------------------------- ADR 0100 (REVIEW s10-0095 P1-2/P1-3): eastbound split E -830...-790

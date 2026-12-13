@@ -1,0 +1,178 @@
+{
+ "terrain": {
+  "max": 150.78,
+  "mean": 136.164,
+  "min": 120.55,
+  "missing_samples": 0,
+  "slope_deg_p50": 2.06,
+  "slope_deg_p99": 26.33,
+  "route_ground_min_max_m": [
+   126.32,
+   147.4
+  ]
+ },
+ "buildings": {
+  "count": 1822,
+  "height_source": {
+   "gugik_lod1_2024": 1595,
+   "bdot10k_storeys": 22,
+   "default": 163,
+   "gugik_lod2_2017": 4,
+   "osm_levels": 38
+  },
+  "footprint_source": {
+   "bdot10k": 1624,
+   "osm": 198
+  },
+  "roof_only": 11,
+  "lod1_minus_lod2_m": {
+   "n": 1178,
+   "p10": -2.62,
+   "p50": -1.04,
+   "p90": -0.31
+  },
+  "height_m": {
+   "p50": 6.0,
+   "max": 37.36
+  }
+ }
+}
+[
+ {
+  "edge": "w985226451:2374276467-2423372096",
+  "name": "Miko�aja Kopernika",
+  "highway": "secondary",
+  "samples": 62,
+  "offset_median_m": -0.12,
+  "offset_iqr_m": 0.72,
+  "pavement_width_median_m": 6.8,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 1.07,
+  "bdot10k_width_m": 7.0,
+  "mid": [
+   776073.9,
+   592370.9
+  ]
+ },
+ {
+  "edge": "w355151587:2212140927-710893001",
+  "name": "Octowa",
+  "highway": "tertiary",
+  "samples": 33,
+  "offset_median_m": -2.88,
+  "offset_iqr_m": 5.88,
+  "pavement_width_median_m": 9.5,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.06,
+  "bdot10k_width_m": 6.0,
+  "mid": [
+   775038.7,
+   591499.1
+  ]
+ },
+ {
+  "edge": "w182849939:2639085746-1932138205",
+  "name": "Pogodna",
+  "highway": "tertiary",
+  "samples": 6,
+  "offset_median_m": 6.31,
+  "offset_iqr_m": 5.56,
+  "pavement_width_median_m": 9.5,
+  "osm_lanes": 1,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.28,
+  "bdot10k_width_m": 5.0,
+  "mid": [
+   776323.3,
+   591139.0
+  ]
+ },
+ {
+  "edge": "w218116620:5647981535-2274016217",
+  "name": "Marczukowska",
+  "highway": "tertiary",
+  "samples": 5,
+  "offset_median_m": 1.88,
+  "offset_iqr_m": 1.62,
+  "pavement_width_median_m": 5.5,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.47,
+  "bdot10k_width_m": 8.5,
+  "mid": [
+   775075.0,
+   592911.3
+  ]
+ },
+ {
+  "edge": "w249634250:954899851-2281192122",
+  "name": "Kardyna�a Stefana Wyszy�skiego",
+  "highway": "tertiary",
+  "samples": 40,
+  "offset_median_m": -3.69,
+  "offset_iqr_m": 7.78,
+  "pavement_width_median_m": 5.6,
+  "osm_lanes": 4,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.51,
+  "bdot10k_width_m": 12.0,
+  "mid": [
+   776846.7,
+   593066.0
+  ]
+ },
+ {
+  "edge": "w249649182:2269444782-2811316558",
+  "name": "Miko�aja Kopernika",
+  "highway": "secondary",
+  "samples": 33,
+  "offset_median_m": 0.12,
+  "offset_iqr_m": 3.38,
+  "pavement_width_median_m": 6.8,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.04,
+  "bdot10k_width_m": 7.0,
+  "mid": [
+   776888.1,
+   592319.8
+  ]
+ },
+ {
+  "edge": "w249634253:2232500013-260020048",
+  "name": "Genera�a Augusta Emila Fieldorfa \"Nila\"",
+  "highway": "secondary",
+  "samples": 15,
+  "offset_median_m": -1.0,
+  "offset_iqr_m": 1.81,
+  "pavement_width_median_m": 14.2,
+  "osm_lanes": 4,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.3,
+  "bdot10k_width_m": 10.0,
+  "mid": [
+   775358.2,
+   592221.9
+  ]
+ },
+ {
+  "edge": "w1277822675:1291759131-583541363",
+  "name": "Pogodna",
+  "highway": "tertiary",
+  "samples": 11,
+  "offset_median_m": -0.5,
+  "offset_iqr_m": 9.0,
+  "pavement_width_median_m": 13.0,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 1.28,
+  "bdot10k_width_m": 8.0,
+  "mid": [
+   776927.4,
+   591474.7
+  ]
+ }
+]
+{'bialystok-bema_hillshade_roads.png': 361707, 'bialystok-bema_buildings_height_source.png': 135854, 'bialystok-bema_roads_confidence.png': 360126, 'bialystok-bema_ortho_alignment.png': 281395}
