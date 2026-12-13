@@ -22,3 +22,4 @@ build_world OK 9478 s, 4 ostrzeżenia na trasie.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -X utf8 scripts/export-route.py --region bialystok-skorupy
 Eksport 1309 próbek zgodny SHA256 z kopią.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-skorupy-s25
+Scalono main do ef9615067. Zachowane 130 GLB. Brak aktywnego łącznika Skorup. Dalej po zajęciu heavy: pwsh artifacts/odbior-bialystok-skorupy-s25/import.ps1
