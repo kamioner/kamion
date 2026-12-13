@@ -7457,3 +7457,4 @@ B-1011 — SystemExit z nazwą CSV i ID. Menu 9/9, budżety zielone. Łącznie 9
 Następny krok lidera — git show codex-b1011-s25
 B-159 po scaleniu c66324cee. Dalej po kontroli PHONE_RUN wykonaj pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b159-przewoz
 B-159 po scaleniu GIS 77/77. Dalej po PHONE_RUN pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b159-przewoz
+B-159 Win64 NavTripTests 38/38, pięć kadrów mapy. Dalej pwsh scripts/visual-qa.ps1 -Scene Boot -Tier High -Pc -Lighting clear oraz overcast.
