@@ -7451,3 +7451,6 @@ Następny krok lidera — git show codex-b1011-s25
 
 Fala 14 — fast-forward do c66324cee, 195 przydziałów z 13 fal, zostało 58 różnych ID.
 Dalej — Get-Content docs/owner/BACKLOG-S21.md -Encoding utf8
+
+Fala 14 — zapisano pulę i log budżetów, 77/77 PASS. Brak pełnego TOP-15 otwartych wdrożeń.
+Dalej — Get-Content artifacts/codex-game-triage14-s25/pula.txt -Encoding utf8
