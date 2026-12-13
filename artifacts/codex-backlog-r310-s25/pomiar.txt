@@ -1,0 +1,9 @@
+menu bialystok-bagnowka 'Opis' accepted 1
+menu bialystok-bagnowka '  ' accepted 1
+paths ['link:a', 'link:b1', 'link:c'] [('link:a', 'link:b1', 0.0), ('link:b1', 'link:c', 8.0)]
+paths None [('link:a', 'link:b1', 0.0), ('link:b2', 'link:c', 0.0)]
+extra bialystok-bagnowka regions 49 49 identical True
+extra bialystok-bagnowka candidates 49 49 identical True
+sizes=1 1 accepted bytes=1
+sizes=1 2 accepted bytes=1
+sizes=2 1 rejected Brak zweryfikowanego pliku Data/raw/osm/sample.bin (SHA 684888C0EBB17F374298B65EE2807526C066094C701BCC7EBBE1C1095F494FC1).

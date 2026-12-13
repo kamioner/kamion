@@ -235,27 +235,63 @@ def register_stage(cat: dict, stage: int) -> None:
         known[rid].update(metadata)
 
 
+def city_menu(pending):
+    """Validate all pending tiles before registration can change either region list."""
+    wanted = set(pending)
+    lines = {}
+    menu = {}
+    with MENU_TEXT.open(encoding="utf-8", newline="") as stream:
+        reader = csv.DictReader(stream)
+        for row in reader:
+            rid = row["id"]
+            if rid not in wanted:
+                continue
+            if rid in lines:
+                raise SystemExit(f"{rid}: duplicate in {MENU_TEXT.name}, lines {lines[rid]} and {reader.line_num}")
+            lines[rid] = reader.line_num
+            menu[rid] = row
+
+    with (PLANS / "d67-etap4/queue.csv").open(encoding="utf-8", newline="") as stream:
+        dw676 = {row["tile"] for row in csv.DictReader(stream) if row["chain"] == "DW676"}
+    entries = {}
+    for rid in pending:
+        if rid not in menu:
+            raise SystemExit(f"{rid}: missing row in {MENU_TEXT.name}")
+        row = menu[rid]
+        stage, group = (4, "DW676") if rid in dw676 else (0, "Białystok")
+        if row["stage"] != str(stage):
+            raise SystemExit(f"{rid}: invalid stage {row['stage']!r}, expected {stage}")
+        entries[rid] = dict(id=rid, label=row["label"], description=row["description"],
+                            group=group, stage=stage)
+    return entries
+
+
 def sync_city(cat, variant, requested):
     """Keep pending tiles outside both Unity regions arrays, even after a partial route export."""
-    with MENU_TEXT.open(encoding="utf-8", newline="") as stream:
-        menu = {row["id"]: row for row in csv.DictReader(stream)}
     pending = variant["candidates"]
     if set(requested) - set(pending):
         raise SystemExit("Only pending Białystok tiles can be registered")
+    menu = city_menu(pending)
     known = {r["id"] for r in cat["regions"]}
     candidates = []
     for rid in pending:
-        row = menu[rid]
-        # Stage 0 is the city extension outside D67. DW676 retains its stage 4 menu.
-        stage = int(row["stage"])
-        entry = dict(id=rid, label=row["label"], description=row["description"],
-                     group="DW676" if stage else "Białystok", stage=stage)
+        entry = menu[rid]
         if rid not in requested and rid not in known:
             candidates.append(entry)
             continue
-        files = [REGIONS / rid / "generated/world_manifest.json",
-                 *(SCENES / rid / f"World_{rid}{suffix}.unity" for suffix in ("", "_Tile"))]
-        for path in files:
+        manifest = REGIONS / rid / "generated/world_manifest.json"
+        if not manifest.is_file() or not manifest.stat().st_size:
+            raise SystemExit(f"{rid}: missing or empty {manifest.name}")
+        try:
+            data = json.loads(manifest.read_text(encoding="utf-8"))
+        except (ValueError, OSError) as exc:
+            raise SystemExit(f"{rid}: {manifest.name}: invalid JSON or unreadable file: {exc}") from None
+        if not isinstance(data, dict):
+            raise SystemExit(f"{rid}: {manifest.name}: expected a JSON object")
+        if data.get("region") != rid:
+            raise SystemExit(f"{rid}: {manifest.name}: expected region {rid!r}, got {data.get('region')!r}")
+        for suffix in ("", "_Tile"):
+            path = SCENES / rid / f"World_{rid}{suffix}.unity"
             if not path.is_file() or not path.stat().st_size:
                 raise SystemExit(f"{rid}: missing or empty {path.name}")
         if rid not in known:
@@ -312,7 +348,8 @@ def main(argv: list[str] | None = None) -> int:
     changes: list[str] = []
     city = REPO / "Data/build_regions.bialystok-full.json"
     city_data = None
-    pending = set()
+    # Standalone copies of the catalog also distinguish pending routes from unknown IDs.
+    pending = {entry["id"] for entry in cat.get("candidates", [])}
     if city.is_file() and CATALOG.is_relative_to(REPO / "game"):
         variant = json.loads(city.read_text(encoding="utf-8"))
         before = variant["regions"].copy()
