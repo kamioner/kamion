@@ -19,7 +19,8 @@ try {
  }
  foreach($light in 'clear','overcast'){
   while(Test-Path "$base/artifacts/locks/PHONE_RUN"){Start-Sleep 60}
-  pwsh scripts/visual-qa.ps1 -Scene WorldC_High -Tier High -Pc -BuildTarget Win64 -Lighting $light -OutputDir "$PSScriptRoot/$light" -Cameras 'dw676_w_rondo_kochana,dw676_e_wylot,route_s0517,route_s2238,edge-west,edge-east,edge-south'
+  pwsh scripts/visual-qa.ps1 -Scene World_dw676-suprasl-02_High -Tier High -Pc -BuildTarget Win64 -Lighting $light -OutputDir "$PSScriptRoot/$light" -Cameras 'dw676_w_rondo_kochana,dw676_e_wylot,route_s0517,route_s2238,edge-west,edge-east,edge-south'
   if($LASTEXITCODE){throw $light}
  }
 }finally{Pop-Location; pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner $n}
+
