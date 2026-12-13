@@ -7460,3 +7460,5 @@ odbior-bialystok-dojlidy-solniczki-s25 — 1 failed, 95 passed, 2 skipped in 198
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-dojlidy-solniczki-s25
 odbior-bialystok-dojlidy-solniczki-s25 — Brak aktywnego szwu i grafu północnego sąsiada
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region bialystok-dojlidy-solniczki
+odbior-bialystok-dojlidy-solniczki-s25 — Pomiary granic i log offline
+Następnie: Get-Content artifacts/odbior-bialystok-dojlidy-solniczki-s25/world2.log -Tail 10
