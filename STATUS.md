@@ -7459,3 +7459,7 @@ R314 — raport gotowy. B-1017 po odrzuceniu duplikatu B-1001 bada typ list. Nas
 
 G13 zapytania 13.12 — kod 63a6a4328 i test a095f470b już na main. Ponowny odbiór offline 1/1 i refs 59/59. Raport w artifacts/codex-g13-zapytania-s25/WYNIKI.md.
 Następny krok lidera — git show 63a6a4328 -- tools/refs/open_sources.py
+
+### B-003 codex-g14-zapory-s25
+Przegląd ADR 0169 i testów ResolveClosures. Brak permutacji duplikatu z podobnie nazwanym wyjazdem.
+Dalej po dodaniu testu: git diff --cached --check
