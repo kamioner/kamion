@@ -7482,3 +7482,6 @@ Następny krok dla lidera — git diff codex-seams-odswiez2-s25~2 codex-seams-od
 
 B-308 | a70abda28: brak CompanyDirectory i testów. Odczytano zasady, kartę i RegionCatalog.
 Dalej: git grep -n GlobalPosition -- game/Assets/_Project
+
+B-308 | DrivingLab High clear i overcast: 0/2, brak data w PlaceVehiclesForPreview:300. Slot zwolniony. Unity dodało nieśledzone .meta nawigacji.
+Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g15-brama-s25
