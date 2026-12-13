@@ -1,27 +1,3 @@
-diff --git a/Data/Regions/dk19-sokolka-03/build_manifest.json b/Data/Regions/dk19-sokolka-03/build_manifest.json
-new file mode 100644
-index 000000000..d9ab79150
---- /dev/null
-+++ b/Data/Regions/dk19-sokolka-03/build_manifest.json
-@@ -0,0 +1,11 @@
-+{
-+ "region": "dk19-sokolka-03",
-+ "sha256": {
-+  "buildings.geojson": "147b386ef1ef523f8e48654f9f61571ca432cac46fe6e7705a3bd0bf0c3fe58b",
-+  "heightmap.r16 (not in git)": "66d649fa6d71100edf8274aae486b190461e62362ec0061c8e8b087889189bab",
-+  "ortho.json": "8a266b7cbc10516bb15aa38b7fb5ed2aff1fa7ed28bcead6166784c5583d868d",
-+  "region.yaml": "94484bd317ab6d5f78b80b7ff057b35cd5e5f94fe1bb73e2e67c0dfbf71c6fa8",
-+  "roads.graph.json": "4bdef94cb685ce1f148746bc34ee767baf9d62afd34f922df5da4fcb6b49f879",
-+  "terrain.json": "c01556ccb80bad3f3da1b89cbf0f536cbd010d0b22b110966946aaf9eb601bd3"
-+ }
-+}
-diff --git a/Data/Regions/dk19-sokolka-03/buildings.geojson b/Data/Regions/dk19-sokolka-03/buildings.geojson
-new file mode 100644
-index 000000000..f65e43ad8
---- /dev/null
-+++ b/Data/Regions/dk19-sokolka-03/buildings.geojson
-@@ -0,0 +1 @@
-+{"crs":{"properties":{"name":"urn:ogc:def:crs:EPSG::2180"},"type":"name"},"features":[{"geometry":{"coordinates":[[[[782812.82,604813.0],[782814.96,604807.39],[782823.37,604810.6],[782821.23,604816.21],[782812.82,604813.0]]]],"type":"MultiPolygon"},"id":"bdot:2C9A9AB3-8973-0F0D-E053-CA2BA8C04DCD","properties":{"area_m2":54.0,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":158.92,"height_confidence":"high","height_lod1_2024_m":2.37,"height_lod2_2017_m":2.53,"height_m":2.37,"height_source":"gugik_lod1_2024","id":"bdot:2C9A9AB3-8973-0F0D-E053-CA2BA8C04DCD","lod2_eave_rel_m":2.17,"name":null,"osm_building":"outbuilding","roof_type_lod2":"1000","state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[781457.63,603367.27],[781466.84,603363.39],[781468.56,603363.81],[781469.86,603366.8],[781468.95,603367.89],[781471.96,603375.22],[781473.45,603375.5],[781474.71,603378.51],[781473.91,603379.63],[781475.24,603382.82],[781476.72,603382.2],[781477.92,603385.06],[781476.42,603385.65],[781477.56,603388.52],[781478.58,603388.09],[781481.16,603394.25],[781480.46,603394.53],[781478.66,603395.23],[781479.46,603397.42],[781477.52,603398.24],[781478.64,603400.82],[781472.66,603403.29],[781457.63,603367.27]]]],"type":"MultiPolygon"},"id":"bdot:2C9A9AB3-CDA6-0F0D-E053-CA2BA8C04DCD","properties":{"area_m2":407.0,"footprint_source":"bdot10k","function":"stacja paliw","ground_z_evrf2007":156.59,"height_confidence":"high","height_lod1_2024_m":4.15,"height_lod2_2017_m":6.28,"height_m":4.15,"height_source":"gugik_lod1_2024","id":"bdot:2C9A9AB3-CDA6-0F0D-E053-CA2BA8C04DCD","lod2_eave_rel_m":3.43,"name":null,"osm_building":"detached","roof_type_lod2":"1130","state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[781060.73,604569.56],[781063.83,604569.51],[781063.82,604568.44],[781073.96,604568.28],[781074.06,604574.4],[781063.91,604574.56],[781063.88,604572.61],[781060.79,604572.66],[781060.73,604569.56]]]],"type":"MultiPolygon"},"id":"bdot:2C9A9AB3-D097-0F0D-E053-CA2BA8C04DCD","properties":{"area_m2":71.7,"footprint_source":"bdot10k","function":"budynek jednorodzinny","ground_z_evrf2007":136.51,"height_confidence":"high","height_lod1_2024_m":4.24,"height_lod2_2017_m":5.48,"height_m":4.24,"height_source":"gugik_lod1_2024","id":"bdot:2C9A9AB3-D097-0F0D-E053-CA2BA8C04DCD","lod2_eave_rel_m":2.96,"name":null,"roof_type_lod2":"1130","state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[781470.18,603753.74],[781510.85,603751.16],[781511.9,603768.4],[781471.25,603771.02],[781470.18,603753.74]]]],"type":"MultiPolygon"},"id":"bdot:2C9A9AB4-0101-0F0D-E053-CA2BA8C04DCD","properties":{"area_m2":704.5,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:2C9A9AB4-0101-0F0D-E053-CA2BA8C04DCD","lod2_eave_rel_m":null,"name":null,"osm_building":"outbuilding","roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[781564.77,603740.63],[781579.06,603739.7],[781580.06,603755.34],[781565.75,603756.26],[781564.77,603740.63]]]],"type":"MultiPolygon"},"id":"bdot:2C9A9AB4-0103-0F0D-E053-CA2BA8C04DCD","properties":{"area_m2":224.5,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:2C9A9AB4-0103-0F0D-E053-CA2BA8C04DCD","lod2_eave_rel_m":null,"name":null,"osm_building":"outbuilding","roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[781773.58,603445.57],[781776.09,603445.19],[781775.57,603441.76],[781788.53,603439.82],[781792.83,603439.18],[781793.11,603441.51],[781793.72,603446.18],[781794.11,603448.8],[781789.97,603449.47],[781777.01,603451.42],[781776.59,603448.57],[781774.08,603448.94],[781773.58,603445.57]]]],"type":"MultiPolygon"},"id":"bdot:2C9A9AB4-0465-0F0D-E053-CA2BA8C04DCD","properties":{"area_m2":177.8,"footprint_source":"bdot10k","function":"kościół","ground_z_evrf2007":167.63,"height_confidence":"high","height_lod1_2024_m":8.16,"height_lod2_2017_m":14.36,"height_m":8.16,"height_source":"gugik_lod1_2024","id":"bdot:2C9A9AB4-0465-0F0D-E053-CA2BA8C04DCD","lod2_eave_rel_m":3.5,"name":"Sanktuarium Matki Boskiej Bolesnej W Świętej Wodzie","osm_building":"church","roof_type_lod2":"1130","state":"eksploatowany","storeys":null},"type":"Feature"},{"geometry":{"coordinates":[[[[781060.78,604313.44],[781065.72,604313.02],[781066.09,604318.01],[781067.52,604317.85],[781068.21,604325.99],[781062.16,604326.5],[781061.49,604318.63],[781061.21,604318.65],[781060.78,604313.44]]]],"type":"MultiPolygon"},"id":"bdot:2C9A9AB4-13C2-0F0D-E053-CA2BA8C04DCD","properties":{"area_m2":74.2,"footprint_source":"bdot10k","function":"budynek jednorodzinny","ground_z_evrf2007":133.62,"height_confidence":"high","height_lod1_2024_m":6.62,"height_lod2_2017_m":8.09,"height_m":6.62,"height_source":"gugik_lod1_2024","id":"bdot:2C9A9AB4-13C2-0F0D-E053-CA2BA8C04DCD","lod2_eave_rel_m":5.01,"name":null,"roof_type_lod2":"1130","state":"nieczynny","storeys":2},"type":"Feature"},{"geometry":{"coordinates":[[[[782802.24,604801.85],[782805.55,604795.74],[782814.91,604800.8],[782811.6,604806.92],[782802.24,604801.85]]]],"type":"MultiPolygon"},"id":"bdot:2C9A9AB4-C084-0F0D-E053-CA2BA8C04DCD","properties":{"area_m2":74.0,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":158.59,"height_confidence":"high","height_lod1_2024_m":3.06,"height_lod2_2017_m":null,"height_m":3.06,"height_source":"gugik_lod1_2024","id":"bdot:2C9A9AB4-C084-0F0D-E053-CA2BA8C04DCD","lod2_eave_rel_m":null,"name":null,"osm_building":"outbuilding","roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[781783.43,603682.4],[781796.88,603681.59],[781797.47,603691.33],[781784.02,603692.14],[781783.43,603682.4]]]],"type":"MultiPolygon"},"id":"bdot:75bc5d72-a825-11ef-87d3-b8ca3aa2e5c2","properties":{"area_m2":131.5,"footprint_source":"bdot10k","function":"budynek jednorodzinny","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":7.5,"height_source":"bdot10k_storeys","id":"bdot:75bc5d72-a825-11ef-87d3-b8ca3aa2e5c2","lod2_eave_rel_m":null,"name":null,"osm_building":"residential","roof_type_lod2":null,"state":"w budowie","storeys":2},"type":"Feature"},{"geometry":{"coordinates":[[[[781549.06,603745.54],[781557.75,603745.18],[781558.5,603763.12],[781549.81,603763.49],[781549.06,603745.54]]]],"type":"MultiPolygon"},"id":"bdot:75fa02b0-a825-11ef-9807-b8ca3aa2e5c2","properties":{"area_m2":156.2,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":4.5,"height_source":"bdot10k_storeys","id":"bdot:75fa02b0-a825-11ef-9807-b8ca3aa2e5c2","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":1},"type":"Feature"},{"geometry":{"coordinates":[[[[781234.35,603545.88],[781249.98,603544.93],[781250.6,603555.05],[781234.97,603556.01],[781234.35,603545.88]]]],"type":"MultiPolygon"},"id":"bdot:c2050b32-f301-49f9-921e-cf34fbfe9932","properties":{"area_m2":158.8,"footprint_source":"bdot10k","function":"budynek gospodarczy","ground_z_evrf2007":null,"height_confidence":"medium","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":7.5,"height_source":"bdot10k_storeys","id":"bdot:c2050b32-f301-49f9-921e-cf34fbfe9932","lod2_eave_rel_m":null,"name":null,"roof_type_lod2":null,"state":"eksploatowany","storeys":2},"type":"Feature"},{"geometry":{"coordinates":[[[[781909.74,603394.85],[781911.43,603394.71],[781911.63,603397.31],[781909.94,603397.45],[781909.74,603394.85]]]],"type":"MultiPolygon"},"id":"osm:way/1436543266","properties":{"area_m2":4.4,"footprint_source":"osm","function":"service","ground_z_evrf2007":null,"height_confidence":"low","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":6.0,"height_source":"default","id":"osm:way/1436543266","is_roof_only":false,"lod2_eave_rel_m":null,"name":null,"osm_overlap_with_bdot":0.0,"roof_type_lod2":null,"state":null,"storeys":null},"type":"Feature"},{"geometry":{"coordinates":[[[[781891.7,603390.07],[781897.57,603390.22],[781897.69,603385.58],[781901.25,603385.67],[781901.04,603393.46],[781891.62,603393.22],[781891.7,603390.07]]]],"type":"MultiPolygon"},"id":"osm:way/1436543291","properties":{"area_m2":46.3,"footprint_source":"osm","function":"yes","ground_z_evrf2007":null,"height_confidence":"low","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":6.0,"height_source":"default","id":"osm:way/1436543291","is_roof_only":false,"lod2_eave_rel_m":null,"name":null,"osm_overlap_with_bdot":0.0,"roof_type_lod2":null,"state":null,"storeys":null},"type":"Feature"},{"geometry":{"coordinates":[[[[781846.79,603395.76],[781847.24,603393.55],[781851.45,603394.4],[781852.74,603388.14],[781857.29,603389.08],[781855.56,603397.55],[781846.79,603395.76]]]],"type":"MultiPolygon"},"id":"osm:way/1436543297","properties":{"area_m2":50.0,"footprint_source":"osm","function":"yes","ground_z_evrf2007":null,"height_confidence":"low","height_lod1_2024_m":null,"height_lod2_2017_m":null,"height_m":6.0,"height_source":"default","id":"osm:way/1436543297","is_roof_only":false,"lod2_eave_rel_m":null,"name":null,"osm_overlap_with_bdot":0.0,"roof_type_lod2":null,"state":null,"storeys":null},"type":"Feature"}],"name":"buildings","sources":{"citygml_srs":{"lod1":["urn:ogc:def:crs,crs:EPSG::2180,crs:EPSG::9651"],"lod2":["urn:ogc:def:crs,crs:EPSG::2180,crs:PL-KRON86-NH"]},"footprints":"gugik-bdot10k-2002","heights":["gugik-lod1-2024-2002","gugik-lod2-2017-2002"],"osm_only":"osm-geofabrik-podlaskie"},"type":"FeatureCollection"}
 diff --git a/Data/Regions/dk19-sokolka-03/generated/control_cameras.json b/Data/Regions/dk19-sokolka-03/generated/control_cameras.json
 new file mode 100644
 index 000000000..ee983c562
@@ -280,10 +256,10 @@ index 000000000..ee983c562
 +}
 diff --git a/Data/Regions/dk19-sokolka-03/generated/far_field_qa.json b/Data/Regions/dk19-sokolka-03/generated/far_field_qa.json
 new file mode 100644
-index 000000000..767b3fab4
+index 000000000..5b4ed985e
 --- /dev/null
 +++ b/Data/Regions/dk19-sokolka-03/generated/far_field_qa.json
-@@ -0,0 +1,303 @@
+@@ -0,0 +1,309 @@
 +{
 +  "appearance_policy": {
 +    "classification": "declared function; height alone does not imply an energy plant",
@@ -372,7 +348,7 @@ index 000000000..767b3fab4
 +  "schema": "truck-sim-pl/far-field-qa/1",
 +  "streaming_building_policy": {
 +    "check_source_and_compressed_footprint": true,
-+    "excluded_buildings": 940,
++    "excluded_buildings": 952,
 +    "inputs_sha256": {
 +      "Data/Regions/bialystok-bacieczki-lence/route_start.json": "16949f6e44c714b56bf6aa73cf6a24f520d4ff32fe55d6f9b3210f74a56a7b89",
 +      "Data/Regions/bialystok-bojary/route_start.json": "59956efc261e8fd964160d5c72b23b2a9c2bbf9c2c8d2a98a8ac0543b8092f96",
@@ -387,6 +363,8 @@ index 000000000..767b3fab4
 +      "Data/Regions/bialystok-porosly/route_start.json": "e438ed35341570678912e9c6aec05fd41f0b5311adad3a8b76d664707a30ffa2",
 +      "Data/Regions/bialystok-starosielce-zachod/route_start.json": "bf7d2ccdefe4b2940ae237619925e4db66794b34bf7f31998edf025c84e527d2",
 +      "Data/Regions/bialystok-wygoda/route_start.json": "126695bf146d1748c09ffabe853a06daa534797cae15fbc8d178eb4ae64e1e84",
++      "Data/Regions/dk19-sokolka-02/route_start.json": "978cd8c3e9df8a3a0d1878f9c43257ef1721e8ea7b46cb4da0f61ea30b900aba",
++      "Data/Regions/dk19-sokolka-03/route_start.json": "3dc0fda32cc9644e21cd80a406de25f42460691233a892dc0fe82fca7796f359",
 +      "Data/Regions/dk65-01/route_start.json": "6a3c8e49089816fc22947ff7b3dd53fc47a4fb127648aa118ae0c8e8e67de2e2",
 +      "Data/Regions/dk65-02/route_start.json": "b957b1fd8a1c1a55934f3335d29c4f8fe9acadb97704ad4a3cae8a10dda0b470",
 +      "Data/Regions/dk65-03/route_start.json": "19089c3524921719a2533b1eaa489b3a7e616b010780d0f20078647e4c14e59e",
@@ -428,6 +406,7 @@ index 000000000..767b3fab4
 +      "Data/Regions/dw671-tykocin-08/route_start.json": "74b111957f69f0b56cefdc46ae6c31c6d6caff47719ca9ee76800865d7f4d4cf",
 +      "Data/Regions/dw671-tykocin-09/route_start.json": "099ece93e79a54cab767129a5f13f35d0e4f334d5e6f183a04e1ab63172f7f59",
 +      "Data/Regions/dw676-suprasl-01/route_start.json": "3973bf01a08fa3ea933577f8ab2b3d68a0a4ad80d0e0f3094a0fba03875073c4",
++      "Data/Regions/dw676-suprasl-08/route_start.json": "0b136372708dc336560b298a5bb08f5e5e2cd1b62d39d63fa5be7a96e28db455",
 +      "Data/Regions/dw678-01/route_start.json": "a63c2498c25b7956e41300227d1c456f88faaa6818557ed2f32efee1bdeaa5a9",
 +      "Data/Regions/dw678-02/route_start.json": "afd13b20a3591fda72ebfd52095fa38b4b7ae3fda37cc877880772462df6c6cd",
 +      "Data/Regions/dw678-03/route_start.json": "5c8fa022af54b59f2cf3a9bffda44a4c1da452b403f3a90f877f208d366bb160",
@@ -458,11 +437,14 @@ index 000000000..767b3fab4
 +      "Data/Regions/s8-10/route_start.json": "ca3d3c8b0b824548ae8bf7e4769c04109db12d2a96bcb2921ac1a7c0598e6684",
 +      "Data/Regions/s8-11/route_start.json": "618a2e7ee798292abea02a3f7b1d050a973fec0d2b9c43b62104f5f5d2378efb",
 +      "Data/Regions/s8-12/route_start.json": "b0aa215b82c659269c39157bd15a347dd256b1f868c2a33cfc944f5b300b83e1",
++      "Data/Regions/s8-zambrow-16/route_start.json": "cc7f2fcff4ddc205e0176f1e1b8c190ea87ad929b1bd71cef96d4d475e39bdb7",
++      "Data/Regions/s8-zambrow-17/route_start.json": "bf16cffdc0d7a456aa8219d3de94e4d91b7e8bc58d1ee3622fa9d9f77d52e260",
++      "Data/Regions/s8-zambrow-18/route_start.json": "cf07f2d4baebec68f50a59be7eb53830b4eba60c3c53ddeb517e274964b91ed6",
 +      "Data/Regions/tykocin/route_start.json": "ea852e83d62a77c0b39b5ded098d4eecfc1e8b01d1a7193f794be1ed94856d7b",
 +      "tools/worldgen/regions.py": "22e9e9408d70d873fd32e5202cef8c03bd1ae32f85f3f4d324f7a3fea3b0c5dd"
 +    },
 +    "reserve_all_registered_tiles": true,
-+    "retained_buildings": 424,
++    "retained_buildings": 412,
 +    "route_clearance_m": 400.0,
 +    "schema": "far-field-building-ownership/1",
 +    "source_buildings": 1364,
@@ -470,7 +452,7 @@ index 000000000..767b3fab4
 +  },
 +  "tiers": {
 +    "High": {
-+      "bytes": 5669436,
++      "bytes": 5653680,
 +      "file": "Data/raw/derived/dk19-sokolka-03/world/far_field.glb",
 +      "power_lod": {
 +        "pylons": 13,
@@ -507,15 +489,15 @@ index 000000000..767b3fab4
 +        },
 +        "far_west": {
 +          "by_material": {
-+            "far_field_buildings": 636,
++            "far_field_buildings": 492,
 +            "forest_edge_mixed_far_atlas": 19136
 +          },
 +          "submeshes": 2,
-+          "triangles": 19772,
-+          "vertices": 28112
++          "triangles": 19628,
++          "vertices": 27802
 +        }
 +      },
-+      "sha256": "fc1ad731cecc2ad7f951cf53c23fcd10f53ff5a1dddbf49286adbad0fd4343de",
++      "sha256": "9e54d0bba735b064a2c2b8ed4ecd12c5487e904df700e568a8076d71b17e7dbb",
 +      "skyline": {
 +        "landmark_stack_proxies": [],
 +        "min_building_h_m": 24.0,
@@ -524,11 +506,11 @@ index 000000000..767b3fab4
 +        "submeshes": 1,
 +        "triangles": 120
 +      },
-+      "total_triangles": 85380,
-+      "total_vertices": 125608
++      "total_triangles": 85236,
++      "total_vertices": 125298
 +    },
 +    "Low": {
-+      "bytes": 491240,
++      "bytes": 490348,
 +      "file": "Data/raw/derived/dk19-sokolka-03/world/far_field.low.glb",
 +      "power_lod": {
 +        "pylons": 10,
@@ -565,15 +547,15 @@ index 000000000..767b3fab4
 +        },
 +        "far_west": {
 +          "by_material": {
-+            "far_field_buildings": 212,
++            "far_field_buildings": 201,
 +            "forest_edge_mixed_far_atlas": 1928
 +          },
 +          "submeshes": 2,
-+          "triangles": 2140,
-+          "vertices": 2890
++          "triangles": 2129,
++          "vertices": 2867
 +        }
 +      },
-+      "sha256": "a3ebdda153f62e663ac6b93cd93332f9469ab57650addd6cf39e4a344aae22a5",
++      "sha256": "a6002abfe4398421cc1707e9b88e32a003384edc3c2b997d2912c5edf0b20aed",
 +      "skyline": {
 +        "landmark_stack_proxies": [],
 +        "min_building_h_m": 24.0,
@@ -582,8 +564,8 @@ index 000000000..767b3fab4
 +        "submeshes": 1,
 +        "triangles": 80
 +      },
-+      "total_triangles": 9064,
-+      "total_vertices": 12850
++      "total_triangles": 9053,
++      "total_vertices": 12827
 +    }
 +  }
 +}
@@ -603,10 +585,10 @@ index 000000000..ef39072cd
 +{"bbox":[781067,603391,783115,605439],"crs":"EPSG:2180","license":"ODbL 1.0, © OpenStreetMap contributors","schema":"truck-sim-pl/osm-cycleways/1","ways":[]}
 diff --git a/Data/Regions/dk19-sokolka-03/generated/road_consistency_qa.json b/Data/Regions/dk19-sokolka-03/generated/road_consistency_qa.json
 new file mode 100644
-index 000000000..5fdff9707
+index 000000000..80c772cec
 --- /dev/null
 +++ b/Data/Regions/dk19-sokolka-03/generated/road_consistency_qa.json
-@@ -0,0 +1,2395 @@
+@@ -0,0 +1,2403 @@
 +{
 + "by_kind": {
 +  "lane_blind_end": 1,
@@ -615,26 +597,6 @@ index 000000000..5fdff9707
 + },
 + "cases": [
 +  {
-+   "chain": "c:w1022398114:2183661988-14091417985",
-+   "dist_from_stop_m": 7.6,
-+   "e": -648.32,
-+   "junction": "j:n2183661988",
-+   "kind": "lane_blind_end",
-+   "lane": 0,
-+   "lanes_in": 1,
-+   "lanes_out": 1,
-+   "lat": 53.2226835,
-+   "lon": 23.2177934,
-+   "n": -838.34,
-+   "on_route": false,
-+   "osm_ways": [
-+    1022398114
-+   ],
-+   "to_chain": "c:w1022398113:9429407152-9429407151",
-+   "turn_lanes": null,
-+   "what": "kerb"
-+  },
-+  {
 +   "chain": "c:w100913086:5476342263-4075816959",
 +   "e": -625.69,
 +   "junction": null,
@@ -642,7 +604,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224597,
 +   "lon": 23.2181107,
 +   "n": -861.96,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -659,7 +621,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224237,
 +   "lon": 23.2181264,
 +   "n": -865.9,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -676,7 +638,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224719,
 +   "lon": 23.2181324,
 +   "n": -860.51,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -693,7 +655,7 @@ index 000000000..5fdff9707
 +   "lat": 53.222436,
 +   "lon": 23.2181482,
 +   "n": -864.45,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -710,7 +672,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224842,
 +   "lon": 23.2181542,
 +   "n": -859.07,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -727,7 +689,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224682,
 +   "lon": 23.2181627,
 +   "n": -860.81,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -744,7 +706,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224008,
 +   "lon": 23.2181622,
 +   "n": -868.3,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -761,7 +723,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224483,
 +   "lon": 23.21817,
 +   "n": -862.99,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -778,7 +740,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224964,
 +   "lon": 23.2181759,
 +   "n": -857.62,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -795,7 +757,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224297,
 +   "lon": 23.2181724,
 +   "n": -865.05,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -812,7 +774,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224824,
 +   "lon": 23.2181928,
 +   "n": -859.12,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -829,7 +791,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224606,
 +   "lon": 23.2181919,
 +   "n": -861.54,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -846,7 +808,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2225087,
 +   "lon": 23.2181977,
 +   "n": -856.17,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -863,7 +825,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224402,
 +   "lon": 23.2181933,
 +   "n": -863.8,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -880,7 +842,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223771,
 +   "lon": 23.2181989,
 +   "n": -870.79,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -897,7 +859,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224254,
 +   "lon": 23.2182059,
 +   "n": -865.4,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -914,7 +876,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224729,
 +   "lon": 23.2182137,
 +   "n": -860.09,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -931,7 +893,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2225209,
 +   "lon": 23.2182194,
 +   "n": -854.73,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -948,7 +910,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224068,
 +   "lon": 23.2182083,
 +   "n": -867.46,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -965,7 +927,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224852,
 +   "lon": 23.2182355,
 +   "n": -858.64,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -982,7 +944,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224173,
 +   "lon": 23.2182291,
 +   "n": -866.21,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -999,7 +961,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2225332,
 +   "lon": 23.2182412,
 +   "n": -853.28,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1016,7 +978,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223725,
 +   "lon": 23.2182346,
 +   "n": -871.16,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -1036,7 +998,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224016,
 +   "lon": 23.2182424,
 +   "n": -867.9,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1053,7 +1015,7 @@ index 000000000..5fdff9707
 +   "lat": 53.22245,
 +   "lon": 23.2182495,
 +   "n": -862.5,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1070,7 +1032,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224975,
 +   "lon": 23.2182574,
 +   "n": -857.18,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1087,7 +1049,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223844,
 +   "lon": 23.2182568,
 +   "n": -869.75,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -1107,7 +1069,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224138,
 +   "lon": 23.2182642,
 +   "n": -866.45,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1124,7 +1086,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224622,
 +   "lon": 23.2182714,
 +   "n": -861.04,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1141,7 +1103,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2225098,
 +   "lon": 23.2182792,
 +   "n": -855.73,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1158,7 +1120,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223965,
 +   "lon": 23.2182788,
 +   "n": -868.32,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -1178,7 +1140,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224261,
 +   "lon": 23.2182859,
 +   "n": -865.0,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1195,7 +1157,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224087,
 +   "lon": 23.2183006,
 +   "n": -866.88,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -1215,7 +1177,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224383,
 +   "lon": 23.2183077,
 +   "n": -863.56,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1232,7 +1194,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224868,
 +   "lon": 23.218315,
 +   "n": -858.14,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1249,7 +1211,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224907,
 +   "lon": 23.2183227,
 +   "n": -857.68,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1266,7 +1228,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224209,
 +   "lon": 23.2183223,
 +   "n": -865.43,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -1286,7 +1248,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224506,
 +   "lon": 23.2183294,
 +   "n": -862.11,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1303,7 +1265,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223199,
 +   "lon": 23.218319,
 +   "n": -876.67,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -1323,7 +1285,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224333,
 +   "lon": 23.2183439,
 +   "n": -863.98,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -1343,7 +1305,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224628,
 +   "lon": 23.2183512,
 +   "n": -860.66,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1360,7 +1322,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223328,
 +   "lon": 23.2183397,
 +   "n": -875.16,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -1380,7 +1342,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224456,
 +   "lon": 23.2183654,
 +   "n": -862.52,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -1400,7 +1362,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223966,
 +   "lon": 23.2183633,
 +   "n": -867.98,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -1420,7 +1382,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223455,
 +   "lon": 23.2183606,
 +   "n": -873.67,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -1440,7 +1402,7 @@ index 000000000..5fdff9707
 +   "lat": 53.222409,
 +   "lon": 23.218385,
 +   "n": -866.52,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -1460,7 +1422,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223581,
 +   "lon": 23.2183817,
 +   "n": -872.19,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -1480,7 +1442,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223705,
 +   "lon": 23.2184029,
 +   "n": -870.72,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -1500,7 +1462,7 @@ index 000000000..5fdff9707
 +   "lat": 53.222383,
 +   "lon": 23.2184243,
 +   "n": -869.25,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -1520,7 +1482,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223954,
 +   "lon": 23.2184457,
 +   "n": -867.79,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -1540,7 +1502,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224078,
 +   "lon": 23.2184672,
 +   "n": -866.33,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -1561,7 +1523,7 @@ index 000000000..5fdff9707
 +   "lat": 53.222459,
 +   "lon": 23.2181228,
 +   "n": -861.99,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1579,7 +1541,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224297,
 +   "lon": 23.2181276,
 +   "n": -865.23,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1597,7 +1559,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224505,
 +   "lon": 23.2181361,
 +   "n": -862.88,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1615,7 +1577,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224713,
 +   "lon": 23.2181446,
 +   "n": -860.53,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1633,7 +1595,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224153,
 +   "lon": 23.2181501,
 +   "n": -866.74,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1651,7 +1613,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224361,
 +   "lon": 23.2181586,
 +   "n": -864.39,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1669,7 +1631,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224836,
 +   "lon": 23.2181665,
 +   "n": -859.08,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1687,7 +1649,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224276,
 +   "lon": 23.218172,
 +   "n": -865.29,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1705,7 +1667,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224751,
 +   "lon": 23.2181798,
 +   "n": -859.98,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1723,7 +1685,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224009,
 +   "lon": 23.2181727,
 +   "n": -868.25,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1741,7 +1703,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224484,
 +   "lon": 23.2181805,
 +   "n": -862.94,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1759,7 +1721,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224959,
 +   "lon": 23.2181883,
 +   "n": -857.63,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1777,7 +1739,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224191,
 +   "lon": 23.2181853,
 +   "n": -866.18,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1795,7 +1757,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224666,
 +   "lon": 23.2181931,
 +   "n": -860.87,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1813,7 +1775,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224874,
 +   "lon": 23.2182016,
 +   "n": -858.52,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1831,7 +1793,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224132,
 +   "lon": 23.2181945,
 +   "n": -866.8,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1849,7 +1811,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2225082,
 +   "lon": 23.2182101,
 +   "n": -856.18,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1867,7 +1829,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223838,
 +   "lon": 23.2181993,
 +   "n": -870.04,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1885,7 +1847,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224522,
 +   "lon": 23.2182156,
 +   "n": -862.38,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1903,7 +1865,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224255,
 +   "lon": 23.2182163,
 +   "n": -865.35,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1921,7 +1883,7 @@ index 000000000..5fdff9707
 +   "lat": 53.222473,
 +   "lon": 23.2182241,
 +   "n": -860.04,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1939,7 +1901,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2225205,
 +   "lon": 23.218232,
 +   "n": -854.73,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1957,7 +1919,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223961,
 +   "lon": 23.2182211,
 +   "n": -868.59,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1975,7 +1937,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224169,
 +   "lon": 23.2182296,
 +   "n": -866.24,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -1993,7 +1955,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224645,
 +   "lon": 23.2182375,
 +   "n": -860.93,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -2011,7 +1973,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224377,
 +   "lon": 23.2182382,
 +   "n": -863.9,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -2029,7 +1991,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224853,
 +   "lon": 23.218246,
 +   "n": -858.59,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -2047,7 +2009,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2225328,
 +   "lon": 23.2182538,
 +   "n": -853.27,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -2065,7 +2027,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223524,
 +   "lon": 23.2182408,
 +   "n": -873.37,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2086,7 +2048,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2225035,
 +   "lon": 23.2182586,
 +   "n": -856.51,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -2104,7 +2066,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224292,
 +   "lon": 23.2182515,
 +   "n": -864.79,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -2122,7 +2084,7 @@ index 000000000..5fdff9707
 +   "lat": 53.22245,
 +   "lon": 23.21826,
 +   "n": -862.44,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -2140,7 +2102,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224976,
 +   "lon": 23.2182678,
 +   "n": -857.13,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -2158,7 +2120,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223432,
 +   "lon": 23.2182556,
 +   "n": -874.33,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2179,7 +2141,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224207,
 +   "lon": 23.2182648,
 +   "n": -865.68,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -2197,7 +2159,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223643,
 +   "lon": 23.2182633,
 +   "n": -871.96,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2218,7 +2180,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223855,
 +   "lon": 23.2182708,
 +   "n": -869.57,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2239,7 +2201,7 @@ index 000000000..5fdff9707
 +   "lat": 53.222489,
 +   "lon": 23.2182811,
 +   "n": -858.03,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -2257,7 +2219,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224623,
 +   "lon": 23.2182818,
 +   "n": -860.99,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -2275,7 +2237,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2225098,
 +   "lon": 23.2182896,
 +   "n": -855.68,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -2293,7 +2255,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223551,
 +   "lon": 23.2182781,
 +   "n": -872.93,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2314,7 +2276,7 @@ index 000000000..5fdff9707
 +   "lat": 53.222433,
 +   "lon": 23.2182866,
 +   "n": -864.23,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -2332,7 +2294,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223281,
 +   "lon": 23.2182797,
 +   "n": -875.91,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2353,7 +2315,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224538,
 +   "lon": 23.2182951,
 +   "n": -861.89,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -2371,7 +2333,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2225013,
 +   "lon": 23.218303,
 +   "n": -856.58,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -2389,7 +2351,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224746,
 +   "lon": 23.2183037,
 +   "n": -859.54,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -2407,7 +2369,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223189,
 +   "lon": 23.2182945,
 +   "n": -876.88,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2428,7 +2390,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223671,
 +   "lon": 23.2183003,
 +   "n": -871.5,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2449,7 +2411,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224453,
 +   "lon": 23.2183084,
 +   "n": -862.78,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -2467,7 +2429,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223885,
 +   "lon": 23.2183076,
 +   "n": -869.09,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2488,7 +2450,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224661,
 +   "lon": 23.218317,
 +   "n": -860.43,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -2506,7 +2468,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224869,
 +   "lon": 23.2183255,
 +   "n": -858.09,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -2524,7 +2486,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223308,
 +   "lon": 23.218317,
 +   "n": -875.47,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2545,7 +2507,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223793,
 +   "lon": 23.2183224,
 +   "n": -870.06,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2566,7 +2528,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223521,
 +   "lon": 23.2183245,
 +   "n": -873.08,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2587,7 +2549,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224008,
 +   "lon": 23.2183294,
 +   "n": -867.64,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2608,7 +2570,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224224,
 +   "lon": 23.2183364,
 +   "n": -865.22,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2629,7 +2591,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223428,
 +   "lon": 23.2183393,
 +   "n": -874.05,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2650,7 +2612,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223916,
 +   "lon": 23.2183442,
 +   "n": -868.61,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2671,7 +2633,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224699,
 +   "lon": 23.2183521,
 +   "n": -859.88,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    569433547,
 +    100913086,
@@ -2689,7 +2651,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223642,
 +   "lon": 23.2183465,
 +   "n": -871.64,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2710,7 +2672,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224348,
 +   "lon": 23.2183581,
 +   "n": -863.75,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2731,7 +2693,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224039,
 +   "lon": 23.2183659,
 +   "n": -867.15,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2752,7 +2714,7 @@ index 000000000..5fdff9707
 +   "lat": 53.222355,
 +   "lon": 23.2183613,
 +   "n": -872.61,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2773,7 +2735,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223981,
 +   "lon": 23.2183753,
 +   "n": -867.76,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2794,7 +2756,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224163,
 +   "lon": 23.2183876,
 +   "n": -865.69,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2815,7 +2777,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223673,
 +   "lon": 23.2183831,
 +   "n": -871.16,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2836,7 +2798,7 @@ index 000000000..5fdff9707
 +   "lat": 53.222438,
 +   "lon": 23.2183945,
 +   "n": -863.25,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2857,7 +2819,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223889,
 +   "lon": 23.21839,
 +   "n": -868.73,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2878,7 +2840,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224287,
 +   "lon": 23.2184093,
 +   "n": -864.22,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2899,7 +2861,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2223796,
 +   "lon": 23.2184048,
 +   "n": -869.7,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2920,7 +2882,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224013,
 +   "lon": 23.2184117,
 +   "n": -867.27,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2941,7 +2903,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224137,
 +   "lon": 23.2184333,
 +   "n": -865.8,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2962,7 +2924,7 @@ index 000000000..5fdff9707
 +   "lat": 53.2224044,
 +   "lon": 23.2184481,
 +   "n": -866.77,
-+   "on_route": false,
++   "on_route": true,
 +   "osm_ways": [
 +    269075493,
 +    1022397484,
@@ -2973,11 +2935,34 @@ index 000000000..5fdff9707
 +   ],
 +   "s": 238.5,
 +   "what": "none"
++  },
++  {
++   "chain": "c:w1022398114:2183661988-14091417985",
++   "dist_from_stop_m": 7.6,
++   "e": -648.32,
++   "junction": "j:n2183661988",
++   "kind": "lane_blind_end",
++   "lane": 0,
++   "lanes_in": 1,
++   "lanes_out": 1,
++   "lat": 53.2226835,
++   "lon": 23.2177934,
++   "n": -838.34,
++   "on_route": false,
++   "osm_ways": [
++    1022398114
++   ],
++   "to_chain": "c:w1022398113:9429407152-9429407151",
++   "turn_lanes": null,
++   "what": "kerb"
 +  }
 + ],
 + "count": 126,
 + "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
-+ "on_route": {},
++ "on_route": {
++  "marking_off_carriageway": 51,
++  "obstacle_in_lane": 74
++ },
 + "params": {
 +  "dz_m": 0.8,
 +  "kerb_ring_m": 0.3,
@@ -2990,7 +2975,12 @@ index 000000000..5fdff9707
 + },
 + "region": "dk19-sokolka-03",
 + "route_band_m": 30.0,
-+ "route_segments_s_m": null,
++ "route_segments_s_m": [
++  [
++   0.0,
++   2902.0
++  ]
++ ],
 + "schema": "truck-sim-pl/road-consistency-qa/1",
 + "stats": {
 +  "approach_lanes": 46,
@@ -2999,7 +2989,7 @@ index 000000000..5fdff9707
 +  "lane_samples_beyond_tile": 39,
 +  "lane_samples_in_taper": 8,
 +  "marking_tris": 8210,
-+  "props_checked": 325
++  "props_checked": 326
 + }
 +}
 diff --git a/Data/Regions/dk19-sokolka-03/generated/roads_qa.json b/Data/Regions/dk19-sokolka-03/generated/roads_qa.json
@@ -4177,10 +4167,10 @@ index 000000000..ff621056a
 +}
 diff --git a/Data/Regions/dk19-sokolka-03/generated/streetscape_qa.json b/Data/Regions/dk19-sokolka-03/generated/streetscape_qa.json
 new file mode 100644
-index 000000000..0ed400b05
+index 000000000..c207be950
 --- /dev/null
 +++ b/Data/Regions/dk19-sokolka-03/generated/streetscape_qa.json
-@@ -0,0 +1,11294 @@
+@@ -0,0 +1,11303 @@
 +{
 + "buildings": {
 +  "balconies": 0,
@@ -13910,6 +13900,15 @@ index 000000000..0ed400b05
 +  "route_checks": [],
 +  "route_signs": [
 +   {
++    "code": "B-33_70",
++    "e": -250.497,
++    "faces_route_driver": true,
++    "n": -336.469,
++    "offset_m": 8.3,
++    "s_m": 878.5,
++    "src": "rule:maxspeed:c:w100913081:5476342264-7613282659"
++   },
++   {
 +    "code": "B-33_90",
 +    "e": -25.829,
 +    "faces_route_driver": false,
@@ -13956,7 +13955,7 @@ index 000000000..0ed400b05
 +   }
 +  ],
 +  "signal_approaches": 0,
-+  "speed_signs": 6,
++  "speed_signs": 7,
 +  "wire_max_seg_m": 4.994,
 +  "wire_max_turn_deg": 1.718,
 +  "yard_wear": {
@@ -14118,13 +14117,13 @@ index 000000000..0ed400b05
 +     "buildings": 784,
 +     "forest_hlod": 80998,
 +     "furniture": 16028,
-+     "props": 19752,
++     "props": 19858,
 +     "roads": 54381,
 +     "terrain": 767520,
 +     "trees_lod0": 3768,
 +     "trees_lod1": 296466,
 +     "trees_lod2": 8098,
-+     "water": 7066
++     "water": 7080
 +    },
 +    "by_category_low": {
 +     "buildings": 126,
@@ -14140,7 +14139,7 @@ index 000000000..0ed400b05
 +    "camera": "route_s0544",
 +    "materials_high": 41,
 +    "materials_low": 41,
-+    "tris_high": 1254861,
++    "tris_high": 1254981,
 +    "tris_low": 302305
 +   },
 +   {
@@ -14148,19 +14147,19 @@ index 000000000..0ed400b05
 +     "buildings": 20,
 +     "forest_hlod": 71794,
 +     "furniture": 11857,
-+     "props": 13249,
++     "props": 13497,
 +     "roads": 46221,
 +     "terrain": 926931,
 +     "trees_lod0": 64358,
 +     "trees_lod1": 430666,
 +     "trees_lod2": 10420,
-+     "water": 13138
++     "water": 13152
 +    },
 +    "by_category_low": {
 +     "buildings": 20,
 +     "forest_hlod": 42849,
 +     "furniture": 3223,
-+     "props": 7340,
++     "props": 7446,
 +     "roads": 46221,
 +     "terrain": 239664,
 +     "trees_lod1": 29184,
@@ -14170,8 +14169,8 @@ index 000000000..0ed400b05
 +    "camera": "route_s0906",
 +    "materials_high": 28,
 +    "materials_low": 28,
-+    "tris_high": 1588654,
-+    "tris_low": 371125
++    "tris_high": 1588916,
++    "tris_low": 371231
 +   },
 +   {
 +    "by_category_high": {
@@ -14184,7 +14183,7 @@ index 000000000..0ed400b05
 +     "trees_lod0": 156574,
 +     "trees_lod1": 471538,
 +     "trees_lod2": 6454,
-+     "water": 13138
++     "water": 13152
 +    },
 +    "by_category_low": {
 +     "buildings": 709,
@@ -14200,7 +14199,7 @@ index 000000000..0ed400b05
 +    "camera": "route_s1269",
 +    "materials_high": 64,
 +    "materials_low": 64,
-+    "tris_high": 1500959,
++    "tris_high": 1500973,
 +    "tris_low": 387826
 +   },
 +   {
@@ -14770,8 +14769,8 @@ index 000000000..0ed400b05
 +    "materials": 38,
 +    "trees": 3478,
 +    "tris_forest_hlod": 1710,
-+    "tris_high_static": 158788,
-+    "tris_low_static": 56664
++    "tris_high_static": 158785,
++    "tris_low_static": 56661
 +   },
 +   {
 +    "chunk": "2_7",
@@ -14829,7 +14828,7 @@ index 000000000..0ed400b05
 +   },
 +   {
 +    "chunk": "3_5",
-+    "instances": 5115,
++    "instances": 5117,
 +    "materials": 15,
 +    "trees": 5107,
 +    "tris_forest_hlod": 2539,
@@ -15595,7 +15594,7 @@ index 000000000..bf2192c27
 +}
 diff --git a/Data/Regions/dk19-sokolka-03/generated/world_manifest.json b/Data/Regions/dk19-sokolka-03/generated/world_manifest.json
 new file mode 100644
-index 000000000..e65b5311d
+index 000000000..61b23e322
 --- /dev/null
 +++ b/Data/Regions/dk19-sokolka-03/generated/world_manifest.json
 @@ -0,0 +1,18518 @@
@@ -19039,7 +19038,7 @@ index 000000000..e65b5311d
 +    "z_max_evrf2007": 191.01,
 +    "z_min_evrf2007": 151.11
 +   },
-+   "bytes": 11048916,
++   "bytes": 11048772,
 +   "file": "Data/raw/derived/dk19-sokolka-03/world/chunk_2_6.glb",
 +   "forest_cells": [
 +    {
@@ -19194,9 +19193,9 @@ index 000000000..e65b5311d
 +    "sha256": "be4ad19b26c3217770353139e818487d67a0a1b396284339800db2bb507a3af9"
 +   },
 +   "low": {
-+    "bytes": 6367300,
++    "bytes": 6367180,
 +    "file": "Data/raw/derived/dk19-sokolka-03/world/chunk_2_6.low.glb",
-+    "sha256": "969600f92cb338a3aa4cce752b379fc0b02fed69a1ad6de18a2fce1e41830b45"
++    "sha256": "cd485dd779c1c47b30047211a8216ee8aef9db96946e9ec60f63e8584177cfca"
 +   },
 +   "materials": [
 +    "barrier_steel",
@@ -19238,7 +19237,7 @@ index 000000000..e65b5311d
 +    "wire",
 +    "yard_gravel"
 +   ],
-+   "sha256": "4c4086bf23cee6f46367a822f8d1d2168ac33d9f2bd05482f29bd90e33bf54b9",
++   "sha256": "8ba03d124fcf4e6c63982781b31fb818dc4175536d125b3a0ebd5d5e4a1265d1",
 +   "triangles": {
 +    "banks": 3167,
 +    "banks_low": 0,
@@ -19247,11 +19246,11 @@ index 000000000..e65b5311d
 +    "forest_hlod": 1710,
 +    "furniture": 724,
 +    "markings": 2193,
-+    "plot_ground": 472,
++    "plot_ground": 469,
 +    "plots": 634,
 +    "plots_low": 544,
 +    "road": 16066,
-+    "road_collision": 6399,
++    "road_collision": 6398,
 +    "terrain_lod0": 137200,
 +    "terrain_lod1": 35824,
 +    "terrain_lod2": 8704,
@@ -20309,7 +20308,7 @@ index 000000000..e65b5311d
 +    "z_max_evrf2007": 160.05,
 +    "z_min_evrf2007": 145.04
 +   },
-+   "bytes": 5176556,
++   "bytes": 5177760,
 +   "file": "Data/raw/derived/dk19-sokolka-03/world/chunk_3_5.glb",
 +   "forest_cells": [
 +    {
@@ -20507,9 +20506,9 @@ index 000000000..e65b5311d
 +   ],
 +   "id": "3_5",
 +   "instances": {
-+    "count": 5115,
++    "count": 5117,
 +    "file": "Data/raw/derived/dk19-sokolka-03/world/instances_3_5.json",
-+    "sha256": "3c63f74ac691acc272d90409d4ec81035659b6095cda123f1346a5e506ff50c7"
++    "sha256": "d85aef8857c90f5802b438cc0aab8f0dd984580c488d02da96981f137e70dcde"
 +   },
 +   "low": {
 +    "bytes": 975304,
@@ -20533,9 +20532,9 @@ index 000000000..e65b5311d
 +    "terrain_grass",
 +    "verge_tufts"
 +   ],
-+   "sha256": "3fe67bb197471de9aaa5f30eab583c6f252e5f77213c5a08da0c6fa95557baa7",
++   "sha256": "81cf047de8ccbd11672e7c08067105b0cb77a938fa95227628be73e098625912",
 +   "triangles": {
-+    "banks": 1100,
++    "banks": 1114,
 +    "banks_low": 0,
 +    "forest_hlod": 2539,
 +    "furniture": 440,
@@ -27498,7 +27497,7 @@ index 000000000..e65b5311d
 + ],
 + "far_field": {
 +  "High": {
-+   "bytes": 5669436,
++   "bytes": 5653680,
 +   "file": "Data/raw/derived/dk19-sokolka-03/world/far_field.glb",
 +   "power_lod": {
 +    "pylons": 13,
@@ -27535,15 +27534,15 @@ index 000000000..e65b5311d
 +    },
 +    "far_west": {
 +     "by_material": {
-+      "far_field_buildings": 636,
++      "far_field_buildings": 492,
 +      "forest_edge_mixed_far_atlas": 19136
 +     },
 +     "submeshes": 2,
-+     "triangles": 19772,
-+     "vertices": 28112
++     "triangles": 19628,
++     "vertices": 27802
 +    }
 +   },
-+   "sha256": "fc1ad731cecc2ad7f951cf53c23fcd10f53ff5a1dddbf49286adbad0fd4343de",
++   "sha256": "9e54d0bba735b064a2c2b8ed4ecd12c5487e904df700e568a8076d71b17e7dbb",
 +   "skyline": {
 +    "landmark_stack_proxies": [],
 +    "min_building_h_m": 24.0,
@@ -27552,11 +27551,11 @@ index 000000000..e65b5311d
 +    "submeshes": 1,
 +    "triangles": 120
 +   },
-+   "total_triangles": 85380,
-+   "total_vertices": 125608
++   "total_triangles": 85236,
++   "total_vertices": 125298
 +  },
 +  "Low": {
-+   "bytes": 491240,
++   "bytes": 490348,
 +   "file": "Data/raw/derived/dk19-sokolka-03/world/far_field.low.glb",
 +   "power_lod": {
 +    "pylons": 10,
@@ -27593,15 +27592,15 @@ index 000000000..e65b5311d
 +    },
 +    "far_west": {
 +     "by_material": {
-+      "far_field_buildings": 212,
++      "far_field_buildings": 201,
 +      "forest_edge_mixed_far_atlas": 1928
 +     },
 +     "submeshes": 2,
-+     "triangles": 2140,
-+     "vertices": 2890
++     "triangles": 2129,
++     "vertices": 2867
 +    }
 +   },
-+   "sha256": "a3ebdda153f62e663ac6b93cd93332f9469ab57650addd6cf39e4a344aae22a5",
++   "sha256": "a6002abfe4398421cc1707e9b88e32a003384edc3c2b997d2912c5edf0b20aed",
 +   "skyline": {
 +    "landmark_stack_proxies": [],
 +    "min_building_h_m": 24.0,
@@ -27610,8 +27609,8 @@ index 000000000..e65b5311d
 +    "submeshes": 1,
 +    "triangles": 80
 +   },
-+   "total_triangles": 9064,
-+   "total_vertices": 12850
++   "total_triangles": 9053,
++   "total_vertices": 12827
 +  }
 + },
 + "field_crops": {
@@ -34060,7 +34059,7 @@ index 000000000..e65b5311d
 +  "heightmap.r16 (Data/raw)": "66d649fa6d71100edf8274aae486b190461e62362ec0061c8e8b087889189bab",
 +  "overrides.ortho_lanes.json": null,
 +  "overrides.yaml": "5807867e425d13adc52d5250d29b8530043f64e5680b8f32c94971c10053f761",
-+  "roads.graph.json": "4bdef94cb685ce1f148746bc34ee767baf9d62afd34f922df5da4fcb6b49f879",
++  "roads.graph.json": "a78c3867a1d434fcafe49a69639848574852aac915b9827d19a5e23e7142e752",
 +  "terrain.json": "c01556ccb80bad3f3da1b89cbf0f536cbd010d0b22b110966946aaf9eb601bd3"
 + },
 + "terrain_lods": [
@@ -34089,14 +34088,14 @@ index 000000000..e65b5311d
 + "verge_flora": {
 +  "cards": {
 +   "bottom": 5927,
-+   "edge": 4808,
++   "edge": 4815,
 +   "slope": 4753
 +  },
 +  "ditch_mask_samples": 8311,
 +  "ditch_parts_to_terrain": 39,
 +  "forms": {
 +   "chicory": 73,
-+   "clover": 378,
++   "clover": 379,
 +   "dock": 531,
 +   "flat_dead": 689,
 +   "hawkbit": 124,
@@ -34104,8 +34103,8 @@ index 000000000..e65b5311d
 +   "rosette": 379,
 +   "stalks": 2055,
 +   "tansy": 114,
-+   "tuft": 1730,
-+   "tuft_dry": 965,
++   "tuft": 1731,
++   "tuft_dry": 970,
 +   "tussock": 3530,
 +   "tussock_dry": 1560,
 +   "wisp": 433,
@@ -34114,167 +34113,6 @@ index 000000000..e65b5311d
 +  },
 +  "keepout_skipped": 0,
 +  "sections": 13,
-+  "triangles": 30976
++  "triangles": 30990
 + }
-+}
-diff --git a/Data/Regions/dk19-sokolka-03/ortho.json b/Data/Regions/dk19-sokolka-03/ortho.json
-new file mode 100644
-index 000000000..a5f92b53e
---- /dev/null
-+++ b/Data/Regions/dk19-sokolka-03/ortho.json
-@@ -0,0 +1,31 @@
-+{
-+ "bounds": [
-+  781067.0,
-+  603391.0,
-+  783115.0,
-+  605439.0
-+ ],
-+ "file": "Data/raw/derived/dk19-sokolka-03/ortho_0p25m.tif",
-+ "in_git": false,
-+ "res_m": 0.25,
-+ "sha256": "79145995102d06c10eac8b18256ee100208e5e52d830359096461393deab0c35",
-+ "size_px": [
-+  8192,
-+  8192
-+ ],
-+ "source_crs": [
-+  "EPSG:2180"
-+ ],
-+ "source_manifest": "wave-offline-orto-dk19-sokolka-03",
-+ "source_mask": {
-+  "missing_pixels": 0,
-+  "total_pixels": 67108864
-+ },
-+ "source_res_m": [
-+  [
-+   0.25,
-+   0.25
-+  ]
-+ ],
-+ "use": "visual reference + alignment QA only (docs/05 §3); never a game texture"
-+}
-diff --git a/Data/Regions/dk19-sokolka-03/region.yaml b/Data/Regions/dk19-sokolka-03/region.yaml
-index 3ce38b2a8..a6b92f0df 100644
---- a/Data/Regions/dk19-sokolka-03/region.yaml
-+++ b/Data/Regions/dk19-sokolka-03/region.yaml
-@@ -2,10 +2,10 @@ id: dk19-sokolka-03
- title: DK19 Wasilków – Sokółka, odcinek 3
- status: WORKING_ASSUMPTION (etap 9, ADR 0203, komórka (2, 4))
- candidate: DK19_wasilkow_sokolka_etap9
--definition_only: true
- crs:
--  horizontal: EPSG:2180
-+  horizontal: EPSG:2180 (ETRF2000-PL / CS92)
-   vertical: PL-EVRF2007-NH (EPSG:9651)
-+  axes_unity: X = east (EPSG:2180 x), Y = up, Z = north (EPSG:2180 y)  [ADR 0003]
- bbox:
-   xmin: 781067
-   ymin: 603391
-@@ -16,15 +16,53 @@ bbox:
- origin:
-   x: 782091
-   y: 604415
--  z: null
-+  z: 148.44
-+  note: 'floating-origin anchor: Unity (0,0,0) = this point; z = NMT height at the point (EVRF2007)'
- teryt_powiat: '2002'
--products: {}
--big_products_not_in_git: []
-+products:
-+  buildings.geojson: Data/Regions/dk19-sokolka-03/buildings.geojson
-+  ortho.json: Data/Regions/dk19-sokolka-03/ortho.json
-+  roads.graph.json: Data/Regions/dk19-sokolka-03/roads.graph.json
-+  terrain.json: Data/Regions/dk19-sokolka-03/terrain.json
-+big_products_not_in_git:
-+- Data/raw/derived/dk19-sokolka-03/heightmap_2049.r16
-+- Data/raw/derived/dk19-sokolka-03/ortho_0p25m.tif
- sources:
- - id: osm-geofabrik-podlaskie
-   license: ODbL 1.0
-   attribution: © OpenStreetMap contributors
-   manifest: Data/SourceManifests/osm-geofabrik-podlaskie.json
--  manifest_sha256: 3a63ebb442f2e09904c18a62cbf1eec9bce2fccf8c8d0dfd6264bef37843b3c0
-+  manifest_sha256: dc6d5828b063d6b395b7b071e0a4674d61ce74649bcc739ed5ef375374684a90
-+- id: wave-offline-nmt-dk19-sokolka-03
-+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
-+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
-+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
-+  manifest: Data/SourceManifests/wave-offline-nmt-dk19-sokolka-03.json
-+  manifest_sha256: 17e22eb18fd3d6ee8988bce2bbc46974ea3b5ab6f93d0ee9ab3a255921d53204
-+- id: wave-offline-orto-dk19-sokolka-03
-+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
-+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
-+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
-+  manifest: Data/SourceManifests/wave-offline-orto-dk19-sokolka-03.json
-+  manifest_sha256: bb641e0337508182140244a38e136f41735119d99f3b446d3401a5f7a28b73ab
-+- id: gugik-bdot10k-2002
-+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
-+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
-+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
-+  manifest: Data/SourceManifests/gugik-bdot10k-2002.json
-+  manifest_sha256: 550a4ca928a47b0cdd25282a46ee71f8973fcb1f3fedca850a48508253edf143
-+- id: gugik-lod1-2024-2002
-+  license: 'CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: ''dostępne
-+    bezpłatnie i możliwe do dowolnego wykorzystania'''
-+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0'
-+  manifest: Data/SourceManifests/gugik-lod1-2024-2002.json
-+  manifest_sha256: f1e73b0d1556eba660c75c3fe6340b8674b78b7d9f22d7495a9f3d12d441098d
-+- id: gugik-lod2-2017-2002
-+  license: 'CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: ''dostępne
-+    bezpłatnie i możliwe do dowolnego wykorzystania'''
-+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0'
-+  manifest: Data/SourceManifests/gugik-lod2-2017-2002.json
-+  manifest_sha256: e6805b9986e80e66df4a55d0173e1cf65f002614bb49daece804d913421a9842
- rebuild:
--- wgpy.cmd tools/worldgen/build_region.py --region dk19-sokolka-03 --offline-index
-+- uv run --project tools/worldgen tools/worldgen/ingest.py --region dk19-sokolka-03
-+- uv run --project tools/worldgen tools/worldgen/build_region.py --region dk19-sokolka-03
-diff --git a/Data/Regions/dk19-sokolka-03/roads.graph.json b/Data/Regions/dk19-sokolka-03/roads.graph.json
-new file mode 100644
-index 000000000..cb83357b5
---- /dev/null
-+++ b/Data/Regions/dk19-sokolka-03/roads.graph.json
-@@ -0,0 +1 @@
-+{"bbox":[781067,603391,783115,605439],"crs":"EPSG:2180","edges":[{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"trunk_link"},"lanes":{"conf":"high","src":"osm","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"turn:lanes":{"conf":"low","src":"default","v":null},"width":{"conf":"medium","src":"bdot10k","v":8.0}},"bdot10k":{"dist_m":0.72,"klasa":"droga główna ruchu przyśpieszonego","lokalny_id":"2C9A9AB8-B9F8-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":8.0},"clipped":true,"from":"Bw100913076:2489049888-1166095502:0s","geometry":[[781317.835,603391.0],[781294.295,603422.149],[781271.616,603453.16],[781265.89,603468.077],[781263.124,603482.846],[781263.039,603494.951],[781264.759,603503.561],[781270.022,603514.622],[781280.669,603526.558],[781295.222,603535.457],[781311.778,603538.42],[781329.027,603537.141]],"id":"w100913076:2489049888-1166095502","length_m":208.769,"low_confidence":["design_clearance_m","maxspeed","turn:lanes"],"osm_way":100913076,"to":"n1166095502"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"trunk"},"lanes":{"conf":"high","src":"osm","v":2},"maxaxleload":{"conf":"high","src":"osm","v":"11.5"},"maxspeed":{"conf":"high","src":"osm","v":90},"oneway":{"conf":"medium","src":"default","v":"no"},"ref":{"conf":"high","src":"osm","v":"19"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"turn:lanes":{"conf":"low","src":"default","v":null},"width":{"conf":"medium","src":"bdot10k","v":7.1}},"bdot10k":{"dist_m":0.86,"klasa":"droga główna ruchu przyśpieszonego","lokalny_id":"2C9A9AB7-FC35-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":7.1},"clipped":false,"from":"n5476342264","geometry":[[781876.239,604184.058],[781980.779,604441.101]],"id":"w100913081:5476342264-7613282659","length_m":277.488,"low_confidence":["design_clearance_m","turn:lanes"],"osm_way":100913081,"to":"n7613282659"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"destination":{"conf":"high","src":"osm","v":"Wasilków;Św. Woda"},"highway":{"conf":"high","src":"osm","v":"trunk_link"},"lanes":{"conf":"high","src":"osm","v":1},"maxspeed":{"conf":"high","src":"osm","v":40},"oneway":{"conf":"high","src":"osm","v":"yes"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"turn:lanes":{"conf":"low","src":"default","v":null},"width":{"conf":"medium","src":"bdot10k","v":8.0}},"bdot10k":{"dist_m":0.64,"klasa":"droga główna ruchu przyśpieszonego","lokalny_id":"2C9A9AB8-B9FA-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":8.0},"clipped":false,"from":"n2183661977","geometry":[[781463.124,603542.864],[781441.256,603529.439],[781421.994,603519.693],[781400.302,603517.107],[781380.19,603522.666],[781349.732,603533.892],[781329.027,603537.141]],"id":"w100913083:2183661977-1166095502","length_m":143.378,"low_confidence":["design_clearance_m","turn:lanes"],"osm_way":100913083,"to":"n1166095502"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"trunk"},"lanes":{"conf":"high","src":"osm","v":2},"maxaxleload":{"conf":"high","src":"osm","v":"11.5"},"maxspeed":{"conf":"high","src":"osm","v":100},"oneway":{"conf":"high","src":"osm","v":"yes"},"ref":{"conf":"high","src":"osm","v":"19"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"turn:lanes":{"conf":"low","src":"default","v":null},"width":{"conf":"medium","src":"bdot10k","v":8.0}},"bdot10k":{"dist_m":0.27,"klasa":"droga główna ruchu przyśpieszonego","lokalny_id":"2C9A9AB8-A81C-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":8.0},"clipped":false,"from":"n5476342263","geometry":[[781788.279,603991.318],[781775.245,603964.809],[781750.776,603920.161],[781717.411,603864.103],[781693.609,603827.155],[781665.497,603784.779],[781624.496,603727.557]],"id":"w100913086:5476342263-4075816959","length_m":310.888,"low_confidence":["design_clearance_m","turn:lanes"],"osm_way":100913086,"to":"n4075816959"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"trunk"},"lanes":{"conf":"high","src":"osm","v":3},"maxaxleload":{"conf":"high","src":"osm","v":"11.5"},"maxspeed":{"conf":"high","src":"osm","v":100},"oneway":{"conf":"high","src":"osm","v":"yes"},"ref":{"conf":"high","src":"osm","v":"19"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"turn:lanes":{"conf":"high","src":"osm","v":"||merge_to_left"},"width":{"conf":"medium","src":"bdot10k","v":8.0}},"bdot10k":{"dist_m":1.67,"klasa":"droga główna ruchu przyśpieszonego","lokalny_id":"2C9A9AB8-A813-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":8.0},"clipped":false,"from":"n2183661968","geometry":[[781329.884,603408.036],[781419.487,603485.432],[781470.367,603534.237]],"id":"w1022397484:2183661968-2183661975","length_m":188.904,"low_confidence":["design_clearance_m"],"osm_way":1022397484,"to":"n2183661975"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"trunk"},"lanes":{"conf":"high","src":"osm","v":3},"maxaxleload":{"conf":"high","src":"osm","v":"11.5"},"maxspeed":{"conf":"high","src":"osm","v":100},"oneway":{"conf":"high","src":"osm","v":"yes"},"ref":{"conf":"high","src":"osm","v":"19"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"turn:lanes":{"conf":"high","src":"osm","v":"||merge_to_left"},"width":{"conf":"medium","src":"bdot10k","v":8.0}},"bdot10k":{"dist_m":1.63,"klasa":"droga główna ruchu przyśpieszonego","lokalny_id":"2C9A9AB8-ADE7-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":8.0},"clipped":true,"from":"n2183661961","geometry":[[781298.846,603396.524],[781291.394,603391.0]],"id":"w1022397843:2183661961-2489049899","length_m":9.276,"low_confidence":["design_clearance_m"],"osm_way":1022397843,"to":"Bw1022397843:2183661961-2489049899:0e"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"residential"},"lanes":{"conf":"low","src":"default","v":2},"layer":{"conf":"high","src":"osm","v":-1},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"medium","src":"bdot10k","v":"asphalt"},"tunnel":{"conf":"high","src":"osm","v":"yes"},"width":{"conf":"medium","src":"bdot10k","v":8.0}},"bdot10k":{"dist_m":1.37,"klasa":"droga wewnętrzna","lokalny_id":"2C9A9AB9-615E-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":8.0},"clipped":false,"from":"n9429407152","geometry":[[781489.93,603537.5],[781465.564,603561.386]],"id":"w1022398113:9429407152-9429407151","length_m":34.121,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":1022398113,"to":"n9429407151"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"residential"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"name":{"conf":"high","src":"osm","v":"Księdza Wacława Rabczyńskiego"},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"medium","src":"bdot10k","v":"asphalt"},"width":{"conf":"medium","src":"bdot10k","v":5.0}},"bdot10k":{"dist_m":0.4,"klasa":"droga wewnętrzna","lokalny_id":"2C9A9AB8-A81A-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":5.0},"clipped":false,"from":"n14091417985","geometry":[[781358.89,603593.803],[781232.551,603599.882],[781226.275,603599.177],[781221.811,603596.003]],"id":"w1022398114:14091417985-2183661991","length_m":138.278,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":1022398114,"to":"n2183661991"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"residential"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"name":{"conf":"high","src":"osm","v":"Księdza Wacława Rabczyńskiego"},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"medium","src":"bdot10k","v":"asphalt"},"width":{"conf":"medium","src":"bdot10k","v":5.0}},"bdot10k":{"dist_m":0.9,"klasa":"droga wewnętrzna","lokalny_id":"2C9A9AB8-A81A-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":5.0},"clipped":false,"from":"n2183661988","geometry":[[781445.631,603578.296],[781427.458,603587.415],[781409.827,603591.425],[781358.89,603593.803]],"id":"w1022398114:2183661988-14091417985","length_m":89.407,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":1022398114,"to":"n14091417985"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"residential"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"name":{"conf":"high","src":"osm","v":"Księdza Wacława Rabczyńskiego"},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"medium","src":"bdot10k","v":"asphalt"},"width":{"conf":"medium","src":"bdot10k","v":8.0}},"bdot10k":{"dist_m":0.33,"klasa":"droga wewnętrzna","lokalny_id":"2C9A9AB9-615F-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":8.0},"clipped":false,"from":"n9429407151","geometry":[[781465.564,603561.386],[781461.36,603564.795],[781445.631,603578.296]],"id":"w1022398114:9429407151-2183661988","length_m":26.141,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":1022398114,"to":"n2183661988"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"unclassified"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"width":{"conf":"medium","src":"bdot10k","v":6.0}},"bdot10k":{"dist_m":0.26,"klasa":"droga lokalna","lokalny_id":"2C9A9AB8-AB08-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":6.0},"clipped":false,"from":"n2097643584","geometry":[[782086.999,604703.131],[782093.542,604703.262],[782114.438,604706.774],[782160.774,604716.946]],"id":"w1349820767:2097643584-12486880435","length_m":75.173,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":1349820767,"to":"n12486880435"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"service"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"service":{"conf":"high","src":"osm","v":"driveway"},"surface":{"conf":"high","src":"osm","v":"ground"}},"bdot10k":{"dist_m":1.7,"klasa":"droga wewnętrzna","lokalny_id":"bec42aeb-a828-11ef-961a-b8ca3aa2e5c2","material":"grunt naturalny"},"clipped":false,"from":"n7333212471","geometry":[[781678.173,603710.523],[781709.002,603704.116],[781746.463,603701.123],[781814.643,603699.937]],"id":"w1413528752:7333212471-12990058447","length_m":137.258,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":1413528752,"to":"n12990058447"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"service"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"low","src":"default","v":"asphalt"}},"clipped":false,"from":"n14087523961","geometry":[[783021.694,605026.862],[783019.481,605036.979],[783017.782,605048.22],[783018.224,605054.636]],"id":"w1548829449:14087523961-14087523964","length_m":28.156,"low_confidence":["design_clearance_m","lanes","maxspeed","surface"],"osm_way":1548829449,"to":"n14087523964"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"service"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"high","src":"osm","v":"dirt"}},"clipped":false,"from":"n14091417974","geometry":[[781214.29,603554.589],[781226.385,603553.418],[781231.066,603559.95],[781235.785,603565.95],[781242.23,603567.534],[781306.653,603565.606],[781327.841,603566.065],[781343.864,603570.468],[781352.603,603573.783],[781356.615,603578.146],[781357.652,603583.259],[781358.89,603593.803]],"id":"w1549275071:14091417974-14091417985","length_m":167.828,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":1549275071,"to":"n14091417985"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"unclassified"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"width":{"conf":"medium","src":"bdot10k","v":6.0}},"bdot10k":{"dist_m":0.29,"klasa":"droga lokalna","lokalny_id":"2C9A9AB8-AB08-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":6.0},"clipped":false,"from":"n12486880435","geometry":[[782160.774,604716.946],[782181.272,604721.305],[782450.556,604778.785],[782474.238,604787.661],[782493.657,604799.82],[782665.841,604940.612],[782678.128,604949.025],[782689.232,604954.145],[782716.891,604962.734],[782833.457,604987.253]],"id":"w199771217:12486880435-8721956902","length_m":742.124,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":199771217,"to":"n8721956902"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"unclassified"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"width":{"conf":"medium","src":"bdot10k","v":6.0}},"bdot10k":{"dist_m":0.89,"klasa":"droga lokalna","lokalny_id":"e9641ea5-a87e-4b4f-8071-141d38e414d1","material":"masa bitumiczna","width_m":6.0},"clipped":true,"from":"n14087523961","geometry":[[783021.694,605026.862],[783115.0,605046.498]],"id":"w199771217:14087523961-2100254504","length_m":95.349,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":199771217,"to":"Bw199771217:14087523961-2100254504:0e"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"unclassified"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"width":{"conf":"medium","src":"bdot10k","v":6.0}},"bdot10k":{"dist_m":0.66,"klasa":"droga lokalna","lokalny_id":"e9641ea5-a87e-4b4f-8071-141d38e414d1","material":"masa bitumiczna","width_m":6.0},"clipped":false,"from":"n8721956902","geometry":[[782833.457,604987.253],[783021.694,605026.862]],"id":"w199771217:8721956902-14087523961","length_m":192.36,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":199771217,"to":"n14087523961"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"residential"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"medium","src":"bdot10k","v":"asphalt"},"width":{"conf":"medium","src":"bdot10k","v":8.0}},"bdot10k":{"dist_m":1.84,"klasa":"droga wewnętrzna","lokalny_id":"2C9A9AB9-6162-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":8.0},"clipped":false,"from":"n2183661970","geometry":[[781574.805,603458.935],[781561.06,603466.486],[781489.93,603537.5]],"id":"w208063117:2183661970-9429407152","length_m":116.194,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":208063117,"to":"n9429407152"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"trunk"},"lanes":{"conf":"high","src":"osm","v":2},"maxaxleload":{"conf":"high","src":"osm","v":"11.5"},"maxspeed":{"conf":"high","src":"osm","v":100},"oneway":{"conf":"high","src":"osm","v":"yes"},"ref":{"conf":"high","src":"osm","v":"19"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"turn:lanes":{"conf":"high","src":"osm","v":"merge_to_right|"},"width":{"conf":"medium","src":"bdot10k","v":8.0}},"bdot10k":{"dist_m":1.0,"klasa":"droga główna ruchu przyśpieszonego","lokalny_id":"2C9A9AB8-A813-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":8.0},"clipped":false,"from":"n2183703950","geometry":[[781593.73,603672.891],[781619.859,603704.667],[781647.044,603740.788],[781680.992,603787.011]],"id":"w208065141:2183703950-4075816960","length_m":143.697,"low_confidence":["design_clearance_m"],"osm_way":208065141,"to":"n4075816960"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"destination":{"conf":"high","src":"osm","v":"Białystok;Warszawa"},"destination:ref":{"conf":"high","src":"osm","v":"19"},"highway":{"conf":"high","src":"osm","v":"trunk_link"},"lanes":{"conf":"high","src":"osm","v":1},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"high","src":"osm","v":"yes"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"turn:lanes":{"conf":"low","src":"default","v":null},"width":{"conf":"medium","src":"bdot10k","v":8.0}},"bdot10k":{"dist_m":0.02,"klasa":"droga główna ruchu przyśpieszonego","lokalny_id":"2C9A9AB8-B9F9-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":8.0},"clipped":false,"from":"n1166095502","geometry":[[781329.027,603537.141],[781345.895,603527.354],[781354.328,603518.741],[781361.635,603505.958],[781364.436,603494.214],[781364.813,603479.906],[781361.174,603466.265],[781354.46,603454.159],[781343.579,603439.734],[781323.561,603416.383]],"id":"w209461287:1166095502-1838303746","length_m":149.452,"low_confidence":["design_clearance_m","maxspeed","turn:lanes"],"osm_way":209461287,"to":"n1838303746"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"service"},"lanes":{"conf":"low","src":"default","v":1},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"high","src":"osm","v":"yes"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"width":{"conf":"medium","src":"bdot10k","v":6.0}},"bdot10k":{"dist_m":0.38,"klasa":"droga wewnętrzna","lokalny_id":"2C9A9AB7-DB62-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":6.0},"clipped":true,"from":"Bw216951681:2229816364-2262699505:0s","geometry":[[781651.431,603391.0],[781611.495,603399.714],[781607.994,603391.0]],"id":"w216951681:2229816364-2262699505","length_m":50.267,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":216951681,"to":"Bw216951681:2229816364-2262699505:0e"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"service"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"medium","src":"bdot10k","v":"asphalt"},"width":{"conf":"medium","src":"bdot10k","v":4.0}},"bdot10k":{"dist_m":0.18,"klasa":"droga wewnętrzna","lokalny_id":"2C9A9AB8-8B06-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":4.0},"clipped":false,"from":"n2183661988","geometry":[[781445.631,603578.296],[781456.411,603590.452],[781465.083,603596.027],[781488.123,603609.443],[781503.934,603621.629],[781557.16,603677.911],[781592.639,603716.931],[781604.331,603731.193],[781622.879,603755.819]],"id":"w241206905:2183661988-7333445063","length_m":252.654,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":241206905,"to":"n7333445063"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"service"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"medium","src":"bdot10k","v":"asphalt"},"width":{"conf":"medium","src":"bdot10k","v":4.0}},"bdot10k":{"dist_m":0.22,"klasa":"droga wewnętrzna","lokalny_id":"6ff5c24b-1a7d-45fe-8439-3e8cb8e31db4","material":"masa bitumiczna","width_m":4.0},"clipped":false,"from":"n2489049937","geometry":[[781777.053,604012.31],[781788.617,604039.568],[781811.997,604093.442],[781811.306,604105.813],[781803.262,604116.79],[781795.025,604124.923]],"id":"w241206905:2489049937-2489049970","length_m":125.912,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":241206905,"to":"n2489049970"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"service"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"medium","src":"bdot10k","v":"asphalt"},"width":{"conf":"medium","src":"bdot10k","v":4.0}},"bdot10k":{"dist_m":0.33,"klasa":"droga wewnętrzna","lokalny_id":"2C9A9AB8-8B06-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":4.0},"clipped":false,"from":"n7333445063","geometry":[[781622.879,603755.819],[781630.783,603767.695],[781650.775,603797.893],[781665.729,603820.478],[781699.547,603873.529],[781728.74,603919.571],[781755.639,603965.233],[781756.959,603968.133],[781777.053,604012.31]],"id":"w241206905:7333445063-2489049937","length_m":299.713,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":241206905,"to":"n2489049937"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"service"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"low","src":"default","v":"asphalt"}},"clipped":false,"from":"n2489049870","geometry":[[781766.946,604052.739],[781760.504,604024.624],[781761.202,604018.142],[781761.185,604013.903],[781777.053,604012.31]],"id":"w241206907:2489049870-2489049937","length_m":55.549,"low_confidence":["design_clearance_m","lanes","maxspeed","surface"],"osm_way":241206907,"to":"n2489049937"},{"attrs":{"bridge":{"conf":"high","src":"osm","v":"yes"},"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"trunk"},"lanes":{"conf":"high","src":"osm","v":3},"layer":{"conf":"high","src":"osm","v":1},"maxaxleload":{"conf":"high","src":"osm","v":"11.5"},"maxspeed":{"conf":"high","src":"osm","v":100},"oneway":{"conf":"high","src":"osm","v":"yes"},"ref":{"conf":"high","src":"osm","v":"19"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"turn:lanes":{"conf":"high","src":"osm","v":"||merge_to_left"},"width":{"conf":"medium","src":"bdot10k","v":8.0}},"bdot10k":{"dist_m":0.92,"klasa":"droga główna ruchu przyśpieszonego","lokalny_id":"2C9A9AB8-ADED-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":8.0},"clipped":true,"from":"Bw269075493:1166095509-2183661968:0s","geometry":[[781308.705,603391.0],[781329.884,603408.036]],"id":"w269075493:1166095509-2183661968","length_m":27.18,"low_confidence":["design_clearance_m"],"osm_way":269075493,"to":"n2183661968"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"unclassified"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"width":{"conf":"medium","src":"bdot10k","v":5.0}},"bdot10k":{"dist_m":1.41,"klasa":"droga wewnętrzna","lokalny_id":"2C9A9AB8-A818-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":5.0},"clipped":true,"from":"n5369087906","geometry":[[781918.405,603406.377],[781917.995,603391.0]],"id":"w298349536:5369087906-1154981990","length_m":15.382,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":298349536,"to":"Bw298349536:5369087906-1154981990:0e"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"residential"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"name":{"conf":"high","src":"osm","v":"Księdza Wacława Rabczyńskiego"},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"medium","src":"bdot10k","v":"asphalt"},"width":{"conf":"medium","src":"bdot10k","v":6.0}},"bdot10k":{"dist_m":0.27,"klasa":"droga wewnętrzna","lokalny_id":"8ba8ddb6-a829-11ef-8862-b8ca3aa2e5c2","material":"masa bitumiczna","width_m":6.0},"clipped":false,"from":"n2183661970","geometry":[[781574.805,603458.935],[781580.499,603472.207],[781611.781,603549.44],[781678.173,603710.523]],"id":"w305193997:2183661970-7333212471","length_m":271.998,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":305193997,"to":"n7333212471"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"residential"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"name":{"conf":"high","src":"osm","v":"Księdza Wacława Rabczyńskiego"},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"medium","src":"bdot10k","v":"asphalt"},"width":{"conf":"medium","src":"bdot10k","v":6.0}},"bdot10k":{"dist_m":1.29,"klasa":"droga wewnętrzna","lokalny_id":"89f476c0-a829-11ef-bd6f-b8ca3aa2e5c2","material":"masa bitumiczna","width_m":6.0},"clipped":false,"from":"n7333212471","geometry":[[781678.173,603710.523],[781715.116,603793.69],[781770.823,603908.768],[781826.169,604010.9],[781899.188,604191.694]],"id":"w305193997:7333212471-2183704026","length_m":530.003,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":305193997,"to":"n2183704026"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"service"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"service":{"conf":"high","src":"osm","v":"driveway"},"surface":{"conf":"low","src":"default","v":"asphalt"}},"clipped":false,"from":"n3115387853","geometry":[[781388.194,603406.862],[781418.487,603434.154],[781466.498,603417.319]],"id":"w306576917:3115387853-5369088023","length_m":91.652,"low_confidence":["design_clearance_m","lanes","maxspeed","surface"],"osm_way":306576917,"to":"n5369088023"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"service"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"service":{"conf":"high","src":"osm","v":"driveway"},"surface":{"conf":"high","src":"osm","v":"asphalt"}},"bdot10k":{"dist_m":2.86,"klasa":"droga wewnętrzna","lokalny_id":"2C9A9AB8-8549-0F0D-E053-CA2BA8C04DCD","material":"kostka prefabrykowana"},"clipped":true,"from":"Bw363389829:2229816417-2229816384:0s","geometry":[[781490.584,603391.0],[781492.317,603395.259]],"id":"w363389829:2229816417-2229816384","length_m":4.598,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":363389829,"to":"n2229816384"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"trunk"},"lanes":{"conf":"high","src":"osm","v":2},"maxaxleload":{"conf":"high","src":"osm","v":"11.5"},"maxspeed":{"conf":"high","src":"osm","v":100},"oneway":{"conf":"high","src":"osm","v":"yes"},"ref":{"conf":"high","src":"osm","v":"19"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"turn:lanes":{"conf":"low","src":"default","v":null},"width":{"conf":"medium","src":"bdot10k","v":8.0}},"bdot10k":{"dist_m":1.62,"klasa":"droga główna ruchu przyśpieszonego","lokalny_id":"2C9A9AB8-A813-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":8.0},"clipped":false,"from":"n2183661975","geometry":[[781470.367,603534.237],[781534.076,603602.947],[781593.73,603672.891]],"id":"w448011881:2183661975-2183703950","length_m":185.629,"low_confidence":["design_clearance_m","turn:lanes"],"osm_way":448011881,"to":"n2183703950"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"trunk"},"lanes":{"conf":"high","src":"osm","v":1},"maxaxleload":{"conf":"high","src":"osm","v":"11.5"},"maxspeed":{"conf":"high","src":"osm","v":70},"oneway":{"conf":"high","src":"osm","v":"yes"},"ref":{"conf":"high","src":"osm","v":"19"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"turn:lanes":{"conf":"low","src":"default","v":null},"width":{"conf":"medium","src":"bdot10k","v":8.0}},"bdot10k":{"dist_m":0.27,"klasa":"droga główna ruchu przyśpieszonego","lokalny_id":"2C9A9AB8-A813-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":8.0},"clipped":false,"from":"n2183703978","geometry":[[781752.748,603899.714],[781770.74,603932.917],[781786.87,603966.824],[781817.875,604038.21],[781820.273,604052.08]],"id":"w448011882:2183703978-1166095485","length_m":167.217,"low_confidence":["design_clearance_m","turn:lanes"],"osm_way":448011882,"to":"n1166095485"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"trunk"},"lanes":{"conf":"high","src":"osm","v":3},"maxaxleload":{"conf":"high","src":"osm","v":"11.5"},"maxspeed":{"conf":"high","src":"osm","v":100},"oneway":{"conf":"high","src":"osm","v":"yes"},"ref":{"conf":"high","src":"osm","v":"19"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"turn:lanes":{"conf":"high","src":"osm","v":"through|through|slight_right"},"width":{"conf":"medium","src":"bdot10k","v":8.0}},"bdot10k":{"dist_m":1.5,"klasa":"droga główna ruchu przyśpieszonego","lokalny_id":"2C9A9AB8-A81C-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":8.0},"clipped":false,"from":"n4075816959","geometry":[[781624.496,603727.557],[781614.146,603714.477],[781586.831,603679.999],[781560.304,603648.49],[781526.952,603610.254],[781463.124,603542.864]],"id":"w448011884:4075816959-2183661977","length_m":245.412,"low_confidence":["design_clearance_m"],"osm_way":448011884,"to":"n2183661977"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"trunk"},"lanes":{"conf":"high","src":"osm","v":2},"maxaxleload":{"conf":"high","src":"osm","v":"11.5"},"maxspeed":{"conf":"high","src":"osm","v":100},"oneway":{"conf":"high","src":"osm","v":"yes"},"ref":{"conf":"high","src":"osm","v":"19"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"turn:lanes":{"conf":"low","src":"default","v":null},"width":{"conf":"medium","src":"bdot10k","v":8.0}},"bdot10k":{"dist_m":0.43,"klasa":"droga główna ruchu przyśpieszonego","lokalny_id":"2C9A9AB8-ADEB-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":8.0},"clipped":false,"from":"n2183661977","geometry":[[781463.124,603542.864],[781423.31,603503.768],[781374.888,603459.692],[781323.561,603416.383]],"id":"w448011885:2183661977-1838303746","length_m":188.436,"low_confidence":["design_clearance_m","turn:lanes"],"osm_way":448011885,"to":"n1838303746"},{"attrs":{"bridge":{"conf":"high","src":"osm","v":"yes"},"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"trunk"},"lanes":{"conf":"high","src":"osm","v":3},"layer":{"conf":"high","src":"osm","v":1},"maxaxleload":{"conf":"high","src":"osm","v":"11.5"},"maxspeed":{"conf":"high","src":"osm","v":100},"oneway":{"conf":"high","src":"osm","v":"yes"},"ref":{"conf":"high","src":"osm","v":"19"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"turn:lanes":{"conf":"high","src":"osm","v":"||merge_to_left"},"width":{"conf":"medium","src":"bdot10k","v":8.0}},"bdot10k":{"dist_m":1.5,"klasa":"droga główna ruchu przyśpieszonego","lokalny_id":"2C9A9AB8-ADEC-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":8.0},"clipped":false,"from":"n1838303746","geometry":[[781323.561,603416.383],[781298.846,603396.524]],"id":"w448011886:1838303746-2183661961","length_m":31.705,"low_confidence":["design_clearance_m"],"osm_way":448011886,"to":"n2183661961"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"service"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"service":{"conf":"high","src":"osm","v":"driveway"},"surface":{"conf":"medium","src":"bdot10k","v":"paving_stones"},"width":{"conf":"medium","src":"bdot10k","v":5.0}},"bdot10k":{"dist_m":0.18,"klasa":"droga wewnętrzna","lokalny_id":"0aa88f78-cdd5-4982-9055-7c24f9bb3f23","material":"kostka prefabrykowana","width_m":5.0},"clipped":false,"from":"n4879426027","geometry":[[781751.403,603555.453],[781757.041,603547.824],[781769.797,603531.65],[781783.33,603515.344],[781790.36,603509.526],[781801.522,603502.079],[781804.63,603499.999],[781846.701,603478.389]],"id":"w556589871:4879426027-3022718519","length_m":124.855,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":556589871,"to":"n3022718519"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"service"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"service":{"conf":"high","src":"osm","v":"driveway"},"surface":{"conf":"high","src":"osm","v":"asphalt"}},"clipped":true,"from":"Bw556589881:146969407-2229816384:0s","geometry":[[781499.864,603391.0],[781492.317,603395.259]],"id":"w556589881:146969407-2229816384","length_m":8.666,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":556589881,"to":"n2229816384"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"service"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"service":{"conf":"high","src":"osm","v":"driveway"},"surface":{"conf":"high","src":"osm","v":"asphalt"}},"bdot10k":{"dist_m":1.26,"klasa":"droga wewnętrzna","lokalny_id":"2C9A9AB9-6241-0F0D-E053-CA2BA8C04DCD","material":"kostka prefabrykowana"},"clipped":false,"from":"n2229816384","geometry":[[781492.317,603395.259],[781486.64,603407.636],[781470.969,603415.386]],"id":"w556589881:2229816384-5369088024","length_m":31.1,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":556589881,"to":"n5369088024"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"service"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"service":{"conf":"high","src":"osm","v":"driveway"},"surface":{"conf":"high","src":"osm","v":"asphalt"}},"clipped":false,"from":"n5369088024","geometry":[[781470.969,603415.386],[781466.498,603417.319]],"id":"w556589881:5369088024-5369088023","length_m":4.871,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":556589881,"to":"n5369088023"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"service"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"service":{"conf":"high","src":"osm","v":"driveway"},"surface":{"conf":"medium","src":"bdot10k","v":"paving_stones"}},"bdot10k":{"dist_m":1.53,"klasa":"droga wewnętrzna","lokalny_id":"2C9A9AB9-6241-0F0D-E053-CA2BA8C04DCD","material":"kostka prefabrykowana"},"clipped":true,"from":"n5369088024","geometry":[[781470.969,603415.386],[781461.069,603391.0]],"id":"w556589882:5369088024-2229816417","length_m":26.32,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":556589882,"to":"Bw556589882:5369088024-2229816417:0e"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"trunk"},"lanes":{"conf":"high","src":"osm","v":2},"maxaxleload":{"conf":"high","src":"osm","v":"11.5"},"maxspeed":{"conf":"high","src":"osm","v":70},"oneway":{"conf":"high","src":"osm","v":"yes"},"ref":{"conf":"high","src":"osm","v":"19"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"turn:lanes":{"conf":"high","src":"osm","v":"merge_to_right|"},"width":{"conf":"medium","src":"bdot10k","v":8.0}},"bdot10k":{"dist_m":0.42,"klasa":"droga główna ruchu przyśpieszonego","lokalny_id":"2C9A9AB8-A813-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":8.0},"clipped":false,"from":"n4075816960","geometry":[[781680.992,603787.011],[781700.641,603817.446],[781724.831,603855.185],[781752.748,603899.714]],"id":"w569433542:4075816960-2183703978","length_m":133.609,"low_confidence":["design_clearance_m"],"osm_way":569433542,"to":"n2183703978"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"trunk"},"lanes":{"conf":"high","src":"osm","v":1},"maxaxleload":{"conf":"high","src":"osm","v":"11.5"},"maxspeed":{"conf":"high","src":"osm","v":90},"oneway":{"conf":"high","src":"osm","v":"yes"},"ref":{"conf":"high","src":"osm","v":"19"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"turn:lanes":{"conf":"low","src":"default","v":null},"width":{"conf":"medium","src":"bdot10k","v":8.0}},"bdot10k":{"dist_m":1.47,"klasa":"droga główna ruchu przyśpieszonego","lokalny_id":"2C9A9AB8-A81C-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":8.0},"clipped":false,"from":"n1166095485","geometry":[[781820.273,604052.08],[781811.642,604040.061],[781788.279,603991.318]],"id":"w569433547:1166095485-5476342263","length_m":68.85,"low_confidence":["design_clearance_m","turn:lanes"],"osm_way":569433547,"to":"n5476342263"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"trunk"},"lanes":{"conf":"high","src":"osm","v":2},"maxaxleload":{"conf":"high","src":"osm","v":"11.5"},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"ref":{"conf":"high","src":"osm","v":"19"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"turn:lanes":{"conf":"low","src":"default","v":null},"width":{"conf":"medium","src":"bdot10k","v":7.1}},"bdot10k":{"dist_m":1.3,"klasa":"droga główna ruchu przyśpieszonego","lokalny_id":"2C9A9AB7-FC35-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":7.1},"clipped":false,"from":"n1166095485","geometry":[[781820.273,604052.08],[781876.239,604184.058]],"id":"w569433548:1166095485-5476342264","length_m":143.354,"low_confidence":["design_clearance_m","maxspeed","turn:lanes"],"osm_way":569433548,"to":"n5476342264"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"residential"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"name":{"conf":"high","src":"osm","v":"Księdza Wacława Rabczyńskiego"},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"medium","src":"bdot10k","v":"asphalt"},"width":{"conf":"medium","src":"bdot10k","v":7.1}},"bdot10k":{"dist_m":0.75,"klasa":"droga lokalna","lokalny_id":"2C9A9AB8-05C7-0F0D-E053-CA2BA8C04DCD","material":"masa bitumiczna","width_m":7.1},"clipped":true,"from":"Bw623784278:146969407-2183661970:0s","geometry":[[781545.799,603391.0],[781574.805,603458.935]],"id":"w623784278:146969407-2183661970","length_m":73.868,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":623784278,"to":"n2183661970"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"service"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"service":{"conf":"high","src":"osm","v":"driveway"},"surface":{"conf":"low","src":"default","v":"asphalt"}},"clipped":false,"from":"n7333445063","geometry":[[781622.879,603755.819],[781604.26,603767.487],[781599.506,603769.002],[781518.76,603774.612]],"id":"w784938835:7333445063-7333445066","length_m":107.903,"low_confidence":["design_clearance_m","lanes","maxspeed","surface"],"osm_way":784938835,"to":"n7333445066"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"residential"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"name":{"conf":"high","src":"osm","v":"Panerka"},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"high","src":"osm","v":"compacted"}},"bdot10k":{"dist_m":2.07,"klasa":"droga lokalna","lokalny_id":"2C9A9AB8-A83E-0F0D-E053-CA2BA8C04DCD","material":"grunt naturalny"},"clipped":true,"from":"Bw784938851:1154988667-14091417974:0s","geometry":[[781220.797,603391.0],[781220.869,603395.946],[781213.022,603460.072],[781211.902,603482.097],[781213.28,603532.806],[781214.29,603554.589]],"id":"w784938851:1154988667-14091417974","length_m":164.138,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":784938851,"to":"n14091417974"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"residential"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"name":{"conf":"high","src":"osm","v":"Panerka"},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"high","src":"osm","v":"compacted"}},"bdot10k":{"dist_m":0.27,"klasa":"droga lokalna","lokalny_id":"2C9A9AB8-A83E-0F0D-E053-CA2BA8C04DCD","material":"grunt naturalny"},"clipped":false,"from":"n14091417974","geometry":[[781214.29,603554.589],[781215.095,603572.925],[781217.702,603588.958],[781221.811,603596.003]],"id":"w784938851:14091417974-2183661991","length_m":42.753,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":784938851,"to":"n2183661991"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"unclassified"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"high","src":"osm","v":"dirt"},"width":{"conf":"medium","src":"bdot10k","v":5.0}},"bdot10k":{"dist_m":0.15,"klasa":"droga wewnętrzna","lokalny_id":"2322ff99-f220-4365-88cd-6b910ee2c9aa","material":"kostka prefabrykowana","width_m":5.0},"clipped":false,"from":"n5369087906","geometry":[[781918.405,603406.377],[781921.093,603465.015],[781921.755,603473.295],[781915.495,603475.924],[781910.001,603476.592],[781846.701,603478.389]],"id":"w813731240:5369087906-3022718519","length_m":142.655,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":813731240,"to":"n3022718519"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"trunk"},"lanes":{"conf":"high","src":"osm","v":2},"maxaxleload":{"conf":"high","src":"osm","v":"11.5"},"maxspeed":{"conf":"high","src":"osm","v":90},"oneway":{"conf":"medium","src":"default","v":"no"},"ref":{"conf":"high","src":"osm","v":"19"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"turn:lanes":{"conf":"low","src":"default","v":null},"width":{"conf":"medium","src":"bdot10k","v":7.1}},"bdot10k":{"dist_m":0.21,"klasa":"droga główna ruchu przyśpieszonego","lokalny_id":"42d7b06b-4356-44a2-9e57-320f8bfc7bca","material":"masa bitumiczna","width_m":7.1},"clipped":true,"from":"n2097643584","geometry":[[782086.999,604703.131],[782161.738,604886.464],[782235.562,605065.586],[782289.445,605195.909],[782389.538,605439.0]],"id":"w815064940:2097643584-2514964614","length_m":795.635,"low_confidence":["design_clearance_m","turn:lanes"],"osm_way":815064940,"to":"Bw815064940:2097643584-2514964614:0e"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"trunk"},"lanes":{"conf":"high","src":"osm","v":2},"maxaxleload":{"conf":"high","src":"osm","v":"11.5"},"maxspeed":{"conf":"high","src":"osm","v":90},"oneway":{"conf":"medium","src":"default","v":"no"},"ref":{"conf":"high","src":"osm","v":"19"},"surface":{"conf":"high","src":"osm","v":"asphalt"},"turn:lanes":{"conf":"low","src":"default","v":null},"width":{"conf":"medium","src":"bdot10k","v":7.1}},"bdot10k":{"dist_m":0.91,"klasa":"droga główna ruchu przyśpieszonego","lokalny_id":"f0f0dca4-00a7-4429-9959-9918cb7d1382","material":"masa bitumiczna","width_m":7.1},"clipped":false,"from":"n7613282659","geometry":[[781980.779,604441.101],[782084.232,604696.309],[782086.999,604703.131]],"id":"w815064942:7613282659-2097643584","length_m":282.741,"low_confidence":["design_clearance_m","turn:lanes"],"osm_way":815064942,"to":"n2097643584"},{"attrs":{"design_clearance_m":{"conf":"low","src":"default","v":4.5},"highway":{"conf":"high","src":"osm","v":"service"},"lanes":{"conf":"low","src":"default","v":2},"maxspeed":{"conf":"low","src":"default","v":50},"oneway":{"conf":"medium","src":"default","v":"no"},"surface":{"conf":"medium","src":"bdot10k","v":"ground"}},"bdot10k":{"dist_m":0.53,"klasa":"droga wewnętrzna","lokalny_id":"2C9A9AB9-0ECB-0F0D-E053-CA2BA8C04DCD","material":"grunt naturalny"},"clipped":false,"from":"n8721956902","geometry":[[782833.457,604987.253],[782834.022,604982.692],[782834.394,604980.25],[782834.376,604974.36],[782833.425,604965.472],[782832.916,604949.26],[782833.435,604930.155],[782833.323,604900.952],[782831.674,604883.19],[782830.368,604863.731],[782829.804,604842.241],[782828.602,604827.204],[782827.702,604821.753],[782822.347,604818.736],[782807.435,604813.067]],"id":"w941838871:8721956902-8721956889","length_m":187.978,"low_confidence":["design_clearance_m","lanes","maxspeed"],"osm_way":941838871,"to":"n8721956889"}],"nodes":[{"boundary":true,"degree":1,"id":"Bw100913076:2489049888-1166095502:0s","x":781317.835,"y":603391.0,"z_terrain":151.35},{"boundary":true,"degree":1,"id":"Bw1022397843:2183661961-2489049899:0e","x":781291.394,"y":603391.0,"z_terrain":157.4},{"boundary":true,"degree":1,"id":"Bw199771217:14087523961-2100254504:0e","x":783115.0,"y":605046.498,"z_terrain":174.96},{"boundary":true,"degree":1,"id":"Bw216951681:2229816364-2262699505:0e","x":781607.994,"y":603391.0,"z_terrain":157.62},{"boundary":true,"degree":1,"id":"Bw216951681:2229816364-2262699505:0s","x":781651.431,"y":603391.0,"z_terrain":158.48},{"boundary":true,"degree":1,"id":"Bw269075493:1166095509-2183661968:0s","x":781308.705,"y":603391.0,"z_terrain":151.17},{"boundary":true,"degree":1,"id":"Bw298349536:5369087906-1154981990:0e","x":781917.995,"y":603391.0,"z_terrain":165.83},{"boundary":true,"degree":1,"id":"Bw363389829:2229816417-2229816384:0s","x":781490.584,"y":603391.0,"z_terrain":156.55},{"boundary":true,"degree":1,"id":"Bw556589881:146969407-2229816384:0s","x":781499.864,"y":603391.0,"z_terrain":156.5},{"boundary":true,"degree":1,"id":"Bw556589882:5369088024-2229816417:0e","x":781461.069,"y":603391.0,"z_terrain":156.54},{"boundary":true,"degree":1,"id":"Bw623784278:146969407-2183661970:0s","x":781545.799,"y":603391.0,"z_terrain":157.47},{"boundary":true,"degree":1,"id":"Bw784938851:1154988667-14091417974:0s","x":781220.797,"y":603391.0,"z_terrain":153.21},{"boundary":true,"degree":1,"id":"Bw815064940:2097643584-2514964614:0e","x":782389.538,"y":605439.0,"z_terrain":155.04},{"degree":3,"id":"n1166095485","osm_node":1166095485,"x":781820.273,"y":604052.08,"z_terrain":150.51},{"degree":3,"id":"n1166095502","osm_node":1166095502,"x":781329.027,"y":603537.141,"z_terrain":157.37},{"degree":2,"id":"n12486880435","osm_node":12486880435,"x":782160.774,"y":604716.946,"z_terrain":148.1},{"degree":1,"id":"n12990058447","osm_node":12990058447,"x":781814.643,"y":603699.937,"z_terrain":173.29},{"degree":3,"id":"n14087523961","osm_node":14087523961,"x":783021.694,"y":605026.862,"z_terrain":173.32},{"degree":1,"id":"n14087523964","osm_node":14087523964,"x":783018.224,"y":605054.636,"z_terrain":171.87},{"degree":3,"id":"n14091417974","osm_node":14091417974,"x":781214.29,"y":603554.589,"z_terrain":150.61},{"degree":3,"id":"n14091417985","osm_node":14091417985,"x":781358.89,"y":603593.803,"z_terrain":151.91},{"degree":3,"id":"n1838303746","osm_node":1838303746,"x":781323.561,"y":603416.383,"z_terrain":158.04},{"degree":3,"id":"n2097643584","osm_node":2097643584,"x":782086.999,"y":604703.131,"z_terrain":147.03},{"degree":2,"id":"n2183661961","osm_node":2183661961,"x":781298.846,"y":603396.524,"z_terrain":153.74},{"degree":2,"id":"n2183661968","osm_node":2183661968,"x":781329.884,"y":603408.036,"z_terrain":158.19},{"degree":3,"id":"n2183661970","osm_node":2183661970,"x":781574.805,"y":603458.935,"z_terrain":159.37},{"degree":2,"id":"n2183661975","osm_node":2183661975,"x":781470.367,"y":603534.237,"z_terrain":159.74},{"degree":3,"feature":"highway=motorway_junction","id":"n2183661977","osm_node":2183661977,"x":781463.124,"y":603542.864,"z_terrain":159.5},{"degree":3,"id":"n2183661988","osm_node":2183661988,"x":781445.631,"y":603578.296,"z_terrain":153.0},{"degree":2,"id":"n2183661991","osm_node":2183661991,"x":781221.811,"y":603596.003,"z_terrain":149.37},{"degree":2,"id":"n2183703950","osm_node":2183703950,"x":781593.73,"y":603672.891,"z_terrain":158.65},{"degree":2,"id":"n2183703978","osm_node":2183703978,"x":781752.748,"y":603899.714,"z_terrain":153.81},{"degree":1,"id":"n2183704026","osm_node":2183704026,"x":781899.188,"y":604191.694,"z_terrain":149.4},{"degree":3,"id":"n2229816384","osm_node":2229816384,"x":781492.317,"y":603395.259,"z_terrain":156.53},{"degree":1,"id":"n2489049870","osm_node":2489049870,"x":781766.946,"y":604052.739,"z_terrain":145.67},{"degree":3,"id":"n2489049937","osm_node":2489049937,"x":781777.053,"y":604012.31,"z_terrain":149.17},{"degree":1,"id":"n2489049970","osm_node":2489049970,"x":781795.025,"y":604124.923,"z_terrain":145.68},{"degree":2,"id":"n3022718519","osm_node":3022718519,"x":781846.701,"y":603478.389,"z_terrain":170.44},{"degree":1,"id":"n3115387853","osm_node":3115387853,"x":781388.194,"y":603406.862,"z_terrain":156.75},{"degree":2,"id":"n4075816959","osm_node":4075816959,"x":781624.496,"y":603727.557,"z_terrain":157.61},{"degree":2,"id":"n4075816960","osm_node":4075816960,"x":781680.992,"y":603787.011,"z_terrain":156.35},{"degree":1,"id":"n4879426027","osm_node":4879426027,"x":781751.403,"y":603555.453,"z_terrain":171.96},{"degree":2,"id":"n5369087906","osm_node":5369087906,"x":781918.405,"y":603406.377,"z_terrain":166.88},{"degree":2,"id":"n5369088023","osm_node":5369088023,"x":781466.498,"y":603417.319,"z_terrain":156.58},{"degree":3,"id":"n5369088024","osm_node":5369088024,"x":781470.969,"y":603415.386,"z_terrain":156.41},{"degree":2,"id":"n5476342263","osm_node":5476342263,"x":781788.279,"y":603991.318,"z_terrain":151.72},{"degree":2,"id":"n5476342264","osm_node":5476342264,"x":781876.239,"y":604184.058,"z_terrain":148.4},{"degree":3,"id":"n7333212471","osm_node":7333212471,"x":781678.173,"y":603710.523,"z_terrain":163.11},{"degree":3,"id":"n7333445063","osm_node":7333445063,"x":781622.879,"y":603755.819,"z_terrain":158.77},{"degree":1,"id":"n7333445066","osm_node":7333445066,"x":781518.76,"y":603774.612,"z_terrain":152.56},{"degree":2,"id":"n7613282659","osm_node":7613282659,"x":781980.779,"y":604441.101,"z_terrain":145.69},{"degree":1,"id":"n8721956889","osm_node":8721956889,"x":782807.435,"y":604813.067,"z_terrain":159.38},{"degree":3,"id":"n8721956902","osm_node":8721956902,"x":782833.457,"y":604987.253,"z_terrain":169.35},{"degree":2,"id":"n9429407151","osm_node":9429407151,"x":781465.564,"y":603561.386,"z_terrain":157.78},{"degree":2,"id":"n9429407152","osm_node":9429407152,"x":781489.93,"y":603537.5,"z_terrain":154.37}],"notes":["z_terrain is NMT ground height at the node; on bridges/overpasses it is the ground BELOW the deck, not the road surface (see edge attrs bridge/layer).","Database derived from OSM: ODbL 1.0, © OpenStreetMap contributors (docs/LICENSES.md)."],"schema":"truck-sim-pl/road-graph/1","sources":{"osm":"osm-geofabrik-podlaskie","width_fallback":"gugik-bdot10k-2002","z_terrain":"wave-offline-nmt-dk19-sokolka-03"}}
-diff --git a/Data/Regions/dk19-sokolka-03/terrain.json b/Data/Regions/dk19-sokolka-03/terrain.json
-new file mode 100644
-index 000000000..0c7479b94
---- /dev/null
-+++ b/Data/Regions/dk19-sokolka-03/terrain.json
-@@ -0,0 +1,35 @@
-+{
-+ "bbox": [
-+  781067,
-+  603391,
-+  783115,
-+  605439
-+ ],
-+ "encoding": {
-+  "decode": "z_m = offset_m + value * scale_m_per_unit",
-+  "dtype": "uint16 little-endian",
-+  "file": "Data/raw/derived/dk19-sokolka-03/heightmap_2049.r16",
-+  "offset_m": 131.0,
-+  "quantisation_step_mm": 0.7477,
-+  "scale_m_per_unit": 0.0007476920729381247,
-+  "span_m": 49.0
-+ },
-+ "height_datum": "PL-EVRF2007-NH (EPSG:9651)",
-+ "missing_samples": 0,
-+ "node_ij_to_xy": "x = bbox.xmin + i, y = bbox.ymax - j  (row 0 = north edge)",
-+ "samples": [
-+  2049,
-+  2049
-+ ],
-+ "sampling": "exact: tile nodes coincide with NMT cell centres (xllcenter at integer metres); no interpolation",
-+ "sha256_r16": "66d649fa6d71100edf8274aae486b190461e62362ec0061c8e8b087889189bab",
-+ "source_crs": "EPSG:2180",
-+ "source_manifest": "wave-offline-nmt-dk19-sokolka-03",
-+ "spacing_m": 1.0,
-+ "stats_m": {
-+  "max": 178.78,
-+  "mean": 154.234,
-+  "min": 132.62
-+ },
-+ "unity_hint": "Unity Terrain RAW import: 16-bit, Windows byte order, flip vertically (Unity row 0 = south); terrain size x/z = bbox width/height, y = span_m, position y = offset_m - origin_z"
 +}
