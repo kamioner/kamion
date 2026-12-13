@@ -8,3 +8,5 @@ build_world 64 GLB, 737/369 MiB. Eksport 265 punktów, zgodny po normalizacji EO
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-bagnowka-s25
 Win64 High OK, 59+59 PNG przed. 4 kamery poza mapą w obu pogodach. Przeliczono EPSG:2180 na lokalne E/N.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-bagnowka-s25
+Merge 800931878. 97 PASS, 1 FAIL test_city_membership_and_seams (Antoniuk/Bema). Szwy nadal 55/55. Budżety zielone.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-bagnowka-s25
