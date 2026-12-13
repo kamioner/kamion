@@ -7456,3 +7456,5 @@ G12 B-077 — wznowienie z main, zachowano oba dzienniki.
 Następnie po PHONE_RUN i slocie heavy — pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter G12ContactReplayTests
 G12 B-077 — PlayMode 3/4. Ta sama reszta pozycji 30,76 µm na płaskim i progu. Slot zwolniony.
 Następnie — Get-Content game/Assets/_Project/Tests/PlayMode/KerbStrikeParityTests.cs
+G12 B-077 — DrivingLab High clear/overcast przerwane w PlaceVehiclesForPreview:300. Pomiar lokalny obu brył, próg 1 µm bez zaokrąglania, wzorzec obciążenia i pochylenia.
+Następnie po blokadach — pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter G12ContactReplayTests
