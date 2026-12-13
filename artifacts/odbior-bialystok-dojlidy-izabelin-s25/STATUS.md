@@ -20,3 +20,5 @@ Win64 Low+High OK 64 chunki. VQA WorldC nie znalazła sceny. Ustawiono nazwę sc
 Dalej: pwsh artifacts/odbior-bialystok-dojlidy-izabelin-s25/unity.ps1
 High 4 × 49 PNG. Obejrzano trasę i krawędzie. Zapora widoczna na s0675. Pary G20/G21/G24.
 Dalej: Get-Content artifacts/odbior-bialystok-dojlidy-izabelin-s25/all.md
+DO POPRAWY. Brak wpisów streamingowych, 0/3 przejazdów Win64. WYNIKI.md z obrazami.
+Dalej: Get-Content artifacts/odbior-bialystok-dojlidy-izabelin-s25/WYNIKI.md
