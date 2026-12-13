@@ -7470,3 +7470,6 @@ Następny krok lidera: `git show 3974eccd8 -- tests/gis/test_regression_237.py`
 
 B-1018 | CheckOnly przepuszcza 5/5 braków na Bagnówce. Dodano test regresji.
 Dalej po walidacji par: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_stage_tile.py
+
+B-1018 | Wykaz z 30 kafli, sprawdzenie przed pinami, 26/26 testów skryptu OK.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

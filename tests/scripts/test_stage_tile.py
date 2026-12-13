@@ -90,7 +90,7 @@ def prepare_plan(tmp_path, sizes=(1, 1), valid_sha=True):
 def check_plan(tmp_path, region="test"):
     return subprocess.run(
         ["pwsh", "-NoProfile", "-Command", "$ErrorActionPreference='Stop'; & '" +
-         str(SCRIPT).replace("'", "''") + "' -Region " + region + " -ApprovedPackages approved.csv -Root . -Plan . -CacheRoot . -CheckOnly | ConvertTo-Json"],
+         str(SCRIPT).replace("'", "''") + "' -Region " + region + " -ApprovedPackages approved.csv -ApprovedSheets approved-sheets.csv -Root . -Plan . -CacheRoot . -CheckOnly | ConvertTo-Json"],
         cwd=tmp_path, capture_output=True, encoding="utf-8", errors="replace",
     )
 
