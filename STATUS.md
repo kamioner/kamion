@@ -7654,3 +7654,5 @@ regen 4408c2d07 — s8-zambrow-16 budżety 77 passed in 56.42s, GIS 1 failed in 
 Dalej — Get-Content artifacts/codex-regen-generatory-s25/s8-zambrow-16.new.*.log -Tail 4
 regen 4408c2d07 — dk19-sokolka-02 High 45/64 zmienionych SHA, 543437848 B
 Dalej — Get-Content artifacts/codex-regen-generatory-s25/dk19-sokolka-02.new.*.log -Tail 4
+regen 4408c2d07 — dk19-sokolka-02 budżety 77 passed in 60.77s (0:01:00), GIS 1 failed in 5.52s
+Dalej — Get-Content artifacts/codex-regen-generatory-s25/dk19-sokolka-02.new.*.log -Tail 4
