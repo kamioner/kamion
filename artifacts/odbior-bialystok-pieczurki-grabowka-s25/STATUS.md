@@ -10,3 +10,5 @@ Scalono main do gałęzi odbioru
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q artifacts/odbior-bialystok-pieczurki-grabowka-s25/test_tile.py
 83 testy zielone po scaleniu
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner odbior-bialystok-pieczurki-grabowka-s25
+Odświeżono prywatny staging i sprawdzono FBX kabiny
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/odbior-bialystok-pieczurki-grabowka-s25/tmp/tools/worldgen/roads/build_world.py --region bialystok-pieczurki-grabowka
