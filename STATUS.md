@@ -7457,3 +7457,5 @@ Następny krok lidera — git show codex-b1011-s25
 
 B-069 wznowiono po scaleniu main. Zachowano oba zestawy wpisów.
 Dalej po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter G12SeatReturnTests
+B-069 — 77/77 testów budżetowych zaliczonych (184,20 s), trwa EditMode Win64.
+Dalej: Get-ChildItem artifacts/tests/editmode-*.xml
