@@ -8,3 +8,4 @@ Scalono main. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jo
 127 PASS, 5 FAIL. Import OK. Dalej pwsh artifacts/odbior-dw676-suprasl-02-s25/unity.ps1 -RenderOnly
 TERYT 02 zgodne z rejestrem, etap 4 10 PASS / 1 FAIL (03). Dalej Get-Content artifacts/odbior-dw676-suprasl-02-s25/render.log -Tail 5
 High 14 PNG, obejrzano, slot zwolniony. Dalej Get-Content artifacts/odbior-dw676-suprasl-02-s25/road_consistency_qa.json
+DO POPRAWY. Dalej Get-Content artifacts/odbior-dw676-suprasl-02-s25/WYNIKI.md
