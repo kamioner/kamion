@@ -7464,3 +7464,5 @@ B-065 — dodano Regression065Tests, 2 warianty próbki w pamięci. Budżety GIS
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g14-skrzynia-s25
 B-065 — normalizacja separatorów ścieżki Windows przed porównaniem.
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g14-skrzynia-s25
+B-065 — EditMode 3/3 nowe zielone, pełny przebieg 1850/2042, 189 pominiętych, 3 błędy poza zakresem. Slot zwolniony.
+Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g14-skrzynia-s25/WYNIKI.md -Encoding utf8
