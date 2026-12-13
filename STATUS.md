@@ -7686,3 +7686,5 @@ regen — s8-zambrow-18 High clear i overcast, route_s0167,edge-east
 Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/s8-zambrow-18/current -Recurse
 regen — s8-zambrow-16 High clear i overcast, route_s2489,edge-west
 Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/s8-zambrow-16/current -Recurse
+regen — dk19-sokolka-02 High clear i overcast, wiadukt-od-poludnia
+Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/dk19-sokolka-02/current -Recurse
