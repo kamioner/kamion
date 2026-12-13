@@ -18,7 +18,10 @@ def test_report_withdraws_pair_when_snapshot_author_is_whitespace(tmp_path):
         data = report.build_report([run], out, review)
         return data['runs'][0]['states']['Low-clear']
 
-    published, = publish('Autor testowy')['pairs']
+    def target_pair(state):
+        return next(row for row in state['pairs'] if row['camera'] == 'sbs-test')
+
+    published = target_pair(publish('Autor testowy'))
     assert (published['author'], published['license'], published['source_url']) == (
         'Autor testowy', 'CC0', 'https://example.com/photo',
     )
@@ -27,6 +30,6 @@ def test_report_withdraws_pair_when_snapshot_author_is_whitespace(tmp_path):
 
     state = publish('  \t ')
     assert state['publication_blockers'] == {'sbs-test': ['MISSING_AUTHOR']}
-    blocked, = state['pairs']
+    blocked = target_pair(state)
     assert blocked['image'] is None
     assert not frame.exists()

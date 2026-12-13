@@ -7463,3 +7463,6 @@ Następny krok lidera — git show 63a6a4328 -- tools/refs/open_sources.py
 ## B-238 | codex-g14-zrodla-s25
 Dodano test autora ze spacjami i tabulatorem. Dotychczas sprawdzano samą spację w licencji i null jako autora.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_regression_238.py
+
+B-238 | Test wybiera kamerę sbs-test, bo fixture zawiera też odrzuconą pozę. Wynik 1 passed.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_regression_238.py tests/gis/test_sbs_report.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
