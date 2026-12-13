@@ -7454,3 +7454,6 @@ Następny krok po dodaniu próby — git diff --cached --check
 
 G13 — dodano 9 przypadków PlayMode, z kontrolą każdego niezatrzymanego prefiksu.
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g13-hamowanie-s25
+
+G13 — PlayMode 9/9 nowych, pełny 312/387 zaliczonych, 34 błędy poza klasą, GIS 77/77. XML i WYNIKI.md w artifacts/codex-g13-hamowanie-s25. Slot zwolniony.
+Następny krok lidera — git show e8cba6895
