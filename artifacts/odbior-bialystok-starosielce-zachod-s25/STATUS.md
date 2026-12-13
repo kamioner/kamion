@@ -14,3 +14,5 @@ Po merge 100 PASS, 1 FAIL w teście tabeli miasta. Nowy graf i NMT wymagają reg
 Następnie: pwsh artifacts/odbior-bialystok-starosielce-zachod-s25/refresh.ps1
 Świat po merge 3053,9 s, eksport 403 pkt / 805 m, 0 uwag na trasie.
 Następnie: pwsh artifacts/odbior-bialystok-starosielce-zachod-s25/win.ps1
+Win64 exit 1 ENOSPC. Pomiary E/N/S 18+17+7 dróg, 0 FAIL. Brak jazdy.
+Następnie: pwsh artifacts/odbior-bialystok-starosielce-zachod-s25/win.ps1

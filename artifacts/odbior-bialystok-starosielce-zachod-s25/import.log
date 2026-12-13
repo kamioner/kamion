@@ -1,0 +1,138 @@
+16 assets, 80 files, 0 problems
+PBR High: 245 produced files, 32 missing, 0 older than _src, 0 sets not built; 2 files skipped (not produced by build_all with current inputs: asphalt_detail_photo)
+  missing: asphalt_cracks_layer/High/T_asphalt_cracks_layer_Mask.png
+  missing: asphalt_cracks_layer/High/T_asphalt_cracks_layer_Normal.png
+  missing: asphalt_tint/High/T_asphalt_tint_BaseColor.png
+  missing: asphalt_tint/High/T_asphalt_tint_MaskMap.png
+  missing: asphalt_tint/High/T_asphalt_tint_Normal.png
+  missing: asphalt_tint/High/T_asphalt_tint_Var.png
+  missing: bark_pine/High/T_bark_pine_BaseColor.png
+  missing: bark_pine/High/T_bark_pine_MaskMap.png
+  missing: bark_pine/High/T_bark_pine_Normal.png
+  missing: bark_pine/High/T_bark_pine_Var.png
+PBR sets stale for High - running art-source/world/materials/_src/build_all.py
+set asphalt_sma_fresh
+  41.3 s
+set asphalt_worn
+  18.1 s
+set asphalt_patch
+  46.1 s
+set concrete_cast_5m_joints
+  72.9 s
+set concrete_slab_3x1.5
+  50.3 s
+set kerb_concrete_1m
+  24.7 s
+set behaton_i_grey
+  55.0 s
+set paving_20x10_grey
+  36.1 s
+set grass_verge
+  39.9 s
+set gravel_compacted
+  42.0 s
+set oil_stain_alpha
+  16.0 s
+set viaduct_concrete
+  70.0 s
+set fire_station
+  58.0 s
+facade set sandwich_ribbed
+  10.4 s
+facade set sandwich_smooth
+  1.8 s
+facade set cladding_vertical
+  1.7 s
+facade set trapezoid_sheet
+  20.2 s
+facade set concrete_precast
+  25.3 s
+facade set sectional_door
+  3.2 s
+facade set plaster
+  6.2 s
+facade set large_panel_joints
+  34.4 s
+facade set brick
+  24.4 s
+facade set concrete_blocks_split
+  1.4 s
+facade set concrete_panels_wall
+  3.2 s
+facade set concrete_panels_putry
+  1.0 s
+facade set retaining_wall_cast
+  35.3 s
+facade set roof_metal_tile
+  0.8 s
+facade set curtain_folds
+  7.4 s
+facade set container_corrugation
+  2.5 s
+facade set barrier_galv
+  0.6 s
+facade set noise_cassette
+  3.7 s
+facade set concrete_fence_panel
+  2.0 s
+facade set hedge_foliage
+  0.6 s
+facade set soil_bed
+  0.7 s
+facade set car_grime_clean
+  2.0 s
+facade set car_grime
+  1.8 s
+facade set box_panel
+  1.6 s
+facade set log_whitewash
+  3.0 s
+facade set fieldstone
+  1.2 s
+facade set wood_shingles
+  4.0 s
+facade set boards_painted
+  6.7 s
+facade set roof_tiles
+  7.9 s
+facade set roof_tiles_old
+  7.5 s
+facade set roof_karpiowka
+  6.9 s
+facade set roof_zakladkowa
+  6.4 s
+building set facade_atlas
+  38.1 s
+building set facade_far
+  14.4 s
+building set fence_concrete
+  46.3 s
+building set sett_lattice_tykocin
+  37.6 s
+building set sett_rows_tint
+  6.4 s
+building set granite_honed_tint
+  4.8 s
+building set sandstone_weathered_tint
+  5.4 s
+building set bronze_cast_tint
+  5.9 s
+scan-only set sidewalk_slab_35
+scan-only set sett_granite
+scan-only set cobble_fieldstone
+scan-only set asphalt_tint
+scan-only set paving_20x10_tint
+scan-only set wood_siding
+scan-only set bark_pine
+layer asphalt_cracks_layer
+layer macro_variation
+layer parapet_runoff
+layer asphalt_detail_photo
+  SKIP asphalt_detail_photo: source photo not found (C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-starosielce-zachod-s25\artifacts\odbior-bialystok-starosielce-zachod-s25\run\Data\photos\nowe\Worn_cracked_asphalt_pavement.jpg); pass --photo
+wrote C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-starosielce-zachod-s25\artifacts\odbior-bialystok-starosielce-zachod-s25\run\art-source\world\materials\materials_spec.json total 1330 s
+[cab-lod0] OK C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-starosielce-zachod-s25\artifacts\odbior-bialystok-starosielce-zachod-s25\run\art-source\truck\interior\export\SM_CabInterior_LOD0.fbx
+unity: C:\Program Files\Unity\Hub\Editor\6000.3.28f1\Editor\Unity.exe -batchmode -projectPath C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-starosielce-zachod-s25\artifacts\odbior-bialystok-starosielce-zachod-s25\run\game -logFile C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-starosielce-zachod-s25\artifacts\odbior-bialystok-starosielce-zachod-s25\run\artifacts\logs\import-region-bialystok-starosielce-zachod-20261213-131448.log -buildTarget Win64 -quit -executeMethod Game.World.Import.RegionImporter.ImportBatch -region bialystok-starosielce-zachod -tiers Low,High -materialTier High -cityBudget B
+VBCSCompilerServerWatchdog: watching VBCSCompiler (PID 45760)
+import FAILED (exit 1), log: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-starosielce-zachod-s25\artifacts\odbior-bialystok-starosielce-zachod-s25\run\artifacts\logs\import-region-bialystok-starosielce-zachod-20261213-131448.log
+  [Licensing::Module] LicensingClient has failed validation; ignoring
+  [Licensing::Module] Error: Access token is unavailable; failed to update
