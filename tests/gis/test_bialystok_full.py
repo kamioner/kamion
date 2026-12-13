@@ -120,6 +120,17 @@ def city_menu(tmp_path):
     return prepare
 
 
+def test_city_duplicate_plan_candidate(city_menu):
+    rid = "bialystok-bagnowka"
+    sync = city_menu(f"0,{rid},A,D\n")
+    cat = dict(regions=[], candidates=[])
+    variant = dict(regions=[], candidates=[rid, rid])
+    with pytest.raises(SystemExit, match=rf"{rid}.*variant\.candidates\[0\].*variant\.candidates\[1\]"):
+        sync(cat, variant, [])
+    assert cat == dict(regions=[], candidates=[])
+    assert variant == dict(regions=[], candidates=[rid, rid])
+
+
 def test_city_menu_missing_row(city_menu):
     rid = "bialystok-bagnowka"
     sync = city_menu("")
