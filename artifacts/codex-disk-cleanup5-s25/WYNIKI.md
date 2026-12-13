@@ -102,3 +102,9 @@ D:/kamion-archive nie istnieje.
 
 ## backup — do 30 największych (B)
 - kamion-backup — 3858118441
+
+## Usunięte przez rmwt.ps1 na C (gałęzie zachowane)
+- codex-backlog-r314-s25 — 5029187420 B
+- codex-g14-linie-s25 — 5030619012 B
+- codex-g14-nazwy-s25 — 5029836091 B
+- codex-game-triage14-s25 — 5033565519 B
