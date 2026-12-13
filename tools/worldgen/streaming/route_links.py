@@ -351,6 +351,10 @@ def corridor(c: dict, tiles: dict, links: list[dict], regions: Path) -> dict:
             for kb, pb in entries:
                 if paths is not None and [ka, kb] != paths[index:index + 2]:
                     continue
+                for visit, key, point in ((index + 1, ka, pa), (index + 2, kb, pb)):
+                    if not all(map(math.isfinite, point)):
+                        raise ValueError(f"corridor {c['id']}: non-finite endpoint at visit {visit} "
+                                         f"on path {key}: {point}")
                 d = math.hypot(pa[0] - pb[0], pa[1] - pb[1])
                 over_tol = d > TG.PORTAL_TOL_M
                 score = (bad + over_tol, total + d)
@@ -379,7 +383,7 @@ def corridor(c: dict, tiles: dict, links: list[dict], regions: Path) -> dict:
 
 
 def dumps(d: dict) -> str:
-    return json.dumps(d, ensure_ascii=False, indent=1) + "\n"
+    return json.dumps(d, ensure_ascii=False, indent=1, allow_nan=False) + "\n"
 
 
 def main(argv: list[str] | None = None) -> int:
