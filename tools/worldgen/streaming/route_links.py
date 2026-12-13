@@ -323,11 +323,14 @@ class _Join(dict):
 
 
 def corridor(c: dict, tiles: dict, links: list[dict], regions: Path) -> dict:
+    visits = c.get("tiles")
+    if not isinstance(visits, list) or not visits:
+        raise ValueError(f"corridor {c['id']}: tiles must be a non-empty list")
     paths = c.get("paths")
-    if paths is not None and (not isinstance(paths, list) or len(paths) != len(c["tiles"])):
+    if paths is not None and (not isinstance(paths, list) or len(paths) != len(visits)):
         raise ValueError(f"corridor {c['id']}: paths must give one route or link:<id> per tile visit")
     present, missing = [], []
-    for rid in c["tiles"]:
+    for rid in visits:
         (missing if missing or rid not in tiles else present).append(rid)
     # Keep the best prefix for each path of the current visit. Prefer closed
     # chains, then shorter total gaps. Retain open joins for diagnostics.
