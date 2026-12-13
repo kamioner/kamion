@@ -1,0 +1,530 @@
+FFFF..FFFFFFFFFFFFFFFFFF.FFF                                             [100%]
+================================== FAILURES ===================================
+_____________________ test_catalog_covers_generated_tiles _____________________
+
+    def test_catalog_covers_generated_tiles():
+        reports = (ROOT / "Data/Regions").glob("*/generated/streetscape_qa.json")
+        assert len(REGIONS) == len(set(REGIONS)) >= 54
+>       assert set(REGIONS) == {path.parents[1].name for path in reports}
+E       AssertionError: assert {'bialystok-b...rywlany', ...} == {'bialystok-b...rywlany', ...}
+E         
+E         Extra items in the right set:
+E         'bialystok-piaski'
+E         Use -v to get more diff
+
+tests\gis\test_city_budget_s25.py:25: AssertionError
+___________________ test_tile_frame_budget[dk8-wasilkow-02] ___________________
+
+region = 'dk8-wasilkow-02'
+
+    @pytest.mark.parametrize("region", REGIONS)
+    def test_tile_frame_budget(region):
+        path = ROOT / "Data/Regions" / region / "generated/streetscape_qa.json"
+        qa = json.loads(path.read_text(encoding="utf8"))
+        tile_type = classify_tile(region, sum(qa["buildings"]["subtypes"].values()))
+        high, low = LIMITS[tile_type]
+        if region == "bialystok-industrial-c":
+            high = 2_000_000
+        frames = qa["mesh_budget"]["frame_estimate"]
+        for tier, limit in (("high", high), ("low", low)):
+            worst = max(frames, key=lambda frame: frame["tris_" + tier])
+>           assert 0 < worst["tris_" + tier] <= limit, (region, tile_type, tier, worst["camera"])
+E           AssertionError: ('dk8-wasilkow-02', 'rural_corridor', 'high', 'route_s0759')
+E           assert 2025864 <= 2000000
+
+tests\gis\test_city_budget_s25.py:55: AssertionError
+___________________ test_tile_frame_budget[dw671-jezewo-02] ___________________
+
+region = 'dw671-jezewo-02'
+
+    @pytest.mark.parametrize("region", REGIONS)
+    def test_tile_frame_budget(region):
+        path = ROOT / "Data/Regions" / region / "generated/streetscape_qa.json"
+        qa = json.loads(path.read_text(encoding="utf8"))
+        tile_type = classify_tile(region, sum(qa["buildings"]["subtypes"].values()))
+        high, low = LIMITS[tile_type]
+        if region == "bialystok-industrial-c":
+            high = 2_000_000
+        frames = qa["mesh_budget"]["frame_estimate"]
+        for tier, limit in (("high", high), ("low", low)):
+            worst = max(frames, key=lambda frame: frame["tris_" + tier])
+>           assert 0 < worst["tris_" + tier] <= limit, (region, tile_type, tier, worst["camera"])
+E           AssertionError: ('dw671-jezewo-02', 'rural_corridor', 'high', 'route_s0743')
+E           assert 2102422 <= 2000000
+
+tests\gis\test_city_budget_s25.py:55: AssertionError
+______________________ test_tile_frame_budget[dw678-01] _______________________
+
+region = 'dw678-01'
+
+    @pytest.mark.parametrize("region", REGIONS)
+    def test_tile_frame_budget(region):
+        path = ROOT / "Data/Regions" / region / "generated/streetscape_qa.json"
+        qa = json.loads(path.read_text(encoding="utf8"))
+        tile_type = classify_tile(region, sum(qa["buildings"]["subtypes"].values()))
+        high, low = LIMITS[tile_type]
+        if region == "bialystok-industrial-c":
+            high = 2_000_000
+        frames = qa["mesh_budget"]["frame_estimate"]
+        for tier, limit in (("high", high), ("low", low)):
+            worst = max(frames, key=lambda frame: frame["tris_" + tier])
+>           assert 0 < worst["tris_" + tier] <= limit, (region, tile_type, tier, worst["camera"])
+E           AssertionError: ('dw678-01', 'rural_corridor', 'high', 'route_s0150')
+E           assert 2113103 <= 2000000
+
+tests\gis\test_city_budget_s25.py:55: AssertionError
+____________________ test_generated_blocks_match_the_table ____________________
+
+    def test_generated_blocks_match_the_table():
+        import subprocess
+        r = subprocess.run([sys.executable, str(ROOT / "tools/worldgen/qa/dk65_k1_elements.py"), "--check"],
+                           capture_output=True, text=True)
+>       assert r.returncode == 0, r.stderr + r.stdout
+E       AssertionError: stale generated block: ['dk65-01', 'dk65-03', 'dk65-04', 'dk65-05']
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Users\\matma\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe',...', '--check'], returncode=1, stdout='', stderr="stale generated block: ['dk65-01', 'dk65-03', 'dk65-04', 'dk65-05']\n").returncode
+
+tests\gis\test_dk65_k1_0220.py:293: AssertionError
+________________________ test_region_c_uses_none_of_it ________________________
+
+    def test_region_c_uses_none_of_it():
+        ov = _ov(C)
+>       assert not [o["id"] for o in ov if o.get("kind") == "tree_groups" and o.get("points_en")]
+E       AssertionError: assert not ['andersa-putry-wall-saplings', 'tysiaclecia-staked-saplings', 'andersa-rail-viaduct-skyline-poplars']
+
+tests\gis\test_dojgreen_0186.py:39: AssertionError
+________________________ test_dojlidy_data_and_report _________________________
+
+    def test_dojlidy_data_and_report():
+        ov = {o["id"]: o for o in _ov(DOJ)}
+        band = ov["mickiewicza-kuronia-shrub-band"]
+        assert band["kind"] == "plantings" and len(band["beds"]) >= 5
+        assert all(b["plant"] == "thicket" and 2.1 <= b["height_m"] <= 2.75 for b in band["beds"])
+        hs = [b["height_m"] for b in band["beds"]]
+        # review B-r3 P1-1: smooth height transitions along both staggered rows (T1..T15 and T16..T31)
+        assert max(abs(hs[i + 1] - hs[i]) for i in range(14)) <= 0.30
+        assert max(abs(hs[i + 1] - hs[i]) for i in range(15, len(hs) - 1)) <= 0.30
+        trees = ov["mickiewicza-kuronia-corner-trees"]
+        assert trees["form"] == "kit" and 3 <= len(trees["points_en"]) <= 6
+        assert sum(1 for p in trees["points_en"] if 9.0 <= p[2] <= 11.0 and 5.5 <= p[3] <= 8.0) >= 2      # the grown ones
+        assert any(len(p) >= 5 and p[4] == "berberis_red" and p[2] <= 3.2 for p in trees["points_en"])    # review B-r3 P1-3
+        assert sum(1 for p in trees["points_en"] if p[2] <= 5.5) >= 3                                     # low/mid shrubs on left
+        skyline = ov["kuronia-north-park-skyline-trees"]
+        assert skyline["form"] == "kit" and len(skyline["points_en"]) >= 2
+        strip = ov[SHRUB_STRIP]
+        assert strip["kind"] == "open_ground"
+        assert ov["mickiewicza-u-turn-not-signalised"]["set"] == {"signalized": False}
+        for o in ov.values():
+>           assert o.get("reason") and o.get("confidence"), o["id"]
+E           AssertionError: krywlany-hlod-match-wall-height
+E           assert ('B-052 / M68. Cap the baked crown silhouette against the canopy instances of the same cell. The atlas scaling from its...ht near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.' and None)
+E            +  where 'B-052 / M68. Cap the baked crown silhouette against the canopy instances of the same cell. The atlas scaling from its...ht near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.' = <built-in method get of dict object at 0x00000179285AC640>('reason')
+E            +    where <built-in method get of dict object at 0x00000179285AC640> = {'id': 'krywlany-hlod-match-wall-height', 'kind': 'forest_hlod_match_wall_height', 'reason': 'B-052 / M68. Cap the bak...t near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.'}.get
+E            +  and   None = <built-in method get of dict object at 0x00000179285AC640>('confidence')
+E            +    where <built-in method get of dict object at 0x00000179285AC640> = {'id': 'krywlany-hlod-match-wall-height', 'kind': 'forest_hlod_match_wall_height', 'reason': 'B-052 / M68. Cap the bak...t near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.'}.get
+
+tests\gis\test_dojgreen_0186.py:123: AssertionError
+_______________________ test_dojlidy_overrides_applied ________________________
+
+    def test_dojlidy_overrides_applied():
+        ov = {o["id"]: o for o in _ov(DOJ)}
+        assert {"kuronia3-office-block", "krywlany-runway-09r-27l", "krywlany-open-meadow"} <= set(ov)
+        for o in ov.values():
+>           assert o.get("reason") and o.get("confidence"), o["id"]
+E           AssertionError: krywlany-hlod-match-wall-height
+E           assert ('B-052 / M68. Cap the baked crown silhouette against the canopy instances of the same cell. The atlas scaling from its...ht near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.' and None)
+E            +  where 'B-052 / M68. Cap the baked crown silhouette against the canopy instances of the same cell. The atlas scaling from its...ht near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.' = <built-in method get of dict object at 0x0000017925386E00>('reason')
+E            +    where <built-in method get of dict object at 0x0000017925386E00> = {'id': 'krywlany-hlod-match-wall-height', 'kind': 'forest_hlod_match_wall_height', 'reason': 'B-052 / M68. Cap the bak...t near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.'}.get
+E            +  and   None = <built-in method get of dict object at 0x0000017925386E00>('confidence')
+E            +    where <built-in method get of dict object at 0x0000017925386E00> = {'id': 'krywlany-hlod-match-wall-height', 'kind': 'forest_hlod_match_wall_height', 'reason': 'B-052 / M68. Cap the bak...t near the airfield and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.'}.get
+
+tests\gis\test_dojlidy_0179.py:68: AssertionError
+__________ test_two_powiaty_and_single_powiat_regions_are_unchanged ___________
+
+    def test_two_powiaty_and_single_powiat_regions_are_unchanged():
+        from powiaty import powiaty_for_bbox
+    
+        k = regions.get(RID)
+        assert k.powiaty == ("2061", "2002")
+        assert regions.get("dk65-10").powiaty == ("2002", "2008") and regions.get("dk65-11").powiaty == ("2008", "2002")
+        for rid, region in regions.REGIONS.items():
+            path = RDIR.parent / rid / "region.yaml"
+            if path.exists():
+                spec = yaml.safe_load(path.read_text(encoding="utf-8"))
+                expected = (str(spec["teryt_powiat"]), *(str(p) for p in spec.get("teryt_powiat_extra", [])))
+                if spec.get("definition_only"):
+                    assert expected == powiaty_for_bbox(region.bbox), rid
+            else:
+                expected = powiaty_for_bbox(region.bbox)
+>           assert region.powiaty == expected, rid
+E           AssertionError: bialystok-starosielce-zachod
+E           assert ('2061', '2002') == ('2002', '2061')
+E             
+E             At index 0 diff: '2061' != '2002'
+E             Use -v to get more diff
+
+tests\gis\test_knyszynska_0208.py:84: AssertionError
+___________ test_overrides_are_explained_and_target_existing_edges ____________
+
+    def test_overrides_are_explained_and_target_existing_edges():
+        g = _graph(RID)
+        ways, edges = {e["osm_way"] for e in g["edges"]}, {e["id"] for e in g["edges"]}
+        ov = _overrides(RID)
+        region_policies = {"lamp_policy", "facade_rules"}  # ADR 0216 and 0238
+        assert sum(o.get("kind") not in region_policies for o in ov) >= 4
+        for o in ov:
+            assert o["reason"].strip() and o["confidence"] and o["verify"]
+            if o.get("kind") in region_policies:
+                assert "target" not in o, o["id"]
+                continue
+            t = o["target"]
+>           assert t.get("osm_way") or "edge" in t, o["id"]
+E           AssertionError: build12-seam-z-w523816940-595319
+E           assert (None or 'edge' in {'node': 'Bw523816940:2528431600-2070722509:0e'})
+E            +  where None = <built-in method get of dict object at 0x000001790D5FE800>('osm_way')
+E            +    where <built-in method get of dict object at 0x000001790D5FE800> = {'node': 'Bw523816940:2528431600-2070722509:0e'}.get
+
+tests\gis\test_knyszynska_0208.py:130: AssertionError
+____________________________ test_stage_is_opt_in _____________________________
+
+    def test_stage_is_opt_in():
+        import regions
+        from streetscape import rail as RL
+        on = {r.id for r in regions.REGIONS.values() if r.rail}
+>       assert on == set(ENABLED) | DK65_NORTH_ENABLED
+E       AssertionError: assert {'dk19-sokolk...dk65-04', ...} == {'dk65-01', '...jewo-08', ...}
+E         
+E         Extra items in the left set:
+E         'dk19-sokolka-21'
+E         's8-zambrow-17'
+E         's8-zambrow-16'
+E         's8-zambrow-18'
+E         'dk19-sokolka-09'
+E         Use -v to get more diff
+
+tests\gis\test_rail_0217.py:28: AssertionError
+_________________ test_check_passes_on_the_committed_catalog __________________
+
+    def test_check_passes_on_the_committed_catalog():
+        r = subprocess.run([sys.executable, str(SCRIPT), "--check"], capture_output=True, text=True)
+>       assert r.returncode == 0, r.stdout + r.stderr
+E       AssertionError: region bialystok-piaski has route_start.json but no catalog entry (add id + label by hand)
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Users\\matma\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe',...de=1, stdout='region bialystok-piaski has route_start.json but no catalog entry (add id + label by hand)\n', stderr='').returncode
+
+tests\gis\test_region_catalog_0267.py:42: AssertionError
+_____________ test_refresh_replaces_stale_derived_fields_and_set ______________
+
+tmp_path = WindowsPath('C:/Users/matma/AppData/Local/Temp/pytest-of-matma/pytest-3425/test_refresh_replaces_stale_de0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000179290E84D0>
+
+    def test_refresh_replaces_stale_derived_fields_and_set(tmp_path, monkeypatch):
+        mod = _module()
+        path = tmp_path / "region_catalog.json"
+        expected = json.loads(CATALOG.read_text(encoding="utf-8"))
+        stale = copy.deepcopy(expected)
+        stale["regions"][0]["routeLengthM"] = -1
+        next(s for s in stale["sets"] if s["name"] == "d67-full")["regions"].append("unknown-region")
+        original = json.dumps(stale).encode("utf-8")
+        path.write_bytes(original)
+        monkeypatch.setattr(mod, "CATALOG", path)
+        monkeypatch.setattr(mod, "REPO", tmp_path)
+    
+        assert mod.main(["--check"]) == 1
+        assert path.read_bytes() == original
+>       assert mod.main([]) == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = <function main at 0x00000179291116C0>([])
+E        +    where <function main at 0x00000179291116C0> = <module 'export_region_catalog' from 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\tile-bialystok-piaski-s25\\artifacts\\bialystok-piaski\\gis-copy\\scripts\\export-region-catalog.py'>.main
+
+tests\gis\test_region_catalog_0267.py:199: AssertionError
+---------------------------- Captured stdout call -----------------------------
+region bialystok-piaski has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-piaski has route_start.json but no catalog entry (add id + label by hand)
+________ test_authored_files_present_and_consistent[dw671-tykocin-02] _________
+
+rid = 'dw671-tykocin-02'
+
+    @pytest.mark.parametrize("rid", NEW)
+    def test_authored_files_present_and_consistent(rid):
+        d, t = RDIR / rid, TILE[rid]
+        src = json.loads((d / "sources.authored.json").read_text(encoding="utf-8"))
+        assert src["pins"] == {"nmt_year": "2022"} and "authored_override" in src["provenance"]
+        gf = json.loads((d / "graph_filter.authored.json").read_text(encoding="utf-8"))
+        ref = json.loads((RDIR / "dk65-monki-01" / "graph_filter.authored.json").read_text(encoding="utf-8"))
+        assert gf["drop_service"] == ref["drop_service"] and gf["drop_osm_ways"] == []
+        rt = json.loads((d / "route_endpoints.json").read_text(encoding="utf-8"))
+        e = t["through"]["entry"][0]
+        ends = t["through"]["exit"] or t["through"]["other_crossings"]
+        assert rt["start_epsg2180"] == [e["x"], e["y"]] and rt["end_epsg2180"] == [ends[0]["x"], ends[0]["y"]]
+        ov = yaml.safe_load((d / "overrides.yaml").read_text(encoding="utf-8"))["overrides"]
+        built = (d / "region.yaml").exists()
+        # Region-wide rule overrides (e.g. ADR 0196/0336 facade_rules, ADR 0185 building_rules, ADR 0216 lamp_policy)
+        # apply to the whole tile via explicit rule flags instead of per-feature `target` + `set`.
+        # ADR 0349: `pavement_rules` (kerb drops / tactile paving / driveway colour, opt-in per tile) is region-wide too.
+        region_rule_kinds = {"facade_rules", "building_rules", "lamp_policy", "pavement_rules"}
+        meta_keys = {"id", "kind", "reason", "confidence", "verify", "sources", "status_note"}
+        for o in ov:
+            if o.get("kind") in region_rule_kinds:
+                assert {"id", "kind", "reason", "confidence", "verify"} <= set(o), (rid, o.get("id"))
+                assert set(o) - meta_keys, (rid, o.get("id"))
+            elif o.get("kind") == "sidewalk_surface":
+                # ADR 0237: an explicit surface applies to a polygon or to the sidewalks of selected OSM ways.
+                assert {"id", "surface", "reason", "confidence", "verify"} <= set(o), (rid, o.get("id"))
+                assert o.get("polygon_en") or o.get("polygon_epsg2180") or (o.get("target") or {}).get("osm_way"), o["id"]
+            else:
+                assert {"id", "target", "reason", "confidence", "verify", "set"} <= set(o), (rid, o.get("id"))
+            if o["id"] in SEED_OVERRIDE_IDS and not built:
+                assert o["confidence"] == "low"                       # nothing measured in these tiles before the ingest
+>           assert o["confidence"] in ("low", "medium", "high")
+E           AssertionError: assert 'WORKING_VALUE (continuity datum from GLB/NMT)' in ('low', 'medium', 'high')
+
+tests\gis\test_ring_0231.py:250: AssertionError
+________ test_authored_files_present_and_consistent[dw671-tykocin-03] _________
+
+rid = 'dw671-tykocin-03'
+
+    @pytest.mark.parametrize("rid", NEW)
+    def test_authored_files_present_and_consistent(rid):
+        d, t = RDIR / rid, TILE[rid]
+        src = json.loads((d / "sources.authored.json").read_text(encoding="utf-8"))
+        assert src["pins"] == {"nmt_year": "2022"} and "authored_override" in src["provenance"]
+        gf = json.loads((d / "graph_filter.authored.json").read_text(encoding="utf-8"))
+        ref = json.loads((RDIR / "dk65-monki-01" / "graph_filter.authored.json").read_text(encoding="utf-8"))
+        assert gf["drop_service"] == ref["drop_service"] and gf["drop_osm_ways"] == []
+        rt = json.loads((d / "route_endpoints.json").read_text(encoding="utf-8"))
+        e = t["through"]["entry"][0]
+        ends = t["through"]["exit"] or t["through"]["other_crossings"]
+        assert rt["start_epsg2180"] == [e["x"], e["y"]] and rt["end_epsg2180"] == [ends[0]["x"], ends[0]["y"]]
+        ov = yaml.safe_load((d / "overrides.yaml").read_text(encoding="utf-8"))["overrides"]
+        built = (d / "region.yaml").exists()
+        # Region-wide rule overrides (e.g. ADR 0196/0336 facade_rules, ADR 0185 building_rules, ADR 0216 lamp_policy)
+        # apply to the whole tile via explicit rule flags instead of per-feature `target` + `set`.
+        # ADR 0349: `pavement_rules` (kerb drops / tactile paving / driveway colour, opt-in per tile) is region-wide too.
+        region_rule_kinds = {"facade_rules", "building_rules", "lamp_policy", "pavement_rules"}
+        meta_keys = {"id", "kind", "reason", "confidence", "verify", "sources", "status_note"}
+        for o in ov:
+            if o.get("kind") in region_rule_kinds:
+                assert {"id", "kind", "reason", "confidence", "verify"} <= set(o), (rid, o.get("id"))
+                assert set(o) - meta_keys, (rid, o.get("id"))
+            elif o.get("kind") == "sidewalk_surface":
+                # ADR 0237: an explicit surface applies to a polygon or to the sidewalks of selected OSM ways.
+                assert {"id", "surface", "reason", "confidence", "verify"} <= set(o), (rid, o.get("id"))
+                assert o.get("polygon_en") or o.get("polygon_epsg2180") or (o.get("target") or {}).get("osm_way"), o["id"]
+            else:
+                assert {"id", "target", "reason", "confidence", "verify", "set"} <= set(o), (rid, o.get("id"))
+            if o["id"] in SEED_OVERRIDE_IDS and not built:
+                assert o["confidence"] == "low"                       # nothing measured in these tiles before the ingest
+>           assert o["confidence"] in ("low", "medium", "high")
+E           AssertionError: assert 'WORKING_VALUE (continuity datum from GLB/NMT)' in ('low', 'medium', 'high')
+
+tests\gis\test_ring_0231.py:250: AssertionError
+______________________________ test_tile_ratchet ______________________________
+
+    def test_tile_ratchet():
+        q = _qa()
+        for kind, n in q["by_kind"].items():
+            assert kind in RATCHET, f"new consistency category {kind} ({n})"
+>           assert n <= RATCHET[kind], f"{kind}: {n} > ratchet {RATCHET[kind]}"
+E           AssertionError: obstacle_in_lane: 5 > ratchet 2
+E           assert 5 <= 2
+
+tests\gis\test_road_consistency.py:48: AssertionError
+____________________________ test_report_not_stale ____________________________
+
+qa = {'adr': '0075', 'connectivity': {'missing_in_graph': [{'access': None, 'highway': 'service', 'length_in_tile_m': 33.1,...948307:1883483212-1883101800', 'dist_m': 10.5, 'junction': 'j:n1883101800', 'lane_index_from_left': 0, ...}, ...], ...}
+
+    def test_report_not_stale(qa):
+        """The report must describe the current graph, overrides, route and road generator (ADR 0245: tracked modules
+        only, CRLF-normalised, an empty module equals a missing one; a tracked module the report does not list = stale).
+        Rebuilding the report needs Data/raw (orthophoto), so a cloud session cannot refresh it - the hashes do not
+        depend on Data/raw, only on files in git."""
+        from fidelity import inputs as FI
+        stale = FI.stale(qa["inputs_sha256"], REGION_DIR, REPO)
+>       assert not stale, f"fidelity_qa.json is stale for {stale}: rerun tools/worldgen/fidelity/run.py"
+E       AssertionError: fidelity_qa.json is stale for ['tools/worldgen/roads/__init__.py', 'tools/worldgen/roads/aprons.py', 'tools/worldgen/roads/authored_paint.py', 'tools/worldgen/roads/barrier_audit.py', 'tools/worldgen/roads/build_world.py', 'tools/worldgen/roads/carriageway_split.py', 'tools/worldgen/roads/closures.py', 'tools/worldgen/roads/compact_roundabout.py', 'tools/worldgen/roads/consistency.py', 'tools/worldgen/roads/context.py', 'tools/worldgen/roads/control_camera_clearance.py', 'tools/worldgen/roads/decals.py', 'tools/worldgen/roads/geom.py', 'tools/worldgen/roads/gores.py', 'tools/worldgen/roads/junctions.py', 'tools/worldgen/roads/markings.py', 'tools/worldgen/roads/meshing.py', 'tools/worldgen/roads/network.py', 'tools/worldgen/roads/p21_hatch.py', 'tools/worldgen/roads/pipeline.py', 'tools/worldgen/roads/profile.py', 'tools/worldgen/roads/qa_ortho.py', 'tools/worldgen/roads/route.py', 'tools/worldgen/roads/route_km.py', 'tools/worldgen/roads/seam_p2a.py', 'tools/worldgen/roads/seam_taper.py', 'tools/worldgen/roads/standards.py', 'tools/worldgen/roads/surface_safety.py', 'tools/worldgen/roads/swept_path.py', 'tools/worldgen/roads/through_lines.py', 'tools/worldgen/roads/tunnels.py', 'tools/worldgen/roads/xsec.py']: rerun tools/worldgen/fidelity/run.py
+E       assert not ['tools/worldgen/roads/__init__.py', 'tools/worldgen/roads/aprons.py', 'tools/worldgen/roads/authored_paint.py', 'tool...ldgen/roads/barrier_audit.py', 'tools/worldgen/roads/build_world.py', 'tools/worldgen/roads/carriageway_split.py', ...]
+
+tests\gis\test_road_fidelity.py:46: AssertionError
+______________ test_report_lists_every_tracked_generator_module _______________
+
+    def test_report_lists_every_tracked_generator_module():
+        """run.py and the test agree on the module set: the writer hashes exactly the tracked modules."""
+        from fidelity import inputs as FI
+        mods = FI.generator_modules(REPO)
+        if mods is None:
+            pytest.skip("git not available: tracked generator modules unknown")
+>       assert "tools/worldgen/roads/build_world.py" in mods and all(m.endswith(".py") for m in mods)
+E       AssertionError: assert ('tools/worldgen/roads/build_world.py' in [])
+
+tests\gis\test_road_fidelity.py:96: AssertionError
+________________________ test_catalog_has_all_regions _________________________
+
+    def test_catalog_has_all_regions():
+        # ADR 0229: a region with an exported start route must appear once in the catalog.
+        catalog_ids = set(REGION_IDS)
+        route_ids = {path.parent.name for path in REGIONS.glob("*/route_start.json")}
+        assert len(catalog_ids) == len(REGION_IDS), "Duplicate region IDs in the catalog"
+>       assert catalog_ids == route_ids, (
+            f"Missing from catalog: {sorted(route_ids - catalog_ids)}; "
+            f"Catalog entries without a start route: {sorted(catalog_ids - route_ids)}"
+        )
+E       AssertionError: Missing from catalog: ['bialystok-piaski']; Catalog entries without a start route: []
+E       assert {'bialystok-b...rywlany', ...} == {'bialystok-b...rywlany', ...}
+E         
+E         Extra items in the right set:
+E         'bialystok-piaski'
+E         Use -v to get more diff
+
+tests\gis\test_start_clear_0262.py:69: AssertionError
+________________________ test_committed_graph_is_fresh ________________________
+
+    def test_committed_graph_is_fresh():
+        assert TG.OUT.exists(), "run tools/worldgen/streaming/tile_graph.py"
+>       assert TG.OUT.read_text(encoding="utf-8") == TG.dumps(_graph()), "tile_graph.json is stale: rerun the generator"
+E       AssertionError: tile_graph.json is stale: rerun the generator
+E       assert '{\n "schema"...n  }\n ]\n}\n' == '{\n "schema"...n  }\n ]\n}\n'
+E         
+E         Skipping 994 identical leading characters in diff, use -v to show
+E            0.0
+E         -     },
+E         -     {
+E         -      "id": "bialystok-piaski",
+E         -      "side": "SW",...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests\gis\test_tile_graph_0235.py:26: AssertionError
+___________________ test_non_adjacent_regions_have_no_link ____________________
+
+    def test_non_adjacent_regions_have_no_link():
+        g = _graph()
+        by = {t["id"]: t for t in g["tiles"]}
+        # Dojlidy is 4 km south-east of C (ADR 0224 not_adjacent): never a neighbour of C. Since D81 (ADR 0278 tiles 5-7)
+        # C touches Maczka (W) and wygoda (E); Dojlidy touches mickiewicza (N) and, since krywlany-s24 (ADR 0278 tile 4,
+        # ADR 0314), bialystok-krywlany (W); krywlany touches mickiewicza only at a corner. The ring tiles stay apart.
+        # ADR 0315: dk8-wasilkow-01 (DK8 north) touches C on its north seam.
+>       assert sorted(n["id"] for n in by["bialystok-dojlidy"]["neighbors"]) == ["bialystok-krywlany", "bialystok-mickiewicza"]
+E       AssertionError: assert ['bialystok-k...ystok-piaski'] == ['bialystok-k...-mickiewicza']
+E         
+E         Left contains one more item: 'bialystok-piaski'
+E         Use -v to get more diff
+
+tests\gis\test_tile_graph_0235.py:129: AssertionError
+______________ test_unity_streetscape_catalog_matches_generator _______________
+
+    def test_unity_streetscape_catalog_matches_generator():
+        repo = Path(__file__).resolve().parents[2]
+        catalog_path = repo / "art-source/world/materials/streetscape_materials.json"
+        catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+        missing = sorted(M.keys() - catalog.keys())
+        obsolete = sorted(catalog.keys() - M.keys())
+        changed = sorted(name for name in M.keys() & catalog.keys() if M[name] != catalog[name])
+    
+>       assert not (missing or obsolete or changed), (
+            f"Unity streetscape catalog: missing={missing}, obsolete={obsolete}, changed={changed}. "
+            "Run tools/worldgen/streetscape/export_unity_materials.py with the worldgen interpreter."
+        )
+E       AssertionError: Unity streetscape catalog: missing=['hall_wall_kuronia_grey', 'hall_wall_profiled_silver', 'plaster_kuronia_ivory', 'ramp_wall_putry', 'runway_asphalt'], obsolete=[], changed=['car_paint_white2', 'decal_yard_patch_dark', 'decal_yard_patch_light', 'facade_atlas', 'hall_wall_smooth', 'panel_concrete__far_block', 'plaster_accent_green__far_block', 'plaster_accent_grey__far_block', 'plaster_accent_ochre__far_block', 'plaster_accent_terracotta__far_block', 'plaster_beige__far_office', 'plaster_beige__far_ribbon', 'plaster_cream__far_block', 'plaster_grey__far_block', 'plaster_grey__far_office', 'plaster_grey__far_ribbon', 'plaster_light__far_block', 'plaster_light__far_office', 'plaster_light__far_ribbon', 'plaster_pastel_blue__far_block', 'plaster_peach__far_block', 'plaster_peach__far_ribbon', 'plaster_sage__far_block', 'plaster_white__far_block', 'plaster_white__far_office', 'plaster_white__far_ribbon', 'plaster_yellow__far_block', 'plate_back']. Run tools/worldgen/streetscape/export_unity_materials.py with the worldgen interpreter.
+E       assert not (['hall_wall_kuronia_grey', 'hall_wall_profiled_silver', 'plaster_kuronia_ivory', 'ramp_wall_putry', 'runway_asphalt'])
+
+tests\gis\test_unity_streetscape_materials.py:15: AssertionError
+______________ test_terrain_fallback_supplies_only_missing_nodes ______________
+
+tmp_path = WindowsPath('C:/Users/matma/AppData/Local/Temp/pytest-of-matma/pytest-3425/test_terrain_fallback_supplies0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017928846C90>
+
+    def test_terrain_fallback_supplies_only_missing_nodes(tmp_path, monkeypatch):
+        header = "ncols 2\nnrows 2\nxllcenter 0\nyllcenter 0\ncellsize 1\nNODATA_value -9999\n"
+        primary = tmp_path / "primary.asc"
+        primary.write_text(header + "101 -9999\n103 104\n", encoding="ascii")
+        fallback = tmp_path / "fallback.asc"
+        fallback.write_text(header + "201 202\n203 204\n", encoding="ascii")
+        sheets = {"primary": primary, "fallback": fallback}
+        digest = hashlib.sha256(fallback.read_bytes()).hexdigest()
+        monkeypatch.setattr(build_region, "manifest_files", lambda ident: [sheets[ident]])
+        monkeypatch.setattr(build_region, "load_manifest", lambda ident: {"files": [{"sha256": digest}]})
+        region = SimpleNamespace(id="fixture", bbox=(0, 0, 1, 1))
+    
+        meta, z = build_region.build_terrain(region, tmp_path, tmp_path, "primary", fallback_nmt_id="fallback")
+        assert z.tolist() == [[101, 202], [103, 104]]
+        assert meta["missing_samples"] == 0
+>       assert meta["nmt_fallback"] == {"source_manifest": "fallback", "samples": 1, "margin_m": 0}
+E       AssertionError: assert {'source_mani...'margin_m': 0} == {'source_mani...'margin_m': 0}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Left contains 1 more item:
+E         {'margin_samples': 0}
+E         Use -v to get more diff
+
+tests\gis\test_wave_offline.py:111: AssertionError
+_ test_wave_chain_records_baseline_before_any_write_and_rechecks_prepared_anchor _
+
+tmp_path = WindowsPath('C:/Users/matma/AppData/Local/Temp/pytest-of-matma/pytest-3425/test_wave_chain_records_baseli0')
+
+    @pytest.mark.skipif(shutil.which("pwsh") is None, reason="PowerShell 7 required")
+    def test_wave_chain_records_baseline_before_any_write_and_rechecks_prepared_anchor(tmp_path):
+        script = Path(__file__).with_name("wave-baseline-test.ps1")
+        result = subprocess.run(
+            ["pwsh", "-NoProfile", "-File", str(script), str(tmp_path)],
+            capture_output=True, text=True, encoding="utf-8", timeout=60,
+        )
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: .: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-piaski-s25\artifacts\bialystok-piaski\gis-copy\tests\gis\wave-baseline-test.ps1:3
+E         Line |
+E            3 |  . "$PSScriptRoot/../../artifacts/regen-wave-20-s25/wave-runtime.ps1"
+E              |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+E              | Termin
+E              | „C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-piaski-s25\artifacts\bialystok-piaski\gis-copy\tests\gis/../../artifacts/regen-wave-20-s25/wave-runtime.ps1” nie jest rozpoznawany jako nazwa polecenia cmdlet, funkcji, pliku skryptu lub programu wykonywalnego. Sprawdź pisownię nazwy lub sprawdź, czy ścieżka została dołączona, sprawdź, czy ścieżka jest poprawna, i spróbuj ponownie.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['pwsh', '-NoProfile', '-File', 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees... pisownię nazwy lub sprawdź, czy ścieżka została dołączona, sprawdź, czy ścieżka jest poprawna, i spróbuj ponownie.\n').returncode
+
+tests\gis\test_wave_preflight.py:63: AssertionError
+_______________________ test_sign_faces_and_weathering ________________________
+
+    def test_sign_faces_and_weathering():
+        """Every face we draw is a square RGBA texture with transparent corners (rectangular plates of ADR 0268 -
+        signs.RECT - keep the aspect of the plate, long side 512); ageing keeps the alpha, darkens the lower edge more
+        than the top and is deterministic."""
+        for code in sorted(SG.KNOWN) + ["B-33_70"]:
+            shape, im = SG.face(code)
+            a = np.asarray(im)
+            H, W = a.shape[:2]
+            if code in SG.RECT:
+                pw, ph = SG.RECT[code]
+>               assert a.shape[2] == 4 and max(H, W) == 512 and abs(W / H - pw / ph) < 0.01, (code, a.shape)
+E               AssertionError: ('D-19', (600, 1240, 4))
+E               assert (4 == 4 and 1240 == 512)
+E                +  where 1240 = max(600, 1240)
+
+tests\gis\test_world_v34.py:56: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/gis/test_city_budget_s25.py::test_catalog_covers_generated_tiles
+FAILED tests/gis/test_city_budget_s25.py::test_tile_frame_budget[dk8-wasilkow-02]
+FAILED tests/gis/test_city_budget_s25.py::test_tile_frame_budget[dw671-jezewo-02]
+FAILED tests/gis/test_city_budget_s25.py::test_tile_frame_budget[dw678-01] - ...
+FAILED tests/gis/test_dk65_k1_0220.py::test_generated_blocks_match_the_table
+FAILED tests/gis/test_dojgreen_0186.py::test_region_c_uses_none_of_it - Asser...
+FAILED tests/gis/test_dojgreen_0186.py::test_dojlidy_data_and_report - Assert...
+FAILED tests/gis/test_dojlidy_0179.py::test_dojlidy_overrides_applied - Asser...
+FAILED tests/gis/test_knyszynska_0208.py::test_two_powiaty_and_single_powiat_regions_are_unchanged
+FAILED tests/gis/test_knyszynska_0208.py::test_overrides_are_explained_and_target_existing_edges
+FAILED tests/gis/test_rail_0217.py::test_stage_is_opt_in - AssertionError: as...
+FAILED tests/gis/test_region_catalog_0267.py::test_check_passes_on_the_committed_catalog
+FAILED tests/gis/test_region_catalog_0267.py::test_refresh_replaces_stale_derived_fields_and_set
+FAILED tests/gis/test_ring_0231.py::test_authored_files_present_and_consistent[dw671-tykocin-02]
+FAILED tests/gis/test_ring_0231.py::test_authored_files_present_and_consistent[dw671-tykocin-03]
+FAILED tests/gis/test_road_consistency.py::test_tile_ratchet - AssertionError...
+FAILED tests/gis/test_road_fidelity.py::test_report_not_stale - AssertionErro...
+FAILED tests/gis/test_road_fidelity.py::test_report_lists_every_tracked_generator_module
+FAILED tests/gis/test_start_clear_0262.py::test_catalog_has_all_regions - Ass...
+FAILED tests/gis/test_tile_graph_0235.py::test_committed_graph_is_fresh - Ass...
+FAILED tests/gis/test_tile_graph_0235.py::test_non_adjacent_regions_have_no_link
+FAILED tests/gis/test_unity_streetscape_materials.py::test_unity_streetscape_catalog_matches_generator
+FAILED tests/gis/test_wave_offline.py::test_terrain_fallback_supplies_only_missing_nodes
+FAILED tests/gis/test_wave_preflight.py::test_wave_chain_records_baseline_before_any_write_and_rechecks_prepared_anchor
+FAILED tests/gis/test_world_v34.py::test_sign_faces_and_weathering - Assertio...
+25 failed, 3 passed in 37.04s

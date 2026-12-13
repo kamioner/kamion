@@ -101,7 +101,7 @@ namespace Game.Editor.Setup
         {
             if (AssetDatabase.LoadAssetAtPath<GameObject>(TruckAssetBuilder.PrefabPath) == null)
                 TryBuild("TRAKT tractor", TruckAssetBuilder.Build);
-            if (AssetDatabase.LoadAssetAtPath<GameObject>(TrailerAssetBuilder.PrefabPath) == null)
+            if (TrailerAssetBuilder.NeedsBuild())
                 TryBuild("curtainsider trailer", TrailerAssetBuilder.Build);
         }
 
@@ -116,7 +116,7 @@ namespace Game.Editor.Setup
         /// <summary>The art curtainsider prefab, built when missing; the graybox trailer (with a warning) only when that fails.</summary>
         public static GameObject Trailer(out bool graybox, bool buildIfMissing = true)
         {
-            if (buildIfMissing && AssetDatabase.LoadAssetAtPath<GameObject>(TrailerAssetBuilder.PrefabPath) == null)
+            if (buildIfMissing && TrailerAssetBuilder.NeedsBuild())
                 TryBuild("curtainsider trailer", TrailerAssetBuilder.Build);
             return Resolve(TrailerAssetBuilder.PrefabPath, DrivingLabSceneBuilder.TrailerPrefabPath, "trailer", out graybox);
         }
