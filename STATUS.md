@@ -7642,3 +7642,5 @@ regen — szwy seams 20, roads 156, FAIL rows 0, PRZEJŚCIE rows 66, testy 95 pa
 Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens
 regen 4408c2d07 — s8-zambrow-17 High 8/64 zmienionych SHA, 359505892 B
 Dalej — Get-Content artifacts/codex-regen-generatory-s25/s8-zambrow-17.new.*.log -Tail 4
+regen 4408c2d07 — s8-zambrow-17 budżety 77 passed in 54.87s, GIS 1 failed in 4.70s
+Dalej — Get-Content artifacts/codex-regen-generatory-s25/s8-zambrow-17.new.*.log -Tail 4
