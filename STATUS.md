@@ -7454,3 +7454,6 @@ Następny krok po sprawdzeniu PHONE_RUN — pwsh scripts/unity-slot.ps1 -Acquire
 
 G13 plac — Wave13placTests 1/1. EditMode 1848 zaliczonych, 189 pominiętych, 2 błędy poza placem. XML w artifacts/g13-plac-s25.
 Następny krok pod slotem heavy — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+G13 plac — budżety 77/77. Duplikat b91b968dd, bez zmian kodu. Unity pozostawiło nieśledzony bialystok-antoniuk_route.bytes.meta poza commitem.
+Następny krok lidera — Get-Content artifacts/codex-g13-plac-s25/WYNIKI.md
