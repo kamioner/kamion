@@ -116,3 +116,64 @@ D:/kamion-archive nie istnieje.
 - odbior-dw676-suprasl-01-s25 — 4332842660 B
 
 Pozostawiono tile-bialystok-dojlidy-stoczni-s25 (6 597 786 578 B). Prywatny Data/raw/derived/bialystok-dojlidy-stoczni bez odpowiednika w głównym derived. Odbiór 23554e8aa. Lider powinien potwierdzić archiwizację produktu. Na E codex-g2-kalibracja-osi-s25 chronią listy p/p2.
+
+## Cache
+uv cache prune nie znalazł zbędnych wpisów. W pomiarze nie znaleziono cli-try*.log powyżej 50 MB. Usunięte katalogi cache poza wcześniej usuniętymi drzewami poniżej.
+- codex-b1015-s25/.pytest_cache — 9251 B
+- codex-b1015-s25/tests/gis/__pycache__ — 464056 B
+- codex-b1015-s25/tools/worldgen/qa/__pycache__ — 18117 B
+- codex-b1015-s25/tools/worldgen/roads/__pycache__ — 1100417 B
+- codex-b1015-s25/tools/worldgen/streaming/__pycache__ — 22321 B
+- codex-b1015-s25/tools/worldgen/streetscape/__pycache__ — 2691455 B
+- codex-b1015-s25/tools/worldgen/terrain_mesh/__pycache__ — 67444 B
+- codex-b1015-s25/tools/worldgen/__pycache__ — 97840 B
+- codex-b1016-s25/.pytest_cache — 9800 B
+- codex-b1016-s25/tests/gis/__pycache__ — 442993 B
+- codex-b1016-s25/tools/worldgen/qa/__pycache__ — 18117 B
+- codex-b1016-s25/tools/worldgen/roads/__pycache__ — 1100417 B
+- codex-b1016-s25/tools/worldgen/streaming/__pycache__ — 56317 B
+- codex-b1016-s25/tools/worldgen/streetscape/__pycache__ — 2691455 B
+- codex-b1016-s25/tools/worldgen/terrain_mesh/__pycache__ — 67444 B
+- codex-b1016-s25/tools/worldgen/__pycache__ — 28546 B
+- codex-b1017-s25/.pytest_cache — 10510 B
+- codex-b1017-s25/tests/gis/__pycache__ — 465746 B
+- codex-b1017-s25/tools/worldgen/qa/__pycache__ — 18117 B
+- codex-b1017-s25/tools/worldgen/roads/__pycache__ — 1100417 B
+- codex-b1017-s25/tools/worldgen/streaming/__pycache__ — 22321 B
+- codex-b1017-s25/tools/worldgen/streetscape/__pycache__ — 2691455 B
+- codex-b1017-s25/tools/worldgen/terrain_mesh/__pycache__ — 67444 B
+- codex-b1017-s25/tools/worldgen/__pycache__ — 97840 B
+- codex-b1018-s25/.pytest_cache — 9112 B
+- codex-b1018-s25/tests/gis/__pycache__ — 431804 B
+- codex-b1018-s25/tests/scripts/__pycache__ — 19956 B
+- codex-b1018-s25/tools/worldgen/qa/__pycache__ — 18117 B
+- codex-b1018-s25/tools/worldgen/roads/__pycache__ — 1100417 B
+- codex-b1018-s25/tools/worldgen/streetscape/__pycache__ — 2691455 B
+- codex-b1018-s25/tools/worldgen/terrain_mesh/__pycache__ — 67444 B
+- codex-b1018-s25/tools/worldgen/__pycache__ — 28546 B
+- codex-g14-zrodla-s25/.pytest_cache — 21153 B
+- codex-g14-zrodla-s25/tests/gis/__pycache__ — 606670 B
+- codex-g14-zrodla-s25/tools/refs/__pycache__ — 56428 B
+- codex-g14-zrodla-s25/tools/worldgen/qa/__pycache__ — 18122 B
+- codex-g14-zrodla-s25/tools/worldgen/roads/__pycache__ — 1100512 B
+- codex-g14-zrodla-s25/tools/worldgen/streetscape/__pycache__ — 2691650 B
+- codex-g14-zrodla-s25/tools/worldgen/terrain_mesh/__pycache__ — 67464 B
+- codex-g14-zrodla-s25/tools/worldgen/__pycache__ — 28556 B
+- odbior-bialystok-dojlidy-zabludowska-s25/.pytest_cache — 9153 B
+- odbior-bialystok-dojlidy-zabludowska-s25/artifacts/odbior-bialystok-dojlidy-zabludowska-s25/stage/art-source/world/materials/_src/__pycache__ — 478664 B
+- odbior-bialystok-dojlidy-zabludowska-s25/artifacts/odbior-bialystok-dojlidy-zabludowska-s25/stage/tools/worldgen/streetscape/__pycache__ — 37847 B
+- odbior-bialystok-dojlidy-zabludowska-s25/tests/gis/__pycache__ — 553007 B
+- odbior-bialystok-dojlidy-zabludowska-s25/tools/worldgen/qa/__pycache__ — 55186 B
+- odbior-bialystok-dojlidy-zabludowska-s25/tools/worldgen/roads/__pycache__ — 1145332 B
+- odbior-bialystok-dojlidy-zabludowska-s25/tools/worldgen/streaming/__pycache__ — 64487 B
+- odbior-bialystok-dojlidy-zabludowska-s25/tools/worldgen/streetscape/__pycache__ — 2692430 B
+- odbior-bialystok-dojlidy-zabludowska-s25/tools/worldgen/terrain_mesh/__pycache__ — 67544 B
+- odbior-bialystok-dojlidy-zabludowska-s25/tools/worldgen/__pycache__ — 139804 B
+- codex-g10-przewoz-s25/.pytest_cache — 7160 B
+- codex-g10-przewoz-s25/tests/gis/__pycache__ — 431834 B
+- codex-g10-przewoz-s25/tools/worldgen/qa/__pycache__ — 18079 B
+- codex-g10-przewoz-s25/tools/worldgen/roads/__pycache__ — 1099695 B
+- codex-g10-przewoz-s25/tools/worldgen/streetscape/__pycache__ — 2689973 B
+- codex-g10-przewoz-s25/tools/worldgen/terrain_mesh/__pycache__ — 67292 B
+- codex-g10-przewoz-s25/tools/worldgen/__pycache__ — 28470 B
+- codex-g10-przewoz-s25/game/Library — 2587361926 B
