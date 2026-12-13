@@ -1,0 +1,37 @@
+...F.........................................................F.......... [ 73%]
+....F.F...................                                               [100%]
+================================== FAILURES ===================================
+_____________________ test_catalog_covers_generated_tiles _____________________
+tests\gis\test_city_budget_s25.py:25: in test_catalog_covers_generated_tiles
+    assert set(REGIONS) == {path.parents[1].name for path in reports}
+E   AssertionError: assert {'bialystok-b...rywlany', ...} == {'bialystok-a...dojlidy', ...}
+E     
+E     Extra items in the right set:
+E     'dw676-suprasl-01'
+E     'bialystok-bema'
+E     'bialystok-dojlidy-zabludowska'
+E     'bialystok-skorupy'
+E     'bialystok-krywlany-olmonty'...
+E     
+E     ...Full output truncated, use '-vv' to show
+___________________ test_tile_frame_budget[dk8-wasilkow-02] ___________________
+tests\gis\test_city_budget_s25.py:55: in test_tile_frame_budget
+    assert 0 < worst["tris_" + tier] <= limit, (region, tile_type, tier, worst["camera"])
+E   AssertionError: ('dk8-wasilkow-02', 'rural_corridor', 'high', 'route_s0759')
+E   assert 2025864 <= 2000000
+___________________ test_tile_frame_budget[dw671-jezewo-02] ___________________
+tests\gis\test_city_budget_s25.py:55: in test_tile_frame_budget
+    assert 0 < worst["tris_" + tier] <= limit, (region, tile_type, tier, worst["camera"])
+E   AssertionError: ('dw671-jezewo-02', 'rural_corridor', 'high', 'route_s0743')
+E   assert 2102422 <= 2000000
+______________________ test_tile_frame_budget[dw678-01] _______________________
+tests\gis\test_city_budget_s25.py:55: in test_tile_frame_budget
+    assert 0 < worst["tris_" + tier] <= limit, (region, tile_type, tier, worst["camera"])
+E   AssertionError: ('dw678-01', 'rural_corridor', 'high', 'route_s0150')
+E   assert 2113103 <= 2000000
+=========================== short test summary info ===========================
+FAILED tests/gis/test_city_budget_s25.py::test_catalog_covers_generated_tiles
+FAILED tests/gis/test_city_budget_s25.py::test_tile_frame_budget[dk8-wasilkow-02]
+FAILED tests/gis/test_city_budget_s25.py::test_tile_frame_budget[dw671-jezewo-02]
+FAILED tests/gis/test_city_budget_s25.py::test_tile_frame_budget[dw678-01] - ...
+4 failed, 94 passed in 244.91s (0:04:04)

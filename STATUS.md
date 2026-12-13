@@ -7587,3 +7587,5 @@ Wznowienie codex-regen-generatory-s25. Scalono main, zachowano oba dzienniki.
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/worldgen/navgraph/tests/test_route_graph.py
 codex-regen-generatory-s25 — 11 regionów poza generated, KRTG C 56366 → 56382 B.
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/worldgen/navgraph/tests/test_route_graph.py
+codex-regen-generatory-s25 — 95/95, dodatkowe GIS 94 zaliczone i 4 istniejące błędy. Raport i 62 PNG w katalogu dowodów.
+Następny krok — Get-Content artifacts/codex-regen-generatory-s25/WYNIKI.md
