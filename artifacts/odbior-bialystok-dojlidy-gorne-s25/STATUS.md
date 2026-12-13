@@ -34,3 +34,6 @@ Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd t
 Po zmianie kamer build 2275,8 s i eksport 739 punktów
 Następnie: pwsh D:/odbior-bialystok-dojlidy-gorne-s25/stage/scripts/import-region.ps1 -Region bialystok-dojlidy-gorne -BuildTarget Win64 -MaterialTier High
 
+Ponowny import Win64 po korekcie kamer
+Następnie: pwsh D:/odbior-bialystok-dojlidy-gorne-s25/stage/scripts/visual-qa.ps1 -Scene World_bialystok-dojlidy-gorne_High -BuildTarget Win64 -Tier High -Lighting clear
+
