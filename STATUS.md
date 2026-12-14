@@ -7621,3 +7621,7 @@ Następnie `& C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 ### tile-podlaskie-098-070-s25 — Ingest wskazał zaakceptowany indeks offline, kod 1
 Następnie `& C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-098-070 --offline-index`
 
+
+### tile-podlaskie-098-070-s25 — build_region 100,10 s, graf i teren
+Następnie `Get-Content Data/Regions/podlaskie-098-070/region.yaml`
+
