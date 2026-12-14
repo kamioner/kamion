@@ -92,10 +92,12 @@ namespace Game.Tests
                 Queue(device, pad, pad ? "Start" : "Backspace");
                 yield return null;
                 Assert.AreEqual("Anulowano.", status.text);
+                Assert.AreEqual(pad, InputBindingsPanel.ConsumedPadStart);
                 Assert.AreEqual(0, saves);
                 Assert.AreEqual(before, actions.SaveOverrides());
                 Queue(device, pad, null);
                 yield return null;
+                Assert.IsFalse(InputBindingsPanel.ConsumedPadStart);
 
                 Row("Klakson").onClick.Invoke();
                 Queue(device, pad, pad ? "South" : "F8");

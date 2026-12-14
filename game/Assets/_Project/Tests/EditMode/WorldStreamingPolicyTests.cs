@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Game.Editor.Build;
+using Game.Gameplay;
 using Game.World;
 using Game.World.Streaming;
 using NUnit.Framework;
@@ -16,6 +17,20 @@ namespace Game.Tests
     public class WorldStreamingPolicyTests
     {
         // ------------------------------------------------------------------ helpers
+
+        // The GIS graph also includes offline candidates. WorldStreamer marks missing scenes
+        // unavailable. Simulate all registered scenes, including side roads outside D67.
+        static TileGraph ShippedGraph()
+        {
+            var graph = TileGraph.LoadDefault();
+            var catalog = RegionCatalog.Load();
+            var tiles = Array.FindAll(graph.Tiles, tile => catalog.Find(tile.id) != null);
+            Assert.AreEqual(catalog.regions.Length, tiles.Length, "registered scene missing from graph");
+            return new TileGraph(new TileGraphData
+            {
+                tiles = tiles, corridors = graph.Corridors, portals = graph.Portals
+            });
+        }
 
         /// <summary>Synthetic grid of 2048 m tiles: cols x rows, ids "t{c}{r}", memory per tile from <paramref name="mem"/>.</summary>
         static TileGraph Grid(int cols, int rows, Func<int, int, float> mem = null)
@@ -350,7 +365,7 @@ namespace Game.Tests
         [Test]
         public void ShippedCorridor_DrivenAt90KmH_NeverEntersATileThatIsNotReady()
         {
-            var g = TileGraph.LoadDefault();
+            var g = ShippedGraph();
             CorridorData d67 = null;
             foreach (var cor in g.Corridors) if (cor.tiles[0] == "bialystok-industrial-c") d67 = cor;
             Assert.IsNotNull(d67);
@@ -633,7 +648,7 @@ namespace Game.Tests
             Assert.AreEqual(850f, StreamingSettings.BudgetForTier("Medium", true)); // ADR 0309: same Low content
             Assert.AreEqual(2000f, StreamingSettings.BudgetForTier("High", true));
             Assert.AreEqual(2000f, StreamingSettings.BudgetForTier("Ultra", true));
-            var g = TileGraph.LoadDefault();
+            var g = ShippedGraph();
             int c = g.IndexOf("bialystok-industrial-c");
             foreach (bool high in new[] { false, true })
             {
@@ -700,7 +715,7 @@ namespace Game.Tests
         public void ShippedCorridor_PcTiers_PinnedStart_NeverOverBudgetNorInATileNotReady()
         {
             // Worst case of ADR 0273 §8: no safe pose ever, so the start tile C stays pinned for the whole corridor.
-            var g = TileGraph.LoadDefault();
+            var g = ShippedGraph();
             CorridorData d67 = null;
             foreach (var cor in g.Corridors) if (cor.tiles[0] == "bialystok-industrial-c") d67 = cor;
             var pts = new List<Vector2d>();

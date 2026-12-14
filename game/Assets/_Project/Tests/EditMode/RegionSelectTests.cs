@@ -501,8 +501,16 @@ namespace Game.Tests
             Assert.IsNotNull(catalog);
             string cityFile = Path.Combine(EditorTools.RepoRoot, "Data", "build_regions.bialystok-full.json");
             var pending = new HashSet<string>(JsonUtility.FromJson<CityPlan>(File.ReadAllText(cityFile)).candidates);
+            // Like export-region-catalog.py, distinguish offline GIS cards from registered starts.
+            string coverage = Path.Combine(EditorTools.RepoRoot, "Data", "Plans", "podlasie-s25", "coverage.csv");
+            foreach (string line in File.ReadLines(coverage))
+            {
+                var match = Regex.Match(line, @"^\d+,(podlaskie-\d{3}-\d{3}),");
+                if (match.Success && catalog.Find(match.Groups[1].Value) == null)
+                    pending.Add(match.Groups[1].Value);
+            }
             foreach (string id in pending)
-                Assert.IsNull(catalog.ResolveId(id), id + ": pending city tile selectable");
+                Assert.IsNull(catalog.ResolveId(id), id + ": pending tile selectable");
             string regionsDir = Path.Combine(EditorTools.RepoRoot, "Data", "Regions");
             foreach (var dir in Directory.GetDirectories(regionsDir))
             {
