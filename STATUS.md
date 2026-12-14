@@ -7590,3 +7590,5 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 [tile-podlaskie-064-082-s25] Świat wygenerowany. Dalej wgpy.cmd scripts/export-route.py --region podlaskie-064-082
 
 [tile-podlaskie-064-082-s25] Eksport 21 punktów. Dalej wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-064-082
+
+[tile-podlaskie-064-082-s25] QA GIS 175 BDOT i 11 OSM, S8 bez kolizji. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
