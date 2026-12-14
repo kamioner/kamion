@@ -7516,3 +7516,6 @@ Następny krok: Get-Content docs/WORLD_GENERATION.md | Select-String typologia
 
 Sejny — układ dróg, licencje i 8 wariantów zabudowy
 Następny krok: Get-Content artifacts/research-podlasie-sejny-s25/testy.txt
+
+Sejny — raport, 6 celów dostaw i 77 zaliczonych testów
+Następny krok: git show research-podlasie-sejny-s25:artifacts/research-podlasie-sejny-s25/WYNIKI.md
