@@ -7581,3 +7581,6 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 
 tile-podlaskie-095-099-s25 — ADR 0421, pin 2025, wykryto trzy junctiony
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-095-099 -DetachDerived -CacheRoot C:/Users/matma/Documents/Claude/kamion/artifacts/codex-podlasie-prep2-s25/cache
+
+tile-podlaskie-095-099-s25 — Prywatny staging 12 plików SHA OK
+Następnie: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-095-099
