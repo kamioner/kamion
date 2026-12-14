@@ -7516,3 +7516,5 @@ B-316: 7 przypadków EditMode, odizolowane księgi tymczasowe.
 Następnie: Test-Path C:\Users\matma\Documents\Claude\kamion\artifacts\locks\PHONE_RUN
 B-316: pytest przez wgpy.cmd, 77/77 zielone, 136,07 s.
 Następnie po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g16-oferta-s25
+B-316: EditMode Win64 7/7 B-316, globalnie 2005 OK, 189 pominiętych, 2 błędy poza kartą. Slot zwolniony. XML i raport w artifacts/codex-g16-oferta-s25.
+Następnie lider: git diff --stat 3694e27df..codex-g16-oferta-s25
