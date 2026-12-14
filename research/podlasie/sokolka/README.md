@@ -30,3 +30,7 @@ Adresy identyfikują zakłady w Sokółce. Nazwy źródłowe pozostają w dokume
 - 142–143 DK19 i oznakowanie, 145 DW673, 150 pierzeja z ruchem ciężarowym, 151 Targowa przy torach, 222 kolej.
 - 110 i 146 plac i postój, 148–149 osiedla, 170 alejka, 191–192 domy, 195 biuro, 212 ratusz, 253 kościół.
 - 190 zaplecze drogowe, 198–199 i 201 fabryka stolarki z parkingiem, 200 obiekt usługowy, 202 piekarnia.
+
+## [Tabela do generatora](typology.csv)
+
+sample_n liczy obiekty danej klasy w prostokącie razem z obrzeżami. levels_mode to dominująca liczba kondygnacji wśród znanych building:levels, mode_n to liczba jej wystąpień. Pominięto building=yes bez rozpoznanej funkcji. W tych klasach brak tagów height i roof:shape. Wysokości robocze dotyczą całej bryły. Dachy i palety to propozycje na podstawie kadrów, bez pomiarów. Pierwszeństwo mają lokalne pomiary LoD i dane BDOT. Puste pola oznaczają brak podstaw do automatycznego wyboru.

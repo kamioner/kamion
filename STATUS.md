@@ -7515,3 +7515,7 @@ Dalej: `Get-ChildItem Data/raw/osm/*.pbf`
 ## Sokółka S25
 Mapa OSM, ograniczenia i cztery adresy
 Dalej: `Get-Content artifacts/research-podlasie-sokolka-s25/stats.txt`
+
+## Sokółka S25
+7 klas zabudowy, raport i 77 zaliczonych testów
+Dalej: `Get-Content research/podlasie/sokolka/README.md -Encoding utf8`
