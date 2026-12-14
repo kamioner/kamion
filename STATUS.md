@@ -7625,3 +7625,7 @@ Następnie `& C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 ### tile-podlaskie-098-070-s25 — build_region 100,10 s, graf i teren
 Następnie `Get-Content Data/Regions/podlaskie-098-070/region.yaml`
 
+
+### tile-podlaskie-098-070-s25 — S19 N–S, kamery i kontrole obu jezdni
+Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-098-070-s25`
+
