@@ -7649,3 +7649,4 @@ Dalej: Get-ChildItem artifacts/codex-game-triage20-s25/zadania/*.md | Select-Str
 Fala 20 · 60 unikalnych ścieżek, 0 kolizji z 58 kartami, GIS 77/77. Raport i kolejność gotowe.
 Dalej: Get-Content -Encoding utf8 artifacts/codex-game-triage20-s25/WYNIKI.md
 `B-502` — Audyt Wave18LapCursorTests i samodzielny RouteHorizon.Scan od wjazdu. Dalej: `git diff --check` po dodaniu S24RouteHorizonTests.
+B-502 — 3 próby EditMode, GIS 77/77. Dalej po PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g20-horyzont-s25`.
