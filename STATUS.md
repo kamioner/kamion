@@ -7619,3 +7619,5 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 - ADR 0446 podlaskie-095-067 — Offline GIS 63 węzły 59 krawędzi 119 budynków. Dalej $ Get-Content Data/Regions/podlaskie-095-067/roads.graph.json
 
 - ADR 0446 podlaskie-095-067 — S19 access=no, oba testy topologii OK, pytest 75+2 skip. Dalej $ wgpy.cmd artifacts/tile-podlaskie-095-067-s25/audit.py
+
+- ADR 0446 podlaskie-095-067 — Porównanie BDOT i orto, 13 końców na granicy, ADR o blokadzie HGV. Dalej $ Get-Content artifacts/tile-podlaskie-095-067-s25/audit.log
