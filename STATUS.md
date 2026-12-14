@@ -7616,3 +7616,5 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 
 B-441 | B-414 obecne. RouteBookmark.Save zapisuje wprost do celu, brak produkcyjnych wywołań w _Project. Osobny zapis atomowy w Core/DriveCheckpoint.cs.
 Następny krok — git diff --check
+B-441 | RouteBookmarkStore.Save przygotowuje plan w osobnym katalogu profilu. File.Move przy pierwszym zapisie, File.Replace przy kolejnym.
+Następny krok — Get-Content game/Assets/_Project/Tests/EditMode/Wave18RouteBookmarkTests.cs

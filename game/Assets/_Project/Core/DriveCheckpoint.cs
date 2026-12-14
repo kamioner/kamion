@@ -1,10 +1,52 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using Game.Core.Settings;
 using UnityEngine;
 
 namespace Game.Core
 {
+    public static class RouteBookmarkStore
+    {
+        public enum SaveStage { Prepared, Published }
+
+        // Only the canonical file is committed. A restart can ignore any leftover directories.
+        public static void Save(string profileDirectory, string[] stopIds, int visitIndex,
+            Action<SaveStage> onStage = null)
+        {
+            if (string.IsNullOrWhiteSpace(profileDirectory))
+                throw new ArgumentException(nameof(profileDirectory));
+            var profile = Path.GetFullPath(profileDirectory);
+            if (!Directory.Exists(profile)) throw new DirectoryNotFoundException(profile);
+
+            var staging = Path.Combine(profile, ".route-" + Guid.NewGuid().ToString("N"));
+            var source = Path.Combine(staging, RouteBookmark.FileName);
+            var target = Path.Combine(profile, RouteBookmark.FileName);
+            Directory.CreateDirectory(staging);
+            try
+            {
+                RouteBookmark.Save(staging, stopIds, visitIndex);
+                onStage?.Invoke(SaveStage.Prepared);
+                if (File.Exists(target))
+                    File.Replace(source, target, null);
+                else
+                    File.Move(source, target);
+                onStage?.Invoke(SaveStage.Published);
+            }
+            finally
+            {
+                // Cleanup must never mask the commit result or remove another writer's files.
+                try
+                {
+                    File.Delete(source);
+                    Directory.Delete(staging);
+                }
+                catch (System.IO.IOException) { }
+                catch (UnauthorizedAccessException) { }
+            }
+        }
+    }
+
     /// <summary>Version 1 uses metres in streamer anchor order and yaw in degrees clockwise from north.</summary>
     [Serializable]
     public sealed class DriveCheckpoint
