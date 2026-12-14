@@ -7599,3 +7599,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/wo
 
 ### tile-podlaskie-100-077-s25 — Świat wygenerowany w prywatnym stagingu
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-100-077
+
+### tile-podlaskie-100-077-s25 — Eksport i kontrola GLB
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
