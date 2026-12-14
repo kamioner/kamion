@@ -1,0 +1,78 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM 261108. QA framing WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "s19-n",
+      "pos_en": [
+        686.351,
+        1024.0
+      ],
+      "heading_deg": 205,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "s19-n"
+    },
+    {
+      "id": "s19-s",
+      "pos_en": [
+        -47.955,
+        -1024.0
+      ],
+      "heading_deg": 20,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "s19-s"
+    },
+    {
+      "id": "cross",
+      "pos_en": [
+        255.215,
+        51.827
+      ],
+      "heading_deg": 112,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "cross"
+    },
+    {
+      "id": "service",
+      "pos_en": [
+        86.223,
+        -995.785
+      ],
+      "heading_deg": 45,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "service"
+    },
+    {
+      "id": "east",
+      "pos_en": [
+        674.242,
+        -866.309
+      ],
+      "heading_deg": 75,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "east"
+    },
+    {
+      "id": "north-service",
+      "pos_en": [
+        568.275,
+        854.079
+      ],
+      "heading_deg": 145,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "north-service"
+    }
+  ]
+}
