@@ -7506,3 +7506,6 @@ Następnie: Get-ChildItem artifacts/tests/*.xml
 
 G15 — 118/118 Wave15 PASS, 31 błędów inicjalizacji DrivingLab. Boot High przed, TruckAssetBuilder exit 0.
 Następnie: pwsh scripts/visual-qa.ps1 -Scene Boot -BuildTarget Win64 -Tier High -Lighting clear
+
+G15 — Boot High clear i overcast, oględziny 16 PNG, 8/8 par bez zmian.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g15-odbior-s25
