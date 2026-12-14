@@ -7623,3 +7623,4 @@ tile-podlaskie-099-072-s25 build_world zob. world.log | wgpy.cmd scripts/export-
 tile-podlaskie-099-072-s25 eksport zob. export.log | wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-099-072
 tile-podlaskie-099-072-s25 QA i testy zob. times.log | Get-Content artifacts/tile-podlaskie-099-072-s25/times.log
 tile-podlaskie-099-072-s25 GIS i kontrola GLB, 3 próbki poza bbox | Get-Content artifacts/tile-podlaskie-099-072-s25/measure.log
+tile-podlaskie-099-072-s25 raport, oczekuje integracji 099-073 | wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-099-072,podlaskie-099-073 --json artifacts/tile-podlaskie-099-072-s25/N.json --md artifacts/tile-podlaskie-099-072-s25/N.md
