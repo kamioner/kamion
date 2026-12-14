@@ -7619,3 +7619,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.
 
 tile-podlaskie-098-069-s25 — Ingest wskazał zaakceptowany indeks offline
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-098-069 --offline-index --output-root artifacts/private-podlaskie-098-069
+
+tile-podlaskie-098-069-s25 — Region offline 22 węzły 17 krawędzi 25 budynków
+Następnie: Get-Content Data/Regions/podlaskie-098-069/roads.graph.json
