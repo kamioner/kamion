@@ -7623,3 +7623,6 @@ Dalej: Get-Content game/Assets/_Project/UI/Navigation/MiniMapView.cs
 
 Pasek rozszerzony pobiera nazwę z wizyty, sprawdza segment po przeliczeniu trasy. Wymaga dostawcy ID i nazw.
 Dalej: git diff --check
+
+Dodano próby PlayMode dla wizyt, geometrii i kontrastu.
+Dalej po PHONE_RUN i slocie: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
