@@ -7596,3 +7596,6 @@ Audyt BDOT, orto, PBF i 21 końców granicznych w borders.csv. Dalej Get-Content
 
 ## ADR 0430 podlaskie-101-077
 check-route OK 3 węzły. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-101-077-s25
+
+## ADR 0430 podlaskie-101-077
+build_world gotowy. Dalej wgpy.cmd scripts/export-route.py --region podlaskie-101-077

@@ -1,0 +1,214 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0157",
+   "look_at": [
+    -813.372,
+    808.562,
+    151.896
+   ],
+   "note": "driver eye 2.5 m, control route s = 157 m of 1260 m (Via Carpatia)",
+   "pos": [
+    -806.353,
+    868.184,
+    153.391
+   ],
+   "route_s_m": 157.485,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0472",
+   "look_at": [
+    -869.338,
+    498.691,
+    150.682
+   ],
+   "note": "driver eye 2.5 m, control route s = 472 m of 1260 m (Via Carpatia)",
+   "pos": [
+    -858.757,
+    557.785,
+    152.146
+   ],
+   "route_s_m": 472.454,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0787",
+   "look_at": [
+    -935.151,
+    190.674,
+    149.779
+   ],
+   "note": "driver eye 2.5 m, control route s = 787 m of 1260 m (Via Carpatia)",
+   "pos": [
+    -924.569,
+    249.768,
+    151.199
+   ],
+   "route_s_m": 787.424,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1102",
+   "look_at": [
+    -1002.936,
+    -116.913,
+    150.161
+   ],
+   "note": "driver eye 2.5 m, control route s = 1102 m of 1260 m (Via Carpatia)",
+   "pos": [
+    -991.909,
+    -57.9,
+    150.962
+   ],
+   "route_s_m": 1102.393,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "north",
+   "look_at": [
+    -797.631,
+    924.973,
+    149.621
+   ],
+   "note": "place camera: S19 N",
+   "pos": [
+    -783.714,
+    1024.0,
+    153.113
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "west",
+   "look_at": [
+    -1003.209,
+    -177.298,
+    148.356
+   ],
+   "note": "place camera: S19 W",
+   "pos": [
+    -1024.0,
+    -275.113,
+    151.848
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "bridge",
+   "look_at": [
+    -1032.362,
+    81.149,
+    146.403
+   ],
+   "note": "place camera: Piliki nad S19",
+   "pos": [
+    -934.547,
+    60.358,
+    149.895
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "village",
+   "look_at": [
+    560.087,
+    -64.055,
+    143.589
+   ],
+   "note": "place camera: Piliki",
+   "pos": [
+    659.342,
+    -76.242,
+    147.081
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 299.188,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    -212.095,
+    151.954
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -1015.789,
+    -174.993,
+    151.576
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    612.698,
+    154.437
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    1008.863,
+    577.843,
+    153.666
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -2.405,
+    -1023.0,
+    151.737
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    16.388,
+    -990.972,
+    151.808
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    -769.372,
+    1023.0,
+    153.677
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -774.351,
+    986.328,
+    153.568
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-101-077",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
