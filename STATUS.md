@@ -7704,3 +7704,4 @@ regen — 11 świeżych eksportów, 308/704 zmienionych High, 95/95, pełny GIS 
 Dalej — Get-Content artifacts/codex-regen-generatory-s25/WYNIKI.md
 regen — scalono main. Dalej — git log -1
 regen — dk65-grajewo-09 eksport po 2dce606d8. Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q .s25/tests/gis
+regen — dk65-grajewo-09 77 passed in 75.86s (0:01:15) GIS 1 failed, 24 passed in 70.32s (0:01:10). Dalej — Get-Content artifacts/codex-regen-generatory-s25/dk65-grajewo-09.new.gis.log -Tail 10
