@@ -7516,3 +7516,6 @@ Następny krok: Import-Csv research/podlasie/siemiatycze/osm.csv
 
 ## research-podlasie-siemiatycze-s25 — ortofotomapy GUGiK dla dróg i zabudowy
 Następny krok: Import-Csv research/podlasie/siemiatycze/attribution.csv
+
+## research-podlasie-siemiatycze-s25 — typologia, raport i 77 zielonych testów
+Następny krok: Get-Content research/podlasie/siemiatycze/WYNIKI.md
