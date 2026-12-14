@@ -7599,3 +7599,6 @@ check-route OK 3 węzły. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy
 
 ## ADR 0430 podlaskie-101-077
 build_world gotowy. Dalej wgpy.cmd scripts/export-route.py --region podlaskie-101-077
+
+## ADR 0430 podlaskie-101-077
+Eksport trasy sprawdzony w export.log. Dalej wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-101-077 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-101-077-s25/junctions
