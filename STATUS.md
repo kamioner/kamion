@@ -7637,3 +7637,7 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd -
 ## ADR 0447 · podlaskie-095-066
 75 passed, 2 skipped, eksport 1029 punktów
 Następnie: & C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-095-066
+
+## ADR 0447 · podlaskie-095-066
+QA GIS, szwy N i W 9 dróg bez FAIL, wymagany wspólny rebuild W
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-095-066-s25/seams.md
