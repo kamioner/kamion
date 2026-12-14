@@ -7642,3 +7642,6 @@ Następny krok: rg CloseConfirm game/Assets/_Project/UI
 
 S25 codex-testy-napraw-s25 — Test fokusu zamyka dialog utworzony bez podglądu i sprawdza dezaktywację oraz powrót zaznaczenia.
 Następny krok: rg B248-pumping game/Assets/_Project/Tests
+
+S25 codex-testy-napraw-s25 — B248 zapisuje osobny CSV dla każdego wywołania obu wariantów.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-testy-napraw-s25

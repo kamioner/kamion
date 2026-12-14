@@ -127,7 +127,8 @@ namespace Game.Tests
         [TestCase(false)]
         public void AirRecovery(bool pumping)
         {
-            var path = Path.Combine(Application.temporaryCachePath, pumping ? "B248-pumping.csv" : "B248-control.csv");
+            string scenario = pumping ? "pumping" : "control";
+            var path = Path.Combine(Application.temporaryCachePath, $"B248-{scenario}-{Guid.NewGuid():N}.csv");
             Debug.Log(path);
             using var csv = new StreamWriter(path);
             csv.WriteLine("time_s,air_front_bar,air_rear_bar,park_trailer_bar,low_air_warning,speed_kmh,second_stop_m");
