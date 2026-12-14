@@ -7621,3 +7621,5 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 - ADR 0446 podlaskie-095-067 — S19 access=no, oba testy topologii OK, pytest 75+2 skip. Dalej $ wgpy.cmd artifacts/tile-podlaskie-095-067-s25/audit.py
 
 - ADR 0446 podlaskie-095-067 — Porównanie BDOT i orto, 13 końców na granicy, ADR o blokadzie HGV. Dalej $ Get-Content artifacts/tile-podlaskie-095-067-s25/audit.log
+
+- ADR 0446 podlaskie-095-067 — Raport WYNIKI i dowody lokalne, oczekuje decyzji o kontekście. Dalej $ Get-Content artifacts/tile-podlaskie-095-067-s25/tags.log
