@@ -7633,3 +7633,7 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-09
 ## ADR 0455 • podlaskie-092-061
 Świat prywatny gotowy, 1 lane_blind_end na trasie, eksport powtórzony.
 Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-092-061
+
+## ADR 0455 • podlaskie-092-061
+QA 75 passed, 2 skipped. Bez kolizji, brak nawierzchni wyłącznie próbki 0 i 1068 poza bbox.
+Dalej: Get-Content artifacts/tile-podlaskie-092-061-s25/places.log
