@@ -7634,3 +7634,6 @@ Dalej: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md
  
 S24 · Sprawdzono S21–23, D102–103, P1 Maczka i stan kodu. Ustalono granice odbioru.
 Dalej: rg 'B-4' docs/owner/BACKLOG-S23.md
+
+S24 · 45 propozycji B-501–545, rozdzielone od kart AI i UI.
+Dalej: Get-Content artifacts/codex-game-triage13-s25/zadania/hud.md
