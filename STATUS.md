@@ -7639,3 +7639,6 @@ Następny krok: rg CloseConfirm game/Assets/_Project/UI
 
 S25 codex-testy-napraw-s25 — B192 sprawdza blokadę Start i jej wygaśnięcie po klatce bez odczytu stanu przed aktualizacją urządzenia.
 Następny krok: rg CloseConfirm game/Assets/_Project/UI
+
+S25 codex-testy-napraw-s25 — Test fokusu zamyka dialog utworzony bez podglądu i sprawdza dezaktywację oraz powrót zaznaczenia.
+Następny krok: rg B248-pumping game/Assets/_Project/Tests

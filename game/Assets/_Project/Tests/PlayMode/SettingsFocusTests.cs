@@ -136,9 +136,12 @@ namespace Game.Tests
             InvokePanel("RefreshAll");
             var dialog = (GameObject)typeof(PcSettingsPanel).GetField("m_Dialog", Private).GetValue(panel);
             Check(dialog.GetComponentsInChildren<Selectable>(), "confirm");
-            panel.KeepDisplay();
+            // OpenConfirm alone creates no desktop preview, so KeepDisplay would return immediately.
+            // Exercise the matching UI close without writing the player's display settings.
+            typeof(PcSettingsPanel).GetMethod("CloseConfirm", Private).Invoke(panel, new object[] { true });
+            Assert.IsFalse(dialog.activeSelf);
             Assert.AreEqual(panel.FirstItem, EventSystem.current.currentSelectedGameObject);
-            CheckPanel("kept");
+            CheckPanel("dialog closed");
         }
     }
 }
