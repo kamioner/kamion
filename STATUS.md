@@ -7602,3 +7602,6 @@ Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
 
 podlaskie-069-089 ADR 0408 — Budżety 75 zaliczonych, 2 pominięte
 Dalej: wgpy.cmd artifacts/tile-podlaskie-069-089-s25/count.py
+
+podlaskie-069-089 ADR 0408 — ADR 0408, 52 centroidy BDOT i przystanek Zakrzewo Nowe
+Dalej: Get-FileHash Data/Regions/podlaskie-069-089/roads.graph.json
