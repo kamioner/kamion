@@ -7510,3 +7510,6 @@ Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-regi
 
 Hajnówka S25 — 25 zdjęć Commons po kontroli wizualnej, atrybucje, wyciąg OSM.
 Dalej: Get-Content research/podlasie/hajnowka/attribution.csv
+
+Hajnówka S25 — mapa OSM, 4 tagi ograniczeń, 8 wariantów typologii. W zestawie 25 zdjęć także urząd i most.
+Dalej: Import-Csv research/podlasie/hajnowka/attribution.csv | Measure-Object
