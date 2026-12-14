@@ -7588,3 +7588,5 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 [tile-podlaskie-064-082-s25] Obie trasy OK. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-064-082-s25
 
 [tile-podlaskie-064-082-s25] Świat wygenerowany. Dalej wgpy.cmd scripts/export-route.py --region podlaskie-064-082
+
+[tile-podlaskie-064-082-s25] Eksport 21 punktów. Dalej wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-064-082
