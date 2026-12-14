@@ -7617,3 +7617,5 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 ### codex-g19-nabial-s25 · B-420
 Przed zmianą DeliveryFlow sprawdza kolejność, bez kontroli stanowiska i naczepy. DockModes definiuje wydanie palet w Zambrowie.
 Dalej: Get-Content game/Assets/_Project/Gameplay/TrailerMatch.cs
+B-420 · ColdChain kontroluje klucze katalogu, sprzęg, palety i dok, przekazuje PLN do rozliczenia profilu.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
