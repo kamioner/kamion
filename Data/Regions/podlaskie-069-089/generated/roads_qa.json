@@ -1,0 +1,1545 @@
+{
+ "chains": [
+  {
+   "axis_smoothing_dev_max_m": 0.23,
+   "bridge_m": 34.4,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w1195195085:2595557558-2595557589",
+   "lanes": [
+    2
+   ],
+   "length_m": 319.2,
+   "max_grade": 0.0692,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.252,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.11,
+   "highway": [
+    "residential"
+   ],
+   "id": "c:w1206983247:3166361394-11184094758",
+   "lanes": [
+    2
+   ],
+   "length_m": 86.3,
+   "max_grade": 0.0237,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.007,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.46,
+   "bridge_m": 0.0,
+   "grade_limit": 0.11,
+   "highway": [
+    "residential"
+   ],
+   "id": "c:w1206983248:3166361397-3166361398",
+   "lanes": [
+    2
+   ],
+   "length_m": 122.6,
+   "max_grade": 0.0313,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.01,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    6.0
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.3,
+   "bridge_m": 0.0,
+   "grade_limit": 0.11,
+   "highway": [
+    "tertiary"
+   ],
+   "id": "c:w1332495209:1965653931-2828446374#0",
+   "lanes": [
+    2
+   ],
+   "length_m": 457.6,
+   "max_grade": 0.0307,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.005,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    6.0
+   ],
+   "width_src": [
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.29,
+   "bridge_m": 0.0,
+   "grade_limit": 0.11,
+   "highway": [
+    "tertiary"
+   ],
+   "id": "c:w1332495209:1965653931-2828446374#1",
+   "lanes": [
+    2
+   ],
+   "length_m": 1028.6,
+   "max_grade": 0.0271,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.006,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    6.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.11,
+   "highway": [
+    "tertiary"
+   ],
+   "id": "c:w1332495209:2828446374-1966834465",
+   "lanes": [
+    2
+   ],
+   "length_m": 68.2,
+   "max_grade": 0.0084,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.005,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    6.0
+   ],
+   "width_src": [
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 3.67,
+   "bridge_m": 0.0,
+   "grade_limit": 0.07,
+   "highway": [
+    "primary_link"
+   ],
+   "id": "c:w1377161689:12751803328-2595557710",
+   "lanes": [
+    1,
+    2
+   ],
+   "length_m": 284.9,
+   "max_grade": 0.0191,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.028,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.75,
+    8.5
+   ],
+   "width_src": [
+    "bdot10k (clamped 3.50-5.50)",
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 3.67,
+   "bridge_m": 0.0,
+   "grade_limit": 0.07,
+   "highway": [
+    "primary_link"
+   ],
+   "id": "c:w1377161690:12751803329-2026073203",
+   "lanes": [
+    1,
+    2
+   ],
+   "length_m": 277.2,
+   "max_grade": 0.0206,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.163,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.75,
+    8.5
+   ],
+   "width_src": [
+    "bdot10k (clamped 3.50-5.50)",
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.29,
+   "bridge_m": 0.0,
+   "grade_limit": 0.07,
+   "highway": [
+    "motorway_link"
+   ],
+   "id": "c:w184472560:1949607761-2026073191",
+   "lanes": [
+    1
+   ],
+   "length_m": 271.6,
+   "max_grade": 0.04,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.01,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.75
+   ],
+   "width_src": [
+    "bdot10k (clamped 3.50-5.50)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 2.13,
+   "bridge_m": 0.0,
+   "grade_limit": 0.07,
+   "highway": [
+    "motorway_link"
+   ],
+   "id": "c:w184472562:1942923552-2026073206",
+   "lanes": [
+    1
+   ],
+   "length_m": 164.1,
+   "max_grade": 0.0139,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.01,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.75
+   ],
+   "width_src": [
+    "bdot10k (clamped 3.50-5.50)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 2.25,
+   "bridge_m": 0.0,
+   "grade_limit": 0.07,
+   "highway": [
+    "motorway_link"
+   ],
+   "id": "c:w184472570:1949607701-1942923521",
+   "lanes": [
+    1
+   ],
+   "length_m": 26.5,
+   "max_grade": 0.0082,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.049,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.75
+   ],
+   "width_src": [
+    "bdot10k (clamped 3.50-5.50)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.04,
+   "bridge_m": 0.0,
+   "grade_limit": 0.08,
+   "highway": [
+    "primary"
+   ],
+   "id": "c:w189738833:2003312289-1942923573",
+   "lanes": [
+    2
+   ],
+   "length_m": 336.7,
+   "max_grade": 0.0099,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.007,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    8.5
+   ],
+   "width_src": [
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 2.13,
+   "bridge_m": 0.0,
+   "grade_limit": 0.07,
+   "highway": [
+    "motorway_link"
+   ],
+   "id": "c:w192044275:2026073203-1949607785",
+   "lanes": [
+    1
+   ],
+   "length_m": 534.5,
+   "max_grade": 0.0151,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.012,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.75
+   ],
+   "width_src": [
+    "bdot10k (clamped 3.50-5.50)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.15,
+   "bridge_m": 0.0,
+   "grade_limit": 0.07,
+   "highway": [
+    "primary"
+   ],
+   "id": "c:w192044278:1942923559-2595557717",
+   "lanes": [
+    2,
+    3
+   ],
+   "length_m": 815.6,
+   "max_grade": 0.0117,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.008,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    8.5,
+    10.75
+   ],
+   "width_src": [
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 1.75,
+   "bridge_m": 0.0,
+   "grade_limit": 0.07,
+   "highway": [
+    "primary_link"
+   ],
+   "id": "c:w237270322:2595557656-2026073206",
+   "lanes": [
+    1
+   ],
+   "length_m": 221.0,
+   "max_grade": 0.0146,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.009,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "bdot10k (clamped 3.50-5.50)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.01,
+   "bridge_m": 34.9,
+   "grade_limit": 0.06,
+   "highway": [
+    "motorway"
+   ],
+   "id": "c:w253656363:2595557556-2595557541",
+   "lanes": [
+    2
+   ],
+   "length_m": 241.5,
+   "max_grade": 0.0165,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.425,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    9.5
+   ],
+   "width_src": [
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.05,
+   "bridge_m": 33.9,
+   "grade_limit": 0.06,
+   "highway": [
+    "motorway"
+   ],
+   "id": "c:w253656368:2595557530-2595557540",
+   "lanes": [
+    2
+   ],
+   "length_m": 203.7,
+   "max_grade": 0.0158,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.495,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    9.5
+   ],
+   "width_src": [
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.29,
+   "bridge_m": 0.0,
+   "grade_limit": 0.07,
+   "highway": [
+    "motorway_link"
+   ],
+   "id": "c:w253656387:1949607677-1949607780",
+   "lanes": [
+    1
+   ],
+   "length_m": 125.7,
+   "max_grade": 0.0243,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.012,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.75
+   ],
+   "width_src": [
+    "bdot10k (clamped 3.50-5.50)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.05,
+   "bridge_m": 34.8,
+   "grade_limit": 0.07,
+   "highway": [
+    "motorway_link"
+   ],
+   "id": "c:w253656391:2595557537-2595557552",
+   "lanes": [
+    1,
+    2
+   ],
+   "length_m": 122.8,
+   "max_grade": 0.0102,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.576,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.75,
+    10.0
+   ],
+   "width_src": [
+    "bdot10k (clamped 3.50-5.50)",
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.17,
+   "bridge_m": 34.9,
+   "grade_limit": 0.07,
+   "highway": [
+    "motorway_link"
+   ],
+   "id": "c:w253656394:2595557557-2595557543",
+   "lanes": [
+    1,
+    2
+   ],
+   "length_m": 197.4,
+   "max_grade": 0.0174,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.433,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5,
+    9.5
+   ],
+   "width_src": [
+    "bdot10k (clamped 3.50-5.50)",
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.74,
+   "bridge_m": 0.0,
+   "grade_limit": 0.11,
+   "highway": [
+    "tertiary"
+   ],
+   "id": "c:w253656423:2595557515-1130439697",
+   "lanes": [
+    2
+   ],
+   "length_m": 27.0,
+   "max_grade": 0.0052,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.004,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    6.0
+   ],
+   "width_src": [
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 1.33,
+   "bridge_m": 0.0,
+   "grade_limit": 0.07,
+   "highway": [
+    "primary"
+   ],
+   "id": "c:w253711288:2596011745-2595557710",
+   "lanes": [
+    2
+   ],
+   "length_m": 520.7,
+   "max_grade": 0.0138,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.008,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    8.0
+   ],
+   "width_src": [
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.11,
+   "highway": [
+    "residential"
+   ],
+   "id": "c:w256825268:2624568424-2624568429",
+   "lanes": [
+    2
+   ],
+   "length_m": 1.8,
+   "max_grade": 0.0026,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.02,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    6.0
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.11,
+   "highway": [
+    "residential"
+   ],
+   "id": "c:w278492442:2828558362-2828446374",
+   "lanes": [
+    2
+   ],
+   "length_m": 19.2,
+   "max_grade": 0.0197,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.012,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    6.0
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.11,
+   "highway": [
+    "tertiary"
+   ],
+   "id": "c:w311091100:1130439697-3166361394",
+   "lanes": [
+    2
+   ],
+   "length_m": 13.6,
+   "max_grade": 0.0019,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.005,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    6.0
+   ],
+   "width_src": [
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.11,
+   "highway": [
+    "tertiary"
+   ],
+   "id": "c:w311091100:2624568429-2381410918",
+   "lanes": [
+    2
+   ],
+   "length_m": 144.5,
+   "max_grade": 0.0148,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.006,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    6.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.01,
+   "bridge_m": 0.0,
+   "grade_limit": 0.11,
+   "highway": [
+    "tertiary"
+   ],
+   "id": "c:w311091100:3166361394-2624568429#0",
+   "lanes": [
+    2
+   ],
+   "length_m": 394.3,
+   "max_grade": 0.0143,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.007,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    6.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.11,
+   "highway": [
+    "tertiary"
+   ],
+   "id": "c:w311091100:3166361394-2624568429#1",
+   "lanes": [
+    2
+   ],
+   "length_m": 21.4,
+   "max_grade": 0.0023,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.005,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    6.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.06,
+   "bridge_m": 0.0,
+   "grade_limit": 0.08,
+   "highway": [
+    "primary"
+   ],
+   "id": "c:w367411632:2595557727-4988753614",
+   "lanes": [
+    2,
+    3
+   ],
+   "length_m": 748.2,
+   "max_grade": 0.016,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.008,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    8.5,
+    10.75
+   ],
+   "width_src": [
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 1.75,
+   "bridge_m": 0.0,
+   "grade_limit": 0.07,
+   "highway": [
+    "primary_link"
+   ],
+   "id": "c:w423698105:2026073203-2026073191",
+   "lanes": [
+    1
+   ],
+   "length_m": 213.8,
+   "max_grade": 0.0131,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.008,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "bdot10k (clamped 3.50-5.50)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 2.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.07,
+   "highway": [
+    "motorway_link"
+   ],
+   "id": "c:w423698107:1949607761-1949607785",
+   "lanes": [
+    1
+   ],
+   "length_m": 84.3,
+   "max_grade": 0.0079,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.012,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "bdot10k (clamped 3.50-5.50)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 2.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.07,
+   "highway": [
+    "motorway_link"
+   ],
+   "id": "c:w536237311:1949607701-1949607663",
+   "lanes": [
+    1
+   ],
+   "length_m": 39.7,
+   "max_grade": 0.0067,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.013,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.75
+   ],
+   "width_src": [
+    "bdot10k (clamped 3.50-5.50)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 1.33,
+   "bridge_m": 0.0,
+   "grade_limit": 0.07,
+   "highway": [
+    "primary"
+   ],
+   "id": "c:w536237325:2595557709-2596011743",
+   "lanes": [
+    2
+   ],
+   "length_m": 475.5,
+   "max_grade": 0.0141,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.01,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    8.0
+   ],
+   "width_src": [
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+   ]
+  }
+ ],
+ "junction_notes": {
+  "j:n2624568429": [
+   "corner 0-1: no fillet fits (alpha 105 deg) -> sharp",
+   "corner 2-0: no fillet fits (alpha 76 deg) -> sharp"
+  ]
+ },
+ "region": "podlaskie-069-089",
+ "schema": "truck-sim-pl/roads-qa/1",
+ "summary": {
+  "authored_paint": [],
+  "axis_smoothing_deviation_m": {
+   "max": 3.67,
+   "p50": 0.0,
+   "p95": 2.0
+  },
+  "bridges": [
+   {
+    "chain": "c:w1195195085:2595557558-2595557589",
+    "confidence": "low",
+    "note": "deck height interpolated between abutments; piers placed by rule (no data)",
+    "piers": 1,
+    "span_m": 34.0
+   },
+   {
+    "chain": "c:w253656363:2595557556-2595557541",
+    "confidence": "low",
+    "note": "deck height interpolated between abutments; piers placed by rule (no data)",
+    "piers": 1,
+    "span_m": 34.4
+   },
+   {
+    "chain": "c:w253656368:2595557530-2595557540",
+    "confidence": "low",
+    "note": "deck height interpolated between abutments; piers placed by rule (no data)",
+    "piers": 1,
+    "span_m": 33.4
+   },
+   {
+    "chain": "c:w253656391:2595557537-2595557552",
+    "confidence": "low",
+    "note": "deck height interpolated between abutments; piers placed by rule (no data)",
+    "piers": 1,
+    "span_m": 34.4
+   },
+   {
+    "chain": "c:w253656394:2595557557-2595557543",
+    "confidence": "low",
+    "note": "deck height interpolated between abutments; piers placed by rule (no data)",
+    "piers": 1,
+    "span_m": 34.5
+   }
+  ],
+  "chains": 33,
+  "clearance_by_class_m": {
+   "A": 5.0,
+   "D": 4.5,
+   "G": 4.5,
+   "GP": 4.5,
+   "L": 4.5,
+   "S": 5.0,
+   "Z": 4.5
+  },
+  "compact_roundabouts": [],
+  "crossings_in_junction": [],
+  "crossings_merged": 0,
+  "crossings_p11": 0,
+  "crossings_skipped": [],
+  "crossings_snapped": 0,
+  "decals": {
+   "gullies": 184,
+   "oil": 13,
+   "patches": 103,
+   "seal_cracks": {
+    "longitudinal": 84,
+    "transverse": 179,
+    "tris": 4476
+   }
+  },
+  "emergency_signal_junctions": [],
+  "footprint_nodes": 105705,
+  "fork_abreast": [
+   {
+    "alongside_run_m": 26.5,
+    "beside": "c:w536237311:1949607701-1949607663",
+    "chain": "c:w184472570:1949607701-1942923521",
+    "node": "n1949607701",
+    "shift_max_m": 0.0,
+    "to_m": 26.5
+   },
+   {
+    "alongside_run_m": 20.0,
+    "beside": "c:w536237325:2595557709-2596011743",
+    "chain": "c:w1377161690:12751803329-2026073203",
+    "node": "n2595557709",
+    "shift_max_m": 0.0,
+    "to_m": 20.5
+   },
+   {
+    "alongside_run_m": 17.0,
+    "beside": "c:w253711288:2596011745-2595557710",
+    "chain": "c:w1377161689:12751803328-2595557710",
+    "node": "n2595557710",
+    "shift_max_m": 0.0,
+    "to_m": 17.5
+   }
+  ],
+  "fork_shifts": [
+   {
+    "chain": "c:w536237311:1949607701-1949607663",
+    "hold_m": 22.0,
+    "lanes": [
+     2.12
+    ],
+    "node": "n1949607701",
+    "shift_m": 2.0,
+    "taper_m": 9.6
+   },
+   {
+    "chain": "c:w184472570:1949607701-1942923521",
+    "hold_m": 14.0,
+    "lanes": [
+     -2.12
+    ],
+    "node": "n1949607701",
+    "shift_m": -2.25,
+    "taper_m": 6.9
+   },
+   {
+    "chain": "c:w423698107:1949607761-1949607785",
+    "hold_m": 40.0,
+    "lanes": [
+     2.0
+    ],
+    "node": "n1949607785",
+    "shift_m": 2.0,
+    "taper_m": 27.3
+   },
+   {
+    "chain": "c:w192044275:2026073203-1949607785",
+    "hold_m": 30.0,
+    "lanes": [
+     -2.0
+    ],
+    "node": "n1949607785",
+    "shift_m": -1.88,
+    "taper_m": 40.0
+   },
+   {
+    "chain": "c:w423698105:2026073203-2026073191",
+    "hold_m": 40.0,
+    "lanes": [
+     2.0
+    ],
+    "node": "n2026073203",
+    "shift_m": 1.75,
+    "taper_m": 40.0
+   },
+   {
+    "chain": "c:w192044275:2026073203-1949607785",
+    "hold_m": 38.0,
+    "lanes": [
+     -2.0
+    ],
+    "node": "n2026073203",
+    "shift_m": -2.13,
+    "taper_m": 42.5
+   },
+   {
+    "chain": "c:w237270322:2595557656-2026073206",
+    "hold_m": 40.0,
+    "lanes": [
+     2.0
+    ],
+    "node": "n2026073206",
+    "shift_m": 1.75,
+    "taper_m": 40.0
+   },
+   {
+    "chain": "c:w184472562:1942923552-2026073206",
+    "hold_m": 32.0,
+    "lanes": [
+     -2.0
+    ],
+    "node": "n2026073206",
+    "shift_m": -2.13,
+    "taper_m": 42.6
+   },
+   {
+    "chain": "c:w536237325:2595557709-2596011743",
+    "hold_m": 40.0,
+    "lanes": [
+     3.42,
+     -0.0
+    ],
+    "node": "n2595557709",
+    "shift_m": 1.33,
+    "taper_m": 40.0
+   },
+   {
+    "chain": "c:w1377161690:12751803329-2026073203",
+    "hold_m": 40.0,
+    "lanes": [
+     -3.42
+    ],
+    "node": "n2595557709",
+    "shift_m": -3.67,
+    "taper_m": 73.4
+   },
+   {
+    "chain": "c:w253711288:2596011745-2595557710",
+    "hold_m": 40.0,
+    "lanes": [
+     3.42,
+     -0.0
+    ],
+    "node": "n2595557710",
+    "shift_m": 1.33,
+    "taper_m": 40.0
+   },
+   {
+    "chain": "c:w1377161689:12751803328-2595557710",
+    "hold_m": 40.0,
+    "lanes": [
+     -3.42
+    ],
+    "node": "n2595557710",
+    "shift_m": -3.67,
+    "taper_m": 73.4
+   }
+  ],
+  "fork_tapers": [
+   {
+    "chain": "c:w1332495209:1965653931-2828446374#1",
+    "from_hw": 3.25,
+    "node": "n2828446374",
+    "taper_m": 15.0,
+    "to_hw": 3.0
+   },
+   {
+    "chain": "c:w311091100:3166361394-2624568429#0",
+    "from_hw": 3.25,
+    "node": "n3166361394",
+    "taper_m": 15.0,
+    "to_hw": 3.0
+   }
+  ],
+  "gore_p21": {
+   "area_m2": 622.7,
+   "built": 3,
+   "paint_erased_tris": 0,
+   "zones": 3
+  },
+  "gores": {
+   "gores": [
+    {
+     "area_m2": 53.9,
+     "built": true,
+     "hatch": false,
+     "note": "",
+     "why": "merge",
+     "xy": [
+      742.0,
+      -125.6
+     ]
+    },
+    {
+     "area_m2": 37.6,
+     "built": true,
+     "hatch": false,
+     "note": "",
+     "why": "merge",
+     "xy": [
+      889.0,
+      -347.5
+     ]
+    },
+    {
+     "area_m2": 33.0,
+     "built": true,
+     "hatch": false,
+     "note": "",
+     "why": "merge",
+     "xy": [
+      887.8,
+      -284.5
+     ]
+    },
+    {
+     "area_m2": 32.2,
+     "built": true,
+     "hatch": false,
+     "note": "",
+     "why": "merge",
+     "xy": [
+      1002.7,
+      -815.0
+     ]
+    },
+    {
+     "area_m2": 29.5,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      1006.2,
+      -830.5
+     ]
+    },
+    {
+     "area_m2": 29.2,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      1002.6,
+      -842.0
+     ]
+    },
+    {
+     "area_m2": 29.2,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      1009.8,
+      -819.0
+     ]
+    },
+    {
+     "area_m2": 29.0,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      1013.4,
+      -807.5
+     ]
+    },
+    {
+     "area_m2": 28.9,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      999.0,
+      -853.5
+     ]
+    },
+    {
+     "area_m2": 28.8,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      988.4,
+      -964.2
+     ]
+    },
+    {
+     "area_m2": 28.6,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      995.4,
+      -865.0
+     ]
+    },
+    {
+     "area_m2": 28.3,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      991.8,
+      -876.5
+     ]
+    },
+    {
+     "area_m2": 28.0,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      988.2,
+      -888.0
+     ]
+    },
+    {
+     "area_m2": 27.9,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      992.0,
+      -952.4
+     ]
+    },
+    {
+     "area_m2": 27.7,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      984.6,
+      -899.5
+     ]
+    },
+    {
+     "area_m2": 27.4,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      995.6,
+      -940.7
+     ]
+    },
+    {
+     "area_m2": 26.9,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      999.2,
+      -929.0
+     ]
+    },
+    {
+     "area_m2": 26.8,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      1013.8,
+      -882.6
+     ]
+    },
+    {
+     "area_m2": 26.4,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      1002.8,
+      -917.3
+     ]
+    },
+    {
+     "area_m2": 26.4,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      1010.1,
+      -894.0
+     ]
+    },
+    {
+     "area_m2": 26.2,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      981.1,
+      -910.9
+     ]
+    },
+    {
+     "area_m2": 25.9,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      1006.5,
+      -905.6
+     ]
+    },
+    {
+     "area_m2": 25.8,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      1016.8,
+      -796.6
+     ]
+    },
+    {
+     "area_m2": 23.2,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      977.7,
+      -922.4
+     ]
+    },
+    {
+     "area_m2": 21.2,
+     "built": true,
+     "hatch": false,
+     "note": "",
+     "why": "merge",
+     "xy": [
+      1002.7,
+      -406.5
+     ]
+    },
+    {
+     "area_m2": 20.0,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      974.2,
+      -933.9
+     ]
+    },
+    {
+     "area_m2": 16.8,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      970.7,
+      -945.4
+     ]
+    },
+    {
+     "area_m2": 15.6,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      963.4,
+      -968.8
+     ]
+    },
+    {
+     "area_m2": 13.9,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      967.2,
+      -957.0
+     ]
+    },
+    {
+     "area_m2": 4.3,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      950.4,
+      -1010.5
+     ]
+    },
+    {
+     "area_m2": 3.6,
+     "built": true,
+     "hatch": false,
+     "note": "",
+     "why": "merge",
+     "xy": [
+      1017.5,
+      -894.2
+     ]
+    },
+    {
+     "area_m2": 14.7,
+     "built": true,
+     "hatch": false,
+     "note": "",
+     "why": "sliver",
+     "xy": [
+      959.4,
+      -1017.0
+     ]
+    },
+    {
+     "area_m2": 10.9,
+     "built": true,
+     "hatch": false,
+     "note": "",
+     "why": "sliver",
+     "xy": [
+      723.3,
+      -51.9
+     ]
+    }
+   ],
+   "islands": [],
+   "kerb_dropped_m": 868.0,
+   "kerb_tris_in_fill": 0,
+   "paved": {
+    "express": {
+     "area_m2": 620.7,
+     "count": 25
+    },
+    "merge": {
+     "area_m2": 181.5,
+     "count": 6
+    },
+    "sliver": {
+     "area_m2": 25.6,
+     "count": 2
+    }
+   },
+   "rejected": [
+    {
+     "area_m2": 88.2,
+     "reason": "carriageways at different heights",
+     "step_m": 0.4,
+     "why": "merge",
+     "xy": [
+      768.9,
+      -174.4
+     ]
+    },
+    {
+     "area_m2": 53.7,
+     "reason": "carriageways at different heights",
+     "step_m": 0.43,
+     "why": "merge",
+     "xy": [
+      791.6,
+      -208.5
+     ]
+    },
+    {
+     "area_m2": 44.7,
+     "reason": "carriageways at different heights",
+     "step_m": 0.25,
+     "why": "merge",
+     "xy": [
+      727.4,
+      -58.6
+     ]
+    },
+    {
+     "area_m2": 32.0,
+     "reason": "carriageways at different heights",
+     "step_m": 0.17,
+     "why": "express",
+     "xy": [
+      985.0,
+      -975.8
+     ]
+    },
+    {
+     "area_m2": 88.5,
+     "reason": "carriageways at different heights",
+     "step_m": 0.31,
+     "why": "sliver",
+     "xy": [
+      717.1,
+      -60.5
+     ]
+    },
+    {
+     "area_m2": 22.4,
+     "reason": "carriageways at different heights",
+     "step_m": 0.37,
+     "why": "sliver",
+     "xy": [
+      565.8,
+      601.8
+     ]
+    }
+   ],
+   "rule": {
+    "max_slope": 0.1,
+    "min_island_m2": 5.0,
+    "min_island_w_m": 2.0,
+    "sliver_max_len_m": 60.0,
+    "status": "WORKING_VALUE"
+   }
+  },
+  "grade_over_limit": [],
+  "junction_patches": {
+   "polar": 10,
+   "repaired": 1
+  },
+  "junctions": 11,
+  "junctions_earclip": [],
+  "junctions_repaired": [
+   "j:n2624568429"
+  ],
+  "low_confidence": [
+   "bridge deck heights interpolated between abutments (NMT = ground under deck); piers by rule",
+   "sidewalks inferred from parallel OSM footways (≤ 1.4 m from the sidewalk centre line)",
+   "kerb returns: WORKING_VALUE radii by class (standards.CURB_RADIUS)",
+   "carriageway width: BDOT10k clamped to PTB2022 §17 ranges, else class standard"
+  ],
+  "markings": {
+   "P-1 centre line": 10,
+   "P-1 lane line": 19,
+   "P-13": 2,
+   "P-7b edge line": 40,
+   "P-8 arrow": 16,
+   "P-8 skipped (lane too narrow)": 2
+  },
+  "markings_overlap_removed_tris": 29,
+  "median_fills": [],
+  "nmt_nodes_replaced_under_decks": 428,
+  "overrides_applied": [],
+  "overrides_stale": [],
+  "paint_clear_tris": {},
+  "paint_erased_in_zones_tris": 0,
+  "painted_zones": [],
+  "profile_ties": [],
+  "roundabout_junctions": 0,
+  "seam_shoulders": {
+   "in_chain_ramps": 0,
+   "seam_sides": 0
+  },
+  "seam_tapers": [],
+  "sides_on_carriageway_culled": {
+   "kerb_tris": 3971,
+   "parts": 260,
+   "side_tris": 212
+  },
+  "signalised_junctions": 0,
+  "through_lines": {
+   "crossing_pairs_skipped": 0,
+   "junctions": 10,
+   "lines": {
+    "P-7b": 4,
+    "lane": 13
+   },
+   "pairs": 17,
+   "unmatched": 3
+  },
+  "verge_strips": {
+   "chunks": 18,
+   "tris": 27912
+  },
+  "walled_ramps": []
+ }
+}

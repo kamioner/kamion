@@ -7593,3 +7593,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-06
 
 podlaskie-069-089 ADR 0408 — Kontrola grafu S8 w obu kierunkach
 Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-069-089 --context --refresh-restrictions
+
+podlaskie-069-089 ADR 0408 — Świat i eksport S8, 121 punktów
+Dalej: wgpy.cmd tools/worldgen/qa/seams.py --help
