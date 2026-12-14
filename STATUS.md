@@ -7660,3 +7660,6 @@ Następnie `Get-Content docs/design/UI-INWENTARZ.md`
 
 Skórki D105 — ADR 0546 i karty migracji poza repo.
 Następnie `Get-ChildItem game/Assets/_Project/UI`
+
+Skórki D105 — rejestr, UXML, USS i walidacja, GIS 77 z 77.
+Następnie `pwsh scripts/test.ps1 -BuildTarget Win64 -Filter Skin`

@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet">
+        <ui:Label class="heading" text="Baza" />
+        <ui:Label name="status" />
+        <ui:Button name="offers" text="Giełda zleceń" />
+        <ui:Button name="back" text="Wróć na mapę" />
+    </ui:VisualElement>
+</ui:UXML>

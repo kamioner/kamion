@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet">
+        <ui:Label class="heading" text="List przewozowy · wybór trasy" />
+        <ui:ScrollView name="choices" />
+        <ui:Label name="status" />
+        <ui:Button name="confirm" text="Wybierz kurs" />
+        <ui:Button name="back" text="Wróć do bazy" />
+    </ui:VisualElement>
+</ui:UXML>
