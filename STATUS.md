@@ -7619,3 +7619,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/wo
 
 podlaskie-097-068 ADR 0443 — Ingest offline i build_region
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
+
+podlaskie-097-068 ADR 0443 — Dwa check-route OK topologicznie, access=no, pytest 75 OK 2 skip
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-068-s25/audit.py
