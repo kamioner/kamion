@@ -1,0 +1,66 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108, EPSG:2180. QA framing WORKING_VALUE, ADR 0408.",
+  "cameras": [
+    {
+      "id": "s8-east",
+      "pos_en": [
+        1024.0,
+        -793.61
+      ],
+      "heading_deg": 197,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "070-089 to south, service road"
+    },
+    {
+      "id": "s8-south",
+      "pos_en": [
+        962.894,
+        -1024.0
+      ],
+      "heading_deg": 17,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "069-088 to east"
+    },
+    {
+      "id": "dk66-fork",
+      "pos_en": [
+        729.313,
+        -96.33
+      ],
+      "heading_deg": 157,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK66 split and links"
+    },
+    {
+      "id": "dk66-east",
+      "pos_en": [
+        1024.0,
+        -432.046
+      ],
+      "heading_deg": 314,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Four approaches on east seam"
+    },
+    {
+      "id": "dk66-north",
+      "pos_en": [
+        577.783,
+        772.459
+      ],
+      "heading_deg": 188,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Transition to divided carriageway"
+    }
+  ]
+}

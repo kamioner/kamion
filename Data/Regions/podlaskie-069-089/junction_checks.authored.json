@@ -1,0 +1,50 @@
+{
+  "provenance": "OSM podlaskie-261108, EPSG:2180. QA framing WORKING_VALUE, ADR 0408.",
+  "junctions": [
+    {
+      "id": "s8-east",
+      "center_2180": [
+        715531.0,
+        572901.39
+      ],
+      "size_m": 160,
+      "note": "070-089 to south, service road"
+    },
+    {
+      "id": "s8-south",
+      "center_2180": [
+        715469.894,
+        572671.0
+      ],
+      "size_m": 140,
+      "note": "069-088 to east"
+    },
+    {
+      "id": "dk66-fork",
+      "center_2180": [
+        715236.313,
+        573598.67
+      ],
+      "size_m": 300,
+      "note": "DK66 split and links"
+    },
+    {
+      "id": "dk66-east",
+      "center_2180": [
+        715531.0,
+        573262.954
+      ],
+      "size_m": 220,
+      "note": "Four approaches on east seam"
+    },
+    {
+      "id": "dk66-north",
+      "center_2180": [
+        715084.783,
+        574467.459
+      ],
+      "size_m": 220,
+      "note": "Transition to divided carriageway"
+    }
+  ]
+}
