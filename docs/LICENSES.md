@@ -946,3 +946,6 @@ Obrysy BDOT10k i dane wysokościowe GUGiK, powierzchnie LoD2 na CC BY 4.0 oraz d
 ### Referencje ulic Białegostoku i DW676 — S25
 
 Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl). [ORTO](https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/) — bezpłatne pobieranie i dowolne wykorzystanie. 90 wycinków RGB JPEG w research, wyłącznie referencje poza grą. [Indeks](../research/ulice-s25.md) prowadzi do dat, adresów arkuszy i manifestów z SHA-256. Dane dróg © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
+
+### Bielsk Podlaski (research s25)
+[Autorzy, źródła i licencje 18 miniatur Commons](../research/podlasie/bielsk-podlaski/attribution.csv) — tylko referencje poza grą. Mapa i wyciąg drogowy © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, przez Geofabrik.
