@@ -7594,3 +7594,7 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-10
 ## tile-podlaskie-100-076-s25
 check-route OK 5 węzłów, pytest 75 OK 2 skip, uzupełniono staging tekstur.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-100-076-s25
+
+## tile-podlaskie-100-076-s25
+Świat prywatny, KRTG i eksport 1110 punktów, 4 uskoki terenu.
+Dalej: Set-Location D:\kamion-wt\tile-podlaskie-100-076-s25\artifacts\tile-podlaskie-100-076-s25/private
