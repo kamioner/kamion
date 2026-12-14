@@ -7629,3 +7629,7 @@ Następnie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
 ## ADR 0447 · podlaskie-095-066
 check-route S19 po 2 węzły mimo zakazu, lokalna po 4
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-095-066-s25
+
+## ADR 0447 · podlaskie-095-066
+Próba budowy świata i eksportu lokalnej trasy, logi world i export
+Następnie: & C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
