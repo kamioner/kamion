@@ -7511,3 +7511,7 @@ Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-regi
 ### Grajewo — Mapa OSM z 16 wycinków, 6 odcinków 12 t
 Dalej: Get-ChildItem research/podlasie/grajewo/*.jpg
 
+
+### Grajewo — 20 zdjęć Commons, atrybucja i przegląd kadrów
+Dalej: Import-Csv research/podlasie/grajewo/attribution.csv | Measure-Object
+
