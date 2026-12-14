@@ -7590,3 +7590,6 @@ Następnie: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd too
 
 tile-podlaskie-095-099-s25 — GIS 221 węzłów, 225 krawędzi, 703 obrysy
 Następnie: Get-Content Data/Regions/podlaskie-095-099/roads.graph.json
+
+tile-podlaskie-095-099-s25 — Kontrola Podleśnej zamiast zamkniętej S19, trzy kamery i trzy punkty QA
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-095-099-s25
