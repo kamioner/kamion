@@ -7631,3 +7631,6 @@ Dalej: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md
 - codex-ui-projekt-s25 — odbiór plansz PC i wariantu telefonu, uzupełnienie S23. Dalej: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 
 - codex-ui-projekt-s25 — specyfikacja, 18 kart i raport, 77 testów GIS zaliczonych. Dalej: `Invoke-Item ../../../artifacts/codex-ui-projekt-s25/porownanie.png`.
+
+prep3 81–160: 80 Region, PRG +2805 i 1426, 142 poza PRG częściowo. Rejestr 5 passed.
+Dalej: wgpy.cmd artifacts/codex-podlasie-prep3-s25/index.py

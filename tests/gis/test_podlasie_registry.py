@@ -80,3 +80,20 @@ def test_podlasie_offline_manifests_21_80():
                     assert f["uklad_h"] == "PL-EVRF2007-NH" and f["char_przestrz"] == "1.00 m"
                 else:
                     assert f["kolor"] == "RGB" and f["piksel"] == "0.25"
+
+
+def test_podlasie_cards_81_160():
+    import csv
+    from pathlib import Path
+
+    plan = Path(__file__).parents[2] / "Data/Plans/podlasie-s25/cards81-160.csv"
+    with plan.open(encoding="utf-8-sig") as stream:
+        rows = list(csv.DictReader(stream))
+    assert len({r["id"] for r in rows}) == len(rows) == 80
+    additional = {107: ("2805",), 110: ("2805",), 136: ("1426",)}
+    for card, row in enumerate(rows, 81):
+        tile = REGIONS[row["id"]]
+        assert int(row["card"]) == card and tile.status.endswith(f"karta {card})")
+        assert tile.bbox == tuple(map(int, row["bbox"].split()))
+        assert tile.origin == (tile.bbox[0] + 1024, tile.bbox[1] + 1024)
+        assert tile.powiaty == tuple(row["powiat"].split()) + additional.get(card, ())
