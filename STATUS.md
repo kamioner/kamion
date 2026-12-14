@@ -7584,3 +7584,6 @@ Izolacja i SHA 12 wejść. Dalej wgpy.cmd tools/worldgen/ingest.py --region podl
 
 ## ADR 0430 podlaskie-101-077
 Ingest exit 1 accepted offline index. Dalej wgpy.cmd tools/worldgen/build_region.py --region podlaskie-101-077 --offline-index
+
+## ADR 0430 podlaskie-101-077
+Region offline gotowy. Dalej Get-Content Data/Regions/podlaskie-101-077/roads.graph.json
