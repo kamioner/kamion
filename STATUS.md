@@ -7625,3 +7625,6 @@ Dalej: Get-Content Data/Regions/podlaskie-099-073/roads.graph.json -First 40
 
 podlaskie-099-073 • S19 obie trasy po 6 węzłów, kamery i punkty QA
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-099-073-s25
+
+podlaskie-099-073 • Świat i eksport S19 1038 pkt, dwa alerty poza trasą
+Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
