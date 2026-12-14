@@ -7544,3 +7544,6 @@ Dalej: Get-Content Data/Regions/podlaskie-102-085/roads.graph.json
 
 ## tile-podlaskie-102-085-s25 — Trasa DK19 przez dwa ronda i kamery QA, kontrola czeka na slot
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-102-085 --check-route
+
+## tile-podlaskie-102-085-s25 — ADR 0403, oba kierunki i orto, Deniski 407, Ploski 0
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-102-085 --context --refresh-restrictions
