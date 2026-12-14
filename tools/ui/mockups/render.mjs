@@ -67,4 +67,3 @@ await p.screenshot({path:path.join(out,'mini.png'),fullPage:false})
 await p.setContent('<style>body{margin:0;background:#111;display:grid;grid-template-columns:repeat(2,760px)}img{width:760px}</style>'+['clear-przed','clear-po','overcast-przed','overcast-po',...styles.map(x=>x+'/dialog')].map(f=>'<img src="'+data(f)+'">').join(''))
 await p.screenshot({path:path.join(out,'kontrola.png'),fullPage:true})
 }}finally{await browser.close()}
-

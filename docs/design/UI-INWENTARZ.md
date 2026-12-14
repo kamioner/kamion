@@ -38,7 +38,7 @@ P0 oznacza podstawowy przebieg, P1 uzupełnienia, P2 rezerwę. Priorytet projekt
 |Rozszerzony|Kontrola|obroty, tempomat, retarder, paliwo, czas pracy, osie|zwiń, panel|HudModel, B-312, Brief|0|
 |Kabina|Odczyt przyrządów|klaster, DIN, zegar, GPS|przełącz widok|CabScreens, DinLayout|0|
 |Ostrzeżenia|Reakcja|ABS, hamulec, ciśnienie, odmowa biegu, skrajnia|usuń przyczynę|HudTexts, B-230/326|0|
-|GPS|Prowadzenie|manewr, metry, wieś, objazd|otwórz mapę|MiniMapView, B-436|0|
+|GPS|Prowadzenie|manewr, metry, wieś, ETA, objazd|otwórz mapę|MiniMapView, B-231/436|0|
 |Kamery i lustra|Obserwacja|kabina, zza, cofanie, boki|zmień kamerę, profil|MirrorGlassImage, ADR 0283|0|
 |Telefon|Jazda 20:9|skręt, pedały, bieg|dotknij, przytrzymaj|TouchWidgets|0|
 |Zdarzenia drogowe|Orientacja|kolejka, zator, objazd|czekaj, zmień trasę|D103, B-334/335|0|

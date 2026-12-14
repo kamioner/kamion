@@ -70,4 +70,3 @@ if(page==='telefon')document.body.classList.add('hud')
 document.body.insertAdjacentHTML('beforeend',({telefon,dialog:confirmBox,start,baza:base,oferty:market,mapa:world,kwit:receipt,ustawienia:settings,hud})[page])
 }
 render()
-
