@@ -1,0 +1,163 @@
+16 assets, 80 files, 0 problems
+PBR High: 245 produced files, 245 missing, 0 older than _src, 0 sets not built; 2 files skipped (not produced by build_all with current inputs: asphalt_detail_photo)
+  missing: asphalt_cracks_layer/High/T_asphalt_cracks_layer_Mask.png
+  missing: asphalt_cracks_layer/High/T_asphalt_cracks_layer_Normal.png
+  missing: asphalt_patch/High/T_asphalt_patch_BaseColor.png
+  missing: asphalt_patch/High/T_asphalt_patch_MaskMap.png
+  missing: asphalt_patch/High/T_asphalt_patch_Normal.png
+  missing: asphalt_patch/High/T_asphalt_patch_Var.png
+  missing: asphalt_sma_fresh/High/T_asphalt_sma_fresh_BaseColor.png
+  missing: asphalt_sma_fresh/High/T_asphalt_sma_fresh_MaskMap.png
+  missing: asphalt_sma_fresh/High/T_asphalt_sma_fresh_Normal.png
+  missing: asphalt_sma_fresh/High/T_asphalt_sma_fresh_Var.png
+PBR sets stale for High - running art-source/world/materials/_src/build_all.py
+set asphalt_sma_fresh
+  41.8 s
+set asphalt_worn
+  18.7 s
+set asphalt_patch
+  41.3 s
+set concrete_cast_5m_joints
+  74.2 s
+set concrete_slab_3x1.5
+  52.7 s
+set kerb_concrete_1m
+  25.5 s
+set behaton_i_grey
+  54.8 s
+set paving_20x10_grey
+  34.4 s
+set grass_verge
+  36.3 s
+set gravel_compacted
+  37.8 s
+set oil_stain_alpha
+  13.4 s
+set viaduct_concrete
+  62.4 s
+set fire_station
+  53.1 s
+facade set sandwich_ribbed
+  12.9 s
+facade set sandwich_smooth
+  4.4 s
+facade set cladding_vertical
+  3.9 s
+facade set trapezoid_sheet
+  34.7 s
+facade set concrete_precast
+  35.4 s
+facade set sectional_door
+  3.4 s
+facade set plaster
+  7.6 s
+facade set large_panel_joints
+  41.7 s
+facade set brick
+  25.8 s
+facade set concrete_blocks_split
+  1.7 s
+facade set concrete_panels_wall
+  4.2 s
+facade set concrete_panels_putry
+  2.3 s
+facade set retaining_wall_cast
+  46.8 s
+facade set roof_metal_tile
+  1.0 s
+facade set curtain_folds
+  9.4 s
+facade set container_corrugation
+  3.3 s
+facade set barrier_galv
+  0.9 s
+facade set noise_cassette
+  5.5 s
+facade set concrete_fence_panel
+  2.7 s
+facade set hedge_foliage
+  0.7 s
+facade set soil_bed
+  1.0 s
+facade set car_grime_clean
+  2.2 s
+facade set car_grime
+  1.9 s
+facade set box_panel
+  1.8 s
+facade set log_whitewash
+  3.6 s
+facade set fieldstone
+  1.7 s
+facade set wood_shingles
+  5.0 s
+facade set boards_painted
+  8.4 s
+facade set roof_tiles
+  13.2 s
+facade set roof_tiles_old
+  14.1 s
+facade set roof_karpiowka
+  8.2 s
+facade set roof_zakladkowa
+  7.5 s
+building set facade_atlas
+  57.4 s
+building set facade_far
+  13.3 s
+building set fence_concrete
+  31.8 s
+building set sett_lattice_tykocin
+  29.8 s
+building set sett_rows_tint
+  6.9 s
+building set granite_honed_tint
+  5.3 s
+building set sandstone_weathered_tint
+  5.2 s
+building set bronze_cast_tint
+  5.7 s
+scan-only set sidewalk_slab_35
+scan-only set sett_granite
+scan-only set cobble_fieldstone
+scan-only set asphalt_tint
+scan-only set paving_20x10_tint
+scan-only set wood_siding
+scan-only set bark_pine
+Traceback (most recent call last):
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\PIL\ImageFile.py", line 669, in _save
+    fh = fp.fileno()
+         ^^^^^^^^^
+AttributeError: '_idat' object has no attribute 'fileno'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-dojlidy-izabelin-s25\artifacts\odbior-bialystok-dojlidy-izabelin-s25\offline\art-source\world\materials\_src\build_all.py", line 482, in <module>
+    sys.exit(main() or 0)
+             ^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-dojlidy-izabelin-s25\artifacts\odbior-bialystok-dojlidy-izabelin-s25\offline\art-source\world\materials\_src\build_all.py", line 423, in main
+    info = K.write_set(s, OUT, tiers=TIERS_SEL)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-dojlidy-izabelin-s25\artifacts\odbior-bialystok-dojlidy-izabelin-s25\offline\art-source\world\materials\_src\pbrkit.py", line 273, in write_set
+    save_png(d / f"{base}_Var.png", var4, "RGBA")
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-dojlidy-izabelin-s25\artifacts\odbior-bialystok-dojlidy-izabelin-s25\offline\art-source\world\materials\_src\pbrkit.py", line 188, in save_png
+    Image.fromarray(a, mode).save(path, compress_level=7)
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\PIL\Image.py", line 2712, in save
+    save_handler(self, fp, filename)
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\PIL\PngImagePlugin.py", line 1560, in _save
+    ImageFile._save(
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\PIL\ImageFile.py", line 673, in _save
+    _encode_tile(im, fp, tile, bufsize, None, exc)
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\PIL\ImageFile.py", line 700, in _encode_tile
+    fp.write(data)
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\PIL\PngImagePlugin.py", line 1165, in write
+    self.chunk(self.fp, b"IDAT", data)
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\PIL\PngImagePlugin.py", line 1152, in putchunk
+    fp.write(byte_data)
+OSError: [Errno 28] No space left on device
+Exception: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-dojlidy-izabelin-s25\artifacts\odbior-bialystok-dojlidy-izabelin-s25\offline\scripts\import-region.ps1:75
+Line |
+  75 |  … ($LASTEXITCODE -ne 0) { throw "build_all.py failed ($LASTEXITCODE)" }
+     |                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | build_all.py failed (1)
