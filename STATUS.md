@@ -7541,3 +7541,5 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 - 2026-12-14 podlaskie-103-086 ADR 0401 build_region offline OK. Dalej wgpy.cmd -m json.tool Data/Regions/podlaskie-103-086/roads.graph.json
 
 - 2026-12-14 podlaskie-103-086 ADR 0401 Końce DK19 i pięć punktów QA. Dalej po heavy wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-103-086 --check-route
+
+- 2026-12-14 podlaskie-103-086 ADR 0401 Orto i szwy źródłowe zgodne, Wojszki 48 i Ploski 11 w tym Koszarka 10. Dalej po heavy wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-103-086 --check-route
