@@ -7616,3 +7616,6 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 
 tile-podlaskie-093-064-s25 Staging prywatny, 12 SHA OK, ADR 0451
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-093-064
+
+tile-podlaskie-093-064-s25 Region offline OK, NMT 161.83-179.35 m, 0 brakow
+Dalej: Get-Content Data/Regions/podlaskie-093-064/roads.graph.json
