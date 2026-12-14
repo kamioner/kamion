@@ -7619,3 +7619,6 @@ Staging prywatny i SHA wejść. Dalej `cmd /c C:\Users\matma\Documents\Claude\ka
 
 ### ADR 0442 podlaskie-097-069 2026-12-14T19:04:24
 GIS offline z NMT 2025. Dalej `Get-Content Data/Regions/podlaskie-097-069/roads.graph.json`
+
+### ADR 0442 podlaskie-097-069 2026-12-14T20:53:26
+Trasa lokalna N-S 7 węzłów i punkty QA. Dalej `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-097-069-s25`
