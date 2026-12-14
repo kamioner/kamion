@@ -7587,3 +7587,6 @@ Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/Wave16ManifestLo
 
 B-319: Trzy próby PlayMode na placu B-319
 Następny krok: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+
+B-319: Uzupełniono ucięty zapis scenariuszy i asercji
+Następny krok: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
