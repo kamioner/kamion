@@ -7584,3 +7584,6 @@ Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 
 tile-podlaskie-101-083-s25 — Ingest exit 1, zaakceptowany indeks offline
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-101-083 --offline-index
+
+tile-podlaskie-101-083-s25 — build_region offline 94,50 s, graf i rastry
+Następnie: Get-Content Data/Regions/podlaskie-101-083/roads.graph.json -Raw | ConvertFrom-Json | Select-Object -ExpandProperty edges | Group-Object highway
