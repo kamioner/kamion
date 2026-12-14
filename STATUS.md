@@ -7661,3 +7661,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
 
 B-515. Budżety GIS 77/77 zielone
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g20-odczyt-s25
+
+B-515. EditMode B-515 4/4, pełny zestaw 7 błędów, raport i XML w artifacts/codex-g20-odczyt-s25
+Dalej: Get-Content artifacts/codex-g20-odczyt-s25/WYNIKI.md
