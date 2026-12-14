@@ -325,7 +325,10 @@ def plan_pair(e: End, x: End, neighbour: str | None = None) -> Taper | None:
     vx, vy = x.xy[0] - e.xy[0], x.xy[1] - e.xy[1]
     dlat = (vx * nx + vy * ny) / nn
     shift, offset = (0.0, 0.0), 0.0
-    if abs(dlat) >= MIN_STEP_M:
+    # Equal D94 offsets on a bend can cancel in the projection onto
+    # the mean normal. At an identical graph cut the whole gap is real.
+    shared_cut = e.boundary_xy is not None and e.boundary_xy == x.boundary_xy
+    if abs(dlat) >= MIN_STEP_M or (shared_cut and math.hypot(vx, vy) >= MIN_STEP_M):
         offset = math.hypot(vx, vy)
         shift = (0.5 * vx, 0.5 * vy)
         step += offset               # both carriageway edges move with the axis: upper bound of the edge step

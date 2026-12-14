@@ -55,8 +55,73 @@ def test_sheet_product(tmp_path, required, declared):
     assert f"oczekiwano product={required}" in result.stderr
 
 
+@pytest.mark.parametrize("declared", ["gugik-bdot10k-2002", "gugik-bdot10k-2001", None])
+def test_package_manifest_id(tmp_path, declared):
+    prepare_plan(tmp_path)
+    expected = "gugik-bdot10k-2002"
+    path = tmp_path / "Data/SourceManifests" / f"{expected}.json"
+    data = json.loads(path.read_text())
+    if declared is None:
+        del data["id"]
+    else:
+        data["id"] = declared
+    path.write_text(json.dumps(data))
+
+    result = check_plan(tmp_path)
+    if declared == expected:
+        assert result.returncode == 0, result.stderr
+    else:
+        assert result.returncode != 0
+        assert f"oczekiwano id={expected}" in result.stderr
+        assert f"odczytano id={declared or '<brak>'}" in result.stderr
+
+
+@pytest.mark.parametrize("suffix", ["", "+", "\n", "\r\n"], ids=["valid", "plus", "LF", "CRLF"])
+def test_raw_path_end(tmp_path, suffix):
+    sample = tmp_path / prepare_plan(tmp_path)
+    sample.with_name("test.zip").write_bytes(sample.read_bytes())
+    manifest = tmp_path / "Data/SourceManifests/osm-geofabrik-podlaskie.json"
+    record = json.loads(manifest.read_text())
+    record["local_path"] = "Data/raw/osm/test.zip" + suffix
+    manifest.write_text(json.dumps(record))
+
+    result = check_plan(tmp_path)
+    if suffix:
+        assert result.returncode != 0
+        assert "rekord stagingu: Data/raw/osm/test.zip" in result.stderr
+    else:
+        assert result.returncode == 0, result.stderr
+
+
+@pytest.mark.parametrize("declared", ["test", "monki", None])
+def test_nmt_fallback_region(tmp_path, declared):
+    prepare_plan(tmp_path)
+    region = tmp_path / "Data/Regions/test"
+    region.mkdir(parents=True)
+    manifest = "gugik-nmt-test-gap-fill"
+    (region / "sources.authored.json").write_text(json.dumps({"pins": {"nmt_fallback_manifest": manifest}}))
+    rel = "Data/raw/gugik/fill.bin"
+    (tmp_path / rel).parent.mkdir()
+    (tmp_path / rel).write_bytes(b"F")
+    record = dict(local_path=rel, sha256=hashlib.sha256(b"F").hexdigest(), size_bytes=1)
+    data = {"product": "NMT", "files": [record]}
+    if declared is not None:
+        data["region"] = declared
+    (tmp_path / "Data/SourceManifests" / f"{manifest}.json").write_text(json.dumps(data))
+
+    result = check_plan(tmp_path)
+    if declared == "test":
+        assert result.returncode == 0, result.stderr
+        summary = json.loads(result.stdout)
+        assert (summary["Files"], summary["Bytes"]) == (2, 2)
+    else:
+        assert result.returncode != 0
+        assert "oczekiwano region=test" in result.stderr
+        assert f"odczytano region={declared or '<brak>'}" in result.stderr
+
+
 def prepare_plan(tmp_path, sizes=(1, 1), valid_sha=True):
-    (tmp_path / "approved.csv").write_text("region,teryt,paczka\ntest,01,test\n")
+    (tmp_path / "approved.csv").write_text("region,teryt,paczka\ntest,2002,bdot10k\n")
     scripts = tmp_path / "scripts"
     scripts.mkdir()
     (scripts / "worktree-paths.ps1").write_text("function Get-RegisteredWorktreePaths($Repo) { $Repo }")
@@ -69,7 +134,7 @@ def prepare_plan(tmp_path, sizes=(1, 1), valid_sha=True):
     sha = hashlib.sha256(sample.read_bytes() if valid_sha else b"!").hexdigest()
     record = dict(local_path=rel, sha256=sha, size_bytes=1, godlo="A")
     (tmp_path / "queue.csv").write_text("tile\ntest\n")
-    (tmp_path / "paczki-powiatowe.csv").write_text("region,status,paczka,teryt\ntest,LOKALNIE,test,01\n")
+    (tmp_path / "paczki-powiatowe.csv").write_text("region,status,paczka,teryt\ntest,LOKALNIE,bdot10k,2002\n")
     (tmp_path / "arkusze.csv").write_text(
         "region,produkt,godło_1_5000,status\ntest,NMT,A,LOKALNIE\ntest,ORTO,A,LOKALNIE\n", encoding="utf-8"
     )
@@ -81,7 +146,8 @@ def prepare_plan(tmp_path, sizes=(1, 1), valid_sha=True):
         data = {"product": product.upper(), "files": [dict(record, size_bytes=size)]}
         (catalog / f"{manifest}.json").write_text(json.dumps(data))
     (tmp_path / "cache.csv").write_text("\n".join(pins))
-    (catalog / "gugik-test-01.json").write_text(json.dumps({"files": [record]}))
+    package = "gugik-bdot10k-2002"
+    (catalog / f"{package}.json").write_text(json.dumps({"id": package, "files": [record]}))
     (catalog / "osm-geofabrik-podlaskie.json").write_text(json.dumps(record))
 
     return rel
@@ -149,12 +215,13 @@ def check_county_packages(tmp_path, region, pairs, removed, missing=None):
         path.write_text(json.dumps(data))
     (tmp_path / "arkusze.csv").write_text("\n".join(rows), encoding="utf-8")
     (tmp_path / "cache.csv").write_text("\n".join(pins))
-    sample = (catalog / "gugik-test-01.json").read_bytes()
+    sample = json.loads((catalog / "gugik-bdot10k-2002.json").read_text())
     rows = ["region,teryt,paczka,status"]
     for code, name in pairs:
         if (code, name) != removed:
             rows.append(f"{region},{code},{name},LOKALNIE")
-            (catalog / f"gugik-{name}-{code}.json").write_bytes(sample)
+            package = f"gugik-{name}-{code}"
+            (catalog / f"{package}.json").write_text(json.dumps(dict(sample, id=package)))
     (tmp_path / "paczki-powiatowe.csv").write_text("\n".join(rows))
     result = check_plan(tmp_path, region)
     if missing:
