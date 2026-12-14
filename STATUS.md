@@ -7572,3 +7572,6 @@ Następny krok: Import-Csv artifacts/codex-podlasie-karty2-s25/etap-2b.csv
 
 Cztery zestawy GIS przez wgpy.cmd, 77 zaliczonych w 153,52 s. Log w artifacts/codex-podlasie-karty3-s25/testy.log.
 Następny krok: Get-Content artifacts/codex-podlasie-plan-s25/bdot.py
+
+Wygenerowano 80 kart 81–160, indeks, wykaz 227 godeł i tabelę SIMC. Sprawdzono algorytm godeł na kartach 21–80.
+Następny krok: Get-ChildItem artifacts/codex-podlasie-karty3-s25/zadania -Recurse -Filter task.md | Measure-Object
