@@ -1,0 +1,14 @@
+# S24 · Z Białegostoku przez Tykocin i dalej po Podlasiu
+
+Cel na PC to dowieźć ładunek z tej samej kabiny mimo zmian regionu, pory dnia i ruchu. Najpierw sprawdzić, czy po wyborze trasy da się przygotować drogę przed zestawem. Potem połączyć jazdę z rachunkiem firmy. Poniżej propozycje, bez deklaracji wdrożenia.
+
+## Podstawa i granice odbioru
+
+- [Wizja](../01_WIZJA_I_ZAKRES.md), [etapy](../03_ETAPY_I_BRAMKI.md) i [architektura](../10_ARCHITEKTURA_I_DLC.md). Etapy 1–2 sprawdzamy na torze, 5 na placu, 6–7 na grafie Białystok–S8–DW671–Tykocin. Dla 9+ podstawiamy graf całego Podlasia z odnogami do wsi i miasteczek. Stałe ID i globalne współrzędne double, regiony z lokalnego buildu. Przejazd po makiecie nie dowodzi pokrycia mapy.
+- [Decyzje](../11_DECYZJE_WLASCICIELA.md) D56, D73–74, D98, D102–103. D102 rozstrzyga wcześniejsze pytania B-322–325 i B-333. PLN, stała cena paliwa z danych, próg 3 opłaconych dostaw klienta z danych, firma na profil, północ symulacji. D103 otwiera próby ruchu. Dalszy zakres według [planu AI](../design/RUCH-AI.md) na polecenie lidera, bez pieszych i zaparkowanych aut. Wydanie ruchu w regionach wymaga osobnego odbioru.
+- [System UI](../design/UI-SYSTEM.md), [inwentarz](../design/UI-INWENTARZ.md) i [HUD PC](../design/HUD-MENU-PC-0283.md). Puls jest rekomendacją. Wybór wyglądu pozostaje u właściciela. Stosować istniejące tokeny, polskie teksty, oddzielić sygnały pojazdu od motywu.
+- Stan 19e45841d. W WorldStreamer są Init, SetRouteLinks i asynchroniczne ładowanie. BranchDemand rozróżnia rewizje, PortalReserve mierzy zapas. P1 z `artifacts/codex-petla-maczka-s25/WYNIKI.md` podaje dla Maczka fazę load 120773 ms od S8 i 1336 ms od Tykocina. Przyczyna UNVERIFIED. Estymacja pamięci nie określa czasu odczytu. ADR 0235 i projekt ADR 0288 wyznaczają model próby.
+- DeliveryLedger.Delivery przechowuje Id, DefinitionId i opcjonalne Payment. PaidClients rozdziela klientów i osierocone wpisy. Nie odtwarzać czasu ani ceny z bieżących ustawień. W Gameplay/Traffic są TrafficTick, TrafficProfiles, FollowingController i BayQueue. Przed AI-05 sprawdzić integrację AI-04, brak TrafficRoute.cs w migawce.
+- Ścieżki względem `game/Assets/_Project/`. Znak + oznacza nowy plik. W pierwszej serii istniejący plik jest punktem odniesienia tylko do odczytu. S/M/L to WORKING_VALUE dla pojedynczej reguły, współpracy modułów lub integracji runtime. „Nie” dotyczy opisanej próby. „Tak” zatrzymuje wdrożenie do rozstrzygnięcia wskazanego pytania.
+- Domyślnie EditMode na danych w pamięci, Unity oznacza PlayMode na generowanej scenie bez importu. Przy obrazie obejrzeć PNG przed i po High clear i overcast, również z fotela. Parametry prób i ładunki WORKING_VALUE, adresy, bramy i przejezdność UNVERIFIED. Nazwy firm wyłącznie fikcyjne. Wydajność PC ocenia dopiero player według ADR 0266.
+
