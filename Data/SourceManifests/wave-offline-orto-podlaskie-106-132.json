@@ -1,0 +1,41 @@
+{
+  "provider": "Główny Urząd Geodezji i Kartografii",
+  "license": "GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)",
+  "license_status": "LEGAL_REVIEW_REQUIRED (statutory basis cited from secondary sources, not from ISAP text)",
+  "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)",
+  "crs": "EPSG:2180 (PL-1992)",
+  "id": "wave-offline-orto-podlaskie-106-132",
+  "region": "podlaskie-106-132",
+  "product": "ORTO",
+  "index_service": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WFS/Skorowidze",
+  "files": [
+    {
+      "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81427/81427_1394686_N-34-83-D-d-1-1.tif",
+      "godlo": "N-34-83-D-d-1-1",
+      "akt_data": "2024-05-26",
+      "akt_rok": "2024",
+      "piksel": "0.25",
+      "kolor": "RGB",
+      "uklad_xy": "PL-1992",
+      "dt_pzgik": "2025-04-09",
+      "local_path": "Data/raw/gugik/podlasie-s25/81427_1394686_N-34-83-D-d-1-1.tif",
+      "sha256": "67602a5e28ba8ea4826705d5b55f24ad3368e06257815472a68eded3a5a20a8e",
+      "size_bytes": 41231884,
+      "downloaded_utc": "2026-12-14T21:08:52+00:00"
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81427/81427_1394687_N-34-83-D-d-1-2.tif",
+      "godlo": "N-34-83-D-d-1-2",
+      "akt_data": "2024-05-26",
+      "akt_rok": "2024",
+      "piksel": "0.25",
+      "kolor": "RGB",
+      "uklad_xy": "PL-1992",
+      "dt_pzgik": "2025-04-09",
+      "local_path": "Data/raw/gugik/podlasie-s25/81427_1394687_N-34-83-D-d-1-2.tif",
+      "sha256": "ca03cceb86a94d7f6d977f8e826dd864c24c6ef1158c2068c14d5e982016e79c",
+      "size_bytes": 37492272,
+      "downloaded_utc": "2026-12-14T21:09:00+00:00"
+    }
+  ]
+}

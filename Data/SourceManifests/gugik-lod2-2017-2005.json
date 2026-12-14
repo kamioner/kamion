@@ -1,0 +1,32 @@
+{
+  "id": "gugik-lod2-2017-2005",
+  "name": "GUGiK 3D building models LoD2 (state 2017), powiat 2005",
+  "provider": "Główny Urząd Geodezji i Kartografii",
+  "product": "Budynki3D LoD2",
+  "region": "powiat 2005",
+  "index_service": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/FOTO/WMS/ModeleBudynkow3D (layer Modele_3D_budynkow_LoD2_2017)",
+  "format": "CityGML 2.0 in ZIP",
+  "crs": "EPSG:2180 + PL-KRON86-NH heights (srsName urn:ogc:def:crs,crs:EPSG::2180,crs:PL-KRON86-NH in files)",
+  "license": "CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: 'dostępne bezpłatnie i możliwe do dowolnego wykorzystania'",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode.pl",
+  "license_status": "VERIFIED_FROM_PROVIDER_UI (attribution required by CC BY 4.0)",
+  "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0",
+  "used_by": [
+    "podlaskie-115-078",
+    "podlaskie-115-079",
+    "podlaskie-115-077",
+    "podlaskie-116-079",
+    "podlaskie-107-069",
+    "podlaskie-113-087"
+  ],
+  "in_git": false,
+  "files": [
+    {
+      "url": "https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD2/2005_gml.zip",
+      "local_path": "Data/raw/gugik/lod2-2017-2005/2005_lod2_gml.zip",
+      "sha256": "3f28a430f0379182c79a57e24acfd357164c16b6ccca26d44a78f3a9b64c914e",
+      "size_bytes": 17886783,
+      "downloaded_utc": "2026-12-14T20:30:18+00:00"
+    }
+  ]
+}
