@@ -7587,3 +7587,6 @@ Ingest exit 1 accepted offline index. Dalej wgpy.cmd tools/worldgen/build_region
 
 ## ADR 0430 podlaskie-101-077
 Region offline gotowy. Dalej Get-Content Data/Regions/podlaskie-101-077/roads.graph.json
+
+## ADR 0430 podlaskie-101-077
+Trasa N-W i cztery punkty QA. Dalej pwsh scripts/unity-slot.ps1 -Status -Pool heavy
