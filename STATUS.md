@@ -7661,3 +7661,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 B-504 — GIS 77/77. Po PHONE_RUN i zajęciu heavy, zwolnienie w finally.
 Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-504 — EditMode 5/5 nowych, ogółem 2167 zaliczonych, 189 pominiętych, 7 niepowodzeń. Slot zwolniony. Unity zostawiło nieśledzone .meta trasy Antoniuk.
+Dalej dla lidera: Get-Content artifacts/g20-ponowienia-s25/WYNIKI.md
