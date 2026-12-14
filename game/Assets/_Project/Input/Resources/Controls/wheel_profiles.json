@@ -32,7 +32,7 @@
       "productIds": [49743],
       "productContains": "G29",
       "deviceRangeDeg": 900,
-      "defaultRangeDeg": 540,
+      "defaultRangeDeg": 900,
       "steer":    { "control": "stick/x", "calibration": { "rawMin": -1, "rawMax": 1, "rawCentre": 0, "invert": false, "deadZoneLow": 0.0, "deadZoneHigh": 0.0 }, "calibrated": false, "expectedSpan": 1 },
       "throttle": { "control": "stick/y", "calibration": { "rawMin": 1, "rawMax": -1, "rawCentre": 1, "invert": false, "deadZoneLow": 0.03, "deadZoneHigh": 0.02 }, "calibrated": false, "expectedSpan": 1 },
       "brake":    { "control": "rz",      "calibration": { "rawMin": 1, "rawMax": -1, "rawCentre": 1, "invert": false, "deadZoneLow": 0.03, "deadZoneHigh": 0.02 }, "calibrated": false, "expectedSpan": 1 },
@@ -45,6 +45,10 @@
       "paddleUp": "button5",
       "paddleDown": "button6",
       "buttons": [
+        { "action": "SignalLeft", "control": "hat/left" },
+        { "action": "SignalRight", "control": "hat/right" },
+        { "action": "RetarderMore", "control": "hat/up" },
+        { "action": "RetarderLess", "control": "hat/down" },
         { "action": "RangeToggle", "control": "button7" },
         { "action": "ParkingBrake", "control": "button1" },
         { "action": "RetarderMore", "control": "button2" },
@@ -61,7 +65,7 @@
       "productIds": [49762],
       "productContains": "G920",
       "deviceRangeDeg": 900,
-      "defaultRangeDeg": 540,
+      "defaultRangeDeg": 900,
       "steer":    { "control": "stick/x", "calibration": { "rawMin": -1, "rawMax": 1, "rawCentre": 0, "invert": false, "deadZoneLow": 0.0, "deadZoneHigh": 0.0 }, "calibrated": false, "expectedSpan": 1 },
       "throttle": { "control": "stick/y", "calibration": { "rawMin": 1, "rawMax": -1, "rawCentre": 1, "invert": false, "deadZoneLow": 0.03, "deadZoneHigh": 0.02 }, "calibrated": false, "expectedSpan": 1 },
       "brake":    { "control": "rz",      "calibration": { "rawMin": 1, "rawMax": -1, "rawCentre": 1, "invert": false, "deadZoneLow": 0.03, "deadZoneHigh": 0.02 }, "calibrated": false, "expectedSpan": 1 },
@@ -73,7 +77,11 @@
       "shifterRange": "",
       "paddleUp": "button5",
       "paddleDown": "button6",
-      "buttons": [ { "action": "RangeToggle", "control": "button7" } ],
+      "buttons": [
+        { "action": "SignalLeft", "control": "hat/left" },
+        { "action": "SignalRight", "control": "hat/right" },
+        { "action": "RetarderMore", "control": "hat/up" },
+        { "action": "RetarderLess", "control": "hat/down" }, { "action": "RangeToggle", "control": "button7" } ],
       "forceFeedback": true
     },
     {

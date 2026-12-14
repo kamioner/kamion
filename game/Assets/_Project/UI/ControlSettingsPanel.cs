@@ -129,6 +129,13 @@ namespace Game.UI
         }
 
         PedalPreview m_Preview;
+        WheelSettings m_Wheel;
+        void SaveWheel()
+        {
+            m_Wheel.Save();
+            m_Preview?.Dispose();
+            m_Preview = null;
+        }
         Text m_Gas, m_Brake, m_Clutch;
 
         void OnDisable()
@@ -140,7 +147,7 @@ namespace Game.UI
         void RefreshPedals()
         {
             if (!m_View.Desktop) return;
-            m_Preview ??= new PedalPreview(WheelSettings.Load(), WheelProfiles.LoadDefault());
+            m_Preview ??= new PedalPreview(m_Wheel ??= WheelSettings.Load(), WheelProfiles.LoadDefault());
             m_Preview.Read(out var gas, out var brake, out var clutch);
             Show(m_Gas, gas);
             Show(m_Brake, brake);
@@ -260,6 +267,26 @@ namespace Game.UI
                     UiPreferences.HudScale = Step(UiPreferences.HudScale, d, 0.1f, HudScaleModel.UserScaleMin, HudScaleModel.UserScaleMax);
                     Game.UI.Settings.PcSettingsRuntime.NoteHudScaleChanged(UiPreferences.HudScale);   // ADR 0270 file follows (review #136 P2-1)
                 });
+            if (m_View.Desktop)
+            {
+                var w = m_Wheel ??= WheelSettings.Load();
+                float Range(float v) => v > 0 ? v : 900f;
+                Stepper(content, left, ref y, "Obrót urządzenia", () => F0(Range(w.hardwareRangeDeg)) + "°",
+                    d => { w.hardwareRangeDeg = Step(Range(w.hardwareRangeDeg), d, 30f, 270f, 900f); SaveWheel(); });
+                Stepper(content, left, ref y, "Opór końcowy", () => F0(Range(w.rangeDeg)) + "°",
+                    d => { w.rangeDeg = Step(Range(w.rangeDeg), d, 30f, 270f, 900f); SaveWheel(); });
+                Stepper(content, left, ref y, "Luz na środku", () => Pct(w.centreDead),
+                    d => { w.centreDead = Step(w.centreDead, d, .01f, 0, .3f); SaveWheel(); });
+                Stepper(content, left, ref y, "Luz pedałów", () => Pct(w.pedalDead),
+                    d => { w.pedalDead = Step(w.pedalDead, d, .01f, 0, .3f); SaveWheel(); });
+                Segment(content, left, ref y, "Pedały", "liniowe", "progres.", () => w.progressive, v => { w.progressive = v; SaveWheel(); });
+                Segment(content, left, ref y, "Osie pedałów", "auto", "wspólna", () => w.combinedAxis, v => { w.combinedAxis = v; SaveWheel(); });
+                Segment(content, left, ref y, "Oś wspólna", "zwykła", "odwr.", () => w.swapCombined, v => { w.swapCombined = v; SaveWheel(); });
+                Stepper(content, left, ref y, "Limit siły", () => Pct(w.forceFeedback.maxOutput),
+                    d => { w.forceFeedback.maxOutput = Step(w.forceFeedback.maxOutput, d, .05f, 0, 1); SaveWheel(); });
+                Stepper(content, left, ref y, "Wspomaganie", () => Pct(w.forceFeedback.powerAssist),
+                    d => { w.forceFeedback.powerAssist = Step(w.forceFeedback.powerAssist, d, .01f, 0, .99f); SaveWheel(); });
+            }
             float leftEnd = y;
 
             // Right column (or continued below in one column): gyro + camera

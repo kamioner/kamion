@@ -91,7 +91,9 @@ namespace Game.Controls
                 throttle = new Pedal(d, profile.throttle, saved?.hasThrottle == true ? saved.throttle : null);
                 brake = new Pedal(d, profile.brake, saved?.hasBrake == true ? saved.brake : null);
                 clutch = new Pedal(d, profile.clutch, saved?.hasClutch == true ? saved.clutch : null);
-                combined = profile.combinedPedals ? Resolve(d, profile.combined) : null;
+                var gasAxis = Resolve(d, profile.throttle);
+                combined = settings.Shared(profile, gasAxis, Resolve(d, profile.brake))
+                    ? Resolve(d, profile.combined) ?? gasAxis : null;
                 combinedCalibration = profile.combined?.calibration ?? new AxisCalibration();
                 return;
             }
@@ -103,16 +105,17 @@ namespace Game.Controls
             if (!settings.enabled) return;
             if (dirty || (device != null && !device.added)) Bind();
             if (device == null || !device.enabled) return;
-            clutchPedal = clutch.Read(sample);
+            float? Shape(float? value) => value.HasValue ? settings.Shape(value.Value) : (float?)null;
+            clutchPedal = Shape(clutch.Read(sample));
             if (combined == null)
             {
-                gas = throttle.Read(sample);
-                serviceBrake = brake.Read(sample);
+                gas = Shape(throttle.Read(sample));
+                serviceBrake = Shape(brake.Read(sample));
                 return;
             }
             WheelAxisMath.SplitCombined(sample(combined), combinedCalibration, out float t, out float b);
-            gas = t;
-            serviceBrake = b;
+            gas = settings.Shape(settings.swapCombined ? b : t);
+            serviceBrake = settings.Shape(settings.swapCombined ? t : b);
         }
     }
 

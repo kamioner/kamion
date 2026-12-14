@@ -403,7 +403,7 @@ namespace Game.Gameplay
         void OpenControlSettings()
         {
             if (m_SettingsPanel != null) return;
-            m_SettingsPanel = ControlSettingsPanel.Create(null, Controls, ApplyControls, null, Gyro.Calibrate);
+            m_SettingsPanel = ControlSettingsPanel.Create(null, Controls, ApplyControls, PcWheel.Load, Gyro.Calibrate);
             m_SettingsPanel.transform.SetParent(transform, false);
         }
 

@@ -24,7 +24,7 @@ namespace Game.Controls
         /// <summary>The matched device (null = none connected).</summary>
         public InputDevice Device { get; private set; }
         public WheelDeviceProfile Profile { get; private set; }
-        public bool Connected => Device != null && Device.added;
+        public bool Connected => Device != null && Device.added && Device.enabled;
 
         /// <summary>Physical wheel angle [deg], positive = clockwise; rate [deg/s] (for force feedback).</summary>
         public float DeviceDeg { get; private set; }
@@ -88,7 +88,7 @@ namespace Game.Controls
             if (!m_Subscribed) { InputSystem.onDeviceChange += OnDeviceChange; m_Subscribed = true; }   // not in the ctor (MonoBehaviour field init)
             if (!Settings.enabled) { if (Device != null) Release(); Idle(ref intent); return; }
             if (m_DevicesDirty || (Device != null && !Device.added)) { m_DevicesDirty = false; FindDevice(); }
-            if (Device == null || m_Steer == null) { Idle(ref intent); return; }
+            if (!Connected || m_Steer == null) { Idle(ref intent); return; }
 
             CabLockDeg = fb.HandwheelLockDeg > 0f ? fb.HandwheelLockDeg : 800f;   // 800 = SteeringFeel.fallbackLockDeg
 
@@ -97,6 +97,7 @@ namespace Game.Controls
             float norm;
             if (m_SteerCalibrated) norm = WheelAxisMath.Steer(RawSteer, m_SteerCal);
             else norm = m_AutoSteer.Value(RawSteer, m_SteerCal.invert, m_SteerCal.deadZoneLow);   // first reading = centre
+            norm = Math.Sign(norm) * WheelAxisMath.PedalDeadZones(Math.Abs(norm), Settings.centreDead, 0f);
             DeviceDeg = WheelSteeringMap.DeviceDeg(norm, DeviceRangeDeg);
             if (m_HasPrevDeg && dt > 1e-5f) DeviceRateDegS = (DeviceDeg - m_PrevDeg) / dt;
             m_PrevDeg = DeviceDeg; m_HasPrevDeg = true;
@@ -106,10 +107,10 @@ namespace Game.Controls
             intent.DirectSteer = true;
 
             // Pedals.
-            if (Profile.combinedPedals && m_Combined != null)
+            if (m_Combined != null)
             {
                 WheelAxisMath.SplitCombined(m_Combined.ReadValue(), m_CombinedCal, out float t, out float b);
-                intent.Throttle = t; intent.Brake = b;
+                intent.Throttle = Settings.swapCombined ? b : t; intent.Brake = Settings.swapCombined ? t : b;
             }
             else
             {
@@ -117,6 +118,10 @@ namespace Game.Controls
                 intent.Brake = Pedal(m_Brake, m_BrakeCal, m_BrakeCalibrated, ref m_AutoBrake, out float rb); RawBrake = rb;
             }
             intent.Clutch = Pedal(m_Clutch, m_ClutchCal, m_ClutchCalibrated, ref m_AutoClutch, out float rc); RawClutch = rc;
+
+            intent.Throttle = Settings.Shape(intent.Throttle);
+            intent.Brake = Settings.Shape(intent.Brake);
+            intent.Clutch = Settings.Shape(intent.Clutch);
 
             // Paddles (edge 0, 1), mapped buttons (2..).
             if (m_Edges.Pressed(0, IsDown(m_PaddleUp))) intent.ShiftDelta += 1;
@@ -219,7 +224,7 @@ namespace Game.Controls
         }
 
         /// <summary>USB vendor/product id from the HID descriptor JSON (0 when not a HID device or unreadable).</summary>
-        static void ReadIds(InputDevice d, out int vid, out int pid)
+        internal static void ReadIds(InputDevice d, out int vid, out int pid)
         {
             vid = pid = 0;
             var caps = d.description.capabilities;
@@ -238,14 +243,14 @@ namespace Game.Controls
             if (steer == null) return false;
             Device = d; Profile = p; m_Steer = steer;
             var rec = Settings.CalibrationFor(p.id);
-            DeviceRangeDeg = rec != null && rec.deviceRangeDeg > 0f ? rec.deviceRangeDeg : p.deviceRangeDeg;
+            DeviceRangeDeg = Settings.hardwareRangeDeg > 0 ? Settings.hardwareRangeDeg : rec != null && rec.deviceRangeDeg > 0f ? rec.deviceRangeDeg : p.deviceRangeDeg;
             RangeDeg = WheelSteeringMap.ClampRange(Settings.rangeDeg > 0f ? Settings.rangeDeg : p.defaultRangeDeg, DeviceRangeDeg);
 
             m_SteerCal = Pick(p.steer, rec != null && rec.hasSteer ? rec.steer : null, out m_SteerCalibrated);
             m_Throttle = Axis(d, p.throttle); m_ThrottleCal = Pick(p.throttle, rec != null && rec.hasThrottle ? rec.throttle : null, out m_ThrottleCalibrated);
             m_Brake = Axis(d, p.brake); m_BrakeCal = Pick(p.brake, rec != null && rec.hasBrake ? rec.brake : null, out m_BrakeCalibrated);
             m_Clutch = Axis(d, p.clutch); m_ClutchCal = Pick(p.clutch, rec != null && rec.hasClutch ? rec.clutch : null, out m_ClutchCalibrated);
-            m_Combined = p.combinedPedals ? Axis(d, p.combined) : null; m_CombinedCal = p.combined?.calibration ?? new AxisCalibration();
+            m_Combined = Settings.Shared(p, m_Throttle, m_Brake) ? Axis(d, p.combined) ?? m_Throttle : null; m_CombinedCal = p.combined?.calibration ?? new AxisCalibration();
             m_AutoSteer = AutoSteer.Create(p.steer.expectedSpan);
             m_AutoThrottle = AutoPedal.Create(p.throttle?.expectedSpan ?? 1f);
             m_AutoBrake = AutoPedal.Create(p.brake?.expectedSpan ?? 1f);
@@ -278,6 +283,7 @@ namespace Game.Controls
             => b == null || string.IsNullOrEmpty(b.control) ? null : d.TryGetChildControl<AxisControl>(b.control);
 
         static ButtonControl Button(InputDevice d, string path)
-            => string.IsNullOrEmpty(path) ? null : d.TryGetChildControl<ButtonControl>(path);
+            => string.IsNullOrEmpty(path) ? null : d.TryGetChildControl<ButtonControl>(path)
+                ?? (path == "button1" ? d.TryGetChildControl<ButtonControl>("trigger") : null);
     }
 }

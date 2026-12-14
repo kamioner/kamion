@@ -21,6 +21,17 @@ namespace Game.Controls
         public string profileOverride = "";
         /// <summary>In-game rotation range lock-to-lock [deg], 270-900; 0 = profile default.</summary>
         public float rangeDeg;
+        public float hardwareRangeDeg, centreDead, pedalDead;
+        public bool progressive, combinedAxis, swapCombined;
+
+        public float Shape(float value)
+        {
+            float t = WheelAxisMath.PedalDeadZones(value, pedalDead, 0f);
+            return progressive ? t * t : t;
+        }
+
+        internal bool Shared(WheelDeviceProfile p, object gas, object brake) =>
+            p.combinedPedals || combinedAxis || (gas != null && ReferenceEquals(gas, brake));
         public WheelSteerMapping mapping = WheelSteerMapping.ScaledToLock;
         public bool forceFeedbackEnabled = true;
         public ForceFeedbackSettings forceFeedback = new ForceFeedbackSettings();
@@ -71,6 +82,9 @@ namespace Game.Controls
 
         public void Sanitize()
         {
+            centreDead = float.IsFinite(centreDead) ? Mathf.Clamp(centreDead, 0f, .3f) : 0f;
+            pedalDead = float.IsFinite(pedalDead) ? Mathf.Clamp(pedalDead, 0f, .3f) : 0f;
+            if (hardwareRangeDeg != 0f) hardwareRangeDeg = WheelSteeringMap.ClampRange(hardwareRangeDeg, 900f);
             if (rangeDeg != 0f) rangeDeg = WheelSteeringMap.ClampRange(rangeDeg, WheelSteeringMap.RangeMaxDeg);
             if (mapping != WheelSteerMapping.ScaledToLock && mapping != WheelSteerMapping.OneToOne) mapping = WheelSteerMapping.ScaledToLock;
             if (forceFeedback == null) forceFeedback = new ForceFeedbackSettings();
