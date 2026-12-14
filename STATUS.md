@@ -7541,3 +7541,6 @@ Następny krok: Get-Content research/podlasie/miasteczka/stawiski/attribution.cs
 ## research-podlasie-miasteczka4-s25
 5 kart miast i tabel OSM, 9497 obrysów, licencje
 Następny krok: git diff --check HEAD~3 HEAD
+
+## research-podlasie-miasteczka4-s25 — raport i 4 dowody skopiowane, poprawiony koniec README.
+Następny krok: git diff --stat HEAD~4 HEAD

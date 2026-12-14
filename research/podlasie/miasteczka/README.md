@@ -17,4 +17,3 @@ Nazwy służą wyłącznie weryfikacji. W grze stosować fikcyjne nazwy i własn
 Łącznie 9497 zamkniętych ways z building poza no, których centroid leży w największym poligonie z linii relacji admin_level=8. Bez osobnego liczenia relacji wielopoligonowych. Wynik przybliża liczbę obrysów, zależy od kompletności OSM. Pliki osm.csv udostępnione na ODbL 1.0 zawierają wybrane obiekty przecinające poligon, w tym odcinki wychodzące za granicę. Prefiks w oznacza way, n node. Pozycja WGS84 to centroid. Badano bezpośrednie tagi maxweight, maxheight i hgv, bez relacji i wariantów warunkowych.
 
 Numery kadrów odpowiadają nazwom JPG. Ortofotomapy GUGiK WMTS są zorientowane północą w górę, punkt OSM może leżeć przy krawędzi. Daty nalotu UNVERIFIED. Dane licencyjne i adresy źródeł w lokalnych attribution.csv. Materiały tylko do analizy.
-
