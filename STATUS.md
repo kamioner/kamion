@@ -7678,3 +7678,5 @@ Kontrola 7/7 FAIL bez logiki siec i presja, kod odtworzony. Włączono testy-nap
 Dalej: pwsh scripts/build-truck.ps1 -BuildTarget Win64
 Brak scripts/build-truck.ps1. Generator przez env.ps1 i TruckAssetBuilder.BuildBatch
 Dalej: pwsh scripts/cab-lod0.ps1 -Require -Build
+TRUCK_RESULT OK, FBX sprawdzony
+Dalej: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-combo-34,cab-driver -Tier High -BuildTarget Win64
