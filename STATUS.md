@@ -7593,3 +7593,6 @@ Dalej wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-102-080
 
 ## 0426 QA GIS 75 testów OK 2 pominięte 3 próbki bez powierzchni
 Dalej wgpy.cmd audit.py
+
+## 0426 ADR i audyt PBF BDOT orto, odbiór szwów oczekuje
+Dalej wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-102-080,podlaskie-102-081,podlaskie-101-080
