@@ -7593,3 +7593,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 ### tile-podlaskie-067-085-s25 · build_world context i ograniczenia
 Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-067-085
+
+### tile-podlaskie-067-085-s25 · eksport trasy S8
+Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-067-085 --out artifacts/tile-podlaskie-067-085-s25/route_obstacles.json
