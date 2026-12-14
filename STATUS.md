@@ -7615,3 +7615,5 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/zadania/*.md | Select-Strin
 Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 
 - ADR 0446 podlaskie-095-067 — Staging i SHA wejść. Dalej $ wgpy.cmd tools/worldgen/ingest.py --region podlaskie-095-067
+
+- ADR 0446 podlaskie-095-067 — Offline GIS 63 węzły 59 krawędzi 119 budynków. Dalej $ Get-Content Data/Regions/podlaskie-095-067/roads.graph.json
