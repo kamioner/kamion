@@ -20,7 +20,7 @@ if ($rows.Count -ne 1 -or $rows[0].missing_nmt -ne '0' -or $rows[0].missing_orto
 }
 $row = $rows[0]
 if (!$CacheRoot) {
-    $job = if ([int]$row.card -le 20) { 'codex-podlasie-prep-s25' } else { 'codex-podlasie-prep2-s25' }
+    $job = if ([int]$row.card -le 20) { 'codex-podlasie-prep-s25' } elseif ([int]$row.card -le 80) { 'codex-podlasie-prep2-s25' } else { 'codex-podlasie-prep3-s25' }
     $CacheRoot = Join-Path $root "artifacts/$job/cache"
 }
 function Read-PodlasieManifest([string]$Id) {
@@ -45,7 +45,7 @@ $files = @(
         $manifest.files
     }
     foreach ($county in $row.counties.Split(' ')) {
-        if ($county -notin '1410','1416','2002','2003','2010','2011','2014') { throw "Invalid county: $county" }
+        if ($county -notin '1410','1416','1426','2001','2002','2003','2004','2005','2006','2007','2008','2009','2010','2011','2013','2014','2062','2063','2805') { throw "Invalid county: $county" }
         foreach ($type in 'bdot10k','lod1-2024','lod2-2017') {
             (Read-PodlasieManifest "gugik-$type-$county").files
         }
@@ -53,7 +53,7 @@ $files = @(
     Read-PodlasieManifest 'osm-geofabrik-podlaskie'
 )
 foreach ($file in $files) {
-    if ($file.local_path -cnotmatch '^Data/raw/(gugik/[a-z0-9-]+|osm)/[A-Za-z0-9_-][A-Za-z0-9_.-]*[A-Za-z0-9]\z') {
+    if ($file.local_path -cnotmatch '^Data/raw/(gugik/[a-z0-9-]+|gugik-wave21/(?:bdot10k|lod1-2024|lod2-2017)-2805|osm)/[A-Za-z0-9_-][A-Za-z0-9_.-]*[A-Za-z0-9]\z') {
         throw "Invalid raw path: $($file.local_path)"
     }
     Assert-PodlasieFile $file (Join-Path $CacheRoot $file.local_path)
@@ -64,6 +64,10 @@ if (!$CheckOnly) {
         $null = Get-PlainWorktreeDirectory $dir.FullName
     }
     $names = @('gugik','osm')
+    if ($files.local_path -like 'Data/raw/gugik-wave21/*') { $names += 'gugik-wave21' }
+    if ([int]$row.card -gt 80 -and ([IO.DriveInfo]::new([IO.Path]::GetPathRoot($root))).AvailableFreeSpace -lt 40GB) {
+        throw 'Less than 40 GiB free before staging'
+    }
     if ($DetachDerived) { $names += 'derived' }
     else { $null = Get-PlainWorktreeDirectory (Join-Path $raw 'derived') }
     foreach ($name in $names) {
@@ -86,6 +90,9 @@ if (!$CheckOnly) {
         }
         $tmp = Join-Path $parent ([guid]::NewGuid().ToString('N'))
         try {
+            if ([int]$row.card -gt 80 -and ([IO.DriveInfo]::new([IO.Path]::GetPathRoot($dest))).AvailableFreeSpace -lt (40GB + $file.size_bytes)) {
+                throw "Insufficient space to preserve 40 GiB for $dest"
+            }
             [IO.File]::Copy((Join-Path $CacheRoot $file.local_path), $tmp)
             Assert-PodlasieFile $file $tmp
             [IO.File]::Move($tmp,$dest)

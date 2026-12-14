@@ -7637,3 +7637,6 @@ Dalej: wgpy.cmd artifacts/codex-podlasie-prep3-s25/index.py
 
 prep3: 510 plików, 77 dopuszczonych, 86/87 braki NMT, 142 poza PRG. C: poniżej 40 GiB, pobieranie wstrzymane.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-065-099 -CheckOnly -CacheRoot artifacts/codex-podlasie-prep3-s25/cache
+
+prep3: stage-podlasie obsługuje cache prep3 i gugik-wave21. CheckOnly 77/77. C: 13,44 GiB, bez kopii.
+Dalej: wgpy.cmd -m pytest -q tests/gis/test_podlasie_registry.py
