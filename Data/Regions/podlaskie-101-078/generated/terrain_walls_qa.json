@@ -1,0 +1,106 @@
+{
+ "by_source": {
+  "skirt:yard_concrete": 1,
+  "steep_grass:verge_grass": 7
+ },
+ "count": 8,
+ "cycle_retaining": {
+  "faces": 216,
+  "max_face_dz_m": 0.588
+ },
+ "max_m": 0.5,
+ "p99_m": 0.5,
+ "skirt_area": [
+  {
+   "e": 390.1,
+   "exposed_m2": 0.181,
+   "mat": "yard_concrete",
+   "max_h": 0.303,
+   "n": 869.7,
+   "points": 1,
+   "run_m": 2.091,
+   "src": "bdot:1644a25f-e833-469d-a21c-9a476255fc1e:0#0:edge",
+   "visible": true
+  }
+ ],
+ "sliver_m2": 0.02,
+ "thin_steep_faces_skipped": 7,
+ "thresh_m": 0.15,
+ "verge_strips": {
+  "max_m": 0.665,
+  "skirt": 0,
+  "steep_grass": 7,
+  "worst": [
+   "steep_grass",
+   "j:n1365442622:corner2:vg",
+   -203.3,
+   199.6
+  ]
+ },
+ "worst": [
+  {
+   "e": -1023.7,
+   "h": 0.5,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": 412.9,
+   "src": "c:w1308501053:12954224374-12117458950:R:0"
+  },
+  {
+   "e": -1023.6,
+   "h": 0.5,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": 412.8,
+   "src": "c:w1308501053:12954224374-12117458950:R:0"
+  },
+  {
+   "e": -1023.8,
+   "h": 0.5,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": 412.6,
+   "src": "c:w1308501053:12954224374-12117458950:R:0"
+  },
+  {
+   "e": -1023.7,
+   "h": 0.5,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": 412.5,
+   "src": "c:w1308501053:12954224374-12117458950:R:0"
+  },
+  {
+   "e": -1023.6,
+   "h": 0.5,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": 412.4,
+   "src": "c:w1308501053:12954224374-12117458950:R:0"
+  },
+  {
+   "e": -1023.6,
+   "h": 0.5,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": 412.3,
+   "src": "c:w1308501053:12954224374-12117458950:R:0"
+  },
+  {
+   "e": -1023.5,
+   "h": 0.5,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": 412.2,
+   "src": "c:w1308501053:12954224374-12117458950:R:0"
+  },
+  {
+   "e": 390.1,
+   "h": 0.303,
+   "kind": "skirt",
+   "mat": "yard_concrete",
+   "n": 869.7,
+   "src": "bdot:1644a25f-e833-469d-a21c-9a476255fc1e:0#0:edge"
+  }
+ ]
+}

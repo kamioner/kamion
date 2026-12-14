@@ -7593,3 +7593,6 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 ### podlaskie-101-078 — PBF S19 4147,308 m, DK66 3177,098 m, 4 przystanki
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-101-078 --context --refresh-restrictions
+
+### podlaskie-101-078 — Świat i eksport 1038 punktów, testy 75 OK 2 pominięte
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-101-078 --out artifacts/tile-podlaskie-101-078-s25/route_obstacles.json
