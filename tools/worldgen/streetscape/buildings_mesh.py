@@ -2211,6 +2211,7 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
         poly, p, typ = b["poly"], b["props"], b["typ"]
         st_mode = bool(b.get("small_town"))
         rural_shed = typ == "shed" and bool(b["ovr"].get("rural_outbuilding", b.get("rural_outbuilding")))
+        transformer = typ == "shed" and p.get("function") in ("transformer_tower", "stacja transformatorowa")
         sub = b.get("sub") or TY.DEFAULT_SUBTYPE.get(typ, typ)
         counts[typ] = counts.get(typ, 0) + 1
         ring = np.asarray(poly.exterior.coords)
@@ -2263,6 +2264,9 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
             wall = b["ovr"].get("wall_material") or house_pal[key][0]
             if wall not in HOUSE_WALL_OVERRIDES:
                 raise ValueError(f"building {b['id']}: unsupported house wall_material {wall!r}")
+        elif transformer:
+            # WORKING_VALUE: neutral plaster, with the flat utility roof retained.
+            wall = b["ovr"].get("wall_material") or "plaster_grey"
         elif typ == "shed":
             wall = ((b["ovr"].get("wall_material") or rural_shed_pick(key, RURAL_SHED_WALLS, "rswall")) if rural_shed
                     else hpick(key, ["plaster_grey", "plaster_light", "brick_red", "hall_wall_silver"]))
@@ -2723,7 +2727,7 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                 # under-eave runoff streaks on LOD0 plaster walls (0 extra tris, 0 extra draws).
                 lod0_ro = lod1_ro
                 if lod0_ro is None and ((typ in ("block", "office") and not pitched)
-                                        or (rural_shed and str(wall_e).startswith("plaster_"))):
+                                        or ((rural_shed or transformer) and str(wall_e).startswith("plaster_"))):
                     lod0_ro = (zt, RUNOFF_PERIOD_M * FK.hfloat(key, "runoff_u"),
                                (0.45 + 0.45 * FK.hfloat(key, "runoff_l")) if rural_shed
                                else (0.5 + 0.6 * FK.hfloat(key, "runoff_l")))
@@ -2862,7 +2866,7 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                     if typ in ("block", "office"):       # ADR 0107 (P2-k): joints of a tall plinth on a slope
                         FK.plinth_joints(acc, a, d, nout, L, zpl, zbot, ops, lambda u, ua0=u_acc: gfn(ua0 + u),
                                          FK.hfloat(key, ei, "pj"))
-                if typ in ("block", "office") and not pitched:       # attic coping (obróbka attyki): silhouette
+                if (typ in ("block", "office") or transformer) and not pitched:  # parapet coping
                     FK.coping(acc, a, c_, nout, zt, mat="hall_flashing")
                 if typ == "block":
                     if L > 8 and not pitched:                        # downpipes at the wall ends (pitched: eaves)

@@ -7660,3 +7660,6 @@ Dalej: pwsh artifacts/qa25/unity.ps1
 
 78/78 pytest, 8 szwów, 51 dróg, 0 FAIL, uwaga w1353329165 na serwisówce. Dowody tests.log i seams.md.
 Dalej: pwsh artifacts/qa25/unity.ps1
+
+Unity 77/77, 7 importów i 20 VQA OK. 106-091 59/59. DK19 n1426870535: żwir 2 vs asfalt 1+1, priorytet asfaltowej DK. Stacja transformatorowa: szary tynk, zacieki i obróbka attyki WORKING_VALUE.
+Dalej: pwsh artifacts/qa25/rebuild.ps1
