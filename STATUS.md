@@ -7544,3 +7544,6 @@ Następnie: Get-Content Data/Regions/podlaskie-104-087/roads.graph.json
 
 podlaskie-104-087 — Końce DK19, kamery i włączenia do QA
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-087-s25
+
+podlaskie-104-087 — ADR 0399, render GIS, szwy OSM 5/5, oba kierunki
+Następnie: Get-Content artifacts/tile-podlaskie-104-087-s25/check.log
