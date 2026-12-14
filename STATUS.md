@@ -7510,3 +7510,5 @@ Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-regi
 
 B-1025. Odtworzono 49 i 0 styków zależnie od kolejności. Dodano kontrolę kluczy JSON i testy zachowania CSV.
 Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+B-1025. Pytest z budżetami 122/122 PASS. Raport w artifacts/codex-b1025-s25/WYNIKI.md.
+Następny krok lidera: `git show 6a5eb1bf4 -- scripts/export-bialystok-seams.py tests/gis/test_bialystok_full.py`
