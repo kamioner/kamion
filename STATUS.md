@@ -7584,3 +7584,6 @@ Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd too
 
 podlaskie-064-083 Ingest wskazał zaakceptowany indeks offline (exit 1)
 Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-064-083 --offline-index
+
+podlaskie-064-083 build_region offline OK 89,57 s
+Następnie: Get-Content Data/Regions/podlaskie-064-083/region.yaml
