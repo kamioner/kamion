@@ -7510,3 +7510,5 @@ Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-regi
 
 B-334: brak sterownika przed zmianą. Dodano krok kolumny, obrysy, zdarzenia i zamiar zjazdu na prostej DrivingLab.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/Traffic/FollowingController.cs
+
+B-334: 3 próby PlayMode, budżety GIS 77/77. Następny krok po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
