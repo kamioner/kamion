@@ -7513,3 +7513,6 @@ Następny krok: Get-ChildItem Data/raw/osm/*.pbf
 
 ## research-podlasie-siemiatycze-s25 — mapa OSM i rejestr obiektów z dwoma limitami 5 t
 Następny krok: Import-Csv research/podlasie/siemiatycze/osm.csv
+
+## research-podlasie-siemiatycze-s25 — ortofotomapy GUGiK dla dróg i zabudowy
+Następny krok: Import-Csv research/podlasie/siemiatycze/attribution.csv

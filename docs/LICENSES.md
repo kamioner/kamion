@@ -949,3 +949,4 @@ Obrysy BDOT10k i dane wysokościowe GUGiK, powierzchnie LoD2 na CC BY 4.0 oraz d
 
 ### Siemiatycze — tylko research
 [Zdjęcia Commons i autorzy](../research/podlasie/siemiatycze/attribution.csv) — CC0, CC BY i CC BY-SA według wiersza. Mapa i dane © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright), wyciąg Geofabrik podlaskie-261108. Bez dystrybucji fotografii w grze.
+Siemiatycze — orto0–9 w tym samym rejestrze. Źródło danych Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), [ORTO](https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/), dowolne wykorzystanie.
