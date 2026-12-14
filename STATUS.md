@@ -7629,3 +7629,7 @@ Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-092-061 -
 ## ADR 0455 • podlaskie-092-061
 Eksport 1069 punktów, uzupełniono PBF w prywatnej kopii po błędzie kontekstu.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-061-s25
+
+## ADR 0455 • podlaskie-092-061
+Świat prywatny gotowy, 1 lane_blind_end na trasie, eksport powtórzony.
+Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-092-061
