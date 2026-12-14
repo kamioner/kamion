@@ -7516,3 +7516,6 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-104-096 -CheckOnly
 
 Podlasie: uzupełnienie PRG z WFS i zakres OSM z ring_bbox, test rejestru i pokrycia 2 passed.
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-103-086 -CheckOnly
+
+Prywatny staging 20/20, powtórka 103-086 OK. Odpięto junctiony tylko w tym worktree, bez zapisu derived. Testy 79 passed.
+Następnie: Import-Csv artifacts/codex-podlasie-prep-s25/coverage.csv | Format-Table
