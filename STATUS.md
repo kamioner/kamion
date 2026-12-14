@@ -7550,3 +7550,6 @@ Obie trasy OK, świat i eksport 111 punktów, testy 75 passed 2 skipped. Dalej: 
 
 ## podlaskie-106-090 ADR 0394
 Rozdzielono kadry DK19 N i W. Szew N 2 drogi bez różnic. Dalej po odwróceniu końców w kopii: & $w scripts/export-route.py --region podlaskie-106-090
+
+## podlaskie-106-090 ADR 0394
+ADR 0394 i kontrola przeciwnego pasa bez przeszkód. Po integracji zachodu z kopii: & $w tools/worldgen/qa/seams.py --tiles podlaskie-106-090,podlaskie-105-090
