@@ -7551,3 +7551,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tool
 
 podlaskie-106-093 testy 75 OK 2 skip, konflikt 1353329162 usunięty setback 9 m, 3 pary przed ResolveClosures.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-106-093,podlaskie-105-093
+
+podlaskie-106-093 ADR 0391, W 4 i S 19 dróg bez FAIL, 1 uwaga, 5 przejść. QA grafu 6 relacji. E/N oraz Win64 oczekują.
+Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-106-093,podlaskie-106-092
