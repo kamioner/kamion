@@ -202,3 +202,9 @@ Przejście cyjan→błękit obok słońca to naturalny gradient wzmocniony nasyc
 
 ## D101 — ruch AI dalej po ciężarówce (27.11.2026)
 Krytyk build #10 ponownie stawia „pusty świat” w TOP 2. Właściciel: zostajemy przy D54 — najpierw ciężarówka i świat; ruch, zaparkowane auta i piesi później.
+
+## D102 — proste zasady ekonomii w złotówkach (13.12.2026)
+Dotyczy BACKLOG-S22 B-322–325 i B-333. Właściciel wybrał „Proste zasady, złotówki”: waluta PLN; paliwo po stałej cenie z pliku ustawień (dane, nie kod); stały klient otwiera nowe oferty po 3 udanych (opłaconych) dostawach; jeden profil gracza = jedna firma; raport dnia rozliczany o północy czasu symulacji. Wszystkie wartości w danych, do zmiany bez kodu.
+
+## D103 — start ruchu ulicznego AI (13.12.2026)
+Zastępuje D101 w zakresie B-334 i B-335 (BACKLOG-S22). Właściciel: „Tak, zacznij ruch AI” — najpierw na scenach testowych (kolumna, ruszanie po zatorze, kolejka do zatoki), bez importu świata. Zaparkowane auta i piesi nadal później.
