@@ -7613,3 +7613,7 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/zadania/*.md | Select-Strin
 ### codex-game-triage19-s25 · odbiór
 48 rozłącznych ścieżek, 12 kart startowych i 3 zależne. Raport i karty w katalogu dowodów.
 Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
+
+## ADR 0455 • podlaskie-092-061
+Staging 12/12 SHA OK, odpięto derived, ingest wskazał indeks offline.
+Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-092-061 --offline-index --output-root E:\kamion-wt\tile-podlaskie-092-061-s25/artifacts/tile-podlaskie-092-061-s25/private
