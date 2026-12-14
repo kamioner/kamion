@@ -7590,3 +7590,6 @@ Dalej: Get-Content Data/Regions/podlaskie-069-089/roads.graph.json -TotalCount 4
 
 podlaskie-069-089 ADR 0408 — Dwie jezdnie S8 i pięć punktów QA
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-069-089-s25
+
+podlaskie-069-089 ADR 0408 — Kontrola grafu S8 w obu kierunkach
+Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-069-089 --context --refresh-restrictions
