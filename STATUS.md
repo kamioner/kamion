@@ -7682,3 +7682,5 @@ TRUCK_RESULT OK, FBX sprawdzony
 Dalej: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-combo-34,cab-driver -Tier High -BuildTarget Win64
 DrivingLab przed pełnym powtórzeniem 4 PNG OK
 Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+D67 przed rejestracją całego etapu, katalog 188 PASS. EditMode przed korektą 2267 PASS 2 FAIL
+Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
