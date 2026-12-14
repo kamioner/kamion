@@ -7616,3 +7616,6 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 
 B-437 · Próba mapy w pamięci, drugi wjazd, 16:9 i 32:9. Oczekiwanie na heavy.
 Dalej pod slotem: pwsh scripts/visual-qa.ps1 -Scene Boot -Tier High -Lighting clear
+
+B-437 · FullMapView grupuje odcinki, pokazuje bieżącą wizytę, oddziela przewijanie, przywraca fokus. VisitsCollapsed / SetVisitsCollapsed dla B-442.
+Dalej do pomiaru bazowego: git restore --source=101339fbc -- game/Assets/_Project/UI/Navigation/FullMapView.cs
