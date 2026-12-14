@@ -7550,3 +7550,6 @@ Następnie: Get-Content artifacts/tile-podlaskie-104-087-s25/check.log
 
 podlaskie-104-087 — Świat i eksport 967 punktów, pytest 75 OK 2 pominięte
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-104-087
+
+podlaskie-104-087 — Oba pasy bez przeszkód, 3 próbki poza bbox, raport i dowody
+Następnie: Get-Content 'C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-104-087-s25/WYNIKI.md'
