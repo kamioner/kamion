@@ -7553,3 +7553,6 @@ WIP podlaskie-105-095 scalono main, ADR 0388. Następnie po izolacji wejść
 
 WIP podlaskie-105-095 Staging 12 plikow z SHA, indeks offline
 Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-105-095 --offline-index
+
+WIP podlaskie-105-095 build_region offline OK 108.65 s
+Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-105-095 --check-route
