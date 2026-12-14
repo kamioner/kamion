@@ -7537,3 +7537,5 @@ B-1027 | PASS 128 testów w 157,15 s wraz z budżetami. Dowody w artifacts/codex
 Lider: git diff a35ab4b80~1..codex-b1027-s25
 B-405 | Wave15DeliveryReceiptTests i Wave16OfferAcceptanceTests nie grupują wpłat. ConfirmUnload przenosi wpis na koniec.
 Dalej: Get-Content game/Assets/_Project/Gameplay/DeliveryLedger.cs
+B-405 | PaidClients grupuje wpłaty w jednym przejściu, zachowuje osierocone wpisy i pomija kursy oczekujące.
+Dalej: Get-Content game/Assets/_Project/Tests/EditMode/Wave15DeliveryReceiptTests.cs
