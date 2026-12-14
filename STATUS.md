@@ -7584,3 +7584,6 @@ Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/wo
 
 0435 12 wejść, ingest 1 wskazuje indeks offline
 Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-099-074 --offline-index
+
+0435 build_region OK 99,8 s
+Dalej: Get-Content Data/Regions/podlaskie-099-074/roads.graph.json -Head 40
