@@ -7621,3 +7621,7 @@ Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-092-061 --offl
 ## ADR 0455 • podlaskie-092-061
 GIS 94 węzły, 110 krawędzi, 450 budynków.
 Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-092-061 --check-route
+
+## ADR 0455 • podlaskie-092-061
+DK19 N-S 2135,623 m, check-route OK 17 węzłów, kamery i wloty.
+Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-092-061 --context --refresh-restrictions
