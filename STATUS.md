@@ -7596,3 +7596,6 @@ Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-066-084
 
 ### podlaskie-066-084 — QA GIS, ostrzeżenia na szwach, brak korekt ręcznych
 Dalej: wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-066-084
+
+### podlaskie-066-084 — szwy N i W 11 dróg bez FAIL, sprawdzono orto
+Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
