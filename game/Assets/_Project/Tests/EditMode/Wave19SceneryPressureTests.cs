@@ -80,6 +80,7 @@ namespace Game.Tests
             Assert.AreEqual(1, p.Decide(11, 0, 0, 0, commands));
             Assert.AreEqual(TileState.Unloading, p.StateOf(2));
             Assert.AreEqual(90, p.ResidentMemoryMB());
+            Assert.AreEqual(0, p.Decide(11, 0, 0, 0, commands));
             p.SetState(2, TileState.Unloaded);
             Assert.AreEqual(1, p.Decide(11, 0, 0, 0, commands));
             Assert.AreEqual(TileState.Loading, p.StateOf(0));

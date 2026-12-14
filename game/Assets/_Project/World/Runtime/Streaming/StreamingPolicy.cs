@@ -329,6 +329,13 @@ namespace Game.World.Streaming
                 BudgetBlocked = true;
                 return count;
             }
+            // Do not spend the road exception while scenery is still being released.
+            for (int i = 0; i < n; i++)
+                if (m_State[i] == TileState.Unloading && Optional(i))
+                {
+                    BudgetBlocked = true;
+                    return count;
+                }
             // 3. Evict optional scenery first, then unwanted tiles in the hysteresis band.
             int evict = -1;
             for (int i = 0; i < n; i++)
