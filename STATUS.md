@@ -7625,3 +7625,6 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-pod
 
 podlaskie-093-062 ADR 0453 — Trasa 6 węzłów w obie strony, świat 508.83 s, eksport 629 punktów
 Następny krok: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+podlaskie-093-062 ADR 0453 — Szwy N i W 6 dróg bez uwag, testy 75 OK 2 pominięte, 3 próbki do kontroli
+Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-093-062-s25/route_obstacles.json
