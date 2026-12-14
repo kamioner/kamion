@@ -114,6 +114,24 @@ def test_seam_export_csv(tmp_path):
     assert output.read_bytes() == b"tile,side,neighbor,route_status,missing_graphs\n"
 
 
+@pytest.mark.parametrize("index", range(4))
+def test_boolean_bbox_preserves_csv(monkeypatch, tmp_path, index):
+    from types import SimpleNamespace
+
+    export = runpy.run_path(str(ROOT / "scripts/export-bialystok-seams.py"))
+    rid = "test-tile"
+    bbox = [0, 0, 1, 1]
+    monkeypatch.setitem(export["REGIONS"], rid, SimpleNamespace(bbox=bbox))
+    plan = dict(schema="truck-sim-pl/build-regions/1", regions=[rid], candidates=[])
+    output = tmp_path / "seams.csv"
+    export["export_csv"](plan, output)
+    output.write_bytes(b"previous export\n")
+    bbox[index] = bool(bbox[index])
+    with pytest.raises(ValueError, match=rid):
+        export["export_csv"](plan, output)
+    assert output.read_bytes() == b"previous export\n"
+
+
 @pytest.mark.parametrize("bbox", [
     (float("-inf"), 0, 1, 1),
     (0, float("nan"), 1, 1),

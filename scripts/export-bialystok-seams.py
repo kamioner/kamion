@@ -17,7 +17,8 @@ OUT = ROOT / "Data/Streaming/route_links.bialystok-candidates.csv"
 def checked_tile(rid):
     bbox = REGIONS[rid].bbox
     xmin, ymin, xmax, ymax = bbox
-    if not (all(map(math.isfinite, bbox)) and xmin < xmax and ymin < ymax):
+    finite = all(not isinstance(value, bool) and math.isfinite(value) for value in bbox)
+    if not (finite and xmin < xmax and ymin < ymax):
         raise ValueError(f"{rid}: invalid bbox {bbox}, expected finite xmin < xmax and ymin < ymax")
     return dict(id=rid, xmin=xmin, ymin=ymin, xmax=xmax, ymax=ymax)
 
