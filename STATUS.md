@@ -7513,3 +7513,6 @@ Dalej: Get-ChildItem Data/raw/osm,Data/raw/refs/refs-s8-zambrow-12
 
 Zambrów S25 — mapa OSM, 2 odcinki z limitami, 4 cele. Brak hgv w wycinku.
 Dalej: Get-Content research/podlasie/zambrow/limits.csv
+
+Zambrów S25 — 3 ortofotomapy GUGiK, 7 typów zabudowy, kontrola 25 sum. Pytest 77 passed.
+Dalej: Import-Csv research/podlasie/zambrow/typologia.csv
