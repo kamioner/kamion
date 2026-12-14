@@ -4,9 +4,9 @@
 
 | Dysk | Przed | Po | Zmiana | Usunięte logicznie bez uv |
 |---|---:|---:|---:|---:|
-| C | 20,500 | 74,133 | 53,633 | 0,000 |
+| C | 20,500 | 74,133 | 53,633 | 68,227 |
 | D | 199,820 | 199,820 | 0,000 | 0,000 |
-| E | 185,983 | 210,737 | 24,754 | 0,000 |
+| E | 185,983 | 210,737 | 24,754 | 0,918 |
 
 Usunięto 31 osieroconych katalogów i osobno cache. Różnice wolnego miejsca obejmują równoległe operacje innych zleceń. Rozmiary logiczne nie uwzględniają współdzielonych bloków.
 
@@ -18,7 +18,7 @@ Usunięto 31 osieroconych katalogów i osobno cache. Różnice wolnego miejsca o
 
 ## Niescalone lokalne gałęzie z końcowym exit (kod w nawiasie)
 
-Stan względem main 
+Stan względem main
 45f719ee2
 - codex-b092-s25 (0)
 - codex-b092fix-s25 (0)
