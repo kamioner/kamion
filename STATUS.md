@@ -7510,3 +7510,4 @@ Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-regi
 B-327 — B-303 obecne, 77 testów budżetowych zaliczonych. Następnie `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-dock -Tier High -Lighting clear`.
 B-327 — High clear i overcast zablokowane w PlaceVehiclesForPreview:300. Następnie `Get-Content game/Assets/_Project/Vehicle/Runtime/TrailerBody.cs`.
 B-327 — Ślad narożników i wynik postoju w DrivingLab. Następnie `git diff HEAD~1 --stat`.
+B-327 — Próby lustrzane, końce linii, ponowienie i geometria Body. Następnie `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64`.
