@@ -1,0 +1,10 @@
+{
+ "schema":"truck-sim-pl/junction-checks/1",
+ "provenance":"authored_override (ADR 0400), okna QA EPSG:2180, rozmiary WORKING_VALUE, kontrola dojazdów do granic",
+ "junctions":[
+  {"id":"dk19_e","center_2180":[785073,569102],"size_m":180,"note":"DK19 E"},
+  {"id":"dk19_s","center_2180":[784880,568665],"size_m":180,"note":"DK19 S"},
+  {"id":"local_w","center_2180":[783205,569743],"size_m":180,"note":"lokalna W"},
+  {"id":"local_s","center_2180":[784121,568665],"size_m":180,"note":"lokalna S"}
+ ]
+}
