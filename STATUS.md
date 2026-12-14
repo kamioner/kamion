@@ -7543,3 +7543,5 @@ FuelQuote.Calculate i 4 testy EditMode. WORKING_VALUE dla 0,25 l przy cenach dec
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 Budżety GIS 77/77. Następny krok po sprawdzeniu PHONE_RUN i zajęciu heavy przez g18-wycena-s25:
 pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+EditMode Win64 B-407 4/4, całość 2013 zaliczonych, 189 pominiętych, 2 błędy poza kartą. Slot zwolniony. Unity dodało nieśledzone bialystok-antoniuk_route.bytes.meta poza commitem.
+Następny krok lidera: git diff 397ff97bf..codex-g18-wycena-s25 -- game/Assets/_Project
