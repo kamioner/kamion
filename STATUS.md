@@ -7640,3 +7640,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-065-099 -CheckOnly -Cac
 
 prep3: stage-podlasie obsługuje cache prep3 i gugik-wave21. CheckOnly 77/77. C: 13,44 GiB, bez kopii.
 Dalej: wgpy.cmd -m pytest -q tests/gis/test_podlasie_registry.py
+
+prep3: WYNIKI.md, ADR 0466–0545, 82 passed, 77 CheckOnly. Zachować prywatny cache, wstrzymanie do odzyskania zapasu 40 GiB.
+Dalej: Get-PSDrive C
