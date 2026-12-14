@@ -7536,3 +7536,4 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 B-1027 | PASS 128 testów w 157,15 s wraz z budżetami. Dowody w artifacts/codex-b1027-s25/.
 Lider: git diff a35ab4b80~1..codex-b1027-s25
 ⁞ podlaskie-103-087 — Zweryfikowano 12 SHA w prywatnym stagingu. Dalej w artifacts/t15: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-103-087 --offline-index
+⁞ podlaskie-103-087 — build_region offline: 5 węzłów, 3 odcinki, 24 budynki, 0 braków NMT. Dalej pod slotem heavy: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-103-087 --check-route
