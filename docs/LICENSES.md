@@ -987,3 +987,10 @@ Wyłącznie referencje w research/podlasie/miasteczka/{drohiczyn,ciechanowiec,br
 - Wikimedia Commons, 34 miniatury CC BY 2.5/3.0 i CC BY-SA 3.0/3.0 PL/4.0 według rejestrów. Zachować atrybucję, oznaczenie zmian i warunki SA dla adaptacji.
 - Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), 10 kafli ortofotomapy WMTS StandardResolution, art. 40a ust. 2 pkt 1 PGiK.
 - © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), wyciągi osm.csv z podlaskie-261108.osm.pbf na [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+## Podlasie – miasteczka grupy 5 (14.12.2026)
+
+W research/podlasie/miasteczka/{suchowola,dabrowa-bialostocka,janow,korycin,sztabin} są referencje poza buildem. Każdy attribution.csv podaje autora, tytuł, źródło, licencję i SHA-256. Przy dystrybucji zachować atrybucję, wskazać zmiany i stosować SA do adaptacji objętych tym warunkiem. Bez przenoszenia marek do gry.
+
+- 14 miniatur Wikimedia Commons (CC0, CC BY lub CC BY-SA według indywidualnych wpisów CSV).
+- 30 kadrów [ortofotomapy GUGiK](https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/) i zestawienie BDOT10k GUGiK (powiaty 2001 i 2011), otwarte dane PZGiK, art. 40a ust. 2 pkt 1 PGiK.
+- osm.csv, punkty i opisy tras © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, wyciąg podlaskie-261108.osm.pbf. Przy redystrybucji bazy pochodnej zachować ODbL.
