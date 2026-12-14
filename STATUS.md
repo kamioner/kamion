@@ -7625,3 +7625,5 @@ Dalej: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md
 - codex-ui-projekt-s25 — inwentarz widoków. Dalej: `Get-Content docs/design/UI-INWENTARZ.md`.
 
 - codex-ui-projekt-s25 — cztery palety i własne symbole SVG, kontrasty AA. Dalej: `node tools/ui/mockups/check.mjs`.
+
+- codex-ui-projekt-s25 — makiety HTML i renderer Edge z kontrolą przepełnień. Dalej: `node tools/ui/mockups/render.mjs ../../../artifacts/codex-ui-projekt-s25 > ../../../artifacts/codex-ui-projekt-s25/kontrasty.csv`.

@@ -8,9 +8,9 @@ const lum=h=>h.slice(1).match(/../g).reduce((s,c,i)=>{
 },0)
 console.log("styl,tekst,tło,kontrast")
 for(const id of styles){
- const t={...read(id+'/tokens.json'),white:'#ffffff',black:'#121212',red:'#B52028'}
+ const t={...read(id+'/tokens.json'),white:'#ffffff',green:'#14714b',black:'#121212',red:'#B52028'}
  for(const bg of ['bg','surface','accent','white']){
-  for(const fg of bg==='white'?['black','red']:bg==='accent'?['onAccent']:['ink','muted','accent']){
+  for(const fg of bg==='white'?['black','red','green']:bg==='accent'?['onAccent']:['ink','muted','accent']){
    let [a,b]=[lum(t[fg]),lum(t[bg])].sort((a,b)=>a-b)
    const r=(b+.05)/(a+.05)
    console.log([id,fg,bg,r.toFixed(2)].join(','))
