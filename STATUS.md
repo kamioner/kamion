@@ -7583,3 +7583,4 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 ; tile-podlaskie-099-075-s25 — Region zbudowany offline w 98,53 s; Dalej: Get-Content Data/Regions/podlaskie-099-075/roads.graph.json
 ; tile-podlaskie-099-075-s25 — Trasa E-S oraz kamery i punkty QA, oczekiwanie na heavy; Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-099-075 --check-route
 ; tile-podlaskie-099-075-s25 — GIS 83 na 83 BDOT i 4 OSM, szwy jednostronne, orto i graf w pair.png; Dalej: Get-Content artifacts/tile-podlaskie-099-075-s25/points.log
+; tile-podlaskie-099-075-s25 — ADR 0434, kontrola POI i rozdzielenia poziomów; Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
