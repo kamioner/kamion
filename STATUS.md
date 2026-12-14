@@ -7658,3 +7658,6 @@ Dalej: git diff --check
 
 B-515. Dodano 4 próby EditMode WORKING_VALUE
 Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+
+B-515. Budżety GIS 77/77 zielone
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g20-odczyt-s25
