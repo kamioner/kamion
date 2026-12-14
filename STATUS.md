@@ -7661,3 +7661,6 @@ Następnie `& C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd a
 ### tile-podlaskie-098-070-s25 — ADR 0440, S19 jako kontekst, koniec pasa 1,264 m za szwem S
 Następnie `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-098-070-s25/WYNIKI.md`
 
+
+### tile-podlaskie-098-070-s25 — Raport WYNIKI.md i dowody skopiowane, player oczekuje
+Następnie `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-098-070-s25/WYNIKI.md`
