@@ -7533,3 +7533,7 @@ Lider przed integracją: git diff main...codex-b1025-s25 --stat
 ### codex-petla-sceny-s25 — 02 dysk
 Projekt #12 na E: po 01, każda odmiana 45/45 i 81/81. Import zbędny.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/check-build-scenes.py --regions bialystok-industrial-c,bialystok-maczka,bialystok-kleeberga,bialystok-knyszynska,dk65-01,dk65-02,dk65-03,dk65-04,dk65-05,dk65-06,dk65-07,dk65-08,dk65-09,dk65-10,dk65-11,knyszyn-s,knyszyn,knyszyn-w,dw671-tykocin-01,dw671-tykocin-02,dw671-tykocin-03,dw671-tykocin-04,dw671-tykocin-05,dw671-tykocin-06,dw671-tykocin-07,dw671-tykocin-08,dw671-tykocin-09,tykocin,dw671-jezewo-03,dw671-jezewo-02,dw671-jezewo-01,s8-11,s8-12,s8-10,s8-09,s8-08,s8-07,s8-06,s8-05,s8-04,s8-03,s8-02,s8-01,dk8-s8-jeroniki,bialystok-porosly --project E:\kamion-wt\build12-s25/game --catalog E:\kamion-wt\build12-s25/game/Assets/_Project/Gameplay/Resources/Regions/region_catalog.json --regions-dir E:\kamion-wt\build12-s25/Data/Regions --require-tiles --require-high --log E:\kamion-wt\build12-s25\artifacts\build12-s25\etap2\logs\build-win-20261207-224720.log
+
+### codex-petla-sceny-s25 — 02 log
+c4ba86cd50, 326 unikalnych scen, braków 0/180 i 0/324. Pełne pary Low Tile i High Tile.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
