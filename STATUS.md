@@ -7578,3 +7578,6 @@ Następny krok: Get-ChildItem artifacts/codex-podlasie-karty3-s25/zadania -Recur
 
 Kontrola 80 kart bez kolizji. Raport i ograniczenia w WYNIKI.md.
 Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md
+
+tile-podlaskie-095-099-s25 — ADR 0421, pin 2025, wykryto trzy junctiony
+Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-095-099 -DetachDerived -CacheRoot C:/Users/matma/Documents/Claude/kamion/artifacts/codex-podlasie-prep2-s25/cache
