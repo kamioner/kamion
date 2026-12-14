@@ -66,6 +66,72 @@ namespace Game.Gameplay
         VehicleAudioLibrary m_Lib;
         EngineAudio m_Engine;
         AudioSource m_OneShot;
+        // Independent weather input. A wet road alone cannot tell us whether it is still raining.
+        [Range(0f, 1f)] public float rainfall;
+        readonly SprayTail m_SprayTail = new SprayTail();
+        AudioSource m_Roof, m_Spray;
+        float m_RoofGain;
+
+        // WORKING_VALUE: procedural mono loops, impact density, resonance and mix pending listening QA.
+        static AudioClip WeatherClip(bool roof)
+        {
+            const int rate = 24000;
+            var samples = new float[rate * 4];
+            var random = new System.Random(roof ? 440 : 413);
+            float low = 0f;
+            for (int i = 0; i < samples.Length; i++)
+            {
+                float noise = (float)random.NextDouble() * 2f - 1f;
+                low += 0.3f * (noise - low);
+                samples[i] = roof ? 0.08f * low : 0.45f * (noise - low);
+            }
+            if (roof)
+            {
+                // Wrap the decaying roof impacts across the loop boundary.
+                for (int drop = 0; drop < 420; drop++)
+                {
+                    int start = random.Next(samples.Length);
+                    float frequency = random.Next(480, 1600);
+                    float amplitude = random.Next(10, 40) * 0.01f;
+                    for (int j = 0; j < 720; j++)
+                    {
+                        float t = (float)j / rate;
+                        samples[(start + j) % samples.Length] += amplitude * Mathf.Exp(-180f * t)
+                            * Mathf.Sin(2f * Mathf.PI * frequency * t);
+                    }
+                }
+            }
+            var clip = AudioClip.Create(roof ? "RainRoof" : "TyreSpray", samples.Length, 1, rate, false);
+            clip.SetData(samples, 0);
+            return clip;
+        }
+
+        /// <summary>Advance the two loops independently. Interior affects only the output mix.</summary>
+        public void StepRainLayers(float speedMs, float interior, float dt)
+        {
+            if (!(dt > 0f) || float.IsInfinity(dt)) return;
+            float wet = RoadWetness.Value;
+            float rain = float.IsNaN(rainfall) ? 0f : Mathf.Clamp01(rainfall);
+            if (m_Roof == null && rain > 0f)
+                m_Roof = Source("RainRoof", WeatherClip(true), true, Vector3.up * 3f, 96);
+            if (m_Spray == null && wet > 0f && Mathf.Abs(speedMs) > 0f)
+                m_Spray = Source("TyreSpray", WeatherClip(false), true, Vector3.zero, 96);
+
+            m_RoofGain = Mathf.MoveTowards(m_RoofGain, rain, dt * 5f);
+            float spray = m_SprayTail.Advance(Mathf.Abs(speedMs) / 25f, wet, dt);
+            float mix = AudioMixLevels.Ambient * AudioMixLevels.DuckGain;
+            if (m_Roof != null)
+            {
+                m_Roof.spatialBlend = 1f - interior;
+                m_Roof.volume = m_RoofGain * mix * Mathf.Lerp(0.08f, 0.24f, interior);
+            }
+            if (m_Spray != null)
+            {
+                m_Spray.spatialBlend = 1f - interior;
+                m_Spray.volume = spray * mix * roadVolume * Mathf.Lerp(0.45f, 0.18f, interior);
+                m_Spray.pitch = LayerMath.TyrePitch(Mathf.Abs(speedMs));
+            }
+        }
         PerspectiveLoop m_Wind, m_Squeal, m_Scrub, m_Retarder, m_Compressor, m_RetarderSynth, m_RetarderEl;
         // ADR 0176: retarder tone + flow (procedural set), driveline event detector
         PerspectiveLoop m_RetTone, m_RetFlow;
@@ -313,7 +379,7 @@ namespace Game.Gameplay
         AudioSource Source(string name, AudioClip clip, bool loop, Vector3 local, int priority)
         {
             var go = new GameObject(name);
-            go.transform.SetParent(vehicle.transform, false);
+            go.transform.SetParent(vehicle != null ? vehicle.transform : transform, false);
             go.transform.localPosition = local;
             var s = go.AddComponent<AudioSource>();
             s.playOnAwake = false;
@@ -355,8 +421,17 @@ namespace Game.Gameplay
 
         void OnDestroy()
         {
+            ReleaseWeatherSource(m_Roof);
+            ReleaseWeatherSource(m_Spray);
             // the bus belongs to this truck's mix: a menu or another scene on the same camera must not stay boosted
             if (m_Bus != null) Destroy(m_Bus);
+        }
+
+        static void ReleaseWeatherSource(AudioSource source)
+        {
+            if (source == null) return;
+            Destroy(source.clip);
+            Destroy(source.gameObject);
         }
 
         /// <summary>One audio update with an explicit time step (Update uses the frame time; tests drive it with the physics
@@ -377,6 +452,7 @@ namespace Game.Gameplay
             UpdateCabMechanisms(m, v * 3.6f, dt, spatial);
             float vn = Mathf.Clamp01(v / 25f);
             UpdateTyres(m, v, dt);
+            StepRainLayers(v, m_Interior, dt);
             if (m_Wind.Valid) m_Wind.Set(windVolume * Mathf.Lerp(1f, m_El ? elCabWindFactor : cabWindFactor, m_Interior) * Mathf.Pow(vn, 2.2f), 1f, m_Interior);
             UpdateMechanical(m, v, dt);
             UpdateCues(m, v, dt);
