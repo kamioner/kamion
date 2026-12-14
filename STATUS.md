@@ -7657,3 +7657,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 B-503 · GIS 77/77 w 129,09 s. PHONE_RUN nieobecny.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g20-rezerwacje-s25
+
+B-503 · EditMode nowe 3/3, całość 2164 zaliczone, 8 błędów, 189 pominiętych. Slot zwolniony. XML i ślad w obu katalogach zadania. Unity zostawiło nieśledzony .meta nawigacji.
+Dalej: Get-Content -Encoding utf8 artifacts/codex-g20-rezerwacje-s25/WYNIKI.md
