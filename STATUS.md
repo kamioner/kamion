@@ -7544,3 +7544,6 @@ Dalej: Get-Content game/Assets/_Project/World/Runtime/Streaming/AxleResidency.cs
 
 B-402: próby przejazdu, cofania, odpięcia, kolejności, granicy i 7 wizyt WORKING_VALUE.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g18-osie-s25
+
+B-402: 77/77 GIS przeszło przez wgpy.cmd, slot oddany.
+Dalej po PHONE_RUN i rezerwacji heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
