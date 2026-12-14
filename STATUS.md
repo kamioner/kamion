@@ -7502,3 +7502,7 @@ Po konwersji xy na tablicę powtórzyć: `cmd /c C:\Users\matma\Documents\Claude
 ## codex-beam-bridge-fix-s25 — poprawka
 _rail_approaches normalizuje xy przed odejmowaniem. Oba warianty PASS, 87/87 testów offline. Bez regeneracji i Unity.
 Lider po integracji przed regeneracją DK65: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-beam-bridge-fix-s25`
+
+### tile-podlaskie-104-096-s25 — kontrola wejść
+Baza 2dce606d8. Rezerwuję ADR 0386. Brak wpisu w regions.py i manifestów kafla. derived i gugik są wspólnymi junctionami. Ingest wstrzymany do przygotowania wejść przez lidera.
+Następny krok: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
