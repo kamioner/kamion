@@ -7628,3 +7628,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-09
 
 podlaskie-099-073 • Świat i eksport S19 1038 pkt, dwa alerty poza trasą
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+podlaskie-099-073 • Testy budżetowe 75 OK, 2 pominięte
+Dalej: Get-Content Data/Regions/podlaskie-099-073/generated/road_consistency_qa.json
