@@ -7508,3 +7508,5 @@ Baza 2dce606d8. Rezerwuję ADR 0386. Brak wpisu w regions.py i manifestów kafla
 Następny krok: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 SHA OSM i BDOT 2002 zgodne z planem. DK19 ma 26 węzłów w grafie pomocniczym, spójność w obu kierunkach. Zapisano punkty trasy W–S, odbiór generatora UNVERIFIED.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+ADR 0386 proponowany. Cztery zestawy bazowe 77 passed in 113.33s. Raport i logi w artifacts/tile-podlaskie-104-096-s25. Lider przygotowuje rejestr i prywatne wejścia.
+Następny krok po przygotowaniu: Get-Item Data/raw/derived,Data/raw/gugik | Select-Object FullName,LinkType,Target
