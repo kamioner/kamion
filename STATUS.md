@@ -7538,3 +7538,6 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 
 0397 podlaskie-104-089 | main 99f21ff2c, staging 12/12 SHA OK, odpięte lokalne junctiony. Pin NMT 2025.
 Dalej w prywatnym katalogu roboczym: & $wg -B tools/worldgen/build_region.py --region podlaskie-104-089 --offline-index
+
+0397 | build_region offline 209,21 s, 10 węzłów, 7 krawędzi, 13 budynków, Z 150,28 m. Produkty ciężkie w artifacts/tile-podlaskie-104-089-s25/stage.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-089-s25
