@@ -7494,3 +7494,6 @@ Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-308 | XML 11/11, pełny EditMode 1859 OK, 189 pominiętych, 2 błędy poza kartą. GIS 77/77. Boot clear 4/4 bez zmian, po overcast zabrakło miejsca.
 Dalej: Get-PSDrive C
+
+S25 produkty2 Dojlidy Górne zabezpieczone, 261/261 SHA i rozmiarów, 130 GLB. Kopia C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty2-s25/produkty/Data.
+Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialystok-piaski -Root C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-bialystok-produkty2-s25 -CheckOnly
