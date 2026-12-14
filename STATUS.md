@@ -7619,3 +7619,5 @@ B-311 obecne. Przed zmianą każdy oznaczony suchy asfalt korzysta tylko z RoadW
 Dalej: Get-Content game/Assets/_Project/Vehicle/Runtime/UnityGroundQuery.cs
 Dodano SetLocalRain per kolider i zapytanie, z odpięciem przez null. Dalej: Get-Content game/Assets/_Project/Vehicle/Physics/Components/WheelState.cs
 Próby B-433 w pamięci, kontrola sucha, mokra i cache. Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g19-kaluza-s25
+B-433 3/3, GIS 77/77. PlayMode 361 zaliczonych, 33 błędy poza B-433, 3 nierozstrzygnięte, 38 pominiętych. Slot zwolniony. Unity wygenerowało nieśledzony Nav/bialystok-antoniuk_route.bytes.meta, pozostawiony.
+Dalej dla lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g19-kaluza-s25/WYNIKI.md'
