@@ -7539,3 +7539,6 @@ Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifa
 
 Po przeglądzie odrzucono herb Kleszczel. GUGiK WMS nie odpowiedział, pozyskano współrzędne stacji z OSM.
 Dalej: Get-Content artifacts/research-podlasie-miasteczka3-s25/osm.txt
+
+Gotowe 41 JPG, 5 CSV, pomiar, tabela i licencje. 77 testów GIS zaliczonych. Brak zdjęć stacji, ograniczenia w WYNIKI.md.
+Dalej: Get-Content artifacts/research-podlasie-miasteczka3-s25/WYNIKI.md

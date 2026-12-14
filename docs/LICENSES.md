@@ -964,3 +964,9 @@ Siemiatycze — orto0–9 w tym samym rejestrze. Źródło danych Główny Urzą
 Fotografie Wikimedia Commons — CC BY 3.0 oraz CC BY-SA 2.5, 3.0 i 4.0 zgodnie z wpisami wm w rejestrze. Miniatury przekodowane do JPEG, zachowują licencje źródłowe.
 ### Sejny • referencje s25
 23 fotografie Wikimedia Commons, CC BY i CC BY-SA według [wykazu autorów, stron i licencji](../research/podlasie/sejny/attribution.csv). Tylko research, poza buildem. [Mapa](../artifacts/research-podlasie-sejny-s25/mapa.png) i dane ulic © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
+
+## Podlasie – miasteczka grupy 3 (research-podlasie-miasteczka3-s25)
+
+Referencje do analizy, poza buildem. Wikimedia Commons, 41 zdjęć. Wykaz autorów, tytułów, licencji, stron opisowych i URL plików zawierają pliki attribution.csv w research/podlasie/miasteczka/{lipsk,krynki,michalowo,narew,kleszczele}/. Wybrano 15 CC BY-SA 3.0, 1 CC BY-SA 3.0 PL, 14 CC BY-SA 4.0, 6 CC BY 3.0, 3 CC0 1.0 i 2 w domenie publicznej. Oryginały lub miniatury Wikimedia bez dalszych zmian. Przy adaptacji respektować atrybucję i warunek SA tam, gdzie obowiązuje.
+
+Pomiary i identyfikatory w README.md pochodzą z danych © współtwórcy OpenStreetMap, [ODbL 1.0](https://www.openstreetmap.org/copyright), wyciąg podlaskie-261108.osm.pbf.
