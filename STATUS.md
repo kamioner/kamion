@@ -7545,3 +7545,4 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 
 Pilot 0386 po merge. Dalej: Get-Content scripts/stage-podlasie.ps1
 0386 Staging 12 SHA OK. Dalej wgpy.cmd tools/worldgen/build_region.py --region podlaskie-104-096 --offline-index
+0386 Region offline i QA. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-096-s25
