@@ -128,9 +128,54 @@ namespace Game.UI
             BuildContent();
         }
 
+        PedalPreview m_Preview;
+        Text m_Gas, m_Brake, m_Clutch;
+
+        void OnDisable()
+        {
+            m_Preview?.Dispose();
+            m_Preview = null;
+        }
+
+        void RefreshPedals()
+        {
+            if (!m_View.Desktop) return;
+            m_Preview ??= new PedalPreview(WheelSettings.Load(), WheelProfiles.LoadDefault());
+            m_Preview.Read(out var gas, out var brake, out var clutch);
+            Show(m_Gas, gas);
+            Show(m_Brake, brake);
+            Show(m_Clutch, clutch);
+        }
+
+        static void Show(Text label, float? value)
+        {
+            int percent = value.HasValue ? Mathf.RoundToInt(value.Value * 100f) : -1;
+            if (label.text != PedalLabels[percent + 1]) label.text = PedalLabels[percent + 1];
+        }
+
+        static readonly string[] PedalLabels = BuildPedalLabels();
+        static string[] BuildPedalLabels()
+        {
+            var labels = new string[102];
+            labels[0] = "—";
+            for (int i = 0; i <= 100; ++i) labels[i + 1] = i.ToString(CultureInfo.InvariantCulture) + "%";
+            return labels;
+        }
+
+        Text PedalLabel(RectTransform content, string name, float x, float y)
+        {
+            var box = new Vector2(ColW / 3f, RowH);
+            var title = Label(content, name, name, 24, TextAnchor.MiddleCenter, k_Muted, Vector2.zero, box);
+            PlaceTop(title.rectTransform, x, y, box);
+            var value = Label(content, "Pedal" + name, "—", 30, TextAnchor.MiddleCenter, k_Text, Vector2.zero, box);
+            PlaceTop(value.rectTransform, x, y + RowH, box);
+            return value;
+        }
+
         void Update()
         {
             if (m_View != null && m_View.Refresh()) BuildContent();   // rotation, fold / unfold, split screen, touch / monitor switch
+            RefreshPedals();
             UiFocus.RestoreIfLost(this, m_FirstItem);
         }
 
@@ -174,6 +219,14 @@ namespace Game.UI
 
             // Left column: wheel + pedals
             float y = 0f;
+            if (m_View.Desktop)
+            {
+                Header(content, "PRÓBA PEDAŁÓW KIEROWNICY", left, ref y);
+                m_Gas = PedalLabel(content, "Gaz", left, y);
+                m_Brake = PedalLabel(content, "Hamulec", left + ColW / 3f, y);
+                m_Clutch = PedalLabel(content, "Sprzęgło", left + 2f * ColW / 3f, y);
+                y += 2f * RowH + 18f;
+            }
             // ADR 0264: PC keyboard + pad screen first (installed by Game.Gameplay.PcInputBridge). Kept away from the
             // pedals block, which ADR 0265 extends, so the two PRs merge without a conflict.
             if (OpenInputBindings != null)

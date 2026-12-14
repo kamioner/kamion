@@ -1,7 +1,121 @@
 using System;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 
 namespace Game.Controls
 {
+    /// <summary>Menu-only reader. No driver intent, action buttons or feedback sink.</summary>
+    public sealed class PedalPreview : IDisposable
+    {
+        struct Pedal
+        {
+            readonly AxisControl axis;
+            readonly AxisCalibration calibration;
+            readonly bool calibrated;
+            AutoPedal auto;
+
+            public Pedal(InputDevice device, WheelAxisBinding binding, AxisCalibration saved)
+            {
+                axis = Resolve(device, binding);
+                calibration = saved ?? binding?.calibration ?? new AxisCalibration();
+                calibrated = saved != null || binding?.calibrated == true;
+                auto = AutoPedal.Create(binding?.expectedSpan ?? 1f);
+            }
+
+            public float? Read(Func<AxisControl, float> sample)
+            {
+                if (axis == null) return null;
+                float raw = sample(axis);
+                return calibrated ? WheelAxisMath.Pedal(raw, calibration)
+                    : auto.Value(raw, calibration.deadZoneLow, calibration.deadZoneHigh);
+            }
+        }
+
+        readonly Func<AxisControl, float> sample;
+        readonly WheelSettings settings;
+        readonly WheelProfileSet profiles;
+        InputDevice device;
+        Pedal throttle, brake, clutch;
+        AxisControl combined;
+        AxisCalibration combinedCalibration;
+        bool dirty = true;
+
+        public PedalPreview(WheelSettings settings, WheelProfileSet profiles)
+            : this(settings, profiles, axis => axis.ReadValue()) { }
+
+        internal PedalPreview(WheelSettings settings, WheelProfileSet profiles, Func<AxisControl, float> sample)
+        {
+            this.sample = sample;
+            this.settings = settings;
+            this.profiles = profiles;
+            InputSystem.onDeviceChange += DeviceChanged;
+        }
+
+        public void Dispose() => InputSystem.onDeviceChange -= DeviceChanged;
+
+        void DeviceChanged(InputDevice changed, InputDeviceChange change)
+        {
+            if (changed is Joystick) dirty = true;
+        }
+
+        static AxisControl Resolve(InputDevice d, WheelAxisBinding binding) =>
+            binding?.Present == true ? d.TryGetChildControl<AxisControl>(binding.control) : null;
+
+        void Bind()
+        {
+            dirty = false;
+            device = null;
+            foreach (var d in InputSystem.devices)
+            {
+                if (!(d is Joystick) || !d.added || !d.enabled) continue;
+                var profile = string.IsNullOrEmpty(settings.profileOverride) ? null : profiles.ById(settings.profileOverride);
+                if (profile == null)
+                {
+                    int vendor = 0, product = 0;
+                    var caps = d.description.capabilities;
+                    if (!string.IsNullOrEmpty(caps))
+                    {
+                        try
+                        {
+                            var hid = UnityEngine.InputSystem.HID.HID.HIDDeviceDescriptor.FromJson(caps);
+                            vendor = hid.vendorId;
+                            product = hid.productId;
+                        }
+                        catch (ArgumentException) { } // Non-HID joystick: match by name.
+                    }
+                    profile = profiles.Find(vendor, product, d.description.product);
+                }
+                if (profile == null || Resolve(d, profile.steer) == null) continue;
+                device = d;
+                var saved = settings.CalibrationFor(profile.id);
+                throttle = new Pedal(d, profile.throttle, saved?.hasThrottle == true ? saved.throttle : null);
+                brake = new Pedal(d, profile.brake, saved?.hasBrake == true ? saved.brake : null);
+                clutch = new Pedal(d, profile.clutch, saved?.hasClutch == true ? saved.clutch : null);
+                combined = profile.combinedPedals ? Resolve(d, profile.combined) : null;
+                combinedCalibration = profile.combined?.calibration ?? new AxisCalibration();
+                return;
+            }
+        }
+
+        public void Read(out float? gas, out float? serviceBrake, out float? clutchPedal)
+        {
+            gas = serviceBrake = clutchPedal = null;
+            if (!settings.enabled) return;
+            if (dirty || (device != null && !device.added)) Bind();
+            if (device == null || !device.enabled) return;
+            clutchPedal = clutch.Read(sample);
+            if (combined == null)
+            {
+                gas = throttle.Read(sample);
+                serviceBrake = brake.Read(sample);
+                return;
+            }
+            WheelAxisMath.SplitCombined(sample(combined), combinedCalibration, out float t, out float b);
+            gas = t;
+            serviceBrake = b;
+        }
+    }
+
     /// <summary>
     /// PC wheel bundle for the gameplay bridge (ADR 0263): the HID wheel input source, the force-feedback model and its
     /// output sink. The sink is <see cref="NullForceFeedbackSink"/> until a native backend exists (proposal in the ADR);
