@@ -7668,3 +7668,5 @@ podlaskie-093-059 — Ingest zaakceptował indeks offline. Następnie & C:/Users
 podlaskie-093-059 — Region z NMT 2025 i ORTO 2024. Następnie Get-Content Data/Regions/podlaskie-093-059/roads.graph.json -First 30
 
 podlaskie-093-059 — Oś N–S i osiem punktów kontroli. Następnie & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-093-059 --check-route
+
+podlaskie-093-059 — Kontrola obu kierunków w check.log i reverse.log. Następnie & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-093-059 --context --refresh-restrictions
