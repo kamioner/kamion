@@ -7584,3 +7584,6 @@ Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd t
 
 podlaskie-067-086 ADR 0413 — Ingest kod 1, przypięte indeksy
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-067-086 --offline-index
+
+podlaskie-067-086 ADR 0413 — build_region offline 105,68 s
+Dalej: Get-Content Data/Regions/podlaskie-067-086/region.yaml
