@@ -7546,3 +7546,6 @@ B-1027 | PASS 128 testów w 157,15 s wraz z budżetami. Dowody w artifacts/codex
 Lider: git diff a35ab4b80~1..codex-b1027-s25
 Karta 02 — scalono main, zachowano oba wpisy STATUS. ADR 0387.
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-104-095 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion/artifacts/codex-podlasie-prep-s25/cache' -DetachDerived
+
+podlaskie-104-095 — 12 wejść w prywatnym stagingu, NMT 2025
+Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-104-095 --offline-index
