@@ -7512,3 +7512,37 @@ Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 
 podlaskie-104-095 — 77 passed w 79,97 s. docs/adr/0386-kafel-podlaskie-104-095.md i raport C:\Users\matma\Documents\Claude\kamion\artifacts/tile-podlaskie-104-095-s25/WYNIKI.md. Odbiór wstrzymany do rejestracji, izolacji i dostarczenia indeksu przez lidera.
 Następnie po przygotowaniu wejść: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/build_region.py --region podlaskie-104-095 --offline-index
+B-1019 — test przed poprawką: 2 błędy dla podwójnego label, 2 poprawne przypadki pojedyncze.
+Po walidacji nagłówka uruchom: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py -k city_menu
+B-1019 — city_menu odrzuca powtórzone kolumny przed iteracją. Katalog i budżety 116/116 PASS.
+Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-region-catalog.py tests/gis/test_bialystok_full.py
+
+B-1025. Odtworzono 49 i 0 styków zależnie od kolejności. Dodano kontrolę kluczy JSON i testy zachowania CSV.
+Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+B-1025. Pytest z budżetami 122/122 PASS. Raport w artifacts/codex-b1025-s25/WYNIKI.md.
+Następny krok lidera: `git show 6a5eb1bf4 -- scripts/export-bialystok-seams.py tests/gis/test_bialystok_full.py`
+
+## codex-petla-tykocin-s25 • 1
+Baza main 9d9f2532, inwentaryzacja danych i ADR. Dalej: git grep -n Graph.Neighbors -- "*StreamingPolicy.cs"
+
+## codex-petla-tykocin-s25 • 2
+Graf, mapa OSM, specyfikacja i CSV. 45 kafli, obie trasy domknięte. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## codex-petla-tykocin-s25 • 3
+77 testów OK. Preflight lokalny 45 braków scen + 25 poza pętlą. Obejrzano i poprawiono mapę. Dalej: git diff --check
+
+## codex-petla-tykocin-s25 • 4
+WYNIKI.md, mapa, CSV, petla.json i cztery zlecenia w artifacts/codex-petla-tykocin-s25. Lider w projekcie #12: $ids = (Get-Content "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-petla-tykocin-s25\petla.json" -Raw | ConvertFrom-Json).regions -join ","; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/check-build-scenes.py --regions $ids --require-tiles --require-high
+
+B-1025 | Scalono main, oba testy niezależnie sprawdzają zachowanie CSV.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-1025 | PASS po 7018c3a36, 126 testów w 131,56 s, w tym cztery zestawy budżetowe. Dowód w artifacts/codex-b1025-s25/pytest-merge.txt.
+Lider przed integracją: git diff main...codex-b1025-s25 --stat
+B-1027 | Testy offline, przed poprawką brak SystemExit dla niedomkniętego opisu, poprawny opis zachowany.
+Dalej po zmianie city_menu: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py -k description
+B-1027 | Ścisły CSV w city_menu, oba testy przeszły.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-1027 | PASS 128 testów w 157,15 s wraz z budżetami. Dowody w artifacts/codex-b1027-s25/.
+Lider: git diff a35ab4b80~1..codex-b1027-s25
+Karta 02 — scalono main, zachowano oba wpisy STATUS. ADR 0387.
+Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-104-095 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion/artifacts/codex-podlasie-prep-s25/cache' -DetachDerived

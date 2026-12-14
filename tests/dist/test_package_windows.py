@@ -1088,6 +1088,46 @@ def test_hidden_offer(tmp_path, assets):
         pw.navigation_offer(pw.plan_package(build))
 
 
+LOOP_CMD = b'@echo off\r\nstart "" "%~dp0Kamion.exe" -scene bialystok-industrial-c -stream 1 %*\r\n'
+
+
+@pytest.mark.parametrize("gap", ["complete", "start", "s8-12", "base-high", "tile-low", "tile-high",
+                                 "global-high", "unknown", "no-log"])
+def test_loop_launcher(tmp_path, gap):
+    pb = pw.postbuild
+    regions = json.loads(pb.LOOP_MANIFEST.read_text(encoding="utf-8-sig"))["regions"]
+    scenes = [pb.scene_path(r, h, t) for r in regions for h in (False, True) for t in (False, True)]
+    assert len(set(scenes)) == 180
+    missing = {"start": pb.scene_path("bialystok-industrial-c"), "s8-12": pb.scene_path("s8-12"),
+               "base-high": pb.scene_path("s8-12", True), "tile-low": pb.scene_path("s8-12", False, True),
+               "tile-high": pb.scene_path("s8-12", True, True)}
+    if gap in missing:
+        scenes.remove(missing[gap])
+    if gap == "global-high":
+        scenes.append(pb.scene_path("outside", tile=True))
+    log = tmp_path / "build.log"
+    log.write_text("unknown" if gap == "unknown" else f"[BUILD] Windows x64 -> player scenes=[{', '.join(scenes)}]",
+                   encoding="utf-8")
+    meta = {"version": "0.1.0", "sha": SHA, "regionIds": regions}
+    if gap != "no-log":
+        meta["log"] = str(log)
+    build = make_build(tmp_path, build_json=meta)
+    shortcut = build / "Kamion-petla.cmd"
+    shortcut.write_bytes(b"stale")
+    args = [] if gap == "no-log" else ["--log", str(log)]
+    assert pb.main([str(build), *args]) == (2 if gap == "unknown" else 0)
+    assert shortcut.exists() == (gap == "complete")
+    if shortcut.exists():
+        assert shortcut.read_bytes() == LOOP_CMD
+    else:
+        shortcut.write_bytes(LOOP_CMD)  # simulate a leftover copied in after postbuild
+    plan = pw.plan_package(build)
+    assert (Path(shortcut.name) in plan.files) == (gap == "complete")
+    if gap == "complete":
+        shortcut.write_bytes(b"stale")
+        assert Path(shortcut.name) not in pw.plan_package(build).files
+
+
 def _build12_fixture(root, stage, assets):
     queues = ["artifacts/regen-wave-18-s25/queue-full.csv"]
     queues += [f"Data/Plans/d67-etap{number}/queue.csv" for number in range(1, stage + 1)]
@@ -1301,8 +1341,9 @@ def _unpack_build12(build, regions, out):
     assert manifest["payloadBytes"] == sum(map(len, payload.values()))
     assert {name for name in payload if name.startswith("Kamion-") and name.endswith(".cmd")} == {
         "Kamion-okno.cmd", "Kamion-d3d12.cmd", "Kamion-korytarz.cmd", "Kamion-korytarz-d3d12.cmd",
-        *(f"Kamion-{region}.cmd" for region in regions),
+        "Kamion-petla.cmd", *(f"Kamion-{region}.cmd" for region in regions),
     }
+    assert payload["Kamion-petla.cmd"] == LOOP_CMD
     for region in regions:
         assert f'Kamion.exe" -scene {region} %*' in payload[f"Kamion-{region}.cmd"].decode("ascii")
     assert pw.ODBL_ZIP in payload["THIRD_PARTY_NOTICES.txt"].decode("utf-8-sig")

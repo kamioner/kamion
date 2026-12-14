@@ -1,4 +1,4 @@
-# ADR 386 — podlaskie-104-095, kontrola DK19 przed ingest
+# ADR 0387 — podlaskie-104-095, kontrola DK19 przed ingest
 
 Status roboczy. Karta 02, siatka ADR 0203 (4, −5), EPSG:2180 [785163 584959 787211 587007], kotwica [786187 585983], TERYT 2002 / 2002143. Z i rocznik NMT PL-EVRF2007-NH pozostają UNVERIFIED.
 

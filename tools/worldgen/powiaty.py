@@ -71,6 +71,13 @@ def powiat_shares(bbox, boundaries: dict | None = None, aoi=None) -> dict[str, f
 def _bdot_extension():
     doc = json.loads(BDOT_BOUNDARIES.read_text(encoding="utf-8"))
     geometries = {f["properties"]["teryt"]: shape(f["geometry"]) for f in doc["features"]}
+    south = BOUNDARIES.with_name("powiaty_prg_podlasie.geojson")
+    if south.exists():
+        _, southern = load(south)
+        coverage = shapely.union_all(list(geometries.values()))
+        for code, geom in southern.items():
+            addition = geom.difference(coverage)
+            geometries[code] = geometries[code].union(addition) if code in geometries else addition
     if S8_BOUNDARIES.exists():
         _, western = load(S8_BOUNDARIES)
         western_coverage = shapely.union_all(list(western.values()))
