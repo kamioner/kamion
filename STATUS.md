@@ -7510,3 +7510,6 @@ Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-regi
 
 ## research-podlasie-siemiatycze-s25 — 15 zdjęć Commons z atrybucją
 Następny krok: Get-ChildItem Data/raw/osm/*.pbf
+
+## research-podlasie-siemiatycze-s25 — mapa OSM i rejestr obiektów z dwoma limitami 5 t
+Następny krok: Import-Csv research/podlasie/siemiatycze/osm.csv
