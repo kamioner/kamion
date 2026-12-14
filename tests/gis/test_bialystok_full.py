@@ -101,6 +101,25 @@ def test_seam_invalid_ids_preserve_csv(tmp_path, field, value):
     assert output.read_bytes() == b"previous export\n"
 
 
+@pytest.mark.parametrize("empty_first", [True, False])
+def test_duplicate_candidates_preserves_csv(tmp_path, empty_first):
+    export = runpy.run_path(str(ROOT / "scripts/export-bialystok-seams.py"))
+    output = tmp_path / "seams.csv"
+    export["export_plan"](CITY, output)
+    previous = output.read_bytes()
+    plan = json.loads(CITY.read_bytes())
+    values = [[], plan.pop("candidates")]
+    if not empty_first:
+        values.reverse()
+    fields = "".join(',"candidates":' + json.dumps(value) for value in values)
+    path = tmp_path / CITY.name
+    path.write_text(json.dumps(plan)[:-1] + fields + "}", encoding="utf-8")
+    with pytest.raises(ValueError, match="duplicate JSON key 'candidates'") as error:
+        export["export_plan"](path, output)
+    assert str(path) in str(error.value)
+    assert output.read_bytes() == previous
+
+
 @pytest.mark.parametrize("broken", [b"{", b"\xff"])
 def test_seam_graph_json_preserves_csv(tmp_path, broken):
     export = runpy.run_path(str(ROOT / "scripts/export-bialystok-seams.py"))
@@ -140,7 +159,9 @@ def test_seam_export_csv(tmp_path):
         ",".join(row).encode() for row in export["seams"](plan)
     ]
     plan["candidates"] = []
-    export["export_csv"](plan, output)
+    path = tmp_path / CITY.name
+    path.write_text(json.dumps(plan), encoding="utf-8")
+    export["export_plan"](path, output)
     assert output.read_bytes() == b"tile,side,neighbor,route_status,missing_graphs\n"
 
 

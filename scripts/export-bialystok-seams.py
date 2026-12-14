@@ -59,9 +59,21 @@ def export_csv(plan, output):
         writer.writerows(rows)
 
 
+def export_plan(path, output):
+    def unique_keys(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError(f"{path}: duplicate JSON key {key!r}")
+            obj[key] = value
+        return obj
+
+    plan = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
+    export_csv(plan, output)
+
+
 if __name__ == "__main__":
-    plan = json.loads((ROOT / "Data/build_regions.bialystok-full.json").read_text(encoding="utf-8"))
     try:
-        export_csv(plan, OUT)
+        export_plan(ROOT / "Data/build_regions.bialystok-full.json", OUT)
     except ValueError as error:
         sys.exit(str(error))
