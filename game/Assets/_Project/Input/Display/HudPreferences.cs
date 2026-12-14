@@ -41,6 +41,8 @@ namespace Game.Controls
         public float MirrorYawOut;
         /// <summary>Main-mirror adjustment downward [deg of the reflected view] (negative = up).</summary>
         public float MirrorPitchDown;
+        public float ReverseYawOut;
+        public float ReversePitchDown;
 
         public static HudPrefsData Defaults => new HudPrefsData
         {
@@ -52,6 +54,7 @@ namespace Game.Controls
             MirrorInset = 0f,
             MirrorYawOut = HudPreferences.MirrorYawDefault,
             MirrorPitchDown = 0f,
+            ReverseYawOut = HudPreferences.MirrorYawDefault,
         };
 
         /// <summary>Every value into range; unknown enum values and NaN = default (a broken pref never hides the mirrors).</summary>
@@ -65,6 +68,8 @@ namespace Game.Controls
             MirrorInset = InRange(MirrorInset, 0f, 1f, d.MirrorInset);
             MirrorYawOut = InRange(MirrorYawOut, -HudPreferences.MirrorYawMax, HudPreferences.MirrorYawMax, d.MirrorYawOut);
             MirrorPitchDown = InRange(MirrorPitchDown, -HudPreferences.MirrorPitchMax, HudPreferences.MirrorPitchMax, d.MirrorPitchDown);
+            ReverseYawOut = InRange(ReverseYawOut, -HudPreferences.MirrorYawMax, HudPreferences.MirrorYawMax, MirrorYawOut);
+            ReversePitchDown = InRange(ReversePitchDown, -HudPreferences.MirrorPitchMax, HudPreferences.MirrorPitchMax, MirrorPitchDown);
         }
 
         static float InRange(float v, float lo, float hi, float def) =>
@@ -74,7 +79,8 @@ namespace Game.Controls
             Detail == o.Detail && Cab == o.Cab && MirrorWide == o.MirrorWide
             && Mathf.Approximately(MirrorSize, o.MirrorSize) && Mathf.Approximately(MirrorDrop, o.MirrorDrop)
             && Mathf.Approximately(MirrorInset, o.MirrorInset) && Mathf.Approximately(MirrorYawOut, o.MirrorYawOut)
-            && Mathf.Approximately(MirrorPitchDown, o.MirrorPitchDown);
+            && Mathf.Approximately(MirrorPitchDown, o.MirrorPitchDown)
+            && Mathf.Approximately(ReverseYawOut, o.ReverseYawOut) && Mathf.Approximately(ReversePitchDown, o.ReversePitchDown);
 
         /// <summary>Settings-screen step of a slider value (rounded to the step, clamped).</summary>
         public static float Step(float v, int dir, float step, float lo, float hi)
@@ -94,7 +100,7 @@ namespace Game.Controls
     {
         public const string PrefDetail = "ui.hudDetail", PrefCab = "ui.hudCab", PrefMirrorSize = "ui.mirrorSize", PrefMirrorDrop = "ui.mirrorDrop",
             PrefMirrorInset = "ui.mirrorInset", PrefMirrorYaw = "ui.mirrorYawOut", PrefMirrorPitch = "ui.mirrorPitchDown",
-            PrefMirrorWide = "ui.mirrorWide";
+            PrefMirrorWide = "ui.mirrorWide", PrefReverseYaw = "ui.mirrorReverseYawOut", PrefReversePitch = "ui.mirrorReversePitchDown";
 
         /// <summary>Mirror window height range / default as a fraction of the content height. ADR 0265 had a fixed 0.30
         /// ("za małe", D84). WORKING_VALUE.</summary>
@@ -124,6 +130,9 @@ namespace Game.Controls
                 MirrorYawOut = PlayerPrefs.GetFloat(PrefMirrorYaw, d.MirrorYawOut),
                 MirrorPitchDown = PlayerPrefs.GetFloat(PrefMirrorPitch, d.MirrorPitchDown),
             };
+            // Older saves have a single adjustment. Inherit each missing axis before validation.
+            s_Data.ReverseYawOut = PlayerPrefs.GetFloat(PrefReverseYaw, s_Data.MirrorYawOut);
+            s_Data.ReversePitchDown = PlayerPrefs.GetFloat(PrefReversePitch, s_Data.MirrorPitchDown);
             s_Data.Sanitize();
         }
 
@@ -148,6 +157,8 @@ namespace Game.Controls
             PlayerPrefs.SetFloat(PrefMirrorInset, v.MirrorInset);
             PlayerPrefs.SetFloat(PrefMirrorYaw, v.MirrorYawOut);
             PlayerPrefs.SetFloat(PrefMirrorPitch, v.MirrorPitchDown);
+            PlayerPrefs.SetFloat(PrefReverseYaw, v.ReverseYawOut);
+            PlayerPrefs.SetFloat(PrefReversePitch, v.ReversePitchDown);
             PlayerPrefs.Save();
             ControlInputLogger.WriteNoStack(LogLine(v));
         }

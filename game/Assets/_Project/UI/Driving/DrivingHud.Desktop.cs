@@ -340,17 +340,23 @@ namespace Game.UI.Driving
             m_LayoutValid = false;
         }
 
+        bool m_MirrorReverse;
+
         // ------------------------------------------------------------------ values
 
         /// <summary>Main-mirror adjustment from the preferences (both form factors; on change only).</summary>
         void ApplyMirrorAdjust()
         {
+            var vehicle = m_Ctx.Vehicle;
+            // The selector can request R while the gearbox still holds a forward gear.
+            bool reverse = vehicle != null && vehicle.Initialized && vehicle.Model.Amt.Gear < 0;
             int v = HudPreferences.Version;
-            if (v == m_MirrorAdjustVersion) return;
+            if (v == m_MirrorAdjustVersion && reverse == m_MirrorReverse) return;
+            m_MirrorReverse = reverse;
             m_MirrorAdjustVersion = v;
             var p = HudPreferences.Current;
-            RenderTextureMirror.AdjustYawOutDeg = p.MirrorYawOut;
-            RenderTextureMirror.AdjustPitchDownDeg = p.MirrorPitchDown;
+            RenderTextureMirror.AdjustYawOutDeg = reverse ? p.ReverseYawOut : p.MirrorYawOut;
+            RenderTextureMirror.AdjustPitchDownDeg = reverse ? p.ReversePitchDown : p.MirrorPitchDown;
         }
 
         /// <summary>Monitor strip values. Prebuilt strings, change detection, no allocation.</summary>

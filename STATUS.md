@@ -7535,3 +7535,6 @@ Dalej `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g17-lustra-s25`
 
 ### B-341 Cztery kadry bazowe High na Graybox, wspólne kąty D i R
 Dalej `rg MirrorYawOut game/Assets/_Project/Input`
+
+### B-341 Dwa zestawy kątów, migracja osi i wybór według Amt.Gear
+Dalej `rg ForceState game/Assets/_Project/Vehicle/Physics/Components/AmtController.cs`

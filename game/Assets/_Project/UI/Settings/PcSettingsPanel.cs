@@ -118,6 +118,7 @@ namespace Game.UI.Settings
                     m_HudPending.MirrorWide = h.MirrorWide;
                     m_HudPending.MirrorSize = h.MirrorSize; m_HudPending.MirrorDrop = h.MirrorDrop; m_HudPending.MirrorInset = h.MirrorInset;
                     m_HudPending.MirrorYawOut = h.MirrorYawOut; m_HudPending.MirrorPitchDown = h.MirrorPitchDown;
+                    m_HudPending.ReverseYawOut = h.ReverseYawOut; m_HudPending.ReversePitchDown = h.ReversePitchDown;
                     break;
             }
             RefreshAll();
@@ -463,11 +464,16 @@ namespace Game.UI.Settings
                 d => m_HudPending.MirrorInset = HudPrefsData.Step(m_HudPending.MirrorInset, d, 0.1f, 0f, 1f), on);
             Preview(c, ref y);
             y += 18f;
-            Header(c, T.SectionMirrorAdjust, ref y);
+            Header(c, T.SectionMirrorAdjust + " · JAZDA", ref y);
             Stepper(c, ref y, T.MirrorYaw, () => Deg(m_HudPending.MirrorYawOut),
                 d => m_HudPending.MirrorYawOut = HudPrefsData.Step(m_HudPending.MirrorYawOut, d, HudPreferences.MirrorAngleStep, -HudPreferences.MirrorYawMax, HudPreferences.MirrorYawMax), null);
             Stepper(c, ref y, T.MirrorPitch, () => Deg(m_HudPending.MirrorPitchDown),
                 d => m_HudPending.MirrorPitchDown = HudPrefsData.Step(m_HudPending.MirrorPitchDown, d, HudPreferences.MirrorAngleStep, -HudPreferences.MirrorPitchMax, HudPreferences.MirrorPitchMax), null);
+            Header(c, T.SectionMirrorAdjust + " · COFANIE (R)", ref y);
+            Stepper(c, ref y, T.MirrorYaw, () => Deg(m_HudPending.ReverseYawOut),
+                d => m_HudPending.ReverseYawOut = HudPrefsData.Step(m_HudPending.ReverseYawOut, d, HudPreferences.MirrorAngleStep, -HudPreferences.MirrorYawMax, HudPreferences.MirrorYawMax), null);
+            Stepper(c, ref y, T.MirrorPitch, () => Deg(m_HudPending.ReversePitchDown),
+                d => m_HudPending.ReversePitchDown = HudPrefsData.Step(m_HudPending.ReversePitchDown, d, HudPreferences.MirrorAngleStep, -HudPreferences.MirrorPitchMax, HudPreferences.MirrorPitchMax), null);
             Note(c, ref y, T.MirrorNote);
         }
 
