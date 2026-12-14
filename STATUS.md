@@ -7590,3 +7590,6 @@ Następnie: Get-Content Data/Regions/podlaskie-070-089/region.yaml
 
 podlaskie-070-089 ADR 0407 — S8 N-W i W-N po 8 węzłów, kamery i kontrole
 Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-070-089 --context --refresh-restrictions
+
+podlaskie-070-089 ADR 0407 — Produkty build_world
+Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-070-089
