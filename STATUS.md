@@ -7512,3 +7512,4 @@ B-327 — High clear i overcast zablokowane w PlaceVehiclesForPreview:300. Nast�
 B-327 — Ślad narożników i wynik postoju w DrivingLab. Następnie `git diff HEAD~1 --stat`.
 B-327 — Próby lustrzane, końce linii, ponowienie i geometria Body. Następnie `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64`.
 B-327 — PlayMode 9/9 B-327, pełny zestaw 327/402 zaliczonych, XML w dowodach. Następnie `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-dock -Tier High -Lighting clear -BuildTarget Win64`.
+B-327 — Po zmianie 0/2 PNG, XML i diagnostyka w WYNIKI.md. Następnie `git show 02ad24379 --stat`.
