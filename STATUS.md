@@ -7538,3 +7538,6 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 
 ## podlaskie-106-091 — Scalono main, staging 12 plików z SHA, odpięto derived i sprawdzono izolację
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-106-091 --offline-index
+
+## podlaskie-106-091 — Ingest offline, 68 budynków, 5 węzłów i 4 krawędzie, Z 156.01 m
+Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-106-091 --check-route
