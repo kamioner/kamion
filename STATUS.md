@@ -7544,3 +7544,6 @@ Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\
 
 ### B-408 · Offline 2/64 przyjęte, 62 odrzucone. GIS 77/77.
 Następny krok: `pwsh artifacts/g18-mleczarnia-s25/verify.ps1`
+
+### B-408 · EditMode B-408 64/64, ogółem 2073 zaliczone, 189 pominiętych, 2 błędy poza kartą. Slot zwolniony. Unity pozostawiło nieśledzone .bytes.meta w CabDisplay/Nav.
+Następny krok: `git diff --check 397ff97bf HEAD`
