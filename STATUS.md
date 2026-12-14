@@ -7654,3 +7654,5 @@ HornRattleTests ma 3 próby grzechotu, 0 prób przecięcia dylatacji. Przyjmuję
 Następny krok: `Get-Content game/Assets/_Project/Gameplay/TrailerRattleGate.cs.meta`
 B-513 · Budżety GIS 77/77. AxleJointCue pamięta stronę poza domkniętym pasmem tolerancji dla jednej pary.
 Następny krok: `Get-Content game/Assets/_Project/Gameplay/AxleJointCue.cs` i próby EditMode.
+B-513 · 4 przypadki EditMode, w tym 2 tolerancje i porównanie pełnych zdarzeń.
+Następny krok po PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g20-dylatacja-s25`
