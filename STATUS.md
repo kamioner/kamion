@@ -7581,3 +7581,6 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 
 podlaskie-069-089 ADR 0408 — Staging prywatny, SHA wejść sprawdzone
 Dalej: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-069-089
+
+podlaskie-069-089 ADR 0408 — Ingest wskazał zaakceptowany indeks offline
+Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-069-089 --offline-index
