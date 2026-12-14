@@ -7533,3 +7533,5 @@ B-1029 | Test przed poprawką — 7 błędów struktury, 2 przypadki składni i 
 Dalej po walidacji grafu — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py -k seam_graph_json
 B-1029 | Walidacja nodes i edges przed otwarciem CSV. Wszystkie 9 przypadków przeszło.
 Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-1029 | PASS po e9bc8d97f — 133 testy w 133,20 s z czterema zestawami budżetowymi. Dowody w artifacts/codex-b1029-s25/.
+Lider — git diff 1e77f6a3d~1..codex-b1029-s25
