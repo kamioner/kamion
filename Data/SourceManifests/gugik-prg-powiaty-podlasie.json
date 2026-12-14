@@ -1,0 +1,35 @@
+{
+  "id": "gugik-prg-powiaty-podlasie",
+  "name": "GUGiK PRG — granice powiatów (WFS AdministrativeBoundaries, A02_Granice_powiatow)",
+  "provider": "Główny Urząd Geodezji i Kartografii",
+  "product": "PRG",
+  "request": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ms%3AA02_Granice_powiatow&SRSNAME=EPSG%3A2180&BBOX=557207.0%2C777891.0%2C592231.0%2C794483.0%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A2180",
+  "crs": "EPSG:2180 (PL-1992); GML axis order northing, easting -> stored as x = E, y = N",
+  "aoi_epsg2180": [
+    777891.0,
+    557207.0,
+    794483.0,
+    592231.0
+  ],
+  "processing": "clip to AOI, simplify 2.0 m (preserve topology), precision 0.1 m",
+  "license": "GUGiK open data (PRG): free of charge, Pgik art. 40a ust. 2 pkt 1 — LEGAL_REVIEW_REQUIRED",
+  "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)",
+  "used_by": [
+    "tools/worldgen/powiaty.py (far_field, lod2_extract, water — ADR 0219)"
+  ],
+  "in_git": true,
+  "response_sha256": "b5c4d520477fbf9629ce4597a9e669817e84b06d489da630ee49876e80c8ce09",
+  "files": [
+    {
+      "local_path": "Data/Admin/powiaty_prg_podlasie.geojson",
+      "sha256": "c81c6b5242ecb8f52a9bf636c0a5f1af52922b1dcbb03c0dbe78cb4fbd4bc197",
+      "downloaded_utc": "2026-12-14T12:56:36Z"
+    }
+  ],
+  "powiaty": {
+    "2002": "powiat białostocki",
+    "2003": "powiat bielski",
+    "2005": "powiat hajnowski",
+    "2061": "powiat Białystok"
+  }
+}
