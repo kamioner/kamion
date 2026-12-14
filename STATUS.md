@@ -7550,3 +7550,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' tool
 
 ## tile-podlaskie-102-085-s25 — check-route OK 24 węzły
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-102-085-s25
+
+## tile-podlaskie-102-085-s25 — Zbudowany świat z kontekstem i ograniczeniami
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' scripts/export-route.py --region podlaskie-102-085
