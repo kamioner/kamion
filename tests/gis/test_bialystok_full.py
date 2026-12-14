@@ -273,3 +273,22 @@ def test_city_menu_single(city_menu, rid, stage, group):
     cat = dict(regions=[])
     sync(cat, dict(regions=[], candidates=[rid]), [])
     assert cat["candidates"] == [dict(id=rid, label="A", description="D", stage=stage, group=group)]
+
+
+def test_city_menu_extra_field(city_menu):
+    rid = "bialystok-bagnowka"
+    sync = city_menu(f"0,other,X,D\n0,{rid},A,opis,druga czesc\n")
+    cat = dict(regions=[], candidates=[{"id": rid}])
+    variant = dict(regions=[], candidates=[rid])
+    with pytest.raises(SystemExit, match=rf"menu\.csv.*line 3\b.*{rid}.*extra"):
+        sync(cat, variant, [])
+    assert cat == dict(regions=[], candidates=[{"id": rid}])
+    assert variant == dict(regions=[], candidates=[rid])
+
+
+def test_city_menu_quoted_comma(city_menu):
+    rid = "bialystok-bagnowka"
+    sync = city_menu(f'0,other,X,D,extra\n0,{rid},A,"opis,druga czesc"\n')
+    cat = dict(regions=[], candidates=[])
+    sync(cat, dict(regions=[], candidates=[rid]), [])
+    assert cat["candidates"][0]["description"] == "opis,druga czesc"
