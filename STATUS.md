@@ -7505,3 +7505,5 @@ GIS | Raporty C w tests/gis/reference z niezależnego eksportu i fidelity --repo
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -p no:cacheprovider -q tests/gis/test_city_budget_s25.py
 GIS | Pomiar TerrainBand i macierzy PC dla przekroczeń. Trzy regiony pod limitem. DK65-07 ma także pusty kadr, walidacja maksimum jak wcześniej.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -p no:cacheprovider -q tests/gis
+GIS | e7826c2db na 0fa58797a, verified14.log 5514 OK, 0 porażek (z 6), 6 skip, 1 xfail. WYNIKI.md i frame14.txt w artifacts/codex-gis-zielono-s25. Odbiór kryterium PC, referencji C i wizualny po imporcie u lidera.
+Dalej: git diff --stat 0fa58797a HEAD
