@@ -7597,3 +7597,6 @@ Następnie: Get-Content artifacts/tile-podlaskie-101-080-s25/s/Data/Regions/podl
 
 podlaskie-101-080 77 testów OK, kontrola grafu i GLB
 Następnie: Get-Content artifacts/tile-podlaskie-101-080-s25/collision.log
+
+podlaskie-101-080 ADR 0427 i raport, odbiór wstrzymany przy wiadukcie
+Następnie: Get-Content artifacts/tile-podlaskie-101-080-s25/WYNIKI.md
