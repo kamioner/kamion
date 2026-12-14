@@ -7565,3 +7565,5 @@ Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typolo
 
 ### 105-094 75 PASS 2 SKIP bez błędów ADR 0389 i odbiór warunkowy
 Dalej: wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-105-094,podlaskie-105-095,podlaskie-105-093 --json seams.json --md seams.md
+WIP podlaskie-102-083 ADR 0405. Fast-forward main 6f2ecd2d0. derived i gugik to junctiony, wymagany staging.
+Dalej: git ls-files '*podlaskie-102-083*'
