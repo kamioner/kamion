@@ -7514,3 +7514,5 @@ B-316: zapis po walidacji planu, GUID z księgi w DeliveryFlow, ID sesyjne i pre
 Następnie: Get-Content game/Assets/_Project/Gameplay/OfferAcceptance.cs
 B-316: 7 przypadków EditMode, odizolowane księgi tymczasowe.
 Następnie: Test-Path C:\Users\matma\Documents\Claude\kamion\artifacts\locks\PHONE_RUN
+B-316: pytest przez wgpy.cmd, 77/77 zielone, 136,07 s.
+Następnie po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g16-oferta-s25
