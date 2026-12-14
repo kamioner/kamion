@@ -7630,3 +7630,6 @@ Następny krok: rg CurrentSchema game/Assets/_Project/Tests/EditMode/PadKeyboard
 
 S25 codex-testy-napraw-s25 — Test migracji sprawdza zachowanie wersji 7 i pola przyszłego formatu po zapisie.
 Następny krok: rg pending scripts/export-region-catalog.py
+
+S25 codex-testy-napraw-s25 — 46 tras GIS z planu Podlasia przed rejestracją scen, kontrola katalogu OK.
+Następny krok: rg startButton game/Assets/_Project/Gameplay/DrivingLabBootstrap.cs
