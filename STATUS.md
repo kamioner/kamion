@@ -7654,3 +7654,5 @@ Przegląd DeliveryFlow i testów. Brak podziału dystansu przy zmianie ładunku.
 Dalej po dodaniu reguły i prób: git diff --cached --check
 B-507: EmptyMileage i 6 przypadków EditMode, w tym reset licznika i zmiana stanu na postoju.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g20-przebieg-s25
+B-507: EditMode 6/6 dla karty, ogółem 2168 zaliczonych, 189 pominiętych i 7 błędów poza kartą. GIS 77/77. Raport i XML w artifacts/codex-g20-przebieg-s25 w repo głównym. Unity pozostawiło nieśledzony .meta trasy Antoniuk.
+Lider przed integracją: git show 225b2ad75 -- game/Assets/_Project/Gameplay/EmptyMileage.cs
