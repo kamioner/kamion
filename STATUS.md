@@ -7547,3 +7547,6 @@ Dodano końce DK19 i sześć punktów QA. Brak lod_policy w kopii. Dalej: Copy-I
 
 ## podlaskie-106-090 ADR 0394
 Obie trasy OK, świat i eksport 111 punktów, testy 75 passed 2 skipped. Dalej: & $w tools/worldgen/qa/route_obstacles.py --tiles podlaskie-106-090
+
+## podlaskie-106-090 ADR 0394
+Rozdzielono kadry DK19 N i W. Szew N 2 drogi bez różnic. Dalej po odwróceniu końców w kopii: & $w scripts/export-route.py --region podlaskie-106-090
