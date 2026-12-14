@@ -7578,3 +7578,6 @@ Następny krok: Get-ChildItem artifacts/codex-podlasie-karty3-s25/zadania -Recur
 
 Kontrola 80 kart bez kolizji. Raport i ograniczenia w WYNIKI.md.
 Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md
+
+## codex-odbior-g16-g18-s25 — 512cfddc1
+Sprawdzono gałąź, reguły i wzór G15. Po kontroli PHONE_RUN i zajęciu heavy następnie wykonaj: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
