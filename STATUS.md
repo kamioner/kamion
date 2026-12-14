@@ -7547,3 +7547,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 podlaskie-104-087 — ADR 0399, render GIS, szwy OSM 5/5, oba kierunki
 Następnie: Get-Content artifacts/tile-podlaskie-104-087-s25/check.log
+
+podlaskie-104-087 — Świat i eksport 967 punktów, pytest 75 OK 2 pominięte
+Następnie: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-104-087
