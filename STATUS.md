@@ -7664,3 +7664,7 @@ Ponowny pomiar na 630a7da82 po aktualizacji z main — 77/77 testów GIS zaliczo
 ### codex-game-triage21-s25 · audyt 56d07bfd7
 S24 ma 45 pozycji, po B-501–515 zostaje 30. Do kart przechodzi 10, w tym dwie po B-516 i jedna po B-518. Brak B-320 i B-322 w bazie blokuje B-544 i B-522.
 Następny krok — `Get-Content docs/owner/BACKLOG-S24.md -Encoding utf8 | Select-String "^\| B-5(16|17|18|20|27|34|35|36|39|45) "`
+
+### codex-game-triage21-s25 · karty
+10 kart w zadania/, B-534 omija zapis AmtController.cs z B-326. B-516 udostępnia punkty rozszerzeń dla B-517 i B-520.
+Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
