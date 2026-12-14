@@ -7509,3 +7509,6 @@ Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m 
 
 77/77 testów bazowych PASS (84,62 s). SHA OSM i BDOT 2002 zgodne z planem.
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-105-095-s25/audit.py
+
+OSM DK19 335,555 m W–S i S–W. Dodano robocze końce, 3 kontrole, 4 kamery. NMT i ORTO 0 m². Brak odbioru worldgen.
+Dalej: Get-ChildItem docs/adr -Name | Where-Object { $_ -match '^\d' } | Sort-Object | Select-Object -Last 1
