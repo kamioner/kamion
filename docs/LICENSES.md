@@ -956,3 +956,5 @@ Siemiatycze — orto0–9 w tym samym rejestrze. Źródło danych Główny Urzą
 
 ### Sokółka S25
 22 fotografie Wikimedia Commons do analizy, CC BY i CC BY-SA według [metryk](../research/podlasie/sokolka/attribution.csv). Zachować atrybucję i warunki SA. Bez przenoszenia znaków firmowych do gry. Dane i mapa © [współtwórcy OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL 1.0.
+### Kolno — referencje poza buildem
+17 zdjęć Wikimedia Commons (CC BY 3.0 i CC BY-SA 4.0), autorzy, tytuły, linki i sumy w [attribution.csv](../research/podlasie/kolno/attribution.csv). Mapa © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright). Bez przenoszenia znaków firm do gry.
