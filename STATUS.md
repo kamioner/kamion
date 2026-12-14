@@ -7509,3 +7509,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 ### Regresja
 77/77 PASS w 78,36 s, tests.log. Dalej po zapisaniu skryptu dowodowego:
 cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B artifacts/tile-podlaskie-105-094-s25/audit.py
+### Graf roboczy OSM
+DK19 2259,930 m N–S i S–N, 13 węzłów z dojazdami, 16 punktów QA. Koniec 105-095 zgodny do zapisu 0,001 m.
+Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/tile-podlaskie-105-094-s25/coverage.py
