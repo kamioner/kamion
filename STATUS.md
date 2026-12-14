@@ -7621,3 +7621,7 @@ Dalej: Get-ChildItem artifacts/codex-podlasie-karty3-s25/zadania/*/task.md | Mea
 ### codex-podlasie-karty3-s25 — odbiór dokumentacji
 160 unikalnych pól, 80/80 odnośników, 305/305 godeł zgodnych z CSV. ADR przydziela lider.
 Dalej: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md
+
+### Podlasie S25 – kwalifikacja
+46 gałęzi scalonych, 46 statusów exit=0. Kontrola ścieżek prywatnych i junctionów przed odbiorem.
+Następnie: uv run --no-project python artifacts/codex-podlasie-produkty-s25/check.py
