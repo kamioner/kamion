@@ -7654,3 +7654,5 @@ B-508 | Reguła i 4 próby w pamięci. WORKING_VALUE brak korekty daje +3,02 PLN
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g20-bilans-s25
 B-508 | 4/4, GIS 77/77. EditMode 2166 zaliczonych, 189 pominiętych, 7 porażek poza kartą. Slot zwolniony. Nieśledzony .meta nawigacji pozostawiony.
 Dalej: Get-Content -Encoding utf8 artifacts/codex-g20-bilans-s25/WYNIKI.md
+
+G29 S25 — Baza High 118 PNG, brak danych ciągnika w podglądzie, tymczasowe podpięcie zasobu. Dalej: `Get-Content game/Assets/_Project/Input/HidWheelDriverInput.cs`.
