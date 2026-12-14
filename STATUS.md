@@ -7512,3 +7512,6 @@ Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialys
 
 S25 produkty2 bialystok-starosielce-klepacze odbudowa offline, kontrola manifestu i 130 GLB, prywatne kopie w C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty2-s25.
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty2-s25/bialystok-starosielce-klepacze-compare.log
+
+S25 produkty2 10 kompletów, 2519 derived, 100 JSON zgodnych z Git, 1300 GLB zgodnych z manifestami. Budżety 77 PASS. Unity QA otwarte.
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty2-s25/WYNIKI.md'
