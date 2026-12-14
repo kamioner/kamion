@@ -7593,3 +7593,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-10
 
 tile-podlaskie-100-075-s25 ADR 0433 — Świat S19 i restrykcje z kontekstem
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-100-075
+
+tile-podlaskie-100-075-s25 ADR 0433 — Eksport S19 kod 0
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-100-075
