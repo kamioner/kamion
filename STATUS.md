@@ -7506,3 +7506,6 @@ Lider po integracji przed regeneracją DK65: `pwsh scripts/unity-slot.ps1 -Acqui
 ## tile-podlaskie-105-094-s25 — kontrola wejść
 OSM i BDOT 2002 zgodne SHA. Brak rekordu Region i pinów NMT/orto, derived i gugik współdzielone. Ingest wstrzymany.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+### Regresja
+77/77 PASS w 78,36 s, tests.log. Dalej po zapisaniu skryptu dowodowego:
+cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B artifacts/tile-podlaskie-105-094-s25/audit.py
