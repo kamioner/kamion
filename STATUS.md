@@ -7516,3 +7516,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
 
 B-326 | Dodano 4 przypadki EditMode, w tym 1400/1401 rpm (WORKING_VALUE).
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-326 | GIS 77/77. Następnie (PHONE_RUN, slot heavy, EditMode Win64, finally):
+pwsh artifacts/codex-g16-redukcja-s25/run.ps1
