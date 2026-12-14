@@ -7629,3 +7629,6 @@ Dalej po PHONE_RUN i slocie: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarg
 
 Unieważnianie przez RoutePath.Version zamiast kopii punktów.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g19-nazwa-s25
+
+PlayMode 4/4 nowe, 33 błędy całego zestawu, budżety 77/77. Boot 8 identycznych par. Brakuje dostawcy ID i nazw. Raport w artifacts/codex-g19-nazwa-s25.
+Dalej dla lidera: rg -n 'BindTownPassages|MiniMapView.Create' game/Assets/_Project
