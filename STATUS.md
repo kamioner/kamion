@@ -7579,3 +7579,4 @@ Następny krok: Get-ChildItem artifacts/codex-podlasie-karty3-s25/zadania -Recur
 Kontrola 80 kart bez kolizji. Raport i ograniczenia w WYNIKI.md.
 Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md
  tile-podlaskie-069-088-s25 staging SHA. Dalej 'wgpy.cmd tools/worldgen/ingest.py --region podlaskie-069-088'
+ tile-podlaskie-069-088-s25 ingest wskazuje indeks offline. Dalej 'wgpy.cmd tools/worldgen/build_region.py --region podlaskie-069-088 --offline-index'
