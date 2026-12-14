@@ -7634,3 +7634,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.
 
 tile-podlaskie-098-069-s25 — Budżety 75 zaliczonych 2 pominięte, 0 podejrzanych zamknięć
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-098-069 --derived artifacts/private-podlaskie-098-069/Data/raw/derived
+
+tile-podlaskie-098-069-s25 — Szwy N i W bez FAIL, 22 z 22 BDOT, jedna próbka bez nawierzchni na N
+Następnie: Get-Content E:\kamion-wt\tile-podlaskie-098-069-s25\artifacts\tile-podlaskie-098-069-s25/trace.log
