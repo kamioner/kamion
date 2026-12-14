@@ -964,3 +964,9 @@ Siemiatycze — orto0–9 w tym samym rejestrze. Źródło danych Główny Urzą
 Fotografie Wikimedia Commons — CC BY 3.0 oraz CC BY-SA 2.5, 3.0 i 4.0 zgodnie z wpisami wm w rejestrze. Miniatury przekodowane do JPEG, zachowują licencje źródłowe.
 ### Sejny • referencje s25
 23 fotografie Wikimedia Commons, CC BY i CC BY-SA według [wykazu autorów, stron i licencji](../research/podlasie/sejny/attribution.csv). Tylko research, poza buildem. [Mapa](../artifacts/research-podlasie-sejny-s25/mapa.png) i dane ulic © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
+
+## Podlasie — miasteczka grupy 1 (14.12.2026)
+
+Referencje do modelowania, poza buildem. Fotografie Wikimedia Commons bez zmian, CC0, CC BY lub CC BY-SA według wiersza. Zachować autorów i wersje licencji, oznaczać zmiany i stosować SA przy adaptacjach. Źródło ortofotomap — GUGiK, [Geoportal](https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/), WMS StandardResolution. Rejestry z URL i SHA-256 dla [Choroszczy](../research/podlasie/miasteczka/choroszcz/attribution.csv), [Zabłudowa](../research/podlasie/miasteczka/zabludow/attribution.csv), [Wasilkowa](../research/podlasie/miasteczka/wasilkow/attribution.csv), [Supraśla](../research/podlasie/miasteczka/suprasl/attribution.csv) i [Czarnej Białostockiej](../research/podlasie/miasteczka/czarna-bialostocka/attribution.csv).
+
+Dane przestrzenne i wynikowe tabele OSM — © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, wyciąg podlaskie-261108.osm.pbf. Nie przenosić oznaczeń handlowych do gry.
