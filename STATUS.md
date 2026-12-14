@@ -7519,3 +7519,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-326 | GIS 77/77. Następnie (PHONE_RUN, slot heavy, EditMode Win64, finally):
 pwsh artifacts/codex-g16-redukcja-s25/run.ps1
+
+B-326 | EditMode 2001/2193, 189 pominiętych, 3 błędy. WORKING_VALUE 1400 po konwersji daje 2100,0000000000005. Test równości 1360→2040, fizyka bez zmian.
+Następnie: pwsh artifacts/codex-g16-redukcja-s25/run.ps1

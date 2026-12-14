@@ -22,7 +22,7 @@ namespace Game.Tests
             {
                 torqueCurveRpm = new[] { 600d, 2100d }, torqueCurveNm = new[] { 1000d, 800d },
                 dragCurveRpm = new[] { 600d, 2100d }, dragCurveNm = new[] { 10d, 20d },
-                maxRpm = 2100
+                maxRpm = 2040 // 1360 rpm round-trips exactly and gives 2040 rpm in second.
             });
         }
 
@@ -65,8 +65,8 @@ namespace Game.Tests
             Assert.AreEqual(string.Empty, sample.Invoke(null, args));
         }
 
-        [TestCase(1400, 2, 0)]
-        [TestCase(1401, 3, 1)]
+        [TestCase(1360, 2, 0)]
+        [TestCase(1361, 3, 1)]
         public void DownshiftLimitIsInclusive(int rpm, int target, int rejected)
         {
             Tick(rpm, down: true);
