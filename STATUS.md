@@ -7581,3 +7581,6 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 
 tile-podlaskie-100-075-s25 ADR 0433 — Staging prywatny, SHA wejść zgodne
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-100-075
+
+tile-podlaskie-100-075-s25 ADR 0433 — Ingest kod 1, zaakceptowany indeks offline, NMT 2025
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-100-075 --offline-index
