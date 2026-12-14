@@ -7508,3 +7508,4 @@ Po walidacji nagłówka uruchom: cmd /c C:\Users\matma\Documents\Claude\kamion\s
 B-1019 — city_menu odrzuca powtórzone kolumny przed iteracją. Katalog i budżety 116/116 PASS.
 Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-region-catalog.py tests/gis/test_bialystok_full.py
 B-327 — B-303 obecne, 77 testów budżetowych zaliczonych. Następnie `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-dock -Tier High -Lighting clear`.
+B-327 — High clear i overcast zablokowane w PlaceVehiclesForPreview:300. Następnie `Get-Content game/Assets/_Project/Vehicle/Runtime/TrailerBody.cs`.
