@@ -7666,3 +7666,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 tile-podlaskie-070-088-s25 — Ingest potwierdził indeks offline, NMT 2025
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --offline-index --region podlaskie-070-088
+
+tile-podlaskie-070-088-s25 — Graf 78 węzłów, 85 krawędzi, 297 budynków
+Następnie: Get-Content Data/Regions/podlaskie-070-088/roads.graph.json
