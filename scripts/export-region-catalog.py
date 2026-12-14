@@ -242,6 +242,11 @@ def city_menu(pending):
     menu = {}
     with MENU_TEXT.open(encoding="utf-8", newline="") as stream:
         reader = csv.DictReader(stream)
+        seen = set()
+        for column in reader.fieldnames or ():
+            if column in seen:
+                raise SystemExit(f"{MENU_TEXT.name}: duplicate column {column!r}")
+            seen.add(column)
         for row in reader:
             rid = row["id"]
             if rid not in wanted:

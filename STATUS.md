@@ -7502,6 +7502,8 @@ Po konwersji xy na tablicę powtórzyć: `cmd /c C:\Users\matma\Documents\Claude
 ## codex-beam-bridge-fix-s25 — poprawka
 _rail_approaches normalizuje xy przed odejmowaniem. Oba warianty PASS, 87/87 testów offline. Bez regeneracji i Unity.
 Lider po integracji przed regeneracją DK65: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-beam-bridge-fix-s25`
- 
+
 B-1019 — test przed poprawką: 2 błędy dla podwójnego label, 2 poprawne przypadki pojedyncze.
 Po walidacji nagłówka uruchom: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py -k city_menu
+B-1019 — city_menu odrzuca powtórzone kolumny przed iteracją. Katalog i budżety 116/116 PASS.
+Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-region-catalog.py tests/gis/test_bialystok_full.py
