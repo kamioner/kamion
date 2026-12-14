@@ -7657,3 +7657,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 B-505 · GIS 77/77 PASS w 150,69 s. Po kontroli PHONE_RUN i zajęciu slotu heavy następny krok:
 pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-505 · EditMode 2/2 B-505 PASS, całość 2164 PASS, 7 FAIL, 189 pominiętych. Slot zwolniony. Unity dodało nieśledzone meta trasy Antoniuk.
+Dalej: Select-String '^Failed' 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g20-postep-s25\trace.txt'
