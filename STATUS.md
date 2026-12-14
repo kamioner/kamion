@@ -7625,3 +7625,7 @@ Następnie: Get-Content Data/Regions/podlaskie-095-066/roads.graph.json
 ## ADR 0447 · podlaskie-095-066
 ADR 0447, S19 access=no, 90 budynków i kontrola orto
 Następnie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+
+## ADR 0447 · podlaskie-095-066
+check-route S19 po 2 węzły mimo zakazu, lokalna po 4
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-095-066-s25
