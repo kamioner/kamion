@@ -7586,3 +7586,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m p
 
 podlaskie-102-084 | Testy budżetowe PASS
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-102-084-s25/times.txt'
+
+podlaskie-102-084 | Szwy N i S bez FAIL, analiza GIS
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-102-084-s25/audit.log'
