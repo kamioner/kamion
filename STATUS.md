@@ -7532,3 +7532,6 @@ Lider przed integracją: git diff main...codex-b1025-s25 --stat
 
 Miasteczka 1 S25 — granice 5 miast, 13 534 obrysy, 5 osm.csv i skrypt pomiaru.
 Następnie: Get-Content research/podlasie/wies/attribution.csv -First 2
+
+Miasteczka 1 S25 — 39 JPG Commons i 10 PNG GUGiK, kontrola obrazów i SHA-256, licencje.
+Następnie: Get-Content research/podlasie/miasteczka/*/osm.csv
