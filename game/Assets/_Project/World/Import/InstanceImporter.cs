@@ -262,6 +262,11 @@ namespace Game.World.Import
             return resolved;
         }
 
+        // sign_post.col is a unit post. The instance matrix already scales it to the full
+        // physical height (sz). Extending it first can pierce a viaduct above the sign.
+        static float ColliderTop(string prototype, float meshTop, float footHeight) =>
+            prototype == "sign_post" ? meshTop : footHeight;
+
         static bool InsideDrivingLane(Vector2[] route, Vector2 point)
         {
             for (int i = 1; i < route.Length; i++)
@@ -399,7 +404,7 @@ namespace Game.World.Import
                     if (b != null)
                     {
                         var bv = b.Value;
-                        bv.SetMinMax(bv.min, new Vector3(bv.max.x, h, bv.max.z));
+                        bv.SetMinMax(bv.min, new Vector3(bv.max.x, ColliderTop(name, bv.max.y, h), bv.max.z));
                         colMeshes[name] = bv;
                     }
                 }
