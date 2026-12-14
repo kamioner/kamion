@@ -7509,3 +7509,5 @@ B-1019 — city_menu odrzuca powtórzone kolumny przed iteracją. Katalog i bud�
 Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-region-catalog.py tests/gis/test_bialystok_full.py
 
 woj-s25 — PRG zgodny z 5065 polami Podlasia, indeks trzech województw. Dalej → Get-FileHash artifacts/codex-woj-warminsko-plan-s25/*.pbf
+
+woj-s25 — Mapy OSM, etapy pól i 77 zaliczonych testów. Dalej → Import-Csv artifacts/codex-woj-warminsko-plan-s25/indeks.csv | Group-Object pierwszy
