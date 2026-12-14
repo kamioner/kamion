@@ -7587,3 +7587,6 @@ Dalej Get-Content Data/Regions/podlaskie-102-080/roads.graph.json -First 12
 
 ## 0426 S19 N-W check-route OK 5 węzłów, kamery i skrzyżowania
 Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-102-080 --context --refresh-restrictions
+
+## 0426 Świat i eksport 352 punkty, KRTG prywatny
+Dalej wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-102-080
