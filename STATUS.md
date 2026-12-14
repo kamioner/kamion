@@ -7575,3 +7575,5 @@ WIP podlaskie-102-083 S19 N-W 88.45 m, W-N 149.164 m, 4 kamery. Kolejka heavy.
 Dalej: Get-Content artifacts/tile-podlaskie-102-083-s25/check.log
 WIP podlaskie-102-083 ADR 0405, audit.log, obejrzane nw.png i tile.png. Orto starsze od S19. Haćki 207, Chraboły 15.
 Dalej: Get-Content artifacts/tile-podlaskie-102-083-s25/check.log -Tail 5
+WIP podlaskie-102-083 check-route OK 2 węzły, slot zwolniony.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-102-083-s25
