@@ -7666,3 +7666,6 @@ Następny krok — & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wg
 
 tile-podlaskie-097-117-s25 Indeks offline, 35 węzłów, 37 krawędzi i 188 budynków
 Następny krok — & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-097-117 --check-route
+
+tile-podlaskie-097-117-s25 Końce DK8 i 6 kamer kontroli wlotów i szwów
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-097-117-s25
