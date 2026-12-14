@@ -7608,3 +7608,6 @@ Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlask
 
 AI-03 | Cztery profile WORKING_VALUE, walidacja przed rejestracją i obrys przegubowy. AI-01/02 obecne.
 Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/TrafficFixture.cs
+
+AI-03 | Testy dostępu, braku wymiarów i półokręgu w TrafficFixture, seed 103.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-03-s25
