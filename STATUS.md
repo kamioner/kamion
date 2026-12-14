@@ -7590,3 +7590,6 @@ Następnie: Get-Content Data/Regions/podlaskie-064-083/region.yaml
 
 podlaskie-064-083 Punkty QA i przejazdy S8, logi check i reverse
 Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-064-083 --context --refresh-restrictions
+
+podlaskie-064-083 Budowa świata i eksport trasy, kody w times.txt
+Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-064-083 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-064-083-s25/route_obstacles.json
