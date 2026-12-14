@@ -7510,3 +7510,6 @@ Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-regi
 
 Suwałki S25 — sprawdzono zasady i wzór typologii. API Commons limitowane, Overpass niedostępny. Pobieranie HTML i wyciągu Geofabrik.
 Następnie: Get-Item artifacts/p.pbf
+
+Suwałki S25 — 22 kadry Commons, kontrola wizualna i atrybucje, pobrano PBF.
+Następnie: Get-Content research/podlasie/suwalki/attribution.csv
