@@ -7494,3 +7494,6 @@ Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-308 | XML 11/11, pełny EditMode 1859 OK, 189 pominiętych, 2 błędy poza kartą. GIS 77/77. Boot clear 4/4 bez zmian, po overcast zabrakło miejsca.
 Dalej: Get-PSDrive C
+
+G15 odbiór — 3535be0c2, game zgodne z main 0fa58797a, PHONE_RUN nieobecny.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g15-odbior-s25
