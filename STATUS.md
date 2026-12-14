@@ -7506,3 +7506,6 @@ Lider po integracji przed regeneracją DK65: `pwsh scripts/unity-slot.ps1 -Acqui
 ### podlaskie-105-095 — preflight
 Lider: brak Region, manifestu i prywatnego stagingu. derived, gugik, osm są junction do main. Wstrzymano zapis generatora.
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+77/77 testów bazowych PASS (84,62 s). SHA OSM i BDOT 2002 zgodne z planem.
+Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-105-095-s25/audit.py
