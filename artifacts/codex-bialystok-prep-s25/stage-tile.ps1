@@ -59,7 +59,7 @@ function Test-Record($Record, [string]$Path) {
         (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash -eq $Record.sha256
 }
 function Test-RawPath([string]$Path) {
-    $Path -cmatch '^Data/raw/(gugik|osm)/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*$' -and
+    $Path -cmatch '^Data/raw/(gugik|osm)/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\z' -and
         $Path -notmatch '(?:^|/)(?:CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9])(?:[./]|$)|\.(?:/|$)'
 }
 

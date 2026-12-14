@@ -7512,3 +7512,18 @@ B-1025. Odtworzono 49 i 0 styków zależnie od kolejności. Dodano kontrolę klu
 Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 B-1025. Pytest z budżetami 122/122 PASS. Raport w artifacts/codex-b1025-s25/WYNIKI.md.
 Następny krok lidera: `git show 6a5eb1bf4 -- scripts/export-bialystok-seams.py tests/gis/test_bialystok_full.py`
+
+## codex-petla-tykocin-s25 • 1
+Baza main 9d9f2532, inwentaryzacja danych i ADR. Dalej: git grep -n Graph.Neighbors -- "*StreamingPolicy.cs"
+
+## codex-petla-tykocin-s25 • 2
+Graf, mapa OSM, specyfikacja i CSV. 45 kafli, obie trasy domknięte. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## codex-petla-tykocin-s25 • 3
+77 testów OK. Preflight lokalny 45 braków scen + 25 poza pętlą. Obejrzano i poprawiono mapę. Dalej: git diff --check
+
+## codex-petla-tykocin-s25 • 4
+WYNIKI.md, mapa, CSV, petla.json i cztery zlecenia w artifacts/codex-petla-tykocin-s25. Lider w projekcie #12: $ids = (Get-Content "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-petla-tykocin-s25\petla.json" -Raw | ConvertFrom-Json).regions -join ","; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/check-build-scenes.py --regions $ids --require-tiles --require-high
+
+B-1025 | Scalono main, oba testy niezależnie sprawdzają zachowanie CSV.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

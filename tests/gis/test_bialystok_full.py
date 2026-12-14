@@ -120,6 +120,36 @@ def test_duplicate_candidates_preserves_csv(tmp_path, empty_first):
     assert output.read_bytes() == previous
 
 
+@pytest.mark.parametrize("broken", [b"{", b"\xff"])
+def test_seam_graph_json_preserves_csv(tmp_path, broken):
+    export = runpy.run_path(str(ROOT / "scripts/export-bialystok-seams.py"))
+    export["seams"].__globals__["ROOT"] = tmp_path
+    plan = json.loads(CITY.read_bytes())
+    rid = "bialystok-bagnowka"
+    graph = tmp_path / "Data/Regions" / rid / "roads.graph.json"
+    graph.parent.mkdir(parents=True)
+    output = tmp_path / "seams.csv"
+
+    graph.touch()
+    empty = list(export["seams"](plan))
+    assert len(empty) == 49
+    assert sum(rid in row[4].split() for row in empty) == 4
+
+    graph.write_bytes(b'{"nodes": [], "edges": []}')
+    export["export_csv"](plan, output)
+    previous = output.read_bytes()
+    rows = list(csv.reader(previous.decode().splitlines()))[1:]
+    assert len(rows) == 49
+    assert all(status == "UNVERIFIED" and rid not in missing.split()
+               for _, _, _, status, missing in rows)
+
+    graph.write_bytes(broken)
+    with pytest.raises(ValueError, match=rid) as error:
+        export["export_csv"](plan, output)
+    assert str(graph) in str(error.value)
+    assert output.read_bytes() == previous
+
+
 def test_seam_export_csv(tmp_path):
     export = runpy.run_path(str(ROOT / "scripts/export-bialystok-seams.py"))
     plan = json.loads(CITY.read_bytes())
@@ -264,3 +294,22 @@ def test_city_menu_single(city_menu, rid, stage, group):
     cat = dict(regions=[])
     sync(cat, dict(regions=[], candidates=[rid]), [])
     assert cat["candidates"] == [dict(id=rid, label="A", description="D", stage=stage, group=group)]
+
+
+def test_city_menu_extra_field(city_menu):
+    rid = "bialystok-bagnowka"
+    sync = city_menu(f"0,other,X,D\n0,{rid},A,opis,druga czesc\n")
+    cat = dict(regions=[], candidates=[{"id": rid}])
+    variant = dict(regions=[], candidates=[rid])
+    with pytest.raises(SystemExit, match=rf"menu\.csv.*line 3\b.*{rid}.*extra"):
+        sync(cat, variant, [])
+    assert cat == dict(regions=[], candidates=[{"id": rid}])
+    assert variant == dict(regions=[], candidates=[rid])
+
+
+def test_city_menu_quoted_comma(city_menu):
+    rid = "bialystok-bagnowka"
+    sync = city_menu(f'0,other,X,D,extra\n0,{rid},A,"opis,druga czesc"\n')
+    cat = dict(regions=[], candidates=[])
+    sync(cat, dict(regions=[], candidates=[rid]), [])
+    assert cat["candidates"][0]["description"] == "opis,druga czesc"
