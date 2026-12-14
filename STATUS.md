@@ -7581,3 +7581,6 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 
 podlaskie-064-083 Staging prywatny, 15 SHA sprawdzonych, 2014 i 1416
 Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-064-083
+
+podlaskie-064-083 Ingest wskazał zaakceptowany indeks offline (exit 1)
+Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-064-083 --offline-index
