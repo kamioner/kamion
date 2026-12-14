@@ -7631,3 +7631,6 @@ Audyt BDOT i render kontrolny, brak powierzchni 0,185 m za N. Dalej `cmd /c C:\U
 
 ### ADR 0442 podlaskie-097-069 2026-12-14T21:52:47
 Budżety 75 zaliczonych 2 pominięte. Dalej `Get-Content artifacts/tile-podlaskie-097-069-s25/time.log`
+
+### ADR 0442 podlaskie-097-069 2026-12-14T21:53:50
+ADR 0442 i raport odbioru warunkowego. Dalej `Get-Content artifacts/tile-podlaskie-097-069-s25/WYNIKI.md`
