@@ -7532,3 +7532,5 @@ Lider przed integracją: git diff main...codex-b1025-s25 --stat
 
 B-317 | c714e757b zawiera B-302 i B-316. Brak obserwatora sprzęgu, mapa wymaga sprzęgu przy potwierdzaniu.
 Dalej: rg 'NavigationInstaller|Couple' game/Assets/_Project/Gameplay/DrivingLabBootstrap.cs
+B-317 | TrailerPickup po VehicleBody odczytuje sprzęg i ID, publikuje zmianę z GUID. Instalacja obok GPS.
+Dalej: rg 'Tick|CouplingArmed' game/Assets/_Project/Tests/PlayMode/CombinationLabTests.cs
