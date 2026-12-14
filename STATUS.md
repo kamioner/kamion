@@ -7522,3 +7522,6 @@ WYNIKI.md, mapa, CSV, petla.json i cztery zlecenia w artifacts/codex-petla-tykoc
 
 ## codex-game-backlog23-s25 · 44 pozycje B-401–444 po porównaniu z 298 wierszami S21 i S22
 Następny krok → `Get-Content docs/owner/BACKLOG-S23.md | Select-String '^\| B-4(0[1-9]|1[0-5]) '`
+
+## codex-game-backlog23-s25 · 15 kart fali 18 gotowych, 60 rozłącznych ścieżek zapisu
+Następny krok → `git diff --check 1c6849a17 HEAD`
