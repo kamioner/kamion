@@ -7547,3 +7547,6 @@ Dalej: git archive -o artifacts/tile-podlaskie-104-089-s25/base.tar HEAD art-sou
 
 0397 | E↔S check-route OK, world 893,99 s, 1052 punkty. Budżety 75 passed, 2 skipped. Uzupełniono route_links w stagingu.
 Dalej w stage: & $wg -B tools/worldgen/qa/route_obstacles.py --tiles podlaskie-104-089 --out "$out/route_obstacles.json"
+
+0397 | ADR, ograniczenia i raport gotowe. 0 kolizji, dwa punkty S→E poza bbox. HGV 70 vs eksport 90. Zachować prywatny stage. Win64 oczekuje.
+Dalej po dostarczeniu pary w stagingu integracyjnym: & $wg -B tools/worldgen/qa/seams.py --tiles podlaskie-104-089,podlaskie-105-089 --json seam-E.json --md seam-E.md
