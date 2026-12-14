@@ -7676,3 +7676,5 @@ Lider — `Get-Content artifacts/codex-game-triage21-s25/WYNIKI.md -Encoding utf
 ### B-518 · codex-g21-katalog-s25
 B-418 obecne (0886103f3). ADR 0235, D104. PortalData nie ma pola ID, więc źródło nada stabilne ID poza formatem kafli.
 Następnie: git diff --check -- game/Assets/_Project/World/Runtime/Streaming/RegionPageCache.cs
+Dodano LRU metadanych i weryfikację obu kopii portalu. Licznik ponownych odczytów będzie w źródle testowym, poza limitem cache.
+Następnie: git diff --cached --check -- game/Assets/_Project/Tests/EditMode
