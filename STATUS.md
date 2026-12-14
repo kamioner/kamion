@@ -7541,3 +7541,5 @@ WorldStreamer ma LastLoadMs, brak wyniku dla 7 wizyt. Testy polityki i połącze
 Następnie: git grep -n LastLoadMs -- game/Assets/_Project/World/Runtime/Streaming
 B-415 · PortalReserve łączy trzy zdarzenia po ID, kierunku i indeksie. Czas w ms, powtórki zachowują najwcześniejszą chwilę.
 Następnie: Get-Content artifacts/codex-g18-zapas-s25/before.txt
+B-415 · dodano 3 testy EditMode, w tym osobną próbę spóźnionej odpowiedzi S8.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
