@@ -7622,3 +7622,6 @@ Dalej: Get-Content Data/Regions/podlaskie-093-064/roads.graph.json
 
 tile-podlaskie-093-064-s25 QA Wiercien: 146 z 146 BDOT, przystanek i wloty
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-093-064-s25
+
+tile-podlaskie-093-064-s25 DK19 N-S i S-N po 3 wezly OK
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-093-064-s25
