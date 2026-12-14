@@ -69,3 +69,35 @@ def test_valid_schema_preserves_region_arguments(preflight, stage, count):
     assert plan["spec"] == ",".join(prefix + stage_tokens)
     if stage == 2:
         assert plan["regionIds"][:68] == preflight.scope(1)["regionIds"]
+
+
+# Driving order from the 45-tile Tykocin audit, independent of the build queues.
+LOOP = [
+    "bialystok-industrial-c", "bialystok-maczka", "bialystok-kleeberga", "bialystok-knyszynska",
+    *(f"dk65-{i:02}" for i in range(1, 12)),
+    "knyszyn-s", "knyszyn", "knyszyn-w",
+    *(f"dw671-tykocin-{i:02}" for i in range(1, 10)),
+    "tykocin", "dw671-jezewo-03", "dw671-jezewo-02", "dw671-jezewo-01", "s8-11", "s8-12",
+    *(f"s8-{i:02}" for i in range(10, 0, -1)),
+    "dk8-s8-jeroniki", "bialystok-porosly",
+]
+
+
+@pytest.mark.parametrize("stage", [1, 2])
+def test_expanded_scope_includes_tykocin_loop(preflight, stage):
+    plan = preflight.scope(stage)
+    catalog = json.loads(preflight.cbs.pw.REGION_CATALOG.read_text(encoding="utf-8-sig"))
+    registered = [row["id"] for row in catalog["regions"]]
+    assert not plan["errors"]
+    assert len(set(LOOP)) == len(LOOP) == 45
+    assert set(LOOP) <= set(plan["regionIds"])
+    assert all(registered.count(tile) == 1 for tile in plan["regionIds"])
+
+
+@pytest.mark.parametrize("stage", [1, 2])
+def test_scope_rejects_missing_s8_12(preflight, monkeypatch, stage):
+    original = preflight.tokens
+    monkeypatch.setattr(preflight, "tokens", lambda n: [t for t in original(n) if t != "s8-12"])
+    plan = preflight.scope(stage)
+    assert "s8-12" not in plan["regionIds"]
+    assert "Brak w zakresie: s8-12" in plan["errors"]

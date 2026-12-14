@@ -2,6 +2,8 @@ using System;
 
 namespace Game.Vehicle.Physics
 {
+    public enum ShiftRejection { None, RpmTooHigh, RpmTooLow }
+
     public enum AmtState { Idle = 0, Launch = 1, Drive = 2, ShiftTorqueRamp = 3, ShiftNeutral = 4, ShiftSync = 5, ShiftEngage = 6 }
 
     /// <summary>
@@ -43,6 +45,8 @@ namespace Game.Vehicle.Physics
         double _syncExtraEst;
         public int ShiftCount { get; private set; }
         public int RejectedShiftCount { get; private set; }
+        // Latch across physics ticks so a slower cab refresh cannot miss the refusal.
+        public ShiftRejection LastShiftRejection { get; private set; }
         public bool Manual { get; private set; }
         /// <summary>Set by the vehicle each step: ABS is currently modulating a wheel.</summary>
         public bool AbsActive;
@@ -99,6 +103,7 @@ namespace Game.Vehicle.Physics
 
         public void ForceState(int gear, bool clutchClosed)
         {
+            LastShiftRejection = ShiftRejection.None;
             _lastSelector = gear > 0 ? GearSelector.Drive : (gear < 0 ? GearSelector.Reverse : GearSelector.Neutral);
             Gear = gear;
             TargetGear = gear;
@@ -150,6 +155,7 @@ namespace Game.Vehicle.Physics
             // --- mode & manual requests (edge-triggered) ---
             if (input.ManualMode != Manual)
             {
+                LastShiftRejection = ShiftRejection.None;
                 Manual = input.ManualMode;
                 _manualGear = Gear > 0 ? Gear : Math.Max(1, _manualGear);
             }
@@ -162,6 +168,7 @@ namespace Game.Vehicle.Physics
                 bool slow = Math.Abs(vehicleSpeed) < 1.0;
                 if (input.Selector == GearSelector.Neutral || slow)
                 {
+                    LastShiftRejection = ShiftRejection.None;
                     Gear = 0; State = AmtState.Idle; ClutchCommand = 0; _lastSelector = input.Selector;
                 }
             }
@@ -471,6 +478,12 @@ namespace Game.Vehicle.Physics
             }
         }
 
+        void Reject(ShiftRejection reason)
+        {
+            LastShiftRejection = reason;
+            RejectedShiftCount++;
+        }
+
         void ManualDrive(double rpm, bool upEdge, bool downEdge, Engine engine)
         {
             double maxRpm = engine.Def.maxRpm;
@@ -478,13 +491,13 @@ namespace Game.Vehicle.Physics
             {
                 double after = rpm * GearRatio(Gear + 1) / GearRatio(Gear);
                 if (after >= Def.manualMinRpmAfterShift) { BeginShift(Gear + 1); _manualGear = Gear + 1; return; }
-                RejectedShiftCount++;
+                Reject(ShiftRejection.RpmTooLow);
             }
             if (downEdge && Gear > 1)
             {
                 double after = rpm * GearRatio(Gear - 1) / GearRatio(Gear);
                 if (after <= maxRpm) { BeginShift(Gear - 1); _manualGear = Gear - 1; return; }
-                RejectedShiftCount++;
+                Reject(ShiftRejection.RpmTooHigh);
             }
             // Protection: a manual box would stall here; the AMT downshifts on its own.
             if (rpm < Def.manualProtectDownshiftRpm && Gear > 1 && _sinceShift > Def.sameDirectionCooldown)
@@ -516,6 +529,7 @@ namespace Game.Vehicle.Physics
 
         void BeginShift(int target)
         {
+            LastShiftRejection = ShiftRejection.None;
             if (target > Gear) _sinceUpshift = 0;
             _sinceShift = 0;
             _shiftFromGear = Gear;

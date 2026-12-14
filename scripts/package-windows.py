@@ -100,7 +100,6 @@ GENERATED_ROOT_PATHS = frozenset(name.casefold() for name in (
 # (int-h3-s23: no developer-only exception any more; Kamion-knyszyn.cmd starts the knyszyn region for testers).
 LAUNCHER_SCENE_RE = re.compile(r"(?:^|\s)-scene\s+\"?([^\s\"%]+)", re.I)
 # BuildCommands.BuildWindows logs the final scene list: "[BUILD] Windows x64 → <exe> (...) scenes=[a, b, c]".
-BUILD_LOG_SCENES_RE = re.compile(r"\[BUILD\] Windows x64 .*? scenes=\[([^\]]*)\]")
 # Present only in Development builds (Unity manual, Windows standalone binaries: WinPixEventRuntime.dll).
 DEV_MARKERS = ("WinPixEventRuntime.dll",)
 
@@ -246,10 +245,8 @@ def logged_build_scenes(info: dict) -> list[str] | None:
     log = info.get("log")
     if isinstance(log, str) and log:
         try:
-            hits = BUILD_LOG_SCENES_RE.findall(Path(log).read_text(encoding="utf-8-sig", errors="replace"))
-            if hits:
-                return [x.strip() for x in hits[-1].split(",") if x.strip()]
-        except (OSError, ValueError):
+            return postbuild.scenes_from_log(Path(log).read_text(encoding="utf-8-sig", errors="replace"))
+        except (OSError, ValueError, postbuild.PostBuildError):
             pass
     return None
 
@@ -275,7 +272,9 @@ def build_scenes(info: dict, warnings: list[str], logged_scenes: list[str] | Non
 
 
 def launcher_ships(rel: Path, build_dir: Path, scenes: list[str] | None) -> bool:
-    """Root launchers require their target scene. The managed corridor scripts also require a streamable neighbour."""
+    """The loop needs all four scene variants, which the Low-only metadata fallback cannot supply."""
+    if rel.name.casefold() == postbuild.LOOP_LAUNCHER.casefold():
+        return postbuild.loop_ready(scenes) and (build_dir / rel).read_bytes() == postbuild.LOOP_BYTES
     if any(rel.name.lower() == name.lower() for name in postbuild.CORRIDOR_LAUNCHERS):
         if scenes is None or not postbuild.corridor_ready(
                 postbuild.regions_from_scenes(scenes), postbuild.tile_regions_from_scenes(scenes)):
@@ -489,6 +488,9 @@ def plan_package(build_dir: Path, version: str | None = None, sha: str | None = 
                                      "(RegionsAllowMissing may skip requested regions)")
             plan.excluded.append(rel.as_posix())
             continue
+        if rel == Path(postbuild.LOOP_LAUNCHER):
+            data = postbuild.LOOP_BYTES
+            plan.expected_files[rel.as_posix()] = (hashlib.sha256(data).hexdigest(), len(data))
         if len(rel.parts) == 1 and rel.name in DEV_MARKERS:
             plan.dev = True
         plan.files.append(rel)

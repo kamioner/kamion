@@ -26,6 +26,17 @@ from roads import standards as S  # noqa: E402
 SET = {"width": 7.0, "edge_strip": 0.2, "edge_lines": "both"}
 
 
+def test_equal_offsets_on_bend_meet_even_when_mean_normal_projection_is_zero():
+    def end(name, sign):
+        return ST.End(name, 0, 7, (sign * 0.15, 0.2), (sign * 0.6, 0.8),
+                      2.75, 5.0, {}, boundary_xy=(0.0, 0.0))
+
+    a, b = end("a", -1), end("b", 1)
+    for own, other in ((a, b), (b, a)):
+        taper = ST.plan_pair(own, other, other.chain)
+        assert np.asarray(own.xy) + taper.shift_seam == pytest.approx((0.0, 0.2))
+
+
 def _with_parallel(t, gap=0.0, width=5.0):
     """Adds a two-way service road beside the main road (north side), inside the tile and away from the seam: the
     D94 clearance of the main road on that side is `gap` minus the reserve (0 = no room)."""

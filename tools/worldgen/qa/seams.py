@@ -305,7 +305,9 @@ def crossings(t: Tile, se, net=None) -> list[Crossing]:
             boundary_xy = np.asarray(node.get("xy", c.line.p[end])) + o
             if node.get("inside_seam_stub") and abs(boundary_xy[axis] - se["at"]) > 0.0005:
                 continue
-            if not (_on_seam(pg, se) or (node.get("boundary") and _on_seam(boundary_xy, se))):
+            # D94 can also move an interior junction ONTO the seam. Use the
+            # graph for membership in both directions, as in ST.End.on_seam.
+            if not _on_seam(boundary_xy, se):
                 continue
             s = float(c.line.s[end])
             i_sec = int(c.sec_idx[end])
