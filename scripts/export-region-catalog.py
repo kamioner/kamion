@@ -384,6 +384,12 @@ def main(argv: list[str] | None = None) -> int:
     errors = apply_derived_sets(cat, changes)
     ids = [r["id"] for r in cat["regions"]]
     known_ids = set(ids)
+    # register_stage publishes the entire queue. Never exempt a partially registered stage.
+    for stage in stages:
+        with (PLANS / f"d67-etap{stage}/queue.csv").open(encoding="utf-8-sig", newline="") as stream:
+            tiles = {row["tile"] for row in csv.DictReader(stream)}
+        if tiles.isdisjoint(known_ids):
+            pending.update(tiles)
     # Podlasie GIS cards carry control routes before scene import and menu registration.
     coverage = PLANS / "podlasie-s25/coverage.csv"
     if coverage.is_file():

@@ -509,6 +509,23 @@ namespace Game.Tests
                 if (match.Success && catalog.Find(match.Groups[1].Value) == null)
                     pending.Add(match.Groups[1].Value);
             }
+            // D67 control routes precede register_stage. A partial registration must still fail.
+            string plans = Path.Combine(EditorTools.RepoRoot, "Data", "Plans");
+            var registered = new HashSet<string>();
+            foreach (var region in catalog.regions) registered.Add(region.id);
+            foreach (string dir in Directory.GetDirectories(plans, "d67-etap*"))
+            {
+                if (!Regex.IsMatch(Path.GetFileName(dir), @"^d67-etap[0-9]+$")) continue;
+                string queue = Path.Combine(dir, "queue.csv");
+                if (!File.Exists(queue)) continue;
+                var tiles = new HashSet<string>();
+                foreach (string line in File.ReadLines(queue))
+                {
+                    var match = Regex.Match(line, @"^[^,]+,([a-z0-9-]+),");
+                    if (match.Success && match.Groups[1].Value != "tile") tiles.Add(match.Groups[1].Value);
+                }
+                if (!tiles.Overlaps(registered)) pending.UnionWith(tiles);
+            }
             foreach (string id in pending)
                 Assert.IsNull(catalog.ResolveId(id), id + ": pending tile selectable");
             string regionsDir = Path.Combine(EditorTools.RepoRoot, "Data", "Regions");
