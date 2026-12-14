@@ -7613,3 +7613,7 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/zadania/*.md | Select-Strin
 ### codex-game-triage19-s25 · odbiór
 48 rozłącznych ścieżek, 12 kart startowych i 3 zależne. Raport i karty w katalogu dowodów.
 Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
+
+### codex-podlasie-karty3-s25 — wznowienie na 4a4f4f583
+Scalenie main bez zmian. Cztery zestawy GIS przez wgpy.cmd, 77/77 w 192,61 s.
+Dalej: Get-ChildItem artifacts/codex-podlasie-karty3-s25/zadania/*/task.md | Measure-Object
