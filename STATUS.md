@@ -7621,3 +7621,4 @@ tile-podlaskie-099-072-s25 ADR 0437, brak grafów sąsiadów | pwsh scripts/unit
 tile-podlaskie-099-072-s25 check-route OK 5 węzłów | pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-099-072-s25
 tile-podlaskie-099-072-s25 build_world zob. world.log | wgpy.cmd scripts/export-route.py --region podlaskie-099-072
 tile-podlaskie-099-072-s25 eksport zob. export.log | wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-099-072
+tile-podlaskie-099-072-s25 QA i testy zob. times.log | Get-Content artifacts/tile-podlaskie-099-072-s25/times.log
