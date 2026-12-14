@@ -7616,3 +7616,6 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 
 podlaskie-099-073 • ADR 0436, prywatny staging i kontrola SHA
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-099-073
+
+podlaskie-099-073 • 12 wejść SHA OK, ingest wskazuje indeks offline
+Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-099-073 --offline-index
