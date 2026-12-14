@@ -7587,3 +7587,6 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 ### podlaskie-101-078 — Region offline 130,48 s, graf i rastry
 Następnie: Get-Content Data/Regions/podlaskie-101-078/region.yaml
+
+### podlaskie-101-078 — S19 oba kierunki po 8 węzłów, 5 punktów QA
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-101-078 --context --refresh-restrictions
