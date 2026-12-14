@@ -7590,3 +7590,7 @@ Dalej: Get-Content Data/Regions/podlaskie-100-076/roads.graph.json
 ## tile-podlaskie-100-076-s25
 S19 N–S i sześć punktów QA.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-100-076-s25
+
+## tile-podlaskie-100-076-s25
+check-route OK 5 węzłów, pytest 75 OK 2 skip, uzupełniono staging tekstur.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-100-076-s25
