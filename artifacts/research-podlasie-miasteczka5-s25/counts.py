@@ -21,7 +21,7 @@ for code in ['2011','2001']:
    w=csv.writer(f);w.writerow(['osm','ref','name','highway','restrictions','lon','lat','inside'])
    for i,t,h in r:
     tags={k:v for k,v in t.items() if k.split(':')[0] in ['hgv','maxheight','maxweight']}
-    if not tags and not (t.get('ref','') in ['8','8;671','670','671','673','670;673'] and t.get('highway')):continue
+    if not tags and not (t.get('ref','') in ['8','8;671','670','671','673','670;673'] and i.startswith('w') and t.get('highway')):continue
     line=s.LineString([tr(*v) for v in h]) if len(h)>1 else s.Point(tr(*h[0]))
     if s.distance(p,line)>1000:continue
     x,y=h[len(h)//2];inside=s.intersects(p,line)
@@ -29,4 +29,5 @@ for code in ['2011','2001']:
     if tags:print(i,t.get('name'),tags,inside)
     else:roads.setdefault(t['ref'],[]).extend(h)
   for k,v in roads.items():print(k,min(v),max(v))
+
 

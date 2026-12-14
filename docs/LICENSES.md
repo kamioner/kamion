@@ -964,3 +964,11 @@ Siemiatycze — orto0–9 w tym samym rejestrze. Źródło danych Główny Urzą
 Fotografie Wikimedia Commons — CC BY 3.0 oraz CC BY-SA 2.5, 3.0 i 4.0 zgodnie z wpisami wm w rejestrze. Miniatury przekodowane do JPEG, zachowują licencje źródłowe.
 ### Sejny • referencje s25
 23 fotografie Wikimedia Commons, CC BY i CC BY-SA według [wykazu autorów, stron i licencji](../research/podlasie/sejny/attribution.csv). Tylko research, poza buildem. [Mapa](../artifacts/research-podlasie-sejny-s25/mapa.png) i dane ulic © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
+
+## Podlasie – miasteczka grupy 5 (14.12.2026)
+
+W research/podlasie/miasteczka/{suchowola,dabrowa-bialostocka,janow,korycin,sztabin} są referencje poza buildem. Każdy attribution.csv podaje autora, tytuł, źródło, licencję i SHA-256. Przy dystrybucji zachować atrybucję, wskazać zmiany i stosować SA do adaptacji objętych tym warunkiem. Bez przenoszenia marek do gry.
+
+- 12 miniatur Wikimedia Commons (CC0, CC BY lub CC BY-SA według indywidualnych wpisów CSV).
+- 30 kadrów [ortofotomapy GUGiK](https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/) i zestawienie BDOT10k GUGiK (powiaty 2001 i 2011), otwarte dane PZGiK, art. 40a ust. 2 pkt 1 PGiK.
+- osm.csv, punkty i opisy tras © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, wyciąg podlaskie-261108.osm.pbf. Przy redystrybucji bazy pochodnej zachować ODbL.
