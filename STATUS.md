@@ -7544,3 +7544,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-10
 
 0397 | Punkty E, S, włączenie N i drogi lokalne. Pierwszy check-route przerwany przed grafem przez brak lod_policy.json w stagingu.
 Dalej: git archive -o artifacts/tile-podlaskie-104-089-s25/base.tar HEAD art-source Data/Regions Data/Streaming docs/reports/map/candidates.json
+
+0397 | E↔S check-route OK, world 893,99 s, 1052 punkty. Budżety 75 passed, 2 skipped. Uzupełniono route_links w stagingu.
+Dalej w stage: & $wg -B tools/worldgen/qa/route_obstacles.py --tiles podlaskie-104-089 --out "$out/route_obstacles.json"
