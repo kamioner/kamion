@@ -7599,3 +7599,6 @@ Dalej: wgpy.cmd artifacts/tile-podlaskie-102-082-s25/pairs.py
 
 tile-podlaskie-102-082-s25 — ADR 0424, 11 dróg W/S/N bez FAIL, 77 BDOT i 29 OSM
 Dalej: Get-FileHash Data/Regions/podlaskie-102-082/roads.graph.json
+
+tile-podlaskie-102-082-s25 — WYNIKI.md i dowody skopiowane, Win64 oczekuje na uzgodnienie
+Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-102-082-s25/WYNIKI.md
