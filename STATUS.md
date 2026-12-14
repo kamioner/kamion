@@ -7599,3 +7599,6 @@ Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-po
 
 podlaskie-064-083 Szwy PBF i orto, 63 BDOT oraz 5 OSM, SHA256.txt
 Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-064-083-s25/bdot.log
+
+podlaskie-064-083 ADR 0419, odbiór szwu N i kładki S otwarty
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-064-083-s25/WYNIKI.md
