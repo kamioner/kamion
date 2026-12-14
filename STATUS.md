@@ -7599,3 +7599,6 @@ Następny krok — & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgp
 
 ADR 0418 podlaskie-064-084 — BDOT 71 centroidów, 2 obrysy graniczne, 4 OSM, 1 przystanek
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-064-084-s25
+
+ADR 0418 podlaskie-064-084 — Build z grafami E i S, dwa przejścia, P-7b na trasie i cztery uskoki
+Następny krok — & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-064-084
