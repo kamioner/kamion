@@ -7587,3 +7587,6 @@ Dalej: Get-Content Data/Regions/podlaskie-068-087/region.yaml
 
 podlaskie-068-087 ADR 0411 — Trasa S8 E-S i punkty kontroli
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-068-087-s25
+
+podlaskie-068-087 ADR 0411 — ADR i audyt GIS, szwy E/S 13 dróg bez FAIL
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-068-087-s25/world.log' -Tail 10
