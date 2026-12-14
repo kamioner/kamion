@@ -21,3 +21,8 @@ Porównano nagłówki kart obu fal, zapisy fali 16 i typy w main. Brak OfferAcce
 | B-343 | B-319 | DeliveryReceipt jest w bazie. Uzgodnić FullMapView.cs z 337 i 338 |
 | B-344 | B-319 | DeliveryFrameWindow jest w bazie. Pomiar w Windows Player |
 | B-345 | B-317, B-320 | Wymaga sprzęgnięcia i odtworzenia zapisu |
+
+## Dowody i przekazanie
+Na gałęzi codex-game-triage17-s25 zmieniono STATUS.md, ten WYNIKI.md oraz zadania/lustra.md i zadania/osie.md (karty w 61037e408). Karty fali 17 wzrosły z 0 do 2, ścieżki zapisu z 0 do 11. Grupowanie wierszy list zapisu fal 16 i 17 dało 84 unikalne ścieżki i 0 kolizji. Porównanie identyfikatorów z nagłówków trzech fal oraz tabeli z B-301–345 dało 45 wpisów i brak różnic.
+Przez wgpy.cmd wykonano -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py — 77 passed in 93.54s.
+Wyłącznie dokumentacja. Bez implementacji, Unity, visual-qa, importu, push i scalania. Lider może odczytać karty z gałęzi przez git show codex-game-triage17-s25:artifacts/codex-game-triage17-s25/zadania/lustra.md i analogicznie osie.md.

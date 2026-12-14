@@ -7526,3 +7526,6 @@ Następny krok — rg 'B-341|B-342' docs/owner/BACKLOG-S22.md
 
 Fala 17 · 2 karty, 11 ścieżek, 0 kolizji z 73 ścieżkami fali 16.
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Fala 17 · 45/45 pozycji rozliczonych, 77 testów zielonych. Raport gotowy.
+Następny krok lidera — git diff 1c6849a17..codex-game-triage17-s25 -- artifacts/codex-game-triage17-s25
