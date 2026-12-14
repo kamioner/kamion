@@ -7519,3 +7519,7 @@ Graf, mapa OSM, specyfikacja i CSV. 45 kafli, obie trasy domknięte. Dalej: cmd 
 
 ## codex-petla-tykocin-s25 • 4
 WYNIKI.md, mapa, CSV, petla.json i cztery zlecenia w artifacts/codex-petla-tykocin-s25. Lider w projekcie #12: $ids = (Get-Content "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-petla-tykocin-s25\petla.json" -Raw | ConvertFrom-Json).regions -join ","; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/check-build-scenes.py --regions $ids --require-tiles --require-high
+
+## codex-backlog-r317-s25 · 1
+git merge main bez zmian (1c6849a17), brak osobnych WIP. Sprawdzono zasady i poprzednie rundy. Przygotowana ochrona zapisu dla testów.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-backlog-r317-s25/guard.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
