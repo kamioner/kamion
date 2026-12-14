@@ -7514,3 +7514,5 @@ Wybrano 43 zdjęcia Commons z 51 obejrzanych. CSV zawiera autorów, licencje i s
 Dalej uruchom `git grep -inE "barn|rural|dom_drewniany" -- tools/worldgen/streetscape`.
 Dodano Kurpie 168–170, łącznie 46 zdjęć.
 Dalej `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+Gotowe. 46 zdjęć, 17 pozycji tabeli, 77 testów GIS zielonych. Raport w artifacts/research-podlasie-wies-s25/WYNIKI.md.
+Lider: `Get-Content research/podlasie/wies/README.md -Encoding utf8`.
