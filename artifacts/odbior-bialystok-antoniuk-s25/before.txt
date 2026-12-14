@@ -1,0 +1,16 @@
+crossings 24 max distance m 0.005000000004656613
+.nodes 27 samples 1034 length_m 2067.72
+.tris_high 3281689 route_s0148
+tris_low 1583421 route_s0148
+F
+================================== FAILURES ===================================
+_______________________ test_city_budget_for_candidate ________________________
+artifacts\odbior-bialystok-antoniuk-s25\test_antoniuk.py:47: in test_city_budget_for_candidate
+    suite["test_tile_frame_budget"](TILE.name)
+tests\gis\test_city_budget_s25.py:55: in test_tile_frame_budget
+    assert 0 < worst["tris_" + tier] <= limit, (region, tile_type, tier, worst["camera"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: ('bialystok-antoniuk', 'city_dense', 'low', 'route_s0148')
+=========================== short test summary info ===========================
+FAILED artifacts/odbior-bialystok-antoniuk-s25/test_antoniuk.py::test_city_budget_for_candidate
+1 failed, 2 passed in 0.46s
