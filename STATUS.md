@@ -7653,3 +7653,5 @@ B-510 | e202c09e9: Wave15TrailerMatchTests i Wave19ColdChainTests nie zestawiaj�
 Następny krok: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs # próby EditMode
 B-510 | Dodano 5 prób w pamięci, w tym ślad null/None i syntetyczną chłodnię.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-510 | GIS 77/77. Następny krok po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g20-zabudowa-s25
+Test: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
