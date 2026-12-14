@@ -7622,3 +7622,6 @@ Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/
 
 podlaskie-099-073 • build_region offline 100,26 s
 Dalej: Get-Content Data/Regions/podlaskie-099-073/roads.graph.json -First 40
+
+podlaskie-099-073 • S19 obie trasy po 6 węzłów, kamery i punkty QA
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-099-073-s25
