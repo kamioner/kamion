@@ -7519,3 +7519,7 @@ Graf, mapa OSM, specyfikacja i CSV. 45 kafli, obie trasy domknięte. Dalej: cmd 
 
 ## codex-petla-tykocin-s25 • 4
 WYNIKI.md, mapa, CSV, petla.json i cztery zlecenia w artifacts/codex-petla-tykocin-s25. Lider w projekcie #12: $ids = (Get-Content "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-petla-tykocin-s25\petla.json" -Raw | ConvertFrom-Json).regions -join ","; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/check-build-scenes.py --regions $ids --require-tiles --require-high
+
+## codex-petla-zakres-s25 — audyt
+Etapy 1 i 1+2 obejmują 45/45, odpowiednio 68 i 81 regionów. Brak lokalnych scen do potwierdzenia importów. Następnie dodanie testu i uruchomienie 
+    cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/dist/test_build12_scope_schema.py
