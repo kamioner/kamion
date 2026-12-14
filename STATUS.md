@@ -7587,3 +7587,4 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 ; tile-podlaskie-099-075-s25 — check-route OK, 3 węzły; Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-099-075-s25
 ; tile-podlaskie-099-075-s25 — build_world z kontekstem i restrykcjami; Dalej: wgpy.cmd scripts/export-route.py --region podlaskie-099-075
 ; tile-podlaskie-099-075-s25 — Eksport trasy, log export.log; Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+; tile-podlaskie-099-075-s25 — Testy budżetowe, log budgets.log; Dalej: git status --short
