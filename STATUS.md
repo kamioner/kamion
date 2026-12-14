@@ -7509,3 +7509,6 @@ Po dodaniu walidacji uruchomić `cmd /c C:\Users\matma\Documents\Claude\kamion\s
 
 B-1020 — corridor sprawdza typ i treść każdego ID przed przypisaniem do listy. Trwa pytest.
 Po zakończeniu `Get-Content artifacts/codex-b1020-s25/po.txt -Tail 10`
+
+B-1020 gotowe. 37/37 paths, 4/4 zestawy budżetowe zielone. Oba błędy DW678 potwierdzone na module 2dce606d8.
+Lider — przegląd `git diff 2dce606d8..codex-b1020-s25 -- tools/worldgen/streaming/route_links.py tests/gis/test_route_links_paths.py`
