@@ -83,7 +83,10 @@ D3D12_LAUNCHER = "Kamion-d3d12.cmd"
 CORRIDOR_D3D12_LAUNCHER = "Kamion-korytarz-d3d12.cmd"
 CORRIDOR_LAUNCHERS = (CORRIDOR_LAUNCHER, CORRIDOR_D3D12_LAUNCHER)
 # Launcher names that a region id must never overwrite (a region "okno" / "korytarz" / "d3d12" would clash).
-RESERVED_LAUNCHERS = (WINDOW_LAUNCHER, D3D12_LAUNCHER, *CORRIDOR_LAUNCHERS)
+LOOP_LAUNCHER = "Kamion-petla.cmd"
+LOOP_BYTES = b'@echo off\r\nstart "" "%~dp0Kamion.exe" -scene bialystok-industrial-c -stream 1 %*\r\n'
+LOOP_MANIFEST = Path(__file__).resolve().parents[1] / "Data/build_regions.petla.json"
+RESERVED_LAUNCHERS = (WINDOW_LAUNCHER, D3D12_LAUNCHER, LOOP_LAUNCHER, *CORRIDOR_LAUNCHERS)
 
 
 class PostBuildError(Exception):
@@ -249,6 +252,25 @@ def tile_regions_from_scenes(scenes: list[str]) -> list[str]:
     return _low_regions_from_scenes(scenes, tile=True)
 
 
+def loop_ready(scenes: list[str] | None) -> bool:
+    """Require both tiers of all loop scenes and global HighCoversLow for streamed tiles."""
+    if not scenes:
+        return False
+    try:
+        regions = json.loads(LOOP_MANIFEST.read_text(encoding="utf-8-sig"))["regions"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+    if (not isinstance(regions, list) or len(regions) != 45
+            or not all(isinstance(r, str) and REGION_ID_RE.fullmatch(r) for r in regions)
+            or len(set(regions)) != 45 or "bialystok-industrial-c" not in regions):
+        return False
+    available = set(scenes)
+    if not all(scene_path(r, high, tile) in available for r in regions
+               for high in (False, True) for tile in (False, True)):
+        return False
+    return all(scene_path(r, high=True, tile=True) in available for r in tile_regions_from_scenes(scenes))
+
+
 def launcher_text(extra_args: str = "", windowed: bool = False) -> str:
     args = " ".join(a for a in (WINDOW_ARGS if windowed else "", extra_args) if a)
     lead = f" {args}" if args else ""
@@ -373,6 +395,8 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps({"ok": ok, "contentHash": now["contentHash"], "recorded": doc["contentHash"],
                               "gitSha": doc.get("gitSha"), "mismatches": mismatches}))
             return 0 if ok else 1
+        # Clear the managed shortcut even if reading or parsing the new log fails.
+        (b / LOOP_LAUNCHER).unlink(missing_ok=True)
         scenes = []
         if a.log is not None:
             log_text = a.log.read_text(encoding="utf-8", errors="replace")
@@ -386,6 +410,9 @@ def main(argv: list[str] | None = None) -> int:
         tiles = tile_regions_from_scenes(scenes)
         doc = write_build_id(b, data_manifest(b), a.git_sha)
         written, skipped = write_launchers(b, regions if a.log is not None else None, tiles)
+        if loop_ready(scenes):
+            (b / LOOP_LAUNCHER).write_bytes(LOOP_BYTES)
+            written.append(LOOP_LAUNCHER)
         if a.log is None:
             print("WARNING: scene scope is unknown without --log; region and corridor launchers left untouched",
                   file=sys.stderr)
