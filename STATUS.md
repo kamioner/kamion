@@ -7605,3 +7605,6 @@ Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd a
 
 ### tile-podlaskie-067-085-s25 · 149 BDOT i 17 OSM, kontrola orto oraz tagów HGV
 Następnie: Get-Content artifacts/tile-podlaskie-067-085-s25/osm.log
+
+### tile-podlaskie-067-085-s25 · ADR 0414, kontrola High obu osi, szwy 3D oczekują
+Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-066-085,podlaskie-067-085,podlaskie-067-086 --json seams.json --md seams.md
