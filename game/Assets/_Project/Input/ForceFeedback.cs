@@ -142,8 +142,8 @@ namespace Game.Controls
     public struct ForceFeedbackInputs
     {
         /// <summary>Output allowed (driving, not paused, window focused, wheel source active).</summary>
-        public float LateralN, TextureN, LateralImpulseNs;
         public bool Active;
+        public float LateralN, TextureN, LateralImpulseNs;
         /// <summary>Signed speed along the vehicle's forward axis [m/s].</summary>
         public float ForwardSpeed;
         /// <summary>Sum of the steered wheels' aligning torque about the steering axes [N m], positive = turns the road

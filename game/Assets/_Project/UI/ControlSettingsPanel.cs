@@ -134,7 +134,11 @@ namespace Game.UI
         void CaptureWheel()
         {
             bool ok = m_Preview?.Capture() == true;
-            if (ok) SaveWheel();
+            if (ok)
+            {
+                SaveWheel();
+                foreach (var refresh in m_Refresh) refresh();
+            }
             m_CaptureLabel.text = ok ? "Zapisano zakresy" : "Obróć do oporu i wyprostuj";
         }
 

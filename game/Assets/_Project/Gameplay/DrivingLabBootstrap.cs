@@ -874,7 +874,7 @@ namespace Game.Gameplay
         }
 
         bool m_AppPaused;
-        bool WheelDriving => !m_AppPaused && Application.isFocused && !m_SteerBypass &&
+        bool WheelDriving => m_SteerDirect && !m_AppPaused && Application.isFocused && !m_SteerBypass &&
             Time.timeScale > 0f && m_SettingsPanel == null && !Game.UI.Layout.UiFocus.HasModal;
 
         void LateUpdate() => PcWheel.UpdateOutput(vehicle != null && vehicle.Initialized && WheelDriving);

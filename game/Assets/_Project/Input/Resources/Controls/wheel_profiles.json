@@ -62,7 +62,7 @@
       "note": "Logitech G920 (Xbox/PC). VID/PID: hid-ids.h USB_DEVICE_ID_LOGITECH_G920_WHEEL 0xc262. Linux handles it with HID++ (hid-logitech-hidpp.c, FF page 0x8123), i.e. NOT the classic Logitech FF protocol. Whether Windows exposes it as a HID joystick without the vendor driver: UNVERIFIED. Paths UNVERIFIED.",
       "status": "SOURCED-IDS/UNVERIFIED-MAPPING",
       "vendorId": 1133,
-      "productIds": [49762],
+      "productIds": [49762, 49761],
       "productContains": "G920",
       "deviceRangeDeg": 900,
       "defaultRangeDeg": 900,

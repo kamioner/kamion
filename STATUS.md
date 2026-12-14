@@ -7668,3 +7668,5 @@ G29 S25 — Syntetyczne raporty HID, krzywa, moment i pomiar GC. Dalej: `pwsh sc
 G29 S25 — Wariant Z HID, PID PS4, wsteczny G920 i brakująca referencja DrivingLab. Dalej: `rg AxisCalibrator game/Assets/_Project/Input`.
 
 G29 S25 — Podgląd skrętu, zapis kalibracji osi i testy osobnych pedałów. Dalej: `pwsh scripts/test.ps1 -Filter WheelLab`.
+
+G29 S25 — Wykrywanie wspólnej osi po pełnym ruchu i blokada FFB przy przejęciu sterowania. Dalej: `pwsh scripts/test.ps1 -Filter WheelLab`.

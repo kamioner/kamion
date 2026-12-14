@@ -11,6 +11,7 @@ namespace Game.Controls
         {
             readonly AxisControl axis;
             AxisCalibrator travel;
+            public bool Bidirectional => travel.HasSample && travel.Max - travel.Centre > .35f && travel.Centre - travel.Min > .35f;
             public AxisCalibration Capture() => travel.Covers(.9f)
                 ? travel.ToPedal(travel.Centre, calibration.deadZoneLow, calibration.deadZoneHigh) : null;
             readonly AxisCalibration calibration;
@@ -60,7 +61,11 @@ namespace Game.Controls
             var gas = throttle.Capture();
             var service = brake.Capture();
             var coupling = clutch.Capture();
-            if (combined == null && gas != null) { record.throttle = gas; record.hasThrottle = true; }
+            // The user swept both pedals with feet initially off. Opposite excursions
+            // on gas with no independent brake travel indicate combined mode.
+            if (combined == null && throttle.Bidirectional && service == null)
+                settings.combinedAxis = true;
+            if (combined == null && !settings.combinedAxis && gas != null) { record.throttle = gas; record.hasThrottle = true; }
             if (combined == null && service != null) { record.brake = service; record.hasBrake = true; }
             if (coupling != null) { record.clutch = coupling; record.hasClutch = true; }
             settings.SetCalibration(record);
@@ -183,6 +188,7 @@ namespace Game.Controls
                 return;
             }
 #if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
+            if (native != null && attempted != Input.Device) Stop();
             if (attempted == Input.Device || Sink != NullForceFeedbackSink.Instance || !Input.Settings.enableDeviceForce) return;
             attempted = Input.Device;
             HidWheelDriverInput.ReadIds(attempted, out int vid, out int pid);

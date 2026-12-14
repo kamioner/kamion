@@ -78,6 +78,21 @@ namespace Game.Tests
         }
 
         [Test]
+        public void CombinedPedalsDetectedDuringSweep()
+        {
+            using var device = new SyntheticWheel(0xc24f);
+            var settings = WheelSettings.Defaults();
+            using var preview = new PedalPreview(settings, WheelProfiles.LoadDefault());
+            foreach (byte value in new byte[] { 128, 0, 255, 128 })
+            {
+                device.Send(value, value, 255, 255);
+                preview.Read(out _, out _, out _);
+            }
+            Assert.True(preview.Capture());
+            Assert.True(settings.combinedAxis);
+        }
+
+        [Test]
         public void GripAndSpeed()
         {
             var model = new ForceFeedbackModel();
