@@ -994,3 +994,8 @@ W research/podlasie/miasteczka/{suchowola,dabrowa-bialostocka,janow,korycin,szta
 - 14 miniatur Wikimedia Commons (CC0, CC BY lub CC BY-SA według indywidualnych wpisów CSV).
 - 30 kadrów [ortofotomapy GUGiK](https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/) i zestawienie BDOT10k GUGiK (powiaty 2001 i 2011), otwarte dane PZGiK, art. 40a ust. 2 pkt 1 PGiK.
 - osm.csv, punkty i opisy tras © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, wyciąg podlaskie-261108.osm.pbf. Przy redystrybucji bazy pochodnej zachować ODbL.
+### Podlasie 21–80 (S25)
+
+NMT, ortofotomapa, PRG, BDOT10k i modele budynków 3D pochodzą z GUGiK (www.geoportal.gov.pl). Szczegóły atrybucji i status weryfikacji prawnej zawierają manifesty w Data/SourceManifests. Budynki 3D na CC BY 4.0. OSM © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, wyciąg Geofabrik.
+
+Karta 35 wykorzystuje też [WCS GRID1 GUGiK](https://www.geoportal.gov.pl/pl/usluga/uslugi-pobierania-wcs/). Dla 468 węzłów przeliczono PL-KRON86-NH na PL-EVRF2007-NH, używając siatek geoid2011 z [PROJ](https://cdn.proj.org/) opracowanych na podstawie danych GUGiK, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Oryginały i wynik identyfikuje manifest wave-offline-nmt-podlaskie-064-082.

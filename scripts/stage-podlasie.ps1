@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][ValidatePattern('^podlaskie-[0-9]{3}-[0-9]{3}$')][string]$Region,
-    [string]$CacheRoot = (Join-Path $PSScriptRoot '../artifacts/codex-podlasie-prep-s25/cache'),
+    [string]$CacheRoot,
     [switch]$CheckOnly,
     [switch]$DetachDerived
 )
@@ -19,6 +19,10 @@ if ($rows.Count -ne 1 -or $rows[0].missing_nmt -ne '0' -or $rows[0].missing_orto
     throw "No approved coverage for $Region"
 }
 $row = $rows[0]
+if (!$CacheRoot) {
+    $job = if ([int]$row.card -le 20) { 'codex-podlasie-prep-s25' } else { 'codex-podlasie-prep2-s25' }
+    $CacheRoot = Join-Path $root "artifacts/$job/cache"
+}
 function Read-PodlasieManifest([string]$Id) {
     Get-Content -LiteralPath "$root/Data/SourceManifests/$Id.json" -Raw | ConvertFrom-Json
 }
@@ -41,7 +45,7 @@ $files = @(
         $manifest.files
     }
     foreach ($county in $row.counties.Split(' ')) {
-        if ($county -notin '2002','2003') { throw "Invalid county: $county" }
+        if ($county -notin '1410','1416','2002','2003','2010','2011','2014') { throw "Invalid county: $county" }
         foreach ($type in 'bdot10k','lod1-2024','lod2-2017') {
             (Read-PodlasieManifest "gugik-$type-$county").files
         }

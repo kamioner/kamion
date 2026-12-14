@@ -1,0 +1,46 @@
+{
+  "id": "gugik-bdot10k-2010",
+  "name": "GUGiK BDOT10k powiat 2010 (schemat 2021, GPKG)",
+  "provider": "Główny Urząd Geodezji i Kartografii",
+  "product": "BDOT10k",
+  "region": "powiat 2010",
+  "index_service": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/BDOT/WMS/PobieranieBDOT10k (GetFeatureInfo, layer Powiaty)",
+  "format": "GeoPackage in ZIP",
+  "crs": "EPSG:2180 (PL-1992)",
+  "scale": "1:10 000",
+  "license": "GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)",
+  "license_status": "LEGAL_REVIEW_REQUIRED (statutory basis cited from secondary sources, not from ISAP text)",
+  "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)",
+  "used_by": [
+    "podlaskie-097-069",
+    "podlaskie-097-068",
+    "podlaskie-096-068",
+    "podlaskie-096-067",
+    "podlaskie-095-067",
+    "podlaskie-095-066",
+    "podlaskie-094-066",
+    "podlaskie-094-065",
+    "podlaskie-093-065",
+    "podlaskie-093-064",
+    "podlaskie-093-063",
+    "podlaskie-093-062",
+    "podlaskie-092-062",
+    "podlaskie-092-061",
+    "podlaskie-092-060",
+    "podlaskie-093-060",
+    "podlaskie-093-059",
+    "podlaskie-093-058",
+    "podlaskie-093-057",
+    "podlaskie-093-056"
+  ],
+  "in_git": false,
+  "files": [
+    {
+      "url": "https://opendata.geoportal.gov.pl/bdot10k/schemat2021/GPKG/20/2010_GPKG.zip",
+      "local_path": "Data/raw/gugik/bdot10k-2010/2010_GPKG.zip",
+      "sha256": "e3e9de6eef6b079f7630fdefae87b60dba596b00355cf94292f714de014d011d",
+      "size_bytes": 49244483,
+      "downloaded_utc": "2026-12-14T13:44:15+00:00"
+    }
+  ]
+}

@@ -3,13 +3,13 @@
   "name": "GUGiK PRG — granice powiatów (WFS AdministrativeBoundaries, A02_Granice_powiatow)",
   "provider": "Główny Urząd Geodezji i Kartografii",
   "product": "PRG",
-  "request": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ms%3AA02_Granice_powiatow&SRSNAME=EPSG%3A2180&BBOX=557207.0%2C777891.0%2C592231.0%2C794483.0%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A2180",
+  "request": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ms%3AA02_Granice_powiatow&SRSNAME=EPSG%3A2180&BBOX=501911.0%2C700067.0%2C641383.0%2C794483.0%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A2180",
   "crs": "EPSG:2180 (PL-1992); GML axis order northing, easting -> stored as x = E, y = N",
   "aoi_epsg2180": [
-    777891.0,
-    557207.0,
+    700067.0,
+    501911.0,
     794483.0,
-    592231.0
+    641383.0
   ],
   "processing": "clip to AOI, simplify 2.0 m (preserve topology), precision 0.1 m",
   "license": "GUGiK open data (PRG): free of charge, Pgik art. 40a ust. 2 pkt 1 — LEGAL_REVIEW_REQUIRED",
@@ -18,18 +18,34 @@
     "tools/worldgen/powiaty.py (far_field, lod2_extract, water — ADR 0219)"
   ],
   "in_git": true,
-  "response_sha256": "b5c4d520477fbf9629ce4597a9e669817e84b06d489da630ee49876e80c8ce09",
+  "response_sha256": "373f05e55df5b40f23ea5c0bd29fee9172a49f1bd937e86c5bebcf70469beb74",
   "files": [
     {
       "local_path": "Data/Admin/powiaty_prg_podlasie.geojson",
-      "sha256": "c81c6b5242ecb8f52a9bf636c0a5f1af52922b1dcbb03c0dbe78cb4fbd4bc197",
-      "downloaded_utc": "2026-12-14T12:56:36Z"
+      "sha256": "d124b72095f6d592e17dc3e991054f0a1b9ee714e45854d414a308b72846fb48",
+      "downloaded_utc": "2026-12-14T14:37:18Z"
     }
   ],
   "powiaty": {
+    "1410": "powiat łosicki",
+    "1416": "powiat ostrowski",
+    "1426": "powiat siedlecki",
+    "1429": "powiat sokołowski",
+    "1433": "powiat węgrowski",
+    "2001": "powiat augustowski",
     "2002": "powiat białostocki",
     "2003": "powiat bielski",
+    "2004": "powiat grajewski",
     "2005": "powiat hajnowski",
-    "2061": "powiat Białystok"
+    "2006": "powiat kolneński",
+    "2007": "powiat łomżyński",
+    "2008": "powiat moniecki",
+    "2010": "powiat siemiatycki",
+    "2011": "powiat sokólski",
+    "2013": "powiat wysokomazowiecki",
+    "2014": "powiat zambrowski",
+    "2061": "powiat Białystok",
+    "2062": "powiat Łomża",
+    "2816": "powiat piski"
   }
 }
