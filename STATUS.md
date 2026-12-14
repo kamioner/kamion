@@ -7654,3 +7654,6 @@ Dalej: rg 129260235 Data/Regions/podlaskie-106-091/control_cameras_place.authore
 
 106-091: drugi way-129260235-1 ma numer 2, pozycje bez zmian. JSON wynikowy tylko w indeksie i prywatnym pliku QA.
 Dalej: rg fab_drainage tools/worldgen/streetscape/fab_details.py
+
+Promienie s1998 i s2119 trafiają fab_drainage. Import pomija opcjonalne włazy bez zatwierdzonego atlasu. Test EditMode obejmuje oba stany.
+Dalej: pwsh artifacts/qa25/unity.ps1

@@ -22,6 +22,23 @@ namespace Game.Tests
         {object field=Activator.CreateInstance(Field,new[]{road});var args=new[]{MakeNode(paint),null};var node=Field.GetMethod("Transfer").Invoke(field,args);stats=args[1];return ((IList)Node.GetField("Primitives").GetValue(node))[0];}
         static int Changed(object stats){return (int)stats.GetType().GetField("ChangedVertices").GetValue(stats);}
 
+        [TestCase(true)]
+        [TestCase(false)]
+        public void DrainageRequiresAtlasAndNeverRemovesPaint(bool available)
+        {
+            var cover = Paint();
+            Primitive.GetField("Material").SetValue(cover, "fab_drainage");
+            var stripe = Paint();
+            var node = MakeNode(cover, stripe);
+            var fab = Field.Assembly.GetType("Game.World.Import.FabMaterials", true);
+            Func<string, bool> has = id => available && id == "fab_drainage";
+            fab.GetMethod("FilterDrainage", BindingFlags.Static | BindingFlags.NonPublic)
+                .Invoke(null, new object[] { node, has });
+            var list = (IList)Node.GetField("Primitives").GetValue(node);
+            Assert.That(list.Contains(cover), Is.EqualTo(available));
+            Assert.That(list.Contains(stripe), Is.True);
+        }
+
         [Test] public void SupportedWholeGlyphReusesLaneButPreservesExactAgeAndGeometry()
         {
             var original=Paint();var result=Transfer(MakeNode(Road()),original,out var stats);Assert.That(Changed(stats),Is.EqualTo(4));

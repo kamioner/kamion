@@ -93,6 +93,16 @@ namespace Game.World.Import
             return tiers.Get(tier) as Dictionary<string, object>;
         }
         public static bool Has(string id) => Maps(id) is Dictionary<string, object> m && Resolve(m.Get("basecolor")) != null;
+
+        // A cover is an optional alpha decal. Without its approved map the white
+        // albedo multiplier would render as a solid square across the lane.
+        internal static void FilterDrainage(GlbReader.MeshNode markings, Func<string, bool> available)
+        {
+            markings.Primitives.RemoveAll(p =>
+                (p.Material == "fab_drainage" || p.Material == "fab_round_manhole_cover" ||
+                 p.Material == "fab_metal_manhole_cover" || p.Material == "fab_round_drain_cover" ||
+                 p.Material == "fab_square_rusty_drain") && !available(p.Material));
+        }
         /// <summary>Only the photographic base is replaced; the existing world PBR contract owns all other channels.</summary>
         public static bool IsBaseSurface(string id) => id == "curb_concrete" || id == "terrain_grass" || id == "verge_grass";
 
