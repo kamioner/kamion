@@ -7652,3 +7652,5 @@ Dalej: Get-Content -Encoding utf8 artifacts/codex-game-triage20-s25/WYNIKI.md
 ### B-507 · codex-g20-przebieg-s25
 Przegląd DeliveryFlow i testów. Brak podziału dystansu przy zmianie ładunku.
 Dalej po dodaniu reguły i prób: git diff --cached --check
+B-507: EmptyMileage i 6 przypadków EditMode, w tym reset licznika i zmiana stanu na postoju.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g20-przebieg-s25
