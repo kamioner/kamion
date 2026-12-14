@@ -7616,3 +7616,6 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 
 0444 Prywatny staging i kontrola SHA
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-096-068 --offline-index
+
+0444 Indeks offline, graf 42/33 i 38 budynków
+Dalej: Get-Content Data/Regions/podlaskie-096-068/roads.graph.json
