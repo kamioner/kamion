@@ -7589,3 +7589,5 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 ; tile-podlaskie-099-075-s25 — Eksport trasy, log export.log; Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 ; tile-podlaskie-099-075-s25 — Testy budżetowe, log budgets.log; Dalej: git status --short
 ; tile-podlaskie-099-075-s25 — Szwy E i S 12 dróg, render GLB, prywatny KRTG i manifest far field; Dalej: git diff --stat 6038372a4 HEAD
+Raport tile-podlaskie-099-075-s25 w artifacts/tile-podlaskie-099-075-s25/WYNIKI.md. Lider przed importem Win64 po uzgodnieniu sprawdza blokadę.
+Dalej: Test-Path 'C:\Users\matma\Documents\Claude\kamion/artifacts/locks/PHONE_RUN'
