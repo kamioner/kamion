@@ -7619,3 +7619,6 @@ Dalej: git grep -n "class DeliveryFlow" -- game/Assets/_Project
 
 B-416 | Podłącz wizyty, ochronę osi i wyprzedzające ładowanie do WorldStreamer
 Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/CabScreensTests.cs -First 80
+
+B-416 | Dodaj przejazd B-401 z kontrolą D98, kursu i drogomierza
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
