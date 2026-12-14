@@ -7590,3 +7590,6 @@ Region offline gotowy. Dalej Get-Content Data/Regions/podlaskie-101-077/roads.gr
 
 ## ADR 0430 podlaskie-101-077
 Trasa N-W i cztery punkty QA. Dalej pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+
+## ADR 0430 podlaskie-101-077
+Audyt BDOT, orto, PBF i 21 końców granicznych w borders.csv. Dalej Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-101-077-s25/check.log
