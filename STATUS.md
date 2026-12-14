@@ -7617,3 +7617,4 @@ tile-podlaskie-099-072-s25 SHA 12/12, prywatny staging | wgpy.cmd tools/worldgen
 tile-podlaskie-099-072-s25 ingest offline OK, pin 2025 | wgpy.cmd tools/worldgen/build_region.py --region podlaskie-099-072 --offline-index
 tile-podlaskie-099-072-s25 35 węzłów 30 krawędzi 13 brył | Get-Content Data/Regions/podlaskie-099-072/roads.graph.json
 tile-podlaskie-099-072-s25 QA W-S, S19 access=no, orto i BDOT | wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-099-072 --check-route
+tile-podlaskie-099-072-s25 ADR 0437, brak grafów sąsiadów | pwsh scripts/unity-slot.ps1 -Status -Pool heavy
