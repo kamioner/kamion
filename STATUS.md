@@ -7544,3 +7544,6 @@ Offline build_region: 143 budynki, 6 krawędzi, 8 węzłów. Dalej po zajęciu h
 
 ## podlaskie-106-090 ADR 0394
 Dodano końce DK19 i sześć punktów QA. Brak lod_policy w kopii. Dalej: Copy-Item art-source artifacts/podlaskie-106-090 -Recurse
+
+## podlaskie-106-090 ADR 0394
+Obie trasy OK, świat i eksport 111 punktów, testy 75 passed 2 skipped. Dalej: & $w tools/worldgen/qa/route_obstacles.py --tiles podlaskie-106-090
