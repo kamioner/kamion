@@ -7656,3 +7656,6 @@ Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 
 codex-ui-projekt2-s25 · popraw położenie etykiet, znaku i kursora oraz dodaj porównanie High
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+codex-ui-projekt2-s25 · udokumentuj dwa kierunki, 77 zaliczonych testów i 34 pliki dowodowe
+Następny krok — Invoke-Item C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ui-projekt2-s25\porownanie.png
