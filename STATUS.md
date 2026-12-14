@@ -7655,3 +7655,6 @@ Dalej: git diff --check
 
 B-515. Dodano analizę próbek per ID i 4 stany licznika procesu
 Dalej: git diff --check
+
+B-515. Dodano 4 próby EditMode WORKING_VALUE
+Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
