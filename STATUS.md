@@ -7584,3 +7584,6 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 tile-podlaskie-101-082-s25 — Ingest rozpoznał indeks offline i lokalny PBF
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-101-082 --offline-index
+
+tile-podlaskie-101-082-s25 — build_region offline, sześć krawędzi
+Następnie: Get-Content Data/Regions/podlaskie-101-082/roads.graph.json
