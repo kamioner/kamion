@@ -1,0 +1,487 @@
+........................................................................ [  1%]
+.............FF................F........................................ [  2%]
+.....................................................s.................. [  3%]
+........................................................................ [  5%]
+........................................................................ [  6%]
+.......................................................................F [  7%]
+.........................................................F.............. [  9%]
+F.F............s........................................................ [ 10%]
+...........................F............................................ [ 11%]
+...................................ss...............................s... [ 13%]
+.....................F..........ss.........................sssssss...... [ 14%]
+..............................s.....s................................... [ 15%]
+..................s..................................................... [ 16%]
+.............................................F.......................... [ 18%]
+........................................................................ [ 19%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 23%]
+........................................................................ [ 24%]
+........................................................................ [ 26%]
+.............ss.ssss.sssssssssssssssssssss.sssssssssssssssssssssssss.s.s [ 27%]
+ssssssssssss............................................................ [ 28%]
+........................................................................ [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 32%]
+.............................................F.......................... [ 33%]
+........................................................................ [ 35%]
+........................................................................ [ 36%]
+...........................................................FF........... [ 37%]
+........................................................................ [ 39%]
+........................................................................ [ 40%]
+.....................................................ssssss............. [ 41%]
+...........................................................F............ [ 42%]
+........................................................................ [ 44%]
+...............................................F........................ [ 45%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 49%]
+...............................................................F........ [ 50%]
+........................................................................ [ 52%]
+............F.................................F......................... [ 53%]
+........................................................................ [ 54%]
+........................................................................ [ 55%]
+.........s..s........................................................... [ 57%]
+........FF............F.........F..F.............x...................... [ 58%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+..................................s..................................... [ 62%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 66%]
+........................................................................ [ 67%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 71%]
+........................................................................ [ 72%]
+........................................................................ [ 74%]
+........................................................................ [ 75%]
+........................................................................ [ 76%]
+........................................................................ [ 78%]
+.......................................................FF............... [ 79%]
+........................................................................ [ 80%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 84%]
+........................................................................ [ 85%]
+........................................................................ [ 87%]
+........................................................................ [ 88%]
+..................................................................F..... [ 89%]
+...........F............................................................ [ 91%]
+........sssssssssssssss..ssssssssss..................................... [ 92%]
+........................................................................ [ 93%]
+........................................F..F............................ [ 94%]
+........................................................................ [ 96%]
+....................F..............F..........F...............s......... [ 97%]
+.............F.....................................................F.... [ 98%]
+...............................................................          [100%]
+================================== FAILURES ===================================
+_______________________ test_city_membership_and_seams ________________________
+.s25\tests\gis\test_bialystok_full.py:18: in test_city_membership_and_seams
+    city = json.loads(CITY.read_text(encoding="utf-8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\codex-regen-generatory-s25\\.s25\\Data\\build_regions.bialystok-full.json'
+__________ test_city_registration_requires_manifest_and_both_scenes ___________
+.s25\tests\gis\test_bialystok_full.py:54: in test_city_registration_requires_manifest_and_both_scenes
+    with pytest.raises(SystemExit, match="missing or empty"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'missing or empty'
+E     Actual message: 'bialystok-bagnowka: missing row in region_menu.authored.csv'
+____________________________ test_seam_export_csv _____________________________
+.s25\tests\gis\test_bialystok_full.py:106: in test_seam_export_csv
+    plan = json.loads(CITY.read_bytes())
+                      ^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\codex-regen-generatory-s25\\.s25\\Data\\build_regions.bialystok-full.json'
+_____________________ test_catalog_covers_generated_tiles _____________________
+.s25\tests\gis\test_city_budget_s25.py:25: in test_catalog_covers_generated_tiles
+    assert set(REGIONS) == {path.parents[1].name for path in reports}
+E   AssertionError: assert {'bialystok-b...rywlany', ...} == {'bialystok-b...zabelin', ...}
+E     
+E     Extra items in the right set:
+E     'dk19-sokolka-02'
+E     's8-zambrow-17'
+E     'bialystok-dojlidy-stoczni'
+E     'bialystok-starosielce-zachod'
+E     's8-zambrow-18'...
+E     
+E     ...Full output truncated, use '-vv' to show
+___________________ test_tile_frame_budget[dk8-wasilkow-02] ___________________
+.s25\tests\gis\test_city_budget_s25.py:55: in test_tile_frame_budget
+    assert 0 < worst["tris_" + tier] <= limit, (region, tile_type, tier, worst["camera"])
+E   AssertionError: ('dk8-wasilkow-02', 'rural_corridor', 'high', 'route_s0759')
+E   assert 2025864 <= 2000000
+___________________ test_tile_frame_budget[dw671-jezewo-02] ___________________
+.s25\tests\gis\test_city_budget_s25.py:55: in test_tile_frame_budget
+    assert 0 < worst["tris_" + tier] <= limit, (region, tile_type, tier, worst["camera"])
+E   AssertionError: ('dw671-jezewo-02', 'rural_corridor', 'high', 'route_s0743')
+E   assert 2102422 <= 2000000
+______________________ test_tile_frame_budget[dw678-01] _______________________
+.s25\tests\gis\test_city_budget_s25.py:55: in test_tile_frame_budget
+    assert 0 < worst["tris_" + tier] <= limit, (region, tile_type, tier, worst["camera"])
+E   AssertionError: ('dw678-01', 'rural_corridor', 'high', 'route_s0150')
+E   assert 2113103 <= 2000000
+____________________________ test_northbound_chain ____________________________
+.s25\tests\gis\test_d67_etap3.py:64: in test_northbound_chain
+    assert spec["definition_only"] and not spec["products"]
+           ^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'definition_only'
+____________________ test_generated_blocks_match_the_table ____________________
+.s25\tests\gis\test_dk65_k1_0220.py:293: in test_generated_blocks_match_the_table
+    assert r.returncode == 0, r.stderr + r.stdout
+E   AssertionError: stale generated block: ['dk65-01', 'dk65-03', 'dk65-04', 'dk65-05']
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['C:\\Users\\matma\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe',...', '--check'], returncode=1, stdout='', stderr="stale generated block: ['dk65-01', 'dk65-03', 'dk65-04', 'dk65-05']\n").returncode
+____________________ test_every_graph_reader_is_classified ____________________
+.s25\tests\gis\test_effective_graph_readers.py:298: in test_every_graph_reader_is_classified
+    assert not missing, f"new roads.graph.json readers: classify them in ADR 0274 'Czytniki grafu' and here: {missing}"
+E   AssertionError: new roads.graph.json readers: classify them in ADR 0274 'Czytniki grafu' and here: {'scripts/export-bialystok-seams.py', 'tools/worldgen/bialystok_seams.py', 'tools/worldgen/qa/dk8_service_section.py'}
+E   assert not {'scripts/export-bialystok-seams.py', 'tools/worldgen/bialystok_seams.py', 'tools/worldgen/qa/dk8_service_section.py'}
+___________ test_overrides_are_explained_and_target_existing_edges ____________
+.s25\tests\gis\test_knyszynska_0208.py:130: in test_overrides_are_explained_and_target_existing_edges
+    assert t.get("osm_way") or "edge" in t, o["id"]
+E   AssertionError: build12-seam-z-w523816940-595319
+E   assert (None or 'edge' in {'node': 'Bw523816940:2528431600-2070722509:0e'})
+E    +  where None = <built-in method get of dict object at 0x000002096C6345C0>('osm_way')
+E    +    where <built-in method get of dict object at 0x000002096C6345C0> = {'node': 'Bw523816940:2528431600-2070722509:0e'}.get
+_____ test_authored_files_present_and_consistent[bialystok-dojlidy-gorne] _____
+.s25\tests\gis\test_map_plan_0278.py:226: in test_authored_files_present_and_consistent
+    assert rt["start_epsg2180"] == [r["entry"]["x"], r["entry"]["y"]] and rt["end_epsg2180"] == [r["exit"]["x"], r["exit"]["y"]]
+E   assert ([781067.0, 590359.682] == [781067.0, 590359.7]
+E     
+E     At index 1 diff: 590359.682 != 590359.7
+E     Use -v to get more diff)
+_______________ test_built_plan_tiles_are_in_the_region_catalog _______________
+.s25\tests\gis\test_map_plan_0278.py:268: in test_built_plan_tiles_are_in_the_region_catalog
+    assert not missing, f"add to region_catalog.json and run scripts/export-region-catalog.py: {missing}"
+E   AssertionError: add to region_catalog.json and run scripts/export-region-catalog.py: ['bialystok-dojlidy-kolonia']
+E   assert not ['bialystok-dojlidy-kolonia']
+_____ test_every_node_and_edge_id_of_every_region_parses[dk65-grajewo-09] _____
+.s25\tests\gis\test_qa_tools_0219.py:92: in test_every_node_and_edge_id_of_every_region_parses
+    route = _route(path.parent.name)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+.s25\tests\gis\test_qa_tools_0219.py:27: in _route
+    return json.loads((REGIONS / rid / "route_start.json").read_text(encoding="utf-8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\codex-regen-generatory-s25\\.s25\\Data\\Regions\\dk65-grajewo-09\\route_start.json'
+_________ test_node_arm_check_runs_for_every_region[dk65-grajewo-09] __________
+.s25\tests\gis\test_qa_tools_0219.py:152: in test_node_arm_check_runs_for_every_region
+    ctx, nodes = _synthetic_ctx(rid)
+                 ^^^^^^^^^^^^^^^^^^^
+.s25\tests\gis\test_qa_tools_0219.py:68: in _synthetic_ctx
+    route_nodes = _route(rid)["graph_nodes"]
+                  ^^^^^^^^^^^
+.s25\tests\gis\test_qa_tools_0219.py:27: in _route
+    return json.loads((REGIONS / rid / "route_start.json").read_text(encoding="utf-8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\codex-regen-generatory-s25\\.s25\\Data\\Regions\\dk65-grajewo-09\\route_start.json'
+____________________________ test_stage_is_opt_in _____________________________
+.s25\tests\gis\test_rail_0217.py:28: in test_stage_is_opt_in
+    assert on == set(ENABLED) | DK65_NORTH_ENABLED
+E   AssertionError: assert {'dk19-sokolk...dk65-04', ...} == {'dk65-01', '...jewo-08', ...}
+E     
+E     Extra items in the left set:
+E     's8-zambrow-17'
+E     's8-zambrow-18'
+E     'dk19-sokolka-09'
+E     's8-zambrow-16'
+E     'dk19-sokolka-21'
+E     Use -v to get more diff
+_________________ test_check_passes_on_the_committed_catalog __________________
+.s25\tests\gis\test_region_catalog_0267.py:42: in test_check_passes_on_the_committed_catalog
+    assert r.returncode == 0, r.stdout + r.stderr
+E   AssertionError: region bialystok-antoniuk has route_start.json but no catalog entry (add id + label by hand)
+E     region bialystok-bacieczki-dobrzyniewo has route_start.json but no catalog entry (add id + label by hand)
+E     region bialystok-bacieczki-lence has route_start.json but no catalog entry (add id + label by hand)
+E     region bialystok-bacieczki-polnoc has route_start.json but no catalog entry (add id + label by hand)
+E     region bialystok-bagnowka has route_start.json but no catalog entry (add id + label by hand)
+E     region bialystok-bagnowka-sowlany has route_start.json but no catalog entry (add id + label by hand)
+E     region bialystok-bema has route_start.json but no catalog entry (add id + label by hand)
+E     region bialystok-dojlidy-gorne has route_start.json but no catalog entry (add id + label by hand)
+E     region bialystok-dojlidy-izabelin has route_start.json but no catalog entry (add id + label by hand)
+E     region bialystok-dojlidy-kolonia has route_start.json but no catalog entry (add id + label by hand)
+E     region bialystok-dojlidy-solniczki has route_start.json but no catalog entry (add id + label by hand)
+E     region bialystok-dojlidy-stoczni has route_start.json but no catalog entry (add id + label by hand)
+E     region bialystok-dojlidy-zabludowska has route_start.json but no catalog entry (add id + label by hand)
+E     region bialystok-krywlany-olmonty has route_start.json but no catalog entry (add id + label by hand)
+E     region bialystok-piaski has route_start.json but no catalog entry (add id + label by hand)
+E     region bialystok-pieczurki has route_start.json but no catalog entry (add id + label by hand)
+E     region bialystok-pieczurki-grabowka has route_start.json but no catalog entry (add id + label by hand)
+E     region bialystok-sienkiewicza has route_start.json but no catalog entry (add id + label by hand)
+E     region bialystok-skorupy has route_start.json but no catalog entry (add id + label by hand)
+E     region bialystok-starosielce-klepacze has route_start.json but no catalog entry (add id + label by hand)
+E     region bialystok-starosielce-zachod has route_start.json but no catalog entry (add id + label by hand)
+E     region bialystok-zawady-zachod has route_start.json but no catalog entry (add id + label by hand)
+E     region dk19-sokolka-02 has route_start.json but no catalog entry (add id + label by hand)
+E     region dk19-sokolka-03 has route_start.json but no catalog entry (add id + label by hand)
+E     region dw676-suprasl-01 has route_start.json but no catalog entry (add id + label by hand)
+E     region dw676-suprasl-02 has route_start.json but no catalog entry (add id + label by hand)
+E     region dw676-suprasl-03 has route_start.json but no catalog entry (add id + label by hand)
+E     region dw676-suprasl-08 has route_start.json but no catalog entry (add id + label by hand)
+E     region s8-zambrow-16 has route_start.json but no catalog entry (add id + label by hand)
+E     region s8-zambrow-17 has route_start.json but no catalog entry (add id + label by hand)
+E     region s8-zambrow-18 has route_start.json but no catalog entry (add id + label by hand)
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['C:\\Users\\matma\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe',... label by hand)\nregion s8-zambrow-18 has route_start.json but no catalog entry (add id + label by hand)\n', stderr='').returncode
+_____________ test_refresh_replaces_stale_derived_fields_and_set ______________
+.s25\tests\gis\test_region_catalog_0267.py:199: in test_refresh_replaces_stale_derived_fields_and_set
+    assert mod.main([]) == 0
+E   AssertionError: assert 1 == 0
+E    +  where 1 = <function main at 0x000002090A9F1260>([])
+E    +    where <function main at 0x000002090A9F1260> = <module 'export_region_catalog' from 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\codex-regen-generatory-s25\\.s25\\scripts\\export-region-catalog.py'>.main
+---------------------------- Captured stdout call -----------------------------
+region bialystok-antoniuk has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bacieczki-dobrzyniewo has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bacieczki-lence has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bacieczki-polnoc has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bagnowka has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bagnowka-sowlany has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bema has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-dojlidy-gorne has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-dojlidy-izabelin has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-dojlidy-kolonia has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-dojlidy-solniczki has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-dojlidy-stoczni has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-dojlidy-zabludowska has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-krywlany-olmonty has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-piaski has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-pieczurki has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-pieczurki-grabowka has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-sienkiewicza has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-skorupy has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-starosielce-klepacze has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-starosielce-zachod has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-zawady-zachod has route_start.json but no catalog entry (add id + label by hand)
+region dk19-sokolka-02 has route_start.json but no catalog entry (add id + label by hand)
+region dk19-sokolka-03 has route_start.json but no catalog entry (add id + label by hand)
+region dw676-suprasl-01 has route_start.json but no catalog entry (add id + label by hand)
+region dw676-suprasl-02 has route_start.json but no catalog entry (add id + label by hand)
+region dw676-suprasl-03 has route_start.json but no catalog entry (add id + label by hand)
+region dw676-suprasl-08 has route_start.json but no catalog entry (add id + label by hand)
+region s8-zambrow-16 has route_start.json but no catalog entry (add id + label by hand)
+region s8-zambrow-17 has route_start.json but no catalog entry (add id + label by hand)
+region s8-zambrow-18 has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-antoniuk has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bacieczki-dobrzyniewo has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bacieczki-lence has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bacieczki-polnoc has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bagnowka has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bagnowka-sowlany has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bema has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-dojlidy-gorne has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-dojlidy-izabelin has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-dojlidy-kolonia has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-dojlidy-solniczki has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-dojlidy-stoczni has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-dojlidy-zabludowska has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-krywlany-olmonty has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-piaski has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-pieczurki has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-pieczurki-grabowka has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-sienkiewicza has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-skorupy has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-starosielce-klepacze has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-starosielce-zachod has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-zawady-zachod has route_start.json but no catalog entry (add id + label by hand)
+region dk19-sokolka-02 has route_start.json but no catalog entry (add id + label by hand)
+region dk19-sokolka-03 has route_start.json but no catalog entry (add id + label by hand)
+region dw676-suprasl-01 has route_start.json but no catalog entry (add id + label by hand)
+region dw676-suprasl-02 has route_start.json but no catalog entry (add id + label by hand)
+region dw676-suprasl-03 has route_start.json but no catalog entry (add id + label by hand)
+region dw676-suprasl-08 has route_start.json but no catalog entry (add id + label by hand)
+region s8-zambrow-16 has route_start.json but no catalog entry (add id + label by hand)
+region s8-zambrow-17 has route_start.json but no catalog entry (add id + label by hand)
+region s8-zambrow-18 has route_start.json but no catalog entry (add id + label by hand)
+________ test_authored_files_present_and_consistent[dw671-tykocin-02] _________
+.s25\tests\gis\test_ring_0231.py:250: in test_authored_files_present_and_consistent
+    assert o["confidence"] in ("low", "medium", "high")
+E   AssertionError: assert 'WORKING_VALUE (continuity datum from GLB/NMT)' in ('low', 'medium', 'high')
+________ test_authored_files_present_and_consistent[dw671-tykocin-03] _________
+.s25\tests\gis\test_ring_0231.py:250: in test_authored_files_present_and_consistent
+    assert o["confidence"] in ("low", "medium", "high")
+E   AssertionError: assert 'WORKING_VALUE (continuity datum from GLB/NMT)' in ('low', 'medium', 'high')
+______________________________ test_tile_ratchet ______________________________
+.s25\tests\gis\test_road_consistency.py:48: in test_tile_ratchet
+    assert n <= RATCHET[kind], f"{kind}: {n} > ratchet {RATCHET[kind]}"
+E   AssertionError: obstacle_in_lane: 5 > ratchet 2
+E   assert 5 <= 2
+____________________________ test_report_not_stale ____________________________
+.s25\tests\gis\test_road_fidelity.py:46: in test_report_not_stale
+    assert not stale, f"fidelity_qa.json is stale for {stale}: rerun tools/worldgen/fidelity/run.py"
+E   AssertionError: fidelity_qa.json is stale for ['overrides.yaml', 'roads.graph.json', 'tools/worldgen/roads/__init__.py', 'tools/worldgen/roads/aprons.py', 'tools/worldgen/roads/authored_paint.py', 'tools/worldgen/roads/barrier_audit.py', 'tools/worldgen/roads/build_world.py', 'tools/worldgen/roads/carriageway_split.py', 'tools/worldgen/roads/closures.py', 'tools/worldgen/roads/compact_roundabout.py', 'tools/worldgen/roads/consistency.py', 'tools/worldgen/roads/context.py', 'tools/worldgen/roads/control_camera_clearance.py', 'tools/worldgen/roads/decals.py', 'tools/worldgen/roads/geom.py', 'tools/worldgen/roads/gores.py', 'tools/worldgen/roads/junctions.py', 'tools/worldgen/roads/markings.py', 'tools/worldgen/roads/meshing.py', 'tools/worldgen/roads/network.py', 'tools/worldgen/roads/p21_hatch.py', 'tools/worldgen/roads/pipeline.py', 'tools/worldgen/roads/profile.py', 'tools/worldgen/roads/qa_ortho.py', 'tools/worldgen/roads/route.py', 'tools/worldgen/roads/route_km.py', 'tools/worldgen/roads/seam_p2a.py', 'tools/worldgen/roads/seam_taper.py', 'tools/worldgen/roads/standards.py', 'tools/worldgen/roads/surface_safety.py', 'tools/worldgen/roads/swept_path.py', 'tools/worldgen/roads/through_lines.py', 'tools/worldgen/roads/tunnels.py', 'tools/worldgen/roads/xsec.py']: rerun tools/worldgen/fidelity/run.py
+E   assert not ['overrides.yaml', 'roads.graph.json', 'tools/worldgen/roads/__init__.py', 'tools/worldgen/roads/aprons.py', 'tools/worldgen/roads/authored_paint.py', 'tools/worldgen/roads/barrier_audit.py', ...]
+______________ test_report_lists_every_tracked_generator_module _______________
+.s25\tests\gis\test_road_fidelity.py:96: in test_report_lists_every_tracked_generator_module
+    assert "tools/worldgen/roads/build_world.py" in mods and all(m.endswith(".py") for m in mods)
+E   AssertionError: assert ('tools/worldgen/roads/build_world.py' in [])
+________________________ test_catalog_has_all_regions _________________________
+.s25\tests\gis\test_start_clear_0262.py:69: in test_catalog_has_all_regions
+    assert catalog_ids == route_ids, (
+E   AssertionError: Missing from catalog: ['bialystok-antoniuk', 'bialystok-bacieczki-dobrzyniewo', 'bialystok-bacieczki-lence', 'bialystok-bacieczki-polnoc', 'bialystok-bagnowka', 'bialystok-bagnowka-sowlany', 'bialystok-bema', 'bialystok-dojlidy-gorne', 'bialystok-dojlidy-izabelin', 'bialystok-dojlidy-kolonia', 'bialystok-dojlidy-solniczki', 'bialystok-dojlidy-stoczni', 'bialystok-dojlidy-zabludowska', 'bialystok-krywlany-olmonty', 'bialystok-piaski', 'bialystok-pieczurki', 'bialystok-pieczurki-grabowka', 'bialystok-sienkiewicza', 'bialystok-skorupy', 'bialystok-starosielce-klepacze', 'bialystok-starosielce-zachod', 'bialystok-zawady-zachod', 'dk19-sokolka-02', 'dk19-sokolka-03', 'dw676-suprasl-01', 'dw676-suprasl-02', 'dw676-suprasl-03', 'dw676-suprasl-08', 's8-zambrow-16', 's8-zambrow-17', 's8-zambrow-18']; Catalog entries without a start route: []
+E   assert {'bialystok-b...rywlany', ...} == {'bialystok-a...sowlany', ...}
+E     
+E     Extra items in the right set:
+E     'dw676-suprasl-01'
+E     'bialystok-bacieczki-dobrzyniewo'
+E     'bialystok-dojlidy-solniczki'
+E     'bialystok-piaski'
+E     'dk19-sokolka-03'...
+E     
+E     ...Full output truncated, use '-vv' to show
+__________________ test_catalog_is_what_the_exporter_derives __________________
+.s25\tests\gis\test_start_clear_0262.py:81: in test_catalog_is_what_the_exporter_derives
+    assert not stale, "python scripts/export-region-catalog.py:\n" + "\n".join(stale)
+E   AssertionError: python scripts/export-region-catalog.py:
+E     s8-06.startS: 90.0 -> 94.65
+E   assert not ['s8-06.startS: 90.0 -> 94.65']
+________________________ test_committed_graph_is_fresh ________________________
+.s25\tests\gis\test_tile_graph_0235.py:26: in test_committed_graph_is_fresh
+    assert TG.OUT.read_text(encoding="utf-8") == TG.dumps(_graph()), "tile_graph.json is stale: rerun the generator"
+E   AssertionError: tile_graph.json is stale: rerun the generator
+E   assert '{\n "schema"...n  }\n ]\n}\n' == '{\n "schema"...n  }\n ]\n}\n'
+E     
+E     Skipping 383 identical leading characters in diff, use -v to show
+E     - bialystok-antoniuk",
+E     + bialystok-bojary",
+E          "needsNeighbourContext": false,
+E     -    "xmin": 774923.0,
+E     ?              - ^^...
+E     
+E     ...Full output truncated, use '-vv' to show
+___________________ test_non_adjacent_regions_have_no_link ____________________
+.s25\tests\gis\test_tile_graph_0235.py:129: in test_non_adjacent_regions_have_no_link
+    assert sorted(n["id"] for n in by["bialystok-dojlidy"]["neighbors"]) == ["bialystok-krywlany", "bialystok-mickiewicza"]
+E   AssertionError: assert ['bialystok-d...iewicza', ...] == ['bialystok-k...-mickiewicza']
+E     
+E     At index 0 diff: 'bialystok-dojlidy-gorne' != 'bialystok-krywlany'
+E     Left contains 6 more items, first extra item: 'bialystok-dojlidy-kolonia'
+E     Use -v to get more diff
+______________ test_unity_streetscape_catalog_matches_generator _______________
+.s25\tests\gis\test_unity_streetscape_materials.py:15: in test_unity_streetscape_catalog_matches_generator
+    assert not (missing or obsolete or changed), (
+E   AssertionError: Unity streetscape catalog: missing=['hall_wall_kuronia_grey', 'hall_wall_profiled_silver', 'plaster_kuronia_ivory', 'ramp_wall_putry', 'runway_asphalt'], obsolete=[], changed=['car_paint_white2', 'decal_yard_patch_dark', 'decal_yard_patch_light', 'facade_atlas', 'hall_wall_smooth', 'panel_concrete__far_block', 'plaster_accent_green__far_block', 'plaster_accent_grey__far_block', 'plaster_accent_ochre__far_block', 'plaster_accent_terracotta__far_block', 'plaster_beige__far_office', 'plaster_beige__far_ribbon', 'plaster_cream__far_block', 'plaster_grey__far_block', 'plaster_grey__far_office', 'plaster_grey__far_ribbon', 'plaster_light__far_block', 'plaster_light__far_office', 'plaster_light__far_ribbon', 'plaster_pastel_blue__far_block', 'plaster_peach__far_block', 'plaster_peach__far_ribbon', 'plaster_sage__far_block', 'plaster_white__far_block', 'plaster_white__far_office', 'plaster_white__far_ribbon', 'plaster_yellow__far_block', 'plate_back']. Run tools/worldgen/streetscape/export_unity_materials.py with the worldgen interpreter.
+E   assert not (['hall_wall_kuronia_grey', 'hall_wall_profiled_silver', 'plaster_kuronia_ivory', 'ramp_wall_putry', 'runway_asphalt'])
+_____________ test_all_bialystok_cities_opt_in_to_roof_weathering _____________
+.s25\tests\gis\test_urban_facades_p2_s25.py:94: in test_all_bialystok_cities_opt_in_to_roof_weathering
+    assert any(o.get("kind") == "facade_rules" and o.get("roof_weathering") is True for o in ovs), p
+E   AssertionError: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-regen-generatory-s25\.s25\Data\Regions\bialystok-bacieczki-dobrzyniewo\overrides.yaml
+E   assert False
+E    +  where False = any(<generator object test_all_bialystok_cities_opt_in_to_roof_weathering.<locals>.<genexpr> at 0x0000020913A07ED0>)
+_________________ test_query_outcomes_after_exhausted_retries _________________
+.s25\tests\gis\test_wave13_zapytania.py:34: in test_query_outcomes_after_exhausted_retries
+    assert json.loads((art / "query_results.json").read_text(encoding="utf-8")) == [
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\matma\\AppData\\Local\\Temp\\pytest-of-matma\\pytest-3563\\test_query_outcomes_after_exha0\\report\\query_results.json'
+---------------------------- Captured stdout call -----------------------------
+[openverse] https://example.invalid/query: HTTP 504 after 2 retries: https://api.openverse.org/v1/images/
+[openverse] licence-rejected 0, new downloads 1, requests 6
+montages: 0 -> C:\Users\matma\AppData\Local\Temp\pytest-of-matma\pytest-3563\test_query_outcomes_after_exha0\report
+______________ test_terrain_fallback_supplies_only_missing_nodes ______________
+.s25\tests\gis\test_wave_offline.py:111: in test_terrain_fallback_supplies_only_missing_nodes
+    assert meta["nmt_fallback"] == {"source_manifest": "fallback", "samples": 1, "margin_m": 0}
+E   AssertionError: assert {'source_mani...'margin_m': 0} == {'source_mani...'margin_m': 0}
+E     
+E     Omitting 3 identical items, use -vv to show
+E     Left contains 1 more item:
+E     {'margin_samples': 0}
+E     Use -v to get more diff
+_ test_wave_chain_records_baseline_before_any_write_and_rechecks_prepared_anchor _
+.s25\tests\gis\test_wave_preflight.py:63: in test_wave_chain_records_baseline_before_any_write_and_rechecks_prepared_anchor
+    assert result.returncode == 0, result.stdout + result.stderr
+E   AssertionError: .: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-regen-generatory-s25\.s25\tests\gis\wave-baseline-test.ps1:3
+E     Line |
+E        3 |  . "$PSScriptRoot/../../artifacts/regen-wave-20-s25/wave-runtime.ps1"
+E          |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+E          | Termin
+E          | „C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-regen-generatory-s25\.s25\tests\gis/../../artifacts/regen-wave-20-s25/wave-runtime.ps1” nie jest rozpoznawany jako nazwa polecenia cmdlet, funkcji, pliku skryptu lub programu wykonywalnego. Sprawdź pisownię nazwy lub sprawdź, czy ścieżka została dołączona, sprawdź, czy ścieżka jest poprawna, i spróbuj ponownie.
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['pwsh', '-NoProfile', '-File', 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees... pisownię nazwy lub sprawdź, czy ścieżka została dołączona, sprawdź, czy ścieżka jest poprawna, i spróbuj ponownie.\n').returncode
+_____________________ test_junction_seams_are_watertight ______________________
+.s25\tests\gis\test_world_roads.py:181: in test_junction_seams_are_watertight
+    assert not failures, f"{len(failures)} open seams, first: {failures[:5]}"
+E   AssertionError: 3 open seams, first: [('j:n1882953821', 'c:w177903961:1882953821-1883043017', 0), ('j:n1883043012', 'c:w177903962:1883043012-1882953792', 4), ('j:n1883043012', 'c:w177903961:1882953821-1883043017', 5)]
+E   assert not [('j:n1882953821', 'c:w177903961:1882953821-1883043017', 0), ('j:n1883043012', 'c:w177903962:1883043012-1882953792', 4), ('j:n1883043012', 'c:w177903961:1882953821-1883043017', 5)]
+---------------------------- Captured stdout setup ----------------------------
+KRTG v2 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-regen-generatory-s25\.s25\game\Assets\_Project\UI\Resources\CabDisplay\Nav\bialystok-industrial-c_route.bytes: 55.1 KB, nodes 550, edges 646 (oneway 277, skipped 0, carriageway-axis geometry 646), names 26, via-node 7, via-way 0 (OSM relations 7, unmapped 0), limit-tagged edges 89, hgv=destination 5, lane blocks 182 (with turn directions 78)
+  UNVERIFIED truck access w178208423:1825428967-2284431973: hgv=no, goods=delivery, maxweight_t=None
+  UNVERIFIED truck access w178208423:2284431973-3954799593: hgv=no, goods=delivery, maxweight_t=None
+  UNVERIFIED truck access w178208423:2284431990-2388464999: hgv=no, goods=delivery, maxweight_t=None
+  UNVERIFIED truck access w178208423:3954799593-5312688222: hgv=no, goods=delivery, maxweight_t=None
+  UNVERIFIED truck access w178208423:5312688222-2284431990: hgv=no, goods=delivery, maxweight_t=None
+reachability: 64 strongly connected components (directed, one-way respected); main component 411 nodes / 502 edges; off-reach (not drivable to from the main component) 113 nodes / 115 edges (sizes: 411, 48, 13, 4, 2, 2, 2, 2...)
+off-reach streets: Aleja Tysiąclecia Państwa Polskiego, Białostoczek, Brzeska, Buska, Generała Stanisława Maczka, Generała Władysława Andersa, Olsztyńska, Sitarska
+_______________________ test_sign_faces_and_weathering ________________________
+.s25\tests\gis\test_world_v34.py:56: in test_sign_faces_and_weathering
+    assert a.shape[2] == 4 and max(H, W) == 512 and abs(W / H - pw / ph) < 0.01, (code, a.shape)
+E   AssertionError: ('D-19', (600, 1240, 4))
+E   assert (4 == 4 and 1240 == 512)
+E    +  where 1240 = max(600, 1240)
+=========================== short test summary info ===========================
+FAILED .s25/tests/gis/test_bialystok_full.py::test_city_membership_and_seams
+FAILED .s25/tests/gis/test_bialystok_full.py::test_city_registration_requires_manifest_and_both_scenes
+FAILED .s25/tests/gis/test_bialystok_full.py::test_seam_export_csv - FileNotF...
+FAILED .s25/tests/gis/test_city_budget_s25.py::test_catalog_covers_generated_tiles
+FAILED .s25/tests/gis/test_city_budget_s25.py::test_tile_frame_budget[dk8-wasilkow-02]
+FAILED .s25/tests/gis/test_city_budget_s25.py::test_tile_frame_budget[dw671-jezewo-02]
+FAILED .s25/tests/gis/test_city_budget_s25.py::test_tile_frame_budget[dw678-01]
+FAILED .s25/tests/gis/test_d67_etap3.py::test_northbound_chain - KeyError: 'd...
+FAILED .s25/tests/gis/test_dk65_k1_0220.py::test_generated_blocks_match_the_table
+FAILED .s25/tests/gis/test_effective_graph_readers.py::test_every_graph_reader_is_classified
+FAILED .s25/tests/gis/test_knyszynska_0208.py::test_overrides_are_explained_and_target_existing_edges
+FAILED .s25/tests/gis/test_map_plan_0278.py::test_authored_files_present_and_consistent[bialystok-dojlidy-gorne]
+FAILED .s25/tests/gis/test_map_plan_0278.py::test_built_plan_tiles_are_in_the_region_catalog
+FAILED .s25/tests/gis/test_qa_tools_0219.py::test_every_node_and_edge_id_of_every_region_parses[dk65-grajewo-09]
+FAILED .s25/tests/gis/test_qa_tools_0219.py::test_node_arm_check_runs_for_every_region[dk65-grajewo-09]
+FAILED .s25/tests/gis/test_rail_0217.py::test_stage_is_opt_in - AssertionErro...
+FAILED .s25/tests/gis/test_region_catalog_0267.py::test_check_passes_on_the_committed_catalog
+FAILED .s25/tests/gis/test_region_catalog_0267.py::test_refresh_replaces_stale_derived_fields_and_set
+FAILED .s25/tests/gis/test_ring_0231.py::test_authored_files_present_and_consistent[dw671-tykocin-02]
+FAILED .s25/tests/gis/test_ring_0231.py::test_authored_files_present_and_consistent[dw671-tykocin-03]
+FAILED .s25/tests/gis/test_road_consistency.py::test_tile_ratchet - Assertion...
+FAILED .s25/tests/gis/test_road_fidelity.py::test_report_not_stale - Assertio...
+FAILED .s25/tests/gis/test_road_fidelity.py::test_report_lists_every_tracked_generator_module
+FAILED .s25/tests/gis/test_start_clear_0262.py::test_catalog_has_all_regions
+FAILED .s25/tests/gis/test_start_clear_0262.py::test_catalog_is_what_the_exporter_derives
+FAILED .s25/tests/gis/test_tile_graph_0235.py::test_committed_graph_is_fresh
+FAILED .s25/tests/gis/test_tile_graph_0235.py::test_non_adjacent_regions_have_no_link
+FAILED .s25/tests/gis/test_unity_streetscape_materials.py::test_unity_streetscape_catalog_matches_generator
+FAILED .s25/tests/gis/test_urban_facades_p2_s25.py::test_all_bialystok_cities_opt_in_to_roof_weathering
+FAILED .s25/tests/gis/test_wave13_zapytania.py::test_query_outcomes_after_exhausted_retries
+FAILED .s25/tests/gis/test_wave_offline.py::test_terrain_fallback_supplies_only_missing_nodes
+FAILED .s25/tests/gis/test_wave_preflight.py::test_wave_chain_records_baseline_before_any_write_and_rechecks_prepared_anchor
+FAILED .s25/tests/gis/test_world_roads.py::test_junction_seams_are_watertight
+FAILED .s25/tests/gis/test_world_v34.py::test_sign_faces_and_weathering - Ass...
+34 failed, 5382 passed, 118 skipped, 1 xfailed in 9854.85s (2:44:14)

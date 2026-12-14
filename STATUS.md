@@ -7714,3 +7714,4 @@ regen — dk65-grajewo-09 High clear i overcast. Dalej — Get-ChildItem artifac
 regen — bialystok-mickiewicza High clear i overcast. Dalej — Get-ChildItem artifacts/codex-regen-generatory-s25/screens/bialystok-mickiewicza/final14 -Recurse
 regen — 34 failed, 5382 passed, 118 skipped, 1 xfailed in 9854.85s (2:44:14). Dalej — Get-Content artifacts/codex-regen-generatory-s25/gis14.log -Tail 50
 regen — DK65 route_start. Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q .s25/tests/gis --lf
+regen — 12/12, 768 SHA OK, 98/98, GIS 31 niepowodzeń po powtórce. Dalej — Get-Content artifacts/codex-regen-generatory-s25/WYNIKI.md
