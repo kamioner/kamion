@@ -7593,3 +7593,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-06
 
 podlaskie-067-086 ADR 0413 — Sprawdzone kierunki S8 E-S i S-E
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-067-086 --context --refresh-restrictions
+
+podlaskie-067-086 ADR 0413 — Świat z kontekstem i ograniczeniami
+Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-067-086
