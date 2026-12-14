@@ -7645,3 +7645,7 @@ Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cm
 ## tile-podlaskie-094-065-s25
 ADR 0449, orto i 187/187 BDOT, próbki poza W.
 Dalej — Get-Content artifacts/tile-podlaskie-094-065-s25/audit.log
+
+## tile-podlaskie-094-065-s25
+Raport i dowody przekazane, odbiór Win64 oczekuje.
+Dalej — Get-Content C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-094-065-s25/WYNIKI.md
