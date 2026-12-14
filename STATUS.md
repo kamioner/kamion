@@ -7578,3 +7578,6 @@ Następny krok: Get-ChildItem artifacts/codex-podlasie-karty3-s25/zadania -Recur
 
 Kontrola 80 kart bez kolizji. Raport i ograniczenia w WYNIKI.md.
 Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md
+
+## ADR 0430 podlaskie-101-077
+Izolacja i SHA 12 wejść. Dalej wgpy.cmd tools/worldgen/ingest.py --region podlaskie-101-077
