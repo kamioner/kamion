@@ -7619,3 +7619,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 
 ## podlaskie-093-065 — Ingest 1, zaakceptowany indeks offline
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-093-065 --offline-index
+
+## podlaskie-093-065 — Region offline 85,26 s, bbox zgodny
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-093-065
