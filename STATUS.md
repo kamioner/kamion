@@ -7586,3 +7586,5 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 [tile-podlaskie-064-082-s25] Region zbudowany. Dalej Get-Content Data/Regions/podlaskie-064-082/roads.graph.json -First 20
 
 [tile-podlaskie-064-082-s25] Obie trasy OK. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-064-082-s25
+
+[tile-podlaskie-064-082-s25] Świat wygenerowany. Dalej wgpy.cmd scripts/export-route.py --region podlaskie-064-082
