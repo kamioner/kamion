@@ -7605,3 +7605,6 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 ### podlaskie-068-086 ADR 0412 — Render orto i GLB, na trasie 0 koliderów i 0 braków nawierzchni
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-068-086
+
+### podlaskie-068-086 ADR 0412 — Szwy N 8 W 3, 0 FAIL, 1 przejście
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-068-086-s25/pairs.py
