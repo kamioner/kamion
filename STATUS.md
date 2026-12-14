@@ -7663,3 +7663,6 @@ Ponowny pomiar na 630a7da82 po aktualizacji z main — 77/77 testów GIS zaliczo
 
 ## ADR 0492 — Prywatny staging 15 wejść SHA256, 2004 i 2805
 Dalej: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-076-126
+
+## ADR 0492 — build_region offline 239 węzłów, 266 krawędzi, 1966 budynków
+Dalej: Get-Content Data/Regions/podlaskie-076-126/region.yaml
