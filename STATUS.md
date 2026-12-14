@@ -7708,3 +7708,4 @@ regen — dk65-grajewo-09 77 passed in 75.86s (0:01:15) GIS 1 failed, 24 passed 
 regen — bialystok-mickiewicza eksport po 2dce606d8. Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q .s25/tests/gis
 regen — bialystok-mickiewicza 77 passed in 113.11s (0:01:53) GIS 1 failed, 24 passed in 124.54s (0:02:04). Dalej — Get-Content artifacts/codex-regen-generatory-s25/bialystok-mickiewicza.new.gis.log -Tail 10
 regen — 768/768 SHA, paczki git apply --check OK. Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis
+regen — seams 22, roads 195, FAIL rows 0, PRZEJŚCIE rows 84. Dalej — Get-Content artifacts/codex-regen-generatory-s25/seam14-after.log -Tail 1
