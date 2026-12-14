@@ -1,0 +1,137 @@
+{
+  "region": "podlaskie-099-073",
+  "datasets": {
+    "NMT": "wave-offline-nmt-podlaskie-099-073",
+    "ORTO": "wave-offline-orto-podlaskie-099-073"
+  },
+  "products": {
+    "NMT": [
+      {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/82698/82698_1713856_N-34-119-C-c-4-3.asc",
+        "godlo": "N-34-119-C-c-4-3",
+        "akt_data": "2025-04-29",
+        "akt_rok": "2025",
+        "char_przestrz": "1.00 m",
+        "uklad_xy": "PL-1992",
+        "uklad_h": "PL-EVRF2007-NH",
+        "blad_sr_wys": "0.09",
+        "blad_sr_syt": "0.21",
+        "format": "ARC/INFO ASCII GRID",
+        "dt_pzgik": "2025-09-24",
+        "local_path": "Data/raw/gugik/podlasie-s25/82698_1713856_N-34-119-C-c-4-3.asc",
+        "sha256": "2ec652790ec589840fdda2b5bbeb408501f342e8b1bf83c88d9f52c49099a44f",
+        "size_bytes": 37660753,
+        "downloaded_utc": "2026-12-14T14:07:03+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/83173/83173_1731936_N-34-119-C-c-4-4.asc",
+        "godlo": "N-34-119-C-c-4-4",
+        "akt_data": "2025-05-27",
+        "akt_rok": "2025",
+        "char_przestrz": "1.00 m",
+        "uklad_xy": "PL-1992",
+        "uklad_h": "PL-EVRF2007-NH",
+        "blad_sr_wys": "0.06",
+        "blad_sr_syt": "0.21",
+        "format": "ARC/INFO ASCII GRID",
+        "dt_pzgik": "2025-11-12",
+        "local_path": "Data/raw/gugik/podlasie-s25/83173_1731936_N-34-119-C-c-4-4.asc",
+        "sha256": "a6f7d75656907409a2742a31fa6021c2ee58a06bb35aac4a3256570b0f299668",
+        "size_bytes": 37688968,
+        "downloaded_utc": "2026-12-14T14:07:48+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/82710/82710_1715406_N-34-131-A-a-2-1.asc",
+        "godlo": "N-34-131-A-a-2-1",
+        "akt_data": "2025-04-26",
+        "akt_rok": "2025",
+        "char_przestrz": "1.00 m",
+        "uklad_xy": "PL-1992",
+        "uklad_h": "PL-EVRF2007-NH",
+        "blad_sr_wys": "0.06",
+        "blad_sr_syt": "0.07",
+        "format": "ARC/INFO ASCII GRID",
+        "dt_pzgik": "2025-09-24",
+        "local_path": "Data/raw/gugik/podlasie-s25/82710_1715406_N-34-131-A-a-2-1.asc",
+        "sha256": "c837ec2144d7235eebaaa0db793a7e559d3d3a5f81cc4a24b11e918006262623",
+        "size_bytes": 37677239,
+        "downloaded_utc": "2026-12-14T14:08:31+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/83173/83173_1732097_N-34-131-A-a-2-2.asc",
+        "godlo": "N-34-131-A-a-2-2",
+        "akt_data": "2025-05-27",
+        "akt_rok": "2025",
+        "char_przestrz": "1.00 m",
+        "uklad_xy": "PL-1992",
+        "uklad_h": "PL-EVRF2007-NH",
+        "blad_sr_wys": "0.06",
+        "blad_sr_syt": "0.21",
+        "format": "ARC/INFO ASCII GRID",
+        "dt_pzgik": "2025-11-12",
+        "local_path": "Data/raw/gugik/podlasie-s25/83173_1732097_N-34-131-A-a-2-2.asc",
+        "sha256": "25e68ec00d9d862e745cfd8a01a0de20854f6048fde3881a0ed4a9edc43c9dbc",
+        "size_bytes": 37691986,
+        "downloaded_utc": "2026-12-14T14:08:30+00:00"
+      }
+    ],
+    "ORTO": [
+      {
+        "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81427/81427_1393856_N-34-119-C-c-4-3.tif",
+        "godlo": "N-34-119-C-c-4-3",
+        "akt_data": "2024-06-27",
+        "akt_rok": "2024",
+        "piksel": "0.25",
+        "kolor": "RGB",
+        "uklad_xy": "PL-1992",
+        "dt_pzgik": "2025-04-09",
+        "local_path": "Data/raw/gugik/podlasie-s25/81427_1393856_N-34-119-C-c-4-3.tif",
+        "sha256": "866e275c30ae24134875753b097a7b3003502f2556ab70e006b772cbba5ae490",
+        "size_bytes": 40721554,
+        "downloaded_utc": "2026-12-14T14:08:11+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81427/81427_1393857_N-34-119-C-c-4-4.tif",
+        "godlo": "N-34-119-C-c-4-4",
+        "akt_data": "2024-05-27",
+        "akt_rok": "2024",
+        "piksel": "0.25",
+        "kolor": "RGB",
+        "uklad_xy": "PL-1992",
+        "dt_pzgik": "2025-04-09",
+        "local_path": "Data/raw/gugik/podlasie-s25/81427_1393857_N-34-119-C-c-4-4.tif",
+        "sha256": "f9f7f8b3d31ee01ecc4e147a4733f96df1fbfe84ba11611b3e07f6c87d520340",
+        "size_bytes": 40009944,
+        "downloaded_utc": "2026-12-14T14:07:40+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81427/81427_1394154_N-34-131-A-a-2-1.tif",
+        "godlo": "N-34-131-A-a-2-1",
+        "akt_data": "2024-06-27",
+        "akt_rok": "2024",
+        "piksel": "0.25",
+        "kolor": "RGB",
+        "uklad_xy": "PL-1992",
+        "dt_pzgik": "2025-04-09",
+        "local_path": "Data/raw/gugik/podlasie-s25/81427_1394154_N-34-131-A-a-2-1.tif",
+        "sha256": "9c68519bcd791267a82f9c21c0af358f488f14fcc30eb6335448afae6550dfc2",
+        "size_bytes": 41444540,
+        "downloaded_utc": "2026-12-14T14:08:56+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81427/81427_1394155_N-34-131-A-a-2-2.tif",
+        "godlo": "N-34-131-A-a-2-2",
+        "akt_data": "2024-05-27",
+        "akt_rok": "2024",
+        "piksel": "0.25",
+        "kolor": "RGB",
+        "uklad_xy": "PL-1992",
+        "dt_pzgik": "2025-04-09",
+        "local_path": "Data/raw/gugik/podlasie-s25/81427_1394155_N-34-131-A-a-2-2.tif",
+        "sha256": "bb7aeb604da1e354cff67677f4f36991f3d5ff230ab7ab7cc43c4576a107e4b9",
+        "size_bytes": 39994754,
+        "downloaded_utc": "2026-12-14T14:09:53+00:00"
+      }
+    ]
+  }
+}

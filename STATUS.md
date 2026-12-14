@@ -7541,3 +7541,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' arti
 
 Pobrano 251 plików (9677866889 B), dodano BDOT i LoD 2010 oraz PRG dla 80 kart.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' artifacts/codex-podlasie-prep2-s25/manifests.py
+
+Podlasie 21–80. PRG dodaje 1416 i 1410. Audyt 60/60 bez braków, 35 z GRID1 i 76 z XYZ. Rozbieżność nakładki 35 do 0,92 m.
+Dalej: pwsh artifacts/codex-podlasie-prep2-s25/test-stage.ps1

@@ -1923,13 +1923,13 @@ REGIONS: dict[str, Region] = {
     "podlaskie-064-083": Region(
         id="podlaskie-064-083", title="Podlasie 064-083", candidate="podlaskie-064-083",
         bbox=(703243, 560383, 705291, 562431), origin=(704267, 561407),
-        teryt_powiat="2014", teryt_powiat_extra=(),
+        teryt_powiat="2014", teryt_powiat_extra=("1416",),
         status="WORKING_ASSUMPTION (Podlasie, karta 34)", min_route_margin_m=0.0,
     ),
     "podlaskie-064-082": Region(
         id="podlaskie-064-082", title="Podlasie 064-082", candidate="podlaskie-064-082",
         bbox=(703243, 558335, 705291, 560383), origin=(704267, 559359),
-        teryt_powiat="2014", teryt_powiat_extra=(),
+        teryt_powiat="2014", teryt_powiat_extra=("1416",),
         status="WORKING_ASSUMPTION (Podlasie, karta 35)", min_route_margin_m=0.0,
     ),
     "podlaskie-095-099": Region(
@@ -2175,7 +2175,7 @@ REGIONS: dict[str, Region] = {
     "podlaskie-093-056": Region(
         id="podlaskie-093-056", title="Podlasie 093-056", candidate="podlaskie-093-056",
         bbox=(762635, 505087, 764683, 507135), origin=(763659, 506111),
-        teryt_powiat="2010", teryt_powiat_extra=(),
+        teryt_powiat="1410", teryt_powiat_extra=("2010",),
         status="WORKING_ASSUMPTION (Podlasie, karta 76)", min_route_margin_m=0.0,
     ),
     "podlaskie-097-117": Region(

@@ -44,4 +44,6 @@ def test_podlasie_cards_21_80():
         assert tile.status.endswith(f"karta {card})")
         assert tile.bbox == tuple(map(int, row["bbox"].split()))
         assert tile.origin == (tile.bbox[0] + 1024, tile.bbox[1] + 1024)
-        assert tuple(tile.powiaty) == tuple(row["powiat"].split())
+        expected = {34: ("2014", "1416"), 35: ("2014", "1416"), 76: ("1410", "2010")}
+        assert tile.powiaty == expected.get(card, tuple(row["powiat"].split()))
+
