@@ -7596,3 +7596,5 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 [tile-podlaskie-064-082-s25] Testy 75 OK 2 skip. Dalej wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-064-082-s25\seams.py
 
 [tile-podlaskie-064-082-s25] ADR 0420 i kontrola źródłowa 16 przecięć. Dalej git diff --stat 6038372a4 HEAD
+
+[tile-podlaskie-064-082-s25] Raport WYNIKI.md gotowy. Po dostarczeniu sąsiada wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-064-082,podlaskie-064-083 --json seam-N.json --md seam-N.md
