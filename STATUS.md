@@ -7538,3 +7538,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 AI-01: GIS 77/77, 175,85 s, dowód artifacts/codex-traffic-01-s25/budget.txt.
 Dalej po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+AI-01: 2/2 PASS, seed 103, dwie próby bez pozostałości. PlayMode 327/402, 34 błędy poza kartą, 3 nierozstrzygnięte, 38 pominiętych. Slot zwolniony. Raport artifacts/codex-traffic-01-s25/WYNIKI.md.
+Lider: git show HEAD:game/Assets/_Project/Vehicle/Runtime/VehicleBody.cs | Select-Object -Skip 89 -First 5
