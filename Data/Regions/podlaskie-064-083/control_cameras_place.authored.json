@@ -1,0 +1,78 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108, EPSG:2180. QA framing WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "s8_north",
+      "pos_en": [
+        880.513,
+        1024
+      ],
+      "heading_deg": 220,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "S8 N, 064-084"
+    },
+    {
+      "id": "s8_cross",
+      "pos_en": [
+        335.336,
+        258.223
+      ],
+      "heading_deg": 225,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "S8 and tertiary"
+    },
+    {
+      "id": "s8_service",
+      "pos_en": [
+        -199.029,
+        -237.78
+      ],
+      "heading_deg": 226,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Service access 934994082/83"
+    },
+    {
+      "id": "s8_merge",
+      "pos_en": [
+        -839.815,
+        -882.589
+      ],
+      "heading_deg": 46,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "688475442 to S8"
+    },
+    {
+      "id": "s8_stop",
+      "pos_en": [
+        -1016,
+        -1002
+      ],
+      "heading_deg": 47,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "West bus stop"
+    },
+    {
+      "id": "s8_south",
+      "pos_en": [
+        -1021.785,
+        -1024
+      ],
+      "heading_deg": 226,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "S8 S, 064-082"
+    }
+  ]
+}
