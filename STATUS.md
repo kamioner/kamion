@@ -7538,3 +7538,4 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 ⁞ podlaskie-103-087 — Zweryfikowano 12 SHA w prywatnym stagingu. Dalej w artifacts/t15: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-103-087 --offline-index
 ⁞ podlaskie-103-087 — build_region offline: 5 węzłów, 3 odcinki, 24 budynki, 0 braków NMT. Dalej pod slotem heavy: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-103-087 --check-route
 ⁞ podlaskie-103-087 — Końce DK19 i cztery kamery, 77 testów OK. Dalej po rezerwacji: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-103-087 --context --refresh-restrictions
+⁞ podlaskie-103-087 — 4 kierunki OK, świat i eksport 350 punktów. Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-103-087
