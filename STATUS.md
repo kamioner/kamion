@@ -7562,3 +7562,6 @@ Dalej: wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-105-094
 
 ### 105-094 QA GIS 0 kolizji próbka poza S ostrzeżenie W
 Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+### 105-094 75 PASS 2 SKIP bez błędów ADR 0389 i odbiór warunkowy
+Dalej: wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-105-094,podlaskie-105-095,podlaskie-105-093 --json seams.json --md seams.md
