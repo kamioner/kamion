@@ -7650,3 +7650,4 @@ Fala 20 · 60 unikalnych ścieżek, 0 kolizji z 58 kartami, GIS 77/77. Raport i 
 Dalej: Get-Content -Encoding utf8 artifacts/codex-game-triage20-s25/WYNIKI.md
 `B-502` — Audyt Wave18LapCursorTests i samodzielny RouteHorizon.Scan od wjazdu. Dalej: `git diff --check` po dodaniu S24RouteHorizonTests.
 B-502 — 3 próby EditMode, GIS 77/77. Dalej po PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g20-horyzont-s25`.
+B-502 — GIS 77/77, horyzont 3/3, kursor 4/4. Pełny EditMode 7 błędów, szczegóły w artifacts/codex-g20-horyzont-s25/WYNIKI.md. Dalej lider: `git diff a402ce95d^ HEAD -- game/Assets/_Project` przed integracją.
