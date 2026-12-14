@@ -7538,3 +7538,6 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 
 B-402: sprawdzono ADR 0288 i testy. PinnedTile chroni pojedynczy kafel, brak próby dwóch grup osi.
 Dalej: Get-Content game/Assets/_Project/World/Runtime/Streaming/TileGraph.cs
+
+B-402: AxleResidency wylicza z bieżącej próbki trzy zbiory indeksów, włącznie ze szwem.
+Dalej: Get-Content game/Assets/_Project/World/Runtime/Streaming/AxleResidency.cs
