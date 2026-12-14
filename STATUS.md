@@ -7618,3 +7618,4 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 B-311 obecne. Przed zmianą każdy oznaczony suchy asfalt korzysta tylko z RoadWetness.Value.
 Dalej: Get-Content game/Assets/_Project/Vehicle/Runtime/UnityGroundQuery.cs
 Dodano SetLocalRain per kolider i zapytanie, z odpięciem przez null. Dalej: Get-Content game/Assets/_Project/Vehicle/Physics/Components/WheelState.cs
+Próby B-433 w pamięci, kontrola sucha, mokra i cache. Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g19-kaluza-s25
