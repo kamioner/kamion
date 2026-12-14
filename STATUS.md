@@ -7605,3 +7605,6 @@ Następny krok — & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgp
 
 ADR 0418 podlaskie-064-084 — Eksport obu jezdni bez koliderów, 3 próbki powrotne do lokalizacji
 Następny krok — & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+ADR 0418 podlaskie-064-084 — ADR 0418, 75 passed 2 skipped, ΔXY i ΔZ S8 zero, odbiór Win64 oczekuje
+Następny krok — Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-064-084-s25/WYNIKI.md
