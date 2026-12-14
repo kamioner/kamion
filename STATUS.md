@@ -7599,3 +7599,6 @@ Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd t
 
 ### tile-podlaskie-067-085-s25 · 255 punktów, 0 koliderów, 4 bez powierzchni, testy 75 OK 2 skip
 Następnie: Get-Content artifacts/tile-podlaskie-067-085-s25/edge.log
+
+### tile-podlaskie-067-085-s25 · W 6 N 5 bez FAIL, 4 próbki poza rdzeniem
+Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/tile-podlaskie-067-085-s25/count.py
