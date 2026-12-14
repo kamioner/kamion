@@ -7648,3 +7648,5 @@ B-444 · Potwierdzone B-416 i B-417, wspólna próba bez importu. Następny krok
 cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-444 · GIS 77/77. Następny krok po napisaniu próby
 git diff --check
+B-444 · Próba dwóch modułów, pętla i anulowanie. Następna komenda
+while(Test-Path "$a/locks/PHONE_RUN"){Start-Sleep 60}; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g19-uchwyty-s25; if($LASTEXITCODE){throw 'slot'}; try {while(Test-Path "$a/locks/PHONE_RUN"){Start-Sleep 60}; pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64} finally {pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner g19-uchwyty-s25}
