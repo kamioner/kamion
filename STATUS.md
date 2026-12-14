@@ -7539,3 +7539,6 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 ### codex-g18-luka-s25 B-410
 Brak odpowiednika MergeGap w testach. Zapisano wzorzec dla 3 startów (WORKING_VALUE) w przed.txt.
 Następny krok: git diff --check po dodaniu modułu i testów.
+B-410: IsClear sprawdza cały zestaw w horyzoncie obserwacji. 12 przypadków EditMode.
+Poprawiono licznik wzorca (liczył końce pary zamiast aut), wyniki 1/1/0.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
