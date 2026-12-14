@@ -7550,3 +7550,6 @@ B-1027 | PASS 128 testów w 157,15 s wraz z budżetami. Dowody w artifacts/codex
 Lider: git diff a35ab4b80~1..codex-b1027-s25
 WIP podlaskie-105-095 scalono main, ADR 0388. Następnie po izolacji wejść
 & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-105-095
+
+WIP podlaskie-105-095 Staging 12 plikow z SHA, indeks offline
+Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-105-095 --offline-index
