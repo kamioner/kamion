@@ -23,6 +23,7 @@ for x in o.FileProcessor(p,o.osm.NODE|o.osm.WAY).with_locations().with_filter(
         o.filter.KeyFilter("building","highway","amenity","landuse","industrial","craft",*keys)):
     way = x.is_way()
     pt = x.nodes[0].location if way else x.location
+    # Wstępny filtr obejmujący pięć miast i zapas na odcinki graniczne.
     if not (22.88<pt.lon<23.5 and 52.93<pt.lat<53.4):
         continue
     t = dict(x.tags)
@@ -48,9 +49,9 @@ for x in o.FileProcessor(p,o.osm.NODE|o.osm.WAY).with_locations().with_filter(
                 print(city,x.id,t["name"])
             rows[city].append([kind,"https://www.openstreetmap.org/"+("way/" if way else "node/")+str(x.id),
                                t.get("ref","") if road else "",t.get("name","") if "highway" in t else "",
-                               round(center.x,6),round(center.y,6)," | ".join(tags),t.get("industrial") or t.get("craft") or t.get("building","")])
+                               round(center.x,6),round(center.y,6)," | ".join(tags),t.get("industrial") or t.get("craft") or t.get("building",""),t.get("highway","")])
 for city,items in rows.items():
     (root/city).mkdir(exist_ok=True)
     with (root/city/"osm.csv").open("w",encoding="utf8",newline="") as f:
-        csv.writer(f).writerows([["typ","osm","ref","ulica","lon","lat","limity","podtyp"],*items])
-    print(city,counts[city],sum(bool(i[6]) for i in items),sum(i[0]=="fuel" for i in items),sorted(set(i[2:4][0]+" "+i[3] for i in items if i[2])))
+        csv.writer(f,lineterminator="\n").writerows([["typ","osm","ref","ulica","lon","lat","limity","podtyp","highway"],*items])
+    print(city,counts[city],sum(bool(i[6]) for i in items),sum(i[0]=="fuel" for i in items),sorted(set(i[2]+" "+i[3] for i in items if i[2])))

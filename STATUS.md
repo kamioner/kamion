@@ -7535,3 +7535,6 @@ Następnie: Get-Content research/podlasie/wies/attribution.csv -First 2
 
 Miasteczka 1 S25 — 39 JPG Commons i 10 PNG GUGiK, kontrola obrazów i SHA-256, licencje.
 Następnie: Get-Content research/podlasie/miasteczka/*/osm.csv
+
+Miasteczka 1 S25 — 15 typów, drogi z klasą highway, raport artifacts/research-podlasie-miasteczka1-s25/WYNIKI.md. 77 testów OK.
+Lider — przegląd bram i limitów: Get-Content research/podlasie/miasteczka/README.md -Encoding utf8
