@@ -7581,3 +7581,6 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 
 tile-podlaskie-102-082-s25 — Staging prywatny D, 12 wejść SHA OK, generated nie istnieje
 Dalej: & wgpy.cmd tools/worldgen/ingest.py --region podlaskie-102-082
+
+tile-podlaskie-102-082-s25 — Ingest rozpoznał accepted offline index (exit 1)
+Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-102-082 --offline-index
