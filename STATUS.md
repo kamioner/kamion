@@ -7510,3 +7510,6 @@ Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-regi
 
 ### Bielsk Podlaski s25 — 18 zdjęć Commons z atrybucją
 Następnie `Get-Content research/podlasie/bielsk-podlaski/attribution.csv`
+
+### Bielsk Podlaski s25 — mapa OSM, 7 ograniczeń i 5 celów dostaw
+Następnie `Import-Csv research/podlasie/bielsk-podlaski/limits.csv`
