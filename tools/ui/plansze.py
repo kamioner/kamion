@@ -156,22 +156,149 @@ def base(b):
         object_icon(1262,964,1,amber)
         text(1300,976,'Najbliższy załadunek     07:15       Tykocin      /      Rampa 04',16)
     else:
-        sheet(65,118,548,810,'Karta wyjazdu')
-        field(111,222,472,'01    Miejsce i czas','Białystok    /    Wtorek, 06:52')
-        field(111,305,472,'02    Kierowca','Zmiana poranna    •    8 240,00 zł')
-        for i,(src,t,s) in enumerate([(cab,'Ciągnik   04','Trakt   4×2'),(side,'Naczepa   12','Kurtyna   3 osie')]):
-            y=381+119*i
-            photo(src,111,y,180,102)
-            text(315,y+28,t,15,ink,True)
-            text(315,y+65,s,18,blue,True)
-        field(111,646,472,'03    Dyspozycja','Wybierz ładunek na mapie')
-        action(111,730,472,'Otwórz mapę ofert',blue)
-        for i,t in enumerate(['Ewidencja przewozów','Ustawienia','Zakończ grę']):
-            text(111,811+i*39,t,16,ink,True)
-            text(580,811+i*39,['F4','F5','Esc'][i],14,blue,True,True)
+        sheet(56,74,540,214,'Karta wyjazdu')
+        field(102,176,462,'01    Białystok    /    Wtorek, 06:52','Zmiana poranna                      8 240,00 zł')
+        text(102,262,'F4    Ewidencja          F5    Ustawienia          Esc    Wyjście',15,ink,True)
+        box(56,870,1808,156,paper)
+        for i,(src,t,s) in enumerate([(cab,'F2    Ciągnik   04','Trakt   4×2'),(side,'F3    Naczepa   12','Kurtyna   3 osie')]):
+            x=80+i*480
+            photo(src,x,890,206,116)
+            field(x+226,925,208,t,s)
+        line(1038,888,1038,1008,'#abb4ad')
+        field(1070,925,356,'02    Dyspozycja    /    6 ofert','Najbliższy załadunek    07:15')
+        action(1462,921,370,'Otwórz mapę ofert',blue)
         for X,Y,z,t in [(880,470,721,'12    Kurtyna    /    Pusta'),(1530,501,1380,'04    Trakt    /    342 l')]:
             line(X,Y,X,263,W,2)
             d.ellipse((X-6,Y-6,X+6,Y+6),fill=W)
             box(z,217,265,48,ink)
             text(z+18,241,t,16,W,True)
     save(('list' if b else 'dysp')+'-baza')
+
+def market(b):
+    start(lab)
+    if not b:
+        header('Dyspozytornia   /   Giełda zleceń')
+        panel(48,154,730,631,'Odjazdy z Białegostoku','Wtorek    /    6 ofert')
+        cols=[72,182,373,633,750]
+        for j,t in enumerate(['Załadunek','Rozładunek','Towar','Masa (t)','Fracht (zł)']):
+            text(cols[j],242,t,14,mut,True,j>2)
+        for i,row in enumerate(offers):
+            y=300+i*71
+            if not i:box(48,y-35,730,70,amber)
+            for j,t in enumerate(row):text(cols[j],y,t,17,ink if not i else W,j<2 or j==4,j>2)
+            line(70,y+35,755,y+35)
+        text(72,740,'F    Tylko kurtyna                 Tab    Sortuj po stawce                 Esc    Plac',15,mut)
+        panel(48,812,730,174,'Przydział','Stanowisko  B 04')
+        photo(side,68,872,180,102)
+        text(269,901,'Kurtyna   /   3 osie',16,W,True)
+        text(269,944,'22 palety    •    12,4 t',15,mut)
+        action(478,897,278,'Przyjmij kurs')
+        panel(1090,478,780,508,'Białystok   –   Tykocin','S8   /   671')
+        atlas(1090,529,780,363)
+        text(1112,924,'07:15    Rampa 04      –      08:10    Magazyn 02',17,W,True)
+        text(1112,959,'Trasa poglądowa         36 km         Kurtyna         Rozładunek boczny',15,mut)
+    else:
+        sheet(65,118,1120,830,'Mapa załadunków     /     Białystok')
+        atlas(89,190,1096,623,True)
+        for i,(a,b1,t,u,v) in enumerate([(22.773,53.206,'Tykocin',-70,-82),(22.887,53.119,'Choroszcz',-80,22),(22.755,53.158,'Jeżewo',-64,35),(23.08,53.074,'Klepacze',-34,26),(23.036,53.207,'Dobrzyniewo',-60,-80),(22.881,53.255,'Krypno',22,-4)]):
+            x=round(637+(a-22.965)*1907)
+            y=round(501-(b1-53.158)*3178)
+            c=blue if not i else ink
+            line(x,y,x+u+40,y+v+19,c,2)
+            box(x-4,y-4,9,9,c)
+            box(x+u,y+v,144,38,c)
+            text(x+u+10,y+v+19,offers[i][0]+'    '+offers[i][-1]+' zł',15,W,True)
+        text(114,853,'Wybierz stawkę na mapie',17,ink,True)
+        text(114,900,'Tab    Następna oferta                F    Rodzaj naczepy                Esc    Karta wyjazdu',15,blue,True)
+        sheet(1292,368,570,580,'Zlecenie  041')
+        for i,(a,t) in enumerate([('01    Nadanie    /    07:15','Białystok    •    Rampa 04'),('02    Odbiór    /    08:10','Tykocin    •    Magazyn 02'),('03    Ładunek    /    Kurtyna','Opakowania    •    22 palety    •    12,4 t'),('04    Trasa poglądowa    /    36 km','S8    /    671                     480,00 zł')]):
+            field(1340,476+93*i,490,a,t)
+        action(1340,852,490,'Podpisz zlecenie',blue)
+    save(('list' if b else 'dysp')+'-oferty')
+def arrow(x,y):
+    d.line([(x,y+41),(x,y+20),(x+18,y+3)],W,6)
+    d.polygon([(x+3,y),(x+23,y-3),(x+21,y+17)],W)
+def hud(b,weather):
+    start(frames[weather])
+    dist,street=[('670 m','gen. Władysława Andersa'),('370 m','gen. Stanisława Maczka')][weather]
+    if not b:
+        box(18,704,354,362,'#101c22fc')
+        arrow(49,730)
+        text(104,738,dist,23,amber,True)
+        text(104,765,'Trzymaj się prawej',16,W,True)
+        atlas(26,795,338,210,False,True)
+        d.polygon([(202,880),(190,917),(202,912),(214,917)],W,outline=ink,width=2)
+        text(36,1035,street,15,W,True)
+        box(1244,972,644,79,'#101c22ee')
+        object_icon(1262,999,1,amber)
+        text(1305,997,'Tykocin      08:04',18,W,True)
+        text(1305,1027,'Do celu   31 km',15,mut)
+        line(1500,986,1500,1038)
+        text(1528,997,'Czas jazdy     00:14',16,amber,True)
+        text(1528,1027,'Rozładunek   08:10',15,mut)
+        tag(1770,1011,'F3   GPS')
+    else:
+        box(18,708,340,358,ink)
+        box(24,714,328,94,blue)
+        arrow(48,739)
+        text(100,742,dist,24,W,True)
+        text(100,779,'Trzymaj się prawej',16)
+        box(24,808,328,252,paper)
+        text(42,836,'041     /     Tykocin',18,blue,True)
+        line(42,859,330,859,ink)
+        for i,t in enumerate(['Białystok    •    Rampa 04',street,'S8   /   Jeżewo','671   /   Magazyn 02']):
+            y=886+i*39
+            if i<3:line(53,y,53,y+39,blue,2)
+            d.ellipse((47,y-6,59,y+6),fill=rust if i==1 else blue)
+            text(76,y,t,15,rust if i==1 else ink,i==1)
+        box(1394,958,482,90,paper)
+        object_icon(1414,976,3,blue)
+        text(1454,987,'Odbiór   08:10      /      Do celu   31 km',16,ink,True)
+        text(1454,1020,'Przyjazd   08:04             M    Mapa',16,blue,True)
+    box(550,1006,150,55,ink)
+    text(567,1034,'H    Klakson',15,W,True)
+    d.ellipse((276,917,340,981),fill=W,outline='#bd2119',width=6)
+    text(293,950,'70',24,ink,True)
+    save(('list' if b else 'dysp')+'-hud'+('-overcast' if weather else ''))
+def receipt(b):
+    start(rear/('overcast' if b else 'clear')/'trailer-34.png')
+    if not b:
+        box(0,0,1920,64,'#101d24ef')
+        text(50,32,'Kamion      /      Ewidencja przewozów      /      041',17,W,True)
+        text(1865,32,'Tykocin    •    Magazyn 02        Wtorek    08:06',16,amber,True,True)
+        panel(48,130,570,696,'Potwierdzono odbiór','041   /   Tykocin')
+        for i,(t,s,k) in enumerate([('07:15','Białystok    /    Załadunek',0),('07:28','Wyjazd z bazy',1),('08:04','Wjazd do magazynu',1),('08:06','Odbiór bez zastrzeżeń',3)]):
+            y=230+61*i
+            object_icon(78,y-11,k,amber)
+            text(128,y,t,17,W,True)
+            text(229,y,s,16)
+        rows(78,479,511,[('Opakowania','22 palety    /    12,4 t'),('Uszkodzenia','Brak'),('Fracht','480,00 zł'),('Paliwo    /    11 l','− 66,00 zł'),('Opłaty','− 12,00 zł')],48)
+        text(78,754,'Wynik kursu',18,W,True)
+        text(589,754,'+ 402,00 zł',22,amber,True,True)
+        action(48,853,570,'Wyszukaj ładunek powrotny')
+        box(48,917,570,60,ink)
+        text(71,947,'Esc    Plac                                  Saldo     8 642,00 zł',16)
+    else:
+        sheet(58,89,768,892,'List przewozowy     /     041')
+        field(111,208,321,'01    Nadawca','Białystok    •    Rampa 04')
+        field(463,208,329,'02    Odbiorca','Tykocin    •    Magazyn 02')
+        field(111,304,681,'03    Przedmiot przewozu','Opakowania      /      22 palety      /      12 400 kg')
+        field(111,401,321,'04    Załadunek','Wtorek     07:15')
+        field(463,401,329,'05    Odbiór','Wtorek     08:06')
+        for i,(a,t) in enumerate([('06    Fracht','480,00 zł'),('07    Paliwo    /    11 l','− 66,00 zł'),('08    Opłaty','− 12,00 zł'),('09    Do księgi','+ 402,00 zł')]):
+            y=506+i*50
+            text(111,y,a,16,ink,True)
+            text(788,y,t,18,blue,True,True)
+            line(111,y+24,788,y+24,'#abb4ad')
+        d.rectangle((111,733,423,810),outline=rust,width=3)
+        text(128,758,'Przyjęto bez zastrzeżeń',18,rust,True)
+        text(128,787,'Magazyn 02    /    Tykocin    08:06',14,rust,True)
+        field(461,751,327,'10    Saldo po kursie','8 642,00 zł')
+        action(111,860,678,'Zaksięguj i zamknij',blue)
+        text(111,946,'F4    Historia przewozów                         Esc    Wróć do pojazdu',15,ink)
+    save(('list' if b else 'dysp')+'-odbior')
+for b in (0,1):
+    base(b)
+    market(b)
+    receipt(b)
+    for weather in (0,1):hud(b,weather)

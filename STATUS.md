@@ -7650,3 +7650,6 @@ Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 
 codex-ui-projekt2-s25 · pierwsze menu na renderach Unity i mapa z 13 215 dróg OSM
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/ui/plansze.py
+
+codex-ui-projekt2-s25 · dodaj giełdy, rozliczenia i HUD dla dwóch wariantów pogody
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/ui/plansze.py
