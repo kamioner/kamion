@@ -7622,3 +7622,6 @@ Dodano próby rankingu, salda w pamięci, ceny i braków danych.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-424 · Budżety GIS 77/77. Po kontroli PHONE_RUN i zajęciu heavy przez g19-marza-s25 wykonaj
 pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+### B-424 · odbiór
+13/13 B-424, saldo 800 → 800 PLN. EditMode ma 3 błędy poza kartą. Slot zwolniony.
+Dalej: Get-Content artifacts/codex-g19-marza-s25/WYNIKI.md
