@@ -7538,3 +7538,4 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 tile-podlaskie-104-088-s25 | FF 397ff97bf, 12 plików SHA prywatnych | Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-104-088 --help
 tile-podlaskie-104-088-s25 | Ingest offline zaakceptowany | Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-104-088 --offline-index
 tile-podlaskie-104-088-s25 | build_region 598 budynków 59 krawędzi | Dalej: Get-Content Data/Regions/podlaskie-104-088/roads.graph.json
+tile-podlaskie-104-088-s25 | DK19 oba kierunki 2081.722 m, 17 włączeń | Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-088-s25
