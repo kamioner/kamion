@@ -7519,3 +7519,6 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-103-086 -CheckOnly
 
 Prywatny staging 20/20, powtórka 103-086 OK. Odpięto junctiony tylko w tym worktree, bez zapisu derived. Testy 79 passed.
 Następnie: Import-Csv artifacts/codex-podlasie-prep-s25/coverage.csv | Format-Table
+
+Podlasie: rezerwacja ADR 0386–0405 w WYNIKI.md, cache dowodowy 84/84 SHA, test katalogu z rejestrem 190 passed.
+Następnie: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep-s25\WYNIKI.md' -Encoding utf8
