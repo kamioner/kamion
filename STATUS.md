@@ -7625,3 +7625,6 @@ Dalej po heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 Maczka. Heavy zajęty, 77/77 GIS PASS, 80 plików CC0 bez błędów. Materiały High gotowe, brak opcjonalnego zdjęcia asfaltu.
 Dalej: pwsh artifacts/codex-petla-maczka-s25/check.ps1 before
+
+Maczka Win64 High przed: odtworzony FAIL sign_post na 196,0 m. PNG clear i overcast gotowe.
+Dalej: pwsh artifacts/codex-petla-maczka-s25/check.ps1 isolated
