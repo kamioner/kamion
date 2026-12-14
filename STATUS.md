@@ -7587,3 +7587,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/wo
 
 tile-podlaskie-100-075-s25 ADR 0433 — build_region 107,41 s, graf i teren
 Dalej: Get-Content Data/Regions/podlaskie-100-075/region.yaml
+
+tile-podlaskie-100-075-s25 ADR 0433 — S19 N-W i W-N po 4 węzły, kamery i kontrole
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-100-075-s25
