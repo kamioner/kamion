@@ -7602,3 +7602,6 @@ build_world gotowy. Dalej wgpy.cmd scripts/export-route.py --region podlaskie-10
 
 ## ADR 0430 podlaskie-101-077
 Eksport trasy sprawdzony w export.log. Dalej wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-101-077 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-101-077-s25/junctions
+
+## ADR 0430 podlaskie-101-077
+Kontrole GIS i szwów w logach. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
