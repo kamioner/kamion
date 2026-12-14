@@ -7524,3 +7524,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 G15 — GIS 77/77 PASS, KerbBox 0,583507 → 0,209519 m/s, HUD PASS.
 Następnie: Get-ChildItem artifacts/tests/*.xml
+
+G15 — raport artifacts/codex-g15-odbior-s25/WYNIKI.md, 5 XML zgodnych SHA-256. 12/15 kart PASS, braki B-307/309/312. Edit 2027 PASS, 1 FAIL. Play 353 PASS, 2 FAIL, 1 nierozstrzygnięty.
+Następnie: Get-Content artifacts/codex-g15-odbior-s25/WYNIKI.md
