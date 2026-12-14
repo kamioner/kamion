@@ -2,3 +2,5 @@ Inwentaryzacja 01–08. 104-095 ma tylko sources.authored.json, 105-093 bez gene
 Dalej: uv run --no-project python artifacts/codex-podlasie-odbior1-s25/archive.py
 Kopie SHA poza worktree. 1040 GLB zgodnych. Sprawdzić overrides.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles bialystok-dojlidy-zabludowska,podlaskie-104-096,podlaskie-104-095,podlaskie-105-095,podlaskie-105-094,podlaskie-105-093,podlaskie-106-093,podlaskie-106-092,podlaskie-106-091
+Szwy z prywatnym 104-095: 8/51, 0 FAIL, 1 UWAGA. SHA overrides po LF zgodne. Po zapisie JSON i MD konsola cp1250 odrzuciła deltę, poprawiono UTF-8.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
