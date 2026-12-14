@@ -7593,3 +7593,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-06
 
 ### podlaskie-066-084 — świat i eksport, obie trasy OK
 Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-066-084
+
+### podlaskie-066-084 — QA GIS, ostrzeżenia na szwach, brak korekt ręcznych
+Dalej: wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-066-084
