@@ -7533,3 +7533,7 @@ Lider przed integracją: git diff main...codex-b1025-s25 --stat
 ## research-podlasie-miasteczka4-s25
 34 zdjęcia Commons w 5 katalogach, atrybucje i przegląd kadrów
 Następny krok: Get-ChildItem Data/raw/osm
+
+## research-podlasie-miasteczka4-s25
+10 ortofotomap GUGiK WMTS, 77 testów zaliczonych
+Następny krok: Get-Content research/podlasie/miasteczka/stawiski/attribution.csv
