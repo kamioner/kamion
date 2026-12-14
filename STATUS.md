@@ -7584,3 +7584,6 @@ Dalej: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-069-089
 
 podlaskie-069-089 ADR 0408 — Ingest wskazał zaakceptowany indeks offline
 Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-069-089 --offline-index
+
+podlaskie-069-089 ADR 0408 — Region zbudowany offline w 105,63 s
+Dalej: Get-Content Data/Regions/podlaskie-069-089/roads.graph.json -TotalCount 40
