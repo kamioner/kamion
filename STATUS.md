@@ -7533,3 +7533,6 @@ Lider przed integracją: git diff main...codex-b1025-s25 --stat
 ## codex-game-triage18-s25 · 14.12.2026
 Przygotowano 15 kart B-401–415 z S23. Następnie kontrola list zapisu i raport.
 Następny krok — git grep -h '^- .*game/Assets' -- artifacts/codex-game-triage18-s25/zadania
+
+Zweryfikowano 60 ścieżek, 0 kolizji z falą 16 i AI. Raport i kolejność odbioru w WYNIKI.md.
+Następny krok lidera — Get-Content artifacts/codex-game-triage18-s25/WYNIKI.md -Encoding utf8
