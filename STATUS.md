@@ -7634,3 +7634,6 @@ Dalej: Get-Content artifacts/tile-podlaskie-093-064-s25/seams.md
 
 tile-podlaskie-093-064-s25 ADR 0451 i pomiary GIS, odbior Win64 oczekuje
 Dalej: Get-Content artifacts/tile-podlaskie-093-064-s25/WYNIKI.md
+
+tile-podlaskie-093-064-s25 Raport i dowody skopiowane, format QA
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-093-064-s25/WYNIKI.md
