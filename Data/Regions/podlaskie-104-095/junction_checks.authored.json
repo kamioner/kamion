@@ -1,0 +1,76 @@
+{
+  "junctions": [
+    {
+      "id": "north",
+      "center_2180": [
+        785955.673,
+        587007.0
+      ],
+      "size_m": 180,
+      "note": "Szew z 104-096. Porównać oś i wysokość."
+    },
+    {
+      "id": "hgv",
+      "center_2180": [
+        786213.108,
+        586741.498
+      ],
+      "size_m": 180,
+      "note": "Zakaz HGV na 348516139. Nie łączyć z projektowaną 1028944181."
+    },
+    {
+      "id": "service",
+      "center_2180": [
+        786363.519,
+        586514.308
+      ],
+      "size_m": 180,
+      "note": "129304681 do DK19, 129304684 od DK19. Sprawdzić 345999816 i pasy skrętu."
+    },
+    {
+      "id": "track",
+      "center_2180": [
+        786612.649,
+        586095.801
+      ],
+      "size_m": 180,
+      "note": "Dojazdy 264842059 i 701192360."
+    },
+    {
+      "id": "local",
+      "center_2180": [
+        786714.821,
+        585925.164
+      ],
+      "size_m": 180,
+      "note": "197360119 i 1279979896. Sprawdzić relacje skrętne."
+    },
+    {
+      "id": "access",
+      "center_2180": [
+        786859.302,
+        585687.237
+      ],
+      "size_m": 180,
+      "note": "Wjazd 1279979898."
+    },
+    {
+      "id": "last",
+      "center_2180": [
+        787022.217,
+        585493.096
+      ],
+      "size_m": 180,
+      "note": "Wjazd 1279979900."
+    },
+    {
+      "id": "east",
+      "center_2180": [
+        787211.0,
+        585272.315
+      ],
+      "size_m": 180,
+      "note": "Szew z 105-095. Włączenie 129304683 poza polem."
+    }
+  ]
+}
