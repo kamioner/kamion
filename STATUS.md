@@ -7585,3 +7585,4 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
  tile-podlaskie-069-088-s25 swiat i ograniczenia. Dalej 'wgpy.cmd scripts/export-route.py --region podlaskie-069-088'
  tile-podlaskie-069-088-s25 eksport trasy. Dalej 'wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-069-088'
  tile-podlaskie-069-088-s25 QA GLB 0 kolizji 1 brak nawierzchni. Dalej 'wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py'
+ tile-podlaskie-069-088-s25 GIS pytest 75 OK 2 skipped. Dalej 'wgpy.cmd tools/worldgen/qa/seams.py --help'
