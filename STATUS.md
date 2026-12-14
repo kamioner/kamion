@@ -7602,3 +7602,6 @@ Następnie: Get-Content artifacts/tile-podlaskie-067-085-s25/edge.log
 
 ### tile-podlaskie-067-085-s25 · W 6 N 5 bez FAIL, 4 próbki poza rdzeniem
 Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/tile-podlaskie-067-085-s25/count.py
+
+### tile-podlaskie-067-085-s25 · 149 BDOT i 17 OSM, kontrola orto oraz tagów HGV
+Następnie: Get-Content artifacts/tile-podlaskie-067-085-s25/osm.log
