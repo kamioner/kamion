@@ -7613,3 +7613,6 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/zadania/*.md | Select-Strin
 ### codex-game-triage19-s25 · odbiór
 48 rozłącznych ścieżek, 12 kart startowych i 3 zależne. Raport i karty w katalogu dowodów.
 Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
+
+Maczka S25. NAV staje x=828,4 z=39,3. GLB pomost 134,82 m, wyspa poniżej 129 m. PathFollower bez raycastu. Kolejka heavy 28.
+Dalej: rg -n Collider game/Assets/_Project/World/Import
