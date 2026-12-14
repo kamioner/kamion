@@ -1,0 +1,429 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0205",
+   "look_at": [
+    804.25,
+    -667.355,
+    165.722
+   ],
+   "note": "driver eye 2.5 m, control route s = 205 m of 3276 m (Konstantego Ciołkowskiego)",
+   "pos": [
+    853.374,
+    -632.905,
+    168.48
+   ],
+   "route_s_m": 204.749,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0614",
+   "look_at": [
+    463.177,
+    -893.806,
+    158.362
+   ],
+   "note": "driver eye 2.5 m, control route s = 614 m of 3276 m (Konstantego Ciołkowskiego)",
+   "pos": [
+    513.297,
+    -860.957,
+    162.14
+   ],
+   "route_s_m": 614.248,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1024",
+   "look_at": [
+    233.319,
+    -698.491,
+    160.453
+   ],
+   "note": "driver eye 2.5 m, control route s = 1024 m of 3276 m (Generała Nikodema Sulika)",
+   "pos": [
+    248.444,
+    -756.46,
+    160.914
+   ],
+   "route_s_m": 1023.747,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1433",
+   "look_at": [
+    149.904,
+    -299.493,
+    147.633
+   ],
+   "note": "driver eye 2.5 m, control route s = 1433 m of 3276 m (Generała Nikodema Sulika)",
+   "pos": [
+    175.753,
+    -353.875,
+    150.292
+   ],
+   "route_s_m": 1433.245,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1843",
+   "look_at": [
+    -127.379,
+    -8.054,
+    142.843
+   ],
+   "note": "driver eye 2.5 m, control route s = 1843 m of 3276 m (Generała Nikodema Sulika)",
+   "pos": [
+    -74.754,
+    -37.014,
+    144.569
+   ],
+   "route_s_m": 1842.744,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s2252",
+   "look_at": [
+    -524.507,
+    73.288,
+    141.692
+   ],
+   "note": "driver eye 2.5 m, control route s = 2252 m of 3276 m (Generała Nikodema Sulika)",
+   "pos": [
+    -464.257,
+    74.31,
+    142.651
+   ],
+   "route_s_m": 2252.243,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s2662",
+   "look_at": [
+    -738.747,
+    268.666,
+    148.446
+   ],
+   "note": "driver eye 2.5 m, control route s = 2662 m of 3276 m (Komunalna)",
+   "pos": [
+    -741.896,
+    208.728,
+    148.802
+   ],
+   "route_s_m": 2661.742,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s3071",
+   "look_at": [
+    -882.164,
+    533.287,
+    147.126
+   ],
+   "note": "driver eye 2.5 m, control route s = 3071 m of 3276 m (42 Pułku Piechoty)",
+   "pos": [
+    -822.868,
+    524.576,
+    149.505
+   ],
+   "route_s_m": 3071.24,
+   "type": "persp"
+  },
+  {
+   "clearance": {
+    "unresolved": "tile"
+   },
+   "fov_deg": 55.0,
+   "id": "roundabout_01_above",
+   "look_at": [
+    -532.28,
+    1023.745,
+    147.979
+   ],
+   "note": "roundabout from ~40 m: Rondo Generała Brygady Stefana Wiktora Pasławskiego",
+   "pos": [
+    -462.28,
+    1103.745,
+    189.979
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_02_above",
+   "look_at": [
+    -462.373,
+    491.044,
+    144.645
+   ],
+   "note": "roundabout from ~40 m: Rondo Jana Tarasiewicza",
+   "pos": [
+    -392.373,
+    571.044,
+    186.645
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_03_above",
+   "look_at": [
+    727.767,
+    398.001,
+    149.708
+   ],
+   "note": "roundabout from ~40 m: Rondo Ofiar Zbrodni Wołyńskiej",
+   "pos": [
+    797.767,
+    478.001,
+    191.708
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_04_above",
+   "look_at": [
+    327.943,
+    -979.4,
+    151.477
+   ],
+   "note": "roundabout from ~40 m: Rondo Profesora Andrzeja Łapko",
+   "pos": [
+    397.943,
+    -899.4,
+    193.477
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_05_above",
+   "look_at": [
+    746.65,
+    650.512,
+    149.166
+   ],
+   "note": "roundabout from ~40 m: ring_c:w1354446181:12534438706-12534438707",
+   "pos": [
+    816.65,
+    730.512,
+    191.166
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_06_above",
+   "look_at": [
+    760.666,
+    677.126,
+    149.418
+   ],
+   "note": "roundabout from ~40 m: ring_c:w1426355320:12534410185-12534410196",
+   "pos": [
+    830.666,
+    757.126,
+    191.418
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "szew_w_42pp",
+   "look_at": [
+    -1054.958,
+    567.444,
+    146.911
+   ],
+   "note": "place camera: 42 Pułku Piechoty w stronę Bojar",
+   "pos": [
+    -956.795,
+    548.363,
+    146.911
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "szew_w_sulika",
+   "look_at": [
+    -1006.45,
+    96.395,
+    144.289
+   ],
+   "note": "place camera: Zachodni szew Sulika i łącznice",
+   "pos": [
+    -906.694,
+    89.419,
+    144.289
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "szew_s",
+   "look_at": [
+    327.25,
+    -1046.991,
+    154.907
+   ],
+   "note": "place camera: Rozdzielone jezdnie na południowej krawędzi",
+   "pos": [
+    335.966,
+    -947.372,
+    154.907
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "szew_e",
+   "look_at": [
+    1043.502,
+    -506.193,
+    167.496
+   ],
+   "note": "place camera: Ciołkowskiego w stronę Grabówki",
+   "pos": [
+    960.598,
+    -562.112,
+    167.496
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "szew_n",
+   "look_at": [
+    -533.643,
+    1059.769,
+    151.25
+   ],
+   "note": "place camera: Brzechwy w stronę ronda Pasławskiego",
+   "pos": [
+    -518.0,
+    961.0,
+    151.25
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "sulika_komunalna",
+   "look_at": [
+    -732.494,
+    87.252,
+    144.591
+   ],
+   "note": "place camera: Dojazd od Sulika w stronę skrętu w Komunalną",
+   "pos": [
+    -632.738,
+    80.276,
+    144.591
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "komunalna_42pp",
+   "look_at": [
+    -726.887,
+    407.601,
+    150.365
+   ],
+   "note": "place camera: Dojazd Komunalną do ul. 42 Pułku Piechoty",
+   "pos": [
+    -735.603,
+    307.982,
+    150.365
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 294.128,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    97.673,
+    142.222
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -986.305,
+    92.949,
+    142.636
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    -519.712,
+    166.08
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    992.265,
+    -540.614,
+    166.546
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    241.782,
+    -1023.0,
+    154.36
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    252.33,
+    -1014.794,
+    154.003
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    -528.863,
+    1022.947,
+    150.104
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -519.528,
+    1013.561,
+    150.028
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "bialystok-pieczurki",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
