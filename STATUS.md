@@ -7616,3 +7616,6 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 
 podlaskie-093-062 ADR 0453 — Staging prywatny, 10 SHA zweryfikowanych
 Następny krok: cd artifacts/tile-podlaskie-093-062-s25/private && C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-093-062
+
+podlaskie-093-062 ADR 0453 — Offline NMT 2025, graf 25 krawędzi, 184 budynki
+Następny krok: Get-Content Data/Regions/podlaskie-093-062/roads.graph.json
