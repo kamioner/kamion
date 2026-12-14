@@ -7625,3 +7625,6 @@ Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd'
 
 tile-podlaskie-093-063-s25 — ADR 0452, graf N-S i S-N 2071,412 m
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-093-063 --check-route
+
+tile-podlaskie-093-063-s25 — Trasa DK19 i punkty QA
+Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-093-063 --context --refresh-restrictions
