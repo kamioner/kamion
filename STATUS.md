@@ -7664,3 +7664,6 @@ Ponowny pomiar na 630a7da82 po aktualizacji z main — 77/77 testów GIS zaliczo
 ## tile-podlaskie-071-088-s25 • ADR 0490
 Rejestr i pin 2025 obecne. Brak 8 arkuszy w lokalnym cache. derived współdzielony, bez zapisów.
 Dalej po skopiowaniu wejść: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-088 -CacheRoot artifacts\tile-podlaskie-071-088-s25/input -DetachDerived
+
+podlaskie-071-088 • 12/12 SHA zgodne. Staging prywatny po -DetachDerived, bez junctionów wejść.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-071-088 --offline-index
