@@ -7578,3 +7578,6 @@ Następny krok: Get-ChildItem artifacts/codex-podlasie-karty3-s25/zadania -Recur
 
 Kontrola 80 kart bez kolizji. Raport i ograniczenia w WYNIKI.md.
 Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md
+
+### podlaskie-068-086 ADR 0412 — Kontrola wejść, pin NMT 2025, derived jest junction
+Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-068-086 -DetachDerived -CacheRoot C:/Users/matma/Documents/Claude/kamion/artifacts/codex-podlasie-prep2-s25/cache
