@@ -7596,3 +7596,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 tile-podlaskie-095-099-s25 — Świat 64+64 GLB, kontrola 3 węzły, 13 ślepych końców poza trasą
 Następnie: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-095-099
+
+tile-podlaskie-095-099-s25 — Eksport Podleśnej 278 m, 139 punktów
+Następnie: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-095-099
