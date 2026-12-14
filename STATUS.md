@@ -7581,3 +7581,6 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 
 podlaskie-068-087 ADR 0411 — Staging prywatny, 12 SHA zgodnych, NMT 2025
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-068-087
+
+podlaskie-068-087 ADR 0411 — build_region offline OK po komunikacie ingest o indeksie
+Dalej: Get-Content Data/Regions/podlaskie-068-087/region.yaml
