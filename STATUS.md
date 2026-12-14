@@ -7539,3 +7539,5 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 ### B-415 · punkt wyjścia
 WorldStreamer ma LastLoadMs, brak wyniku dla 7 wizyt. Testy polityki i połączeń nie korelują osi z kolizją. Wejścia WORKING_VALUE w artifacts/codex-g18-zapas-s25/before.txt.
 Następnie: git grep -n LastLoadMs -- game/Assets/_Project/World/Runtime/Streaming
+B-415 · PortalReserve łączy trzy zdarzenia po ID, kierunku i indeksie. Czas w ms, powtórki zachowują najwcześniejszą chwilę.
+Następnie: Get-Content artifacts/codex-g18-zapas-s25/before.txt
