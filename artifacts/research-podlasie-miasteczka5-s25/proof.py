@@ -1,7 +1,7 @@
 from PIL import Image,ImageOps,ImageDraw
 import pathlib,csv,hashlib
 a=pathlib.Path(__file__).parent
-out=Image.new('RGB',(960,9*100))
+out=Image.new('RGB',(960,1000))
 files=set()
 for k,f in enumerate(sorted(pathlib.Path('research/podlasie/miasteczka').glob('*/attribution.csv'))):
  rows=list(csv.DictReader(f.open(encoding='utf8')))
@@ -14,3 +14,4 @@ for k,f in enumerate(sorted(pathlib.Path('research/podlasie/miasteczka').glob('*
   out.paste(ImageOps.contain(Image.open(p),(160,105)),(x,y))
   ImageDraw.Draw(out).text((x,y+105),p.parent.name[:3]+p.stem)
 out.save(a/'proof.jpg')
+

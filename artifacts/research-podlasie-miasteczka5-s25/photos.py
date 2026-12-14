@@ -16,7 +16,7 @@ def fetch(task):
  i,j,title,url,author,lic,link,source,change=task
  f=d/slugs[i]/(j+'.jpg')
  try:
-  if not f.exists() or (i==0 and j=="o1"):
+  if not f.exists():
    r=requests.get(url,headers={'User-Agent':src.rc.USER_AGENT},timeout=24)
    r.raise_for_status()
    im=Image.open(io.BytesIO(r.content))
@@ -32,8 +32,8 @@ def process(i):
  for k,((x,y),title) in enumerate(zip(points[i],['centrum','kościół','droga','przemysł','zabudowa' if i==2 else 'paliwa','cerkiew' if i==3 else 'zabudowa'])):
   url=requests.Request('GET',ort.WMS,params=ort.wms_params(ort.shot_bbox_2180(23+x/1e5,53+y/1e5,[600,210,850,460,280,350][k])[0],800)).prepare().url.replace("image%2Fpng","image%2Fjpeg")
   tasks.append((i,'o'+str(k),title,url,ort.ATTRIBUTION,ort.LICENSE,'https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/',ort.WMS,'WMS JPEG'))
- for j in [[10,11,16],[14,15,16,17],[],[15,16],[6,16,17]][i]:
-  p=list(json.loads((a/f'{i}.json').read_bytes())['query']['pages'].values())[j]
+ for j in [[10,11,16],[14,15,16,17],[0,1],[15,16],[6,16,17]][i]:
+  p=list(json.loads((a/('jan.json' if i==2 else f'{i}.json')).read_bytes())['query']['pages'].values())[j]
   v=p['imageinfo'][0]
   def meta(key):return html.unescape(re.sub('<[^>]*>','',v['extmetadata'].get(key,{}).get('value',''))).strip()
   lic=meta('LicenseShortName')
@@ -48,4 +48,5 @@ def process(i):
 
 
 with ThreadPoolExecutor(3) as batch:list(batch.map(process,range(5)))
+
 
