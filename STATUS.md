@@ -7584,3 +7584,6 @@ Dalej: & wgpy.cmd tools/worldgen/ingest.py --region podlaskie-102-082
 
 tile-podlaskie-102-082-s25 — Ingest rozpoznał accepted offline index (exit 1)
 Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-102-082 --offline-index
+
+tile-podlaskie-102-082-s25 — build_region offline OK 104,27 s
+Dalej: Get-Content Data/Regions/podlaskie-102-082/roads.graph.json
