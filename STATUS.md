@@ -7645,3 +7645,7 @@ Następnie `& C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd s
 ### tile-podlaskie-098-070-s25 — Eksport 568 punktów, korekta opisu poprzedniego checku, KRTG w dowodach
 Następnie `& C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-098-070`
 
+
+### tile-podlaskie-098-070-s25 — QA GIS i render, 0 koliderów, 1 próbka bez nawierzchni
+Następnie `& C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-098-070-s25/seamcheck.py`
+
