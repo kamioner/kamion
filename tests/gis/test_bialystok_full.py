@@ -120,7 +120,11 @@ def test_duplicate_candidates_preserves_csv(tmp_path, empty_first):
     assert output.read_bytes() == previous
 
 
-@pytest.mark.parametrize("broken", [b"{", b"\xff"])
+@pytest.mark.parametrize("broken", [
+    b"{", b"\xff", b"null", b"{}", b"[]",
+    b'{"nodes": []}', b'{"edges": []}',
+    b'{"nodes": {}, "edges": []}', b'{"nodes": [], "edges": null}',
+])
 def test_seam_graph_json_preserves_csv(tmp_path, broken):
     export = runpy.run_path(str(ROOT / "scripts/export-bialystok-seams.py"))
     export["seams"].__globals__["ROOT"] = tmp_path
