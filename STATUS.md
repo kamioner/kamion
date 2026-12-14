@@ -7509,3 +7509,6 @@ Następnie: pwsh scripts/visual-qa.ps1 -Scene Boot -BuildTarget Win64 -Tier High
 
 G15 — Boot High clear i overcast, oględziny 16 PNG, 8/8 par bez zmian.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g15-odbior-s25
+
+G15 EditMode Win64 — kod skryptu 1, zapis artifacts\codex-g15-odbior-s25\po-EditMode.txt.
+Następnie: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
