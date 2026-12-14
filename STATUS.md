@@ -7497,3 +7497,6 @@ Dalej: Get-PSDrive C
 
 S25 produkty2 Dojlidy Górne zabezpieczone, 261/261 SHA i rozmiarów, 130 GLB. Kopia C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty2-s25/produkty/Data.
 Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialystok-piaski -Root C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-bialystok-produkty2-s25 -CheckOnly
+
+S25 produkty2 staging w artifacts/r, 15+15+16 wejść. stage-private.ps1 przekierowuje Data i zachowuje plan prep.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty2-s25/stage.log
