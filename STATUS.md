@@ -7596,3 +7596,6 @@ Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 
 tile-podlaskie-101-083-s25 — Eksport trasy i kontrola GIS
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+tile-podlaskie-101-083-s25 — Uruchomiono cztery zestawy testów GIS, log tests.log
+Następnie: Get-Content artifacts/tile-podlaskie-101-083-s25/tests.log -Tail 10
