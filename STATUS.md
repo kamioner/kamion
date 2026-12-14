@@ -7578,3 +7578,30 @@ Następny krok: Get-ChildItem artifacts/codex-podlasie-karty3-s25/zadania -Recur
 
 Kontrola 80 kart bez kolizji. Raport i ograniczenia w WYNIKI.md.
 Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md
+
+### podlaskie-066-084 — 12 wejść SHA, prywatny staging
+Dalej: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-066-084
+
+### podlaskie-066-084 — ingest wskazał zaakceptowany indeks offline
+Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-066-084 --offline-index
+
+### podlaskie-066-084 — region offline NMT 2025
+Dalej: Get-Content Data/Regions/podlaskie-066-084/roads.graph.json
+
+### podlaskie-066-084 — trasa N-W i kadry QA
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-066-084-s25
+
+### podlaskie-066-084 — świat i eksport, obie trasy OK
+Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-066-084
+
+### podlaskie-066-084 — QA GIS, ostrzeżenia na szwach, brak korekt ręcznych
+Dalej: wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-066-084
+
+### podlaskie-066-084 — szwy N i W 11 dróg bez FAIL, sprawdzono orto
+Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+### podlaskie-066-084 — ADR 0416, KRTG zweryfikowany, budżety 75 passed 2 skipped
+Dalej: git show --stat HEAD
+
+### podlaskie-066-084 — raport WYNIKI.md i SHA256.txt, odbiór Win64 oczekuje
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-066-084-s25\WYNIKI.md
