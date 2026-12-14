@@ -7663,3 +7663,6 @@ Ponowny pomiar na 630a7da82 po aktualizacji z main — 77/77 testów GIS zaliczo
 
 podlaskie-093-058 — ADR 0459, staging 12 SHA, NMT 2025
 Następnie C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-093-058
+
+podlaskie-093-058 — Ingest wskazał zatwierdzony indeks offline
+Następnie C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-093-058 --offline-index
