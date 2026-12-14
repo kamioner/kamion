@@ -59,7 +59,7 @@ function Test-Record($Record, [string]$Path) {
         (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash -eq $Record.sha256
 }
 function Test-RawPath([string]$Path) {
-    $Path -cmatch '^Data/raw/(gugik|osm)/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*$' -and
+    $Path -cmatch '^Data/raw/(gugik|osm)/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\z' -and
         $Path -notmatch '(?:^|/)(?:CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9])(?:[./]|$)|\.(?:/|$)'
 }
 
@@ -177,7 +177,18 @@ $records = @(
         }
     }
     foreach ($package in $packages) {
-        $files = (Read-Manifest "gugik-$($package.paczka)-$($package.teryt)").files
+        $expectedId = "gugik-$($package.paczka)-$($package.teryt)"
+        $manifest = Read-Manifest $expectedId
+        $actualId = $null
+        if ($null -ne $manifest -and $manifest.PSObject.Properties['id']) {
+            $actualId = $manifest.id
+        }
+        if ($actualId -isnot [string] -or $actualId -cne $expectedId) {
+            if ($null -eq $actualId) { $actualId = '<brak>' }
+            elseif ($actualId -isnot [string]) { $actualId = ConvertTo-Json -InputObject $actualId -Compress }
+            throw "$($Region): oczekiwano id=$expectedId, odczytano id=$actualId"
+        }
+        $files = $manifest.files
         if (!$files) { throw "Pusta paczka $($package.paczka) $($package.teryt)." }
         $files
     }
@@ -186,6 +197,15 @@ $records = @(
         $pin = (Get-Content -LiteralPath $authored -Raw | ConvertFrom-Json -AsHashtable)['pins']
         if ($pin -and $pin['nmt_fallback_manifest']) {
             $fallback = Read-Manifest $pin['nmt_fallback_manifest']
+            $actualRegion = $null
+            if ($null -ne $fallback -and $fallback.PSObject.Properties['region']) {
+                $actualRegion = $fallback.region
+            }
+            if ($actualRegion -isnot [string] -or $actualRegion -cne $Region) {
+                if ($null -eq $actualRegion) { $actualRegion = '<brak>' }
+                elseif ($actualRegion -isnot [string]) { $actualRegion = ConvertTo-Json -InputObject $actualRegion -Compress }
+                throw "Manifest zapasowy NMT: oczekiwano region=$Region, odczytano region=$actualRegion"
+            }
             if ($fallback.product -ne 'NMT' -or !$fallback.files) {
                 throw "$($Region): nieprawidłowy manifest zapasowy NMT."
             }

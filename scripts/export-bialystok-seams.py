@@ -17,7 +17,8 @@ OUT = ROOT / "Data/Streaming/route_links.bialystok-candidates.csv"
 def checked_tile(rid):
     bbox = REGIONS[rid].bbox
     xmin, ymin, xmax, ymax = bbox
-    if not (all(map(math.isfinite, bbox)) and xmin < xmax and ymin < ymax):
+    finite = all(not isinstance(value, bool) and math.isfinite(value) for value in bbox)
+    if not (finite and xmin < xmax and ymin < ymax):
         raise ValueError(f"{rid}: invalid bbox {bbox}, expected finite xmin < xmax and ymin < ymax")
     return dict(id=rid, xmin=xmin, ymin=ymin, xmax=xmax, ymax=ymax)
 
@@ -37,6 +38,14 @@ def seams(plan):
     for rid in tiles:
         graph = ROOT / "Data/Regions" / rid / "roads.graph.json"
         if graph.is_file() and graph.stat().st_size:
+            try:
+                data = json.loads(graph.read_text(encoding="utf-8"))
+            except ValueError as error:
+                raise ValueError(f"{rid}: invalid JSON in {graph}: {error}") from error
+            if not isinstance(data, dict) or not all(
+                isinstance(data.get(key), list) for key in ("nodes", "edges")
+            ):
+                raise ValueError(f"{rid}: expected an object with nodes and edges lists in {graph}")
             graphs.add(rid)
     for a, b in combinations(tiles, 2):
         if a in plan["candidates"] or b in plan["candidates"]:
@@ -54,9 +63,21 @@ def export_csv(plan, output):
         writer.writerows(rows)
 
 
+def export_plan(path, output):
+    def unique_keys(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError(f"{path}: duplicate JSON key {key!r}")
+            obj[key] = value
+        return obj
+
+    plan = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
+    export_csv(plan, output)
+
+
 if __name__ == "__main__":
-    plan = json.loads((ROOT / "Data/build_regions.bialystok-full.json").read_text(encoding="utf-8"))
     try:
-        export_csv(plan, OUT)
+        export_plan(ROOT / "Data/build_regions.bialystok-full.json", OUT)
     except ValueError as error:
         sys.exit(str(error))

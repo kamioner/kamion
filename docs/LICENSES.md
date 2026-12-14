@@ -946,3 +946,21 @@ Obrysy BDOT10k i dane wysokościowe GUGiK, powierzchnie LoD2 na CC BY 4.0 oraz d
 ### Referencje ulic Białegostoku i DW676 — S25
 
 Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl). [ORTO](https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/) — bezpłatne pobieranie i dowolne wykorzystanie. 90 wycinków RGB JPEG w research, wyłącznie referencje poza grą. [Indeks](../research/ulice-s25.md) prowadzi do dat, adresów arkuszy i manifestów z SHA-256. Dane dróg © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
+
+### Siemiatycze — tylko research
+[Zdjęcia Commons i autorzy](../research/podlasie/siemiatycze/attribution.csv) — CC0, CC BY i CC BY-SA według wiersza. Mapa i dane © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright), wyciąg Geofabrik podlaskie-261108. Bez dystrybucji fotografii w grze.
+Siemiatycze — orto0–9 w tym samym rejestrze. Źródło danych Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), [ORTO](https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/), dowolne wykorzystanie.
+
+### Bielsk Podlaski (research s25)
+[Autorzy, źródła i licencje 18 miniatur Commons](../research/podlasie/bielsk-podlaski/attribution.csv) — tylko referencje poza grą. Mapa i wyciąg drogowy © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, przez Geofabrik.
+
+### Sokółka S25
+22 fotografie Wikimedia Commons do analizy, CC BY i CC BY-SA według [metryk](../research/podlasie/sokolka/attribution.csv). Zachować atrybucję i warunki SA. Bez przenoszenia znaków firmowych do gry. Dane i mapa © [współtwórcy OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL 1.0.
+### Kolno — referencje poza buildem
+17 zdjęć Wikimedia Commons (CC BY 3.0 i CC BY-SA 4.0), autorzy, tytuły, linki i sumy w [attribution.csv](../research/podlasie/kolno/attribution.csv). Mapa © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright). Bez przenoszenia znaków firm do gry.
+### Łomża i Piątnica — S25
+
+[Rejestr plików i licencji](../research/podlasie/lomza/attribution.csv). Źródło ortofotografii — Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), [ORTO](https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/). Mapa, ograniczenia i statystyki budynków © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Zdjęcia wyłącznie do analizy poza grą. Nie przenosić identyfikacji firm.
+Fotografie Wikimedia Commons — CC BY 3.0 oraz CC BY-SA 2.5, 3.0 i 4.0 zgodnie z wpisami wm w rejestrze. Miniatury przekodowane do JPEG, zachowują licencje źródłowe.
+### Sejny • referencje s25
+23 fotografie Wikimedia Commons, CC BY i CC BY-SA według [wykazu autorów, stron i licencji](../research/podlasie/sejny/attribution.csv). Tylko research, poza buildem. [Mapa](../artifacts/research-podlasie-sejny-s25/mapa.png) i dane ulic © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.

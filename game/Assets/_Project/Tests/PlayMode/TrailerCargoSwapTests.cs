@@ -11,6 +11,9 @@ namespace Game.Tests
     /// <summary>ADR 0009 R7 in the Unity adapter: a load change keeps the trailer model and re-masses the Rigidbody.</summary>
     public class TrailerCargoSwapTests
     {
+        [UnityTearDown]
+        public IEnumerator UnloadLab() => DrivingLabCleanup.Unload();
+
         [UnityTest]
         public IEnumerator SetCargo_InPlace_RemassesRigidbody_AndSettles()
         {
