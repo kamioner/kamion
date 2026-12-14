@@ -7584,3 +7584,6 @@ Sprawdzono gałąź, reguły i wzór G15. Po kontroli PHONE_RUN i zajęciu heavy
 
 codex-odbior-g16-g18-s25 — kompilacja OK, EditMode 2130 PASS / 3 FAIL, PlayMode 348 PASS / 33 FAIL. GIS 77 PASS.
 Następnie sprawdź zasoby pojazdu: pwsh scripts/cab-lod0.ps1
+
+codex-odbior-g16-g18-s25 — FBX OK, uruchomiono TruckAssetBuilder i kontrolę Boot przed regeneracją.
+Następnie pod heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
