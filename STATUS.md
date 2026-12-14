@@ -7578,3 +7578,6 @@ Następny krok: Get-ChildItem artifacts/codex-podlasie-karty3-s25/zadania -Recur
 
 Kontrola 80 kart bez kolizji. Raport i ograniczenia w WYNIKI.md.
 Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md
+
+B-319: obecne B-303/304/305/318. Przed zmianą brak wywołań ConfirmUnload w Gameplay poza definicją.
+Następny krok: Get-Content game/Assets/_Project/Gameplay/ManifestLoad.cs
