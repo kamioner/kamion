@@ -7602,3 +7602,6 @@ Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytes
 
 0435 Budżety 75 passed 2 skipped
 Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-099-074-s25/poi.py
+
+0435 ADR 0435 i kontrola POI, player oczekuje
+Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-099-074-s25/WYNIKI.md
