@@ -28,3 +28,20 @@ def test_podlasie_offline_coverage():
         left, bottom, right, top = authored_sources(k)["osm_bbox_wgs84"]
         x, y, u, v = transform.transform_bounds(*ring_bbox(tile.origin))
         assert left <= x and bottom <= y and right >= u and top >= v
+
+
+def test_podlasie_cards_21_80():
+    import csv
+    from pathlib import Path
+
+    plan = Path(__file__).parents[2] / "Data/Plans/podlasie-s25/cards21-80.csv"
+    with plan.open(encoding="utf-8-sig") as stream:
+        rows = list(csv.DictReader(stream))
+    assert len({row["id"] for row in rows}) == len(rows) == 60
+    for card, row in enumerate(rows, 21):
+        tile = REGIONS[row["id"]]
+        assert int(row["card"]) == card
+        assert tile.status.endswith(f"karta {card})")
+        assert tile.bbox == tuple(map(int, row["bbox"].split()))
+        assert tile.origin == (tile.bbox[0] + 1024, tile.bbox[1] + 1024)
+        assert tuple(tile.powiaty) == tuple(row["powiat"].split())
