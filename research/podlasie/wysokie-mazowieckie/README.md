@@ -59,3 +59,11 @@ Odtworzenie brakujących zdjęć z katalogu głównego worktree:
 ~~~powershell
 cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd research/podlasie/wysokie-mazowieckie/zdjecia.py
 ~~~
+
+### Wnioski po obejrzeniu zdjęć
+
+- 54 pokazuje wlot DW678 z trawiastym poboczem, kreską krawędziową i niską halą w tle. Kadr 23 daje inny przekrój ulicy w centrum, z krawężnikiem, chodnikiem i strzałkami na pasach. 58 dokumentuje wspólny słupek dwóch znaków.
+- 39 i 41 pokazują pionowe niebieskie zbiorniki, niski korpus z pasem okien, ogrodzenie i osłonięte stanowiska. 28 i 34 wiążą błękitną bryłę z wysokim kominem. W 46 jest osobne jasne wejście administracyjne z przeszkleniem. Dla tej strefy zachować różnicę wysokości i kolorów zamiast powtarzać szarą halę.
+- Na 11 widać jasny urząd z przeszklonym szczytem, na 00 kremowy budynek z czerwonym dachem, na 13 jasną elewację z ciemnym cokołem. Wariant płaski z tabeli nie pasuje do frontu urzędu. Przy 27 widać łukowe przekrycie pływalni i postój aut przy ogrodzeniu.
+- 01 i 38 dają dwa różne punkty orientacyjne, jasną bryłę z kopułą i ceglany kościół z wieżą. 48 pokazuje polną drogę na przedpolu miasta. 20 to koryto Broku, bez czytelnej konstrukcji wiaduktu.
+- W zestawie brak jednoznacznych zbliżeń DK66, rond, wiaduktów, domów jednorodzinnych, bloków, osobnej bazy przewoźnika, stacji i parkingu TIR. Kadr 40 potwierdza obecność zestawu ciężarowego. Nie wystarcza do wyznaczenia stanowisk postoju.

@@ -7511,3 +7511,4 @@ Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-regi
 Wysokie Mazowieckie S25 — mapa OSM i rejestr ograniczeń gotowe, PNG obejrzany. Dalej: python photo_tmp.py (przez wgpy.cmd po Retry-After).
 Wysokie Mazowieckie S25 — 16 wariantów tabeli, trzy adresy dostaw, 77 testów GIS zielonych. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd photo_tmp.py
 Wysokie Mazowieckie S25 — 24 wpisy Commons po filtrze licencyjnym. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd research/podlasie/wysokie-mazowieckie/zdjecia.py
+Wysokie Mazowieckie S25 — 24/24 JPEG, mapa i przegląd wizualny gotowe. Lider: Get-Content artifacts/research-podlasie-wysokie-mazowieckie-s25/WYNIKI.md
