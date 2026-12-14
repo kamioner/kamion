@@ -7539,3 +7539,5 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 ### B-407 | 397ff97bf
 Wave15RefuelVolumeTests sprawdza litry w 8 przypadkach. Pomiar przed zmianą w przed.txt, brak kwoty PLN.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/RefuelVolume.cs
+FuelQuote.Calculate i 4 testy EditMode. WORKING_VALUE dla 0,25 l przy cenach decimal daje 1,6275 oraz 1,8075 PLN.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
