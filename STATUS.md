@@ -7532,3 +7532,6 @@ Lider przed integracją: git diff main...codex-b1025-s25 --stat
 
 B-1028: odtworzono brak błędu dla duplikatu linku w 6/6 wariantów. Następnie poprawić build i sprawdzić:
 cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_route_links_paths.py
+
+B-1028: walidacja ID przed load_tiles, 121 testów zaliczonych (w tym 6 regresji). Przegląd dla lidera:
+git diff 654cbcf34^ codex-b1028-s25
