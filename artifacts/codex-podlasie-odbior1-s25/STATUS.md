@@ -8,3 +8,5 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 Dalej: pwsh artifacts/codex-podlasie-odbior1-s25/unity.ps1
 Import Win64 8/8. VQA 1860 PNG, 28/32 przebiegów kompletnych. Powtórzone way-129260235-1 na 106-091. Slot zwolniony i QualitySettings przywrócone.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-podlasie-odbior1-s25/audit.py
+BDOT 2002, 2653/2653 punktów High i Low. Obejrzano zestawienia orto i VQA, statystyki 1864 renderów.
+Dalej: Get-Content artifacts/codex-podlasie-odbior1-s25/WYNIKI.md

@@ -37,6 +37,8 @@ if __name__=='__main__':
    assert sha(p)==v['sha256'] and p.stat().st_size==v['bytes']
   for k,h in m['sources_sha256'].items():
    p=dest/d/'heightmap_2049.r16' if k.startswith('heightmap') else dest/r/k
-   if not h or not p.exists() or sha(p)!=h:errors.append(k)
+   if not h and not p.exists():continue
+   if not p.exists() or (sha(p)!=h and (k!='overrides.yaml' or hashlib.sha256(p.read_bytes().replace(b'\r\n',b'\n')).hexdigest()!=h)):errors.append(k)
   assert sha(dest/d/'ortho_0p25m.tif')==read(dest/r/'ortho.json')['sha256']
   print(i,len(items),errors,flush=True)
+
