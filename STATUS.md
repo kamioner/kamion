@@ -7645,3 +7645,6 @@ Następny krok: rg B248-pumping game/Assets/_Project/Tests
 
 S25 codex-testy-napraw-s25 — B248 zapisuje osobny CSV dla każdego wywołania obu wariantów.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-testy-napraw-s25
+
+S25 codex-testy-napraw-s25 — Eksporter czyta plan z PLANS także przy odświeżaniu kopii katalogu. Pierwszy GIS 268/269, Boot po zmianach obejrzano 8 PNG.
+Następny krok: rg ShippedCorridor game/Assets/_Project/Tests

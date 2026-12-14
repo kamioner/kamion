@@ -385,7 +385,7 @@ def main(argv: list[str] | None = None) -> int:
     ids = [r["id"] for r in cat["regions"]]
     known_ids = set(ids)
     # Podlasie GIS cards carry control routes before scene import and menu registration.
-    coverage = REPO / "Data/Plans/podlasie-s25/coverage.csv"
+    coverage = PLANS / "podlasie-s25/coverage.csv"
     if coverage.is_file():
         with coverage.open(encoding="utf-8-sig", newline="") as stream:
             pending.update(row["id"] for row in csv.DictReader(stream)
