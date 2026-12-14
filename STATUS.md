@@ -7541,3 +7541,6 @@ Dalej: Get-Content game/Assets/_Project/World/Runtime/Streaming/TileGraph.cs
 
 B-402: AxleResidency wylicza z bieżącej próbki trzy zbiory indeksów, włącznie ze szwem.
 Dalej: Get-Content game/Assets/_Project/World/Runtime/Streaming/AxleResidency.cs
+
+B-402: próby przejazdu, cofania, odpięcia, kolejności, granicy i 7 wizyt WORKING_VALUE.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g18-osie-s25
