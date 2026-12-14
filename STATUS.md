@@ -7613,3 +7613,6 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/zadania/*.md | Select-Strin
 ### codex-game-triage19-s25 · odbiór
 48 rozłącznych ścieżek, 12 kart startowych i 3 zależne. Raport i karty w katalogu dowodów.
 Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
+
+B-432 — próba PlayMode dla tary i dwóch położeń 24 t. Pomiar sił w dwóch oknach po 2 s. Budżety w kolejce heavy.
+Dalej po budżetach i sprawdzeniu PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g19-palety-s25
