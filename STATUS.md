@@ -7652,3 +7652,6 @@ Dalej: Get-Content -Encoding utf8 artifacts/codex-game-triage20-s25/WYNIKI.md
 ## B-504 — przegląd
 Brak TileRetryGate i testu całej sekwencji. Osobna reguła na ID regionu, bez integracji.
 Dalej: Get-Content game/Assets/_Project/World/Runtime/Streaming/TileRetryGate.cs po dodaniu reguły.
+
+B-504 — reguła z zegarem, szeregiem opóźnień i rezerwacją próby na ID.
+Dalej: git diff --check po dodaniu S24TileRetryGateTests.
