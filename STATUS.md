@@ -7651,3 +7651,6 @@ Dalej: Get-Content -Encoding utf8 artifacts/codex-game-triage20-s25/WYNIKI.md
 
 B-503 · e202c09e9. Brak pełnego testu. LoadCommitments liczy aktywne i trwające odczyty, limit z danych.
 Dalej: Get-Content game/Assets/_Project/World/Runtime/Streaming/LoadCommitments.cs
+
+B-503 · 3 próby EditMode z danymi WORKING_VALUE, ślad aktywne/rezerwacje/razem.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
