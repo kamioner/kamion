@@ -1,0 +1,139 @@
+16 assets, 80 files, 0 problems
+PBR High: 245 produced files, 245 missing, 0 older than _src, 0 sets not built; 2 files skipped (not produced by build_all with current inputs: asphalt_detail_photo)
+  missing: asphalt_cracks_layer/High/T_asphalt_cracks_layer_Mask.png
+  missing: asphalt_cracks_layer/High/T_asphalt_cracks_layer_Normal.png
+  missing: asphalt_patch/High/T_asphalt_patch_BaseColor.png
+  missing: asphalt_patch/High/T_asphalt_patch_MaskMap.png
+  missing: asphalt_patch/High/T_asphalt_patch_Normal.png
+  missing: asphalt_patch/High/T_asphalt_patch_Var.png
+  missing: asphalt_sma_fresh/High/T_asphalt_sma_fresh_BaseColor.png
+  missing: asphalt_sma_fresh/High/T_asphalt_sma_fresh_MaskMap.png
+  missing: asphalt_sma_fresh/High/T_asphalt_sma_fresh_Normal.png
+  missing: asphalt_sma_fresh/High/T_asphalt_sma_fresh_Var.png
+PBR sets stale for High - running art-source/world/materials/_src/build_all.py
+set asphalt_sma_fresh
+  43.7 s
+set asphalt_worn
+  18.6 s
+set asphalt_patch
+  42.9 s
+set concrete_cast_5m_joints
+  73.8 s
+set concrete_slab_3x1.5
+  58.2 s
+set kerb_concrete_1m
+  26.0 s
+set behaton_i_grey
+  56.7 s
+set paving_20x10_grey
+  36.2 s
+set grass_verge
+  43.7 s
+set gravel_compacted
+  44.5 s
+set oil_stain_alpha
+  16.6 s
+set viaduct_concrete
+  72.5 s
+set fire_station
+  99.9 s
+facade set sandwich_ribbed
+  16.6 s
+facade set sandwich_smooth
+  2.6 s
+facade set cladding_vertical
+  2.4 s
+facade set trapezoid_sheet
+  26.5 s
+facade set concrete_precast
+  31.4 s
+facade set sectional_door
+  4.0 s
+facade set plaster
+  7.6 s
+facade set large_panel_joints
+  44.8 s
+facade set brick
+  26.0 s
+facade set concrete_blocks_split
+  1.7 s
+facade set concrete_panels_wall
+  4.2 s
+facade set concrete_panels_putry
+  1.5 s
+facade set retaining_wall_cast
+  40.6 s
+facade set roof_metal_tile
+  0.9 s
+facade set curtain_folds
+  8.6 s
+facade set container_corrugation
+  3.0 s
+facade set barrier_galv
+  0.7 s
+facade set noise_cassette
+  4.6 s
+facade set concrete_fence_panel
+  2.4 s
+facade set hedge_foliage
+  0.8 s
+facade set soil_bed
+  0.8 s
+facade set car_grime_clean
+  2.2 s
+facade set car_grime
+  2.1 s
+facade set box_panel
+  1.9 s
+facade set log_whitewash
+  3.4 s
+facade set fieldstone
+  1.2 s
+facade set wood_shingles
+  5.2 s
+facade set boards_painted
+  7.1 s
+facade set roof_tiles
+  8.9 s
+facade set roof_tiles_old
+  8.6 s
+facade set roof_karpiowka
+  7.9 s
+facade set roof_zakladkowa
+  7.5 s
+building set facade_atlas
+  55.6 s
+building set facade_far
+  17.0 s
+building set fence_concrete
+  29.8 s
+building set sett_lattice_tykocin
+  29.3 s
+building set sett_rows_tint
+  5.8 s
+building set granite_honed_tint
+  4.9 s
+building set sandstone_weathered_tint
+  5.1 s
+building set bronze_cast_tint
+  5.0 s
+scan-only set sidewalk_slab_35
+scan-only set sett_granite
+scan-only set cobble_fieldstone
+scan-only set asphalt_tint
+scan-only set paving_20x10_tint
+scan-only set wood_siding
+scan-only set bark_pine
+layer asphalt_cracks_layer
+layer macro_variation
+layer parapet_runoff
+layer asphalt_detail_photo
+  SKIP asphalt_detail_photo: source photo not found (E:\kamion-wt\odbior-bialystok-starosielce-klepacze-s25\Data\photos\nowe\Worn_cracked_asphalt_pavement.jpg); pass --photo
+wrote E:\kamion-wt\odbior-bialystok-starosielce-klepacze-s25\art-source\world\materials\materials_spec.json total 1391 s
+[cab-lod0] OK C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-starosielce-klepacze-s25\art-source\truck\interior\export\SM_CabInterior_LOD0.fbx
+unity: C:\Program Files\Unity\Hub\Editor\6000.3.28f1\Editor\Unity.exe -batchmode -projectPath C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-starosielce-klepacze-s25\game -logFile C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-starosielce-klepacze-s25\artifacts\logs\import-region-bialystok-starosielce-klepacze-20261213-103421.log -buildTarget Win64 -quit -executeMethod Game.World.Import.RegionImporter.ImportBatch -region bialystok-starosielce-klepacze -tiers Low,High -materialTier High -cityBudget B
+IMPORT_RESULT: OK region=bialystok-starosielce-klepacze chunks=64 corridor=20 tiers=Low+High
+WORLD_MEMORY: tier=Low render_meshes=61.4 MB instances=29.9 MB collision_src=14.3 MB total=105.5 MB [terrain 26,9, road 4,9, markings 0,4, plot_ground 4,0, buildings 14,6, plots 9,6, wires 0,5, bridge 0,0, paved 0,0, far_field 0,5]
+WORLD_MEMORY: tier=High render_meshes=166.4 MB instances=29.9 MB collision_src=14.3 MB total=210.5 MB [terrain 110,5, road 4,9, markings 0,4, plot_ground 4,0, buildings 29,1, plots 12,2, wires 0,5, bridge 0,0, paved 0,0, far_field 4,8]
+WORLD_TERRAIN_BAND: fine fraction Low 24 % High 28 %
+log: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-starosielce-klepacze-s25\artifacts\logs\import-region-bialystok-starosielce-klepacze-20261213-103421.log
