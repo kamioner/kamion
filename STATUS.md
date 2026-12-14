@@ -7648,3 +7648,9 @@ Fala 20 · B-501–515 z S24 przepisane na 15 kart g20 po fali 19. Zachowany pre
 Dalej: Get-ChildItem artifacts/codex-game-triage20-s25/zadania/*.md | Select-String '^- '
 Fala 20 · 60 unikalnych ścieżek, 0 kolizji z 58 kartami, GIS 77/77. Raport i kolejność gotowe.
 Dalej: Get-Content -Encoding utf8 artifacts/codex-game-triage20-s25/WYNIKI.md
+B-508 | D102 sprawdzone. DeliveryLedger nie ma czasu operacji, test zegara nie porównuje sald.
+Dalej: Get-Content game/Assets/_Project/Gameplay/DeliveryLedger.cs
+B-508 | Reguła i 4 próby w pamięci. WORKING_VALUE brak korekty daje +3,02 PLN w dniu 2.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g20-bilans-s25
+B-508 | 4/4, GIS 77/77. EditMode 2166 zaliczonych, 189 pominiętych, 7 porażek poza kartą. Slot zwolniony. Nieśledzony .meta nawigacji pozostawiony.
+Dalej: Get-Content -Encoding utf8 artifacts/codex-g20-bilans-s25/WYNIKI.md
