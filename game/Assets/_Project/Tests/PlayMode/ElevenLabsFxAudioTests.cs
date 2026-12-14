@@ -19,6 +19,9 @@ namespace Game.Tests
     /// </summary>
     public sealed class ElevenLabsFxAudioTests
     {
+        [UnityTearDown]
+        public IEnumerator UnloadLab() => DrivingLabCleanup.Unload();
+
         static VehicleAudioLibrary Lib()
         {
             var lib = VehicleAudioLibrary.LoadDefault();
