@@ -7513,3 +7513,6 @@ Następny krok: Get-ChildItem Data/raw/osm/*.pbf
 
 ### research-podlasie-monki-s25 — 25 zdjęć z urzędem i mapa DK65 z OSM
 Następny krok: Import-Csv research/podlasie/monki/attribution.csv | Measure-Object
+
+### research-podlasie-monki-s25 — 11 typów, 4 adresy, 25 sprawdzonych sum i 77 testów OK
+Następny krok: Get-Content research/podlasie/monki/WYNIKI.md
