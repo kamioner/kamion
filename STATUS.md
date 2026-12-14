@@ -7606,3 +7606,7 @@ Dalej: Get-Content D:\kamion-wt\tile-podlaskie-100-076-s25\artifacts\tile-podlas
 ## tile-podlaskie-100-076-s25
 ADR 0432, oba kierunki bez trafień, odbiór granic w playerze oczekuje.
 Dalej: Get-Content D:\kamion-wt\tile-podlaskie-100-076-s25\artifacts\tile-podlaskie-100-076-s25/WYNIKI.md
+
+## tile-podlaskie-100-076-s25
+Raport WYNIKI.md, SHA256 i dowody przekazane. Win64 czeka na lidera.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-100-076-s25/WYNIKI.md
