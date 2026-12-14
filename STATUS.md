@@ -7654,3 +7654,6 @@ B-508 | Reguła i 4 próby w pamięci. WORKING_VALUE brak korekty daje +3,02 PLN
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g20-bilans-s25
 B-508 | 4/4, GIS 77/77. EditMode 2166 zaliczonych, 189 pominiętych, 7 porażek poza kartą. Slot zwolniony. Nieśledzony .meta nawigacji pozostawiony.
 Dalej: Get-Content -Encoding utf8 artifacts/codex-g20-bilans-s25/WYNIKI.md
+
+AI-05 | main fast-forward f860edb85, karty 01–04 dostępne, brak wcześniejszego TrafficLane.
+Dalej: git diff --check -- game/Assets/_Project
