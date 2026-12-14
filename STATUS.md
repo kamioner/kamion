@@ -7527,3 +7527,7 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd a
 ## codex-backlog-r317-s25 · 2
 Budżety 77 passed, 8 junction, brak BLOCK. Log w katalogu rundy.
 Dalej: Get-Content artifacts/codex-bialystok-prep-s25/stage-tile.ps1 | Select-String 'fallback|expectedId'
+
+## codex-backlog-r317-s25 · 3
+Odtworzono B-1027–1030 i kontrolę B-1002. Zapis cache przechwycony, 1 próba wobec 0 po zmianie przez inny proces.
+Dalej: Get-Content artifacts/codex-backlog-r317-s25/pomiar.txt
