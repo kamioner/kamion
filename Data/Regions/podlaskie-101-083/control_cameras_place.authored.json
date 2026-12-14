@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108, EPSG:2180. Kadry i rozmiary WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "east",
+      "pos_en": [
+        1024,
+        938.404
+      ],
+      "heading_deg": 195,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "S19 do Rajska"
+    },
+    {
+      "id": "south",
+      "pos_en": [
+        958.329,
+        -1024
+      ],
+      "heading_deg": 349,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "S19 na północ"
+    },
+    {
+      "id": "mop",
+      "pos_en": [
+        887.94,
+        150.563
+      ],
+      "heading_deg": 200,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Zjazd"
+    },
+    {
+      "id": "rajsk",
+      "pos_en": [
+        -507.273,
+        -2.832
+      ],
+      "heading_deg": 150,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Cerkiew"
+    }
+  ]
+}

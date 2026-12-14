@@ -7587,3 +7587,6 @@ Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 
 tile-podlaskie-101-083-s25 — build_region offline 94,50 s, graf i rastry
 Następnie: Get-Content Data/Regions/podlaskie-101-083/roads.graph.json -Raw | ConvertFrom-Json | Select-Object -ExpandProperty edges | Group-Object highway
+
+tile-podlaskie-101-083-s25 — Punkty QA i test obu jezdni S19
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-101-083-s25
