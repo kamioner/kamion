@@ -7513,3 +7513,6 @@ Dalej: Get-Content research/podlasie/hajnowka/attribution.csv
 
 Hajnówka S25 — mapa OSM, 4 tagi ograniczeń, 8 wariantów typologii. W zestawie 25 zdjęć także urząd i most.
 Dalej: Import-Csv research/podlasie/hajnowka/attribution.csv | Measure-Object
+
+Hajnówka S25 — 77 testów GIS PASS, 25 zdjęć PASS, 5 celów i raport w artifacts/research-podlasie-hajnowka-s25.
+Dalej: Get-Content artifacts/research-podlasie-hajnowka-s25/WYNIKI.md -Encoding utf8
