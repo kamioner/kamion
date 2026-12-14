@@ -7596,3 +7596,6 @@ Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typolo
 
 tile-podlaskie-102-082-s25 — Budżety 75 passed 2 skipped 122,33 s
 Dalej: wgpy.cmd artifacts/tile-podlaskie-102-082-s25/pairs.py
+
+tile-podlaskie-102-082-s25 — ADR 0424, 11 dróg W/S/N bez FAIL, 77 BDOT i 29 OSM
+Dalej: Get-FileHash Data/Regions/podlaskie-102-082/roads.graph.json
