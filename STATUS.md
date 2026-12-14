@@ -7586,3 +7586,7 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -CheckOnly -Region podlaskie-100-076 -Cac
 ## tile-podlaskie-100-076-s25
 Indeks offline, graf 43/40, 49 budynków, Z 165,57 m.
 Dalej: Get-Content Data/Regions/podlaskie-100-076/roads.graph.json
+
+## tile-podlaskie-100-076-s25
+S19 N–S i sześć punktów QA.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-100-076-s25
