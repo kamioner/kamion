@@ -7666,3 +7666,6 @@ Następnie `pwsh scripts/test.ps1 -BuildTarget Win64 -Filter Skin`
 
 Skórki D105 — instrukcja skórek i kontrakty ekranów.
 Następnie `Get-Content docs/design/UI-SKORKI.md`
+
+Skórki D105 — metadane Unity i diagnoza brakującego TRAKT w DrivingLab.
+Następnie `pwsh scripts/cab-lod0.ps1`
