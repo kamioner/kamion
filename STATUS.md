@@ -7503,3 +7503,5 @@ GIS | full14.log 5507 OK, 6 porażek, git czysty.
 Dalej: Get-Content tests/gis/test_city_budget_s25.py
 GIS | Raporty C w tests/gis/reference z niezależnego eksportu i fidelity --report. 30 OK, 1 dotychczasowy xfail.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -p no:cacheprovider -q tests/gis/test_city_budget_s25.py
+GIS | Pomiar TerrainBand i macierzy PC dla przekroczeń. Trzy regiony pod limitem. DK65-07 ma także pusty kadr, walidacja maksimum jak wcześniej.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -p no:cacheprovider -q tests/gis

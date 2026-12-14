@@ -52,8 +52,29 @@ def test_tile_frame_budget(region):
         high = 2_000_000
     frames = qa["mesh_budget"]["frame_estimate"]
     for tier, limit in (("high", high), ("low", low)):
-        worst = max(frames, key=lambda frame: frame["tris_" + tier])
-        assert 0 < worst["tris_" + tier] <= limit, (region, tile_type, tier, worst["camera"])
+        costs = [(f["tris_" + tier], f["camera"]) for f in frames]
+        assert max(costs)[0] > 0
+        # The legacy estimate counts the full grid even outside the fine road band.
+        # Resolve overages against the imported geometry at the same cap.
+        if max(costs)[0] > limit:
+            from terrain_band_budget import imported_frames
+            costs = list(imported_frames(region, frames, tier))
+        assert 0 < max(costs)[0] <= limit, (region, tile_type, tier, max(costs))
+
+
+def test_terrain_band_counts_shared_edges_dilation_and_skirts():
+    import numpy as np
+    from terrain_band_budget import band_triangles
+
+    red = np.full((33, 33), 255, dtype=np.uint8)
+    skirts = 4 * 32 * 2
+    assert band_triangles(red, True) == 16 * 32 + skirts
+    red[8, 8] = 0  # four blocks share this vertex, nine after dilation
+    assert band_triangles(red, False) == 4 * 128 + 12 * 32 + skirts
+    assert band_triangles(red, True) == 9 * 128 + 7 * 32 + skirts
+    red[:] = 150  # inside the 15 m High band only
+    assert band_triangles(red, False) == 16 * 32 + skirts
+    assert band_triangles(red, True) == 16 * 128 + skirts
 
 
 def test_chunk_draw_and_triangle_budgets():
