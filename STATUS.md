@@ -7622,3 +7622,6 @@ Następny krok: Get-Content Data/Regions/podlaskie-093-062/roads.graph.json
 
 podlaskie-093-062 ADR 0453 — DK19 N-W 1256.631 m, 6 kamer i 6 kontroli, uzupełniono zasoby LOD
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-093-062-s25
+
+podlaskie-093-062 ADR 0453 — Trasa 6 węzłów w obie strony, świat 508.83 s, eksport 629 punktów
+Następny krok: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
