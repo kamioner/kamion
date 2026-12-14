@@ -7646,3 +7646,6 @@ Dalej pod slotem heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Wi
 
 B-438: PlayMode 2/2 PASS, 372/446 ogółem, 33 błędy poza kartą. 10 PNG mapy.
 Dalej pod slotem heavy: pwsh scripts/visual-qa.ps1 -Scene Boot -Tier High -Pc -Width 1920 -Height 1080 -Lighting clear
+
+B-438: ukończono High clear/overcast przed i po. Obejrzano 16 kadrów Boot i 10 mapy. Raport i XML w artifacts.
+Dalej dla lidera: git diff 5e303d2ab..codex-g19-oferty-s25 -- game/Assets/_Project/Gameplay/MapOffers.cs
