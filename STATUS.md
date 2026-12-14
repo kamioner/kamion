@@ -7621,3 +7621,6 @@ Dalej: Get-ChildItem artifacts/codex-podlasie-karty3-s25/zadania/*/task.md | Mea
 ### codex-podlasie-karty3-s25 — odbiór dokumentacji
 160 unikalnych pól, 80/80 odnośników, 305/305 godeł zgodnych z CSV. ADR przydziela lider.
 Dalej: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md
+
+S25 codex-testy-napraw-s25 — Potwierdzono w XML 2 awarie EditMode i 3 PlayMode oraz brak WorldC.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-testy-napraw-s25
