@@ -7663,3 +7663,6 @@ Ponowny pomiar na 630a7da82 po aktualizacji z main — 77/77 testów GIS zaliczo
 
 tile-podlaskie-070-088-s25 — ADR 0491, prywatny staging i kontrola SHA prep3
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-070-088
+
+tile-podlaskie-070-088-s25 — Ingest potwierdził indeks offline, NMT 2025
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --offline-index --region podlaskie-070-088
