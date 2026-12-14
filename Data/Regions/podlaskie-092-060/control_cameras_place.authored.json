@@ -1,0 +1,102 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108 EPSG:2180, framing WORKING_VALUE",
+  "cameras": [
+    {
+      "pos_en": [
+        -6.454000000027008,
+        1001.8580000000075
+      ],
+      "pitch_deg": -2,
+      "note": "DK19 north",
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "id": "siem-north",
+      "heading_deg": 318
+    },
+    {
+      "pos_en": [
+        32.6239999999525,
+        954.939000000013
+      ],
+      "pitch_deg": -2,
+      "note": "DK19 fork",
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "id": "siem-fork",
+      "heading_deg": 140
+    },
+    {
+      "pos_en": [
+        366.27599999995437,
+        550.0019999999786
+      ],
+      "pitch_deg": -2,
+      "note": "DK19 local",
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "id": "siem-local",
+      "heading_deg": 140
+    },
+    {
+      "pos_en": [
+        606.4860000000335,
+        261.0100000000093
+      ],
+      "pitch_deg": -2,
+      "note": "DK19 bend",
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "id": "siem-bend",
+      "heading_deg": 145
+    },
+    {
+      "pos_en": [
+        789.8100000000559,
+        -159.3300000000163
+      ],
+      "pitch_deg": -2,
+      "note": "DK19 town",
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "id": "siem-town",
+      "heading_deg": 165
+    },
+    {
+      "pos_en": [
+        827.439000000013,
+        -291.0580000000191
+      ],
+      "pitch_deg": -2,
+      "note": "DK19 square",
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "id": "siem-square",
+      "heading_deg": 160
+    },
+    {
+      "pos_en": [
+        973.3739999999525,
+        -457.79200000001583
+      ],
+      "pitch_deg": -2,
+      "note": "DK19 dw693",
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "id": "siem-dw693",
+      "heading_deg": 285
+    },
+    {
+      "pos_en": [
+        1002.4939999999478,
+        -534.1589999999851
+      ],
+      "pitch_deg": -2,
+      "note": "DK19 east",
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "id": "siem-east",
+      "heading_deg": 165
+    }
+  ]
+}

@@ -7666,3 +7666,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 ## podlaskie-092-060 — build_region offline OK 98 s, ingest wskazał indeks offline
 Dalej: Get-Content Data/Regions/podlaskie-092-060/region.yaml
+
+## podlaskie-092-060 — DK19 N-E 31 węzłów, E-N 32, 8 kamer i 8 kontroli
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-060-s25
