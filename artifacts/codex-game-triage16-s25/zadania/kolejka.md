@@ -6,7 +6,7 @@ Zależności S22 — B-309, B-334. Start po scaleniu poprzedników przez lidera.
 W tej karcie najpierw uzupełnij B-309 (brak w 2dce606d8). Jeśli już scalono, użyj istniejącej implementacji bez jej zmian. W obu przypadkach dodaj do własnego zestawu testów próbę B-309. Dla syntetycznego parkingu na wylocie z Białegostoku porównaj długość, szerokość i zadany zapas. Odrzuć zatokę za krótką lub za wąską, przyjmij dokładne minimum. Bez symulacji innych aut.
 
 ## Zakres
-Punkty odniesienia w game/Assets/_Project — + `Gameplay/Traffic/BayQueue.cs`, + `Gameplay/Traffic/FollowingController.cs`. Poza listą zapisu tylko odczyt.
+Punkty odniesienia w game/Assets/_Project — `Gameplay/Traffic/BayQueue.cs`, `Gameplay/Traffic/FollowingController.cs`. Poza listą zapisu tylko odczyt.
 Na scenie testowej zbierz żądania z B-334, odfiltruj niedopasowane zestawy przez TruckBayFit i rozstrzygnij remis według ID. Odwróć kolejność zgłoszeń i sprawdź tego samego zwycięzcę oraz ponowne użycie zatoki.
 
 D103 zastępuje D101 dla B-334 i B-335. Ruch AI wyłącznie na scenach testowych, bez importu świata. Kolumna i ruszanie po zatorze w B-334, kolejka do zatoki w B-335. Zaparkowane auta i piesi poza zakresem.

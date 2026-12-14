@@ -7506,3 +7506,6 @@ Lider po integracji przed regeneracją DK65: `pwsh scripts/unity-slot.ps1 -Acqui
 ## codex-game-triage16-s25
 Przygotowano 15 kart. B-307, B-309 i B-312 ujęte jako pierwsze kroki zależnych kart.
 Następnie `Get-Content artifacts/codex-game-triage16-s25/zadania/*.md | Select-String '^- ' | Group-Object | Where-Object Count -gt 1`
+
+Zweryfikowano 73 rozłączne ścieżki, 15 kart, D102/D103 i 77/77 testów GIS. Raport gotowy.
+Następny krok lidera `Get-Content artifacts/codex-game-triage16-s25/WYNIKI.md -Encoding utf8`

@@ -4,7 +4,7 @@ Fala 16 · M (WORKING_VALUE). Cel gracza — Ocenić zysk z przewozu po zakupie 
 Zależności S22 — B-310, B-319. Start po scaleniu poprzedników przez lidera.
 
 ## Zakres
-Punkty odniesienia w game/Assets/_Project — `Gameplay/DeliveryLedger.cs`, + `Gameplay/DeliveryReceipt.cs`. Poza listą zapisu tylko odczyt.
+Punkty odniesienia w game/Assets/_Project — `Gameplay/DeliveryLedger.cs`, `Gameplay/DeliveryReceipt.cs`. Poza listą zapisu tylko odczyt.
 Dostarcz wspólny plik ustawień D102 i odczyt dla kolejnych kart. Użyj decimal i faktycznie dolanej objętości RefuelVolume. Zapisuj cenę z chwili zakupu, ID paragonu, GUID i czas. Udostępnij saldo netto i listę kosztów dla katalogu firmy. Sprawdź zmianę ceny po restarcie.
 
 D102 obowiązuje. Waluta PLN, stała cena paliwa z pliku ustawień, nowe oferty klienta po 3 opłaconych dostawach, jeden profil = jedna firma, raport o północy czasu symulacji. Wszystkie wartości zmienne w danych bez rekompilacji. Plik EconomySettings.json należy do B-322.

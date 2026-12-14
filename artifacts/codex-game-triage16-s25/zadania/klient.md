@@ -4,7 +4,7 @@ Fala 16 · M (WORKING_VALUE). Cel gracza — Otwierać kolejne oferty dzięki ud
 Zależności S22 — B-308, B-320. Dodatkowo B-322 dla wspólnych danych. Start po scaleniu poprzedników przez lidera.
 
 ## Zakres
-Punkty odniesienia w game/Assets/_Project — + `Gameplay/CompanyDirectory.cs`, `Gameplay/DeliveryLedger.cs`. Poza listą zapisu tylko odczyt.
+Punkty odniesienia w game/Assets/_Project — `Gameplay/CompanyDirectory.cs`, `Gameplay/DeliveryLedger.cs`. Poza listą zapisu tylko odczyt.
 Powiąż kwity B-320 ze stabilnym ID z CompanyDirectory. Pobierz próg z ustawień B-322. Sprawdź stan po dwóch i trzech dostawach, duplikat, kurs oczekujący i zmianę progu w danych.
 
 D102 obowiązuje. Waluta PLN, stała cena paliwa z pliku ustawień, nowe oferty klienta po 3 opłaconych dostawach, jeden profil = jedna firma, raport o północy czasu symulacji. Wszystkie wartości zmienne w danych bez rekompilacji. Plik EconomySettings.json należy do B-322.

@@ -1,10 +1,10 @@
 # g16-kolumna-s25 · B-334 · Kolumna AI
 
 Fala 16 · L (WORKING_VALUE). Cel gracza — Jechać obok ruchu, który płynnie rusza po zatorze.
-Zależności S22 — —. Start po scaleniu poprzedników przez lidera.
+Bez zależności. Można rozpocząć od razu.
 
 ## Zakres
-Punkty odniesienia w game/Assets/_Project — + `Gameplay/Traffic/FollowingController.cs`, `Gameplay/DrivingLabLayout.cs`. Poza listą zapisu tylko odczyt.
+Punkty odniesienia w game/Assets/_Project — `Gameplay/Traffic/FollowingController.cs`, `Gameplay/DrivingLabLayout.cs`. Poza listą zapisu tylko odczyt.
 Zbuduj prostą w pamięci na podstawie DrivingLabLayout. W stałym kroku steruj odstępem i hamowaniem według obrysów. Zapisz minimalny odstęp oraz kolejność zatrzymań i ruszeń. Udostępnij stabilne ID, pozycję i zamiar zjazdu dla B-335.
 
 D103 zastępuje D101 dla B-334 i B-335. Ruch AI wyłącznie na scenach testowych, bez importu świata. Kolumna i ruszanie po zatorze w B-334, kolejka do zatoki w B-335. Zaparkowane auta i piesi poza zakresem.

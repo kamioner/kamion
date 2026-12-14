@@ -1,7 +1,7 @@
 # g16-redukcja-s25 · B-326 · Powód odmowy biegu
 
 Fala 16 · M (WORKING_VALUE). Cel gracza — Zrozumieć, dlaczego skrzynia nie przyjęła redukcji.
-Zależności S22 — —. Start po scaleniu poprzedników przez lidera.
+Bez zależności. Można rozpocząć od razu.
 
 ## Zakres
 Punkty odniesienia w game/Assets/_Project — `Vehicle/Physics/Components/AmtController.cs`, `UI/CabDisplays/CabDisplayState.cs`. Poza listą zapisu tylko odczyt.

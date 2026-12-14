@@ -1,7 +1,7 @@
 # g16-sprzeglo-s25 · B-328 · Trening pracy sprzęgła
 
 Fala 16 · M (WORKING_VALUE). Cel gracza — Porównać nagrzewanie podczas pełzania i postoju.
-Zależności S22 — —. Start po scaleniu poprzedników przez lidera.
+Bez zależności. Można rozpocząć od razu.
 
 ## Zakres
 Punkty odniesienia w game/Assets/_Project — `Gameplay/DrivingLabBootstrap.cs`, `Vehicle/Physics/Components/AmtController.cs`. Poza listą zapisu tylko odczyt.
