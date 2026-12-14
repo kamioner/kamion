@@ -7628,3 +7628,6 @@ Dalej: Get-Content artifacts/tile-podlaskie-096-068-s25/audit.log
 
 0444 Ponowna kontrola obu kierunków po uzupełnieniu art-source
 Dalej: Get-Content artifacts/tile-podlaskie-096-068-s25/ES.log,artifacts/tile-podlaskie-096-068-s25/SE.log
+
+0444 ADR 0444, po filtrze dostępu zero z dwóch przejazdów
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B artifacts/tile-podlaskie-096-068-s25/filter.py
