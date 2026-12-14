@@ -7628,3 +7628,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 
 ## podlaskie-093-065 — Trasa E–S i S–E OK po 2 węzły
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-093-065 --context --refresh-restrictions
+
+## podlaskie-093-065 — Przebieg build_world zapisany w world.log
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' scripts/export-route.py --region podlaskie-093-065
