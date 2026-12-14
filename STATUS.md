@@ -7578,3 +7578,7 @@ Następny krok: Get-ChildItem artifacts/codex-podlasie-karty3-s25/zadania -Recur
 
 Kontrola 80 kart bez kolizji. Raport i ograniczenia w WYNIKI.md.
 Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md
+
+## tile-podlaskie-100-076-s25
+Staging 12/12 SHA, prywatne GUGiK i OSM, odłączono derived.
+Dalej: pwsh scripts/stage-podlasie.ps1 -CheckOnly -Region podlaskie-100-076 -CacheRoot C:\Users\matma\Documents\Claude\kamion/artifacts/codex-podlasie-prep2-s25/cache
