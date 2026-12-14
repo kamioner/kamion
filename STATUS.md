@@ -7581,3 +7581,6 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 
 ### podlaskie-066-084 — 12 wejść SHA, prywatny staging
 Dalej: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-066-084
+
+### podlaskie-066-084 — ingest wskazał zaakceptowany indeks offline
+Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-066-084 --offline-index
