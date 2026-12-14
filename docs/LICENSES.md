@@ -948,4 +948,4 @@ Obrysy BDOT10k i dane wysokościowe GUGiK, powierzchnie LoD2 na CC BY 4.0 oraz d
 Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl). [ORTO](https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/) — bezpłatne pobieranie i dowolne wykorzystanie. 90 wycinków RGB JPEG w research, wyłącznie referencje poza grą. [Indeks](../research/ulice-s25.md) prowadzi do dat, adresów arkuszy i manifestów z SHA-256. Dane dróg © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
 
 ### Kolno — referencje poza buildem
-15 zdjęć Wikimedia Commons (CC BY 3.0 i CC BY-SA 4.0), autorzy, tytuły, linki i sumy w [attribution.csv](../research/podlasie/kolno/attribution.csv). Mapa © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright). Bez przenoszenia znaków firm do gry.
+17 zdjęć Wikimedia Commons (CC BY 3.0 i CC BY-SA 4.0), autorzy, tytuły, linki i sumy w [attribution.csv](../research/podlasie/kolno/attribution.csv). Mapa © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright). Bez przenoszenia znaków firm do gry.

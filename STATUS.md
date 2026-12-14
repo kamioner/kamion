@@ -7511,3 +7511,5 @@ Kolno — sprawdzono zasady i pobrano wycinek OSM oraz indeks Commons.
 Następnie: Get-Content research/podlasie/kolno/cat.tmp -TotalCount 3
 Kolno — 15 JPEG zdekodowanych, sprawdzono sekcje licencyjne Commons i zapisano SHA-256.
 Następnie: Import-Csv research/podlasie/kolno/attribution.csv | Group-Object license
+Kolno — 17 zdjęć, mapa OSM, 8 wariantów, 3 adresy, 77 testów GIS zielonych.
+Następnie: Get-Content research/podlasie/kolno/WYNIKI.md
