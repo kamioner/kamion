@@ -7527,3 +7527,7 @@ Etapy 1 i 1+2 obejmują 45/45, odpowiednio 68 i 81 regionów. Brak lokalnych sce
 ## codex-petla-zakres-s25 — testy
 119 zaliczonych, w tym odrzucenie braku s8-12 dla obu wariantów. Następnie kontrola katalogu i raport.
     cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-region-catalog.py --check
+
+## codex-petla-zakres-s25 — przekazanie
+WYNIKI.md, roznice.csv i zgodna specyfikacja build12.json w artifacts/codex-petla-zakres-s25. 25 kandydatów czeka na potwierdzenie importów. Lider po reimporcie w #12 wykonuje
+    cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/build12-scope.py --stage 2 --mode scenes
