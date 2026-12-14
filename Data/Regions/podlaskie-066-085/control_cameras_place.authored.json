@@ -1,0 +1,102 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM 261108 EPSG:2180. QA framing WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "sz_east",
+      "pos_en": [
+        1024,
+        671.989
+      ],
+      "heading_deg": 221,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Szumowo east"
+    },
+    {
+      "id": "sz_south",
+      "pos_en": [
+        -655.752,
+        -1024
+      ],
+      "heading_deg": 47,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Szumowo south"
+    },
+    {
+      "id": "sz_exit",
+      "pos_en": [
+        134.663,
+        -258.896
+      ],
+      "heading_deg": 227,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Szumowo exit"
+    },
+    {
+      "id": "sz_merge",
+      "pos_en": [
+        23.614,
+        -388.786
+      ],
+      "heading_deg": 47,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Szumowo merge"
+    },
+    {
+      "id": "sz_local",
+      "pos_en": [
+        -206.552,
+        -458.129
+      ],
+      "heading_deg": 180,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Szumowo local"
+    },
+    {
+      "id": "sz_chapel",
+      "pos_en": [
+        -965,
+        46
+      ],
+      "heading_deg": 90,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Szumowo chapel"
+    },
+    {
+      "id": "sz_stops",
+      "pos_en": [
+        -601,
+        71
+      ],
+      "heading_deg": 157,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Szumowo stops"
+    },
+    {
+      "id": "sz_stop2",
+      "pos_en": [
+        -562,
+        -20
+      ],
+      "heading_deg": 337,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Szumowo stop2"
+    }
+  ]
+}
