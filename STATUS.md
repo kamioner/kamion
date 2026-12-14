@@ -7578,3 +7578,6 @@ Następny krok: Get-ChildItem artifacts/codex-podlasie-karty3-s25/zadania -Recur
 
 Kontrola 80 kart bez kolizji. Raport i ograniczenia w WYNIKI.md.
 Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md
+
+podlaskie-068-087 ADR 0411 — Staging prywatny, 12 SHA zgodnych, NMT 2025
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-068-087
