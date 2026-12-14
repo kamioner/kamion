@@ -20,7 +20,7 @@ namespace Game.Tests
         static float? ReadFloat(string key) => PlayerPrefs.HasKey(key) ? PlayerPrefs.GetFloat(key) : (float?)null;
         static int? ReadInt(string key) => PlayerPrefs.HasKey(key) ? PlayerPrefs.GetInt(key) : (int?)null;
 
-        internal static void Apply(DrivingHud hud, VehicleBody vehicle, int gear)
+        static void Apply(DrivingHud hud, VehicleBody vehicle, int gear)
         {
             const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
             vehicle.Model.Amt.ForceState(gear, true);
@@ -115,44 +115,3 @@ namespace Game.Tests
         }
     }
 }
-#if UNITY_EDITOR
-namespace Game.Tests
-{
-    using Game.Gameplay;
-    using UnityEditor;
-    using UnityEditor.SceneManagement;
-    static class MirrorProfilePreview
-    {
-        [InitializeOnLoadMethod]
-        static void Register()
-        {
-            string mode = System.Environment.GetEnvironmentVariable("B341_PREVIEW");
-            if (!Application.isBatchMode || (mode != "D" && mode != "R")) return;
-            EditorSceneManager.sceneOpened += (scene, _) =>
-            {
-                if (scene.name != "DrivingLab") return;
-                var lab = Object.FindAnyObjectByType<DrivingLabBootstrap>();
-                if (!lab.vehicle || !lab.vehicle.Data)
-                {
-                    if (lab.vehicle) lab.vehicle.gameObject.SetActive(false);
-                    var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
-                        "Assets/_Project/Vehicle/Runtime/Prefabs/Tractor4x2_Graybox.prefab");
-                    lab.vehicle = Object.Instantiate(prefab).GetComponent<VehicleBody>();
-                }
-                // WORKING_VALUE
-                var p = HudPrefsData.Defaults;
-                p.MirrorYawOut = 1f;
-                p.MirrorPitchDown = -1f;
-                p.ReverseYawOut = -3f;
-                p.ReversePitchDown = 3f;
-                HudPreferences.OverrideForSession(p);
-                lab.vehicle.Initialize(lab.vehicle.Data);
-                var host = new GameObject("B341");
-                host.SetActive(false);
-                Wave17MirrorProfilesTests.Apply(host.AddComponent<DrivingHud>(), lab.vehicle, mode == "R" ? -1 : 1);
-                Debug.Log($"B341 {mode} yaw={RenderTextureMirror.AdjustYawOutDeg} pitch={RenderTextureMirror.AdjustPitchDownDeg}");
-            };
-        }
-    }
-}
-#endif

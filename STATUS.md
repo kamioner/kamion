@@ -7541,3 +7541,6 @@ Dalej `rg ForceState game/Assets/_Project/Vehicle/Physics/Components/AmtControll
 
 ### B-341 PlayMode 2 z 2, migracja, D–R–D, luz i granice
 Dalej `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g17-lustra-s25`
+
+### B-341 Osiem ujęć High po zmianie, próby edytora przeniesione do dowodów
+Dalej `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64`
