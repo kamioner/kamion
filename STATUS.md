@@ -7663,3 +7663,6 @@ Ponowny pomiar na 630a7da82 po aktualizacji z main — 77/77 testów GIS zaliczo
 
 ### podlaskie-093-056 — Staging prywatny, 15 SHA, 1410 i 2010
 Dalej — C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-093-056
+
+### podlaskie-093-056 — Ingest rc1 zgodnie z komunikatem accepted offline index
+Dalej — C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-093-056 --offline-index
