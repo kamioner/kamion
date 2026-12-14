@@ -7547,3 +7547,6 @@ Dalej po Acquire heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jo
 
 podlaskie-106-092 build_world 859 s, eksport i QA, pytest 75 OK 2 skip.
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-106-092-s25/obs.log'
+
+podlaskie-106-092 zapora 443235329 setback 10 m WORKING_VALUE, 0 NOT CUT po korekcie.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/edge_closures_check.py podlaskie-106-092
