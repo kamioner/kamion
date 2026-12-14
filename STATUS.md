@@ -7596,3 +7596,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' scri
 
 podlaskie-068-087 ADR 0411 — Eksport 2497,23 m, 75 passed, 2 skipped, dwa ostrzeżenia zamknięć
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-068-087-s25/edges.log'
+
+podlaskie-068-087 ADR 0411 — Raport WYNIKI.md i dowody QA, odbiór Win64 oczekuje
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-068-087-s25/WYNIKI.md'
