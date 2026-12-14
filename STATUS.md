@@ -7619,3 +7619,6 @@ Dalej pod slotem: pwsh scripts/visual-qa.ps1 -Scene Boot -Tier High -Lighting cl
 
 B-437 · FullMapView grupuje odcinki, pokazuje bieżącą wizytę, oddziela przewijanie, przywraca fokus. VisitsCollapsed / SetVisitsCollapsed dla B-442.
 Dalej do pomiaru bazowego: git restore --source=101339fbc -- game/Assets/_Project/UI/Navigation/FullMapView.cs
+
+B-437 · Budżety 77/77. Dodano próby LapCursor, zmiany kierunku, fokusu, zwijania i kontrastu. Do renderów bazowych oba pliki czasowo w stanie 101339fbc.
+Po ujęciach bazowych: git restore --source=HEAD -- game/Assets/_Project/Tests/PlayMode/Wave19MapVisitsTests.cs game/Assets/_Project/UI/Navigation/FullMapView.cs
