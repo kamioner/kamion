@@ -7653,3 +7653,6 @@ Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 
 codex-ui-projekt2-s25 · dodaj giełdy, rozliczenia i HUD dla dwóch wariantów pogody
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/ui/plansze.py
+
+codex-ui-projekt2-s25 · popraw położenie etykiet, znaku i kursora oraz dodaj porównanie High
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

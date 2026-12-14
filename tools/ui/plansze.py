@@ -51,12 +51,17 @@ def object_icon(x,y,k,c):
     [[(3,1),(15,1),(20,6),(20,22),(3,22),(3,1)],[(7,10),(16,10)],[(7,15),(16,15)]]]
     if k==1:d.ellipse((x,y,x+22,y+22),outline=c,width=2)
     for p in paths[k]:d.line([(x+i,y+j) for i,j in p],c,2)
+land=[]
 ways=[]
 graph=nx.Graph()
 classes='residential unclassified tertiary secondary primary trunk motorway'.split()
 class Roads(osmium.SimpleHandler):
     def way(self,w):
         k=w.tags.get('highway','').split('_')[0]
+        natural=w.tags.get('natural',w.tags.get('landuse',w.tags.get('waterway')))
+        if natural in ('water','river','wood','forest','residential') and w.nodes and w.nodes[0].location.valid():
+            if 22.61<w.nodes[0].lon<23.33 and 52.96<w.nodes[0].lat<53.38:
+                land.append((natural,[(n.lon,n.lat) for n in w.nodes if n.location.valid()]))
         if k not in classes:return
         p=[(n.lon,n.lat) for n in w.nodes if n.location.valid()]
         if not p or not (22.61<p[0][0]<23.33 and 52.96<p[0][1]<53.38):return
@@ -71,9 +76,16 @@ print(len(ways),len(route))
 def atlas(x,y,w,h,light=False,small=False):
     m=Image.new('RGB',(2*w,2*h),'#e1e4d8' if light else '#1a2a31')
     g=ImageDraw.Draw(m)
-    scale=w*(27 if small else 3.48)
+    scale=w*(27 if small else 3.00)
+    center=route[19] if small else (22.965,53.158)
     def xy(a,b):
-        return round(w+(a-(23.128 if small else 22.965))*scale),round(h-(b-(53.15 if small else 53.158))*scale/.6)
+        return round(w+(a-center[0])*scale),round(h-(b-center[1])*scale/.6)
+    for nature,p in land:
+        points=[xy(*a) for a in p]
+        if len(points)<3:continue
+        color=('#93bccc' if light else '#32607a') if nature in ('river','water') else (('#cccfc6' if light else '#304048') if nature=='residential' else ('#bdd2b6' if light else '#223d39'))
+        if nature=='river':g.line(points,color,5)
+        elif p[0]==p[-1]:g.polygon(points,color)
     for k,p in sorted(ways,key=lambda t:t[0]):
         X,Y=xy(*p[0])
         if not -w<X<3*w or not -h<Y<3*h:continue
@@ -88,6 +100,7 @@ def atlas(x,y,w,h,light=False,small=False):
             X,Y=xy(a,b)
             if 25<Y/2<h-24:
                 d.text((x+X//2,y+Y//2-20),t,ink if light else W,font(18 if t in ['Białystok','Tykocin'] else 14,True),anchor='mm',stroke_width=3,stroke_fill='#e1e4d8' if light else '#1a2a31')
+    box(x+3,y+h-26,185,24,paper if light else ink)
     text(x+10,y+h-15,'© OpenStreetMap contributors',11,ink if light else W,True)
 offers=[
 ('07:15','Tykocin','Opakowania','12,4','480'),
@@ -118,7 +131,7 @@ def action(x,y,w,s,col=amber):
     text(x+w-18,y+25,'Enter',14,ink if col==amber else W,True,True)
 def barcode(x,y):
     for i in range(75):
-        n=(i*i+3*i+1)%7
+        n=(i*i+3*i+1+i//3)%7
         if n<4:box(x+i*3,y,1+n%3,30,ink)
 def sheet(x,y,w,h,title):
     box(x+6,y+7,w,h,'#15212b73')
@@ -200,9 +213,9 @@ def market(b):
     else:
         sheet(65,118,1120,830,'Mapa załadunków     /     Białystok')
         atlas(89,190,1096,623,True)
-        for i,(a,b1,t,u,v) in enumerate([(22.773,53.206,'Tykocin',-70,-82),(22.887,53.119,'Choroszcz',-80,22),(22.755,53.158,'Jeżewo',-64,35),(23.08,53.074,'Klepacze',-34,26),(23.036,53.207,'Dobrzyniewo',-60,-80),(22.881,53.255,'Krypno',22,-4)]):
-            x=round(637+(a-22.965)*1907)
-            y=round(501-(b1-53.158)*3178)
+        for i,(a,b1,t,u,v) in enumerate([(22.773,53.206,'Tykocin',-70,-82),(22.887,53.119,'Choroszcz',-80,22),(22.755,53.158,'Jeżewo',-64,35),(23.08,53.074,'Klepacze',-34,18),(23.036,53.207,'Dobrzyniewo',-60,-80),(22.881,53.255,'Krypno',22,18)]):
+            x=round(637+(a-22.965)*1644)
+            y=round(501-(b1-53.158)*2740)
             c=blue if not i else ink
             line(x,y,x+u+40,y+v+19,c,2)
             box(x-4,y-4,9,9,c)
@@ -225,9 +238,12 @@ def hud(b,weather):
         box(18,704,354,362,'#101c22fc')
         arrow(49,730)
         text(104,738,dist,23,amber,True)
-        text(104,765,'Trzymaj się prawej',16,W,True)
+        text(104,765,'Prawym pasem',16,W,True)
         atlas(26,795,338,210,False,True)
-        d.polygon([(202,880),(190,917),(202,912),(214,917)],W,outline=ink,width=2)
+        dx=(route[20][0]-route[19][0])*.6
+        dy=route[19][1]-route[20][1]
+        length=math.hypot(dx,dy)
+        d.polygon([(195+(i*dx-j*dy)/length,900+(i*dy+j*dx)/length) for i,j in [(22,0),(-16,14),(-10,0),(-16,-14)]],W,outline=ink,width=2)
         text(36,1035,street,15,W,True)
         box(1244,972,644,79,'#101c22ee')
         object_icon(1262,999,1,amber)
@@ -236,13 +252,13 @@ def hud(b,weather):
         line(1500,986,1500,1038)
         text(1528,997,'Czas jazdy     00:14',16,amber,True)
         text(1528,1027,'Rozładunek   08:10',15,mut)
-        tag(1770,1011,'F3   GPS')
+        tag(1770,1011,'I   HUD')
     else:
         box(18,708,340,358,ink)
         box(24,714,328,94,blue)
         arrow(48,739)
         text(100,742,dist,24,W,True)
-        text(100,779,'Trzymaj się prawej',16)
+        text(100,779,'Prawym pasem',16)
         box(24,808,328,252,paper)
         text(42,836,'041     /     Tykocin',18,blue,True)
         line(42,859,330,859,ink)
@@ -256,9 +272,9 @@ def hud(b,weather):
         text(1454,987,'Odbiór   08:10      /      Do celu   31 km',16,ink,True)
         text(1454,1020,'Przyjazd   08:04             M    Mapa',16,blue,True)
     box(550,1006,150,55,ink)
-    text(567,1034,'H    Klakson',15,W,True)
-    d.ellipse((276,917,340,981),fill=W,outline='#bd2119',width=6)
-    text(293,950,'70',24,ink,True)
+    text(567,1034,'K    Klakson',15,W,True)
+    d.ellipse((276,729,340,793),fill=W,outline='#bd2119',width=6)
+    text(293,762,'70',24,ink,True)
     save(('list' if b else 'dysp')+'-hud'+('-overcast' if weather else ''))
 def receipt(b):
     start(rear/('overcast' if b else 'clear')/'trailer-34.png')
@@ -302,3 +318,29 @@ for b in (0,1):
     market(b)
     receipt(b)
     for weather in (0,1):hud(b,weather)
+
+def board(name,groups,width):
+    global im,d
+    h=width*9//16
+    im=Image.new('RGB',(4*(width+12)+12,len(groups)*(h+68)+12),ink)
+    d=ImageDraw.Draw(im)
+    for i,(label,paths) in enumerate(groups):
+        y=i*(h+68)
+        text(14,y+30,label,20,amber if i else W,True)
+        for j,path in enumerate(paths):photo(path,12+j*(width+12),y+56,width,h)
+    save(name)
+screens=['baza','oferty','hud','odbior']
+groups=[('Przed    /    Puls, Kwit, Dolina, Zmiana',[A/'codex-ui-projekt-s25'/p/(s+'.png') for p,s in zip(['puls','kwit','dolina','zmiana'],['baza','oferty','hud','kwit'])])]
+for key,title in [('dysp','Dyspozytornia'),('list','List przewozowy')]:
+    groups.append((title+'     /     Plac, giełda, jazda, odbiór',[O/(key+'-'+s+'.png') for s in screens]))
+board('porownanie',groups,800)
+for i,f in enumerate(frames):
+    suffix='-overcast' if i else ''
+    weather='overcast' if i else 'clear'
+    start(f)
+    save(weather+'-przed')
+    board(weather+'-kontrola',[('High    /    '+weather+'    /    Player #12, Dyspozytornia, List przewozowy, VQA naczepy',[f,O/('dysp-hud'+suffix+'.png'),O/('list-hud'+suffix+'.png'),rear/weather/'trailer-34.png'])],640)
+for f in list(O.glob('*.png')):
+    im=Image.open(f)
+    im.thumbnail((960,960))
+    im.save(O/(f.stem+'.jpg'),quality=92)
