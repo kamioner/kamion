@@ -7625,3 +7625,7 @@ Dalej: Get-Content Data/Regions/podlaskie-096-067/roads.graph.json -First 40
 ### ADR 0445 podlaskie-096-067
 ADR 0445, QA orto i szwy N/W, S19 access=no
 Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-096-067 --check-route
+
+### ADR 0445 podlaskie-096-067
+Kontrola N-S i S-N po 15 węzłów, S19 tylko spójność
+Dalej: & C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-096-067 --context --refresh-restrictions
