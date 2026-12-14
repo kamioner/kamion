@@ -1,0 +1,42 @@
+{
+  "provenance": "authored_override ADR 0391",
+  "cameras": [
+    {
+      "id": "dk19_w",
+      "eye_m": 1.6,
+      "pos_en": [
+        50,
+        1066
+      ],
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "heading_deg": 130,
+      "note": "QA WORKING_VALUE"
+    },
+    {
+      "id": "dk19_merge",
+      "eye_m": 1.6,
+      "pos_en": [
+        318,
+        830
+      ],
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "heading_deg": 310,
+      "note": "QA WORKING_VALUE"
+    },
+    {
+      "id": "dk19_dw685",
+      "eye_m": 1.6,
+      "pos_en": [
+        1634,
+        42
+      ],
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "heading_deg": 180,
+      "note": "QA WORKING_VALUE"
+    }
+  ],
+  "schema": "truck-sim-pl/place-cameras/1"
+}

@@ -7542,3 +7542,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tool
 
 podlaskie-106-093 offline wg ingest.py L56, 309 węzłów, 338 krawędzi, 908 budynków.
 Dalej: Get-Content Data/Regions/podlaskie-106-093/roads.graph.json -TotalCount 20
+
+podlaskie-106-093 DK19 W-S check-route OK 42 węzły, 3 punkty QA.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-106-093-s25
