@@ -27,7 +27,7 @@ namespace Game.UI.Navigation
 
         // Bind once per plan, outside the refresh loop. RoutePlanner can reuse a path in place.
         RoutePath m_TownPath;
-        Vector2[] m_TownPoints;
+        int m_TownVersion;
         string[] m_TownLabels;
 
         /// <summary>One stable town ID per polyline segment, null outside. Pass null to detach.</summary>
@@ -35,7 +35,6 @@ namespace Game.UI.Navigation
         {
             m_TownPath = null;
             m_TownLabels = null;
-            m_TownPoints = null;
             m_T = float.MaxValue;
             if (path == null || ids == null || displayName == null || ids.Length != path.Count - 1) return;
 
@@ -48,8 +47,7 @@ namespace Game.UI.Navigation
                 if (string.IsNullOrWhiteSpace(name)) name = null;
                 while (i < ids.Length && ids[i] == id) labels[i++] = name;
             }
-            m_TownPoints = new Vector2[path.Count];
-            System.Array.Copy(path.Points, m_TownPoints, path.Count);
+            m_TownVersion = path.Version;
             m_TownLabels = labels;
             m_TownPath = path;
         }
@@ -58,9 +56,8 @@ namespace Game.UI.Navigation
         {
             int i = guidance.Segment;
             if (!extended || !guidance.HasRoute || !guidance.OnRoute || guidance.Arrived ||
-                path == null || path != m_TownPath || path.Count != m_TownPoints.Length ||
-                i < 0 || i >= m_TownLabels.Length || path.Points[i] != m_TownPoints[i] ||
-                path.Points[i + 1] != m_TownPoints[i + 1]) return null;
+                path == null || path != m_TownPath || path.Version != m_TownVersion ||
+                i < 0 || i >= m_TownLabels.Length) return null;
             return m_TownLabels[i];
         }
 

@@ -7626,3 +7626,6 @@ Dalej: git diff --check
 
 Dodano próby PlayMode dla wizyt, geometrii i kontrastu.
 Dalej po PHONE_RUN i slocie: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+Unieważnianie przez RoutePath.Version zamiast kopii punktów.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g19-nazwa-s25

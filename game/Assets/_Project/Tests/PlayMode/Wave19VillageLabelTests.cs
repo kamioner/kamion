@@ -41,7 +41,7 @@ namespace Game.Tests
                 g.Arrived = true;
                 Assert.IsNull(view.ActiveVillage(path, g, true));
                 g.Arrived = false;
-                path.Points[1] = Vector2.up;
+                path.Clear();
                 Assert.IsNull(view.ActiveVillage(path, g, true));
                 Assert.IsNull(root.GetComponentInChildren<Selectable>());
             }
