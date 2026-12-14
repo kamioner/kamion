@@ -13,3 +13,5 @@ Gałąź codex-podlasie-karty3-s25, karty w bc02e5484. Kolejka 80 → 160. Dodan
 Po wznowieniu potwierdzono 160 różnych ID w 160 kartach, 80/80 działających odnośników do 31 plików typologii i 305/305 zgodnych przypisań godeł. Karty są już w main na 4a4f4f583. Zmiany po wznowieniu obejmują STATUS.md, testy.log i WYNIKI.md.
 
 Lider może przejrzeć pierwszą kartę przez `Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md`, przydzielić ADR, wskazać wlot i przypiąć dane przed zleceniem.
+
+Po aktualizacji do e61d7d86b sprawdzono numery 1–160 i 160 unikalnych ID. Żadne z pól 81–160 nie ma katalogu w Data/Regions. Wszystkie odnośniki do typologii prowadzą do istniejących plików (31), a 305 par karta–godło zgadza się z arkusze.csv (227 wierszy).
