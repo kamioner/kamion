@@ -7556,3 +7556,6 @@ Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/
 
 WIP podlaskie-105-095 build_region offline OK 108.65 s
 Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-105-095 --check-route
+
+WIP podlaskie-105-095 DK19 oba kierunki po 3 wezly
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-105-095-s25
