@@ -7538,3 +7538,6 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 
 ### podlaskie-106-092 ADR 0392 — prywatne wejścia 13/13, main aktualny, NMT 2025.
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-106-092 --offline-index
+
+podlaskie-106-092 build_region 96,30 s, 308 węzłów, 311 krawędzi, 583 budynki.
+Dalej: Get-Content Data/Regions/podlaskie-106-092/roads.graph.json -First 20
