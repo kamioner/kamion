@@ -7676,3 +7676,5 @@ PlayMode 390 PASS 33 FAIL 3 nierozstrzygnięte 38 pominiętych
 Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter NavRoutingTests
 Kontrola 7/7 FAIL bez logiki siec i presja, kod odtworzony. Włączono testy-napraw
 Dalej: pwsh scripts/build-truck.ps1 -BuildTarget Win64
+Brak scripts/build-truck.ps1. Generator przez env.ps1 i TruckAssetBuilder.BuildBatch
+Dalej: pwsh scripts/cab-lod0.ps1 -Require -Build
