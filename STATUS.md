@@ -7657,3 +7657,6 @@ Dalej: Get-Content -Encoding utf8 artifacts/codex-g20-bilans-s25/WYNIKI.md
 
 AI-05 | main fast-forward f860edb85, karty 01–04 dostępne, brak wcześniejszego TrafficLane.
 Dalej: git diff --check -- game/Assets/_Project
+
+AI-05 | TrafficLane.TrySample przelicza s, przekrój, styczną i maskę kierunku.
+Dalej: git diff --cached --check
