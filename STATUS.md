@@ -7643,3 +7643,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 S24 · GIS 77/77, raport i karty gotowe.
 Dalej: Get-Content artifacts/codex-game-backlog24-s25/zadania/okno.md
+
+Fala 20 · B-501–515 z S24 przepisane na 15 kart g20 po fali 19. Zachowany prefiks S24.
+Dalej: Get-ChildItem artifacts/codex-game-triage20-s25/zadania/*.md | Select-String '^- '
