@@ -7625,3 +7625,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 B-416 | Zostaw miejsce na lokalne ładowanie po prefetchu. GIS 77/77
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g19-tykocin-s25
+
+B-416 | Zapisz odbiór B-416 PASS, PlayMode 359 zaliczonych, 33 błędy, 3 nierozstrzygnięte, 38 pominiętych
+Dalej: Get-Content artifacts/codex-g19-tykocin-s25/WYNIKI.md
