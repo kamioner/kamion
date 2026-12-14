@@ -7662,3 +7662,5 @@ G29 S25 — Profile 900°, krzywe, wspólna oś, D-pad i ustawienia PC. Dalej: `
 G29 S25 — DirectInput 8W, efekty i odcięcie siły poza jazdą. Dalej: `rg AligningTorque game/Assets/_Project/Vehicle`.
 
 G29 S25 — Moment osi, opór postojowy, faktura kontaktu i impuls kolizji. Dalej: `Get-Content game/Assets/_Project/Tests/EditMode/PcInputGc0244Tests.cs`.
+
+G29 S25 — Syntetyczne raporty HID, krzywa, moment i pomiar GC. Dalej: `pwsh scripts/test.ps1 -Filter WheelLab`.
