@@ -7511,3 +7511,7 @@ Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-regi
 ## Sokółka S25
 22 zdjęcia Commons z metrykami
 Dalej: `Get-ChildItem Data/raw/osm/*.pbf`
+
+## Sokółka S25
+Mapa OSM, ograniczenia i cztery adresy
+Dalej: `Get-Content artifacts/research-podlasie-sokolka-s25/stats.txt`
