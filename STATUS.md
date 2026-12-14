@@ -7549,3 +7549,6 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-104-095 -CacheRoot
 
 podlaskie-104-095 — 12 wejść w prywatnym stagingu, NMT 2025
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-104-095 --offline-index
+
+podlaskie-104-095 — Ingest offline i build_region 89 węzłów, 92 krawędzie, 456 budynków
+Następnie: Get-Content Data/Regions/podlaskie-104-095/roads.graph.json
