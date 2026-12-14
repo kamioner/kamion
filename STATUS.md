@@ -7654,3 +7654,6 @@ Następny krok — Get-Content artifacts/codex-swiat-runtime-s25/audit.json
 
 ADR 0546 i eksport KTL1 Knyszyn-w 778178 B
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/tilelab/pack.py
+
+Prototyp Jobs Burst, osobna scena i pomiar A/B Win64 po poprawce CS1654
+Następny krok — pwsh tools/tilelab/build.ps1
