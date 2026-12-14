@@ -7625,3 +7625,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-09
 
 tile-podlaskie-093-064-s25 DK19 N-S i S-N po 3 wezly OK
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-093-064-s25
+
+tile-podlaskie-093-064-s25 Build world context DK19
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-093-064
