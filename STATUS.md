@@ -7625,3 +7625,6 @@ Dalej: Get-Content Data/Regions/podlaskie-094-066/roads.graph.json
 
 tile-podlaskie-094-066-s25 — Kontrola DK19 oddzielona od zamkniętej S19, kamery i punkty QA
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-094-066-s25/check.log
+
+tile-podlaskie-094-066-s25 — Ograniczenia, budżety 75 OK i 2 skip, staging uzupełniony o PRG
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-094-066-s25
