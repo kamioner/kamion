@@ -7617,3 +7617,7 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 ## ADR 0455 • podlaskie-092-061
 Staging 12/12 SHA OK, odpięto derived, ingest wskazał indeks offline.
 Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-092-061 --offline-index --output-root E:\kamion-wt\tile-podlaskie-092-061-s25/artifacts/tile-podlaskie-092-061-s25/private
+
+## ADR 0455 • podlaskie-092-061
+GIS 94 węzły, 110 krawędzi, 450 budynków.
+Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-092-061 --check-route
