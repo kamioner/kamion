@@ -7544,3 +7544,4 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 0402 powrót OK, świat i eksport 485 pkt. Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-103-085
 0402 QA 75 passed, 2 skipped, 0 kolizji, 3 próbki bez nawierzchni. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-103-085-s25/obstacles.json
 0402 próbki poza bbox, szwy jednostronne, ADR i SHA. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-103-085-s25/seams.csv
+0402 raport C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-103-085-s25/WYNIKI.md. Po integracji sąsiadów: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-103-085,podlaskie-103-086,podlaskie-102-085,podlaskie-104-085,podlaskie-103-084
