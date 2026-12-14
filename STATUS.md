@@ -7599,3 +7599,6 @@ Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 
 tile-podlaskie-101-083-s25 — Uruchomiono cztery zestawy testów GIS, log tests.log
 Następnie: Get-Content artifacts/tile-podlaskie-101-083-s25/tests.log -Tail 10
+
+tile-podlaskie-101-083-s25 — 353/353 BDOT, 38 OSM, 20 przecięć PBF, brak par do odbioru
+Następnie: Get-Content artifacts/tile-podlaskie-101-083-s25/border.log
