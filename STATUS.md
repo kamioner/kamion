@@ -7622,3 +7622,6 @@ Dalej: Get-Content Data/Regions/podlaskie-096-068/roads.graph.json
 
 0444 Punkty QA i próby S19 E-S oraz S-E
 Dalej: Get-Content artifacts/tile-podlaskie-096-068-s25/ES.log,artifacts/tile-podlaskie-096-068-s25/SE.log
+
+0444 Kontrola orto i BDOT10k, 31 obrysów BDOT i 7 OSM
+Dalej: Get-Content artifacts/tile-podlaskie-096-068-s25/audit.log
