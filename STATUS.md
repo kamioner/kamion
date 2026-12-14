@@ -7512,3 +7512,5 @@ Audyt ADR 0238, art-source/world oraz typology.py. Dziewięć podtypów, w tym d
 Dalej uruchom `uv run --no-project python artifacts/research-podlasie-wies-s25/scan.py`.
 Wybrano 43 zdjęcia Commons z 51 obejrzanych. CSV zawiera autorów, licencje i skróty SHA-256.
 Dalej uruchom `git grep -inE "barn|rural|dom_drewniany" -- tools/worldgen/streetscape`.
+Dodano Kurpie 168–170, łącznie 46 zdjęć.
+Dalej `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
