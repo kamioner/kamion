@@ -7613,3 +7613,4 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/zadania/*.md | Select-Strin
 ### codex-game-triage19-s25 · odbiór
 48 rozłącznych ścieżek, 12 kart startowych i 3 zależne. Raport i karty w katalogu dowodów.
 Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
+tile-podlaskie-099-072-s25 SHA 12/12, prywatny staging | wgpy.cmd tools/worldgen/ingest.py --region podlaskie-099-072
