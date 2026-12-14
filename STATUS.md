@@ -7539,3 +7539,5 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 tile-podlaskie-105-090-s25 — staging SHA. Dalej: $ wgpy.cmd tools/worldgen/build_region.py --region podlaskie-105-090 --offline-index
 
 tile-podlaskie-105-090-s25 — build_region 211 budynków. Dalej: $ Get-Content Data/Regions/podlaskie-105-090/roads.graph.json
+
+tile-podlaskie-105-090-s25 — audyt OSM BDOT i orto, pytest 75 OK 2 skip. Dalej: $ pwsh scripts/unity-slot.ps1 -Status -Pool heavy
