@@ -7510,3 +7510,6 @@ Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-regi
 
 Sejny — 8 zdjęć z atrybucją, wycinek OSM pobrany lokalnie
 Następny krok: Import-Csv research/podlasie/sejny/attribution.csv | Measure-Object
+
+Sejny — 23 zdjęcia i mapa ograniczeń OSM
+Następny krok: Get-Content docs/WORLD_GENERATION.md | Select-String typologia
