@@ -7542,3 +7542,4 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 0402 DK19 968,932 m, kontrole granic i skrzyżowań. Dalej pod heavy: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-103-085 --check-route
 0402 check-route OK 3 węzły. Dalej pod heavy: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-103-085 --context --refresh-restrictions
 0402 powrót OK, świat i eksport 485 pkt. Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-103-085
+0402 QA 75 passed, 2 skipped, 0 kolizji, 3 próbki bez nawierzchni. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-103-085-s25/obstacles.json
