@@ -383,9 +383,14 @@ namespace Game.Tests
         }
 
         [UnityTearDown]
-        public IEnumerator UnloadLab()
+        public IEnumerator UnloadLab() => DrivingLabCleanup.Unload();
+    }
+
+    internal static class DrivingLabCleanup
+    {
+        internal static IEnumerator Unload()
         {
-            // Leave an empty scene so later fixtures do not raycast against the pad.
+            // Keep the pad colliders and extra cameras out of later physics and profiler tests.
             var lab = SceneManager.GetSceneByName(DrivingLabLayout.SceneName);
             if (!lab.IsValid() || !lab.isLoaded) yield break;
             var empty = SceneManager.CreateScene("Empty_" + Time.frameCount);

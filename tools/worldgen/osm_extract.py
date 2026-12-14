@@ -57,8 +57,8 @@ POINT_KEYS = {
 CACHE_DIR = REPO_ROOT / "Data" / "raw" / "derived"
 
 
-def _in_bbox(lon: float, lat: float) -> bool:
-    x0, y0, x1, y1 = BBOX_WGS84
+def _in_bbox(lon: float, lat: float, bbox=None) -> bool:
+    x0, y0, x1, y1 = bbox or BBOX_WGS84
     return x0 <= lon <= x1 and y0 <= lat <= y1
 
 
@@ -68,8 +68,8 @@ def _in_bbox(lon: float, lat: float) -> bool:
 PARSE_VERSION = 1
 
 
-def _parse(pbf: Path) -> dict[str, list[dict]]:
-    bbox_poly = shapely.box(*BBOX_WGS84)
+def _parse(pbf: Path, bbox=None) -> dict[str, list[dict]]:
+    bbox_poly = shapely.box(*(bbox or BBOX_WGS84))
     wkbf = osmium.geom.WKBFactory()
     roads, landuse, buildings, points = [], [], [], []
 
@@ -81,7 +81,7 @@ def _parse(pbf: Path) -> dict[str, list[dict]]:
     for obj in fp:
         if obj.is_node():
             loc = obj.location
-            if not loc.valid() or not _in_bbox(loc.lon, loc.lat):
+            if not loc.valid() or not _in_bbox(loc.lon, loc.lat, bbox):
                 continue
             t = obj.tags
             hit = [k for k, vals in POINT_KEYS.items() if t.get(k) in vals]
@@ -138,19 +138,19 @@ def _parse(pbf: Path) -> dict[str, list[dict]]:
 BUILDING_TAGS = ("roof:shape",)      # building tags added after the first cache format; part of the cache key
 
 
-def load_layers() -> dict[str, gpd.GeoDataFrame]:
+def load_layers(bbox=None) -> dict[str, gpd.GeoDataFrame]:
     pbf = download()
     sha = load_manifest()["sha256"]
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     # the kept tag list is part of the key (ADR 0069 added destination:ref; a stale pickle silently dropped it)
     tags_key = hashlib.sha1(repr((ROAD_TAGS, BUILDING_TAGS) if BUILDING_TAGS else ROAD_TAGS).encode()).hexdigest()[:8]
-    bbox_key = hashlib.sha1(repr(BBOX_WGS84).encode()).hexdigest()[:8]
+    bbox_key = hashlib.sha1(repr(tuple(bbox or BBOX_WGS84)).encode()).hexdigest()[:8]
     cache = CACHE_DIR / f"bialystok_layers_{sha[:16]}_{tags_key}_{bbox_key}_v{PARSE_VERSION}.pkl"
     if cache.exists():
         raw = pickle.loads(cache.read_bytes())
     else:
         print(f"[osm_extract] parsing {pbf.name} (one-off, cached afterwards)")
-        raw = _parse(pbf)
+        raw = _parse(pbf, bbox) if bbox else _parse(pbf)
         with atomic_output(cache) as temp, temp.open("wb") as stream:
             pickle.dump(raw, stream)
     out = {}

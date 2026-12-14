@@ -80,6 +80,18 @@ def test_oblique_boundary_shift_is_matched_but_position_error_still_fails():
     assert pos["delta"] == pytest.approx(0.25, abs=0.001)
 
 
+def test_shift_onto_seam_does_not_create_crossing():
+    a = _tile("a", 0.0)
+    a.graph["nodes"][1].update(x=99.857, boundary=False)
+    a.graph["edges"][0]["geometry"][-1][0] = 99.857
+    net = SM.build_plain(a)
+    chain, = net.chains
+    end = int(chain.line.p[0, 0] > 0) - 1
+    chain.line.p[end, 0] = 50.0
+    se = SM.shared_edge(a.bbox, _tile("b", 100.0).bbox)
+    assert not SM.crossings(a, se, net)
+
+
 def test_oblique_non_boundary_end_is_not_invented_as_a_crossing():
     a, b = _tile("a", 0.0, stop_short=True), _tile("b", 100.0)
     roads, rows = _rows(SM.run(loaded=[a, b], taper=False))

@@ -1,0 +1,94 @@
+#requires -Version 7.0
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory)][ValidatePattern('^podlaskie-[0-9]{3}-[0-9]{3}$')][string]$Region,
+    [string]$CacheRoot = (Join-Path $PSScriptRoot '../artifacts/codex-podlasie-prep-s25/cache'),
+    [switch]$CheckOnly,
+    [switch]$DetachDerived
+)
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version Latest
+. "$PSScriptRoot/worktree-paths.ps1"
+$root = (Resolve-Path "$PSScriptRoot/..").ProviderPath
+$registered = @(Get-RegisteredWorktreePaths $root)
+if (!$CheckOnly -and ($root -notin $registered -or $root -eq $registered[0])) {
+    throw 'Run the script from a registered secondary worktree.'
+}
+$rows = @(Import-Csv "$root/Data/Plans/podlasie-s25/coverage.csv" | Where-Object id -CEQ $Region)
+if ($rows.Count -ne 1 -or $rows[0].missing_nmt -ne '0' -or $rows[0].missing_orto -ne '0') {
+    throw "No approved coverage for $Region"
+}
+$row = $rows[0]
+function Read-PodlasieManifest([string]$Id) {
+    Get-Content -LiteralPath "$root/Data/SourceManifests/$Id.json" -Raw | ConvertFrom-Json
+}
+function Assert-PodlasieFile($File, $Path) {
+    $item = Get-Item -LiteralPath $Path -Force
+    if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint -or $item.PSIsContainer -or
+        $item.Length -ne $File.size_bytes -or (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash -ne $File.sha256) {
+        throw "Invalid file: $Path"
+    }
+}
+$index = Read-PodlasieManifest "$Region.gugik-availability"
+$files = @(
+    foreach ($product in 'nmt','orto') {
+        $id = "wave-offline-$product-$Region"
+        $manifest = Read-PodlasieManifest $id
+        if ($index.datasets.$product -cne $id -or $manifest.files.Count -ne [int]$row.$product -or
+            ($manifest.files.sha256 -join ',') -cne ($index.products.$product.sha256 -join ',')) {
+            throw "Inconsistent offline index: $id"
+        }
+        $manifest.files
+    }
+    foreach ($county in $row.counties.Split(' ')) {
+        if ($county -notin '2002','2003') { throw "Invalid county: $county" }
+        foreach ($type in 'bdot10k','lod1-2024','lod2-2017') {
+            (Read-PodlasieManifest "gugik-$type-$county").files
+        }
+    }
+    Read-PodlasieManifest 'osm-geofabrik-podlaskie'
+)
+foreach ($file in $files) {
+    if ($file.local_path -cnotmatch '^Data/raw/(gugik/[a-z0-9-]+|osm)/[A-Za-z0-9_-][A-Za-z0-9_.-]*[A-Za-z0-9]\z') {
+        throw "Invalid raw path: $($file.local_path)"
+    }
+    Assert-PodlasieFile $file (Join-Path $CacheRoot $file.local_path)
+}
+if (!$CheckOnly) {
+    $raw = Join-Path $root 'Data/raw'
+    for ($dir = [IO.DirectoryInfo]::new($raw); $dir; $dir = $dir.Parent) {
+        $null = Get-PlainWorktreeDirectory $dir.FullName
+    }
+    $names = @('gugik','osm')
+    if ($DetachDerived) { $names += 'derived' }
+    else { $null = Get-PlainWorktreeDirectory (Join-Path $raw 'derived') }
+    foreach ($name in $names) {
+        $path = Join-Path $raw $name
+        $old = Get-Item -LiteralPath $path -Force -ErrorAction SilentlyContinue
+        if ($old -and $old.LinkType -eq 'Junction') {
+            # Non-recursive unlink only. Never traverse the shared directory.
+            [IO.Directory]::Delete($path)
+        }
+        $null = Get-PlainWorktreeDirectory $path
+    }
+    foreach ($file in $files) {
+        $dest = Join-Path $root $file.local_path
+        $parent = Split-Path $dest
+        $null = Get-PlainWorktreeDirectory $parent
+        $null = [IO.Directory]::CreateDirectory($parent)
+        if (Get-Item -LiteralPath $dest -Force -ErrorAction SilentlyContinue) {
+            Assert-PodlasieFile $file $dest
+            continue
+        }
+        $tmp = Join-Path $parent ([guid]::NewGuid().ToString('N'))
+        try {
+            [IO.File]::Copy((Join-Path $CacheRoot $file.local_path), $tmp)
+            Assert-PodlasieFile $file $tmp
+            [IO.File]::Move($tmp,$dest)
+        } finally {
+            if ([IO.File]::Exists($tmp)) { [IO.File]::Delete($tmp) }
+        }
+    }
+
+}
+[pscustomobject]@{ Region=$Region; Files=$files.Count; CheckOnly=[bool]$CheckOnly }
