@@ -7568,3 +7568,6 @@ Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/
 
 WIP podlaskie-105-095 Szwy W i S 8 drog bez FAIL, 203 budynki, render sprawdzony
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-105-095-s25/seams.md
+
+WIP podlaskie-105-095 Raport WYNIKI.md gotowy, odbior Win64 oczekuje
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-105-095-s25/WYNIKI.md
