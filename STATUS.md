@@ -7620,3 +7620,4 @@ SHA i rozmiary 8 wejść OK. Prywatny staging artifacts/private-092-062. Dalej: 
 build_region offline OK 29 węzłów, 24 krawędzie, 114 budynków. Dalej po slocie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts\private-092-062\tools\worldgen/roads/build_world.py --region podlaskie-092-062 --check-route
 Kontrole tras w SE2.log i ES2.log. Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts\private-092-062\tools\worldgen/roads/build_world.py --region podlaskie-092-062 --context --refresh-restrictions
 Build 568,70 s, eksport 533 pkt, 0 kolizji, pytest 75 PASS 2 SKIP. Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts\private-092-062\tools\worldgen/qa_report.py --region podlaskie-092-062
+ADR 0454. Zweryfikowano orto, BUBD, OIKM, SKDR, E/S względem NMT. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-092-062-s25/audit.log
