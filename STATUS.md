@@ -7660,3 +7660,6 @@ Dalej: git diff --check -- game/Assets/_Project
 
 AI-05 | TrafficLane.TrySample przelicza s, przekrój, styczną i maskę kierunku.
 Dalej: git diff --cached --check
+
+AI-05 | 4 testy PlayMode, seed 10305, próba obu kierunków co metr.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-05-s25 (po PHONE_RUN)
