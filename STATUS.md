@@ -7541,3 +7541,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 77 testów PASS, dodatkowe 2 kadry Janowa po współrzędnych, razem 44.
 Dalej: Get-ChildItem research/podlasie/miasteczka/*/osm.csv
+
+Grupa 5 gotowa do review. Raport i dowody skopiowane. Otwarte branże i wjazdy baz.
+Dalej: git show research-podlasie-miasteczka5-s25:artifacts/research-podlasie-miasteczka5-s25/WYNIKI.md
