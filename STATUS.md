@@ -7540,3 +7540,5 @@ B-411 | B-187 przed zmianą 3/3, pierwsze enter w próbce 4. Test offline ocenia
 Następny krok: Get-Content tests/traffic/b187_scenarios.tsv | Select-String signal_queue
 B-411 | SignalExit i dwa testy EditMode. Wspólny łącznik, stan każdego auta, jawne potwierdzenie przejazdu tyłu.
 Dalej: if (!(Test-Path C:\Users\matma\Documents\Claude\kamion\artifacts\locks\PHONE_RUN)) { pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g18-wylot-s25 }
+B-411 | EditMode 2011 PASS, 189 pominiętych, 2 błędy poza kartą (PadKeyboardInputTests, TrailerAxleSyncTests). XML w dowodach. Slot zwolniony.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/traffic/test_b187_scenarios.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
