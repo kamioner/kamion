@@ -7618,3 +7618,5 @@ B-432 — próba PlayMode dla tary i dwóch położeń 24 t. Pomiar sił w dwóc
 Dalej po budżetach i sprawdzeniu PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g19-palety-s25
 B-432 — cztery zestawy GIS, 77/77 zaliczonych w 92,95 s. Wynik w budget.txt.
 Dalej pod slotem heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+B-432 — PlayMode test Passed, siodło −124,13 kN, osie +124,12 kN. Cała suita 359/433 zaliczonych, 33 błędy, 3 nierozstrzygnięte, 38 pominiętych.
+Dalej: Get-Content artifacts/codex-g19-palety-s25/WYNIKI.md
