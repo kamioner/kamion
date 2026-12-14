@@ -7541,3 +7541,6 @@ Następnie: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd'
 
 podlaskie-104-087 — Ingest offline, 39 węzłów, 40 krawędzi, 97 budynków
 Następnie: Get-Content Data/Regions/podlaskie-104-087/roads.graph.json
+
+podlaskie-104-087 — Końce DK19, kamery i włączenia do QA
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-087-s25
