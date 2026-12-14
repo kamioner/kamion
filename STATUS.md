@@ -7590,3 +7590,6 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
 
 B-319: Uzupełniono ucięty zapis scenariuszy i asercji
 Następny krok: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+
+B-319: PlayMode B-319 3/3 PASS, pełny 33 FAIL, raport i XML zapisane
+Następny krok: Get-Content artifacts/codex-g16-wyplata-s25/WYNIKI.md
