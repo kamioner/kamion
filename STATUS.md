@@ -7512,3 +7512,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g15-odbior-s
 
 G15 EditMode Win64 — kod skryptu 1, zapis artifacts\codex-g15-odbior-s25\po-EditMode.txt.
 Następnie: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+G15 PlayMode Win64 — kod skryptu 1, zapis artifacts\codex-g15-odbior-s25\po-PlayMode.txt.
+Następnie: Get-ChildItem artifacts/tests/*.xml
