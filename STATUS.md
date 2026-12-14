@@ -7545,3 +7545,5 @@ tile-podlaskie-105-090-s25 — audyt OSM BDOT i orto, pytest 75 OK 2 skip. Dalej
 tile-podlaskie-105-090-s25 — DK19 i punkty QA. Dalej: $ wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-105-090 --context --refresh-restrictions
 
 tile-podlaskie-105-090-s25 — QA GIS i zestawienie wsi. Dalej: $ Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-105-090-s25/world.log -Tail 10
+
+tile-podlaskie-105-090-s25 — build_world. Dalej: $ wgpy.cmd scripts/export-route.py --region podlaskie-105-090
