@@ -7510,3 +7510,6 @@ Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-regi
 
 B-328 — VehicleBody (-50), odczyt AMT w późniejszym FixedUpdate. Brak ćwiczenia przed zmianą.
 Dalej pod slotem heavy: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Lighting clear -BuildTarget Win64
+
+B-328 — High przed: clear i overcast, błąd PlaceVehiclesForPreview:300. Dodano samodzielny trening i okna po 3 s WORKING_VALUE.
+Dalej: Get-Content game/Assets/_Project/Gameplay/ClutchExercise.cs
