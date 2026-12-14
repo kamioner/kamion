@@ -7633,3 +7633,6 @@ Następny krok: rg pending scripts/export-region-catalog.py
 
 S25 codex-testy-napraw-s25 — 46 tras GIS z planu Podlasia przed rejestracją scen, kontrola katalogu OK.
 Następny krok: rg startButton game/Assets/_Project/Gameplay/DrivingLabBootstrap.cs
+
+S25 codex-testy-napraw-s25 — Start anulujący przypisanie nie wywołuje powrotu do menu w tej samej klatce.
+Następny krok: rg CloseConfirm game/Assets/_Project/UI
