@@ -1,0 +1,58 @@
+PBR High: 245 produced files, 245 missing, 0 older than _src, 0 sets not built; 2 files skipped (not produced by build_all with current inputs: asphalt_detail_photo)
+  missing: asphalt_cracks_layer/High/T_asphalt_cracks_layer_Mask.png
+  missing: asphalt_cracks_layer/High/T_asphalt_cracks_layer_Normal.png
+  missing: asphalt_patch/High/T_asphalt_patch_BaseColor.png
+  missing: asphalt_patch/High/T_asphalt_patch_MaskMap.png
+  missing: asphalt_patch/High/T_asphalt_patch_Normal.png
+  missing: asphalt_patch/High/T_asphalt_patch_Var.png
+  missing: asphalt_sma_fresh/High/T_asphalt_sma_fresh_BaseColor.png
+  missing: asphalt_sma_fresh/High/T_asphalt_sma_fresh_MaskMap.png
+  missing: asphalt_sma_fresh/High/T_asphalt_sma_fresh_Normal.png
+  missing: asphalt_sma_fresh/High/T_asphalt_sma_fresh_Var.png
+set asphalt_sma_fresh
+  43.3 s
+set asphalt_worn
+  16.4 s
+set asphalt_patch
+  39.2 s
+set concrete_cast_5m_joints
+  67.8 s
+set concrete_slab_3x1.5
+  49.0 s
+set kerb_concrete_1m
+  23.7 s
+set behaton_i_grey
+  55.3 s
+set paving_20x10_grey
+Traceback (most recent call last):
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\PIL\ImageFile.py", line 669, in _save
+    fh = fp.fileno()
+         ^^^^^^^^^
+AttributeError: '_idat' object has no attribute 'fileno'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-krywlany-olmonty-s25\artifacts\odbior-bialystok-krywlany-olmonty-s25\scratch\art-source\world\materials\_src\build_all.py", line 482, in <module>
+    sys.exit(main() or 0)
+             ^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-krywlany-olmonty-s25\artifacts\odbior-bialystok-krywlany-olmonty-s25\scratch\art-source\world\materials\_src\build_all.py", line 357, in main
+    info = K.write_set(s, OUT, tiers=TIERS_SEL)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-krywlany-olmonty-s25\artifacts\odbior-bialystok-krywlany-olmonty-s25\scratch\art-source\world\materials\_src\pbrkit.py", line 255, in write_set
+    save_png(d / f"{base}_BaseColor.png", srgb_encode(alb), "RGB")
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-krywlany-olmonty-s25\artifacts\odbior-bialystok-krywlany-olmonty-s25\scratch\art-source\world\materials\_src\pbrkit.py", line 188, in save_png
+    Image.fromarray(a, mode).save(path, compress_level=7)
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\PIL\Image.py", line 2712, in save
+    save_handler(self, fp, filename)
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\PIL\PngImagePlugin.py", line 1560, in _save
+    ImageFile._save(
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\PIL\ImageFile.py", line 673, in _save
+    _encode_tile(im, fp, tile, bufsize, None, exc)
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\PIL\ImageFile.py", line 700, in _encode_tile
+    fp.write(data)
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\PIL\PngImagePlugin.py", line 1165, in write
+    self.chunk(self.fp, b"IDAT", data)
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\tools\worldgen\.venv\Lib\site-packages\PIL\PngImagePlugin.py", line 1152, in putchunk
+    fp.write(byte_data)
+OSError: [Errno 28] No space left on device
