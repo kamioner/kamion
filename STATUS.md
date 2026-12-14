@@ -7584,3 +7584,6 @@ Dalej wgpy.cmd tools/worldgen/build_region.py --region podlaskie-102-080 --offli
 
 ## 0426 Region offline 227 węzłów 234 krawędzie 967 obiektów
 Dalej Get-Content Data/Regions/podlaskie-102-080/roads.graph.json -First 12
+
+## 0426 S19 N-W check-route OK 5 węzłów, kamery i skrzyżowania
+Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-102-080 --context --refresh-restrictions
