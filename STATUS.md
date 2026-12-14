@@ -7616,3 +7616,6 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 
 ## podlaskie-093-065 — Prywatny staging, 12 SHA zgodnych
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-093-065
+
+## podlaskie-093-065 — Ingest 1, zaakceptowany indeks offline
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-093-065 --offline-index
