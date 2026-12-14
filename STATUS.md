@@ -7631,3 +7631,6 @@ Dalej: pwsh artifacts/codex-petla-maczka-s25/check.ps1 isolated
 
 Maczka. Sama korekta wysokości przy wyłączonym filtrze C-9 daje EditMode 7 PASS, 0 FAIL, 75 pominiętych.
 Dalej: pwsh artifacts/codex-petla-maczka-s25/check.ps1 after
+
+Maczka. Finalny import Win64 i EditMode 7 PASS, 0 FAIL, 75 pominiętych. Obejrzano High clear i overcast, heavy zwolniony. Raport artifacts/codex-petla-maczka-s25/WYNIKI.md.
+Dalej dla lidera po integracji i pod heavy: pwsh scripts/import-region.ps1 -Region bialystok-maczka -MaterialTier High -BuildTarget Win64 -CityBudget B (Python przez wgpy.cmd)
