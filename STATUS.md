@@ -7511,3 +7511,5 @@ Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-regi
 woj-s25 — PRG zgodny z 5065 polami Podlasia, indeks trzech województw. Dalej → Get-FileHash artifacts/codex-woj-warminsko-plan-s25/*.pbf
 
 woj-s25 — Mapy OSM, etapy pól i 77 zaliczonych testów. Dalej → Import-Csv artifacts/codex-woj-warminsko-plan-s25/indeks.csv | Group-Object pierwszy
+
+woj-s25 — Raport kosztów i kolejność korytarzy po Podlasiu. Dalej → Get-Content artifacts/codex-woj-warminsko-plan-s25/WYNIKI.md
