@@ -7663,3 +7663,6 @@ Ponowny pomiar na 630a7da82 po aktualizacji z main — 77/77 testów GIS zaliczo
 
 ## podlaskie-092-060 — ADR 0456, prywatny staging 12 SHA OK, generated nie istnieje
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-092-060
+
+## podlaskie-092-060 — build_region offline OK 98 s, ingest wskazał indeks offline
+Dalej: Get-Content Data/Regions/podlaskie-092-060/region.yaml
