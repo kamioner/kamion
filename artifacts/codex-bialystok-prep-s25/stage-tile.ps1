@@ -177,7 +177,18 @@ $records = @(
         }
     }
     foreach ($package in $packages) {
-        $files = (Read-Manifest "gugik-$($package.paczka)-$($package.teryt)").files
+        $expectedId = "gugik-$($package.paczka)-$($package.teryt)"
+        $manifest = Read-Manifest $expectedId
+        $actualId = $null
+        if ($null -ne $manifest -and $manifest.PSObject.Properties['id']) {
+            $actualId = $manifest.id
+        }
+        if ($actualId -isnot [string] -or $actualId -cne $expectedId) {
+            if ($null -eq $actualId) { $actualId = '<brak>' }
+            elseif ($actualId -isnot [string]) { $actualId = ConvertTo-Json -InputObject $actualId -Compress }
+            throw "$($Region): oczekiwano id=$expectedId, odczytano id=$actualId"
+        }
+        $files = $manifest.files
         if (!$files) { throw "Pusta paczka $($package.paczka) $($package.teryt)." }
         $files
     }
