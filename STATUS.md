@@ -7544,3 +7544,6 @@ Dalej: Get-Content Data/Regions/podlaskie-106-092/roads.graph.json -First 20
 
 podlaskie-106-092 --check-route OK 24 węzły, 4 kamery i 3 kontrole.
 Dalej po Acquire heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-106-092 --context --refresh-restrictions
+
+podlaskie-106-092 build_world 859 s, eksport i QA, pytest 75 OK 2 skip.
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-106-092-s25/obs.log'
