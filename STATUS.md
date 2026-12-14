@@ -7605,3 +7605,6 @@ Następnie: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m 
 
 tile-podlaskie-095-099-s25 — 75 testów OK, 2 pominięte, szwy UTF8 E 5 N 7
 Następnie: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/tile-podlaskie-095-099-s25/audit.py
+
+tile-podlaskie-095-099-s25 — ADR 0421, 590 centroidów BDOT, S19 proponowana i zamknięta, odbiór kontekstowy oczekuje
+Następnie: Get-Content artifacts/tile-podlaskie-095-099-s25/WYNIKI.md
