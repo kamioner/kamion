@@ -7582,3 +7582,5 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 0406 Staging i SHA. Dalej wgpy.cmd tools/worldgen/build_region.py --region podlaskie-070-090 --offline-index
 
 0406 Ingest offline i build_region 349 obiektów. Dalej Get-Content Data/Regions/podlaskie-070-090/roads.graph.json
+
+0406 Trasa E-S, kamery obu jezdni i wloty. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-070-090-s25
