@@ -7571,3 +7571,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 
 podlaskie-102-084 | Ingest offline i build_region
 Dalej: Get-Content Data/Regions/podlaskie-102-084/region.yaml
+
+podlaskie-102-084 | Dwie próby tras S19 i punkty QA
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-102-084 --context --refresh-restrictions

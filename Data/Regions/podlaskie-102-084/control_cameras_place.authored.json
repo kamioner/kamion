@@ -1,0 +1,54 @@
+{
+  "provenance": "authored_override ADR 0404 WORKING_VALUE",
+  "schema": "truck-sim-pl/place-cameras/1",
+  "cameras": [
+    {
+      "id": "southbound",
+      "heading_deg": 215,
+      "fov_deg": 60,
+      "note": "S19 ADR 0404",
+      "eye_m": 2.5,
+      "pitch_deg": 0,
+      "pos_en": [
+        84.36699999996927,
+        973.2360000000335
+      ]
+    },
+    {
+      "id": "northbound",
+      "heading_deg": 15,
+      "fov_deg": 60,
+      "note": "S19 ADR 0404",
+      "eye_m": 2.5,
+      "pitch_deg": 0,
+      "pos_en": [
+        -981.6909999999916,
+        -1002.7049999999581
+      ]
+    },
+    {
+      "id": "crossing",
+      "heading_deg": 215,
+      "fov_deg": 60,
+      "note": "S19 ADR 0404",
+      "eye_m": 2.5,
+      "pitch_deg": 0,
+      "pos_en": [
+        -161.9320000000298,
+        611.3490000000456
+      ]
+    },
+    {
+      "id": "exit-north",
+      "heading_deg": 33,
+      "fov_deg": 60,
+      "note": "S19 ADR 0404",
+      "eye_m": 2.5,
+      "pitch_deg": 0,
+      "pos_en": [
+        78.48300000000745,
+        939.6750000000466
+      ]
+    }
+  ]
+}
