@@ -1,0 +1,54 @@
+{
+  "cameras": [
+    {
+      "id": "north",
+      "fov_deg": 65,
+      "pos_en": [
+        -783.714,
+        1024.0
+      ],
+      "pitch_deg": -2,
+      "heading_deg": 188,
+      "note": "S19 N",
+      "eye_m": 1.6
+    },
+    {
+      "id": "west",
+      "fov_deg": 65,
+      "pos_en": [
+        -1024.0,
+        -275.113
+      ],
+      "pitch_deg": -2,
+      "heading_deg": 12,
+      "note": "S19 W",
+      "eye_m": 1.6
+    },
+    {
+      "id": "bridge",
+      "fov_deg": 65,
+      "pos_en": [
+        -934.547,
+        60.358
+      ],
+      "pitch_deg": -2,
+      "heading_deg": 282,
+      "note": "Piliki nad S19",
+      "eye_m": 1.6
+    },
+    {
+      "id": "village",
+      "fov_deg": 65,
+      "pos_en": [
+        659.342,
+        -76.242
+      ],
+      "pitch_deg": -2,
+      "heading_deg": 277,
+      "note": "Piliki",
+      "eye_m": 1.6
+    }
+  ],
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108, framing WORKING_VALUE"
+}
