@@ -7703,3 +7703,4 @@ Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cm
 regen — 11 świeżych eksportów, 308/704 zmienionych High, 95/95, pełny GIS 5350 zaliczonych i 41 błędów. Blokada DK65, regresje DW669 i S8-17.
 Dalej — Get-Content artifacts/codex-regen-generatory-s25/WYNIKI.md
 regen — scalono main. Dalej — git log -1
+regen — dk65-grajewo-09 eksport po 2dce606d8. Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q .s25/tests/gis
