@@ -7581,3 +7581,6 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 
 ## codex-odbior-g16-g18-s25 — 512cfddc1
 Sprawdzono gałąź, reguły i wzór G15. Po kontroli PHONE_RUN i zajęciu heavy następnie wykonaj: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+codex-odbior-g16-g18-s25 — kompilacja OK, EditMode 2130 PASS / 3 FAIL, PlayMode 348 PASS / 33 FAIL. GIS 77 PASS.
+Następnie sprawdź zasoby pojazdu: pwsh scripts/cab-lod0.ps1
