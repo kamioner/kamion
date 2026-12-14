@@ -7656,3 +7656,5 @@ B-514 · 8 przypadków EditMode na sztucznych danych, każdy w obu kolejnościac
 Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
 B-514 · Offline 4/4 obserwacje zgodne, ślad trace.txt. PHONE_RUN nieobecny.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g20-komplet-s25
+B-514 · EditMode nowe 8/8, pełny 2170 zaliczonych, 189 pominiętych, 7 błędów poza kartą. GIS po 77/77. Slot zwolniony. Unity pozostawiło nieśledzony bialystok-antoniuk_route.bytes.meta.
+Dalej: Get-Content -Encoding utf8 C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g20-komplet-s25\WYNIKI.md
