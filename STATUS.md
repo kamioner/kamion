@@ -7544,3 +7544,6 @@ Dalej `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g17-lustra-s25`
 
 ### B-341 Osiem ujęć High po zmianie, próby edytora przeniesione do dowodów
 Dalej `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64`
+
+### B-341 Raport B-341, horyzont R wyżej o 77 px, pełny PlayMode 327 z 402
+Dalej `git diff --stat 158508af9^ HEAD`
