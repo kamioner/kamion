@@ -164,3 +164,22 @@ aside button{height:88px}
 .dolina.mapa .world{height:100%;padding-right:520px}
 .dolina.mapa article{position:absolute;right:18px;top:16px;width:526px;background:var(--bg);padding:26px 34px}
 .dolina.mapa article .row{height:60px}
+.kwit.baza section article{padding-block:20px}
+.kwit.mapa main article{padding-block:28px}
+.dolina.ustawienia article,.zmiana.ustawienia article{padding-block:28px}
+.telefon{width:2400px}
+.telefon .dash{left:865px}
+.telefon .hint,.telefon .load{display:none}
+.telefon .mirror{top:48px}
+.telefon .left{left:64px}
+.telefon .right{right:64px}
+.telefon .wheel{left:78px;bottom:48px;width:394px;height:394px;background:var(--surface);border-radius:100%}
+.telefon .pedals{right:64px;bottom:48px;display:flex;align-items:end;gap:32px}
+.telefon .pedals b,.telefon .shift{background:var(--surface);border-radius:24px;padding:40px;font-size:32px}
+.telefon .pedals b{height:238px;display:grid;place-items:center}
+.telefon .pedals b+b{background:var(--accent);color:var(--onAccent);height:326px;width:160px}
+.telefon .shift{left:522px;bottom:48px}
+.telefon .shift b{color:var(--accent)}
+.telefon .gps{right:548px;bottom:48px;width:370px}
+.telefon .gps h3{font-size:28px}
+.telefon .gps{right:494px}.telefon .dash{left:844px}

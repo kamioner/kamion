@@ -70,3 +70,9 @@ P0 oznacza podstawowy przebieg, P1 uzupełnienia, P2 rezerwę. Priorytet projekt
 |Osiągnięcia|Postęp|cele, stan|filtruj|Brief|2|
 |Sieć|Sesja|uczestnicy, połączenie|dołącz, wyjdź|Brief|2|
 |Województwa|Rozszerzenia|regiony, dostęp|wybierz na mapie|Brief|2|
+|Cel przychodu|Plan firmy|cel PLN, wykonanie|ustaw, zmień|B-425|1|
+|Fracht powrotny|Ograniczenie pustych kursów|oddział, zwroty, marża|porównaj, przyjmij|B-406/419/421|1|
+|Plan wielu odbiorów|Zbiórka mleka|stanowiska, kolejność, chłodnia|dodaj wizytę, zapisz objazd|B-408/414/420/422|1|
+|Rampa boczna|Podjazd pod wiatę|strona, obrys|wybierz stanowisko|B-409|1|
+|Wybór miejsca|Postój i tankowanie|wylot, strona wlewu, maksymalny koszt|wskaż stanowisko|B-407/426/427|1|
+|Rejestr kontrahenta|Powtarzalność kursów|oddziały, daty wizyt|filtruj, pokaż powrót|B-405/423|1|

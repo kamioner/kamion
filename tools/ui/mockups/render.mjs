@@ -15,17 +15,24 @@ await p.route('**/*',route=>{
  return route.fulfill({path:path.join(root,file)})
 })
 const base='http://kamion.local/tools/ui/mockups/'
-for(const id of styles){
+if(!process.argv.includes("--telefon")) for(const id of styles){
  fs.mkdirSync(path.join(out,id),{recursive:true})
  for(const screen of [...screens,"dialog"]){
  await p.goto(base+id+'/index.html?'+screen,{waitUntil:'domcontentloaded'})
  await p.waitForSelector('article,aside',{state:'attached'})
  await p.evaluate(()=>document.fonts.ready)
  const defects=await p.evaluate(()=>[...document.querySelectorAll('body,header,article,main,footer,aside,.row,.title,section,nav,button,small')].filter(e=>e.scrollWidth>e.clientWidth+2||e.scrollHeight>e.clientHeight+2||e.getBoundingClientRect().bottom>1081).map(e=>[e.tagName,e.className,e.scrollHeight-e.clientHeight,e.scrollWidth-e.clientWidth]))
- if(defects.length)console.error(id,screen,JSON.stringify(defects))
+ if(defects.length){console.error(id,screen,JSON.stringify(defects));process.exitCode=1}
  await p.screenshot({path:path.join(out,id,screen+'.png')})
  }
 }
+await p.setViewportSize({width:2400,height:1080})
+await p.goto(base+'puls/index.html?telefon')
+await p.waitForSelector('.wheel')
+await p.evaluate(()=>document.fonts.ready)
+await p.screenshot({path:path.join(out,'puls','telefon.png')})
+if(!process.argv.includes("--telefon")){
+await p.setViewportSize({width:1920,height:1080})
 for(const sky of ['clear','overcast']){
  const color=sky==='clear'?'#d6d6d6':'#606060'
  for(const version of ['przed','po']){
@@ -59,5 +66,5 @@ await p.evaluate(()=>document.body.style.zoom=.5)
 await p.screenshot({path:path.join(out,'mini.png'),fullPage:false})
 await p.setContent('<style>body{margin:0;background:#111;display:grid;grid-template-columns:repeat(2,760px)}img{width:760px}</style>'+['clear-przed','clear-po','overcast-przed','overcast-po',...styles.map(x=>x+'/dialog')].map(f=>'<img src="'+data(f)+'">').join(''))
 await p.screenshot({path:path.join(out,'kontrola.png'),fullPage:true})
-}finally{await browser.close()}
+}}finally{await browser.close()}
 

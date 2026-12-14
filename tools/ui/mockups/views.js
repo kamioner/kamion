@@ -65,7 +65,9 @@ const hud=`<div class="mirror left"></div><div class="mirror right"></div>
 <div class="tele">1 240 obr/min　 R0　 Tempomat wył.　 ${icon('fuel')} 312 l</div>
 <div class="tele">I　8,1 bar　　 II　8,1 bar　　 Praca　02:14</div></article>
 <article class="load">${lab('Kurtyna　 /　12,4 t','box')}${row('Osie','68% limitu')}${bar(68)}${row('Kamera','Zza pojazdu')}</article><div class="hint"><kbd>I</kbd> Zwiń　　Panel</div>`
-document.body.insertAdjacentHTML('beforeend',({dialog:confirmBox,start,baza:base,oferty:market,mapa:world,kwit:receipt,ustawienia:settings,hud})[page])
+const telefon=hud+`<div class="wheel">${svg('360 360','<g stroke="var(--ink)" stroke-width="24" fill="none"><circle cx="180" cy="180" r="151"/><path d="M29 166L180 192 331 166M180 192V331"/></g><circle cx="180" cy="186" r="52" fill="var(--accent)"/><path stroke="var(--accent)" stroke-width="28" d="M160 30h40"/>')}</div><div class="pedals"><b>Hamulec</b><b>Gaz</b></div><div class="shift">R　 N　 <b>D</b></div>`
+if(page==='telefon')document.body.classList.add('hud')
+document.body.insertAdjacentHTML('beforeend',({telefon,dialog:confirmBox,start,baza:base,oferty:market,mapa:world,kwit:receipt,ustawienia:settings,hud})[page])
 }
 render()
 
