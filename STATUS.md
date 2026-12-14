@@ -7574,3 +7574,6 @@ Dalej: Get-Content Data/Regions/podlaskie-102-084/region.yaml
 
 podlaskie-102-084 | Dwie próby tras S19 i punkty QA
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-102-084 --context --refresh-restrictions
+
+podlaskie-102-084 | Świat S19 z kontekstem
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' scripts/export-route.py --region podlaskie-102-084
