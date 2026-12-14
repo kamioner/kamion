@@ -186,6 +186,12 @@ def test_refresh_replaces_stale_derived_fields_and_set(tmp_path, monkeypatch):
     mod = _module()
     path = tmp_path / "region_catalog.json"
     expected = json.loads(CATALOG.read_text(encoding="utf-8"))
+    # Include the city variant when simulating the production catalog layout.
+    path = tmp_path / "game/region_catalog.json"
+    path.parent.mkdir()
+    city = tmp_path / "Data/build_regions.bialystok-full.json"
+    city.parent.mkdir()
+    city.write_bytes((REPO / "Data/build_regions.bialystok-full.json").read_bytes())
     stale = copy.deepcopy(expected)
     stale["regions"][0]["routeLengthM"] = -1
     next(s for s in stale["sets"] if s["name"] == "d67-full")["regions"].append("unknown-region")

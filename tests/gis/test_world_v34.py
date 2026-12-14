@@ -45,13 +45,16 @@ def test_parse_traffic_sign(value, codes):
 
 def test_sign_faces_and_weathering():
     """Every face we draw is a square RGBA texture with transparent corners (rectangular plates of ADR 0268 -
-    signs.RECT - keep the aspect of the plate, long side 512); ageing keeps the alpha, darkens the lower edge more
+    signs.RECT - keep the aspect of the plate, long side 512 except TAXI at 2 px/mm); ageing keeps the alpha, darkens the lower edge more
     than the top and is deterministic."""
     for code in sorted(SG.KNOWN) + ["B-33_70"]:
         shape, im = SG.face(code)
         a = np.asarray(im)
         H, W = a.shape[:2]
-        if code in SG.RECT:
+        if code in SG.TAXI_REVERSE:
+            w, h = SG.SN.D19_D20_MM
+            assert a.shape == (2 * h, 2 * w, 4), code
+        elif code in SG.RECT:
             pw, ph = SG.RECT[code]
             assert a.shape[2] == 4 and max(H, W) == 512 and abs(W / H - pw / ph) < 0.01, (code, a.shape)
         else:

@@ -96,6 +96,8 @@ niż ADR 0218, trasa ≥ 1,5 m od wysepek, nasadzenia w budżecie. `test_truck_a
 - Render kamer ronda i porównanie ze zdjęciem 9 (`visual-critic`) — nie wykonane w chmurze.
 
 ## Czytniki grafu (D27, s23)
+
+`tools/worldgen/qa/dk8_service_section.py` mierzy przekrój na ortofoto regionu C. Identyfikatory krawędzi DK8 i serwisówki odnoszą się do surowego grafu OSM.
 Jedno źródło: `pipeline.effective_graph(region, graph=None, applied=None, stale=None)` — `roads.graph.json` z
 nałożonymi `carriageway_split` (kopia; plik bez zmian), opcjonalne listy `applied` / `stale` do raportu (stale nie
 jest cichy: czytniki wypisują `WARNING`). `carriageway_split.node_aliases(graph)` = {węzeł z pliku → węzeł efektywny}
@@ -137,3 +139,5 @@ knyszyn węzeł ↔ geometria rośnie do **1,73 m na 8 krawędziach pierścienia
 pierścienia z pliku na r OSM 8,65 m; recenzja #169 P2-7). `test_knyszyn_route_graph_has_the_dk65_splits_and_consistent_geometry`
 (próg 1,0 m) czerwony w integracji — OTWARTE (do decyzji lidera: przeniesienie węzłów pierścienia na promień
 z override'u w grafie efektywnym albo próg dla krawędzi pierścienia).
+
+Czytniki szwów S25: tools/worldgen/bialystok_seams.py przebudowuje surowe krawędzie przed podziałem jezdni. scripts/export-bialystok-seams.py sprawdza jedynie obecność pliku grafu.

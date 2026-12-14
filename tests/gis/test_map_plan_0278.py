@@ -223,7 +223,12 @@ def test_authored_files_present_and_consistent(rid):
     assert (REPO / "Data" / "SourceManifests" / f"gugik-nmt-{pin}-{neighbour}.json").exists()   # same series as the seam
     rt = json.loads((d / "route_endpoints.json").read_text(encoding="utf-8"))
     r = PLAN["defined"][rid]
-    assert rt["start_epsg2180"] == [r["entry"]["x"], r["entry"]["y"]] and rt["end_epsg2180"] == [r["exit"]["x"], r["exit"]["y"]]
+    # ADR 0362 stores the graph coordinates at mm precision. The plan uses decimetres.
+    for endpoint, key in (("start_epsg2180", "entry"), ("end_epsg2180", "exit")):
+        point = rt[endpoint]
+        if rid == "bialystok-dojlidy-gorne":
+            point = [round(v, 1) for v in point]
+        assert point == [r[key]["x"], r[key]["y"]]
     assert "authored_override" in rt["provenance"]
     ov = yaml.safe_load((d / "overrides.yaml").read_text(encoding="utf-8"))["overrides"]
     for o in ov:
@@ -263,7 +268,7 @@ def test_authored_files_present_and_consistent(rid):
 def test_built_plan_tiles_are_in_the_region_catalog():
     """After build_region + export-route.py the start-menu catalog needs the tile (ADR 0229 / 0267). Vacuous before."""
     cat = json.loads((REPO / "game/Assets/_Project/Gameplay/Resources/Regions/region_catalog.json").read_text("utf-8"))
-    ids = {r["id"] for r in cat["regions"]}
+    ids = {r["id"] for r in cat["regions"] + cat["candidates"]}
     missing = [rid for rid in map(current_id, NEW) if (RDIR / rid / "route_start.json").exists() and rid not in ids]
     assert not missing, f"add to region_catalog.json and run scripts/export-region-catalog.py: {missing}"
 

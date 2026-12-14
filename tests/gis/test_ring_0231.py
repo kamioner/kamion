@@ -247,7 +247,10 @@ def test_authored_files_present_and_consistent(rid):
             assert {"id", "target", "reason", "confidence", "verify", "set"} <= set(o), (rid, o.get("id"))
         if o["id"] in SEED_OVERRIDE_IDS and not built:
             assert o["confidence"] == "low"                       # nothing measured in these tiles before the ingest
-        assert o["confidence"] in ("low", "medium", "high")
+        if o.get("set", {}).get("seam_z_lock"):
+            assert o["target"]["node"] and o["confidence"] == "WORKING_VALUE (continuity datum from GLB/NMT)"
+        else:
+            assert o["confidence"] in ("low", "medium", "high")
     seed = [o for o in ov if o["id"] in SEED_OVERRIDE_IDS]       # the definition overrides; later ones may target more
     for o in seed:
         assert set(o["target"]["osm_way"]) <= {w["osm_way"] for w in t["through"]["ways"]}

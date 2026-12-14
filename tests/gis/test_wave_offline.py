@@ -108,7 +108,7 @@ def test_terrain_fallback_supplies_only_missing_nodes(tmp_path, monkeypatch):
     meta, z = build_region.build_terrain(region, tmp_path, tmp_path, "primary", fallback_nmt_id="fallback")
     assert z.tolist() == [[101, 202], [103, 104]]
     assert meta["missing_samples"] == 0
-    assert meta["nmt_fallback"] == {"source_manifest": "fallback", "samples": 1, "margin_m": 0}
+    assert meta["nmt_fallback"] == {"source_manifest": "fallback", "samples": 1, "margin_m": 0, "margin_samples": 0}
     assert "nmt_gap_fill" not in meta
 
     fallback.write_text(header + "201 222\n203 204\n", encoding="ascii")

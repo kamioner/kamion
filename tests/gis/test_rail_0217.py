@@ -15,6 +15,7 @@ from conftest import REPO
 REGIONS_DIR = REPO / "Data" / "Regions"
 ENABLED = ["dk65-01", "dk65-02", "dk65-03", "dk65-04", "dw671-tykocin-01"]   # ADR 0217 + 0223: line 38 tiles
 DK65_NORTH_ENABLED = {"dk65-grajewo-07", "dk65-grajewo-08"}
+PLANNED_RAIL = {"dk19-sokolka-09", "dk19-sokolka-21", "s8-zambrow-16", "s8-zambrow-17", "s8-zambrow-18"}
 FORBIDDEN = ("knyszyn", "knyszyn-s", "knyszyn-w", "bialystok-knyszynska", "dk65-06", "dk65-07", "dk65-08",
              "dk65-09", "dk65-10", "dk65-11")
 RAIL_ON_0223 = ("dk65-01", "dk65-02", "dk65-03", "dk65-04", "dw671-tykocin-01")
@@ -25,7 +26,7 @@ def test_stage_is_opt_in():
     import regions
     from streetscape import rail as RL
     on = {r.id for r in regions.REGIONS.values() if r.rail}
-    assert on == set(ENABLED) | DK65_NORTH_ENABLED
+    assert on == set(ENABLED) | DK65_NORTH_ENABLED | PLANNED_RAIL
     assert not any(r.rail for r in regions.REGIONS.values() if r.id in FORBIDDEN)
     for rid in sorted(regions.REGIONS):
         d = REGIONS_DIR / rid
@@ -34,6 +35,9 @@ def test_stage_is_opt_in():
         ry = yaml.safe_load((d / "region.yaml").read_text(encoding="utf-8"))
         if rid in on:
             assert RL.enabled(ry)
+            if rid in PLANNED_RAIL:
+                assert ry["definition_only"] and ry["rail"] == {"enabled": True}
+                continue
             assert ry["rail"]["sources"] == f"Data/Regions/{rid}/generated/rail_sources.json"
             if ry.get("definition_only"):
                 assert rid in DK65_NORTH_ENABLED

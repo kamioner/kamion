@@ -475,6 +475,9 @@ links:
     start_epsg2180: [766731.0, 583237.170879]
     end_epsg2180: [768779.0, 583908.956087]
   - id: dw678-06-to-krywlany
+    # WORKING_VALUE: trailer clears the inside of the bend, QA link_swept_check.
+    swing:
+      - {near_epsg2180: [770812.068, 584407.291], left_m: 0.15, half_m: 24}
     tile: dw678-06
     destination: dw678-to-krywlany
     start_epsg2180: [768779.0, 583908.956087]
@@ -512,12 +515,15 @@ links:
     start_epsg2180: [774923.0, 587261.275]
     end_epsg2180: [775922.328, 589055.0]
   - id: dw669-wiadukt-to-krywlany
+    head_from: link:dw678-01-to-krywlany
     tile: dw669-wiadukt
     destination: dw678-to-krywlany
     start_epsg2180: [775922.328, 589055.0]
     end_epsg2180: [776971.0, 589730.175]
     cut_at_tile: true
   - id: bialystok-krywlany-to-krywlany
+    # WORKING_VALUE: stop on the approach before the narrow section at local EN (-173, 198).
+    stop_epsg2180: [777809.859, 590268.559]
     tile: bialystok-krywlany
     destination: dw678-to-krywlany
     start_epsg2180: [776971.0, 589730.175]

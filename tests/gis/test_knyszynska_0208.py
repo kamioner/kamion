@@ -127,6 +127,9 @@ def test_overrides_are_explained_and_target_existing_edges():
             assert "target" not in o, o["id"]
             continue
         t = o["target"]
+        if "node" in t:
+            assert o["set"]["seam_z_lock"] is True and t["node"] in {n["id"] for n in g["nodes"]}, o["id"]
+            continue
         assert t.get("osm_way") or "edge" in t, o["id"]
         assert all(w in ways for w in t.get("osm_way", [])), o["id"]
         assert "edge" not in t or t["edge"] in edges, o["id"]

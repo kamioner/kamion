@@ -5,28 +5,30 @@ import json
 import subprocess
 import sys
 
-from conftest import REGION_DIR, REGION_ID, REPO, needs_raw
+from conftest import REGION_ID, REPO, needs_raw
 
 
-def _hashes():
+def _hashes(region):
     out = {}
-    for p in sorted(REGION_DIR.iterdir()):
+    for p in sorted(region.iterdir()):
         if p.is_file():
             out[p.name] = hashlib.sha256(p.read_bytes()).hexdigest()
     return out
 
 
-def _build():
-    r = subprocess.run([sys.executable, str(REPO / "tools" / "worldgen" / "build_region.py"), "--region", REGION_ID],
+def _build(root):
+    r = subprocess.run([sys.executable, str(REPO / "tools" / "worldgen" / "build_region.py"), "--region", REGION_ID,
+                        "--output-root", str(root)],
                        cwd=REPO, capture_output=True, text=True, timeout=900)
     assert r.returncode == 0, r.stdout + r.stderr
-    return json.loads((REGION_DIR / "build_manifest.json").read_text(encoding="utf-8"))["sha256"]
+    return json.loads((root / "Data/Regions" / REGION_ID / "build_manifest.json").read_text(encoding="utf-8"))["sha256"]
 
 
 @needs_raw
-def test_build_twice_same_hashes():
-    m1, f1 = _build(), _hashes()
-    m2, f2 = _build(), _hashes()
+def test_build_twice_same_hashes(tmp_path):
+    region = tmp_path / "Data/Regions" / REGION_ID
+    m1, f1 = _build(tmp_path), _hashes(region)
+    m2, f2 = _build(tmp_path), _hashes(region)
     assert m1 == m2
     assert f1 == f2
 

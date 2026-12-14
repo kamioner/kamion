@@ -1,5 +1,11 @@
 # ADR 0374
 overrides:
+  - id: bialystok-bacieczki-polnoc-weathering-s24
+    kind: facade_rules
+    roof_weathering: true
+    reason: Apply the city roof weathering policy (ADR 0238, 0348).
+    confidence: high
+    verify: High clear and overcast after import
   - id: lodowa-oddzielne-skrzyzowania
     target: {node: n2178985542}
     reason: >-

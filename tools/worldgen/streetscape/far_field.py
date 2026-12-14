@@ -50,6 +50,7 @@ from streetscape import forest_hlod as FH  # noqa: E402
 from streetscape import materials as SM    # noqa: E402
 
 REPO = pipeline.REPO
+OUTPUT_ROOT = None  # optional isolated build, keep GIS inputs under REPO
 RING_MAX_M = 4200.0
 APRON_EASE_M = 600.0
 FORESHORTEN_FREE_M = 140.0
@@ -741,7 +742,7 @@ def extract_ring_gis(region_id: str, ox: float, oy: float, half: float = 1024.0)
     if region_buildings.exists():
         sources_sha["region/buildings.geojson"] = _sha256(region_buildings)
 
-    cache_path = REPO / "Data" / "raw" / "derived" / region_id / "world" / "far_field_gis_cache.json"
+    cache_path = (OUTPUT_ROOT or REPO) / "Data" / "raw" / "derived" / region_id / "world" / "far_field_gis_cache.json"
     if cache_path.exists():
         try:
             cached = json.loads(cache_path.read_text(encoding="utf-8"))
@@ -3077,7 +3078,7 @@ def build_far_field(region_id: str, out_root: Path | None = None) -> dict:
     apron_path.write_text(json.dumps(apron_json, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
 
     # Write SourceManifest in Data/SourceManifests/
-    manifest_dir = REPO / "Data" / "SourceManifests"
+    manifest_dir = (OUTPUT_ROOT or REPO) / "Data" / "SourceManifests"
     manifest_dir.mkdir(parents=True, exist_ok=True)
     appearance_policy = {
         "schema": "far-field-appearance/2",
@@ -3165,7 +3166,7 @@ def build_far_field(region_id: str, out_root: Path | None = None) -> dict:
         "building_height_sources": gis["building_height_sources"],
         "tiers": qa_tiers,
     }
-    gen_dir = pipeline.REGIONS / region_id / "generated"
+    gen_dir = (OUTPUT_ROOT / "Data/Regions" if OUTPUT_ROOT else pipeline.REGIONS) / region_id / "generated"
     gen_dir.mkdir(parents=True, exist_ok=True)
     (gen_dir / "far_field_qa.json").write_text(
         json.dumps(qa_report, ensure_ascii=False, indent=2, sort_keys=True) + "\n",

@@ -265,6 +265,7 @@ def main() -> None:
     ap.add_argument("--region", required=True)
     ap.add_argument("--skip-ortho", action="store_true")
     ap.add_argument("--offline-index", action="store_true", help="use accepted regional datasets and check the 32 m plan margin")
+    ap.add_argument("--output-root", type=Path, help="Separate output tree for region files and derived products")
     a = ap.parse_args()
     if a.offline_index:
         os.environ["KAMION_OFFLINE"] = "1"
@@ -276,8 +277,9 @@ def main() -> None:
         extra = tuple(c for c in powiaty_for_bbox(region.bbox) if c not in region.powiaty)
         if extra:
             region = replace(region, teryt_powiat_extra=(*region.teryt_powiat_extra, *extra))
-    out_dir = REGIONS_DIR / region.id
-    raw_dir = DERIVED / region.id
+    derived = a.output_root / "Data/raw/derived" if a.output_root else DERIVED
+    out_dir = (a.output_root / "Data/Regions" if a.output_root else REGIONS_DIR) / region.id
+    raw_dir = derived / region.id
     out_dir.mkdir(parents=True, exist_ok=True)
     t = region.teryt_powiat
     tile = shapely.box(*region.bbox)
@@ -357,7 +359,7 @@ def main() -> None:
     print("[build] buildings")
     bubd = pyogrio.read_dataframe(extract_from_zip(bdot_zip, "__OT_BUBD_A.gpkg", gpkg_dir),
                                   bbox=tuple(region.bbox))
-    cache = DERIVED / "cache"
+    cache = derived / "cache"
     l1m, l2m = load_manifest(f"gugik-lod1-2024-{t}"), load_manifest(f"gugik-lod2-2017-{t}")
     lod1 = bld.cached_citygml(REPO_ROOT / l1m["files"][0]["local_path"], region.bbox, 1, cache, l1m["files"][0]["sha256"])
     lod2 = bld.cached_citygml(REPO_ROOT / l2m["files"][0]["local_path"], region.bbox, 2, cache, l2m["files"][0]["sha256"])

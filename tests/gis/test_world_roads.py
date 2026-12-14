@@ -9,60 +9,16 @@ from __future__ import annotations
 import hashlib
 import json
 import struct
+import shutil
 
 import numpy as np
 from scipy import ndimage
 import pytest
 
-from conftest import REGION_DIR, REGION_ID, REPO
+from conftest import road_reference, REGION_DIR, REGION_ID, REPO
 
 HEIGHTMAP = REPO / "Data" / "raw" / "derived" / REGION_ID / "heightmap_2049.r16"
 needs_heightmap = pytest.mark.skipif(not HEIGHTMAP.exists(), reason="heightmap not built (Data/raw is gitignored)")
-
-
-# Files build_world.build() writes even with out_root redirected (test-hygiene-s24): the region's generated/*.json and
-# landmark specs (git), the far-field source manifest, the authored landmark assets and the far-field GIS cache. The
-# cache lives in Data/raw/derived, a junction to the MAIN checkout in agent worktrees: an unguarded run in a worktree
-# rewrote main's data (and could race the lead's tile rebuild). The fixture snapshots them and undoes the build's writes.
-def _side_effect_paths():
-    return [REGION_DIR, REPO / "Data" / "SourceManifests" / f"{REGION_ID}-far-field.manifest.json",
-            REPO / "art-source" / "world" / "landmarks",
-            REPO / "Data" / "raw" / "derived" / REGION_ID / "world" / "far_field_gis_cache.json"]
-
-
-def _snapshot():
-    snap = {}
-    for root in _side_effect_paths():
-        files = [root] if root.is_file() else (sorted(p for p in root.rglob("*") if p.is_file()) if root.is_dir() else [])
-        for f in files:
-            snap[f] = f.read_bytes()
-    return snap
-
-
-def _restore(before, after_build):
-    """Restore files the build changed and delete files it created. A file whose content differs from what the build
-    left (another process wrote it during the session) is kept and reported, never clobbered."""
-    now = _snapshot()
-    kept = []
-    for f, data in now.items():
-        if before.get(f) == data:
-            continue
-        if after_build.get(f) != data:
-            kept.append(str(f))
-        elif f in before:
-            f.write_bytes(before[f])
-        else:
-            f.unlink()
-    for f, data in before.items():
-        if f in now:
-            continue
-        if f in after_build:
-            kept.append(str(f) + " (deleted by another process)")
-        else:   # the build deleted it
-            f.parent.mkdir(parents=True, exist_ok=True)
-            f.write_bytes(data)
-    if kept:
-        print("[test_world_roads] changed by another process during the session, left as is:", *kept, sep="\n  ")
 
 
 PROFILE_KMAX_TOL = 1.002   # = roads.profile.bounded_curvature_fit acceptance (k > kmax * 1.002 is 'bad')
@@ -76,24 +32,38 @@ def world(tmp_path_factory):
     out = tmp_path_factory.mktemp("world")
     # build() rewrites generated/*.json: keep the manifest of the earlier CLI run for test_export_is_deterministic
     mp = REGION_DIR / "generated" / "world_manifest.json"
-    before = json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else None
-    snap = _snapshot()
-    try:
-        # Session fixtures run before module-level generated_world selection.
-        # Compare the CLI build with the same D94 cross-sections, regardless
-        # of the measured baseline used by unrelated session fixtures.
-        from roads import standards as S
-        with pytest.MonkeyPatch.context() as patch:
-            patch.setattr(S, "GAMEPLAY_LANE_WIDEN_M", S.GAMEPLAY_LANE_WIDEN_DEFAULT_M)
-            w, manifest, qa = build_world.build(REGION_ID, out_root=out, verbose=False)
-    except BaseException:
-        _restore(snap, _snapshot())
-        raise
-    after_build = _snapshot()
-    try:
-        yield {"w": w, "manifest": manifest, "qa": qa, "out": out, "manifest_before": before}
-    finally:
-        _restore(snap, after_build)
+    before = json.loads(road_reference(mp).read_text(encoding="utf-8")) if mp.exists() else None
+    from roads import standards
+    from streetscape import far_field, hero_bridge, hero_building, hero_depot
+
+    # Blender derives its output directory from the script location. Copy the
+    # scripts as well as assets so a stale spec never rebuilds in the checkout.
+    root = tmp_path_factory.mktemp("isolated")
+    for rel in ("art-source/world/landmarks", "tools/blender/world/landmarks",
+                "art-source/world/materials/fire_station", "art-source/world/textures"):
+        if (REPO / rel).is_dir():
+            shutil.copytree(REPO / rel, root / rel)
+    for src in (REGION_DIR / "viaduct_underdeck.json",
+                REPO / "Data/raw/derived" / REGION_ID / "world/far_field_gis_cache.json"):
+        if src.exists():
+            dest = root / src.relative_to(REPO)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dest)
+
+    with pytest.MonkeyPatch.context() as patch:
+        from navgraph import build_route_graph
+        patch.setattr(build_route_graph, "OUT_DIR", str(root / "nav"))
+        patch.setattr(standards, "GAMEPLAY_LANE_WIDEN_M", standards.GAMEPLAY_LANE_WIDEN_DEFAULT_M)
+        for mod in (build_world, far_field):
+            patch.setattr(mod, "OUTPUT_ROOT", root)
+        for mod in (hero_bridge, hero_building, hero_depot):
+            patch.setattr(mod, "REPO", root)
+        for mod in (hero_bridge, hero_depot):
+            patch.setattr(mod, "BLENDER_SCRIPT", root / mod.BLENDER_SCRIPT.relative_to(REPO))
+        patch.setattr(hero_building, "BLENDER_SCRIPTS",
+                      {k: root / v.relative_to(REPO) for k, v in hero_building.BLENDER_SCRIPTS.items()})
+        w, manifest, qa = build_world.build(REGION_ID, out_root=out, verbose=False)
+    return {"w": w, "manifest": manifest, "qa": qa, "out": out, "manifest_before": before}
 
 
 def q(p):
