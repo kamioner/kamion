@@ -7631,3 +7631,6 @@ Dalej: Get-Content artifacts/tile-podlaskie-096-068-s25/ES.log,artifacts/tile-po
 
 0444 ADR 0444, po filtrze dostępu zero z dwóch przejazdów
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B artifacts/tile-podlaskie-096-068-s25/filter.py
+
+0444 Raport i dowody QA, odbiór playera oczekuje
+Dalej: Get-Content artifacts/tile-podlaskie-096-068-s25/WYNIKI.md
