@@ -7547,3 +7547,5 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 - 2026-12-14 podlaskie-103-086 ADR 0401 Uzupełniono staging po braku lod_policy w pierwszym checku. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-086-s25
 
 - 2026-12-14 podlaskie-103-086 ADR 0401 check-route OK. Dalej w slocie wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-103-086 --context --refresh-restrictions
+
+- 2026-12-14 podlaskie-103-086 ADR 0401 Świat i eksport DK19. Dalej wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-103-086
