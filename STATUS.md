@@ -7651,3 +7651,6 @@ Dalej: Get-Content -Encoding utf8 artifacts/codex-game-triage20-s25/WYNIKI.md
 
 B-512: AMT sprawdza |v| < 1 m/s, bootstrap zapamiętuje odrzucony kierunek. Brak pełnego testu D/R.
 Następnie: Get-Content game/Assets/_Project/Input/HShifterMapper.cs
+
+B-512: DirectionRequest przyjmuje zbocze i próg w m/s, nie buforuje żądania. N pozostaje dostępne.
+Następnie: Get-Content game/Assets/_Project/Tests/EditMode/PcWheelInputTests.cs
