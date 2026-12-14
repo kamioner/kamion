@@ -7538,3 +7538,6 @@ Dalej `rg MirrorYawOut game/Assets/_Project/Input`
 
 ### B-341 Dwa zestawy kątów, migracja osi i wybór według Amt.Gear
 Dalej `rg ForceState game/Assets/_Project/Vehicle/Physics/Components/AmtController.cs`
+
+### B-341 PlayMode 2 z 2, migracja, D–R–D, luz i granice
+Dalej `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g17-lustra-s25`
