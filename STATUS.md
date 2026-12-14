@@ -7598,3 +7598,7 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-10
 ## tile-podlaskie-100-076-s25
 Świat prywatny, KRTG i eksport 1110 punktów, 4 uskoki terenu.
 Dalej: Set-Location D:\kamion-wt\tile-podlaskie-100-076-s25\artifacts\tile-podlaskie-100-076-s25/private
+
+## tile-podlaskie-100-076-s25
+QA GIS i szwy N/S 8 dróg bez FAIL, 1 próbka N poza bbox, 48 centroidów.
+Dalej: Get-Content D:\kamion-wt\tile-podlaskie-100-076-s25\artifacts\tile-podlaskie-100-076-s25/reverse.log
