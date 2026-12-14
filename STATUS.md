@@ -7631,3 +7631,5 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 0439 podlaskie-098-071 — Diagnostyka przejazdu. Dalej `wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py`
 
 0439 podlaskie-098-071 — 75 testów OK 2 pominięte. KRTG potwierdza zakaz na S19. Dalej `Get-Content C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-098-071-s25/flags.log`
+
+0439 podlaskie-098-071 — ADR 0439 i raport. Odbiór playera oczekuje. Dalej `Get-Content C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-098-071-s25/WYNIKI.md`
