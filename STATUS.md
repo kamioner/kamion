@@ -7602,3 +7602,6 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd a
 
 ### podlaskie-101-078 — ADR 0429, potwierdzono balustrady obu portali na obu jezdniach
 Następnie: Get-Content artifacts/tile-podlaskie-101-078-s25/obstacles_reverse.json
+
+### podlaskie-101-078 — Raport i dowody przekazane, odbiór wizualny i Win64 oczekują
+Następnie: Get-Content 'C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-101-078-s25/WYNIKI.md'
