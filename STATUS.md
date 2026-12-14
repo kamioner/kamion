@@ -7502,3 +7502,7 @@ Po konwersji xy na tablicę powtórzyć: `cmd /c C:\Users\matma\Documents\Claude
 ## codex-beam-bridge-fix-s25 — poprawka
 _rail_approaches normalizuje xy przed odejmowaniem. Oba warianty PASS, 87/87 testów offline. Bez regeneracji i Unity.
 Lider po integracji przed regeneracją DK65: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-beam-bridge-fix-s25`
+
+## codex-game-triage16-s25
+Przygotowano 15 kart. B-307, B-309 i B-312 ujęte jako pierwsze kroki zależnych kart.
+Następnie `Get-Content artifacts/codex-game-triage16-s25/zadania/*.md | Select-String '^- ' | Group-Object | Where-Object Count -gt 1`
