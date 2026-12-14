@@ -7547,3 +7547,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' tool
 
 ## tile-podlaskie-102-085-s25 — ADR 0403, oba kierunki i orto, Deniski 407, Ploski 0
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-102-085 --context --refresh-restrictions
+
+## tile-podlaskie-102-085-s25 — check-route OK 24 węzły
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-102-085-s25
