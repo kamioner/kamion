@@ -7621,3 +7621,6 @@ Dalej: Get-ChildItem artifacts/codex-podlasie-karty3-s25/zadania/*/task.md | Mea
 ### codex-podlasie-karty3-s25 — odbiór dokumentacji
 160 unikalnych pól, 80/80 odnośników, 305/305 godeł zgodnych z CSV. ADR przydziela lider.
 Dalej: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md
+
+B-443: StreamingPolicy chroni osie, odracza opcjonalne kafle i zwalnia je przed drogą.
+Dalej: git diff --check po dodaniu Wave19SceneryPressureTests.cs

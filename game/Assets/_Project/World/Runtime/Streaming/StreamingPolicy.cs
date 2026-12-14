@@ -148,6 +148,16 @@ namespace Game.World.Streaming
         readonly double[] m_Score;      // distance used for ordering (min of point and look-ahead distance)
         readonly double[] m_Dist;       // distance from the vehicle to the tile rectangle
         readonly bool[] m_Wanted;
+        readonly bool[] m_Scenery;
+
+        /// <summary>Optional live sample from this graph. Update before Decide.</summary>
+        public AxleResidency Axles { get; set; }
+
+        /// <summary>Opt in only for optional scenery tiles. Ordinary road tiles retain their budget exception.</summary>
+        public void SetScenery(int tile, bool optional = true) => m_Scenery[tile] = optional;
+
+        bool Optional(int tile) => m_Scenery[tile] && tile != Current && tile != Pinned
+            && Axles?.IsProtected(tile) != true;
         readonly bool[] m_Unavailable;  // tile scene not in this build: never wanted (its seam stays closed)
         readonly int[] m_Order;         // candidate indices sorted by score
 
@@ -169,6 +179,7 @@ namespace Game.World.Streaming
             m_Score = new double[n];
             m_Dist = new double[n];
             m_Wanted = new bool[n];
+            m_Scenery = new bool[n];
             m_Unavailable = new bool[n];
             m_Order = new int[n];
         }
@@ -266,6 +277,16 @@ namespace Game.World.Streaming
                 }
             }
 
+            // Occupied tiles can be outside the current neighbourhood (e.g. a long trailer).
+            for (int i = 0; i < n; i++)
+            {
+                if (!m_Unavailable[i] && Axles?.IsProtected(i) == true)
+                {
+                    m_Wanted[i] = true;
+                    if (i != cur) m_Score[i] = -0.5;
+                }
+                else if (Optional(i)) m_Score[i] += loadR + 1; // wanted scores are bounded by loadR
+            }
             int count = 0;
             // 1. Unload resident tiles that are far behind (beyond the hysteresis band). Never the current tile.
             for (int i = 0; i < n && count < output.Length; i++)
@@ -302,13 +323,19 @@ namespace Game.World.Streaming
                 if (count < output.Length) { output[count++] = new StreamCommand { op = StreamOp.Load, tile = best }; m_State[best] = TileState.Loading; }
                 return count;
             }
-            // 3. Make room: evict the farthest resident tile in the hysteresis band (not wanted, not current).
+            // Retry wanted scenery on later decisions, without taking a road slot or its overshoot.
+            if (Optional(best))
+            {
+                BudgetBlocked = true;
+                return count;
+            }
+            // 3. Evict optional scenery first, then unwanted tiles in the hysteresis band.
             int evict = -1;
             for (int i = 0; i < n; i++)
             {
-                if (i == cur || i == Pinned || m_Wanted[i]) continue;
+                if (i == cur || i == Pinned || (m_Wanted[i] && !Optional(i))) continue;
                 if (m_State[i] != TileState.Ready) continue;
-                if (evict < 0 || m_Dist[i] > m_Dist[evict]) evict = i;
+                if (evict < 0 || (Optional(i) != Optional(evict) ? Optional(i) : m_Dist[i] > m_Dist[evict])) evict = i;
             }
             if (evict >= 0)
             {
