@@ -7559,3 +7559,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-10
 
 ### 105-094 świat i eksport 2261 m
 Dalej: wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-105-094
+
+### 105-094 QA GIS 0 kolizji próbka poza S ostrzeżenie W
+Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
