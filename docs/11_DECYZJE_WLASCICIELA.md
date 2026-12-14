@@ -208,3 +208,7 @@ Dotyczy BACKLOG-S22 B-322–325 i B-333. Właściciel wybrał „Proste zasady, 
 
 ## D103 — start ruchu ulicznego AI (13.12.2026)
 Zastępuje D101 w zakresie B-334 i B-335 (BACKLOG-S22). Właściciel: „Tak, zacznij ruch AI” — najpierw na scenach testowych (kolumna, ruszanie po zatorze, kolejka do zatoki), bez importu świata. Zaparkowane auta i piesi nadal później.
+
+## D104 — świat generowany w grze z kompaktowych danych (14.12.2026)
+Pytanie lidera: dzisiejszy kafel to ~0,5 GB w playerze (całe Podlasie ~2,5 TB). Czy zlecić projekt i prototyp generowania geometrii w grze z lekkich danych (graf dróg, obrysy budynków, użytkowanie terenu, teren) i wspólnej biblioteki elementów, z celem ~10–20 GB na Podlasie i ~100–200 GB na Polskę? Odpowiedź właściciela: „Tak”.
+Skutek: zlecenie codex-swiat-runtime-s25 (pomiar, ADR formatu, prototyp w Unity, porównanie, plan migracji). Do czasu decyzji po prototypie kafle S/DK i miast powstają obecną metodą; etap domknięcia (wsie, pola, lasy) wstrzymany.
