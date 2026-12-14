@@ -7672,3 +7672,6 @@ Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jo
 ### codex-game-triage21-s25 · odbiór
 GIS 77/77 w 78,74 s. 45 unikalnych ścieżek, 0 kolizji z 58 kartami. Raport obejmuje 20 odroczeń.
 Lider — `Get-Content artifacts/codex-game-triage21-s25/WYNIKI.md -Encoding utf8`, zacznij od B-516 i B-518.
+
+B-535 · 77f0dc670 po odbiorze fal 19/20. Żółty przewód ma filtr 60/100 ms, pilot i komora 150/200 ms, zwolnienie 300 ms na stopień. Brak czasu transportu. WORKING_VALUE długości ze współrzędnych osi względem sworznia.
+Dalej: Get-Content game/Assets/_Project/Vehicle/Physics/Components/Pneumatics.cs
