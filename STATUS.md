@@ -7648,3 +7648,7 @@ Fala 20 · B-501–515 z S24 przepisane na 15 kart g20 po fali 19. Zachowany pre
 Dalej: Get-ChildItem artifacts/codex-game-triage20-s25/zadania/*.md | Select-String '^- '
 Fala 20 · 60 unikalnych ścieżek, 0 kolizji z 58 kartami, GIS 77/77. Raport i kolejność gotowe.
 Dalej: Get-Content -Encoding utf8 artifacts/codex-game-triage20-s25/WYNIKI.md
+
+### B-507 · codex-g20-przebieg-s25
+Przegląd DeliveryFlow i testów. Brak podziału dystansu przy zmianie ładunku.
+Dalej po dodaniu reguły i prób: git diff --cached --check
