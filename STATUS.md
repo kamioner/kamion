@@ -7512,3 +7512,6 @@ cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B artif
 ### Graf roboczy OSM
 DK19 2259,930 m N–S i S–N, 13 węzłów z dojazdami, 16 punktów QA. Koniec 105-095 zgodny do zapisu 0,001 m.
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/tile-podlaskie-105-094-s25/coverage.py
+### Kamery i pokrycie
+4 kamery WORKING_VALUE. 488 ASC i 502 TIF bez pokrycia. Lider musi dostarczyć wpis Region, prywatny staging i przypięte arkusze. Po przygotowaniu:
+& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/ingest.py --region podlaskie-105-094

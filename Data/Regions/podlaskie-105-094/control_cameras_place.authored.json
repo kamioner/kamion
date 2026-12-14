@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override / OSM podlaskie-261108 / local EN relative to 788235 583935 / 20 m WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dk19_s_seam",
+      "pos_en": [
+        -64.474,
+        -1007.52
+      ],
+      "heading_deg": 145.49,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": -2,
+      "note": "OSM way 405331575 / WORKING_VALUE"
+    },
+    {
+      "id": "dk19_s_inside",
+      "pos_en": [
+        -64.474,
+        -1007.52
+      ],
+      "heading_deg": 326.58,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": -2,
+      "note": "OSM way 405331575 / WORKING_VALUE"
+    },
+    {
+      "id": "dk19_n_seam",
+      "pos_en": [
+        -932.165,
+        1004.116
+      ],
+      "heading_deg": 353.82,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": -2,
+      "note": "OSM way 807876230 / WORKING_VALUE"
+    },
+    {
+      "id": "dk19_n_inside",
+      "pos_en": [
+        -932.165,
+        1004.116
+      ],
+      "heading_deg": 173.82,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": -2,
+      "note": "OSM way 807876230 / WORKING_VALUE"
+    }
+  ]
+}
