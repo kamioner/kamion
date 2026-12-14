@@ -7509,3 +7509,4 @@ B-1019 — city_menu odrzuca powtórzone kolumny przed iteracją. Katalog i bud�
 Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-region-catalog.py tests/gis/test_bialystok_full.py
 
 Wysokie Mazowieckie S25 — mapa OSM i rejestr ograniczeń gotowe, PNG obejrzany. Dalej: python photo_tmp.py (przez wgpy.cmd po Retry-After).
+Wysokie Mazowieckie S25 — 16 wariantów tabeli, trzy adresy dostaw, 77 testów GIS zielonych. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd photo_tmp.py
