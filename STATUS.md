@@ -7535,3 +7535,7 @@ B-1027 | Ścisły CSV w city_menu, oba testy przeszły.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-1027 | PASS 128 testów w 157,15 s wraz z budżetami. Dowody w artifacts/codex-b1027-s25/.
 Lider: git diff a35ab4b80~1..codex-b1027-s25
+
+## tile-podlaskie-106-093-s25 • staging
+main już w HEAD. Prywatne wejścia 12/12 SHA OK, odpięty derived, ADR 0391.
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-106-093 --offline-index
