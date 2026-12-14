@@ -7660,3 +7660,4 @@ Po aktualizacji do e61d7d86b sprawdzono numery 1–160 i 160 unikalnych ID. Żad
 
 ### codex-podlasie-karty3-s25 — Podlasie 81–160 — potwierdzenie testów GIS po wznowieniu
 Ponowny pomiar na 630a7da82 po aktualizacji z main — 77/77 testów GIS zaliczonych w 268,23 s. Liczba kart przed i po tym wznowieniu wynosi 80 w zakresie 81–160. Treść kart bez zmian. Lider — przydziel ADR po przeglądzie `Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md -Encoding utf8`.
+n## 0494 podlaskie-076-124 — 15.12 preflight. Rejestr i 4+4 WFS potwierdzone. Junction derived, brak cache w lokalnym prep3. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-076-124 -CacheRoot ./artifacts/tile-podlaskie-076-124-s25/cache -DetachDerived
