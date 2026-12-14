@@ -7510,3 +7510,6 @@ Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-regi
 
 Zambrów S25 — 22 zdjęcia Commons z atrybucją i SHA-256, obejrzano stykówkę.
 Dalej: Get-ChildItem Data/raw/osm,Data/raw/refs/refs-s8-zambrow-12
+
+Zambrów S25 — mapa OSM, 2 odcinki z limitami, 4 cele. Brak hgv w wycinku.
+Dalej: Get-Content research/podlasie/zambrow/limits.csv
