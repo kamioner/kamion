@@ -7624,3 +7624,6 @@ Dalej: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md
 
 B-443: StreamingPolicy chroni osie, odracza opcjonalne kafle i zwalnia je przed drogą.
 Dalej: git diff --check po dodaniu Wave19SceneryPressureTests.cs
+
+B-443: dodano wspólny ślad A/B/D i próbę zwolnienia dekoracji dla naczepy.
+Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (po PHONE_RUN i heavy)
