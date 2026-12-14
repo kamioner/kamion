@@ -7649,3 +7649,4 @@ Dalej: Get-ChildItem artifacts/codex-game-triage20-s25/zadania/*.md | Select-Str
 Fala 20 · 60 unikalnych ścieżek, 0 kolizji z 58 kartami, GIS 77/77. Raport i kolejność gotowe.
 Dalej: Get-Content -Encoding utf8 artifacts/codex-game-triage20-s25/WYNIKI.md
 B-511: brak pokrycia pełnej prognozy w EditMode. RoutePath.S w metrach. Dalej po dodaniu reguły i prób: git diff --cached --check
+B-511: reguła oraz próby w pamięci. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
