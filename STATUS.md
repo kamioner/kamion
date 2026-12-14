@@ -7523,3 +7523,6 @@ WYNIKI.md, mapa, CSV, petla.json i cztery zlecenia w artifacts/codex-petla-tykoc
 ## codex-game-triage17-s25 · selekcja
 45 pozycji, 30 w kartach, 13 czeka, 2 gotowe do opisania.
 Następny krok — rg 'B-341|B-342' docs/owner/BACKLOG-S22.md
+
+Fala 17 · 2 karty, 11 ścieżek, 0 kolizji z 73 ścieżkami fali 16.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
