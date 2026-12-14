@@ -7627,3 +7627,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 S25 | GIS 77/77. sign_post 44/45 poza dw671-tykocin-05. Dowód regions.csv, reimport całej listy.
 Dalej: Get-PSDrive E
+
+S25 | Przygotowano run12.ps1 w dowodach. Baza 326a5ef9fd32, 44 611 424 398 B. Oczekiwanie na E:.
+Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-build12-petla2-s25/run12.ps1 before
