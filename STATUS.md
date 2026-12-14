@@ -7666,3 +7666,6 @@ Dalej: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-076-126
 
 ## ADR 0492 — build_region offline 239 węzłów, 266 krawędzi, 1966 budynków
 Dalej: Get-Content Data/Regions/podlaskie-076-126/region.yaml
+
+## ADR 0492 — DK65 N-S, sześć punktów QA DK65 i DW665
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-076-126-s25
