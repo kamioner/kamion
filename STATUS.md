@@ -7538,3 +7538,6 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 
 ## podlaskie-106-090 ADR 0394
 Staging offline 9 plików po SHA, izolacja w artifacts/podlaskie-106-090. Dalej z kopii: & $w tools/worldgen/build_region.py --region podlaskie-106-090 --offline-index
+
+## podlaskie-106-090 ADR 0394
+Offline build_region: 143 budynki, 6 krawędzi, 8 węzłów. Dalej po zajęciu heavy: & $w tools/worldgen/roads/build_world.py --region podlaskie-106-090 --check-route
