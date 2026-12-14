@@ -7602,3 +7602,6 @@ Dalej: Get-Content artifacts/tile-podlaskie-100-075-s25/route_obstacles.json
 
 tile-podlaskie-100-075-s25 ADR 0433 — Szwy N i W 8 dróg 0 FAIL, Knorydy 489 budynków, przegląd PNG
 Dalej: Get-Content artifacts/tile-podlaskie-100-075-s25/seams.md
+
+tile-podlaskie-100-075-s25 ADR 0433 — ADR 0433, odbiór gracza oczekuje na kontrolę wiaduktu i szwów
+Dalej: git diff --stat 1d84fb6d4 HEAD
