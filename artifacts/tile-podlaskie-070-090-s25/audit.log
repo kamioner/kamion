@@ -1,0 +1,20 @@
+False 64 456560184
+True 64 170356248
+(8192, 8192) BoundingBox(left=715531.0, bottom=574719.0, right=717579.0, top=576767.0)
+Counter({'budynek gospodarczy': 192, 'budynek jednorodzinny': 121, 'yes': 21, 'produkcyjny': 5, 'dom letniskowy': 4, 'siedziba firmy lub firm': 1, 'garaż': 1, 'obiekt handlowo-usługowy': 1, 'stacja transformatorowa': 1, 'sala gimnastyczna': 1, 'outbuilding': 1})
+10003.923
+[(716140.519, 576767.0, 124.61), (715607.036, 576767.0, 112.67), (717579.0, 575110.275, 133.74), (716964.901, 574719.0, 129.38), (716944.032, 574719.0, 129.29), (717579.0, 575123.708, 133.75), (717579.0, 575582.418, 126.68), (717579.0, 574812.678, 131.29), (715531.0, 574950.413, 126.87), (715708.561, 574719.0, 122.18), (715531.0, 574861.617, 127.21), (717579.0, 574948.932, 131.53), (716174.821, 574719.0, 113.28), (716715.809, 574719.0, 126.28), (716735.53, 574719.0, 126.62), (717330.13, 574719.0, 131.16), (717463.493, 574719.0, 131.54), (716410.608, 574719.0, 118.94), (715787.805, 574719.0, 119.64), (715531.0, 575675.97, 124.19)]
+dict_keys(['buildings', 'cycleways', 'field_bales', 'furniture', 'garden_canopies', 'garden_fronts', 'garden_plan', 'garden_trees', 'hero_bridges', 'hero_buildings', 'hero_depots', 'mesh_budget', 'osm_hedges', 'paved_m2_by_material', 'paved_m2_by_source', 'pavements', 'plantings', 'plots', 'region', 'road_clearance', 'schema', 'terrain_soft_floor_lowered_nodes', 'terrain_soft_nodes', 'vegetation'])
+PL.PZGiK.335.BDOT10k.2014__OT_ADMS_P.gpkg 2 [('RODZAJ', [('wieś', 2)])]
+PL.PZGiK.335.BDOT10k.2014__OT_OIKM_P.gpkg 3 [('RODZAJ', [('przystanek autobusowy lub tramwajowy', 3)])]
+PL.PZGiK.335.BDOT10k.2014__OT_OIPR_P.gpkg 86 [('RODZAJ', [('drzewo lub grupa drzew', 76), ('kępa krzewów lub kosodrzewiny', 8), ('mały las', 2)])]
+PL.PZGiK.335.BDOT10k.2014__OT_RTPW_P.gpkg 6 [('RODZAJ', [('punkt wysokościowy w terenie', 6)])]
+PL.PZGiK.335.BDOT10k.2014__OT_BUBD_A.gpkg 327 []
+centroids 318
+PL.PZGiK.335.BDOT10k.2014__OT_BUIT_P.gpkg 3 [('RODZAJ', [('transformator', 3)])]
+PL.PZGiK.335.BDOT10k.2014__OT_BUZT_P.gpkg 5 [('RODZAJ', [('zbiornik', 5)])]
+PL.PZGiK.335.BDOT10k.2014__OT_OIOR_P.gpkg 6 [('RODZAJ', [('figura, kapliczka lub krzyż', 5), ('studnia głębinowa', 1)])]
+PL.PZGiK.335.BDOT10k.2014__OT_BUWT_P.gpkg 1 [('RODZAJ', [('maszt lub wieża telekomunikacyjna', 1)])]
+{'frame_estimate': [{'by_category_high': {'buildings': 23021, 'forest_hlod': 13602, 'furniture': 49409, 'props': 7655, 'roads': 74309, 'terrain': 626874, 'trees_lod0': 438, 'trees_lod1': 2568, 'trees_lod2': 6810, 'water': 12940}, 'by_category_low': {'buildings': 9820, 'forest_hlod': 8643, 'furniture': 7730, 'props': 556, 'roads': 74309, 'terrain': 160729, 'trees_lod1': 136, 'trees_lod2': 3038, 'wa
+190633575 {'highway': 'motorway', 'highway:category:pl': '1', 'highway:class:pl': 'S', 'int_ref': 'E 67', 'lanes': '2', 'maxaxleload': '11.5', 'maxspeed': '120', 'maxspeed:bus': '80', 'maxspeed:hgv': '80', 'maxspeed:trailer': '80', 'oneway': 'yes', 'ref': 'S8', 'shoulder': 'right', 'source': 'GPS', 'source:maxaxleload': 'Dz.U. 2011 nr 222 poz. 1321 Art. 2 pkt. 11', 'source:maxspeed': 'PL:expressway', 'surface': 'asphalt', 'toll:bus': 'yes', 'toll:hgv': 'yes'}
+190633581 {'highway': 'motorway', 'highway:category:pl': '1', 'highway:class:pl': 'S', 'int_ref': 'E 67', 'lanes': '2', 'maxaxleload': '11.5', 'maxspeed': '120', 'maxspeed:bus': '80', 'maxspeed:hgv': '80', 'maxspeed:trailer': '80', 'oneway': 'yes', 'ref': 'S8', 'shoulder': 'right', 'source': 'GPS', 'source:maxaxleload': 'Dz.U. 2011 nr 222 poz. 1321 Art. 2 pkt. 11', 'source:maxspeed': 'PL:expressway', 'surface': 'asphalt', 'toll:bus': 'yes', 'toll:hgv': 'yes'}
