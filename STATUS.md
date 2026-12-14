@@ -7616,3 +7616,4 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 
 ## podlaskie-092-062 ADR 0454
 Sprawdzono gałąź i indeksy. Junction wymagają odpięcia. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-092-062 -DetachDerived -CacheRoot C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep2-s25\cache
+SHA i rozmiary 8 wejść OK. Prywatny staging artifacts/private-092-062. Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/private-092-062/tools/worldgen/build_region.py --region podlaskie-092-062 --offline-index
