@@ -7581,3 +7581,6 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 
 B-319: obecne B-303/304/305/318. Przed zmianą brak wywołań ConfirmUnload w Gameplay poza definicją.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/ManifestLoad.cs
+
+B-319: Rozliczenie rampy i przerwanie po wypłacie, 77 testów GIS zielonych
+Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/Wave16ManifestLoadTests.cs
