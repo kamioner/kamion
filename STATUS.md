@@ -7666,3 +7666,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B t
 
 ## podlaskie-093-057 — Region z indeksu offline, Z 120.37 m
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/qa_report.py --region podlaskie-093-057
+
+## podlaskie-093-057 — DK19 oba kierunki i pięć kamer
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/roads/build_world.py --region podlaskie-093-057 --check-route
