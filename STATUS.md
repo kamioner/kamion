@@ -7513,3 +7513,6 @@ Dalej pod slotem heavy: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High 
 
 B-328 — High przed: clear i overcast, błąd PlaceVehiclesForPreview:300. Dodano samodzielny trening i okna po 3 s WORKING_VALUE.
 Dalej: Get-Content game/Assets/_Project/Gameplay/ClutchExercise.cs
+
+B-328 — dodano 4 przypadki PlayMode i eksport CSV z AMT.
+Dalej pod slotem heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
