@@ -7672,3 +7672,7 @@ Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jo
 ### codex-game-triage21-s25 · odbiór
 GIS 77/77 w 78,74 s. 45 unikalnych ścieżek, 0 kolizji z 58 kartami. Raport obejmuje 20 odroczeń.
 Lider — `Get-Content artifacts/codex-game-triage21-s25/WYNIKI.md -Encoding utf8`, zacznij od B-516 i B-518.
+
+### codex-nav-industrialc-s25 — diagnoza
+56669ba9a zmienia flagi 152–156 z 4 na 32 przy tych samych 550 węzłach i 646 krawędziach. Reach zalicza do tranzytu dojazdy docelowe wbrew ADR 0358.
+Następnie: dotnet test tools/nav-runner/Tests --filter FullyQualifiedName~Region_ManyPairs
