@@ -7648,3 +7648,6 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-te
 
 S25 codex-testy-napraw-s25 — Eksporter czyta plan z PLANS także przy odświeżaniu kopii katalogu. Pierwszy GIS 268/269, Boot po zmianach obejrzano 8 PNG.
 Następny krok: rg ShippedCorridor game/Assets/_Project/Tests
+
+S25 codex-testy-napraw-s25 — Symulacje wydanych scen obejmują 81 regionów bez 25 kandydatów GIS. Progi bez zmian. Pierwszy Unity 4 i 32 FAIL bez prefabów.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-testy-napraw-s25
