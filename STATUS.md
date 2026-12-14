@@ -7593,3 +7593,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-10
 
 tile-podlaskie-102-082-s25 — Świat 713 s, eksport 880 pkt, QA 1 no-surface
 Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+tile-podlaskie-102-082-s25 — Budżety 75 passed 2 skipped 122,33 s
+Dalej: wgpy.cmd artifacts/tile-podlaskie-102-082-s25/pairs.py
