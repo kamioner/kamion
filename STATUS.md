@@ -7500,3 +7500,6 @@ Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts/codex-bialystok-pre
 
 S25 produkty2 staging w artifacts/r, 15+15+16 wejść. stage-private.ps1 przekierowuje Data i zachowuje plan prep.
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty2-s25/stage.log
+
+S25 produkty2 zweryfikowane i skopiowane 1501 derived, 60 JSON, 780 GLB zgodnych z Git.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty2-s25/six.log
