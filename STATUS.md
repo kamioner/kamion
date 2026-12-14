@@ -7660,3 +7660,7 @@ Po aktualizacji do e61d7d86b sprawdzono numery 1–160 i 160 unikalnych ID. Żad
 
 ### codex-podlasie-karty3-s25 — Podlasie 81–160 — potwierdzenie testów GIS po wznowieniu
 Ponowny pomiar na 630a7da82 po aktualizacji z main — 77/77 testów GIS zaliczonych w 268,23 s. Liczba kart przed i po tym wznowieniu wynosi 80 w zakresie 81–160. Treść kart bez zmian. Lider — przydziel ADR po przeglądzie `Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md -Encoding utf8`.
+
+## codex-odbior-g19-g20-s25
+Synchronizacja main bd1ef850f, zakres G19/G20 i traffic 02–04.
+Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-odbior-g19-g20-s25
