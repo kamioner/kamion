@@ -7622,3 +7622,5 @@ B-441 | 6 przypadków EditMode, w tym 4 kombinacje przerwania i obecności pliku
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-441 | GIS 77/77 w 110,11 s. Przed Unity sprawdzenie PHONE_RUN.
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g19-plan-s25
+B-441 | EditMode Win64 6/6 nowych i 9/9 B-414. Całość 2141 zaliczonych, 189 pominiętych, 6 błędów poza kartą. XML i WYNIKI.md w artifacts/codex-g19-plan-s25 oraz artifacts/g19-plan-s25. Slot zwolniony.
+Następny krok lidera — git diff 7c4840901..codex-g19-plan-s25 -- game/Assets/_Project
