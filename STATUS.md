@@ -7616,3 +7616,6 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 
 Maczka S25. NAV staje x=828,4 z=39,3. GLB pomost 134,82 m, wyspa poniżej 129 m. PathFollower bez raycastu. Kolejka heavy 28.
 Dalej: rg -n Collider game/Assets/_Project/World/Import
+
+Maczka. sign_post.col 1 m × sz=2,76. Importer wydłużał do 7,176 m. Naprawa i test EditMode, pozostawiony filtr d8bfc6bc6.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-petla-maczka-s25/probe.py

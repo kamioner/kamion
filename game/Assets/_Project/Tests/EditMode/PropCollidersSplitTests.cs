@@ -23,6 +23,21 @@ namespace Game.Tests
         static Type GlbReaderType => Type.GetType("Game.World.Import.GlbReader, Game.World.Import.Editor", true);
         static Type InstanceImporterType => Type.GetType("Game.World.Import.InstanceImporter, Game.World.Import.Editor", true);
 
+        [Test]
+        public void MaczkaSignBelowViaductUsesInstanceHeightOnlyOnce()
+        {
+            var top = InstanceImporterType.GetMethod("ColliderTop", BindingFlags.Static | BindingFlags.NonPublic);
+            float Height(string proto, float meshTop) =>
+                (float)top.Invoke(null, new object[] { proto, meshTop, 2.6f });
+
+            // instances_7_3, rule:roundabout_island:j:n2648515276. Ignoring tilt
+            // gives the upper bound for the centre of the post cap.
+            float cap = 129.01f + Height("sign_post", 1f) * 2.76f;
+            Assert.That(cap, Is.EqualTo(131.77f).Within(0.001f));
+            Assert.Less(cap, 134.72f);
+            Assert.AreEqual(2.6f, Height("lamp_10m", 0.1f));
+        }
+
         [SetUp]
         public void EmptyScene() => EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
