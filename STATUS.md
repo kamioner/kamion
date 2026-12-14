@@ -7625,3 +7625,7 @@ Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cm
 ## tile-podlaskie-094-065-s25
 build_region offline OK 93,20 s, NMT 2025.
 Dalej — Get-Content Data/Regions/podlaskie-094-065/roads.graph.json -Raw | ConvertFrom-Json
+
+## tile-podlaskie-094-065-s25
+DK19 N-W, 6 odcinków, punkty QA, check-route OK.
+Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-094-065-s25
