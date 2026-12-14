@@ -7580,3 +7580,5 @@ Kontrola 80 kart bez kolizji. Raport i ograniczenia w WYNIKI.md.
 Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md
 
 0406 Staging i SHA. Dalej wgpy.cmd tools/worldgen/build_region.py --region podlaskie-070-090 --offline-index
+
+0406 Ingest offline i build_region 349 obiektów. Dalej Get-Content Data/Regions/podlaskie-070-090/roads.graph.json
