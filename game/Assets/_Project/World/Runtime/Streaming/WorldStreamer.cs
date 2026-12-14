@@ -611,8 +611,8 @@ namespace Game.World.Streaming
         {
             int i = m_Ahead;
             if (i < 0 || Policy.IsUnavailable(i) || Policy.StateOf(i) != TileState.Unloaded ||
-                Policy.ResidentCount() >= settings.maxTiles ||
-                Policy.ResidentMemoryMB() + settings.MemoryOf(Graph.Tiles[i]) > settings.memoryBudgetMB) return;
+                Policy.ResidentCount() + 1 >= settings.maxTiles ||
+                Policy.ResidentMemoryMB() + settings.MemoryOf(Graph.Tiles[i]) >= settings.memoryBudgetMB) return;
             int busy = 0;
             for (int j = 0; j < Graph.Count; j++)
                 if (Policy.StateOf(j) == TileState.Loading || Policy.StateOf(j) == TileState.Activating) busy++;
@@ -644,7 +644,13 @@ namespace Game.World.Streaming
                 else if (m_Axles?.IsProtected(i) == true || (i == m_Ahead && Policy.ResidentCount() < settings.maxTiles &&
                          Policy.ResidentMemoryMB() < settings.memoryBudgetMB))
                     Policy.SetState(i, TileState.Ready); // Decide already marked the tile Unloading.
-                else BeginUnload(m_Tiles[i]);
+                else
+                {
+                    // A budget eviction ends speculative demand until the next visit.
+                    // The ordinary proximity policy can still request this region.
+                    if (i == m_Ahead) m_Ahead = -1;
+                    BeginUnload(m_Tiles[i]);
+                }
             }
             if (n == 0) PrefetchVisit();
             if (n > 0 && Policy.OverBudget)
