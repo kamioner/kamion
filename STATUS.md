@@ -7541,3 +7541,5 @@ Przegląd AMT i prób. Limit z HillStart_6pct_40t_NoRollback przepuszcza wszystk
 Następnie po dodaniu modułu i testów: `git diff --cached --check`.
 Moduł ShiftHunt i 8 przypadków EditMode. Indeks końca od zera, cztery biegi w kolejności, dokładna zgodność pedału.
 Następnie po PHONE_RUN i slocie heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
+B-412 · EditMode 8/8 nowych, ogółem 2017/2208 zaliczonych, 189 pominiętych, 2 błędy PadKeyboardInputTests i TrailerAxleSyncTests. GIS 77/77. Unity utworzyło nieśledzony plik .meta nawigacji, poza commitem.
+Lider — porównać błędy z bazą i zebrać ślad podjazdu. Dowody: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\g18-biegi-s25\WYNIKI.md`.
