@@ -7584,3 +7584,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-100-077 -CacheRoot C:\U
 
 ### tile-podlaskie-100-077-s25 — Staging prywatny 12 SHA OK, derived odpięty, generated brak
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-100-077
+
+### tile-podlaskie-100-077-s25 — Ingest potwierdza indeks offline
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-100-077 --offline-index
