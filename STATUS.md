@@ -7664,3 +7664,5 @@ Ponowny pomiar na 630a7da82 po aktualizacji z main — 77/77 testów GIS zaliczo
 podlaskie-093-059 — Prywatny staging i kontrola SHA. Następnie & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-093-059
 
 podlaskie-093-059 — Ingest zaakceptował indeks offline. Następnie & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-093-059 --offline-index
+
+podlaskie-093-059 — Region z NMT 2025 i ORTO 2024. Następnie Get-Content Data/Regions/podlaskie-093-059/roads.graph.json -First 30
