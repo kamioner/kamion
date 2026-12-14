@@ -139,3 +139,7 @@ Rozmiary logiczne w bajtach. Pominięto junctiony, linki i katalogi wyłączone 
 | Katalog | Bajty |
 |---|---:|
 | D kamion-backup (archive) | 3858118441 |
+
+## Weryfikacja worktree
+
+Na D oba zakończone post12 są niescalone. Na E codex-bialystok-produkty-s25 zawiera źródło junctionu z raportu. Na C scalone 105-094, 105-095 i 106-091 mają prywatne derived. Zachowano do odbioru. Nie usuwano gałęzi ani rejestracji Git. D:/kamion-archive nie istnieje.
