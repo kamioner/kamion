@@ -7631,3 +7631,6 @@ Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g19-
 
 B-438 przed: Boot High clear i overcast, 8 PNG. Unity dodało nieśledzone antoniuk_route.bytes.meta, pozostawiam.
 Dalej: Get-Content game/Assets/_Project/UI/Layout/UiFocus.cs
+
+B-438: MapOffers.Show, osobne pola PLN, ruch i powrót fokusu.
+Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/ActiveCargoMapTests.cs
