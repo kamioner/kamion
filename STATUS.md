@@ -7630,3 +7630,6 @@ Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (po PHONE_RUN
 
 B-443: GIS 77/77. Sprawdzam także ponowną decyzję w trakcie Unloading.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g19-presja-s25
+
+B-443: 3/3, 150→100 MB, 0 braków, EditMode 6 błędów. XML i raport w artifacts/codex-g19-presja-s25.
+Dalej: Get-Content artifacts/codex-g19-presja-s25/WYNIKI.md -Encoding utf8
