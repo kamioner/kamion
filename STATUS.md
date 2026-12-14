@@ -7543,3 +7543,5 @@ B-410: IsClear sprawdza cały zestaw w horyzoncie obserwacji. 12 przypadków Edi
 Poprawiono licznik wzorca (liczył końce pary zamiast aut), wyniki 1/1/0.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-410: budżety 77/77. Następny krok po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+B-410: EditMode Win64 12/12 lokalnych, pełny przebieg 2021 zaliczonych, 189 pominiętych, 2 błędy poza kartą. Slot zwolniony. Raport i XML w artifacts/codex-g18-luka-s25 oraz artifacts/g18-luka-s25 głównego katalogu. Unity pozostawiło nieśledzony .bytes.meta poza commitem.
+Następny krok lidera: git diff 397ff97bf codex-g18-luka-s25 -- game/Assets/_Project
