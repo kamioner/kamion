@@ -7631,3 +7631,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/wo
 
 tile-podlaskie-093-064-s25 QA 2 szwy OK, 75 passed 2 skipped, 2 probki poza polem
 Dalej: Get-Content artifacts/tile-podlaskie-093-064-s25/seams.md
+
+tile-podlaskie-093-064-s25 ADR 0451 i pomiary GIS, odbior Win64 oczekuje
+Dalej: Get-Content artifacts/tile-podlaskie-093-064-s25/WYNIKI.md
