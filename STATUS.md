@@ -7634,3 +7634,6 @@ Dalej: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md
 
 AI-04: TrafficRoute, skierowana trasa lokalna, limity profilu i rewizja.
 NASTĘPNY KROK: Get-Content game/Assets/_Project/Tests/PlayMode/TrafficFixture.cs
+
+AI-04: rozwidlenie seed 10304, no/only i 4 limity. GIS 77/77.
+NASTĘPNY KROK po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
