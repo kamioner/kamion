@@ -7654,3 +7654,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/DeliveryLedger.cs
 
 B-505 · ClientProgress.Remaining i 2 przypadki EditMode w pamięci, po 5 stanów.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-505 · GIS 77/77 PASS w 150,69 s. Po kontroli PHONE_RUN i zajęciu slotu heavy następny krok:
+pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
