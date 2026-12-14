@@ -10,12 +10,16 @@ namespace Game.Controls
         struct Pedal
         {
             readonly AxisControl axis;
+            AxisCalibrator travel;
+            public AxisCalibration Capture() => travel.Covers(.9f)
+                ? travel.ToPedal(travel.Centre, calibration.deadZoneLow, calibration.deadZoneHigh) : null;
             readonly AxisCalibration calibration;
             readonly bool calibrated;
             AutoPedal auto;
 
             public Pedal(InputDevice device, WheelAxisBinding binding, AxisCalibration saved)
             {
+                travel = default;
                 axis = Resolve(device, binding);
                 calibration = saved ?? binding?.calibration ?? new AxisCalibration();
                 calibrated = saved != null || binding?.calibrated == true;
@@ -26,6 +30,8 @@ namespace Game.Controls
             {
                 if (axis == null) return null;
                 float raw = sample(axis);
+                if (!travel.HasSample) travel.MarkCentre(raw);
+                travel.Observe(raw);
                 return calibrated ? WheelAxisMath.Pedal(raw, calibration)
                     : auto.Value(raw, calibration.deadZoneLow, calibration.deadZoneHigh);
             }
@@ -36,7 +42,30 @@ namespace Game.Controls
         readonly WheelProfileSet profiles;
         InputDevice device;
         Pedal throttle, brake, clutch;
-        AxisControl combined;
+        AxisControl combined, steer;
+        AxisCalibrator wheelTravel;
+        WheelDeviceProfile bound;
+        public float? Steering { get; private set; }
+
+        public bool Capture()
+        {
+            if (device == null || !device.added || dirty || !wheelTravel.Covers(bound.steer.expectedSpan)) return false;
+            float centre = sample(steer);
+            float margin = (wheelTravel.Max - wheelTravel.Min) * .3f;
+            if (centre < wheelTravel.Min + margin || centre > wheelTravel.Max - margin) return false;
+            wheelTravel.MarkCentre(centre);
+            var record = settings.CalibrationFor(bound.id) ?? new WheelCalibrationRecord { profileId = bound.id };
+            record.steer = wheelTravel.ToSteering(0);
+            record.hasSteer = true;
+            var gas = throttle.Capture();
+            var service = brake.Capture();
+            var coupling = clutch.Capture();
+            if (combined == null && gas != null) { record.throttle = gas; record.hasThrottle = true; }
+            if (combined == null && service != null) { record.brake = service; record.hasBrake = true; }
+            if (coupling != null) { record.clutch = coupling; record.hasClutch = true; }
+            settings.SetCalibration(record);
+            return true;
+        }
         AxisCalibration combinedCalibration;
         bool dirty = true;
 
@@ -88,6 +117,9 @@ namespace Game.Controls
                 }
                 if (profile == null || (profile.id == "generic") != (pass == 1) || Resolve(d, profile.steer) == null) continue;
                 device = d;
+                steer = Resolve(d, profile.steer);
+                bound = profile;
+                wheelTravel.Reset();
                 var saved = settings.CalibrationFor(profile.id);
                 throttle = new Pedal(d, profile.throttle, saved?.hasThrottle == true ? saved.throttle : null);
                 brake = new Pedal(d, profile.brake, saved?.hasBrake == true ? saved.brake : null);
@@ -102,10 +134,16 @@ namespace Game.Controls
 
         public void Read(out float? gas, out float? serviceBrake, out float? clutchPedal)
         {
-            gas = serviceBrake = clutchPedal = null;
+            Steering = gas = serviceBrake = clutchPedal = null;
             if (!settings.enabled) return;
             if (dirty || (device != null && !device.added)) Bind();
             if (device == null || !device.enabled) return;
+            float raw = sample(steer);
+            wheelTravel.Observe(raw);
+            var stored = settings.CalibrationFor(bound.id);
+            var cal = stored?.hasSteer == true ? stored.steer : bound.steer.calibration;
+            float signed = WheelAxisMath.Steer(raw, cal);
+            Steering = .5f + .5f * Math.Sign(signed) * WheelAxisMath.PedalDeadZones(Math.Abs(signed), settings.centreDead, 0);
             float? Shape(float? value) => value.HasValue ? settings.Shape(value.Value) : (float?)null;
             clutchPedal = Shape(clutch.Read(sample));
             if (combined == null)

@@ -130,13 +130,21 @@ namespace Game.UI
 
         PedalPreview m_Preview;
         WheelSettings m_Wheel;
+        Text m_CaptureLabel;
+        void CaptureWheel()
+        {
+            bool ok = m_Preview?.Capture() == true;
+            if (ok) SaveWheel();
+            m_CaptureLabel.text = ok ? "Zapisano zakresy" : "Obróć do oporu i wyprostuj";
+        }
+
         void SaveWheel()
         {
             m_Wheel.Save();
             m_Preview?.Dispose();
             m_Preview = null;
         }
-        Text m_Gas, m_Brake, m_Clutch;
+        Text m_Gas, m_Brake, m_Clutch, m_SteerPreview;
 
         void OnDisable()
         {
@@ -149,6 +157,7 @@ namespace Game.UI
             if (!m_View.Desktop) return;
             m_Preview ??= new PedalPreview(m_Wheel ??= WheelSettings.Load(), WheelProfiles.LoadDefault());
             m_Preview.Read(out var gas, out var brake, out var clutch);
+            Show(m_SteerPreview, m_Preview.Steering);
             Show(m_Gas, gas);
             Show(m_Brake, brake);
             Show(m_Clutch, clutch);
@@ -233,6 +242,12 @@ namespace Game.UI
                 m_Brake = PedalLabel(content, "Hamulec", left + ColW / 3f, y);
                 m_Clutch = PedalLabel(content, "Sprzęgło", left + 2f * ColW / 3f, y);
                 y += 2f * RowH + 18f;
+                m_SteerPreview = PedalLabel(content, "Skręt (50% = 0)", left, y);
+                var size = new Vector2(ColW * .65f, 64f);
+                var capture = TextButton(content, "Zapisz zakresy i środek", Vector2.zero, size, CaptureWheel);
+                PlaceTop((RectTransform)capture.transform, left + ColW / 3f, y + 24f, size);
+                m_CaptureLabel = capture.GetComponentInChildren<Text>();
+                y += 2f * RowH;
             }
             // ADR 0264: PC keyboard + pad screen first (installed by Game.Gameplay.PcInputBridge). Kept away from the
             // pedals block, which ADR 0265 extends, so the two PRs merge without a conflict.
@@ -269,6 +284,7 @@ namespace Game.UI
                 });
             if (m_View.Desktop)
             {
+                Header(content, "KIEROWNICA USB", left, ref y);
                 var w = m_Wheel ??= WheelSettings.Load();
                 float Range(float v) => v > 0 ? v : 900f;
                 Stepper(content, left, ref y, "Obrót urządzenia", () => F0(Range(w.hardwareRangeDeg)) + "°",

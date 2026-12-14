@@ -21,12 +21,17 @@ namespace Game.Tests
             Assert.AreEqual(profile, input.Profile?.id);
             Assert.AreEqual(900f, input.RangeDeg);
             Assert.AreEqual(0, intent.Throttle);
-            if (!raw) device.Send(128, 0, 255, 255);
-            else if (pid == 0xc262) device.Send(128, 0, 255, 255);
+            if (!raw || pid == 0xc262) device.Send(128, 0, 255, 255);
             else device.Send(128, 255, 255, 0);
             input.Sample(.01f, default, ref intent);
             Assert.Greater(intent.Throttle, .9f);
             Assert.Zero(intent.Brake);
+            Assert.Zero(intent.Clutch);
+            if (!raw || pid == 0xc24f) device.Send(128, 255, 0, 255);
+            else device.Send(128, 255, 255, 0);
+            input.Sample(.01f, default, ref intent);
+            Assert.Greater(intent.Brake, .9f);
+            Assert.Zero(intent.Throttle);
             Assert.Zero(intent.Clutch);
             device.Send(255, 0, 0, 0, 1u << 4);
             input.Sample(.01f, default, ref intent);
@@ -39,6 +44,28 @@ namespace Game.Tests
             intent = default;
             input.Sample(.01f, default, ref intent);
             Assert.AreEqual(SelectorRequest.Reverse, intent.Selector);
+        }
+
+        [Test]
+        public void CaptureAndRestore()
+        {
+            using var device = new SyntheticWheel(0xc24f);
+            var settings = WheelSettings.Defaults();
+            using var preview = new PedalPreview(settings, WheelProfiles.LoadDefault());
+            void Send(byte x, byte pedal)
+            {
+                device.Send(x, pedal, pedal, pedal);
+                preview.Read(out _, out _, out _);
+            }
+            Send(128, 255);
+            Assert.False(preview.Capture());
+            Send(0, 0);
+            Send(255, 255);
+            Send(128, 255);
+            Assert.True(preview.Capture());
+            var record = WheelSettings.FromJson(settings.ToJson()).CalibrationFor("lg-g29");
+            Assert.True(record.hasSteer && record.hasThrottle && record.hasBrake && record.hasClutch);
+            Assert.Zero(WheelAxisMath.Steer(record.steer.rawCentre, record.steer));
         }
 
         [Test]

@@ -7666,3 +7666,5 @@ G29 S25 — Moment osi, opór postojowy, faktura kontaktu i impuls kolizji. Dale
 G29 S25 — Syntetyczne raporty HID, krzywa, moment i pomiar GC. Dalej: `pwsh scripts/test.ps1 -Filter WheelLab`.
 
 G29 S25 — Wariant Z HID, PID PS4, wsteczny G920 i brakująca referencja DrivingLab. Dalej: `rg AxisCalibrator game/Assets/_Project/Input`.
+
+G29 S25 — Podgląd skrętu, zapis kalibracji osi i testy osobnych pedałów. Dalej: `pwsh scripts/test.ps1 -Filter WheelLab`.
