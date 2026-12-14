@@ -7629,3 +7629,7 @@ Następnie: uv run --no-project python artifacts/codex-podlasie-produkty-s25/che
 ### Podlasie – próba E
 105-089 zabezpieczony, 1629 plików, 130 GLB zgodnych z manifestem, usunięto worktree i scaloną gałąź. Delta E +3962298368 B.
 Następnie: uv run --no-project python artifacts/codex-podlasie-produkty-s25/store.py E: D: C: remove
+
+### Magazyn – 12 kafli E
+Wolne C spadło do 1,57 GB. Zabezpieczanie i odzysk miejsca z C przed wznowieniem E/D.
+Następnie: uv run --no-project python artifacts/codex-podlasie-produkty-s25/store.py C: remove
