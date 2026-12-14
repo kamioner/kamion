@@ -7533,3 +7533,5 @@ Lider przed integracją: git diff main...codex-b1025-s25 --stat
 ### codex-g16-kolejka-s25 B-309
 B-334 obecne, brak TruckBayFit i BayQueue na starcie. Dodano test dopasowania wymiarów z łącznym zapasem na każdej osi.
 Dalej — sprawdzić interfejs przed podłączeniem kolejki: `git grep WantsExit -- game/Assets/_Project/Gameplay`
+B-335 — jedna zatoka przyjmuje całą partię zgłoszeń B-334, wybiera najmniejsze pasujące ID, zwalnia tylko dla właściciela.
+Dalej — sprawdzić wzorzec prób: `Get-Content game/Assets/_Project/Tests/PlayMode/Wave16FollowingControllerTests.cs`
