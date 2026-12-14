@@ -7619,3 +7619,4 @@ tile-podlaskie-099-072-s25 35 węzłów 30 krawędzi 13 brył | Get-Content Data
 tile-podlaskie-099-072-s25 QA W-S, S19 access=no, orto i BDOT | wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-099-072 --check-route
 tile-podlaskie-099-072-s25 ADR 0437, brak grafów sąsiadów | pwsh scripts/unity-slot.ps1 -Status -Pool heavy
 tile-podlaskie-099-072-s25 check-route OK 5 węzłów | pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-099-072-s25
+tile-podlaskie-099-072-s25 build_world zob. world.log | wgpy.cmd scripts/export-route.py --region podlaskie-099-072
