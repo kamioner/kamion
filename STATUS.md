@@ -7536,3 +7536,4 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 B-1027 | PASS 128 testów w 157,15 s wraz z budżetami. Dowody w artifacts/codex-b1027-s25/.
 Lider: git diff a35ab4b80~1..codex-b1027-s25
 tile-podlaskie-104-088-s25 | FF 397ff97bf, 12 plików SHA prywatnych | Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-104-088 --help
+tile-podlaskie-104-088-s25 | Ingest offline zaakceptowany | Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-104-088 --offline-index
