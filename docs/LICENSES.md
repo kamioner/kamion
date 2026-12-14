@@ -962,3 +962,5 @@ Siemiatycze — orto0–9 w tym samym rejestrze. Źródło danych Główny Urzą
 
 [Rejestr plików i licencji](../research/podlasie/lomza/attribution.csv). Źródło ortofotografii — Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), [ORTO](https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/). Mapa, ograniczenia i statystyki budynków © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Zdjęcia wyłącznie do analizy poza grą. Nie przenosić identyfikacji firm.
 Fotografie Wikimedia Commons — CC BY 3.0 oraz CC BY-SA 2.5, 3.0 i 4.0 zgodnie z wpisami wm w rejestrze. Miniatury przekodowane do JPEG, zachowują licencje źródłowe.
+### Sejny • referencje s25
+23 fotografie Wikimedia Commons, CC BY i CC BY-SA według [wykazu autorów, stron i licencji](../research/podlasie/sejny/attribution.csv). Tylko research, poza buildem. [Mapa](../artifacts/research-podlasie-sejny-s25/mapa.png) i dane ulic © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
