@@ -7578,3 +7578,6 @@ Następny krok: Get-ChildItem artifacts/codex-podlasie-karty3-s25/zadania -Recur
 
 Kontrola 80 kart bez kolizji. Raport i ograniczenia w WYNIKI.md.
 Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md
+
+## 0426 Staging prywatny 12 SHA OK, derived odpięty
+Dalej wgpy.cmd tools/worldgen/build_region.py --region podlaskie-102-080 --offline-index
