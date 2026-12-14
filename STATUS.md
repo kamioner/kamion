@@ -7686,3 +7686,5 @@ D67 przed rejestracją całego etapu, katalog 188 PASS. EditMode przed korektą 
 Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 EditMode końcowy 2268 PASS 1 FAIL NavRouting 161 pominiętych
 Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+PlayMode 426 PASS 0 FAIL 1 nierozstrzygnięty 37 pominiętych
+Dalej: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Tier High -Lighting clear
