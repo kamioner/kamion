@@ -7587,3 +7587,6 @@ Następnie sprawdź zasoby pojazdu: pwsh scripts/cab-lod0.ps1
 
 codex-odbior-g16-g18-s25 — FBX OK, uruchomiono TruckAssetBuilder i kontrolę Boot przed regeneracją.
 Następnie pod heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+codex-odbior-g16-g18-s25 — 21/21 kart, 162/162 PASS dwukrotnie. Po generatorze EditMode 2 FAIL, PlayMode 3 FAIL i 1 nierozstrzygnięty. Boot 8/8 par AE=0.
+Następnie przeczytaj raport: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g16-g18-s25\WYNIKI.md'
