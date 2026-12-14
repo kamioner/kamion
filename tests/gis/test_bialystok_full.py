@@ -213,7 +213,7 @@ def city_menu(tmp_path):
     sync.__globals__.update(MENU_TEXT=menu, REGIONS=tmp_path, SCENES=tmp_path)
 
     def prepare(rows, header="stage,id,label,description"):
-        menu.write_text(header + "\n" + rows, encoding="utf-8")
+        menu.write_text(header + "\n" + rows, encoding="utf-8", newline="")
         return sync
 
     return prepare
@@ -313,3 +313,22 @@ def test_city_menu_quoted_comma(city_menu):
     cat = dict(regions=[], candidates=[])
     sync(cat, dict(regions=[], candidates=[rid]), [])
     assert cat["candidates"][0]["description"] == "opis,druga czesc"
+
+
+def test_city_menu_unclosed_description(city_menu):
+    rid = "bialystok-bagnowka"
+    sync = city_menu(f'{rid},0,A,"opis\ninny,0,B,tekst\n', header="id,stage,label,description")
+    cat = dict(regions=[], candidates=[{"id": rid}])
+    variant = dict(regions=[], candidates=[rid])
+    with pytest.raises(SystemExit, match=r"menu\.csv: line 2\b.*CSV"):
+        sync(cat, variant, [])
+    assert cat == dict(regions=[], candidates=[{"id": rid}])
+    assert variant == dict(regions=[], candidates=[rid])
+
+
+def test_city_menu_multiline_description(city_menu):
+    rid = "bialystok-bagnowka"
+    sync = city_menu(f'0,{rid},A,"opis,\ndruga czesc"\n0,inny,B,tekst\n')
+    cat = dict(regions=[], candidates=[])
+    sync(cat, dict(regions=[], candidates=[rid]), [])
+    assert cat["candidates"][0]["description"] == "opis,\ndruga czesc"

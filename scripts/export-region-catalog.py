@@ -241,22 +241,26 @@ def city_menu(pending):
     lines = {}
     menu = {}
     with MENU_TEXT.open(encoding="utf-8", newline="") as stream:
-        reader = csv.DictReader(stream)
-        seen = set()
-        for column in reader.fieldnames or ():
-            if column in seen:
-                raise SystemExit(f"{MENU_TEXT.name}: duplicate column {column!r}")
-            seen.add(column)
-        for row in reader:
-            rid = row["id"]
-            if rid not in wanted:
-                continue
-            if None in row:  # DictReader stores fields beyond the header under None.
-                raise SystemExit(f"{MENU_TEXT.name}: line {reader.line_num}: {rid}: extra CSV fields")
-            if rid in lines:
-                raise SystemExit(f"{rid}: duplicate in {MENU_TEXT.name}, lines {lines[rid]} and {reader.line_num}")
-            lines[rid] = reader.line_num
-            menu[rid] = row
+        reader = csv.DictReader(stream, strict=True)
+        try:
+            seen = set()
+            for column in reader.fieldnames or ():
+                if column in seen:
+                    raise SystemExit(f"{MENU_TEXT.name}: duplicate column {column!r}")
+                seen.add(column)
+            for row in reader:
+                rid = row["id"]
+                if rid not in wanted:
+                    continue
+                if None in row:  # DictReader stores fields beyond the header under None.
+                    raise SystemExit(f"{MENU_TEXT.name}: line {reader.line_num}: {rid}: extra CSV fields")
+                if rid in lines:
+                    raise SystemExit(f"{rid}: duplicate in {MENU_TEXT.name}, lines {lines[rid]} and {reader.line_num}")
+                lines[rid] = reader.line_num
+                menu[rid] = row
+        except csv.Error as exc:
+            # DictReader.line_num still points to the last successfully read record.
+            raise SystemExit(f"{MENU_TEXT.name}: line {reader.line_num + 1}: invalid CSV: {exc}") from None
 
     with (PLANS / "d67-etap4/queue.csv").open(encoding="utf-8", newline="") as stream:
         dw676 = {row["tile"] for row in csv.DictReader(stream) if row["chain"] == "DW676"}
