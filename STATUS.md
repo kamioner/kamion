@@ -7599,3 +7599,6 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 tile-podlaskie-101-082-s25 — Regresja budżetów GIS
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-101-082,podlaskie-101-083,podlaskie-102-082
+
+tile-podlaskie-101-082-s25 — ADR 0423, 75 testów zaliczonych, 2 pominięte, szwy N/E kod 0
+Następnie: Get-Content artifacts/tile-podlaskie-101-082-s25/WYNIKI.md
