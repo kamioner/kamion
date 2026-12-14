@@ -7516,3 +7516,6 @@ Dalej: Get-Content research/podlasie/zambrow/limits.csv
 
 Zambrów S25 — 3 ortofotomapy GUGiK, 7 typów zabudowy, kontrola 25 sum. Pytest 77 passed.
 Dalej: Import-Csv research/podlasie/zambrow/typologia.csv
+
+Zambrów S25 — raport, mapa i dowody skopiowane do artifacts/research-podlasie-zambrow-s25. Bez Unity.
+Lider: Get-Content research/podlasie/zambrow/WYNIKI.md
