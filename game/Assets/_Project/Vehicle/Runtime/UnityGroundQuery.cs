@@ -17,6 +17,19 @@ namespace Game.Vehicle.Runtime
 
         static readonly double k_WetAsphaltFriction = SurfaceTable.Get(SurfaceKind.WetAsphalt).Friction;
         readonly int m_Mask;
+        Dictionary<Collider, RainTransition> m_LocalRain;
+
+        /// <summary>
+        /// Override weather on one tagged dry asphalt collider for this query. The caller advances
+        /// the transition once per simulation step, independently of wheel count. Pass null to detach.
+        /// </summary>
+        public void SetLocalRain(Collider collider, RainTransition rain)
+        {
+            if (rain == null)
+                m_LocalRain?.Remove(collider);
+            else
+                (m_LocalRain ??= new Dictionary<Collider, RainTransition>())[collider] = rain;
+        }
         readonly Dictionary<Collider, (SurfaceProps Props, bool TaggedDryAsphalt)> m_Cache = new(64);
 
         /// <summary>Number of raycasts issued since construction (telemetry / profiling).</summary>
@@ -44,14 +57,19 @@ namespace Game.Vehicle.Runtime
                 hit = default;
                 return false;
             }
-            var (s, taggedDryAsphalt) = Lookup(rh.collider);
+            var collider = rh.collider;
+            var (s, taggedDryAsphalt) = Lookup(collider);
             hit.Point = rh.point.ToCore();
             hit.Normal = rh.normal.ToCore();
             hit.Distance = rh.distance;
             // Weather can change between hits on the same cached collider.
-            hit.FrictionScale = taggedDryAsphalt
-                ? s.Friction + (k_WetAsphaltFriction - s.Friction) * RoadWetness.Value
-                : s.Friction;
+            hit.FrictionScale = s.Friction;
+            if (taggedDryAsphalt)
+            {
+                float wetness = m_LocalRain != null && m_LocalRain.TryGetValue(collider, out var rain)
+                    ? rain.Wetness : RoadWetness.Value;
+                hit.FrictionScale += (k_WetAsphaltFriction - s.Friction) * wetness;
+            }
             hit.RollingResistanceScale = s.RollingResistance;
             hit.SurfaceId = s.Id;
             return true;
