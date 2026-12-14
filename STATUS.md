@@ -7622,3 +7622,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 
 ## podlaskie-093-065 — Region offline 85,26 s, bbox zgodny
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-093-065
+
+## podlaskie-093-065 — ADR 0450, 3 punkty QA, 21 BDOT i 5 OSM do kontroli
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-093-065 --check-route
