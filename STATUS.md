@@ -7537,3 +7537,7 @@ Następny krok: Get-ChildItem Data/raw/osm
 ## research-podlasie-miasteczka4-s25
 10 ortofotomap GUGiK WMTS, 77 testów zaliczonych
 Następny krok: Get-Content research/podlasie/miasteczka/stawiski/attribution.csv
+
+## research-podlasie-miasteczka4-s25
+5 kart miast i tabel OSM, 9497 obrysów, licencje
+Następny krok: git diff --check HEAD~3 HEAD

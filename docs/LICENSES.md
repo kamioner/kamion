@@ -964,3 +964,11 @@ Siemiatycze — orto0–9 w tym samym rejestrze. Źródło danych Główny Urzą
 Fotografie Wikimedia Commons — CC BY 3.0 oraz CC BY-SA 2.5, 3.0 i 4.0 zgodnie z wpisami wm w rejestrze. Miniatury przekodowane do JPEG, zachowują licencje źródłowe.
 ### Sejny • referencje s25
 23 fotografie Wikimedia Commons, CC BY i CC BY-SA według [wykazu autorów, stron i licencji](../research/podlasie/sejny/attribution.csv). Tylko research, poza buildem. [Mapa](../artifacts/research-podlasie-sejny-s25/mapa.png) i dane ulic © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
+
+## Podlasie — miasteczka grupy 4 (research-podlasie-miasteczka4-s25)
+
+Wyłącznie referencje w research/podlasie/miasteczka/{drohiczyn,ciechanowiec,bransk,nowogrod,stawiski}. Każdy katalog zawiera attribution.csv z autorami, źródłami i warunkami poszczególnych plików.
+
+- Wikimedia Commons, 34 miniatury CC BY 2.5/3.0 i CC BY-SA 3.0/3.0 PL/4.0 według rejestrów. Zachować atrybucję, oznaczenie zmian i warunki SA dla adaptacji.
+- Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), 10 kafli ortofotomapy WMTS StandardResolution, art. 40a ust. 2 pkt 1 PGiK.
+- © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), wyciągi osm.csv z podlaskie-261108.osm.pbf na [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
