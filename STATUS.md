@@ -7538,3 +7538,6 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 
 ## tile-podlaskie-102-085-s25 — main aktualny, staging prywatny i SHA sprawdzone
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-102-085 --offline-index
+
+## tile-podlaskie-102-085-s25 — Offline NMT 2025, 407 budynków, 77 krawędzi
+Dalej: Get-Content Data/Regions/podlaskie-102-085/roads.graph.json
