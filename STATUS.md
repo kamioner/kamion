@@ -7602,3 +7602,6 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 ### podlaskie-068-086 ADR 0412 — Testy budżetowe w budgets.log, KRTG w dowodach
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --help
+
+### podlaskie-068-086 ADR 0412 — Render orto i GLB, na trasie 0 koliderów i 0 braków nawierzchni
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-068-086
