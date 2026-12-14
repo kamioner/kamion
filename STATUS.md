@@ -7628,3 +7628,6 @@ Dalej: pwsh artifacts/codex-petla-maczka-s25/check.ps1 before
 
 Maczka Win64 High przed: odtworzony FAIL sign_post na 196,0 m. PNG clear i overcast gotowe.
 Dalej: pwsh artifacts/codex-petla-maczka-s25/check.ps1 isolated
+
+Maczka. Sama korekta wysokości przy wyłączonym filtrze C-9 daje EditMode 7 PASS, 0 FAIL, 75 pominiętych.
+Dalej: pwsh artifacts/codex-petla-maczka-s25/check.ps1 after
