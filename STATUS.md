@@ -7523,3 +7523,7 @@ WYNIKI.md, mapa, CSV, petla.json i cztery zlecenia w artifacts/codex-petla-tykoc
 ### codex-petla-launcher-s25
 Manifest 45 regionów zgodny z audytem SHA256 c591c1fc.
 Dalej `rg corridor_ready scripts`
+
+### codex-petla-launcher-s25
+Warunek 180 scen i globalnego pokrycia High w postbuild i ZIP.
+Dalej `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist`
