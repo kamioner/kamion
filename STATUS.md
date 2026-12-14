@@ -7569,3 +7569,5 @@ WIP podlaskie-102-083 ADR 0405. Fast-forward main 6f2ecd2d0. derived i gugik to 
 Dalej: git ls-files '*podlaskie-102-083*'
 WIP podlaskie-102-083 staging prywatny po ścieżce fizycznej E:, 9 SHA OK.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-102-083 --offline-index
+WIP podlaskie-102-083 offline 33 węzły, 27 krawędzi, 222 budynki.
+Dalej: Get-Content Data/Regions/podlaskie-102-083/roads.graph.json
