@@ -7550,3 +7550,6 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 
 ### 105-094 scalenie main i ADR 0389
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-105-094 -DetachDerived
+
+### 105-094 staging 12 plików prywatnych
+Dalej: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-105-094
