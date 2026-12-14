@@ -382,6 +382,8 @@ namespace Game.Core.Navigation
                 for (int k = g.OutStart[node]; k < g.OutStart[node + 1]; k++)
                 {
                     int d = g.OutDirected[k], e = d >> 1;
+                    // A stale adjacency entry must not bridge disconnected subgraphs, even on the goal edge.
+                    if (g.StartNode(d) != node) continue;
                     float extra;
                     if (e == inE)
                     {
