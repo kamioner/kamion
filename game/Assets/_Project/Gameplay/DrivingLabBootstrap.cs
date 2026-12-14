@@ -222,6 +222,11 @@ namespace Game.Gameplay
             }, overlay: true);
             m_Hud.transform.SetParent(transform, false);
             NavigationInstaller.Install(m_Hud, vehicle, gameObject);   // GPS: minimap, full map, cab route (ADR 0150)
+            if (TryGetComponent(out NavStreamFollower follower))
+            {
+                if (!TryGetComponent(out TrailerPickup pickup)) pickup = gameObject.AddComponent<TrailerPickup>();
+                pickup.Initialize(vehicle, follower);
+            }
 
             string ap = platform.GetLaunchArgument("autopilot");
             string tr = platform.GetLaunchArgument("trailer");
