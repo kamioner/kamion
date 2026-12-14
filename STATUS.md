@@ -7613,3 +7613,6 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/zadania/*.md | Select-Strin
 ### codex-game-triage19-s25 · odbiór
 48 rozłącznych ścieżek, 12 kart startowych i 3 zależne. Raport i karty w katalogu dowodów.
 Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
+
+B-416 | cf25aadc7. B-401–403 obecne. Decide nie śledzi wizyt, osi ani żądań odnogi. Próba B-401 obejmuje 7 wizyt na 5 regionach.
+Dalej: git grep -n "class DeliveryFlow" -- game/Assets/_Project
