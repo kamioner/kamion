@@ -7588,3 +7588,5 @@ ADR 0425 podlaskie-102-081 Region 350 budynków, 65 krawędzi. Dalej Get-Content
 ADR 0425 podlaskie-102-081 BDOT 300 i OSM 50 w Proniewiczach, orto 2024 z budową. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-102-081 --check-route (w kolejce heavy)
 
 ADR 0425 podlaskie-102-081 Kamery i testy kierunków. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-102-081-s25
+
+ADR 0425 podlaskie-102-081 World context. Dalej wgpy.cmd scripts/export-route.py --region podlaskie-102-081
