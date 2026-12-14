@@ -7545,3 +7545,6 @@ Dalej: Get-Content Data/Regions/podlaskie-106-093/roads.graph.json -TotalCount 2
 
 podlaskie-106-093 DK19 W-S check-route OK 42 węzły, 3 punkty QA.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-106-093-s25
+
+podlaskie-106-093 world 1014 s, 12 relacji, KRTG przeniesiony do prywatnych produktów, eksport po dodaniu description 2044 m.
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-106-093
