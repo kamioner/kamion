@@ -1,0 +1,51 @@
+{
+  "schema": "truck-sim-pl/junction-checks/1",
+  "provenance": "authored_override ADR 0410, okna QA WORKING_VALUE",
+  "junctions": [
+    {
+      "id": "west",
+      "center_2180": [
+        713553,
+        569975
+      ],
+      "size_m": 180,
+      "note": "S8 i serwis"
+    },
+    {
+      "id": "north",
+      "center_2180": [
+        714132,
+        570550
+      ],
+      "size_m": 180,
+      "note": "S8 do 069-088"
+    },
+    {
+      "id": "village",
+      "center_2180": [
+        714232,
+        569920
+      ],
+      "size_m": 360,
+      "note": "Skrzyżowanie dróg lokalnych"
+    },
+    {
+      "id": "tile",
+      "center_2180": [
+        714507,
+        569599
+      ],
+      "size_m": 2048,
+      "note": "Zabudowa i granice"
+    },
+    {
+      "note": "BDOT OIKM_P para przy drodze lokalnej",
+      "id": "stops",
+      "size_m": 160,
+      "center_2180": [
+        713600,
+        569780
+      ]
+    }
+  ]
+}
