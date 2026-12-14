@@ -7622,3 +7622,5 @@ Kontroler prowadzi dach z rainfall i rozbryzg z B-413. Dźwięki proceduralne, p
 Dalej: Get-Content game/Assets/_Project/Tests/EditMode/Wave18SprayTailTests.cs
 Dwa testy PlayMode i ślad 36 próbek z przełączeniami Cab/Chase. WORKING_VALUE.
 Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g19-dach-s25
+B-440 PlayMode 2/2, cały zestaw 360/434, 33 błędy, 3 nierozstrzygnięte i 38 pominiętych. Slot zwolniony. XML i rozdzielone przebiegi w dowodach. Do integracji rainfall.
+Dalej: Get-Content artifacts/codex-g19-dach-s25/WYNIKI.md
