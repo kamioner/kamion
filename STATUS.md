@@ -7525,3 +7525,6 @@ Następny krok → `Get-Content docs/owner/BACKLOG-S23.md | Select-String '^\| B
 
 ## codex-game-backlog23-s25 · 15 kart fali 18 gotowych, 60 rozłącznych ścieżek zapisu
 Następny krok → `git diff --check 1c6849a17 HEAD`
+
+## codex-game-backlog23-s25 · 77 testów budżetowych zaliczonych, raport WYNIKI.md gotowy
+Następny krok → `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-backlog23-s25/WYNIKI.md'`
