@@ -7637,3 +7637,7 @@ Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-092-061
 ## ADR 0455 • podlaskie-092-061
 QA 75 passed, 2 skipped. Bez kolizji, brak nawierzchni wyłącznie próbki 0 i 1068 poza bbox.
 Dalej: Get-Content artifacts/tile-podlaskie-092-061-s25/places.log
+
+## ADR 0455 • podlaskie-092-061
+ADR i WYNIKI gotowe, odbiór szwów po integracji.
+Dalej: wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-092-061,podlaskie-092-062 --json seam-N.json --md seam-N.md
