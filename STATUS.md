@@ -7617,3 +7617,7 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 ### codex-g19-odnoga-s25 · B-417
 Potwierdzono B-402 i B-403, brak komponentu B-417.
 Dalej: Get-Content game/Assets/_Project/World/Runtime/Streaming/BranchDemand.cs
+
+### codex-g19-odnoga-s25 · B-417
+Dodano BranchCrossing i ochronę żądań do zejścia osi.
+Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/NavStreamFollowTests.cs
