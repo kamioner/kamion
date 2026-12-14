@@ -172,9 +172,9 @@ for i in ids:
         t = tiles[i]
         x,y = pt(t["xmin"],t["ymax"])
         label(x+5,y+4,i[-2:],16)
-for x,y,s in [(650,69,"Knyszyn"),(48,686,"Tykocin"),(48,114,"DW671"),(1040,380,"DK65"),
-              (90,1059,"Jeżewo"),(514,965,"S8  →"),(661,790,"Tykocin / Złotoria"),
-              (885,946,"Choroszcz"),(1080,1057,"Jeroniki • Porosły"),(1324,814,"Białystok")]:
+for x,y,s in [(650,69,"Knyszyn"),(48,686,"Tykocin"),(295,400,"DW671"),(920,410,"DK65"),
+              (270,1095,"Jeżewo"),(560,1040,"S8  →"),(661,790,"Tykocin / Złotoria"),
+              (840,975,"Choroszcz"),(1080,1057,"Jeroniki • Porosły"),(1324,814,"Białystok")]:
     label(x,y,s)
 label(55,21,"Białystok   /   Knyszyn   /   Tykocin   /   S8",36)
 for y,c,s in [(134,"#006987","Trasa w grafie OSM"),(180,"#dbe9e5","W zestawie d67-full"),(226,"#ffdbab","Wymagają rozszerzenia zestawu")]:

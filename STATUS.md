@@ -7513,3 +7513,6 @@ Baza main 9d9f2532, inwentaryzacja danych i ADR. Dalej: git grep -n Graph.Neighb
 
 ## codex-petla-tykocin-s25 • 2
 Graf, mapa OSM, specyfikacja i CSV. 45 kafli, obie trasy domknięte. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## codex-petla-tykocin-s25 • 3
+77 testów OK. Preflight lokalny 45 braków scen + 25 poza pętlą. Obejrzano i poprawiono mapę. Dalej: git diff --check
