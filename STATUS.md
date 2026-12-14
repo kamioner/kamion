@@ -7613,3 +7613,7 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/zadania/*.md | Select-Strin
 ### codex-game-triage19-s25 · odbiór
 48 rozłącznych ścieżek, 12 kart startowych i 3 zależne. Raport i karty w katalogu dowodów.
 Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
+
+### codex-g19-nabial-s25 · B-420
+Przed zmianą DeliveryFlow sprawdza kolejność, bez kontroli stanowiska i naczepy. DockModes definiuje wydanie palet w Zambrowie.
+Dalej: Get-Content game/Assets/_Project/Gameplay/TrailerMatch.cs
