@@ -7584,3 +7584,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/wo
 
 tile-podlaskie-100-075-s25 ADR 0433 — Ingest kod 1, zaakceptowany indeks offline, NMT 2025
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-100-075 --offline-index
+
+tile-podlaskie-100-075-s25 ADR 0433 — build_region 107,41 s, graf i teren
+Dalej: Get-Content Data/Regions/podlaskie-100-075/region.yaml
