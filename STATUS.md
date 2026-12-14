@@ -7503,6 +7503,18 @@ Po konwersji xy na tablicę powtórzyć: `cmd /c C:\Users\matma\Documents\Claude
 _rail_approaches normalizuje xy przed odejmowaniem. Oba warianty PASS, 87/87 testów offline. Bez regeneracji i Unity.
 Lider po integracji przed regeneracją DK65: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-beam-bridge-fix-s25`
 
+## tile-podlaskie-105-094-s25 — kontrola wejść
+OSM i BDOT 2002 zgodne SHA. Brak rekordu Region i pinów NMT/orto, derived i gugik współdzielone. Ingest wstrzymany.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+### Regresja
+77/77 PASS w 78,36 s, tests.log. Dalej po zapisaniu skryptu dowodowego:
+cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B artifacts/tile-podlaskie-105-094-s25/audit.py
+### Graf roboczy OSM
+DK19 2259,930 m N–S i S–N, 13 węzłów z dojazdami, 16 punktów QA. Koniec 105-095 zgodny do zapisu 0,001 m.
+Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/tile-podlaskie-105-094-s25/coverage.py
+### Kamery i pokrycie
+4 kamery WORKING_VALUE. 488 ASC i 502 TIF bez pokrycia. Lider musi dostarczyć wpis Region, prywatny staging i przypięte arkusze. Po przygotowaniu:
+& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/ingest.py --region podlaskie-105-094
 B-1019 — test przed poprawką: 2 błędy dla podwójnego label, 2 poprawne przypadki pojedyncze.
 Po walidacji nagłówka uruchom: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py -k city_menu
 B-1019 — city_menu odrzuca powtórzone kolumny przed iteracją. Katalog i budżety 116/116 PASS.
@@ -7535,3 +7547,21 @@ B-1027 | Ścisły CSV w city_menu, oba testy przeszły.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-1027 | PASS 128 testów w 157,15 s wraz z budżetami. Dowody w artifacts/codex-b1027-s25/.
 Lider: git diff a35ab4b80~1..codex-b1027-s25
+
+### 105-094 scalenie main i ADR 0389
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-105-094 -DetachDerived
+
+### 105-094 staging 12 plików prywatnych
+Dalej: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-105-094
+
+### 105-094 region offline 344 budynki i trasa w obie strony
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-105-094-s25
+
+### 105-094 świat i eksport 2261 m
+Dalej: wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-105-094
+
+### 105-094 QA GIS 0 kolizji próbka poza S ostrzeżenie W
+Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+### 105-094 75 PASS 2 SKIP bez błędów ADR 0389 i odbiór warunkowy
+Dalej: wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-105-094,podlaskie-105-095,podlaskie-105-093 --json seams.json --md seams.md
