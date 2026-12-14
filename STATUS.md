@@ -7550,3 +7550,4 @@ Po przygotowaniu: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy
 105-093 kontrola orto i ADMS, 11427 m, DK19 1430,60 m, 11 portali. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 105-093 regresja prywatna z 64 plikami instances C, 77/77 w 69,14 s. Brak lod_policy uzupełniono. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-105-093-s25
 105-093 11/11 osi zgodnych po przycięciu od sąsiadów, maks. 0,455 mm. Brak przyległych region.yaml. Dalej: Get-Content artifacts/tile-podlaskie-105-093-s25/forward.log
+105-093 check-route 15/15, world 551,15 s, 64+64 GLB, 716 pkt. Dalej w stagingu: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-105-093 --out ../route_obstacles.json
