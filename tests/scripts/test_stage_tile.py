@@ -76,6 +76,23 @@ def test_package_manifest_id(tmp_path, declared):
         assert f"odczytano id={declared or '<brak>'}" in result.stderr
 
 
+@pytest.mark.parametrize("suffix", ["", "+", "\n", "\r\n"], ids=["valid", "plus", "LF", "CRLF"])
+def test_raw_path_end(tmp_path, suffix):
+    sample = tmp_path / prepare_plan(tmp_path)
+    sample.with_name("test.zip").write_bytes(sample.read_bytes())
+    manifest = tmp_path / "Data/SourceManifests/osm-geofabrik-podlaskie.json"
+    record = json.loads(manifest.read_text())
+    record["local_path"] = "Data/raw/osm/test.zip" + suffix
+    manifest.write_text(json.dumps(record))
+
+    result = check_plan(tmp_path)
+    if suffix:
+        assert result.returncode != 0
+        assert "rekord stagingu: Data/raw/osm/test.zip" in result.stderr
+    else:
+        assert result.returncode == 0, result.stderr
+
+
 def prepare_plan(tmp_path, sizes=(1, 1), valid_sha=True):
     (tmp_path / "approved.csv").write_text("region,teryt,paczka\ntest,2002,bdot10k\n")
     scripts = tmp_path / "scripts"
