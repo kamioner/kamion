@@ -7602,3 +7602,7 @@ Dalej: Set-Location D:\kamion-wt\tile-podlaskie-100-076-s25\artifacts\tile-podla
 ## tile-podlaskie-100-076-s25
 QA GIS i szwy N/S 8 dróg bez FAIL, 1 próbka N poza bbox, 48 centroidów.
 Dalej: Get-Content D:\kamion-wt\tile-podlaskie-100-076-s25\artifacts\tile-podlaskie-100-076-s25/reverse.log
+
+## tile-podlaskie-100-076-s25
+ADR 0432, oba kierunki bez trafień, odbiór granic w playerze oczekuje.
+Dalej: Get-Content D:\kamion-wt\tile-podlaskie-100-076-s25\artifacts\tile-podlaskie-100-076-s25/WYNIKI.md
