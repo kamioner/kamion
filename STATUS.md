@@ -7571,3 +7571,5 @@ WIP podlaskie-102-083 staging prywatny po ścieżce fizycznej E:, 9 SHA OK.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-102-083 --offline-index
 WIP podlaskie-102-083 offline 33 węzły, 27 krawędzi, 222 budynki.
 Dalej: Get-Content Data/Regions/podlaskie-102-083/roads.graph.json
+WIP podlaskie-102-083 S19 N-W 88.45 m, W-N 149.164 m, 4 kamery. Kolejka heavy.
+Dalej: Get-Content artifacts/tile-podlaskie-102-083-s25/check.log
