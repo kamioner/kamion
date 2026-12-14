@@ -7617,3 +7617,7 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 ### ADR 0445 podlaskie-096-067
 Prywatny staging, 12 plików SHA OK
 Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-096-067
+
+### ADR 0445 podlaskie-096-067
+build_region offline OK 58,47 s
+Dalej: Get-Content Data/Regions/podlaskie-096-067/roads.graph.json -First 40
