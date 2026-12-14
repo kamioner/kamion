@@ -7553,3 +7553,6 @@ pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Wave17PedalP
 
 B-342 | Test izolowany również odczytał zero w buforze Unity. Dane WORKING_VALUE podane na wejście kalibracji z zachowaniem przypisań i hotplug. Po blokadach:
 pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+B-342 | 8/8 wskazań, 0 zmian VehicleBody.Input. PlayMode 326/401, 34 błędy. Raport i XML skopiowane. Lider po weryfikacji HID i blokadach:
+pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Wave17PedalPreviewTests
