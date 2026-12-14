@@ -422,7 +422,21 @@ namespace Game.World.Streaming
 
         /// <summary>Initialises with the graph and the start tile (public for tests that build a streamer by hand).</summary>
         public void Init(TileGraph graph, int startTile, WorldRegionRoot start)
+            => Init(graph, startTile, start, null);
+
+        System.Func<string, Scene> m_CreateRegion;
+        LapCursor m_Lap;
+        AxleResidency m_Axles;
+        BranchDemand m_Demand;
+        BranchDemand.Request[] m_Requests;
+        int m_Ahead = -1;
+        public int VisitIndex => m_Lap?.VisitIndex ?? -1;
+        public string NextVisit => m_Lap?.NextTileId;
+
+        /// <summary>Optional local provider transfers ownership of a loaded additive scene per region.</summary>
+        public void Init(TileGraph graph, int startTile, WorldRegionRoot start, System.Func<string, Scene> createRegion)
         {
+            m_CreateRegion = createRegion;
             Graph = graph;
             if (source == null) source = new BuildTileSource();
             Policy = new StreamingPolicy(graph, settings);
@@ -443,7 +457,7 @@ namespace Game.World.Streaming
             t.nextChunk = t.chunks.Length;   // already active
             Policy.InitResident(startTile);
             for (int i = 0; i < m_Tiles.Length; i++)
-                if (i != startTile && !source.IsAvailable(graph.Tiles[i].id, contentTier)) Policy.SetUnavailable(i);
+                if (i != startTile && createRegion == null && !source.IsAvailable(graph.Tiles[i].id, contentTier)) Policy.SetUnavailable(i);
             Policy.SetPinned(startTile);
             Place(t);
 
@@ -567,6 +581,46 @@ namespace Game.World.Streaming
             if (m_RebasePending) Rebase(m_RebaseTile);
         }
 
+        /// <summary>Opt in after Init. The itinerary is independent of the autopilot destination.</summary>
+        public void FollowLap(string[] visits)
+        {
+            var cursor = new LapCursor(visits);
+            foreach (string id in visits)
+                if (Graph.IndexOf(id) < 0) throw new System.ArgumentException("Unknown region: " + id, nameof(visits));
+            m_Lap = cursor;
+            m_Axles ??= new AxleResidency(Graph);
+            m_Demand ??= new BranchDemand();
+            m_Requests ??= new BranchDemand.Request[Graph.Count];
+            m_Ahead = -1;
+            m_Demand.Select();
+        }
+
+        /// <summary>Supply global EPSG:2180 positions after each physics step. Omit a detached trailer.</summary>
+        public void UpdateAxles(IReadOnlyList<(double x, double y)> tractor, IReadOnlyList<(double x, double y)> trailer = null)
+            => (m_Axles ??= new AxleResidency(Graph)).Update(tractor, trailer);
+
+        void CompleteDemand(int tile, bool ready)
+        {
+            if (m_Requests == null || m_Requests[tile] == null) return;
+            m_Demand.Complete(m_Requests[tile], ready);
+            m_Requests[tile] = null;
+        }
+
+        // Give proximity loads priority. Use only spare capacity for the next planned visit.
+        void PrefetchVisit()
+        {
+            int i = m_Ahead;
+            if (i < 0 || Policy.IsUnavailable(i) || Policy.StateOf(i) != TileState.Unloaded ||
+                Policy.ResidentCount() + 1 >= settings.maxTiles ||
+                Policy.ResidentMemoryMB() + settings.MemoryOf(Graph.Tiles[i]) >= settings.memoryBudgetMB) return;
+            int busy = 0;
+            for (int j = 0; j < Graph.Count; j++)
+                if (Policy.StateOf(j) == TileState.Loading || Policy.StateOf(j) == TileState.Activating) busy++;
+            if (busy >= settings.maxConcurrentLoads || !m_Demand.TryStart(out m_Requests[i])) return;
+            Policy.SetState(i, TileState.Loading);
+            BeginLoad(m_Tiles[i]);
+        }
+
         void Decide()
         {
             Vector3 p = vehicle.position;
@@ -574,12 +628,31 @@ namespace Game.World.Streaming
             double x = m_Wx + p.x, y = m_Wy + p.z;
             UpdatePin();
             int n = Policy.Decide(x, y, v.x, v.z, m_Cmd);
+            int current = Policy.Current;
+            if (m_Lap != null && current >= 0 && Policy.StateOf(current) == TileState.Ready &&
+                m_Lap.TryEnter(Graph.Tiles[current].id))
+            {
+                m_Ahead = NextVisit == null ? -1 : Graph.IndexOf(NextVisit);
+                if (m_Ahead < 0) m_Demand.Select();
+                else m_Demand.Select(NextVisit);
+            }
             m_Decided = true;
             for (int k = 0; k < n; k++)
             {
-                if (m_Cmd[k].op == StreamOp.Load) BeginLoad(m_Tiles[m_Cmd[k].tile]);
-                else BeginUnload(m_Tiles[m_Cmd[k].tile]);
+                int i = m_Cmd[k].tile;
+                if (m_Cmd[k].op == StreamOp.Load) BeginLoad(m_Tiles[i]);
+                else if (m_Axles?.IsProtected(i) == true || (i == m_Ahead && Policy.ResidentCount() < settings.maxTiles &&
+                         Policy.ResidentMemoryMB() < settings.memoryBudgetMB))
+                    Policy.SetState(i, TileState.Ready); // Decide already marked the tile Unloading.
+                else
+                {
+                    // A budget eviction ends speculative demand until the next visit.
+                    // The ordinary proximity policy can still request this region.
+                    if (i == m_Ahead) m_Ahead = -1;
+                    BeginUnload(m_Tiles[i]);
+                }
             }
+            if (n == 0) PrefetchVisit();
             if (n > 0 && Policy.OverBudget)
                 Debug.LogWarning(string.Format(CultureInfo.InvariantCulture, "[STREAM] over budget: resident {0:F0} MB (ESTIMATED) > {1:F0} MB, loading the tile ahead anyway (ADR 0235 §4)",
                     Policy.ResidentMemoryMB(), settings.memoryBudgetMB));
@@ -726,6 +799,14 @@ namespace Game.World.Streaming
         void BeginLoad(Tile t)
         {
             string region = Graph.Tiles[t.index].id;
+            if (m_CreateRegion != null)
+            {
+                Scene scene = m_CreateRegion(region);
+                if (!scene.IsValid() || !scene.isLoaded) { MarkMissing(t.index); return; }
+                LoadCount++;
+                OnTileLoaded(t, scene);
+                return;
+            }
             if (source.FromPack(region, contentTier))
             {
                 // Pack: take a lease (verify + load the bundles) first; the policy keeps the tile Loading meanwhile.
@@ -815,6 +896,7 @@ namespace Game.World.Streaming
 
         void MarkMissing(int tile)
         {
+            CompleteDemand(tile, false);
             // Never asked again: the policy skips unavailable tiles; the seam with it stays closed.
             Policy.SetState(tile, TileState.Unloaded);
             Policy.SetUnavailable(tile);
@@ -861,6 +943,7 @@ namespace Game.World.Streaming
             }
             if (root == null)
             {
+                CompleteDemand(t.index, false);
                 Debug.LogError($"[STREAM] {scene.name} has no WorldRegionRoot: unloading");
                 Policy.SetState(t.index, TileState.Unloading);
                 t.op = SceneManager.UnloadSceneAsync(scene);
@@ -894,6 +977,7 @@ namespace Game.World.Streaming
                 if (t.instances != null) t.instances.enabled = true;
                 Physics.SyncTransforms();
                 Policy.SetState(i, TileState.Ready);
+                CompleteDemand(i, true);
                 LastActivationMs = (Time.realtimeSinceStartup - t.activateStart) * 1000f;
                 float dist = DistanceToTileM(i);
                 Debug.Log(string.Format(CultureInfo.InvariantCulture, "[STREAM] ready {0}: load {1:F0} ms, activation {2:F0} ms ({3} chunks), vehicle {4:F0} m from the tile, resident {5} tiles / {6:F0} MB (ESTIMATED)",
@@ -907,6 +991,7 @@ namespace Game.World.Streaming
         void BeginUnload(Tile t)
         {
             int i = t.index;
+            m_Demand?.Evict(Graph.Tiles[i].id);
             // Close the seams of the neighbours first (their closures come back before the geometry goes).
             t.openSides = TileSide.None; t.readyCorners = 0; t.coveredSides = TileSide.None;
             var nb = Graph.Neighbors[i];
