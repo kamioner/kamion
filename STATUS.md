@@ -7556,3 +7556,6 @@ Dalej: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-105-094
 
 ### 105-094 region offline 344 budynki i trasa w obie strony
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-105-094-s25
+
+### 105-094 świat i eksport 2261 m
+Dalej: wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-105-094
