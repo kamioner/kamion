@@ -7663,3 +7663,6 @@ Ponowny pomiar na 630a7da82 po aktualizacji z main — 77/77 testów GIS zaliczo
 
 tile-podlaskie-097-117-s25 ADR 0462, staging prywatny i kontrola SHA
 Następny krok — & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-097-117
+
+tile-podlaskie-097-117-s25 Indeks offline, 35 węzłów, 37 krawędzi i 188 budynków
+Następny krok — & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-097-117 --check-route
