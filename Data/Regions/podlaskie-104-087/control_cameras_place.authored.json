@@ -1,0 +1,42 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0399 WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dk19_north",
+      "pos_en": [
+        168,
+        993
+      ],
+      "heading_deg": 189,
+      "eye_m": 2.6,
+      "fov_deg": 65,
+      "pitch_deg": -4,
+      "note": "DK19 north"
+    },
+    {
+      "id": "dk19_west",
+      "pos_en": [
+        -1005,
+        -377
+      ],
+      "heading_deg": 212,
+      "eye_m": 2.6,
+      "fov_deg": 65,
+      "pitch_deg": -4,
+      "note": "DK19 west"
+    },
+    {
+      "id": "dk19_access",
+      "pos_en": [
+        -378,
+        267
+      ],
+      "heading_deg": 237,
+      "eye_m": 2.6,
+      "fov_deg": 65,
+      "pitch_deg": -4,
+      "note": "DK19 access"
+    }
+  ]
+}
