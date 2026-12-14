@@ -7666,3 +7666,5 @@ Synchronizacja main bd1ef850f, zakres G19/G20 i traffic 02–04.
 Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-odbior-g19-g20-s25
 77 PASS GIS, 31 scaleń z testami, slot heavy zajęty
 Dalej: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Tier High -Lighting clear
+Win64 kompiluje, DrivingLab brak danych pojazdu w podglądzie
+Dalej: pwsh scripts/visual-qa.ps1 -Scene Boot -Tier High -BuildTarget Win64
