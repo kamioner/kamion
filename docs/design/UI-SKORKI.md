@@ -9,3 +9,22 @@ FullMapView łączy uGUI (Trip, CargoOffers, OfferStatus) z rysowaniem mapy. Nav
 DrivingHud.Desktop buduje DesktopStrip, MainRow i ExtendedRow z ręcznymi wektorami oraz wielkościami tekstu. HudLayout odpowiada za geometrię. HudTexts w Input/Display/HudModel.cs buforuje napisy. Zachować warunkowe przypisania i kolory alarmów. CabDisplays używa DisplayCanvas, DisplayPalette i osobnych layoutów przyrządów. Skórka interfejsu nie powinna przemalowywać fizycznej deski.
 
 Game.Gameplay zależy od Game.UI. Widoki dostają dane i delegaty, bez zależności odwrotnej. EditMode ma referencję do Game.Editor, bez bezpośredniej referencji do Game.UI.
+
+## Jak zrobić nową skórkę
+
+1. Skopiuj UI/Skins/Resources/Skins/list do sąsiedniego katalogu o własnym identyfikatorze. Kopiuj wyłącznie pliki źródłowe. Unity nada kopii nowe GUID. Ustaw id zgodne z katalogiem, title, version 1, fallback dysp i required Base, Offers, Hud, Settings. Zachowaj unikatową nazwę.
+2. W tokens.json podaj kolory #RRGGBB, opacity z zakresu (0,1], size, gap i radius w pikselach projektu, font normal lub bold oraz rozmiary speed i gear. Wybierz Kamion → UI → Generate skin variables. Zapisz variables.uss razem ze źródłem. Krój bazowy pochodzi z motywu Unity i UiFonts, font określa odmianę. Sprawdź polskie znaki.
+3. Dostosuj style.uss. Zmienne obowiązują na .sheet. Własne ikony jako Sprite w Icons/ pobiera Skin.Icon po nazwie z dziedziczeniem. W USS można odwołać się do własnego zasobu przez url. Dla każdej grafiki dodaj pochodzenie w docs/LICENSES.md.
+4. Opcjonalnie skopiuj Base.uxml lub Offers.uxml z dysp. Brak pliku uruchamia dziedziczenie struktury, przy zachowaniu własnych stylów. Każda nazwa z tabeli musi wystąpić dokładnie raz. Zmiana kolejności jest dozwolona. Błędny wariant jest pomijany. Domyślna dysp jest obowiązkową częścią wydania.
+5. Uruchom Kamion → UI → Validate skins oraz testy SkinCatalogTests i SkinSwitchTests. Sprawdź Rozgrywka → Skórka, anulowanie, zastosowanie i ponowne wejście. Obejrzyj oba stany giełdy, również wygaśnięcie wybranej oferty. Sprawdź kontrast kontrolek i ostrzeżenia HUD nad sceną w obu pogodach.
+
+|Widok|Kontrakt|Dane i działanie|
+|---|---|---|
+|Base|Label status, Button offers, Button back|Komunikat nawigacji, przejście do wyboru, powrót na mapę|
+|Offers|Label status, ScrollView choices, Button confirm, Button back|Migawka TripIds/TripLabels. Wybór lokalny, RequestTrip dopiero po zatwierdzeniu|
+|Hud|DesktopStrip, MainRow/Speed i MainRow/Gear (uGUI Text)|HudReadout porównuje wartości, HudTexts udostępnia gotowe napisy|
+|Settings|Panel, wiersz Skórka z Value oraz dwoma przyciskami|SkinChoice podgląda, zatwierdza lub cofa wybór|
+
+Wybór jest lokalny w PlayerPrefs pod ui.skin obok istniejących preferencji UI. Osobne kariery wymagają podpięcia identyfikatora profilu, kiedy powstanie usługa profili. Przywracanie nieznanego id wybiera dysp. Rejestr wczytuje zasoby dołączone w czasie budowania gry.
+
+Pulpit i oferty mają kontrakty UXML. Dwa adaptery Canvas zachowują geometrię w C#. Pozycje z UI-INWENTARZ bez wdrożonego widoku są raportowane jako oczekujące. Docelowy moduł dodaje model, szablon bazowy, kontrakt i testy akcji. Przed przełączeniem hosta sprawdzić fokus, powrót i obsługę pustych danych.
