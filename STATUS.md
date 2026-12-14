@@ -7510,3 +7510,5 @@ Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-regi
 
 B-316: B-301 obecne. StartTrip usuwa plan, 0 wywołań Accept w NavStreamFollower.
 Następnie: Get-Content game/Assets/_Project/Gameplay/DeliveryFlow.cs
+B-316: zapis po walidacji planu, GUID z księgi w DeliveryFlow, ID sesyjne i preset w Offers. Blokada do Unloaded.
+Następnie: Get-Content game/Assets/_Project/Gameplay/OfferAcceptance.cs

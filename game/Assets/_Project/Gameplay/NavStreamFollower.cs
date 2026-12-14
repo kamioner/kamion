@@ -50,6 +50,7 @@ namespace Game.Gameplay
         public float logEveryS = -1f;
         NavTripsData m_Trips;
         NavTripsData m_Jobs;
+        public OfferAcceptance Offers { get; private set; }
         IEnumerator<NavTrip> m_OfferSearch;
         readonly Dictionary<string, NavTrip> m_OfferPlans = new Dictionary<string, NavTrip>();
         readonly List<string> m_ChoiceIds = new List<string>(), m_ChoiceLabels = new List<string>();
@@ -182,6 +183,10 @@ namespace Game.Gameplay
             SetOrdinaryChoices();
             m_OfferRegion = nav.regionId;
             m_OfferPreset = CoupledPreset();
+            // Single local profile. WORKING_VALUE until profile settings supply the initial balance.
+            Offers ??= new OfferAcceptance(new DeliveryLedger(
+                System.IO.Path.Combine(Application.persistentDataPath, "deliveries.bin")), 0m);
+            Offers.Begin(CoupledTrailerId());
             var eligible = new List<NavTripData>();
             nav.CargoOfferStatus = m_Jobs?.QualifyOffers(built,
                 nav.HasPosition, m_OfferRegion, anchorX + nav.Position.x, anchorY + nav.Position.y,
@@ -191,6 +196,14 @@ namespace Game.Gameplay
             m_OfferLimits = nav.CurrentTruckLimits();
             m_OfferSearch = NavTrip.PlanOffers(eligible, create, m_OfferStart, m_OfferHeading).GetEnumerator();
             nav.TripChoicesPlanning = eligible.Count != 0;
+        }
+
+        // Session identity of the physical trailer, independent of its model and cargo.
+        string CoupledTrailerId()
+        {
+            var body = vehicle != null ? vehicle.GetComponent<VehicleBody>() : null;
+            return body != null && body.Coupled && body.Trailer != null
+                ? body.Trailer.GetEntityId().ToString() : null;
         }
 
         string CoupledPreset()
@@ -236,6 +249,7 @@ namespace Game.Gameplay
 
         void StopChoices()
         {
+            Offers?.Cancel();
             m_OfferSearch?.Dispose();
             m_OfferSearch = null;
             m_OfferPlans.Clear();
@@ -294,10 +308,19 @@ namespace Game.Gameplay
             if (job == null) trip = CreateTrip(ws, data, false);
             else
             {
-                if (m_OfferPlans.TryGetValue(job.id, out trip) && OfferPoseIsCurrent() && CanStartJob(ws, job))
-                    m_OfferPlans.Remove(job.id); // The active trip now owns its mutable paths and planning buffers.
-                else return false;
-                if (trip == null || trip.Failed) return false;
+                if (!m_OfferPlans.TryGetValue(job.id, out trip) || trip == null || trip.Failed ||
+                    !OfferPoseIsCurrent() || !CanStartJob(ws, job)) return false;
+                try
+                {
+                    if (!Offers.TryConfirm(job.id, CoupledTrailerId(), job.cargoPreset)) return false;
+                }
+                catch (System.Exception ex) when (ex is System.IO.IOException ||
+                    ex is System.UnauthorizedAccessException || ex is System.IO.InvalidDataException)
+                {
+                    Debug.LogWarning($"[NAV] delivery could not be recorded: {ex.Message}");
+                    return false;
+                }
+                m_OfferPlans.Remove(job.id);
             }
             nav.StartTrip(trip, g.Tiles[cur].anchorX, g.Tiles[cur].anchorY, remember: job == null);
             return true;
