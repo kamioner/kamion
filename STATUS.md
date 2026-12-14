@@ -7502,3 +7502,7 @@ Po konwersji xy na tablicę powtórzyć: `cmd /c C:\Users\matma\Documents\Claude
 ## codex-beam-bridge-fix-s25 — poprawka
 _rail_approaches normalizuje xy przed odejmowaniem. Oba warianty PASS, 87/87 testów offline. Bez regeneracji i Unity.
 Lider po integracji przed regeneracją DK65: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-beam-bridge-fix-s25`
+
+## tile-podlaskie-105-094-s25 — kontrola wejść
+OSM i BDOT 2002 zgodne SHA. Brak rekordu Region i pinów NMT/orto, derived i gugik współdzielone. Ingest wstrzymany.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
