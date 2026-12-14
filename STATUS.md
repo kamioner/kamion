@@ -7537,3 +7537,5 @@ B-1027 | PASS 128 testów w 157,15 s wraz z budżetami. Dowody w artifacts/codex
 Lider: git diff a35ab4b80~1..codex-b1027-s25
 B-414. Sprawdzono Wave15DriveCheckpointTests i pola checkpointu. Brak zapisu wizyt A,B,A z indeksem 2 (WORKING_VALUE).
 Następny krok: git diff --check
+B-414. Dodano RouteBookmark i testy osobnego profilu, błędnych indeksów i izolacji checkpointu.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g18-objazd-s25
