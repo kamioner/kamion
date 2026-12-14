@@ -7616,3 +7616,6 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 
 tile-podlaskie-094-066-s25 — Staging 12 SHA OK, odpięte junctiony
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-094-066
+
+tile-podlaskie-094-066-s25 — Ingest wskazał zatwierdzony indeks offline
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-094-066 --offline-index --output-root artifacts/tile-podlaskie-094-066-s25/stage
