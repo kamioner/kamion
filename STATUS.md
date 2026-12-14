@@ -7669,3 +7669,6 @@ Następnie C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tool
 
 podlaskie-093-058 — Zbudowano graf, budynki, orto i NMT
 Następnie Get-Content Data/Regions/podlaskie-093-058/roads.graph.json
+
+podlaskie-093-058 — QA 8 kamer, 6 lokalizacji, 155 BDOT i 18 OSM, potwierdzono 5 przystanków
+Następnie C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-093-058 --check-route
