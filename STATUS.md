@@ -7637,3 +7637,6 @@ NASTĘPNY KROK: Get-Content game/Assets/_Project/Tests/PlayMode/TrafficFixture.c
 
 AI-04: rozwidlenie seed 10304, no/only i 4 limity. GIS 77/77.
 NASTĘPNY KROK po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+AI-04: TrafficRouteTests 4/4 PASS, PlayMode 379/453, 33 błędy poza kartą. Slot zwolniony.
+NASTĘPNY KROK lidera: Get-Content artifacts/codex-traffic-04-s25/WYNIKI.md
