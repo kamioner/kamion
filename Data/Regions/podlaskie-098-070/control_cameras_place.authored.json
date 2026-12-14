@@ -2,8 +2,53 @@
   "schema": "truck-sim-pl/place-cameras/1",
   "provenance": "OSM podlaskie-261108, local EN. Framing WORKING_VALUE.",
   "cameras": [
-    {"id":"s19_n","pos_en":[-52,1010],"heading_deg":197,"eye_m":1.6,"fov_deg":65,"pitch_deg":-2,"note":"Wjazd od 098-071"},
-    {"id":"s19_access","pos_en":[-100.139,848.497],"heading_deg":197,"eye_m":1.6,"fov_deg":65,"pitch_deg":-2,"note":"Połączenie serwisowe"},
-    {"id":"s19_s","pos_en":[-691,-1008],"heading_deg":18,"eye_m":1.6,"fov_deg":65,"pitch_deg":-2,"note":"Wjazd od 098-069"}
+    {
+      "id": "s19_n",
+      "pos_en": [
+        -52,
+        1010
+      ],
+      "heading_deg": 197,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Wjazd od 098-071"
+    },
+    {
+      "id": "s19_access",
+      "pos_en": [
+        -100.139,
+        848.497
+      ],
+      "heading_deg": 197,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Połączenie serwisowe"
+    },
+    {
+      "id": "s19_s",
+      "pos_en": [
+        -691,
+        -1008
+      ],
+      "heading_deg": 18,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Wjazd od 098-069"
+    },
+    {
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "id": "local_s",
+      "note": "Lokalna trasa QA do 098-069",
+      "pos_en": [
+        -472.819,
+        -884.419
+      ],
+      "pitch_deg": -2,
+      "heading_deg": 116
+    }
   ]
 }
