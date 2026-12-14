@@ -7617,3 +7617,6 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 ### codex-g19-marza-s25 · B-424
 Dodano OfferMargin na bazie FuelQuote. Brak estymaty zachowuje zapłatę.
 Dalej: Get-Content game/Assets/_Project/Gameplay/DeliveryLedger.cs
+### B-424 · próby WORKING_VALUE
+Dodano próby rankingu, salda w pamięci, ceny i braków danych.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
