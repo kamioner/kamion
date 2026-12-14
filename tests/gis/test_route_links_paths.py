@@ -86,3 +86,29 @@ def test_nonfinite_output_preserves_existing_file(tmp_path, monkeypatch, value):
     with pytest.raises(ValueError):
         RL.main(["--out", str(output)])
     assert output.read_text() == "{}"
+
+
+def test_build_requires_unique_corridor_ids_but_allows_return_visits(tmp_path, monkeypatch):
+    monkeypatch.setattr(RL.TG, "load_tiles", lambda regions: [
+        dict(id=rid, xmin=x, xmax=x + 1000, ymin=0, ymax=1000)
+        for rid, x in [("west", 0), ("east", 1000)]
+    ])
+    for rid in ("west", "east"):
+        tile = tmp_path / rid
+        tile.mkdir()
+        (tile / "region.yaml").write_text("origin: {x: 0, y: 0}", encoding="utf-8")
+        (tile / "route_start.json").write_text('{"points_en": [[1000, 0], [1000, 0]]}', encoding="utf-8")
+
+    def build_ids(*ids):
+        src = tmp_path / "route_links.yaml"
+        rows = [f"- {{id: {cid}, tiles: [west, east, west]}}" for cid in ids]
+        src.write_text("links: []\ncorridors:\n" + "\n".join(rows), encoding="utf-8")
+        return RL.build(src, tmp_path)["corridors"]
+
+    corridors = build_ids("a", "b")
+    assert [c["id"] for c in corridors] == ["a", "b"]
+    assert corridors[0]["tiles"] == ["west", "east", "west"]
+    with pytest.raises(ValueError, match=r"duplicate corridor ID 'a'.*corridors\[0\].*corridors\[1\]"):
+        build_ids("a", "a")
+    with pytest.raises(ValueError, match=r"duplicate corridor ID 'b'.*corridors\[1\].*corridors\[3\]"):
+        build_ids("a", "b", "c", "b")

@@ -223,6 +223,14 @@ def _resample(pts: list[list[float]], maxspeed: list[float]):
 
 def build(src: Path = SRC, regions: Path = REGIONS) -> dict:
     cfg = yaml.safe_load(src.read_text(encoding="utf-8"))
+    corridor_specs = cfg.get("corridors", [])
+    first_index = {}
+    for index, spec in enumerate(corridor_specs):
+        cid = spec["id"]
+        if cid in first_index:
+            raise ValueError(f"duplicate corridor ID {cid!r} at corridors[{first_index[cid]}] and corridors[{index}]")
+        first_index[cid] = index
+
     tiles = {t["id"]: t for t in TG.load_tiles(regions)}
     links = []
     for L in cfg["links"]:
@@ -294,7 +302,7 @@ def build(src: Path = SRC, regions: Path = REGIONS) -> dict:
             "endX": round(pts[-1][0], 3), "endY": round(pts[-1][1], 3),
             "graphNodes": lp["nodes"],
         })
-    corridors = [corridor(c, tiles, links, regions) for c in cfg.get("corridors", [])]
+    corridors = [corridor(c, tiles, links, regions) for c in corridor_specs]
     return {"schema": SCHEMA, "generator": "tools/worldgen/streaming/route_links.py (stream-gaps-s23)",
             "frame": "link points: tile-local metres E = x - anchorX, N = y - anchorY (EPSG:2180, tile_graph.json anchors)",
             "links": links, "corridors": corridors}
