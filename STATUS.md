@@ -7657,3 +7657,6 @@ Dalej: Get-Content -Encoding utf8 artifacts/codex-g20-bilans-s25/WYNIKI.md
 
 Skórki D105 — audyt uGUI i powiązań nawigacji.
 Następnie `Get-Content docs/design/UI-INWENTARZ.md`
+
+Skórki D105 — ADR 0546 i karty migracji poza repo.
+Następnie `Get-ChildItem game/Assets/_Project/UI`
