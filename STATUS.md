@@ -7546,3 +7546,4 @@ ADR 0386 i artifacts/tile-podlaskie-105-093-s25/WYNIKI.md. Oczekuje na wpis lide
 Po przygotowaniu: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/ingest.py --region podlaskie-105-093
 105-093 scalono main, ADR 0390 wg lidera. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-105-093 -CacheRoot 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-podlasie-prep-s25/cache' -DetachDerived
 105-093 staging 12 wejść, pilot bez produktów. ADR 0390. Dalej w stagingu: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-105-093 --offline-index
+105-093 build_region offline 105,46 s, Z 158,72 m, 171 budynków, 82/81 węzłów/krawędzi. Po zajęciu heavy w stagingu: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-105-093 --check-route
