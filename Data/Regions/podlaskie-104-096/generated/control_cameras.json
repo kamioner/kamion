@@ -1,0 +1,198 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0152",
+   "look_at": [
+    -895.642,
+    -267.332,
+    154.57
+   ],
+   "note": "driver eye 2.5 m, control route s = 152 m of 1220 m (Szosa Zabłudowska)",
+   "pos": [
+    -933.623,
+    -220.851,
+    155.682
+   ],
+   "route_s_m": 152.451,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0457",
+   "look_at": [
+    -697.14,
+    -498.763,
+    155.53
+   ],
+   "note": "driver eye 2.5 m, control route s = 457 m of 1220 m (Szosa Zabłudowska)",
+   "pos": [
+    -737.768,
+    -454.561,
+    156.523
+   ],
+   "route_s_m": 457.354,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0762",
+   "look_at": [
+    -498.204,
+    -729.81,
+    156.845
+   ],
+   "note": "driver eye 2.5 m, control route s = 762 m of 1220 m (Szosa Zabłudowska)",
+   "pos": [
+    -538.822,
+    -685.604,
+    157.89
+   ],
+   "route_s_m": 762.256,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1067",
+   "look_at": [
+    -295.606,
+    -957.551,
+    157.605
+   ],
+   "note": "driver eye 2.5 m, control route s = 1067 m of 1220 m (unnamed)",
+   "pos": [
+    -338.272,
+    -915.33,
+    159.096
+   ],
+   "route_s_m": 1067.159,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 58.0,
+   "id": "dk19_west",
+   "look_at": [
+    -1025.911,
+    -95.126,
+    152.37
+   ],
+   "note": "place camera: Dojlidy",
+   "pos": [
+    -965.729,
+    -174.99,
+    155.862
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 58.0,
+   "id": "dk19_south",
+   "look_at": [
+    -293.257,
+    -959.08,
+    155.81
+   ],
+   "note": "place camera: Zabłudów",
+   "pos": [
+    -362.723,
+    -887.146,
+    159.302
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 58.0,
+   "id": "dk19_kamienna",
+   "look_at": [
+    -671.112,
+    -533.15,
+    154.248
+   ],
+   "note": "place camera: Kamienna",
+   "pos": [
+    -605.506,
+    -608.621,
+    157.74
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 304.772,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    -98.044,
+    155.725
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -1001.059,
+    -128.338,
+    155.497
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    978.335,
+    170.911
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    986.123,
+    981.384,
+    170.703
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -231.327,
+    -1023.0,
+    158.192
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    -257.775,
+    -996.715,
+    158.373
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    329.509,
+    1023.0,
+    160.267
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    326.231,
+    986.142,
+    160.83
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-104-096",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

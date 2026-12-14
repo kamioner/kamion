@@ -7548,3 +7548,4 @@ Pilot 0386 po merge. Dalej: Get-Content scripts/stage-podlasie.ps1
 0386 Region offline i QA. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-096-s25
 0386 Orto i raport west.md, 305 centroidów BDOT. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-104-096 --check-route (slot w kolejce)
 0386 18 węzłów OK. Dalej po slocie wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-104-096 --context --refresh-restrictions
+0386 build_world kod 0. Dalej wgpy.cmd scripts/export-route.py --region podlaskie-104-096
