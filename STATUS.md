@@ -7669,3 +7669,6 @@ Dalej — C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools
 
 ### podlaskie-093-056 — Region 19 wezlow 18 krawedzi 176 budynkow
 Dalej — Get-Content Data/Regions/podlaskie-093-056/roads.graph.json
+
+### podlaskie-093-056 — DK19 oba kierunki OK, 5 kamer
+Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-093-056-s25
