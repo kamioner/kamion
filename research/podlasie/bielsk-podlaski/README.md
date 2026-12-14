@@ -21,3 +21,19 @@
 |E w1422477875|[obwód utrzymania przy węźle Zachód](https://www.openstreetmap.org/way/1422477875), adres pocztowy UNVERIFIED|zimowa dostawa soli pod wiatę|
 
 Zdjęcia są referencjami poza buildem. [Autorzy i licencje](attribution.csv). Nie przenosić szyldów. Kadr 17 z 1991 r. ilustruje relację torów i silosów, tożsamość z C UNVERIFIED.
+
+## Tabela do generatora
+
+Funkcja BDOT10k i geometria LoD2 mają pierwszeństwo zgodnie z docs/WORLD_GENERATION.md. Wszystkie zakresy wysokości do okapu lub attyki w metrach, dachy i palety zastępcze to WORKING_VALUE. Kolory opisowe, bez kalibracji albedo. Liczby obiektów dotyczą całego wycinka, także okolicznych wsi. Liczono drogi OSM po building i building:levels, bez uzupełniania braków.
+
+|Typ|Kondygnacje w OSM|m|Dach|Elewacja i detal|Kadr|
+|---|---|---|---|---|---|
+|dom drewniany|house 483 × 1, 553 × 2, materiał nierozróżniony|3–6|dwuspadowy, szara blacha lub czerwona dachówka|ochra i brąz, jasne opaski, szczyt przy ulicy|07, 10, 18, 25|
+|blok|apartments 31 × 5, 8 × 4, 61 bez danych|12–16|płaski|łososiowy, kremowy lub jasnoszary, piony balkonów, drzewa i parking od ulicy|04–06|
+|biuro|UNVERIFIED|7–13|niski spadzisty|jasny tynk, pasy okien, przeszklone wejście|08, 20|
+|hala produkcyjna|industrial 25 × 1, 25 bez danych|6–11|niski dwuspadowy|szara okładzina, ciemny cokół, brama od dziedzińca|brak, wzorzec projektu|
+|magazyn|warehouse 13 × 1, 1 bez danych|8–12|płaski z attyką|jasnoszary, doki tylko od strony utwardzonego placu|brak, wzorzec projektu|
+|ratusz, obiekt indywidualny|UNVERIFIED|7–9|czerwony, wielospadowy z wieżą|kremowy tynk, osiowe otwory, zegar|22–23|
+|świątynie, indywidualne|church 18 bez danych|6–15|kopuły lub strome połacie|błękitne deski i biel dla cerkwi, cegła dla kościoła|11–12|
+
+Wieże poza zakresem wysokości. Przed generacją porównać obrysy z ortofoto GUGiK i ustalić bramy. Ewentualne korekty zapisać jako authored_overrides.

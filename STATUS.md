@@ -7513,3 +7513,6 @@ Następnie `Get-Content research/podlasie/bielsk-podlaski/attribution.csv`
 
 ### Bielsk Podlaski s25 — mapa OSM, 7 ograniczeń i 5 celów dostaw
 Następnie `Import-Csv research/podlasie/bielsk-podlaski/limits.csv`
+
+### Bielsk Podlaski s25 — typologia i raport, 77 testów zielonych
+Następnie `Get-Content research/podlasie/bielsk-podlaski/README.md`
