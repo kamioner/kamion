@@ -7537,3 +7537,4 @@ B-1027 | PASS 128 testów w 157,15 s wraz z budżetami. Dowody w artifacts/codex
 Lider: git diff a35ab4b80~1..codex-b1027-s25
  
 0402 podlaskie-103-085 — git merge main, rejestr i pin 2025 dostępne. derived współdzielony. Dalej: Get-Item Data/raw/derived,Data/raw/gugik
+0402 staging prywatny, 12 SHA OK, derived odpięty. Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-103-085 --offline-index
