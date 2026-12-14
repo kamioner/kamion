@@ -7657,3 +7657,6 @@ Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 
 Prototyp Jobs Burst, osobna scena i pomiar A/B Win64 po poprawce CS1654
 Następny krok — pwsh tools/tilelab/build.ps1
+
+Po inspekcji PNG aktywacja Chunk i warianty drzew, pomiar PeakWorkingSet przez Windows
+Następny krok — pwsh tools/tilelab/build.ps1

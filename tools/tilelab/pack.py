@@ -87,7 +87,10 @@ def export():
         for pt in read(file)["instances"]:
             e, n = pt["e"], pt["n"]
             if max(abs(e), abs(n)) <= 1024:
-                groups.setdefault((int((e+1024)//64), int((n+1024)//64), pt["p"]), []).append(pt)
+                model = pt["p"]
+                if model.startswith("tree_"):
+                    model += "_" + str(pt.get("v", 0))
+                groups.setdefault((int((e+1024)//64), int((n+1024)//64), model), []).append(pt)
     put("I", len(groups))
     for (x, y, name), points in sorted(groups.items()):
         raw = name.encode()
@@ -95,7 +98,7 @@ def export():
         data.extend(raw)
         for pt in points:
             point(pt["e"], pt["n"], pt["z"])
-            put("H", round((pt["yaw"] % math.tau)*10000))
+            put("HH", round((pt["yaw"] % math.tau)*10000), round(pt.get("h", 0)*100))
     end("instances")
     for cam in read(REG / "control_cameras_place.authored.json")["cameras"]:
         if cam["id"] in ("dk65_polna", "dk65_fields_nw", "goniadzka_above"):
@@ -109,3 +112,4 @@ def export():
 
 if __name__ == "__main__":
     export()
+

@@ -24,7 +24,7 @@ Offline posortować po trwałym ID źródła i indeksie części. Jeden właści
 
 ## Zakres KTL1
 
-tools/tilelab/pack.py zapisuje surowy wycinek, bez kompresji i biblioteki. Knyszyn-w, 47 krawędzi z próbkami wysokości NMT, 348 prostokątów obróconych zamiast pierścieni, 12345 punktów, trzy kamery. 778178 B w tym teren 616480 B. Typ dachu zastępczy według wysokości, inspiracja research/podlasie/wies i miasteczka. Brak pokrycia, koloru, detalu skrzyżowań, pełnych skali i wariantów. Bez losowania. Eksperyment nie kwalifikuje formatu do zapisów.
+tools/tilelab/pack.py zapisuje surowy wycinek, bez kompresji i biblioteki. Knyszyn-w, 47 krawędzi z próbkami wysokości NMT, 348 prostokątów obróconych zamiast pierścieni, 12345 punktów, trzy kamery. 820961 B w tym teren 616480 B. Typ dachu zastępczy według wysokości, inspiracja research/podlasie/wies i miasteczka. Brak pokrycia, koloru, detalu skrzyżowań, pełnej skali propsów i pochylenia drzew. Bez losowania. Eksperyment nie kwalifikuje formatu do zapisów.
 
 ## Migracja
 
@@ -32,3 +32,4 @@ tools/tilelab/pack.py zapisuje surowy wycinek, bez kompresji i biblioteki. Knysz
 2. Przenieść teselację, UV, LOD, składanie instancji i uproszczone collidery do runtime. Najpierw porównać kontakt kół i kamery na jednym kaflu. Następnie para sąsiadów i test anulowania przy nawrocie.
 3. WorldStreamer wybiera dostawcę z manifestu per kafel. Adapter scen zachowuje LoadSceneAsync i UnloadSceneAsync. Adapter KTL czyta asynchronicznie, sprawdza hash, planuje Jobs, publikuje root na głównym wątku. StreamingPolicy zachowuje wybór sąsiadów, rezerwuje też scratch, kolizje i obie strony szwu. Najpierw pas jazdy, potem widok, potem detale. Przy braku gotowości zatrzymać pojazd na dotychczasowej granicy. Anulowanie unieważnia generację, kończy uchwyty Jobs i zwalnia bufory oraz referencje biblioteki po odpięciu fizyki.
 4. Osobny player A/B z tą samą trasą i pogodą. Przejazd pełnej pętli #12 z fallbackiem tylko na granicy kafla po sprawdzeniu wersji. Bramka docs/PERFORMANCE_BUDGETS.md i tools/pcperf/budgets, test zapisów i licencji przed wycięciem scen. Nie dodawać obu reprezentacji do dystrybucji.
+

@@ -112,7 +112,7 @@ namespace TileLab
                 if (!ids.TryGetValue(model,out int id))
                 {
                     skipped += n;
-                    input.BaseStream.Seek(8*n,SeekOrigin.Current);
+                    input.BaseStream.Seek(10*n,SeekOrigin.Current);
                     continue;
                 }
                 cells.Add(new WorldInstanceSet.Cell {
@@ -120,8 +120,14 @@ namespace TileLab
                     runStart=runs.Count,runCount=1 });
                 runs.Add(new WorldInstanceSet.Run { prototype=id,start=matrices.Count,count=n });
                 for (int j=0; j<n; j++)
-                    matrices.Add(Matrix4x4.TRS(Geometry.Point(input),
-                        Quaternion.Euler(0,-input.ReadUInt16()*0.005729578f,0),Vector3.one));
+                {
+                    var pos = Geometry.Point(input);
+                    var rot = Quaternion.Euler(0,-input.ReadUInt16()*0.005729578f,0);
+                    var h = input.ReadUInt16()*0.01f;
+                    var scale = h > 0 && model.StartsWith("tree_",StringComparison.Ordinal)
+                        ? h/Mathf.Max(0.1f,set.prototypes[id].lods[0].bounds.size.y) : 1f;
+                    matrices.Add(Matrix4x4.TRS(pos,rot,Vector3.one*scale));
+                }
                 if (Due) { yield return Pause(); slice.Start(); }
             }
             set.cells=cells.ToArray();
@@ -134,6 +140,17 @@ namespace TileLab
             host.SetActive(true);
             Debug.Log($"KTL instances={matrices.Count} skipped={skipped}");
             yield return Pause();
+        }
+
+        [System.Runtime.InteropServices.DllImport("psapi.dll")]
+        static extern bool GetProcessMemoryInfo(IntPtr process, [System.Runtime.InteropServices.Out] ulong[] counters, int size);
+
+        static ulong Peak()
+        {
+            // PROCESS_MEMORY_COUNTERS on Win64 starts with two DWORDs followed by PeakWorkingSetSize.
+            var counters = new ulong[9];
+            if (!GetProcessMemoryInfo(new IntPtr(-1),counters,72)) throw new IOException("GetProcessMemoryInfo");
+            return counters[1];
         }
 
         void Update()
@@ -165,12 +182,16 @@ namespace TileLab
             if (before)
             {
                 yield return SceneManager.LoadSceneAsync(1,LoadSceneMode.Additive);
+                var root = FindAnyObjectByType<WorldRegionRoot>();
+                foreach (Transform child in root.transform)
+                    if (child.name.StartsWith("Chunk_",StringComparison.Ordinal)) child.gameObject.SetActive(true);
+                root.GetComponent<WorldInstances>().enabled = true;
                 input.BaseStream.Seek(-72,SeekOrigin.End);
             }
             else yield return Generate(input);
             total.Stop();
-            var process = System.Diagnostics.Process.GetCurrentProcess();
-            var stats = new List<string> { FormattableString.Invariant($"load_ms={total.Elapsed.TotalMilliseconds:F3} max_slice_ms={worst:F3} yields={frames} load_peak_bytes={process.PeakWorkingSet64}") };
+
+            var stats = new List<string> { FormattableString.Invariant($"load_ms={total.Elapsed.TotalMilliseconds:F3} max_slice_ms={worst:F3} yields={frames} load_peak_bytes={Peak()}") };
             var times = new List<string> {"weather,camera,ms"};
             foreach (string weather in new[]{"clear","overcast"})
             {
@@ -193,13 +214,14 @@ namespace TileLab
                     }
                 }
             }
-            process.Refresh();
-            stats.Add($"peak_bytes={process.PeakWorkingSet64} screen={Screen.width}x{Screen.height} gpu={SystemInfo.graphicsDeviceName}");
+
+            stats.Add($"peak_bytes={Peak()} screen={Screen.width}x{Screen.height} gpu={SystemInfo.graphicsDeviceName}");
             File.WriteAllLines(prefix+".csv",times);
             File.WriteAllLines(prefix+".txt",stats);
             Application.Quit();
         }
     }
 }
+
 
 
