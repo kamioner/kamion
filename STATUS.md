@@ -7559,3 +7559,6 @@ Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/
 
 WIP podlaskie-105-095 DK19 oba kierunki po 3 wezly
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-105-095-s25
+
+WIP podlaskie-105-095 World OK 590.52 s, KRTG 35/35
+Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-105-095
