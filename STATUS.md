@@ -7634,3 +7634,6 @@ Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd'
 
 tile-podlaskie-093-063-s25 — QA GIS 0 kolizji, 0 braków NMT, 64+64 GLB, porównano 5 widoków
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+tile-podlaskie-093-063-s25 — Budżety 75 passed 2 skipped, odbiór playera oczekuje
+Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-093-063,podlaskie-093-064 --json artifacts/tile-podlaskie-093-063-s25/n.json --md artifacts/tile-podlaskie-093-063-s25/n.md
