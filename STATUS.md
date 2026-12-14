@@ -7584,3 +7584,6 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-095-099 -DetachDer
 
 tile-podlaskie-095-099-s25 — Prywatny staging 12 plików SHA OK
 Następnie: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-095-099
+
+tile-podlaskie-095-099-s25 — Ingest wskazał zaakceptowany indeks offline
+Następnie: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-095-099 --offline-index
