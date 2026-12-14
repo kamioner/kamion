@@ -7617,3 +7617,6 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 ## B-436 — rozpoznanie
 TownPassage grupuje ID. Brak przypisania ID do segmentów w Core/Navigation. GPS ma pasek ulicy.
 Dalej po PHONE_RUN i slocie heavy: pwsh scripts/visual-qa.ps1 -Scene Boot -Tier High -Lighting clear
+
+High Boot przed, obejrzano 8 PNG, brak GPS w Boot. Unity utworzyło nieśledzone meta, zachowane.
+Dalej: Get-Content game/Assets/_Project/UI/Navigation/MiniMapView.cs
