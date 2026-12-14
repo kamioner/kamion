@@ -7539,3 +7539,5 @@ B-404 | Brak testu grupowania ID w EditMode. WORKING_VALUE przed scaleniem A,A,A
 Dalej: git grep -n TownPassage -- game/Assets/_Project
 B-404 | TownPassage.Visits i dwa testy EditMode. Puste ID przerywa wizytę.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-404 | Budżety GIS 77/77 w 89,88 s. Po sprawdzeniu PHONE_RUN zajmij slot.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g18-wsie-s25
