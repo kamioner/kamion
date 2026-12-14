@@ -1,0 +1,176 @@
+16 assets, 80 files, 0 problems
+PBR High: 245 produced files, 245 missing, 0 older than _src, 0 sets not built; 2 files skipped (not produced by build_all with current inputs: asphalt_detail_photo)
+  missing: asphalt_cracks_layer/High/T_asphalt_cracks_layer_Mask.png
+  missing: asphalt_cracks_layer/High/T_asphalt_cracks_layer_Normal.png
+  missing: asphalt_patch/High/T_asphalt_patch_BaseColor.png
+  missing: asphalt_patch/High/T_asphalt_patch_MaskMap.png
+  missing: asphalt_patch/High/T_asphalt_patch_Normal.png
+  missing: asphalt_patch/High/T_asphalt_patch_Var.png
+  missing: asphalt_sma_fresh/High/T_asphalt_sma_fresh_BaseColor.png
+  missing: asphalt_sma_fresh/High/T_asphalt_sma_fresh_MaskMap.png
+  missing: asphalt_sma_fresh/High/T_asphalt_sma_fresh_Normal.png
+  missing: asphalt_sma_fresh/High/T_asphalt_sma_fresh_Var.png
+PBR sets stale for High - running art-source/world/materials/_src/build_all.py
+set asphalt_sma_fresh
+  43.1 s
+set asphalt_worn
+  18.8 s
+set asphalt_patch
+  42.0 s
+set concrete_cast_5m_joints
+  70.7 s
+set concrete_slab_3x1.5
+  47.7 s
+set kerb_concrete_1m
+  24.9 s
+set behaton_i_grey
+  56.1 s
+set paving_20x10_grey
+  35.3 s
+set grass_verge
+  39.3 s
+set gravel_compacted
+  37.9 s
+set oil_stain_alpha
+  13.9 s
+set viaduct_concrete
+  62.1 s
+set fire_station
+  53.1 s
+facade set sandwich_ribbed
+  14.8 s
+facade set sandwich_smooth
+  2.3 s
+facade set cladding_vertical
+  1.9 s
+facade set trapezoid_sheet
+  20.0 s
+facade set concrete_precast
+  25.9 s
+facade set sectional_door
+  3.3 s
+facade set plaster
+  6.4 s
+facade set large_panel_joints
+  34.8 s
+facade set brick
+  24.8 s
+facade set concrete_blocks_split
+  1.4 s
+facade set concrete_panels_wall
+  3.3 s
+facade set concrete_panels_putry
+  1.0 s
+facade set retaining_wall_cast
+  35.9 s
+facade set roof_metal_tile
+  0.8 s
+facade set curtain_folds
+  7.5 s
+facade set container_corrugation
+  3.5 s
+facade set barrier_galv
+  0.6 s
+facade set noise_cassette
+  3.9 s
+facade set concrete_fence_panel
+  2.0 s
+facade set hedge_foliage
+  0.6 s
+facade set soil_bed
+  0.7 s
+facade set car_grime_clean
+  1.8 s
+facade set car_grime
+  1.7 s
+facade set box_panel
+  1.5 s
+facade set log_whitewash
+  2.8 s
+facade set fieldstone
+  1.1 s
+facade set wood_shingles
+  3.8 s
+facade set boards_painted
+  7.0 s
+facade set roof_tiles
+  7.4 s
+facade set roof_tiles_old
+  7.8 s
+facade set roof_karpiowka
+  6.6 s
+facade set roof_zakladkowa
+  6.1 s
+building set facade_atlas
+  39.0 s
+building set facade_far
+  12.3 s
+building set fence_concrete
+  25.5 s
+building set sett_lattice_tykocin
+  26.7 s
+building set sett_rows_tint
+  5.3 s
+building set granite_honed_tint
+  4.1 s
+building set sandstone_weathered_tint
+  4.1 s
+building set bronze_cast_tint
+  4.3 s
+scan-only set sidewalk_slab_35
+scan-only set sett_granite
+scan-only set cobble_fieldstone
+scan-only set asphalt_tint
+scan-only set paving_20x10_tint
+scan-only set wood_siding
+scan-only set bark_pine
+layer asphalt_cracks_layer
+layer macro_variation
+layer parapet_runoff
+layer asphalt_detail_photo
+  SKIP asphalt_detail_photo: source photo not found (C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\Data\photos\nowe\Worn_cracked_asphalt_pavement.jpg); pass --photo
+wrote C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\art-source\world\materials\materials_spec.json total 1260 s
+[cab-lod0] OK C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\art-source\truck\interior\export\SM_CabInterior_LOD0.fbx
+unity: C:\Program Files\Unity\Hub\Editor\6000.3.28f1\Editor\Unity.exe -batchmode -projectPath C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game -logFile C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\artifacts\logs\import-region-bialystok-pieczurki-20261213-140413.log -buildTarget Win64 -quit -executeMethod Game.World.Import.RegionImporter.ImportBatch -region bialystok-pieczurki -tiers Low,High -materialTier High -cityBudget B
+VBCSCompilerServerWatchdog: watching VBCSCompiler (PID 44268)
+import FAILED (exit -1), log: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\artifacts\logs\import-region-bialystok-pieczurki-20261213-140413.log
+  [Licensing::Module] LicensingClient has failed validation; ignoring
+  [Licensing::Module] Error: Access token is unavailable; failed to update
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.collections@88d5bf65ce66\Unity.Collections.LowLevel.ILSupport\Unity.Collections.LowLevel.ILSupport.dll"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Dependencies\YamlDotNet\Unity.VisualScripting.YamlDotNet.dll"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\Controls\ScreenPositionSlotControlView.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\Controls\TextureArraySlotControlView.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\Controls\DielectricSpecularControlView.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.multiplayer.center@f01f4ba8d00a\Editor\MultiplayerCenterWindow\UI\MultiplayerCenterWindow.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\Controls\MultiIntegerSlotControlView.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.inputsystem@2436e68c60c4\InputSystem\Editor\UITKAssetEditor\PackageResources\InputAssetEditorDark.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.inputsystem@2436e68c60c4\InputSystem\Editor\UITKAssetEditor\PackageResources\InputActionsEditorStyles.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.render-pipelines.universal@029be7ffa662\Editor\2D\LightBatchingDebugger\LightBatchingDebugger.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.inputsystem@2436e68c60c4\InputSystem\Editor\UITKAssetEditor\PackageResources\InputAssetEditorLight.uss"
+  Start importing Packages/com.unity.cloud.gltfast/Runtime/Shader/SubGraphs/PBR_metallic_roughness.shadersubgraph using Guid(0011ac3bd216c4242baafcf7d0ee237b) (ScriptedImporter)DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.cloud.gltfast@11ddc2436f97\Runtime\Shader\SubGraphs\PBR_metallic_roughness.shadersubgraph"
+  Asset import failed, "Packages/com.unity.cloud.gltfast/Runtime/Shader/SubGraphs/PBR_metallic_roughness.shadersubgraph" > DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.cloud.gltfast@11ddc2436f97\Runtime\Shader\SubGraphs\PBR_metallic_roughness.shadersubgraph"
+  Start importing Packages/com.unity.shadergraph/ShaderGraphLibrary/Nature/SpeedTree8InterpolatedNormals.shadersubgraph using Guid(b04441f4a83ad224d92d547d170c366b) (ScriptedImporter)DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\ShaderGraphLibrary\Nature\SpeedTree8InterpolatedNormals.shadersubgraph"
+  Asset import failed, "Packages/com.unity.shadergraph/ShaderGraphLibrary/Nature/SpeedTree8InterpolatedNormals.shadersubgraph" > DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\ShaderGraphLibrary\Nature\SpeedTree8InterpolatedNormals.shadersubgraph"
+  Start importing Packages/com.unity.shadergraph/ShaderGraphLibrary/Nature/SpeedTree8CameraFacingLeafEffect.shadersubgraph using Guid(8258ab4a37f447c48ac3c26cbdb4c032) (ScriptedImporter)DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\ShaderGraphLibrary\Nature\SpeedTree8CameraFacingLeafEffect.shadersubgraph"
+  Asset import failed, "Packages/com.unity.shadergraph/ShaderGraphLibrary/Nature/SpeedTree8CameraFacingLeafEffect.shadersubgraph" > DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\ShaderGraphLibrary\Nature\SpeedTree8CameraFacingLeafEffect.shadersubgraph"
+  Start importing Packages/com.unity.shadergraph/ShaderGraphLibrary/Nature/SpeedTree8LODTransition.shadersubgraph using Guid(74ce720b09dcad14690aca1cb7b6f2dc) (ScriptedImporter)DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\ShaderGraphLibrary\Nature\SpeedTree8LODTransition.shadersubgraph"
+  Asset import failed, "Packages/com.unity.shadergraph/ShaderGraphLibrary/Nature/SpeedTree8LODTransition.shadersubgraph" > DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\ShaderGraphLibrary\Nature\SpeedTree8LODTransition.shadersubgraph"
+  Start importing Packages/com.unity.shadergraph/ShaderGraphLibrary/Nature/SpeedTree9CameraFacingLeafEffect.shadersubgraph using Guid(153b138ddd88e7b42a0c29bde1e7142c) (ScriptedImporter)DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\ShaderGraphLibrary\Nature\SpeedTree9CameraFacingLeafEffect.shadersubgraph"
+  Asset import failed, "Packages/com.unity.shadergraph/ShaderGraphLibrary/Nature/SpeedTree9CameraFacingLeafEffect.shadersubgraph" > DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\ShaderGraphLibrary\Nature\SpeedTree9CameraFacingLeafEffect.shadersubgraph"
+  Start importing Packages/com.unity.cloud.gltfast/Runtime/Shader/SubGraphs/PBR_specular_glossiness.shadersubgraph using Guid(a604ef8f6e4b643cf9807d62c5c98463) (ScriptedImporter)DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.cloud.gltfast@11ddc2436f97\Runtime\Shader\SubGraphs\PBR_specular_glossiness.shadersubgraph"
+  Asset import failed, "Packages/com.unity.cloud.gltfast/Runtime/Shader/SubGraphs/PBR_specular_glossiness.shadersubgraph" > DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.cloud.gltfast@11ddc2436f97\Runtime\Shader\SubGraphs\PBR_specular_glossiness.shadersubgraph"
+  Start importing Packages/com.unity.shadergraph/GraphTemplates/Subgraphs/Terrain/Blend Layers Add.shadersubgraph using Guid(b893f303ffd21324988969130704e4bc) (ScriptedImporter)DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\GraphTemplates\Subgraphs\Terrain\Blend Layers Add.shadersubgraph"
+  Asset import failed, "Packages/com.unity.shadergraph/GraphTemplates/Subgraphs/Terrain/Blend Layers Add.shadersubgraph" > DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\GraphTemplates\Subgraphs\Terrain\Blend Layers Add.shadersubgraph"
+  Start importing Packages/com.unity.shadergraph/GraphTemplates/Subgraphs/Terrain/Premultiply Layer.shadersubgraph using Guid(d8d596b309d3eaa48bd57234e7567aee) (ScriptedImporter)DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\GraphTemplates\Subgraphs\Terrain\Premultiply Layer.shadersubgraph"
+  Asset import failed, "Packages/com.unity.shadergraph/GraphTemplates/Subgraphs/Terrain/Premultiply Layer.shadersubgraph" > DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\GraphTemplates\Subgraphs\Terrain\Premultiply Layer.shadersubgraph"
+  Start importing Packages/com.unity.shadergraph/GraphTemplates/Subgraphs/Terrain/Blend Layers Alpha.shadersubgraph using Guid(990a2f951c73f0449a8596028e51c11e) (ScriptedImporter)DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\GraphTemplates\Subgraphs\Terrain\Blend Layers Alpha.shadersubgraph"
+  Asset import failed, "Packages/com.unity.shadergraph/GraphTemplates/Subgraphs/Terrain/Blend Layers Alpha.shadersubgraph" > DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\GraphTemplates\Subgraphs\Terrain\Blend Layers Alpha.shadersubgraph"
+  Start importing Packages/com.unity.shadergraph/GraphTemplates/Subgraphs/Sample Flipbook Motion Vector.shadersubgraph using Guid(e98ef91f2346c4c57a3cfbb4347ff978) (ScriptedImporter)DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\GraphTemplates\Subgraphs\Sample Flipbook Motion Vector.shadersubgraph"
+  Asset import failed, "Packages/com.unity.shadergraph/GraphTemplates/Subgraphs/Sample Flipbook Motion Vector.shadersubgraph" > DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\GraphTemplates\Subgraphs\Sample Flipbook Motion Vector.shadersubgraph"
+  Start importing Packages/com.unity.shadergraph/GraphTemplates/Subgraphs/ParticleFlipbookBlending.shadersubgraph using Guid(ea87914f38f4183408f6ec6cb547ed94) (ScriptedImporter)DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\GraphTemplates\Subgraphs\ParticleFlipbookBlending.shadersubgraph"
+  Asset import failed, "Packages/com.unity.shadergraph/GraphTemplates/Subgraphs/ParticleFlipbookBlending.shadersubgraph" > DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\GraphTemplates\Subgraphs\ParticleFlipbookBlending.shadersubgraph"
+  Start importing Packages/com.unity.shadergraph/GraphTemplates/Subgraphs/Sample Flipbook Blending.shadersubgraph using Guid(3ba4047e0734f2944a3d9b7b015af0ca) (ScriptedImporter)DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\GraphTemplates\Subgraphs\Sample Flipbook Blending.shadersubgraph"
+  Asset import failed, "Packages/com.unity.shadergraph/GraphTemplates/Subgraphs/Sample Flipbook Blending.shadersubgraph" > DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\GraphTemplates\Subgraphs\Sample Flipbook Blending.shadersubgraph"
+  Start importing Packages/com.unity.shadergraph/GraphTemplates/Subgraphs/Terrain/Height Based Splat Modify.shadersubgraph using Guid(3b5d8d8dca1de7240983df8e315a8a01) (ScriptedImporter)DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\GraphTemplates\Subgraphs\Terrain\Height Based Splat Modify.shadersubgraph"
+  Asset import failed, "Packages/com.unity.shadergraph/GraphTemplates/Subgraphs/Terrain/Height Based Splat Modify.shadersubgraph" > DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\GraphTemplates\Subgraphs\Terrain\Height Based Splat Modify.shadersubgraph"
+  Start importing Packages/com.unity.cloud.gltfast/Runtime/Shader/SubGraphs/PBR_metallic_roughness_advanced.shadersubgraph using Guid(8b71ed958f7c7a948b89b79fbc75f945) (ScriptedImporter)DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25\artifacts\odbior-bialystok-pieczurki-s25\stage\game\Library\PackageCache\com.unity.cloud.gltfast@11ddc2436f97\Runtime\Shader\SubGraphs\PBR_metallic_roughness_advanced.shadersubgraph"
