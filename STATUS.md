@@ -7538,3 +7538,4 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 S25 odbiór #12 | Sprawdzono audyt, launcher i build c4ba86cd50. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-petla-odbior-s25
 S25 #12 | Pierwsza próba s8-overcast zakończona przy starcie C, odrzucona po pojedynczej próbce NAV. Dalej: pwsh C:/Users/matma/Documents/Claude/kamion/artifacts/codex-petla-odbior-s25/odbior.ps1 s8 clear
 S25 #12 | s8-clear rozruch, update gap 103096 ms. Dalej: pwsh C:/Users/matma/Documents/Claude/kamion/artifacts/codex-petla-odbior-s25/seria.ps1
+S25 | Próba s8 clear zakończona. Dalej pod slotem: pwsh odbior.ps1 tykocin overcast 5200
