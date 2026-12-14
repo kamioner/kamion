@@ -110,4 +110,3 @@ Porównanie po ID i po skutku dla kierowcy. Dla każdej tabeli wyodrębnić wier
 1. Zacząć od B-501–504 i B-515. Po ich odbiorze lider łączy B-516 z NavStreamFollower i WorldStreamer. Na tym samym śladzie porównać moment żądania, gotowość, zapas, szczyt pamięci i p95/p99 klatek. Po imporcie oddzielić zimny i ciepły start oraz przebiegi z obciążeniem i bez, rejestrować odczyty procesu i latencję dysku.
 2. B-505–508 i B-514 przygotowują D102. B-509–511 zasilą próby B-523–527 i HUD B-543. B-512–513 można odbierać na śladach osi oraz wejść niezależnie od regionów.
 3. Równolegle w osobnej kolejce po AI-04 uruchomić AI-05 → 06 → 07 → 08 → 09, od 05 także 10, potem 11–25 zgodnie z zależnościami [projektu](../design/RUCH-AI.md). Po wyborze stylu UI uruchomić UI-01 → 02 i gałęzie PC z `artifacts/codex-ui-projekt-s25/zadania/`, potem B-541–543. Dotyk UI-11 pozostaje poza falą.
-
