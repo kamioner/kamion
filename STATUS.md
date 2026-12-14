@@ -7590,3 +7590,5 @@ ADR 0425 podlaskie-102-081 BDOT 300 i OSM 50 w Proniewiczach, orto 2024 z budowÄ
 ADR 0425 podlaskie-102-081 Kamery i testy kierunkÃ³w. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-102-081-s25
 
 ADR 0425 podlaskie-102-081 World context. Dalej wgpy.cmd scripts/export-route.py --region podlaskie-102-081
+
+ADR 0425 podlaskie-102-081 Eksport i QA. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
