@@ -251,6 +251,8 @@ def city_menu(pending):
             rid = row["id"]
             if rid not in wanted:
                 continue
+            if None in row:  # DictReader stores fields beyond the header under None.
+                raise SystemExit(f"{MENU_TEXT.name}: line {reader.line_num}: {rid}: extra CSV fields")
             if rid in lines:
                 raise SystemExit(f"{rid}: duplicate in {MENU_TEXT.name}, lines {lines[rid]} and {reader.line_num}")
             lines[rid] = reader.line_num

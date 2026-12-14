@@ -7510,3 +7510,6 @@ Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-regi
 
 B-1023: regresja potwierdzona, 1 failed, 1 passed. Po poprawce uruchomić ponownie.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
+
+B-1023: city_menu odrzuca nadmiarowe pola kandydata. 310 testów zielonych.
+Następny krok dla lidera: git diff codex-b1023-s25~2 codex-b1023-s25
