@@ -7688,3 +7688,5 @@ EditMode końcowy 2268 PASS 1 FAIL NavRouting 161 pominiętych
 Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 PlayMode 426 PASS 0 FAIL 1 nierozstrzygnięty 37 pominiętych
 Dalej: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Tier High -Lighting clear
+31 kart PASS 129/129. Obejrzano 24 PNG, slot zwolniony. NavRouting 124/133, WorldC bez importu
+Dalej: Get-Content artifacts/codex-odbior-g19-g20-s25/WYNIKI.md
