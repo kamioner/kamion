@@ -7541,3 +7541,6 @@ Następnie: Get-Content game/Assets/_Project/Tests/PlayMode/CombinationLabTests.
 
 B-318: 6 prób PlayMode, suma Fz z ostatnich 200 kroków.
 Następnie po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g16-masa-s25
+
+B-318: 6/6, GIS 77/77, PlayMode 354/428, 33 błędy. Dowody artifacts/codex-g16-masa-s25/WYNIKI.md. Slot zwolniony.
+Lider, diagnostyka: Get-Content game/Assets/_Project/Gameplay/DrivingLabBootstrap.cs | Select-Object -Skip 114 -First 14
