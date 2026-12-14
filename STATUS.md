@@ -7651,3 +7651,4 @@ Dalej: Get-Content -Encoding utf8 artifacts/codex-game-triage20-s25/WYNIKI.md
 B-511: brak pokrycia pełnej prognozy w EditMode. RoutePath.S w metrach. Dalej po dodaniu reguły i prób: git diff --cached --check
 B-511: reguła oraz próby w pamięci. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-511: GIS 77/77. Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g20-postoj-s25
+B-511: EditMode 4/4 własne, 8 błędów poza kartą, XML i ślad zapisane. Lider: Get-Content -Encoding utf8 C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g20-postoj-s25\WYNIKI.md
