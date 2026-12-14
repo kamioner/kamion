@@ -7,6 +7,7 @@ using Game.Vehicle.Physics;
 using Game.Vehicle.Runtime;
 using NUnit.Framework;
 using Unity.Profiling;
+using UnityEngine.Profiling;
 using UnityEditorInternal;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -25,7 +26,10 @@ namespace Game.Tests
         {
             var root = new GameObject("Wave13 tractor");
             DrivingHud hud = null;
-            bool recording = ProfilerDriver.enabled;
+            bool recording = Profiler.enabled;
+            string previousLog = Profiler.logFile;
+            bool binary = Profiler.enableBinaryLog;
+            string path = System.IO.Path.GetFullPath("Temp/Wave13hud.raw");
             try
             {
                 var vehicle = root.AddComponent<VehicleBody>();
@@ -37,11 +41,13 @@ namespace Game.Tests
                 hud.OverrideScreen(new Vector2(1920, 1080), new Rect(0, 0, 1920, 1080), 96, desktop: true);
                 var label = hud.transform.Find("SafeArea/Telemetry/Body").GetComponent<Text>();
                 var deadline = typeof(DrivingHud).GetField("m_NextTelemetry", BindingFlags.Instance | BindingFlags.NonPublic);
-                ProfilerDriver.enabled = true;
+                Profiler.logFile = path;
+                Profiler.enableBinaryLog = true;
+                Profiler.enabled = true;
                 yield return null;
                 yield return null;
 
-                int first = ProfilerDriver.lastFrameIndex + 1;
+
                 for (int group = 0; group < Names.Length; group++)
                 {
                     bool visible = group < 2;
@@ -71,21 +77,29 @@ namespace Game.Tests
                 }
                 yield return null;
                 yield return null;
-                VerifyCapture(first);
+                Profiler.enabled = false;
+                Profiler.enableBinaryLog = false;
+                Profiler.logFile = "";
+                Assert.IsTrue(ProfilerDriver.LoadProfile(path, false), "HUD profile");
+                VerifyCapture();
             }
             finally
             {
-                ProfilerDriver.enabled = recording;
+                Profiler.enabled = false;
+                Profiler.enableBinaryLog = false;
+                Profiler.logFile = previousLog;
+                Profiler.enableBinaryLog = binary;
+                Profiler.enabled = recording;
                 if (hud != null) Object.Destroy(hud.gameObject);
                 Object.Destroy(root);
             }
         }
 
-        static void VerifyCapture(int first)
+        static void VerifyCapture()
         {
             var bytes = new long[Names.Length];
             var calls = new int[Names.Length];
-            for (int frame = Mathf.Max(first, ProfilerDriver.firstFrameIndex); frame <= ProfilerDriver.lastFrameIndex; frame++)
+            for (int frame = ProfilerDriver.firstFrameIndex; frame <= ProfilerDriver.lastFrameIndex; frame++)
             {
                 using var data = ProfilerDriver.GetRawFrameDataView(frame, 0);
                 if (!data.valid) continue;
