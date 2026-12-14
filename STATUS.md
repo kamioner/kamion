@@ -7617,3 +7617,7 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 ## tile-podlaskie-094-065-s25
 Prywatny staging, 12 SHA zgodnych, ADR 0449.
 Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-094-065
+
+## tile-podlaskie-094-065-s25
+Ingest wskazał zaakceptowany indeks offline (kod 1).
+Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-094-065 --offline-index
