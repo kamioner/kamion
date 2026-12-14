@@ -7565,3 +7565,6 @@ Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd script
 
 WIP podlaskie-105-095 Eksport 334 m, budzety 75 OK 2 skip, 3 no-surface
 Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-105-095,podlaskie-104-095
+
+WIP podlaskie-105-095 Szwy W i S 8 drog bez FAIL, 203 budynki, render sprawdzony
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-105-095-s25/seams.md
