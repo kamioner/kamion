@@ -1,0 +1,50 @@
+{
+  "provenance": "ADR 0491 | OSM 261108 EPSG:2180 | framing WORKING_VALUE",
+  "junctions": [
+    {
+      "id": "zmb_south",
+      "center_2180": [
+        716345.457,
+        570623
+      ],
+      "size_m": 120,
+      "note": "south"
+    },
+    {
+      "id": "zmb_access",
+      "center_2180": [
+        716450.934,
+        570923.833
+      ],
+      "size_m": 120,
+      "note": "access"
+    },
+    {
+      "id": "zmb_turn",
+      "center_2180": [
+        717033.674,
+        571998.97
+      ],
+      "size_m": 120,
+      "note": "turn"
+    },
+    {
+      "id": "zmb_stokrotki",
+      "center_2180": [
+        717327.139,
+        571944.435
+      ],
+      "size_m": 120,
+      "note": "stokrotki"
+    },
+    {
+      "id": "zmb_east",
+      "center_2180": [
+        717579,
+        571897.969
+      ],
+      "size_m": 120,
+      "note": "east"
+    }
+  ]
+}
