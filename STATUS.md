@@ -7650,3 +7650,5 @@ B-444 · GIS 77/77. Następny krok po napisaniu próby
 git diff --check
 B-444 · Próba dwóch modułów, pętla i anulowanie. Następna komenda
 while(Test-Path "$a/locks/PHONE_RUN"){Start-Sleep 60}; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g19-uchwyty-s25; if($LASTEXITCODE){throw 'slot'}; try {while(Test-Path "$a/locks/PHONE_RUN"){Start-Sleep 60}; pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64} finally {pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner g19-uchwyty-s25}
+B-444 · PASS, Δ 0/0/0, 23/23 i 11/11. PlayMode 382/456, 33 błędy poza próbą. Slot zwolniony. Następny krok lidera
+Get-Content artifacts/codex-g19-uchwyty-s25/failed.txt
