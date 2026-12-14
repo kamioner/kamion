@@ -7541,3 +7541,6 @@ Staging offline 9 plików po SHA, izolacja w artifacts/podlaskie-106-090. Dalej 
 
 ## podlaskie-106-090 ADR 0394
 Offline build_region: 143 budynki, 6 krawędzi, 8 węzłów. Dalej po zajęciu heavy: & $w tools/worldgen/roads/build_world.py --region podlaskie-106-090 --check-route
+
+## podlaskie-106-090 ADR 0394
+Dodano końce DK19 i sześć punktów QA. Brak lod_policy w kopii. Dalej: Copy-Item art-source artifacts/podlaskie-106-090 -Recurse
