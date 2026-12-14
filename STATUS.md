@@ -7634,3 +7634,6 @@ Dalej: Get-Content game/Assets/_Project/UI/Layout/UiFocus.cs
 
 B-438: MapOffers.Show, osobne pola PLN, ruch i powrót fokusu.
 Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/ActiveCargoMapTests.cs
+
+B-438: próby na kamerach 1920 i 3840 × 1080, Move/Cancel, pusta lista.
+Dalej pod slotem heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
