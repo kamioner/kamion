@@ -7651,3 +7651,6 @@ Dalej: Get-Content -Encoding utf8 artifacts/codex-game-triage20-s25/WYNIKI.md
 
 Audyt pięciu produktów i trzech importów Unity
 Następny krok — Get-Content artifacts/codex-swiat-runtime-s25/audit.json
+
+ADR 0546 i eksport KTL1 Knyszyn-w 778178 B
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/tilelab/pack.py
