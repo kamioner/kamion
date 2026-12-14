@@ -7631,3 +7631,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 tile-podlaskie-098-069-s25 — Świat w stagingu, eksport 217 punktów 433 m
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+tile-podlaskie-098-069-s25 — Budżety 75 zaliczonych 2 pominięte, 0 podejrzanych zamknięć
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-098-069 --derived artifacts/private-podlaskie-098-069/Data/raw/derived
