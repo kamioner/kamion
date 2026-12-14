@@ -7640,3 +7640,6 @@ Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/
 
 podlaskie-099-073 • Odbiór GIS, brak kolizji, 142 z 142 BDOT, szwy bez grafów sąsiadów
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+podlaskie-099-073 • ADR 0436 i raport N–W, odbiór szwów i Win64 oczekuje
+Dalej: Get-Content artifacts/tile-podlaskie-099-073-s25/WYNIKI.md
