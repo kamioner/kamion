@@ -7494,3 +7494,6 @@ Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-308 | XML 11/11, pełny EditMode 1859 OK, 189 pominiętych, 2 błędy poza kartą. GIS 77/77. Boot clear 4/4 bez zmian, po overcast zabrakło miejsca.
 Dalej: Get-PSDrive C
+
+Szwy3 S25. Eksport bez różnic. QA odtworzyło 9 UWAGA, pre.md i pre.json w artifacts/codex-bialystok-szwy3-s25. Konsola cp1250 odrzuciła Δ po zapisie.
+Dalej: rg -n on_seam tools/worldgen/roads/seam_taper.py
