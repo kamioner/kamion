@@ -143,3 +143,39 @@ Rozmiary logiczne w bajtach. Pominięto junctiony, linki i katalogi wyłączone 
 ## Weryfikacja worktree
 
 Na D oba zakończone post12 są niescalone. Na E codex-bialystok-produkty-s25 zawiera źródło junctionu z raportu. Na C scalone 105-094, 105-095 i 106-091 mają prywatne derived. Zachowano do odbioru. Nie usuwano gałęzi ani rejestracji Git. D:/kamion-archive nie istnieje.
+
+## Usunięte osierocone katalogi
+
+| Dysk i nazwa | Bajty przed |
+|---|---:|
+| C codex-g13-cienie-s25 | 1798571241 |
+| C codex-g13-hud-s25 | 906713187 |
+| C codex-g13-plac-s25 | 909930830 |
+| C codex-g13-retarder-s25 | 1796833380 |
+| C codex-g13-siatka-s25 | 1798567915 |
+| C codex-g13-zmierzch-s25 | 1798568049 |
+| C codex-g14-lustra-s25 | 1798569712 |
+| C codex-g14-postojowy-s25 | 1796689234 |
+| C codex-g14-przypisania-s25 | 1796730877 |
+| C codex-g14-ruszanie-s25 | 369050935 |
+| C codex-g14-skrzynia-s25 | 1798576184 |
+| C codex-g14-zapory-s25 | 1798582205 |
+| C codex-g15-brama-s25 | 1793057496 |
+| C codex-g15-deszcz-s25 | 1801229607 |
+| C codex-g15-flow-s25 | 908516201 |
+| C codex-g15-klatki-s25 | 1797646735 |
+| C codex-g15-plac-s25 | 907968362 |
+| C codex-g15-postoj-s25 | 475662782 |
+| C codex-g15-pozycja-s25 | 467238044 |
+| C codex-g15-rampa-s25 | 326981792 |
+| C codex-g15-sprzeg-s25 | 1799485095 |
+| C codex-g16-cofanie-s25 | 1797922196 |
+| C codex-g16-kolejka-s25 | 1922424160 |
+| C codex-g16-kolumna-s25 | 1796982101 |
+| C codex-g16-odbior-s25 | 1922425857 |
+| C codex-g16-oferta-s25 | 1798887920 |
+| C codex-g16-redukcja-s25 | 1797525643 |
+| C codex-g16-sprzeglo-s25 | 1795437637 |
+| C codex-traffic-01-s25 | 1922431375 |
+| C odbior-bialystok-skorupy-s25 | 1794572785 |
+| E odbior-bialystok-starosielce-klepacze-s25 | 911693978 |
