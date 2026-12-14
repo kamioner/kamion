@@ -7584,3 +7584,5 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 0406 Ingest offline i build_region 349 obiektów. Dalej Get-Content Data/Regions/podlaskie-070-090/roads.graph.json
 
 0406 Trasa E-S, kamery obu jezdni i wloty. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-070-090-s25
+
+0406 Prywatny build_world i eksport S8. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
