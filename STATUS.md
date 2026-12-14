@@ -7605,3 +7605,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytes
 
 ### tile-podlaskie-100-077-s25 — Budżety 75 passed, 2 skipped, KRTG w dowodach
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-100-077
+
+### tile-podlaskie-100-077-s25 — Szwy E i S 13 dróg, 5 przejść, 0 FAIL, 0 UWAGA
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-100-077-s25/audit.py
