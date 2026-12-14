@@ -7506,3 +7506,6 @@ Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialys
 
 S25 produkty2 bialystok-dojlidy-solniczki odbudowa offline, kontrola manifestu i 130 GLB, prywatne kopie w C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty2-s25.
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty2-s25/bialystok-dojlidy-solniczki-compare.log
+
+S25 produkty2 bialystok-piaski odbudowa offline, kontrola manifestu i 130 GLB, prywatne kopie w C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty2-s25.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty2-s25/bialystok-piaski-compare.log
