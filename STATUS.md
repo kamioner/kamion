@@ -7586,3 +7586,5 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 0417 podlaskie-065-084 — Kontrola orto, 68 BDOT i 8 OSM, kamery i przystanek. Dalej po slocie: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-065-084 --check-route
 
 0417 podlaskie-065-084 — Testy 75 OK 2 skip, trasy E i W OK. Dalej po slocie: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-065-084 --context --refresh-restrictions
+
+0417 podlaskie-065-084 — Świat i eksport 2593,4 m. Dalej: Get-Content artifacts/tile-podlaskie-065-084-s25/route_obstacles.json
