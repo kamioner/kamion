@@ -18,8 +18,16 @@ namespace Game.Tests
         static readonly Type Api = InputType("InputSystem");
         const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
 
-        static object Connect() => Api.GetMethod("AddDevice", new[] { typeof(string), typeof(string), typeof(string) })
-            .Invoke(null, new object[] { "Joystick", null, null });
+        const string Product = "B342 synthetic pedals";
+
+        static object Connect()
+        {
+            var type = InputType("Layouts.InputDeviceDescription");
+            var description = Activator.CreateInstance(type);
+            type.GetProperty("deviceClass").SetValue(description, "Joystick");
+            type.GetProperty("product").SetValue(description, Product);
+            return Api.GetMethod("AddDevice", new[] { type }).Invoke(null, new[] { description });
+        }
 
         static void Disconnect(object device) =>
             Api.GetMethod("RemoveDevice", new[] { InputType("InputDevice") }).Invoke(null, new[] { device });
@@ -42,13 +50,13 @@ namespace Game.Tests
         {
             var wheelPrefs = PlayerPrefs.GetString(WheelSettings.PrefKey);
             var controlPrefs = PlayerPrefs.GetString(ControlSettings.PrefKey);
-            var profile = new WheelDeviceProfile { id = "test17",
+            var profile = new WheelDeviceProfile { id = "test17", productContains = Product,
                 steer = Axis("stick/x", AxisCalibration.Steering(-1, 0, 1)),
                 throttle = Axis("stick/x", AxisCalibration.Pedal(-1, 1)),
                 brake = Axis("stick/y", AxisCalibration.Pedal(0, 1)),
                 clutch = Axis("stick/x", AxisCalibration.Pedal(1, 0)) };
             profile.brake.calibration.invert = true;
-            var settings = new WheelSettings { profileOverride = profile.id };
+            var settings = new WheelSettings();
             settings.SetCalibration(new WheelCalibrationRecord { profileId = profile.id,
                 hasThrottle = true, throttle = AxisCalibration.Pedal(0, 1, .2f, .05f) });
             var profiles = new WheelProfileSet { profiles = new[] { profile } };
