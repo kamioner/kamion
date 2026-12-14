@@ -73,19 +73,19 @@ def probes(tile):
     for end, (x, y, flags) in enumerate(nodes):
         if not flags & 1:
             continue
-        for exit_tile, adjacent, further in ((True, incoming, incoming), (False, outgoing, outgoing)):
+        for exit_tile, adjacent in ((True, incoming), (False, outgoing)):
             for i, mid in adjacent[end]:
                 if nodes[mid][2] & 1:
                     continue
-                for j, far in further[mid]:
-                    if nodes[far][2] & 1 or mid == far:
+                for j, far in adjacent[mid]:
+                    if far in (mid, end):
                         continue
                     first, last = (j, i) if exit_tile else (i, j)
                     if not allowed(table["restrictions"], first, mid, last):
                         continue
                     a, b = edges[first], edges[last]
                     key = (exit_tile, edges[i]["osm_way"], x, y)
-                    score = (edges[i]["class"], min(a["class"], b["class"]),
+                    score = (not (nodes[far][2] & 1), edges[i]["class"], min(a["class"], b["class"]),
                              a["osm_way"] == b["osm_way"], a["length"] + b["length"])
                     result[key].append((score, a["id"], b["id"], *nodes[far][:2]))
     return graph["bbox"], {k: max(v) for k, v in result.items()}
@@ -133,3 +133,4 @@ def export(path):
 
 if __name__ == "__main__":
     export(OUT)
+

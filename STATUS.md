@@ -7508,3 +7508,5 @@ Inwentaryzacja 49 par UNVERIFIED. Wykluczenie w222579337 wg odbioru Bacieczek P�
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.qa.bialystok_links
 Generator prób HGV daje 96/98 kierunków, dwa HOLD. Bez zmian runtime.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_links.py
+Dojlidy–Izabelin dopuszcza koniec na granicy. 98/98 prób, 79 PASS. Dowody artifacts/codex-bialystok-laczniki-s25. Player i VQA otwarte.
+Następnie: Import-Csv Data/Streaming/route_links.bialystok-hgv.test.csv | Where-Object stage -eq 1
