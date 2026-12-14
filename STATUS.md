@@ -7623,3 +7623,5 @@ Dalej: Get-ChildItem artifacts/codex-podlasie-karty3-s25/zadania/*/task.md | Mea
 Dalej: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md
 
 - codex-ui-projekt-s25 — inwentarz widoków. Dalej: `Get-Content docs/design/UI-INWENTARZ.md`.
+
+- codex-ui-projekt-s25 — cztery palety i własne symbole SVG, kontrasty AA. Dalej: `node tools/ui/mockups/check.mjs`.
