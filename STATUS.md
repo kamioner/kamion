@@ -7538,3 +7538,6 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 
 Podlasie 21–80. Dodano 60 Region według kart, testy rejestru 3/3.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' artifacts/codex-podlasie-prep2-s25/index.py
+
+Pobrano 251 plików (9677866889 B), dodano BDOT i LoD 2010 oraz PRG dla 80 kart.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' artifacts/codex-podlasie-prep2-s25/manifests.py
