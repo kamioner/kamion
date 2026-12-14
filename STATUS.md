@@ -7544,3 +7544,6 @@ pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 
 B-342 | Seria po zakończona, tymczasowy kod QA zdjęty. Pod slotem heavy:
 pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+B-342 | Pierwszy PlayMode 325/401, próbka .5 pozostała w kolejce. Syntetyczny stick przez InputState.Change. Po PHONE_RUN i slocie:
+pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64

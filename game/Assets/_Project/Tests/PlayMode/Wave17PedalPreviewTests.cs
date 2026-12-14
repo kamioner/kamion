@@ -26,12 +26,12 @@ namespace Game.Tests
 
         static void Feed(object device, float x, float y)
         {
-            var type = InputType("LowLevel.JoystickState");
-            var state = Activator.CreateInstance(type);
-            type.GetField("stick").SetValue(state, new Vector2(x, y));
-            Api.GetMethods().Single(m => m.Name == "QueueStateEvent" && m.IsGenericMethod)
-                .MakeGenericMethod(type).Invoke(null, new[] { device, state, -1d });
-            Api.GetMethod("Update", Type.EmptyTypes).Invoke(null, null);
+            // Set the synthetic stick synchronously even when the runner is between input updates.
+            var stick = device.GetType().GetProperty("stick").GetValue(device);
+            InputType("LowLevel.InputState").GetMethods()
+                .Single(m => m.Name == "Change" && m.IsGenericMethod && !m.GetParameters()[1].ParameterType.IsByRef)
+                .MakeGenericMethod(typeof(Vector2))
+                .Invoke(null, new object[] { stick, new Vector2(x, y), null, null });
         }
 
         static WheelAxisBinding Axis(string path, AxisCalibration cal) =>
