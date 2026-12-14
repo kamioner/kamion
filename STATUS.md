@@ -7669,3 +7669,6 @@ Dalej: Get-Content Data/Regions/podlaskie-076-126/region.yaml
 
 ## ADR 0492 — DK65 N-S, sześć punktów QA DK65 i DW665
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-076-126-s25
+
+## ADR 0492 — Kamera północna 25 m wewnątrz pola w kierunku szwu
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-076-126-s25
