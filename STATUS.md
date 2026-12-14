@@ -7535,3 +7535,6 @@ pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Lighting clear -BuildTa
 
 B-342 | High clear i overcast: brak Data w DrivingLab, próba z domyślnym zasobem tylko w pamięci. Po blokadach:
 $env:WAVE17_PEDAL_QA='1'; pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Lighting clear -BuildTarget Win64
+
+B-342 | High przed 59+59 PNG, ogląd truck-34 bez ciągnika. Dodany podgląd 3 osi PC bez DriverIntent. Następnie:
+Get-Content game/Assets/_Project/Tests/PlayMode/Wave17PedalPreviewTests.cs
