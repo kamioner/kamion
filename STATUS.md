@@ -7580,3 +7580,5 @@ Kontrola 80 kart bez kolizji. Raport i ograniczenia w WYNIKI.md.
 Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md
 
 [tile-podlaskie-064-082-s25] Staging 2014 i 1416. Dalej wgpy.cmd tools/worldgen/ingest.py --region podlaskie-064-082
+
+[tile-podlaskie-064-082-s25] Ingest wskazuje indeks offline. Dalej wgpy.cmd tools/worldgen/build_region.py --region podlaskie-064-082 --offline-index
