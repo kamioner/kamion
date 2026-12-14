@@ -7539,3 +7539,5 @@ B-414. Sprawdzono Wave15DriveCheckpointTests i pola checkpointu. Brak zapisu wiz
 Następny krok: git diff --check
 B-414. Dodano RouteBookmark i testy osobnego profilu, błędnych indeksów i izolacji checkpointu.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g18-objazd-s25
+B-414. Plan 9/9, checkpoint 12/12, GIS 77/77. EditMode 2018/2209, 189 pominiętych, 2 błędy poza kartą (PadKeyboardInputTests, TrailerAxleSyncTests). Slot zwolniony.
+Następny krok lidera: git diff 397ff97bf HEAD -- game/Assets/_Project/Core/RouteBookmark.cs game/Assets/_Project/Tests/EditMode/Wave18RouteBookmarkTests.cs
