@@ -7613,3 +7613,6 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/zadania/*.md | Select-Strin
 ### codex-game-triage19-s25 · odbiór
 48 rozłącznych ścieżek, 12 kart startowych i 3 zależne. Raport i karty w katalogu dowodów.
 Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
+
+## podlaskie-092-062 ADR 0454
+Sprawdzono gałąź i indeksy. Junction wymagają odpięcia. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-092-062 -DetachDerived -CacheRoot C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep2-s25\cache
