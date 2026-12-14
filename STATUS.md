@@ -7510,3 +7510,6 @@ Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-regi
 
 Augustów S25 — 19 zdjęć Commons, 6 ortofoto, mapa i 72 odcinki OSM. Obejrzano kadry.
 Następnie — Import-Csv research/podlasie/augustow/ograniczenia.csv | Group-Object maxweight
+
+Augustów S25 — 8 wariantów, 6 miejsc zleceń, wspólny odcinek 8/16 na mapie. Testy 77/77, SHA-256 zgodne.
+Lider — Import-Csv research/podlasie/augustow/ograniczenia.csv | Where-Object maxheight -eq 3.5
