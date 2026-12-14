@@ -7541,3 +7541,6 @@ Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 
 podlaskie-106-092 build_region 96,30 s, 308 węzłów, 311 krawędzi, 583 budynki.
 Dalej: Get-Content Data/Regions/podlaskie-106-092/roads.graph.json -First 20
+
+podlaskie-106-092 --check-route OK 24 węzły, 4 kamery i 3 kontrole.
+Dalej po Acquire heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-106-092 --context --refresh-restrictions
