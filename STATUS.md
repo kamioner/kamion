@@ -7503,3 +7503,6 @@ Następnie: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 
 G15 PlayMode Win64 — kod skryptu 1, zapis artifacts\codex-g15-odbior-s25\PlayMode.txt.
 Następnie: Get-ChildItem artifacts/tests/*.xml
+
+G15 — 118/118 Wave15 PASS, 31 błędów inicjalizacji DrivingLab. Boot High przed, TruckAssetBuilder exit 0.
+Następnie: pwsh scripts/visual-qa.ps1 -Scene Boot -BuildTarget Win64 -Tier High -Lighting clear
