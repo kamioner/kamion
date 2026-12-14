@@ -7498,3 +7498,7 @@ Dalej: Get-PSDrive C
 ## codex-beam-bridge-fix-s25 — regresja
 DK65-Grajewo-09 offline przed poprawką — tuple TypeError w linii 399, numpy PASS.
 Po konwersji xy na tablicę powtórzyć: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_biebrza_cap.py -k active_span`
+
+## codex-beam-bridge-fix-s25 — poprawka
+_rail_approaches normalizuje xy przed odejmowaniem. Oba warianty PASS, 87/87 testów offline. Bez regeneracji i Unity.
+Lider po integracji przed regeneracją DK65: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-beam-bridge-fix-s25`

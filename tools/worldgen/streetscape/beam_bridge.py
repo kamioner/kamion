@@ -392,6 +392,7 @@ def _rail_approaches(acc, config, origin, zground):
     span = config["span"]
     crown = rail.SLEEPER_L / 2 + rail.BALLAST_SHOULDER
     for end, xy, z in zip(config["ends"], span["ends_en"], span["deck_z_m"], strict=True):
+        xy = np.asarray(xy, dtype=float)
         direction = np.asarray(end["toward_en"]) - xy
         along = np.r_[direction / np.linalg.norm(direction), 0.]
         side = np.cross(UP, along)
