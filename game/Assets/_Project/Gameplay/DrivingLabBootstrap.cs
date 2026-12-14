@@ -854,10 +854,18 @@ namespace Game.Gameplay
                 if (!w.Steered || !w.Contact) continue;
                 if (w.Side < 0) loadL += (float)w.Fz; else loadR += (float)w.Fz;
             }
-            bool driving = !m_SteerBypass && Time.timeScale > 0f && m_SettingsPanel == null;
+            bool driving = WheelDriving;
             PcWheel.StepForceFeedback(Time.fixedDeltaTime, driving, (float)m.SpeedForward, (float)m.AligningTorqueTotal,
                 (float)m.Steering.Def.steeringRatio, loadL, loadR);
         }
+
+        bool m_AppPaused;
+        bool WheelDriving => !m_AppPaused && Application.isFocused && !m_SteerBypass &&
+            Time.timeScale > 0f && m_SettingsPanel == null && !Game.UI.Layout.UiFocus.HasModal;
+
+        void LateUpdate() => PcWheel.UpdateOutput(vehicle != null && vehicle.Initialized && WheelDriving);
+        void OnDisable() => PcWheel.Stop();
+        void OnApplicationQuit() => PcWheel.Stop();
 
         void Update()
         {
@@ -1068,6 +1076,7 @@ namespace Game.Gameplay
 
         void OnApplicationPause(bool paused)
         {
+            m_AppPaused = paused;
             if (!paused) return;
             m_InputLog?.Flush(Time.unscaledTime);
             Gyro.Suspend();
@@ -1079,6 +1088,6 @@ namespace Game.Gameplay
 
         void OnDestroy() { m_InputLog?.Flush(Time.unscaledTime); PcWheel.Dispose(); }
 
-        void OnApplicationFocus(bool focus) { if (!focus) OnApplicationPause(true); }
+        void OnApplicationFocus(bool focus) { if (!focus) PcWheel.Stop(); }
     }
 }

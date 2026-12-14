@@ -282,6 +282,7 @@ namespace Game.UI
                 Segment(content, left, ref y, "Pedały", "liniowe", "progres.", () => w.progressive, v => { w.progressive = v; SaveWheel(); });
                 Segment(content, left, ref y, "Osie pedałów", "auto", "wspólna", () => w.combinedAxis, v => { w.combinedAxis = v; SaveWheel(); });
                 Segment(content, left, ref y, "Oś wspólna", "zwykła", "odwr.", () => w.swapCombined, v => { w.swapCombined = v; SaveWheel(); });
+                Segment(content, left, ref y, "Siła na kole", "wył.", "wł.", () => w.enableDeviceForce, v => { w.enableDeviceForce = v; SaveWheel(); });
                 Stepper(content, left, ref y, "Limit siły", () => Pct(w.forceFeedback.maxOutput),
                     d => { w.forceFeedback.maxOutput = Step(w.forceFeedback.maxOutput, d, .05f, 0, 1); SaveWheel(); });
                 Stepper(content, left, ref y, "Wspomaganie", () => Pct(w.forceFeedback.powerAssist),

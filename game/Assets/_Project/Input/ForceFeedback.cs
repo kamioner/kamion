@@ -4,7 +4,7 @@ namespace Game.Controls
 {
     /// <summary>
     /// Where the computed steering-wheel force goes (ADR 0263). The game side computes one normalised torque per fixed
-    /// step; a backend (native plugin, later) turns it into a constant-force effect on the device. Implementations must
+    /// step; the Windows DirectInput backend turns it into a constant-force effect on the device. Implementations must
     /// not allocate in <see cref="SetConstantForce"/>.
     /// </summary>
     public interface IForceFeedbackSink

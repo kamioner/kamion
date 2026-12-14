@@ -33,6 +33,7 @@ namespace Game.Controls
         internal bool Shared(WheelDeviceProfile p, object gas, object brake) =>
             p.combinedPedals || combinedAxis || (gas != null && ReferenceEquals(gas, brake));
         public WheelSteerMapping mapping = WheelSteerMapping.ScaledToLock;
+        public bool enableDeviceForce; // explicit opt-in until direction verified on hardware
         public bool forceFeedbackEnabled = true;
         public ForceFeedbackSettings forceFeedback = new ForceFeedbackSettings();
         /// <summary>Wizard results (replace the profile guesses for that profile id).</summary>

@@ -132,8 +132,36 @@ namespace Game.Controls
         public IForceFeedbackSink Sink = NullForceFeedbackSink.Instance;
 
         /// <summary>Loads player settings (PlayerPrefs) and the shipped profiles. Call from Awake, not a constructor.</summary>
+        #if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
+        DirectInputWheel native;
+        InputDevice attempted;
+#endif
+        public void UpdateOutput(bool driving)
+        {
+            if (!driving || !Input.Connected || !Input.Enabled || !Input.Settings.forceFeedbackEnabled)
+            {
+                Stop();
+                return;
+            }
+#if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
+            if (attempted == Input.Device || Sink != NullForceFeedbackSink.Instance || !Input.Settings.enableDeviceForce) return;
+            attempted = Input.Device;
+            HidWheelDriverInput.ReadIds(attempted, out int vid, out int pid);
+            if (vid != 0x046d || (pid != 0xc24f && pid != 0xc262) || Input.Profile?.forceFeedback != true) return;
+            var backend = new DirectInputWheel();
+            try
+            {
+                if (backend.Open((pid << 16) | vid)) Sink = native = backend;
+                else UnityEngine.Debug.LogWarning("Brak siły na kierownicy. Sprawdź sterownik i dostęp do urządzenia.");
+            }
+            catch (Exception ex) { UnityEngine.Debug.LogWarning("DirectInput: " + ex.Message); }
+            finally { if (native == null) backend.Dispose(); }
+#endif
+        }
+
         public void Load()
         {
+            Stop();
             Input.Settings = WheelSettings.Load();
             Input.Profiles = WheelProfiles.LoadDefault();
             ForceFeedback.Settings = Input.Settings.forceFeedback;
@@ -167,6 +195,15 @@ namespace Game.Controls
         {
             ForceFeedback.Reset();
             Sink.Stop();
+#if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
+            attempted = null;
+            if (native != null)
+            {
+                native.Dispose();
+                native = null;
+                Sink = NullForceFeedbackSink.Instance;
+            }
+#endif
         }
 
         public void Dispose()
