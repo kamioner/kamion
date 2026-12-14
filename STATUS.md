@@ -7602,3 +7602,6 @@ Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-po
 
 podlaskie-064-083 ADR 0419, odbiór szwu N i kładki S otwarty
 Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-064-083-s25/WYNIKI.md
+
+podlaskie-064-083 Raport i dowody gotowe, lider sprawdza ResolveClosures z 064-084
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-064-083-s25/edges.log
