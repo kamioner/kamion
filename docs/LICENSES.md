@@ -975,3 +975,8 @@ Dane przestrzenne i wynikowe tabele OSM — © [OpenStreetMap contributors](http
 Łapy, Goniądz, Jedwabne, Szczuczyn i Rajgród. 37 referencji z Wikimedia Commons, kopie plików lub miniatur bez dalszych zmian. Autor, tytuł, źródło i wybrana licencja CC0, CC BY lub CC BY-SA z wersją i odsyłaczem przy każdym zdjęciu w `research/podlasie/miasteczka/{lapy,goniadz,jedwabne,szczuczyn,rajgrod}/attribution.csv`. Wyłącznie referencje. Nie przenosić oznaczeń firm do gry.
 
 Dane i zestawienia OSM © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), wyciąg podlaskie-261108.osm.pbf. Pliki osm.csv udostępniane na ODbL 1.0.
+## Podlasie – miasteczka grupy 3 (research-podlasie-miasteczka3-s25)
+
+Referencje do analizy, poza buildem. Wikimedia Commons, 41 zdjęć. Wykaz autorów, tytułów, licencji, stron opisowych i URL plików zawierają pliki attribution.csv w research/podlasie/miasteczka/{lipsk,krynki,michalowo,narew,kleszczele}/. Wybrano 15 CC BY-SA 3.0, 1 CC BY-SA 3.0 PL, 14 CC BY-SA 4.0, 6 CC BY 3.0, 3 CC0 1.0 i 2 w domenie publicznej. Oryginały lub miniatury Wikimedia bez dalszych zmian. Przy adaptacji respektować atrybucję i warunek SA tam, gdzie obowiązuje.
+
+Pomiary i identyfikatory w README.md pochodzą z danych © współtwórcy OpenStreetMap, [ODbL 1.0](https://www.openstreetmap.org/copyright), wyciąg podlaskie-261108.osm.pbf.
