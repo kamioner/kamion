@@ -7547,3 +7547,6 @@ Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd'
 
 ## podlaskie-106-091 — Świat i eksport trasy
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-106-091
+
+## podlaskie-106-091 — 75 testów OK, 2 pominięte, brak kolizji, do lokalizacji 1 próbka
+Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-106-091-s25/audit.py'
