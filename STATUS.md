@@ -7544,3 +7544,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 B-406 | Budżety GIS 77/77. Przed Unity sprawdź PHONE_RUN, po EditMode zwolnij slot w finally.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g18-powrot-s25
+
+B-406 | EditMode Win64 2/2 B-406, całość 2011 zaliczonych, 189 pominiętych, 2 błędy sterowania i cieni. Slot zwolniony. Unity pozostawiło nieśledzone .bytes.meta nawigacji.
+Następny krok lidera: git diff 397ff97bf..codex-g18-powrot-s25 -- game/Assets/_Project
