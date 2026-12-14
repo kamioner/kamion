@@ -7508,3 +7508,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 R316 • 77 testów budżetowych zaliczonych w 89,51 s, 8 junctions.
 Następnie: rg 'B-10' artifacts/codex-backlog-r314-s25/WYNIKI.md
+
+R316 • 4 próby B-1023–1026 oraz przechwycone unlink i write_bytes B-1002. Bez zapisów w Data.
+Następnie: Get-Content artifacts/codex-backlog-r316-s25/pomiar.txt
