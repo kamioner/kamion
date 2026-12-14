@@ -7616,3 +7616,6 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 
 tile-podlaskie-093-063-s25 — Prywatny staging, 12 plików SHA OK, odpięty derived
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-093-063
+
+tile-podlaskie-093-063-s25 — Indeks offline przyjęty, build_region 78 s
+Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-093-063 --check-route
