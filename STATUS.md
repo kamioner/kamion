@@ -7523,3 +7523,6 @@ WYNIKI.md, mapa, CSV, petla.json i cztery zlecenia w artifacts/codex-petla-tykoc
 ### codex-ruch-ai-plan-s25 — przegląd
 Sprawdzono D103 i 2 kontrakty fali 16. Kod Traffic i karty g16 niedostępne w worktree.
 Następny krok — `Get-Content game/Assets/_Project/Core/Navigation/RouteGraph.cs,game/Assets/_Project/World/Runtime/Streaming/StreamingPolicy.cs`
+
+Projekt obejmuje 4 profile i 25 etapów z próbami. Budżety AI to WORKING_VALUE.
+Następny krok — `Get-Content docs/design/RUCH-AI.md -Tail 25` i wydzielenie kart.
