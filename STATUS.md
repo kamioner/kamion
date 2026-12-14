@@ -7618,3 +7618,5 @@ B-418 | B-404 obecne. Katalog ma Białystok, sześć miast wymaga danych próbny
 Dalej: Get-Content game/Assets/_Project/Core/Navigation/RoutePlanner.cs -TotalCount 425
 B-418 | GIS 77/77. Dodano dwie macierze i próbę nieaktualnego wyjazdu.
 Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g19-siec-s25
+B-418 | Przed 2140/2333, 189 pominiętych, 4 błędy, w tym skok do Hajnówki. Planer pomija wyjazdy z obcego węzła.
+Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g19-siec-s25
