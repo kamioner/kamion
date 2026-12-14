@@ -1,0 +1,261 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0117",
+   "look_at": [
+    -823.059,
+    855.607,
+    146.597
+   ],
+   "note": "driver eye 2.5 m, control route s = 117 m of 704 m (Via Carpatia)",
+   "pos": [
+    -804.46,
+    912.695,
+    147.71
+   ],
+   "route_s_m": 117.266,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0352",
+   "look_at": [
+    -906.764,
+    636.542,
+    147.555
+   ],
+   "note": "driver eye 2.5 m, control route s = 352 m of 704 m (Via Carpatia)",
+   "pos": [
+    -888.614,
+    693.802,
+    148.32
+   ],
+   "route_s_m": 351.798,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0586",
+   "look_at": [
+    -998.808,
+    420.835,
+    154.058
+   ],
+   "note": "driver eye 2.5 m, control route s = 586 m of 704 m (Via Carpatia)",
+   "pos": [
+    -976.904,
+    476.733,
+    153.603
+   ],
+   "route_s_m": 586.329,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_01_above",
+   "look_at": [
+    159.94,
+    -792.093,
+    152.927
+   ],
+   "note": "roundabout from ~40 m: Rondo księdza Jerzego Popiełuszki",
+   "pos": [
+    229.94,
+    -712.093,
+    194.927
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_02_above",
+   "look_at": [
+    323.891,
+    820.543,
+    147.422
+   ],
+   "note": "roundabout from ~40 m: ring_c:w1030007028:12117417933-12117417942",
+   "pos": [
+    393.891,
+    900.543,
+    189.422
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_03_above",
+   "look_at": [
+    323.775,
+    852.365,
+    147.073
+   ],
+   "note": "roundabout from ~40 m: ring_c:w1030007028:12117417936-9495010894",
+   "pos": [
+    393.775,
+    932.365,
+    189.073
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_04_above",
+   "look_at": [
+    328.728,
+    848.789,
+    147.14
+   ],
+   "note": "roundabout from ~40 m: ring_c:w1030007028:12117417941-12117417936",
+   "pos": [
+    398.728,
+    928.789,
+    189.14
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_05_above",
+   "look_at": [
+    331.655,
+    833.886,
+    147.371
+   ],
+   "note": "roundabout from ~40 m: ring_c:w1030007028:12117417942-12117417941",
+   "pos": [
+    401.655,
+    913.886,
+    189.371
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_06_above",
+   "look_at": [
+    318.842,
+    818.811,
+    147.415
+   ],
+   "note": "roundabout from ~40 m: ring_c:w1030007028:12117417950-12117417933",
+   "pos": [
+    388.842,
+    898.811,
+    189.415
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "s19_n",
+   "look_at": [
+    -804.902,
+    909.894,
+    142.998
+   ],
+   "note": "place camera: S19 split",
+   "pos": [
+    -774.0,
+    1005.0,
+    146.49
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "s19_w",
+   "look_at": [
+    -1043.674,
+    296.645,
+    151.958
+   ],
+   "note": "place camera: West seam",
+   "pos": [
+    -1003.0,
+    388.0,
+    155.45
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 295.908,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    339.123,
+    157.475
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -1007.592,
+    373.398,
+    156.515
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    -953.188,
+    142.557
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    1007.867,
+    -987.56,
+    142.667
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    993.91,
+    -1023.0,
+    142.936
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    1002.531,
+    -1001.603,
+    142.774
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    -669.859,
+    1023.0,
+    148.751
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -644.149,
+    996.09,
+    148.559
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-102-080",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
