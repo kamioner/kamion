@@ -7537,3 +7537,5 @@ B-1027 | PASS 128 testów w 157,15 s wraz z budżetami. Dowody w artifacts/codex
 Lider: git diff a35ab4b80~1..codex-b1027-s25
 B-409 | Wave15DockEnvelopeTests sprawdza tył, brak wyboru boku i odsłonięcia. DockEnvelope dla WORKING_VALUE 0,6 / +π / powrót daje True/False/True.
 Dalej: Get-Content game/Assets/_Project/Gameplay/DockEnvelope.cs
+B-409 | SideBay.CanLoad sprawdza stronę wiaty, bok naczepy, dostęp i obrys.
+Dalej: Get-Content game/Assets/_Project/Tests/EditMode/Wave15DockEnvelopeTests.cs
