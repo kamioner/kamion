@@ -7656,3 +7656,5 @@ B-513 · Budżety GIS 77/77. AxleJointCue pamięta stronę poza domkniętym pasm
 Następny krok: `Get-Content game/Assets/_Project/Gameplay/AxleJointCue.cs` i próby EditMode.
 B-513 · 4 przypadki EditMode, w tym 2 tolerancje i porównanie pełnych zdarzeń.
 Następny krok po PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g20-dylatacja-s25`
+B-513 · 4/4 OK, GIS 77/77, EditMode 2166 zaliczonych, 189 pominiętych, 7 błędów poza klasą B-513. Slot zwolniony. Unity zostawiło nieśledzone .meta nawigacji.
+Następny krok lidera przed integracją: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g20-dylatacja-s25\WYNIKI.md`
