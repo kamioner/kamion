@@ -7625,3 +7625,7 @@ Dalej: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md
 ### Podlasie S25 – kwalifikacja
 46 gałęzi scalonych, 46 statusów exit=0. Kontrola ścieżek prywatnych i junctionów przed odbiorem.
 Następnie: uv run --no-project python artifacts/codex-podlasie-produkty-s25/check.py
+
+### Podlasie – próba E
+105-089 zabezpieczony, 1629 plików, 130 GLB zgodnych z manifestem, usunięto worktree i scaloną gałąź. Delta E +3962298368 B.
+Następnie: uv run --no-project python artifacts/codex-podlasie-produkty-s25/store.py E: D: C: remove
