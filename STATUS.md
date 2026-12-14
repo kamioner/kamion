@@ -7516,3 +7516,6 @@ Graf, mapa OSM, specyfikacja i CSV. 45 kafli, obie trasy domknięte. Dalej: cmd 
 
 ## codex-petla-tykocin-s25 • 3
 77 testów OK. Preflight lokalny 45 braków scen + 25 poza pętlą. Obejrzano i poprawiono mapę. Dalej: git diff --check
+
+## codex-petla-tykocin-s25 • 4
+WYNIKI.md, mapa, CSV, petla.json i cztery zlecenia w artifacts/codex-petla-tykocin-s25. Lider w projekcie #12: $ids = (Get-Content "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-petla-tykocin-s25\petla.json" -Raw | ConvertFrom-Json).regions -join ","; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/check-build-scenes.py --regions $ids --require-tiles --require-high
