@@ -7599,3 +7599,6 @@ Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd s
 
 podlaskie-067-086 ADR 0413 — Eksport trasy kod 0
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-067-086
+
+podlaskie-067-086 ADR 0413 — Kontrola GIS, szwów E i S oraz przeszkód
+Dalej: Get-Content artifacts/tile-podlaskie-067-086-s25/pairs.log
