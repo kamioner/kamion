@@ -1,0 +1,32 @@
+{
+  "id": "gugik-bdot10k-2005",
+  "name": "GUGiK BDOT10k powiat 2005 (schemat 2021, GPKG)",
+  "provider": "Główny Urząd Geodezji i Kartografii",
+  "product": "BDOT10k",
+  "region": "powiat 2005",
+  "index_service": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/BDOT/WMS/PobieranieBDOT10k (GetFeatureInfo, layer Powiaty)",
+  "format": "GeoPackage in ZIP",
+  "crs": "EPSG:2180 (PL-1992)",
+  "scale": "1:10 000",
+  "license": "GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)",
+  "license_status": "LEGAL_REVIEW_REQUIRED (statutory basis cited from secondary sources, not from ISAP text)",
+  "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)",
+  "used_by": [
+    "podlaskie-115-078",
+    "podlaskie-115-079",
+    "podlaskie-115-077",
+    "podlaskie-116-079",
+    "podlaskie-107-069",
+    "podlaskie-113-087"
+  ],
+  "in_git": false,
+  "files": [
+    {
+      "url": "https://opendata.geoportal.gov.pl/bdot10k/schemat2021/GPKG/20/2005_GPKG.zip",
+      "local_path": "Data/raw/gugik/bdot10k-2005/2005_GPKG.zip",
+      "sha256": "7d6b1ba278b9c8f5b2e7159b7f44b57feb6dc7b5f6014d9a7d9673be5fd57543",
+      "size_bytes": 22185427,
+      "downloaded_utc": "2026-12-14T20:30:28+00:00"
+    }
+  ]
+}

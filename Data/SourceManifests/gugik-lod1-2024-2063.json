@@ -1,0 +1,31 @@
+{
+  "id": "gugik-lod1-2024-2063",
+  "name": "GUGiK 3D building models LoD1 (2024), powiat 2063",
+  "provider": "Główny Urząd Geodezji i Kartografii",
+  "product": "Budynki3D LoD1",
+  "region": "powiat 2063",
+  "index_service": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/FOTO/WMS/ModeleBudynkow3D (layer Modele_3D_budynkow_LoD1_2024)",
+  "format": "CityGML 2.0 in ZIP",
+  "crs": "EPSG:2180 + EPSG:9651 EVRF2007 heights (srsName urn:ogc:def:crs,crs:EPSG::2180,crs:EPSG::9651 in files)",
+  "license": "CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: 'dostępne bezpłatnie i możliwe do dowolnego wykorzystania'",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode.pl",
+  "license_status": "VERIFIED_FROM_PROVIDER_UI (attribution required by CC BY 4.0)",
+  "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0",
+  "used_by": [
+    "podlaskie-090-151",
+    "podlaskie-090-150",
+    "podlaskie-089-151",
+    "podlaskie-089-150",
+    "podlaskie-090-152"
+  ],
+  "in_git": false,
+  "files": [
+    {
+      "url": "https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD1/2024/20/2063.zip",
+      "local_path": "Data/raw/gugik/lod1-2024-2063/2063_lod1_2024.zip",
+      "sha256": "c9bf8c46b28c4d3a912c305ff06ba116ba9e9e3c84a379178c8e50b1c6379ec3",
+      "size_bytes": 3321867,
+      "downloaded_utc": "2026-12-14T20:30:45+00:00"
+    }
+  ]
+}

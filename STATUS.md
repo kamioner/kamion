@@ -7634,3 +7634,6 @@ Dalej: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md
 
 prep3 81–160: 80 Region, PRG +2805 i 1426, 142 poza PRG częściowo. Rejestr 5 passed.
 Dalej: wgpy.cmd artifacts/codex-podlasie-prep3-s25/index.py
+
+prep3: 510 plików, 77 dopuszczonych, 86/87 braki NMT, 142 poza PRG. C: poniżej 40 GiB, pobieranie wstrzymane.
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-065-099 -CheckOnly -CacheRoot artifacts/codex-podlasie-prep3-s25/cache
