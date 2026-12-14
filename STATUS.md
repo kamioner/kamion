@@ -7510,3 +7510,5 @@ DK19 w PBF 1430,60 m N↔E, 17 punktów QA i końce trasy. Odbiór grafu generat
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 Regresja czterech modułów 77/77, 71,62 s. Rejestr REGIONS nie zawiera ID. Pilot nie opublikował WYNIKI ani STATUS w artefaktach.
 Dalej: Get-ChildItem docs/adr/0386*
+ADR 0386 i artifacts/tile-podlaskie-105-093-s25/WYNIKI.md. Oczekuje na wpis lidera, staging i piny.
+Po przygotowaniu: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/ingest.py --region podlaskie-105-093
