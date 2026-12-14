@@ -7539,3 +7539,5 @@ B-409 | Wave15DockEnvelopeTests sprawdza tył, brak wyboru boku i odsłonięcia.
 Dalej: Get-Content game/Assets/_Project/Gameplay/DockEnvelope.cs
 B-409 | SideBay.CanLoad sprawdza stronę wiaty, bok naczepy, dostęp i obrys.
 Dalej: Get-Content game/Assets/_Project/Tests/EditMode/Wave15DockEnvelopeTests.cs
+B-409 | Dodano 5 przypadków EditMode, także przesunięcie poprzeczne po obrocie.
+Dalej: Test-Path 'C:\Users\matma\Documents\Claude\kamion\artifacts/locks/PHONE_RUN'
