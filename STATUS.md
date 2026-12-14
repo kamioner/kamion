@@ -7652,3 +7652,5 @@ Dalej: Get-Content -Encoding utf8 artifacts/codex-game-triage20-s25/WYNIKI.md
 ### B-509 · rozpoznanie
 Wave15DockEnvelopeTests bada obrys, Wave18SideBayTests bok. Brak próby pasa od czoła do bramy stoczni A.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/SideBay.cs
+B-509 · StraightExit i 11 przypadków EditMode w pamięci, w tym styk i obrót.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
