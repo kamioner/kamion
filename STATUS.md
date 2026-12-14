@@ -7602,3 +7602,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/
 
 ### tile-podlaskie-100-077-s25 — Eksport i kontrola GLB
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
+
+### tile-podlaskie-100-077-s25 — Budżety 75 passed, 2 skipped, KRTG w dowodach
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-100-077
