@@ -7641,3 +7641,7 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd t
 ## ADR 0447 · podlaskie-095-066
 QA GIS, szwy N i W 9 dróg bez FAIL, wymagany wspólny rebuild W
 Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-095-066-s25/seams.md
+
+## ADR 0447 · podlaskie-095-066
+Raport WYNIKI.md i SHA256.txt gotowe, player oczekuje
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-095-066-s25/WYNIKI.md
