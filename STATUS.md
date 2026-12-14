@@ -7651,3 +7651,6 @@ Następny krok: rg ShippedCorridor game/Assets/_Project/Tests
 
 S25 codex-testy-napraw-s25 — Symulacje wydanych scen obejmują 81 regionów bez 25 kandydatów GIS. Progi bez zmian. Pierwszy Unity 4 i 32 FAIL bez prefabów.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-testy-napraw-s25
+
+S25 codex-testy-napraw-s25 — Win64 bez filtrów 0 FAIL, EditMode 2185 PASS, PlayMode 406 PASS i 1 nierozstrzygnięty WorldC. GIS 269 PASS. Boot 8/8 par identycznych.
+Następny krok: Get-Content artifacts/codex-testy-napraw-s25/WYNIKI.md
