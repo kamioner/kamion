@@ -7533,3 +7533,6 @@ Lider przed integracją: git diff main...codex-b1025-s25 --stat
 ## Miasteczka 3 — rozpoznanie
 Sprawdzone zasady i lokalny PBF. API Commons zwraca limit, strony HTML działają.
 Dalej: Get-ChildItem Data/raw/osm
+
+Pomiar OSM wykonany dla pięciu punktów SIMC. Pierwsze kadry Commons w trzech katalogach.
+Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/research-podlasie-miasteczka3-s25/photos.py narew
