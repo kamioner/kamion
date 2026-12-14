@@ -7582,3 +7582,6 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 ## podlaskie-101-080 ADR 0427
 512cfddc1, derived i gugik współdzielone, prywatny staging artifacts/tile-podlaskie-101-080-s25/s. Brak lokalnej paczki 2003 i podlasie-s25.
 Następnie: Get-Content Data/SourceManifests/wave-offline-*-podlaskie-101-080.json
+
+podlaskie-101-080 12 SHA zgodnych, prywatny staging
+Następnie: cd artifacts/tile-podlaskie-101-080-s25/s && C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-101-080 --offline-index
