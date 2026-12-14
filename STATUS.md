@@ -7657,3 +7657,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-506 | Budżety GIS 77/77. Następnie po sprawdzeniu PHONE_RUN i zajęciu heavy (g20-wycena-s25):
 pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-506 | EditMode 9/9 wycen, 7 błędów poza zakresem, 189 pominiętych. Slot zwolniony. Meta nawigacji bez commitu.
+Następnie lider: Get-Content artifacts/g20-wycena-s25/WYNIKI.md,artifacts/g20-wycena-s25/cases.txt
