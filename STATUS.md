@@ -7506,3 +7506,6 @@ Lider po integracji przed regeneracją DK65: `pwsh scripts/unity-slot.ps1 -Acqui
 ### tile-podlaskie-104-095-s25 — kontrola wejść
 Brak Region, planu, manifestu i prywatnego stagingu. derived, gugik i osm to junction. Lider musi dostarczyć wpis oraz pinowane arkusze i izolację. Pilot bez WYNIKI.
 Następnie: Get-ChildItem Data/raw/osm,Data/raw/gugik/bdot10k-2002 -Recurse -Include *261108*.pbf,2002_GPKG.zip | Get-FileHash
+
+podlaskie-104-095 — SHA OSM i BDOT zgodne z manifestami, ZIP CRC OK. Graf osi PBF N↔E 2151,313 m. 8 punktów i 8 kamer WORKING_VALUE. Brak odbioru grafu generatora.
+Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

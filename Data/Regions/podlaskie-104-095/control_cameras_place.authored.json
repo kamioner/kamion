@@ -1,0 +1,102 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override, OSM podlaskie-261108 DK19 EPSG:2180, framing WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "p104095_north_nw",
+      "pos_en": [
+        -200.007,
+        991.688
+      ],
+      "heading_deg": 315.89,
+      "eye_m": 2.7,
+      "fov_deg": 58,
+      "pitch_deg": -2,
+      "note": "Szew z 104-096. Porównać oś i wysokość."
+    },
+    {
+      "id": "p104095_hgv_se",
+      "pos_en": [
+        -5.18,
+        790.841
+      ],
+      "heading_deg": 135.95,
+      "eye_m": 2.7,
+      "fov_deg": 58,
+      "pitch_deg": -2,
+      "note": "Zakaz HGV na 348516139. Nie łączyć z projektowaną 1028944181."
+    },
+    {
+      "id": "p104095_hgv_nw",
+      "pos_en": [
+        55.913,
+        724.797
+      ],
+      "heading_deg": 318.51,
+      "eye_m": 2.7,
+      "fov_deg": 58,
+      "pitch_deg": -2,
+      "note": "Zakaz HGV na 348516139. Nie łączyć z projektowaną 1028944181."
+    },
+    {
+      "id": "p104095_service_se",
+      "pos_en": [
+        153.613,
+        570.042
+      ],
+      "heading_deg": 149.4,
+      "eye_m": 2.7,
+      "fov_deg": 58,
+      "pitch_deg": -2,
+      "note": "129304681 do DK19, 129304684 od DK19. Sprawdzić 345999816 i pasy skrętu."
+    },
+    {
+      "id": "p104095_service_nw",
+      "pos_en": [
+        199.223,
+        492.456
+      ],
+      "heading_deg": 329.7,
+      "eye_m": 2.7,
+      "fov_deg": 58,
+      "pitch_deg": -2,
+      "note": "129304681 do DK19, 129304684 od DK19. Sprawdzić 345999816 i pasy skrętu."
+    },
+    {
+      "id": "p104095_local_se",
+      "pos_en": [
+        504.705,
+        -19.227
+      ],
+      "heading_deg": 149.09,
+      "eye_m": 2.7,
+      "fov_deg": 58,
+      "pitch_deg": -2,
+      "note": "197360119 i 1279979896. Sprawdzić relacje skrętne."
+    },
+    {
+      "id": "p104095_local_nw",
+      "pos_en": [
+        550.893,
+        -96.471
+      ],
+      "heading_deg": 329.15,
+      "eye_m": 2.7,
+      "fov_deg": 58,
+      "pitch_deg": -2,
+      "note": "197360119 i 1279979896. Sprawdzić relacje skrętne."
+    },
+    {
+      "id": "p104095_east_se",
+      "pos_en": [
+        994.726,
+        -676.509
+      ],
+      "heading_deg": 139.42,
+      "eye_m": 2.7,
+      "fov_deg": 58,
+      "pitch_deg": -2,
+      "note": "Szew z 105-095. Włączenie 129304683 poza polem."
+    }
+  ]
+}
