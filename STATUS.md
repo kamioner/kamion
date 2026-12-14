@@ -7621,3 +7621,7 @@ Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cm
 ## tile-podlaskie-094-065-s25
 Ingest wskazał zaakceptowany indeks offline (kod 1).
 Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-094-065 --offline-index
+
+## tile-podlaskie-094-065-s25
+build_region offline OK 93,20 s, NMT 2025.
+Dalej — Get-Content Data/Regions/podlaskie-094-065/roads.graph.json -Raw | ConvertFrom-Json
