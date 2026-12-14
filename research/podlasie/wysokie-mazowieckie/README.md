@@ -39,3 +39,23 @@ Układ ramp, manewry i ładunki są propozycjami do gry. Współrzędne bram, do
 Kolumny typ, subtype i roof_shape odpowiadają ADR 0238 i tools/worldgen/streetscape/typology.py. To tabela badawcza do kalibracji, bez automatycznych zmian generatora. n_osm to liczba obrysów way danego building z konkretnym building:levels w pełnej odpowiedzi API map, łącznie z obrysami przecinającymi krawędź. Nie jest to rozkład wszystkich budynków miasta. Przykładowo 208 z 263 opisanych domów ma dwie kondygnacje. Brak danych o liczbie kondygnacji nie oznacza parteru.
 
 Wysokość całkowita w metrach, kolor sRGB i kształt dachu to WORKING_VALUE dla makiety. Również warianty kamienica i wielka_plyta określają tylko proponowany wygląd. Przed generacją zastąpić parametry wymiarami LoD1/LoD2 i funkcją BDOT10k. Brak tagów roof:shape w tym eksporcie. Kościoły i instalacje technologiczne mleczarni wymagają oddzielnych brył na podstawie pomiarów. Ewentualne wyjątki zapisać jako authored_overrides.
+
+## Referencje fotograficzne
+
+Źródłem opisów jest [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Wysokie_Mazowieckie). Użyto commons_candidates i commons_category_candidates z tools/refs/open_sources.py, punktu 52.916, 22.510 i promienia 3000 m oraz kategorii miasta. Pozostawiono CC BY i CC BY-SA po filtrze Restrictions. Openverse zwrócił HTTP 401, a z zapytań do Panoramax i KartaView nie uzyskano dodatkowych kandydatów.
+
+Numery odpowiadają nazwom plików w attribution.csv. Kolumna page_url prowadzi do strony autora i licencji danego zdjęcia. LOCAL oznacza zweryfikowany plik JPEG z sumą SHA-256, REMOTE oznacza sam wpis źródłowy. Brak współrzędnych oznacza brak pozycji w wynikach wyszukiwania. Zdjęcia mają służyć jako referencje. Nie przenosić znaków handlowych ani napisów do gry.
+
+| Numery | Materiał i zastosowanie |
+|---|---|
+| 54, 58 | DW678 oraz zestaw znaków D-2 i A-7. Porównać ustawienie słupka i przekrój ulicy. |
+| 28, 34, 39, 41, 46, 40 | Przy Ludowej rozdzielić zakład, biuro i ruch ciężarowy. Nie wyprowadzać geometrii ramp z samej obecności pojazdu. |
+| 26, 20, 21, 23 | Dawny kontekst dworca, rzeki Brok i rynku. |
+| 11, 13, 00, 03, 17, 27, 33 | Urząd miasta, starostwo, dom kultury, urząd skarbowy, szkoła, pływalnia i szpital. |
+| 01, 38, 02, 25, 48 | Kościoły, parki i panorama. |
+
+Odtworzenie brakujących zdjęć z katalogu głównego worktree:
+
+~~~powershell
+cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd research/podlasie/wysokie-mazowieckie/zdjecia.py
+~~~
