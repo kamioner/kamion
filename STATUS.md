@@ -7633,3 +7633,7 @@ Dalej: & C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/
 ### ADR 0445 podlaskie-096-067
 Świat context i eksport trasy kontrolnej
 Dalej: & C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-096-067 --out C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-096-067-s25/junctions
+
+### ADR 0445 podlaskie-096-067
+QA lokalna 0 kolizji, 64+64 GLB, testy 75 OK 2 skip, raport WYNIKI.md
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-096-067-s25/WYNIKI.md
