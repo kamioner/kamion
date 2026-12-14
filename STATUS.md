@@ -7590,3 +7590,6 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 ### podlaskie-068-086 ADR 0412 — build_region 125,44 s, indeks offline
 Następnie: Get-Content Data/Regions/podlaskie-068-086/roads.graph.json
+
+### podlaskie-068-086 ADR 0412 — S8 W-N 45,692 m i N-W 6,119 m, punkty QA
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-068-086 --context --refresh-restrictions
