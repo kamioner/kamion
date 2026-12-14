@@ -7536,3 +7536,4 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 B-1027 | PASS 128 testów w 157,15 s wraz z budżetami. Dowody w artifacts/codex-b1027-s25/.
 Lider: git diff a35ab4b80~1..codex-b1027-s25
 B-403 | 397ff97bf. RouteLinks.Applies filtruje cel, testy nie pokrywają rewizji ani powrotu w trakcie pobierania. Pomiar before.txt. Dalej: Get-Content game/Assets/_Project/World/Runtime/Streaming/RouteLinks.cs
+B-403 | moduł BranchDemand rozdziela plan, pobrania i gotowe zasoby. Dalej: Get-Content game/Assets/_Project/World/Runtime/Streaming/BranchDemand.cs
