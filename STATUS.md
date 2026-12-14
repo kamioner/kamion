@@ -7581,3 +7581,6 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 
 ADR 0418 podlaskie-064-084 — Prywatny staging 12 plików SHA256, odpięte junctiony
 Następny krok — & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-064-084
+
+ADR 0418 podlaskie-064-084 — Ingest wskazał zatwierdzony indeks offline (exit 1)
+Następny krok — & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-064-084 --offline-index
