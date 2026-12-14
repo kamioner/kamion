@@ -1,0 +1,15 @@
+tier=High lighting=overcast msaa=4 renderScale=1
+dw676-e-wylot: objects=14 drawsEst=77 shadowDrawsEst=232 trisK=204 trisExact=204915 (estimate, before SRP batching)
+  dw676-e-wylot instanced (props+trees): draws 192, instances 1228, triangles 149k, cells 14, forest HLOD cells 1, trianglesExact 149389, shadowCasterDraws 140, shadowCasterTriangles 142748
+dw676-w-rondo-kochana: objects=236 drawsEst=1043 shadowDrawsEst=420 trisK=1730 trisExact=1730511 (estimate, before SRP batching)
+  dw676-w-rondo-kochana instanced (props+trees): draws 443, instances 1110, triangles 226k, cells 1296, forest HLOD cells 495, trianglesExact 226415, shadowCasterDraws 130, shadowCasterTriangles 102541
+edge-east: objects=14 drawsEst=77 shadowDrawsEst=232 trisK=204 trisExact=204915 (estimate, before SRP batching)
+  edge-east instanced (props+trees): draws 192, instances 1225, triangles 146k, cells 14, forest HLOD cells 1, trianglesExact 146489, shadowCasterDraws 140, shadowCasterTriangles 139824
+edge-south: objects=12 drawsEst=45 shadowDrawsEst=240 trisK=218 trisExact=218429 (estimate, before SRP batching)
+  edge-south instanced (props+trees): draws 107, instances 267, triangles 28k, cells 7, forest HLOD cells 2, trianglesExact 28537, shadowCasterDraws 59, shadowCasterTriangles 25636
+edge-west: objects=14 drawsEst=58 shadowDrawsEst=420 trisK=321 trisExact=321360 (estimate, before SRP batching)
+  edge-west instanced (props+trees): draws 124, instances 240, triangles 73k, cells 2, forest HLOD cells 0, trianglesExact 73090, shadowCasterDraws 100, shadowCasterTriangles 72180
+route-s0517: objects=161 drawsEst=760 shadowDrawsEst=500 trisK=1285 trisExact=1285161 (estimate, before SRP batching)
+  route-s0517 instanced (props+trees): draws 277, instances 990, triangles 84k, cells 966, forest HLOD cells 359, trianglesExact 84370, shadowCasterDraws 31, shadowCasterTriangles 4224
+route-s2238: objects=49 drawsEst=214 shadowDrawsEst=428 trisK=936 trisExact=936992 (estimate, before SRP batching)
+  route-s2238 instanced (props+trees): draws 164, instances 721, triangles 24k, cells 109, forest HLOD cells 34, trianglesExact 24710, shadowCasterDraws 16, shadowCasterTriangles 1231

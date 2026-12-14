@@ -1,0 +1,85 @@
+.....................................F.................................. [ 37%]
+........................................................................ [ 74%]
+.................................................F                       [100%]
+================================== FAILURES ===================================
+_____________ test_refresh_replaces_stale_derived_fields_and_set ______________
+
+tmp_path = WindowsPath('C:/Users/matma/AppData/Local/Temp/pytest-of-matma/pytest-3345/test_refresh_replaces_stale_de0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000246760AD880>
+
+    def test_refresh_replaces_stale_derived_fields_and_set(tmp_path, monkeypatch):
+        mod = _module()
+        path = tmp_path / "region_catalog.json"
+        expected = json.loads(CATALOG.read_text(encoding="utf-8"))
+        stale = copy.deepcopy(expected)
+        stale["regions"][0]["routeLengthM"] = -1
+        next(s for s in stale["sets"] if s["name"] == "d67-full")["regions"].append("unknown-region")
+        original = json.dumps(stale).encode("utf-8")
+        path.write_bytes(original)
+        monkeypatch.setattr(mod, "CATALOG", path)
+        monkeypatch.setattr(mod, "REPO", tmp_path)
+    
+        assert mod.main(["--check"]) == 1
+        assert path.read_bytes() == original
+>       assert mod.main([]) == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = <function main at 0x0000024647EF0E00>([])
+E        +    where <function main at 0x0000024647EF0E00> = <module 'export_region_catalog' from 'C:\\Users\\matma\\Documents\\Claude\\kamion\\.claude\\worktrees\\odbior-bialystok-bema-s25\\scripts\\export-region-catalog.py'>.main
+
+tests\gis\test_region_catalog_0267.py:199: AssertionError
+---------------------------- Captured stdout call -----------------------------
+region bialystok-bacieczki-lence has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bacieczki-polnoc has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bagnowka has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bagnowka-sowlany has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bema has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-dojlidy-izabelin has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-dojlidy-kolonia has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-dojlidy-stoczni has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-dojlidy-zabludowska has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-krywlany-olmonty has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-pieczurki has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-pieczurki-grabowka has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-sienkiewicza has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-skorupy has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-starosielce-zachod has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-zawady-zachod has route_start.json but no catalog entry (add id + label by hand)
+region dw676-suprasl-01 has route_start.json but no catalog entry (add id + label by hand)
+region dw676-suprasl-02 has route_start.json but no catalog entry (add id + label by hand)
+region dw676-suprasl-03 has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bacieczki-lence has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bacieczki-polnoc has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bagnowka has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bagnowka-sowlany has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-bema has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-dojlidy-izabelin has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-dojlidy-kolonia has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-dojlidy-stoczni has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-dojlidy-zabludowska has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-krywlany-olmonty has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-pieczurki has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-pieczurki-grabowka has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-sienkiewicza has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-skorupy has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-starosielce-zachod has route_start.json but no catalog entry (add id + label by hand)
+region bialystok-zawady-zachod has route_start.json but no catalog entry (add id + label by hand)
+region dw676-suprasl-01 has route_start.json but no catalog entry (add id + label by hand)
+region dw676-suprasl-02 has route_start.json but no catalog entry (add id + label by hand)
+region dw676-suprasl-03 has route_start.json but no catalog entry (add id + label by hand)
+_____________ test_all_bialystok_cities_opt_in_to_roof_weathering _____________
+
+    def test_all_bialystok_cities_opt_in_to_roof_weathering():
+        paths = sorted(glob.glob(str(REPO / "Data/Regions/bialystok-*/overrides.yaml")))
+        assert len(paths) >= 11
+        for p in paths:
+            ovs = (yaml.safe_load(Path(p).read_text(encoding="utf-8")) or {}).get("overrides") or []
+>           assert any(o.get("kind") == "facade_rules" and o.get("roof_weathering") is True for o in ovs), p
+E           AssertionError: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-bema-s25\Data\Regions\bialystok-bacieczki-polnoc\overrides.yaml
+E           assert False
+E            +  where False = any(<generator object test_all_bialystok_cities_opt_in_to_roof_weathering.<locals>.<genexpr> at 0x000002467745B1D0>)
+
+tests\gis\test_urban_facades_p2_s25.py:94: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/gis/test_region_catalog_0267.py::test_refresh_replaces_stale_derived_fields_and_set
+FAILED tests/gis/test_urban_facades_p2_s25.py::test_all_bialystok_cities_opt_in_to_roof_weathering
+2 failed, 192 passed in 13.88s

@@ -1,0 +1,94 @@
+{
+ "by_kind": {
+  "lane_blind_end": 2,
+  "obstacle_in_lane": 1
+ },
+ "cases": [
+  {
+   "chain": "c:w210218195:12873111972-2181181847",
+   "dist_from_stop_m": 16.0,
+   "e": -179.13,
+   "junction": "j:n2181181847",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.0840906,
+   "lon": 23.1806128,
+   "n": -1.72,
+   "on_route": false,
+   "osm_ways": [
+    210218195
+   ],
+   "to_chain": "c:w210218195:2181181847-2623910715",
+   "turn_lanes": null,
+   "what": "kerb"
+  },
+  {
+   "chain": "c:w208415200:2187097991-2187086857",
+   "dist_from_stop_m": 25.4,
+   "e": 1024.15,
+   "junction": "j:n2187097991",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.0831715,
+   "lon": 23.1985068,
+   "n": -33.73,
+   "on_route": false,
+   "osm_ways": [
+    208415200
+   ],
+   "to_chain": "c:w208415200:833297610-2187097991",
+   "turn_lanes": null,
+   "what": "none"
+  },
+  {
+   "chain": "c:w1447656739:13282655190-13282655191",
+   "e": 1023.94,
+   "junction": null,
+   "kind": "obstacle_in_lane",
+   "lane": 0,
+   "lat": 53.0836276,
+   "lon": 23.1985481,
+   "n": 17.12,
+   "on_route": false,
+   "osm_ways": [
+    1447656739
+   ],
+   "s": 0.5,
+   "what": "none"
+  }
+ ],
+ "count": 3,
+ "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
+ "on_route": {},
+ "params": {
+  "dz_m": 0.8,
+  "kerb_ring_m": 0.3,
+  "lane_inset_m": 0.45,
+  "outbound_end_margin_m": 1.0,
+  "outbound_probe_m": 3.0,
+  "prop_inset_m": 0.2,
+  "station_m": 2.0,
+  "through_deg": 35.0
+ },
+ "region": "bialystok-dojlidy-izabelin",
+ "route_band_m": 30.0,
+ "route_segments_s_m": [
+  [
+   0.0,
+   810.0
+  ]
+ ],
+ "schema": "truck-sim-pl/road-consistency-qa/1",
+ "stats": {
+  "approach_lanes": 174,
+  "kerb_tris": 39851,
+  "lane_samples": 40512,
+  "lane_samples_beyond_tile": 26,
+  "marking_tris": 891,
+  "props_checked": 560
+ }
+}

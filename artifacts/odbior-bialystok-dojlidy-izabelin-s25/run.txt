@@ -1,0 +1,16 @@
+2026-12-12T12:54:25 artifacts/odbior-bialystok-dojlidy-izabelin-s25/offline/tools/worldgen/roads/build_world.py --region bialystok-dojlidy-izabelin --check-route
+2026-12-12T12:54:28 check exit=0
+2026-12-12T12:54:28 artifacts/odbior-bialystok-dojlidy-izabelin-s25/offline/tools/worldgen/roads/build_world.py --region bialystok-dojlidy-izabelin --context --refresh-restrictions
+2026-12-12T13:07:56 world exit=0
+2026-12-12T13:07:56 artifacts/odbior-bialystok-dojlidy-izabelin-s25/offline/scripts/export-route.py --region bialystok-dojlidy-izabelin
+2026-12-12T13:07:59 export exit=0
+2026-12-12T13:07:59 artifacts/odbior-bialystok-dojlidy-izabelin-s25/offline/tools/worldgen/qa_report.py --region bialystok-dojlidy-izabelin
+2026-12-12T13:08:07 qa exit=0
+2026-12-12T13:08:07 artifacts/odbior-bialystok-dojlidy-izabelin-s25/offline/tools/worldgen/qa/edge_closures_check.py bialystok-dojlidy-izabelin
+2026-12-12T13:08:07 edges exit=0
+2026-12-12T13:08:07 artifacts/odbior-bialystok-dojlidy-izabelin-s25/offline/tools/worldgen/qa/route_obstacles.py --tiles bialystok-dojlidy-izabelin --out artifacts/odbior-bialystok-dojlidy-izabelin-s25/route_obstacles.json
+2026-12-12T13:08:08 obstacles exit=1
+2026-12-12T13:08:08 artifacts/odbior-bialystok-dojlidy-izabelin-s25/offline/tools/worldgen/qa/seams.py --tiles bialystok-dojlidy-izabelin,bialystok-dojlidy,bialystok-dojlidy-gorne,bialystok-krywlany-olmonty --json artifacts/odbior-bialystok-dojlidy-izabelin-s25/north.json --md artifacts/odbior-bialystok-dojlidy-izabelin-s25/north.md
+2026-12-12T13:09:04 seams exit=0
+2026-12-12T13:09:04 artifacts/odbior-bialystok-dojlidy-izabelin-s25/offline/tools/worldgen/qa/junction_topview.py --region bialystok-dojlidy-izabelin --out artifacts/odbior-bialystok-dojlidy-izabelin-s25/junctions
+2026-12-12T13:09:16 views exit=0

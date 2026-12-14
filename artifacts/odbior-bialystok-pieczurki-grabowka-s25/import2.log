@@ -1,0 +1,176 @@
+16 assets, 80 files, 0 problems
+PBR High: 245 produced files, 245 missing, 0 older than _src, 0 sets not built; 2 files skipped (not produced by build_all with current inputs: asphalt_detail_photo)
+  missing: asphalt_cracks_layer/High/T_asphalt_cracks_layer_Mask.png
+  missing: asphalt_cracks_layer/High/T_asphalt_cracks_layer_Normal.png
+  missing: asphalt_patch/High/T_asphalt_patch_BaseColor.png
+  missing: asphalt_patch/High/T_asphalt_patch_MaskMap.png
+  missing: asphalt_patch/High/T_asphalt_patch_Normal.png
+  missing: asphalt_patch/High/T_asphalt_patch_Var.png
+  missing: asphalt_sma_fresh/High/T_asphalt_sma_fresh_BaseColor.png
+  missing: asphalt_sma_fresh/High/T_asphalt_sma_fresh_MaskMap.png
+  missing: asphalt_sma_fresh/High/T_asphalt_sma_fresh_Normal.png
+  missing: asphalt_sma_fresh/High/T_asphalt_sma_fresh_Var.png
+PBR sets stale for High - running art-source/world/materials/_src/build_all.py
+set asphalt_sma_fresh
+  42.4 s
+set asphalt_worn
+  18.0 s
+set asphalt_patch
+  39.7 s
+set concrete_cast_5m_joints
+  75.1 s
+set concrete_slab_3x1.5
+  54.0 s
+set kerb_concrete_1m
+  24.3 s
+set behaton_i_grey
+  59.2 s
+set paving_20x10_grey
+  38.3 s
+set grass_verge
+  40.0 s
+set gravel_compacted
+  38.3 s
+set oil_stain_alpha
+  14.7 s
+set viaduct_concrete
+  86.2 s
+set fire_station
+  85.9 s
+facade set sandwich_ribbed
+  14.8 s
+facade set sandwich_smooth
+  2.0 s
+facade set cladding_vertical
+  2.0 s
+facade set trapezoid_sheet
+  21.0 s
+facade set concrete_precast
+  29.9 s
+facade set sectional_door
+  3.6 s
+facade set plaster
+  6.9 s
+facade set large_panel_joints
+  53.1 s
+facade set brick
+  38.9 s
+facade set concrete_blocks_split
+  2.4 s
+facade set concrete_panels_wall
+  5.4 s
+facade set concrete_panels_putry
+  1.5 s
+facade set retaining_wall_cast
+  47.6 s
+facade set roof_metal_tile
+  1.1 s
+facade set curtain_folds
+  8.6 s
+facade set container_corrugation
+  2.9 s
+facade set barrier_galv
+  0.7 s
+facade set noise_cassette
+  4.6 s
+facade set concrete_fence_panel
+  2.5 s
+facade set hedge_foliage
+  0.8 s
+facade set soil_bed
+  0.9 s
+facade set car_grime_clean
+  2.4 s
+facade set car_grime
+  2.3 s
+facade set box_panel
+  2.2 s
+facade set log_whitewash
+  4.0 s
+facade set fieldstone
+  1.5 s
+facade set wood_shingles
+  5.0 s
+facade set boards_painted
+  8.5 s
+facade set roof_tiles
+  12.3 s
+facade set roof_tiles_old
+  15.2 s
+facade set roof_karpiowka
+  13.8 s
+facade set roof_zakladkowa
+  9.6 s
+building set facade_atlas
+  48.4 s
+building set facade_far
+  17.2 s
+building set fence_concrete
+  31.0 s
+building set sett_lattice_tykocin
+  33.0 s
+building set sett_rows_tint
+  6.9 s
+building set granite_honed_tint
+  5.2 s
+building set sandstone_weathered_tint
+  5.2 s
+building set bronze_cast_tint
+  5.5 s
+scan-only set sidewalk_slab_35
+scan-only set sett_granite
+scan-only set cobble_fieldstone
+scan-only set asphalt_tint
+scan-only set paving_20x10_tint
+scan-only set wood_siding
+scan-only set bark_pine
+layer asphalt_cracks_layer
+layer macro_variation
+layer parapet_runoff
+layer asphalt_detail_photo
+  SKIP asphalt_detail_photo: source photo not found (C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\Data\photos\nowe\Worn_cracked_asphalt_pavement.jpg); pass --photo
+wrote C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\art-source\world\materials\materials_spec.json total 1478 s
+[cab-lod0] OK C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\art-source\truck\interior\export\SM_CabInterior_LOD0.fbx
+unity: C:\Program Files\Unity\Hub\Editor\6000.3.28f1\Editor\Unity.exe -batchmode -projectPath C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game -logFile C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\logs\import-region-bialystok-pieczurki-grabowka-20261213-110057.log -buildTarget Win64 -quit -executeMethod Game.World.Import.RegionImporter.ImportBatch -region bialystok-pieczurki-grabowka -tiers Low,High -materialTier High -cityBudget B
+VBCSCompilerServerWatchdog: watching VBCSCompiler (PID 23800)
+import FAILED (exit -1073741819), log: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\logs\import-region-bialystok-pieczurki-grabowka-20261213-110057.log
+  [Licensing::Module] LicensingClient has failed validation; ignoring
+  [Licensing::Module] Error: Access token is unavailable; failed to update
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.collab-proxy@ac5a9def1e96\Lib\Editor\TextMateSharp\Onigwrap\OnigwrapPlastic.dll"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.collab-proxy@ac5a9def1e96\Lib\Editor\TextMateSharp\TextMateSharpPlastic.dll"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.collab-proxy@ac5a9def1e96\Editor\Assets\Styles\DownloadPlasticExeDialog.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\Controls\IntegerControlView.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.collab-proxy@ac5a9def1e96\Editor\Assets\Styles\ProgressControlsForDialogs.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.render-pipelines.universal@029be7ffa662\Editor\Converter\converter_widget_main.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\Controls\ScreenPositionSlotControlView.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\Controls\CubemapSlotControlView.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.multiplayer.center@f01f4ba8d00a\Editor\MultiplayerCenterWindow\UI\light.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\Controls\TextureArraySlotControlView.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.render-pipelines.core@3424017a4ec3\Editor\StyleSheets\RenderPipelineGlobalSettings.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.render-pipelines.universal@029be7ffa662\Editor\Converter\converter_editor.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.render-pipelines.core@3424017a4ec3\Editor\StyleSheets\DefaultVolumeProfileEditor.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\PropertyNameReferenceField.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\UITKMasterNodePreview.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\Controls\SliderControlView.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.inputsystem@2436e68c60c4\InputSystem\Editor\AssetImporter\InputActionImporterEditor.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\Controls\PopupControlView.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\Controls\GradientSlotControlView.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\ReorderableSlotListView.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\Controls\EnumConversionControlView.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\Controls\ColorRGBASlotControlView.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\Controls\DielectricSpecularControlView.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\Controls\TextControlView.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\CustomSlotLabelField.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.render-pipelines.core@3424017a4ec3\Editor\StyleSheets\RenderGraphViewerDark.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\Controls\BooleanSlotControlView.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\Controls\MultiFloatControlView.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\Controls\EnumControlView.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\Controls\MultiFloatSlotControlView.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.multiplayer.center@f01f4ba8d00a\Editor\MultiplayerCenterWindow\UI\dark.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\Controls\TextureSlotControlView.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\Controls\UVSlotControlView.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\Controls\ChannelMixerControlView.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\Controls\ToggleControlView.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.multiplayer.center@f01f4ba8d00a\Editor\MultiplayerCenterWindow\UI\MultiplayerCenterWindow.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\Controls\MultiIntegerSlotControlView.uss"
+  DirectoryNotFoundException: Could not find a part of the path "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\tmp\game\Library\PackageCache\com.unity.shadergraph@d526115bb944\Editor\Resources\Styles\Controls\ColorControlView.uss"

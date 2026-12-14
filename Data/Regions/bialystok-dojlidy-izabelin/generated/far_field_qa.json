@@ -1,0 +1,218 @@
+{
+  "appearance_policy": {
+    "classification": "declared function; height alone does not imply an energy plant",
+    "closed_roofs_all_tiers": true,
+    "industrial_panel_min_height_m": 12.0,
+    "not_measured": [
+      "wall_colour",
+      "cladding_modules",
+      "glazing_band",
+      "roof_fascia"
+    ],
+    "panel_alpha": 0.25,
+    "panel_ribbon_alpha": 0.65,
+    "schema": "far-field-appearance/2",
+    "source_hall_counts": {
+      "energy": 2,
+      "industrial": 223,
+      "other": 562
+    },
+    "source_panel_hall_count": 17,
+    "status": "WORKING_VALUE",
+    "windowless_roof_fascia_all_tiers": true
+  },
+  "boundary_exclusions": {
+    "bdot_rectangle": 0,
+    "bdot_source": 502,
+    "osm_rectangle": 0,
+    "osm_source": 2
+  },
+  "building_height_sources": {
+    "WORKING_VALUE-bdot-storeys-typology": 192,
+    "WORKING_VALUE-osm-storeys-typology": 2329,
+    "gugik-lod1-measuredHeight": 1893,
+    "osm-height-tag-UNVERIFIED": 3
+  },
+  "feature_counts": {
+    "buildings": 4417,
+    "buildings_by_typology": {
+      "block": 627,
+      "hall": 787,
+      "house": 794,
+      "office": 2209
+    },
+    "chimneys": 11,
+    "forest_polygons": 823,
+    "power_lines": 141,
+    "pylons": 118
+  },
+  "forest_chm_ring": {
+    "chm_share": 0.0,
+    "chm_tiles": [],
+    "chm_vertices": 0,
+    "total_curtain_vertices": 23454
+  },
+  "lod1_height_audit": {
+    "buildings": 133679,
+    "conflicting_ids": 0,
+    "duplicate_records": 0,
+    "invalid_or_missing": 0,
+    "members": 620,
+    "usable_ids": 133679
+  },
+  "power_plan": {
+    "dropped_towers_off_hv_lines": {},
+    "lines": 141,
+    "lines_hv_bdot": 11,
+    "lines_hv_osm": 0,
+    "lines_not_hv": 120,
+    "masts": 11,
+    "mv_lines_near": 7,
+    "mv_poles": 24,
+    "mv_seam_supports": 2,
+    "mv_spans": 21,
+    "osm_hv_duplicates_of_bdot": 10,
+    "osm_untagged_dropped": 0,
+    "pylons": 107,
+    "pylons_dropped_unwired": 0,
+    "pylons_mapped": 71,
+    "pylons_rule": 36,
+    "seam_supports": 2,
+    "spans": 99,
+    "unwired_power_pylons": 0
+  },
+  "region": "bialystok-dojlidy-izabelin",
+  "schema": "truck-sim-pl/far-field-qa/1",
+  "streaming_building_policy": {
+    "check_source_and_compressed_footprint": true,
+    "excluded_buildings": 4198,
+    "inputs_sha256": {
+      "Data/Regions/bialystok-dojlidy-izabelin/route_start.json": "a39232387765b89f21120638b24983c90338617ec7a646cd2e6de9b89979626a",
+      "tools/worldgen/regions.py": "22e9e9408d70d873fd32e5202cef8c03bd1ae32f85f3f4d324f7a3fea3b0c5dd"
+    },
+    "reserve_all_registered_tiles": true,
+    "retained_buildings": 219,
+    "route_clearance_m": 400.0,
+    "schema": "far-field-building-ownership/1",
+    "source_buildings": 4417,
+    "status": "WORKING_VALUE"
+  },
+  "tiers": {
+    "High": {
+      "bytes": 6245200,
+      "file": "Data/raw/derived/bialystok-dojlidy-izabelin/world/far_field.glb",
+      "power_lod": {
+        "pylons": 26,
+        "spans": 25,
+        "unwired_power_pylons": 0
+      },
+      "sectors": {
+        "far_east": {
+          "by_material": {
+            "far_field_buildings": 1455,
+            "forest_edge_mixed_far_atlas": 16370
+          },
+          "submeshes": 2,
+          "triangles": 17825,
+          "vertices": 27115
+        },
+        "far_north": {
+          "by_material": {
+            "far_field_buildings": 1191,
+            "forest_edge_mixed_far_atlas": 25066
+          },
+          "submeshes": 2,
+          "triangles": 26257,
+          "vertices": 37963
+        },
+        "far_south": {
+          "by_material": {
+            "far_field_buildings": 1748,
+            "forest_edge_mixed_far_atlas": 29110
+          },
+          "submeshes": 2,
+          "triangles": 30858,
+          "vertices": 45024
+        },
+        "far_west": {
+          "by_material": {
+            "far_field_buildings": 1592,
+            "forest_edge_mixed_far_atlas": 18276
+          },
+          "submeshes": 2,
+          "triangles": 19868,
+          "vertices": 28756
+        }
+      },
+      "sha256": "3aaf432ae32aadcbf1722ebdb5f4e28d40068f5bc83ad83dc3f756483e67070c",
+      "skyline": {
+        "landmark_stack_proxies": [],
+        "min_building_h_m": 24.0,
+        "min_chimney_h_m": 40.0,
+        "node": "far_skyline",
+        "submeshes": 1,
+        "triangles": 60
+      },
+      "total_triangles": 94868,
+      "total_vertices": 138978
+    },
+    "Low": {
+      "bytes": 650056,
+      "file": "Data/raw/derived/bialystok-dojlidy-izabelin/world/far_field.low.glb",
+      "power_lod": {
+        "pylons": 17,
+        "spans": 15,
+        "unwired_power_pylons": 0
+      },
+      "sectors": {
+        "far_east": {
+          "by_material": {
+            "far_field_buildings": 441,
+            "forest_edge_mixed_far_atlas": 1618
+          },
+          "submeshes": 2,
+          "triangles": 2059,
+          "vertices": 3063
+        },
+        "far_north": {
+          "by_material": {
+            "far_field_buildings": 653,
+            "forest_edge_mixed_far_atlas": 2786
+          },
+          "submeshes": 2,
+          "triangles": 3439,
+          "vertices": 4989
+        },
+        "far_south": {
+          "by_material": {
+            "far_field_buildings": 586,
+            "forest_edge_mixed_far_atlas": 3252
+          },
+          "submeshes": 2,
+          "triangles": 3838,
+          "vertices": 5474
+        },
+        "far_west": {
+          "by_material": {
+            "far_field_buildings": 412,
+            "forest_edge_mixed_far_atlas": 2136
+          },
+          "submeshes": 2,
+          "triangles": 2548,
+          "vertices": 3482
+        }
+      },
+      "sha256": "fa3d694a41c02e9ddc5fe35d907de6e7e58bc1cadd9f1bf178cf16ac89f66d20",
+      "skyline": {
+        "landmark_stack_proxies": [],
+        "min_building_h_m": 24.0,
+        "min_chimney_h_m": 40.0,
+        "node": "far_skyline",
+        "submeshes": 1,
+        "triangles": 40
+      },
+      "total_triangles": 11924,
+      "total_vertices": 17088
+    }
+  }
+}

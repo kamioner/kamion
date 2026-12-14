@@ -1,0 +1,218 @@
+{
+  "appearance_policy": {
+    "classification": "declared function; height alone does not imply an energy plant",
+    "closed_roofs_all_tiers": true,
+    "industrial_panel_min_height_m": 12.0,
+    "not_measured": [
+      "wall_colour",
+      "cladding_modules",
+      "glazing_band",
+      "roof_fascia"
+    ],
+    "panel_alpha": 0.25,
+    "panel_ribbon_alpha": 0.65,
+    "schema": "far-field-appearance/2",
+    "source_hall_counts": {
+      "energy": 5,
+      "industrial": 456,
+      "other": 966
+    },
+    "source_panel_hall_count": 31,
+    "status": "WORKING_VALUE",
+    "windowless_roof_fascia_all_tiers": true
+  },
+  "boundary_exclusions": {
+    "bdot_rectangle": 0,
+    "bdot_source": 1899,
+    "osm_rectangle": 0,
+    "osm_source": 15
+  },
+  "building_height_sources": {
+    "WORKING_VALUE-bdot-storeys-typology": 241,
+    "WORKING_VALUE-osm-storeys-typology": 3067,
+    "gugik-lod1-measuredHeight": 5759,
+    "osm-height-tag-UNVERIFIED": 36
+  },
+  "feature_counts": {
+    "buildings": 9103,
+    "buildings_by_typology": {
+      "block": 1364,
+      "hall": 1427,
+      "house": 2558,
+      "office": 3754
+    },
+    "chimneys": 19,
+    "forest_polygons": 696,
+    "power_lines": 138,
+    "pylons": 303
+  },
+  "forest_chm_ring": {
+    "chm_share": 0.0,
+    "chm_tiles": [],
+    "chm_vertices": 0,
+    "total_curtain_vertices": 14395
+  },
+  "lod1_height_audit": {
+    "buildings": 133679,
+    "conflicting_ids": 0,
+    "duplicate_records": 0,
+    "invalid_or_missing": 0,
+    "members": 620,
+    "usable_ids": 133679
+  },
+  "power_plan": {
+    "dropped_towers_off_hv_lines": {},
+    "lines": 138,
+    "lines_hv_bdot": 21,
+    "lines_hv_osm": 9,
+    "lines_not_hv": 93,
+    "masts": 14,
+    "mv_lines_near": 12,
+    "mv_poles": 59,
+    "mv_seam_supports": 2,
+    "mv_spans": 53,
+    "osm_hv_duplicates_of_bdot": 15,
+    "osm_untagged_dropped": 0,
+    "pylons": 289,
+    "pylons_dropped_unwired": 0,
+    "pylons_mapped": 156,
+    "pylons_rule": 133,
+    "seam_supports": 4,
+    "spans": 290,
+    "unwired_power_pylons": 0
+  },
+  "region": "bialystok-pieczurki",
+  "schema": "truck-sim-pl/far-field-qa/1",
+  "streaming_building_policy": {
+    "check_source_and_compressed_footprint": true,
+    "excluded_buildings": 8388,
+    "inputs_sha256": {
+      "Data/Regions/bialystok-pieczurki/route_start.json": "3b9d9ec5c53c30beff491e94af0318e2590f68d09a765e071be6762d96538bc5",
+      "tools/worldgen/regions.py": "22e9e9408d70d873fd32e5202cef8c03bd1ae32f85f3f4d324f7a3fea3b0c5dd"
+    },
+    "reserve_all_registered_tiles": true,
+    "retained_buildings": 715,
+    "route_clearance_m": 400.0,
+    "schema": "far-field-building-ownership/1",
+    "source_buildings": 9103,
+    "status": "WORKING_VALUE"
+  },
+  "tiers": {
+    "High": {
+      "bytes": 5279804,
+      "file": "Data/raw/derived/bialystok-pieczurki/world/far_field.glb",
+      "power_lod": {
+        "pylons": 80,
+        "spans": 79,
+        "unwired_power_pylons": 0
+      },
+      "sectors": {
+        "far_east": {
+          "by_material": {
+            "far_field_buildings": 6567,
+            "forest_edge_mixed_far_atlas": 16144
+          },
+          "submeshes": 2,
+          "triangles": 22711,
+          "vertices": 36119
+        },
+        "far_north": {
+          "by_material": {
+            "far_field_buildings": 6264,
+            "forest_edge_mixed_far_atlas": 21760
+          },
+          "submeshes": 2,
+          "triangles": 28024,
+          "vertices": 44404
+        },
+        "far_south": {
+          "by_material": {
+            "far_field_buildings": 1792,
+            "forest_edge_mixed_far_atlas": 9134
+          },
+          "submeshes": 2,
+          "triangles": 10926,
+          "vertices": 15984
+        },
+        "far_west": {
+          "by_material": {
+            "far_field_buildings": 4091,
+            "forest_edge_mixed_far_atlas": 5592
+          },
+          "submeshes": 2,
+          "triangles": 9683,
+          "vertices": 16299
+        }
+      },
+      "sha256": "a5b9bfed379b213a198e9f7edd76bd48d971107ffe602dcb904a5b7ba4799ff4",
+      "skyline": {
+        "landmark_stack_proxies": [],
+        "min_building_h_m": 24.0,
+        "min_chimney_h_m": 40.0,
+        "node": "far_skyline",
+        "submeshes": 1,
+        "triangles": 250
+      },
+      "total_triangles": 71594,
+      "total_vertices": 113306
+    },
+    "Low": {
+      "bytes": 610976,
+      "file": "Data/raw/derived/bialystok-pieczurki/world/far_field.low.glb",
+      "power_lod": {
+        "pylons": 63,
+        "spans": 65,
+        "unwired_power_pylons": 0
+      },
+      "sectors": {
+        "far_east": {
+          "by_material": {
+            "far_field_buildings": 874,
+            "forest_edge_mixed_far_atlas": 1630
+          },
+          "submeshes": 2,
+          "triangles": 2504,
+          "vertices": 3928
+        },
+        "far_north": {
+          "by_material": {
+            "far_field_buildings": 1245,
+            "forest_edge_mixed_far_atlas": 2516
+          },
+          "submeshes": 2,
+          "triangles": 3761,
+          "vertices": 5719
+        },
+        "far_south": {
+          "by_material": {
+            "far_field_buildings": 780,
+            "forest_edge_mixed_far_atlas": 1244
+          },
+          "submeshes": 2,
+          "triangles": 2024,
+          "vertices": 3104
+        },
+        "far_west": {
+          "by_material": {
+            "far_field_buildings": 921,
+            "forest_edge_mixed_far_atlas": 648
+          },
+          "submeshes": 2,
+          "triangles": 1569,
+          "vertices": 2711
+        }
+      },
+      "sha256": "acf9290e6c91de10f28359ce6af8dede442190e46e354db1501d4906768ade19",
+      "skyline": {
+        "landmark_stack_proxies": [],
+        "min_building_h_m": 24.0,
+        "min_chimney_h_m": 40.0,
+        "node": "far_skyline",
+        "submeshes": 1,
+        "triangles": 180
+      },
+      "total_triangles": 10038,
+      "total_vertices": 15822
+    }
+  }
+}

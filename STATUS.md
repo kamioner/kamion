@@ -7497,3 +7497,5 @@ GIS | B-020: oddalono osie jezdni od obrysu azylu. Próbki co metr, min. +0,11 m
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -p no:cacheprovider -q tests/gis
 GIS | geometry.log szwy OK, 2 przeszkody. Budżety i EC 80/80, trasy i graf 43/43. Pełny retest przerwany przy 70% (pełny C). 5 czerwonych potwierdzonych, eksport otwarty. Raport w artifacts/codex-gis-zielono-s25/WYNIKI.md.
 Dalej: Get-PSDrive C; Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-gis-zielono-s25/WYNIKI.md
+GIS | Scalono main 0fa58797a z lokalnym STATUS.md.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -p no:cacheprovider -q tests/gis
