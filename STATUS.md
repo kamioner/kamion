@@ -7587,3 +7587,4 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
  tile-podlaskie-069-088-s25 QA GLB 0 kolizji 1 brak nawierzchni. Dalej 'wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py'
  tile-podlaskie-069-088-s25 GIS pytest 75 OK 2 skipped. Dalej 'wgpy.cmd tools/worldgen/qa/seams.py --help'
  tile-podlaskie-069-088-s25 szwy NS 14 drog 0 FAIL. Dalej 'wgpy.cmd Data/raw/derived/podlaskie-069-088/detail.py'
+ tile-podlaskie-069-088-s25 ADR 0409 i kontrola BDOT OSM. Dalej 'pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-069-088-s25'
