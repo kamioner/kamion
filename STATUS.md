@@ -7602,3 +7602,6 @@ Następnie: Get-Content artifacts/tile-podlaskie-101-083-s25/tests.log -Tail 10
 
 tile-podlaskie-101-083-s25 — 353/353 BDOT, 38 OSM, 20 przecięć PBF, brak par do odbioru
 Następnie: Get-Content artifacts/tile-podlaskie-101-083-s25/border.log
+
+tile-podlaskie-101-083-s25 — ADR 0422, odbiór warunkowy GIS
+Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-101-083,podlaskie-102-083,podlaskie-101-082,podlaskie-100-083,podlaskie-101-084
