@@ -7602,3 +7602,6 @@ Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typolo
 
 ### podlaskie-066-084 — ADR 0416, KRTG zweryfikowany, budżety 75 passed 2 skipped
 Dalej: git show --stat HEAD
+
+### podlaskie-066-084 — raport WYNIKI.md i SHA256.txt, odbiór Win64 oczekuje
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-066-084-s25\WYNIKI.md
