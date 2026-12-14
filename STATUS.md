@@ -7538,3 +7538,6 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 
 B-318: B-317 obecne. Adapter po TrailerPickup, blokada ruchu i GUID, rozładunek do tary.
 Następnie: Get-Content game/Assets/_Project/Tests/PlayMode/CombinationLabTests.cs
+
+B-318: 6 prób PlayMode, suma Fz z ostatnich 200 kroków.
+Następnie po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g16-masa-s25
