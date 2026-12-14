@@ -105,12 +105,13 @@
   ],
   "streaming_building_policy": {
     "check_source_and_compressed_footprint": true,
-    "excluded_buildings": 157,
+    "excluded_buildings": 200,
     "inputs_sha256": {
+      "Data/Regions/podlaskie-064-084/route_start.json": "ba2b554e6876cacbd29ab755b97a5f66960ff6d1d0635461a347f5c0813af494",
       "tools/worldgen/regions.py": "3a2fcdaf8bfca0c2b2bde4ee4542d29e76cab77b29dc7305ec616bc077a19df9"
     },
     "reserve_all_registered_tiles": true,
-    "retained_buildings": 519,
+    "retained_buildings": 476,
     "route_clearance_m": 400.0,
     "schema": "far-field-building-ownership/1",
     "source_buildings": 676,

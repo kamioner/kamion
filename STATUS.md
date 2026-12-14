@@ -7602,3 +7602,6 @@ Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-
 
 ADR 0418 podlaskie-064-084 — Build z grafami E i S, dwa przejścia, P-7b na trasie i cztery uskoki
 Następny krok — & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-064-084
+
+ADR 0418 podlaskie-064-084 — Eksport obu jezdni bez koliderów, 3 próbki powrotne do lokalizacji
+Następny krok — & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
