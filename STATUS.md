@@ -7628,3 +7628,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-09
 
 tile-podlaskie-093-064-s25 Build world context DK19
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-093-064
+
+tile-podlaskie-093-064-s25 QA 2 szwy OK, 75 passed 2 skipped, 2 probki poza polem
+Dalej: Get-Content artifacts/tile-podlaskie-093-064-s25/seams.md
