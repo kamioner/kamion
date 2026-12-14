@@ -7582,3 +7582,7 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 ## tile-podlaskie-100-076-s25
 Staging 12/12 SHA, prywatne GUGiK i OSM, odłączono derived.
 Dalej: pwsh scripts/stage-podlasie.ps1 -CheckOnly -Region podlaskie-100-076 -CacheRoot C:\Users\matma\Documents\Claude\kamion/artifacts/codex-podlasie-prep2-s25/cache
+
+## tile-podlaskie-100-076-s25
+Indeks offline, graf 43/40, 49 budynków, Z 165,57 m.
+Dalej: Get-Content Data/Regions/podlaskie-100-076/roads.graph.json
