@@ -7541,3 +7541,5 @@ B-404 | TownPassage.Visits i dwa testy EditMode. Puste ID przerywa wizytę.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-404 | Budżety GIS 77/77 w 89,88 s. Po sprawdzeniu PHONE_RUN zajmij slot.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g18-wsie-s25
+B-404 | EditMode Win64 2/2 B-404, całość 2011 zaliczonych, 189 pominiętych, 2 błędy poza kartą. XML i WYNIKI.md w artifacts/codex-g18-wsie-s25. Slot zwolniony.
+Lider: git diff c634cb41a~1..codex-g18-wsie-s25
