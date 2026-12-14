@@ -7608,3 +7608,6 @@ Kontrole GIS i szwów w logach. Dalej wgpy.cmd -m pytest -q tests/gis/test_budge
 
 ## ADR 0430 podlaskie-101-077
 75 passed 2 skipped, oba braki powierzchni poza bbox, brak par sąsiadów. Dalej Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-101-077-s25/WYNIKI.md
+
+## ADR 0430 podlaskie-101-077
+Raport WYNIKI.md w katalogu dowodów, Win64 oczekuje. Po integracji grafów w cmd uruchomić wgpy.cmd -B tools/worldgen/qa/seams.py --tiles podlaskie-101-077,podlaskie-101-078,podlaskie-100-077,podlaskie-102-077,podlaskie-101-076
