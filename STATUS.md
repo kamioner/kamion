@@ -7512,3 +7512,6 @@ Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B C:/
 
 OSM DK19 335,555 m W–S i S–W. Dodano robocze końce, 3 kontrole, 4 kamery. NMT i ORTO 0 m². Brak odbioru worldgen.
 Dalej: Get-ChildItem docs/adr -Name | Where-Object { $_ -match '^\d' } | Sort-Object | Select-Object -Last 1
+
+ADR proponowany i raport preflight. Lider dostarcza Region, prywatny staging i plan z pinami NMT/ORTO. Potem sprawdzenie izolacji:
+Get-Item Data/raw/derived,Data/raw/gugik,Data/raw/osm | Select-Object FullName,LinkType,Target
