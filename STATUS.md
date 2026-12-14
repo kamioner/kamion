@@ -7510,3 +7510,6 @@ Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-regi
 
 B-1024: Test offline potwierdził brak ValueError dla a,a i poprawny powrót na west dla a,b.
 Następny krok po dodaniu walidacji: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_route_links_paths.py
+
+B-1024: build odrzuca duplikaty ID przed load_tiles, wskazuje oba indeksy. Testy ścieżek i 4 zestawy budżetowe: 115 passed.
+Następny krok lidera: git diff codex-b1024-s25~2 codex-b1024-s25
