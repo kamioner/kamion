@@ -7535,3 +7535,5 @@ B-334 obecne, brak TruckBayFit i BayQueue na starcie. Dodano test dopasowania wy
 Dalej — sprawdzić interfejs przed podłączeniem kolejki: `git grep WantsExit -- game/Assets/_Project/Gameplay`
 B-335 — jedna zatoka przyjmuje całą partię zgłoszeń B-334, wybiera najmniejsze pasujące ID, zwalnia tylko dla właściciela.
 Dalej — sprawdzić wzorzec prób: `Get-Content game/Assets/_Project/Tests/PlayMode/Wave16FollowingControllerTests.cs`
+Dodano 9 przypadków PlayMode B-309/B-335 z kolumną testową i odwróceniem zgłoszeń.
+Dalej — `pwsh scripts/unity-slot.ps1 -Status` przed budżetami i PlayMode.
