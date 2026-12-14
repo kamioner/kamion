@@ -7652,3 +7652,5 @@ Dalej: Get-Content -Encoding utf8 artifacts/codex-game-triage20-s25/WYNIKI.md
 ### B-513 · codex-g20-dylatacja-s25
 HornRattleTests ma 3 próby grzechotu, 0 prób przecięcia dylatacji. Przyjmuję globalny kilometraż w metrach i środek osi.
 Następny krok: `Get-Content game/Assets/_Project/Gameplay/TrailerRattleGate.cs.meta`
+B-513 · Budżety GIS 77/77. AxleJointCue pamięta stronę poza domkniętym pasmem tolerancji dla jednej pary.
+Następny krok: `Get-Content game/Assets/_Project/Gameplay/AxleJointCue.cs` i próby EditMode.
