@@ -7537,3 +7537,7 @@ Dalej: Get-Content research/podlasie/miasteczka/*/osm.csv
 ## research-podlasie-miasteczka2-s25
 37 zdjęć Commons z atrybucją i SHA-256  
 Dalej: Get-ChildItem research/podlasie/miasteczka/*/attribution.csv | Import-Csv | Measure-Object
+
+## research-podlasie-miasteczka2-s25
+25 reguł zabudowy, bazy i raport, 77 testów OK  
+Dalej: git diff --stat HEAD~3 HEAD
