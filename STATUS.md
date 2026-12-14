@@ -7666,3 +7666,6 @@ Dalej — C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools
 
 ### podlaskie-093-056 — Ingest rc1 zgodnie z komunikatem accepted offline index
 Dalej — C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-093-056 --offline-index
+
+### podlaskie-093-056 — Region 19 wezlow 18 krawedzi 176 budynkow
+Dalej — Get-Content Data/Regions/podlaskie-093-056/roads.graph.json
