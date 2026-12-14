@@ -7584,3 +7584,5 @@ ADR 0425 podlaskie-102-081 Staging SHA OK. Dalej wgpy.cmd tools/worldgen/ingest.
 ADR 0425 podlaskie-102-081 Ingest accepted offline index. Dalej wgpy.cmd tools/worldgen/build_region.py --region podlaskie-102-081 --offline-index
 
 ADR 0425 podlaskie-102-081 Region 350 budynków, 65 krawędzi. Dalej Get-Content Data/Regions/podlaskie-102-081/roads.graph.json
+
+ADR 0425 podlaskie-102-081 BDOT 300 i OSM 50 w Proniewiczach, orto 2024 z budową. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-102-081 --check-route (w kolejce heavy)
