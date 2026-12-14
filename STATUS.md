@@ -7582,3 +7582,4 @@ WIP ADR 0415 — prywatny staging artifacts/podlaskie-066-085, SHA zgodne. Dalej
 WIP 0415 — build_region 119/134, 401 obiektów. Dalej: Get-Content Data/Regions/podlaskie-066-085/roads.graph.json -First 30
 WIP 0415 — trasa E-S, 8 punktów QA. Dalej po zajęciu heavy: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-066-085 --check-route
 WIP 0415 — obie trasy OK, świat 996,7 s, 77 testów OK. Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-066-085 --out route_obstacles.json
+WIP 0415 — 1416 uzupełniony, ring_powiaty_missing pusty, 0 kolizji E-S. Dalej: Get-Content artifacts/tile-podlaskie-066-085-s25/audit.log
