@@ -7502,3 +7502,6 @@ Po konwersji xy na tablicę powtórzyć: `cmd /c C:\Users\matma\Documents\Claude
 ## codex-beam-bridge-fix-s25 — poprawka
 _rail_approaches normalizuje xy przed odejmowaniem. Oba warianty PASS, 87/87 testów offline. Bez regeneracji i Unity.
 Lider po integracji przed regeneracją DK65: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-beam-bridge-fix-s25`
+
+B-1021 — test regresji wykazał 4 błędy dla bool w bbox.
+Następny krok po poprawce: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
