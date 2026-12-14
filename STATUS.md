@@ -7510,3 +7510,6 @@ Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-regi
 
 ### research-podlasie-monki-s25 — Zdjęcia Commons i atrybucja z SHA-256
 Następny krok: Get-ChildItem Data/raw/osm/*.pbf
+
+### research-podlasie-monki-s25 — 25 zdjęć z urzędem i mapa DK65 z OSM
+Następny krok: Import-Csv research/podlasie/monki/attribution.csv | Measure-Object
