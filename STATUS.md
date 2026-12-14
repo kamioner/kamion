@@ -7506,3 +7506,5 @@ Lider po integracji przed regeneracją DK65: `pwsh scripts/unity-slot.ps1 -Acqui
 ### tile-podlaskie-105-093-s25 — preflight
 SHA OSM i BDOT 2002 zgodne z planem. Brak rekordu Region i pinów NMT/orto, derived i gugik są junctionami. Ingest wstrzymany.
 Dalej audyt wejścia z pominięciem cache: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/podlaskie-105-093/audit.py
+DK19 w PBF 1430,60 m N↔E, 17 punktów QA i końce trasy. Odbiór grafu generatora oczekuje.
+Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
