@@ -6,11 +6,14 @@ namespace Game.Tests
 {
     public class WheelLabTests
     {
-        [TestCase(0xc24f, "lg-g29")]
-        [TestCase(0xc262, "lg-g920")]
-        public void Report(int pid, string profile)
+        [TestCase(0xc24f, "lg-g29", false)]
+        [TestCase(0xc24f, "lg-g29", true)]
+        [TestCase(0xc260, "lg-g29", false)]
+        [TestCase(0xc262, "lg-g920", true)]
+        [TestCase(0xc262, "lg-g920", false)]
+        public void Report(int pid, string profile, bool raw)
         {
-            using var device = new SyntheticWheel(pid);
+            using var device = new SyntheticWheel(pid, raw);
             using var input = new HidWheelDriverInput();
             var intent = new DriverIntent();
             device.Send(128, 255, 255, 255);
@@ -18,6 +21,13 @@ namespace Game.Tests
             Assert.AreEqual(profile, input.Profile?.id);
             Assert.AreEqual(900f, input.RangeDeg);
             Assert.AreEqual(0, intent.Throttle);
+            if (!raw) device.Send(128, 0, 255, 255);
+            else if (pid == 0xc262) device.Send(128, 0, 255, 255);
+            else device.Send(128, 255, 255, 0);
+            input.Sample(.01f, default, ref intent);
+            Assert.Greater(intent.Throttle, .9f);
+            Assert.Zero(intent.Brake);
+            Assert.Zero(intent.Clutch);
             device.Send(255, 0, 0, 0, 1u << 4);
             input.Sample(.01f, default, ref intent);
             Assert.Greater(intent.Steer, .9f);
@@ -25,6 +35,10 @@ namespace Game.Tests
             Assert.Greater(intent.Brake, .9f);
             Assert.Greater(intent.Clutch, .9f);
             Assert.AreEqual(1, intent.ShiftDelta);
+            device.Send(128, 255, 255, 255, 1u << (pid == 0xc262 ? 11 : 18));
+            intent = default;
+            input.Sample(.01f, default, ref intent);
+            Assert.AreEqual(SelectorRequest.Reverse, intent.Selector);
         }
 
         [Test]

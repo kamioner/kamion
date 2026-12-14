@@ -297,6 +297,8 @@ namespace Game.Gameplay
         {
             if (vehicle == null) vehicle = FindInScene<VehicleBody>();
             if (trailer == null) trailer = FindInScene<TrailerBody>();
+            // Older lab prefabs may lose the serialized resource link. No scene save.
+            if (vehicle != null && vehicle.Data == null) vehicle.SetDataForBuilder(VehicleDataAsset.LoadDefault());
         }
 
         T FindInScene<T>() where T : Component

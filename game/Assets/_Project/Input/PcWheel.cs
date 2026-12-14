@@ -59,12 +59,13 @@ namespace Game.Controls
         }
 
         static AxisControl Resolve(InputDevice d, WheelAxisBinding binding) =>
-            binding?.Present == true ? d.TryGetChildControl<AxisControl>(binding.control) : null;
+            HidWheelDriverInput.Axis(d, binding);
 
         void Bind()
         {
             dirty = false;
             device = null;
+            for (int pass = 0; pass < 2; pass++)
             foreach (var d in InputSystem.devices)
             {
                 if (!(d is Joystick) || !d.added || !d.enabled) continue;
@@ -85,7 +86,7 @@ namespace Game.Controls
                     }
                     profile = profiles.Find(vendor, product, d.description.product);
                 }
-                if (profile == null || Resolve(d, profile.steer) == null) continue;
+                if (profile == null || (profile.id == "generic") != (pass == 1) || Resolve(d, profile.steer) == null) continue;
                 device = d;
                 var saved = settings.CalibrationFor(profile.id);
                 throttle = new Pedal(d, profile.throttle, saved?.hasThrottle == true ? saved.throttle : null);
@@ -147,7 +148,7 @@ namespace Game.Controls
             if (attempted == Input.Device || Sink != NullForceFeedbackSink.Instance || !Input.Settings.enableDeviceForce) return;
             attempted = Input.Device;
             HidWheelDriverInput.ReadIds(attempted, out int vid, out int pid);
-            if (vid != 0x046d || (pid != 0xc24f && pid != 0xc262) || Input.Profile?.forceFeedback != true) return;
+            if (vid != 0x046d || (pid != 0xc24f && pid != 0xc260 && pid != 0xc262) || Input.Profile?.forceFeedback != true) return;
             var backend = new DirectInputWheel();
             try
             {

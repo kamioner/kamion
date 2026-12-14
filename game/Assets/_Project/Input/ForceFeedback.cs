@@ -111,6 +111,14 @@ namespace Game.Controls
 
         public void Sanitize()
         {
+            casterTrailM = Fix(casterTrailM, 0, .1f, .012f);
+            parkingBoost = Fix(parkingBoost, 0, 5, 1);
+            asphalt = Fix(asphalt, 0, .1f, .003f);
+            concrete = Fix(concrete, 0, .1f, .008f);
+            gravel = Fix(gravel, 0, .1f, .018f);
+            cobbles = Fix(cobbles, 0, .1f, .025f);
+            texturePitchM = Fix(texturePitchM, .1f, 10, .9f);
+            impactLeverM = Fix(impactLeverM, 0, .1f, .02f);
             gain = Fix(gain, 0f, 2f, 1f);
             powerAssist = Fix(powerAssist, 0f, 0.99f, 0.85f);
             fullScaleRimTorqueNm = Fix(fullScaleRimTorqueNm, 0.5f, 50f, 8f);

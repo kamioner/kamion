@@ -15,6 +15,7 @@ namespace Game.Controls
     [Serializable]
     public sealed class WheelAxisBinding
     {
+        public string rawHidControl; // descriptor with Z instead of the driver's Slider
         /// <summary>Control path relative to the device (e.g. "stick/x", "z", "rz"); empty = not present.</summary>
         public string control = "";
         public AxisCalibration calibration = new AxisCalibration();

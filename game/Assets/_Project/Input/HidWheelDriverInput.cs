@@ -211,14 +211,16 @@ namespace Game.Controls
             Release();
             if (Profiles == null) Profiles = WheelProfiles.LoadDefault();
             var devices = InputSystem.devices;
+            // A generic joystick must not shadow a profiled wheel.
+            for (int pass = 0; pass < 2; pass++)
             for (int i = 0; i < devices.Count; i++)
             {
                 var d = devices[i];
-                if (!(d is Joystick) || !d.added) continue;
+                if (!(d is Joystick) || !d.added || !d.enabled) continue;
                 ReadIds(d, out int vid, out int pid);
                 WheelDeviceProfile p = !string.IsNullOrEmpty(Settings.profileOverride) ? Profiles.ById(Settings.profileOverride) : null;
                 if (p == null) p = Profiles.Find(vid, pid, d.description.product);
-                if (p == null) continue;
+                if (p == null || (p.id == "generic") != (pass == 1)) continue;
                 if (Bind(d, p)) return;
             }
         }
@@ -279,8 +281,14 @@ namespace Game.Controls
             return b?.calibration ?? new AxisCalibration();
         }
 
-        static AxisControl Axis(InputDevice d, WheelAxisBinding b)
-            => b == null || string.IsNullOrEmpty(b.control) ? null : d.TryGetChildControl<AxisControl>(b.control);
+        internal static AxisControl Axis(InputDevice d, WheelAxisBinding b)
+        {
+            if (b?.Present != true) return null;
+            if (!string.IsNullOrEmpty(b.rawHidControl) && d.TryGetChildControl<AxisControl>("slider") == null &&
+                d.TryGetChildControl<AxisControl>("z") != null)
+                return d.TryGetChildControl<AxisControl>(b.rawHidControl);
+            return d.TryGetChildControl<AxisControl>(b.control);
+        }
 
         static ButtonControl Button(InputDevice d, string path)
             => string.IsNullOrEmpty(path) ? null : d.TryGetChildControl<ButtonControl>(path)

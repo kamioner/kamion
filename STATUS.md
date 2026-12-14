@@ -7664,3 +7664,5 @@ G29 S25 — DirectInput 8W, efekty i odcięcie siły poza jazdą. Dalej: `rg Ali
 G29 S25 — Moment osi, opór postojowy, faktura kontaktu i impuls kolizji. Dalej: `Get-Content game/Assets/_Project/Tests/EditMode/PcInputGc0244Tests.cs`.
 
 G29 S25 — Syntetyczne raporty HID, krzywa, moment i pomiar GC. Dalej: `pwsh scripts/test.ps1 -Filter WheelLab`.
+
+G29 S25 — Wariant Z HID, PID PS4, wsteczny G920 i brakująca referencja DrivingLab. Dalej: `rg AxisCalibrator game/Assets/_Project/Input`.

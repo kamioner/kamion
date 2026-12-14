@@ -19,10 +19,10 @@ namespace Game.Controls
             public uint buttons;
         }
 
-        public SyntheticWheel(int pid)
+        public SyntheticWheel(int pid, bool raw = false)
         {
             var elements = new Hid.HIDElementDescriptor[23];
-            int[] axes = { 0x30, 0x31, 0x35, 0x36 };
+            int[] axes = { 0x30, 0x31, 0x35, raw ? 0x32 : 0x36 };
             for (int i = 0; i < elements.Length; i++)
                 elements[i] = new Hid.HIDElementDescriptor
                 {
