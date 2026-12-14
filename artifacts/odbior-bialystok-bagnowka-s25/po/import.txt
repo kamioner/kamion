@@ -1,0 +1,9 @@
+16 assets, 80 files, 0 problems
+PBR High: 245 produced files, 0 missing, 0 older than _src, 0 sets not built; 2 files skipped (not produced by build_all with current inputs: asphalt_detail_photo)
+[cab-lod0] OK C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-bagnowka-s25\artifacts\odbior-bialystok-bagnowka-s25\tmp\art-source\truck\interior\export\SM_CabInterior_LOD0.fbx
+unity: C:\Program Files\Unity\Hub\Editor\6000.3.28f1\Editor\Unity.exe -batchmode -projectPath C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-bagnowka-s25\artifacts\odbior-bialystok-bagnowka-s25\tmp\game -logFile C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-bagnowka-s25\artifacts\odbior-bialystok-bagnowka-s25\tmp\artifacts\logs\import-region-bialystok-bagnowka-20261213-105830.log -buildTarget Win64 -quit -executeMethod Game.World.Import.RegionImporter.ImportBatch -region bialystok-bagnowka -tiers High -materialTier High -cityBudget B -controlCameras C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-bagnowka-s25\artifacts\odbior-bialystok-bagnowka-s25\kamery.json
+VBCSCompilerServerWatchdog: watching VBCSCompiler (PID 33536)
+IMPORT_RESULT: OK region=bialystok-bagnowka chunks=64 corridor=7 tiers=High
+WORLD_MEMORY: tier=High render_meshes=274.1 MB instances=27.6 MB collision_src=20.2 MB total=321.9 MB [terrain 140,7, road 12,0, markings 1,0, paved 0,9, plot_ground 7,6, buildings 81,0, plots 25,5, wires 0,7, furniture 0,8, far_field 3,9]
+WORLD_TERRAIN_BAND: fine fraction Low 0 % High 55 %
+log: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-bagnowka-s25\artifacts\odbior-bialystok-bagnowka-s25\tmp\artifacts\logs\import-region-bialystok-bagnowka-20261213-105830.log

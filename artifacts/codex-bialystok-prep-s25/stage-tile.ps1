@@ -6,7 +6,8 @@ param(
     [string]$Plan,
     [string]$CacheRoot = 'C:\Users\matma\Documents\Claude\kamion',
     [switch]$CheckOnly,
-    [string]$ApprovedPackages
+    [string]$ApprovedPackages,
+    [string]$ApprovedSheets
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -97,8 +98,61 @@ if ($actual.Count -ne $expected.Count -or @($actual | Where-Object { $_ -cnotin 
     @($packages | Where-Object status -ne 'LOKALNIE').Count) {
     throw "$($Region): nadmiarowe, powtórzone lub niezaakceptowane paczki powiatowe."
 }
+# Snapshot of wejscia, wejscia/nmt-2022 and Data/Plans/d67-etap4 at 4408c2d07.
+# Keep this independent of the CSV under review, including the default plan.
+$coverage = @{
+    'bialystok-antoniuk' = 'NMT/N-34-107-C-a-2-2 NMT/N-34-107-C-a-2-4 NMT/N-34-107-C-b-1-1 NMT/N-34-107-C-b-1-3 ORTO/N-34-107-C-a-2-2 ORTO/N-34-107-C-a-2-4 ORTO/N-34-107-C-b-1-1 ORTO/N-34-107-C-b-1-3'
+    'bialystok-bacieczki-dobrzyniewo' = 'NMT/N-34-107-A-c-3-2 NMT/N-34-107-A-c-3-4 NMT/N-34-107-A-c-4-1 NMT/N-34-107-A-c-4-3 ORTO/N-34-107-A-c-3-2 ORTO/N-34-107-A-c-3-4 ORTO/N-34-107-A-c-4-1 ORTO/N-34-107-A-c-4-3'
+    'bialystok-bacieczki-lence' = 'NMT/N-34-107-A-c-4-1 NMT/N-34-107-A-c-4-2 NMT/N-34-107-A-c-4-4 ORTO/N-34-107-A-c-4-1 ORTO/N-34-107-A-c-4-2'
+    'bialystok-bacieczki-polnoc' = 'NMT/N-34-107-A-c-4-1 NMT/N-34-107-A-c-4-2 NMT/N-34-107-A-c-4-3 NMT/N-34-107-A-c-4-4 ORTO/N-34-107-A-c-4-1 ORTO/N-34-107-A-c-4-2 ORTO/N-34-107-A-c-4-3 ORTO/N-34-107-A-c-4-4'
+    'bialystok-bagnowka' = 'NMT/N-34-107-A-d-4-3 NMT/N-34-107-C-b-2-1 NMT/N-34-107-C-b-2-2 ORTO/N-34-107-C-b-2-1 ORTO/N-34-107-C-b-2-2'
+    'bialystok-bagnowka-sowlany' = 'NMT/N-34-107-C-b-2-2 NMT/N-34-107-D-a-1-1 NMT/N-34-107-D-a-1-3 ORTO/N-34-107-C-b-2-2 ORTO/N-34-107-D-a-1-1 ORTO/N-34-107-D-a-1-3'
+    'bialystok-bema' = 'NMT/N-34-107-C-a-2-4 NMT/N-34-107-C-a-4-2 NMT/N-34-107-C-b-1-3 NMT/N-34-107-C-b-3-1 ORTO/N-34-107-C-a-2-4 ORTO/N-34-107-C-a-4-2 ORTO/N-34-107-C-b-1-3 ORTO/N-34-107-C-b-3-1'
+    'bialystok-dojlidy-gorne' = 'NMT/N-34-107-C-b-4-3 NMT/N-34-107-C-b-4-4 NMT/N-34-107-C-d-2-1 NMT/N-34-107-C-d-2-2 ORTO/N-34-107-C-b-4-3 ORTO/N-34-107-C-b-4-4 ORTO/N-34-107-C-d-2-1 ORTO/N-34-107-C-d-2-2'
+    'bialystok-dojlidy-izabelin' = 'NMT/N-34-107-C-b-3-4 NMT/N-34-107-C-b-4-3 NMT/N-34-107-C-d-1-2 NMT/N-34-107-C-d-2-1 ORTO/N-34-107-C-b-3-4 ORTO/N-34-107-C-b-4-3 ORTO/N-34-107-C-d-1-2 ORTO/N-34-107-C-d-2-1'
+    'bialystok-dojlidy-kolonia' = 'NMT/N-34-107-C-b-4-1 NMT/N-34-107-C-b-4-2 NMT/N-34-107-C-b-4-3 NMT/N-34-107-C-b-4-4 ORTO/N-34-107-C-b-4-1 ORTO/N-34-107-C-b-4-2 ORTO/N-34-107-C-b-4-3 ORTO/N-34-107-C-b-4-4'
+    'bialystok-dojlidy-solniczki' = 'NMT/N-34-107-C-d-2-1 NMT/N-34-107-C-d-2-2 NMT/N-34-107-C-d-2-3 NMT/N-34-107-C-d-2-4 ORTO/N-34-107-C-d-2-1 ORTO/N-34-107-C-d-2-2 ORTO/N-34-107-C-d-2-3 ORTO/N-34-107-C-d-2-4'
+    'bialystok-dojlidy-stoczni' = 'NMT/N-34-107-C-b-4-2 NMT/N-34-107-C-b-4-4 NMT/N-34-107-D-a-3-1 NMT/N-34-107-D-a-3-3 ORTO/N-34-107-C-b-4-2 ORTO/N-34-107-C-b-4-4 ORTO/N-34-107-D-a-3-1 ORTO/N-34-107-D-a-3-3'
+    'bialystok-dojlidy-zabludowska' = 'NMT/N-34-107-C-b-4-4 NMT/N-34-107-C-d-2-2 NMT/N-34-107-D-a-3-3 NMT/N-34-107-D-c-1-1 ORTO/N-34-107-C-b-4-4 ORTO/N-34-107-C-d-2-2 ORTO/N-34-107-D-a-3-3 ORTO/N-34-107-D-c-1-1'
+    'bialystok-krywlany-olmonty' = 'NMT/N-34-107-C-b-3-3 NMT/N-34-107-C-b-3-4 NMT/N-34-107-C-d-1-1 NMT/N-34-107-C-d-1-2 ORTO/N-34-107-C-b-3-3 ORTO/N-34-107-C-b-3-4 ORTO/N-34-107-C-d-1-1 ORTO/N-34-107-C-d-1-2'
+    'bialystok-piaski' = 'NMT/N-34-107-C-b-1-3 NMT/N-34-107-C-b-1-4 NMT/N-34-107-C-b-3-1 NMT/N-34-107-C-b-3-2 ORTO/N-34-107-C-b-1-3 ORTO/N-34-107-C-b-1-4 ORTO/N-34-107-C-b-3-1 ORTO/N-34-107-C-b-3-2'
+    'bialystok-pieczurki' = 'NMT/N-34-107-C-b-2-1 NMT/N-34-107-C-b-2-2 NMT/N-34-107-C-b-2-3 NMT/N-34-107-C-b-2-4 ORTO/N-34-107-C-b-2-1 ORTO/N-34-107-C-b-2-2 ORTO/N-34-107-C-b-2-3 ORTO/N-34-107-C-b-2-4'
+    'bialystok-pieczurki-grabowka' = 'NMT/N-34-107-C-b-2-2 NMT/N-34-107-C-b-2-4 NMT/N-34-107-D-a-1-1 NMT/N-34-107-D-a-1-3 ORTO/N-34-107-C-b-2-2 ORTO/N-34-107-C-b-2-4 ORTO/N-34-107-D-a-1-1 ORTO/N-34-107-D-a-1-3'
+    'bialystok-sienkiewicza' = 'NMT/N-34-107-C-b-1-1 NMT/N-34-107-C-b-1-2 NMT/N-34-107-C-b-1-3 NMT/N-34-107-C-b-1-4 ORTO/N-34-107-C-b-1-1 ORTO/N-34-107-C-b-1-2 ORTO/N-34-107-C-b-1-3 ORTO/N-34-107-C-b-1-4'
+    'bialystok-skorupy' = 'NMT/N-34-107-C-b-2-3 NMT/N-34-107-C-b-2-4 NMT/N-34-107-C-b-4-1 NMT/N-34-107-C-b-4-2 ORTO/N-34-107-C-b-2-3 ORTO/N-34-107-C-b-2-4 ORTO/N-34-107-C-b-4-1 ORTO/N-34-107-C-b-4-2'
+    'bialystok-starosielce-klepacze' = 'NMT/N-34-107-C-a-3-2 NMT/N-34-107-C-a-3-4 NMT/N-34-107-C-a-4-1 NMT/N-34-107-C-a-4-3 ORTO/N-34-107-C-a-3-2 ORTO/N-34-107-C-a-3-4 ORTO/N-34-107-C-a-4-1 ORTO/N-34-107-C-a-4-3'
+    'bialystok-starosielce-zachod' = 'NMT/N-34-107-C-a-1-4 NMT/N-34-107-C-a-2-3 NMT/N-34-107-C-a-3-2 NMT/N-34-107-C-a-4-1 ORTO/N-34-107-C-a-1-4 ORTO/N-34-107-C-a-2-3 ORTO/N-34-107-C-a-3-2 ORTO/N-34-107-C-a-4-1'
+    'bialystok-zawady-zachod' = 'NMT/N-34-107-A-c-4-2 NMT/N-34-107-A-c-4-4 NMT/N-34-107-A-d-3-1 NMT/N-34-107-A-d-3-3 ORTO/N-34-107-A-c-4-2 ORTO/N-34-107-A-c-4-4 ORTO/N-34-107-A-d-3-3'
+    'dw676-suprasl-01' = 'NMT/N-34-107-A-d-3-4 NMT/N-34-107-A-d-4-3 NMT/N-34-107-C-b-1-2 NMT/N-34-107-C-b-2-1 ORTO/N-34-107-A-d-3-4 ORTO/N-34-107-A-d-4-3 ORTO/N-34-107-C-b-1-2 ORTO/N-34-107-C-b-2-1'
+    'dw676-suprasl-02' = 'NMT/N-34-107-A-d-4-3 NMT/N-34-107-A-d-4-4 NMT/N-34-107-C-b-2-1 NMT/N-34-107-C-b-2-2 ORTO/N-34-107-A-d-4-3 ORTO/N-34-107-A-d-4-4 ORTO/N-34-107-C-b-2-1 ORTO/N-34-107-C-b-2-2'
+    'dw676-suprasl-03' = 'NMT/N-34-107-A-d-4-4 NMT/N-34-107-B-c-3-3 NMT/N-34-107-C-b-2-2 NMT/N-34-107-D-a-1-1 ORTO/N-34-107-A-d-4-4 ORTO/N-34-107-B-c-3-3 ORTO/N-34-107-C-b-2-2 ORTO/N-34-107-D-a-1-1'
+    'dw676-suprasl-04' = 'NMT/N-34-107-A-d-4-2 NMT/N-34-107-A-d-4-4 NMT/N-34-107-B-c-3-1 NMT/N-34-107-B-c-3-3 ORTO/N-34-107-A-d-4-2 ORTO/N-34-107-A-d-4-4 ORTO/N-34-107-B-c-3-1 ORTO/N-34-107-B-c-3-3'
+    'dw676-suprasl-05' = 'NMT/N-34-107-B-c-3-1 NMT/N-34-107-B-c-3-2 NMT/N-34-107-B-c-3-3 NMT/N-34-107-B-c-3-4 ORTO/N-34-107-B-c-3-1 ORTO/N-34-107-B-c-3-2 ORTO/N-34-107-B-c-3-3 ORTO/N-34-107-B-c-3-4'
+    'dw676-suprasl-06' = 'NMT/N-34-107-B-c-3-2 NMT/N-34-107-B-c-3-4 NMT/N-34-107-B-c-4-1 NMT/N-34-107-B-c-4-3 ORTO/N-34-107-B-c-3-2 ORTO/N-34-107-B-c-3-4 ORTO/N-34-107-B-c-4-1 ORTO/N-34-107-B-c-4-3'
+    'dw676-suprasl-07' = 'NMT/N-34-107-B-c-1-4 NMT/N-34-107-B-c-2-3 NMT/N-34-107-B-c-3-2 NMT/N-34-107-B-c-4-1 ORTO/N-34-107-B-c-1-4 ORTO/N-34-107-B-c-2-3 ORTO/N-34-107-B-c-3-2 ORTO/N-34-107-B-c-4-1'
+    'dw676-suprasl-08' = 'NMT/N-34-107-B-c-2-3 NMT/N-34-107-B-c-2-4 NMT/N-34-107-B-c-4-1 NMT/N-34-107-B-c-4-2 ORTO/N-34-107-B-c-2-3 ORTO/N-34-107-B-c-2-4 ORTO/N-34-107-B-c-4-1 ORTO/N-34-107-B-c-4-2'
+}
+$sheetPath = Join-Path $Plan 'arkusze.csv'
+$required = @(
+    if ($coverage.ContainsKey($Region)) {
+        $coverage[$Region] -split ' '
+    } elseif ($ApprovedSheets -and
+              (Resolve-Path -LiteralPath $ApprovedSheets).ProviderPath -ne (Resolve-Path -LiteralPath $sheetPath).ProviderPath) {
+        Import-Csv -LiteralPath $ApprovedSheets | Where-Object region -eq $Region |
+            ForEach-Object { "$($_.produkt)/$($_.'godło_1_5000')" }
+    }
+)
+if (!$required.Count) { throw "$($Region): podaj niezależny wykaz -ApprovedSheets (region,produkt,godło_1_5000)." }
+$sheets = @(Import-Csv -LiteralPath $sheetPath | Where-Object region -eq $Region)
+$declared = @($sheets | ForEach-Object { "$($_.produkt)/$($_.'godło_1_5000')" })
+$missing = @($required | Where-Object { $_ -cnotin $declared })
+if ($missing.Count) { throw "$($Region): brakujące pary produkt/godło: $($missing -join ', ')" }
+if ($declared.Count -ne $required.Count -or
+    @($declared | Sort-Object -Unique).Count -ne $declared.Count -or
+    @($declared | Where-Object { $_ -cnotin $required -or $_ -cnotmatch '^(NMT|ORTO)/\S+$' }).Count) {
+    throw "$($Region): nadmiarowe, powtórzone lub nieprawidłowe arkusze."
+}
 $pins = @(Import-Csv -LiteralPath (Join-Path $Plan 'cache.csv'))
-$sheets = @(Import-Csv -LiteralPath (Join-Path $Plan 'arkusze.csv') | Where-Object region -eq $Region)
 $records = @(
     foreach ($product in 'NMT','ORTO') {
         $selection = @($sheets | Where-Object produkt -eq $product)

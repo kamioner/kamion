@@ -1,0 +1,55 @@
+........................................................................ [ 18%]
+.....F.........................................................F........ [ 37%]
+......F.F............................................................... [ 56%]
+........................................................................ [ 75%]
+........................................................................ [ 94%]
+........F.F.........                                                     [100%]
+================================== FAILURES ===================================
+_____________________ test_catalog_covers_generated_tiles _____________________
+tests\gis\test_city_budget_s25.py:25: in test_catalog_covers_generated_tiles
+    assert set(REGIONS) == {path.parents[1].name for path in reports}
+E   AssertionError: assert {'bialystok-b...rywlany', ...} == {'bialystok-a...dojlidy', ...}
+E     
+E     Extra items in the right set:
+E     'bialystok-dojlidy-kolonia'
+E     'dw676-suprasl-01'
+E     'bialystok-starosielce-zachod'
+E     'bialystok-bagnowka'
+E     'dw676-suprasl-02'...
+E     
+E     ...Full output truncated, use '-vv' to show
+___________________ test_tile_frame_budget[dk8-wasilkow-02] ___________________
+tests\gis\test_city_budget_s25.py:55: in test_tile_frame_budget
+    assert 0 < worst["tris_" + tier] <= limit, (region, tile_type, tier, worst["camera"])
+E   AssertionError: ('dk8-wasilkow-02', 'rural_corridor', 'high', 'route_s0759')
+E   assert 2025864 <= 2000000
+___________________ test_tile_frame_budget[dw671-jezewo-02] ___________________
+tests\gis\test_city_budget_s25.py:55: in test_tile_frame_budget
+    assert 0 < worst["tris_" + tier] <= limit, (region, tile_type, tier, worst["camera"])
+E   AssertionError: ('dw671-jezewo-02', 'rural_corridor', 'high', 'route_s0743')
+E   assert 2102422 <= 2000000
+______________________ test_tile_frame_budget[dw678-01] _______________________
+tests\gis\test_city_budget_s25.py:55: in test_tile_frame_budget
+    assert 0 < worst["tris_" + tier] <= limit, (region, tile_type, tier, worst["camera"])
+E   AssertionError: ('dw678-01', 'rural_corridor', 'high', 'route_s0150')
+E   assert 2113103 <= 2000000
+_________________ test_link_seams_route_and_height_continuous _________________
+tests\gis\test_route_links_s23.py:250: in test_link_seams_route_and_height_continuous
+    assert abs(r["delta_route_lat"]) <= 0.1, r          # autopilot polyline does not step sideways
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {'corridor': 'dw678-to-krywlany', 'a': 'dw678-01', 'b': 'dw669-wiadukt', 'exit': 'link:dw678-01-to-krywlany', ...}
+E   assert 0.213 <= 0.1
+E    +  where 0.213 = abs(-0.213)
+____________________ test_links_keep_tyres_on_hard_surface ____________________
+tests\gis\test_route_links_s23.py:292: in test_links_keep_tyres_on_hard_surface
+    assert r["off_hard"] == 0, (L["id"], r["off_hard"], r["first_off"])
+E   AssertionError: ('dw678-06-to-krywlany', 5, [(2128.0, 'trailer', 'right', [1008.94, 469.37]), (2129.0, 'trailer', 'right', [1008.66, 4...t', [1009.4, 468.96]), (2130.0, 'trailer', 'right', [1008.4, 469.8]), (2131.0, 'trailer', 'right', [1009.15, 469.19])])
+E   assert 5 == 0
+=========================== short test summary info ===========================
+FAILED tests/gis/test_city_budget_s25.py::test_catalog_covers_generated_tiles
+FAILED tests/gis/test_city_budget_s25.py::test_tile_frame_budget[dk8-wasilkow-02]
+FAILED tests/gis/test_city_budget_s25.py::test_tile_frame_budget[dw671-jezewo-02]
+FAILED tests/gis/test_city_budget_s25.py::test_tile_frame_budget[dw678-01] - ...
+FAILED tests/gis/test_route_links_s23.py::test_link_seams_route_and_height_continuous
+FAILED tests/gis/test_route_links_s23.py::test_links_keep_tyres_on_hard_surface
+6 failed, 374 passed in 1044.03s (0:17:24)

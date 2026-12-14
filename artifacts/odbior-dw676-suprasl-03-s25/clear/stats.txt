@@ -1,0 +1,25 @@
+tier=High lighting=clear msaa=4 renderScale=1
+dw676-polnoc: objects=36 drawsEst=111 shadowDrawsEst=8 trisK=237 trisExact=237586 (estimate, before SRP batching)
+  dw676-polnoc instanced (props+trees): draws 300, instances 2413, triangles 500k, cells 177, forest HLOD cells 43, trianglesExact 500969, shadowCasterDraws 209, shadowCasterTriangles 473694
+dw676-rondo: objects=45 drawsEst=145 shadowDrawsEst=80 trisK=471 trisExact=471321 (estimate, before SRP batching)
+  dw676-rondo instanced (props+trees): draws 443, instances 3674, triangles 487k, cells 291, forest HLOD cells 111, trianglesExact 487923, shadowCasterDraws 255, shadowCasterTriangles 437640
+dw676-zachod: objects=28 drawsEst=67 shadowDrawsEst=588 trisK=414 trisExact=414654 (estimate, before SRP batching)
+  dw676-zachod instanced (props+trees): draws 335, instances 902, triangles 274k, cells 86, forest HLOD cells 19, trianglesExact 274723, shadowCasterDraws 224, shadowCasterTriangles 262550
+edge-east: objects=11 drawsEst=37 shadowDrawsEst=168 trisK=171 trisExact=171747 (estimate, before SRP batching)
+  edge-east instanced (props+trees): draws 19, instances 14, triangles 3k, cells 2, forest HLOD cells 0, trianglesExact 3632, shadowCasterDraws 16, shadowCasterTriangles 3602
+edge-north: objects=44 drawsEst=157 shadowDrawsEst=8 trisK=272 trisExact=272800 (estimate, before SRP batching)
+  edge-north instanced (props+trees): draws 279, instances 2029, triangles 372k, cells 236, forest HLOD cells 68, trianglesExact 372419, shadowCasterDraws 187, shadowCasterTriangles 342846
+edge-south: objects=10 drawsEst=19 shadowDrawsEst=8 trisK=176 trisExact=176899 (estimate, before SRP batching)
+  edge-south instanced (props+trees): draws 90, instances 175, triangles 22k, cells 58, forest HLOD cells 35, trianglesExact 22682, shadowCasterDraws 14, shadowCasterTriangles 11752
+edge-west: objects=10 drawsEst=24 shadowDrawsEst=428 trisK=287 trisExact=287035 (estimate, before SRP batching)
+  edge-west instanced (props+trees): draws 236, instances 479, triangles 117k, cells 71, forest HLOD cells 14, trianglesExact 117089, shadowCasterDraws 142, shadowCasterTriangles 107298
+karakule-polnoc: objects=10 drawsEst=40 shadowDrawsEst=108 trisK=215 trisExact=215749 (estimate, before SRP batching)
+  karakule-polnoc instanced (props+trees): draws 13, instances 8, triangles 9k, cells 3, forest HLOD cells 0, trianglesExact 9716, shadowCasterDraws 11, shadowCasterTriangles 9696
+karakule-poludnie: objects=6 drawsEst=12 shadowDrawsEst=8 trisK=90 trisExact=90760 (estimate, before SRP batching)
+  karakule-poludnie instanced (props+trees): draws 21, instances 17, triangles 1k, cells 3, forest HLOD cells 0, trianglesExact 1585, shadowCasterDraws 16, shadowCasterTriangles 1519
+route-s0129: objects=53 drawsEst=160 shadowDrawsEst=408 trisK=595 trisExact=595797 (estimate, before SRP batching)
+  route-s0129 instanced (props+trees): draws 460, instances 3726, triangles 608k, cells 345, forest HLOD cells 136, trianglesExact 608673, shadowCasterDraws 271, shadowCasterTriangles 555838
+route-s0386: objects=47 drawsEst=175 shadowDrawsEst=12 trisK=405 trisExact=405903 (estimate, before SRP batching)
+  route-s0386 instanced (props+trees): draws 348, instances 3008, triangles 383k, cells 297, forest HLOD cells 106, trianglesExact 383547, shadowCasterDraws 213, shadowCasterTriangles 336626
+route-s0644: objects=49 drawsEst=171 shadowDrawsEst=8 trisK=348 trisExact=348121 (estimate, before SRP batching)
+  route-s0644 instanced (props+trees): draws 337, instances 3358, triangles 762k, cells 254, forest HLOD cells 76, trianglesExact 762731, shadowCasterDraws 217, shadowCasterTriangles 725336

@@ -1,0 +1,135 @@
+16 assets, 80 files, 0 problems
+PBR High: 245 produced files, 5 missing, 0 older than _src, 0 sets not built; 2 files skipped (not produced by build_all with current inputs: asphalt_detail_photo)
+  missing: asphalt_cracks_layer/High/T_asphalt_cracks_layer_Mask.png
+  missing: asphalt_cracks_layer/High/T_asphalt_cracks_layer_Normal.png
+  missing: bark_pine/High/T_bark_pine_Var.png
+  missing: macro_variation/High/T_macro_variation.png
+  missing: parapet_runoff/High/T_parapet_runoff.png
+PBR sets stale for High - running art-source/world/materials/_src/build_all.py
+set asphalt_sma_fresh
+  39.6 s
+set asphalt_worn
+  16.8 s
+set asphalt_patch
+  39.4 s
+set concrete_cast_5m_joints
+  71.7 s
+set concrete_slab_3x1.5
+  55.5 s
+set kerb_concrete_1m
+  23.7 s
+set behaton_i_grey
+  53.7 s
+set paving_20x10_grey
+  33.9 s
+set grass_verge
+  35.4 s
+set gravel_compacted
+  37.1 s
+set oil_stain_alpha
+  13.9 s
+set viaduct_concrete
+  87.7 s
+set fire_station
+  64.9 s
+facade set sandwich_ribbed
+  11.4 s
+facade set sandwich_smooth
+  1.8 s
+facade set cladding_vertical
+  1.8 s
+facade set trapezoid_sheet
+  20.2 s
+facade set concrete_precast
+  25.5 s
+facade set sectional_door
+  3.4 s
+facade set plaster
+  6.3 s
+facade set large_panel_joints
+  34.0 s
+facade set brick
+  25.1 s
+facade set concrete_blocks_split
+  1.5 s
+facade set concrete_panels_wall
+  3.4 s
+facade set concrete_panels_putry
+  1.1 s
+facade set retaining_wall_cast
+  35.9 s
+facade set roof_metal_tile
+  0.9 s
+facade set curtain_folds
+  7.8 s
+facade set container_corrugation
+  2.7 s
+facade set barrier_galv
+  0.7 s
+facade set noise_cassette
+  3.8 s
+facade set concrete_fence_panel
+  2.2 s
+facade set hedge_foliage
+  0.7 s
+facade set soil_bed
+  0.7 s
+facade set car_grime_clean
+  2.1 s
+facade set car_grime
+  1.9 s
+facade set box_panel
+  1.7 s
+facade set log_whitewash
+  3.0 s
+facade set fieldstone
+  1.2 s
+facade set wood_shingles
+  4.1 s
+facade set boards_painted
+  6.9 s
+facade set roof_tiles
+  8.1 s
+facade set roof_tiles_old
+  8.1 s
+facade set roof_karpiowka
+  7.2 s
+facade set roof_zakladkowa
+  6.4 s
+building set facade_atlas
+  40.2 s
+building set facade_far
+  13.1 s
+building set fence_concrete
+  26.7 s
+building set sett_lattice_tykocin
+  26.4 s
+building set sett_rows_tint
+  5.6 s
+building set granite_honed_tint
+  4.4 s
+building set sandstone_weathered_tint
+  4.3 s
+building set bronze_cast_tint
+  4.6 s
+scan-only set sidewalk_slab_35
+scan-only set sett_granite
+scan-only set cobble_fieldstone
+scan-only set asphalt_tint
+scan-only set paving_20x10_tint
+scan-only set wood_siding
+scan-only set bark_pine
+layer asphalt_cracks_layer
+layer macro_variation
+layer parapet_runoff
+layer asphalt_detail_photo
+  SKIP asphalt_detail_photo: source photo not found (D:\odbior-bialystok-dojlidy-izabelin-s25\Data\photos\nowe\Worn_cracked_asphalt_pavement.jpg); pass --photo
+wrote D:\odbior-bialystok-dojlidy-izabelin-s25\art-source\world\materials\materials_spec.json total 1253 s
+[cab-lod0] OK D:\odbior-bialystok-dojlidy-izabelin-s25\art-source\truck\interior\export\SM_CabInterior_LOD0.fbx
+unity: C:\Program Files\Unity\Hub\Editor\6000.3.28f1\Editor\Unity.exe -batchmode -projectPath D:\odbior-bialystok-dojlidy-izabelin-s25\game -logFile D:\odbior-bialystok-dojlidy-izabelin-s25\evidence\logs\import-region-bialystok-dojlidy-izabelin-20261213-143434.log -buildTarget Win64 -quit -executeMethod Game.World.Import.RegionImporter.ImportBatch -region bialystok-dojlidy-izabelin -tiers Low,High -materialTier High -cityBudget B
+VBCSCompilerServerWatchdog: watching VBCSCompiler (PID 27440)
+IMPORT_RESULT: OK region=bialystok-dojlidy-izabelin chunks=64 corridor=11 tiers=Low+High
+WORLD_MEMORY: tier=Low render_meshes=47.7 MB instances=25.0 MB collision_src=13.4 MB total=86.2 MB [terrain 27,1, road 4,3, markings 0,3, plot_ground 3,0, buildings 4,1, plots 7,7, wires 0,4, paved 0,1, furniture 0,2, far_field 0,5]
+WORLD_MEMORY: tier=High render_meshes=154.5 MB instances=25.0 MB collision_src=13.4 MB total=193.0 MB [terrain 111,4, road 4,3, markings 0,3, plot_ground 3,0, buildings 21,0, plots 9,7, wires 0,4, paved 0,1, furniture 0,2, far_field 4,3]
+WORLD_TERRAIN_BAND: fine fraction Low 25 % High 31 %
+log: D:\odbior-bialystok-dojlidy-izabelin-s25\evidence\logs\import-region-bialystok-dojlidy-izabelin-20261213-143434.log

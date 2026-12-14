@@ -7702,3 +7702,4 @@ regen — 42 pary PNG, 95/95 na gałęzi. GIS w prywatnej kopii 5288 zaliczeń, 
 Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q .s25/tests/gis --tb=short
 regen — 11 świeżych eksportów, 308/704 zmienionych High, 95/95, pełny GIS 5350 zaliczonych i 41 błędów. Blokada DK65, regresje DW669 i S8-17.
 Dalej — Get-Content artifacts/codex-regen-generatory-s25/WYNIKI.md
+regen — scalono main. Dalej — git log -1

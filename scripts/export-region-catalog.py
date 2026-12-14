@@ -269,7 +269,14 @@ def city_menu(pending):
 def sync_city(cat, variant, requested):
     """Keep pending tiles outside both Unity regions arrays, even after a partial route export."""
     pending = variant["candidates"]
-    if set(requested) - set(pending):
+    first_index = {}
+    for index, rid in enumerate(pending):
+        if rid in first_index:
+            raise SystemExit(
+                f"{rid}: duplicate in variant.candidates[{first_index[rid]}] and variant.candidates[{index}]"
+            )
+        first_index[rid] = index
+    if set(requested) - first_index.keys():
         raise SystemExit("Only pending Białystok tiles can be registered")
     menu = city_menu(pending)
     known = {r["id"] for r in cat["regions"]}

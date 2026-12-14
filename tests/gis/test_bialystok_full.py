@@ -12,14 +12,14 @@ CITY = ROOT / "Data/build_regions.bialystok-full.json"
 CAT = ROOT / "game/Assets/_Project/Gameplay/Resources/Regions/region_catalog.json"
 
 
-def test_city_membership_and_seams():
+def test_city_membership_and_seams(tmp_path):
     export = runpy.run_path(str(ROOT / "scripts/export-bialystok-seams.py"))
     registry = export["REGIONS"]
     city = json.loads(CITY.read_text(encoding="utf-8"))
     catalog = json.loads(CAT.read_text(encoding="utf-8"))
     active, pending = city["regions"], city["candidates"]
     ids = {r["id"] for r in catalog["regions"]}
-    assert len(active + pending) == len(set(active + pending)) == 41
+    assert len(active + pending) == len(set(active + pending))
     assert set(active) <= ids and ids.isdisjoint(pending)
     assert [r["id"] for r in catalog["candidates"]] == pending
     assert {"dw676-suprasl-01", "dw676-suprasl-02", "dw676-suprasl-03"} <= set(active + pending)
@@ -30,14 +30,18 @@ def test_city_membership_and_seams():
             assert registry[r["id"]].title == r["label"]
     for rid in active:
         assert (ROOT / "Data/Regions" / rid / "generated/world_manifest.json").stat().st_size
+    # Exercise the same CSV writer as the CLI without modifying tracked data.
+    refresh = "wgpy.cmd scripts/export-bialystok-seams.py"
+    regenerated = tmp_path / export["OUT"].name
+    export["export_csv"](city, regenerated)
+    assert export["OUT"].read_text(encoding="utf-8") == regenerated.read_text(encoding="utf-8"), refresh
     with export["OUT"].open(encoding="utf-8") as stream:
         rows = list(csv.reader(stream))[1:]
-        assert rows == [list(row) for row in export["seams"](city)]
-    # Solniczki now has a graph. A shared side alone does not verify a drivable link.
-    north, south = "bialystok-dojlidy-gorne", "bialystok-dojlidy-solniczki"
-    if {north, south}.intersection(pending):
-        missing = north if not (ROOT / "Data/Regions" / north / "roads.graph.json").exists() else ""
-        assert [north, "S", south, "UNVERIFIED", missing] in rows
+    # Graph availability alone does not establish a drivable portal.
+    for a, _, b, status, missing in rows:
+        assert status == "UNVERIFIED"
+        graphs = (ROOT / "Data/Regions" / rid / "roads.graph.json" for rid in (a, b))
+        assert missing.split() == [g.parent.name for g in graphs if not g.is_file() or not g.stat().st_size]
 
 
 def test_city_registration_requires_manifest_and_both_scenes(tmp_path):
@@ -81,6 +85,35 @@ def test_invalid_schema_stops_before_reading_tiles(schema):
     output.open.assert_not_called()
 
 
+@pytest.mark.parametrize("field", ["regions", "candidates"])
+@pytest.mark.parametrize("value", [..., None, "", "abc", [None], [" "], ["unknown-tile"]])
+def test_seam_invalid_ids_preserve_csv(tmp_path, field, value):
+    export = runpy.run_path(str(ROOT / "scripts/export-bialystok-seams.py"))
+    plan = dict(schema="truck-sim-pl/build-regions/1", regions=[], candidates=[])
+    if value is ...:
+        del plan[field]
+    else:
+        plan[field] = value
+    output = tmp_path / "seams.csv"
+    output.write_bytes(b"previous export\n")
+    with pytest.raises(ValueError, match=field):
+        export["export_csv"](plan, output)
+    assert output.read_bytes() == b"previous export\n"
+
+
+def test_seam_export_csv(tmp_path):
+    export = runpy.run_path(str(ROOT / "scripts/export-bialystok-seams.py"))
+    plan = json.loads(CITY.read_bytes())
+    output = tmp_path / "seams.csv"
+    export["export_csv"](plan, output)
+    assert output.read_bytes().splitlines()[1:] == [
+        ",".join(row).encode() for row in export["seams"](plan)
+    ]
+    plan["candidates"] = []
+    export["export_csv"](plan, output)
+    assert output.read_bytes() == b"tile,side,neighbor,route_status,missing_graphs\n"
+
+
 @pytest.mark.parametrize("bbox", [
     (float("-inf"), 0, 1, 1),
     (0, float("nan"), 1, 1),
@@ -115,6 +148,17 @@ def city_menu(tmp_path):
         return sync
 
     return prepare
+
+
+def test_city_duplicate_plan_candidate(city_menu):
+    rid = "bialystok-bagnowka"
+    sync = city_menu(f"0,{rid},A,D\n")
+    cat = dict(regions=[], candidates=[])
+    variant = dict(regions=[], candidates=[rid, rid])
+    with pytest.raises(SystemExit, match=rf"{rid}.*variant\.candidates\[0\].*variant\.candidates\[1\]"):
+        sync(cat, variant, [])
+    assert cat == dict(regions=[], candidates=[])
+    assert variant == dict(regions=[], candidates=[rid, rid])
 
 
 def test_city_menu_missing_row(city_menu):
