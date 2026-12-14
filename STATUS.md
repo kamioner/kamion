@@ -7643,3 +7643,7 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 S24 · GIS 77/77, raport i karty gotowe.
 Dalej: Get-Content artifacts/codex-game-backlog24-s25/zadania/okno.md
+
+## codex-ui-projekt2-s25 · rozpoznanie
+Obejrzano poprzednią próbę, 9 źródeł Commons i wybrane kadry VQA oraz playera #12. Wybrano DrivingLab i dojazd do S8.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/ui/plansze.py
