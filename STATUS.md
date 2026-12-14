@@ -7538,3 +7538,5 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 
 B-411 | B-187 przed zmianą 3/3, pierwsze enter w próbce 4. Test offline ocenia tylko oczekujące auto.
 Następny krok: Get-Content tests/traffic/b187_scenarios.tsv | Select-String signal_queue
+B-411 | SignalExit i dwa testy EditMode. Wspólny łącznik, stan każdego auta, jawne potwierdzenie przejazdu tyłu.
+Dalej: if (!(Test-Path C:\Users\matma\Documents\Claude\kamion\artifacts\locks\PHONE_RUN)) { pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g18-wylot-s25 }
