@@ -7617,3 +7617,5 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 ADR 0438 podlaskie-098-072 — Staging SHA offline, prywatne wejścia. Dalej wgpy.cmd tools/worldgen/build_region.py --region podlaskie-098-072 --offline-index
 
 ADR 0438 podlaskie-098-072 — Offline build 1140 budynków, 125 krawędzi. Dalej Get-Content Data/Regions/podlaskie-098-072/region.yaml
+
+ADR 0438 podlaskie-098-072 — OSM S19 4x access=no, punkty QA i DK19 N-W. Dalej Get-Content artifacts/tile-podlaskie-098-072-s25/check.log
