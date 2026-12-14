@@ -1,0 +1,10 @@
+{
+ "schema":"truck-sim-pl/place-cameras/1",
+ "provenance":"authored_override (ADR 0400), osie grafu, parametry kamery WORKING_VALUE",
+ "cameras":[
+  {"id":"dk19_e","pos_en":[971.306,-514],"heading_deg":26,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"DK19 do szwu E"},
+  {"id":"dk19_s","pos_en":[727.855,-965.291],"heading_deg":209,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"DK19 do szwu S"},
+  {"id":"local_w","pos_en":[-977.719,145.233],"heading_deg":319,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"Droga lokalna do szwu W"},
+  {"id":"local_s","pos_en":[-65.038,-885.35],"heading_deg":139,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"Droga lokalna do szwu S"}
+ ]
+}
