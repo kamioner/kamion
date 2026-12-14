@@ -1,3 +1,5 @@
+using Game.Vehicle.Physics;
+
 namespace Game.UI.CabDisplays
 {
     /// <summary>
@@ -16,6 +18,13 @@ namespace Game.UI.CabDisplays
         /// <summary>Gear being shifted to while the AMT is in a shift (0 = no shift in progress).</summary>
         public int ShiftTarget;
         public bool ManualMode;
+        public ShiftRejection ShiftRefusal;
+        public string ShiftMessage => ShiftRefusal switch
+        {
+            ShiftRejection.RpmTooHigh => "Redukcja odrzucona. Za wysokie obroty po zmianie.",
+            ShiftRejection.RpmTooLow => "Wyższy bieg odrzucony. Za niskie obroty po zmianie.",
+            _ => string.Empty
+        };
         /// <summary>Selector: 'D', 'N' or 'R'.</summary>
         public char Selector;
         public float IdleRpm, MaxRpm;

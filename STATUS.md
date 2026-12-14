@@ -7510,3 +7510,6 @@ Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-regi
 
 B-326 | 3694e27df | WORKING_VALUE 3→2 przy 1600 rpm odmowa ×1, przy 1200 rpm cel 2. Brak przyczyny.
 Następnie po zmianie AMT: pwsh artifacts/codex-g16-redukcja-s25/probe.ps1
+
+B-326 | AMT i stan kabiny połączone przez Gameplay. Próba offline przed/po identyczna poza RpmTooHigh → None.
+Następnie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
