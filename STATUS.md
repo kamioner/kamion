@@ -7641,3 +7641,7 @@ Dalej — Get-Content Data/Regions/podlaskie-094-065/generated/roads_qa.json
 ## tile-podlaskie-094-065-s25
 Dwa szwy GIS 5 dróg bez FAIL, 0 koliderów, trzy próbki bez nawierzchni do sprawdzenia.
 Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-094-065-s25/full.py
+
+## tile-podlaskie-094-065-s25
+ADR 0449, orto i 187/187 BDOT, próbki poza W.
+Dalej — Get-Content artifacts/tile-podlaskie-094-065-s25/audit.log
