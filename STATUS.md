@@ -7619,3 +7619,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' tool
 
 tile-podlaskie-094-066-s25 — Ingest wskazał zatwierdzony indeks offline
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-094-066 --offline-index --output-root artifacts/tile-podlaskie-094-066-s25/stage
+
+tile-podlaskie-094-066-s25 — GIS 14 węzłów, 9 krawędzi, 3 budynki
+Dalej: Get-Content Data/Regions/podlaskie-094-066/roads.graph.json
