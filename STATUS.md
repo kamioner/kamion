@@ -7619,3 +7619,6 @@ Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd'
 
 tile-podlaskie-093-063-s25 — Indeks offline przyjęty, build_region 78 s
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-093-063 --check-route
+
+tile-podlaskie-093-063-s25 — Kontrola 147 obrysów BDOT i 15 OSM, punkty QA, oczekiwanie heavy
+Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-093-063 --check-route
