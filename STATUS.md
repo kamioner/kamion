@@ -7652,3 +7652,6 @@ Dalej: Get-Content -Encoding utf8 artifacts/codex-game-triage20-s25/WYNIKI.md
 B-515. Przejrzano ADR 0235/0288, D89, P1 i testy. Brak pokrycia licznika procesu. Aktywacja ma osobny sygnał.
 Dalej: git diff --check
 
+
+B-515. Dodano analizę próbek per ID i 4 stany licznika procesu
+Dalej: git diff --check
