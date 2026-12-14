@@ -7596,3 +7596,6 @@ Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scr
 
 podlaskie-070-089 ADR 0407 — Eksport 2401 m, testy 75 OK 2 skip, 4 pary do sprawdzenia
 Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-070-089-s25/edge.log
+
+podlaskie-070-089 ADR 0407 — ADR 0407, szwy N i W, audyt BDOT i orto, FAIL Świerkowa
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-070-089-s25/seams.md
