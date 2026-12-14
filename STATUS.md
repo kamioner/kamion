@@ -7479,3 +7479,18 @@ Odtworzono błąd w wierszu Izabelina. Regeneracja CSV po dodaniu grafu Dojlid G
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
 Eksporter sprawdza pliki grafów z planu. Test porównuje pełną regenerację CSV bez stałej liczby kafli. Oba grafy ma 45 → 49 par, wszystkie UNVERIFIED. Miasto i budżety 114/114.
 Następny krok dla lidera — git diff codex-seams-odswiez2-s25~2 codex-seams-odswiez2-s25
+
+B-308 | a70abda28: brak CompanyDirectory i testów. Odczytano zasady, kartę i RegionCatalog.
+Dalej: git grep -n GlobalPosition -- game/Assets/_Project
+
+B-308 | DrivingLab High clear i overcast: 0/2, brak data w PlaceVehiclesForPreview:300. Slot zwolniony. Unity dodało nieśledzone .meta nawigacji.
+Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g15-brama-s25
+
+B-308 | Katalog v1, dwie firmy WORKING_VALUE i walidacja kluczy
+Dalej: git diff --stat HEAD~1
+
+B-308 | 11 przypadków EditMode w pamięci
+Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-308 | XML 11/11, pełny EditMode 1859 OK, 189 pominiętych, 2 błędy poza kartą. GIS 77/77. Boot clear 4/4 bez zmian, po overcast zabrakło miejsca.
+Dalej: Get-PSDrive C
