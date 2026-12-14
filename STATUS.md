@@ -7627,3 +7627,5 @@ ADR 0438 podlaskie-098-072 — DK19 check-route OK 23 węzły. Dalej wgpy.cmd to
 ADR 0438 podlaskie-098-072 — build_world exit 0 export 0. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 
 ADR 0438 podlaskie-098-072 — Testy 75 passed 2 skipped, manifest far field. Dalej Get-Content Data/Regions/podlaskie-098-072/generated/world_manifest.json
+
+ADR 0438 podlaskie-098-072 — Raport i PNG, 128 SHA OK. Po integracji wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-098-072,podlaskie-099-072 --json seam.json --md seam.md
