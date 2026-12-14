@@ -7565,3 +7565,16 @@ Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typolo
 
 ### 105-094 75 PASS 2 SKIP bez błędów ADR 0389 i odbiór warunkowy
 Dalej: wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-105-094,podlaskie-105-095,podlaskie-105-093 --json seams.json --md seams.md
+
+## codex-podlasie-karty3-s25 — rozpoznanie
+Sprawdzono format karty 80, plan i 38 katalogów. Część centrów jest zajęta, typologie mają różne formaty.
+Następny krok: Import-Csv artifacts/codex-podlasie-karty2-s25/etap-2b.csv
+
+Cztery zestawy GIS przez wgpy.cmd, 77 zaliczonych w 153,52 s. Log w artifacts/codex-podlasie-karty3-s25/testy.log.
+Następny krok: Get-Content artifacts/codex-podlasie-plan-s25/bdot.py
+
+Wygenerowano 80 kart 81–160, indeks, wykaz 227 godeł i tabelę SIMC. Sprawdzono algorytm godeł na kartach 21–80.
+Następny krok: Get-ChildItem artifacts/codex-podlasie-karty3-s25/zadania -Recurse -Filter task.md | Measure-Object
+
+Kontrola 80 kart bez kolizji. Raport i ograniczenia w WYNIKI.md.
+Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md
