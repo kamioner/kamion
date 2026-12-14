@@ -7544,3 +7544,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' arti
 
 Podlasie 21–80. PRG dodaje 1416 i 1410. Audyt 60/60 bez braków, 35 z GRID1 i 76 z XYZ. Rozbieżność nakładki 35 do 0,92 m.
 Dalej: pwsh artifacts/codex-podlasie-prep2-s25/test-stage.ps1
+
+Prywatny staging 60/60 i ponownie 35. Lokalne gugik i osm, derived odpięty, bez zapisu.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_podlasie_registry.py tests/gis/test_region_catalog_0267.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
