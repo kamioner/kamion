@@ -7622,3 +7622,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytes
 
 podlaskie-097-068 ADR 0443 — Dwa check-route OK topologicznie, access=no, pytest 75 OK 2 skip
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-068-s25/audit.py
+
+podlaskie-097-068 ADR 0443 — QA 44 obrysy, 15 przecięć, przystanek Wygonowo
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-068-s25/edges.log
