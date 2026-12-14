@@ -1,13 +1,11 @@
-# ADR 0387 — podlaskie-104-095, kontrola DK19 przed ingest
+# ADR 0387 — DK19 przez podlaskie-104-095
 
-Status roboczy. Karta 02, siatka ADR 0203 (4, −5), EPSG:2180 [785163 584959 787211 587007], kotwica [786187 585983], TERYT 2002 / 2002143. Z i rocznik NMT PL-EVRF2007-NH pozostają UNVERIFIED.
+Karta 02, siatka ADR 0203 (4, −5), EPSG:2180 [785163 584959 787211 587007], kotwica [786187 585983 162,29 m], PL-EVRF2007-NH, TERYT 2002 / 2002143. Odbiór GIS częściowy, player oczekuje.
 
 ## Decyzja
 
-Kontrolować przejazd N ↔ E. W PBF podlaskie-261108 oś przecina północ w [785955.673, 587007] oraz wschód w [787211, 585272.315]. Graf z przyciętych linii ref=19 po uwzględnieniu oneway daje 2151,313 m w każdym kierunku. Wszystkie 9 odcinków ma maxaxleload=11.5. Nie znaleziono relacji restriction odwołujących się do tych dróg. Nie przesądza to o legalności zestawu w grafie gry.
+Zachować trasę kontrolną ADR 0166 po osi DK19 od [785955.673, 587007] do [787211, 585272.315]. Graf skierowany daje 16 węzłów i 2151,313 m w każdym kierunku. Limit OSM maxaxleload=11.5 na dziewięciu way wymaga zgodnego nacisku osi pojazdu. Brak relacji restriction. Nie kierować ciężarówek na 348516139 (hgv=no), choć graf ogólny dopuszcza tam oba kierunki. Włączenie 129304681 tylko do DK19, 129304684 tylko od niej. Lewoskręty 1279979890 forward i 1279979891 backward. Zachować pin NMT 2025 i orto 2024. Bez korekt osi na podstawie profili przy włączeniach o dużym rozrzucie.
 
-Zachować dojazdy. Way 348516139 wyklucza HGV, 129304681 prowadzi do DK19, 129304684 od niej. Sprawdzić lewoskręty na 1279979890 i 1279979891. Pominąć projektowaną 1028944181 w trasowaniu. Punkty QA pochodzą z węzłów i przecięć, kamery z osi 45 m przed celem. Rozmiary kontroli i kadry są WORKING_VALUE.
+## Odbiór i wyjątki
 
-## Warunki dalszej pracy
-
-Jak w ADR 0166, wyznaczyć końce trasy na grafie generatora po build_region. Brak rejestracji, izolacji cache i przypiętych arkuszy uniemożliwia odbiór. Nie publikować jako grywalnego kafla. Dowody w artifacts/tile-podlaskie-104-095-s25.
+Szwy z 104-096 oraz 105-095 zgodne na 7 i 6 drogach, szerokość DK19 8 m, Z odpowiednio 156,07 i 159,89 m. Brak produktów 103-095 i 104-094. Białystok Dojlidy Zabłudowska styka się tylko narożnikiem NW. Kontrola przeszkód trasy N–E czysta. Pięć lane_blind_end poza trasą oraz parking na klinie zieleni przy stacji wymagają przeglądu. Na 1279979877 graf ma 50 km/h, PBF ma kierunkowe 70/90 i limit ciężarowy backward 70. Do weryfikacji w eksporcie przez lidera. Dowody w artifacts/tile-podlaskie-104-095-s25/WYNIKI.md.

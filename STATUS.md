@@ -7567,3 +7567,6 @@ Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 
 podlaskie-104-095 — Budżety GIS 75 passed, 2 skipped w 111,71 s
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-104-095-s25/seam.py'
+
+podlaskie-104-095 — ADR 0387, QA rastra i pełne szwy N oraz E po aktualizacji pilota
+Następnie: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-104-095-s25/WYNIKI.md'
