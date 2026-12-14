@@ -7584,3 +7584,6 @@ Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd t
 
 ### tile-podlaskie-067-085-s25 · ingest 1 accepted offline index
 Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-067-085 --offline-index
+
+### tile-podlaskie-067-085-s25 · region offline, 8192² i 2049² bez luk
+Następnie: Get-Content Data/Regions/podlaskie-067-085/roads.graph.json
