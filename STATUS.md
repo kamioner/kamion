@@ -7625,3 +7625,6 @@ Następnie: Get-Content Data/Regions/podlaskie-098-069/roads.graph.json
 
 tile-podlaskie-098-069-s25 — QA lokalne N-E, S19 i serwis access=no wg PBF
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-098-069-s25
+
+tile-podlaskie-098-069-s25 — Dodano punkty trasy, 5 kamer i 5 obszarów QA
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-098-069-s25
