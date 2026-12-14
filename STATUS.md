@@ -7617,3 +7617,7 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 ## ADR 0447 · podlaskie-095-066
 Staging prywatny, 12 SHA zgodnych
 Następnie: & C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-095-066
+
+## ADR 0447 · podlaskie-095-066
+build_region offline 86,44 s po accepted offline index
+Następnie: Get-Content Data/Regions/podlaskie-095-066/roads.graph.json
