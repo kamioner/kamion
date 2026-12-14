@@ -7621,3 +7621,5 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 0439 podlaskie-098-071 — Zbudowano region offline. Dalej `Get-Content Data/Regions/podlaskie-098-071/roads.graph.json`
 
 0439 podlaskie-098-071 — Punkty QA i przejazd lokalny N-E nad zamkniętą S19. Dalej `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-098-071-s25`
+
+0439 podlaskie-098-071 — Orto i szwy N S 9 dróg bez FAIL. Dalej `Get-Content C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-098-071-s25/pairs.log`
