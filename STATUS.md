@@ -7538,3 +7538,6 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 
 podlaskie-105-089 — Staging prywatny i kontrola SHA
 Następnie: Set-Location artifacts/private-podlaskie-105-089; & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-105-089 --offline-index
+
+podlaskie-105-089 — Offline NMT i orto, 7 węzłów, 5 krawędzi, 68 budynków
+Następnie: Get-Content Data/Regions/podlaskie-105-089/roads.graph.json
