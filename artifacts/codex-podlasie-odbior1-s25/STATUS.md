@@ -10,3 +10,5 @@ Import Win64 8/8. VQA 1860 PNG, 28/32 przebiegów kompletnych. Powtórzone way-1
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-podlasie-odbior1-s25/audit.py
 BDOT 2002, 2653/2653 punktów High i Low. Obejrzano zestawienia orto i VQA, statystyki 1864 renderów.
 Dalej: Get-Content artifacts/codex-podlasie-odbior1-s25/WYNIKI.md
+Raport WYNIKI.md, 2 PASS, 6 DO POPRAWY. 0 FAIL na szwach, 4 przebiegi z nadpisaniem kamery.
+Dalej: Get-ChildItem C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-odbior1-s25/podlaskie-???-???.csv | Import-Csv | Where-Object checkout -eq missing
