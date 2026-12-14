@@ -7585,3 +7585,5 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 0410 — build_region offline OK, 35 węzłów, 30 krawędzi, 211 obiektów. Dalej po zajęciu heavy — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-069-087 --check-route
 
 0410 — punkty QA i końce obu tras, uzupełniam art-source po brakującym lod_policy.json. Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-069-087-s25
+
+0410 — oba kierunki OK, świat 64 pary GLB, eksport 957 m, pytest 75/2 skipped. Dalej w private — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-069-087 --out ../obstacles.json
