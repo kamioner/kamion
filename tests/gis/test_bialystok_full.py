@@ -143,8 +143,8 @@ def city_menu(tmp_path):
     menu = tmp_path / "menu.csv"
     sync.__globals__.update(MENU_TEXT=menu, REGIONS=tmp_path, SCENES=tmp_path)
 
-    def prepare(rows):
-        menu.write_text("stage,id,label,description\n" + rows, encoding="utf-8")
+    def prepare(rows, header="stage,id,label,description"):
+        menu.write_text(header + "\n" + rows, encoding="utf-8")
         return sync
 
     return prepare
@@ -167,6 +167,18 @@ def test_city_menu_missing_row(city_menu):
     cat = dict(regions=[], candidates=[{"id": rid}])
     variant = dict(regions=[], candidates=[rid])
     with pytest.raises(SystemExit, match=rf"{rid}: missing row in menu\.csv"):
+        sync(cat, variant, [])
+    assert cat == dict(regions=[], candidates=[{"id": rid}])
+    assert variant == dict(regions=[], candidates=[rid])
+
+
+@pytest.mark.parametrize("labels", ["AB", "BA"])
+def test_city_menu_duplicate_header(city_menu, labels):
+    rid = "bialystok-bagnowka"
+    sync = city_menu(f"0,{rid},{labels[0]},{labels[1]},D\n", header="stage,id,label,label,description")
+    cat = dict(regions=[], candidates=[{"id": rid}])
+    variant = dict(regions=[], candidates=[rid])
+    with pytest.raises(SystemExit, match=r"menu\.csv.*\blabel\b"):
         sync(cat, variant, [])
     assert cat == dict(regions=[], candidates=[{"id": rid}])
     assert variant == dict(regions=[], candidates=[rid])
