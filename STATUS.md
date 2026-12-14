@@ -7657,3 +7657,6 @@ Dalej: Get-Content -Encoding utf8 artifacts/codex-g20-bilans-s25/WYNIKI.md
 
 ### codex-podlasie-karty3-s25 — WIP Podlasie — sprawdzenie kart po aktualizacji main
 Po aktualizacji do e61d7d86b sprawdzono numery 1–160 i 160 unikalnych ID. Żadne z pól 81–160 nie ma katalogu w Data/Regions. Wszystkie odnośniki do typologii prowadzą do istniejących plików (31), a 305 par karta–godło zgadza się z arkusze.csv (227 wierszy). Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+### codex-podlasie-karty3-s25 — Podlasie 81–160 — potwierdzenie testów GIS po wznowieniu
+Ponowny pomiar na 630a7da82 po aktualizacji z main — 77/77 testów GIS zaliczonych w 268,23 s. Liczba kart przed i po tym wznowieniu wynosi 80 w zakresie 81–160. Treść kart bez zmian. Lider — przydziel ADR po przeglądzie `Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md -Encoding utf8`.
