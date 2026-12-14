@@ -14,6 +14,13 @@ def test_corridor_requires_nonempty_tile_list(tmp_path, fields):
         RL.corridor({"id": "empty", **fields}, {}, [], tmp_path)
 
 
+@pytest.mark.parametrize("tile_id", [None, "", "   ", []])
+@pytest.mark.parametrize("prefix", [[], ["a", "unknown"]])
+def test_corridor_rejects_invalid_tile_id_even_after_missing(tmp_path, prefix, tile_id):
+    with pytest.raises(ValueError, match=rf"corridor trip: .*visit {len(prefix) + 1}\b"):
+        RL.corridor({"id": "trip", "tiles": [*prefix, tile_id]}, {"a": {}}, [], tmp_path)
+
+
 @pytest.mark.parametrize("visits,missing", [(["a"], []), (["b", "a"], ["b", "a"])])
 def test_corridor_without_paths_keeps_missing_suffix(tmp_path, visits, missing):
     result = RL.corridor({"id": "trip", "tiles": visits}, {"a": {}}, [], tmp_path)
