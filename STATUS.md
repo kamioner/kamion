@@ -7533,3 +7533,7 @@ Lider przed integracją: git diff main...codex-b1025-s25 --stat
 ## research-podlasie-miasteczka2-s25
 5 miast, 10402 obrysy OSM, drogi i ograniczenia  
 Dalej: Get-Content research/podlasie/miasteczka/*/osm.csv
+
+## research-podlasie-miasteczka2-s25
+37 zdjęć Commons z atrybucją i SHA-256  
+Dalej: Get-ChildItem research/podlasie/miasteczka/*/attribution.csv | Import-Csv | Measure-Object
