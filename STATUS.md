@@ -7593,3 +7593,6 @@ Dalej: Get-Content Data/Regions/podlaskie-100-077/roads.graph.json
 
 ### tile-podlaskie-100-077-s25 — Trasa E-S, kamery i cztery punkty QA
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-100-077-s25
+
+### tile-podlaskie-100-077-s25 — Kontrola trasy S19, wyniki w check.log i reverse.log
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-100-077 --context --refresh-restrictions
