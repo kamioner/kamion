@@ -7622,3 +7622,4 @@ tile-podlaskie-099-072-s25 check-route OK 5 węzłów | pwsh scripts/unity-slot.
 tile-podlaskie-099-072-s25 build_world zob. world.log | wgpy.cmd scripts/export-route.py --region podlaskie-099-072
 tile-podlaskie-099-072-s25 eksport zob. export.log | wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-099-072
 tile-podlaskie-099-072-s25 QA i testy zob. times.log | Get-Content artifacts/tile-podlaskie-099-072-s25/times.log
+tile-podlaskie-099-072-s25 GIS i kontrola GLB, 3 próbki poza bbox | Get-Content artifacts/tile-podlaskie-099-072-s25/measure.log
