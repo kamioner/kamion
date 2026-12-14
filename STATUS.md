@@ -7593,3 +7593,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-09
 
 0435 Świat i eksport 1161 punktów
 Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-099-074
+
+0435 QA 0 koliderów, 1 brak nawierzchni, szwy N6 S4
+Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-099-074-s25/audit.py
