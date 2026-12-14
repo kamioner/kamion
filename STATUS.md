@@ -7547,3 +7547,5 @@ tile-podlaskie-105-090-s25 — DK19 i punkty QA. Dalej: $ wgpy.cmd tools/worldge
 tile-podlaskie-105-090-s25 — QA GIS i zestawienie wsi. Dalej: $ Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-105-090-s25/world.log -Tail 10
 
 tile-podlaskie-105-090-s25 — build_world. Dalej: $ wgpy.cmd scripts/export-route.py --region podlaskie-105-090
+
+tile-podlaskie-105-090-s25 — eksport i QA tras. Dalej: $ Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-105-090-s25/route_obstacles.json
