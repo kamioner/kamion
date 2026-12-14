@@ -7584,3 +7584,6 @@ Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd too
 
 podlaskie-070-089 ADR 0407 — Ingest wskazał zaakceptowany indeks offline (kod 1)
 Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-070-089 --offline-index
+
+podlaskie-070-089 ADR 0407 — Region z NMT 2025 zbudowany w 119 s
+Następnie: Get-Content Data/Regions/podlaskie-070-089/region.yaml
