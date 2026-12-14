@@ -7578,3 +7578,7 @@ Następny krok: Get-ChildItem artifacts/codex-podlasie-karty3-s25/zadania -Recur
 
 Kontrola 80 kart bez kolizji. Raport i ograniczenia w WYNIKI.md.
 Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md
+ 
+## podlaskie-101-080 ADR 0427
+512cfddc1, derived i gugik współdzielone, prywatny staging artifacts/tile-podlaskie-101-080-s25/s. Brak lokalnej paczki 2003 i podlasie-s25.
+Następnie: Get-Content Data/SourceManifests/wave-offline-*-podlaskie-101-080.json
