@@ -7593,3 +7593,6 @@ Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-
 
 ADR 0418 podlaskie-064-084 — Świat w stagingu 653 s, eksport 106 punktów
 Następny krok — & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-064-084
+
+ADR 0418 podlaskie-064-084 — GIS 9 dróg bez FAIL, 2 przejścia, trasa bez przeszkód, para zapór S do QA
+Następny krok — & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
