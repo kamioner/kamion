@@ -7544,3 +7544,6 @@ Następnie: Get-Content Data/Regions/podlaskie-105-089/roads.graph.json
 
 podlaskie-105-089 — Trasa DK19 N-W i pięć punktów QA
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-105-089-s25
+
+podlaskie-105-089 — Świat i eksport 73 punktów, 77 testów OK
+Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-105-089 --out 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-105-089-s25/route_obstacles.json' (cwd artifacts/private-podlaskie-105-089)
