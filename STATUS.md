@@ -7582,3 +7582,5 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 ADR 0425 podlaskie-102-081 Staging SHA OK. Dalej wgpy.cmd tools/worldgen/ingest.py --region podlaskie-102-081
 
 ADR 0425 podlaskie-102-081 Ingest accepted offline index. Dalej wgpy.cmd tools/worldgen/build_region.py --region podlaskie-102-081 --offline-index
+
+ADR 0425 podlaskie-102-081 Region 350 budynków, 65 krawędzi. Dalej Get-Content Data/Regions/podlaskie-102-081/roads.graph.json
