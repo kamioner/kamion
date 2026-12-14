@@ -7590,3 +7590,6 @@ Następnie: Get-Content Data/Regions/podlaskie-101-083/roads.graph.json -Raw | C
 
 tile-podlaskie-101-083-s25 — Punkty QA i test obu jezdni S19
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-101-083-s25
+
+tile-podlaskie-101-083-s25 — Świat 1018,14 s, 5 ostrzeżeń poza trasą
+Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' scripts/export-route.py --region podlaskie-101-083
