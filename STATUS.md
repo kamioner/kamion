@@ -7622,3 +7622,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' tool
 
 tile-podlaskie-094-066-s25 — GIS 14 węzłów, 9 krawędzi, 3 budynki
 Dalej: Get-Content Data/Regions/podlaskie-094-066/roads.graph.json
+
+tile-podlaskie-094-066-s25 — Kontrola DK19 oddzielona od zamkniętej S19, kamery i punkty QA
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-094-066-s25/check.log
