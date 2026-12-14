@@ -7519,3 +7519,7 @@ Graf, mapa OSM, specyfikacja i CSV. 45 kafli, obie trasy domknięte. Dalej: cmd 
 
 ## codex-petla-tykocin-s25 • 4
 WYNIKI.md, mapa, CSV, petla.json i cztery zlecenia w artifacts/codex-petla-tykocin-s25. Lider w projekcie #12: $ids = (Get-Content "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-petla-tykocin-s25\petla.json" -Raw | ConvertFrom-Json).regions -join ","; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/check-build-scenes.py --regions $ids --require-tiles --require-high
+
+## codex-game-triage17-s25 · selekcja
+45 pozycji, 30 w kartach, 13 czeka, 2 gotowe do opisania.
+Następny krok — rg 'B-341|B-342' docs/owner/BACKLOG-S22.md
