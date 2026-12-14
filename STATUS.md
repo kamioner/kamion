@@ -7543,3 +7543,5 @@ Dalej: if (!(Test-Path C:\Users\matma\Documents\Claude\kamion\artifacts\locks\PH
 AI-02 | PlayMode Win64 2/2 PASS seed 103, komplet 350/424 PASS, 33 failed poza kartą, 3 inconclusive, 38 skipped. XML i ślad w artifacts/codex-traffic-02-s25. Slot zwolniony.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-02-s25
 cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+AI-02 | Budżety 77 PASS w 127,89 s, slot zwolniony. Unity zostawiło nieśledzony bialystok-antoniuk_route.bytes.meta poza kartą. Raport artifacts/codex-traffic-02-s25/WYNIKI.md.
+Lider: git diff 05f4ce70a~1..codex-traffic-02-s25
