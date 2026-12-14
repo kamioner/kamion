@@ -7589,3 +7589,6 @@ Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlas
 
 podlaskie-102-084 | Szwy N i S bez FAIL, analiza GIS
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-102-084-s25/audit.log'
+
+podlaskie-102-084 | ADR 0404 i kontrola GLB obu jezdni
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-102-084-s25/WYNIKI.md'
