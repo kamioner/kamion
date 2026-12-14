@@ -7590,3 +7590,6 @@ Dalej: Get-Content Data/Regions/podlaskie-100-075/region.yaml
 
 tile-podlaskie-100-075-s25 ADR 0433 — S19 N-W i W-N po 4 węzły, kamery i kontrole
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-100-075-s25
+
+tile-podlaskie-100-075-s25 ADR 0433 — Świat S19 i restrykcje z kontekstem
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-100-075
