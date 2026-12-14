@@ -7581,3 +7581,6 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 
 podlaskie-067-086 ADR 0413 — Prywatny staging i kontrola SHA
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-067-086
+
+podlaskie-067-086 ADR 0413 — Ingest kod 1, przypięte indeksy
+Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-067-086 --offline-index
