@@ -7538,3 +7538,6 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 
 ### B-408 · DeliveryFlow przyjął 64/64 DockReached po Coupled bez rozróżnienia stanowisk. Brak testu macierzy.
 Następny krok: `New-Item game/Assets/_Project/Gameplay/DockModes.cs -ItemType File`
+
+### B-408 · Dodano DockModes i macierz EditMode 4×4×4.
+Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py`
