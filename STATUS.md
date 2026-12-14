@@ -7605,3 +7605,6 @@ Dalej: Get-Content artifacts/tile-podlaskie-067-086-s25/pairs.log
 
 podlaskie-067-086 ADR 0413 — Budżety pytest kod 0
 Dalej: Get-Content artifacts/tile-podlaskie-067-086-s25/budgets.log
+
+podlaskie-067-086 ADR 0413 — ADR 0413 i audyt 74 centroidów, 2 przystanków
+Dalej: Get-Content artifacts/tile-podlaskie-067-086-s25/detail.log
