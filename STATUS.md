@@ -7594,3 +7594,5 @@ ADR 0425 podlaskie-102-081 World context. Dalej wgpy.cmd scripts/export-route.py
 ADR 0425 podlaskie-102-081 Eksport i QA. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 
 ADR 0425 podlaskie-102-081 Budżety 75 passed 2 skipped. Dalej wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-102-081,podlaskie-102-082
+
+ADR 0425 podlaskie-102-081 Szwy N i S 15 dróg bez FAIL. ADR 0425. Dalej Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-102-081-s25/WYNIKI.md
