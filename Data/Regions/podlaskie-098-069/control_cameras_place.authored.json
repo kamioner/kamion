@@ -1,0 +1,66 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108, framing WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "s19_n",
+      "pos_en": [
+        -712.6,
+        1024.0
+      ],
+      "heading_deg": 198.57,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM w1417885050:13029844050-9494808563"
+    },
+    {
+      "id": "s19_w",
+      "pos_en": [
+        -999.358,
+        194.198
+      ],
+      "heading_deg": 204.5,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM w1029989103:9494862117-9494862128"
+    },
+    {
+      "id": "wandalin",
+      "pos_en": [
+        733.3,
+        980.909
+      ],
+      "heading_deg": 108.99,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM w1502856355:2448327437-2448327420"
+    },
+    {
+      "id": "local_n",
+      "pos_en": [
+        615.637,
+        1024.0
+      ],
+      "heading_deg": 110.52,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM w236870648:13029843631-2448327437"
+    },
+    {
+      "id": "local_e",
+      "pos_en": [
+        1024.0,
+        880.86
+      ],
+      "heading_deg": 288.99,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM w1502856355:2448327437-2448327420"
+    }
+  ]
+}
