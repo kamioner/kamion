@@ -7505,3 +7505,6 @@ Lider po integracji przed regeneracją DK65: `pwsh scripts/unity-slot.ps1 -Acqui
 
 B-1021 — test regresji wykazał 4 błędy dla bool w bbox.
 Następny krok po poprawce: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
+
+B-1021 — checked_tile odrzuca bool przed isfinite. Pytest 118/118, w tym budżety.
+Następny krok lidera: git diff codex-b1021-s25~2 codex-b1021-s25
