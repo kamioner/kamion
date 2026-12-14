@@ -7620,3 +7620,5 @@ B-418 | GIS 77/77. Dodano dwie macierze i próbę nieaktualnego wyjazdu.
 Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g19-siec-s25
 B-418 | Przed 2140/2333, 189 pominiętych, 4 błędy, w tym skok do Hajnówki. Planer pomija wyjazdy z obcego węzła.
 Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g19-siec-s25
+B-418 | Po 3/3, 42 trasy, po odłączeniu 30 tras i 12 NoPath. EditMode 2141 OK, 189 pominiętych, 3 wcześniejsze błędy. Dowody w artifacts/g19-siec-s25.
+Dalej dla lidera: git diff dae153183^ codex-g19-siec-s25 -- game/Assets/_Project
