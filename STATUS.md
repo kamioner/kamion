@@ -7542,3 +7542,5 @@ B-401 | LapCursor offline: przyjęto 7 wizyt, duplikaty bez przesunięcia. Po po
 Dalej: git diff --check -- game/Assets/_Project/Tests/EditMode/Wave18LapCursorTests.cs
 B-401 | 4 testy EditMode, osobno duplikat na domknięciu i końcu.
 Dalej po PHONE_RUN i rezerwacji heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+B-401 | XML EditMode 4/4 kursora, ogółem 2013 PASS, 189 pominiętych, 2 błędy (PadKeyboardInputTests, TrailerAxleSyncTests). GIS 77 PASS. Slot zwolniony.
+Lider przed B-416: git diff 397ff97bf..codex-g18-petla-s25 -- game/Assets/_Project
