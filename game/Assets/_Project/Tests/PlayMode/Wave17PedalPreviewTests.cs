@@ -32,16 +32,6 @@ namespace Game.Tests
         static void Disconnect(object device) =>
             Api.GetMethod("RemoveDevice", new[] { InputType("InputDevice") }).Invoke(null, new[] { device });
 
-        static void Feed(object device, float x, float y)
-        {
-            // Set the synthetic stick synchronously even when the runner is between input updates.
-            var stick = device.GetType().GetProperty("stick").GetValue(device);
-            InputType("LowLevel.InputState").GetMethods()
-                .Single(m => m.Name == "Change" && m.IsGenericMethod && !m.GetParameters()[1].ParameterType.IsByRef)
-                .MakeGenericMethod(typeof(Vector2))
-                .Invoke(null, new object[] { stick, new Vector2(x, y), null, null });
-        }
-
         static WheelAxisBinding Axis(string path, AxisCalibration cal) =>
             new WheelAxisBinding { control = path, calibrated = true, calibration = cal };
 
@@ -68,11 +58,22 @@ namespace Game.Tests
             try
             {
                 panel.OverrideScreen(new Vector2(1920, 1080), new Rect(0, 0, 1920, 1080), 96, true);
-                typeof(ControlSettingsPanel).GetField("m_Preview", Private).SetValue(panel, new PedalPreview(settings, profiles));
+                // Keep Input System binding and hotplug real. Supply WORKING_VALUE raw readings at the HID boundary.
+                float x = 0, y = 0;
+                Func<object, float> sample = axis =>
+                {
+                    var name = (string)axis.GetType().GetProperty("name").GetValue(axis);
+                    return name == "x" ? x : name == "y" ? y : throw new InvalidOperationException(name);
+                };
+                var preview = typeof(PedalPreview).GetConstructors(Private).Single()
+                    .Invoke(new object[] { settings, profiles, sample });
+                typeof(ControlSettingsPanel).GetField("m_Preview", Private).SetValue(panel, preview);
                 var refresh = typeof(ControlSettingsPanel).GetMethod("RefreshPedals", Private);
                 string Value(string name) => panel.GetComponentsInChildren<Text>(true).Single(t => t.name == "Pedal" + name).text;
-                void Check(string raw, string expected)
+                void Check(float rawX, float rawY, string raw, string expected)
                 {
+                    x = rawX;
+                    y = rawY;
                     refresh.Invoke(panel, null);
                     string actual = Value("Gaz") + "/" + Value("Hamulec") + "/" + Value("Sprzęgło");
                     TestContext.WriteLine($"WORKING_VALUE {raw} expected={expected} UI={actual} inputChanged={!initial.Equals(vehicle.Input)} edits={edits}");
@@ -84,20 +85,20 @@ namespace Game.Tests
                 }
 
                 device = Connect();
-                Feed(device, 0, 0); Check("0,0", "0%/100%/100%");
-                Feed(device, .5f, .5f); Check(".5,.5", "40%/50%/50%");
-                Feed(device, 1, 1); Check("1,1", "100%/0%/0%");
-                Feed(device, .2f, 1); Check(".2,1", "0%/0%/80%");
-                Feed(device, .95f, 0); Check(".95,0", "100%/100%/5%");
+                Check(0, 0, "0,0", "0%/100%/100%");
+                Check(.5f, .5f, ".5,.5", "40%/50%/50%");
+                Check(1, 1, "1,1", "100%/0%/0%");
+                Check(.2f, 1, ".2,1", "0%/0%/80%");
+                Check(.95f, 0, ".95,0", "100%/100%/5%");
                 Disconnect(device);
                 device = null;
-                Check("disconnect", "—/—/—");
+                Check(0, 0, "disconnect", "—/—/—");
                 device = Connect();
-                Feed(device, 0, 1); Check("reconnect 0,1", "0%/0%/100%");
+                Check(0, 1, "reconnect 0,1", "0%/0%/100%");
                 profile.clutch.control = "";
                 Disconnect(device);
                 device = Connect();
-                Feed(device, 1, .5f); Check("missing clutch", "100%/50%/—");
+                Check(1, .5f, "missing clutch", "100%/50%/—");
             }
             finally
             {

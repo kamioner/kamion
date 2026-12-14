@@ -7550,3 +7550,6 @@ pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 
 B-342 | Drugie uruchomienie nadal 325/401. Izolacja joysticka po nazwie produktu zamiast wymuszania profilu dla każdego urządzenia. Po blokadach:
 pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Wave17PedalPreviewTests
+
+B-342 | Test izolowany również odczytał zero w buforze Unity. Dane WORKING_VALUE podane na wejście kalibracji z zachowaniem przypisań i hotplug. Po blokadach:
+pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64

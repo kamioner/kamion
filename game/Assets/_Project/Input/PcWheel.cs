@@ -22,15 +22,16 @@ namespace Game.Controls
                 auto = AutoPedal.Create(binding?.expectedSpan ?? 1f);
             }
 
-            public float? Read()
+            public float? Read(Func<AxisControl, float> sample)
             {
                 if (axis == null) return null;
-                float raw = axis.ReadValue();
+                float raw = sample(axis);
                 return calibrated ? WheelAxisMath.Pedal(raw, calibration)
                     : auto.Value(raw, calibration.deadZoneLow, calibration.deadZoneHigh);
             }
         }
 
+        readonly Func<AxisControl, float> sample;
         readonly WheelSettings settings;
         readonly WheelProfileSet profiles;
         InputDevice device;
@@ -40,7 +41,11 @@ namespace Game.Controls
         bool dirty = true;
 
         public PedalPreview(WheelSettings settings, WheelProfileSet profiles)
+            : this(settings, profiles, axis => axis.ReadValue()) { }
+
+        internal PedalPreview(WheelSettings settings, WheelProfileSet profiles, Func<AxisControl, float> sample)
         {
+            this.sample = sample;
             this.settings = settings;
             this.profiles = profiles;
             InputSystem.onDeviceChange += DeviceChanged;
@@ -98,14 +103,14 @@ namespace Game.Controls
             if (!settings.enabled) return;
             if (dirty || (device != null && !device.added)) Bind();
             if (device == null || !device.enabled) return;
-            clutchPedal = clutch.Read();
+            clutchPedal = clutch.Read(sample);
             if (combined == null)
             {
-                gas = throttle.Read();
-                serviceBrake = brake.Read();
+                gas = throttle.Read(sample);
+                serviceBrake = brake.Read(sample);
                 return;
             }
-            WheelAxisMath.SplitCombined(combined.ReadValue(), combinedCalibration, out float t, out float b);
+            WheelAxisMath.SplitCombined(sample(combined), combinedCalibration, out float t, out float b);
             gas = t;
             serviceBrake = b;
         }
