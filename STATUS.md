@@ -7605,3 +7605,7 @@ Dalej: git show --stat HEAD
 
 ### podlaskie-066-084 — raport WYNIKI.md i SHA256.txt, odbiór Win64 oczekuje
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-066-084-s25\WYNIKI.md
+
+### codex-game-triage19-s25 · karty
+Z BACKLOG-S23 wybrano 15 kart po B-415. AI-03–06 pozostają w planie traffic.
+Dalej: Get-Content artifacts/codex-game-triage19-s25/zadania/*.md | Select-String '^Zależności'
