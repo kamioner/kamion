@@ -7509,3 +7509,6 @@ Następnie: Get-ChildItem Data/raw/osm,Data/raw/gugik/bdot10k-2002 -Recurse -Inc
 
 podlaskie-104-095 — SHA OSM i BDOT zgodne z manifestami, ZIP CRC OK. Graf osi PBF N↔E 2151,313 m. 8 punktów i 8 kamer WORKING_VALUE. Brak odbioru grafu generatora.
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+podlaskie-104-095 — 77 passed w 79,97 s. docs/adr/0386-kafel-podlaskie-104-095.md i raport C:\Users\matma\Documents\Claude\kamion\artifacts/tile-podlaskie-104-095-s25/WYNIKI.md. Odbiór wstrzymany do rejestracji, izolacji i dostarczenia indeksu przez lidera.
+Następnie po przygotowaniu wejść: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/build_region.py --region podlaskie-104-095 --offline-index
