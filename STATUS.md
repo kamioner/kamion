@@ -7588,3 +7588,5 @@ tile-podlaskie-101-079-s25 | Region offline z NMT 2025 | Dalej: $rid='podlaskie-
 tile-podlaskie-101-079-s25 | Oś S19 i punkty kontroli DW659 | Dalej: $rid='podlaskie-101-079'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-101-079-s25
 
 tile-podlaskie-101-079-s25 | Oba kierunki check-route OK po 4 węzły | Dalej: $rid='podlaskie-101-079'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-101-079-s25
+
+tile-podlaskie-101-079-s25 | Budowa świata kontekstowego, log world | Dalej: $rid='podlaskie-101-079'; & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region $rid
