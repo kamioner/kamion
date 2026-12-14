@@ -7621,3 +7621,5 @@ ADR 0438 podlaskie-098-072 — Offline build 1140 budynków, 125 krawędzi. Dale
 ADR 0438 podlaskie-098-072 — OSM S19 4x access=no, punkty QA i DK19 N-W. Dalej Get-Content artifacts/tile-podlaskie-098-072-s25/check.log
 
 ADR 0438 podlaskie-098-072 — ADR i pomiar 1043/1043 BDOT, DK19 bez przecięć osi, S19 zamknięta. Dalej Get-Content artifacts/tile-podlaskie-098-072-s25/check.log
+
+ADR 0438 podlaskie-098-072 — DK19 check-route OK 23 węzły. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-098-072 --context --refresh-restrictions po zajęciu heavy
