@@ -7651,3 +7651,6 @@ Dalej: Get-Content -Encoding utf8 artifacts/codex-game-triage20-s25/WYNIKI.md
 
 Podlasie 01–08: SHA archiwum trzech regionów zgodne, 104-095 już pełny, 10 JSON 105-093 przez indeks (skip-worktree).
 Dalej: rg 129260235 Data/Regions/podlaskie-106-091/control_cameras_place.authored.json
+
+106-091: drugi way-129260235-1 ma numer 2, pozycje bez zmian. JSON wynikowy tylko w indeksie i prywatnym pliku QA.
+Dalej: rg fab_drainage tools/worldgen/streetscape/fab_details.py
