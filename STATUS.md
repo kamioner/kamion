@@ -7512,3 +7512,6 @@ B-334: brak sterownika przed zmianą. Dodano krok kolumny, obrysy, zdarzenia i z
 Następny krok: Get-Content game/Assets/_Project/Gameplay/Traffic/FollowingController.cs
 
 B-334: 3 próby PlayMode, budżety GIS 77/77. Następny krok po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+B-334: 3/3, min. 2 m, ogon 7,202 m/s. PlayMode 321/396, 34 błędy poza próbami B-334. Slot zwolniony.
+Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g16-kolumna-s25/failures.txt'
