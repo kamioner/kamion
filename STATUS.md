@@ -7541,3 +7541,6 @@ Następny krok: `New-Item game/Assets/_Project/Gameplay/DockModes.cs -ItemType F
 
 ### B-408 · Dodano DockModes i macierz EditMode 4×4×4.
 Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py`
+
+### B-408 · Offline 2/64 przyjęte, 62 odrzucone. GIS 77/77.
+Następny krok: `pwsh artifacts/g18-mleczarnia-s25/verify.ps1`
