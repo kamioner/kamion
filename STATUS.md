@@ -7539,3 +7539,5 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 ### B-412 · codex-g18-biegi-s25
 Przegląd AMT i prób. Limit z HillStart_6pct_40t_NoRollback przepuszcza wszystkie 3 syntetyczne ślady (WORKING_VALUE). Brak testu kolejności z żądaniem.
 Następnie po dodaniu modułu i testów: `git diff --cached --check`.
+Moduł ShiftHunt i 8 przypadków EditMode. Indeks końca od zera, cztery biegi w kolejności, dokładna zgodność pedału.
+Następnie po PHONE_RUN i slocie heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
