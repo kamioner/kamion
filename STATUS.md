@@ -7615,3 +7615,5 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/zadania/*.md | Select-Strin
 Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 
 0439 podlaskie-098-071 — Staging prywatny 12 SHA OK. Dalej `wgpy.cmd tools/worldgen/ingest.py --region podlaskie-098-071`
+
+0439 podlaskie-098-071 — Ingest wskazał indeks offline. Dalej `wgpy.cmd tools/worldgen/build_region.py --region podlaskie-098-071 --offline-index`
