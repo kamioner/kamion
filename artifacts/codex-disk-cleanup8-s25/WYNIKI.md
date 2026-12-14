@@ -1,0 +1,293 @@
+# Porządki 14.12.2026
+Wolne przed w bajtach — C 120723042304, D 33303568384, E 16458833920.
+Pomiar kroczący bez dowiązań, bajty logiczne. Część katalogów zniknęła podczas pomiaru, ranking obejmuje odczytane dane. D:\kamion-backup 3858118441 B, brak D:\kamion-archive.
+## D:\kamion-wt — do 30 największych
+- 8387507544 — tile-podlaskie-069-087-s25
+- 7875733820 — tile-podlaskie-100-076-s25
+- 7101813287 — tile-podlaskie-102-080-s25
+- 6913404622 — tile-podlaskie-101-079-s25
+- 6839370786 — tile-podlaskie-101-077-s25
+- 6774569246 — tile-podlaskie-070-090-s25
+- 6772940718 — tile-podlaskie-068-086-s25
+- 6763479878 — tile-podlaskie-101-083-s25
+- 6756252158 — tile-podlaskie-064-082-s25
+- 6697240799 — tile-podlaskie-099-075-s25
+- 6684754323 — tile-podlaskie-102-082-s25
+- 6669464911 — tile-podlaskie-067-085-s25
+- 6606492280 — tile-podlaskie-064-084-s25
+- 6603440455 — tile-podlaskie-069-089-s25
+- 6553066029 — tile-podlaskie-066-084-s25
+- 6270661145 — tile-podlaskie-096-068-s25
+- 6213130019 — tile-podlaskie-092-062-s25
+- 6175866372 — tile-podlaskie-097-069-s25
+- 6097347217 — tile-podlaskie-098-070-s25
+- 6069918317 — tile-podlaskie-094-066-s25
+- 6069211513 — tile-podlaskie-093-063-s25
+- 6063873397 — tile-podlaskie-098-072-s25
+- 6053020593 — tile-podlaskie-093-065-s25
+- 6052693909 — tile-podlaskie-099-073-s25
+- 6044736037 — tile-podlaskie-095-067-s25
+- 5351529866 — codex-build12-integ3-s25
+- 4759104328 — codex-post12-integ4-s25
+- 4751441118 — codex-post12-integ3-s25
+## E:\kamion-wt — do 30 największych
+- 203208273877 — build12-s25
+- 21914269265 — codex-podlasie-odbior1-s25
+- 8089298436 — tile-podlaskie-066-085-s25
+- 7956239966 — tile-podlaskie-101-082-s25
+- 7952982606 — tile-podlaskie-101-080-s25
+- 7911312702 — tile-podlaskie-098-069-s25
+- 7297335854 — tile-podlaskie-092-061-s25
+- 7240156986 — tile-podlaskie-093-062-s25
+- 7215619036 — tile-podlaskie-095-099-s25
+- 7145184415 — tile-podlaskie-070-089-s25
+- 7003988860 — tile-podlaskie-104-088-s25
+- 6837602791 — tile-podlaskie-101-078-s25
+- 6803940684 — tile-podlaskie-094-065-s25
+- 6767081224 — tile-podlaskie-100-075-s25
+- 6761383017 — tile-podlaskie-102-081-s25
+- 6735372715 — tile-podlaskie-102-084-s25
+- 6731674252 — tile-podlaskie-068-087-s25
+- 6730604863 — tile-podlaskie-069-088-s25
+- 6720637351 — tile-podlaskie-102-085-s25
+- 6709940764 — tile-podlaskie-064-083-s25
+- 6709319275 — tile-podlaskie-098-071-s25
+- 6699271020 — tile-podlaskie-099-074-s25
+- 6696267475 — tile-podlaskie-103-085-s25
+- 6674844975 — tile-podlaskie-100-077-s25
+- 6641121544 — tile-podlaskie-067-086-s25
+- 6631139257 — tile-podlaskie-065-084-s25
+- 6569052476 — tile-podlaskie-102-083-s25
+- 6200303224 — tile-podlaskie-099-072-s25
+- 6184162393 — tile-podlaskie-097-068-s25
+- 6086885565 — tile-podlaskie-095-066-s25
+## C:\Users\matma\Documents\Claude\kamion\.claude\worktrees — do 30 największych
+- 146236750754 — win-build
+- 18288224439 — codex-regen-generatory-s25
+- 12987399139 — tile-bialystok-dojlidy-gorne-s25
+- 11823892192 — agent-a492e5af856a32ed3
+- 9571192293 — tile-podlaskie-106-090-s25
+- 8484099738 — agent-a1e9a7a0a869fb425
+- 8129623483 — codex-g19-oferty-s25
+- 8086249281 — codex-g19-wizyty-s25
+- 7619864088 — tile-podlaskie-105-093-s25
+- 7155267531 — tile-podlaskie-104-095-s25
+- 7098260134 — tile-podlaskie-106-093-s25
+- 7095469711 — tile-podlaskie-105-094-s25
+- 7040265812 — tile-podlaskie-105-095-s25
+- 7034750269 — tile-podlaskie-106-092-s25
+- 6922538678 — tile-podlaskie-105-090-s25
+- 6905804370 — tile-podlaskie-106-091-s25
+- 6597399724 — tile-bialystok-dojlidy-stoczni-s25
+- 6212451017 — odbior-bialystok-dojlidy-zabludowska-s25
+- 5516665510 — codex-disk-cleanup8-s25
+- 3135997193 — odbior-bialystok-pieczurki-s25
+- 1982380145 — codex-g19-presja-s25
+- 1981632818 — codex-petla-maczka-s25
+- 1981483602 — codex-g19-nazwa-s25
+- 1980219079 — codex-g19-tykocin-s25
+- 1980213488 — codex-g19-kaluza-s25
+- 1980212049 — codex-g19-palety-s25
+- 1093709768 — codex-g19-plan-s25
+- 1092130003 — codex-g19-siec-s25
+- 1091806365 — codex-g19-dach-s25
+## C:\Users\matma\Documents\Claude\kamion\artifacts — do 30 największych
+- 14523318211 — regen-wave-20-s25
+- 13879171996 — regen-wave-19-s25
+- 12335919899 — produkty-podlasie
+- 12168330208 — codex-podlasie-odbior1-s25
+- 10039926117 — codex-podlasie-prep2-s25
+- 9985794102 — codex-bialystok-produkty2-s25
+- 9102770981 — odbior-bialystok-dojlidy-kolonia-s25
+- 5830495486 — codex-slope2-w669-s25
+- 4201925233 — regen-wave-14-s24
+- 3486543423 — drive-feel-s24
+- 3269479129 — codex-podlasie-prep-s25
+- 2798496305 — codex-w19-seams-s25
+- 2461195814 — codex-gis-fix-s24
+- 2090744830 — patches2-s24
+- 1903314021 — vqa-wave5
+- 1687873739 — fields4-s24
+- 1643733354 — build12-s25
+- 1638993631 — budget-w7-s24
+- 1483576783 — fields-s24
+- 1393570120 — s8-north-s24
+- 1248827546 — banks-verges-s24
+- 1196130782 — tile-bialystok-pieczurki-s25
+- 1136364102 — plaza-barn-fix-s24
+- 1005138678 — regen-wave-15-s25
+- 970987956 — vegetation-r3
+- 921073736 — odbior-bialystok-bagnowka-s25
+- 919332808 — impostor-rebake-s24
+- 904681767 — klattow-s24
+- 891055711 — odbior-bialystok-zawady-zachod-s25
+- 870736887 — full-build-3-s24
+## Library — do 30 największych
+- 49549308329 — build12-s25
+- 18830890837 — win-build
+- 3986223969 — codex-podlasie-odbior1-s25
+- 3396577689 — odbior-bialystok-dojlidy-kolonia-s25
+- 2878327423 — agent-a492e5af856a32ed3
+- 2587414253 — codex-g19-oferty-s25
+- 2587323910 — codex-g19-wizyty-s25
+- 2225117858 — codex-g2-kalibracja-osi-s25
+- 1494948220 — codex-petla-maczka-s25
+- 1494569810 — codex-g19-nazwa-s25
+- 1492563736 — codex-g19-presja-s25
+- 1492222646 — codex-g19-tykocin-s25
+- 1492217276 — codex-g19-kaluza-s25
+- 1492216060 — codex-g19-palety-s25
+- 603885943 — codex-g19-siec-s25
+- 603885787 — codex-g19-plan-s25
+- 603579679 — codex-g19-dach-s25
+- 580964730 — agent-a1e9a7a0a869fb425
+## Wynik kontroli
+Stan 2026-12-14T22:33:00. Usunięte worktree, gałęzie i katalogi — 0. Odzysk potwierdzony 0 B. Zmiany wolnego miejsca obejmują równoległą pracę.
+- C — 120723042304 → 74874798080 B, zmiana -45.848 GB
+- D — 33303568384 → 26134335488 B, zmiana -7.169 GB
+- E — 16458833920 → 92098514944 B, zmiana 75.64 GB
+Po ponownej kontroli brak dostępnych scalonych, zakończonych worktree do rmwt. W czasie pomiaru inne procesy zmieniały rejestr. Prune w trybie próbnym wskazał chronione tile-podlaskie, więc nie wykonano globalnego prune.
+Automatyczna kontrola odrzuciła Remove-Item dla osieroconych katalogów i osobno dla game/Library w codex-g19-dach-s25 (blocked by policy). Cache Python i Unity pozostały. uv cache prune nie uzyskał blokady po 300 s i ponownie po 10 s. W skanie artifacts brak cli-try*.log powyżej 50 MB.
+## Pozostałe katalogi poza rejestrem
+- E:\kamion-wt\codex-g2-kalibracja-osi-s25 — exit=0, ochrona kolejki lub nazwy = True
+- E:\kamion-wt\codex-podlasie-odbior1-s25 — exit=0, ochrona kolejki lub nazwy = False
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g19-dach-s25 — exit=0, ochrona kolejki lub nazwy = False
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g19-kaluza-s25 — exit=0, ochrona kolejki lub nazwy = False
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g19-nazwa-s25 — exit=0, ochrona kolejki lub nazwy = False
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g19-palety-s25 — exit=0, ochrona kolejki lub nazwy = False
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g19-plan-s25 — exit=0, ochrona kolejki lub nazwy = False
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g19-presja-s25 — exit=0, ochrona kolejki lub nazwy = False
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g19-siec-s25 — exit=0, ochrona kolejki lub nazwy = False
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g19-tykocin-s25 — exit=0, ochrona kolejki lub nazwy = False
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-petla-maczka-s25 — exit=0, ochrona kolejki lub nazwy = False
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-regen-generatory-s25 — exit=0, ochrona kolejki lub nazwy = False
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-dojlidy-zabludowska-s25 — exit=0, ochrona kolejki lub nazwy = False
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25 — exit=0, ochrona kolejki lub nazwy = False
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-dojlidy-stoczni-s25 — exit=0, ochrona kolejki lub nazwy = False
+## Decyzje lidera
+Najpierw potwierdzić odbiór prywatnych stage, products i derived. Brak odpowiedników stage obu odbiorów Białegostoku oraz products regen-generatory pod identycznymi ścieżkami w głównych artifacts. Po odbiorze ponowić kontrolę osieroconych katalogów. Na D po integracji obu post12-integ3/4 można rozważyć odzysk ok. 9,51 GB logicznych. Na E decyzja właściciela o przyszłości Library build12 (49,55 GB), obecnie chronione. Powtórzyć uv cache prune po zakończeniu procesów uv.
+## Niescalone lokalne gałęzie z exit — 123
+Stan względem main 555fff4c7. Kod wyjścia nie potwierdza odbioru. Lista obejmuje również gałęzie bez worktree.
+- codex-b092-s25 — exit=0
+- codex-b092fix-s25 — exit=0
+- codex-b103-s25 — exit=0
+- codex-b106-s25 — exit=0
+- codex-b113-s25 — exit=0
+- codex-b113fix-s25 — exit=0
+- codex-b116-s25 — exit=0
+- codex-b116fix-s25 — exit=0
+- codex-b131-s25 — exit=0
+- codex-b134-s25 — exit=0
+- codex-b135-s25 — exit=0
+- codex-b135fix-s25 — exit=0
+- codex-b136-s25 — exit=0
+- codex-b136fix-s25 — exit=0
+- codex-b137-s25 — exit=0
+- codex-b137fix-s25 — exit=0
+- codex-b138-s25 — exit=0
+- codex-b139-s25 — exit=0
+- codex-b141-s25 — exit=0
+- codex-b142-s25 — exit=0
+- codex-b144-s25 — exit=0
+- codex-b146-s25 — exit=0
+- codex-b147-s25 — exit=0
+- codex-b152-s25 — exit=0
+- codex-b153-s25 — exit=0
+- codex-b154-s25 — exit=0
+- codex-b155-s25 — exit=0
+- codex-b155fix-s25 — exit=0
+- codex-b156-s25 — exit=0
+- codex-b156fix-s25 — exit=0
+- codex-b157-s25 — exit=0
+- codex-b157fix-s25 — exit=0
+- codex-b158-s25 — exit=0
+- codex-b158fix-s25 — exit=0
+- codex-b162-s25 — exit=0
+- codex-b163-s25 — exit=0
+- codex-b165-s25 — exit=0
+- codex-b165fix-s25 — exit=0
+- codex-b167-s25 — exit=0
+- codex-b168-s25 — exit=0
+- codex-b169-s25 — exit=0
+- codex-b169fix-s25 — exit=0
+- codex-b170-s25 — exit=0
+- codex-b171-s25 — exit=0
+- codex-b171fix-s25 — exit=0
+- codex-b172-s25 — exit=0
+- codex-b173-s25 — exit=0
+- codex-b174-s25 — exit=0
+- codex-b175-s25 — exit=0
+- codex-b176-s25 — exit=0
+- codex-b177-s25 — exit=0
+- codex-b181-s25 — exit=0
+- codex-b186-s25 — exit=0
+- codex-b188-s25 — exit=0
+- codex-b189-s25 — exit=0
+- codex-b189fix-s25 — exit=0
+- codex-b190-s25 — exit=0
+- codex-b191-s25 — exit=0
+- codex-b192-s25 — exit=0
+- codex-b193-s25 — exit=0
+- codex-b194-s25 — exit=0
+- codex-b195-s25 — exit=0
+- codex-b195fix-s25 — exit=0
+- codex-b196-s25 — exit=0
+- codex-b197-s25 — exit=0
+- codex-b198-s25 — exit=0
+- codex-b199-s25 — exit=0
+- codex-b199fix-s25 — exit=0
+- codex-b200-s25 — exit=0
+- codex-b201-s25 — exit=0
+- codex-b206-s25 — exit=0
+- codex-b207-s25 — exit=0
+- codex-b208-s25 — exit=0
+- codex-b209-s25 — exit=0
+- codex-b210-s25 — exit=0
+- codex-b211-s25 — exit=0
+- codex-b212-s25 — exit=0
+- codex-b213-s25 — exit=0
+- codex-b229-s25 — exit=0
+- codex-b231-s25 — exit=0
+- codex-b234-s25 — exit=0
+- codex-b239-s25 — exit=0
+- codex-b240-s25 — exit=0
+- codex-b241-s25 — exit=0
+- codex-b243-s25 — exit=0
+- codex-b246-s25 — exit=0
+- codex-b247-s25 — exit=0
+- codex-b249-s25 — exit=0
+- codex-b250-s25 — exit=0
+- codex-b252-s25 — exit=0
+- codex-b254-s25 — exit=0
+- codex-b255-s25 — exit=0
+- codex-b256-s25 — exit=0
+- codex-b257-s25 — exit=0
+- codex-b258-s25 — exit=0
+- codex-b259-s25 — exit=0
+- codex-b260-s25 — exit=0
+- codex-b261-s25 — exit=0
+- codex-b262-s25 — exit=0
+- codex-b263-s25 — exit=0
+- codex-b264-s25 — exit=0
+- codex-b266-s25 — exit=0
+- codex-b267-s25 — exit=0
+- codex-b268-s25 — exit=0
+- codex-b269-s25 — exit=0
+- codex-b270-s25 — exit=0
+- codex-b271-s25 — exit=0
+- codex-b272-s25 — exit=0
+- codex-b455-s25 — exit=0
+- codex-b549-s25 — exit=0
+- codex-b551-s25 — exit=0
+- codex-b556-s25 — exit=0
+- codex-g11-polskie-nazwy-s25 — exit=0
+- codex-g19-uchwyty-s25 — exit=0
+- codex-post12-integ-s25 — exit=0
+- codex-post12-integ2-s25 — exit=0
+- codex-post12-integ3-s25 — exit=0
+- codex-post12-integ4-s25 — exit=0
+- codex-traffic-04-s25 — exit=0
+- codex-ui-projekt2-s25 — exit=0
+- mistral-review-integration2-s25 — exit=0
+- mistral-review-w20-vqa-s25 — exit=0
+- tile-podlaskie-094-066-s25 — exit=0
