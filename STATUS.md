@@ -7539,3 +7539,6 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 ## tile-podlaskie-106-093-s25 • staging
 main już w HEAD. Prywatne wejścia 12/12 SHA OK, odpięty derived, ADR 0391.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-106-093 --offline-index
+
+podlaskie-106-093 offline wg ingest.py L56, 309 węzłów, 338 krawędzi, 908 budynków.
+Dalej: Get-Content Data/Regions/podlaskie-106-093/roads.graph.json -TotalCount 20
