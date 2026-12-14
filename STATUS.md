@@ -7582,3 +7582,5 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 [tile-podlaskie-064-082-s25] Staging 2014 i 1416. Dalej wgpy.cmd tools/worldgen/ingest.py --region podlaskie-064-082
 
 [tile-podlaskie-064-082-s25] Ingest wskazuje indeks offline. Dalej wgpy.cmd tools/worldgen/build_region.py --region podlaskie-064-082 --offline-index
+
+[tile-podlaskie-064-082-s25] Region zbudowany. Dalej Get-Content Data/Regions/podlaskie-064-082/roads.graph.json -First 20
