@@ -28,7 +28,7 @@ namespace Game.Tests
             RenderTexture target = null;
             try
             {
-                var nav = NavigationService.Install(host, host.transform, null, host.transform, "offer-test");
+                var nav = NavigationService.Install(host, host.transform, null, host.transform, "bialystok-kleeberga");
                 nav.SetGraphForTest(Road());
                 nav.SetPoseForTest(Vector2.right * 25, 90, 0);
                 var camera = host.AddComponent<Camera>();
@@ -38,6 +38,7 @@ namespace Game.Tests
                 camera.targetTexture = target;
                 map = FullMapView.Create(nav, camera);
                 map.Open();
+                Assert.IsTrue(FullMapView.IsOpen, "Navigation map did not open");
                 var back = map.transform.Find("SafeArea/Back").gameObject;
                 var es = EventSystem.current;
                 es.SetSelectedGameObject(back);

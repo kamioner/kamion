@@ -7637,3 +7637,6 @@ Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/ActiveCargoMapTests.cs
 
 B-438: próby na kamerach 1920 i 3840 × 1080, Move/Cancel, pusta lista.
 Dalej pod slotem heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+B-438: PlayMode 35 błędów, w tym 2 na pustej makiecie. Użyto zasobu nawigacji Kleeberga.
+Dalej pod slotem heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Wave19MapOffersTests
