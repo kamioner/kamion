@@ -7541,3 +7541,6 @@ Get-Content game/Assets/_Project/Tests/PlayMode/Wave17PedalPreviewTests.cs
 
 B-342 | Test joysticka, 8 odczytów, porównanie VehicleBody.Input i PlayerPrefs. Po PHONE_RUN i slocie:
 pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+B-342 | Seria po zakończona, tymczasowy kod QA zdjęty. Pod slotem heavy:
+pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
