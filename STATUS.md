@@ -7532,3 +7532,6 @@ Lider przed integracją: git diff main...codex-b1025-s25 --stat
 
 B-1030 — CheckOnly przed zmianą zaakceptował obcy i brakujący region (2 failed, 1 passed).
 Po dodaniu kontroli uruchom: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_stage_tile.py -k nmt_fallback
+
+B-1030 — walidacja regionu przed odczytem files, testy regresji 3/3.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_stage_tile.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

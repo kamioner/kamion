@@ -197,6 +197,15 @@ $records = @(
         $pin = (Get-Content -LiteralPath $authored -Raw | ConvertFrom-Json -AsHashtable)['pins']
         if ($pin -and $pin['nmt_fallback_manifest']) {
             $fallback = Read-Manifest $pin['nmt_fallback_manifest']
+            $actualRegion = $null
+            if ($null -ne $fallback -and $fallback.PSObject.Properties['region']) {
+                $actualRegion = $fallback.region
+            }
+            if ($actualRegion -isnot [string] -or $actualRegion -cne $Region) {
+                if ($null -eq $actualRegion) { $actualRegion = '<brak>' }
+                elseif ($actualRegion -isnot [string]) { $actualRegion = ConvertTo-Json -InputObject $actualRegion -Compress }
+                throw "Manifest zapasowy NMT: oczekiwano region=$Region, odczytano region=$actualRegion"
+            }
             if ($fallback.product -ne 'NMT' -or !$fallback.files) {
                 throw "$($Region): nieprawidłowy manifest zapasowy NMT."
             }
