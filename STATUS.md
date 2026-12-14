@@ -7541,3 +7541,5 @@ B-409 | SideBay.CanLoad sprawdza stronę wiaty, bok naczepy, dostęp i obrys.
 Dalej: Get-Content game/Assets/_Project/Tests/EditMode/Wave15DockEnvelopeTests.cs
 B-409 | Dodano 5 przypadków EditMode, także przesunięcie poprzeczne po obrocie.
 Dalej: Test-Path 'C:\Users\matma\Documents\Claude\kamion\artifacts/locks/PHONE_RUN'
+B-409 | GIS 77/77, SideBay 5/5, DockEnvelope 16/16. EditMode 2014 OK, 189 pominiętych, 2 błędy (PadKeyboardInputTests, TrailerAxleSyncTests). XML i WYNIKI.md w artifacts/g18-wiata-s25/. Unity dodało nieśledzony .meta trasy poza kartą.
+Lider: git diff 08aadef2c~1..codex-g18-wiata-s25
