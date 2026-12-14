@@ -7550,3 +7550,6 @@ Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlas
 
 podlaskie-106-092 zapora 443235329 setback 10 m WORKING_VALUE, 0 NOT CUT po korekcie.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/edge_closures_check.py podlaskie-106-092
+
+podlaskie-106-092 ADR 0392, N/S 20 dróg bez FAIL, 555+28 budynków, 64+64 chunki. E/W i Win64 oczekują.
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-106-092-s25/WYNIKI.md'
