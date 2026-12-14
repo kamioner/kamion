@@ -7588,3 +7588,6 @@ Następnie: cd artifacts/tile-podlaskie-101-080-s25/s && C:\Users\matma\Document
 
 podlaskie-101-080 GIS 36 węzłów 33 krawędzie 22 budynki
 Następnie: Get-Content Data/Regions/podlaskie-101-080/roads.graph.json
+
+podlaskie-101-080 S19 E-S i punkty QA, orto 2024 w budowie
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-101-080-s25
