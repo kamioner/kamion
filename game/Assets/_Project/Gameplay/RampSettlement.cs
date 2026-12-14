@@ -1,0 +1,101 @@
+using System;
+using Game.Vehicle.Runtime;
+using UnityEngine;
+
+namespace Game.Gameplay
+{
+    /// <summary>One instance per accepted delivery. Invoke on explicit confirmation on the main thread.</summary>
+    public sealed class RampSettlement
+    {
+        public readonly struct Receipt
+        {
+            public DeliveryReceipt Entry { get; }
+            public Guid DeliveryId => Entry.DeliveryId;
+            public string ClientId { get; }
+            public double SimulationSeconds { get; }
+
+            internal Receipt(DeliveryReceipt entry, string client, double seconds)
+            {
+                Entry = entry;
+                ClientId = client;
+                SimulationSeconds = seconds;
+            }
+        }
+
+        readonly DeliveryLedger ledger;
+        readonly NavStreamFollower navigation;
+        readonly VehicleBody truck;
+        readonly TrailerPickup pickup;
+        readonly ManifestLoad manifest;
+        readonly DeliveryFlow flow;
+        readonly string dockId, clientId;
+        readonly decimal paymentPln;
+        public Receipt? PaidReceipt { get; private set; }
+
+        public RampSettlement(DeliveryLedger ledger, NavStreamFollower navigation, VehicleBody truck,
+            string dockId, string clientId, decimal paymentPln)
+        {
+            this.ledger = ledger ?? throw new ArgumentNullException(nameof(ledger));
+            this.navigation = navigation;
+            this.truck = truck;
+            pickup = navigation.GetComponent<TrailerPickup>();
+            manifest = navigation.GetComponent<ManifestLoad>();
+            flow = navigation.Offers?.Active ?? throw new InvalidOperationException("No active delivery.");
+            if (string.IsNullOrWhiteSpace(dockId)) throw new ArgumentException(nameof(dockId));
+            if (string.IsNullOrWhiteSpace(clientId)) throw new ArgumentException(nameof(clientId));
+            if (paymentPln < 0) throw new ArgumentOutOfRangeException(nameof(paymentPln));
+            this.dockId = dockId;
+            this.clientId = clientId;
+            this.paymentPln = paymentPln;
+        }
+
+        // WORKING_VALUE: same residual motion limits as ManifestLoad.Parked (m/s, rad/s).
+        static bool Still(Rigidbody body) =>
+            body.linearVelocity.sqrMagnitude <= 0.01f * 0.01f &&
+            body.angularVelocity.sqrMagnitude <= 0.01f * 0.01f;
+
+        public UnloadGate.Result Evaluate(string observedDock, DockEnvelope.Footprint dock,
+            DockEnvelope.Footprint trailer, double tolerance)
+        {
+            var attached = truck.Trailer;
+            return UnloadGate.Evaluate(observedDock == dockId, DockEnvelope.Fits(dock, trailer, tolerance),
+                attached != null && Still(truck.Body) && Still(attached.Body), truck.Input.ParkingBrake);
+        }
+
+        // Supply fresh footprints in the same frame. A null result means the cargo was not released.
+        public Receipt? Confirm(string observedDock, DockEnvelope.Footprint dock,
+            DockEnvelope.Footprint trailer, double tolerance, double simulationSeconds,
+            Action<Receipt> afterPayment = null)
+        {
+            var offers = navigation.Offers;
+            var id = flow.DeliveryId;
+            if (offers?.Active != flow || manifest.LoadedId != id || !(simulationSeconds >= 0) ||
+                double.IsInfinity(simulationSeconds)) return null;
+
+            pickup.Observe(offers);
+            if (!pickup.Ready || truck.Trailer == null || !truck.Coupled ||
+                truck.Combination.Trailer != truck.Trailer.Model ||
+                offers.TrailerId != truck.Trailer.GetEntityId().ToString() ||
+                Evaluate(observedDock, dock, trailer, tolerance) != UnloadGate.Result.Ready) return null;
+
+            if (flow.Current == DeliveryFlow.Stage.Driving)
+                flow.TryApply(id, pickup.NextSequence(), DeliveryFlow.Event.DockReached);
+            if (flow.Current != DeliveryFlow.Stage.AtDock) return null;
+
+            if (!PaidReceipt.HasValue)
+            {
+                var result = ledger.ConfirmUnload(id, paymentPln);
+                if (result == DeliveryLedger.Result.UnknownDelivery) return null;
+                var entry = DeliveryReceipt.Find(ledger.Read(), id);
+                if (entry.State != DeliveryReceipt.Status.Paid) return null;
+                PaidReceipt = new Receipt(entry, clientId, simulationSeconds);
+                if (result == DeliveryLedger.Result.Paid) afterPayment?.Invoke(PaidReceipt.Value);
+            }
+
+            if (!manifest.TryUnload(id)) return null;
+            flow.TryApply(id, pickup.NextSequence(), DeliveryFlow.Event.UnloadConfirmed);
+            pickup.Observe(offers);
+            return PaidReceipt;
+        }
+    }
+}
