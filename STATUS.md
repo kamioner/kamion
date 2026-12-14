@@ -7650,3 +7650,5 @@ Fala 20 · 60 unikalnych ścieżek, 0 kolizji z 58 kartami, GIS 77/77. Raport i 
 Dalej: Get-Content -Encoding utf8 artifacts/codex-game-triage20-s25/WYNIKI.md
 B-514 · Przegląd D102 i testów fal 15/18/19. Brak wyboru kompletu trzech członów. GIS przed 77/77.
 Dalej: git diff -- game/Assets/_Project/Core/SaveCohort.cs
+B-514 · SaveCohort grupuje nagłówki wskazanego profilu i odrzuca sprzeczne generacje bez I/O.
+Dalej: git diff -- game/Assets/_Project/Tests/EditMode/S24SaveCohortTests.cs
