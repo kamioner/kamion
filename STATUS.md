@@ -7605,3 +7605,6 @@ Dalej: wgpy.cmd artifacts/tile-podlaskie-069-089-s25/count.py
 
 podlaskie-069-089 ADR 0408 — ADR 0408, 52 centroidy BDOT i przystanek Zakrzewo Nowe
 Dalej: Get-FileHash Data/Regions/podlaskie-069-089/roads.graph.json
+
+podlaskie-069-089 ADR 0408 — Raport i dowody QA, odbiór Win64 oczekuje
+Dalej: Test-Path 'C:\Users\matma\Documents\Claude\kamion/artifacts/locks/PHONE_RUN'
