@@ -1,6 +1,6 @@
 # tile-podlaskie-064-083-s25 — Podlaskie, pole 34/80
 
-Etap 1, priorytet 34 w kolejce kart (plan.csv nr 339). Przedłuż S8 od podlaskie-064-084. Sprawdź łącznice i drogi serwisowe. ADR dla zadania — do przydziału przez lidera.
+Etap 1, priorytet 34 w kolejce kart (plan.csv nr 339). Przedłuż S8 od podlaskie-064-084. Uzupełnij dane za granicą województwa. Sprawdź łącznice i drogi serwisowe. ADR dla zadania — do przydziału przez lidera.
 
 - Ustaw `$rid = 'podlaskie-064-083'`. Siatka ADR 0203 (-36, -17), EPSG:2180 bbox [703243 560383 705291 562431], kotwica 704267 561407, wysokość z NMT PL-EVRF2007-NH. TERYT powiatów 2014, gmin 2014042.
 - OSM podlaskie-261108, przecięcia S8 na szwie wejściowym E N [m] 705147.5 562431.0 / 705172.9 562431.0. Odcinki [m] S8=5608.6. Przykładowe ref/way S8/508942881 S8/311311937 S8/537816904. Sprawdź w grafie oba kierunki, dostępność dla ciężarówek i stan budowy.

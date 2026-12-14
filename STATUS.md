@@ -7515,3 +7515,7 @@ Dalej: Get-Content artifacts/codex-podlasie-plan-s25/drogi.csv
 ## Podlasie — karty
 60 kart, 107 miejscowości etapu 2b. Poprawiono kolejność na szwie S19.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## Podlasie — odbiór
+77 testów zielonych, kontrola godeł 175/175, raport gotowy.
+Dalej: Get-Content artifacts/codex-podlasie-karty2-s25/WYNIKI.md

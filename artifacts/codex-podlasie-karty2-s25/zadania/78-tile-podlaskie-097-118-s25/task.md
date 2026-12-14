@@ -6,7 +6,7 @@ Etap 1, priorytet 78 w kolejce kart (plan.csv nr 53). Przedłuż DK8 od podlaski
 - OSM podlaskie-261108, przecięcia DK8 na szwie wejściowym E N [m] 772026.4 632063.0. Odcinki [m] DK8=2060.2. Przykładowe ref/way DK8/614503163 DK8/1442022041 DK8/1442022040. Sprawdź w grafie oba kierunki, dostępność dla ciężarówek i stan budowy.
 - Drogi 7.9193 km. Liczba budynków wg planu — 187 (BDOT10k). Pomiar BDOT10k w granicach województwa daje 187 (WORKING_VALUE).
 - Zależności do odbioru — podlaskie-097-117. Szwy — W podlaskie-096-118 · E podlaskie-098-118 · S podlaskie-097-117 · N podlaskie-097-119.
-- GUGiK, NMT i orto 1:5000 (godła do sprawdzenia w WFS przed pobraniem) — N-34-095-A-c-4-3, N-34-095-A-c-4-4, N-34-095-C-a-2-1, N-34-095-C-a-2-2. BDOT10k GPKG wg powiatów powyżej.
+- GUGiK, NMT i orto 1:5000 (godła do sprawdzenia w WFS przed pobraniem) — N-34-95-A-c-4-3, N-34-95-A-c-4-4, N-34-95-C-a-2-1, N-34-95-C-a-2-2. BDOT10k GPKG wg powiatów powyżej.
 
 ## Miejscowości i zabudowa
 
