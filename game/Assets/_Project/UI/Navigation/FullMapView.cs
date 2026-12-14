@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using Game.Controls;
 using Game.Core.Navigation;
 using Game.UI.CabDisplays;
 using Game.UI.Layout;
@@ -79,6 +81,133 @@ namespace Game.UI.Navigation
         Vector2[] m_NameAt;
         byte[] m_NameN;
 
+        // WORKING_VALUE: map units, bounded even for long itineraries.
+        const int VisitHeight = 54;
+        readonly Text[] m_Rows = new Text[5];
+        readonly List<string> m_Visits = new List<string>();
+        VisitButton m_VisitButton;
+        Text m_VisitTitle;
+        Button m_Back;
+        GameObject m_Previous, m_First;
+        NavTrip m_SourceTrip;
+        int m_SourceLeg = -1, m_CurrentVisit = -1, m_FirstVisit, m_Capacity;
+
+        public bool VisitsCollapsed { get; private set; }
+
+        public void SetVisitsCollapsed(bool collapsed)
+        {
+            VisitsCollapsed = collapsed;
+            PaintVisits();
+        }
+
+        // Accept an ordered snapshot and a zero-based visit index. No cursor ownership in UI.
+        public void SetVisits(IEnumerable<string> segments, int visitIndex, Func<string, string> nameOf = null)
+        {
+            m_SourceTrip = m_Nav.Trip;
+            m_SourceLeg = m_SourceTrip?.Current ?? -1;
+            m_Visits.Clear();
+            if (segments != null)
+                foreach (string id in TownPassage.Visits(segments))
+                {
+                    string label = nameOf?.Invoke(id);
+                    m_Visits.Add(string.IsNullOrWhiteSpace(label) ? id : label);
+                }
+            m_CurrentVisit = visitIndex >= 0 && visitIndex < m_Visits.Count ? visitIndex : -1;
+            CentreVisits();
+        }
+
+        void SyncVisits()
+        {
+            var trip = m_Nav.Trip;
+            int leg = trip?.Current ?? -1;
+            if (trip == m_SourceTrip && leg == m_SourceLeg) return;
+            // Until town boundaries are supplied, use the trip's region IDs in travel order.
+            var ids = trip == null ? Array.Empty<string>() : Array.ConvertAll(trip.Legs, l => l.RegionId);
+            int index = -1;
+            if (leg >= 0 && !string.IsNullOrEmpty(ids[leg]))
+                foreach (var _ in TownPassage.Visits(new ArraySegment<string>(ids, 0, leg + 1))) index++;
+            SetVisits(ids, index);
+        }
+
+        void CentreVisits()
+        {
+            m_FirstVisit = Mathf.Clamp(m_CurrentVisit - m_Capacity / 2, 0, Mathf.Max(0, m_Visits.Count - m_Capacity));
+            PaintVisits();
+        }
+
+        internal bool ScrollVisits(int step)
+        {
+            if (VisitsCollapsed || m_Capacity == 0) return false;
+            int next = Mathf.Clamp(m_FirstVisit + step, 0, Mathf.Max(0, m_Visits.Count - m_Capacity));
+            if (next == m_FirstVisit) return false;
+            m_FirstVisit = next;
+            PaintVisits();
+            return true;
+        }
+
+        void BuildVisits()
+        {
+            var rt = NewRect("Visits", m_SafeRt);
+            rt.anchorMin = rt.anchorMax = rt.pivot = Vector2.up;
+            rt.anchoredPosition = new Vector2(Margin, -Margin - 276f);
+            var bg = rt.gameObject.AddComponent<Image>();
+            bg.color = UiPalette.Panel;
+            m_VisitButton = rt.gameObject.AddComponent<VisitButton>();
+            m_VisitButton.owner = this;
+            m_VisitButton.targetGraphic = bg;
+            m_VisitButton.onClick.AddListener(() => SetVisitsCollapsed(!VisitsCollapsed));
+            UiFocus.Decorate(m_VisitButton, Close);
+            Text Line(string id, int n)
+            {
+                var t = Label(rt, id, "", 26, TextAnchor.MiddleLeft, UiPalette.Ink);
+                t.supportRichText = false;
+                t.resizeTextForBestFit = true;
+                t.resizeTextMinSize = 21;
+                t.resizeTextMaxSize = 26;
+                var r = t.rectTransform;
+                r.anchorMin = r.anchorMax = r.pivot = Vector2.up;
+                r.anchoredPosition = new Vector2(18, -n * VisitHeight);
+                r.sizeDelta = new Vector2(444, VisitHeight);
+                return t;
+            }
+            m_VisitTitle = Line("VisitProgress", 0);
+            for (int i = 0; i < m_Rows.Length; i++) m_Rows[i] = Line("Visit" + i, i + 1);
+            m_VisitButton.gameObject.SetActive(false);
+        }
+
+        void PaintVisits()
+        {
+            int count = m_Visits.Count;
+            m_VisitButton.gameObject.SetActive(count > 0);
+            int shown = VisitsCollapsed ? 0 : Mathf.Min(count, m_Capacity);
+            ((RectTransform)m_VisitButton.transform).sizeDelta = new Vector2(480, VisitHeight * (shown + 1));
+            string progress = m_CurrentVisit < 0 ? "–" : (m_CurrentVisit + 1).ToString();
+            m_VisitTitle.text = $"Wizyty   {progress} / {count}       {(shown > 0 ? "Zwiń" : "Rozwiń")}";
+            for (int i = 0; i < m_Rows.Length; i++)
+            {
+                var row = m_Rows[i];
+                row.gameObject.SetActive(i < shown);
+                if (i >= shown) continue;
+                int index = m_FirstVisit + i;
+                bool here = index == m_CurrentVisit;
+                row.color = here ? UiPalette.Accent : UiPalette.Ink;
+                row.text = $"{index + 1}.   {m_Visits[index]}" + (here ? "   • teraz" : "");
+            }
+        }
+
+        GameObject FirstControl => m_VisitButton.gameObject.activeSelf ? m_VisitButton.gameObject : m_Back.gameObject;
+
+        void ReleaseFocus()
+        {
+            var es = EventSystem.current;
+            bool top = UiFocus.IsTop(this);
+            UiFocus.Pop(this, false);
+            if (!top || es == null) return;
+            es.firstSelectedGameObject = m_First;
+            es.SetSelectedGameObject(m_Previous != null && m_Previous.activeInHierarchy ? m_Previous : null);
+            m_Previous = m_First = null;
+        }
+
         public DisplayCanvas MapCanvas => m_Canvas;
         public Vector2 Centre => m_Centre;
         public float Zoom => m_Zoom;
@@ -121,7 +250,8 @@ namespace Game.UI.Navigation
             gest.owner = this;
 
             // Top left: back. Top right: zoom + recentre. Bottom: destination panel.
-            Btn(m_SafeRt, "Back", new Vector2(0f, 1f), new Vector2(Margin, -Margin - 80f), new Vector2(190f, 80f), NavText.Back, 28, k_Button, Close, out _);
+            BuildVisits();
+            m_Back = Btn(m_SafeRt, "Back", new Vector2(0f, 1f), new Vector2(Margin, -Margin - 80f), new Vector2(190f, 80f), NavText.Back, 28, k_Button, Close, out _);
             Btn(m_SafeRt, "ZoomIn", new Vector2(1f, 1f), new Vector2(-Margin - 88f, -Margin - 88f), new Vector2(88f, 88f), NavText.ZoomIn, 40, k_Button, () => ZoomBy(1.6f), out _);
             Btn(m_SafeRt, "ZoomOut", new Vector2(1f, 1f), new Vector2(-Margin - 88f, -Margin - 184f), new Vector2(88f, 88f), NavText.ZoomOut, 40, k_Button, () => ZoomBy(1f / 1.6f), out _);
             Btn(m_SafeRt, "Recenter", new Vector2(1f, 1f), new Vector2(-Margin - 132f, -Margin - 280f), new Vector2(132f, 80f), NavText.Recenter, 24, k_Button, Recenter, out _);
@@ -166,7 +296,9 @@ namespace Game.UI.Navigation
 
         public void Open()
         {
-            if (m_Nav == null || !m_Nav.Ready) return;
+            if (m_Visible || m_Nav == null || !m_Nav.Ready) return;
+            m_Previous = EventSystem.current?.currentSelectedGameObject;
+            m_First = EventSystem.current?.firstSelectedGameObject;
             s_Open = this;
             SetVisible(true);
             m_Nav.RefreshTripChoices?.Invoke();
@@ -184,11 +316,13 @@ namespace Game.UI.Navigation
             m_Zoom = DefaultZoom();
             m_StateKey = int.MinValue;
             Relayout();
+            UiFocus.Push(this, FirstControl, true);
             Debug.Log("[NAV] map open (simulation paused)");
         }
 
         public void Close()
         {
+            if (m_Visible) ReleaseFocus();
             SetVisible(false);
             m_Nav?.StopTripChoiceRefresh?.Invoke();
             if (m_Paused)
@@ -203,7 +337,11 @@ namespace Game.UI.Navigation
         }
 
         void OnEnable() => Font.textureRebuilt += OnFontRebuilt;
-        void OnDisable() => Font.textureRebuilt -= OnFontRebuilt;
+        void OnDisable()
+        {
+            Font.textureRebuilt -= OnFontRebuilt;
+            if (m_Visible) Close();
+        }
 
         void OnFontRebuilt(Font f)
         {
@@ -342,6 +480,8 @@ namespace Game.UI.Navigation
         {
             if (!m_Visible) return;
             int key = StateKey();
+            SyncVisits();
+            UiFocus.RestoreIfLost(this, FirstControl);
             bool resized = m_View.Refresh();
             if (resized) EnsureCanvas();
             if (resized || key != m_StateKey || m_DisplayedTripIds != m_Nav.TripIds || m_DisplayedPath != m_Nav.Path)
@@ -449,6 +589,13 @@ namespace Game.UI.Navigation
             float extra = timed ? Mathf.Ceil(m_TimedHgv.preferredHeight) + 12f : 0f;
             warning.sizeDelta = new Vector2(pw - 2f * Margin, extra);
             prt.sizeDelta = new Vector2(pw, PanelH + extra);
+            int capacity = Mathf.Clamp(Mathf.FloorToInt((safe.y - 3 * Margin - 276f - PanelH - extra) / VisitHeight) - 1, 0, m_Rows.Length);
+            if (capacity != m_Capacity)
+            {
+                m_Capacity = capacity;
+                CentreVisits();
+            }
+            SyncVisits();
             var trt = (RectTransform)m_Title.transform;
             trt.anchorMin = trt.anchorMax = new Vector2(0f, 1f); trt.pivot = new Vector2(0f, 1f);
             trt.anchoredPosition = new Vector2(Margin, -18f - extra); trt.sizeDelta = new Vector2(textW, 44f);
@@ -731,7 +878,7 @@ namespace Game.UI.Navigation
 
         /// <param name="corner">Anchor and pivot (0/1 per axis); <paramref name="pos"/> = offset of the button's lower-left
         /// corner from that anchor... expressed as anchoredPosition with pivot (0,0).</param>
-        static Button Btn(Transform parent, string name, Vector2 corner, Vector2 pos, Vector2 size, string text, int fontSize, Color bg,
+        Button Btn(Transform parent, string name, Vector2 corner, Vector2 pos, Vector2 size, string text, int fontSize, Color bg,
             UnityEngine.Events.UnityAction onClick, out Text label)
         {
             var rt = NewRect(name, parent);
@@ -742,9 +889,28 @@ namespace Game.UI.Navigation
             b.targetGraphic = img;
             var cb = b.colors; cb.highlightedColor = Color.white; cb.pressedColor = new Color(0.8f, 0.8f, 0.8f, 1f); cb.selectedColor = Color.white; b.colors = cb;
             b.onClick.AddListener(onClick);
+            UiFocus.Decorate(b, Close);
             label = Label(rt, "Label", text, fontSize, TextAnchor.MiddleCenter, k_Text);
             Stretch((RectTransform)label.transform);
             return b;
+        }
+    }
+
+    // Let uGUI handle d-pad/stick repeat and move focus out at the ends of the list.
+    public sealed class VisitButton : Button, IScrollHandler
+    {
+        internal FullMapView owner;
+
+        public override void OnMove(AxisEventData e)
+        {
+            int step = e.moveDir == MoveDirection.Down ? 1 : e.moveDir == MoveDirection.Up ? -1 : 0;
+            if (step != 0 && owner.ScrollVisits(step)) e.Use();
+            else base.OnMove(e);
+        }
+
+        public void OnScroll(PointerEventData e)
+        {
+            if (e.scrollDelta.y != 0) owner.ScrollVisits(e.scrollDelta.y > 0 ? -1 : 1);
         }
     }
 
