@@ -7510,3 +7510,6 @@ Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-regi
 
 Podlasie 01–20: rejestr i test siatki, 1 passed. Karta 16 ma dwa powiaty.
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m tools.worldgen.gugik_index --help
+
+Podlasie 20/20: 39 NMT + 38 ORTO, 0 NoData. BDOT i LoD 2002/2003, indeksy offline, SHA-256.
+Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-104-096 -CheckOnly
