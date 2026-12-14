@@ -7613,3 +7613,7 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/zadania/*.md | Select-Strin
 ### codex-game-triage19-s25 · odbiór
 48 rozłącznych ścieżek, 12 kart startowych i 3 zależne. Raport i karty w katalogu dowodów.
 Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
+
+### codex-g19-marza-s25 · B-424
+Dodano OfferMargin na bazie FuelQuote. Brak estymaty zachowuje zapłatę.
+Dalej: Get-Content game/Assets/_Project/Gameplay/DeliveryLedger.cs
