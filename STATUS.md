@@ -7581,3 +7581,6 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 
 ## ADR 0430 podlaskie-101-077
 Izolacja i SHA 12 wejść. Dalej wgpy.cmd tools/worldgen/ingest.py --region podlaskie-101-077
+
+## ADR 0430 podlaskie-101-077
+Ingest exit 1 accepted offline index. Dalej wgpy.cmd tools/worldgen/build_region.py --region podlaskie-101-077 --offline-index
