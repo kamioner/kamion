@@ -7540,3 +7540,5 @@ B-401 | NavTripTests.RepeatedTileProgress pokrywa ABCDBE, brak próby ABCDEAB. T
 Dalej po dodaniu modułu: Add-Type -Path game/Assets/_Project/World/Runtime/Streaming/LapCursor.cs
 B-401 | LapCursor offline: przyjęto 7 wizyt, duplikaty bez przesunięcia. Po powrocie oczekiwane S8.
 Dalej: git diff --check -- game/Assets/_Project/Tests/EditMode/Wave18LapCursorTests.cs
+B-401 | 4 testy EditMode, osobno duplikat na domknięciu i końcu.
+Dalej po PHONE_RUN i rezerwacji heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
