@@ -7621,3 +7621,13 @@ Dalej: Get-ChildItem artifacts/codex-podlasie-karty3-s25/zadania/*/task.md | Mea
 ### codex-podlasie-karty3-s25 — odbiór dokumentacji
 160 unikalnych pól, 80/80 odnośników, 305/305 godeł zgodnych z CSV. ADR przydziela lider.
 Dalej: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md
+
+- codex-ui-projekt-s25 — inwentarz widoków. Dalej: `Get-Content docs/design/UI-INWENTARZ.md`.
+
+- codex-ui-projekt-s25 — cztery palety i własne symbole SVG, kontrasty AA. Dalej: `node tools/ui/mockups/check.mjs`.
+
+- codex-ui-projekt-s25 — makiety HTML i renderer Edge z kontrolą przepełnień. Dalej: `node tools/ui/mockups/render.mjs ../../../artifacts/codex-ui-projekt-s25 > ../../../artifacts/codex-ui-projekt-s25/kontrasty.csv`.
+
+- codex-ui-projekt-s25 — odbiór plansz PC i wariantu telefonu, uzupełnienie S23. Dalej: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- codex-ui-projekt-s25 — specyfikacja, 18 kart i raport, 77 testów GIS zaliczonych. Dalej: `Invoke-Item ../../../artifacts/codex-ui-projekt-s25/porownanie.png`.
