@@ -7553,3 +7553,5 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 - 2026-12-14 podlaskie-103-086 ADR 0401 QA 0 kolizji, 1 próbka bez nawierzchni, 75 pass 2 skip. Dalej wgpy.cmd scripts/export-route.py --region podlaskie-103-086 dla odwrotnej pary w stagingu
 
 - 2026-12-14 podlaskie-103-086 ADR 0401 ADR 0401, dwa kierunki i dwa tiery bez przeszkód, dodatkowe 2 testy OK. Dalej git diff --stat 397ff97bf HEAD
+
+- 2026-12-14 podlaskie-103-086 ADR 0401 WYNIKI i dowody skopiowane, Win64 oczekuje na uzgodnienie. Lider git diff --stat 397ff97bf ea93bc730
