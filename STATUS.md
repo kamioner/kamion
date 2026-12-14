@@ -7594,3 +7594,5 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 [tile-podlaskie-064-082-s25] QA GIS 175 BDOT i 11 OSM, S8 bez kolizji. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 
 [tile-podlaskie-064-082-s25] Testy 75 OK 2 skip. Dalej wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-064-082-s25\seams.py
+
+[tile-podlaskie-064-082-s25] ADR 0420 i kontrola źródłowa 16 przecięć. Dalej git diff --stat 6038372a4 HEAD
