@@ -7532,3 +7532,6 @@ Lider przed integracją: git diff main...codex-b1025-s25 --stat
 
 Grupa 5 — sprawdzono reguły i zakres źródeł. Bez Unity.
 Dalej: Get-ChildItem Data/raw/osm
+
+BDOT ADMS/BUBD i SIMC, wyciąg dróg OSM dla 5 miejscowości.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/research-podlasie-miasteczka5-s25/wm.py
