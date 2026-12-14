@@ -25,6 +25,48 @@ namespace Game.UI.Navigation
         public const float RestrH = 58f;
         static readonly Color k_Frame = new Color(0.06f, 0.065f, 0.07f, 0.95f);
 
+        // Bind once per plan, outside the refresh loop. RoutePlanner can reuse a path in place.
+        RoutePath m_TownPath;
+        Vector2[] m_TownPoints;
+        string[] m_TownLabels;
+
+        /// <summary>One stable town ID per polyline segment, null outside. Pass null to detach.</summary>
+        public void BindTownPassages(RoutePath path, string[] ids, System.Func<string, string> displayName)
+        {
+            m_TownPath = null;
+            m_TownLabels = null;
+            m_TownPoints = null;
+            m_T = float.MaxValue;
+            if (path == null || ids == null || displayName == null || ids.Length != path.Count - 1) return;
+
+            var labels = new string[ids.Length];
+            int i = 0;
+            foreach (string id in TownPassage.Visits(ids))
+            {
+                while (i < ids.Length && string.IsNullOrEmpty(ids[i])) i++;
+                string name = displayName(id);
+                if (string.IsNullOrWhiteSpace(name)) name = null;
+                while (i < ids.Length && ids[i] == id) labels[i++] = name;
+            }
+            m_TownPoints = new Vector2[path.Count];
+            System.Array.Copy(path.Points, m_TownPoints, path.Count);
+            m_TownLabels = labels;
+            m_TownPath = path;
+        }
+
+        public string ActiveVillage(RoutePath path, in NavGuidance guidance, bool extended)
+        {
+            int i = guidance.Segment;
+            if (!extended || !guidance.HasRoute || !guidance.OnRoute || guidance.Arrived ||
+                path == null || path != m_TownPath || path.Count != m_TownPoints.Length ||
+                i < 0 || i >= m_TownLabels.Length || path.Points[i] != m_TownPoints[i] ||
+                path.Points[i + 1] != m_TownPoints[i + 1]) return null;
+            return m_TownLabels[i];
+        }
+
+        public static Rect VillageBounds(float width, float height) =>
+            new Rect(8f, height - StreetH, width - 16f, StreetH);
+
         NavigationService m_Nav;
         DrivingHud m_Hud;
         UnityEngine.Canvas m_HudCanvas;
@@ -195,7 +237,14 @@ namespace Game.UI.Navigation
             // Street strip.
             d.Rect(0f, H - StreetH, W, StreetH, pal.Bar);
             string street = m_Nav.NameOf(m_Nav.CurrentStreet);
-            if (street.Length > 0) NavDraw.FitText(d, m_Fit, NavLayout.Abbreviate(street), W * 0.5f, H - 11f, 19f, W - 16f, pal.BarText, DisplayCanvas.Align.Center);
+            string village = ActiveVillage(path, g, m_Hud.Layout.Desktop && m_Hud.DesktopVisibility.Extended);
+            if (village != null)
+            {
+                Rect label = VillageBounds(W, H);
+                NavDraw.FitText(d, m_Fit, village, label.center.x, label.yMax - 11f, 19f,
+                    label.width, pal.BarText, DisplayCanvas.Align.Center);
+            }
+            else if (street.Length > 0) NavDraw.FitText(d, m_Fit, NavLayout.Abbreviate(street), W * 0.5f, H - 11f, 19f, W - 16f, pal.BarText, DisplayCanvas.Align.Center);
 
             if (route) Banner(d, g, path, W, laneBar, pal);
             if (noReturn)

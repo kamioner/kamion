@@ -7620,3 +7620,6 @@ Dalej po PHONE_RUN i slocie heavy: pwsh scripts/visual-qa.ps1 -Scene Boot -Tier 
 
 High Boot przed, obejrzano 8 PNG, brak GPS w Boot. Unity utworzyło nieśledzone meta, zachowane.
 Dalej: Get-Content game/Assets/_Project/UI/Navigation/MiniMapView.cs
+
+Pasek rozszerzony pobiera nazwę z wizyty, sprawdza segment po przeliczeniu trasy. Wymaga dostawcy ID i nazw.
+Dalej: git diff --check
