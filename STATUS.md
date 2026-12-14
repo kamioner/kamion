@@ -7580,3 +7580,4 @@ Kontrola 80 kart bez kolizji. Raport i ograniczenia w WYNIKI.md.
 Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md
 ; tile-podlaskie-099-075-s25 — Prywatny staging, 12 SHA OK, NMT 2025; Dalej: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-099-075
 ; tile-podlaskie-099-075-s25 — Ingest 1, zaakceptowany indeks offline; Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-099-075 --offline-index
+; tile-podlaskie-099-075-s25 — Region zbudowany offline w 98,53 s; Dalej: Get-Content Data/Regions/podlaskie-099-075/roads.graph.json
