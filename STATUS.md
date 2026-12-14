@@ -7583,3 +7583,4 @@ WIP 0415 — build_region 119/134, 401 obiektów. Dalej: Get-Content Data/Region
 WIP 0415 — trasa E-S, 8 punktów QA. Dalej po zajęciu heavy: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-066-085 --check-route
 WIP 0415 — obie trasy OK, świat 996,7 s, 77 testów OK. Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-066-085 --out route_obstacles.json
 WIP 0415 — 1416 uzupełniony, ring_powiaty_missing pusty, 0 kolizji E-S. Dalej: Get-Content artifacts/tile-podlaskie-066-085-s25/audit.log
+WIP 0415 — GIS 77/77, raport C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-066-085-s25/WYNIKI.md. Po dostarczeniu 067-085 w stagingu: wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-066-085,podlaskie-067-085
