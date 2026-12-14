@@ -7613,3 +7613,7 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/zadania/*.md | Select-Strin
 ### codex-game-triage19-s25 · odbiór
 48 rozłącznych ścieżek, 12 kart startowych i 3 zależne. Raport i karty w katalogu dowodów.
 Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
+
+### codex-g19-odnoga-s25 · B-417
+Potwierdzono B-402 i B-403, brak komponentu B-417.
+Dalej: Get-Content game/Assets/_Project/World/Runtime/Streaming/BranchDemand.cs
