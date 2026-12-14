@@ -7663,3 +7663,6 @@ Ponowny pomiar na 630a7da82 po aktualizacji z main — 77/77 testów GIS zaliczo
 
 podlaskie-075-125 ADR 0493 — Staging prywatny, 12 SHA zgodnych, NMT 2025, orto 2024
 Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B tools/worldgen/ingest.py --region podlaskie-075-125
+
+podlaskie-075-125 ADR 0493 — Ingest offline i build_region 79,47 s, 945 budynków
+Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B tools/worldgen/qa_report.py --region podlaskie-075-125
