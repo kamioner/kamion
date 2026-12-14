@@ -7657,3 +7657,6 @@ Dalej: rg fab_drainage tools/worldgen/streetscape/fab_details.py
 
 Promienie s1998 i s2119 trafiają fab_drainage. Import pomija opcjonalne włazy bez zatwierdzonego atlasu. Test EditMode obejmuje oba stany.
 Dalej: pwsh artifacts/qa25/unity.ps1
+
+78/78 pytest, 8 szwów, 51 dróg, 0 FAIL, uwaga w1353329165 na serwisówce. Dowody tests.log i seams.md.
+Dalej: pwsh artifacts/qa25/unity.ps1
