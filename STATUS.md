@@ -7621,3 +7621,7 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd t
 ## ADR 0447 · podlaskie-095-066
 build_region offline 86,44 s po accepted offline index
 Następnie: Get-Content Data/Regions/podlaskie-095-066/roads.graph.json
+
+## ADR 0447 · podlaskie-095-066
+ADR 0447, S19 access=no, 90 budynków i kontrola orto
+Następnie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
