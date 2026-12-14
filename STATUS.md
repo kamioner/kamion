@@ -7541,3 +7541,5 @@ B-413 | SprayTail i 4 testy EditMode. Rampa 0,25 s WORKING_VALUE.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-413 | Budżety GIS 77/77 w 99,57 s.
 Następnie po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g18-rozbryzg-s25
+B-413 | EditMode 4/4 dla SprayTail, pełny 2013 PASS, 189 skipped, 2 FAIL poza kartą. Raport i XML skopiowane pod obiema nazwami.
+Lider: git diff 02cd1369e^..HEAD -- game/Assets/_Project/Audio game/Assets/_Project/Tests/EditMode
