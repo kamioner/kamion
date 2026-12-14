@@ -93,6 +93,33 @@ def test_raw_path_end(tmp_path, suffix):
         assert result.returncode == 0, result.stderr
 
 
+@pytest.mark.parametrize("declared", ["test", "monki", None])
+def test_nmt_fallback_region(tmp_path, declared):
+    prepare_plan(tmp_path)
+    region = tmp_path / "Data/Regions/test"
+    region.mkdir(parents=True)
+    manifest = "gugik-nmt-test-gap-fill"
+    (region / "sources.authored.json").write_text(json.dumps({"pins": {"nmt_fallback_manifest": manifest}}))
+    rel = "Data/raw/gugik/fill.bin"
+    (tmp_path / rel).parent.mkdir()
+    (tmp_path / rel).write_bytes(b"F")
+    record = dict(local_path=rel, sha256=hashlib.sha256(b"F").hexdigest(), size_bytes=1)
+    data = {"product": "NMT", "files": [record]}
+    if declared is not None:
+        data["region"] = declared
+    (tmp_path / "Data/SourceManifests" / f"{manifest}.json").write_text(json.dumps(data))
+
+    result = check_plan(tmp_path)
+    if declared == "test":
+        assert result.returncode == 0, result.stderr
+        summary = json.loads(result.stdout)
+        assert (summary["Files"], summary["Bytes"]) == (2, 2)
+    else:
+        assert result.returncode != 0
+        assert "oczekiwano region=test" in result.stderr
+        assert f"odczytano region={declared or '<brak>'}" in result.stderr
+
+
 def prepare_plan(tmp_path, sizes=(1, 1), valid_sha=True):
     (tmp_path / "approved.csv").write_text("region,teryt,paczka\ntest,2002,bdot10k\n")
     scripts = tmp_path / "scripts"
