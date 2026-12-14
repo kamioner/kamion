@@ -7529,3 +7529,7 @@ B-1025 | Scalono main, oba testy niezależnie sprawdzają zachowanie CSV.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-1025 | PASS po 7018c3a36, 126 testów w 131,56 s, w tym cztery zestawy budżetowe. Dowód w artifacts/codex-b1025-s25/pytest-merge.txt.
 Lider przed integracją: git diff main...codex-b1025-s25 --stat
+
+## codex-game-triage18-s25 · 14.12.2026
+Przygotowano 15 kart B-401–415 z S23. Następnie kontrola list zapisu i raport.
+Następny krok — git grep -h '^- .*game/Assets' -- artifacts/codex-game-triage18-s25/zadania
