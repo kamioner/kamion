@@ -7516,3 +7516,6 @@ Następnie: Get-Content research/podlasie/suwalki/attribution.csv
 
 Suwałki S25 — mapa OSM, ograniczenia i 9 adresów. Skorygowano etykiety po podglądzie PNG.
 Następnie: Import-Csv research/podlasie/suwalki/osm.csv | Group-Object maxweight
+
+Suwałki S25 — 25 zdjęć, typologia, raport i mapa. 77 testów zielonych. Do kontroli wjazdy 1/4/5.
+Następnie: Get-Content research/podlasie/suwalki/WYNIKI.md -Encoding utf8
