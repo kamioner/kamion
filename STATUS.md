@@ -7668,3 +7668,5 @@ Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner code
 Dalej: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Tier High -Lighting clear
 Win64 kompiluje, DrivingLab brak danych pojazdu w podglądzie
 Dalej: pwsh scripts/visual-qa.ps1 -Scene Boot -Tier High -BuildTarget Win64
+Boot High przed 8 PNG, obie pogody wizualnie identyczne
+Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
