@@ -13,3 +13,18 @@ def test_podlasie_first_twenty():
         assert tile.origin == (x + 1024, y + 1024)
         assert tile.teryt_powiat == ("2002" if card < 16 else "2003")
         assert tile.teryt_powiat_extra == (("2002",) if card == 16 else ())
+
+
+def test_podlasie_offline_coverage():
+    from pyproj import Transformer
+    from tools.worldgen.powiaty import powiaty_for_bbox, ring_bbox
+    from tools.worldgen.regions import authored_sources
+
+    transform = Transformer.from_crs(2180, 4326, always_xy=True)
+    for k, tile in REGIONS.items():
+        if not k.startswith("podlaskie-") or "osm_bbox_wgs84" not in authored_sources(k):
+            continue
+        assert powiaty_for_bbox(tile.bbox) == tile.powiaty
+        left, bottom, right, top = authored_sources(k)["osm_bbox_wgs84"]
+        x, y, u, v = transform.transform_bounds(*ring_bbox(tile.origin))
+        assert left <= x and bottom <= y and right >= u and top >= v

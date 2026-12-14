@@ -7513,3 +7513,6 @@ Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 
 Podlasie 20/20: 39 NMT + 38 ORTO, 0 NoData. BDOT i LoD 2002/2003, indeksy offline, SHA-256.
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-104-096 -CheckOnly
+
+Podlasie: uzupełnienie PRG z WFS i zakres OSM z ring_bbox, test rejestru i pokrycia 2 passed.
+Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-103-086 -CheckOnly

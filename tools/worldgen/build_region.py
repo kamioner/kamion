@@ -300,7 +300,8 @@ def main() -> None:
 
     # --- OSM layers
     print("[build] OSM layers")
-    layers = osm_extract.load_layers()
+    osm_bbox = regions.authored_sources(region.id).get("osm_bbox_wgs84")
+    layers = osm_extract.load_layers(osm_bbox) if osm_bbox else osm_extract.load_layers()
 
     # --- BDOT10k
     bdot_zip = manifest_files(f"gugik-bdot10k-{t}")[0]
