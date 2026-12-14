@@ -7622,3 +7622,6 @@ Dalej do pomiaru bazowego: git restore --source=101339fbc -- game/Assets/_Projec
 
 B-437 · Budżety 77/77. Dodano próby LapCursor, zmiany kierunku, fokusu, zwijania i kontrastu. Do renderów bazowych oba pliki czasowo w stanie 101339fbc.
 Po ujęciach bazowych: git restore --source=HEAD -- game/Assets/_Project/Tests/PlayMode/Wave19MapVisitsTests.cs game/Assets/_Project/UI/Navigation/FullMapView.cs
+
+B-437 · Win64 4/4, pełny PlayMode 360/434 → 362/436, te same 33 błędy. High clear i overcast 8/8 par zgodnych. Raport w artifacts/codex-g19-wizyty-s25/WYNIKI.md.
+Dalej dla lidera: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g19-wizyty-s25\WYNIKI.md -Encoding utf8
