@@ -7538,3 +7538,6 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 
 podlaskie-104-087 — Main aktualny, staging i 12 SHA sprawdzone
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-104-087 --offline-index
+
+podlaskie-104-087 — Ingest offline, 39 węzłów, 40 krawędzi, 97 budynków
+Następnie: Get-Content Data/Regions/podlaskie-104-087/roads.graph.json
