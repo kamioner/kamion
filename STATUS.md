@@ -7581,3 +7581,6 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 
 ### tile-podlaskie-067-085-s25 · 12 wejść SHA sprawdzonych, prywatny staging
 Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-067-085
+
+### tile-podlaskie-067-085-s25 · ingest 1 accepted offline index
+Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-067-085 --offline-index
