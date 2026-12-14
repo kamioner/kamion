@@ -7568,3 +7568,6 @@ Dalej: wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-105-094,podlaskie-1
 
 podlaskie-102-084 | Staging prywatny i SHA OK
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-102-084 --offline-index
+
+podlaskie-102-084 | Ingest offline i build_region
+Dalej: Get-Content Data/Regions/podlaskie-102-084/region.yaml
