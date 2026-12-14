@@ -7619,3 +7619,6 @@ Dalej: rg -n Collider game/Assets/_Project/World/Import
 
 Maczka. sign_post.col 1 m × sz=2,76. Importer wydłużał do 7,176 m. Naprawa i test EditMode, pozostawiony filtr d8bfc6bc6.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-petla-maczka-s25/probe.py
+
+Maczka. Profil GLB i test wyizolowanej metody C# PASS. Szczyt kolidera +1,401 → -3,013 m względem pokładu. S8: 4852 klatki w 120 s, równolegle 3 world.log.
+Dalej po heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
