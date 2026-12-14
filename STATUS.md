@@ -7625,3 +7625,7 @@ Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/NavStreamFollowTests.cs
 ### codex-g19-odnoga-s25 · B-417
 Dodano pięć prób PlayMode na makiecie trzech kafli.
 Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+
+### codex-g19-odnoga-s25 · B-417
+Budżety GIS 77/77 w 114,05 s.
+Dalej: Test-Path C:\Users\matma\Documents\Claude\kamion\artifacts\locks\PHONE_RUN
