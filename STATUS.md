@@ -7541,3 +7541,6 @@ Dalej w prywatnym katalogu roboczym: & $wg -B tools/worldgen/build_region.py --r
 
 0397 | build_region offline 209,21 s, 10 węzłów, 7 krawędzi, 13 budynków, Z 150,28 m. Produkty ciężkie w artifacts/tile-podlaskie-104-089-s25/stage.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-089-s25
+
+0397 | Punkty E, S, włączenie N i drogi lokalne. Pierwszy check-route przerwany przed grafem przez brak lod_policy.json w stagingu.
+Dalej: git archive -o artifacts/tile-podlaskie-104-089-s25/base.tar HEAD art-source Data/Regions Data/Streaming docs/reports/map/candidates.json
