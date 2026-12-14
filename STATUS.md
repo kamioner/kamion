@@ -7621,3 +7621,7 @@ Dalej: Get-Content game/Assets/_Project/World/Runtime/Streaming/BranchDemand.cs
 ### codex-g19-odnoga-s25 · B-417
 Dodano BranchCrossing i ochronę żądań do zejścia osi.
 Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/NavStreamFollowTests.cs
+
+### codex-g19-odnoga-s25 · B-417
+Dodano pięć prób PlayMode na makiecie trzech kafli.
+Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
