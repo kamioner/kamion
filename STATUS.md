@@ -7594,3 +7594,5 @@ tile-podlaskie-101-079-s25 | Budowa świata kontekstowego, log world | Dalej: $r
 tile-podlaskie-101-079-s25 | Eksport trasy N-S | Dalej: $rid='podlaskie-101-079'; & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region $rid
 
 tile-podlaskie-101-079-s25 | QA GIS i budżety 75 OK 2 pominięte | Dalej: $rid='podlaskie-101-079'; Get-Content Data/Regions/$rid/generated/road_consistency_qa.json
+
+tile-podlaskie-101-079-s25 | Audyt OSM BDOT i 31 przecięć granic | Dalej: $rid='podlaskie-101-079'; Get-Content Data/Regions/$rid/region.yaml
