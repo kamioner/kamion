@@ -7650,3 +7650,5 @@ Fala 20 · 60 unikalnych ścieżek, 0 kolizji z 58 kartami, GIS 77/77. Raport i 
 Dalej: Get-Content -Encoding utf8 artifacts/codex-game-triage20-s25/WYNIKI.md
 B-508 | D102 sprawdzone. DeliveryLedger nie ma czasu operacji, test zegara nie porównuje sald.
 Dalej: Get-Content game/Assets/_Project/Gameplay/DeliveryLedger.cs
+B-508 | Reguła i 4 próby w pamięci. WORKING_VALUE brak korekty daje +3,02 PLN w dniu 2.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g20-bilans-s25
