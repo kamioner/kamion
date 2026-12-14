@@ -7537,3 +7537,5 @@ B-1027 | PASS 128 testów w 157,15 s wraz z budżetami. Dowody w artifacts/codex
 Lider: git diff a35ab4b80~1..codex-b1027-s25
 
 tile-podlaskie-105-090-s25 — staging SHA. Dalej: $ wgpy.cmd tools/worldgen/build_region.py --region podlaskie-105-090 --offline-index
+
+tile-podlaskie-105-090-s25 — build_region 211 budynków. Dalej: $ Get-Content Data/Regions/podlaskie-105-090/roads.graph.json
