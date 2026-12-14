@@ -7643,3 +7643,6 @@ Dalej pod slotem heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Wi
 
 B-438: 2/2 PASS po poprawce. Obejrzano PNG. Dodano ramkę powrotu, kopię listy i sprawdzenie otwarcia.
 Dalej pod slotem heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+B-438: PlayMode 2/2 PASS, 372/446 ogółem, 33 błędy poza kartą. 10 PNG mapy.
+Dalej pod slotem heavy: pwsh scripts/visual-qa.ps1 -Scene Boot -Tier High -Pc -Width 1920 -Height 1080 -Lighting clear
