@@ -1,0 +1,66 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0401, OSM DK19, parametry kamer WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dk19_568575",
+      "pos_en": [
+        687.26,
+        1011.01
+      ],
+      "heading_deg": 30.03,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Szew północny"
+    },
+    {
+      "id": "dk19_568151",
+      "pos_en": [
+        432.21,
+        586.76
+      ],
+      "heading_deg": 30.87,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Włączenie od północnego zachodu"
+    },
+    {
+      "id": "dk19_567504",
+      "pos_en": [
+        180.34,
+        -59.88
+      ],
+      "heading_deg": 34.1,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Włączenie od wschodu"
+    },
+    {
+      "id": "dk19_567212",
+      "pos_en": [
+        -18.72,
+        -351.24
+      ],
+      "heading_deg": 34.44,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Dojazd od zachodu"
+    },
+    {
+      "id": "dk19_566527",
+      "pos_en": [
+        -471.17,
+        -1011.62
+      ],
+      "heading_deg": 214.37,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Szew południowy"
+    }
+  ]
+}
