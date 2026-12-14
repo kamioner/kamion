@@ -173,7 +173,8 @@ namespace Game.Controls
         /// autopilot). Loads = normal load of the steered axle's left / right wheel end [N].
         /// </summary>
         public float StepForceFeedback(float dt, bool driving, float forwardSpeed, float aligningTorqueNm, float steeringRatio,
-                                       float steeredLoadLeftN, float steeredLoadRightN)
+                                       float steeredLoadLeftN, float steeredLoadRightN, float lateral = 0,
+                                       float texture = 0, float impulse = 0)
         {
             var inp = new ForceFeedbackInputs
             {
@@ -186,6 +187,7 @@ namespace Game.Controls
                 PastSoftLockDeg = Input.PastSoftLockDeg,
                 SteeredLoadLeftN = steeredLoadLeftN,
                 SteeredLoadRightN = steeredLoadRightN,
+                LateralN = lateral, TextureN = texture, LateralImpulseNs = impulse,
             };
             return ForceFeedback.Step(dt, inp, Sink);
         }

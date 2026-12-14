@@ -72,6 +72,10 @@ namespace Game.Controls
     public sealed class ForceFeedbackSettings
     {
         /// <summary>Master gain 0..2 (player setting).</summary>
+        // WORKING_VALUE, see docs/owner/KIEROWNICA-TEST.md
+        public float casterTrailM = .012f, parkingBoost = 1f;
+        public float asphalt = .003f, concrete = .008f, gravel = .018f, cobbles = .025f;
+        public float texturePitchM = .9f, impactLeverM = .02f;
         public float gain = 1f;
         /// <summary>Hydraulic power-steering share of the column torque: the driver feels (1 - assist) of
         /// aligning torque / steering ratio. WORKING_VALUE (heavy-truck power steering carries most of the load; no source yet).</summary>
@@ -130,6 +134,7 @@ namespace Game.Controls
     public struct ForceFeedbackInputs
     {
         /// <summary>Output allowed (driving, not paused, window focused, wheel source active).</summary>
+        public float LateralN, TextureN, LateralImpulseNs;
         public bool Active;
         /// <summary>Signed speed along the vehicle's forward axis [m/s].</summary>
         public float ForwardSpeed;
@@ -169,7 +174,7 @@ namespace Game.Controls
         /// <summary>Last normalised output -1..1 sent to the sink.</summary>
         public float Output { get; private set; }
 
-        float m_PrevLoadDiff, m_HighPass;
+        float m_PrevLoadDiff, m_HighPass, m_Phase;
         bool m_HasPrev, m_Stopped;
 
         public ForceFeedbackModel(ForceFeedbackSettings settings = null)
@@ -180,7 +185,7 @@ namespace Game.Controls
         public void Reset()
         {
             AligningNm = DampingNm = FrictionNm = SoftLockNm = RoadFeelNm = TotalNm = Output = 0f;
-            m_PrevLoadDiff = m_HighPass = 0f;
+            m_Phase = m_PrevLoadDiff = m_HighPass = 0f;
             m_HasPrev = false;
         }
 
@@ -214,10 +219,13 @@ namespace Game.Controls
             // Aligning torque of the road wheels → cab rim (÷ ratio, x driver share) → device rim (x virtual gearing:
             // when one device degree turns the cab wheel by k degrees, the device feels k times the cab torque).
             float fade = SpeedFade(inp.ForwardSpeed, s.aligningFadeStartMs, s.aligningFadeFullMs);
-            AligningNm = inp.AligningTorqueNm / ratio * driverShare * gearing * fade;
+            float speedWeight = 0.65f + 0.35f * SpeedFade(inp.ForwardSpeed, 0, 20f);
+            float caster = -inp.LateralN * s.casterTrailM * speedWeight;
+            AligningNm = (inp.AligningTorqueNm + caster) / ratio * driverShare * gearing * fade;
+            float resistance = 1f + (1f - fade) * s.parkingBoost * driverShare;
 
-            DampingNm = -s.dampingNmPerRadS * rateRad;
-            FrictionNm = -s.frictionNm * (float)Math.Tanh(inp.DeviceRateDegS / Math.Max(0.1f, s.frictionSmoothDegS));
+            DampingNm = -s.dampingNmPerRadS * rateRad * resistance;
+            FrictionNm = -s.frictionNm * resistance * (float)Math.Tanh(inp.DeviceRateDegS / Math.Max(0.1f, s.frictionSmoothDegS));
 
             SoftLockNm = 0f;
             if (inp.PastSoftLockDeg != 0f)
@@ -233,7 +241,13 @@ namespace Game.Controls
             float a = s.roadFeelTauS / (s.roadFeelTauS + dt);
             m_HighPass = a * (m_HighPass + diff - m_PrevLoadDiff);
             m_PrevLoadDiff = diff;
-            RoadFeelNm = m_HighPass * s.roadFeelLeverM / ratio * driverShare * gearing * fade;
+            // Distance, not render time, sets phase. Stay below Nyquist at high speed.
+            m_Phase = (m_Phase + WheelAxisMath.Clamp(inp.ForwardSpeed * dt /
+                Math.Max(.01f, s.texturePitchM), -.45f, .45f)) % 1f;
+            float texture = inp.TextureN * (float)Math.Sin(m_Phase * 2 * Math.PI);
+            float impact = inp.LateralImpulseNs / dt * s.impactLeverM;
+            RoadFeelNm = ((m_HighPass + texture) * s.roadFeelLeverM * fade + impact)
+                / ratio * driverShare * gearing;
 
             TotalNm = AligningNm + DampingNm + FrictionNm + SoftLockNm + RoadFeelNm;
             float target = TotalNm / Math.Max(0.1f, s.fullScaleRimTorqueNm) * s.gain;
@@ -243,7 +257,7 @@ namespace Game.Controls
             float step = s.maxSlewPerS * dt;
             float o = Output;
             o = target > o ? Math.Min(target, o + step) : Math.Max(target, o - step);
-            Output = o;
+            Output = o = WheelAxisMath.Clamp(o, -lim, lim);
             sink?.SetConstantForce(o);
             return o;
         }

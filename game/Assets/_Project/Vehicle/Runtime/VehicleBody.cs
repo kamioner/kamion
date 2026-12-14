@@ -50,6 +50,19 @@ namespace Game.Vehicle.Runtime
         public double RoadContactPenetration => m_Road?.Penetration ?? 0;
         public WiperDrive Wipers { get; } = new WiperDrive();
 
+        float pendingLateralImpulse;
+        void OnCollisionEnter(Collision hit)
+        {
+            pendingLateralImpulse += Vector3.Dot(hit.impulse, transform.right);
+        }
+
+        public float TakeSteeringImpulse()
+        {
+            float impulse = pendingLateralImpulse;
+            pendingLateralImpulse = 0;
+            return impulse;
+        }
+
         void Update() => Wipers.Step(Time.deltaTime);
 
         /// <summary>Driver command used for the next fixed step (set by the input bridge or by tests).</summary>

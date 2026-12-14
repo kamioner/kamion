@@ -7660,3 +7660,5 @@ G29 S25 — Baza High 118 PNG, brak danych ciągnika w podglądzie, tymczasowe p
 G29 S25 — Profile 900°, krzywe, wspólna oś, D-pad i ustawienia PC. Dalej: `Get-Content game/Assets/_Project/Input/ForceFeedback.cs`.
 
 G29 S25 — DirectInput 8W, efekty i odcięcie siły poza jazdą. Dalej: `rg AligningTorque game/Assets/_Project/Vehicle`.
+
+G29 S25 — Moment osi, opór postojowy, faktura kontaktu i impuls kolizji. Dalej: `Get-Content game/Assets/_Project/Tests/EditMode/PcInputGc0244Tests.cs`.

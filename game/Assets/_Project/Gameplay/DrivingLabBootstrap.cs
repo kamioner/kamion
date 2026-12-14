@@ -846,17 +846,29 @@ namespace Game.Gameplay
         /// <summary>Force feedback from the physics of the last step (ADR 0263): steered-axle aligning torque and loads.</summary>
         void StepPcWheelForceFeedback(VehicleModel m)
         {
-            float loadL = 0f, loadR = 0f;
+            float loadL = 0f, loadR = 0f, lateral = 0f, texture = 0f;
+            var tuning = PcWheel.ForceFeedback.Settings;
             var wheels = m.Wheels;
             for (int i = 0; i < wheels.Length; i++)
             {
                 var w = wheels[i];
                 if (!w.Steered || !w.Contact) continue;
+                // Mechanical trail shares the contact patch's remaining grip.
+                double trail = w.Tire.Def.pneumaticTrail0;
+                if (trail > 0) lateral -= (float)(w.AligningTorque / trail);
+                float roughness = (SurfaceKind)w.SurfaceId switch
+                {
+                    SurfaceKind.Cobbles => tuning.cobbles,
+                    SurfaceKind.Gravel => tuning.gravel,
+                    SurfaceKind.Concrete => tuning.concrete,
+                    _ => tuning.asphalt
+                };
+                texture += roughness * (float)w.Fz;
                 if (w.Side < 0) loadL += (float)w.Fz; else loadR += (float)w.Fz;
             }
             bool driving = WheelDriving;
             PcWheel.StepForceFeedback(Time.fixedDeltaTime, driving, (float)m.SpeedForward, (float)m.AligningTorqueTotal,
-                (float)m.Steering.Def.steeringRatio, loadL, loadR);
+                (float)m.Steering.Def.steeringRatio, loadL, loadR, lateral, texture, vehicle.TakeSteeringImpulse());
         }
 
         bool m_AppPaused;
