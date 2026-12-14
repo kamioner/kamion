@@ -7502,6 +7502,8 @@ Po konwersji xy na tablicę powtórzyć: `cmd /c C:\Users\matma\Documents\Claude
 ## codex-beam-bridge-fix-s25 — poprawka
 _rail_approaches normalizuje xy przed odejmowaniem. Oba warianty PASS, 87/87 testów offline. Bez regeneracji i Unity.
 Lider po integracji przed regeneracją DK65: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-beam-bridge-fix-s25`
- 
+
 B-1022 — test -CheckOnly przed poprawką: 2 błędy, 1 sukces. Do poprawy kontrola id przed files.
 Następny krok po zmianie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_stage_tile.py -k package_manifest_id
+B-1022 — kontrola id przed files gotowa. 106 testów OK, po doprecyzowaniu typu ponownie 29/29 testów skryptu.
+Lider: git diff codex-b1022-s25~2 codex-b1022-s25 -- artifacts/codex-bialystok-prep-s25/stage-tile.ps1 tests/scripts/test_stage_tile.py
