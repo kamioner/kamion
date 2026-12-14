@@ -7629,3 +7629,7 @@ Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/
 ### ADR 0445 podlaskie-096-067
 Kontrola N-S i S-N po 15 węzłów, S19 tylko spójność
 Dalej: & C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-096-067 --context --refresh-restrictions
+
+### ADR 0445 podlaskie-096-067
+Świat context i eksport trasy kontrolnej
+Dalej: & C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-096-067 --out C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-096-067-s25/junctions
