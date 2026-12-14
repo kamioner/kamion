@@ -7625,3 +7625,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 
 ## podlaskie-093-065 — ADR 0450, 3 punkty QA, 21 BDOT i 5 OSM do kontroli
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-093-065 --check-route
+
+## podlaskie-093-065 — Trasa E–S i S–E OK po 2 węzły
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-093-065 --context --refresh-restrictions
