@@ -7559,3 +7559,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -m p
 
 ## tile-podlaskie-102-085-s25 — 75 passed 2 skipped, kolizja 916–918 m i 10 braków nawierzchni
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-102-085
+
+## tile-podlaskie-102-085-s25 — Odbiór zablokowany przy n13938457560, powrót bez kolizji, dowody WYNIKI.md
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-102-085 --out 'C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-102-085-s25/recheck.json'
