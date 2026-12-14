@@ -7622,3 +7622,6 @@ GIS offline z NMT 2025. Dalej `Get-Content Data/Regions/podlaskie-097-069/roads.
 
 ### ADR 0442 podlaskie-097-069 2026-12-14T20:53:26
 Trasa lokalna N-S 7 węzłów i punkty QA. Dalej `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-097-069-s25`
+
+### ADR 0442 podlaskie-097-069 2026-12-14T21:48:16
+Świat prywatny i eksport 2354 m. Dalej `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-097-069`
