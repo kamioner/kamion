@@ -7664,3 +7664,5 @@ Ponowny pomiar na 630a7da82 po aktualizacji z main — 77/77 testów GIS zaliczo
 ## tile-podlaskie-093-060-s25 • ADR 0457
 Prywatny staging artifacts/tile-podlaskie-093-060-s25/stage, 12 SHA zgodnych z prep2. Wspólny derived pominięty.
 Dalej w stagingu: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-093-060 --offline-index
+build_region offline OK, 348 węzłów, 410 krawędzi, 2129 brył. NMT 2025 i orto 2024.
+Dalej: Get-Content artifacts/tile-podlaskie-093-060-s25/stage/Data/Regions/podlaskie-093-060/roads.graph.json -Raw | ConvertFrom-Json
