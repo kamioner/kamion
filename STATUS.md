@@ -7596,3 +7596,6 @@ Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd s
 
 ### tile-podlaskie-067-085-s25 · eksport trasy S8
 Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-067-085 --out artifacts/tile-podlaskie-067-085-s25/route_obstacles.json
+
+### tile-podlaskie-067-085-s25 · 255 punktów, 0 koliderów, 4 bez powierzchni, testy 75 OK 2 skip
+Następnie: Get-Content artifacts/tile-podlaskie-067-085-s25/edge.log
