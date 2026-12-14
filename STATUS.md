@@ -7613,3 +7613,6 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/zadania/*.md | Select-Strin
 ### codex-game-triage19-s25 · odbiór
 48 rozłącznych ścieżek, 12 kart startowych i 3 zależne. Raport i karty w katalogu dowodów.
 Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
+
+B-418 | B-404 obecne. Katalog ma Białystok, sześć miast wymaga danych próbnych w pamięci.
+Dalej: Get-Content game/Assets/_Project/Core/Navigation/RoutePlanner.cs -TotalCount 425
