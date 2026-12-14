@@ -7532,3 +7532,6 @@ Lider przed integracją: git diff main...codex-b1025-s25 --stat
 
 ### B-341 Audyt PlayerPrefs i HUD, 77 testów GIS zielonych
 Dalej `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g17-lustra-s25`
+
+### B-341 Cztery kadry bazowe High na Graybox, wspólne kąty D i R
+Dalej `rg MirrorYawOut game/Assets/_Project/Input`
