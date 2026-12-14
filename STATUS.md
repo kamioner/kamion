@@ -7512,3 +7512,5 @@ B-316: B-301 obecne. StartTrip usuwa plan, 0 wywołań Accept w NavStreamFollowe
 Następnie: Get-Content game/Assets/_Project/Gameplay/DeliveryFlow.cs
 B-316: zapis po walidacji planu, GUID z księgi w DeliveryFlow, ID sesyjne i preset w Offers. Blokada do Unloaded.
 Następnie: Get-Content game/Assets/_Project/Gameplay/OfferAcceptance.cs
+B-316: 7 przypadków EditMode, odizolowane księgi tymczasowe.
+Następnie: Test-Path C:\Users\matma\Documents\Claude\kamion\artifacts\locks\PHONE_RUN
