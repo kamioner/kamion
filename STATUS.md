@@ -7544,3 +7544,6 @@ Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd'
 
 ## podlaskie-106-091 — DK19 i dojazd, kamery kontroli oraz test relacji
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-106-091 --context --refresh-restrictions
+
+## podlaskie-106-091 — Świat i eksport trasy
+Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-106-091
