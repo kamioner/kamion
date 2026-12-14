@@ -7538,3 +7538,5 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 
 B-401 | NavTripTests.RepeatedTileProgress pokrywa ABCDBE, brak próby ABCDEAB. TileGraph.IndexOf offline daje 0 1 2 3 4 0 1.
 Dalej po dodaniu modułu: Add-Type -Path game/Assets/_Project/World/Runtime/Streaming/LapCursor.cs
+B-401 | LapCursor offline: przyjęto 7 wizyt, duplikaty bez przesunięcia. Po powrocie oczekiwane S8.
+Dalej: git diff --check -- game/Assets/_Project/Tests/EditMode/Wave18LapCursorTests.cs
