@@ -7549,3 +7549,4 @@ Pilot 0386 po merge. Dalej: Get-Content scripts/stage-podlasie.ps1
 0386 Orto i raport west.md, 305 centroidów BDOT. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-104-096 --check-route (slot w kolejce)
 0386 18 węzłów OK. Dalej po slocie wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-104-096 --context --refresh-restrictions
 0386 build_world kod 0. Dalej wgpy.cmd scripts/export-route.py --region podlaskie-104-096
+0386 Eksport i kontrole GIS. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
