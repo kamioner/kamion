@@ -7538,3 +7538,6 @@ $env:WAVE17_PEDAL_QA='1'; pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier Hig
 
 B-342 | High przed 59+59 PNG, ogląd truck-34 bez ciągnika. Dodany podgląd 3 osi PC bez DriverIntent. Następnie:
 Get-Content game/Assets/_Project/Tests/PlayMode/Wave17PedalPreviewTests.cs
+
+B-342 | Test joysticka, 8 odczytów, porównanie VehicleBody.Input i PlayerPrefs. Po PHONE_RUN i slocie:
+pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
