@@ -7590,3 +7590,6 @@ Dalej: Get-Content Data/Regions/podlaskie-066-084/roads.graph.json
 
 ### podlaskie-066-084 — trasa N-W i kadry QA
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-066-084-s25
+
+### podlaskie-066-084 — świat i eksport, obie trasy OK
+Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-066-084
