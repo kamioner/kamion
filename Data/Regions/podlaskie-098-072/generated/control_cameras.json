@@ -1,0 +1,249 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0153",
+   "look_at": [
+    99.317,
+    947.989,
+    155.179
+   ],
+   "note": "driver eye 2.5 m, control route s = 153 m of 2142 m (Bielska)",
+   "pos": [
+    154.746,
+    971.007,
+    156.579
+   ],
+   "route_s_m": 153.01,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0459",
+   "look_at": [
+    -159.122,
+    791.824,
+    152.359
+   ],
+   "note": "driver eye 2.5 m, control route s = 459 m of 2142 m (Bielska)",
+   "pos": [
+    -115.684,
+    833.146,
+    154.23
+   ],
+   "route_s_m": 459.031,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0765",
+   "look_at": [
+    -383.218,
+    583.438,
+    146.472
+   ],
+   "note": "driver eye 2.5 m, control route s = 765 m of 2142 m (Bielska)",
+   "pos": [
+    -340.284,
+    625.388,
+    148.574
+   ],
+   "route_s_m": 765.051,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1071",
+   "look_at": [
+    -665.055,
+    475.774,
+    141.925
+   ],
+   "note": "driver eye 2.5 m, control route s = 1071 m of 2142 m (Bielska)",
+   "pos": [
+    -608.599,
+    495.865,
+    144.069
+   ],
+   "route_s_m": 1071.072,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1377",
+   "look_at": [
+    -921.18,
+    311.878,
+    141.624
+   ],
+   "note": "driver eye 2.5 m, control route s = 1377 m of 2142 m (Bielska)",
+   "pos": [
+    -877.351,
+    351.445,
+    142.131
+   ],
+   "route_s_m": 1377.092,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1683",
+   "look_at": [
+    -865.08,
+    15.523,
+    143.041
+   ],
+   "note": "driver eye 2.5 m, control route s = 1683 m of 2142 m (Wojska Polskiego)",
+   "pos": [
+    -868.879,
+    75.438,
+    144.704
+   ],
+   "route_s_m": 1683.113,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1989",
+   "look_at": [
+    -965.391,
+    -260.22,
+    142.977
+   ],
+   "note": "driver eye 2.5 m, control route s = 1989 m of 2142 m (Wojska Polskiego)",
+   "pos": [
+    -928.944,
+    -212.529,
+    144.395
+   ],
+   "route_s_m": 1989.133,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_01_above",
+   "look_at": [
+    -576.908,
+    762.049,
+    143.708
+   ],
+   "note": "roundabout from ~40 m: Rondo Jana Sapiehy",
+   "pos": [
+    -506.908,
+    842.049,
+    185.708
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "bielska",
+   "look_at": [
+    -131.617,
+    787.289,
+    147.813
+   ],
+   "note": "place camera: Church approach",
+   "pos": [
+    -218.22,
+    737.289,
+    151.305
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "most",
+   "look_at": [
+    -724.499,
+    445.28,
+    139.338
+   ],
+   "note": "place camera: DK19 bridge",
+   "pos": [
+    -633.868,
+    487.542,
+    142.83
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 291.599,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    -332.441,
+    143.809
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -1000.055,
+    -302.935,
+    143.888
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    -350.292,
+    142.714
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    1009.52,
+    -385.425,
+    142.389
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    686.351,
+    -1023.0,
+    140.207
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    697.329,
+    -1002.658,
+    140.65
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    298.301,
+    1023.0,
+    155.504
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    262.719,
+    1010.66,
+    155.636
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-098-072",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
