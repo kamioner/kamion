@@ -7509,3 +7509,5 @@ B-1019 — city_menu odrzuca powtórzone kolumny przed iteracją. Katalog i bud�
 Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-region-catalog.py tests/gis/test_bialystok_full.py
 Kolno — sprawdzono zasady i pobrano wycinek OSM oraz indeks Commons.
 Następnie: Get-Content research/podlasie/kolno/cat.tmp -TotalCount 3
+Kolno — 15 JPEG zdekodowanych, sprawdzono sekcje licencyjne Commons i zapisano SHA-256.
+Następnie: Import-Csv research/podlasie/kolno/attribution.csv | Group-Object license
