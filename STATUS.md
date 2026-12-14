@@ -7587,3 +7587,6 @@ Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-069-089 --offl
 
 podlaskie-069-089 ADR 0408 — Region zbudowany offline w 105,63 s
 Dalej: Get-Content Data/Regions/podlaskie-069-089/roads.graph.json -TotalCount 40
+
+podlaskie-069-089 ADR 0408 — Dwie jezdnie S8 i pięć punktów QA
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-069-089-s25
