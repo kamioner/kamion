@@ -7619,3 +7619,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 0444 Indeks offline, graf 42/33 i 38 budynków
 Dalej: Get-Content Data/Regions/podlaskie-096-068/roads.graph.json
+
+0444 Punkty QA i próby S19 E-S oraz S-E
+Dalej: Get-Content artifacts/tile-podlaskie-096-068-s25/ES.log,artifacts/tile-podlaskie-096-068-s25/SE.log
