@@ -7531,3 +7531,7 @@ Dalej: Get-Content artifacts/codex-bialystok-prep-s25/stage-tile.ps1 | Select-St
 ## codex-backlog-r317-s25 · 3
 Odtworzono B-1027–1030 i kontrolę B-1002. Zapis cache przechwycony, 1 próba wobec 0 po zmianie przez inny proces.
 Dalej: Get-Content artifacts/codex-backlog-r317-s25/pomiar.txt
+
+## codex-backlog-r317-s25 · finał
+Raport i dowody w artifacts/codex-backlog-r317-s25. Cztery propozycje, B-1002 bez nowego ID, 77 testów zielonych.
+Lider: git diff main...codex-backlog-r317-s25 -- artifacts/codex-backlog-r317-s25/WYNIKI.md
