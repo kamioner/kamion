@@ -7640,3 +7640,6 @@ Dalej pod slotem heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -B
 
 B-438: PlayMode 35 błędów, w tym 2 na pustej makiecie. Użyto zasobu nawigacji Kleeberga.
 Dalej pod slotem heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Wave19MapOffersTests
+
+B-438: 2/2 PASS po poprawce. Obejrzano PNG. Dodano ramkę powrotu, kopię listy i sprawdzenie otwarcia.
+Dalej pod slotem heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64

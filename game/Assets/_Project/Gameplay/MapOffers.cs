@@ -24,7 +24,7 @@ namespace Game.Gameplay
         public static MapOffers Show(FullMapView map, IReadOnlyList<OfferMargin> available)
         {
             var panel = map.GetComponentInChildren<MapOffers>(true);
-            if (available == null || available.Count == 0)
+            if (!map.GetComponent<Canvas>().enabled || available == null || available.Count == 0)
             {
                 if (panel != null) panel.Hide();
                 return null;
@@ -48,13 +48,15 @@ namespace Game.Gameplay
             }
 
             panel.gameObject.SetActive(true);
-            panel.offers = available;
+            panel.offers = new List<OfferMargin>(available);
             panel.index = 0;
             panel.Render();
             var current = EventSystem.current.currentSelectedGameObject;
             if (current != panel.gameObject)
                 panel.returnTarget = current != null && current.transform.IsChildOf(map.transform)
                     ? current : map.transform.Find("SafeArea/Back").gameObject;
+            if (panel.returnTarget.TryGetComponent<Button>(out var button) && !button.GetComponent<FocusFrame>())
+                UiFocus.Decorate(button);
             panel.selector.Select();
             return panel;
         }

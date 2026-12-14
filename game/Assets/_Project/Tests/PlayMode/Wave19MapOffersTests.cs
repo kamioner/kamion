@@ -75,6 +75,8 @@ namespace Game.Tests
                 ExecuteEvents.Execute(panel.gameObject, new BaseEventData(es), ExecuteEvents.cancelHandler);
                 Assert.AreSame(back, es.currentSelectedGameObject);
                 Assert.IsTrue(FullMapView.IsOpen);
+                Assert.IsTrue(back.transform.Find("FocusFrame").gameObject.activeSelf);
+                Shot("4-return");
                 Assert.AreSame(panel, MapOffers.Show(map, margins));
                 Assert.IsNull(MapOffers.Show(map, System.Array.Empty<OfferMargin>()));
                 Assert.AreSame(back, es.currentSelectedGameObject);
