@@ -33,3 +33,11 @@ Start ok. 19:54. Wolne bajty C 64379981824, D 33308024832, E 20023644160. Pomiar
 - odbior-dw676-suprasl-03-s25 — 2840990602
 
 npm cache verify odzyskał 41 986 727 B, pip cache purge usunął 14,7 MB. uv cache prune bez zmian.
+
+## Cache zakończonych zleceń na C
+
+- codex-g19-marza-s25 — 2470058764 B
+- codex-g19-odnoga-s25 — 2266312765 B
+- codex-odbior-g16-g18-s25 — 2661520519 B
+
+Łącznie 7 397 892 048 B w 24 katalogach Library, __pycache__ i .pytest_cache.
