@@ -7680,3 +7680,5 @@ Brak scripts/build-truck.ps1. Generator przez env.ps1 i TruckAssetBuilder.BuildB
 Dalej: pwsh scripts/cab-lod0.ps1 -Require -Build
 TRUCK_RESULT OK, FBX sprawdzony
 Dalej: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-combo-34,cab-driver -Tier High -BuildTarget Win64
+DrivingLab przed pełnym powtórzeniem 4 PNG OK
+Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
