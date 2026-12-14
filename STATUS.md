@@ -7500,3 +7500,6 @@ Dalej: rg -n on_seam tools/worldgen/roads/seam_taper.py
 
 Szwy3 S25. Wspólne cięcie osi D94, eliminacja pozornych przecięć w QA. Testy osi i szwów 48 PASS. OSM i ASC w raw.txt potwierdzają różne roczniki NMT.
 Dalej: Get-Content tools/worldgen/qa/seams.py -Encoding utf8
+
+Szwy3 S25. Pełne QA 66 szwów, FAIL 0→0, UWAGA 10→5, trzy osie 0,000 m. 105 PASS z budżetami. Brak GLB do VQA.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-szwy3-s25\WYNIKI.md
