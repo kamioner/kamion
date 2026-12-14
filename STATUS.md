@@ -7582,3 +7582,4 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
  tile-podlaskie-069-088-s25 ingest wskazuje indeks offline. Dalej 'wgpy.cmd tools/worldgen/build_region.py --region podlaskie-069-088 --offline-index'
  tile-podlaskie-069-088-s25 region offline. Dalej 'wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-069-088 --check-route'
  tile-podlaskie-069-088-s25 trasa S8 i kamery. Dalej 'wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-069-088 --context --refresh-restrictions'
+ tile-podlaskie-069-088-s25 swiat i ograniczenia. Dalej 'wgpy.cmd scripts/export-route.py --region podlaskie-069-088'
