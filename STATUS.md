@@ -7587,3 +7587,6 @@ Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-066-084 --offl
 
 ### podlaskie-066-084 — region offline NMT 2025
 Dalej: Get-Content Data/Regions/podlaskie-066-084/roads.graph.json
+
+### podlaskie-066-084 — trasa N-W i kadry QA
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-066-084-s25
