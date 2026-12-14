@@ -7654,3 +7654,5 @@ B-514 · SaveCohort grupuje nagłówki wskazanego profilu i odrzuca sprzeczne ge
 Dalej: git diff -- game/Assets/_Project/Tests/EditMode/S24SaveCohortTests.cs
 B-514 · 8 przypadków EditMode na sztucznych danych, każdy w obu kolejnościach.
 Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+B-514 · Offline 4/4 obserwacje zgodne, ślad trace.txt. PHONE_RUN nieobecny.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g20-komplet-s25
