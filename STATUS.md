@@ -7608,3 +7608,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/wo
 
 ### tile-podlaskie-100-077-s25 — Szwy E i S 13 dróg, 5 przejść, 0 FAIL, 0 UWAGA
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-100-077-s25/audit.py
+
+### tile-podlaskie-100-077-s25 — ADR 0431, 97 centroidów, 1 obrys graniczny, QA GIS
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-100-077-s25/WYNIKI.md
