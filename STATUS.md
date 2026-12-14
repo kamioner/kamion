@@ -7616,3 +7616,6 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 
 B-416 | cf25aadc7. B-401–403 obecne. Decide nie śledzi wizyt, osi ani żądań odnogi. Próba B-401 obejmuje 7 wizyt na 5 regionach.
 Dalej: git grep -n "class DeliveryFlow" -- game/Assets/_Project
+
+B-416 | Podłącz wizyty, ochronę osi i wyprzedzające ładowanie do WorldStreamer
+Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/CabScreensTests.cs -First 80
