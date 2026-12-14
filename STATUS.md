@@ -7655,3 +7655,5 @@ B-510 | Dodano 5 prób w pamięci, w tym ślad null/None i syntetyczną chłodni
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-510 | GIS 77/77. Następny krok po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g20-zabudowa-s25
 Test: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+B-510 | EditMode Win64 5/5 nowych, ogółem 2167 zaliczonych, 7 błędów poza kartą, 189 pominiętych. Slot zwolniony. XML i raport w artifacts/codex-g20-zabudowa-s25.
+Lider przed integracją: git diff e202c09e9..codex-g20-zabudowa-s25 -- game/Assets/_Project
