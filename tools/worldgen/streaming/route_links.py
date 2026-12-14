@@ -330,7 +330,9 @@ def corridor(c: dict, tiles: dict, links: list[dict], regions: Path) -> dict:
     if paths is not None and (not isinstance(paths, list) or len(paths) != len(visits)):
         raise ValueError(f"corridor {c['id']}: paths must give one route or link:<id> per tile visit")
     present, missing = [], []
-    for rid in visits:
+    for visit, rid in enumerate(visits, start=1):
+        if not isinstance(rid, str) or not rid.strip():
+            raise ValueError(f"corridor {c['id']}: expected non-blank tile ID at visit {visit}")
         (missing if missing or rid not in tiles else present).append(rid)
     # Keep the best prefix for each path of the current visit. Prefer closed
     # chains, then shorter total gaps. Retain open joins for diagnostics.

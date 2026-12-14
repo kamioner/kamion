@@ -7506,3 +7506,6 @@ Lider po integracji przed regeneracją DK65: `pwsh scripts/unity-slot.ps1 -Acqui
 ## codex-b1020-s25
 Przed poprawką 8/8 nowych przypadków nie przeszło, w tym 4 po brakującym kaflu.
 Po dodaniu walidacji uruchomić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_route_links_paths.py`
+
+B-1020 — corridor sprawdza typ i treść każdego ID przed przypisaniem do listy. Trwa pytest.
+Po zakończeniu `Get-Content artifacts/codex-b1020-s25/po.txt -Tail 10`
