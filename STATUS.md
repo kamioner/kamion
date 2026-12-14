@@ -7535,3 +7535,6 @@ B-1027 | Ścisły CSV w city_menu, oba testy przeszły.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-1027 | PASS 128 testów w 157,15 s wraz z budżetami. Dowody w artifacts/codex-b1027-s25/.
 Lider: git diff a35ab4b80~1..codex-b1027-s25
+
+AI-02 | TrafficTick: rejestr ID, migawka, wnioski, rozstrzygnięcie i wspólne zatwierdzenie. Karta 01 obecna.
+Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/TrafficFixtureTests.cs
