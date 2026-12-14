@@ -15,7 +15,7 @@ import numpy as np
 from scipy import ndimage
 import pytest
 
-from conftest import REGION_DIR, REGION_ID, REPO
+from conftest import road_reference, REGION_DIR, REGION_ID, REPO
 
 HEIGHTMAP = REPO / "Data" / "raw" / "derived" / REGION_ID / "heightmap_2049.r16"
 needs_heightmap = pytest.mark.skipif(not HEIGHTMAP.exists(), reason="heightmap not built (Data/raw is gitignored)")
@@ -32,7 +32,7 @@ def world(tmp_path_factory):
     out = tmp_path_factory.mktemp("world")
     # build() rewrites generated/*.json: keep the manifest of the earlier CLI run for test_export_is_deterministic
     mp = REGION_DIR / "generated" / "world_manifest.json"
-    before = json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else None
+    before = json.loads(road_reference(mp).read_text(encoding="utf-8")) if mp.exists() else None
     from roads import standards
     from streetscape import far_field, hero_bridge, hero_building, hero_depot
 

@@ -7501,3 +7501,5 @@ GIS | Scalono main 0fa58797a z lokalnym STATUS.md.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -p no:cacheprovider -q tests/gis
 GIS | full14.log 5507 OK, 6 porażek, git czysty.
 Dalej: Get-Content tests/gis/test_city_budget_s25.py
+GIS | Raporty C w tests/gis/reference z niezależnego eksportu i fidelity --report. 30 OK, 1 dotychczasowy xfail.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -p no:cacheprovider -q tests/gis/test_city_budget_s25.py

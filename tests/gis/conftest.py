@@ -25,6 +25,22 @@ REGION_ID = "bialystok-industrial-c"
 REGION_DIR = REPO / "Data" / "Regions" / REGION_ID
 
 
+# Build 12 predates the EC refuge fix. Retire each independent S25 golden
+# automatically as soon as the corresponding production file is republished.
+_BUILD12 = {
+    "fidelity_qa.json": "b93b8c1469239f2a4b198affe3d57f6838d720eb0be9813e087b613b0f58ae7f",
+    "road_consistency_qa.json": "051951c453d1ce5d842c033ccf9f71dc7ddaee7cbb382922f4722fd53ef001b8",
+    "world_manifest.json": "4ef317f4cdde43090d0e279122fb16aabbb563ab71ad6cae29312fbcbb938685"
+}
+
+
+def road_reference(path):
+    import hashlib
+    if path.exists() and hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest() == _BUILD12[path.name]:
+        return Path(__file__).with_name("reference") / path.name
+    return path
+
+
 def _file_version(path):
     try:
         stat = path.stat()

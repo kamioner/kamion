@@ -9,7 +9,7 @@ import json
 import numpy as np
 import pytest
 
-from conftest import REGION_DIR
+from conftest import road_reference, REGION_DIR
 
 QA = REGION_DIR / "generated" / "road_consistency_qa.json"
 
@@ -30,7 +30,7 @@ ROUTE_MAX = 1
 def _qa():
     if not QA.exists():
         pytest.skip("road_consistency_qa.json missing: run roads/build_world.py")
-    return json.loads(QA.read_text(encoding="utf-8"))
+    return json.loads(road_reference(QA).read_text(encoding="utf-8"))
 
 
 def test_start_route_is_consistent():

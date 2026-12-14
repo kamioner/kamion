@@ -212,6 +212,7 @@ def main(argv=None):
     ap.add_argument("--region", required=True)
     ap.add_argument("--fetch", action="store_true", help="download missing hi-res ortho cells (GUGiK WMS)")
     ap.add_argument("--no-tile", action="store_true", help="route only (skip the rest of the tile)")
+    ap.add_argument("--report", type=Path, help="write QA outside the region directory")
     ap.add_argument("--art", default="artifacts/fidelity-r9")
     a = ap.parse_args(argv)
     t0 = time.time()
@@ -527,7 +528,7 @@ def main(argv=None):
             return clean(o.tolist())
         return o
     qa = clean(qa)
-    out = rdir / "generated" / "fidelity_qa.json"
+    out = a.report or rdir / "generated" / "fidelity_qa.json"
     out.write_text(json.dumps(qa, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
     (art / "fidelity_summary.json").write_text(json.dumps(qa["summary"], ensure_ascii=False, indent=1), encoding="utf-8")
     log(f"wrote {out}")

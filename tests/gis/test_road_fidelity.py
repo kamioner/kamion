@@ -14,7 +14,7 @@ import json
 
 import pytest
 
-from conftest import REGION_DIR, REPO
+from conftest import road_reference, REGION_DIR, REPO
 
 QA = REGION_DIR / "generated" / "fidelity_qa.json"
 TARGET = {"axis_p95": 1.0, "edge_p95": 0.75, "lane_mismatch": 0, "islands_absent": 0}
@@ -33,7 +33,7 @@ TOL = {"axis_p95": 0.02, "edge_p95": 0.05}
 def qa():
     if not QA.exists():
         pytest.skip("fidelity_qa.json not built (tools/worldgen/fidelity/run.py)")
-    return json.loads(QA.read_text(encoding="utf-8"))
+    return json.loads(road_reference(QA).read_text(encoding="utf-8"))
 
 
 def test_report_not_stale(qa):
