@@ -7596,3 +7596,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/
 
 tile-podlaskie-100-075-s25 ADR 0433 — Eksport S19 kod 0
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-100-075
+
+tile-podlaskie-100-075-s25 ADR 0433 — Budżety 75 zal. 2 pom., most W wizualny 1, brak podłoża 3
+Dalej: Get-Content artifacts/tile-podlaskie-100-075-s25/route_obstacles.json
