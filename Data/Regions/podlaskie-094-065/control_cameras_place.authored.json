@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM 261108 EPSG:2180 / ADR 0449 / camera and QA parameters WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dk19_0",
+      "pos_en": [
+        -378.889,
+        1004.366
+      ],
+      "heading_deg": 191,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Bw311317147:2485777709-2485777795:0e"
+    },
+    {
+      "id": "dk19_1",
+      "pos_en": [
+        -428.862,
+        765.92
+      ],
+      "heading_deg": 201,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "n2485777709"
+    },
+    {
+      "id": "dk19_4",
+      "pos_en": [
+        -749.687,
+        -66.447
+      ],
+      "heading_deg": 201,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "n2485777666"
+    },
+    {
+      "id": "dk19_6",
+      "pos_en": [
+        -1016.587,
+        -735.861
+      ],
+      "heading_deg": 22,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Bw311317147:3169282799-353335116:0s"
+    }
+  ]
+}
