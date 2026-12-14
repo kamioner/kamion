@@ -1,0 +1,17 @@
+........................................................................ [ 85%]
+.F..........                                                             [100%]
+================================== FAILURES ===================================
+____________________ test_every_graph_reader_is_classified ____________________
+
+    def test_every_graph_reader_is_classified():
+        readers = _readers()
+        assert readers, "pattern finds the readers"
+        missing = readers - EFFECTIVE - set(RAW_OK)
+>       assert not missing, f"new roads.graph.json readers: classify them in ADR 0274 'Czytniki grafu' and here: {missing}"
+E       AssertionError: new roads.graph.json readers: classify them in ADR 0274 'Czytniki grafu' and here: {'tools/worldgen/qa/dk8_service_section.py'}
+E       assert not {'tools/worldgen/qa/dk8_service_section.py'}
+
+tests\gis\test_effective_graph_readers.py:298: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/gis/test_effective_graph_readers.py::test_every_graph_reader_is_classified
+1 failed, 83 passed in 787.45s (0:13:07)

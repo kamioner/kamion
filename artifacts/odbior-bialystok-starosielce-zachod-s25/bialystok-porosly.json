@@ -1,0 +1,2409 @@
+{
+ "main": {
+  "schema": "truck-sim-pl/seams-qa/1",
+  "tolerance_m": 0.1,
+  "overrides_ref": null,
+  "seam_taper": true,
+  "sides_pass": 2,
+  "edge_tolerance_m": 0.02,
+  "tiles": [
+   "bialystok-starosielce-zachod",
+   "bialystok-porosly"
+  ],
+  "not_adjacent": [],
+  "seams": [
+   {
+    "a": "bialystok-starosielce-zachod",
+    "b": "bialystok-porosly",
+    "edge": {
+     "axis": "y",
+     "at": 593151.0,
+     "lo": 770827.0,
+     "hi": 772875.0,
+     "normal_ab": [
+      0.0,
+      1.0
+     ]
+    },
+    "roads": [
+     {
+      "osm_way": 196784103,
+      "highway": "residential",
+      "chain_left": "c:w196784103:13271266346-4383669859",
+      "chain_right": "c:w196784103:2070873530-4383669859",
+      "on_route": false,
+      "xy": [
+       771533.98,
+       593151.11
+      ],
+      "rows": [
+       {
+        "param": "szerokość jezdni [m]",
+        "left": 6.0,
+        "right": 6.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "pasy × szer. pasa [m]",
+        "left": "2 × 3.00",
+        "right": "2 × 3.00",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "opaska (edge_strip) [m]",
+        "left": 0.0,
+        "right": 0.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "rozstaw linii krawędziowych [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "szer. linii krawędziowej [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa L",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa P",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia środkowa",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "krawędź asfaltu P [m od osi]",
+        "left": 3.0,
+        "right": 3.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze P",
+        "left": "krawężnik",
+        "right": "krawężnik",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "krawędź asfaltu L [m od osi]",
+        "left": 3.0,
+        "right": 3.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze L",
+        "left": "krawężnik",
+        "right": "krawężnik",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "oświetlenie",
+        "left": "reguła klasy",
+        "right": "reguła klasy",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "wys. terenu w osi Z [m]",
+        "left": 124.64,
+        "right": null,
+        "delta": null,
+        "status": "N/D",
+        "source": "graph:z_terrain (NMT wave-offline-nmt-bialystok-starosielce-zachod) | brak (z_terrain = null na krawędzi S/E kafla; NMT gugik-nmt-2022-bialystok-porosly)",
+        "note": "Y drogi nie ma w generated/*.json (chunki glb w Data/raw); z_terrain tylko po jednej stronie. Różne roczniki NMT (? / 2022): możliwy skok terenu ≤ 0,5 m (ADR 0214)"
+       },
+       {
+        "param": "szer. jezdni ostatni build [m]",
+        "left": 6.0,
+        "right": 6.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "generated:roads_qa"
+       },
+       {
+        "param": "przejście szerokości (ADR 0275)",
+        "left": "jezdnia 6.00 → 6.00 m na 12.5 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94)",
+        "right": "jezdnia 6.00 → 6.00 m na 12.5 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94)",
+        "delta": 0.25,
+        "status": "PRZEJŚCIE",
+        "source": "derived:seam_taper",
+        "note": "przekroje nominalne różnią się (największy skok krawędzi 0.250 m); krzywa S 25.0 m, połowa w każdym kaflu"
+       },
+       {
+        "param": "położenie osi na szwie [m]",
+        "left": [
+         771533.98,
+         593151.11
+        ],
+        "right": [
+         771533.98,
+         593151.11
+        ],
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       }
+      ]
+     },
+     {
+      "osm_way": 208193918,
+      "highway": "unclassified",
+      "chain_left": "c:w208193918:8695201665-2305556357",
+      "chain_right": null,
+      "on_route": false,
+      "xy": [
+       772184.64,
+       593150.96
+      ],
+      "rows": [
+       {
+        "param": "droga po drugiej stronie",
+        "left": "c:w208193918:8695201665-2305556357",
+        "right": null,
+        "delta": null,
+        "status": "UWAGA",
+        "source": "derived:network",
+        "note": "droga urywa się na szwie (brak końca łańcucha po prawej stronie w ±5 m); bialystok-starosielce-zachod: łańcuch 0.7 m (< 15 m, kikut przy węźle)"
+       }
+      ]
+     },
+     {
+      "osm_way": 208193918,
+      "highway": "unclassified",
+      "chain_left": "c:w208193918:2305556357-2305556354",
+      "chain_right": null,
+      "on_route": false,
+      "xy": [
+       772184.64,
+       593150.96
+      ],
+      "rows": [
+       {
+        "param": "droga po drugiej stronie",
+        "left": "c:w208193918:2305556357-2305556354",
+        "right": null,
+        "delta": null,
+        "status": "UWAGA",
+        "source": "derived:network",
+        "note": "droga urywa się na szwie (brak końca łańcucha po prawej stronie w ±5 m); bialystok-starosielce-zachod: oś biegnie wzdłuż szwu (|cos| = 0.40)"
+       }
+      ]
+     },
+     {
+      "osm_way": 208193918,
+      "highway": "unclassified",
+      "chain_left": "c:w208193918:8695201665-2305556357",
+      "chain_right": "c:w208193918:2549582674-2305556357",
+      "on_route": false,
+      "xy": [
+       772185.25,
+       593151.23
+      ],
+      "rows": [
+       {
+        "param": "szerokość jezdni [m]",
+        "left": 6.0,
+        "right": 6.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "pasy × szer. pasa [m]",
+        "left": "2 × 3.00",
+        "right": "2 × 3.00",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "opaska (edge_strip) [m]",
+        "left": 0.0,
+        "right": 0.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "rozstaw linii krawędziowych [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "szer. linii krawędziowej [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa L",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa P",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia środkowa",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "krawędź asfaltu P [m od osi]",
+        "left": 3.0,
+        "right": 3.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze P",
+        "left": "krawężnik",
+        "right": "krawężnik",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "krawędź asfaltu L [m od osi]",
+        "left": 3.0,
+        "right": 3.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze L",
+        "left": "krawężnik",
+        "right": "krawężnik",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "oświetlenie",
+        "left": "reguła klasy",
+        "right": "reguła klasy",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "wys. terenu w osi Z [m]",
+        "left": 140.87,
+        "right": null,
+        "delta": null,
+        "status": "N/D",
+        "source": "graph:z_terrain (NMT wave-offline-nmt-bialystok-starosielce-zachod) | brak (z_terrain = null na krawędzi S/E kafla; NMT gugik-nmt-2022-bialystok-porosly)",
+        "note": "Y drogi nie ma w generated/*.json (chunki glb w Data/raw); z_terrain tylko po jednej stronie. Różne roczniki NMT (? / 2022): możliwy skok terenu ≤ 0,5 m (ADR 0214)"
+       },
+       {
+        "param": "szer. jezdni ostatni build [m]",
+        "left": 6.0,
+        "right": 6.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "generated:roads_qa"
+       },
+       {
+        "param": "położenie osi na szwie [m]",
+        "left": [
+         772185.25,
+         593151.23
+        ],
+        "right": [
+         772185.25,
+         593151.23
+        ],
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       }
+      ]
+     },
+     {
+      "osm_way": 221526900,
+      "highway": "service",
+      "chain_left": "c:w221526900:2549582696-2305556357",
+      "chain_right": "c:w221526900:2549582696-2305556357",
+      "on_route": false,
+      "xy": [
+       772184.75,
+       593151.05
+      ],
+      "rows": [
+       {
+        "param": "szerokość jezdni [m]",
+        "left": 5.5,
+        "right": 5.5,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "pasy × szer. pasa [m]",
+        "left": "2 × 2.75",
+        "right": "2 × 2.75",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "opaska (edge_strip) [m]",
+        "left": 0.0,
+        "right": 0.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "rozstaw linii krawędziowych [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "szer. linii krawędziowej [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa L",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa P",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia środkowa",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "krawędź asfaltu P [m od osi]",
+        "left": 2.75,
+        "right": 2.75,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze P",
+        "left": "krawężnik",
+        "right": "krawężnik",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "krawędź asfaltu L [m od osi]",
+        "left": 2.75,
+        "right": 2.75,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze L",
+        "left": "krawężnik (płasko)",
+        "right": "krawężnik (płasko)",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "oświetlenie",
+        "left": "reguła klasy",
+        "right": "reguła klasy",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "wys. terenu w osi Z [m]",
+        "left": 140.87,
+        "right": null,
+        "delta": null,
+        "status": "N/D",
+        "source": "graph:z_terrain (NMT wave-offline-nmt-bialystok-starosielce-zachod) | brak (z_terrain = null na krawędzi S/E kafla; NMT gugik-nmt-2022-bialystok-porosly)",
+        "note": "Y drogi nie ma w generated/*.json (chunki glb w Data/raw); z_terrain tylko po jednej stronie. Różne roczniki NMT (? / 2022): możliwy skok terenu ≤ 0,5 m (ADR 0214)"
+       },
+       {
+        "param": "szer. jezdni ostatni build [m]",
+        "left": 5.5,
+        "right": 5.5,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "generated:roads_qa"
+       },
+       {
+        "param": "przejście szerokości (ADR 0275)",
+        "left": "jezdnia 5.50 → 5.50 m na 0.3 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94)",
+        "right": "jezdnia 5.50 → 5.50 m na 0.3 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94)",
+        "delta": 0.25,
+        "status": "PRZEJŚCIE",
+        "source": "derived:seam_taper",
+        "note": "przekroje nominalne różnią się (największy skok krawędzi 0.250 m); krzywa S 0.6 m, połowa w każdym kaflu"
+       },
+       {
+        "param": "położenie osi na szwie [m]",
+        "left": [
+         772184.75,
+         593151.05
+        ],
+        "right": [
+         772184.75,
+         593151.05
+        ],
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       }
+      ]
+     },
+     {
+      "osm_way": 221526905,
+      "highway": "service",
+      "chain_left": "c:w221526905:2305556446-2305556354",
+      "chain_right": "c:w221526905:2549582720-2305556354",
+      "on_route": false,
+      "xy": [
+       772116.22,
+       593151.1
+      ],
+      "rows": [
+       {
+        "param": "szerokość jezdni [m]",
+        "left": 5.5,
+        "right": 5.5,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "pasy × szer. pasa [m]",
+        "left": "2 × 2.75",
+        "right": "2 × 2.75",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "opaska (edge_strip) [m]",
+        "left": 0.0,
+        "right": 0.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "rozstaw linii krawędziowych [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "szer. linii krawędziowej [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa L",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa P",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia środkowa",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "krawędź asfaltu P [m od osi]",
+        "left": 2.75,
+        "right": 2.75,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze P",
+        "left": "krawężnik",
+        "right": "krawężnik",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "krawędź asfaltu L [m od osi]",
+        "left": 2.75,
+        "right": 2.75,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze L",
+        "left": "krawężnik",
+        "right": "krawężnik",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "oświetlenie",
+        "left": "reguła klasy",
+        "right": "reguła klasy",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "wys. terenu w osi Z [m]",
+        "left": 139.8,
+        "right": null,
+        "delta": null,
+        "status": "N/D",
+        "source": "graph:z_terrain (NMT wave-offline-nmt-bialystok-starosielce-zachod) | brak (z_terrain = null na krawędzi S/E kafla; NMT gugik-nmt-2022-bialystok-porosly)",
+        "note": "Y drogi nie ma w generated/*.json (chunki glb w Data/raw); z_terrain tylko po jednej stronie. Różne roczniki NMT (? / 2022): możliwy skok terenu ≤ 0,5 m (ADR 0214)"
+       },
+       {
+        "param": "szer. jezdni ostatni build [m]",
+        "left": 5.5,
+        "right": 5.5,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "generated:roads_qa"
+       },
+       {
+        "param": "położenie osi na szwie [m]",
+        "left": [
+         772116.22,
+         593151.1
+        ],
+        "right": [
+         772116.22,
+         593151.09
+        ],
+        "delta": 0.004,
+        "status": "OK",
+        "source": "derived:network"
+       }
+      ]
+     },
+     {
+      "osm_way": 248109972,
+      "highway": "service",
+      "chain_left": "c:w248109972:2549582656-2549582656",
+      "chain_right": null,
+      "on_route": false,
+      "xy": [
+       772223.52,
+       593150.77
+      ],
+      "rows": [
+       {
+        "param": "droga po drugiej stronie",
+        "left": "c:w248109972:2549582656-2549582656",
+        "right": null,
+        "delta": null,
+        "status": "UWAGA",
+        "source": "derived:network",
+        "note": "droga urywa się na szwie (brak końca łańcucha po prawej stronie w ±5 m); way wycięty z grafu w bialystok-porosly (graph_filter.authored.json); bialystok-starosielce-zachod: oś biegnie wzdłuż szwu (|cos| = 0.35)"
+       }
+      ]
+     },
+     {
+      "osm_way": 248109972,
+      "highway": "service",
+      "chain_left": "c:w248109972:2549582656-2549582656",
+      "chain_right": null,
+      "on_route": false,
+      "xy": [
+       772230.0,
+       593151.08
+      ],
+      "rows": [
+       {
+        "param": "droga po drugiej stronie",
+        "left": "c:w248109972:2549582656-2549582656",
+        "right": null,
+        "delta": null,
+        "status": "FAIL",
+        "source": "derived:network",
+        "note": "droga urywa się na szwie (brak końca łańcucha po prawej stronie w ±5 m); way wycięty z grafu w bialystok-porosly (graph_filter.authored.json)"
+       }
+      ]
+     },
+     {
+      "osm_way": 248110011,
+      "highway": "service",
+      "chain_left": "c:w248110011:8695201658-2549582668",
+      "chain_right": "c:w248110011:8695201658-2549582668",
+      "on_route": false,
+      "xy": [
+       772352.38,
+       593151.0
+      ],
+      "rows": [
+       {
+        "param": "szerokość jezdni [m]",
+        "left": 5.5,
+        "right": 5.5,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "pasy × szer. pasa [m]",
+        "left": "2 × 2.75",
+        "right": "2 × 2.75",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "opaska (edge_strip) [m]",
+        "left": 0.0,
+        "right": 0.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "rozstaw linii krawędziowych [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "szer. linii krawędziowej [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa L",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa P",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia środkowa",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "krawędź asfaltu P [m od osi]",
+        "left": 2.75,
+        "right": 2.75,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze P",
+        "left": "krawężnik (płasko)",
+        "right": "krawężnik (płasko)",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "krawędź asfaltu L [m od osi]",
+        "left": 2.75,
+        "right": 2.75,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze L",
+        "left": "krawężnik (płasko)",
+        "right": "krawężnik (płasko)",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "oświetlenie",
+        "left": "reguła klasy",
+        "right": "reguła klasy",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "wys. terenu w osi Z [m]",
+        "left": 142.22,
+        "right": null,
+        "delta": null,
+        "status": "N/D",
+        "source": "graph:z_terrain (NMT wave-offline-nmt-bialystok-starosielce-zachod) | brak (z_terrain = null na krawędzi S/E kafla; NMT gugik-nmt-2022-bialystok-porosly)",
+        "note": "Y drogi nie ma w generated/*.json (chunki glb w Data/raw); z_terrain tylko po jednej stronie. Różne roczniki NMT (? / 2022): możliwy skok terenu ≤ 0,5 m (ADR 0214)"
+       },
+       {
+        "param": "szer. jezdni ostatni build [m]",
+        "left": 5.5,
+        "right": 5.5,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "generated:roads_qa"
+       },
+       {
+        "param": "położenie osi na szwie [m]",
+        "left": [
+         772352.38,
+         593151.0
+        ],
+        "right": [
+         772352.38,
+         593151.0
+        ],
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       }
+      ]
+     },
+     {
+      "osm_way": 390673575,
+      "highway": "unclassified",
+      "chain_left": "c:w390673575:2281904699-2185197665#0",
+      "chain_right": "c:w390673575:2281904699-2185197665",
+      "on_route": false,
+      "xy": [
+       771761.24,
+       593151.0
+      ],
+      "rows": [
+       {
+        "param": "szerokość jezdni [m]",
+        "left": 6.0,
+        "right": 6.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "pasy × szer. pasa [m]",
+        "left": "2 × 3.00",
+        "right": "2 × 3.00",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "opaska (edge_strip) [m]",
+        "left": 0.0,
+        "right": 0.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "rozstaw linii krawędziowych [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "szer. linii krawędziowej [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa L",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa P",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia środkowa",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "krawędź asfaltu P [m od osi]",
+        "left": 3.0,
+        "right": 3.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze P",
+        "left": "krawężnik",
+        "right": "krawężnik",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "krawędź asfaltu L [m od osi]",
+        "left": 3.0,
+        "right": 3.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze L",
+        "left": "krawężnik",
+        "right": "krawężnik",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "oświetlenie",
+        "left": "reguła klasy",
+        "right": "reguła klasy",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "wys. terenu w osi Z [m]",
+        "left": 127.54,
+        "right": null,
+        "delta": null,
+        "status": "N/D",
+        "source": "graph:z_terrain (NMT wave-offline-nmt-bialystok-starosielce-zachod) | brak (z_terrain = null na krawędzi S/E kafla; NMT gugik-nmt-2022-bialystok-porosly)",
+        "note": "Y drogi nie ma w generated/*.json (chunki glb w Data/raw); z_terrain tylko po jednej stronie. Różne roczniki NMT (? / 2022): możliwy skok terenu ≤ 0,5 m (ADR 0214)"
+       },
+       {
+        "param": "szer. jezdni ostatni build [m]",
+        "left": 6.0,
+        "right": 6.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "generated:roads_qa"
+       },
+       {
+        "param": "położenie osi na szwie [m]",
+        "left": [
+         771761.24,
+         593151.0
+        ],
+        "right": [
+         771761.24,
+         593151.0
+        ],
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       }
+      ]
+     },
+     {
+      "osm_way": 390673575,
+      "highway": "unclassified",
+      "chain_left": "c:w390673575:2281904699-2185197665#1",
+      "chain_right": "c:w390673575:2281904699-2185197665",
+      "on_route": false,
+      "xy": [
+       771980.12,
+       593151.0
+      ],
+      "rows": [
+       {
+        "param": "szerokość jezdni [m]",
+        "left": 6.0,
+        "right": 6.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "pasy × szer. pasa [m]",
+        "left": "2 × 3.00",
+        "right": "2 × 3.00",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "opaska (edge_strip) [m]",
+        "left": 0.0,
+        "right": 0.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "rozstaw linii krawędziowych [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "szer. linii krawędziowej [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa L",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa P",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia środkowa",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "krawędź asfaltu P [m od osi]",
+        "left": 3.0,
+        "right": 3.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze P",
+        "left": "krawężnik",
+        "right": "krawężnik",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "krawędź asfaltu L [m od osi]",
+        "left": 3.0,
+        "right": 3.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze L",
+        "left": "krawężnik",
+        "right": "krawężnik",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "oświetlenie",
+        "left": "reguła klasy",
+        "right": "reguła klasy",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "wys. terenu w osi Z [m]",
+        "left": 135.66,
+        "right": null,
+        "delta": null,
+        "status": "N/D",
+        "source": "graph:z_terrain (NMT wave-offline-nmt-bialystok-starosielce-zachod) | brak (z_terrain = null na krawędzi S/E kafla; NMT gugik-nmt-2022-bialystok-porosly)",
+        "note": "Y drogi nie ma w generated/*.json (chunki glb w Data/raw); z_terrain tylko po jednej stronie. Różne roczniki NMT (? / 2022): możliwy skok terenu ≤ 0,5 m (ADR 0214)"
+       },
+       {
+        "param": "szer. jezdni ostatni build [m]",
+        "left": 6.0,
+        "right": 6.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "generated:roads_qa"
+       },
+       {
+        "param": "położenie osi na szwie [m]",
+        "left": [
+         771980.12,
+         593151.0
+        ],
+        "right": [
+         771980.12,
+         593151.0
+        ],
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       }
+      ]
+     },
+     {
+      "osm_way": 440597919,
+      "highway": "residential",
+      "chain_left": "c:w196784103:2070873530-13271266346",
+      "chain_right": "c:w440597919:2281904701-2070873530",
+      "on_route": false,
+      "xy": [
+       771450.3,
+       593151.0
+      ],
+      "rows": [
+       {
+        "param": "szerokość jezdni [m]",
+        "left": 6.0,
+        "right": 6.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "pasy × szer. pasa [m]",
+        "left": "2 × 3.00",
+        "right": "2 × 3.00",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "opaska (edge_strip) [m]",
+        "left": 0.0,
+        "right": 0.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "rozstaw linii krawędziowych [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "szer. linii krawędziowej [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa L",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa P",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia środkowa",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "krawędź asfaltu P [m od osi]",
+        "left": 3.0,
+        "right": 3.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze P",
+        "left": "krawężnik",
+        "right": "krawężnik",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "krawędź asfaltu L [m od osi]",
+        "left": 3.0,
+        "right": 3.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze L",
+        "left": "krawężnik",
+        "right": "krawężnik",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "oświetlenie",
+        "left": "reguła klasy",
+        "right": "reguła klasy",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "wys. terenu w osi Z [m]",
+        "left": 122.68,
+        "right": null,
+        "delta": null,
+        "status": "N/D",
+        "source": "graph:z_terrain (NMT wave-offline-nmt-bialystok-starosielce-zachod) | brak (z_terrain = null na krawędzi S/E kafla; NMT gugik-nmt-2022-bialystok-porosly)",
+        "note": "Y drogi nie ma w generated/*.json (chunki glb w Data/raw); z_terrain tylko po jednej stronie. Różne roczniki NMT (? / 2022): możliwy skok terenu ≤ 0,5 m (ADR 0214)"
+       },
+       {
+        "param": "szer. jezdni ostatni build [m]",
+        "left": 6.0,
+        "right": 6.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "generated:roads_qa"
+       },
+       {
+        "param": "położenie osi na szwie [m]",
+        "left": [
+         771450.3,
+         593151.0
+        ],
+        "right": [
+         771450.3,
+         593151.0
+        ],
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       }
+      ]
+     },
+     {
+      "osm_way": 440597921,
+      "highway": "residential",
+      "chain_left": "c:w390673575:2281904699-2185197665#0",
+      "chain_right": "c:w440597921:4568845561-2281904699",
+      "on_route": false,
+      "xy": [
+       771710.36,
+       593151.0
+      ],
+      "rows": [
+       {
+        "param": "szerokość jezdni [m]",
+        "left": 6.0,
+        "right": 6.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "pasy × szer. pasa [m]",
+        "left": "2 × 3.00",
+        "right": "2 × 3.00",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "opaska (edge_strip) [m]",
+        "left": 0.0,
+        "right": 0.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "rozstaw linii krawędziowych [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "szer. linii krawędziowej [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa L",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa P",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia środkowa",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "krawędź asfaltu L [m od osi]",
+        "left": 3.0,
+        "right": 3.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze L",
+        "left": "krawężnik",
+        "right": "krawężnik",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "krawędź asfaltu P [m od osi]",
+        "left": 3.0,
+        "right": 3.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze P",
+        "left": "krawężnik",
+        "right": "krawężnik",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "oświetlenie",
+        "left": "reguła klasy",
+        "right": "reguła klasy",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "wys. terenu w osi Z [m]",
+        "left": 126.79,
+        "right": null,
+        "delta": null,
+        "status": "N/D",
+        "source": "graph:z_terrain (NMT wave-offline-nmt-bialystok-starosielce-zachod) | brak (z_terrain = null na krawędzi S/E kafla; NMT gugik-nmt-2022-bialystok-porosly)",
+        "note": "Y drogi nie ma w generated/*.json (chunki glb w Data/raw); z_terrain tylko po jednej stronie. Różne roczniki NMT (? / 2022): możliwy skok terenu ≤ 0,5 m (ADR 0214)"
+       },
+       {
+        "param": "szer. jezdni ostatni build [m]",
+        "left": 6.0,
+        "right": 6.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "generated:roads_qa"
+       },
+       {
+        "param": "położenie osi na szwie [m]",
+        "left": [
+         771710.36,
+         593151.0
+        ],
+        "right": [
+         771710.36,
+         593151.0
+        ],
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       }
+      ]
+     },
+     {
+      "osm_way": 461379037,
+      "highway": "service",
+      "chain_left": "c:w461379037:4568845562-4568845561",
+      "chain_right": "c:w461379037:4568845562-4568845561",
+      "on_route": false,
+      "xy": [
+       771646.68,
+       593150.89
+      ],
+      "rows": [
+       {
+        "param": "szerokość jezdni [m]",
+        "left": 5.5,
+        "right": 5.5,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "pasy × szer. pasa [m]",
+        "left": "2 × 2.75",
+        "right": "2 × 2.75",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "opaska (edge_strip) [m]",
+        "left": 0.0,
+        "right": 0.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "rozstaw linii krawędziowych [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "szer. linii krawędziowej [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa L",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa P",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia środkowa",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "krawędź asfaltu P [m od osi]",
+        "left": 2.75,
+        "right": 2.75,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze P",
+        "left": "krawężnik",
+        "right": "krawężnik",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "krawędź asfaltu L [m od osi]",
+        "left": 2.75,
+        "right": 2.75,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze L",
+        "left": "krawężnik",
+        "right": "krawężnik",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "oświetlenie",
+        "left": "reguła klasy",
+        "right": "reguła klasy",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "wys. terenu w osi Z [m]",
+        "left": 125.61,
+        "right": null,
+        "delta": null,
+        "status": "N/D",
+        "source": "graph:z_terrain (NMT wave-offline-nmt-bialystok-starosielce-zachod) | brak (z_terrain = null na krawędzi S/E kafla; NMT gugik-nmt-2022-bialystok-porosly)",
+        "note": "Y drogi nie ma w generated/*.json (chunki glb w Data/raw); z_terrain tylko po jednej stronie. Różne roczniki NMT (? / 2022): możliwy skok terenu ≤ 0,5 m (ADR 0214)"
+       },
+       {
+        "param": "szer. jezdni ostatni build [m]",
+        "left": 5.5,
+        "right": 5.5,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "generated:roads_qa"
+       },
+       {
+        "param": "przejście szerokości (ADR 0275)",
+        "left": "jezdnia 5.50 → 5.50 m na 12.5 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94)",
+        "right": "jezdnia 5.50 → 5.50 m na 12.5 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94)",
+        "delta": 0.25,
+        "status": "PRZEJŚCIE",
+        "source": "derived:seam_taper",
+        "note": "przekroje nominalne różnią się (największy skok krawędzi 0.250 m); krzywa S 25.0 m, połowa w każdym kaflu"
+       },
+       {
+        "param": "położenie osi na szwie [m]",
+        "left": [
+         771646.68,
+         593150.89
+        ],
+        "right": [
+         771646.68,
+         593150.89
+        ],
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       }
+      ]
+     },
+     {
+      "osm_way": 793201202,
+      "highway": "tertiary",
+      "chain_left": "c:w793201202:2549582687-2185197658",
+      "chain_right": "c:w793201202:2549582687-1988255305",
+      "on_route": true,
+      "xy": [
+       772511.62,
+       593151.0
+      ],
+      "rows": [
+       {
+        "param": "szerokość jezdni [m]",
+        "left": 7.5,
+        "right": 7.5,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "pasy × szer. pasa [m]",
+        "left": "2 × 3.75",
+        "right": "2 × 3.75",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "opaska (edge_strip) [m]",
+        "left": 0.0,
+        "right": 0.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "rozstaw linii krawędziowych [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "szer. linii krawędziowej [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa L",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa P",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia środkowa",
+        "left": "P-1b przerywana (2/4)",
+        "right": "P-1b przerywana (2/4)",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "krawędź asfaltu P [m od osi]",
+        "left": 3.75,
+        "right": 3.75,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze P",
+        "left": "krawężnik",
+        "right": "krawężnik",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "krawędź asfaltu L [m od osi]",
+        "left": 3.75,
+        "right": 3.75,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze L",
+        "left": "krawężnik",
+        "right": "krawężnik",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "oświetlenie",
+        "left": "reguła klasy",
+        "right": "reguła klasy",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "wys. terenu w osi Z [m]",
+        "left": 141.11,
+        "right": null,
+        "delta": null,
+        "status": "N/D",
+        "source": "graph:z_terrain (NMT wave-offline-nmt-bialystok-starosielce-zachod) | brak (z_terrain = null na krawędzi S/E kafla; NMT gugik-nmt-2022-bialystok-porosly)",
+        "note": "Y drogi nie ma w generated/*.json (chunki glb w Data/raw); z_terrain tylko po jednej stronie. Różne roczniki NMT (? / 2022): możliwy skok terenu ≤ 0,5 m (ADR 0214)"
+       },
+       {
+        "param": "szer. jezdni ostatni build [m]",
+        "left": 7.5,
+        "right": 7.5,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "generated:roads_qa"
+       },
+       {
+        "param": "położenie osi na szwie [m]",
+        "left": [
+         772511.62,
+         593151.0
+        ],
+        "right": [
+         772511.62,
+         593151.0
+        ],
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       }
+      ]
+     },
+     {
+      "osm_way": 815561371,
+      "highway": "tertiary",
+      "chain_left": "c:w815561371:460898727-3115800529",
+      "chain_right": "c:w1235817198:3115800529-4383669863",
+      "on_route": false,
+      "xy": [
+       771090.84,
+       593151.0
+      ],
+      "rows": [
+       {
+        "param": "szerokość jezdni [m]",
+        "left": 6.0,
+        "right": 6.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "pasy × szer. pasa [m]",
+        "left": "2 × 3.00",
+        "right": "2 × 3.00",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "opaska (edge_strip) [m]",
+        "left": 0.0,
+        "right": 0.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "rozstaw linii krawędziowych [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "szer. linii krawędziowej [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa L",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa P",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia środkowa",
+        "left": "P-1b przerywana (2/4)",
+        "right": "P-1b przerywana (2/4)",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "krawędź asfaltu P [m od osi]",
+        "left": 3.0,
+        "right": 3.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze P",
+        "left": "krawężnik + chodnik 2.00",
+        "right": "krawężnik + chodnik 2.00",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "krawędź asfaltu L [m od osi]",
+        "left": 3.0,
+        "right": 3.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze L",
+        "left": "krawężnik + chodnik 2.00",
+        "right": "krawężnik + chodnik 2.00",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "oświetlenie",
+        "left": "reguła klasy",
+        "right": "reguła klasy",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "wys. terenu w osi Z [m]",
+        "left": 119.13,
+        "right": null,
+        "delta": null,
+        "status": "N/D",
+        "source": "graph:z_terrain (NMT wave-offline-nmt-bialystok-starosielce-zachod) | brak (z_terrain = null na krawędzi S/E kafla; NMT gugik-nmt-2022-bialystok-porosly)",
+        "note": "Y drogi nie ma w generated/*.json (chunki glb w Data/raw); z_terrain tylko po jednej stronie. Różne roczniki NMT (? / 2022): możliwy skok terenu ≤ 0,5 m (ADR 0214)"
+       },
+       {
+        "param": "szer. jezdni ostatni build [m]",
+        "left": 6.0,
+        "right": 6.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "generated:roads_qa"
+       },
+       {
+        "param": "położenie osi na szwie [m]",
+        "left": [
+         771090.84,
+         593151.0
+        ],
+        "right": [
+         771090.84,
+         593151.0
+        ],
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       }
+      ]
+     },
+     {
+      "osm_way": 938595965,
+      "highway": "service",
+      "chain_left": "c:w938595965:2549582668-8695201658",
+      "chain_right": "c:w938595965:2549582675-8695201658",
+      "on_route": false,
+      "xy": [
+       772299.64,
+       593151.02
+      ],
+      "rows": [
+       {
+        "param": "szerokość jezdni [m]",
+        "left": 5.5,
+        "right": 5.5,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "pasy × szer. pasa [m]",
+        "left": "2 × 2.75",
+        "right": "2 × 2.75",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "opaska (edge_strip) [m]",
+        "left": 0.0,
+        "right": 0.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "rozstaw linii krawędziowych [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "szer. linii krawędziowej [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa L",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa P",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia środkowa",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "krawędź asfaltu P [m od osi]",
+        "left": 2.75,
+        "right": 2.75,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze P",
+        "left": "krawężnik (płasko)",
+        "right": "krawężnik (płasko)",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "krawędź asfaltu L [m od osi]",
+        "left": 2.75,
+        "right": 2.75,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze L",
+        "left": "krawężnik (płasko)",
+        "right": "krawężnik (płasko)",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "oświetlenie",
+        "left": "reguła klasy",
+        "right": "reguła klasy",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "wys. terenu w osi Z [m]",
+        "left": 141.75,
+        "right": null,
+        "delta": null,
+        "status": "N/D",
+        "source": "graph:z_terrain (NMT wave-offline-nmt-bialystok-starosielce-zachod) | brak (z_terrain = null na krawędzi S/E kafla; NMT gugik-nmt-2022-bialystok-porosly)",
+        "note": "Y drogi nie ma w generated/*.json (chunki glb w Data/raw); z_terrain tylko po jednej stronie. Różne roczniki NMT (? / 2022): możliwy skok terenu ≤ 0,5 m (ADR 0214)"
+       },
+       {
+        "param": "szer. jezdni ostatni build [m]",
+        "left": 5.5,
+        "right": 5.5,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "generated:roads_qa"
+       },
+       {
+        "param": "przejście szerokości (ADR 0275)",
+        "left": "jezdnia 5.50 → 5.50 m na 12.5 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94)",
+        "right": "jezdnia 5.50 → 5.50 m na 12.5 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94)",
+        "delta": 0.25,
+        "status": "PRZEJŚCIE",
+        "source": "derived:seam_taper",
+        "note": "przekroje nominalne różnią się (największy skok krawędzi 0.250 m); krzywa S 25.0 m, połowa w każdym kaflu"
+       },
+       {
+        "param": "położenie osi na szwie [m]",
+        "left": [
+         772299.64,
+         593151.02
+        ],
+        "right": [
+         772299.64,
+         593151.02
+        ],
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       }
+      ]
+     },
+     {
+      "osm_way": 1441743236,
+      "highway": "service",
+      "chain_left": "c:w1441743236:13228782699-13228782703",
+      "chain_right": "c:w1441743236:13228782699-13228782703",
+      "on_route": false,
+      "xy": [
+       772056.37,
+       593150.9
+      ],
+      "rows": [
+       {
+        "param": "szerokość jezdni [m]",
+        "left": 5.5,
+        "right": 5.5,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "pasy × szer. pasa [m]",
+        "left": "2 × 2.75",
+        "right": "2 × 2.75",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "opaska (edge_strip) [m]",
+        "left": 0.0,
+        "right": 0.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "rozstaw linii krawędziowych [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "szer. linii krawędziowej [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa L",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa P",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia środkowa",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "krawędź asfaltu P [m od osi]",
+        "left": 2.75,
+        "right": 2.75,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze P",
+        "left": "krawężnik",
+        "right": "krawężnik",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "krawędź asfaltu L [m od osi]",
+        "left": 2.75,
+        "right": 2.75,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze L",
+        "left": "krawężnik",
+        "right": "krawężnik",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "oświetlenie",
+        "left": "reguła klasy",
+        "right": "reguła klasy",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "wys. terenu w osi Z [m]",
+        "left": 138.51,
+        "right": null,
+        "delta": null,
+        "status": "N/D",
+        "source": "graph:z_terrain (NMT wave-offline-nmt-bialystok-starosielce-zachod) | brak (z_terrain = null na krawędzi S/E kafla; NMT gugik-nmt-2022-bialystok-porosly)",
+        "note": "Y drogi nie ma w generated/*.json (chunki glb w Data/raw); z_terrain tylko po jednej stronie. Różne roczniki NMT (? / 2022): możliwy skok terenu ≤ 0,5 m (ADR 0214)"
+       },
+       {
+        "param": "szer. jezdni ostatni build [m]",
+        "left": 5.5,
+        "right": 5.5,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "generated:roads_qa"
+       },
+       {
+        "param": "przejście szerokości (ADR 0275)",
+        "left": "jezdnia 5.50 → 5.50 m na 12.5 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94)",
+        "right": "jezdnia 5.50 → 5.50 m na 12.5 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94)",
+        "delta": 0.25,
+        "status": "PRZEJŚCIE",
+        "source": "derived:seam_taper",
+        "note": "przekroje nominalne różnią się (największy skok krawędzi 0.250 m); krzywa S 25.0 m, połowa w każdym kaflu"
+       },
+       {
+        "param": "położenie osi na szwie [m]",
+        "left": [
+         772056.37,
+         593150.9
+        ],
+        "right": [
+         772056.37,
+         593150.9
+        ],
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       }
+      ]
+     },
+     {
+      "osm_way": 1441743237,
+      "highway": "service",
+      "chain_left": "c:w1441743237:13228782704-13228782706",
+      "chain_right": "c:w1441743237:13228782704-13228782707",
+      "on_route": false,
+      "xy": [
+       772089.53,
+       593151.05
+      ],
+      "rows": [
+       {
+        "param": "szerokość jezdni [m]",
+        "left": 5.5,
+        "right": 5.5,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "pasy × szer. pasa [m]",
+        "left": "2 × 2.75",
+        "right": "2 × 2.75",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "opaska (edge_strip) [m]",
+        "left": 0.0,
+        "right": 0.0,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "rozstaw linii krawędziowych [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "szer. linii krawędziowej [m]",
+        "left": null,
+        "right": null,
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa L",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia krawędziowa P",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "linia środkowa",
+        "left": "brak",
+        "right": "brak",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "krawędź asfaltu P [m od osi]",
+        "left": 2.75,
+        "right": 2.75,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze P",
+        "left": "krawężnik",
+        "right": "krawężnik",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "krawędź asfaltu L [m od osi]",
+        "left": 2.75,
+        "right": 2.75,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network (hw + pobocze utwardzone)"
+       },
+       {
+        "param": "pobocze L",
+        "left": "krawężnik",
+        "right": "krawężnik",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network (assign_sides, 2. przebieg)"
+       },
+       {
+        "param": "oświetlenie",
+        "left": "reguła klasy",
+        "right": "reguła klasy",
+        "delta": null,
+        "status": "OK",
+        "source": "derived:network"
+       },
+       {
+        "param": "wys. terenu w osi Z [m]",
+        "left": 139.16,
+        "right": null,
+        "delta": null,
+        "status": "N/D",
+        "source": "graph:z_terrain (NMT wave-offline-nmt-bialystok-starosielce-zachod) | brak (z_terrain = null na krawędzi S/E kafla; NMT gugik-nmt-2022-bialystok-porosly)",
+        "note": "Y drogi nie ma w generated/*.json (chunki glb w Data/raw); z_terrain tylko po jednej stronie. Różne roczniki NMT (? / 2022): możliwy skok terenu ≤ 0,5 m (ADR 0214)"
+       },
+       {
+        "param": "szer. jezdni ostatni build [m]",
+        "left": 5.5,
+        "right": 5.5,
+        "delta": 0.0,
+        "status": "OK",
+        "source": "generated:roads_qa"
+       },
+       {
+        "param": "przejście szerokości (ADR 0275)",
+        "left": "jezdnia 5.50 → 5.50 m na 12.5 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94)",
+        "right": "jezdnia 5.50 → 5.50 m na 12.5 m; oś do środka między osiami nominalnymi (odsunięcie 0.250 m, np. D94)",
+        "delta": 0.25,
+        "status": "PRZEJŚCIE",
+        "source": "derived:seam_taper",
+        "note": "przekroje nominalne różnią się (największy skok krawędzi 0.250 m); krzywa S 25.0 m, połowa w każdym kaflu"
+       },
+       {
+        "param": "położenie osi na szwie [m]",
+        "left": [
+         772089.53,
+         593151.05
+        ],
+        "right": [
+         772089.53,
+         593151.05
+        ],
+        "delta": 0.0,
+        "status": "OK",
+        "source": "derived:network"
+       }
+      ]
+     }
+    ],
+    "fail": 1,
+    "warn": 3,
+    "taper": 6,
+    "overrides_src": {
+     "bialystok-starosielce-zachod": "checkout",
+     "bialystok-porosly": "checkout"
+    }
+   }
+  ],
+  "summary": {
+   "seams": 1,
+   "roads": 19,
+   "fail_rows": 1,
+   "warn_rows": 3,
+   "taper_rows": 6
+  }
+ }
+}
