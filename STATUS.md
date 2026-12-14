@@ -7497,3 +7497,6 @@ Dalej: Get-PSDrive C
 
 Szwy3 S25. Eksport bez różnic. QA odtworzyło 9 UWAGA, pre.md i pre.json w artifacts/codex-bialystok-szwy3-s25. Konsola cp1250 odrzuciła Δ po zapisie.
 Dalej: rg -n on_seam tools/worldgen/roads/seam_taper.py
+
+Szwy3 S25. Wspólne cięcie osi D94, eliminacja pozornych przecięć w QA. Testy osi i szwów 48 PASS. OSM i ASC w raw.txt potwierdzają różne roczniki NMT.
+Dalej: Get-Content tools/worldgen/qa/seams.py -Encoding utf8
