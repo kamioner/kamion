@@ -7680,3 +7680,5 @@ Dodano LRU metadanych i weryfikację obu kopii portalu. Licznik ponownych odczyt
 Następnie: git diff --cached --check -- game/Assets/_Project/Tests/EditMode
 Próba porównuje TileGraph z limitami 4/2/1, lukę w obu kierunkach i nieaktualne ID.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Budżety GIS 77/77. Następnie (po sprawdzeniu PHONE_RUN i zajęciu heavy):
+pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
