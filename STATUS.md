@@ -7657,3 +7657,6 @@ Następnie: Get-Content game/Assets/_Project/Tests/EditMode/PcWheelInputTests.cs
 
 B-512: 4 ślady ButtonEdges i AMT oraz próba innego progu i N.
 Następnie: Test-Path C:\Users\matma\Documents\Claude\kamion\artifacts\locks\PHONE_RUN
+
+B-512: 5/5, GIS 77/77. EditMode 2167 OK, 7 błędów poza kartą, 189 pominiętych. Unity pozostawiło nieśledzone bialystok-antoniuk_route.bytes.meta. Slot zwolniony.
+Następnie: Get-Content artifacts/codex-g20-kierunek-s25/trace.txt
