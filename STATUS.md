@@ -7511,3 +7511,6 @@ Następnie: rg 'B-10' artifacts/codex-backlog-r314-s25/WYNIKI.md
 
 R316 • 4 próby B-1023–1026 oraz przechwycone unlink i write_bytes B-1002. Bez zapisów w Data.
 Następnie: Get-Content artifacts/codex-backlog-r316-s25/pomiar.txt
+
+R316 • raport gotowy, pierwsze zlecenie B-1025. B-1002 nadal wymaga izolacji.
+Lider: Get-Content artifacts/codex-backlog-r316-s25/WYNIKI.md
