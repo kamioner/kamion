@@ -7515,3 +7515,7 @@ Dalej: Get-ChildItem research/podlasie/grajewo/*.jpg
 ### Grajewo — 20 zdjęć Commons, atrybucja i przegląd kadrów
 Dalej: Import-Csv research/podlasie/grajewo/attribution.csv | Measure-Object
 
+
+### Grajewo — Raport, 9 wariantów zabudowy, testy GIS 77/77
+Dalej: Get-Content research/podlasie/grajewo/WYNIKI.md -Encoding utf8
+
