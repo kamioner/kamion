@@ -7587,3 +7587,6 @@ Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/wo
 
 0435 build_region OK 99,8 s
 Dalej: Get-Content Data/Regions/podlaskie-099-074/roads.graph.json -Head 40
+
+0435 S19 oba kierunki OK po 4 węzły
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-099-074-s25
