@@ -7625,3 +7625,6 @@ Dalej: Get-Content artifacts/tile-podlaskie-096-068-s25/ES.log,artifacts/tile-po
 
 0444 Kontrola orto i BDOT10k, 31 obrysów BDOT i 7 OSM
 Dalej: Get-Content artifacts/tile-podlaskie-096-068-s25/audit.log
+
+0444 Ponowna kontrola obu kierunków po uzupełnieniu art-source
+Dalej: Get-Content artifacts/tile-podlaskie-096-068-s25/ES.log,artifacts/tile-podlaskie-096-068-s25/SE.log
