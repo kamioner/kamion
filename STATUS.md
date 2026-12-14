@@ -7637,3 +7637,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m p
 
 ## podlaskie-093-065 — 75 testów OK, 2 pominięte, 0 kolizji, 1 para przed ResolveClosures
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-093-065,podlaskie-094-065,podlaskie-093-064
+
+## podlaskie-093-065 — E/S 5 przecięć bez FAIL, WYNIKI.md w artifacts/tile-podlaskie-093-065-s25, Win64 oczekuje
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-093-065,podlaskie-094-065,podlaskie-093-064,podlaskie-093-066
