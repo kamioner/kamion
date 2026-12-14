@@ -7619,3 +7619,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/wo
 
 tile-podlaskie-093-064-s25 Region offline OK, NMT 161.83-179.35 m, 0 brakow
 Dalej: Get-Content Data/Regions/podlaskie-093-064/roads.graph.json
+
+tile-podlaskie-093-064-s25 QA Wiercien: 146 z 146 BDOT, przystanek i wloty
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-093-064-s25
