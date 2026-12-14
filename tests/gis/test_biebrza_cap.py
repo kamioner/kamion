@@ -34,11 +34,11 @@ def test_west_wing_follows_actual_soffit(monkeypatch, reverse):
     assert report[0]["tris"]["collision"] == 140
 
 
-def test_active_span_only_mast_clearance_and_ballast():
+@pytest.mark.parametrize("origin", [(741131., 631039.), np.array([741131., 631039.])], ids=["tuple", "numpy"])
+def test_active_span_only_mast_clearance_and_ballast(origin):
     overrides = pipeline.load_overrides("dk65-grajewo-09")
     config = next(o["set"]["rail_approaches"] for o in overrides if o.get("kind") == "beam_bridge")
     assert config["span"]["osm_way"] == 1039136843
-    origin = np.array([741131., 631039.])
     acc = beam_bridge.BM.Acc()
     buf = beam_bridge.M.MeshBuf()
     beam_bridge._rail_approaches(acc, config, origin, lambda x, y: 111.3)
