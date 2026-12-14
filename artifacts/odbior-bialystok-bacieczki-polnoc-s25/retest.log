@@ -1,0 +1,35 @@
+F....................................................................... [ 71%]
+.............................                                            [100%]
+================================== FAILURES ===================================
+_______________________ test_city_membership_and_seams ________________________
+
+    def test_city_membership_and_seams():
+        export = runpy.run_path(str(ROOT / "scripts/export-bialystok-seams.py"))
+        registry = export["REGIONS"]
+        city = json.loads(CITY.read_text(encoding="utf-8"))
+        catalog = json.loads(CAT.read_text(encoding="utf-8"))
+        active, pending = city["regions"], city["candidates"]
+        ids = {r["id"] for r in catalog["regions"]}
+        assert len(active + pending) == len(set(active + pending)) == 41
+        assert set(active) <= ids and ids.isdisjoint(pending)
+        assert [r["id"] for r in catalog["candidates"]] == pending
+        assert {"dw676-suprasl-01", "dw676-suprasl-02", "dw676-suprasl-03"} <= set(active + pending)
+        assert {r for r in registry if r.startswith("bialystok-")} <= set(active + pending)
+        for r in catalog["candidates"]:
+            assert r["description"].strip()
+            if not r["stage"]:
+                assert registry[r["id"]].title == r["label"]
+        for rid in active:
+            assert (ROOT / "Data/Regions" / rid / "generated/world_manifest.json").stat().st_size
+        with export["OUT"].open(encoding="utf-8") as stream:
+            rows = list(csv.reader(stream))[1:]
+>           assert rows == [list(row) for row in export["seams"](city)]
+E           AssertionError: assert [['bialystok-...ED', ''], ...] == [['bialystok-...ED', ''], ...]
+E             
+E             At index 0 diff: ['bialystok-antoniuk', 'S', 'bialystok-bema', 'UNVERIFIED', 'bialystok-antoniuk'] != ['bialystok-antoniuk', 'S', 'bialystok-bema', 'UNVERIFIED', '']
+E             Use -v to get more diff
+
+tests\gis\test_bialystok_full.py:35: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/gis/test_bialystok_full.py::test_city_membership_and_seams - Ass...
+1 failed, 100 passed in 114.77s (0:01:54)
