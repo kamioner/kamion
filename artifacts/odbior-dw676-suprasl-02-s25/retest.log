@@ -1,0 +1,117 @@
+........................................................................ [ 54%]
+.....F.....................FF...................F.F.........             [100%]
+================================== FAILURES ===================================
+_______________________ test_city_membership_and_seams ________________________
+
+    def test_city_membership_and_seams():
+        export = runpy.run_path(str(ROOT / "scripts/export-bialystok-seams.py"))
+        registry = export["REGIONS"]
+        city = json.loads(CITY.read_text(encoding="utf-8"))
+        catalog = json.loads(CAT.read_text(encoding="utf-8"))
+        active, pending = city["regions"], city["candidates"]
+        ids = {r["id"] for r in catalog["regions"]}
+        assert len(active + pending) == len(set(active + pending)) == 41
+        assert set(active) <= ids and ids.isdisjoint(pending)
+        assert [r["id"] for r in catalog["candidates"]] == pending
+        assert {"dw676-suprasl-01", "dw676-suprasl-02", "dw676-suprasl-03"} <= set(active + pending)
+        assert {r for r in registry if r.startswith("bialystok-")} <= set(active + pending)
+        for r in catalog["candidates"]:
+            assert r["description"].strip()
+            if not r["stage"]:
+                assert registry[r["id"]].title == r["label"]
+        for rid in active:
+            assert (ROOT / "Data/Regions" / rid / "generated/world_manifest.json").stat().st_size
+        with export["OUT"].open(encoding="utf-8") as stream:
+            rows = list(csv.reader(stream))[1:]
+>           assert rows == [list(row) for row in export["seams"](city)]
+E           AssertionError: assert [['bialystok-...ED', ''], ...] == [['bialystok-...ED', ''], ...]
+E             
+E             At index 0 diff: ['bialystok-antoniuk', 'S', 'bialystok-bema', 'UNVERIFIED', 'bialystok-antoniuk'] != ['bialystok-antoniuk', 'S', 'bialystok-bema', 'UNVERIFIED', '']
+E             Use -v to get more diff
+
+tests\gis\test_bialystok_full.py:35: AssertionError
+_____ test_region_definition_matches_registry_and_route[dw676-suprasl-02] _____
+
+rid = 'dw676-suprasl-02'
+
+    @pytest.mark.parametrize("rid", TILES)
+    def test_region_definition_matches_registry_and_route(rid):
+        folder = REGION_DIR / rid
+        data = read_yaml(folder / "region.yaml")
+        reg = REGIONS[rid]
+        assert data["id"] == rid
+        assert data["crs"]["horizontal"].startswith("EPSG:2180")
+        assert "EPSG:9651" in data["crs"]["vertical"]
+        assert tuple(data["bbox"][key] for key in ("xmin", "ymin", "xmax", "ymax")) == reg.bbox
+        assert data["bbox"]["width_m"] == data["bbox"]["height_m"] == reg.width == reg.height == TILE_SIZE_M
+        assert (data["origin"]["x"], data["origin"]["y"]) == reg.origin
+        counties = (data["teryt_powiat"], *data.get("teryt_powiat_extra", ()))
+>       assert counties == reg.powiaty == powiaty_for_bbox(reg.bbox)
+E       AssertionError: assert ('2061', '2002') == ('2002', '2061')
+E         
+E         At index 0 diff: '2061' != '2002'
+E         Use -v to get more diff
+
+tests\gis\test_d67_etap4.py:58: AssertionError
+_____ test_region_definition_matches_registry_and_route[dw676-suprasl-03] _____
+
+rid = 'dw676-suprasl-03'
+
+    @pytest.mark.parametrize("rid", TILES)
+    def test_region_definition_matches_registry_and_route(rid):
+        folder = REGION_DIR / rid
+        data = read_yaml(folder / "region.yaml")
+        reg = REGIONS[rid]
+        assert data["id"] == rid
+        assert data["crs"]["horizontal"].startswith("EPSG:2180")
+        assert "EPSG:9651" in data["crs"]["vertical"]
+        assert tuple(data["bbox"][key] for key in ("xmin", "ymin", "xmax", "ymax")) == reg.bbox
+        assert data["bbox"]["width_m"] == data["bbox"]["height_m"] == reg.width == reg.height == TILE_SIZE_M
+        assert (data["origin"]["x"], data["origin"]["y"]) == reg.origin
+        counties = (data["teryt_powiat"], *data.get("teryt_powiat_extra", ()))
+>       assert counties == reg.powiaty == powiaty_for_bbox(reg.bbox)
+E       AssertionError: assert ('2061', '2002') == ('2002', '2061')
+E         
+E         At index 0 diff: '2061' != '2002'
+E         Use -v to get more diff
+
+tests\gis\test_d67_etap4.py:58: AssertionError
+_________________ test_link_seams_route_and_height_continuous _________________
+
+seams = [{'corridor': 'bialystok-tykocin', 'a': 'bialystok-industrial-c', 'b': 'bialystok-maczka', 'exit': 'link:c-dk8-to-macz...or': 'bialystok-s8', 'a': 'bialystok-industrial-c', 'b': 'bialystok-maczka', 'exit': 'link:c-dk8-to-maczka', ...}, ...]
+
+    def test_link_seams_route_and_height_continuous(seams):
+        assert {(r["a"], r["b"]) for r in seams} >= {("knyszyn", "knyszyn-w"), ("knyszyn-w", "dw671-tykocin-01")}
+        for r in seams:
+>           assert abs(r["delta_route_lat"]) <= 0.1, r          # autopilot polyline does not step sideways
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: {'corridor': 'dw678-to-krywlany', 'a': 'dw678-01', 'b': 'dw669-wiadukt', 'exit': 'link:dw678-01-to-krywlany', ...}
+E           assert 0.213 <= 0.1
+E            +  where 0.213 = abs(-0.213)
+
+tests\gis\test_route_links_s23.py:250: AssertionError
+____________________ test_links_keep_tyres_on_hard_surface ____________________
+
+    def test_links_keep_tyres_on_hard_surface():
+        """knyszyn-r24 (ADR 0289 'Recenzja s24', Codex P1): tractor + 13.6 m semitrailer following each link exactly
+        (kinematic swept path, qa/link_swept_check.py) has 0 tyre edge points off the built hard surface (asphalt, kerbs,
+        paving, apron; not grass / verge / roundabout island). Links of tiles not built on this machine are skipped."""
+        SW = _swept()
+        checked = 0
+        for L in _links()["links"]:
+            if not SW.built(L["tile"]):
+                continue
+            r = SW.check(L["id"])
+            assert r["tyre_points"] > 100, L["id"]
+>           assert r["off_hard"] == 0, (L["id"], r["off_hard"], r["first_off"])
+E           AssertionError: ('dw678-06-to-krywlany', 5, [(2128.0, 'trailer', 'right', [1008.94, 469.37]), (2129.0, 'trailer', 'right', [1008.66, 4...t', [1009.4, 468.96]), (2130.0, 'trailer', 'right', [1008.4, 469.8]), (2131.0, 'trailer', 'right', [1009.15, 469.19])])
+E           assert 5 == 0
+
+tests\gis\test_route_links_s23.py:292: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/gis/test_bialystok_full.py::test_city_membership_and_seams - Ass...
+FAILED tests/gis/test_d67_etap4.py::test_region_definition_matches_registry_and_route[dw676-suprasl-02]
+FAILED tests/gis/test_d67_etap4.py::test_region_definition_matches_registry_and_route[dw676-suprasl-03]
+FAILED tests/gis/test_route_links_s23.py::test_link_seams_route_and_height_continuous
+FAILED tests/gis/test_route_links_s23.py::test_links_keep_tyres_on_hard_surface
+5 failed, 127 passed in 1260.90s (0:21:00)
