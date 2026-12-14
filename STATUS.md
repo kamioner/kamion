@@ -7625,3 +7625,7 @@ Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-092-061 -
 ## ADR 0455 • podlaskie-092-061
 DK19 N-S 2135,623 m, check-route OK 17 węzłów, kamery i wloty.
 Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-092-061 --context --refresh-restrictions
+
+## ADR 0455 • podlaskie-092-061
+Eksport 1069 punktów, uzupełniono PBF w prywatnej kopii po błędzie kontekstu.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-061-s25
