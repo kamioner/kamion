@@ -7548,3 +7548,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-10
 
 podlaskie-106-093 world 1014 s, 12 relacji, KRTG przeniesiony do prywatnych produktów, eksport po dodaniu description 2044 m.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-106-093
+
+podlaskie-106-093 testy 75 OK 2 skip, konflikt 1353329162 usunięty setback 9 m, 3 pary przed ResolveClosures.
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-106-093,podlaskie-105-093
