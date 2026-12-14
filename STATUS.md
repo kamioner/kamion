@@ -7628,3 +7628,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 B-438 offline: 77/77 budżetów, budget.txt.
 Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g19-oferty-s25
+
+B-438 przed: Boot High clear i overcast, 8 PNG. Unity dodało nieśledzone antoniuk_route.bytes.meta, pozostawiam.
+Dalej: Get-Content game/Assets/_Project/UI/Layout/UiFocus.cs
