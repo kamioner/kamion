@@ -7553,3 +7553,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-105-094 -DetachDerived
 
 ### 105-094 staging 12 plików prywatnych
 Dalej: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-105-094
+
+### 105-094 region offline 344 budynki i trasa w obie strony
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-105-094-s25
