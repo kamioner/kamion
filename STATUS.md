@@ -7617,3 +7617,7 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 ### tile-podlaskie-098-070-s25 — Prywatny staging i kontrola SHA, pin 2025
 Następnie `& C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-098-070`
 
+
+### tile-podlaskie-098-070-s25 — Ingest wskazał zaakceptowany indeks offline, kod 1
+Następnie `& C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-098-070 --offline-index`
+
