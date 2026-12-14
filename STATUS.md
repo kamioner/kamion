@@ -7622,3 +7622,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd a
 
 Maczka. Profil GLB i test wyizolowanej metody C# PASS. Szczyt kolidera +1,401 → -3,013 m względem pokładu. S8: 4852 klatki w 120 s, równolegle 3 world.log.
 Dalej po heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Maczka. Heavy zajęty, 77/77 GIS PASS, 80 plików CC0 bez błędów. Materiały High gotowe, brak opcjonalnego zdjęcia asfaltu.
+Dalej: pwsh artifacts/codex-petla-maczka-s25/check.ps1 before
