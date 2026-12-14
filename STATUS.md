@@ -7545,3 +7545,5 @@ B-415 · dodano 3 testy EditMode, w tym osobną próbę spóźnionej odpowiedzi 
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-415 · GIS 77/77. PHONE_RUN i UnityLockfile nieobecne.
 Następnie po ponownym sprawdzeniu PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g18-zapas-s25
+B-415 · Win64 EditMode 3/3 własne, 2012/2203 zaliczone, 189 pominiętych, 2 błędy poza kartą (PadKeyboardInputTests, TrailerAxleSyncTests). Slot zwolniony. Unity pozostawiło nieśledzony bialystok-antoniuk_route.bytes.meta poza commitem.
+Następnie dla lidera: Get-Content artifacts/codex-g18-zapas-s25/WYNIKI.md
