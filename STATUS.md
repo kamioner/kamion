@@ -7637,3 +7637,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.
 
 tile-podlaskie-098-069-s25 — Szwy N i W bez FAIL, 22 z 22 BDOT, jedna próbka bez nawierzchni na N
 Następnie: Get-Content E:\kamion-wt\tile-podlaskie-098-069-s25\artifacts\tile-podlaskie-098-069-s25/trace.log
+
+tile-podlaskie-098-069-s25 — ADR 0441 i raport, odbiór S19 oraz playera oczekuje
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-098-069-s25/WYNIKI.md
