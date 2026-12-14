@@ -7526,3 +7526,6 @@ Następny krok — `Get-Content game/Assets/_Project/Core/Navigation/RouteGraph.
 
 Projekt obejmuje 4 profile i 25 etapów z próbami. Budżety AI to WORKING_VALUE.
 Następny krok — `Get-Content docs/design/RUCH-AI.md -Tail 25` i wydzielenie kart.
+
+25 kart, 50 unikalnych ścieżek .cs, 77 testów GIS zaliczonych. Raport w artifacts/codex-ruch-ai-plan-s25/WYNIKI.md.
+Następny krok lidera — `Get-Content artifacts/codex-ruch-ai-plan-s25/zadania/01-TrafficFixture.md`
