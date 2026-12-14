@@ -1,0 +1,10 @@
+16 assets, 80 files, 0 problems
+PBR High: 245 produced files, 0 missing, 0 older than _src, 0 sets not built; 2 files skipped (not produced by build_all with current inputs: asphalt_detail_photo)
+[cab-lod0] OK Q:\art-source\truck\interior\export\SM_CabInterior_LOD0.fbx
+unity: C:\Program Files\Unity\Hub\Editor\6000.3.28f1\Editor\Unity.exe -batchmode -projectPath Q:\game -logFile C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\logs\import-region-bialystok-pieczurki-grabowka-20261213-111039.log -buildTarget Win64 -quit -executeMethod Game.World.Import.RegionImporter.ImportBatch -region bialystok-pieczurki-grabowka -tiers Low,High -materialTier High -cityBudget B
+VBCSCompilerServerWatchdog: watching VBCSCompiler (PID 42932)
+IMPORT_RESULT: OK region=bialystok-pieczurki-grabowka chunks=64 corridor=35 tiers=Low+High
+WORLD_MEMORY: tier=Low render_meshes=101.8 MB instances=34.7 MB collision_src=20.7 MB total=157.3 MB [terrain 32,9, road 12,1, markings 0,9, plot_ground 8,6, buildings 21,4, plots 21,9, wires 0,5, paved 0,6, furniture 2,1, far_field 0,8]
+WORLD_MEMORY: tier=High render_meshes=283.0 MB instances=34.7 MB collision_src=20.7 MB total=338.5 MB [terrain 146,1, road 12,1, markings 0,9, plot_ground 8,6, buildings 78,4, plots 28,1, wires 0,5, paved 0,6, furniture 2,1, far_field 5,6]
+WORLD_TERRAIN_BAND: fine fraction Low 49 % High 55 %
+log: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-grabowka-s25\artifacts\odbior-bialystok-pieczurki-grabowka-s25\logs\import-region-bialystok-pieczurki-grabowka-20261213-111039.log
