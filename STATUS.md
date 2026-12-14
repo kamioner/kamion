@@ -7637,3 +7637,7 @@ Następnie `& C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 ### tile-podlaskie-098-070-s25 — Lokalna trasa QA W–N, obie jezdnie S19 access=no
 Następnie `& C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-098-070 --context --refresh-restrictions`
 
+
+### tile-podlaskie-098-070-s25 — Generacja świata z kontekstem i restrykcjami
+Następnie `& C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-098-070`
+
