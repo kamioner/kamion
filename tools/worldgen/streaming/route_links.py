@@ -221,15 +221,20 @@ def _resample(pts: list[list[float]], maxspeed: list[float]):
     return out, [maxspeed[int(i)] for i in k], float(s[-1])
 
 
+def _require_unique_ids(specs, kind: str) -> None:
+    first_index = {}
+    for index, spec in enumerate(specs):
+        id_ = spec["id"]
+        if id_ in first_index:
+            raise ValueError(f"duplicate {kind} ID {id_!r} at {kind}s[{first_index[id_]}] and {kind}s[{index}]")
+        first_index[id_] = index
+
+
 def build(src: Path = SRC, regions: Path = REGIONS) -> dict:
     cfg = yaml.safe_load(src.read_text(encoding="utf-8"))
     corridor_specs = cfg.get("corridors", [])
-    first_index = {}
-    for index, spec in enumerate(corridor_specs):
-        cid = spec["id"]
-        if cid in first_index:
-            raise ValueError(f"duplicate corridor ID {cid!r} at corridors[{first_index[cid]}] and corridors[{index}]")
-        first_index[cid] = index
+    _require_unique_ids(corridor_specs, "corridor")
+    _require_unique_ids(cfg["links"], "link")
 
     tiles = {t["id"]: t for t in TG.load_tiles(regions)}
     links = []
