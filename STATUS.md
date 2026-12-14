@@ -7585,3 +7585,6 @@ Następnie: Get-Content Data/SourceManifests/wave-offline-*-podlaskie-101-080.js
 
 podlaskie-101-080 12 SHA zgodnych, prywatny staging
 Następnie: cd artifacts/tile-podlaskie-101-080-s25/s && C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-101-080 --offline-index
+
+podlaskie-101-080 GIS 36 węzłów 33 krawędzie 22 budynki
+Następnie: Get-Content Data/Regions/podlaskie-101-080/roads.graph.json
