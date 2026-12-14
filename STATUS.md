@@ -7587,3 +7587,6 @@ Następny krok — & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgp
 
 ADR 0418 podlaskie-064-084 — Region offline 101 s, 17 krawędzi
 Następny krok — Get-Content Data/Regions/podlaskie-064-084/roads.graph.json
+
+ADR 0418 podlaskie-064-084 — S8 E-S i S-E po 2 węzły, 4 punkty kontroli i 3 kamery
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-064-084-s25
