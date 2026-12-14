@@ -7616,3 +7616,6 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 
 ### ADR 0442 podlaskie-097-069 2026-12-14T19:02:23
 Staging prywatny i SHA wejść. Dalej `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-097-069 --offline-index`
+
+### ADR 0442 podlaskie-097-069 2026-12-14T19:04:24
+GIS offline z NMT 2025. Dalej `Get-Content Data/Regions/podlaskie-097-069/roads.graph.json`
