@@ -7666,3 +7666,6 @@ Następnie C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tool
 
 podlaskie-093-058 — Ingest wskazał zatwierdzony indeks offline
 Następnie C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-093-058 --offline-index
+
+podlaskie-093-058 — Zbudowano graf, budynki, orto i NMT
+Następnie Get-Content Data/Regions/podlaskie-093-058/roads.graph.json
