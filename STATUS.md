@@ -7542,3 +7542,5 @@ B-411 | SignalExit i dwa testy EditMode. Wspólny łącznik, stan każdego auta,
 Dalej: if (!(Test-Path C:\Users\matma\Documents\Claude\kamion\artifacts\locks\PHONE_RUN)) { pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g18-wylot-s25 }
 B-411 | EditMode 2011 PASS, 189 pominiętych, 2 błędy poza kartą (PadKeyboardInputTests, TrailerAxleSyncTests). XML w dowodach. Slot zwolniony.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/traffic/test_b187_scenarios.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-411 | 2/2 nowe EditMode, 80/80 offline z budżetami. Raport i XML w artifacts/codex-g18-wylot-s25. Unity pozostawiło nieśledzony bialystok-antoniuk_route.bytes.meta poza commitem.
+Lider po B-334/335: git diff d62a1ef7c~1..codex-g18-wylot-s25
