@@ -7660,3 +7660,6 @@ Następny krok — pwsh tools/tilelab/build.ps1
 
 Po inspekcji PNG aktywacja Chunk i warianty drzew, pomiar PeakWorkingSet przez Windows
 Następny krok — pwsh tools/tilelab/build.ps1
+
+Pomiar UnityFS i Win64 A/B, identyczne 338 tekstur w trzech próbkach, 77 testów OK
+Następny krok — Get-Content artifacts/codex-swiat-runtime-s25/tables.md

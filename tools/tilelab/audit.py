@@ -73,4 +73,3 @@ if __name__ == "__main__":
                  ROOT / "codex-bialystok-produkty2-s25/produkty/Data/raw/derived/bialystok-bagnowka-sowlany"]:
         result[path.name] = dict(products=audit(path))
     (OUT / "audit.json").write_text(json.dumps(result, indent=2))
-
