@@ -7666,3 +7666,5 @@ podlaskie-093-059 — Prywatny staging i kontrola SHA. Następnie & C:/Users/mat
 podlaskie-093-059 — Ingest zaakceptował indeks offline. Następnie & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-093-059 --offline-index
 
 podlaskie-093-059 — Region z NMT 2025 i ORTO 2024. Następnie Get-Content Data/Regions/podlaskie-093-059/roads.graph.json -First 30
+
+podlaskie-093-059 — Oś N–S i osiem punktów kontroli. Następnie & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-093-059 --check-route
