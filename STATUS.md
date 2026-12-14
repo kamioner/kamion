@@ -7513,3 +7513,6 @@ Następnie: Get-Item artifacts/p.pbf
 
 Suwałki S25 — 22 kadry Commons, kontrola wizualna i atrybucje, pobrano PBF.
 Następnie: Get-Content research/podlasie/suwalki/attribution.csv
+
+Suwałki S25 — mapa OSM, ograniczenia i 9 adresów. Skorygowano etykiety po podglądzie PNG.
+Następnie: Import-Csv research/podlasie/suwalki/osm.csv | Group-Object maxweight
