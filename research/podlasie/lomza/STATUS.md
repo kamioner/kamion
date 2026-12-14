@@ -7,3 +7,6 @@
 
 - 17 zdjęć Commons z atrybucją, dojazdy i pięć celów dostaw
 - Następny krok — Get-Content research/podlasie/lomza/WYNIKI.md
+
+- Typologia 9 wierszy, raport i walidacja 25 JPEG
+- Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd research/podlasie/lomza/check.py
