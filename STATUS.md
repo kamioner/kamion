@@ -7532,3 +7532,6 @@ Lider przed integracją: git diff main...codex-b1025-s25 --stat
 
 B-342 | Analiza panelu i kalibracji, budżety 77/77. Następnie po PHONE_RUN i slocie heavy:
 pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Lighting clear -BuildTarget Win64
+
+B-342 | High clear i overcast: brak Data w DrivingLab, próba z domyślnym zasobem tylko w pamięci. Po blokadach:
+$env:WAVE17_PEDAL_QA='1'; pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Lighting clear -BuildTarget Win64
