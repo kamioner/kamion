@@ -7609,3 +7609,7 @@ Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlask
 ### codex-game-triage19-s25 · karty
 Z BACKLOG-S23 wybrano 15 kart po B-415. AI-03–06 pozostają w planie traffic.
 Dalej: Get-Content artifacts/codex-game-triage19-s25/zadania/*.md | Select-String '^Zależności'
+
+### codex-game-triage19-s25 · odbiór
+48 rozłącznych ścieżek, 12 kart startowych i 3 zależne. Raport i karty w katalogu dowodów.
+Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
