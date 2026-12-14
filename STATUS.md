@@ -7581,3 +7581,6 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 
 podlaskie-070-089 ADR 0407 — Prywatny staging i kontrola SHA
 Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-070-089
+
+podlaskie-070-089 ADR 0407 — Ingest wskazał zaakceptowany indeks offline (kod 1)
+Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-070-089 --offline-index
