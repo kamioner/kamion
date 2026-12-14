@@ -7616,3 +7616,5 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 
 B-432 — próba PlayMode dla tary i dwóch położeń 24 t. Pomiar sił w dwóch oknach po 2 s. Budżety w kolejce heavy.
 Dalej po budżetach i sprawdzeniu PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g19-palety-s25
+B-432 — cztery zestawy GIS, 77/77 zaliczonych w 92,95 s. Wynik w budget.txt.
+Dalej pod slotem heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
