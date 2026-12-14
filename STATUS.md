@@ -7654,3 +7654,5 @@ P1 potwierdzone. PortalReserve mierzy wynik wizyty, brak testu decyzji na obu pr
 Dalej: git grep -n PrefetchWindow -- game/Assets/_Project
 77 testów GIS zielonych. Dodano PrefetchWindow i próby P1, progi 121327 i 1805 ms.
 Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g20-okno-s25
+B-501 EditMode 3/3 nowe zielone, pełny 2165 zaliczonych, 189 pominiętych, 7 błędów. Slot zwolniony. Unity zostawiło nieśledzony bialystok-antoniuk_route.bytes.meta.
+Dalej dla lidera przed B-516: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g20-okno-s25/failed.txt
