@@ -7538,3 +7538,4 @@ Lider: git diff a35ab4b80~1..codex-b1027-s25
 B-403 | 397ff97bf. RouteLinks.Applies filtruje cel, testy nie pokrywają rewizji ani powrotu w trakcie pobierania. Pomiar before.txt. Dalej: Get-Content game/Assets/_Project/World/Runtime/Streaming/RouteLinks.cs
 B-403 | moduł BranchDemand rozdziela plan, pobrania i gotowe zasoby. Dalej: Get-Content game/Assets/_Project/World/Runtime/Streaming/BranchDemand.cs
 B-403 | cztery testy EditMode z lokalnymi wejściami. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-403 | GIS 77/77. Dalej po kontroli PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
