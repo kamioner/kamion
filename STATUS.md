@@ -7616,3 +7616,6 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 
 tile-podlaskie-098-069-s25 — Prywatny staging i kontrola SHA
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-098-069
+
+tile-podlaskie-098-069-s25 — Ingest wskazał zaakceptowany indeks offline
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-098-069 --offline-index --output-root artifacts/private-podlaskie-098-069
