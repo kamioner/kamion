@@ -7516,3 +7516,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/ClutchExercise.cs
 
 B-328 — dodano 4 przypadki PlayMode i eksport CSV z AMT.
 Dalej pod slotem heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+B-328 — PlayMode nowe 4/4, pełny 322/397 (34 błędy), GIS 77/77. High 4x błąd PlaceVehiclesForPreview:300. Slot zwolniony.
+Dalej po sprawdzeniu VehicleDataAsset przez lidera i zajęciu slotu: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
