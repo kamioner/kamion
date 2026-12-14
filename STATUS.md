@@ -7541,3 +7541,6 @@ Następnie: Set-Location artifacts/private-podlaskie-105-089; & 'C:\Users\matma\
 
 podlaskie-105-089 — Offline NMT i orto, 7 węzłów, 5 krawędzi, 68 budynków
 Następnie: Get-Content Data/Regions/podlaskie-105-089/roads.graph.json
+
+podlaskie-105-089 — Trasa DK19 N-W i pięć punktów QA
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-105-089-s25
