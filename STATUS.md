@@ -7590,3 +7590,6 @@ Następnie: Get-Content Data/Regions/podlaskie-101-078/region.yaml
 
 ### podlaskie-101-078 — S19 oba kierunki po 8 węzłów, 5 punktów QA
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-101-078 --context --refresh-restrictions
+
+### podlaskie-101-078 — PBF S19 4147,308 m, DK66 3177,098 m, 4 przystanki
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-101-078 --context --refresh-restrictions
