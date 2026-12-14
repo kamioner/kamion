@@ -7628,3 +7628,6 @@ Następny krok: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd
 
 podlaskie-093-062 ADR 0453 — Szwy N i W 6 dróg bez uwag, testy 75 OK 2 pominięte, 3 próbki do kontroli
 Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-093-062-s25/route_obstacles.json
+
+podlaskie-093-062 ADR 0453 — ADR 0453, orto i raport gotowe, Win64 oczekuje
+Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-093-062-s25/WYNIKI.md
