@@ -7663,3 +7663,6 @@ Ponowny pomiar na 630a7da82 po aktualizacji z main — 77/77 testów GIS zaliczo
 
 ## podlaskie-093-057 — ADR 0460, staging 12 SHA, prywatne wejścia i odpięty derived
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/ingest.py --region podlaskie-093-057
+
+## podlaskie-093-057 — Region z indeksu offline, Z 120.37 m
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/qa_report.py --region podlaskie-093-057
