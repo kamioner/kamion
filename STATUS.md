@@ -7619,3 +7619,6 @@ Następny krok: cd artifacts/tile-podlaskie-093-062-s25/private && C:\Users\matm
 
 podlaskie-093-062 ADR 0453 — Offline NMT 2025, graf 25 krawędzi, 184 budynki
 Następny krok: Get-Content Data/Regions/podlaskie-093-062/roads.graph.json
+
+podlaskie-093-062 ADR 0453 — DK19 N-W 1256.631 m, 6 kamer i 6 kontroli, uzupełniono zasoby LOD
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-093-062-s25
