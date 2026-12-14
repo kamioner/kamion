@@ -7633,3 +7633,7 @@ Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 ### tile-podlaskie-098-070-s25 — Audyt PBF i 16/16 BDOT. Wycofano W–N z powodu construction, QA na 236870648
 Następnie `& C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-098-070 --check-route`
 
+
+### tile-podlaskie-098-070-s25 — Lokalna trasa QA W–N, obie jezdnie S19 access=no
+Następnie `& C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-098-070 --context --refresh-restrictions`
+
