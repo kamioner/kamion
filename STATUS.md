@@ -7584,3 +7584,6 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-068-086 -DetachDer
 
 ### podlaskie-068-086 ADR 0412 — Staging prywatny, 12 SHA zgodnych
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-068-086
+
+### podlaskie-068-086 ADR 0412 — Ingest z manifestem, log ingest.log
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-068-086 --offline-index
