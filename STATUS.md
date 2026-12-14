@@ -7540,3 +7540,4 @@ S25 #12 | Pierwsza próba s8-overcast zakończona przy starcie C, odrzucona po p
 S25 #12 | s8-clear rozruch, update gap 103096 ms. Dalej: pwsh C:/Users/matma/Documents/Claude/kamion/artifacts/codex-petla-odbior-s25/seria.ps1
 S25 | Próba s8 clear zakończona. Dalej pod slotem: pwsh odbior.ps1 tykocin overcast 5200
 S25 | Próba tykocin overcast zakończona. Dalej pod slotem: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+S25 odbiór #12 FAIL | 1/50 w obu próbach. Postój na wiadukcie Maczka way 173990799. GIS 77 PASS. Dalej: Get-Content artifacts/codex-petla-odbior-s25/WYNIKI.md
