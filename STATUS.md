@@ -7654,3 +7654,6 @@ Następnie: Get-Content game/Assets/_Project/Input/HShifterMapper.cs
 
 B-512: DirectionRequest przyjmuje zbocze i próg w m/s, nie buforuje żądania. N pozostaje dostępne.
 Następnie: Get-Content game/Assets/_Project/Tests/EditMode/PcWheelInputTests.cs
+
+B-512: 4 ślady ButtonEdges i AMT oraz próba innego progu i N.
+Następnie: Test-Path C:\Users\matma\Documents\Claude\kamion\artifacts\locks\PHONE_RUN
