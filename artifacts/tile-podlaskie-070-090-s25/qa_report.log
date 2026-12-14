@@ -1,0 +1,69 @@
+{
+ "terrain": {
+  "max": 134.5,
+  "mean": 124.628,
+  "min": 109.4,
+  "missing_samples": 0,
+  "slope_deg_p50": 1.92,
+  "slope_deg_p99": 18.07,
+  "route_ground_min_max_m": [
+   129.27,
+   133.75
+  ]
+ },
+ "buildings": {
+  "count": 349,
+  "height_source": {
+   "bdot10k_storeys": 322,
+   "default": 26,
+   "osm_levels": 1
+  },
+  "footprint_source": {
+   "bdot10k": 327,
+   "osm": 22
+  },
+  "roof_only": 0,
+  "lod1_minus_lod2_m": null,
+  "height_m": {
+   "p50": 4.5,
+   "max": 10.5
+  }
+ }
+}
+[
+ {
+  "edge": "w337091214:1130426064-1130343991",
+  "name": null,
+  "highway": "secondary",
+  "samples": 6,
+  "offset_median_m": 1.62,
+  "offset_iqr_m": 2.62,
+  "pavement_width_median_m": 7.6,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.52,
+  "bdot10k_width_m": 7.3,
+  "mid": [
+   715682.6,
+   574753.2
+  ]
+ },
+ {
+  "edge": "w337091212:3441889923-3673579332",
+  "name": null,
+  "highway": "secondary",
+  "samples": 5,
+  "offset_median_m": 0.0,
+  "offset_iqr_m": 0.5,
+  "pavement_width_median_m": 6.0,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.08,
+  "bdot10k_width_m": 7.3,
+  "mid": [
+   715555.8,
+   574918.2
+  ]
+ }
+]
+{'podlaskie-070-090_hillshade_roads.png': 298055, 'podlaskie-070-090_buildings_height_source.png': 131996, 'podlaskie-070-090_roads_confidence.png': 102815, 'podlaskie-070-090_ortho_alignment.png': 335143}

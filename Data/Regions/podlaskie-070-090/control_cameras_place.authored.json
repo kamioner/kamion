@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "ADR 0406, OSM 261108, framing WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "s8_s_e_in",
+      "pos_en": [
+        430.965,
+        -1010.535
+      ],
+      "heading_deg": 57.41,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "S8 s8_s_e"
+    },
+    {
+      "id": "s8_s_e_out",
+      "pos_en": [
+        1002.913,
+        -646.154
+      ],
+      "heading_deg": 57.51,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "S8 s8_s_e"
+    },
+    {
+      "id": "s8_e_s_in",
+      "pos_en": [
+        1002.967,
+        -632.805
+      ],
+      "heading_deg": 237.28,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "S8 s8_e_s"
+    },
+    {
+      "id": "s8_e_s_out",
+      "pos_en": [
+        410.132,
+        -1010.592
+      ],
+      "heading_deg": 237.57,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "S8 s8_e_s"
+    }
+  ]
+}
