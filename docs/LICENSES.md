@@ -947,5 +947,6 @@ Obrysy BDOT10k i dane wysokościowe GUGiK, powierzchnie LoD2 na CC BY 4.0 oraz d
 
 Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl). [ORTO](https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/) — bezpłatne pobieranie i dowolne wykorzystanie. 90 wycinków RGB JPEG w research, wyłącznie referencje poza grą. [Indeks](../research/ulice-s25.md) prowadzi do dat, adresów arkuszy i manifestów z SHA-256. Dane dróg © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
 
-### Sokółka S25
-22 fotografie Wikimedia Commons do analizy, CC BY i CC BY-SA według [metryk](../research/podlasie/sokolka/attribution.csv). Zachować atrybucję i warunki SA. Bez przenoszenia znaków firmowych do gry. Dane i mapa © [współtwórcy OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL 1.0.
+### Siemiatycze — tylko research
+[Zdjęcia Commons i autorzy](../research/podlasie/siemiatycze/attribution.csv) — CC0, CC BY i CC BY-SA według wiersza. Mapa i dane © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright), wyciąg Geofabrik podlaskie-261108. Bez dystrybucji fotografii w grze.
+Siemiatycze — orto0–9 w tym samym rejestrze. Źródło danych Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), [ORTO](https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/), dowolne wykorzystanie.
