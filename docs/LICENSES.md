@@ -950,3 +950,4 @@ Obrysy BDOT10k i dane wysokościowe GUGiK, powierzchnie LoD2 na CC BY 4.0 oraz d
 ### Łomża i Piątnica — S25
 
 [Rejestr plików i licencji](../research/podlasie/lomza/attribution.csv). Źródło ortofotografii — Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), [ORTO](https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/). Mapa, ograniczenia i statystyki budynków © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Zdjęcia wyłącznie do analizy poza grą. Nie przenosić identyfikacji firm.
+Fotografie Wikimedia Commons — CC BY 3.0 oraz CC BY-SA 2.5, 3.0 i 4.0 zgodnie z wpisami wm w rejestrze. Miniatury przekodowane do JPEG, zachowują licencje źródłowe.

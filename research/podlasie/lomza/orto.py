@@ -26,7 +26,9 @@ out=Image.new('RGB',(960,480))
 for i,f in enumerate(sorted(d.glob('orto*.jpg'))):
  out.paste(Image.open(f).resize((240,240)),(i%4*240,i//4*240))
 out.save(a/'orto.jpg')
-with (d/'attribution.csv').open('w',encoding='utf8',newline='') as stream:
+manifest=d/'attribution.csv'
+existing=list(csv.reader(manifest.open(encoding='utf8'))) if manifest.exists() else []
+with manifest.open('w',encoding='utf8',newline='') as stream:
  writer=csv.writer(stream)
  writer.writerow(['file','title','author','license','license_url','source_url','date_taken','changes','sha256'])
  for i,(title,x,y,w) in enumerate(pts,1):
@@ -34,3 +36,4 @@ with (d/'attribution.csv').open('w',encoding='utf8',newline='') as stream:
   params=ort.wms_params(ort.shot_bbox_2180(x,y,w)[0],960)
   url=requests.Request('GET',ort.WMS,params=params).prepare().url
   writer.writerow([f.name,title,ort.ATTRIBUTION,ort.LICENSE,'https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/',url,'UNVERIFIED','WMS crop, JPEG',hashlib.sha256(f.read_bytes()).hexdigest()])
+ writer.writerows(r for r in existing[1:] if r[0].startswith("wm"))

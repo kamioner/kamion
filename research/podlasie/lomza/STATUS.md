@@ -4,3 +4,6 @@
 
 - Mapa OSM, 8 ortofotografii GUGiK i 77 zielonych testów GIS
 - Następny krok — Get-Content research/podlasie/lomza/attribution.csv
+
+- 17 zdjęć Commons z atrybucją, dojazdy i pięć celów dostaw
+- Następny krok — Get-Content research/podlasie/lomza/WYNIKI.md
