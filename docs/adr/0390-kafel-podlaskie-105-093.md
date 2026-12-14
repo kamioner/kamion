@@ -1,4 +1,4 @@
-# ADR 0386 — DK19 w podlaskie-105-093
+# ADR 0390 — DK19 w podlaskie-105-093
 
 Propozycja, 14.12.2026. Siatka ADR 0203 (5, −7), EPSG:2180 [787211 580863 789259 582911], kotwica [788235 581887], TERYT 2002 / 2002143. Z w PL-EVRF2007-NH oczekuje na pin NMT.
 
