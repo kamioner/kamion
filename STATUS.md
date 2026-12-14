@@ -7628,3 +7628,6 @@ Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlask
 
 tile-podlaskie-094-066-s25 — Ograniczenia, budżety 75 OK i 2 skip, staging uzupełniony o PRG
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-094-066-s25
+
+tile-podlaskie-094-066-s25 — Świat i eksport DK19 1044 punkty
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' artifacts/tile-podlaskie-094-066-s25/stage/tools/worldgen/qa/route_obstacles.py --tiles podlaskie-094-066 --out C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-094-066-s25/route_obstacles.json
