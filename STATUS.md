@@ -7550,3 +7550,6 @@ Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd'
 
 ## podlaskie-106-091 — 75 testów OK, 2 pominięte, brak kolizji, do lokalizacji 1 próbka
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-106-091-s25/audit.py'
+
+## podlaskie-106-091 — ADR 0393, 3 zgodne przecięcia, 68 centroidów BDOT, próbka poza bbox
+Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-106-090,podlaskie-106-091,podlaskie-106-092
