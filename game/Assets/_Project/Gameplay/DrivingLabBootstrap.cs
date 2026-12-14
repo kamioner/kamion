@@ -893,7 +893,8 @@ namespace Game.Gameplay
             m_InputLog.TryFlush(Time.unscaledTime, intent.Throttle < 0.01f && intent.Brake < 0.01f && !intent.SteerActive);   // batched; allocates only on that frame
             var kb = UnityEngine.InputSystem.Keyboard.current;   // Android back key arrives as Escape
             var pad = UnityEngine.InputSystem.Gamepad.current;   // ADR 0261: Start = menu / back (not a rebindable driving action)
-            if ((kb != null && kb.escapeKey.wasPressedThisFrame) || (pad != null && pad.startButton.wasPressedThisFrame))
+            if ((kb != null && kb.escapeKey.wasPressedThisFrame) ||
+                (pad != null && pad.startButton.wasPressedThisFrame && !Game.UI.InputBindingsPanel.ConsumedPadStart))
             {
                 if (Game.UI.Navigation.FullMapView.HandleBack()) { }   // back closes the map first (ADR 0150)
                 else if (m_SettingsPanel != null) m_SettingsPanel.Close(); else ReturnToMenu();

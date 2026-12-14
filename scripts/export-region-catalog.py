@@ -384,6 +384,12 @@ def main(argv: list[str] | None = None) -> int:
     errors = apply_derived_sets(cat, changes)
     ids = [r["id"] for r in cat["regions"]]
     known_ids = set(ids)
+    # Podlasie GIS cards carry control routes before scene import and menu registration.
+    coverage = PLANS / "podlasie-s25/coverage.csv"
+    if coverage.is_file():
+        with coverage.open(encoding="utf-8-sig", newline="") as stream:
+            pending.update(row["id"] for row in csv.DictReader(stream)
+                           if row["id"].startswith("podlaskie-") and row["id"] not in known_ids)
     ids_by_alias_key = {ordinal_ignore_case_key(rid): rid for rid in ids}
     on_disk = sorted(p.name for p in REGIONS.iterdir() if (p / "route_start.json").exists())
     for rid in on_disk:

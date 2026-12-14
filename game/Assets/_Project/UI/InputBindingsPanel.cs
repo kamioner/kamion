@@ -51,6 +51,10 @@ namespace Game.UI
         int m_OpIndex = -1;
         bool m_Closing;
         bool m_OwnsActions;
+        static int s_PadCancelFrame = -1;
+
+        // Input System completes the rebind before the driving scene polls Start in Update.
+        public static bool ConsumedPadStart => s_PadCancelFrame == Time.frameCount;
         readonly List<Action> m_Refresh = new List<Action>();
 
         public RectTransform PanelRect { get; private set; }
@@ -352,6 +356,9 @@ namespace Game.UI
             m_OpAction = action; m_OpIndex = index;
             m_Op = m_Actions.StartRebind(action, index, m_GamepadPage, changed =>
             {
+                // The event can arrive before the device state reflects the pressed button.
+                if (!changed && m_GamepadPage && m_Op != null)
+                    s_PadCancelFrame = Time.frameCount;
                 m_Op = null; m_OpAction = null; m_OpIndex = -1;
                 if (changed) m_Save?.Invoke();   // saved even when the screen is closing
                 if (m_Closing) return;
