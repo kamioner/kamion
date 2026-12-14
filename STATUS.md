@@ -7637,3 +7637,7 @@ Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cm
 ## tile-podlaskie-094-065-s25
 Budżety 75 passed, 2 skipped.
 Dalej — Get-Content Data/Regions/podlaskie-094-065/generated/roads_qa.json
+
+## tile-podlaskie-094-065-s25
+Dwa szwy GIS 5 dróg bez FAIL, 0 koliderów, trzy próbki bez nawierzchni do sprawdzenia.
+Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-094-065-s25/full.py
