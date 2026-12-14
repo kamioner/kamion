@@ -7613,3 +7613,6 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/zadania/*.md | Select-Strin
 ### codex-game-triage19-s25 · odbiór
 48 rozłącznych ścieżek, 12 kart startowych i 3 zależne. Raport i karty w katalogu dowodów.
 Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
+
+B-437 · Próba mapy w pamięci, drugi wjazd, 16:9 i 32:9. Oczekiwanie na heavy.
+Dalej pod slotem: pwsh scripts/visual-qa.ps1 -Scene Boot -Tier High -Lighting clear
