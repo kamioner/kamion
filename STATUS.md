@@ -7636,3 +7636,6 @@ Następny krok: rg startButton game/Assets/_Project/Gameplay/DrivingLabBootstrap
 
 S25 codex-testy-napraw-s25 — Start anulujący przypisanie nie wywołuje powrotu do menu w tej samej klatce.
 Następny krok: rg CloseConfirm game/Assets/_Project/UI
+
+S25 codex-testy-napraw-s25 — B192 sprawdza blokadę Start i jej wygaśnięcie po klatce bez odczytu stanu przed aktualizacją urządzenia.
+Następny krok: rg CloseConfirm game/Assets/_Project/UI
