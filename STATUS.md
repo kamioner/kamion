@@ -7512,3 +7512,4 @@ Wysokie Mazowieckie S25 — mapa OSM i rejestr ograniczeń gotowe, PNG obejrzany
 Wysokie Mazowieckie S25 — 16 wariantów tabeli, trzy adresy dostaw, 77 testów GIS zielonych. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd photo_tmp.py
 Wysokie Mazowieckie S25 — 24 wpisy Commons po filtrze licencyjnym. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd research/podlasie/wysokie-mazowieckie/zdjecia.py
 Wysokie Mazowieckie S25 — 24/24 JPEG, mapa i przegląd wizualny gotowe. Lider: Get-Content artifacts/research-podlasie-wysokie-mazowieckie-s25/WYNIKI.md
+Wysokie Mazowieckie S25 — usunięto puste linie końcowe skryptu mapy. Kontrola: git diff --check 80ee139e4^ HEAD

@@ -67,5 +67,3 @@ for u,s,c in [(15,'DK66','#bb4331'),(93,'DW678','#986000'),(182,'drogi lokalne k
 draw.text((15,790),'A   mleczarnia                 B   skład budowlany                 C   szpital                   Punkty adresowe, bez lokalizacji bram',font=font,fill='#16334b')
 draw.text((15,815),'© OpenStreetMap contributors  •  openstreetmap.org/copyright  •  ODbL 1.0   |   14 XII 2026   |   Do projektowania gry',font=font,fill='#16334b')
 im.save(root/'mapa.png')
-
-
