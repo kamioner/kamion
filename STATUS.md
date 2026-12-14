@@ -7505,3 +7505,6 @@ Lider po integracji przed regeneracją DK65: `pwsh scripts/unity-slot.ps1 -Acqui
 
 B-1013 · Test offline odtwarza 2 błędy (ucięty JSON i błędne UTF-8), 49 styków, 4 braki dla pustego grafu Bagnówki.
 Następny krok po dodaniu walidacji: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
+
+B-1013 · Walidacja JSON przed zapisem CSV, 116 testów zaliczonych z budżetami, 49 styków UNVERIFIED.
+Następny krok lidera: git show codex-b1013-s25~2..codex-b1013-s25

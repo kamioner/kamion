@@ -37,6 +37,10 @@ def seams(plan):
     for rid in tiles:
         graph = ROOT / "Data/Regions" / rid / "roads.graph.json"
         if graph.is_file() and graph.stat().st_size:
+            try:
+                json.loads(graph.read_text(encoding="utf-8"))
+            except ValueError as error:
+                raise ValueError(f"{rid}: invalid JSON in {graph}: {error}") from error
             graphs.add(rid)
     for a, b in combinations(tiles, 2):
         if a in plan["candidates"] or b in plan["candidates"]:
