@@ -7608,3 +7608,6 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 ### podlaskie-068-086 ADR 0412 — Szwy N 8 W 3, 0 FAIL, 1 przejście
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-068-086-s25/pairs.py
+
+### podlaskie-068-086 ADR 0412 — ADR 0412, komplet 153 ID BDOT, QA S8
+Następnie: Get-Content docs/adr/0412-podlaskie-068-086.md
