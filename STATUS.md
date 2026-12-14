@@ -7558,3 +7558,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 podlaskie-104-095 — Kontrola trasy N–E zakończona OK
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-104-095 --context --refresh-restrictions
+
+podlaskie-104-095 — Świat i eksport 1076 punktów, KRTG w dowodach
+Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-104-095 --out 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-104-095-s25/route_obstacles.json'
