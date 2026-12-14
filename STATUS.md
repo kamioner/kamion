@@ -7654,3 +7654,6 @@ Dalej: Get-Content game/Assets/_Project/World/Runtime/Streaming/LoadCommitments.
 
 B-503 · 3 próby EditMode z danymi WORKING_VALUE, ślad aktywne/rezerwacje/razem.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-503 · GIS 77/77 w 129,09 s. PHONE_RUN nieobecny.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g20-rezerwacje-s25
