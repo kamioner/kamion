@@ -7536,3 +7536,6 @@ Dalej: Get-ChildItem Data/raw/osm
 
 Pomiar OSM wykonany dla pięciu punktów SIMC. Pierwsze kadry Commons w trzech katalogach.
 Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/research-podlasie-miasteczka3-s25/photos.py narew
+
+Po przeglądzie odrzucono herb Kleszczel. GUGiK WMS nie odpowiedział, pozyskano współrzędne stacji z OSM.
+Dalej: Get-Content artifacts/research-podlasie-miasteczka3-s25/osm.txt
