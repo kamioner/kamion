@@ -7596,3 +7596,6 @@ Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd too
 
 podlaskie-064-083 Kontrole GIS i regresji, logi w katalogu dowodów
 Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-064-083-s25/route_obstacles.json
+
+podlaskie-064-083 Szwy PBF i orto, 63 BDOT oraz 5 OSM, SHA256.txt
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-064-083-s25/bdot.log
