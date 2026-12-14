@@ -7628,3 +7628,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 tile-podlaskie-098-069-s25 — Dodano punkty trasy, 5 kamer i 5 obszarów QA
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-098-069-s25
+
+tile-podlaskie-098-069-s25 — Świat w stagingu, eksport 217 punktów 433 m
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
