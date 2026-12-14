@@ -7577,3 +7577,5 @@ WIP podlaskie-102-083 ADR 0405, audit.log, obejrzane nw.png i tile.png. Orto sta
 Dalej: Get-Content artifacts/tile-podlaskie-102-083-s25/check.log -Tail 5
 WIP podlaskie-102-083 check-route OK 2 węzły, slot zwolniony.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-102-083-s25
+WIP podlaskie-102-083 64+64 GLB, 75 passed 2 skipped. Szwy bez par, 1 próbka bez nawierzchni.
+Dalej: Get-Content artifacts/tile-podlaskie-102-083-s25/route_obstacles.json
