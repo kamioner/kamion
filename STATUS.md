@@ -7584,3 +7584,6 @@ Dalej: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-066-084
 
 ### podlaskie-066-084 — ingest wskazał zaakceptowany indeks offline
 Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-066-084 --offline-index
+
+### podlaskie-066-084 — region offline NMT 2025
+Dalej: Get-Content Data/Regions/podlaskie-066-084/roads.graph.json
