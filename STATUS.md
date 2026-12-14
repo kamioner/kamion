@@ -7541,3 +7541,5 @@ tile-podlaskie-105-090-s25 — staging SHA. Dalej: $ wgpy.cmd tools/worldgen/bui
 tile-podlaskie-105-090-s25 — build_region 211 budynków. Dalej: $ Get-Content Data/Regions/podlaskie-105-090/roads.graph.json
 
 tile-podlaskie-105-090-s25 — audyt OSM BDOT i orto, pytest 75 OK 2 skip. Dalej: $ pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+
+tile-podlaskie-105-090-s25 — DK19 i punkty QA. Dalej: $ wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-105-090 --context --refresh-restrictions
