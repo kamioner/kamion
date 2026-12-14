@@ -7634,10 +7634,14 @@ Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 Następnie `& C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-098-070 --check-route`
 
 
-### tile-podlaskie-098-070-s25 — Lokalna trasa QA W–N, obie jezdnie S19 access=no
+### tile-podlaskie-098-070-s25 — Sprawdzono ostatecznie drogę 236870648 na południu, obie jezdnie S19 access=no
 Następnie `& C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-098-070 --context --refresh-restrictions`
 
 
 ### tile-podlaskie-098-070-s25 — Generacja świata z kontekstem i restrykcjami
 Następnie `& C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-098-070`
+
+
+### tile-podlaskie-098-070-s25 — Eksport 568 punktów, korekta opisu poprzedniego checku, KRTG w dowodach
+Następnie `& C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-098-070`
 
