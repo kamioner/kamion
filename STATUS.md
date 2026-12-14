@@ -7584,3 +7584,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/ManifestLoad.cs
 
 B-319: Rozliczenie rampy i przerwanie po wypłacie, 77 testów GIS zielonych
 Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/Wave16ManifestLoadTests.cs
+
+B-319: Trzy próby PlayMode na placu B-319
+Następny krok: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
