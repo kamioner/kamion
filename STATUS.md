@@ -7634,3 +7634,6 @@ Dalej: Get-Content Data/Regions/podlaskie-099-073/generated/road_consistency_qa.
 
 podlaskie-099-073 • PBF access=no na 6 odcinkach S19 i 2 łącznicach, wybór DK19 W
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-099-073-s25
+
+podlaskie-099-073 • S19 do DK19 W 973 pkt, 8 węzłów
+Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-099-073
