@@ -7510,3 +7510,5 @@ Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-regi
 ## 14.12 research-podlasie-wies-s25
 Audyt ADR 0238, art-source/world oraz typology.py. Dziewięć podtypów, w tym dom drewniany.
 Dalej uruchom `uv run --no-project python artifacts/research-podlasie-wies-s25/scan.py`.
+Wybrano 43 zdjęcia Commons z 51 obejrzanych. CSV zawiera autorów, licencje i skróty SHA-256.
+Dalej uruchom `git grep -inE "barn|rural|dom_drewniany" -- tools/worldgen/streetscape`.
