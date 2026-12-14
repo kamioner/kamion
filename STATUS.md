@@ -7663,3 +7663,6 @@ Następny krok — pwsh tools/tilelab/build.ps1
 
 Pomiar UnityFS i Win64 A/B, identyczne 338 tekstur w trzech próbkach, 77 testów OK
 Następny krok — Get-Content artifacts/codex-swiat-runtime-s25/tables.md
+
+Zamknięcie próby Knyszyn-w. KTL1 820961 B, 351,817 ms, najdłuższy fragment 24,8 ms. Brak parytetu wizualnego. Raport, 20 kart i PNG skopiowane do artifacts/codex-swiat-runtime-s25.
+Następny krok lidera — Get-Content artifacts/codex-swiat-runtime-s25/zadania/01-library.md
