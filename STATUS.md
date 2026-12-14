@@ -7633,3 +7633,7 @@ Następnie: uv run --no-project python artifacts/codex-podlasie-produkty-s25/sto
 ### Magazyn – 12 kafli E
 Wolne C spadło do 1,57 GB. Zabezpieczanie i odzysk miejsca z C przed wznowieniem E/D.
 Następnie: uv run --no-project python artifacts/codex-podlasie-produkty-s25/store.py C: remove
+
+### Magazyn – C zakończony
+21 odebranych, w tym 9 z C. Trzy częściowe GIS bez build_world potwierdzone raportami autorów.
+Następnie: uv run --no-project python artifacts/codex-podlasie-produkty-s25/store.py E: D: remove
