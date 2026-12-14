@@ -7537,3 +7537,5 @@ B-335 — jedna zatoka przyjmuje całą partię zgłoszeń B-334, wybiera najmni
 Dalej — sprawdzić wzorzec prób: `Get-Content game/Assets/_Project/Tests/PlayMode/Wave16FollowingControllerTests.cs`
 Dodano 9 przypadków PlayMode B-309/B-335 z kolumną testową i odwróceniem zgłoszeń.
 Dalej — `pwsh scripts/unity-slot.ps1 -Status` przed budżetami i PlayMode.
+Weryfikacja B-335 — 9/9, B-334 3/3, GIS 77/77. Pełny PlayMode 34 błędy poza zestawami. XML w artifacts/codex-g16-kolejka-s25. Slot zwolniony.
+Lider — `Get-Content game/Assets/_Project/Vehicle/Runtime/VehicleBody.cs | Select-Object -Skip 86 -First 14`
