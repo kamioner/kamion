@@ -7668,3 +7668,5 @@ build_region offline OK, 348 węzłów, 410 krawędzi, 2129 brył. NMT 2025 i or
 Dalej: Get-Content artifacts/tile-podlaskie-093-060-s25/stage/Data/Regions/podlaskie-093-060/roads.graph.json -Raw | ConvertFrom-Json
 Trasa DK19 W–S, kamery DK19/DW693, graf obu kierunków w audit.log.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-093-060-s25
+ADR 0457, przejrzane orto.png (30 POI i 4 kontrole DK19), różnice BDOT i parking_aisle wyjaśnione.
+Dalej: Get-Content artifacts/tile-podlaskie-093-060-s25/tests.log -Tail 5
