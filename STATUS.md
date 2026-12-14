@@ -7581,3 +7581,6 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 
 ### podlaskie-101-078 — Staging prywatny, 12 SHA zgodnych
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-101-078
+
+### podlaskie-101-078 — Ingest rozpoznał zaakceptowany indeks offline (exit 1)
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-101-078 --offline-index
