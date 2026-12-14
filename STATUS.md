@@ -7652,3 +7652,5 @@ Dalej: Get-Content -Encoding utf8 artifacts/codex-game-triage20-s25/WYNIKI.md
 ## B-501 codex-g20-okno-s25
 P1 potwierdzone. PortalReserve mierzy wynik wizyty, brak testu decyzji na obu progach.
 Dalej: git grep -n PrefetchWindow -- game/Assets/_Project
+77 testów GIS zielonych. Dodano PrefetchWindow i próby P1, progi 121327 i 1805 ms.
+Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g20-okno-s25
