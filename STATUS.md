@@ -7581,3 +7581,6 @@ Następny krok lidera: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/8
 
 ## 0426 Staging prywatny 12 SHA OK, derived odpięty
 Dalej wgpy.cmd tools/worldgen/build_region.py --region podlaskie-102-080 --offline-index
+
+## 0426 Region offline 227 węzłów 234 krawędzie 967 obiektów
+Dalej Get-Content Data/Regions/podlaskie-102-080/roads.graph.json -First 12
