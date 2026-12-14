@@ -7657,3 +7657,7 @@ Następnie `& C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 ### tile-podlaskie-098-070-s25 — Budżety 75 passed, 2 skipped w 119,54 s
 Następnie `& C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-098-070-s25/detail.py`
 
+
+### tile-podlaskie-098-070-s25 — ADR 0440, S19 jako kontekst, koniec pasa 1,264 m za szwem S
+Następnie `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-098-070-s25/WYNIKI.md`
+
