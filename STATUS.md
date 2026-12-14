@@ -7536,3 +7536,5 @@ B-317 | TrailerPickup po VehicleBody odczytuje sprzęg i ID, publikuje zmianę z
 Dalej: rg 'Tick|CouplingArmed' game/Assets/_Project/Tests/PlayMode/CombinationLabTests.cs
 B-317 | Dwie próby PlayMode ze sztucznym placem i tymczasową księgą.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-317 | GIS 77/77 w 199,66 s. PHONE_RUN nieobecny.
+Dalej po sprawdzeniu PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g16-odbior-s25
