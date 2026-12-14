@@ -7587,3 +7587,6 @@ Następnie: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd too
 
 tile-podlaskie-095-099-s25 — Ingest wskazał zaakceptowany indeks offline
 Następnie: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-095-099 --offline-index
+
+tile-podlaskie-095-099-s25 — GIS 221 węzłów, 225 krawędzi, 703 obrysy
+Następnie: Get-Content Data/Regions/podlaskie-095-099/roads.graph.json
