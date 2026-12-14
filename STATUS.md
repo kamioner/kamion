@@ -7672,3 +7672,6 @@ Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jo
 ### codex-game-triage21-s25 · odbiór
 GIS 77/77 w 78,74 s. 45 unikalnych ścieżek, 0 kolizji z 58 kartami. Raport obejmuje 20 odroczeń.
 Lider — `Get-Content artifacts/codex-game-triage21-s25/WYNIKI.md -Encoding utf8`, zacznij od B-516 i B-518.
+
+B-534. DescentHold przez DriverInput, ochrona AMT pozostaje automatyczna. ManifestLoad i model obecne w bazie 77f0dc670.
+Dalej: Get-Content game/Assets/_Project/Vehicle/Physics/VehicleModel.cs
