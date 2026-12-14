@@ -7510,3 +7510,5 @@ Lider — przegląd: git diff cf0700dce^..codex-b1019-s25 -- scripts/export-regi
 
 B-1026 — CheckOnly przed poprawką: 3/4, LF błędnie zaakceptowany.
 Następny krok po zmianie kotwicy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_stage_tile.py
+B-1026 — Test-RawPath wymaga ścisłego końca tekstu (\z). CheckOnly 4/4, pytest 110/110 z budżetami GIS.
+Następny krok lidera — git diff codex-b1026-s25~2..codex-b1026-s25
