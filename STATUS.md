@@ -7590,3 +7590,6 @@ Następnie: Get-Content Data/Regions/podlaskie-067-085/roads.graph.json
 
 ### tile-podlaskie-067-085-s25 · S8 check-route N-W 3 i W-N 2 węzły, kamery i QA
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-085-s25
+
+### tile-podlaskie-067-085-s25 · build_world context i ograniczenia
+Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-067-085
