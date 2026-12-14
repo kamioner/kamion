@@ -970,3 +970,8 @@ Fotografie Wikimedia Commons — CC BY 3.0 oraz CC BY-SA 2.5, 3.0 i 4.0 zgodnie 
 Referencje do modelowania, poza buildem. Fotografie Wikimedia Commons bez zmian, CC0, CC BY lub CC BY-SA według wiersza. Zachować autorów i wersje licencji, oznaczać zmiany i stosować SA przy adaptacjach. Źródło ortofotomap — GUGiK, [Geoportal](https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/), WMS StandardResolution. Rejestry z URL i SHA-256 dla [Choroszczy](../research/podlasie/miasteczka/choroszcz/attribution.csv), [Zabłudowa](../research/podlasie/miasteczka/zabludow/attribution.csv), [Wasilkowa](../research/podlasie/miasteczka/wasilkow/attribution.csv), [Supraśla](../research/podlasie/miasteczka/suprasl/attribution.csv) i [Czarnej Białostockiej](../research/podlasie/miasteczka/czarna-bialostocka/attribution.csv).
 
 Dane przestrzenne i wynikowe tabele OSM — © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, wyciąg podlaskie-261108.osm.pbf. Nie przenosić oznaczeń handlowych do gry.
+## Podlasie – miasteczka grupy 2 (research-podlasie-miasteczka2-s25)
+
+Łapy, Goniądz, Jedwabne, Szczuczyn i Rajgród. 37 referencji z Wikimedia Commons, kopie plików lub miniatur bez dalszych zmian. Autor, tytuł, źródło i wybrana licencja CC0, CC BY lub CC BY-SA z wersją i odsyłaczem przy każdym zdjęciu w `research/podlasie/miasteczka/{lapy,goniadz,jedwabne,szczuczyn,rajgrod}/attribution.csv`. Wyłącznie referencje. Nie przenosić oznaczeń firm do gry.
+
+Dane i zestawienia OSM © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), wyciąg podlaskie-261108.osm.pbf. Pliki osm.csv udostępniane na ODbL 1.0.
