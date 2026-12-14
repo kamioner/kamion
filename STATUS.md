@@ -7652,3 +7652,5 @@ B-514 · Przegląd D102 i testów fal 15/18/19. Brak wyboru kompletu trzech czł
 Dalej: git diff -- game/Assets/_Project/Core/SaveCohort.cs
 B-514 · SaveCohort grupuje nagłówki wskazanego profilu i odrzuca sprzeczne generacje bez I/O.
 Dalej: git diff -- game/Assets/_Project/Tests/EditMode/S24SaveCohortTests.cs
+B-514 · 8 przypadków EditMode na sztucznych danych, każdy w obu kolejnościach.
+Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
