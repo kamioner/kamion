@@ -7620,3 +7620,5 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 Budżety offline 77/77. Następnie: Get-Content game/Assets/_Project/Gameplay/TruckAudioController.cs
 Kontroler prowadzi dach z rainfall i rozbryzg z B-413. Dźwięki proceduralne, po jednym źródle na warstwę.
 Dalej: Get-Content game/Assets/_Project/Tests/EditMode/Wave18SprayTailTests.cs
+Dwa testy PlayMode i ślad 36 próbek z przełączeniami Cab/Chase. WORKING_VALUE.
+Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g19-dach-s25

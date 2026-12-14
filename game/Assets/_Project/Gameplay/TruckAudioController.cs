@@ -107,9 +107,10 @@ namespace Game.Gameplay
         }
 
         /// <summary>Advance the two loops independently. Interior affects only the output mix.</summary>
-        public void StepRainLayers(float speedMs, float interior, float dt)
+        public void StepPerspectiveAndRain(float speedMs, CameraMode mode, float dt)
         {
             if (!(dt > 0f) || float.IsInfinity(dt)) return;
+            float interior = m_Interior = Mathf.MoveTowards(m_Interior, mode == CameraMode.Cab ? 1f : 0f, dt / 0.15f);
             float wet = RoadWetness.Value;
             float rain = float.IsNaN(rainfall) ? 0f : Mathf.Clamp01(rainfall);
             if (m_Roof == null && rain > 0f)
@@ -441,18 +442,16 @@ namespace Game.Gameplay
             if (m_Engine == null || vehicle == null || !vehicle.Initialized) return;
             ApplyEngineSourceIfChanged();
             ApplyMixLevelsIfChanged();
-            float target = rig == null || rig.mode == CameraMode.Cab ? 1f : 0f;
-            m_Interior = Mathf.MoveTowards(m_Interior, target, dt / 0.15f);
+            var m = vehicle.Model;
+            float v = Mathf.Abs((float)m.SpeedForward);
+            StepPerspectiveAndRain(v, rig == null ? CameraMode.Cab : rig.mode, dt);
             m_Engine.InteriorBlend = m_Interior;
             UpdateCabBus();
             float spatial = 1f - m_Interior; // cab: 2D, outside: 3D at the source
 
-            var m = vehicle.Model;
-            float v = Mathf.Abs((float)m.SpeedForward);
             UpdateCabMechanisms(m, v * 3.6f, dt, spatial);
             float vn = Mathf.Clamp01(v / 25f);
             UpdateTyres(m, v, dt);
-            StepRainLayers(v, m_Interior, dt);
             if (m_Wind.Valid) m_Wind.Set(windVolume * Mathf.Lerp(1f, m_El ? elCabWindFactor : cabWindFactor, m_Interior) * Mathf.Pow(vn, 2.2f), 1f, m_Interior);
             UpdateMechanical(m, v, dt);
             UpdateCues(m, v, dt);
