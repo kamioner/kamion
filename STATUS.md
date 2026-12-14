@@ -7513,3 +7513,6 @@ Następny krok: Import-Csv research/podlasie/sejny/attribution.csv | Measure-Obj
 
 Sejny — 23 zdjęcia i mapa ograniczeń OSM
 Następny krok: Get-Content docs/WORLD_GENERATION.md | Select-String typologia
+
+Sejny — układ dróg, licencje i 8 wariantów zabudowy
+Następny krok: Get-Content artifacts/research-podlasie-sejny-s25/testy.txt
