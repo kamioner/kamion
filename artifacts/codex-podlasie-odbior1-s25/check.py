@@ -1,5 +1,6 @@
 from archive import *
 import sys
+sys.stdout.reconfigure(encoding="utf-8")
 sys.path.insert(0,'tools/worldgen')
 from qa import seams
 z='bialystok-dojlidy-zabludowska'
@@ -16,3 +17,4 @@ for i in [z]+ids:
   a=dest/'Data/Regions'/i
   print(i,[p.name for p in a.glob('*') if p.is_file() and (r/p.name).exists() and p.read_bytes().replace(b'\r\n',b'\n')!=(r/p.name).read_bytes().replace(b'\r\n',b'\n')],hashlib.sha256((a/'overrides.yaml').read_bytes().replace(b'\r\n',b'\n')).hexdigest()==read(a/'generated/world_manifest.json')['sources_sha256']['overrides.yaml'])
 seams.main(['--tiles',','.join([z]+ids),'--json',str(out/'seams.json'),'--md',str(out/'seams.md')])
+
