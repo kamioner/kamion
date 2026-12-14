@@ -7562,3 +7562,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-10
 
 WIP podlaskie-105-095 World OK 590.52 s, KRTG 35/35
 Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-105-095
+
+WIP podlaskie-105-095 Eksport 334 m, budzety 75 OK 2 skip, 3 no-surface
+Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-105-095,podlaskie-104-095
