@@ -7625,3 +7625,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users
 
 podlaskie-097-068 ADR 0443 — QA 44 obrysy, 15 przecięć, przystanek Wygonowo
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-068-s25/edges.log
+
+podlaskie-097-068 ADR 0443 — ADR 0443, decyzja lidera o kontekście otwarta
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-068-s25/WYNIKI.md
