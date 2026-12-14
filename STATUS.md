@@ -7613,3 +7613,7 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/zadania/*.md | Select-Strin
 ### codex-game-triage19-s25 · odbiór
 48 rozłącznych ścieżek, 12 kart startowych i 3 zależne. Raport i karty w katalogu dowodów.
 Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
+
+## B-433 codex-g19-kaluza-s25
+B-311 obecne. Przed zmianą każdy oznaczony suchy asfalt korzysta tylko z RoadWetness.Value.
+Dalej: Get-Content game/Assets/_Project/Vehicle/Runtime/UnityGroundQuery.cs
