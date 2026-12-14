@@ -7503,3 +7503,6 @@ Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialys
 
 S25 produkty2 zweryfikowane i skopiowane 1501 derived, 60 JSON, 780 GLB zgodnych z Git.
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty2-s25/six.log
+
+S25 produkty2 bialystok-dojlidy-solniczki odbudowa offline, kontrola manifestu i 130 GLB, prywatne kopie w C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty2-s25.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-bialystok-produkty2-s25/bialystok-dojlidy-solniczki-compare.log
