@@ -7596,3 +7596,6 @@ Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-069-089 -
 
 podlaskie-069-089 ADR 0408 — Świat i eksport S8, 121 punktów
 Dalej: wgpy.cmd tools/worldgen/qa/seams.py --help
+
+podlaskie-069-089 ADR 0408 — Szwy E i S bez FAIL, 0 kolizji na trasie
+Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
