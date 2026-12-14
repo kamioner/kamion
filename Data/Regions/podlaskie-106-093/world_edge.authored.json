@@ -1,0 +1,18 @@
+{
+  "schema": "truck-sim-pl/world-edge-authored/1",
+  "note": "authored_override ADR 0391",
+  "closures": [
+    {
+      "id": "south-service-1353329162",
+      "near_en": [
+        230.03,
+        -1024.0
+      ],
+      "radius_m": 2.0,
+      "setback_m": 9,
+      "reason": "WORKING_VALUE. Default row crosses way 429041137 at 52 degrees, not cut by ResolveClosures.",
+      "confidence": "medium",
+      "verify": "edge_closures_check and Win64 import"
+    }
+  ]
+}
