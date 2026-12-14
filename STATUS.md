@@ -7593,3 +7593,6 @@ Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd too
 
 podlaskie-070-089 ADR 0407 — Produkty build_world
 Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-070-089
+
+podlaskie-070-089 ADR 0407 — Eksport 2401 m, testy 75 OK 2 skip, 4 pary do sprawdzenia
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-070-089-s25/edge.log
