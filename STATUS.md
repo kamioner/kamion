@@ -7617,3 +7617,7 @@ Dalej: Get-Content artifacts/codex-game-triage19-s25/WYNIKI.md
 ### codex-podlasie-karty3-s25 — wznowienie na 4a4f4f583
 Scalenie main bez zmian. Cztery zestawy GIS przez wgpy.cmd, 77/77 w 192,61 s.
 Dalej: Get-ChildItem artifacts/codex-podlasie-karty3-s25/zadania/*/task.md | Measure-Object
+
+### codex-podlasie-karty3-s25 — odbiór dokumentacji
+160 unikalnych pól, 80/80 odnośników, 305/305 godeł zgodnych z CSV. ADR przydziela lider.
+Dalej: Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md
