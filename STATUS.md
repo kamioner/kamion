@@ -7663,3 +7663,6 @@ Dalej: git diff --cached --check
 
 AI-05 | 4 testy PlayMode, seed 10305, próba obu kierunków co metr.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-05-s25 (po PHONE_RUN)
+
+AI-05 | GIS 77/77 PASS w 140.16 s.
+Dalej po PHONE_RUN i heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
