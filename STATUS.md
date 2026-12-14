@@ -7667,3 +7667,6 @@ Dalej po skopiowaniu wejść: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-
 
 podlaskie-071-088 • 12/12 SHA zgodne. Staging prywatny po -DetachDerived, bez junctionów wejść.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-071-088 --offline-index
+
+podlaskie-071-088 • build_region 59,51 s, 269 węzłów, 315 krawędzi, 1148 budynków.
+Dalej: Get-Content Data/Regions/podlaskie-071-088/roads.graph.json -Raw | ConvertFrom-Json -AsHashtable
