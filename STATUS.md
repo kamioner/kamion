@@ -7587,3 +7587,6 @@ Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-102-082 --offl
 
 tile-podlaskie-102-082-s25 — build_region offline OK 104,27 s
 Dalej: Get-Content Data/Regions/podlaskie-102-082/roads.graph.json
+
+tile-podlaskie-102-082-s25 — S19 W-S i kamery QA, kontrole obu jezdni
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-102-082-s25
