@@ -7590,3 +7590,6 @@ Dalej: Get-Content Data/Regions/podlaskie-102-082/roads.graph.json
 
 tile-podlaskie-102-082-s25 — S19 W-S i kamery QA, kontrole obu jezdni
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-102-082-s25
+
+tile-podlaskie-102-082-s25 — Świat 713 s, eksport 880 pkt, QA 1 no-surface
+Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
