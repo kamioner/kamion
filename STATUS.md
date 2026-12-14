@@ -7590,3 +7590,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-06
 
 podlaskie-068-087 ADR 0411 — ADR i audyt GIS, szwy E/S 13 dróg bez FAIL
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-068-087-s25/world.log' -Tail 10
+
+podlaskie-068-087 ADR 0411 — Świat High i Low, KRTG w dowodach
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' scripts/export-route.py --region podlaskie-068-087
