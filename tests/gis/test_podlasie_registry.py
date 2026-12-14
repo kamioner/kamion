@@ -47,3 +47,36 @@ def test_podlasie_cards_21_80():
         expected = {34: ("2014", "1416"), 35: ("2014", "1416"), 76: ("1410", "2010")}
         assert tile.powiaty == expected.get(card, tuple(row["powiat"].split()))
 
+
+def test_podlasie_offline_manifests_21_80():
+    import csv
+    import json
+    from pathlib import Path
+
+    data = Path(__file__).parents[2] / "Data"
+
+    def manifest(name):
+        return json.loads((data / "SourceManifests" / f"{name}.json").read_text("utf8"))
+
+    with (data / "Plans/podlasie-s25/coverage.csv").open(encoding="utf-8-sig") as stream:
+        rows = [r for r in csv.DictReader(stream) if 21 <= int(r["card"]) <= 80]
+    assert len({r["id"] for r in rows}) == len(rows) == 60
+    for card, row in enumerate(rows, 21):
+        assert int(row["card"]) == card and row["adr"] == f"{385 + card:04}"
+        tile = REGIONS[row["id"]]
+        assert tile.status.endswith(f"karta {card})")
+        assert row["counties"].split() == list(tile.powiaty)
+        assert row["missing_nmt"] == row["missing_orto"] == "0"
+        assert int(row["nodes"]) == (2048 + 64 + 1) ** 2
+        assert int(row["pixels"]) == (2048 * 4) ** 2
+        index = manifest(f"{tile.id}.gugik-availability")
+        for product in ("NMT", "ORTO"):
+            records = manifest(index["datasets"][product])["files"]
+            assert records == index["products"][product]
+            assert len(records) == int(row[product.lower()])
+            for f in records:
+                assert len(f["sha256"]) == 64 and f["size_bytes"] > 0
+                if product == "NMT":
+                    assert f["uklad_h"] == "PL-EVRF2007-NH" and f["char_przestrz"] == "1.00 m"
+                else:
+                    assert f["kolor"] == "RGB" and f["piksel"] == "0.25"

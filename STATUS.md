@@ -7547,3 +7547,6 @@ Dalej: pwsh artifacts/codex-podlasie-prep2-s25/test-stage.ps1
 
 Prywatny staging 60/60 i ponownie 35. Lokalne gugik i osm, derived odpięty, bez zapisu.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_podlasie_registry.py tests/gis/test_region_catalog_0267.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Etap 2 gotowy. Kopia 266 plików SHA OK, testy 266 passed i 2 skipped, rejestr po rozszerzeniu 4 passed. Rezerwacja 0406–0465 w WYNIKI.md.
+Dalej po integracji: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-070-090 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep2-s25\cache' -DetachDerived

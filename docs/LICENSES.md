@@ -964,3 +964,9 @@ Siemiatycze — orto0–9 w tym samym rejestrze. Źródło danych Główny Urzą
 Fotografie Wikimedia Commons — CC BY 3.0 oraz CC BY-SA 2.5, 3.0 i 4.0 zgodnie z wpisami wm w rejestrze. Miniatury przekodowane do JPEG, zachowują licencje źródłowe.
 ### Sejny • referencje s25
 23 fotografie Wikimedia Commons, CC BY i CC BY-SA według [wykazu autorów, stron i licencji](../research/podlasie/sejny/attribution.csv). Tylko research, poza buildem. [Mapa](../artifacts/research-podlasie-sejny-s25/mapa.png) i dane ulic © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
+
+### Podlasie 21–80 (S25)
+
+NMT, ortofotomapa, PRG, BDOT10k i modele budynków 3D pochodzą z GUGiK (www.geoportal.gov.pl). Szczegóły atrybucji i status weryfikacji prawnej zawierają manifesty w Data/SourceManifests. Budynki 3D na CC BY 4.0. OSM © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, wyciąg Geofabrik.
+
+Karta 35 wykorzystuje też [WCS GRID1 GUGiK](https://www.geoportal.gov.pl/pl/usluga/uslugi-pobierania-wcs/). Dla 468 węzłów przeliczono PL-KRON86-NH na PL-EVRF2007-NH, używając siatek geoid2011 z [PROJ](https://cdn.proj.org/) opracowanych na podstawie danych GUGiK, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Oryginały i wynik identyfikuje manifest wave-offline-nmt-podlaskie-064-082.
