@@ -7534,3 +7534,5 @@ B-317 | c714e757b zawiera B-302 i B-316. Brak obserwatora sprzęgu, mapa wymaga 
 Dalej: rg 'NavigationInstaller|Couple' game/Assets/_Project/Gameplay/DrivingLabBootstrap.cs
 B-317 | TrailerPickup po VehicleBody odczytuje sprzęg i ID, publikuje zmianę z GUID. Instalacja obok GPS.
 Dalej: rg 'Tick|CouplingArmed' game/Assets/_Project/Tests/PlayMode/CombinationLabTests.cs
+B-317 | Dwie próby PlayMode ze sztucznym placem i tymczasową księgą.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
