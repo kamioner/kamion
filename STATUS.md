@@ -7767,3 +7767,4 @@ Fala 23 · 30 rozłącznych ścieżek, 62 dokumenty porównawcze, 11 zgodnych ko
 
 B-606 | 07668c261, oba źródła zgodne z bf34e0957. Brak porównania i testów.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-606 | Porównanie i 5 prób, GIS 77/77. Następnie po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g23-dojazd-s25
