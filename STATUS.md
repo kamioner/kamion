@@ -7821,3 +7821,6 @@ Następnie: Get-Content artifacts/codex-backlog-r318-s25/WYNIKI.md
 
 B-616 | 8cfcb26a5 zawiera 625905a21. Brak lokalnej pary i ID w KTL1. Plan pomiaru WORKING_VALUE.
 Dalej: Get-Content tools/tilelab/pack.py
+
+B-616 | Parser KTL1 i rozłączne zakresy GLB, CSV z deltą GLB minus KTL.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave25_b616.py
