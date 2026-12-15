@@ -7809,3 +7809,5 @@ B-603 · Start d05aa29f3 zawiera ca6bca8dd. Dodano CompanyDaySeries.Project z wy
 Następnie testy granic i skoku — git diff --check
 B-603 · 4 testy EditMode, m.in. skok przez 4 północe i odczyt powtórny.
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-603 · Offline 4 dni, 2 puste, 115,50 PLN (WORKING_VALUE). GIS 77/77.
+Następnie po PHONE_RUN i zajęciu heavy g24-polnoc-s25 — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
