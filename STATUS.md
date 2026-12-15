@@ -7668,3 +7668,5 @@ podlaskie-097-119 — ingest zaakceptowany indeks offline. Dalej: cmd /c C:\User
 podlaskie-097-119 — region offline NMT 2025. Dalej: Get-Content Data/Regions/podlaskie-097-119/roads.graph.json
 
 podlaskie-097-119 — DK8 S-N i N-S w grafie oraz 6 kamer QA. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-097-119-s25
+
+podlaskie-097-119 — audyt orto BDOT i OSM, pytest 75 OK 2 skip. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-119-s25/check.log
