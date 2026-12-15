@@ -7757,3 +7757,6 @@ Dalej: Get-Content Data/Regions/podlaskie-107-093/roads.graph.json
 
 0541 W–N Chodkiewicza i odwrotnie po 7 węzłów, 12 przecięć granicy. Kamery i punkty kontrolne.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-107-093-s25
+
+0541 zachód 106-093 5 dróg, 0 FAIL, 0 UWAGA, przejście w1102519429. Obejrzano gis.png, kolejka heavy aktywna.
+Dalej po zajęciu slotu: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/roads/build_world.py --region podlaskie-107-093 --context --refresh-restrictions
