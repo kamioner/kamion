@@ -7710,3 +7710,4 @@ GIS i PNG w C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-080-
 check-route OK W-E 20, E-W 18. Następnie pod heavy: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-080-086 --context --refresh-restrictions
 Świat i eksport 1074 pkt w prywatnym stagingu, 75 passed 2 skipped. Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-080-086 --out C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-080-086-s25/route_obstacles.json
 E-W 0 braków, W-E 13. Wybrano E-W. OSM default poza polem. Dalej pod heavy w stagingu: wgpy.cmd world0513.py --region podlaskie-080-086 --context --refresh-restrictions
+Wymuszono ponowny odczyt przez Git po zamianie końców o identycznym rozmiarze i czasie pliku. Dalej: git show HEAD:Data/Regions/podlaskie-080-086/route_endpoints.json
