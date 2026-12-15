@@ -232,11 +232,15 @@ namespace Game.Tests
             string dir = System.Environment.GetEnvironmentVariable("KAMION_M15_CAPTURE");
             if (string.IsNullOrEmpty(dir)) yield break;
             Directory.CreateDirectory(dir);
-            Object.DontDestroyOnLoad(owner);
-            yield return UnityEngine.SceneManagement.SceneManager.LoadSceneAsync("DrivingLab");
-            for (int i = 0; i < 15; i++) yield return null;
-            var truck = Object.FindAnyObjectByType<VehicleBody>();
-            Assert.NotNull(truck);
+            // DrivingLab's art prefab is not shipped in every checkout.
+            var truck = GrayboxTractorBuilder.Build(VehicleDataAsset.LoadDefault(), owner.transform,
+                GrayboxMaterials.CreateRuntime());
+            truck.enabled = false;
+            truck.GetComponent<Rigidbody>().isKinematic = true;
+            var light = new GameObject("Studio").AddComponent<Light>();
+            light.transform.SetParent(owner.transform);
+            light.type = LightType.Directional;
+            light.transform.rotation = Quaternion.Euler(40, -110, 0);
             var nav = Game.UI.Navigation.NavigationService.Install(owner, truck.transform,
                 truck.GetComponent<Rigidbody>(), null, "bialystok-industrial-c");
             var layer = RenderTexture.GetTemporary(1920, 1080, 24, RenderTextureFormat.ARGB32);
