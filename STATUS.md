@@ -7776,3 +7776,5 @@ M15 · Próba z DrivingLab 8/9, brakuje prefabu TRAKT. Test miniatury używa Gra
 Następnie pod heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM15
 M15 · Poprawiono argument TractorDimensions. 9/9, kadr pierwszej kamery wymaga rozgrzewki. Zmniejszono przerwę między przyciskami dla HUD.
 Następnie pod heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM15
+M15 · Końcowe PlayMode 9/9, GIS 77/77, nazwy 26/26, GC.Alloc 0/500. Obejrzano 16 kompozycji High. Heavy zwolniony.
+Następnie lider: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-ui-15-s25/WYNIKI.md
