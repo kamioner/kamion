@@ -7718,3 +7718,6 @@ Dalej: $wg='C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'; c
 
 ### ADR 0522 podlaskie-085-118 — Generator swiata z kontekstem
 Dalej: $wg='C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'; cmd /c $wg scripts/export-route.py --region podlaskie-085-118
+
+### ADR 0522 podlaskie-085-118 — Eksport 1273 punktow, KRTG w dowodach
+Dalej: $wg='C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'; cmd /c $wg -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
