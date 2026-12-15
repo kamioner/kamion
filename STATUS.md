@@ -7708,3 +7708,5 @@ tile-podlaskie-091-077-s25 – 291 krawędzi, 1989 budynków, DK66 W-E i QA. Dal
 tile-podlaskie-091-077-s25 – ADR i audyt PBF, limit osi DK66 10 t. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-091-077 --check-route (kolejka heavy)
 
 tile-podlaskie-091-077-s25 – check-route OK, 27 węzłów. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-091-077 --context --refresh-restrictions (heavy)
+
+tile-podlaskie-091-077-s25 – generacja świata i eksport DK66. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-091-077
