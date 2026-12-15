@@ -7839,3 +7839,6 @@ Dalej: rg '^# |^- `' artifacts/codex-game-triage26-s25/zadania --no-ignore
 
 codex-game-triage26-s25 | 12/30 kart S26, 36 unikalnych ścieżek, 28 odwołań bez braków, 0 trafień w 722 kartach. Osobne listy UI i kierownic niedostępne; zapis tych prób tylko w testach. Doprecyzowano B-701 i B-723.
 Dalej: Get-Content artifacts/codex-game-triage26-s25/WYNIKI.md -Encoding utf8
+
+codex-g26-dok-s25 B-703 | Przed zmianą TryApply w AtDock nie sprawdzał warunków. DockRetry rozróżnia odmowę przyjazdu i utratę warunków przy potwierdzaniu.
+Dalej: Get-Content game/Assets/_Project/Gameplay/DockRetry.cs
