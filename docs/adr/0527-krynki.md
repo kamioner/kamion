@@ -1,0 +1,15 @@
+# ADR 0527 — Krynki, pole graniczne podlaskie-120-107
+
+Propozycja do decyzji lidera. Siatka ADR 0203 (20, 7), EPSG:2180 [817931,609535,819979,611583], kotwica [818955,610559]. Zachować pełny kwadrat i jawnie rozróżnić pokrycie terenu od zasięgu polskich danych administracyjnych.
+
+## Granica
+
+PRG 2011 pozostawia 7832,21 m² w narożniku NE. Po tolerancji 2 m funkcja powiat_shares nadal odrzuca 7434,70 m². W GPKG 2011 suma ADJA_A obejmująca Polskę i osobno ADMS_A Krynek pozostawiają po 7797,70 m². Powierzchnia miejscowości wynosi więc 4 186 506,30 m². To granica państwa w samym polu. Nie rozszerzać powiatu ani globalnej tolerancji. Proponuję wyjątek ograniczony do tego ID z maską Polski i kontrolą danych poza maską. Do zatwierdzenia pozostają wspólny walidator, coverage.csv i zakres OSM. Bez tych zmian nie przypinać wejść.
+
+## Wlot
+
+Proponuję W Sokólska 509618273 (817931, 610593,18) ↔ S 41552574 (818795,25, 609535). Graf pomocniczy OSM daje 1436,74 m W→S i 1652,98 m S→W. Zweryfikować osobno powrót ulicami lokalnymi, promienie skrętu i kolizje wg ADR 0166. Północny 121121308 ma access i vehicle agricultural w obu kierunkach. Nie wyznaczać tam tranzytu. N i E mają tylko przecięcia track w badanym wyciągu. Szwy W 119-107, S 120-106, N 120-108, E 121-107 czekają na porównanie sąsiadów.
+
+## Odbiór
+
+Po stagingu sprawdzić w orto promieniste wloty placu Jagiellońskiego, drzewa w środku, osie widokowe i cofnięte budynki gospodarcze. Bez potwierdzenia nie przypisywać typologii. Dowody w artifacts/tile-podlaskie-120-107-s25.
