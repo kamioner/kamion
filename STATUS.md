@@ -7772,3 +7772,7 @@ Dalej: git diff --check -- game/Assets/_Project/Tests/PlayMode/Wave23B609Tests.c
 ### B-609 g23-hamowanie-s25
 Test dwóch ustawień, niezależnej kontroli i powtórki z CSV.
 Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+
+### B-609 g23-hamowanie-s25
+PlayMode B-609 PASS, ogon 1,04 s w obu układach, min. 2 m. Pełny pakiet 34 błędy poza B-609. XML i CSV w artifacts/g23-hamowanie-s25.
+Dalej: Get-Content artifacts/g23-hamowanie-s25/failed.txt
