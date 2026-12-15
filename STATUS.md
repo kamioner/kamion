@@ -7768,3 +7768,5 @@ Fala 23 · 30 rozłącznych ścieżek, 62 dokumenty porównawcze, 11 zgodnych ko
 ### B-605 | codex-g23-klient-s25
 Start 07668c261 zawiera bf34e0957. D102 i odczyt rejestru sprawdzone. Brak listy ID w PaidClients.
 Dalej: Get-Content game/Assets/_Project/Gameplay/ClientProgress.cs
+Dodano ClientUnlockEvidence. Lista tylko do odczytu, limit z argumentu, pozostałe wyliczane po odfiltrowaniu.
+Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
