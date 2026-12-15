@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m12 streaming">
+        <ui:Label class="heading" text="Przejazd wstrzymany" />
+        <ui:VisualElement class="section">
+            <ui:Label name="data-gotowosc-portalu" enable-rich-text="false" />
+        </ui:VisualElement>
+        <ui:Button name="action-czekaj-tylko-przy-blokadzie" text="Zaczekaj na otwarcie przejazdu" />
+    </ui:VisualElement>
+</ui:UXML>

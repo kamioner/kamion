@@ -7730,3 +7730,6 @@ Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/ka
 
 M12 · Model i kontrakt czterech ekranów. Koszt i uwagi opcjonalne.
 Następnie: Get-Content game/Assets/_Project/UI/Skins/Resources/Skins/dysp/style.uss
+
+M12 · Dwie skórki, powrót z historii i bramka błędu. Streaming pasywny.
+Następnie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy

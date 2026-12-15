@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m12 ocena-klienta">
+        <ui:Label class="heading" text="Ocena klienta" />
+        <ui:VisualElement class="section">
+            <ui:Label class="caption" text="Uwagi" />
+            <ui:Label name="data-uwagi" enable-rich-text="false" />
+        </ui:VisualElement>
+        <ui:VisualElement class="pair">
+            <ui:Label class="caption" text="Liczba wypłat" />
+            <ui:Label name="data-liczba-wyplat" enable-rich-text="false" />
+        </ui:VisualElement>
+        <ui:Button name="action-dalej" text="Dalej" class="selected" />
+    </ui:VisualElement>
+</ui:UXML>
