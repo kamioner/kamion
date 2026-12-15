@@ -7676,3 +7676,6 @@ Lider — `Get-Content artifacts/codex-game-triage21-s25/WYNIKI.md -Encoding utf
 ## tile-podlaskie-115-077-s25 • ADR 0487
 CheckOnly 11/11 SHA, 411742336 B. C wolne 931696640 B, staging wymaga zachowania 40 GiB. Bez zapisu do junctionów.
 Po zwolnieniu miejsca przez lidera: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-115-077 -CacheRoot ../codex-podlasie-prep3-s25/artifacts/codex-podlasie-prep3-s25/cache -DetachDerived
+
+0487 • Cztery zestawy budżetowe 77/77, 172,69 s. Log artifacts/tile-podlaskie-115-077-s25/budgets.log.
+Następnie po przywróceniu zapasu: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-115-077 -CacheRoot ../codex-podlasie-prep3-s25/artifacts/codex-podlasie-prep3-s25/cache -DetachDerived
