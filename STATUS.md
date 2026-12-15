@@ -7630,3 +7630,6 @@ Dalej: Get-PSDrive E
 
 S25 | Przygotowano run12.ps1 w dowodach. Baza 326a5ef9fd32, 44 611 424 398 B. Oczekiwanie na E:.
 Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-build12-petla2-s25/run12.ps1 before
+
+S25 | Obejrzano before-clear/route-s0147.png. Pierwszy render 22:58–02:25. Przygotowano jedną sesję importu.
+Dalej po overcast: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-build12-petla2-s25/run12-batch.ps1 import
