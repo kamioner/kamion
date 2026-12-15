@@ -7718,3 +7718,6 @@ Dalej: $rid='podlaskie-093-061'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heav
 
 podlaskie-093-061 ADR 0501 — ADR 0501, zgodne 2 portale południowe i audyt OSM
 Dalej: $rid='podlaskie-093-061'; Get-Content artifacts/tile-podlaskie-093-061-s25/slot.log -Tail 1
+
+podlaskie-093-061 ADR 0501 — Kontrola trasy w obu kierunkach
+Dalej: $rid='podlaskie-093-061'; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-093-061 --context --refresh-restrictions (pod heavy)
