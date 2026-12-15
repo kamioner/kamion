@@ -7756,3 +7756,6 @@ Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.
 
 ### tile-podlaskie-091-090-s25 — QA 75 zaliczonych, 2 pominięte, 0 kolizji, 11 próbek do kontroli
 Następny krok: `Get-Content artifacts/tile-podlaskie-091-090-s25/miss.log`
+
+### tile-podlaskie-091-090-s25 — E–S omija lukę na łącznicy S–E, próbny eksport 2779 m
+Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-091-090-s25`
