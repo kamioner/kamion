@@ -7762,3 +7762,4 @@ Rejestr i coverage 4+4 obecne. Brak 11 plików lokalnie, derived to junction. Do
 0467 build_region offline 107,43 s, 885 krawędzi, Z 105,97. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-064-099-s25
 0467 DW645 i DW677 w obu kierunkach OK. Dalej po Acquire heavy: wgpy.cmd -B tools/worldgen/roads/build_world.py --region podlaskie-064-099 --context --refresh-restrictions
 0467 world OOM vegetation.py, slot zwolniony. Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+0467 budżety 75 passed, 2 skipped. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-064-099-s25
