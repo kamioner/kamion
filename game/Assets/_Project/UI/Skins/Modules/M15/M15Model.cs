@@ -28,6 +28,8 @@ namespace Game.UI.Skins.M15
             Photo = photo;
         }
 
+        static string ModelName(string id) => id == "tractor_4x2_generic" ? "TRAKT 4×2" : id;
+
         static string Price(decimal? pln) => pln >= 0 ? $"{pln:N2} zł" : "Brak wyceny";
 
         public static M15Model Salon(VehicleDataAsset offer, decimal? price,
@@ -36,12 +38,12 @@ namespace Game.UI.Skins.M15
             var m = new M15Model("salon", photo);
             if (!offer) return m;
             var vehicle = offer.Vehicle;
-            m.Value = vehicle.id;
+            m.Value = ModelName(vehicle.id);
             m.Detail = Price(price);
             m.CanAct = current;
             m.toggle = () =>
             {
-                m.Message = m.Active ? $"Obecny pojazd · {current.Vehicle.id}\n{Price(currentPrice)}" : null;
+                m.Message = m.Active ? $"Do porównania · {ModelName(current.Vehicle.id)}\n{Price(currentPrice)}" : null;
             };
             return m;
         }
@@ -63,7 +65,10 @@ namespace Game.UI.Skins.M15
         {
             var m = new M15Model("tuning");
             if (!parts) return m;
-            m.Value = parts.Vehicle.engineId + "\n" + parts.Vehicle.gearboxId;
+            var spec = parts.Vehicle;
+            string motor = spec.engineId == "diesel_r6_13l_368kw" ? "Diesel R6 · 13 l · 368 kW" : spec.engineId;
+            string transmission = spec.gearboxId == "amt12_od_class" ? "AMT · 12 biegów z nadbiegiem" : spec.gearboxId;
+            m.Value = motor + "\n" + transmission;
             m.Detail = Price(engine >= 0 && gearbox >= 0 ? engine + gearbox : null);
             m.CanAct = preview != null;
             m.toggle = () =>

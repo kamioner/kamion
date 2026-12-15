@@ -114,7 +114,7 @@ namespace Game.Tests
                 SkinCatalog.Select("list", false);
                 yield return null;
                 Assert.IsTrue(m.Active);
-                if (m.Page == "salon") StringAssert.Contains(data.Vehicle.id, root.Q<Label>("message").text);
+                if (m.Page == "salon") StringAssert.Contains(m.Value, root.Q<Label>("message").text);
                 if (m.Page == "umiejetnosci") Assert.IsFalse(root.Q<Button>("action-wybierz").enabledSelf);
                 if (m.Page == "osiagniecia")
                 {
@@ -232,21 +232,31 @@ namespace Game.Tests
             string dir = System.Environment.GetEnvironmentVariable("KAMION_M15_CAPTURE");
             if (string.IsNullOrEmpty(dir)) yield break;
             Directory.CreateDirectory(dir);
+            Object.DontDestroyOnLoad(owner);
+            yield return UnityEngine.SceneManagement.SceneManager.LoadSceneAsync("DrivingLab");
+            for (int i = 0; i < 15; i++) yield return null;
+            var truck = Object.FindAnyObjectByType<VehicleBody>();
+            Assert.NotNull(truck);
+            var nav = Game.UI.Navigation.NavigationService.Install(owner, truck.transform,
+                truck.GetComponent<Rigidbody>(), null, "bialystok-industrial-c");
             var layer = RenderTexture.GetTemporary(1920, 1080, 24, RenderTextureFormat.ARGB32);
             settings.targetTexture = layer;
             // WORKING_VALUE fixtures for visual QA only.
             var data = VehicleDataAsset.LoadDefault();
-            var pages = new[] { M15Model.Salon(data, null, null, null),
-                M15Model.Tuning(data, null, null, _ => { }, null),
-                M15Model.Skill(Ready, "Stały klient", () => true),
-                M15Model.Goals(new[] { Ready, Pending }) };
+            System.Func<M15Model>[] pages = {
+                () => M15Model.ShowCurrent(nav, truck, null, null, null),
+                () => M15Model.Tuning(data, null, null, _ => { }, null),
+                () => M15Model.Skill(Ready, "Stały klient", () => true),
+                () => M15Model.Goals(new[] { Ready, Pending }) };
             try
             {
                 foreach (var id in new[] { "dysp", "list" })
-                foreach (var page in pages)
+                foreach (var create in pages)
                 {
                     panel?.Dispose();
                     SkinCatalog.Select(id, false);
+                    var page = create();
+                    if (page.Page == "salon") Assert.IsTrue(page.Photo);
                     panel = new M15Binder(root, page);
                     var old = RenderTexture.active;
                     RenderTexture.active = layer;

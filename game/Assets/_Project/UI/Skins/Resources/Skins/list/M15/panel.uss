@@ -2,15 +2,15 @@
     width: 510px;
     max-width: 90%;
     margin-left: 48px;
-    margin-top: 85px;
+    margin-top: 34px;
     background-color: var(--panel);
-    padding: 24px;
+    padding: 18px;
     border-radius: var(--radius);
     font-size: var(--size);
 }
 .m15 Label { color: var(--ink); white-space: normal; }
 .m15 .title { font-size: 32px; -unity-font-style: bold; border-bottom-color: var(--accent); border-bottom-width: 2px; padding-bottom: 12px; }
-.m15 #photo { height: 180px; margin-top: var(--gap); }
+.m15 #photo { height: 90px; width: 160px; position: absolute; right: 18px; top: 82px; }
 .m15 .caption { color: var(--muted); font-size: 19px; margin-top: 18px; }
 .m15 ScrollView { max-height: 230px; }
 .m15 .value { background-color: var(--row); padding: 10px; }
@@ -21,7 +21,7 @@
     color: var(--ink);
     font-size: var(--size);
     margin: var(--gap) 0 0 0;
-    min-height: 50px;
+    min-height: 46px;
     border-width: 2px;
     border-color: var(--button);
     border-radius: var(--radius);
@@ -30,3 +30,4 @@
 .m15 Button:disabled { color: var(--muted); background-color: var(--row); opacity: 1; }
 .m15 .title { -unity-font-style: normal; border-bottom-width: 4px; }
 .m15 .value { background-color: transparent; padding-left: 0; border-bottom-width: 1px; border-bottom-color: var(--muted); }
+.m15 #data-model { max-width: 62%; }

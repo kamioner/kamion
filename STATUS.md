@@ -7770,3 +7770,5 @@ M15 · 8 UXML, 2 USS, kontrakt i binder z powrotem fokusu, blokadą tuningu podc
 Następnie: Get-Content game/Assets/_Project/Tests/PlayMode/SkinM12.cs
 M15 · Dodano SkinM15, kontrola XML 26/26 nazw i typów. Testy Unity jeszcze nieuruchomione.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-15-s25
+M15 · GIS 77/77, PlayMode 9/9, GC.Alloc 0/500. Po obejrzeniu PNG poprawione nazwy i wysokość, podpięta kamera Station w teście.
+Następnie pod zajętym heavy po kontroli PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM15
