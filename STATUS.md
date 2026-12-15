@@ -7684,3 +7684,6 @@ Następnie `Get-Content docs/design/UI-KONTRAKTY.txt -First 4` i wiązania M01.
 
 ### codex-ui-01-s25 · Binder i widoki obu skórek, formularz list dziedziczony
 Następnie `pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM01` po dodaniu testu i zajęciu heavy.
+
+### codex-ui-01-s25 · PlayMode, zrzuty i GC jazdy
+Następnie `pwsh scripts/unity-slot.ps1 -Status -Pool heavy` i visual-qa High.
