@@ -1,0 +1,27 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:VisualElement class="sheet m08 kabina">
+    <ui:VisualElement class="line head">
+      <ui:Label text="Kabina" />
+      <ui:Label name="status" />
+    </ui:VisualElement>
+    <ui:VisualElement class="line">
+      <ui:Label class="key" text="Prędkość" />
+      <ui:Label class="value" name="data-klaster" />
+    </ui:VisualElement>
+    <ui:VisualElement class="line">
+      <ui:Label class="key" text="Czas jazdy" />
+      <ui:Label class="value" name="data-din" />
+    </ui:VisualElement>
+    <ui:VisualElement class="line">
+      <ui:Label class="key" text="Zegar" />
+      <ui:Label class="value" name="data-zegar" />
+    </ui:VisualElement>
+    <ui:VisualElement class="line">
+      <ui:Label class="key" text="GPS" />
+      <ui:Label class="value" name="data-gps" />
+    </ui:VisualElement>
+    <ui:VisualElement class="line controls">
+      <ui:Button name="action-przelacz-widok" text="Przełącz widok" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,31 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:VisualElement class="sheet m08 ostrzezenia">
+    <ui:VisualElement class="line head">
+      <ui:Label text="Ostrzeżenia" />
+      <ui:Label name="status" />
+    </ui:VisualElement>
+    <ui:VisualElement class="line">
+      <ui:Label class="key" text="ABS" />
+      <ui:Label class="value" name="data-abs" />
+    </ui:VisualElement>
+    <ui:VisualElement class="line">
+      <ui:Label class="key" text="Hamulec" />
+      <ui:Label class="value" name="data-hamulec" />
+    </ui:VisualElement>
+    <ui:VisualElement class="line">
+      <ui:Label class="key" text="Ciśnienie" />
+      <ui:Label class="value" name="data-cisnienie" />
+    </ui:VisualElement>
+    <ui:VisualElement class="line">
+      <ui:Label class="key" text="Bieg" />
+      <ui:Label class="value" name="data-odmowa-biegu" />
+    </ui:VisualElement>
+    <ui:VisualElement class="line">
+      <ui:Label class="key" text="Skrajnia" />
+      <ui:Label class="value" name="data-skrajnia" />
+    </ui:VisualElement>
+    <ui:VisualElement class="line controls">
+      <ui:Button name="action-usun-przyczyne" text="Usuń przyczynę" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>
