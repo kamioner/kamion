@@ -7757,3 +7757,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 ## ADR 0533 • podlaskie-058-102 • Świat i eksport 876 punktów
 Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## ADR 0533 • podlaskie-058-102 • Budżety 75 zaliczonych 2 pominięte i 7 porównań
+Następnie: Get-Content Data/Regions/podlaskie-058-102/generated/roads_qa.json
