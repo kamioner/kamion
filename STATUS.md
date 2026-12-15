@@ -7770,3 +7770,6 @@ Dalej: $ Get-Content docs/design/UI-KONTRAKTY.txt
 
 M16 · Osiem szablonów i kontrakt dziedziczenia
 Dalej: $ Get-Content game/Assets/_Project/UI/Skins/Modules/M16/M16Contract.cs
+
+M16 · Wiązania akcji i stan przy zmianie skóry
+Dalej: $ Get-Content game/Assets/_Project/Tests/PlayMode/SkinM12.cs
