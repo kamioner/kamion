@@ -1,0 +1,90 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108, EPSG:2180. Kadry i zasięgi WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "west",
+      "pos_en": [
+        -990,
+        317
+      ],
+      "heading_deg": 244,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "west Wasilków"
+    },
+    {
+      "id": "south",
+      "pos_en": [
+        -264,
+        -984
+      ],
+      "heading_deg": 194,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "south Wasilków"
+    },
+    {
+      "id": "rondo",
+      "pos_en": [
+        227,
+        328
+      ],
+      "heading_deg": 103,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "rondo Wasilków"
+    },
+    {
+      "id": "rynek",
+      "pos_en": [
+        727,
+        550
+      ],
+      "heading_deg": 82,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "rynek Wasilków"
+    },
+    {
+      "id": "east",
+      "pos_en": [
+        982,
+        536
+      ],
+      "heading_deg": 94,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "east Wasilków"
+    },
+    {
+      "id": "north",
+      "pos_en": [
+        907,
+        951
+      ],
+      "heading_deg": 3,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "north Wasilków"
+    },
+    {
+      "id": "wjazd",
+      "pos_en": [
+        -262,
+        -974
+      ],
+      "heading_deg": 14,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "wjazd Wasilków"
+    }
+  ]
+}

@@ -7751,3 +7751,6 @@ Następnie: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd too
 
 tile-podlaskie-101-102-s25 — 254 węzły, 292 krawędzie, 1612 budynków
 Następnie: Get-Content Data/Regions/podlaskie-101-102/roads.graph.json -First 30
+
+tile-podlaskie-101-102-s25 — Oś W–S Jurowiecka i Białostocka, 6 punktów QA, 7 kamer
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-101-102-s25
