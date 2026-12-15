@@ -1,0 +1,15 @@
+.m16 { position: absolute; right: 4%; top: 10%; width: 43%; max-height: 80%; padding: 24px; background-color: var(--panel); color: var(--ink); font-size: var(--size); border-top-width: 5px; border-top-color: var(--accent); }
+.m16 Label { white-space: normal; color: var(--ink); margin-bottom: 8px; }
+.m16 .section { color: var(--muted); font-size: 17px; letter-spacing: 2px; }
+.m16 .title { font-size: 32px; -unity-font-style: bold; border-bottom-width: 1px; border-bottom-color: var(--muted); padding-bottom: 14px; margin-bottom: 18px; }
+.m16 .value { color: var(--accent); -unity-font-style: bold; font-size: 24px; }
+.m16 .actions { flex-direction: row; flex-wrap: wrap; margin-top: var(--gap); }
+.m16 Button { background-color: var(--button); color: var(--ink); border-radius: var(--radius); border-width: 2px; border-color: var(--button); min-height: 46px; padding: 8px 14px; white-space: normal; }
+.m16 .primary, .m16 .chosen { background-color: var(--accent); color: var(--on-accent); }
+.m16 Button:hover, .m16 Button:focus { border-color: var(--ink); }
+.m16 Button:disabled { opacity: 0.6; }
+.m16 .choice { -unity-text-align: middle-left; }
+.m16 .unity-text-field__input { background-color: var(--row); color: var(--ink); padding: 10px; }
+.m16 TextField:focus .unity-text-field__input { border-color: var(--accent); }
+.m16-overlay { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.m16 ScrollView { max-height: 580px; flex-basis: auto; }
