@@ -7683,3 +7683,5 @@ B-535 · Pierwsza próba 448/450, baza 5/5 w selekcji regresji. WORKING_VALUE 34
 Dalej: Get-Content artifacts/g21-przewod-s25/timings.txt
 B-535 · Dwa testy EditMode obejmują kolejność, zbieżność, brak przedwczesnego wzrostu, inicjalizację oraz awarię czerwonego przewodu.
 Dalej: dotnet test tools/physics-runner/Tests/Tests.csproj --no-restore
+B-535 · Pełna fizyka .NET 450/450, budżety GIS 77/77.
+Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g21-przewod-s25
