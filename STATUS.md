@@ -7776,3 +7776,7 @@ GIS 77/77. Następny krok po kontroli PHONE_RUN i zajęciu heavy (g23-cena-s25),
 pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 Win64 B-602 6/6, całość 2277 zal., 189 pom., 1 błąd TrailerAxleSyncTests. Raport i XML w artifacts/g23-cena-s25. 11 wygenerowanych .meta poza commitem.
 Lider: git diff 07668c261..codex-g23-cena-s25
+
+### codex-g16-firma-s25 B-324
+Sprawdzono B-320 i B-322. Wspólny katalog wystarczy dla obu, NavStreamFollower poza kartą.
+Następny krok: git diff -- game/Assets/_Project/Gameplay/CompanyProfile.cs
