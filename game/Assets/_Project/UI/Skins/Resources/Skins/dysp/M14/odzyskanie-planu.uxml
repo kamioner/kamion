@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m14">
+        <ui:Label class="heading" text="Odzyskanie planu" />
+        <ui:Label class="caption" text="Ostatnia pełna lista postojów" />
+        <ui:ScrollView>
+        <ui:Label class="value" name="data-ostatnia-pelna-lista" enable-rich-text="false" />
+        </ui:ScrollView>
+        <ui:Label name="message" />
+        <ui:VisualElement class="buttons">
+            <ui:Button name="back" text="Wróć" />
+            <ui:Button class="primary" name="action-przywroc" text="Przywróć" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

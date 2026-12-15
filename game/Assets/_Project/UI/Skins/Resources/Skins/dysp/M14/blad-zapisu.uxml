@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m14">
+        <ui:Label class="heading" text="Błąd zapisu" />
+        <ui:Label class="caption" text="Zapis wstrzymany" />
+        <ui:Label class="value" name="data-zawieszony-zapis" enable-rich-text="false" />
+        <ui:Label class="caption" text="Wersja zapisu" />
+        <ui:Label class="value" name="data-wersja" enable-rich-text="false" />
+        <ui:Label name="message" />
+        <ui:VisualElement class="buttons">
+            <ui:Button name="back" text="Wróć" />
+            <ui:Button class="primary" name="action-ponow" text="Ponów" />
+        </ui:VisualElement>
+        <ui:Button name="action-zachowaj-poprzedni" text="Zachowaj poprzedni zapis" />
+    </ui:VisualElement>
+</ui:UXML>
