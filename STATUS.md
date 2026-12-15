@@ -7703,3 +7703,6 @@ Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/
 
 podlaskie-103-152 • ADR 0509, staging 12 plików SHA, prywatne derived i generated
 Następny krok — & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-103-152
+
+podlaskie-103-152 • Offline NMT 2024, 561 węzłów, 649 krawędzi i 1878 budynków
+Następny krok — Get-Content Data/Regions/podlaskie-103-152/region.yaml
