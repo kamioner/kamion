@@ -7728,3 +7728,7 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 ### podlaskie-087-112 • ADR 0503
 Regeneracja po uzgodnieniu szwu z Mońkami.
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-087-112,monki,dk65-monki-07
+
+### podlaskie-087-112 • ADR 0503
+QA N i E 3 → 0 FAIL, testy 75 OK i 2 pominięte. Player oczekuje.
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-087-112,monki,dk65-monki-07,podlaskie-086-112,podlaskie-087-111
