@@ -7672,3 +7672,5 @@ G29 S25 — Podgląd skrętu, zapis kalibracji osi i testy osobnych pedałów. D
 G29 S25 — Wykrywanie wspólnej osi po pełnym ruchu i blokada FFB przy przejęciu sterowania. Dalej: `pwsh scripts/test.ps1 -Filter WheelLab`.
 
 G29 S25 — Osobne nazwy układów HID w pamięci Input System. Dalej: `pwsh scripts/test.ps1 -Platform EditMode -Filter WheelLab`.
+
+G29 S25 — Instrukcja 10 prób, źródła i ograniczenia sprzętowe. Dalej: `git diff --check 12b1d3990^ HEAD`.
