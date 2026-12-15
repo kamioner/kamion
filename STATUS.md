@@ -7690,3 +7690,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
 
 M05 Poprawiono identyfikatory importerów Unity, walidacja XML 8/8
 Następnie: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM05
+
+M05 Testy PlayMode z DeliveryLedger i CashReconciliation
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-05-s25
