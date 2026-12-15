@@ -7803,3 +7803,5 @@ Następnie — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-115-094 -CheckO
 Następnie — Get-Content Data/SourceManifests/wave-offline-*-podlaskie-115-094.json
 0531 — prywatny staging odtworzony, 8 SHA zgodnych. Cztery JSON zgodne po odtworzeniu CRLF.
 Następnie — Get-Content Data/Regions/podlaskie-115-094/generated/world_manifest.json -First 10
+0531 — prywatny rebuild pod artifacts/tile-podlaskie-115-094-s25/rebuild. Graf 253/306 i 1706 budynków.
+Następnie — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-115-094-s25
