@@ -7754,3 +7754,5 @@ Staging prep3 15 plików SHA, prywatne osm i gugik, odłączono derived. Produkt
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-065-100
 Ingest potwierdził indeks offline i lokalny PBF.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-065-100 --offline-index --output-root artifacts/tile-podlaskie-065-100-s25
+Region 181 węzłów, 207 krawędzi, 1080 budynków, NMT 2025.
+Dalej: Get-Content Data/Regions/podlaskie-065-100/roads.graph.json
