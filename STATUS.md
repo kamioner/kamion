@@ -7752,3 +7752,6 @@ Następny krok — Get-Content artifacts/codex-game-triage22-s25/WYNIKI.md
 ## 157 ADR 0542 podlaskie-107-094
 Staging prep3 12 SHA OK, odłączono junctiony. Produkty w prywatnym stagingu artifacts.
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-107-094 (w stagingu).
+
+0542 GIS 39 węzłów, 39 krawędzi, 286 budynków
+Dalej w stagingu: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-107-094 --check-route
