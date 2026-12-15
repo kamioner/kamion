@@ -7687,3 +7687,6 @@ Następny krok — pwsh scripts/unity-slot.ps1 -Status -Pool heavy
 
 B-520 · Pomiar offline 17 do 8 jednostek WORKING_VALUE i meta testu
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g21-aktywacja-s25
+
+B-520 · PlayMode B-520 2 z 2, GIS 77 z 77, pełny PlayMode 34 błędy poza B-520
+Następny krok — Get-Content artifacts/g21-aktywacja-s25/WYNIKI.md
