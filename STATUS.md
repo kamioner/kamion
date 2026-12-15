@@ -7688,3 +7688,7 @@ Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/wo
 ### podlaskie-075-126
 Region offline 75 węzłów, 66 krawędzi, 327 budynków
 Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-075-126 --check-route
+
+### podlaskie-075-126
+Lokalna trasa S–W i kamery szwów
+Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-075-126 --context --refresh-restrictions
