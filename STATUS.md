@@ -7675,3 +7675,6 @@ Lider — `Get-Content artifacts/codex-game-triage21-s25/WYNIKI.md -Encoding utf
 
 ## podlaskie-115-079 — ADR 0486, staging 12 SHA, prywatne katalogi
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/ingest.py --region podlaskie-115-079
+
+## podlaskie-115-079 — Graf 240 węzłów i 282 krawędzie, 1864 budynki, Z 164,30
+Dalej: Get-Content Data/Regions/podlaskie-115-079/roads.graph.json -Raw | ConvertFrom-Json
