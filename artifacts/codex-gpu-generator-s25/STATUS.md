@@ -8,3 +8,5 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 Get-Content scripts/visual-qa.ps1
 Mediany 10 powtórzeń po rozgrzaniu, obejrzano r16.png, zwolniono heavy.
 Następnie: git diff --check
+Raport i dowody gotowe. Następny krok lidera:
+git show HEAD:artifacts/codex-gpu-generator-s25/WYNIKI.md
