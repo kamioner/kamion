@@ -7672,3 +7672,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-07
 
 ## ADR 0492 — Kamera północna 25 m wewnątrz pola w kierunku szwu
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-076-126-s25
+
+## ADR 0492 — Świat i eksport DK65 1042 punkty 2084 m, heavy zwolniony
+Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
