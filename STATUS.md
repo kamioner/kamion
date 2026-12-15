@@ -7693,3 +7693,6 @@ Dalej — wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-111-115
 
 ### podlaskie-111-115 • Testy budżetowe 75 passed, 2 skipped
 Dalej — wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-111-115
+
+### podlaskie-111-115 • Szew S 19 dróg bez FAIL, oba kierunki 0 kolizji, 3 próbki poza bbox
+Dalej — wgpy.cmd firmy.py
