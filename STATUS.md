@@ -7770,3 +7770,6 @@ Dalej po dodaniu analizy: pwsh artifacts/g23-kwity-s25/probe.ps1
 
 B-604 | ReceiptConflict i 4 próby EditMode. Offline kopia/kwota/data dały 0/1/1 konfliktów.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-604 | GIS 77/77. Następnie po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g23-kwity-s25
+try { pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 } finally { pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner g23-kwity-s25 }
