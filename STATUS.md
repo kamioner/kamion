@@ -7672,3 +7672,6 @@ Następnie: Get-Content Data/Regions/podlaskie-070-088/roads.graph.json
 
 tile-podlaskie-070-088-s25 — S–E i E–S po 6 węzłów, cztery kamery i pięć punktów QA
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-070-088-s25
+
+tile-podlaskie-070-088-s25 — Wygenerowany świat i ograniczenia
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-070-088
