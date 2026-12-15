@@ -7733,3 +7733,6 @@ Dalej: & "C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd" -c "
 
 ADR 0532. DW685 W–S 2316,978 m, NMT Z 138,29 m. 8 kamer, 5 punktów QA, bez korekt. Obejrzano qa.png. Staging nadal poniżej progu.
 Dalej: & "C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd" -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+ADR 0532. 77 testów OK, orto i BDOT potwierdzają plac hal. D: 41689325568 B przy minimum 43309941827 B. WYNIKI.md w dowodach. Lider ustala wlot i miejsce.
+Po zwolnieniu miejsca w D:/kamion-wt/tile-podlaskie-113-087-s25 wykonaj: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-113-087 -CacheRoot "C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep3-s25/artifacts/codex-podlasie-prep3-s25/cache" -DetachDerived
