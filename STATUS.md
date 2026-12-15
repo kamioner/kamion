@@ -7682,3 +7682,5 @@ Próba porównuje TileGraph z limitami 4/2/1, lukę w obu kierunkach i nieaktual
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 Budżety GIS 77/77. Następnie (po sprawdzeniu PHONE_RUN i zajęciu heavy):
 pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+EditMode Win64 B-518 6/6, szczyt 4→2, 4 usunięcia, 2 ponowne odczyty. Całość 2245 OK, 189 pominiętych, 2 błędy NavRoutingTests i TrailerAxleSyncTests. Slot zwolniony. Unity dodało nieśledzone bialystok-antoniuk_route.bytes.meta (bez usuwania).
+Następnie: Select-String -Path artifacts/g21-katalog-s25/*.xml -Pattern 'result="Failed"|full=4 capacity='
