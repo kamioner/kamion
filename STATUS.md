@@ -7694,3 +7694,6 @@ Dalej po zapisaniu trasy: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-
 
 podlaskie-110-113 — Konopnickiej N–S i S–N po 8 węzłów, 2218,045 m osi. Cztery kamery i punkty QA.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-110-113-s25
+
+podlaskie-110-113 — świat i eksport 1109 pkt, zero przeszkód. Trzy pary przed ResolveClosures, pięć ostrzeżeń poza trasą.
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-110-113
