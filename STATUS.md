@@ -7748,3 +7748,6 @@ Dalej: $rid='podlaskie-096-128'; cmd /c C:/Users/matma/Documents/Claude/kamion/s
 
 ## tile-podlaskie-096-128-s25 • Indeks offline i graf Sztabina
 Dalej: $rid='podlaskie-096-128'; Get-Content Data/Regions/podlaskie-096-128/region.yaml
+
+## tile-podlaskie-096-128-s25 • Augustowska i punkty QA
+Dalej: $rid='podlaskie-096-128'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-128-s25
