@@ -1,36 +1,18 @@
-.sheet {
-    align-self: flex-end;
-    width: 620px;
-    margin: 48px;
-    padding: 28px;
-    background-color: var(--panel);
-    border-radius: var(--radius);
-    color: var(--ink);
-    font-size: var(--size);
-}
-.sheet Label { color: var(--ink); white-space: normal; }
-.sheet .heading { font-size: 34px; -unity-font-style: var(--font); }
-.sheet #status { color: var(--muted); margin-top: var(--gap); }
-.sheet #choices { height: 360px; background-color: var(--row); margin-top: var(--gap); }
-.sheet Button {
-    background-image: none;
-    background-color: var(--button);
-    color: var(--ink);
-    border-width: 2px;
-    border-color: var(--button);
-    border-radius: var(--radius);
-    min-height: 54px;
-    margin-top: var(--gap);
-    padding: 10px;
-    white-space: normal;
-    -unity-text-align: middle-left;
-}
-.sheet Button:hover, .sheet Button:focus { border-color: var(--accent); }
-.sheet .selected, .sheet #offers, .sheet #confirm {
-    background-color: var(--accent);
-    color: var(--on-accent);
-    -unity-font-style: bold;
-}
-.waybill { width: 1720px; flex-direction: row; }
-.waybill #map { flex-grow: 1; flex-basis: 0; margin-right: 24px; }
-.waybill .details { width: 540px; }
+.sheet .panel { border-left-width: 9px; border-left-color: var(--muted); }
+.sheet .mast { top: 58px; left: 56px; width: 625px; padding: 16px; }
+.sheet .plan { left: 56px; top: 126px; width: 625px; }
+.sheet .station { top: auto; bottom: 54px; left: 56px; width: 1220px; flex-direction: row; align-items: center; }
+.sheet .station .heading { display: none; }
+.sheet .vehicle { width: 440px; margin-right: 18px; }
+.sheet .meter { flex-wrap: wrap; width: 244px; }
+.sheet .meter .caption { width: 82px; }
+.sheet #fuel { margin-right: 0; width: 120px; }
+.sheet .pickup { left: 1288px; bottom: 54px; width: 576px; height: 150px; }
+.sheet .chart { left: 56px; right: auto; bottom: 54px; width: 1120px; }
+.sheet #map { height: 650px; }
+.sheet .table { top: 58px; left: auto; right: 56px; width: 634px; }
+.sheet #choices { height: 215px; }
+.sheet .document { left: auto; right: 56px; bottom: 54px; width: 634px; }
+.sheet .document Label { color: var(--accent); }
+.sheet .document .caption { color: var(--muted); }
+.sheet .document .heading { color: var(--ink); -unity-font-style: bold; }

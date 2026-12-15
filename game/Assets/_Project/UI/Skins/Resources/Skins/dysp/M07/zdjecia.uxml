@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:VisualElement class="sheet m07">
+    <ui:Label class="heading" text="Zdjęcia"/>
+    <ui:VisualElement class="fields">
+      <ui:VisualElement class="cell">
+        <ui:Label class="caption" text="Kamera"/>
+        <ui:Label class="value" enable-rich-text="false" name="data-kamera"/>
+      </ui:VisualElement>
+      <ui:VisualElement class="cell">
+        <ui:Label class="caption" text="Album"/>
+        <ui:Label class="value" enable-rich-text="false" name="data-album"/>
+      </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement class="actions">
+      <ui:Button name="action-ukryj-hud" text="Ukryj HUD" class="selected"/>
+      <ui:Button name="action-zapisz" text="Zapisz zdjęcie"/>
+    </ui:VisualElement>
+    <ui:Button name="back" text="Wróć"/>
+  </ui:VisualElement>
+</ui:UXML>

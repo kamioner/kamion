@@ -1,0 +1,186 @@
+{
+ "by_source": {
+  "skirt:j:road_asphalt": 3,
+  "skirt:yard_asphalt": 6,
+  "skirt:yard_slabs": 2
+ },
+ "count": 11,
+ "cycle_retaining": {
+  "faces": 3328,
+  "max_face_dz_m": 0.82
+ },
+ "max_m": 0.337,
+ "p99_m": 0.337,
+ "skirt_area": [
+  {
+   "e": 159.3,
+   "exposed_m2": 1.815,
+   "mat": "road_asphalt",
+   "max_h": 0.314,
+   "n": -271.9,
+   "points": 3,
+   "run_m": 15.898,
+   "src": "j:n6780999846",
+   "visible": true
+  },
+  {
+   "e": 85.0,
+   "exposed_m2": 0.188,
+   "mat": "yard_asphalt",
+   "max_h": 0.288,
+   "n": 532.8,
+   "points": 2,
+   "run_m": 2.419,
+   "src": "osm:way/722942668:0#1:edge",
+   "visible": true
+  },
+  {
+   "e": -428.9,
+   "exposed_m2": 0.179,
+   "mat": "yard_slabs",
+   "max_h": 0.331,
+   "n": -116.9,
+   "points": 2,
+   "run_m": 2.017,
+   "src": "bdot:7BA2643E-8EDE-4474-8C55-ACD36E254A41:0#0:edge",
+   "visible": true
+  },
+  {
+   "e": 244.2,
+   "exposed_m2": 0.154,
+   "mat": "yard_asphalt",
+   "max_h": 0.334,
+   "n": -400.9,
+   "points": 2,
+   "run_m": 1.853,
+   "src": "osm:way/1364723865:0#0:edge",
+   "visible": true
+  },
+  {
+   "e": 799.1,
+   "exposed_m2": 0.062,
+   "mat": "yard_asphalt",
+   "max_h": 0.337,
+   "n": -855.3,
+   "points": 1,
+   "run_m": 0.952,
+   "src": "osm:way/445627715:0#0:edge",
+   "visible": true
+  },
+  {
+   "e": 43.6,
+   "exposed_m2": 0.019,
+   "mat": "yard_asphalt",
+   "max_h": 0.316,
+   "n": 68.1,
+   "points": 1,
+   "run_m": 0.453,
+   "src": "bdot:2BE1E6EA-73B6-EE98-E053-CA2BA8C0736E:0#0:edge",
+   "visible": false
+  }
+ ],
+ "sliver_m2": 0.02,
+ "thin_steep_faces_skipped": 156,
+ "thresh_m": 0.15,
+ "verge_strips": {
+  "max_m": 0.622,
+  "skirt": 0,
+  "steep_grass": 43,
+  "worst": [
+   "steep_grass",
+   "j:n14068345138:corner0:vg",
+   113.3,
+   299.9
+  ]
+ },
+ "worst": [
+  {
+   "e": 799.1,
+   "h": 0.337,
+   "kind": "skirt",
+   "mat": "yard_asphalt",
+   "n": -855.3,
+   "src": "osm:way/445627715:0#0:edge"
+  },
+  {
+   "e": 242.8,
+   "h": 0.334,
+   "kind": "skirt",
+   "mat": "yard_asphalt",
+   "n": -400.8,
+   "src": "osm:way/1364723865:0#0:edge"
+  },
+  {
+   "e": -428.9,
+   "h": 0.331,
+   "kind": "skirt",
+   "mat": "yard_slabs",
+   "n": -116.9,
+   "src": "bdot:7BA2643E-8EDE-4474-8C55-ACD36E254A41:0#0:edge"
+  },
+  {
+   "e": -430.4,
+   "h": 0.327,
+   "kind": "skirt",
+   "mat": "yard_slabs",
+   "n": -116.4,
+   "src": "bdot:7BA2643E-8EDE-4474-8C55-ACD36E254A41:0#0:edge"
+  },
+  {
+   "e": 244.2,
+   "h": 0.325,
+   "kind": "skirt",
+   "mat": "yard_asphalt",
+   "n": -400.9,
+   "src": "osm:way/1364723865:0#0:edge"
+  },
+  {
+   "e": 43.6,
+   "h": 0.316,
+   "kind": "skirt",
+   "mat": "yard_asphalt",
+   "n": 68.1,
+   "src": "bdot:2BE1E6EA-73B6-EE98-E053-CA2BA8C0736E:0#0:edge"
+  },
+  {
+   "e": 159.3,
+   "h": 0.314,
+   "kind": "skirt",
+   "mat": "road_asphalt",
+   "n": -270.4,
+   "src": "j:n6780999846"
+  },
+  {
+   "e": 85.0,
+   "h": 0.288,
+   "kind": "skirt",
+   "mat": "yard_asphalt",
+   "n": 532.8,
+   "src": "osm:way/722942668:0#1:edge"
+  },
+  {
+   "e": 86.9,
+   "h": 0.284,
+   "kind": "skirt",
+   "mat": "yard_asphalt",
+   "n": 532.8,
+   "src": "osm:way/722942668:0#1:edge"
+  },
+  {
+   "e": 159.3,
+   "h": 0.225,
+   "kind": "skirt",
+   "mat": "road_asphalt",
+   "n": -271.9,
+   "src": "j:n6780999846"
+  },
+  {
+   "e": 159.4,
+   "h": 0.214,
+   "kind": "skirt",
+   "mat": "road_asphalt",
+   "n": -256.0,
+   "src": "j:n6780999846"
+  }
+ ]
+}

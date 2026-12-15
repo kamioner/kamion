@@ -1,0 +1,78 @@
+{
+  "provenance": "OSM podlaskie-261108, EPSG:2180, origin 706315 594175. QA WORKING_VALUE.",
+  "schema": "truck-sim-pl/place-cameras/1",
+  "cameras": [
+    {
+      "id": "dw645_sw0",
+      "pos_en": [
+        264.793,
+        -1006.396
+      ],
+      "heading_deg": 329.86,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW645 sw"
+    },
+    {
+      "id": "dw645_sw1",
+      "pos_en": [
+        -281.46,
+        -280.518
+      ],
+      "heading_deg": 322.7,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW645 sw"
+    },
+    {
+      "id": "dw645_sw2",
+      "pos_en": [
+        -1006.347,
+        -145.843
+      ],
+      "heading_deg": 298.03,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW645 sw"
+    },
+    {
+      "id": "dw645_ws0",
+      "pos_en": [
+        -1006.345,
+        -159.997
+      ],
+      "heading_deg": 118.03,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW645 ws"
+    },
+    {
+      "id": "dw645_ws1",
+      "pos_en": [
+        -276.366,
+        -302.997
+      ],
+      "heading_deg": 143.21,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW645 ws"
+    },
+    {
+      "id": "dw645_ws2",
+      "pos_en": [
+        248.369,
+        -1006.739
+      ],
+      "heading_deg": 149.66,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW645 ws"
+    }
+  ]
+}

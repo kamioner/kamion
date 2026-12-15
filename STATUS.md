@@ -7743,6 +7743,40 @@ Budżety 77/77 w 82,85 s. Dalej kontrola PRG i OSM: & C:/Users/matma/Documents/C
 ADR 0527 proponowany. BDOT potwierdza granicę, luka po tolerancji 7434,70 m². W↔S do decyzji lidera. 77 testów OK, brak 8 rastrów lokalnie.
 Po zatwierdzeniu wyjątku, coverage i udostępnieniu cache: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-120-107 -CheckOnly
 
+Fala 22 · 20 szkiców S24 wstrzymanych po przeglądzie zależności. 0 do startu.
+Następny krok — Get-Content docs/11_DECYZJE_WLASCICIELA.md -Tail 16
+
+Fala 22 · 80 rozłącznych ścieżek, 62 karty porównawcze, 77 testów GIS zielonych, 30 propozycji S25.
+Następny krok — Get-Content artifacts/codex-game-triage22-s25/WYNIKI.md
+
+## 0468 · podlaskie-064-098 · preflight
+Rejestr i coverage 4+4 obecne. Brak 11 plików lokalnie, derived to junction. Dowód inputs.csv. Następnie — & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-064-098-s25/seams.py
+
+0468 · PBF potwierdza 2593,41 m DW677 i 1730,44 m DW679. Szwy i relacje w osm.json. Następnie — & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+0468 · 77 testów GIS OK. Kandydat DW677 N–S, 7 punktów QA, 8 kamer, bez korekt. Następnie po udostępnieniu wejść — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-064-098 -CheckOnly
+
+0468 · ADR i raport częściowy C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-064-098-s25/WYNIKI.md. -CheckOnly nie znajduje lokalnego cache prep3. Po dostarczeniu wejść i potwierdzeniu prywatnych zapisów — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-064-098 -DetachDerived
+### podlaskie-065-099 • ADR 0466 • kontrola wejść
+Pin NMT 2025, indeks 4+4. Lokalny staging niekompletny, derived jest junction. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+0466 • 77 testów OK w 128,67 s. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/tile-podlaskie-065-099-s25/osm.py
+0466 • DW645 S-W i W-S ciągłe w OSM. Propozycja S-W, 6 kamer i 4 punkty kontroli. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-065-099 -CheckOnly
+0466 • ADR i raport częściowy. Po dostarczeniu lokalnego cache: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-065-099 -CheckOnly
+Fala 23 · 10 kart S25 na bf34e0957. Dalej sprawdź zapis komendą: Select-String '^- ' artifacts/codex-game-triage23-s25/zadania/*.md
+Fala 23 · 30 rozłącznych ścieżek, 62 dokumenty porównawcze, 11 zgodnych kopii. Lider: Get-Content artifacts/codex-game-triage23-s25/WYNIKI.md
+
+## B-602 · codex-g23-cena-s25
+07668c261 zawiera bf34e0957. Capture traci wersję przy null i dopuszcza ujemny koszt. M06 wymaga ceny dodatniej.
+Dalej: git diff --check -- game/Assets/_Project/Gameplay/FuelPriceState.cs
+Dodano 5 stanów i wersję także dla odrzuconych cen. Koszt pochodzi z Capture.
+Dalej: git diff --cached --check -- game/Assets/_Project/Tests/EditMode/Wave23B602Tests.cs
+Dodano 6 przypadków WORKING_VALUE, w tym 1,25 l × 6,123 PLN/l.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+GIS 77/77. Następny krok po kontroli PHONE_RUN i zajęciu heavy (g23-cena-s25), zwolnienie w finally.
+pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+Win64 B-602 6/6, całość 2277 zal., 189 pom., 1 błąd TrailerAxleSyncTests. Raport i XML w artifacts/g23-cena-s25. 11 wygenerowanych .meta poza commitem.
+Lider: git diff 07668c261..codex-g23-cena-s25
+
 [codex-odbior-g21-s25] Zakres z 6c58b8e65 zgodny z main, 10 kart G21.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-odbior-g21-s25
 [codex-odbior-g21-s25] Integracja 7caa98b69, zachowane obie końcówki STATUS.md.
@@ -7777,3 +7811,5 @@ Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 
 [codex-odbior-g21-s25] PlayMode 489 PASS 0 FAIL 1 WorldC, heavy zwolniony.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+[codex-odbior-g21-s25] GIS 77/77, integracja main 3d1ec766e z UI-05.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-odbior-g21-s25

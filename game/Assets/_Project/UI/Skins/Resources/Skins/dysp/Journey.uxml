@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:VisualElement class="sheet journey">
+    <ui:VisualElement class="panel trip">
+      <ui:VisualElement class="line"><ui:Label name="goal" class="grow" /><ui:Label name="time" text="—" /></ui:VisualElement>
+      <ui:VisualElement class="line">
+        <ui:Label text="Przyjazd" /><ui:Label class="key" name="eta" text="—" />
+        <ui:Label text="Czas jazdy" /><ui:Label class="key" name="drive" text="—" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

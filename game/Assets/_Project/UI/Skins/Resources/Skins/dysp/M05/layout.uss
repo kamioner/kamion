@@ -1,0 +1,38 @@
+.sheet {
+    align-self: flex-start;
+    width: 610px;
+    max-width: 94%;
+    max-height: 92%;
+    margin: 3%;
+    padding: 24px;
+    background-color: var(--panel);
+    color: var(--ink);
+    font-size: var(--size);
+    border-top-width: 4px;
+    border-top-color: var(--accent);
+}
+.sheet Label { color: var(--ink); white-space: normal; }
+.sheet .caption { color: var(--accent); font-size: 16px; -unity-font-style: bold; }
+.sheet .title { font-size: 34px; margin-bottom: 18px; -unity-font-style: bold; }
+.entry { flex-direction: row; background-color: var(--row); margin-bottom: 4px; padding: 10px; }
+.sheet .key { width: 36%; color: var(--muted); font-size: 18px; }
+.sheet .value { flex-grow: 1; flex-basis: 0; -unity-text-align: middle-right; -unity-font-style: bold; }
+.sheet Button {
+    background-image: none;
+    color: var(--ink);
+    background-color: var(--button);
+    border-radius: var(--radius);
+    border-width: 2px;
+    border-color: var(--button);
+    min-height: 46px;
+    margin-top: 6px;
+    white-space: normal;
+    font-size: 20px;
+}
+.sheet Button:hover, .sheet Button:focus { border-color: var(--accent); }
+.sheet Button.selected, .sheet Button:active { background-color: var(--accent); color: var(--on-accent); }
+.sheet Button:disabled { opacity: 0.55; }
+#map { height: 230px; }
+#data-kwity { max-height: 260px; }
+#back { margin-top: 16px; }
+#query { min-height: 40px; }

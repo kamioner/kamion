@@ -1,0 +1,66 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0513, OSM podlaskie-261108, EPSG:2180. Kadry i rozmiary QA WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "p080086_west",
+      "pos_en": [
+        -988.728,
+        320.367
+      ],
+      "heading_deg": 278,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW678 west"
+    },
+    {
+      "id": "p080086_rondo",
+      "pos_en": [
+        -657.509,
+        276.535
+      ],
+      "heading_deg": 94,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW678 rondo"
+    },
+    {
+      "id": "p080086_wjazdy",
+      "pos_en": [
+        -513.569,
+        304.443
+      ],
+      "heading_deg": 257,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW678 wjazdy"
+    },
+    {
+      "id": "p080086_jezdnie",
+      "pos_en": [
+        -226.681,
+        388.747
+      ],
+      "heading_deg": 71,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW678 jezdnie"
+    },
+    {
+      "id": "p080086_east",
+      "pos_en": [
+        985,
+        787
+      ],
+      "heading_deg": 72,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW678 east"
+    }
+  ]
+}

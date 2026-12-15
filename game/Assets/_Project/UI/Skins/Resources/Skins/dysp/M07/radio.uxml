@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:VisualElement class="sheet m07">
+    <ui:Label class="heading" text="Radio"/>
+    <ui:VisualElement class="fields">
+      <ui:VisualElement class="cell">
+        <ui:Label class="caption" text="Stacja"/>
+        <ui:Label class="value" enable-rich-text="false" name="data-stacja"/>
+      </ui:VisualElement>
+      <ui:VisualElement class="cell">
+        <ui:Label class="caption" text="Poziom"/>
+        <ui:Label class="value" enable-rich-text="false" name="data-poziom"/>
+      </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement class="actions">
+      <ui:Button name="action-wybierz" text="Wybierz stację" class="selected"/>
+      <ui:Button name="action-wycisz" text="Wycisz"/>
+    </ui:VisualElement>
+    <ui:Button name="back" text="Wróć"/>
+  </ui:VisualElement>
+</ui:UXML>

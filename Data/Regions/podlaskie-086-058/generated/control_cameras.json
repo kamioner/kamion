@@ -1,0 +1,329 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0153",
+   "look_at": [
+    -820.348,
+    -0.332,
+    150.259
+   ],
+   "note": "driver eye 2.5 m, control route s = 153 m of 2139 m (Warszawska)",
+   "pos": [
+    -878.317,
+    15.246,
+    151.217
+   ],
+   "route_s_m": 152.766,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0458",
+   "look_at": [
+    -527.806,
+    -88.46,
+    149.383
+   ],
+   "note": "driver eye 2.5 m, control route s = 458 m of 2139 m (Warszawska)",
+   "pos": [
+    -585.798,
+    -73.072,
+    150.898
+   ],
+   "route_s_m": 458.299,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0764",
+   "look_at": [
+    -244.568,
+    -59.379,
+    149.561
+   ],
+   "note": "driver eye 2.5 m, control route s = 764 m of 2139 m (Wielkiego Księcia Witolda)",
+   "pos": [
+    -294.029,
+    -93.447,
+    150.344
+   ],
+   "route_s_m": 763.832,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1069",
+   "look_at": [
+    35.791,
+    -27.029,
+    152.297
+   ],
+   "note": "driver eye 2.5 m, control route s = 1069 m of 2139 m (Wielkiego Księcia Witolda)",
+   "pos": [
+    -23.348,
+    -16.726,
+    152.482
+   ],
+   "route_s_m": 1069.365,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1375",
+   "look_at": [
+    335.007,
+    -88.837,
+    157.213
+   ],
+   "note": "driver eye 2.5 m, control route s = 1375 m of 2139 m (Wielkiego Księcia Witolda)",
+   "pos": [
+    275.923,
+    -78.268,
+    157.936
+   ],
+   "route_s_m": 1374.898,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1680",
+   "look_at": [
+    634.1,
+    -151.233,
+    157.538
+   ],
+   "note": "driver eye 2.5 m, control route s = 1680 m of 2139 m (Wielkiego Księcia Witolda)",
+   "pos": [
+    575.034,
+    -140.561,
+    158.406
+   ],
+   "route_s_m": 1680.431,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1986",
+   "look_at": [
+    933.19,
+    -213.648,
+    156.884
+   ],
+   "note": "driver eye 2.5 m, control route s = 1986 m of 2139 m (Wielkiego Księcia Witolda)",
+   "pos": [
+    874.123,
+    -202.982,
+    158.552
+   ],
+   "route_s_m": 1985.963,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_01_above",
+   "look_at": [
+    -612.187,
+    -271.016,
+    145.639
+   ],
+   "note": "roundabout from ~40 m: ring_c:w1409966180:12955757232-7865564917",
+   "pos": [
+    -542.187,
+    -191.016,
+    187.639
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_02_above",
+   "look_at": [
+    -606.928,
+    -267.435,
+    145.719
+   ],
+   "note": "roundabout from ~40 m: ring_c:w1409966180:12955757233-12955757241",
+   "pos": [
+    -536.928,
+    -187.435,
+    187.719
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_03_above",
+   "look_at": [
+    -611.079,
+    -266.565,
+    145.73
+   ],
+   "note": "roundabout from ~40 m: ring_c:w1409966180:12955757258-12955757232",
+   "pos": [
+    -541.079,
+    -186.565,
+    187.73
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_04_above",
+   "look_at": [
+    -607.705,
+    -271.47,
+    145.645
+   ],
+   "note": "roundabout from ~40 m: ring_c:w1409966180:7865564917-12955757233",
+   "pos": [
+    -537.705,
+    -191.47,
+    187.645
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "drohiczyn_east",
+   "look_at": [
+    1092.523,
+    -246.903,
+    153.583
+   ],
+   "note": "place camera: east",
+   "pos": [
+    994.633,
+    -226.47,
+    157.075
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "drohiczyn_town",
+   "look_at": [
+    -216.377,
+    15.714,
+    148.082
+   ],
+   "note": "place camera: town",
+   "pos": [
+    -117.014,
+    4.446,
+    151.574
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "drohiczyn_west",
+   "look_at": [
+    -1116.242,
+    89.474,
+    146.531
+   ],
+   "note": "place camera: west",
+   "pos": [
+    -1020.612,
+    60.237,
+    150.023
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "drohiczyn_north",
+   "look_at": [
+    945.323,
+    1077.75,
+    152.994
+   ],
+   "note": "place camera: north",
+   "pos": [
+    881.258,
+    1000.966,
+    156.487
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 300.01,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    889.592,
+    141.912
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -1008.281,
+    854.996,
+    142.445
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    -232.599,
+    155.936
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    986.801,
+    -224.836,
+    156.889
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -295.899,
+    -1023.0,
+    116.436
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    -300.66,
+    -986.299,
+    116.358
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    900.479,
+    1023.0,
+    156.281
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    876.133,
+    994.824,
+    156.021
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-086-058",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

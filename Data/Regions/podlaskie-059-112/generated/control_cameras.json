@@ -1,0 +1,361 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0159",
+   "look_at": [
+    -815.856,
+    -153.897,
+    135.688
+   ],
+   "note": "driver eye 2.5 m, control route s = 159 m of 2220 m (Wojska Polskiego)",
+   "pos": [
+    -873.599,
+    -137.424,
+    137.053
+   ],
+   "route_s_m": 158.561,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0476",
+   "look_at": [
+    -514.614,
+    -252.618,
+    135.08
+   ],
+   "note": "driver eye 2.5 m, control route s = 476 m of 2220 m (Wojska Polskiego)",
+   "pos": [
+    -571.908,
+    -234.801,
+    136.517
+   ],
+   "route_s_m": 475.683,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0793",
+   "look_at": [
+    -218.783,
+    -347.031,
+    134.665
+   ],
+   "note": "driver eye 2.5 m, control route s = 793 m of 2220 m (Wojska Polskiego)",
+   "pos": [
+    -275.863,
+    -328.542,
+    137.009
+   ],
+   "route_s_m": 792.805,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1110",
+   "look_at": [
+    82.189,
+    -446.909,
+    129.872
+   ],
+   "note": "driver eye 2.5 m, control route s = 1110 m of 2220 m (Wojska Polskiego)",
+   "pos": [
+    25.134,
+    -428.351,
+    131.504
+   ],
+   "route_s_m": 1109.927,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1427",
+   "look_at": [
+    376.672,
+    -540.75,
+    126.687
+   ],
+   "note": "driver eye 2.5 m, control route s = 1427 m of 2220 m (Wojska Polskiego)",
+   "pos": [
+    319.149,
+    -523.607,
+    128.424
+   ],
+   "route_s_m": 1427.049,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1744",
+   "look_at": [
+    634.053,
+    -715.01,
+    125.219
+   ],
+   "note": "driver eye 2.5 m, control route s = 1744 m of 2220 m (Wojska Polskiego)",
+   "pos": [
+    590.674,
+    -673.632,
+    126.327
+   ],
+   "route_s_m": 1744.171,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s2061",
+   "look_at": [
+    844.906,
+    -949.662,
+    128.409
+   ],
+   "note": "driver eye 2.5 m, control route s = 2061 m of 2220 m (Wojska Polskiego)",
+   "pos": [
+    808.44,
+    -902.014,
+    130.163
+   ],
+   "route_s_m": 2061.293,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_01_above",
+   "look_at": [
+    -419.346,
+    -278.733,
+    134.9
+   ],
+   "note": "roundabout from ~40 m: Rondo Jana z Kolna",
+   "pos": [
+    -349.346,
+    -198.733,
+    176.9
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_02_above",
+   "look_at": [
+    187.838,
+    -479.412,
+    127.817
+   ],
+   "note": "roundabout from ~40 m: Rondo Świętego Jana Pawła II",
+   "pos": [
+    257.838,
+    -399.412,
+    169.817
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "kolno_ws_w",
+   "look_at": [
+    -905.941,
+    -125.152,
+    133.825
+   ],
+   "note": "place camera: DK63 ws w",
+   "pos": [
+    -1001.154,
+    -94.582,
+    137.317
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "kolno_ws_r1",
+   "look_at": [
+    -399.223,
+    -375.164,
+    132.949
+   ],
+   "note": "place camera: DK63 ws r1",
+   "pos": [
+    -434.244,
+    -281.497,
+    136.441
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "kolno_ws_r2",
+   "look_at": [
+    225.086,
+    -566.823,
+    126.086
+   ],
+   "note": "place camera: DK63 ws r2",
+   "pos": [
+    173.283,
+    -481.287,
+    129.578
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "kolno_ws_s",
+   "look_at": [
+    959.333,
+    -1078.746,
+    124.36
+   ],
+   "note": "place camera: DK63 ws s",
+   "pos": [
+    892.032,
+    -1004.783,
+    127.852
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "kolno_sw_w",
+   "look_at": [
+    -1094.463,
+    -64.625,
+    133.802
+   ],
+   "note": "place camera: DK63 sw w",
+   "pos": [
+    -999.25,
+    -95.195,
+    137.294
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "kolno_sw_r1",
+   "look_at": [
+    -499.438,
+    -236.96,
+    132.913
+   ],
+   "note": "place camera: DK63 sw r1",
+   "pos": [
+    -405.771,
+    -271.981,
+    136.406
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "kolno_sw_r2",
+   "look_at": [
+    130.427,
+    -408.828,
+    125.619
+   ],
+   "note": "place camera: DK63 sw r2",
+   "pos": [
+    203.084,
+    -477.537,
+    129.111
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "kolno_sw_s",
+   "look_at": [
+    836.788,
+    -930.994,
+    124.18
+   ],
+   "note": "place camera: DK63 sw s",
+   "pos": [
+    902.919,
+    -1006.005,
+    127.672
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 279.006,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    -87.229,
+    138.103
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -987.827,
+    -98.871,
+    137.674
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    -666.659,
+    126.102
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    997.313,
+    -693.711,
+    125.778
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    909.545,
+    -1023.0,
+    127.798
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    883.949,
+    -995.914,
+    128.621
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    58.234,
+    1023.0,
+    140.801
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    56.588,
+    986.036,
+    140.31
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-059-112",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

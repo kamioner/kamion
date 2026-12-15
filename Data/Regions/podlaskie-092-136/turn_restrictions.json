@@ -1,0 +1,153 @@
+{
+ "schema": "truck-sim-pl/turn-restrictions/1",
+ "source": "podlaskie-261108.osm.pbf",
+ "source_sha256": "0ff26cd42f175a5711c69b6d3087a9dcd3bb93367eda16809c75a11ce6c3869d",
+ "license": "ODbL 1.0, © OpenStreetMap contributors",
+ "note": "OSM type=restriction relations touching the region's ways. Turns without a relation are NOT verified (UNVERIFIED): absence in OSM does not mean the turn is legal.",
+ "restrictions": [
+  {
+   "id": 8691902,
+   "restriction": "only_straight_on",
+   "hgv_only": false,
+   "from_way": 1085357898,
+   "to_way": 232511171,
+   "via_node": 2081020111,
+   "via_is_way": false
+  },
+  {
+   "id": 8691904,
+   "restriction": "only_straight_on",
+   "hgv_only": false,
+   "from_way": 262894485,
+   "to_way": 70991485,
+   "via_node": 59940648,
+   "via_is_way": false
+  },
+  {
+   "id": 9331911,
+   "restriction": "only_straight_on",
+   "hgv_only": false,
+   "from_way": 207179581,
+   "to_way": 311623149,
+   "via_node": 2266917265,
+   "via_is_way": false
+  },
+  {
+   "id": 9331912,
+   "restriction": "no_left_turn",
+   "hgv_only": false,
+   "from_way": 311617638,
+   "to_way": 440522131,
+   "via_node": 3691106330,
+   "via_is_way": false
+  },
+  {
+   "id": 14446346,
+   "restriction": "only_straight_on",
+   "hgv_only": false,
+   "from_way": 1085357887,
+   "to_way": 695005018,
+   "via_node": 6528418109,
+   "via_is_way": false
+  },
+  {
+   "id": 14446347,
+   "restriction": "only_straight_on",
+   "hgv_only": false,
+   "from_way": 695005018,
+   "to_way": 1085357887,
+   "via_node": 6528418109,
+   "via_is_way": false
+  },
+  {
+   "id": 14446348,
+   "restriction": "only_straight_on",
+   "hgv_only": false,
+   "from_way": 1085357888,
+   "to_way": 695005019,
+   "via_node": 6528418109,
+   "via_is_way": false
+  },
+  {
+   "id": 14446349,
+   "restriction": "only_straight_on",
+   "hgv_only": false,
+   "from_way": 232510317,
+   "to_way": 1085357898,
+   "via_node": 9943439986,
+   "via_is_way": false
+  },
+  {
+   "id": 14446711,
+   "restriction": "only_right_turn",
+   "hgv_only": false,
+   "from_way": 273539892,
+   "to_way": 209239605,
+   "via_node": 2783777797,
+   "via_is_way": false
+  },
+  {
+   "id": 14446712,
+   "restriction": "only_straight_on",
+   "hgv_only": false,
+   "from_way": 209239605,
+   "to_way": 1085382100,
+   "via_node": 2783777797,
+   "via_is_way": false
+  },
+  {
+   "id": 14446714,
+   "restriction": "only_right_turn",
+   "hgv_only": false,
+   "from_way": 365066153,
+   "to_way": 311600095,
+   "via_node": 2948483246,
+   "via_is_way": false
+  },
+  {
+   "id": 15810839,
+   "restriction": "only_right_turn",
+   "hgv_only": false,
+   "from_way": null,
+   "to_way": 1149513012,
+   "via_node": null,
+   "via_is_way": false
+  },
+  {
+   "id": 15812505,
+   "restriction": "only_straight_on",
+   "hgv_only": false,
+   "from_way": 172939580,
+   "to_way": 1168980400,
+   "via_node": 2948483249,
+   "via_is_way": false
+  },
+  {
+   "id": 15812506,
+   "restriction": "no_u_turn",
+   "hgv_only": false,
+   "from_way": 311600100,
+   "to_way": 311600102,
+   "via_node": 2948483246,
+   "via_is_way": false
+  },
+  {
+   "id": 20399475,
+   "restriction": "no_left_turn",
+   "hgv_only": false,
+   "from_way": 1495163941,
+   "to_way": 1495163940,
+   "via_node": 13699131948,
+   "via_is_way": false
+  },
+  {
+   "id": 20399476,
+   "restriction": "no_left_turn",
+   "hgv_only": false,
+   "from_way": 1495163940,
+   "to_way": 1495163942,
+   "via_node": 13699131948,
+   "via_is_way": false
+  }
+ ]
+}

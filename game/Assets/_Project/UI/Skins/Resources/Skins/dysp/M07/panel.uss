@@ -1,0 +1,14 @@
+.sheet.m07 { padding: 22px; width: 540px; }
+.m07 .fields { margin-top: var(--gap); background-color: var(--row); padding: 12px; }
+.m07 .cell { padding: 6px; }
+.m07 .caption { color: var(--muted); font-size: 17px; }
+.m07 .value { font-size: 24px; -unity-font-style: bold; }
+.m07 .actions { flex-direction: row; }
+.m07 Button { flex-grow: 1; -unity-text-align: middle-center; }
+.m07 Button:disabled { background-color: var(--row); color: var(--muted); border-color: var(--row); }
+.m07 Button:focus { border-color: var(--ink); }
+.m07.hud { width: 860px; padding: 12px; }
+.hud .fields { flex-direction: row; margin-top: 0; padding: 4px; }
+.hud .cell { flex-grow: 1; }
+.hud .value { font-size: 21px; }
+.hud .actions { align-self: flex-end; width: 300px; }

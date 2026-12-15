@@ -1,0 +1,42 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "Forteczna OSM 89399159, framing WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "fort_south",
+      "pos_en": [
+        209.64,
+        706.501
+      ],
+      "heading_deg": 20,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Forteczna south"
+    },
+    {
+      "id": "fort_mid",
+      "pos_en": [
+        267.891,
+        870.994
+      ],
+      "heading_deg": 31,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Forteczna mid"
+    },
+    {
+      "id": "fort_north",
+      "pos_en": [
+        356.084,
+        1015.567
+      ],
+      "heading_deg": 211,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Forteczna north"
+    }
+  ]
+}

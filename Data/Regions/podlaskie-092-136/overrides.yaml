@@ -1,0 +1,12 @@
+overrides:
+  - id: augustow-block-761030-670416
+    kind: building
+    target: {building: "bdot:8287aadf-e550-4769-8d9c-5cb1d5c5d147"}
+    reason: >-
+      BDOT10k 2001, five-storey multi-family building. GUGiK ORTO 2024
+      confirms the L footprint and flat roof at EPSG:2180 761030 670416.
+      Cream plaster from research/podlasie/augustow/typologia.csv (17.jpg)
+      is WORKING_VALUE. Retain the source height and outline.
+    confidence: low
+    verify: High clear and overcast, check finish against street-level references
+    set: {typology: block, wall_material: plaster_cream}
