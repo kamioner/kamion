@@ -7742,3 +7742,6 @@ Następny krok — rg MovingRigSampling game/Assets/_Project/Tests/PlayMode/Skin
 
 M09 · Adaptery usług i pięć testów PlayMode z pomiarem GC
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-09-s25
+
+M09 · Zapis warstw 20:9 z UI Toolkit
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-09-s25

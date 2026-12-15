@@ -217,4 +217,43 @@ namespace Game.Tests
                 Object.DestroyImmediate(ground);
             }
         }
+        [UnityTest]
+        public IEnumerator CaptureLayers()
+        {
+            string dir = System.Environment.GetEnvironmentVariable("KAMION_M09_CAPTURE");
+            if (string.IsNullOrEmpty(dir)) yield break;
+            Directory.CreateDirectory(dir);
+            var layer = RenderTexture.GetTemporary(2400, 1080, 24, RenderTextureFormat.ARGB32);
+            settings.targetTexture = layer;
+            var data = Sample();
+            try
+            {
+                foreach (var id in new[] { "dysp", "list" })
+                foreach (Page page in System.Enum.GetValues(typeof(Page)))
+                {
+                    SkinCatalog.Select(id, false);
+                    Open(data, page);
+                    var old = RenderTexture.active;
+                    RenderTexture.active = layer;
+                    GL.Clear(true, true, Color.clear);
+                    RenderTexture.active = old;
+                    for (int i = 0; i < 10; i++) yield return null;
+                    var image = new Texture2D(layer.width, layer.height, TextureFormat.RGBA32, false);
+                    old = RenderTexture.active;
+                    RenderTexture.active = layer;
+                    image.ReadPixels(new Rect(0, 0, layer.width, layer.height), 0, 0);
+                    RenderTexture.active = old;
+                    image.Apply();
+                    File.WriteAllBytes(Path.Combine(dir, id + "-" + page + ".png"), image.EncodeToPNG());
+                    Object.Destroy(image);
+                }
+            }
+            finally
+            {
+                settings.targetTexture = null;
+                RenderTexture.ReleaseTemporary(layer);
+            }
+        }
+    }
+}
 
