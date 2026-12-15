@@ -169,3 +169,8 @@ Wolne przed (B) C 74312597504, D 26126823424, E 75078922240. Rozmiary logiczne, 
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-testy-napraw-s25 3483519
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-dojlidy-zabludowska-s25 6212451017
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25 3135997193
+
+## Usunięte przez rmwt.ps1 (B z pomiaru przed)
+
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-ktl-03-network-s25 5571008576
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-ktl-15-tilescheduler-s25 5575575396
