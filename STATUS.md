@@ -7724,3 +7724,6 @@ Dalej: $wg='C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'; c
 
 ### ADR 0522 podlaskie-085-118 — Budzet 75 passed 2 skipped
 Dalej: $wg='C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'; Get-Content Data/Regions/podlaskie-085-118/generated/road_consistency_qa.json
+
+### ADR 0522 podlaskie-085-118 — ADR i QA 0 kolizji, 1 probka poza W, player oczekuje
+Dalej: $wg='C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'; pwsh scripts/unity-slot.ps1 -Status -Pool heavy
