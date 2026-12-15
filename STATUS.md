@@ -7721,3 +7721,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 tile-podlaskie-080-073-s25 — Świat High Low, eksport i QA z wyjątkami
 Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-080-073 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-080-073-s25/obstacles.json
+
+tile-podlaskie-080-073-s25 — ADR 0518 wyniki i wyjątki odbioru
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-080-073-s25/WYNIKI.md
