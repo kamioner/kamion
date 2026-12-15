@@ -7760,3 +7760,4 @@ Rejestr i coverage 4+4 obecne. Brak 11 plików lokalnie, derived to junction. Do
  
 ## tile-podlaskie-064-099-s25 ADR 0467 — staging prywatny, 12 SHA OK, generated brak. Dalej: wgpy.cmd -B tools/worldgen/build_region.py --region podlaskie-064-099 --offline-index
 0467 build_region offline 107,43 s, 885 krawędzi, Z 105,97. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-064-099-s25
+0467 DW645 i DW677 w obu kierunkach OK. Dalej po Acquire heavy: wgpy.cmd -B tools/worldgen/roads/build_world.py --region podlaskie-064-099 --context --refresh-restrictions
