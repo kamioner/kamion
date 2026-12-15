@@ -7669,3 +7669,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B t
 
 ## podlaskie-093-057 — DK19 oba kierunki i pięć kamer
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/roads/build_world.py --region podlaskie-093-057 --check-route
+
+## podlaskie-093-057 — Świat context i ograniczenia
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B scripts/export-route.py --region podlaskie-093-057
