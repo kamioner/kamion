@@ -7674,3 +7674,5 @@ GIS 77/77 w 78,74 s. 45 unikalnych ścieżek, 0 kolizji z 58 kartami. Raport obe
 Lider — `Get-Content artifacts/codex-game-triage21-s25/WYNIKI.md -Encoding utf8`, zacznij od B-516 i B-518.
 KTL-09 WIP. Burst generuje bufory MeshData i dzieli boki według kroku sąsiada. Pomiar w Publish.
 Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+KTL-09 Unity 6000.3.28f1. Knyszyn-w 8040 → 0 błędnych krawędzi, max 1,4452 ms. Poprawiona kamera w teście izolowanym.
+Dalej: pwsh artifacts/ktl-9/run.ps1
