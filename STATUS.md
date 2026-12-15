@@ -7788,3 +7788,7 @@ Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B art
 ## ADR 0483 • podlaskie-103-079
 DW689 357,129 m W-S, kotwica 141,23 m, orto i NMT sprawdzone w pamieci
 Dalej: Get-PSDrive D
+
+## ADR 0483 • podlaskie-103-079
+ADR 0483 i WYNIKI.md, wznowic po zapewnieniu 40 GiB plus wejscia na D
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-103-079 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion/.claude/worktrees/codex-podlasie-prep3-s25/artifacts/codex-podlasie-prep3-s25/cache' -DetachDerived
