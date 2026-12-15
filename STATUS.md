@@ -7761,3 +7761,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 podlaskie-065-101 · ingest 1, zaakceptowany indeks offline
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-065-101 --offline-index
+
+podlaskie-065-101 · region 110 węzłów, 124 krawędzie, 738 budynków, NMT 118.43 m
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-065-101-s25/qa.py
