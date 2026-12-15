@@ -7682,3 +7682,5 @@ Kontrola 56669ba9a^ 123/126, trzy identyczne NoPath, trasa C → Maczka → Klee
 Następnie: dotnet test tools/nav-runner/Tests --filter FullyQualifiedName~NavRoutingTests
 Runner .NET znów kompiluje NavTrip (callback deserializacji i identyfikatory stanów UI). Dodany test pierwszych 4 etapów Tykocina. 69/69 PASS.
 Następnie: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter NavRoutingTests
+EditMode używa tego samego warunku tranzytu. Losowanie i próg bez zmian. Obejrzano High clear i overcast przed zmianą.
+Następnie: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter NavRoutingTests
