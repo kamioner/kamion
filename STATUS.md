@@ -7769,3 +7769,4 @@ B-625: HEAD 07668c261 zawiera bf34e0957. Sprawdzono kontrakt rejestru i D105.
 Dalej: git diff --check
 
 Budżety GIS 77/77. Dalej: git status --short
+Dodano test panelu, FontEngine i symulację Ł. Dalej po PHONE_RUN i slocie heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
