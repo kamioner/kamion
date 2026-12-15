@@ -7760,3 +7760,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
 
 ### podlaskie-092-137 • DK16 S-E i E-S, kamery i punkty QA
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-137-s25
+
+### podlaskie-092-137 • Generacja świata i ograniczeń, wynik w world.log
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-092-137
