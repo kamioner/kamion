@@ -7703,3 +7703,6 @@ Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/
 
 ## podlaskie-094-099 ADR 0516 — Prywatny staging, 12 SHA zgodnych, NMT 2025
 Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-094-099
+
+## podlaskie-094-099 ADR 0516 — build_region offline OK 66,96 s
+Następnie: Get-Content Data/Regions/podlaskie-094-099/terrain.json
