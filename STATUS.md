@@ -7760,3 +7760,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-10
 
 0541 zachód 106-093 5 dróg, 0 FAIL, 0 UWAGA, przejście w1102519429. Obejrzano gis.png, kolejka heavy aktywna.
 Dalej po zajęciu slotu: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/roads/build_world.py --region podlaskie-107-093 --context --refresh-restrictions
+
+0541 build_world 784,46 s, po 64 chunki, eksport 965 punktów, 1928 m. KRTG w dowodach.
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/qa/edge_closures_check.py podlaskie-107-093
