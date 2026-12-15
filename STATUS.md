@@ -7782,3 +7782,5 @@ Preflight prep3 12/12 SHA OK, rejestr i pin 2025 obecne. Derived wspólne, używ
 Dalej: Get-Content scripts/stage-podlasie.ps1
 Staging prywatny artifacts/tile-podlaskie-091-137-s25/private, 12 SHA. Offline region 72,26 s, 383 węzły / 414 krawędzi / 847 budynków.
 Dalej: Get-Content Data/Regions/podlaskie-091-137/region.yaml
+41 przecięć szwów, 6 kamer oraz 7 punktów QA. Orto z osiami w axes.png. Pierwsze check-route przerwane przez brak lod_policy.json, uzupełniono kopię.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-091-137-s25
