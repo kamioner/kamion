@@ -34,7 +34,7 @@ namespace Game.UI.Skins.M16
                     Skin.Require<Label>(view, "data-regiony");
                     Skin.Require<Label>(view, "data-dostep");
                     Skin.Require<Button>(view, "action-wybierz-na-mapie");
-                    Skin.Require<VisualElement>(view, "choices");
+                    Skin.Require<VisualElement>(view, "m16-choices");
                     break;
                 case "cel-przychodu":
                     Skin.Require<Label>(view, "data-cel-pln");
@@ -50,7 +50,7 @@ namespace Game.UI.Skins.M16
                     Skin.Require<Label>(view, "data-marza");
                     Skin.Require<Button>(view, "action-porownaj");
                     Skin.Require<Button>(view, "action-przyjmij");
-                    Skin.Require<VisualElement>(view, "choices");
+                    Skin.Require<VisualElement>(view, "m16-choices");
                     break;
                 default: throw new FormatException(page);
             }

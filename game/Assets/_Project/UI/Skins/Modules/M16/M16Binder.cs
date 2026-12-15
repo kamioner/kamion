@@ -92,7 +92,7 @@ namespace Game.UI.Skins.M16
                 { name = "choice-" + index, text = label };
             button.AddToClassList("choice");
             button.EnableInClassList("chosen", index == model.Selected);
-            root.Q("choices").Add(button);
+            root.Q("m16-choices").Add(button);
         }
 
         void Target()

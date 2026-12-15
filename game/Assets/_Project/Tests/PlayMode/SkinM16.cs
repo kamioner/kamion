@@ -302,6 +302,9 @@ namespace Game.Tests
                     GL.Clear(true, true, Color.clear);
                     RenderTexture.active = old;
                     for (int i = 0; i < 10; i++) yield return null;
+                    if (page.Page == "wojewodztwa" && root.Q("choice-4") != null)
+                        Assert.LessOrEqual(root.Q("choice-4").worldBound.yMax, root.Q("data-dostep").worldBound.yMin);
+                    Assert.Greater(root.Q<ScrollView>().resolvedStyle.height, 0);
                     var image = new Texture2D(layer.width, layer.height, TextureFormat.RGBA32, false);
                     old = RenderTexture.active;
                     RenderTexture.active = layer;
