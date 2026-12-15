@@ -7762,3 +7762,6 @@ Dalej: pwsh scripts/test.ps1 -BuildTarget Win64
 
 [codex-odbior-g21-s25] Próby KTL tylko w edytorze, wywołanie bez zmiany asmdef.
 Dalej: pwsh scripts/test.ps1 -BuildTarget Win64
+
+[codex-odbior-g21-s25] g21-przewod 24 ms WORKING_VALUE, .NET 450/450, bez zmiany tolerancji.
+Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter VehicleLabTests.SplitBrake
