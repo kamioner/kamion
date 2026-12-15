@@ -7757,3 +7757,5 @@ Rejestr i coverage 4+4 obecne. Brak 11 plików lokalnie, derived to junction. Do
 0468 · 77 testów GIS OK. Kandydat DW677 N–S, 7 punktów QA, 8 kamer, bez korekt. Następnie po udostępnieniu wejść — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-064-098 -CheckOnly
 
 0468 · ADR i raport częściowy C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-064-098-s25/WYNIKI.md. -CheckOnly nie znajduje lokalnego cache prep3. Po dostarczeniu wejść i potwierdzeniu prywatnych zapisów — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-064-098 -DetachDerived
+### podlaskie-065-099 • ADR 0466 • kontrola wejść
+Pin NMT 2025, indeks 4+4. Lokalny staging niekompletny, derived jest junction. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
