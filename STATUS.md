@@ -7681,3 +7681,5 @@ B-535 · ServiceLine z historią sygnału, odczyt na podkroku także dla ABS, ob
 Dalej: dotnet test tools/physics-runner/Tests/Tests.csproj -p:NuGetAudit=false
 B-535 · Pierwsza próba 448/450, baza 5/5 w selekcji regresji. WORKING_VALUE 340 m/s i wspólna kompensacja 25 ms przywróciły 5/5. Zmiana kroku daje maks. 1,283 ms różnicy.
 Dalej: Get-Content artifacts/g21-przewod-s25/timings.txt
+B-535 · Dwa testy EditMode obejmują kolejność, zbieżność, brak przedwczesnego wzrostu, inicjalizację oraz awarię czerwonego przewodu.
+Dalej: dotnet test tools/physics-runner/Tests/Tests.csproj --no-restore
