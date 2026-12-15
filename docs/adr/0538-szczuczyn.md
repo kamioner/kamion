@@ -18,3 +18,7 @@ To kandydaci do dopasowania w grafie. Nie łączyć obu jezdni w jeden portal.
 S61 nie przecina W (069-120) ani E (071-120). Na N kontrolować trzeci pas zjazdowy na północ i zanikający na południe. Na S po dwa pasy. Sprawdzić niweletę czterech odcinków bridge=yes (253844022, 253844026, 253844023, 253844059). Na 13 odcinkach motorway, oneway=yes, maxaxleload=11.5, maxspeed:hgv=80, toll:hgv=yes, maxheight=default. Brak tagu budowy i bezpośredniego zakazu HGV w tych way. Relacje, znaki, wysokości i legalność trasy UNVERIFIED.
 
 Szwy w grze wymagają odbioru z sąsiadami. Nie przypisywać wzorca 01 ani wieży z samej obecności punktu ADMS_P. Odbiór wymaga zgodności funkcji BDOT i obrysu na orto.
+
+## Kontrola źródeł
+
+Kotwica Z 140,75 m z siatki NMT. Na orto S61 biegnie przez pola na zachód od zabudowy. W OT_BUBD_A 326 obrysów przecina pole, 292 leżą w całości wewnątrz, a 310 ma w nim centroid. Dla kontroli liczby z planu używać centroidów. Wśród tych 310 jest jedna kaplica, co nie potwierdza dominanty 01.
