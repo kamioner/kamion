@@ -7756,3 +7756,5 @@ Ingest potwierdził indeks offline i lokalny PBF.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-065-100 --offline-index --output-root artifacts/tile-podlaskie-065-100-s25
 Region 181 węzłów, 207 krawędzi, 1080 budynków, NMT 2025.
 Dalej: Get-Content Data/Regions/podlaskie-065-100/roads.graph.json
+Forteczna 89399159, 3 punkty QA, 27 przecięć, obejrzano axis.png.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-065-100-s25
