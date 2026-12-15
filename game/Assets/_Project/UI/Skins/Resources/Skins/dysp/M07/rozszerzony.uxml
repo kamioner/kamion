@@ -1,0 +1,34 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:VisualElement class="sheet m07 hud">
+    <ui:VisualElement class="fields">
+      <ui:VisualElement class="cell">
+        <ui:Label class="caption" text="obr/min"/>
+        <ui:Label class="value" enable-rich-text="false" name="data-obroty"/>
+      </ui:VisualElement>
+      <ui:VisualElement class="cell">
+        <ui:Label class="caption" text="Tempomat zjazdu"/>
+        <ui:Label class="value" enable-rich-text="false" name="data-tempomat"/>
+      </ui:VisualElement>
+      <ui:VisualElement class="cell">
+        <ui:Label class="caption" text="Retarder"/>
+        <ui:Label class="value" enable-rich-text="false" name="data-retarder"/>
+      </ui:VisualElement>
+      <ui:VisualElement class="cell">
+        <ui:Label class="caption" text="Paliwo"/>
+        <ui:Label class="value" enable-rich-text="false" name="data-paliwo"/>
+      </ui:VisualElement>
+      <ui:VisualElement class="cell">
+        <ui:Label class="caption" text="Czas"/>
+        <ui:Label class="value" enable-rich-text="false" name="data-czas-pracy"/>
+      </ui:VisualElement>
+      <ui:VisualElement class="cell">
+        <ui:Label class="caption" text="Osie ciągnika"/>
+        <ui:Label class="value" enable-rich-text="false" name="data-osie"/>
+      </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement class="actions">
+      <ui:Button name="action-zwin" text="Zwiń" class="selected"/>
+      <ui:Button name="action-panel" text="Panel"/>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>
