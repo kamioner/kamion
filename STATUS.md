@@ -7749,3 +7749,4 @@ Po zatwierdzeniu wyjątku, coverage i udostępnieniu cache: pwsh scripts/stage-p
  tile-podlaskie-106-104-s25 swiat context. Dalej & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-106-104
  tile-podlaskie-106-104-s25 eksport trasy. Dalej & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
  tile-podlaskie-106-104-s25 QA GIS i budzety 75 pass 2 skip. Dalej Get-Content artifacts/tile-podlaskie-106-104-s25/route_obstacles.json
+ tile-podlaskie-106-104-s25 ADR 0537 GIS gotowy warunkowo player oczekuje. Dalej Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-106-104-s25/WYNIKI.md
