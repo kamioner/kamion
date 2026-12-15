@@ -7824,3 +7824,6 @@ Następnie pod slotem heavy: pwsh scripts/visual-qa.ps1 -Scene Boot -Tier High -
 
 B-628 · cztery zestawy GIS przez wgpy.cmd, 77 passed w 206,23 s. Dowód g25-blad-s25/budgets.txt.
 Trwa oczekiwanie na heavy dla ujęć przed, następnie pwsh scripts/visual-qa.ps1 -Scene Boot -Tier High -Lighting overcast
+
+B-628 · obejrzano 8 PNG Boot High przed. Dodano test odtworzenia etykiety, danych, wywołań i resetu po sukcesie.
+Następnie pod heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
