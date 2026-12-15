@@ -54,10 +54,10 @@ def fingerprint(path, license_key):
             or bump["convertToNormalMap"] not in ("0", "1")):
         raise ValueError("unsupported texture settings")
 
-    with Image.open(path, formats=["PNG"]) as image:
+    with path.open("rb") as stream, Image.open(stream, formats=["PNG"]) as image:
         # Pillow can silently reduce 16-bit RGB to 8 bits.
-        with path.open("rb") as stream:
-            header = stream.read(29)
+        stream.seek(0)
+        header = stream.read(29)
         if header[24] != 8 or image.mode not in ("RGB", "RGBA") or image.is_animated:
             raise ValueError("expected static RGB8 or RGBA8 PNG")
         pixels = hashlib.sha256(struct.pack("<II", *image.size))
@@ -73,10 +73,15 @@ def fingerprint(path, license_key):
 
 def build_manifest(root, licenses):
     """Choose the lexicographically first owner per exact fingerprint."""
+    root = Path(root).resolve()
     textures, rejected, owners = {}, {}, {}
     for name in sorted(licenses):
         try:
-            key = fingerprint(Path(root) / name, licenses[name])
+            path = root / name
+            if (Path(name).anchor or not path.resolve().is_relative_to(root)
+                    or not Path(str(path) + ".meta").resolve().is_relative_to(root)):
+                raise ValueError("expected a relative path inside the catalogue")
+            key = fingerprint(path, licenses[name])
         except (OSError, KeyError, TypeError, ValueError, yaml.YAMLError,
                 Image.DecompressionBombError) as exc:
             rejected[name] = str(exc)
