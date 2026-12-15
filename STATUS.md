@@ -7684,3 +7684,6 @@ Następny krok: Get-Content game/Assets/_Project/Core/Navigation/RoutePlanner.cs
 
 B-545 | Kolejka A* i zmiany celu/strony w automatycznym przeliczaniu GPS. Limit 256 WORKING_VALUE. Pierwsze planowanie ręczne i NavTrip.StepPlan bez zmian.
 Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/NavReachabilityServiceTests.cs
+
+B-545 | Próby PlayMode na grafie WORKING_VALUE. Dwa wywołania w klatce, zmiana celu, odczyt strony, brak strony i brak drogi.
+Następny krok: if (!(Test-Path 'C:/Users/matma/Documents/Claude/kamion/artifacts/locks/PHONE_RUN')) { pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g21-gps-s25 }
