@@ -7680,3 +7680,7 @@ Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -
 ### podlaskie-075-126
 Korekta: C to alias E. Prywatny staging 15/15, 77 testów OK.
 Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-075-126
+
+### podlaskie-075-126
+Próba ingest, log w dowodach
+Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-075-126 --offline-index
