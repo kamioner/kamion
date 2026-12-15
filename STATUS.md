@@ -7727,3 +7727,6 @@ Dalej: $rid='podlaskie-093-061'; Get-Content artifacts/tile-podlaskie-093-061-s2
 
 podlaskie-093-061 ADR 0501 — QA GIS i szew S, player oczekuje na uzgodnienie
 Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-093-061-s25/WYNIKI.md'
+
+[codex-odbior-g21-s25] Zakres z 6c58b8e65 zgodny z main, 10 kart G21.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-odbior-g21-s25
