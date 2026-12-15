@@ -7713,3 +7713,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 podlaskie-094-098 • check i reverse 8 węzłów, world 503,09 s, eksport 809 pkt. Slot zwolniony. lane_blind_end na N poza trasą wg QA, sprawdzić powrót. Produkty w prywatnym stagingu.
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/qa/route_obstacles.py --tiles podlaskie-094-098 --out ../route_obstacles.json (z artifacts/tile-podlaskie-094-098-s25/private)
+
+podlaskie-094-098 • szew N 9 dróg, 0 FAIL, 0 UWAGA. OSM 3008919346 B-18 na Piaskowej w 094-099 na południe. Para zapór do kontroli ResolveClosures. Dodano kontekst sąsiada.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-094-098-s25
