@@ -7739,3 +7739,6 @@ Dalej: $ pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM08
 
 M08 — Testy M08: 5 akcji, fokus, fallback, puste dane, GC i 8 warstw.
 Dalej: $ pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-08-s25
+
+M08 — GIS 77/77, EditMode 1/1, PlayMode 4/4. GC.Alloc 0/500 dla kabiny.
+Dalej: $ magick identify artifacts/codex-ui-08-s25/*.png
