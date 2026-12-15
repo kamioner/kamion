@@ -7769,3 +7769,5 @@ B-601 · Start 160a35527 zawiera bf34e0957, CashReconciliation bez zmian. Find z
 Dalej: Get-Content game/Assets/_Project/Gameplay/FirstBalanceMismatch.cs
 B-601 · 5 przypadków EditMode, GIS 77/77. Offline dzień 6 dla obu znaków 0,01 PLN.
 Dalej po kontroli PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+B-601 · EditMode Win64 5/5 karty, całość 2276 przeszło, 189 pominięto, 1 błąd cieni naczepy. Slot zwolniony, 11 obcych .meta poza commitem.
+Dalej: Get-Content artifacts/g23-saldo-s25/WYNIKI.md
