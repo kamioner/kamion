@@ -7672,3 +7672,5 @@ ADR 0457, przejrzane orto.png (30 POI i 4 kontrole DK19), różnice BDOT i parki
 Dalej: Get-Content artifacts/tile-podlaskie-093-060-s25/tests.log -Tail 5
 77 testów OK, check-route 10 węzłów. Eksport props zatrzymany przez brak PNG w stagingu. Uzupełniono art-source/world.
 Dalej: & artifacts/tile-podlaskie-093-060-s25/run.ps1 (po ustawieniu zmiennych stagingu)
+Export OK, 228 punktów. Domyślny bbox kontekstu 0/0, regionalny 208/284. Dodano 6 kontroli orto–GLB.
+Dalej: & artifacts/tile-podlaskie-093-060-s25/regional.ps1 (slot heavy, prywatny staging)
