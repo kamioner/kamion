@@ -7682,3 +7682,7 @@ Następny krok lidera po podłączeniu sekcji: cmd /c C:\Users\matma\Documents\C
 ## D105 · codex-ui-wiernosc-s25
 Zapisano dwa kadry High przed zmianami
 Dalej: `Get-Content game/Assets/_Project/UI/Skins/DispatchBoard.cs`
+
+## D105 · codex-ui-wiernosc-s25
+Plan pracy, zdjęcia zestawu, tabela i dokument z danymi nawigacji
+Dalej: `Get-Content game/Assets/_Project/UI/Navigation/MiniMapView.cs`

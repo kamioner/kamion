@@ -1,0 +1,5 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="line">
+        <ui:Label name="order" class="order" /><ui:Label name="direction" class="grow" /><ui:Label name="service" class="service" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -101,7 +101,7 @@ namespace Game.UI.Navigation
             if (!m_Visible || m_Board != null) return;
             SyncDispatch();
             m_Dispatch.Select(null);
-            m_Board = new Skins.DispatchBoard(m_Dispatch, ReturnToMap, m_Canvas?.Texture);
+            m_Board = new Skins.DispatchBoard(m_Dispatch, ReturnToMap, m_Canvas?.Texture, m_Nav);
             GetComponent<GraphicRaycaster>().enabled = false;
             m_UiCanvas.enabled = false;
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
@@ -1019,3 +1019,4 @@ namespace Game.UI.Navigation
         void OnDisable() { m_Id[0] = m_Id[1] = int.MinValue; m_Count = 0; }
     }
 }
+

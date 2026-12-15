@@ -45,14 +45,16 @@ namespace Game.UI.Skins
         readonly DispatchModel model;
         readonly Action close;
         readonly Texture map;
+        readonly Station station;
         readonly PanelSettings panel;
         readonly UIDocument document;
         bool offers;
 
-        public DispatchBoard(DispatchModel data, Action back, Texture map = null)
+        public DispatchBoard(DispatchModel data, Action back, Texture map = null, Navigation.NavigationService nav = null)
         {
             model = data;
             this.map = map;
+            if (nav) station = new Station(nav);
             close = back;
             panel = ScriptableObject.CreateInstance<PanelSettings>();
             panel.themeStyleSheet = Resources.Load<ThemeStyleSheet>("Skins/Runtime");
@@ -72,11 +74,52 @@ namespace Game.UI.Skins
         public void Dispose()
         {
             SkinCatalog.Changed -= Refresh;
+            station?.Dispose();
             if (document) { document.gameObject.SetActive(false); UnityEngine.Object.Destroy(document.gameObject); }
             UnityEngine.Object.Destroy(panel);
         }
 
         public void ShowOffers() { offers = true; Refresh(); }
+
+        void BindStation(VisualElement view)
+        {
+            if (station == null) return;
+            view.Q<Image>("yard").image = station.Yard;
+            view.Q<Label>("region").text = station.Region;
+            view.Q<Label>("clock").text = station.Clock;
+            if (offers) return;
+            view.Q<Image>("tractor").image = station.TractorPhoto;
+            view.Q<Image>("trailer").image = station.TrailerPhoto;
+            view.Q<Label>("truck").text = station.Truck;
+            view.Q<Label>("coupling").text = station.Trailer;
+            view.Q<Label>("load").text = station.Load;
+            view.Q<Label>("fuel").text = station.Fuel;
+            view.Q<Label>("driving").text = station.Drive;
+            view.Q<Label>("destination").text = station.Destination;
+            string pickup = "Brak dostępnych załadunków";
+            foreach (var id in model.Ids)
+            {
+                var job = station.Job(id);
+                if (job == null) continue;
+                pickup = job.label;
+                break;
+            }
+            view.Q<Label>("pickup").text = pickup;
+        }
+
+        void Detail(VisualElement view, int index)
+        {
+            if (station == null || index < 0) return;
+            var id = model.Ids[index];
+            var route = station.Route(id);
+            var cargo = station.Job(id);
+            view.Q<Label>("number").text = id.ToUpperInvariant();
+            view.Q<Label>("kind").text = cargo != null ? "Zlecenie przewozu" : "Karta trasy";
+            view.Q<Label>("from").text = cargo == null ? station.Region : Station.Place(cargo.tiles[0]);
+            view.Q<Label>("to").text = index < model.Labels.Length ? model.Labels[index] : id;
+            view.Q<Label>("freight").text = cargo?.cargoPreset ?? "Przejazd bez zlecenia";
+            view.Q<Label>("end").text = Station.Place(route?.goalTile);
+        }
 
         public void Refresh()
         {
@@ -84,6 +127,7 @@ namespace Game.UI.Skins
             root.Clear();
             var view = SkinCatalog.Current.Create(offers ? "Offers" : "Base");
             root.Add(view);
+            BindStation(view);
             view.Q<Label>("status").text = model.Status;
             view.Q<Button>("back").clicked += () =>
             {
@@ -109,11 +153,19 @@ namespace Game.UI.Skins
             var confirm = view.Q<Button>("confirm");
             confirm.clicked += () => { if (model.Confirm()) close(); };
             confirm.SetEnabled(model.CanConfirm);
+            int previewIndex = Array.IndexOf(model.Ids, model.Selected);
+            if (model.Ids.Length > 0) Detail(view, Math.Max(0, previewIndex));
             Button selected = null;
             for (int i = 0; i < model.Ids.Length; i++)
             {
                 string id = model.Ids[i];
-                var b = new Button { text = i < model.Labels.Length ? model.Labels[i] : id };
+                int index = i;
+                var b = new Button();
+                var row = SkinCatalog.Current.Fragment("Departure");
+                row.Q<Label>("order").text = (i + 1).ToString("00");
+                row.Q<Label>("direction").text = i < model.Labels.Length ? model.Labels[i] : id;
+                row.Q<Label>("service").text = station?.Job(id) != null ? "Przewóz" : "Trasa";
+                b.Add(row);
                 choices.Add(b);
                 if (id == model.Selected) { selected = b; b.AddToClassList("selected"); }
                 b.clicked += () =>
@@ -122,6 +174,7 @@ namespace Game.UI.Skins
                     selected = b;
                     b.AddToClassList("selected");
                     model.Select(id);
+                    Detail(view, index);
                     confirm.SetEnabled(model.CanConfirm);
                 };
             }

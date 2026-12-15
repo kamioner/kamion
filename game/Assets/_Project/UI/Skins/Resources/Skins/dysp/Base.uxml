@@ -1,8 +1,34 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
-    <ui:VisualElement class="sheet">
-        <ui:Label class="heading" text="Baza" />
-        <ui:Label name="status" />
-        <ui:Button name="offers" text="Giełda zleceń" />
-        <ui:Button name="back" text="Wróć na mapę" />
+  <ui:VisualElement class="sheet base">
+    <ui:Image name="yard" scale-mode="ScaleAndCrop" />
+    <ui:VisualElement class="mast panel">
+        <ui:Label class="key" text="Kamion" />
+        <ui:Label name="region" class="grow" />
+        <ui:Label text="Zegar" class="caption" /><ui:Label name="clock" />
     </ui:VisualElement>
+    <ui:VisualElement class="plan panel">
+        <ui:Label class="heading" text="Plan pracy" />
+        <ui:Button name="offers" text="01     Giełda zleceń" />
+        <ui:Button name="back" text="02     Mapa i trasa" />
+        <ui:Label class="caption" text="Cel nawigacji" /><ui:Label name="destination" />
+        <ui:Label name="status" />
+    </ui:VisualElement>
+    <ui:VisualElement class="station panel">
+        <ui:Label class="heading" text="Obsada stanowiska" />
+        <ui:VisualElement class="vehicle">
+            <ui:Image name="tractor" /><ui:VisualElement><ui:Label class="caption" text="Ciągnik" /><ui:Label name="truck" /></ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="vehicle">
+            <ui:Image name="trailer" /><ui:VisualElement><ui:Label class="caption" name="coupling" /><ui:Label name="load" /></ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="meter">
+            <ui:Label class="caption" text="Paliwo" /><ui:Label name="fuel" />
+            <ui:Label class="caption" text="Jazda" /><ui:Label name="driving" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement class="pickup panel">
+        <ui:Label class="caption" text="Najbliższy załadunek" />
+        <ui:Label name="pickup" />
+    </ui:VisualElement>
+  </ui:VisualElement>
 </ui:UXML>
