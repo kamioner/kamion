@@ -7770,3 +7770,5 @@ Start 07668c261 zawiera bf34e0957. D102 i odczyt rejestru sprawdzone. Brak listy
 Dalej: Get-Content game/Assets/_Project/Gameplay/ClientProgress.cs
 Dodano ClientUnlockEvidence. Lista tylko do odczytu, limit z argumentu, pozostałe wyliczane po odfiltrowaniu.
 Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+Dodano test prywatnego rejestru z ponownym odczytem i porównaniem z ClientProgress.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
