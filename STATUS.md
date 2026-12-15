@@ -7753,3 +7753,6 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-po
 
 ### tile-podlaskie-091-090-s25 — Świat High i Low, trasa 2758 m, dwie relacje OSM
 Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-091-090`
+
+### tile-podlaskie-091-090-s25 — QA 75 zaliczonych, 2 pominięte, 0 kolizji, 11 próbek do kontroli
+Następny krok: `Get-Content artifacts/tile-podlaskie-091-090-s25/miss.log`
