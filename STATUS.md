@@ -7712,3 +7712,6 @@ Następny krok — & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgp
 
 podlaskie-103-152 • 75 testów OK, 2 pominięte. Szew S w794910760 różnica 0,31 m między NMT 2024 i 2018
 Następny krok — & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-103-152-s25/pairs.py
+
+podlaskie-103-152 • DW653 check-route W–E 54 węzły i E–W 59 węzłów, oba OK
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-152-s25
