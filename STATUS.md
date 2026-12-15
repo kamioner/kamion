@@ -7727,3 +7727,5 @@ Dalej: $rid='podlaskie-093-061'; Get-Content artifacts/tile-podlaskie-093-061-s2
 
 podlaskie-093-061 ADR 0501 — QA GIS i szew S, player oczekuje na uzgodnienie
 Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-093-061-s25/WYNIKI.md'
+
+### ADR 0524 Jedwabne — Prywatny staging 12 wejść SHA, pin 2025 Następnie wgpy.cmd tools/worldgen/ingest.py --region podlaskie-072-105
