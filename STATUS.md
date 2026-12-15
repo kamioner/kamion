@@ -7678,3 +7678,5 @@ podlaskie-093-059 — Eksport trasy DK19. Następnie & C:/Users/matma/Documents/
 podlaskie-093-059 — Wynik testów w budgets.log. Następnie Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-093-059-s25/budgets.log -Tail 10
 
 podlaskie-093-059 — QA GIS i KRTG w artefaktach, WARN plinth_dark s=1032 m. Następnie Get-FileHash Data/Regions/podlaskie-093-059/generated/* -Algorithm SHA256
+
+podlaskie-093-059 — ADR 0458 i sumy SHA-256. Następnie git diff --check HEAD~10 HEAD
