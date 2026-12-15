@@ -7760,3 +7760,6 @@ Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m 
 
 ## ADR 0533 • podlaskie-058-102 • Budżety 75 zaliczonych 2 pominięte i 7 porównań
 Następnie: Get-Content Data/Regions/podlaskie-058-102/generated/roads_qa.json
+
+## ADR 0533 • podlaskie-058-102 • ADR i raport GIS, odbiór Win64 oczekuje
+Następnie: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-058-102-s25/WYNIKI.md'
