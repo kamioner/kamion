@@ -7682,3 +7682,6 @@ Po zajęciu heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 
 podlaskie-071-088 • repair.py 978,85 s, 64+64 chunki, 20 unikalnych kamer. Eksport 1026 pkt. QA trasy 0 koliderów, 0 wizualnych, 0 luk.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts\tile-podlaskie-071-088-s25/audit.py
+
+podlaskie-071-088 • ADR 0490, GIS gotowy z lokalnym repair.py, odbiór Win64 i szwy otwarte. Raport artifacts\tile-podlaskie-071-088-s25/WYNIKI.md.
+Po integracji 104: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-071-088,podlaskie-071-089 --json artifacts\tile-podlaskie-071-088-s25/n.json --md artifacts\tile-podlaskie-071-088-s25/n.md
