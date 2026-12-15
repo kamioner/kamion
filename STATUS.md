@@ -7745,3 +7745,6 @@ Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-11-
 
 ## codex-ui-11-s25 · Korekta kolizji z Panelem po QA, test GC w ruchu, GIS 77/77
 Następnie `pwsh scripts/unity-slot.ps1 -Status -Pool heavy`
+
+## codex-ui-11-s25 · Pomiar na sprzęgniętym zestawie 2,86 m/s, 0 GC.Alloc na 500 zmian, PlayMode 9/9
+Następnie `git diff --check 03581b63f^ HEAD`

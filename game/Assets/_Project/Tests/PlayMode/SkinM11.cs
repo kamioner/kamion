@@ -2,6 +2,8 @@ using System;
 using System.Collections;
 using System.IO;
 using Game.Controls;
+using Game.Vehicle.Physics;
+using Game.Vehicle.Runtime;
 using Game.Core;
 using Game.Gameplay;
 using Game.UI.Skins;
@@ -156,16 +158,27 @@ namespace Game.Tests
         [UnityTest]
         public IEnumerator MovingRig()
         {
-            Object.DontDestroyOnLoad(owner);
-            yield return UnityEngine.SceneManagement.SceneManager.LoadSceneAsync("DrivingLab");
-            var lab = Object.FindAnyObjectByType<DrivingLabBootstrap>();
-            Assert.NotNull(lab);
+            // WORKING_VALUE: synthetic yard and initial speed, independent of generated art prefabs.
+            var slab = new GameObject("Yard").AddComponent<BoxCollider>();
+            slab.transform.SetParent(owner.transform);
+            slab.transform.position = Vector3.down * 0.5f;
+            slab.size = new Vector3(100, 1, 100);
+            slab.gameObject.AddComponent<GroundSurface>().kind = SurfaceKind.DryAsphalt;
+            var truck = new GameObject("Truck").AddComponent<VehicleBody>();
+            truck.transform.SetParent(owner.transform);
+            truck.Initialize(VehicleDataAsset.LoadDefault());
+            var trailer = new GameObject("Trailer").AddComponent<TrailerBody>();
+            trailer.transform.SetParent(owner.transform);
+            trailer.Initialize(truck.Data, CargoPreset.Empty, truck.Model.MassProps.Mass);
+            truck.ConnectTrailer(trailer, true);
+            CombinationPlacement.Tractor(truck.Model, Vector3.zero, Quaternion.identity, out var p, out var q);
+            truck.SetPose(p, q);
+            CombinationPlacement.Coupled(truck.Model, p, q, trailer.Model, 0, out var tp, out var tq);
+            trailer.SetPose(tp, tq);
+            Physics.SyncTransforms();
             var model = new M11Model("rampa");
             using var binder = new M11Binder(host, model, null);
-            // WORKING_VALUE: initial speed for a short rolling test, preformatted dashboard strings.
-            Vector3 velocity = lab.vehicle.transform.forward * 3f;
-            lab.vehicle.Body.linearVelocity = velocity;
-            lab.trailer.Body.linearVelocity = velocity;
+            truck.Body.linearVelocity = trailer.Body.linearVelocity = Vector3.forward * 3f;
             Action update = () =>
             {
                 for (int i = 0; i < 500; i++)
@@ -173,10 +186,10 @@ namespace Game.Tests
             };
             update();
             yield return new WaitForFixedUpdate();
-            float speed = lab.vehicle.Body.linearVelocity.magnitude;
+            float speed = truck.Body.linearVelocity.z;
             Assert.Greater(speed, 0f);
             GcAllocCounter.AssertZero(update, update);
-            Debug.Log($"M11 DrivingLab {speed:F2} m/s, 500 updates, GC.Alloc = 0");
+            Debug.Log($"M11 MovingRig {speed:F2} m/s, 500 updates, GC.Alloc = 0");
         }
 
         // Optional QA fixture. Inputs are High chase-hud captures from visual-qa.
