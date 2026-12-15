@@ -7815,3 +7815,7 @@ Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g24-a
 B-629 — wgpy, 4 pliki GIS, 77 passed w 102,13 s. Dowód budget.txt.
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g24-akcja-s25
 Po sprawdzeniu PHONE_RUN i zajęciu slotu — pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+B-629 — 2/2 Passed, 1 zakup 10 l za 60 PLN przed i po, 0 ze starego przycisku. PlayMode 532/613 passed, 36 failed poza kartą, 3 inconclusive, 42 skipped.
+Slot zwolniony. Raport i XML w artifacts/g24-akcja-s25 oraz artifacts/codex-g24-akcja-s25. Unity zostawiło 11 nieśledzonych .meta.
+Następny krok lidera — git diff d05aa29f3..codex-g24-akcja-s25
