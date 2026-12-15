@@ -7718,3 +7718,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 ## ADR 0521 Drohiczyn — Świat i eksport DK62, KRTG w dowodach
 Następnie: Get-Content Data/Regions/podlaskie-086-058/turn_restrictions.json
+
+## ADR 0521 Drohiczyn — Odbiór GIS i ADR 0521, player oczekuje na uzgodnienie
+Następnie: Get-Content docs/adr/0521-region-podlaskie-086-058.md
