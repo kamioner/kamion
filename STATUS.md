@@ -7703,3 +7703,6 @@ Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/
 
 ## ADR 0521 Drohiczyn — Prywatny staging prep3, powiaty 2010 i 1426
 Następnie: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-086-058
+
+## ADR 0521 Drohiczyn — Ingest wskazał zatwierdzony indeks offline
+Następnie: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-086-058 --offline-index
