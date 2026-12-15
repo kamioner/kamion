@@ -19,6 +19,15 @@ namespace Game.UI.Skins.M17
             SkinCatalog.Changed += Build;
         }
 
+        bool driving;
+
+        public void SetDriving(bool moving)
+        {
+            if (root == null || moving == driving) return;
+            driving = moving;
+            root.style.display = moving ? DisplayStyle.None : DisplayStyle.Flex;
+        }
+
         void Build()
         {
             var focus = host.panel?.focusController.focusedElement as VisualElement;
@@ -36,7 +45,8 @@ namespace Game.UI.Skins.M17
             submit.clicked += model.Submit;
             Refresh();
             host.Add(root);
-            if (restore) (focus is Button ? root.Q<Button>(focus.name) ?? Default() : Default()).Focus();
+            if (driving) root.style.display = DisplayStyle.None;
+            else if (restore) (focus is Button && !string.IsNullOrEmpty(focus.name) ? root.Q<Button>(focus.name) ?? Default() : Default()).Focus();
         }
 
         Button Default() => cycle.enabledSelf ? cycle : add?.enabledSelf == true ? add : submit;
@@ -88,3 +98,4 @@ namespace Game.UI.Skins.M17
         }
     }
 }
+

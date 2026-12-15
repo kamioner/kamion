@@ -7766,3 +7766,4 @@ Fala 23 · 10 kart S25 na bf34e0957. Dalej sprawdź zapis komendą: Select-Strin
 Fala 23 · 30 rozłącznych ścieżek, 62 dokumenty porównawcze, 11 zgodnych kopii. Lider: Get-Content artifacts/codex-game-triage23-s25/WYNIKI.md
 M17 · Model czterech ekranów i granica Game.Gameplay / Game.UI. Dalej: Get-Content docs/design/UI-KONTRAKTY.txt | Select-String M17
 M17 · Binder, kontrakt i oba warianty czterech ekranów. Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/SkinM12.cs
+M17 · Test usług, akcji, fokusu, GC i warstw, naprawiono GUID importerów. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-17-s25
