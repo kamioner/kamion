@@ -13,6 +13,10 @@ namespace TileLab
     public sealed class TileScheduler
     {
         public const double BudgetMs = 3.0; // WORKING_VALUE
+        // Flush after a whole KTL1 patch so no shared triangles are cut.
+        public const int TerrainFlushVertices = 2048; // WORKING_VALUE
+        const double TargetFraction = 0.85; // WORKING_VALUE, leave room for variance
+
         public enum Phase
         {
             Create, Vertices, Triangles, Normals, UV, Tangents, Upload,
@@ -106,7 +110,7 @@ namespace TileLab
                     Part part = retiring ? attached.Peek() : pending.Peek();
                     Phase stage = cancelled ? Phase.Release : part.Next;
                     // Always allow one atomic operation for forward progress.
-                    if (!first && Elapsed(start) + previous[(int)stage] >= budgetMs) break;
+                    if (!first && Elapsed(start) + previous[(int)stage] >= budgetMs * TargetFraction) break;
                     first = false;
                     long begin = Stopwatch.GetTimestamp();
                     try
