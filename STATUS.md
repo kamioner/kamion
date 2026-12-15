@@ -7672,3 +7672,6 @@ Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B too
 
 podlaskie-075-125 ADR 0493 — Budowa świata DW665 i eksport
 Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B tools/worldgen/qa/edge_closures_check.py podlaskie-075-125
+
+podlaskie-075-125 ADR 0493 — ADR 0493, QA GIS, 75 zaliczonych, 2 pominięte, szwy do odbioru
+Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B tools/worldgen/qa/edge_closures_check.py podlaskie-075-125
