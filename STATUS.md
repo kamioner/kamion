@@ -7843,3 +7843,5 @@ Dalej: Get-Content artifacts/codex-game-triage26-s25/WYNIKI.md -Encoding utf8
 ## B-723 · codex-g26-pedal-s25
 Baza bf8d33b20, brak Wave26B723Tests. Budżety GIS 77/77. ToPedal wymaga wcześniejszej kontroli Covers.
 Dalej po dodaniu prób: `git diff --cached --check`
+B-723 dodano 3 przypadki EditMode. Offline 9 par WORKING_VALUE, maksymalny błąd 0. Sprzęt UNVERIFIED.
+Dalej po PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g26-pedal-s25`
