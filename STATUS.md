@@ -7700,3 +7700,7 @@ Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/
 ### podlaskie-075-126
 Eksport trasy i QA GIS
 Dalej: git status --short
+
+### podlaskie-075-126
+ADR 0495 i weryfikacja orto. Odbiór sąsiadów po integracji.
+Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-075-126,podlaskie-075-125 --json C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-075-126-s25/seam-S.json --md C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-075-126-s25/seam-S.md
