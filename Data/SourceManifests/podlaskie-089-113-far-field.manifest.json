@@ -1,0 +1,117 @@
+{
+  "adr": "0085-far-field-backdrop",
+  "appearance_policy": {
+    "classification": "declared function; height alone does not imply an energy plant",
+    "closed_roofs_all_tiers": true,
+    "industrial_panel_min_height_m": 12.0,
+    "not_measured": [
+      "wall_colour",
+      "cladding_modules",
+      "glazing_band",
+      "roof_fascia"
+    ],
+    "panel_alpha": 0.25,
+    "panel_ribbon_alpha": 0.65,
+    "schema": "far-field-appearance/2",
+    "source_hall_counts": {
+      "energy": 3,
+      "industrial": 77,
+      "other": 361
+    },
+    "source_panel_hall_count": 1,
+    "status": "WORKING_VALUE",
+    "windowless_roof_fascia_all_tiers": true
+  },
+  "building_height_sources": {
+    "WORKING_VALUE-bdot-storeys-typology": 26,
+    "WORKING_VALUE-osm-storeys-typology": 797,
+    "gugik-lod1-measuredHeight": 1042
+  },
+  "feature_counts": {
+    "buildings": 1865,
+    "buildings_by_typology": {
+      "block": 85,
+      "hall": 441,
+      "house": 68,
+      "office": 1271
+    },
+    "chimneys": 2,
+    "forest_polygons": 641,
+    "power_lines": 162,
+    "pylons": 42
+  },
+  "id": "podlaskie-089-113-far-field",
+  "lod1_height_audit": {
+    "buildings": 36220,
+    "conflicting_ids": 0,
+    "duplicate_records": 0,
+    "invalid_or_missing": 0,
+    "members": 233,
+    "usable_ids": 36220
+  },
+  "osm_lonlat_window": [
+    22.6986,
+    53.319,
+    22.9916,
+    53.4984
+  ],
+  "region": "podlaskie-089-113",
+  "region_inputs_sha256": {
+    "region/buildings.geojson": "7233264b342abe5ce60fc627b78c370f1a5ad5355c0673efd6fc9be51c86533b"
+  },
+  "ring_bounds_local_m": {
+    "inner_half_m": 1024.0,
+    "outer_half_m": 4200.0
+  },
+  "ring_powiaty": [
+    "2008"
+  ],
+  "ring_powiaty_missing": [],
+  "schema": "truck-sim-pl/source-manifest/1",
+  "sources": [
+    {
+      "dataset": "BDOT10k powiaty 2008: OT_PTLZ_A, OT_BUBD_A, OT_BUWT_P, OT_SULN_L",
+      "files": {
+        "bdot10k/PL.PZGiK.335.BDOT10k.2008__OT_BUBD_A.gpkg": "129ad2e4a48c0e3b783fa2765c9e1da84f4b8d9db161000e05a1a40b090cdfd3",
+        "bdot10k/PL.PZGiK.335.BDOT10k.2008__OT_BUWT_P.gpkg": "662e72d30a8011dccf072aff1cc9734c3390d2d91a32dc6599fee24092878510",
+        "bdot10k/PL.PZGiK.335.BDOT10k.2008__OT_PTLZ_A.gpkg": "2f3a7c9fb90a6293711419ca6f8a3fc9fc2cafcb331490872a3027964d807cb5",
+        "bdot10k/PL.PZGiK.335.BDOT10k.2008__OT_SULN_L.gpkg": "cd8844221f39995058d84971fe7953c8876ef29ffe79768c37794c1279899982"
+      },
+      "id": "gugik-bdot10k-2008",
+      "license": "Open public data — Art. 40a ust. 2 pkt 1 lit. a Prawa geodezyjnego i kartograficznego (Dz.U. 2020 poz. 276)",
+      "provider": "Główny Urząd Geodezji i Kartografii (GUGiK)"
+    },
+    {
+      "dataset": "Modele 3D budynków LoD1 (2024) powiaty 2008",
+      "files": {
+        "lod1/2008_lod1_2024.zip": "02e9139142864bcb63ab3a781281cbd3f87eb58a54dfad0306f67bf8175f7f80"
+      },
+      "id": "gugik-lod1-2024-2008",
+      "license": "Open public data — Art. 40a ust. 2 pkt 1 lit. i Prawa geodezyjnego i kartograficznego",
+      "provider": "Główny Urząd Geodezji i Kartografii (GUGiK)"
+    },
+    {
+      "dataset": "podlaskie-261108.osm.pbf (ring outside the tile, lon/lat window osm_lonlat_window)",
+      "files": {
+        "osm/podlaskie-261108.osm.pbf": "0ff26cd42f175a5711c69b6d3087a9dcd3bb93367eda16809c75a11ce6c3869d"
+      },
+      "id": "geofabrik-osm-podlaskie-261108",
+      "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+      "provider": "OpenStreetMap contributors / Geofabrik GmbH"
+    }
+  ],
+  "streaming_building_policy": {
+    "check_source_and_compressed_footprint": true,
+    "excluded_buildings": 1204,
+    "inputs_sha256": {
+      "Data/Regions/monki-e/route_start.json": "cba669af74d07e694b7d9175e5f013555e3525d65c8f78e23bf6726e0429fd89",
+      "tools/worldgen/regions.py": "211d65786e1f1f01b29ead2c3bb6f6228c7b60896faea99ae911d55567493347"
+    },
+    "reserve_all_registered_tiles": true,
+    "retained_buildings": 661,
+    "route_clearance_m": 400.0,
+    "schema": "far-field-building-ownership/1",
+    "source_buildings": 1865,
+    "status": "WORKING_VALUE"
+  }
+}
