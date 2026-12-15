@@ -7770,3 +7770,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/DeliveryLedger.cs
 
 B-333 · 5 prób PlayMode, granica 3-4-5, ponowienie i saldo.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g16-stacja-s25
+
+B-333 · 77/77 testów GIS w 421,14 s. Po PHONE_RUN i slocie heavy:
+pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
