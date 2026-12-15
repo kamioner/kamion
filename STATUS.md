@@ -7804,3 +7804,4 @@ Następny krok — Get-Content artifacts/codex-game-triage24-s25/zadania/*.md -E
 ### codex-game-triage24-s25 — raport
 WYNIKI.md zawiera kolejność, zależności i zakres pomiarów. Zweryfikowano odnośniki.
 Następny krok — Get-Content artifacts/codex-game-triage24-s25/WYNIKI.md -Encoding utf8
+codex-gpu-bake-wies-s25 • Zweryfikowano GTX 1070 CUDA, referencje i format GLB. 12 propozycji BDOT. Dalej: blender -b --factory-startup -P art-source/world/podlasie/bake.py -- preview
