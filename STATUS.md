@@ -7769,3 +7769,6 @@ Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd s
 
 podlaskie-092-136 • Eksport DK8, 425 punktów
 Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-092-136 --out artifacts/tile-podlaskie-092-136-s25/route_obstacles.json
+
+podlaskie-092-136 • QA GIS, szew N 35 dróg, 0 FAIL, 0 UWAGA. DK8 bez koliderów, 2 próbki do kontroli
+Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
