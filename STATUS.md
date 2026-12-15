@@ -7684,3 +7684,5 @@ Runner .NET znów kompiluje NavTrip (callback deserializacji i identyfikatory st
 Następnie: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter NavRoutingTests
 EditMode używa tego samego warunku tranzytu. Losowanie i próg bez zmian. Obejrzano High clear i overcast przed zmianą.
 Następnie: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter NavRoutingTests
+PASS Unity 23/23, 123/126 w rdzeniu (97,62%), .NET 69/69, GIS 77/77. High clear i overcast AE=0. Raport w artifacts/codex-nav-industrialc-s25/WYNIKI.md.
+Następnie po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter NavRoutingTests
