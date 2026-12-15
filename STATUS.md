@@ -7774,3 +7774,6 @@ Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 
 [codex-odbior-g21-s25] Play powtórzony 488 PASS, timeout audio 554,596 s. Obejrzano DrivingLab i M02.
 Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+[codex-odbior-g21-s25] PlayMode 489 PASS 0 FAIL 1 WorldC, heavy zwolniony.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
