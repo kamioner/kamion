@@ -7676,3 +7676,7 @@ Lider — `Get-Content artifacts/codex-game-triage21-s25/WYNIKI.md -Encoding utf
 ## podlaskie-075-126 • ADR 0495 • 15.12.2026
 CheckOnly 15/15 SHA. Staging zablokowany progiem 40 GiB, derived nadal współdzielony. Bez zapisu do cache.
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+### podlaskie-075-126
+Korekta: C to alias E. Prywatny staging 15/15, 77 testów OK.
+Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-075-126
