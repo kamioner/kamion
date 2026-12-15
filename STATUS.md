@@ -7706,3 +7706,6 @@ Dalej: $wg='C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'; c
 
 ### ADR 0522 podlaskie-085-118 — Ingest 1 accepted offline index
 Dalej: $wg='C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'; cmd /c $wg tools/worldgen/build_region.py --region podlaskie-085-118 --offline-index
+
+### ADR 0522 podlaskie-085-118 — Region offline 11 wezlow 10 krawedzi 7 budynkow
+Dalej: $wg='C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'; Get-Content Data/Regions/podlaskie-085-118/roads.graph.json
