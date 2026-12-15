@@ -7756,3 +7756,5 @@ WFS NMT i ORTO 4/4, prywatny staging artifacts/0475, 12 SHA zgodnych. Bez zmian 
 Następny krok — Push-Location artifacts/0475; & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-090-152 --offline-index
 build_region offline 52,88 s. Kotwica Z 179,6 m, 951 węzłów, 1144 krawędzie, 1915 obrysów BDOT i 179 OSM.
 Następny krok — & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-090-152-s25\audit.py C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-090-152-s25
+DW655 i DW662, cztery testy --check-route OK (39–42 węzły), 53 końce graniczne. Eksport DW655 S→N.
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-090-152-s25
