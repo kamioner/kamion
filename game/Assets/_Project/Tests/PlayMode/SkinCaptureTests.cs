@@ -68,7 +68,7 @@ namespace Game.Tests
             Object.Destroy(image);
         }
 
-        [UnityTest]
+        [UnityTest, Timeout(1800000)]
         public IEnumerator LivePanels()
         {
             var dir = System.Environment.GetEnvironmentVariable("KAMION_SKIN_CAPTURE");
