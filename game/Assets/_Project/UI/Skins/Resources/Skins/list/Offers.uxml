@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet waybill">
+        <ui:Image name="map" />
+        <ui:VisualElement class="details">
+            <ui:Label class="heading" text="List przewozowy" />
+            <ui:Label name="status" />
+            <ui:ScrollView name="choices" />
+            <ui:Button name="confirm" text="Wybierz kurs" />
+            <ui:Button name="back" text="Wróć do bazy" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

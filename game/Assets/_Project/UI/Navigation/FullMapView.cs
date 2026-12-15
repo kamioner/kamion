@@ -88,6 +88,34 @@ namespace Game.UI.Navigation
         VisitButton m_VisitButton;
         Text m_VisitTitle;
         Button m_Back;
+        Skins.DispatchBoard m_Board;
+        readonly Skins.DispatchModel m_Dispatch = new Skins.DispatchModel();
+
+        bool SyncDispatch() => m_Dispatch.Sync(m_Nav.TripIds, m_Nav.TripLabels, m_Nav.Trip?.Id,
+            m_Nav.CargoOfferStatus ?? m_Nav.Trip?.Label ?? NavText.TripNone, m_Nav.RequestTrip);
+
+        public void ShowOffers() => m_Board?.ShowOffers();
+
+        public void OpenBase()
+        {
+            if (!m_Visible || m_Board != null) return;
+            SyncDispatch();
+            m_Dispatch.Select(null);
+            m_Board = new Skins.DispatchBoard(m_Dispatch, ReturnToMap, m_Canvas?.Texture);
+            GetComponent<GraphicRaycaster>().enabled = false;
+            m_UiCanvas.enabled = false;
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+        }
+
+        void ReturnToMap()
+        {
+            m_Board?.Dispose();
+            m_Board = null;
+            GetComponent<GraphicRaycaster>().enabled = true;
+            m_UiCanvas.enabled = m_Visible;
+            m_StateKey = int.MinValue;
+            m_Dirty = true;
+        }
         GameObject m_Previous, m_First;
         NavTrip m_SourceTrip;
         int m_SourceLeg = -1, m_CurrentVisit = -1, m_FirstVisit, m_Capacity;
@@ -252,6 +280,8 @@ namespace Game.UI.Navigation
             // Top left: back. Top right: zoom + recentre. Bottom: destination panel.
             BuildVisits();
             m_Back = Btn(m_SafeRt, "Back", new Vector2(0f, 1f), new Vector2(Margin, -Margin - 80f), new Vector2(190f, 80f), NavText.Back, 28, k_Button, Close, out _);
+            Btn(m_SafeRt, "Base", new Vector2(0f, 1f), new Vector2(Margin + 196f, -Margin - 80f),
+                new Vector2(184f, 80f), "Baza", 26, k_Button, OpenBase, out _);
             Btn(m_SafeRt, "ZoomIn", new Vector2(1f, 1f), new Vector2(-Margin - 88f, -Margin - 88f), new Vector2(88f, 88f), NavText.ZoomIn, 40, k_Button, () => ZoomBy(1.6f), out _);
             Btn(m_SafeRt, "ZoomOut", new Vector2(1f, 1f), new Vector2(-Margin - 88f, -Margin - 184f), new Vector2(88f, 88f), NavText.ZoomOut, 40, k_Button, () => ZoomBy(1f / 1.6f), out _);
             Btn(m_SafeRt, "Recenter", new Vector2(1f, 1f), new Vector2(-Margin - 132f, -Margin - 280f), new Vector2(132f, 80f), NavText.Recenter, 24, k_Button, Recenter, out _);
@@ -322,6 +352,7 @@ namespace Game.UI.Navigation
 
         public void Close()
         {
+            if (m_Board != null) ReturnToMap();
             if (m_Visible) ReleaseFocus();
             SetVisible(false);
             m_Nav?.StopTripChoiceRefresh?.Invoke();
@@ -479,6 +510,11 @@ namespace Game.UI.Navigation
         void LateUpdate()
         {
             if (!m_Visible) return;
+            if (m_Board != null)
+            {
+                if (SyncDispatch()) m_Board.Refresh();
+                return;
+            }
             int key = StateKey();
             SyncVisits();
             UiFocus.RestoreIfLost(this, FirstControl);

@@ -1,0 +1,33 @@
+.sheet {
+    align-self: flex-start;
+    width: 720px;
+    margin: 48px;
+    padding: 28px;
+    background-color: var(--panel);
+    border-radius: var(--radius);
+    color: var(--ink);
+    font-size: var(--size);
+}
+.sheet Label { color: var(--ink); white-space: normal; }
+.sheet .heading { font-size: 34px; -unity-font-style: var(--font); }
+.sheet #status { color: var(--muted); margin-top: var(--gap); }
+.sheet #choices { height: 360px; background-color: var(--row); margin-top: var(--gap); }
+.sheet Button {
+    background-image: none;
+    background-color: var(--button);
+    color: var(--ink);
+    border-width: 2px;
+    border-color: var(--button);
+    border-radius: var(--radius);
+    min-height: 54px;
+    margin-top: var(--gap);
+    padding: 10px;
+    white-space: normal;
+    -unity-text-align: middle-left;
+}
+.sheet Button:hover, .sheet Button:focus { border-color: var(--accent); }
+.sheet .selected, .sheet #offers, .sheet #confirm {
+    background-color: var(--accent);
+    color: var(--on-accent);
+    -unity-font-style: bold;
+}

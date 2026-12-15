@@ -49,10 +49,9 @@ namespace Game.UI.Driving
         HudVisibility m_Vis;
         bool m_DValid, m_DesktopApplied, m_DesktopKnown;
         int m_DPrefsVersion = int.MinValue, m_MirrorAdjustVersion = int.MinValue;
-        int m_DLastSpeed = int.MinValue, m_DLastAir1 = int.MinValue, m_DLastAir2 = int.MinValue, m_DLastRpm = int.MinValue,
+        int m_DLastAir1 = int.MinValue, m_DLastAir2 = int.MinValue, m_DLastRpm = int.MinValue,
             m_DLastRet = int.MinValue, m_DLastCruise = int.MinValue, m_DLastTurn = int.MinValue;
         bool m_DLastLow;
-        string m_DLastGear;
 
         /// <summary>Monitor HUD zones as last solved (tests, captures).</summary>
         public DesktopHudResult DesktopLayout => m_D;
@@ -62,6 +61,22 @@ namespace Game.UI.Driving
         const float StripW = 720f, RowH = 112f, TileW = 184f, TilePitch = 192f;
         /// <summary>Visual QA only (editor control cameras have no live vehicle): shows the parking-brake tile.</summary>
         public static bool QaParkingBrakeTile;
+
+        readonly Skins.HudReadout m_Readout = new Skins.HudReadout();
+
+        void ApplyStripSkin()
+        {
+            var skin = Skins.SkinCatalog.Current;
+            m_DStrip.GetComponent<Image>().color = skin.Panel;
+            foreach (var t in m_DStrip.GetComponentsInChildren<Text>(true))
+            {
+                bool muted = t.name.Contains("Unit") || t.name.Contains("Label") || t.name.Contains("Caption");
+                t.color = muted ? skin.Muted : skin.Ink;
+            }
+            m_DSpeed.fontSize = skin.Data.speed;
+            m_DGear.fontSize = skin.Data.gear;
+            m_DLastRet = int.MinValue;
+        }
 
         void BuildDesktop()
         {
@@ -127,6 +142,8 @@ namespace Game.UI.Driving
                 m_DTile[i] = t;
                 t.gameObject.SetActive(false);
             }
+            ApplyStripSkin();
+            Skins.SkinCatalog.Changed += ApplyStripSkin;
             m_DStrip.gameObject.SetActive(false);
             m_DTell.gameObject.SetActive(false);
 
@@ -368,8 +385,8 @@ namespace Game.UI.Driving
                 m_DLastHorn = hornActive;
                 SetHornFace(hornActive);
             }
-            if (speed != m_DLastSpeed) { m_DLastSpeed = speed; m_DSpeed.text = HudTexts.Speed(speed); }
-            if (!ReferenceEquals(gear, m_DLastGear)) { m_DLastGear = gear; m_DGear.text = gear; }
+            if (m_Readout.SetSpeed(speed)) m_DSpeed.text = m_Readout.Speed;
+            if (m_Readout.SetGear(gear)) m_DGear.text = m_Readout.Gear;
 
             bool live = v != null && v.Initialized;
             double p1 = 0, p2 = 0;
@@ -458,7 +475,7 @@ namespace Game.UI.Driving
                 m_DRpmBar.color = rpm > 1900f ? P.Accent : P.GaugeFill;
             }
             int lever = m_Ctx.RetarderLever != null ? Mathf.Clamp(m_Ctx.RetarderLever(), 0, HudTexts.RetarderStages.Length - 1) : 0;
-            if (lever != m_DLastRet) { m_DLastRet = lever; m_DRet.text = HudTexts.RetarderStages[lever]; m_DRet.color = lever > 0 ? P.Accent : P.Ink; }
+            if (lever != m_DLastRet) { m_DLastRet = lever; m_DRet.text = HudTexts.RetarderStages[lever]; m_DRet.color = lever > 0 ? Skins.SkinCatalog.Current.Accent : Skins.SkinCatalog.Current.Ink; }
             int cruise = m_Ctx.BrakeCruiseKmh != null ? Mathf.RoundToInt(m_Ctx.BrakeCruiseKmh()) : 0;
             if (cruise != m_DLastCruise) { m_DLastCruise = cruise; m_DCruise.text = HudTexts.Cruise(cruise); }
         }

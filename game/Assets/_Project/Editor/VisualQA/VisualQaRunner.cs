@@ -577,7 +577,10 @@ namespace Game.Editor.VisualQA
                     ctx.CameraModeOverride = () => cabView ? Game.Cameras.CameraMode.Cab : Game.Cameras.CameraMode.Chase;
                     // ADR 0344 addendum evidence: KAMION_QA_PARK=1 lights the parking-brake tile (no live vehicle in the editor run)
                     DrivingHud.QaParkingBrakeTile = Environment.GetEnvironmentVariable("KAMION_QA_PARK") == "1";
+                    string qaSkin = Environment.GetEnvironmentVariable("KAMION_QA_SKIN");
+                    if (!string.IsNullOrEmpty(qaSkin)) Game.UI.Skins.SkinCatalog.Select(qaSkin, false);
                     hud = DrivingHud.Create(uiCam, ctx);
+                    if (!string.IsNullOrEmpty(qaSkin)) hud.OverrideDesktop(true);
                     hud.OverrideSafeAreaNormalized(new Rect(0.04f, 0f, 0.96f, 1f));
                     hud.SetTelemetryVisible(qa.drivingHudTelemetry);
                     if (Environment.GetEnvironmentVariable("KAMION_QA_NAV_MATRIX") == "1")
