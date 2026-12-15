@@ -7727,3 +7727,7 @@ Dalej: $rid='podlaskie-093-061'; Get-Content artifacts/tile-podlaskie-093-061-s2
 
 podlaskie-093-061 ADR 0501 — QA GIS i szew S, player oczekuje na uzgodnienie
 Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-093-061-s25/WYNIKI.md'
+ 
+### ADR 0534 Rajgród
+Rejestr i coverage 149 potwierdzone. Brak 8 rastrów lokalnie, derived jest junction. Bez zapisu do cache.
+Następnie po przygotowaniu wejść: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-083-130 -DetachDerived
