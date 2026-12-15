@@ -7649,3 +7649,7 @@ Następnie: uv run --no-project python artifacts/codex-podlasie-produkty-s25/sto
 ### Magazyn – 105 odebranych
 99 pełnych światów, 3 częściowe GIS, 3 same dowody. Lista pozostałych z 12:10 zamrożona w snapshot1210.txt.
 Następnie: uv run --no-project python artifacts/codex-podlasie-produkty-s25/store.py (Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts/codex-podlasie-produkty-s25/snapshot1210.txt') remove
+
+### Magazyn – 117 odbiorów
+106 światów i 11 archiwów niepełnych. 77 PASS. Odtworzony 120-107 z nieaktualnym statusem wyłączony.
+Następnie: uv run --no-project python artifacts/codex-podlasie-produkty-s25/store.py (Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts/codex-podlasie-produkty-s25/list1627.txt') remove
