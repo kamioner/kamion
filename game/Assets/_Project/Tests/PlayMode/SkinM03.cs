@@ -138,6 +138,7 @@ namespace Game.Tests
         {
             using var actions = new DrivingActions();
             using var model = new M03Model { Actions = actions, BindingsChanged = () => Assert.Fail() };
+            StringAssert.DoesNotContain("negative", model.Target);
             model.Move(1);
             Assert.AreEqual(1, model.Index);
             model.Listen();
@@ -190,4 +191,3 @@ namespace Game.Tests
         }
     }
 }
-

@@ -50,7 +50,15 @@ namespace Game.UI.Skins.M03
             var field = root.Q<Slider>(name);
             field.SetValueWithoutNotify(initial);
             field.SetEnabled(enabled);
-            field.RegisterValueChangedCallback(e => edit(e.newValue));
+            string title = field.label;
+            void Display(float value) => field.label = title + "   " +
+                (page == "dzwiek" ? value.ToString("P0") : value.ToString("F2"));
+            Display(field.value);
+            field.RegisterValueChangedCallback(e =>
+            {
+                Display(e.newValue);
+                edit(e.newValue);
+            });
         }
 
         void Build()

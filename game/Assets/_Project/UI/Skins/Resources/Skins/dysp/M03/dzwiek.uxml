@@ -3,9 +3,9 @@
         <ui:Label class="section" text="USTAWIENIA   /   KABINA" />
         <ui:Label class="heading" text="Dźwięk" />
         <ui:Toggle name="data-gps" label="Głos GPS" />
-        <ui:Slider name="data-ui" label="Interfejs" low-value="0" high-value="1" show-input-field="true" />
-        <ui:Slider name="data-kabina" label="Silnik" low-value="0" high-value="1" show-input-field="true" />
-        <ui:Slider name="data-plac" label="Otoczenie" low-value="0" high-value="1" show-input-field="true" />
+        <ui:Slider name="data-ui" label="Interfejs" low-value="0" high-value="1" />
+        <ui:Slider name="data-kabina" label="Silnik" low-value="0" high-value="1" />
+        <ui:Slider name="data-plac" label="Otoczenie" low-value="0" high-value="1" />
         <ui:Button name="action-wycisz" text="Wycisz" />
         <ui:Button name="action-reguluj" text="Zastosuj miks" />
         <ui:Label name="status" />

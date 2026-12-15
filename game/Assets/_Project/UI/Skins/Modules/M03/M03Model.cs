@@ -84,9 +84,17 @@ namespace Game.UI.Skins.M03
                     if (b.isComposite || requested-- != 0) continue;
                     action = candidate;
                     slot = i;
-                    label = def.LabelPl + (b.isPartOfComposite ? " " + b.name : "") + "   " +
-                        (Pad ? DrivingActionCatalog.GamepadControlLabel(b.effectivePath) :
-                               DrivingActionCatalog.KeyboardControlLabel(b.effectivePath));
+                    string part = b.name switch
+                    {
+                        "negative" => " w lewo",
+                        "positive" => " w prawo",
+                        _ => ""
+                    };
+                    var key = Pad ? DrivingActionCatalog.GamepadControlLabel(b.effectivePath) :
+                                    DrivingActionCatalog.KeyboardControlLabel(b.effectivePath);
+                    if (string.IsNullOrEmpty(key))
+                        key = action.GetBindingDisplayString(slot, InputBinding.DisplayStringOptions.DontIncludeInteractions);
+                    label = def.LabelPl + part + "   " + (string.IsNullOrEmpty(key) ? b.effectivePath : key);
                     return true;
                 }
             }
@@ -136,4 +144,3 @@ namespace Game.UI.Skins.M03
         }
     }
 }
-

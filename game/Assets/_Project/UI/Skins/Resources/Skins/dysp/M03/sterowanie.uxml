@@ -3,8 +3,8 @@
         <ui:Label class="section" text="USTAWIENIA   /   KABINA" />
         <ui:Label class="heading" text="Sterowanie" />
         <ui:Label name="data-mysz" />
-        <ui:Slider name="data-kamera" label="Obrót kamery" low-value="0.5" high-value="2" show-input-field="true" />
-        <ui:Slider name="data-pad" label="Krzywa drążka" low-value="1" high-value="3" show-input-field="true" />
+        <ui:Slider name="data-kamera" label="Obrót kamery" low-value="0.5" high-value="2" />
+        <ui:Slider name="data-pad" label="Krzywa drążka" low-value="1" high-value="3" />
         <ui:Button name="action-zmien-czulosc" text="Zastosuj czułość" />
         <ui:Label name="status" />
         <ui:Button name="back" text="Wróć" />
