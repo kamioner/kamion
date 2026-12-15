@@ -7675,3 +7675,4 @@ Lider — `Get-Content artifacts/codex-game-triage21-s25/WYNIKI.md -Encoding utf
 B-536 | B-077 scalone. TrailerModel.LegContact liczy już obie stopy przed więzem. Zachować pojedyncze naliczenie. Dalej: dotnet test tools/physics-runner/Tests/Tests.csproj
 B-536 | Przed 450/450 .NET. Pomiar siły i momentu stóp względem środka masy, kompilacja Sim OK. Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/KerbStrikeParityTests.cs
 B-536 | Rampa proceduralna, dwa prześwity i powtórzenie postoju. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g21-podpory-s25
+B-536 | GIS 77/77. Dalej po PHONE_RUN i heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
