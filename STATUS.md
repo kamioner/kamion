@@ -7666,3 +7666,6 @@ Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B too
 
 podlaskie-075-125 ADR 0493 — Ingest offline i build_region 79,47 s, 945 budynków
 Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B tools/worldgen/qa_report.py --region podlaskie-075-125
+
+podlaskie-075-125 ADR 0493 — DW665 32 węzły w obu kierunkach, 8 kamer, 5 punktów QA
+Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B tools/worldgen/roads/build_world.py --region podlaskie-075-125 --context --refresh-restrictions (po Acquire heavy)
