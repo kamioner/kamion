@@ -7761,3 +7761,6 @@ Dalej po zajęciu heavy w artifacts/tile-podlaskie-089-151-s25/cache : & 'C:/Use
 
 0473 DW652 W-E 2414,261 m, E-W 2376,179 m na grafie DW, szew S DW653. Orto i obrysy w compare.png. Kolejka heavy.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+0473 pytest 77/77. Pełny graf W-E skraca trasę przez ulice lokalne, via na DW652 n2350004122. E-W 2376,179 m.
+Dalej po przydziale heavy w artifacts/tile-podlaskie-089-151-s25/cache : & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-089-151 --check-route
