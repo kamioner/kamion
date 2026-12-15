@@ -7674,3 +7674,5 @@ G29 S25 — Wykrywanie wspólnej osi po pełnym ruchu i blokada FFB przy przeję
 G29 S25 — Osobne nazwy układów HID w pamięci Input System. Dalej: `pwsh scripts/test.ps1 -Platform EditMode -Filter WheelLab`.
 
 G29 S25 — Instrukcja 10 prób, źródła i ograniczenia sprzętowe. Dalej: `git diff --check 12b1d3990^ HEAD`.
+
+G29 S25 — WYNIKI.md w artifacts/codex-kierownica-g29-s25, 66 EditMode, 6 PlayMode, 77 GIS zielone, sprzęt UNVERIFIED. Dalej: `Get-Content docs/owner/KIEROWNICA-TEST.md`.
