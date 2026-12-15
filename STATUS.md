@@ -7705,3 +7705,4 @@ podlaskie-079-086 Offline NMT 2025 i build_region OK. Dalej wgpy.cmd tools/world
 podlaskie-079-086 Wlot W roboczy, 7 punktów QA. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-079-086-s25
 podlaskie-079-086 Świat i eksport 1469 punktów. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 podlaskie-079-086 Budżety 75 OK 2 pominięte, 0 kolizji, 2 braki nawierzchni. Dalej wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-079-086
+podlaskie-079-086 ADR 0512, pusty rejestr poprawek i audyt OSM. Dalej git diff --check HEAD~5 HEAD
