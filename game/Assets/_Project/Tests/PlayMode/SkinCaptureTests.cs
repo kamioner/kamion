@@ -31,11 +31,11 @@ namespace Game.Tests
             return image;
         }
 
-        IEnumerator Capture(string path, bool toolkit = false)
+        IEnumerator Capture(string path, string toolkit = null)
         {
-            if (toolkit)
+            if (toolkit != null)
             {
-                var document = GameObject.Find("Dispatch").GetComponent<UnityEngine.UIElements.UIDocument>();
+                var document = GameObject.Find(toolkit).GetComponent<UnityEngine.UIElements.UIDocument>();
                 var old = RenderTexture.active;
                 RenderTexture.active = layer;
                 GL.Clear(true, true, Color.clear);
@@ -46,7 +46,7 @@ namespace Game.Tests
             Canvas.ForceUpdateCanvases();
             camera.Render();
             var image = Read(frame);
-            if (toolkit)
+            if (toolkit != null)
             {
                 var overlay = Read(layer);
                 var pixels = image.GetPixels32();
@@ -94,6 +94,15 @@ namespace Game.Tests
             hud.OverrideDesktop(true);
             var nav = NavigationService.Install(hud.gameObject, null, null, null, "bialystok-industrial-c");
             Assert.IsTrue(nav.Ready);
+            hud.Nav = nav;
+            // Same control points as NavHudTests in the industrial region.
+            var start = new Vector2(-1.7f, -897.8f);
+            nav.SetPoseForTest(start, 270f, 0f);
+            Assert.IsTrue(nav.SetPin(new Vector2(-172f, -298f)));
+            nav.PlanToPin();
+            nav.StepForTest(start, 270f, 0f, .05f);
+            Assert.IsTrue(nav.Guidance.HasRoute);
+            var mini = MiniMapView.Create(hud, nav);
             var trips = NavTripsData.LoadDefault().trips;
             nav.TripIds = System.Array.ConvertAll(trips, t => t.id);
             nav.TripLabels = System.Array.ConvertAll(trips, t => t.label);
@@ -113,13 +122,16 @@ namespace Game.Tests
                     var main = stripRoot.Find("MainRow");
                     Assert.NotNull(main.Find("Speed").GetComponent<UnityEngine.UI.Text>());
                     Assert.NotNull(main.Find("Gear").GetComponent<UnityEngine.UI.Text>());
-                    yield return Capture(prefix + "hud.png");
+                    mini.Relayout(true);
+                    yield return null;
+                    yield return Capture(prefix + "hud.png", "Journey");
+                    GameObject.Find("Journey").GetComponent<UnityEngine.UIElements.UIDocument>().panelSettings.targetTexture = null;
                     map.Open();
                     map.DrawNow();
                     map.OpenBase();
-                    yield return Capture(prefix + "baza.png", true);
+                    yield return Capture(prefix + "baza.png", "Dispatch");
                     map.ShowOffers();
-                    yield return Capture(prefix + "oferty.png", true);
+                    yield return Capture(prefix + "oferty.png", "Dispatch");
                     Assert.IsNull(requested);
                     map.Close();
                     var settings = PcSettingsPanel.Create(camera);

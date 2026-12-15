@@ -7686,3 +7686,7 @@ Dalej: `Get-Content game/Assets/_Project/UI/Skins/DispatchBoard.cs`
 ## D105 · codex-ui-wiernosc-s25
 Plan pracy, zdjęcia zestawu, tabela i dokument z danymi nawigacji
 Dalej: `Get-Content game/Assets/_Project/UI/Navigation/MiniMapView.cs`
+
+## D105 · codex-ui-wiernosc-s25
+Pasek celu i zegara, kolory GPS oraz próba trasy w PlayMode
+Dalej: `pwsh scripts/test.ps1 -Platform PlayMode -Filter Skin`

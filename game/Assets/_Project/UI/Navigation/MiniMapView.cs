@@ -113,7 +113,8 @@ namespace Game.UI.Navigation
             return v;
         }
 
-        void OnDestroy() { m_Canvas?.Dispose(); m_Canvas = null; Font.textureRebuilt -= OnFontRebuilt; }
+        Skins.Journey journey;
+        void OnDestroy() { journey?.Dispose(); m_Canvas?.Dispose(); m_Canvas = null; Font.textureRebuilt -= OnFontRebuilt; }
 
         void OnEnable() => Font.textureRebuilt += OnFontRebuilt;
         void OnDisable() => Font.textureRebuilt -= OnFontRebuilt;
@@ -155,6 +156,8 @@ namespace Game.UI.Navigation
             if (m_Hud == null || m_Nav == null) return;
             Relayout();
             if (!Visible || m_Canvas == null) return;
+            if (m_Hud.Layout.Desktop && journey == null) journey = new Skins.Journey(m_Nav, transform);
+            journey?.Tick(m_Hud.Layout.Desktop && m_HudCanvas.enabled);
             float dt = Time.unscaledDeltaTime;
             m_T += dt;
             if (m_T < 1f / Hz) return;
@@ -182,6 +185,15 @@ namespace Game.UI.Navigation
             bool darkBase = night || m_Hud.Layout.Desktop;
             var terrain = darkBase ? P.NavNight : P.NavDay;
             var pal = night ? P.NavNight : P.NavDay;
+            if (m_Hud.Layout.Desktop)
+            {
+                var skin = Skins.SkinCatalog.Current;
+                pal.Box = skin.Accent;
+                pal.BoxText = pal.BoxSub = skin.OnAccent;
+                pal.Bar = skin.Panel;
+                pal.BarText = skin.Ink;
+                pal.Route = skin.Accent;
+            }
             if (m_Under == null || m_NightBaked != darkBase || m_UnderVer != m_Nav.MapVersion)   // ADR 0300: tile switch
             {
                 m_Under = m_Nav.StaticMap(darkBase);

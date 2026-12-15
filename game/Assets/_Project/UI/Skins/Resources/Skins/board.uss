@@ -40,3 +40,8 @@
 .sheet .document { left: 48px; bottom: 52px; width: 760px; }
 .sheet .document .line { border-bottom-color: var(--muted); border-bottom-width: 1px; }
 .sheet #confirm { margin-top: 18px; }
+
+.sheet .trip { right: 32px; bottom: 32px; width: 540px; padding: 14px; }
+.sheet .trip .line { justify-content: space-between; }
+.sheet #goal { font-size: 24px; -unity-font-style: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sheet .trip .key { margin-right: 4px; }
