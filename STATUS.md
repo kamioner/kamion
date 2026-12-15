@@ -7763,3 +7763,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/DeliveryReceipt.cs
 
 B-320: DeliveryRecovery zapisuje etap i pozycje, odtwarza DeliveryFlow według kwitu.
 Dalej: Get-Content scripts/test.ps1
+
+B-320: 10 prób EditMode, oba przerwania, zerowa kwota, wersje i obcy GUID.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
