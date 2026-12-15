@@ -7666,3 +7666,5 @@ Ponowny pomiar na 630a7da82 po aktualizacji z main — 77/77 testów GIS zaliczo
 [podlaskie-097-118 ADR 0463] Region 193 budynki, graf DK8 i punkty QA. Następnie `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-097-118 --check-route`
 
 [podlaskie-097-118 ADR 0463] Wysokie OT_OIKM_P, 8 kamer, szew S 2 drogi bez FAIL. Następnie `pwsh scripts/unity-slot.ps1 -Status -Pool heavy`
+
+[podlaskie-097-118 ADR 0463] DK8 S–N check-route OK 4 węzły. Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-097-118-s25`
