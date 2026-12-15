@@ -7747,3 +7747,6 @@ Następny krok: `Get-Content Data/Regions/podlaskie-091-090/region.yaml`
 
 ### tile-podlaskie-091-090-s25 — Trasa S–E, cztery punkty QA i osiem kamer
 Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-091-090 --check-route`
+
+### tile-podlaskie-091-090-s25 — Kontrola S–E 42 węzły, E–S 43, oba kody 0
+Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-091-090-s25`
