@@ -7674,3 +7674,5 @@ podlaskie-097-119 — audyt orto BDOT i OSM, pytest 75 OK 2 skip. Dalej: Get-Con
 podlaskie-097-119 — check-route OK 12 wezlow. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-097-119-s25
 
 podlaskie-097-119 — build_world context OK. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-097-119
+
+podlaskie-097-119 — eksport 1070 punktow KRTG 5709 B. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-097-119
