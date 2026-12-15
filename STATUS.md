@@ -7757,3 +7757,5 @@ podlaskie-067-110 QA v1: 0 koliderów, 2 detale w skrajni, 2 pary zamknięć N, 
 Dalej pod heavy: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-067-110 --context --refresh-restrictions
 podlaskie-067-110 build_world exit 0. Eksport trasy exit 0.
 Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-067-110
+tile-podlaskie-067-110-s25 świat d8607108d, 64+64 GLB, 75 pass 2 skip, 0 koliderów, 1 konflikt wizualny, 2 ostrzeżenia N. Odbiór Win64 oczekuje.
+Dalej dla lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-067-110-s25\WYNIKI.md'
