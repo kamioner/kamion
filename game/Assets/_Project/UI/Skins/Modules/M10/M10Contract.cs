@@ -10,7 +10,7 @@ namespace Game.UI.Skins.M10
         {
             switch (page)
             {
-                case "panel-techniczny": return ("data-telemetria", "data-scenariusz", "action-przelacz-nakładke", "back");
+                case "panel-techniczny": return ("data-telemetria", "data-scenariusz", "action-przelacz-nakladke", "back");
                 case "przyjecie": return ("data-warunki", "data-miejsce", "action-przyjmij", "action-wroc");
                 case "dojazd": return ("data-wjazd", "data-zatoka", "action-prowadz-do-rampy", "back");
                 case "sprzeg": return ("data-id", "data-zatrzask", "action-polacz", "action-sprawdz");

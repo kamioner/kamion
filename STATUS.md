@@ -7731,3 +7731,5 @@ Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/ka
 M10 · Model i adaptery usług. Dalej `rg M10 docs/design/UI-KONTRAKTY.txt`
 
 M10 · Widoki obu skórek, kontrakt i fokus. Dalej `pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM10`
+
+M10 · Testy PlayMode i korekta nazwy przycisku nakładki. Dalej `pwsh scripts/unity-slot.ps1 -Status -Pool heavy`
