@@ -7760,3 +7760,6 @@ Rejestr i coverage 4+4 obecne. Brak 11 plików lokalnie, derived to junction. Do
 
 B-307 / B-320: caf065c69 zawiera B-306 i kwit B-319. Dodano kontrolę wersji JSON.
 Dalej: Get-Content game/Assets/_Project/Gameplay/DeliveryReceipt.cs
+
+B-320: DeliveryRecovery zapisuje etap i pozycje, odtwarza DeliveryFlow według kwitu.
+Dalej: Get-Content scripts/test.ps1
