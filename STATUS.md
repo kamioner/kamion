@@ -7712,3 +7712,7 @@ Następnie: Get-Content Data/Regions/podlaskie-103-151/roads.graph.json
 ### ADR 0511 podlaskie-103-151
 ADR i orto, 6 szwów N, maksymalna różnica Z 0,31 m.
 Następnie: Get-Content artifacts/tile-podlaskie-103-151-s25/check.log
+
+### ADR 0511 podlaskie-103-151
+DW663, kontrola obu kierunków i cztery kamery.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-151-s25
