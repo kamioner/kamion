@@ -7769,3 +7769,4 @@ M17 · Binder, kontrakt i oba warianty czterech ekranów. Dalej: Get-Content gam
 M17 · Test usług, akcji, fokusu, GC i warstw, naprawiono GUID importerów. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-17-s25
 M17 · PlayMode 7/7, 500 próbek SetDriving bez GC.Alloc. Po PNG ograniczono wysokość paneli i dodano przewijanie. Dalej: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM17
 M17 · PNG ujawnił zerową wysokość historii list. Poprawiono flex-basis i dodano asercję viewportu. Dalej: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM17
+M17 · Na PNG widoczne daty i kolejność, wyłączono zbędny suwak poziomy. Dalej: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM17

@@ -7,7 +7,7 @@
         </ui:VisualElement>
         <ui:VisualElement class="field">
             <ui:Label class="caption" text="Daty wizyt" />
-            <ui:ScrollView class="history grow">
+            <ui:ScrollView class="history grow" horizontal-scroller-visibility="Hidden">
                 <ui:Label class="value" name="data-daty-wizyt" enable-rich-text="false" />
             </ui:ScrollView>
         </ui:VisualElement>
