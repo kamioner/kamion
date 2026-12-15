@@ -7759,3 +7759,5 @@ DK64 W–E i E–W po 11 węzłów, 10 kamer, 5 punktów. Wlot W roboczy.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-075-101-s25
 Wizna build_world zakończony, log world.log.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-075-101
+Wizna eksport i QA GIS, kody w times.txt.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
