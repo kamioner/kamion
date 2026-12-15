@@ -7766,3 +7766,6 @@ Następnie: Get-Content artifacts/tile-podlaskie-092-136-s25/world.log -Tail 10
 
 podlaskie-092-136 • Świat High i Low, 27 uwag poza trasą, heavy zwolniony
 Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-092-136
+
+podlaskie-092-136 • Eksport DK8, 425 punktów
+Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-092-136 --out artifacts/tile-podlaskie-092-136-s25/route_obstacles.json
