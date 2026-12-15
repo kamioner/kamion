@@ -7681,3 +7681,6 @@ Następny krok lidera po podłączeniu sekcji: cmd /c C:\Users\matma\Documents\C
 
 M06 · 4 szablony dysp i dziedziczenie struktury list, 2 arkusze USS
 Następny krok: Get-Content game/Assets/_Project/Gameplay/FuelQuote.cs
+
+M06 · Model kabiny, wyceny, naciski osi i wiązania M06
+Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM06
