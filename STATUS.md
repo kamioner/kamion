@@ -7820,3 +7820,5 @@ R318. Izolacja 7/7 ścieżek prywatnych. Raport i dowody gotowe.
 Następnie: Get-Content artifacts/codex-backlog-r318-s25/WYNIKI.md
 B-630: HEAD 8cfcb26a5 zawiera 625905a21. Odczyt zasad i HUD. Kafel poza DesktopStrip.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g25-ostrzezenia-s25
+B-630: test PlayMode jednego HUD i obu skórek, zapis par i tła pod literami. Oczekiwanie FIFO heavy.
+Dalej pod slotem: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
