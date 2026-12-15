@@ -7698,3 +7698,7 @@ Dalej: `pwsh scripts/test.ps1 -Platform PlayMode -Filter Skin`
 ## D105 · codex-ui-wiernosc-s25
 Kadrowanie po bryłach fizyki, najbliższy załadunek, warianty map i kontrola wyboru
 Dalej: `pwsh scripts/test.ps1 -Platform PlayMode -Filter Skin`
+
+## D105 · codex-ui-wiernosc-s25
+Weryfikacja 10 PlayMode i 1 EditMode, sześć par PNG, opis kontraktów
+Dalej: `git diff --check 29b0da1d5 HEAD`
