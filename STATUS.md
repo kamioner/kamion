@@ -7752,3 +7752,5 @@ Następny krok — Get-Content artifacts/codex-game-triage22-s25/WYNIKI.md
 ## ADR 0470 • podlaskie-065-100
 Staging prep3 15 plików SHA, prywatne osm i gugik, odłączono derived. Produkty w artifacts/tile-podlaskie-065-100-s25.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-065-100
+Ingest potwierdził indeks offline i lokalny PBF.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-065-100 --offline-index --output-root artifacts/tile-podlaskie-065-100-s25
