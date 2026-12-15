@@ -7782,3 +7782,5 @@ Sprawdzono B-320 i B-322. Wspólny katalog wystarczy dla obu, NavStreamFollower 
 Następny krok: git diff -- game/Assets/_Project/Gameplay/CompanyProfile.cs
 B-324: CompanyProfile.Store przełącza trzy usługi przez GUID, zapisuje wybór atomowo i odtwarza go przy starcie.
 Następny krok: Get-Content game/Assets/_Project/Tests/EditMode/Wave16DeliveryRecoveryTests.cs
+B-324: dodano 2 testy EditMode, wspólny klucz paragonu i powrót po restarcie.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
