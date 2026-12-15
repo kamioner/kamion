@@ -7678,3 +7678,5 @@ Sprawdzone zasady i tor AmbientAudio. Brak stref, bazą będzie niezmieniony PCM
 Następnie `Get-Content game/Assets/_Project/Audio/AmbientAudio.cs` i podłączenie filtra.
 Filtr słuchacza ma trzy odbicia i wspólny limit dla stref. BindUnderpasses przyjmuje wygenerowane objętości.
 Następnie `git diff --check` i próba dwóch poziomów w PlayMode.
+Makieta WORKING_VALUE i zapis WAV/CSV w teście. Dwa poziomy po 81 bloków.
+Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g21-wiadukt-s25` po PHONE_RUN, budżety i PlayMode.
