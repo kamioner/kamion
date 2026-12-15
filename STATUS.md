@@ -7745,3 +7745,5 @@ Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/ka
 ### ADR 0524 Jedwabne — Świat i ograniczenia DW668 Następnie wgpy.cmd scripts/export-route.py --region podlaskie-072-105
 
 ### ADR 0524 Jedwabne — Eksport 154 punkty, 308 m, zero przeszkód i luk Następnie Get-Content artifacts/tile-podlaskie-072-105-s25/route_obstacles.json
+
+### ADR 0524 Jedwabne — Odbiór GIS warunkowy, krawężnik N–W i szwy do kontroli w playerze Następnie Get-Content artifacts/tile-podlaskie-072-105-s25/WYNIKI.md
