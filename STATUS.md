@@ -7729,3 +7729,5 @@ podlaskie-093-061 ADR 0501 — QA GIS i szew S, player oczekuje na uzgodnienie
 Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-093-061-s25/WYNIKI.md'
 
 M10 · Model i adaptery usług. Dalej `rg M10 docs/design/UI-KONTRAKTY.txt`
+
+M10 · Widoki obu skórek, kontrakt i fokus. Dalej `pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM10`

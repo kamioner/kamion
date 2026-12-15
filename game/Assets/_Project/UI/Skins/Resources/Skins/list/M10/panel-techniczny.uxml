@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:VisualElement class="sheet m10">
+    <ui:Label text="Panel techniczny" class="heading"/>
+    <ui:VisualElement class="entry">
+      <ui:Label class="key" text="Telemetria"/>
+      <ui:Label name="data-telemetria" class="value"/>
+    </ui:VisualElement>
+    <ui:VisualElement class="entry">
+      <ui:Label class="key" text="Scenariusz"/>
+      <ui:Label name="data-scenariusz" class="value"/>
+    </ui:VisualElement>
+    <ui:Label name="status"/>
+    <ui:Button name="action-przelacz-nakładke" class="primary" text="Przełącz nakładkę"/>
+    <ui:Button name="back" text="Wróć"/>
+  </ui:VisualElement>
+</ui:UXML>

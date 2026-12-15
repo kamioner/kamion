@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:VisualElement class="sheet m10">
+    <ui:Label text="Przyjęcie" class="heading"/>
+    <ui:VisualElement class="entry">
+      <ui:Label class="key" text="Warunki"/>
+      <ui:Label name="data-warunki" class="value"/>
+    </ui:VisualElement>
+    <ui:VisualElement class="entry">
+      <ui:Label class="key" text="Miejsce"/>
+      <ui:Label name="data-miejsce" class="value"/>
+    </ui:VisualElement>
+    <ui:Label name="status"/>
+    <ui:Button name="action-przyjmij" class="primary" text="Przyjmij"/>
+    <ui:Button name="action-wroc" text="Wróć"/>
+  </ui:VisualElement>
+</ui:UXML>

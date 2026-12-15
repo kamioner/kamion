@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:VisualElement class="sheet m10">
+    <ui:Label text="Sprzęg" class="heading"/>
+    <ui:VisualElement class="entry">
+      <ui:Label class="key" text="ID"/>
+      <ui:Label name="data-id" class="value"/>
+    </ui:VisualElement>
+    <ui:VisualElement class="entry">
+      <ui:Label class="key" text="Zatrzask"/>
+      <ui:Label name="data-zatrzask" class="value"/>
+    </ui:VisualElement>
+    <ui:Label name="status"/>
+    <ui:Button name="action-polacz" class="primary" text="Połącz"/>
+    <ui:Button name="action-sprawdz" text="Sprawdź"/>
+    <ui:Button name="back" text="Wróć"/>
+  </ui:VisualElement>
+</ui:UXML>
