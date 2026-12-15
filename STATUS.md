@@ -7759,3 +7759,4 @@ Rejestr i coverage 4+4 obecne. Brak 11 plików lokalnie, derived to junction. Do
 0468 · ADR i raport częściowy C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-064-098-s25/WYNIKI.md. -CheckOnly nie znajduje lokalnego cache prep3. Po dostarczeniu wejść i potwierdzeniu prywatnych zapisów — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-064-098 -DetachDerived
  
 ## tile-podlaskie-064-099-s25 ADR 0467 — staging prywatny, 12 SHA OK, generated brak. Dalej: wgpy.cmd -B tools/worldgen/build_region.py --region podlaskie-064-099 --offline-index
+0467 build_region offline 107,43 s, 885 krawędzi, Z 105,97. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-064-099-s25
