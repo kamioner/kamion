@@ -1,0 +1,42 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108, EPSG:2180. QA framing WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "dw690-179939428",
+      "pos_en": [
+        -1015.51,
+        69.53
+      ],
+      "heading_deg": 121.87,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "dw690-179939428"
+    },
+    {
+      "id": "dw681-97647694",
+      "pos_en": [
+        1015.91,
+        608.41
+      ],
+      "heading_deg": 234.04,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "dw681-97647694"
+    },
+    {
+      "id": "dw690-97650055",
+      "pos_en": [
+        -62.3,
+        -1017.65
+      ],
+      "heading_deg": 309.41,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "dw690-97650055"
+    }
+  ]
+}
