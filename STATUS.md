@@ -7748,3 +7748,7 @@ Następny krok — Get-Content docs/11_DECYZJE_WLASCICIELA.md -Tail 16
 
 Fala 22 · 80 rozłącznych ścieżek, 62 karty porównawcze, 77 testów GIS zielonych, 30 propozycji S25.
 Następny krok — Get-Content artifacts/codex-game-triage22-s25/WYNIKI.md
+
+## podlaskie-064-100 • ADR 0469
+Staging prywatny, 15 plików SHA, pin 2025
+Następnie: & C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-064-100 --offline-index
