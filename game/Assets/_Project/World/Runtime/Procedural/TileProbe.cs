@@ -85,21 +85,24 @@ namespace TileLab
             slice.Start();
             var steps = new int[1024];
             var offsets = new int[1024];
-            var samples = new List<ushort>(320000);
+            var bytes = new byte[1024*33*33*2];
+            int sampleCount = 0;
             for (int k=0; k<1024; k++)
             {
-                offsets[k] = samples.Count;
+                offsets[k] = sampleCount;
                 steps[k] = input.ReadByte();
                 if (steps[k]!=2 && steps[k]!=8) throw new InvalidDataException("NMT spacing");
                 int w = 64/steps[k]+1;
-                for (int i=0; i<w*w; i++) samples.Add(input.ReadUInt16());
+                if (input.Read(bytes,sampleCount*2,w*w*2)!=w*w*2) throw new EndOfStreamException();
+                sampleCount += w*w;
                 if (Due) { yield return Pause(); slice.Start(); }
             }
             yield return Pause();
             slice.Start();
-            using var cover = profiles ? new NativeArray<byte>(input.ReadBytes(1025*1025),Allocator.Persistent) : default;
+            using var cover = profiles ? new NativeArray<byte>(input.ReadBytes(sampleCount),Allocator.Persistent) : default;
             if (Due) { yield return Pause(); slice.Start(); }
-            using var src = new NativeArray<ushort>(samples.ToArray(),Allocator.Persistent);
+            using var src = new NativeArray<ushort>(sampleCount,Allocator.Persistent,NativeArrayOptions.UninitializedMemory);
+            NativeArray<byte>.Copy(bytes,0,src.Reinterpret<byte>(2),0,sampleCount*2);
             using var nativeSteps = new NativeArray<int>(steps,Allocator.Persistent);
             using var nativeOffsets = new NativeArray<int>(offsets,Allocator.Persistent);
             var grid = new TerrainJobs.Grid {

@@ -1,4 +1,4 @@
-"""Offline KTL1 laboratory variant. KTLQ adds a profile byte per edge and a 1025² cover grid after NMT.
+"""Offline KTL1 laboratory variant. KTLQ adds a profile byte per edge and one cover byte per NMT sample.
 
 Keep the camera tail, centre elevations and object records byte-identical.
 Only the visual grid gets the ditch depression. Never use for wheel contact.
@@ -80,11 +80,15 @@ def upgrade(source, graph, sources):
     tree = cKDTree(np.concatenate(stations)) if stations else None
     ends = cKDTree(np.concatenate([s[[0, -1]] for s in stations])) if stations else None
     changed = 0
+    cover = np.frombuffer(ground_mask(graph, sources), np.uint8).reshape(1025, 1025)
+    masks = bytearray()
     for patch in range(1024):
         step = source[offset]
         if step not in (2, 8):
             raise ValueError("bad NMT spacing")
         size = (64 // step + 1)**2
+        row, col = divmod(patch, 32)
+        masks.extend(cover[row*32:row*32+33:step//2, col*32:col*32+33:step//2].tobytes())
         heights = np.frombuffer(source, "<u2", size, offset + 1)
         if tree and step == 2:
             y, x = np.mgrid[0:65:step, 0:65:step].reshape(2, -1)
@@ -98,7 +102,7 @@ def upgrade(source, graph, sources):
         out.append(step)
         out.extend(heights.tobytes())
         offset += 1 + 2 * size
-    out.extend(ground_mask(graph, sources))
+    out.extend(masks)
     out.extend(source[offset:])
     return out, len(stations), changed
 

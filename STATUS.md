@@ -7808,3 +7808,7 @@ Następny krok — pwsh artifacts/quality.ps1
 ### codex-ktl-jakosc-s25
 Maska BDOT dla WorldPBR i przerywana oś DK65, 1871633 B
 Następny krok — pwsh artifacts/quality.ps1
+
+### codex-ktl-jakosc-s25
+Maska współdzieli indeksy NMT, 1128736 B, zgodne 24767 powtórzonych próbek
+Następny krok — pwsh artifacts/quality.ps1

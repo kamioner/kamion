@@ -34,7 +34,9 @@ namespace TileLab
 
             // At a shared edge sample the denser owner. Bilinear queries are
             // only used for the normal stencil between stored samples.
-            public float Height(int x, int z)
+            public float Height(int x, int z) => Height(x,z,out _);
+
+            public float Height(int x, int z, out int sample)
             {
                 int s = Size;
                 int col = Math.Min(x/s, columns-1), row = Math.Min(z/s, rows-1);
@@ -44,7 +46,7 @@ namespace TileLab
                 if (x == 0 && col > 0 && steps[p-1] < steps[p]) { p--; x = s; }
                 if (z == 0 && row > 0 && steps[p-columns] < steps[p]) { p -= columns; z = s; }
                 int d = steps[p], w = s/d+1;
-                int k = offsets[p]+z/d*w+x/d;
+                int k = sample = offsets[p]+z/d*w+x/d;
                 if (x%d == 0 && z%d == 0) return samples[k]*0.01f;
                 int right = x == s ? 0 : 1, down = z == s ? 0 : w;
                 float u = (x%d)/(float)d, v = (z%d)/(float)d;
@@ -76,7 +78,7 @@ namespace TileLab
                 throw new ArgumentOutOfRangeException(nameof(count));
 
             if (cover.IsCreated && (grid.columns != 32 || grid.rows != 32 || grid.unitsPerMetre != 1
-                || cover.Length != 1025*1025))
+                || cover.Length != grid.samples.Length))
                 throw new ArgumentException("KTLQ cover requires a 2048 m tile");
 
             int vertices = 0, indices = 0;
@@ -140,12 +142,12 @@ namespace TileLab
                 float scale = grid.unitsPerMetre;
                 float dx = (grid.Height(l,z)-grid.Height(r,z))*scale/(r-l);
                 float dz = (grid.Height(x,b)-grid.Height(x,t))*scale/(b-t);
-                var pos = grid.northWest + new Vector3(x/scale,grid.Height(x,z),-z/scale);
+                var pos = grid.northWest + new Vector3(x/scale,grid.Height(x,z,out int sample),-z/scale);
                 low = vertexCount == 0 ? pos : Vector3.Min(low,pos);
                 high = vertexCount == 0 ? pos : Vector3.Max(high,pos);
                 vertices[vertexCount] = new Vertex {
                     position = pos, normal = new Vector3(dx,1,dz).normalized,
-                    masks = hasCover ? DecodeMask(cover[(z/2)*1025+x/2]) : new Color32(255,0,100,0),
+                    masks = hasCover ? DecodeMask(cover[sample]) : new Color32(255,0,100,0),
                     uv = new Vector2(pos.x,pos.z)*(hasCover ? 1f : .2f)
                 };
                 return vertexCount++;
