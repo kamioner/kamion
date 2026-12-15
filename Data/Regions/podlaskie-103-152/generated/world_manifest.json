@@ -1381,9 +1381,9 @@
    ],
    "id": "1_6",
    "instances": {
-    "count": 213,
+    "count": 214,
     "file": "Data/raw/derived/podlaskie-103-152/world/instances_1_6.json",
-    "sha256": "d16e7dc8abc7b2f0e9506e9ee51aeb71c5b1db02cec26814ea206537724d8006"
+    "sha256": "7fa51d823318200627f9c31081e2cb26ca0bf67ef2877f1290c4dca38ac30d46"
    },
    "low": {
     "bytes": 1457176,
@@ -4437,9 +4437,9 @@
    "forest_cells": [],
    "id": "4_6",
    "instances": {
-    "count": 152,
+    "count": 156,
     "file": "Data/raw/derived/podlaskie-103-152/world/instances_4_6.json",
-    "sha256": "0adba77d66d0593a9888f1b30075fab1648ccf9edf7e841aa023ff66e97af60e"
+    "sha256": "77af781457763b94c2fba2abb520852c30dd681d88fc4aaa56e1209fd1f38868"
    },
    "low": {
     "bytes": 7810368,
@@ -5662,9 +5662,9 @@
    ],
    "id": "5_6",
    "instances": {
-    "count": 797,
+    "count": 798,
     "file": "Data/raw/derived/podlaskie-103-152/world/instances_5_6.json",
-    "sha256": "58e96151de2ecfd45ac005277436eb4dcff61be4203cbf368c2f0151d06f9383"
+    "sha256": "701d0218a879cbcbb1b84a89cd4baa63bf757af7b1ae40c992d4c6b04a31152c"
    },
    "low": {
     "bytes": 8576496,
@@ -7528,9 +7528,9 @@
    "forest_cells": [],
    "id": "7_5",
    "instances": {
-    "count": 68,
+    "count": 61,
     "file": "Data/raw/derived/podlaskie-103-152/world/instances_7_5.json",
-    "sha256": "30712a0cbe151b5d35f749dffc170cb6cd4bb10c02803fd7ebadc9cfa962a704"
+    "sha256": "aa974800f5a70400a4ff19fafe2b9008febc367eb55ccab17ad7cac164632f14"
    },
    "low": {
     "bytes": 1227272,
@@ -7604,9 +7604,9 @@
    "forest_cells": [],
    "id": "7_6",
    "instances": {
-    "count": 48,
+    "count": 45,
     "file": "Data/raw/derived/podlaskie-103-152/world/instances_7_6.json",
-    "sha256": "42d5348906d3c9137b3943532792893e75c876511f70f55f393827a2a5e6d471"
+    "sha256": "9e66ebfb25d70e944ee82aabcf7d0134db5f0d044a14faa617453aec478669db"
    },
    "low": {
     "bytes": 929276,
@@ -7714,7 +7714,7 @@
  ],
  "far_field": {
   "High": {
-   "bytes": 3603596,
+   "bytes": 3578636,
    "file": "Data/raw/derived/podlaskie-103-152/world/far_field.glb",
    "power_lod": {
     "pylons": 7,
@@ -7724,12 +7724,12 @@
    "sectors": {
     "far_east": {
      "by_material": {
-      "far_field_buildings": 2916,
+      "far_field_buildings": 2676,
       "forest_edge_mixed_far_atlas": 4552
      },
      "submeshes": 2,
-     "triangles": 7468,
-     "vertices": 13068
+     "triangles": 7228,
+     "vertices": 12578
     },
     "far_north": {
      "by_material": {
@@ -7759,7 +7759,7 @@
      "vertices": 16377
     }
    },
-   "sha256": "b58e4266b04bde596cbd8e1cedd5d470edb586f0812d0da6f3890bc485854427",
+   "sha256": "44d9159a16f3127101c501e06fb60b4f192940f3c4a9f6260eafa6e51d3118e6",
    "skyline": {
     "landmark_stack_proxies": [],
     "min_building_h_m": 24.0,
@@ -7768,11 +7768,11 @@
     "submeshes": 0,
     "triangles": 0
    },
-   "total_triangles": 49279,
-   "total_vertices": 78203
+   "total_triangles": 49039,
+   "total_vertices": 77713
   },
   "Low": {
-   "bytes": 230088,
+   "bytes": 228684,
    "file": "Data/raw/derived/podlaskie-103-152/world/far_field.low.glb",
    "power_lod": {
     "pylons": 6,
@@ -7782,12 +7782,12 @@
    "sectors": {
     "far_east": {
      "by_material": {
-      "far_field_buildings": 173,
+      "far_field_buildings": 155,
       "forest_edge_mixed_far_atlas": 306
      },
      "submeshes": 2,
-     "triangles": 479,
-     "vertices": 801
+     "triangles": 461,
+     "vertices": 765
     },
     "far_north": {
      "by_material": {
@@ -7817,7 +7817,7 @@
      "vertices": 1301
     }
    },
-   "sha256": "3c79bb7e858fdfb65126680c2fe7c3881a2583b6502dc324741adbc9e54ab557",
+   "sha256": "c0b696830b3a7c96c344e9e0c810d75222c4fb412c25a254018fe8fabaac015a",
    "skyline": {
     "landmark_stack_proxies": [],
     "min_building_h_m": 24.0,
@@ -7826,8 +7826,8 @@
     "submeshes": 0,
     "triangles": 0
    },
-   "total_triangles": 3903,
-   "total_vertices": 5891
+   "total_triangles": 3885,
+   "total_vertices": 5855
   }
  },
  "field_crops": {

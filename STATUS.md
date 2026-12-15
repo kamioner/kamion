@@ -7721,3 +7721,6 @@ Następny krok — & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgp
 
 podlaskie-103-152 • Kontrola W–E kolizja krawężnika na 576–588 m, wybrano E–W bez kolizji
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-152-s25
+
+podlaskie-103-152 • Przebudowa E–W i eksport 2352 m, 1177 punktów
+Następny krok — & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-103-152 --out artifacts/tile-podlaskie-103-152-s25/route_obstacles.json
