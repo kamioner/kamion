@@ -7687,3 +7687,6 @@ Dalej — wgpy.cmd audit.py
 
 ### podlaskie-111-115 • DK19 S-N, 5 kamer i 6 kontroli, S19 access=no
 Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-111-115-s25
+
+### podlaskie-111-115 • world i export OK, 1266 próbek DK19, GLB w stagingu
+Dalej — wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-111-115
