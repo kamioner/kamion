@@ -7678,3 +7678,5 @@ Lider — `Get-Content artifacts/codex-game-triage21-s25/WYNIKI.md -Encoding utf
 Następnie: dotnet test tools/nav-runner/Tests --filter FullyQualifiedName~Region_ManyPairs
 Runner .NET z tymczasową atrapą interfejsu serializacji i tekstów UI potwierdził 124/133. Import WorldC High Win64 OK, 64 chunki.
 Następnie: pwsh scripts/visual-qa.ps1 -Scene WorldC_High -Tier High -Pc -BuildTarget Win64 -Lighting clear -Cameras dk8_dk19_exit
+Kontrola 56669ba9a^ 123/126, trzy identyczne NoPath, trasa C → Maczka → Kleeberga → Knyszyńska 4/4 bez fallbacku. Runner liczy rdzeń po drogach legalnych dla tranzytu i sprawdza zakaz tranzytu przez dojazd do celu.
+Następnie: dotnet test tools/nav-runner/Tests --filter FullyQualifiedName~NavRoutingTests
