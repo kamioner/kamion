@@ -7768,3 +7768,7 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd t
 ## podlaskie-064-100 • ADR 0469
 QA 75 zaliczonych, 2 pominięte, szwy S 21 i E 4 zgodne, dwa ostrzeżenia zamknięć
 Następnie: Get-Content artifacts/tile-podlaskie-064-100-s25/closures.log
+
+## podlaskie-064-100 • ADR 0469
+ADR 0469, GIS gotowy, odbiór Win64 oczekuje
+Następnie: Test-Path C:\Users\matma\Documents\Claude\kamion/artifacts/locks/PHONE_RUN
