@@ -7767,3 +7767,6 @@ Dalej po przydziale heavy w artifacts/tile-podlaskie-089-151-s25/cache : & 'C:/U
 
 0473 check-route OK W-E 35 i E-W 30 węzłów. Heavy zwolniony.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-089-151-s25
+
+0473 świat 2809,46 s, eksport OK, slot zwolniony. 64+64 chunki w prywatnym stagingu, 0 kolizji, 3 próbki bez nawierzchni. Korekta: pliku route_links brakowało tylko dla obstacles. closures zwraca 1 dla pary na E.
+Dalej: Set-Location artifacts/tile-podlaskie-089-151-s25/cache; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' ../inspect_qa.py
