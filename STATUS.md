@@ -7770,3 +7770,5 @@ B-615 | 4 harmonogramy, 1050 ticków, CSV i kontrola przesunięcia o tick (WORKI
 Następny krok: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
 B-615 | Budżety GIS 77/77 zielone przez wgpy.cmd.
 Następny krok po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g23-ruszanie-s25
+B-615 | PlayMode B-615 2/2, odniesienie 2/2, pełny zestaw 34 błędy. CSV 12600 próbek, start ID 2/1/0 w 800/801/802 we wszystkich próbach. Slot zwolniony.
+Następny krok lidera: git show d4502420f -- game/Assets/_Project/Tests/PlayMode/Wave23B615Tests.cs
