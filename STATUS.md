@@ -7715,3 +7715,6 @@ Dalej: $rid='podlaskie-093-061'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heav
 
 podlaskie-093-061 ADR 0501 — Budżety 75 zaliczonych, 2 pominięte
 Dalej: $rid='podlaskie-093-061'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-093-061-s25
+
+podlaskie-093-061 ADR 0501 — ADR 0501, zgodne 2 portale południowe i audyt OSM
+Dalej: $rid='podlaskie-093-061'; Get-Content artifacts/tile-podlaskie-093-061-s25/slot.log -Tail 1
