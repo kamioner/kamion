@@ -76,3 +76,7 @@ Wolne bajty według before.csv. Pomiar na żywo, GB dziesiętne, bez linków i j
 | C impostor-rebake-s24 | 0.9193 | 0 |
 | C klattow-s24 | 0.9047 | 0 |
 | C odbior-bialystok-zawady-zachod-s25 | 0.8911 | 0 |
+
+## Usunięte worktree
+
+- E codex-game-triage23-s25 • 5 632 583 802 B. Exit 0, czysty Git, przodek main, DryRun i rmwt.ps1. Zachowano gałąź. Prune z --expire=never ze względu na równoległe zmiany wpisów chronionych kafli.
