@@ -7755,3 +7755,5 @@ Ingest Wizna exit 1, accepted offline index (ingest.log).
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-075-101 --offline-index
 Wizna build_region 50,79 s, 73 węzły, 86 krawędzi, 777 budynków, Z 121,53 m, 0 luk.
 Dalej: Get-Content Data/Regions/podlaskie-075-101/roads.graph.json -Raw | ConvertFrom-Json
+DK64 W–E i E–W po 11 węzłów, 10 kamer, 5 punktów. Wlot W roboczy.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-075-101-s25
