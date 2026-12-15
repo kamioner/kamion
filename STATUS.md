@@ -7633,3 +7633,6 @@ Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-build12-petla
 
 S25 | Obejrzano before-clear/route-s0147.png. Pierwszy render 22:58–02:25. Przygotowano jedną sesję importu.
 Dalej po overcast: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-build12-petla2-s25/run12-batch.ps1 import
+
+S25 | Obejrzano oba PNG High route-s0147 przed importem. Staging czysty, heavy zwolniony.
+Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-build12-petla2-s25/run12-batch.ps1 import
