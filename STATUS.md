@@ -7711,3 +7711,4 @@ check-route OK W-E 20, E-W 18. Następnie pod heavy: wgpy.cmd tools/worldgen/roa
 Świat i eksport 1074 pkt w prywatnym stagingu, 75 passed 2 skipped. Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-080-086 --out C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-080-086-s25/route_obstacles.json
 E-W 0 braków, W-E 13. Wybrano E-W. OSM default poza polem. Dalej pod heavy w stagingu: wgpy.cmd world0513.py --region podlaskie-080-086 --context --refresh-restrictions
 Wymuszono ponowny odczyt przez Git po zamianie końców o identycznym rozmiarze i czasie pliku. Dalej: git show HEAD:Data/Regions/podlaskie-080-086/route_endpoints.json
+Druga budowa 255 punktów, 231 linii, E-W 0 przeszkód i braków. SHA 128/128. 10 JSON w Git z prywatnego stagingu, lokalnie skip-worktree tylko dla tych nowych plików (zakaz zapisu do generated). Dalej: git ls-tree -r HEAD -- Data/Regions/podlaskie-080-086
