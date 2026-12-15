@@ -7720,3 +7720,7 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd s
 ### podlaskie-087-112 • ADR 0503
 Eksport 1293 pkt, szwy N 3 braki service, E OK, 0 kolizji.
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-087-112 --out artifacts/tile-podlaskie-087-112-s25/junctions
+
+### podlaskie-087-112 • ADR 0503
+Filtr 3 wjazdów driveway na szwie N wg OSM i grafu Moniek.
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-087-112 --context --refresh-restrictions
