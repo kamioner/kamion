@@ -1,0 +1,216 @@
+{
+  "appearance_policy": {
+    "classification": "declared function; height alone does not imply an energy plant",
+    "closed_roofs_all_tiers": true,
+    "industrial_panel_min_height_m": 12.0,
+    "not_measured": [
+      "wall_colour",
+      "cladding_modules",
+      "glazing_band",
+      "roof_fascia"
+    ],
+    "panel_alpha": 0.25,
+    "panel_ribbon_alpha": 0.65,
+    "schema": "far-field-appearance/2",
+    "source_hall_counts": {
+      "energy": 0,
+      "industrial": 25,
+      "other": 223
+    },
+    "source_panel_hall_count": 0,
+    "status": "WORKING_VALUE",
+    "windowless_roof_fascia_all_tiers": true
+  },
+  "boundary_exclusions": {
+    "bdot_rectangle": 0,
+    "bdot_source": 188,
+    "osm_rectangle": 0,
+    "osm_source": 0
+  },
+  "building_height_sources": {
+    "WORKING_VALUE-bdot-storeys-typology": 25,
+    "WORKING_VALUE-osm-storeys-typology": 424,
+    "gugik-lod1-measuredHeight": 482
+  },
+  "feature_counts": {
+    "buildings": 931,
+    "buildings_by_typology": {
+      "block": 0,
+      "hall": 248,
+      "house": 55,
+      "office": 628
+    },
+    "chimneys": 0,
+    "forest_polygons": 505,
+    "power_lines": 45,
+    "pylons": 1
+  },
+  "forest_chm_ring": {
+    "chm_share": 0.0,
+    "chm_tiles": [],
+    "chm_vertices": 0,
+    "total_curtain_vertices": 7328
+  },
+  "lod1_height_audit": {
+    "buildings": 59488,
+    "conflicting_ids": 0,
+    "duplicate_records": 0,
+    "invalid_or_missing": 0,
+    "members": 416,
+    "usable_ids": 59488
+  },
+  "power_plan": {
+    "dropped_towers_off_hv_lines": {},
+    "lines": 45,
+    "lines_hv_bdot": 0,
+    "lines_hv_osm": 0,
+    "lines_not_hv": 45,
+    "masts": 1,
+    "mv_lines_near": 3,
+    "mv_poles": 19,
+    "mv_seam_supports": 2,
+    "mv_spans": 18,
+    "osm_hv_duplicates_of_bdot": 0,
+    "osm_untagged_dropped": 0,
+    "pylons": 0,
+    "pylons_dropped_unwired": 0,
+    "pylons_mapped": 0,
+    "pylons_rule": 0,
+    "seam_supports": 0,
+    "spans": 0,
+    "unwired_power_pylons": 0
+  },
+  "region": "podlaskie-097-118",
+  "schema": "truck-sim-pl/far-field-qa/1",
+  "streaming_building_policy": {
+    "check_source_and_compressed_footprint": true,
+    "excluded_buildings": 357,
+    "inputs_sha256": {
+      "tools/worldgen/regions.py": "211d65786e1f1f01b29ead2c3bb6f6228c7b60896faea99ae911d55567493347"
+    },
+    "reserve_all_registered_tiles": true,
+    "retained_buildings": 574,
+    "route_clearance_m": 400.0,
+    "schema": "far-field-building-ownership/1",
+    "source_buildings": 931,
+    "status": "WORKING_VALUE"
+  },
+  "tiers": {
+    "High": {
+      "bytes": 2581796,
+      "file": "Data/raw/derived/podlaskie-097-118/world/far_field.glb",
+      "power_lod": {
+        "pylons": 0,
+        "spans": 0,
+        "unwired_power_pylons": 0
+      },
+      "sectors": {
+        "far_east": {
+          "by_material": {
+            "far_field_buildings": 2172,
+            "forest_edge_mixed_far_atlas": 13392
+          },
+          "submeshes": 2,
+          "triangles": 15564,
+          "vertices": 25382
+        },
+        "far_north": {
+          "by_material": {
+            "far_field_buildings": 1076,
+            "forest_edge_mixed_far_atlas": 9376
+          },
+          "submeshes": 2,
+          "triangles": 10452,
+          "vertices": 16418
+        },
+        "far_south": {
+          "by_material": {
+            "far_field_buildings": 793,
+            "forest_edge_mixed_far_atlas": 6946
+          },
+          "submeshes": 2,
+          "triangles": 7739,
+          "vertices": 11713
+        },
+        "far_west": {
+          "by_material": {
+            "far_field_buildings": 444,
+            "forest_edge_mixed_far_atlas": 1804
+          },
+          "submeshes": 2,
+          "triangles": 2248,
+          "vertices": 3538
+        }
+      },
+      "sha256": "f49244a8f2d24402064d7da928612df8e7ce66e225d5b6e79e86a8f6a4ef02da",
+      "skyline": {
+        "landmark_stack_proxies": [],
+        "min_building_h_m": 24.0,
+        "min_chimney_h_m": 40.0,
+        "node": "far_skyline",
+        "submeshes": 0,
+        "triangles": 0
+      },
+      "total_triangles": 36003,
+      "total_vertices": 57051
+    },
+    "Low": {
+      "bytes": 207744,
+      "file": "Data/raw/derived/podlaskie-097-118/world/far_field.low.glb",
+      "power_lod": {
+        "pylons": 0,
+        "spans": 0,
+        "unwired_power_pylons": 0
+      },
+      "sectors": {
+        "far_east": {
+          "by_material": {
+            "far_field_buildings": 286,
+            "forest_edge_mixed_far_atlas": 1120
+          },
+          "submeshes": 2,
+          "triangles": 1406,
+          "vertices": 2130
+        },
+        "far_north": {
+          "by_material": {
+            "far_field_buildings": 348,
+            "forest_edge_mixed_far_atlas": 802
+          },
+          "submeshes": 2,
+          "triangles": 1150,
+          "vertices": 1798
+        },
+        "far_south": {
+          "by_material": {
+            "far_field_buildings": 70,
+            "forest_edge_mixed_far_atlas": 676
+          },
+          "submeshes": 2,
+          "triangles": 746,
+          "vertices": 1108
+        },
+        "far_west": {
+          "by_material": {
+            "far_field_buildings": 16,
+            "forest_edge_mixed_far_atlas": 190
+          },
+          "submeshes": 2,
+          "triangles": 206,
+          "vertices": 288
+        }
+      },
+      "sha256": "5bfa89547a50fd505e576e6b25afeb46e7c7aeedc252a1903d363f82d30d4cb1",
+      "skyline": {
+        "landmark_stack_proxies": [],
+        "min_building_h_m": 24.0,
+        "min_chimney_h_m": 40.0,
+        "node": "far_skyline",
+        "submeshes": 0,
+        "triangles": 0
+      },
+      "total_triangles": 3508,
+      "total_vertices": 5324
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0463, parametry WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "p097118-south",
+      "pos_en": [
+        178,
+        -1004
+      ],
+      "heading_deg": 188,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK8 do 097-117"
+    },
+    {
+      "id": "p097118-north",
+      "pos_en": [
+        66,
+        1004
+      ],
+      "heading_deg": 354,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK8 do 097-119"
+    },
+    {
+      "id": "p097118-bridge",
+      "pos_en": [
+        216,
+        -442
+      ],
+      "heading_deg": 355,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK8 obiekt mostowy"
+    },
+    {
+      "id": "p097118-west",
+      "pos_en": [
+        -246,
+        604
+      ],
+      "heading_deg": 0,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Wlot service do tertiary"
+    },
+    {
+      "id": "p097118-east",
+      "pos_en": [
+        726,
+        331
+      ],
+      "heading_deg": 90,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Rozgałęzienie dojazdów wschodnich"
+    },
+    {
+      "id": "p097118-sw",
+      "pos_en": [
+        -368,
+        -974
+      ],
+      "heading_deg": 180,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Wlot przy szwie S"
+    },
+    {
+      "id": "p097118-ne",
+      "pos_en": [
+        783,
+        874
+      ],
+      "heading_deg": 270,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Wlot do unclassified"
+    },
+    {
+      "id": "p097118-wysokie",
+      "note": "Wysokie, przystanek OT_OIKM_P przy way 337077040",
+      "pos_en": [
+        -322,
+        -360
+      ],
+      "heading_deg": 335,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0
+    }
+  ]
+}
