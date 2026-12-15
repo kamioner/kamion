@@ -1,0 +1,42 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM 261108, framing WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dw670_w",
+      "pos_en": [
+        -1002.039,
+        296.352
+      ],
+      "heading_deg": 66.21,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "From W"
+    },
+    {
+      "id": "dw673_s",
+      "pos_en": [
+        228.624,
+        -1004.496
+      ],
+      "heading_deg": 324.87,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "From S"
+    },
+    {
+      "id": "dw673_n",
+      "pos_en": [
+        271.211,
+        1010.731
+      ],
+      "heading_deg": 236.43,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "From N"
+    }
+  ]
+}
