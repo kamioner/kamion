@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m16">
+        <ui:ScrollView>
+            <ui:Label class="section" text="SESJA" />
+            <ui:Label class="title" text="Sieć" />
+            <ui:Label name="data-polaczenie" class="value" />
+            <ui:Label name="data-uczestnicy" class="detail" />
+        </ui:ScrollView>
+        <ui:VisualElement class="actions">
+            <ui:Button name="action-dolacz" text="Dołącz" class="primary" />
+            <ui:Button name="action-wyjdz" text="Wyjdź" class="secondary" />
+            <ui:Button name="back" text="Wróć" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

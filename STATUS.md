@@ -7767,3 +7767,6 @@ Fala 23 · 30 rozłącznych ścieżek, 62 dokumenty porównawcze, 11 zgodnych ko
 
 M16 · Model czterech ekranów i przecięcie zwrotów z TripIds
 Dalej: $ Get-Content docs/design/UI-KONTRAKTY.txt
+
+M16 · Osiem szablonów i kontrakt dziedziczenia
+Dalej: $ Get-Content game/Assets/_Project/UI/Skins/Modules/M16/M16Contract.cs

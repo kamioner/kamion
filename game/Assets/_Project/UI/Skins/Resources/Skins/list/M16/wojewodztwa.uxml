@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m16">
+        <ui:ScrollView>
+            <ui:Label class="section" text="ROZSZERZENIA" />
+            <ui:Label class="title" text="Województwa" />
+            <ui:Label name="data-regiony" class="detail" />
+            <ui:VisualElement name="choices" />
+            <ui:Label name="data-dostep" class="value" />
+        </ui:ScrollView>
+        <ui:VisualElement class="actions">
+            <ui:Button name="action-wybierz-na-mapie" text="Wybierz na mapie" class="primary" />
+            <ui:Button name="back" text="Wróć" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
