@@ -7707,3 +7707,6 @@ Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd'
 
 podlaskie-094-098 • build_region --offline-index 67,84 s, 100 węzłów i 100 krawędzi, 234 budynki, Z 129,86 m. Ingest skierował na offline (kod 1).
 Następnie: Get-Content Data/Regions/podlaskie-094-098/roads.graph.json -Raw | ConvertFrom-Json
+
+podlaskie-094-098 • Kościukowska–Piaskowa 1618,542 m, 3 kadry orto sprawdzone, 10 kamer. B-18 8 t poza kaflem na N, kierunek backward do kontroli w 094-099.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-094-098-s25
