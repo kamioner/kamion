@@ -7766,3 +7766,5 @@ Fala 23 · 10 kart S25 na bf34e0957. Dalej sprawdź zapis komendą: Select-Strin
 Fala 23 · 30 rozłącznych ścieżek, 62 dokumenty porównawcze, 11 zgodnych kopii. Lider: Get-Content artifacts/codex-game-triage23-s25/WYNIKI.md
 B-615 | Przed zmianą 160a35527, bf34e0957 jest przodkiem, trzy pliki odniesienia bez różnic. TrafficColumnTests sprawdza postój i przejazd, bez porównania harmonogramów.
 Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/TrafficColumnTests.cs
+B-615 | 4 harmonogramy, 1050 ticków, CSV i kontrola przesunięcia o tick (WORKING_VALUE).
+Następny krok: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
