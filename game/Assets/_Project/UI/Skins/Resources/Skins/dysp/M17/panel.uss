@@ -17,3 +17,4 @@
 .m17 Button:hover, .m17 Button:focus { border-color: var(--ink); }
 .m17 Button:disabled { background-color: var(--row); color: var(--muted); opacity: 1; }
 .m17 .history { max-height: 208px; }
+.m17 .history .value { width: 100%; }

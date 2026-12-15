@@ -254,6 +254,10 @@ namespace Game.Tests
                     GL.Clear(true, true, Color.clear);
                     RenderTexture.active = old;
                     for (int i = 0; i < 10; i++) yield return null;
+                    var history = root.Q<ScrollView>(className: "history");
+                    if (history != null)
+                        Assert.GreaterOrEqual(history.contentViewport.layout.height + 1,
+                            history.Q<Label>(className: "value").layout.height);
                     var image = new Texture2D(layer.width, layer.height, TextureFormat.RGBA32, false);
                     old = RenderTexture.active;
                     RenderTexture.active = layer;
