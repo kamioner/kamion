@@ -7660,9 +7660,10 @@ Po aktualizacji do e61d7d86b sprawdzono numery 1–160 i 160 unikalnych ID. Żad
 
 ### codex-podlasie-karty3-s25 — Podlasie 81–160 — potwierdzenie testów GIS po wznowieniu
 Ponowny pomiar na 630a7da82 po aktualizacji z main — 77/77 testów GIS zaliczonych w 268,23 s. Liczba kart przed i po tym wznowieniu wynosi 80 w zakresie 81–160. Treść kart bez zmian. Lider — przydziel ADR po przeglądzie `Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md -Encoding utf8`.
-n## 0494 podlaskie-076-124 — 15.12 preflight. Rejestr i 4+4 WFS potwierdzone. Junction derived, brak cache w lokalnym prep3. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-076-124 -CacheRoot ./artifacts/tile-podlaskie-076-124-s25/cache -DetachDerived
+## 0494 podlaskie-076-124 — 15.12 preflight. Rejestr i 4+4 WFS potwierdzone. Junction derived, brak cache w lokalnym prep3. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-076-124 -CacheRoot ./artifacts/tile-podlaskie-076-124-s25/cache -DetachDerived
 - 0494 Prywatny staging 12/12 SHA. Dalej: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-076-124
 - 0494 Ingest wskazał indeks offline, build_region OK, NMT 2025. Dalej: Get-Content Data/Regions/podlaskie-076-124/roads.graph.json
 - 0494 Trasa E do N 35 węzłów, osiem kamer, orto.png. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-076-124-s25
 - 0494 Świat i eksport 2762 m, slot zwolniony. Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-076-124
 - 0494 QA GIS 0 kolizji, zapory N i W kod 1, pytest 75 OK 2 skip. Dalej: Get-Content Data/Regions/podlaskie-076-124/turn_restrictions.json
+- 0494 ADR i raport. Po uzgodnieniu importu lider sprawdza PHONE_RUN i zajmuje slot: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-076-124-s25
