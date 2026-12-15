@@ -7755,3 +7755,7 @@ Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 ## tile-podlaskie-098-115-s25
 Budżety 75 zaliczonych, 2 pominięte
 Następnie: Get-Content artifacts/tile-podlaskie-098-115-s25/tests.log
+
+## tile-podlaskie-098-115-s25
+ADR 0526, 9 przecięć, 64+64 GLB, kontrola OSM i orto
+Następnie: Get-Content docs/adr/0526-region-podlaskie-098-115.md
