@@ -7818,3 +7818,6 @@ R318. Odtworzono B-1031–1034 na czterech plikach, wyniki w pomiar.txt.
 Następnie: Get-Content tests/gis/test_world_roads.py -Head 68
 R318. Izolacja 7/7 ścieżek prywatnych. Raport i dowody gotowe.
 Następnie: Get-Content artifacts/codex-backlog-r318-s25/WYNIKI.md
+
+B-628 · 8cfcb26a5 zawiera 625905a21. MenuBinder odtwarza etykietę z pola error, ClearDraft czyści oba pola i błąd.
+Następnie pod slotem heavy: pwsh scripts/visual-qa.ps1 -Scene Boot -Tier High -Lighting clear
