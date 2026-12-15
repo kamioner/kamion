@@ -7703,3 +7703,4 @@ Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/
 tile-podlaskie-060-112-s25 ADR 0507. Staging 12 SHA OK, odpięte junctiony, brak generated. Dalej wgpy.cmd tools/worldgen/ingest.py --region podlaskie-060-112
 tile-podlaskie-060-112-s25 Ingest rc 1 accepted offline index. Dalej wgpy.cmd tools/worldgen/build_region.py --region podlaskie-060-112 --offline-index --output-root artifacts/tile-podlaskie-060-112-s25/stage
 tile-podlaskie-060-112-s25 Region 135 węzłów 158 krawędzi 910 budynków. Dalej Get-Content Data/Regions/podlaskie-060-112/roads.graph.json
+tile-podlaskie-060-112-s25 DW647 E-S check 13 węzłów, odwrotny w reverse.log, punkty QA. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-060-112-s25
