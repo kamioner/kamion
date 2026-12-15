@@ -7776,3 +7776,5 @@ GIS 77/77. Następny krok po kontroli PHONE_RUN i zajęciu heavy (g23-cena-s25),
 pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 Win64 B-602 6/6, całość 2277 zal., 189 pom., 1 błąd TrailerAxleSyncTests. Raport i XML w artifacts/g23-cena-s25. 11 wygenerowanych .meta poza commitem.
 Lider: git diff 07668c261..codex-g23-cena-s25
+
+tile-podlaskie-103-078-s25 — ADR 0484, SHA 12 wejść OK, staging zatrzymany przez próg 40 GiB na D. Następnie pwsh scripts/stage-podlasie.ps1 -Region podlaskie-103-078 -CacheRoot $cache -DetachDerived
