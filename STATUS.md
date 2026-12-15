@@ -7800,3 +7800,7 @@ Następny krok po udostępnieniu cache prep3 w worktree — pwsh scripts/stage-p
 ### codex-game-triage24-s25 — karty
 10 kart S25, 24 unikatowe ścieżki zapisu. Sprawdzono pliki odniesienia i 72 karty innych zleceń.
 Następny krok — Get-Content artifacts/codex-game-triage24-s25/zadania/*.md -Encoding utf8
+
+### codex-game-triage24-s25 — raport
+WYNIKI.md zawiera kolejność, zależności i zakres pomiarów. Zweryfikowano odnośniki.
+Następny krok — Get-Content artifacts/codex-game-triage24-s25/WYNIKI.md -Encoding utf8
