@@ -7748,3 +7748,7 @@ Następny krok — Get-Content docs/11_DECYZJE_WLASCICIELA.md -Tail 16
 
 Fala 22 · 80 rozłącznych ścieżek, 62 karty porównawcze, 77 testów GIS zielonych, 30 propozycji S25.
 Następny krok — Get-Content artifacts/codex-game-triage22-s25/WYNIKI.md
+
+## podlaskie-065-101 · ADR 0543
+Preflight 4/15 SHA zgodnych, brak lokalnego cache prep3. Derived współdzielony, bez zapisu.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
