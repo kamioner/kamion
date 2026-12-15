@@ -7751,3 +7751,6 @@ Dalej: $rid='podlaskie-096-128'; Get-Content Data/Regions/podlaskie-096-128/regi
 
 ## tile-podlaskie-096-128-s25 • Augustowska i punkty QA
 Dalej: $rid='podlaskie-096-128'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-128-s25
+
+## tile-podlaskie-096-128-s25 • Świat z ograniczeniami
+Dalej: $rid='podlaskie-096-128'; cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-096-128
