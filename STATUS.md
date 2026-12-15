@@ -7672,3 +7672,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B t
 
 ## podlaskie-093-057 — Świat context i ograniczenia
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B scripts/export-route.py --region podlaskie-093-057
+
+## podlaskie-093-057 — Eksport 1075 punktów
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/qa_report.py --region podlaskie-093-057
