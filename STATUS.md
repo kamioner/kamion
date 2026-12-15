@@ -7843,3 +7843,5 @@ Dalej: Get-Content artifacts/codex-game-triage26-s25/WYNIKI.md -Encoding utf8
 ## B-705 · bf8d33b20
 Dodano TripNetSummary z decimal i wynikiem z Profit. Przed zmianą brak modelu.
 Dalej: Get-Content game/Assets/_Project/Gameplay/DeliveryLedger.cs
+B-705 · 5 prób prezentacji i próba historii na kopii ustawień (WORKING_VALUE).
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g26-wynik-s25
