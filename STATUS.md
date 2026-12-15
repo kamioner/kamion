@@ -7739,3 +7739,7 @@ Następnie: Set-Location artifacts/tile-podlaskie-098-115-s25/stage; & 'C:\Users
 ## tile-podlaskie-098-115-s25
 build_region offline OK po uzupełnieniu Admin i Overrides
 Następnie: Get-Content Data/Regions/podlaskie-098-115/region.yaml
+
+## tile-podlaskie-098-115-s25
+Oś W–E przez 1639236405, pięć punktów QA
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-098-115-s25

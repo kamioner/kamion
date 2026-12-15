@@ -1,0 +1,102 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108 EPSG:2180, camera and extent WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "west_west",
+      "pos_en": [
+        -989.151,
+        94.807
+      ],
+      "heading_deg": 265.33,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "west"
+    },
+    {
+      "id": "access_east",
+      "pos_en": [
+        -931.342,
+        92.439
+      ],
+      "heading_deg": 93.64,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "access"
+    },
+    {
+      "id": "access_west",
+      "pos_en": [
+        -861.524,
+        87.428
+      ],
+      "heading_deg": 274.57,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "access"
+    },
+    {
+      "id": "cross_east",
+      "pos_en": [
+        129.865,
+        -36.39
+      ],
+      "heading_deg": 85.12,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "cross"
+    },
+    {
+      "id": "cross_west",
+      "pos_en": [
+        199.025,
+        -26.381
+      ],
+      "heading_deg": 258.41,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "cross"
+    },
+    {
+      "id": "farm_east",
+      "pos_en": [
+        703.864,
+        97.652
+      ],
+      "heading_deg": 80.55,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "farm"
+    },
+    {
+      "id": "farm_west",
+      "pos_en": [
+        773.082,
+        107.792
+      ],
+      "heading_deg": 262.78,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "farm"
+    },
+    {
+      "id": "east_east",
+      "pos_en": [
+        990.822,
+        147.636
+      ],
+      "heading_deg": 71.43,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "east"
+    }
+  ]
+}
