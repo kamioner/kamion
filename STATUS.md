@@ -7712,3 +7712,6 @@ Dalej: $wg='C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'; G
 
 ### ADR 0522 podlaskie-085-118 — OSM S-W i 14 kamer, orto map.png north.png
 Dalej: $wg='C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-085-118-s25
+
+### ADR 0522 podlaskie-085-118 — Kontrola grafu S-W i W-S
+Dalej: $wg='C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'; cmd /c $wg tools/worldgen/roads/build_world.py --region podlaskie-085-118 --context --refresh-restrictions
