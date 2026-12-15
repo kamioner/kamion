@@ -94,12 +94,15 @@ namespace Game.UI.Navigation
         bool SyncDispatch() => m_Dispatch.Sync(m_Nav.TripIds, m_Nav.TripLabels, m_Nav.Trip?.Id,
             m_Nav.CargoOfferStatus ?? m_Nav.Trip?.Label ?? NavText.TripNone, m_Nav.RequestTrip);
 
-        void OpenBase()
+        public void ShowOffers() => m_Board?.ShowOffers();
+
+        public void OpenBase()
         {
-            if (m_Board != null) return;
+            if (!m_Visible || m_Board != null) return;
             SyncDispatch();
             m_Dispatch.Select(null);
-            m_Board = new Skins.DispatchBoard(m_Dispatch, ReturnToMap);
+            m_Board = new Skins.DispatchBoard(m_Dispatch, ReturnToMap, m_Canvas?.Texture);
+            GetComponent<GraphicRaycaster>().enabled = false;
             m_UiCanvas.enabled = false;
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
         }
@@ -108,6 +111,7 @@ namespace Game.UI.Navigation
         {
             m_Board?.Dispose();
             m_Board = null;
+            GetComponent<GraphicRaycaster>().enabled = true;
             m_UiCanvas.enabled = m_Visible;
             m_StateKey = int.MinValue;
             m_Dirty = true;

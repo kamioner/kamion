@@ -31,3 +31,6 @@
     color: var(--on-accent);
     -unity-font-style: bold;
 }
+.waybill { width: 1720px; flex-direction: row; }
+.waybill #map { flex-grow: 1; flex-basis: 0; margin-right: 24px; }
+.waybill .details { width: 540px; }

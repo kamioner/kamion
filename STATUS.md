@@ -7675,3 +7675,6 @@ Następnie `pwsh scripts/test.ps1 -Filter Skin`
 
 Skórki D105 — jawny tryb QA PC, rozgrzewka GC i odczyt RenderTexture w batchmode.
 Następnie `pwsh scripts/test.ps1 -Platform PlayMode -Filter Skin`
+
+Skórki D105 — mapa w Liście i kadry przez FullMapView z trasami treningowymi.
+Następnie `pwsh scripts/test.ps1 -Filter Skin`

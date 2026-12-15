@@ -44,13 +44,15 @@ namespace Game.UI.Skins
     {
         readonly DispatchModel model;
         readonly Action close;
+        readonly Texture map;
         readonly PanelSettings panel;
         readonly UIDocument document;
         bool offers;
 
-        public DispatchBoard(DispatchModel data, Action back)
+        public DispatchBoard(DispatchModel data, Action back, Texture map = null)
         {
             model = data;
+            this.map = map;
             close = back;
             panel = ScriptableObject.CreateInstance<PanelSettings>();
             panel.themeStyleSheet = Resources.Load<ThemeStyleSheet>("Skins/Runtime");
@@ -96,6 +98,13 @@ namespace Game.UI.Skins
                 return;
             }
 
+            var preview = view.Q<Image>("map");
+            if (preview != null)
+            {
+                preview.image = map;
+                preview.scaleMode = ScaleMode.ScaleToFit;
+                if (!map) preview.style.display = DisplayStyle.None;
+            }
             var choices = view.Q<ScrollView>("choices");
             var confirm = view.Q<Button>("confirm");
             confirm.clicked += () => { if (model.Confirm()) close(); };

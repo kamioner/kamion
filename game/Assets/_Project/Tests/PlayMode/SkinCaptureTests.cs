@@ -1,6 +1,8 @@
 using System.Collections;
 using System.IO;
 using Game.UI.Driving;
+using Game.Controls;
+using Game.UI.Navigation;
 using Game.UI.Settings;
 using Game.UI.Skins;
 using NUnit.Framework;
@@ -33,6 +35,10 @@ namespace Game.Tests
             if (toolkit)
             {
                 var document = GameObject.Find("Dispatch").GetComponent<UnityEngine.UIElements.UIDocument>();
+                var old = RenderTexture.active;
+                RenderTexture.active = layer;
+                GL.Clear(true, true, Color.clear);
+                RenderTexture.active = old;
                 document.panelSettings.targetTexture = layer;
             }
             for (int i = 0; i < 12; i++) yield return null;
@@ -80,7 +86,21 @@ namespace Game.Tests
             canvas.renderMode = RenderMode.ScreenSpaceCamera;
             canvas.worldCamera = camera;
             canvas.planeDistance = camera.nearClipPlane + 0.1f;
+            var prefs = HudPreferences.Current;
+            var strip = prefs;
+            strip.Cab = CabHudMode.Strip;
+            HudPreferences.OverrideForSession(strip);
             hud.OverrideDesktop(true);
+            var nav = NavigationService.Install(hud.gameObject, null, null, null, "bialystok-industrial-c");
+            Assert.IsTrue(nav.Ready);
+            var trips = NavTripsData.LoadDefault().trips;
+            nav.TripIds = System.Array.ConvertAll(trips, t => t.id);
+            nav.TripLabels = System.Array.ConvertAll(trips, t => t.label);
+            nav.CargoOfferStatus = "Plac treningowy · podgląd tras";
+            string requested = null;
+            nav.RequestTrip = id => requested = id;
+            var map = FullMapView.Create(nav);
+            map.OverrideScreen(new Vector2(W, H), new Rect(0, 0, W, H), 96);
             var original = SkinCatalog.Current.Info.id;
             try
             {
@@ -89,15 +109,14 @@ namespace Game.Tests
                     SkinCatalog.Select(id, false);
                     string prefix = Path.Combine(dir, id + "-");
                     yield return Capture(prefix + "hud.png");
-                    var model = new DispatchModel();
-                    model.Sync(System.Array.Empty<string>(), System.Array.Empty<string>(), null,
-                        "Plac treningowy", null);
-                    using (var board = new DispatchBoard(model, () => { }))
-                    {
-                        yield return Capture(prefix + "baza.png", true);
-                        board.ShowOffers();
-                        yield return Capture(prefix + "oferty.png", true);
-                    }
+                    map.Open();
+                    map.DrawNow();
+                    map.OpenBase();
+                    yield return Capture(prefix + "baza.png", true);
+                    map.ShowOffers();
+                    yield return Capture(prefix + "oferty.png", true);
+                    Assert.IsNull(requested);
+                    map.Close();
                     var settings = PcSettingsPanel.Create(camera);
                     settings.ShowTab(PcSettingsTexts.TabGameplay);
                     yield return Capture(prefix + "ustawienia.png");
@@ -107,6 +126,9 @@ namespace Game.Tests
             }
             finally
             {
+                map.Close();
+                Object.Destroy(map.gameObject);
+                HudPreferences.OverrideForSession(prefs);
                 SkinCatalog.Select(original, false);
                 canvas.renderMode = RenderMode.ScreenSpaceOverlay;
                 camera.targetTexture = null;
