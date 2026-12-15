@@ -7703,3 +7703,4 @@ Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/
 podlaskie-079-086 Staging prywatny i SHA OK. Dalej wgpy.cmd tools/worldgen/ingest.py --region podlaskie-079-086
 podlaskie-079-086 Offline NMT 2025 i build_region OK. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-079-086 --check-route
 podlaskie-079-086 Wlot W roboczy, 7 punktów QA. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-079-086-s25
+podlaskie-079-086 Świat i eksport 1469 punktów. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
