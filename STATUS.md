@@ -7666,3 +7666,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-05-
 
 AI-05 | GIS 77/77 PASS w 140.16 s.
 Dalej po PHONE_RUN i heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+AI-05 | PlayMode Win64 TrafficLaneTests 4/4 PASS seed 10305. Pełny przebieg 393/468 PASS, 34 błędy poza kartą, 3 nierozstrzygnięte, 38 pominiętych. Heavy zwolniony.
+Lider — porównaj z bazą: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-traffic-05-s25/failures.txt'
