@@ -7681,3 +7681,6 @@ Następny krok lidera po podłączeniu sekcji: cmd /c C:\Users\matma\Documents\C
 
 M05 Model czterech ekranów i projekcja wypłat księgi
 Następnie: Get-Content docs/design/UI-KONTRAKTY.txt | Select-String M05
+
+M05 Binder z obsługą powrotu, zmiany skóry i braku szablonu
+Następnie: Get-Content game/Assets/_Project/UI/Skins/Resources/Skins/list/variables.uss
