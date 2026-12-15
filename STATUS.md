@@ -7818,3 +7818,6 @@ R318. Odtworzono B-1031–1034 na czterech plikach, wyniki w pomiar.txt.
 Następnie: Get-Content tests/gis/test_world_roads.py -Head 68
 R318. Izolacja 7/7 ścieżek prywatnych. Raport i dowody gotowe.
 Następnie: Get-Content artifacts/codex-backlog-r318-s25/WYNIKI.md
+
+B-1034 — CheckOnly przed poprawką: 4 błędne ID zaakceptowane, 3 przypadki kontrolne zielone.
+Dalej: git diff -- artifacts/codex-bialystok-prep-s25/stage-tile.ps1
