@@ -7754,3 +7754,6 @@ Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd t
 
 podlaskie-092-136 • Ingest wskazał zaakceptowany indeks offline, NMT 2025
 Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-092-136 --offline-index
+
+podlaskie-092-136 • Graf, teren i orto z indeksu offline w 55,3 s
+Następnie: Get-Content Data/Regions/podlaskie-092-136/roads.graph.json -First 30
