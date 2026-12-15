@@ -6,7 +6,7 @@ Próba PC poza produkcyjną kalibracją i UI.
 
 ## Zakres
 Tylko odczyt — `game/Assets/_Project/Input/WheelAxis.cs`, `game/Assets/_Project/Tests/EditMode/PcWheelDataTests.cs`.
-Przeczytaj docs/adr/0263-kierownica-pedaly-ffb.md. Odtwórz sekwencje zwolnienie, częściowe i pełne wciśnięcie, powrót dla przeciwnych polaryzacji. Użyj istniejącego próbkowania, ToPedal i WheelAxis.Pedal. Porównaj z AxisCalibration.Pedal. Nie dodawaj sterownika ani obsługi USB.
+Przeczytaj docs/adr/0263-kierownica-pedaly-ffb.md. Odtwórz sekwencje zwolnienie, częściowe i pełne wciśnięcie, powrót dla przeciwnych polaryzacji. Użyj AxisCalibrator.Observe, ToPedal i WheelAxisMath.Pedal. Porównaj z AxisCalibration.Pedal. Nie dodawaj sterownika ani obsługi USB.
 
 Do zapisu poza własnym STATUS.md i dowodami
 - `game/Assets/_Project/Tests/EditMode/Wave26B723Tests.cs`

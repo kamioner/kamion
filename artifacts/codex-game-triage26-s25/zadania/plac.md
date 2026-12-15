@@ -6,7 +6,7 @@ D102 · Jeden profil = jedna firma. PLN, stała cena paliwa z pliku, nowe oferty
 
 ## Zakres
 Tylko odczyt — `game/Assets/_Project/Gameplay/DeliveryRecovery.cs`, `game/Assets/_Project/Gameplay/DeliveryFlow.cs`, `game/Assets/_Project/Tests/EditMode/Wave16DeliveryRecoveryTests.cs`.
-Dodaj YardResume. Dodaj adapter wznowienia na placu. Przyjmij katalog aktywnego profilu i identyfikator placu, użyj Restore i rozróżnij kontynuację, zakończony kurs oraz brak zgodnego zapisu. Nie wywołuj Accept ani nie zmieniaj formatu checkpointu. Opisz punkt podłączenia przez lidera, bez zmian widoku i bootstrapu.
+Dodaj adapter YardResume. Przyjmij katalog aktywnego profilu oraz region i granice placu z danych wejściowych. Po Restore sprawdź regionId i pozycję ciągnika z DriveCheckpoint (brak pola ID placu). Rozróżnij kontynuację, zakończony kurs oraz brak zgodnego zapisu. Nie wywołuj Accept ani nie zmieniaj formatu checkpointu. Opisz punkt podłączenia przez lidera, bez zmian widoku i bootstrapu.
 
 Do zapisu poza własnym STATUS.md i dowodami
 - `game/Assets/_Project/Gameplay/YardResume.cs`
