@@ -7728,3 +7728,7 @@ Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd'
 ### ADR 0511 podlaskie-103-151
 Logi testów budżetowych w katalogu dowodów.
 Następnie: Get-Content artifacts/tile-podlaskie-103-151-s25/times.txt
+
+### ADR 0511 podlaskie-103-151
+Kontekst szwów DW663, FAIL Z na bocznej 794910760. 75 testów OK, 2 pominięte.
+Następnie: Get-Content artifacts/tile-podlaskie-103-151-s25/seams.md
