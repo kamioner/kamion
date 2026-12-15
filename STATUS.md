@@ -7754,3 +7754,6 @@ Dalej: $rid='podlaskie-096-128'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heav
 
 ## tile-podlaskie-096-128-s25 • Świat z ograniczeniami
 Dalej: $rid='podlaskie-096-128'; cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-096-128
+
+## tile-podlaskie-096-128-s25 • Eksport i kontrole GIS
+Dalej: $rid='podlaskie-096-128'; Get-Content artifacts/tile-podlaskie-096-128-s25/times.txt
