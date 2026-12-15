@@ -7780,3 +7780,5 @@ Lider: git diff 07668c261..codex-g23-cena-s25
 tile-podlaskie-103-078-s25 — ADR 0484, SHA 12 wejść OK, staging zatrzymany przez próg 40 GiB na D. Następnie pwsh scripts/stage-podlasie.ps1 -Region podlaskie-103-078 -CacheRoot $cache -DetachDerived
 
 tile-podlaskie-103-078-s25 — 77 testów budżetowych zaliczonych. Następnie wgpy.cmd audit.py
+
+tile-podlaskie-103-078-s25 — audyt DW689, orto, NMT i BDOT10k, propozycja ADR 0484. Następnie pwsh scripts/stage-podlasie.ps1 -Region podlaskie-103-078 -CacheRoot "C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep3-s25/artifacts/codex-podlasie-prep3-s25/cache" -DetachDerived
