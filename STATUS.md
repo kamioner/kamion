@@ -7741,3 +7741,5 @@ Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/ka
 ### ADR 0524 Jedwabne — Budżety 75 zaliczonych, 2 pominięte Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-072-105-s25
 
 ### ADR 0524 Jedwabne — DW668 W–N i N–W po 4 węzły, check-route OK Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-072-105-s25
+
+### ADR 0524 Jedwabne — Świat i ograniczenia DW668 Następnie wgpy.cmd scripts/export-route.py --region podlaskie-072-105
