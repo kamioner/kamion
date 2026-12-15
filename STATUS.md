@@ -7693,3 +7693,6 @@ Dalej: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM03
 
 ## codex-ui-03-s25 · Polskie kierunki i wartości suwaków w kolorze etykiet
 Dalej: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM03
+
+## codex-ui-03-s25 · High clear i overcast, PlayMode 10 z 10, GC 3 x 500 bez alokacji, raport w artifacts/codex-ui-03-s25
+Dalej: git diff HEAD~6 HEAD -- game/Assets/_Project/UI/Skins
