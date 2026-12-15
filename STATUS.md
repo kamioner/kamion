@@ -7788,3 +7788,6 @@ Dalej: $ pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Ski
 
 M16 · Izolacja listy M16 od wysokości giełdy i test geometrii
 Dalej: $ pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter SkinM16
+
+M16 · PlayMode 10/10, GIS 77/77, 0 GC.Alloc na 500 odczytów, 16 kompozycji High
+Dalej: $ git log -1 codex-ui-16-s25
