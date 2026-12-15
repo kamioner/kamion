@@ -7752,3 +7752,5 @@ Następny krok — Get-Content artifacts/codex-game-triage22-s25/WYNIKI.md
 ADR 0472 Suwałki — staging odrzucony (19 braków NMT), SHA OSM zgodne. Następnie & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 
 0472 — 77 testów GIS zaliczonych (85,64 s). Następnie & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-090-150-s25/osm.py
+
+0472 — 6 punktów QA szwów DW, raport OSM. Lider uzupełnia GRID1 EVRF i zatwierdza coverage kart 86–87. Po aktualizacji: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-090-150 -CacheRoot "C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep3-s25/artifacts/codex-podlasie-prep3-s25/cache" -CheckOnly (wskazać rzeczywisty cache lidera).
