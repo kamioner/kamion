@@ -7809,3 +7809,4 @@ Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 B-613 · GIS 77/77 w 124,87 s. Dowód artifacts/codex-g24-wiadukt-s25/budget.txt.
 Następny krok — New-Item -ItemType File game/Assets/_Project/Tests/PlayMode/Wave24B613Tests.cs
 B-613 · Makieta 2 poziomów i kontrola XZ. WORKING_VALUE. Następny krok — Test-Path C:\Users\matma\Documents\Claude\kamion\artifacts\locks\PHONE_RUN
+B-613 · Kwalifikacja System.FormattableString. Następny krok po PHONE_RUN i slocie — pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64

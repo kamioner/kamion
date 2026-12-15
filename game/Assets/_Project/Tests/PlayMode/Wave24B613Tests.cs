@@ -120,7 +120,7 @@ namespace Game.Tests.PlayMode
                             int local = group.Column[i].LeaderId;
                             int leader = local < 0 ? -1 : group.Cars[local].Id;
                             float z = car.Body.Station, speed = car.Body.Speed;
-                            csv.WriteLine(FormattableString.Invariant(
+                            csv.WriteLine(System.FormattableString.Invariant(
                                 $"{name},{tick},{car.Id},{car.Contact:R},{pair.Key},{leader},{speed:R},{z:R}"));
                             if (car.Id < 2)
                                 trace[tick, car.Id] = new Sample { Leader = leader, Position = z, Speed = speed };
