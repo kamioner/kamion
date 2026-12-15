@@ -7745,3 +7745,6 @@ Po zatwierdzeniu wyjątku, coverage i udostępnieniu cache: pwsh scripts/stage-p
 
 ## ADR 0533 • podlaskie-058-102 • Rejestr i indeks 4+4 potwierdzone, brak lokalnych rastrów
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-058-102 -CheckOnly
+
+## ADR 0533 • podlaskie-058-102 • Staging prywatny 12 SHA
+Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-058-102
