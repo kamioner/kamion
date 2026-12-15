@@ -142,5 +142,87 @@ namespace Game.Tests
                 File.Delete(file + ".lock");
             }
         }
+        Game.UI.Navigation.NavigationService Route()
+        {
+            // Same two surveyed test points as NavHudTests.
+            var nav = Game.UI.Navigation.NavigationService.Install(owner, null, null, null, "bialystok-industrial-c");
+            Assert.IsTrue(nav.Ready);
+            nav.SetPoseForTest(new Vector2(-1.7f, -897.8f), 270f, 0f);
+            Assert.IsTrue(nav.SetPin(new Vector2(-172f, -298f)));
+            Assert.AreEqual(Game.Core.Navigation.PlanStatus.Ok, nav.PlanToPin());
+            return nav;
+        }
+
+        [Test]
+        public void DrivingAfterClosingMap()
+        {
+            var nav = Route();
+            using (new LogbookView(host, new Logbook { Navigation = nav }, Page.Map))
+                Assert.IsTrue(host.Q<Button>("action-usun-cel").enabledSelf);
+            var path = nav.Path;
+            Action drive = () =>
+            {
+                for (int i = 0; i < 500; i++)
+                    nav.StepForTest(path.Points[i % path.Count], 270f, 8f, 0.033f);
+            };
+            drive();
+            int samples = GcAllocCounter.Count(drive);
+            Debug.Log($"M05 500 steps after warmup GC.Alloc={samples}");
+            Assert.Zero(samples);
+        }
+
+        [UnityTest]
+        public IEnumerator CaptureOverHigh()
+        {
+            string dir = Environment.GetEnvironmentVariable("KAMION_M05_CAPTURE");
+            if (string.IsNullOrEmpty(dir)) Assert.Ignore("KAMION_M05_CAPTURE");
+            var nav = Route();
+            var model = new Logbook { Navigation = nav };
+            // Synthetic fixtures, never persisted to the player profile.
+            model.SetDay(3, 1200m);
+            model.Periods.Add(new Logbook.Period { Name = "Dzień 3", Balance = 1200m, Income = 340m, Fuel = 90m });
+            model.Periods.Add(new Logbook.Period { Name = "Cała historia" });
+            model.Receipts.Add(new Logbook.Receipt { Id = Guid.NewGuid(), Definition = "Dostawa palet",
+                Recipient = "Magazyn w Białymstoku", Payment = 340m });
+            var backdrop = new Image { scaleMode = ScaleMode.StretchToFill };
+            backdrop.style.position = Position.Absolute;
+            backdrop.style.width = Length.Percent(100);
+            backdrop.style.height = Length.Percent(100);
+            host.Add(backdrop);
+            foreach (string weather in new[] { "clear", "overcast" })
+            {
+                var scene = new Texture2D(2, 2);
+                Assert.IsTrue(scene.LoadImage(File.ReadAllBytes(Path.Combine(dir, "po-" + weather, "chase-hud.png"))));
+                backdrop.image = scene;
+                var frame = RenderTexture.GetTemporary(scene.width, scene.height, 24);
+                settings.targetTexture = frame;
+                try
+                {
+                    foreach (string id in new[] { "dysp", "list" })
+                    {
+                        SkinCatalog.Select(id, false);
+                        foreach (Page page in Enum.GetValues(typeof(Page)))
+                        {
+                            using var view = new LogbookView(host, model, page);
+                            for (int i = 0; i < 12; i++) yield return null;
+                            var prev = RenderTexture.active;
+                            RenderTexture.active = frame;
+                            var image = new Texture2D(frame.width, frame.height, TextureFormat.RGB24, false);
+                            image.ReadPixels(new Rect(0, 0, frame.width, frame.height), 0, 0);
+                            RenderTexture.active = prev;
+                            image.Apply();
+                            File.WriteAllBytes(Path.Combine(dir, $"{id}-{page}-{weather}.png"), image.EncodeToPNG());
+                            Object.Destroy(image);
+                        }
+                    }
+                }
+                finally
+                {
+                    settings.targetTexture = null;
+                    RenderTexture.ReleaseTemporary(frame);
+                    Object.Destroy(scene);
+                }
+            }
+        }
     }
 }

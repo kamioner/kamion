@@ -152,4 +152,3 @@ namespace Game.UI.Skins.M05
         }
     }
 }
-
