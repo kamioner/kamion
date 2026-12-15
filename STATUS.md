@@ -7704,3 +7704,7 @@ Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/
 ### podlaskie-087-112 • ADR 0503
 Staging prywatny E, 12 wejść SHA-256, brak generated.
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-087-112
+
+### podlaskie-087-112 • ADR 0503
+Indeks offline, 197 węzłów, 190 krawędzi i 410 budynków.
+Następnie: Get-Content Data/Regions/podlaskie-087-112/roads.graph.json
