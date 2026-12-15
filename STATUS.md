@@ -7641,3 +7641,7 @@ Następnie: uv run --no-project python artifacts/codex-podlasie-produkty-s25/sto
 ### Magazyn – 69 odebranych
 099-074 zawiera referencję sąsiada 099-075. Sprawdzać własne manifesty. Lista końcowa w final-list.txt.
 Następnie: uv run --no-project python artifacts/codex-podlasie-produkty-s25/store.py (Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts/codex-podlasie-produkty-s25/final-list.txt') remove
+
+### Magazyn – 83 odebrane
+099-074 zgodny. 071-089, 115-077 i 116-079 zatrzymane przed stagingiem według raportów. Archiwizacja dowodów.
+Następnie: uv run --no-project python artifacts/codex-podlasie-produkty-s25/store.py E: D: C: remove
