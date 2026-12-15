@@ -7681,3 +7681,6 @@ Następnie `pwsh scripts/test.ps1 -Filter Skin`
 
 Skórki D105 — 72 kontrakty, kontrola wiązań i cofania wyboru w panelu.
 Następnie `pwsh scripts/test.ps1 -Filter Skin`
+
+Skórki D105 — raport i przegląd PNG, EditMode 1 z 1, PlayMode 10 z 10, GIS 77 z 77.
+Następnie `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ui-skorki-s25\WYNIKI.md`
