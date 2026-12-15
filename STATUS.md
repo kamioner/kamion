@@ -7812,3 +7812,7 @@ Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 ### B-611 · makieta WORKING_VALUE
 Trzy przebiegi lokalnej fizyki, CSV przed i po, kontrola ujemna. Kompilacja jeszcze niesprawdzona.
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g24-przesuniecie-s25
+
+### B-611 · weryfikacja Win64
+B-611 PASS, 729 próbek, maks. różnica Gap 0,00000691 m, GIS 77/77. Pełny PlayMode 34 niepowodzenia. Zwolniono heavy. Unity zostawiło 11 nieśledzonych .meta.
+Następny krok lidera — Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\g24-przesuniecie-s25\WYNIKI.md
