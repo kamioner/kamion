@@ -7735,3 +7735,5 @@ M10 · Widoki obu skórek, kontrakt i fokus. Dalej `pwsh scripts/test.ps1 -Platf
 M10 · Testy PlayMode i korekta nazwy przycisku nakładki. Dalej `pwsh scripts/unity-slot.ps1 -Status -Pool heavy`
 
 M10 · Układ list według planszy i bufor telemetrii. Dalej `pwsh scripts/unity-slot.ps1 -Status -Pool heavy`
+
+M10 · Zrzuty PlayMode na kadrach visual-qa, pierwszy przebieg 5 z 5. Dalej `pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM10`

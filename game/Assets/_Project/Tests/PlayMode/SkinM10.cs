@@ -204,40 +204,53 @@ namespace Game.Tests
             Directory.CreateDirectory(dir);
             var layer = RenderTexture.GetTemporary(1920, 1080, 24, RenderTextureFormat.ARGB32);
             settings.targetTexture = layer;
+            string scenes = System.Environment.GetEnvironmentVariable("KAMION_M10_SCENES");
+            var scene = new Texture2D(2, 2);
             // WORKING_VALUE: visual fixtures, never used in a running job.
             try
             {
-                foreach (var id in new[] { "dysp", "list" })
-                foreach (var page in Pages)
+                foreach (var weather in string.IsNullOrEmpty(scenes) ? new[] { "" } : new[] { "clear", "overcast" })
                 {
-                    SkinCatalog.Select(id, false);
-                    panel?.Dispose();
-                    var data = new M10Model(page);
-                    switch (page)
+                    if (weather.Length > 0)
                     {
-                        case "panel-techniczny": data.Update("60 kl./s", "Plac prób", () => { }); break;
-                        case "przyjecie": data.Update("Firanka · ładunek suchy", "Białystok", () => { }); break;
-                        case "dojazd": data.Approach("Brama północna", YardGuidance.Evaluate(1, -1, "B"), () => { }); break;
-                        case "sprzeg": data.Update("N-24", "Otwarty", () => { }, () => { }); break;
+                        var path = Path.Combine(scenes, "po-" + weather, "chase-hud.png");
+                        Assert.IsTrue(scene.LoadImage(File.ReadAllBytes(path)));
+                        root.style.backgroundImage = scene;
                     }
-                    panel = new M10Binder(root, data, null);
-                    var old = RenderTexture.active;
-                    RenderTexture.active = layer;
-                    GL.Clear(true, true, Color.clear);
-                    RenderTexture.active = old;
-                    for (int i = 0; i < 10; i++) yield return null;
-                    var image = new Texture2D(layer.width, layer.height, TextureFormat.RGBA32, false);
-                    old = RenderTexture.active;
-                    RenderTexture.active = layer;
-                    image.ReadPixels(new Rect(0, 0, layer.width, layer.height), 0, 0);
-                    RenderTexture.active = old;
-                    image.Apply();
-                    File.WriteAllBytes(Path.Combine(dir, id + "-" + page + ".png"), image.EncodeToPNG());
-                    Object.Destroy(image);
+                    foreach (var id in new[] { "dysp", "list" })
+                    foreach (var page in Pages)
+                    {
+                        SkinCatalog.Select(id, false);
+                        panel?.Dispose();
+                        var data = new M10Model(page);
+                        switch (page)
+                        {
+                            case "panel-techniczny": data.Update("60 kl./s", "Plac prób", () => { }); break;
+                            case "przyjecie": data.Update("Firanka · ładunek suchy", "Białystok", () => { }); break;
+                            case "dojazd": data.Approach("Brama północna", YardGuidance.Evaluate(1, -1, "B"), () => { }); break;
+                            case "sprzeg": data.Update("N-24", "Otwarty", () => { }, () => { }); break;
+                        }
+                        panel = new M10Binder(root, data, null);
+                        var old = RenderTexture.active;
+                        RenderTexture.active = layer;
+                        GL.Clear(true, true, Color.clear);
+                        RenderTexture.active = old;
+                        for (int i = 0; i < 10; i++) yield return null;
+                        var image = new Texture2D(layer.width, layer.height, TextureFormat.RGBA32, false);
+                        old = RenderTexture.active;
+                        RenderTexture.active = layer;
+                        image.ReadPixels(new Rect(0, 0, layer.width, layer.height), 0, 0);
+                        RenderTexture.active = old;
+                        image.Apply();
+                        var prefix = weather.Length > 0 ? weather + "-" : "";
+                        File.WriteAllBytes(Path.Combine(dir, prefix + id + "-" + page + ".png"), image.EncodeToPNG());
+                        Object.Destroy(image);
+                    }
                 }
             }
             finally
             {
+                Object.Destroy(scene);
                 settings.targetTexture = null;
                 RenderTexture.ReleaseTemporary(layer);
             }
