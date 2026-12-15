@@ -7670,3 +7670,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 podlaskie-071-088 • build_region 59,51 s, 269 węzłów, 315 krawędzi, 1148 budynków.
 Dalej: Get-Content Data/Regions/podlaskie-071-088/roads.graph.json -Raw | ConvertFrom-Json -AsHashtable
+
+podlaskie-071-088 • 4/4 check-route, DK63 26 i DK66 27 węzłów w obie strony. 8 unikalnych kamer.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-071-088-s25
