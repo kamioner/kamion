@@ -7794,3 +7794,6 @@ Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/TrafficFixture.c
 
 AI-10: 4 testy sceny Junction, seed 10310. Brak zmian obrazu.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-10-s25
+
+AI-10: GIS 77/77. PlayMode 493/573, w karcie 3/4. Poprawiono RestrTo w teście (edge zamiast directed).
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-10-s25

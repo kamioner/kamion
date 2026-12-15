@@ -68,7 +68,7 @@ namespace Game.Tests
             var graph = scene.Graph;
             graph.RestrFrom = new[] { 0 };
             graph.RestrVia = new[] { 1 };
-            graph.RestrTo = new[] { 2 };
+            graph.RestrTo = new[] { RouteGraph.EdgeOf(2) }; // only eastbound
             graph.RestrKind = new byte[] { 1 };
             Assert.IsFalse(Connect(At(0), At(4), out _));
             Assert.IsTrue(Connect(At(0, 1), At(2), out _));
