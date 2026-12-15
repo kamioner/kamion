@@ -7809,3 +7809,5 @@ B-619 · Dwa profile WORKING_VALUE, pionowe pomiary i kontrole braków.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-619 · 77/77 GIS. Przedłużono siatkę poza punkty kontrolne, aby uniknąć trafień na końcu siatki.
 Po kontroli PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+B-619 · PlayMode 2/2, 4/18 zmian znaku, pełny zestaw 34 błędy poza B-619. Slot zwolniony.
+Dalej: Get-Content artifacts/g24-przeswit-s25/WYNIKI.md
