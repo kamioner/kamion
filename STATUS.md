@@ -7744,3 +7744,6 @@ Następnie: Get-Content Data/Regions/podlaskie-083-130/roads.graph.json -First 2
 
 ### ADR 0534 DW665 2840,663 m, wlot S roboczy i 6 punktów QA
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-083-130-s25
+
+### ADR 0534 Generacja świata i eksport trasy DW665
+Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/qa_report.py --region podlaskie-083-130
