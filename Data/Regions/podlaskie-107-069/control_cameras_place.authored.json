@@ -1,0 +1,78 @@
+{
+  "cameras": [
+    {
+      "eye_m": 1.6,
+      "id": "north",
+      "fov_deg": 65,
+      "heading_deg": 173,
+      "note": "DK66 / DW685",
+      "pos_en": [
+        747.0870000000577,
+        1024
+      ],
+      "pitch_deg": -2
+    },
+    {
+      "eye_m": 1.6,
+      "id": "approach",
+      "fov_deg": 65,
+      "heading_deg": 173,
+      "note": "DK66 / DW685",
+      "pos_en": [
+        835.8249999999534,
+        298.0679999999702
+      ],
+      "pitch_deg": -2
+    },
+    {
+      "eye_m": 1.6,
+      "id": "town",
+      "fov_deg": 65,
+      "heading_deg": 21,
+      "note": "DK66 / DW685",
+      "pos_en": [
+        814.8499999999767,
+        -389.0899999999674
+      ],
+      "pitch_deg": -2
+    },
+    {
+      "eye_m": 1.6,
+      "id": "local",
+      "fov_deg": 65,
+      "heading_deg": 198,
+      "note": "DK66 / DW685",
+      "pos_en": [
+        736.0450000000419,
+        -613.875
+      ],
+      "pitch_deg": -2
+    },
+    {
+      "eye_m": 1.6,
+      "id": "east",
+      "fov_deg": 65,
+      "heading_deg": 236,
+      "note": "DK66 / DW685",
+      "pos_en": [
+        1024,
+        -40.16299999994226
+      ],
+      "pitch_deg": -2
+    },
+    {
+      "eye_m": 1.6,
+      "id": "south",
+      "fov_deg": 65,
+      "heading_deg": 17,
+      "note": "DK66 / DW685",
+      "pos_en": [
+        617.6119999999646,
+        -1024
+      ],
+      "pitch_deg": -2
+    }
+  ],
+  "provenance": "OSM podlaskie-261108, EPSG:2180. Kadry i rozmiary WORKING_VALUE, ADR 0525",
+  "schema": "truck-sim-pl/place-cameras/1"
+}
