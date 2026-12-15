@@ -7796,3 +7796,11 @@ Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-job
 ### podlaskie-107-069 — odbiór GIS warunkowy po wznowieniu
 77/77 testów w 109,13 s. PBF i 22 pliki regionu zgodne po uwzględnieniu EOL. Brak prywatnego world i 11 wejść GUGiK. Raport w artifacts/tile-podlaskie-107-069-s25/WYNIKI.md.
 Następny krok po udostępnieniu cache prep3 w worktree — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-107-069 -CheckOnly
+
+### codex-game-triage24-s25 — karty
+10 kart S25, 24 unikatowe ścieżki zapisu. Sprawdzono pliki odniesienia i 72 karty innych zleceń.
+Następny krok — Get-Content artifacts/codex-game-triage24-s25/zadania/*.md -Encoding utf8
+
+### codex-game-triage24-s25 — raport
+WYNIKI.md zawiera kolejność, zależności i zakres pomiarów. Zweryfikowano odnośniki.
+Następny krok — Get-Content artifacts/codex-game-triage24-s25/WYNIKI.md -Encoding utf8
