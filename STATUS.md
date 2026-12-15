@@ -7681,3 +7681,6 @@ Następny krok — & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wg
 
 tile-podlaskie-097-117-s25 BDOT 182 centroidy, 2 przystanki, kontrola orto i SHA produktów
 Następny krok — Get-Content artifacts/tile-podlaskie-097-117-s25/source.log
+
+tile-podlaskie-097-117-s25 ADR 0462 i warunki odbioru z sąsiadem
+Następny krok — git diff --stat 56d07bfd7 HEAD
