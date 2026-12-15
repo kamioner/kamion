@@ -7676,3 +7676,5 @@ KTL-09 WIP. Burst generuje bufory MeshData i dzieli boki według kroku sąsiada.
 Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
 KTL-09 Unity 6000.3.28f1. Knyszyn-w 8040 → 0 błędnych krawędzi, max 1,4452 ms. Poprawiona kamera w teście izolowanym.
 Dalej: pwsh artifacts/ktl-9/run.ps1
+KTL-09 WIP. Powtórka 0 błędnych krawędzi, max 0,8998 ms. 77 testów GIS OK. Dowody artifacts/ktl-9/WYNIKI.md. High w scenie i player po integracji.
+Dalej: git show 54e5e8a35 -- game/Assets/_Project/World/Runtime/Procedural/TerrainJobs.cs
