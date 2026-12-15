@@ -7706,3 +7706,6 @@ Następny krok — & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgp
 
 podlaskie-103-152 • Offline NMT 2024, 561 węzłów, 649 krawędzi i 1878 budynków
 Następny krok — Get-Content Data/Regions/podlaskie-103-152/region.yaml
+
+podlaskie-103-152 • DW653 W–E, 18 przecięć granic, 5 kamer i 5 punktów QA
+Następny krok — & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-103-152 --check-route
