@@ -7709,3 +7709,4 @@ DW678 2754,069 m osi. W–E przez rondo, 5 kamer i 5 punktów QA. Następnie pod
 GIS i PNG w C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-080-086-s25. Graf pomija 4586,80 m parking_aisle i 126,96 m drive-through z planu. W 17 dróg, 4 przejścia, 0 FAIL. Kolejka heavy: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
 check-route OK W-E 20, E-W 18. Następnie pod heavy: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-080-086 --context --refresh-restrictions
 Świat i eksport 1074 pkt w prywatnym stagingu, 75 passed 2 skipped. Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-080-086 --out C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-080-086-s25/route_obstacles.json
+E-W 0 braków, W-E 13. Wybrano E-W. OSM default poza polem. Dalej pod heavy w stagingu: wgpy.cmd world0513.py --region podlaskie-080-086 --context --refresh-restrictions
