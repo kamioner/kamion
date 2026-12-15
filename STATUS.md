@@ -7812,3 +7812,5 @@ B-612 | Budżety GIS 77/77, 100,90 s. Dowód artifacts/g24-bariera-s25/budget.tx
 Następnie: git diff --check
 B-612 | Adapter, 4 konfiguracje i test odmowy. Dane WORKING_VALUE.
 Następnie: Test-Path ../../../artifacts/locks/PHONE_RUN
+B-612 | PlayMode Win64 2/2 B-612, 35 błędów poza kartą. 3,5 m → 19,5 m lub wolna droga. Slot zwolniony. Unity zostawiło 11 nieśledzonych .meta.
+Następnie (lider): git diff d05aa29f3...codex-g24-bariera-s25 -- game/Assets/_Project/Tests/PlayMode/Wave24B612Tests.cs
