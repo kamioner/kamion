@@ -7766,3 +7766,6 @@ Następnie: git diff --check
 
 B-322 | Dodano 8 przypadków EditMode, budżety GIS 77/77.
 Następnie po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-322 | EditMode Win64 8/8 B-322, pełny 2278 PASS, 189 pominiętych, 2 FAIL RegionSelect i TrailerAxleSync. Slot zwolniony. XML i raport w artifacts/codex-g16-koszt-s25.
+Następnie lider: git diff caf065c69..codex-g16-koszt-s25 -- game/Assets/_Project
