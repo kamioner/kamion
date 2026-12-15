@@ -7759,3 +7759,6 @@ Następny krok: `Get-Content artifacts/tile-podlaskie-091-090-s25/miss.log`
 
 ### tile-podlaskie-091-090-s25 — E–S omija lukę na łącznicy S–E, próbny eksport 2779 m
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-091-090-s25`
+
+### tile-podlaskie-091-090-s25 — Końcowy build E–S 1390 punktów, 2779 m
+Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-091-090 --out artifacts/tile-podlaskie-091-090-s25/final.json`
