@@ -7736,3 +7736,6 @@ Następnie `Get-Content game/Assets/_Project/UI/Skins/Modules/M11/M11Model.cs`
 
 ## codex-ui-11-s25 · Obsługa akcji, powrotu i zmiany skóry
 Następnie `pwsh scripts/unity-slot.ps1 -Status -Pool heavy`
+
+## codex-ui-11-s25 · Testy PlayMode i zrzuty na tle visual-qa
+Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-11-s25`
