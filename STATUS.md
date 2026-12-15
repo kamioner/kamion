@@ -7843,3 +7843,5 @@ Dalej: Get-Content artifacts/codex-game-triage26-s25/WYNIKI.md -Encoding utf8
 ### B-704 · codex-g26-polnoc-s25
 Baza bf8d33b20, budżety 77/77. FromConfirmed mapuje opłaconą dostawę i czas potwierdzenia bez zapisu.
 Następnie: Get-Content game/Assets/_Project/Gameplay/CompanyDaySeries.cs
+Dodano 3 próby EditMode z plikiem profilu, ponowieniem ID i pauzą.
+Następnie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy -Owner g26-polnoc-s25
