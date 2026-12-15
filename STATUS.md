@@ -7665,3 +7665,4 @@ n## 0494 podlaskie-076-124 — 15.12 preflight. Rejestr i 4+4 WFS potwierdzone. 
 - 0494 Ingest wskazał indeks offline, build_region OK, NMT 2025. Dalej: Get-Content Data/Regions/podlaskie-076-124/roads.graph.json
 - 0494 Trasa E do N 35 węzłów, osiem kamer, orto.png. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-076-124-s25
 - 0494 Świat i eksport 2762 m, slot zwolniony. Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-076-124
+- 0494 QA GIS 0 kolizji, zapory N i W kod 1, pytest 75 OK 2 skip. Dalej: Get-Content Data/Regions/podlaskie-076-124/turn_restrictions.json
