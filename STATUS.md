@@ -7675,3 +7675,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B s
 
 ## podlaskie-093-057 — Eksport 1075 punktów
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/qa_report.py --region podlaskie-093-057
+
+## podlaskie-093-057 — QA 75 zaliczonych, 2 pominięte, trasa bez przeszkód
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B "C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-093-057-s25/audit.py"
