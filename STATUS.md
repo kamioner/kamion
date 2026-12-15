@@ -7735,3 +7735,7 @@ S61 13 way, 4 przecięcia, wlot południowy do zatwierdzenia. Testy GIS 77/77. A
 Dalej: Get-PSDrive D
 Orto i BDOT obejrzane, 310 centroidów, Z 140,75 m. Raport artifacts/tile-podlaskie-070-120-s25/WYNIKI.md. Odbiór GIS i playera czeka na miejsce.
 Dalej po zapewnieniu >40 GiB + 434281013 B: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-070-120 -CacheRoot C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep3-s25/artifacts/codex-podlasie-prep3-s25/cache -DetachDerived
+
+### ADR 0527 — Krynki
+Karta 142 w blocked81-160.csv, brak osm_bbox_wgs84. CheckOnly odrzucony, derived to junction. Bez zapisu do cache.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
