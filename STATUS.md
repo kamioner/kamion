@@ -7800,3 +7800,7 @@ Następny krok po udostępnieniu cache prep3 w worktree — pwsh scripts/stage-p
 ### podlaskie-107-093 — WIP wznowienia ADR 0541
 git merge main bez zmian. Region zgodny z aa4010b9d. Brak private i arkusza ASC w lokalnym prep3, log resume-check.log. Następny krok
 cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-107-093,podlaskie-106-093,podlaskie-107-094 --json C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-107-093-s25/resume.json --md C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-107-093-s25/resume.md
+
+### podlaskie-107-093 — WIP szwy W i N
+resume.md potwierdza 5+1 połączeń, po jednej osi trasy, bez FAIL i UWAGA. Następny krok
+cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
