@@ -7839,3 +7839,13 @@ Dalej: rg '^# |^- `' artifacts/codex-game-triage26-s25/zadania --no-ignore
 
 codex-game-triage26-s25 | 12/30 kart S26, 36 unikalnych ścieżek, 28 odwołań bez braków, 0 trafień w 722 kartach. Osobne listy UI i kierownic niedostępne; zapis tych prób tylko w testach. Doprecyzowano B-701 i B-723.
 Dalej: Get-Content artifacts/codex-game-triage26-s25/WYNIKI.md -Encoding utf8
+
+## B-729 · przegląd
+Brak obu skryptów. Potwierdzono contentSha256 w metadanych Windows i D106. Próby tylko na kopiach WORKING_VALUE.
+Następny krok po dodaniu skryptu i fikstur: pwsh -NoProfile -File tests/scripts/test-g26-b729-match.ps1
+B-729 · Dodano odczyt trzech kopii i liczniki PNG. Brak pliku zwrócił UNVERIFIED, exit 2.
+Następny krok: pwsh -NoProfile -File tests/scripts/test-g26-b729-match.ps1
+B-729 · 7 prób WORKING_VALUE, exit 0. MATCH 1, REJECTED 3, UNVERIFIED 3.
+Następny krok: git diff --check bf8d33b20 HEAD
+B-729 · 77 testów GIS PASS, exit 0. Raport i stdout w artifacts/codex-g26-archiwum-s25 oraz artifacts/g26-archiwum-s25.
+Następny krok lidera: pwsh -NoProfile -File tests/scripts/test-g26-b729-match.ps1
