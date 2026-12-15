@@ -1,0 +1,19 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m12 kwit">
+        <ui:Label class="heading" text="Rozliczenie kursu" />
+        <ui:VisualElement class="pair">
+            <ui:Label class="caption" text="Fracht" />
+            <ui:Label name="data-pln" enable-rich-text="false" />
+        </ui:VisualElement>
+        <ui:VisualElement class="pair">
+            <ui:Label class="caption" text="Koszt kursu" />
+            <ui:Label name="data-koszt" enable-rich-text="false" />
+        </ui:VisualElement>
+        <ui:VisualElement class="pair">
+            <ui:Label class="caption" text="Wynik kursu" />
+            <ui:Label name="data-wynik" enable-rich-text="false" />
+        </ui:VisualElement>
+        <ui:Button name="action-historia" text="Historia wypłat" />
+        <ui:Button name="action-zamknij" text="Zamknij" class="selected" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m12 ladowanie">
+        <ui:Label class="heading" text="Ładowanie trasy" />
+        <ui:VisualElement class="section">
+            <ui:Label class="caption" text="Region" />
+            <ui:Label name="data-region" enable-rich-text="false" />
+        </ui:VisualElement>
+        <ui:VisualElement class="section">
+            <ui:Label class="caption" text="Etap" />
+            <ui:Label name="data-etap" enable-rich-text="false" />
+        </ui:VisualElement>
+        <ui:Button name="action-wroc-przy-bledzie" text="Wróć do menu" class="selected" />
+    </ui:VisualElement>
+</ui:UXML>
