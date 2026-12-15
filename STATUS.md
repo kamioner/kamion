@@ -7751,3 +7751,7 @@ Następnie: Set-Location artifacts/tile-podlaskie-098-115-s25/stage; & 'C:\Users
 ## tile-podlaskie-098-115-s25
 QA GIS 0 kolizji, próbka 0,478 m poza E wymaga sąsiada
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## tile-podlaskie-098-115-s25
+Budżety 75 zaliczonych, 2 pominięte
+Następnie: Get-Content artifacts/tile-podlaskie-098-115-s25/tests.log
