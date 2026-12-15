@@ -7818,3 +7818,5 @@ R318. Odtworzono B-1031–1034 na czterech plikach, wyniki w pomiar.txt.
 Następnie: Get-Content tests/gis/test_world_roads.py -Head 68
 R318. Izolacja 7/7 ścieżek prywatnych. Raport i dowody gotowe.
 Następnie: Get-Content artifacts/codex-backlog-r318-s25/WYNIKI.md
+B-630: HEAD 8cfcb26a5 zawiera 625905a21. Odczyt zasad i HUD. Kafel poza DesktopStrip.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g25-ostrzezenia-s25
