@@ -7743,3 +7743,5 @@ tile-podlaskie-107-069-s25 • Kontrola GIS 0 przeszkód i luk nawierzchni. Dale
 tile-podlaskie-107-069-s25 • Budżety 75 zaliczonych 2 pominięte. Dalej: $wg='C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'; & $wg tools/worldgen/qa/edge_closures_check.py podlaskie-107-069
 
 tile-podlaskie-107-069-s25 • Powrót S-N bez koliderów, dwie próbki do lokalizacji. Dalej: $wg='C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'; & $wg tools/worldgen/qa/route_obstacles.py --tiles podlaskie-107-069
+
+tile-podlaskie-107-069-s25 • ADR 0525 i audyt szwów, wymagany odbiór lidera. Dalej: $wg='C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'; & $wg tools/worldgen/qa/route_obstacles.py --tiles podlaskie-107-069 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-107-069-s25/recheck.json
