@@ -7681,3 +7681,6 @@ cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytes
 
 B-534. Ograniczono hold do zakresu redukcji. Próba ochronna 16%, bieg 9 WORKING_VALUE i osobny wymuszony próg. Kolejka heavy w toku, dalej pod slotem po PHONE_RUN:
 pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-534. GIS 77 PASS. EditMode 2243 PASS, 189 skip, 3 FAIL. Empty po 4 s 2188,7 rpm, bez zmiany w 5 s. Wydłużono okno ochrony obu mas do 9 s WORKING_VALUE. Dalej po PHONE_RUN pod heavy:
+pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64

@@ -58,10 +58,10 @@ namespace Game.Tests
             truck.InitParking(false);
             truck.InitializeMoving(speed, gear);
             int gaps = 0, up = 0;
-            bool previousBraking = false, braking = false, interrupted = false, recovered = false;
+            bool previousGap = false, braking = false, interrupted = false, recovered = false;
             TestContext.WriteLine($"WORKING_VALUE {preset} kg={truck.TotalMass} hold={hold} protection={protection}");
             TestContext.WriteLine("step gear rpm engineBrakeNm clutchNm state hold gap");
-            for (int i = 0; i < (protection ? 500 : 2000); i++)
+            for (int i = 0; i < (protection ? 900 : 2000); i++)
             {
                 state.LinearVelocity = forward * speed;
                 var command = DescentHold.Apply(input, truck, hold);
@@ -80,10 +80,10 @@ namespace Game.Tests
                 if (gap && braking && up > 0) interrupted = true;
                 if (!gap && interrupted) recovered = true;
                 braking |= !gap;
-                if (i % 20 == 0 || gap == previousBraking || before != amt.ShiftCount)
+                if (i % 20 == 0 || gap != previousGap || before != amt.ShiftCount)
                     TestContext.WriteLine(FormattableString.Invariant(
                         $"{i} {amt.Gear} {truck.Engine.Rpm:F1} {truck.Engine.EngineBrakeTorque:F2} {truck.ClutchTorque:F2} {amt.State} {command.ManualMode} {gap}"));
-                previousBraking = !gap;
+                previousGap = gap;
             }
             TestContext.WriteLine($"gaps={gaps} dt={Dt} shifts={truck.Amt.ShiftCount} up={up}");
             Assert.IsTrue(braking);
