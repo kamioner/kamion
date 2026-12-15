@@ -7730,3 +7730,5 @@ Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/ka
 
 ## podlaskie-106-132 ADR 0530 — kontrola wejść
 4/8 SHA zgodne w widocznych wejściach, brak rastrów, derived junction. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-106-132 -CheckOnly
+
+0530: 8/8 SHA po pobraniu z przypiętych URL GUGiK, staging zatrzymany poniżej 40 GiB na D. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-106-132-s25/audit.py'
