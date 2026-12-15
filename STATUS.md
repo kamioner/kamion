@@ -7712,3 +7712,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 tile-podlaskie-092-059-s25 — Zachodnia 1601,874 m, check-route w obu kierunkach OK po 3 węzły
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-059-s25
+
+tile-podlaskie-092-059-s25 — Świat context z odświeżonymi ograniczeniami
+Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' scripts/export-route.py --region podlaskie-092-059
