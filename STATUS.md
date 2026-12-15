@@ -7772,3 +7772,7 @@ Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd too
 ## podlaskie-084-099 ADR 0545
 Świat i ograniczenia, 5 lane_blind_end poza trasą
 Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-084-099
+
+## podlaskie-084-099 ADR 0545
+Eksport trasy DK64
+Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-084-099
