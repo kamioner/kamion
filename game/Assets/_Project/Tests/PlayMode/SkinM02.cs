@@ -71,10 +71,26 @@ namespace Game.Tests
             Assert.AreEqual(2, restores);
             using (new CoursePanel(new VisualElement(), model, null)) model.Press(false);
             Assert.AreEqual(3, restores);
-            System.Action idle = () => { for (int i = 0; i < 500; i++) model.Tick(0f); };
-            GcAllocCounter.AssertZero(idle, idle);
+
         }
 
+        [Test]
+        public void DrivingReadoutWithIdlePanel()
+        {
+            var hud = new HudReadout();
+            var model = CourseModel.LessonText("Rusz", "Gaz", () => true, null);
+            using var panel = new CoursePanel(new VisualElement(), model, null);
+            System.Action update = () =>
+            {
+                for (int i = 0; i < 500; i++)
+                {
+                    hud.SetSpeed(i % 90);
+                    hud.SetGear((i & 1) == 0 ? "R" : "N");
+                    panel.Tick(Time.unscaledDeltaTime);
+                }
+            };
+            GcAllocCounter.AssertZero(update, update);
+        }
         // Feed unmodified High chase-hud captures from visual-qa to the actual Toolkit panel.
         [UnityTest]
         public IEnumerator HighOverlays()
