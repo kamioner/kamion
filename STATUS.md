@@ -7730,3 +7730,4 @@ Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/ka
 M07 · Model i kontrakty czterech ekranów. Dalej: Get-Content game/Assets/_Project/UI/Skins/SkinCatalog.cs
 M07 · Binder, UXML i USS, list dziedziczy rozszerzony. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-07-s25
 M07 · Testy PlayMode i walidacja XML 40/40. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-07-s25
+M07 · GIS 77/77, PlayMode 3/3, 0 GC.Alloc/500 próbek, High clear i overcast obejrzane. Lider po rejestracji pod slotem: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM07
