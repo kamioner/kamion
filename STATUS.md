@@ -7757,3 +7757,6 @@ Następnie: Get-Content Data/Regions/podlaskie-092-137/roads.graph.json -TotalCo
 
 ### podlaskie-092-137 • Orto, 75 punktów granicznych, 8 t na oś, QA ronda i mostu
 Następnie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+
+### podlaskie-092-137 • DK16 S-E i E-S, kamery i punkty QA
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-137-s25
