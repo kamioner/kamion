@@ -7784,3 +7784,5 @@ Staging prywatny artifacts/tile-podlaskie-091-137-s25/private, 12 SHA. Offline r
 Dalej: Get-Content Data/Regions/podlaskie-091-137/region.yaml
 41 przecięć szwów, 6 kamer oraz 7 punktów QA. Orto z osiami w axes.png. Pierwsze check-route przerwane przez brak lod_policy.json, uzupełniono kopię.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-091-137-s25
+Kontrola DK8 W-S/S-W 8/8 węzłów, DK16 17/26 OK. Build przerwany na viaduct_steel.png po 2019,94 s. Skopiowano zasoby świata.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-091-137-s25
