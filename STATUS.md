@@ -7700,3 +7700,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tool
 
 podlaskie-110-113 — ADR 0498, 208 centroidów BDOT w polu, szew E bez FAIL. W/N/S i Win64 oczekują.
 Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/seams.py --tiles 'podlaskie-110-113,dk19-sokolka-19,podlaskie-111-113,podlaskie-110-112,dk19-sokolka-21' --json 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-110-113-s25/all.json' --md 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-110-113-s25/all.md'
+
+## tile-podlaskie-059-111-s25 — Staging prep3 i izolacja
+Dalej: $ wgpy.cmd tools/worldgen/ingest.py --region podlaskie-059-111
