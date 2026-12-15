@@ -40,7 +40,7 @@ namespace TileLab
             public Task<byte[]> Tile;
             public IBuild Build;
             public GameObject Root;
-            public bool Retired;
+            public bool Retired, Completed;
         }
 
         readonly int owner = Thread.CurrentThread.ManagedThreadId;
@@ -156,6 +156,7 @@ namespace TileLab
             }
             if (r.Retired || !r.Build.Fence.IsCompleted) return;
             r.Build.Fence.Complete();
+            r.Completed = true;
             var root = r.Build.CreateInactiveRoot();
             if (root == null) throw new InvalidOperationException("Missing KTL root");
             // Factory callbacks may synchronously replace this generation.
@@ -168,13 +169,16 @@ namespace TileLab
             root.SetActive(true);
         }
 
-        bool Release(Request r, bool wait)
+        void Release(int index, bool wait)
         {
+            var r = pending[index];
             if (!wait && (!(r.Tile?.IsCompleted ?? true) || !r.Library.Data.IsCompleted ||
-                (r.Build != null && !r.Build.Fence.IsCompleted))) return false;
+                (r.Build != null && !r.Completed && !r.Build.Fence.IsCompleted))) return;
             Observe(r.Tile);
             Observe(r.Library.Data);
-            r.Build?.Fence.Complete();
+            if (!r.Completed) r.Build?.Fence.Complete();
+            // A failing build disposer must never decrement the reference twice.
+            pending.RemoveAt(index);
             if (r.Root != null) UnityEngine.Object.Destroy(r.Root);
             try { r.Build?.Dispose(); }
             finally
@@ -184,7 +188,6 @@ namespace TileLab
                     && cached == r.Library)
                     libraries.Remove(r.Hash);
             }
-            return true;
         }
 
         static void Observe(Task task)
@@ -217,7 +220,7 @@ namespace TileLab
                             }
                         }
                     }
-                    if (r.Retired && Release(r, false)) pending.RemoveAt(i);
+                    if (r.Retired) Release(i, false);
                 }
             }
             finally { pumping = false; }
@@ -232,8 +235,13 @@ namespace TileLab
             current.Clear();
             foreach (var r in pending)
                 if (!r.Retired) Retire(r);
-            foreach (var r in pending) Release(r, true);
-            pending.Clear();
+            List<Exception> errors = null;
+            for (int i = pending.Count - 1; i >= 0; --i)
+            {
+                try { Release(i, true); }
+                catch (Exception e) { (errors ??= new List<Exception>()).Add(e); }
+            }
+            if (errors != null) throw new AggregateException(errors);
         }
     }
 }
