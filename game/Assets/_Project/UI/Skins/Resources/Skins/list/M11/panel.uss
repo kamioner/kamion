@@ -1,0 +1,11 @@
+.sheet.maneuver {
+    width: 420px;
+    max-width: 90%;
+    margin: 24px;
+    padding: 18px;
+    border-top-width: 5px; border-top-color: var(--accent);
+}
+.maneuver .heading { color: var(--accent); margin-bottom: var(--gap); }
+.maneuver .reading { padding: 6px; background-color: var(--row); margin-bottom: 2px; }
+.maneuver #back { color: var(--muted); }
+.sheet.maneuver Button:focus { background-color: var(--accent); color: var(--on-accent); }

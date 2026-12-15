@@ -7727,3 +7727,6 @@ Dalej: $rid='podlaskie-093-061'; Get-Content artifacts/tile-podlaskie-093-061-s2
 
 podlaskie-093-061 ADR 0501 — QA GIS i szew S, player oczekuje na uzgodnienie
 Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-093-061-s25/WYNIKI.md'
+
+## codex-ui-11-s25 · Cztery widoki w dwóch skórkach
+Następnie `Get-Content game/Assets/_Project/UI/Skins/SkinCatalog.cs`

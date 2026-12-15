@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet maneuver">
+        <ui:Label class="heading" text="Załadunek"/>
+        <ui:Label name="data-manifest" class="reading"/>
+        <ui:Label name="data-postep" class="reading"/>
+        <ui:Button name="action-potwierdz" text="Potwierdź załadunek"/>
+        <ui:Button name="back" text="Wróć"/>
+    </ui:VisualElement>
+</ui:UXML>
