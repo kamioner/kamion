@@ -7767,3 +7767,6 @@ Fala 23 · 30 rozłącznych ścieżek, 62 dokumenty porównawcze, 11 zgodnych ko
 
 B-604 | 160a35527 zawiera bf34e0957. Audit grupuje dni i zwraca jedynie ID duplikatów. Próba WORKING_VALUE w artifacts/g23-kwity-s25.
 Dalej po dodaniu analizy: pwsh artifacts/g23-kwity-s25/probe.ps1
+
+B-604 | ReceiptConflict i 4 próby EditMode. Offline kopia/kwota/data dały 0/1/1 konfliktów.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
