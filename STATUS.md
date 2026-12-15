@@ -7818,3 +7818,6 @@ R318. Odtworzono B-1031–1034 na czterech plikach, wyniki w pomiar.txt.
 Następnie: Get-Content tests/gis/test_world_roads.py -Head 68
 R318. Izolacja 7/7 ścieżek prywatnych. Raport i dowody gotowe.
 Następnie: Get-Content artifacts/codex-backlog-r318-s25/WYNIKI.md
+
+B-608 | 8cfcb26a5 zawiera 625905a21. DeliveryReceipt bez nazwy. Budżety przed 77/77.
+Dalej po PHONE_RUN i slocie heavy: pwsh scripts/visual-qa.ps1 -Scene Boot -Tier High -Lighting clear -BuildTarget Win64 -Width 960 -Height 540
