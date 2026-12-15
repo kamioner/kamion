@@ -177,7 +177,7 @@ namespace TileLab
                     p.Next = p.Solid ? Phase.Cook : Phase.Attach;
                     return false;
                 case Phase.Cook:
-                    Physics.BakeMesh(p.Mesh.GetInstanceID(), false);
+                    Physics.BakeMesh(p.Mesh.GetEntityId(), false);
                     break;
                 case Phase.Attach:
                     p.Node = new GameObject(p.Material.name);
