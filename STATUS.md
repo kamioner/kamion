@@ -7763,3 +7763,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/DeliveryReceipt.cs
 
 B-322 | Dodano ustawienia D102 i FuelLedger, cena 6.50 WORKING_VALUE, koszty według GUID.
 Następnie: git diff --check
+
+B-322 | Dodano 8 przypadków EditMode, budżety GIS 77/77.
+Następnie po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
