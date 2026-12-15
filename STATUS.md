@@ -7730,3 +7730,6 @@ Następnie Get-Content artifacts/tile-podlaskie-104-127-s25/verify.log
 
 ## 0520 podlaskie-104-127 — Powrót N-S bez przeszkód, trzy próbki poza polem
 Następnie Get-Content artifacts/tile-podlaskie-104-127-s25/miss.log
+
+## 0520 podlaskie-104-127 — ADR i przekazanie prywatnych produktów, Win64 oczekuje
+Następnie Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-104-127-s25/WYNIKI.md
