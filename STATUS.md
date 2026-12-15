@@ -7736,3 +7736,6 @@ Dalej: $ rg ManCount game/Assets/_Project/Core/Navigation/RoutePath.cs
 
 M08 — M08: model, binder, 4 kontrakty, 7 UXML i 2 USS.
 Dalej: $ pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM08
+
+M08 — Testy M08: 5 akcji, fokus, fallback, puste dane, GC i 8 warstw.
+Dalej: $ pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-08-s25
