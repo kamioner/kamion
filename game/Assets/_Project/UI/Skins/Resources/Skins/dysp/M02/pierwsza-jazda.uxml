@@ -1,0 +1,19 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet">
+        <ui:Label class="title" text="Pierwsza jazda" />
+        <ui:VisualElement class="row">
+            <ui:Label class="key" text="Zadanie" />
+            <ui:Label class="value" name="data-kroki" />
+        </ui:VisualElement>
+        <ui:VisualElement class="row">
+            <ui:Label class="key" text="Sterowanie" />
+            <ui:Label class="value" name="data-przypisania" />
+        </ui:VisualElement>
+        <ui:Label name="status" />
+        <ui:VisualElement class="actions">
+            <ui:Button class="primary" name="action-dalej" text="Dalej" />
+            <ui:Button class="secondary" name="action-pomin" text="Pomiń" />
+        </ui:VisualElement>
+        <ui:Button name="back" text="Wróć" />
+    </ui:VisualElement>
+</ui:UXML>
