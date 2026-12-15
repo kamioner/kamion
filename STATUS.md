@@ -7759,3 +7759,6 @@ Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 
 [codex-odbior-g21-s25] 10 testów kontraktów KTL w EditMode.
 Dalej: pwsh scripts/test.ps1 -BuildTarget Win64
+
+[codex-odbior-g21-s25] Próby KTL tylko w edytorze, wywołanie bez zmiany asmdef.
+Dalej: pwsh scripts/test.ps1 -BuildTarget Win64
