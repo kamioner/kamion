@@ -7680,3 +7680,5 @@ KTL 05 — poprawiono szew z 3 różnic do 0, po obu stronach 81 węzłów. 77 t
 Następny krok lidera po podłączeniu sekcji: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/ktl-5/check.py
 
 M02 · Modele DriveCheckpoint, InputAction i DisplayConfirmTimer. Dalej: Get-Content docs/design/UI-KONTRAKTY.txt
+
+M02 · Binder, 7 UXML i 2 USS, dziedziczenie lekcji. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-02-s25

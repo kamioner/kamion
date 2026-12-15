@@ -1,0 +1,23 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet">
+        <ui:Label class="title" text="Próba obrazu" />
+        <ui:VisualElement class="row">
+            <ui:Label class="key" text="Monitor" />
+            <ui:Label class="value" name="data-monitor" />
+        </ui:VisualElement>
+        <ui:VisualElement class="row">
+            <ui:Label class="key" text="Jakość" />
+            <ui:Label class="value" name="data-jakosc" />
+        </ui:VisualElement>
+        <ui:VisualElement class="row">
+            <ui:Label class="key" text="Limit FPS" />
+            <ui:Label class="value" name="data-fps" />
+        </ui:VisualElement>
+        <ui:Label name="status" />
+        <ui:VisualElement class="actions">
+            <ui:Button class="primary" name="action-testuj" text="Testuj" />
+            <ui:Button class="secondary" name="action-przywroc-po-czasie" text="Przywróć teraz" />
+        </ui:VisualElement>
+        <ui:Button name="back" text="Wróć" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,23 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet">
+        <ui:Label class="title" text="Zapis kursu" />
+        <ui:VisualElement class="row">
+            <ui:Label class="key" text="Czas" />
+            <ui:Label class="value" name="data-czas" />
+        </ui:VisualElement>
+        <ui:VisualElement class="row">
+            <ui:Label class="key" text="Region" />
+            <ui:Label class="value" name="data-region" />
+        </ui:VisualElement>
+        <ui:VisualElement class="row">
+            <ui:Label class="key" text="Zestaw" />
+            <ui:Label class="value" name="data-zestaw" />
+        </ui:VisualElement>
+        <ui:Label name="status" />
+        <ui:VisualElement class="actions">
+            <ui:Button class="primary" name="action-zapisz" text="Zapisz" />
+            <ui:Button class="secondary" name="action-potwierdz-nadpisanie" text="Potwierdź nadpisanie" />
+        </ui:VisualElement>
+        <ui:Button name="back" text="Wróć" />
+    </ui:VisualElement>
+</ui:UXML>
