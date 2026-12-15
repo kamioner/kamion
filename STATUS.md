@@ -7691,3 +7691,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B t
 
 podlaskie-110-113 — ingest wskazał offline-index, build_region 54 węzły, 52 krawędzie, 226 budynków.
 Dalej po zapisaniu trasy: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-110-113 --check-route
+
+podlaskie-110-113 — Konopnickiej N–S i S–N po 8 węzłów, 2218,045 m osi. Cztery kamery i punkty QA.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-110-113-s25

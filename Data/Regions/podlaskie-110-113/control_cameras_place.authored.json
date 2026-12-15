@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108, ADR 0498, framing WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "p110113_north",
+      "pos_en": [
+        -905.396,
+        1005.144
+      ],
+      "heading_deg": 156.79,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "north"
+    },
+    {
+      "id": "p110113_gorna",
+      "pos_en": [
+        -869.483,
+        921.375
+      ],
+      "heading_deg": 156.79,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "gorna"
+    },
+    {
+      "id": "p110113_town",
+      "pos_en": [
+        -604.889,
+        307.701
+      ],
+      "heading_deg": 336.73,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "town"
+    },
+    {
+      "id": "p110113_south",
+      "pos_en": [
+        -324.917,
+        -994.563
+      ],
+      "heading_deg": 201.94,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "south"
+    }
+  ]
+}
