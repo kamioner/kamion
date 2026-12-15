@@ -7704,3 +7704,4 @@ Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/
 tile-podlaskie-102-152-s25 build_region 90 s, indeks offline. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-102-152-s25
 tile-podlaskie-102-152-s25 DW651 i DW653 w obu kierunkach OK. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-102-152 --context --refresh-restrictions (po Acquire heavy)
 tile-podlaskie-102-152-s25 świat 64+64 GLB, eksport 1030 punktów, pytest 75 OK 2 skip. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-102-152-s25/pair.py
+tile-podlaskie-102-152-s25 ADR 0510, E 5 par bez FAIL, odbiór Win64 oczekuje. Lider po integracji i uzgodnieniu importu: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-102-152-s25
