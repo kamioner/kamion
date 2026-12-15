@@ -1,0 +1,121 @@
+{
+  "adr": "0085-far-field-backdrop",
+  "appearance_policy": {
+    "classification": "declared function; height alone does not imply an energy plant",
+    "closed_roofs_all_tiers": true,
+    "industrial_panel_min_height_m": 12.0,
+    "not_measured": [
+      "wall_colour",
+      "cladding_modules",
+      "glazing_band",
+      "roof_fascia"
+    ],
+    "panel_alpha": 0.25,
+    "panel_ribbon_alpha": 0.65,
+    "schema": "far-field-appearance/2",
+    "source_hall_counts": {
+      "energy": 5,
+      "industrial": 446,
+      "other": 646
+    },
+    "source_panel_hall_count": 13,
+    "status": "WORKING_VALUE",
+    "windowless_roof_fascia_all_tiers": true
+  },
+  "building_height_sources": {
+    "WORKING_VALUE-bdot-storeys-typology": 109,
+    "WORKING_VALUE-osm-storeys-typology": 1456,
+    "gugik-lod1-measuredHeight": 3914,
+    "osm-height-tag-UNVERIFIED": 4
+  },
+  "feature_counts": {
+    "buildings": 5483,
+    "buildings_by_typology": {
+      "block": 779,
+      "hall": 1097,
+      "house": 1771,
+      "office": 1836
+    },
+    "chimneys": 11,
+    "forest_polygons": 409,
+    "power_lines": 213,
+    "pylons": 138
+  },
+  "id": "podlaskie-089-150-far-field",
+  "lod1_height_audit": {
+    "buildings": 10506,
+    "conflicting_ids": 0,
+    "duplicate_records": 0,
+    "invalid_or_missing": 0,
+    "members": 23,
+    "usable_ids": 10506
+  },
+  "osm_lonlat_window": [
+    22.7601,
+    53.9987,
+    23.0554,
+    54.1782
+  ],
+  "region": "podlaskie-089-150",
+  "region_inputs_sha256": {
+    "region/buildings.geojson": "1c0c1181ed9ff6792e4f24079004e85eaf1edc23eb7e328e536f7f0a31fdb618"
+  },
+  "ring_bounds_local_m": {
+    "inner_half_m": 1024.0,
+    "outer_half_m": 4200.0
+  },
+  "ring_powiaty": [
+    "2063",
+    "2012"
+  ],
+  "ring_powiaty_missing": [
+    "bdot10k-2012",
+    "lod1-2024-2012"
+  ],
+  "schema": "truck-sim-pl/source-manifest/1",
+  "sources": [
+    {
+      "dataset": "BDOT10k powiaty 2063, 2012: OT_PTLZ_A, OT_BUBD_A, OT_BUWT_P, OT_SULN_L",
+      "files": {
+        "bdot10k/PL.PZGiK.335.BDOT10k.2063__OT_BUBD_A.gpkg": "c889762599044d35444524c12f3746ea3cfdf7198bffdc0c703c467a6aecacb7",
+        "bdot10k/PL.PZGiK.335.BDOT10k.2063__OT_BUWT_P.gpkg": "57b7ead71d3627cc182cb8989317cf00793b5eddb4d97d25cbe32c50ea8382e6",
+        "bdot10k/PL.PZGiK.335.BDOT10k.2063__OT_PTLZ_A.gpkg": "954ea55de7e030441d9c214659bd99d557a9ef1248593205459b8d79804246ca",
+        "bdot10k/PL.PZGiK.335.BDOT10k.2063__OT_SULN_L.gpkg": "dc27366cb4112b846ce98a9b013efd18c9e31ecdc3a3c941e5a2c5c2dac0b946"
+      },
+      "id": "gugik-bdot10k-2063+2012",
+      "license": "Open public data — Art. 40a ust. 2 pkt 1 lit. a Prawa geodezyjnego i kartograficznego (Dz.U. 2020 poz. 276)",
+      "provider": "Główny Urząd Geodezji i Kartografii (GUGiK)"
+    },
+    {
+      "dataset": "Modele 3D budynków LoD1 (2024) powiaty 2063, 2012",
+      "files": {
+        "lod1/2063_lod1_2024.zip": "c9bf8c46b28c4d3a912c305ff06ba116ba9e9e3c84a379178c8e50b1c6379ec3"
+      },
+      "id": "gugik-lod1-2024-2063+2012",
+      "license": "Open public data — Art. 40a ust. 2 pkt 1 lit. i Prawa geodezyjnego i kartograficznego",
+      "provider": "Główny Urząd Geodezji i Kartografii (GUGiK)"
+    },
+    {
+      "dataset": "podlaskie-261108.osm.pbf (ring outside the tile, lon/lat window osm_lonlat_window)",
+      "files": {
+        "osm/podlaskie-261108.osm.pbf": "0ff26cd42f175a5711c69b6d3087a9dcd3bb93367eda16809c75a11ce6c3869d"
+      },
+      "id": "geofabrik-osm-podlaskie-261108",
+      "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+      "provider": "OpenStreetMap contributors / Geofabrik GmbH"
+    }
+  ],
+  "streaming_building_policy": {
+    "check_source_and_compressed_footprint": true,
+    "excluded_buildings": 4450,
+    "inputs_sha256": {
+      "tools/worldgen/regions.py": "211d65786e1f1f01b29ead2c3bb6f6228c7b60896faea99ae911d55567493347"
+    },
+    "reserve_all_registered_tiles": true,
+    "retained_buildings": 1033,
+    "route_clearance_m": 400.0,
+    "schema": "far-field-building-ownership/1",
+    "source_buildings": 5483,
+    "status": "WORKING_VALUE"
+  }
+}
