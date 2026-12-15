@@ -7688,3 +7688,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-110-113 -CacheRoot arti
 
 podlaskie-110-113 — prywatny staging 10/10 SHA, NMT 2025 i orto 2024 z URL indeksów.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/ingest.py --region podlaskie-110-113
+
+podlaskie-110-113 — ingest wskazał offline-index, build_region 54 węzły, 52 krawędzie, 226 budynków.
+Dalej po zapisaniu trasy: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-110-113 --check-route
