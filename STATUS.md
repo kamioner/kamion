@@ -7764,3 +7764,7 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 ## podlaskie-064-100 • ADR 0469
 Świat i eksport 541 punktów, 9 lane_blind_end poza trasą
 Następnie: & C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-064-100
+
+## podlaskie-064-100 • ADR 0469
+QA 75 zaliczonych, 2 pominięte, szwy S 21 i E 4 zgodne, dwa ostrzeżenia zamknięć
+Następnie: Get-Content artifacts/tile-podlaskie-064-100-s25/closures.log
