@@ -7731,3 +7731,4 @@ Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/ka
 ## ADR 0528 • Łapy
 Karta 143. Staging 12/12 SHA, odłączono wspólne junctiony. Następnie w prywatnej kopii: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-091-091
 ADR 0528. build_region offline OK, 1181 budynków, 180 krawędzi. Główna–Polna 22 węzły w obie strony. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-091-091-s25
+ADR 0528. Świat 879,44 s, eksport 543 pkt, 1085 m. Prywatne produkty w D:\kamion-wt\tile-podlaskie-091-091-s25/artifacts/tile-podlaskie-091-091-s25/private. Następnie cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-091-091
