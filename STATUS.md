@@ -7748,3 +7748,6 @@ Następny krok — Get-Content docs/11_DECYZJE_WLASCICIELA.md -Tail 16
 
 Fala 22 · 80 rozłącznych ścieżek, 62 karty porównawcze, 77 testów GIS zielonych, 30 propozycji S25.
 Następny krok — Get-Content artifacts/codex-game-triage22-s25/WYNIKI.md
+ 
+Wizna ADR 0544 • staging prep3 12/12 SHA, prywatne osm/gugik/derived i generated na E:, NMT 2025.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-075-101
