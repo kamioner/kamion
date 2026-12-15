@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m15">
+        <ui:Label class="title" text="Umiejętności" />
+        <ui:Label class="caption" text="Poziom" />
+        <ui:ScrollView mode="Vertical">
+            <ui:Label name="data-poziom" class="value" enable-rich-text="false" />
+        </ui:ScrollView>
+        <ui:Label class="caption" text="Warunki" />
+        <ui:Label name="data-warunki" class="total" enable-rich-text="false" />
+        <ui:Label name="message" enable-rich-text="false" />
+        <ui:Button name="action-wybierz" text="Wybierz" />
+        <ui:Button name="back" text="Wróć" />
+    </ui:VisualElement>
+</ui:UXML>
