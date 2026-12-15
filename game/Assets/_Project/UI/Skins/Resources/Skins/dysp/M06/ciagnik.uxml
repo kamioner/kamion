@@ -1,0 +1,19 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m06">
+        <ui:Label class="heading" text="Ciągnik" />
+        <ui:VisualElement class="line">
+            <ui:Label class="key" text="Silnik" />
+            <ui:Label class="value" name="data-stan" />
+        </ui:VisualElement>
+        <ui:VisualElement class="line">
+            <ui:Label class="key" text="Paliwo" />
+            <ui:Label class="value" name="data-paliwo" />
+        </ui:VisualElement>
+        <ui:VisualElement class="line">
+            <ui:Label class="key" text="Szkody" />
+            <ui:Label class="value" name="data-szkody" />
+        </ui:VisualElement>
+        <ui:Button name="action-wybierz-serwis" text="Wybierz serwis" class="selected" />
+        <ui:Button name="back" text="Wróć" />
+    </ui:VisualElement>
+</ui:UXML>

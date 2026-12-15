@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m06">
+        <ui:Label class="heading" text="Serwis" />
+        <ui:VisualElement class="line">
+            <ui:Label class="key" text="Usterki" />
+            <ui:Label class="value" name="data-usterki" />
+        </ui:VisualElement>
+        <ui:VisualElement class="line">
+            <ui:Label class="key" text="Koszt naprawy" />
+            <ui:Label class="value" name="data-wycena" />
+        </ui:VisualElement>
+        <ui:Button name="action-zatwierdz" text="Zatwierdź naprawę" class="selected" />
+        <ui:Button name="back" text="Wróć" />
+    </ui:VisualElement>
+</ui:UXML>
