@@ -7788,3 +7788,7 @@ Następny krok — Get-Content Data/Regions/podlaskie-093-136/route_endpoints.js
 
 ### podlaskie-093-136 — BDOT 295 centroidów, ADR 0480, staging oczekuje na miejsce
 Następny krok — Set-Location (git rev-parse --show-toplevel); Get-PSDrive D
+
+### podlaskie-107-069 — wznowienie ADR 0525
+git merge main bez zmian. Region zgodny z b3c1adf72. derived jest junction do main, brak world pod bieżącą ścieżką. Bez zapisu do cache.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
