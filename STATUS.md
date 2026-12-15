@@ -7738,3 +7738,6 @@ Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 
 ### ADR 0534 77 testów OK, ponowiono staging przy 44,36 GiB
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/ingest.py --region podlaskie-083-130
+
+### ADR 0534 Staging prywatny, ingest offline, build_region 51 s OK
+Następnie: Get-Content Data/Regions/podlaskie-083-130/roads.graph.json -First 20
