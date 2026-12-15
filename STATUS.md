@@ -7737,3 +7737,5 @@ M10 · Testy PlayMode i korekta nazwy przycisku nakładki. Dalej `pwsh scripts/u
 M10 · Układ list według planszy i bufor telemetrii. Dalej `pwsh scripts/unity-slot.ps1 -Status -Pool heavy`
 
 M10 · Zrzuty PlayMode na kadrach visual-qa, pierwszy przebieg 5 z 5. Dalej `pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM10`
+
+M10 · PlayMode 5/5, GIS 77/77, 28/28 nazw, 16 PNG, 0 GC.Alloc na 500 obserwacji sprzęgu. Slot zwolniony. Lider przed integracją — `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-ui-10-s25/WYNIKI.md`
