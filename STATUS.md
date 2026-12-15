@@ -7673,3 +7673,6 @@ Dalej: Get-Content Data/Regions/podlaskie-071-088/roads.graph.json -Raw | Conver
 
 podlaskie-071-088 • 4/4 check-route, DK63 26 i DK66 27 węzłów w obie strony. 8 unikalnych kamer.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-071-088-s25
+
+podlaskie-071-088 • GEOS non-noded intersection paved.py:224. Testy 75 OK, 2 skip. Plac z orto 2024.
+Po zajęciu heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts\tile-podlaskie-071-088-s25/retry.py
