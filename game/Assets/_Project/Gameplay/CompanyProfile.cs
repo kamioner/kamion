@@ -15,7 +15,14 @@ namespace Game.Gameplay
         public DeliveryLedger Ledger { get; }
         public DeliveryRecovery Recovery { get; }
         public FuelLedger Fuel { get; }
-        public decimal Balance => Fuel.Read().NetBalance(Ledger.Read());
+        public decimal Balance => Fuel.Read().NetBalance(ReadDeliveries());
+
+        // B-320 creates the ledger on first acceptance, preserving the opening balance supplied then.
+        public DeliveryLedger.Snapshot ReadDeliveries()
+        {
+            try { return Ledger.Read(); }
+            catch (FileNotFoundException) { return new DeliveryLedger.Snapshot(0m); }
+        }
 
         CompanyProfile(Guid id, string name, string directory, EconomySettings settings)
         {

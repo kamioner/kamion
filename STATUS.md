@@ -7786,3 +7786,5 @@ B-324: dodano 2 testy EditMode, wspólny klucz paragonu i powrót po restarcie.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-324: GIS 77/77 w 95,99 s. Po sprawdzeniu PHONE_RUN i zajęciu heavy, zwolnienie w finally.
 Następny krok: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+B-324: pierwszy EditMode 2295/2487, 189 pominiętych, 3 błędy. Obsłużono brak księgi przed pierwszym kursem.
+Następny krok po PHONE_RUN i heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64

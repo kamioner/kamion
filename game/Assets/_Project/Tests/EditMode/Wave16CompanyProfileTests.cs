@@ -67,7 +67,8 @@ namespace Game.Tests
             Assert.AreNotEqual(a.Id, b.Id);
             Assert.AreEqual(Result.Missing, b.Recovery.Restore(out _, out _));
             Assert.IsEmpty(b.Fuel.Read().Costs);
-            Assert.IsEmpty(b.Ledger.Read().Deliveries);
+            Assert.IsEmpty(b.ReadDeliveries().Deliveries);
+            Assert.AreEqual(0m, b.Balance);
             var second = Drive(b, receipt, 4);
             Assert.AreEqual(DeliveryLedger.Result.Paid, a.Ledger.ConfirmUnload(first, 30m));
             store = Restart();
