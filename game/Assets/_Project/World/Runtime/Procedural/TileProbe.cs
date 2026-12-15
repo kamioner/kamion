@@ -33,6 +33,26 @@ namespace TileLab
             return null;
         }
 
+        Material shoulder, white;
+
+        void OnDestroy()
+        {
+            if (shoulder != null) Destroy(shoulder);
+            if (white != null) Destroy(white);
+        }
+
+        Material Detail(Color tint)
+        {
+            var mat = new Material(road);
+            if (mat.HasProperty("_Tint"))
+            {
+                mat.SetColor("_Tint",tint);
+                mat.SetTexture("_BaseMap",Texture2D.whiteTexture);
+            }
+            else { mat.color = tint; mat.mainTexture = null; }
+            return mat;
+        }
+
         IEnumerator Generate(BinaryReader input, bool profiles)
         {
             slice.Start();
@@ -40,13 +60,16 @@ namespace TileLab
             var g = new Geometry();
             var gravel = new Geometry();
             var paint = new Geometry();
-            var shoulder = new Material(road) { color = new Color(.56f,.48f,.37f), mainTexture = null };
-            var white = new Material(road) { color = new Color(.83f,.82f,.75f), mainTexture = null };
+            shoulder = profiles ? Detail(new Color(.56f,.48f,.37f)) : null;
+            white = profiles ? Detail(new Color(.83f,.82f,.75f)) : null;
             for (int i=0; i<edges; i++)
             {
                 bool rural = profiles && input.ReadByte()==1;
                 g.Road(input,rural ? gravel : null,paint);
-                if (g.points.Count >= 4096) g.Publish(transform,road,true);
+                if (Due) { yield return Pause(); slice.Start(); }
+                if (g.points.Count >= 2048) g.Publish(transform,road,true);
+                if (Due) { yield return Pause(); slice.Start(); }
+                if (gravel.points.Count >= 4096) gravel.Publish(transform,shoulder,false);
                 if (Due) { yield return Pause(); slice.Start(); }
                 if (paint.points.Count >= 4096) paint.Publish(transform,white,false);
                 if (Due) { yield return Pause(); slice.Start(); }
@@ -72,6 +95,10 @@ namespace TileLab
                 for (int i=0; i<w*w; i++) samples.Add(input.ReadUInt16());
                 if (Due) { yield return Pause(); slice.Start(); }
             }
+            yield return Pause();
+            slice.Start();
+            using var cover = profiles ? new NativeArray<byte>(input.ReadBytes(1025*1025),Allocator.Persistent) : default;
+            if (Due) { yield return Pause(); slice.Start(); }
             using var src = new NativeArray<ushort>(samples.ToArray(),Allocator.Persistent);
             using var nativeSteps = new NativeArray<int>(steps,Allocator.Persistent);
             using var nativeOffsets = new NativeArray<int>(offsets,Allocator.Persistent);
@@ -88,7 +115,7 @@ namespace TileLab
                 bool published = false;
                 try
                 {
-                    var job = TerrainJobs.Schedule(grid,first,k-first,data[0]);
+                    var job = TerrainJobs.Schedule(grid,first,k-first,data[0],cover);
                     try
                     {
                         JobHandle.ScheduleBatchedJobs();
@@ -251,4 +278,3 @@ namespace TileLab
         }
     }
 }
-

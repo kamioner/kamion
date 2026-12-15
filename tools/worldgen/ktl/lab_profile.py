@@ -1,4 +1,4 @@
-"""Offline KTL1 laboratory variant. KTLQ adds one profile byte per edge.
+"""Offline KTL1 laboratory variant. KTLQ adds a profile byte per edge and a 1025² cover grid after NMT.
 
 Keep the camera tail, centre elevations and object records byte-identical.
 Only the visual grid gets the ditch depression. Never use for wheel contact.
@@ -10,9 +10,46 @@ import struct
 
 import numpy as np
 from scipy.spatial import cKDTree
+from scipy.ndimage import distance_transform_edt
+from PIL import Image, ImageDraw
 
 
-def upgrade(source, graph):
+def ground_mask(graph, sources):
+    """One byte per 2 m node. Top two bits are cover, low six road clearance."""
+    if graph["bbox"] != sources["bbox"]:
+        raise ValueError("ground envelope mismatch")
+    west, _, _, north = graph["bbox"]
+
+    def pixels(coords):
+        return [(round((x-west)/2), round((north-y)/2)) for x, y in coords]
+
+    cover = Image.new("L", (1025, 1025))
+    for layer, kind, code in (("OT_PTTR_A", "roślinność trawiasta", 1),
+                              ("OT_PTTR_A", "uprawa na gruntach ornych", 2),
+                              ("OT_PTLZ_A", None, 3)):
+        mask = Image.new("L", cover.size)
+        draw = ImageDraw.Draw(mask)
+        for feature in sources["bdot10k"].get(layer, []):
+            if kind and feature["props"].get("rodzaj") != kind:
+                continue
+            geom = feature["geometry"]
+            polygons = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
+            for outer, *holes in polygons:
+                draw.polygon(pixels(outer), 255)
+                for hole in holes:
+                    draw.polygon(pixels(hole), 0)
+        cover.paste(code, (0, 0, *cover.size), mask)
+
+    roads = Image.new("L", cover.size, 1)
+    draw = ImageDraw.Draw(roads)
+    for edge in graph["edges"]:
+        draw.line(pixels(edge["geometry"]), 0)
+    # WORKING_VALUE: KTL1 two-lane half width, shader reaches full grass at 20 m.
+    clearance = np.clip((distance_transform_edt(roads)*2 - 3.2)/20, 0, 1)
+    return ((np.asarray(cover) << 6) | np.rint(63*clearance).astype(np.uint8)).tobytes()
+
+
+def upgrade(source, graph, sources):
     edges = sorted(graph["edges"], key=lambda e: e["id"])
     if source[:8] != struct.pack("<4sI", b"KTL1", len(edges)):
         raise ValueError("expected matching KTL1 graph")
@@ -61,6 +98,7 @@ def upgrade(source, graph):
         out.append(step)
         out.extend(heights.tobytes())
         offset += 1 + 2 * size
+    out.extend(ground_mask(graph, sources))
     out.extend(source[offset:])
     return out, len(stations), changed
 
@@ -71,6 +109,8 @@ if __name__ == "__main__":
     parser.add_argument("graph", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    data, roads, samples = upgrade(args.source.read_bytes(), json.loads(args.graph.read_bytes()))
+    sources = args.graph.parent / "generated/streetscape_sources.json"
+    data, roads, samples = upgrade(args.source.read_bytes(), json.loads(args.graph.read_bytes()),
+                                   json.loads(sources.read_bytes()))
     args.output.write_bytes(data)
     print(f"bytes={len(data)} rural={roads} lowered_samples_including_shared={samples}")

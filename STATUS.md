@@ -7804,3 +7804,7 @@ Następny krok — Get-Content game/Assets/_Project/World/Runtime/Procedural/Til
 ### codex-ktl-jakosc-s25
 TileProbe korzysta z TerrainJobs i poboczy RoadJobs w KTLQ
 Następny krok — pwsh artifacts/quality.ps1
+
+### codex-ktl-jakosc-s25
+Maska BDOT dla WorldPBR i przerywana oś DK65, 1871633 B
+Następny krok — pwsh artifacts/quality.ps1

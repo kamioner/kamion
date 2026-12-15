@@ -115,7 +115,14 @@ namespace TileLab
                             else gravel.Quad(a+last,b+side,q,p);
                             Stripe(paint,a,b,last,side,sign*(half-.2f),half);
                         }
-                        Stripe(paint,a,b,last,side,0,half);
+                        // WORKING_VALUE: 4 m paint / 8 m gap, measured along the edge.
+                        for (float dash = Mathf.Floor(distance/12)*12; dash<distance+length; dash+=12)
+                        {
+                            float t0 = Mathf.Max(0,(dash-distance)/length);
+                            float t1 = Mathf.Min(1,(dash+4-distance)/length);
+                            if (t0<t1) Stripe(paint,Vector3.Lerp(a,b,t0),Vector3.Lerp(a,b,t1),
+                                Vector3.Lerp(last,side,t0),Vector3.Lerp(last,side,t1),0,half);
+                        }
                     }
                 }
                 distance += length;
@@ -158,4 +165,3 @@ namespace TileLab
         }
     }
 }
-

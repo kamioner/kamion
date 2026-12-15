@@ -57,21 +57,27 @@ namespace TileLab
         public struct Vertex
         {
             public Vector3 position, normal;
+            public Color32 masks;
             public Vector2 uv;
         }
 
         static readonly VertexAttributeDescriptor[] Layout = {
             new(VertexAttribute.Position), new(VertexAttribute.Normal),
+            new(VertexAttribute.Color, VertexAttributeFormat.UNorm8, 4),
             new(VertexAttribute.TexCoord0, VertexAttributeFormat.Float32, 2)
         };
 
         // Caller owns data (one writable mesh). Complete before Publish or Dispose.
-        public static JobHandle Schedule(Grid grid, int first, int count, Mesh.MeshData data)
+        public static JobHandle Schedule(Grid grid, int first, int count, Mesh.MeshData data, NativeArray<byte> cover = default)
         {
             if (grid.columns <= 0 || grid.rows <= 0 || (grid.unitsPerMetre != 1 && grid.unitsPerMetre != 2)
                 || (long)grid.columns*grid.rows != grid.steps.Length || grid.offsets.Length != grid.steps.Length
                 || first < 0 || count <= 0 || first > grid.steps.Length-count)
                 throw new ArgumentOutOfRangeException(nameof(count));
+
+            if (cover.IsCreated && (grid.columns != 32 || grid.rows != 32 || grid.unitsPerMetre != 1
+                || cover.Length != 1025*1025))
+                throw new ArgumentException("KTLQ cover requires a 2048 m tile");
 
             int vertices = 0, indices = 0;
             // Decoded grid is validated upstream, including halo offsets and shared corners.
@@ -89,19 +95,24 @@ namespace TileLab
             }
             data.SetVertexBufferParams(vertices, Layout);
             data.SetIndexBufferParams(indices, IndexFormat.UInt32);
-            return new Generate { grid = grid, first = first, end = first+count, data = data }.Schedule();
+            return new Generate {
+                // Older grids have no cover. Supply a valid read-only view for Jobs safety.
+                cover = cover.IsCreated ? cover : grid.samples.Reinterpret<byte>(2),
+                hasCover = cover.IsCreated, grid = grid, first = first, end = first+count, data = data }.Schedule();
         }
 
         [BurstCompile]
         struct Generate : IJob
         {
             [ReadOnly] public Grid grid;
+            [ReadOnly] public NativeArray<byte> cover;
+            public bool hasCover;
             public int first, end;
             public Mesh.MeshData data;
 
             public void Execute()
             {
-                var writer = new Writer { grid = grid, vertices = data.GetVertexData<Vertex>(), indices = data.GetIndexData<int>() };
+                var writer = new Writer { grid = grid, cover = cover, hasCover = hasCover, vertices = data.GetVertexData<Vertex>(), indices = data.GetIndexData<int>() };
                 for (int p = first; p < end; p++) writer.Patch(p);
                 data.subMeshCount = 1;
                 data.SetSubMesh(0, new SubMeshDescriptor(0, writer.indexCount) {
@@ -114,6 +125,8 @@ namespace TileLab
         struct Writer
         {
             public Grid grid;
+            public NativeArray<byte> cover;
+            public bool hasCover;
             public NativeArray<Vertex> vertices;
             public NativeArray<int> indices;
             public int vertexCount, indexCount;
@@ -132,9 +145,18 @@ namespace TileLab
                 high = vertexCount == 0 ? pos : Vector3.Max(high,pos);
                 vertices[vertexCount] = new Vertex {
                     position = pos, normal = new Vector3(dx,1,dz).normalized,
-                    uv = new Vector2(pos.x,pos.z)*0.2f
+                    masks = hasCover ? DecodeMask(cover[(z/2)*1025+x/2]) : new Color32(255,0,100,0),
+                    uv = new Vector2(pos.x,pos.z)*(hasCover ? 1f : .2f)
                 };
                 return vertexCount++;
+            }
+
+            // WorldPBR _GROUNDMASKS: clearance, forest, ADR 0334 field flag, bare ground.
+            static Color32 DecodeMask(byte value)
+            {
+                int kind = value >> 6;
+                return new Color32((byte)(((value & 63)*255+31)/63), (byte)(kind==3 ? 255 : 0),
+                    (byte)(kind==1 ? 0 : kind==2 ? 255 : 100), 0);
             }
 
             void Triangle(int a, int b, int c)
