@@ -7703,3 +7703,6 @@ Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/
 
 ## 0520 podlaskie-104-127 — Prywatny staging i kontrola SHA 12 wejść
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-104-127
+
+## 0520 podlaskie-104-127 — Ingest rozpoznał zaakceptowany indeks offline
+Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-104-127-s25/stage/tools/worldgen/build_region.py --region podlaskie-104-127 --offline-index
