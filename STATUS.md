@@ -7772,3 +7772,5 @@ Dodano ClientUnlockEvidence. Lista tylko do odczytu, limit z argumentu, pozosta�
 Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
 Dodano test prywatnego rejestru z ponownym odczytem i porównaniem z ClientProgress.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Budżety GIS 77/77 w 71,62 s.
+Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g23-klient-s25
