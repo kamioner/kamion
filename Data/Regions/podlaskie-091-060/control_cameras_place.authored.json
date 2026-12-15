@@ -1,0 +1,42 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108, ADR 0502, framing WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "p091060_west",
+      "pos_en": [
+        -999.216,
+        318.889
+      ],
+      "heading_deg": 277.54,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "west"
+    },
+    {
+      "id": "p091060_access",
+      "pos_en": [
+        387.218,
+        138.136
+      ],
+      "heading_deg": 99.41,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "access"
+    },
+    {
+      "id": "p091060_east",
+      "pos_en": [
+        1002.375,
+        -36.34
+      ],
+      "heading_deg": 78.65,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "east"
+    }
+  ]
+}
