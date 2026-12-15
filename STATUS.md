@@ -7724,3 +7724,6 @@ Dalej: $rid='podlaskie-093-061'; & 'C:/Users/matma/Documents/Claude/kamion/scrip
 
 podlaskie-093-061 ADR 0501 — Świat i eksport 853 punktów, zero kolizji
 Dalej: $rid='podlaskie-093-061'; Get-Content artifacts/tile-podlaskie-093-061-s25/route_obstacles.json
+
+podlaskie-093-061 ADR 0501 — QA GIS i szew S, player oczekuje na uzgodnienie
+Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-093-061-s25/WYNIKI.md'
