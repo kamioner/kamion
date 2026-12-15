@@ -7715,3 +7715,6 @@ Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\
 
 tile-podlaskie-080-073-s25 — Audyt PBF, orto i ADR 0518
 Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-080-073 --check-route
+
+tile-podlaskie-080-073-s25 — check-route OK 20 węzłów
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-080-073-s25
