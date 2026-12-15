@@ -23,6 +23,39 @@ namespace Game.Tests
         }
 
         [Test]
+        public void ReadoutDoesNotAllocateAfterWarmup()
+        {
+            var model = new HudReadout();
+            model.SetSpeed(0);
+            model.SetGear("N");
+            int samples = GcAllocCounter.Count(() =>
+            {
+                for (int i = 0; i < 500; i++)
+                {
+                    model.SetGear((i & 1) == 0 ? "R" : "N");
+                    model.SetSpeed(i % 90);
+                }
+            });
+            Assert.AreEqual(0, samples);
+        }
+
+        [Test]
+        public void PreviewIsReversible()
+        {
+            var choice = new SkinChoice();
+            string before = SkinCatalog.Current.Info.id;
+            choice.Begin();
+            try
+            {
+                choice.Step(1);
+                Assert.IsTrue(choice.Dirty);
+                Assert.AreNotEqual(before, SkinCatalog.Current.Info.id);
+            }
+            finally { choice.Cancel(); }
+            Assert.AreEqual(before, SkinCatalog.Current.Info.id);
+        }
+
+        [Test]
         public void RejectMissingOrDuplicateBindings()
         {
             var root = new VisualElement();

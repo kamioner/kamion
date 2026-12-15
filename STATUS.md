@@ -7669,3 +7669,6 @@ Następnie `Get-Content docs/design/UI-SKORKI.md`
 
 Skórki D105 — metadane Unity i diagnoza brakującego TRAKT w DrivingLab.
 Następnie `pwsh scripts/cab-lod0.ps1`
+
+Skórki D105 — baza i giełda z mapy, podgląd skórek, HUD i testy PlayMode.
+Następnie `pwsh scripts/test.ps1 -Filter Skin`

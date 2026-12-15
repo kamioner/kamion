@@ -46,7 +46,8 @@ namespace Game.UI.Settings
         public RectTransform PanelRect { get; private set; }
         /// <summary>Open tab (<see cref="PcSettingsTexts.Tabs"/>).</summary>
         public int Tab { get; private set; }
-        public bool Dirty => !Pending.SameAs(Applied) || !m_HudPending.SameAs(m_HudApplied) || m_TouchPending != m_TouchApplied || m_MirrorsPending != m_MirrorsApplied;
+        readonly Skins.SkinChoice m_Skin = new Skins.SkinChoice();
+        public bool Dirty => m_Skin.Dirty || !Pending.SameAs(Applied) || !m_HudPending.SameAs(m_HudApplied) || m_TouchPending != m_TouchApplied || m_MirrorsPending != m_MirrorsApplied;
         /// <summary>First selected item (tests).</summary>
         public GameObject FirstItem { get; private set; }
         /// <summary>Kept for the ADR 0270 tests / captures: the tabbed screen is always one column.</summary>
@@ -83,6 +84,7 @@ namespace Game.UI.Settings
             p.m_MirrorsApplied = p.m_MirrorsPending = ControlSettings.Load().mirrorInsets;
             p.m_Modes = PcSettingsRuntime.AvailableModes();
             p.Tab = Mathf.Clamp(s_LastTab, 0, T.Tabs.Length - 1);
+            p.m_Skin.Begin();
             p.Build(cam);
             return p;
         }
@@ -93,6 +95,7 @@ namespace Game.UI.Settings
         {
             if (Confirm.Pending) { RevertDisplay(); return; }
             Debug.Log("[SETTINGS] pc cancel dirty=" + Dirty);
+            m_Skin.Cancel();
             m_OnClose?.Invoke();
             Destroy(gameObject);
         }
@@ -111,6 +114,7 @@ namespace Game.UI.Settings
                     Pending.volumes = d.volumes;
                     break;
                 case T.TabGameplay:
+                    m_Skin.Default();
                     Pending.hudScale = d.hudScale; m_HudPending.Detail = h.Detail; m_HudPending.Cab = h.Cab; m_TouchPending = TouchControlsMode.Auto;
                     break;
                 case T.TabMirrors:
@@ -127,6 +131,7 @@ namespace Game.UI.Settings
         public void Apply()
         {
             if (m_DisplayPreview != null) return;
+            m_Skin.Apply();
             Pending.Sanitize();
             if (PcSettingsRuntime.IsDesktopPlayer && !Pending.display.SameAs(Applied.display))
             {
@@ -281,12 +286,12 @@ namespace Game.UI.Settings
             panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(0.5f, 0.5f);
             panel.anchoredPosition = Vector2.zero;
             panel.sizeDelta = new Vector2(panelW, panelH);
-            panel.gameObject.AddComponent<Image>().color = P.Panel;
+            panel.gameObject.AddComponent<Image>().color = Skins.SkinCatalog.Current.Panel;
 
             // ---- title + hint
-            var title = Label(panel, "Title", T.Title, 40, TextAnchor.MiddleLeft, P.Ink, Vector2.zero, Vector2.zero, m_Strong);
+            var title = Label(panel, "Title", T.Title, 40, TextAnchor.MiddleLeft, Skins.SkinCatalog.Current.Ink, Vector2.zero, Vector2.zero, m_Strong);
             TopBand(title.rectTransform, Pad, Pad + 520f, 18f, 60f);
-            m_Hint = Label(panel, "Hint", "", 24, TextAnchor.MiddleRight, P.InkMuted, Vector2.zero, Vector2.zero);
+            m_Hint = Label(panel, "Hint", "", 24, TextAnchor.MiddleRight, Skins.SkinCatalog.Current.Muted, Vector2.zero, Vector2.zero);
             TopBand(m_Hint.rectTransform, panelW - Pad - 500f, Pad, 18f, 60f);
 
             // ---- tabs (inverted fill = open tab)
@@ -297,13 +302,13 @@ namespace Game.UI.Settings
                 int idx = i;
                 var b = TextButton(panel, T.Tabs[i], new Vector2(Pad + i * (tw + gap), panelH - HeaderH - TabsH), new Vector2(tw, TabsH), () => ShowTab(idx), 26);
                 bool open = i == Tab;
-                b.GetComponent<Image>().color = open ? P.SegmentOn : P.Button;
+                b.GetComponent<Image>().color = open ? Skins.SkinCatalog.Current.Accent : Skins.SkinCatalog.Current.Button;
                 var t = b.GetComponentInChildren<Text>();
-                t.color = open ? P.InkOnLight : P.Ink;
+                t.color = open ? Skins.SkinCatalog.Current.OnAccent : Skins.SkinCatalog.Current.Ink;
                 t.font = open ? m_Strong : m_Font;
                 tabRow[i] = b.GetComponent<Selectable>();
             }
-            var keys = Label(panel, "Keys", T.HintKeys, 20, TextAnchor.MiddleLeft, P.InkMuted, new Vector2(Pad, panelH - HeaderH - TabsH - HelpH), new Vector2(m_ColW, HelpH));
+            var keys = Label(panel, "Keys", T.HintKeys, 20, TextAnchor.MiddleLeft, Skins.SkinCatalog.Current.Muted, new Vector2(Pad, panelH - HeaderH - TabsH - HelpH), new Vector2(m_ColW, HelpH));
             keys.horizontalOverflow = HorizontalWrapMode.Wrap; keys.resizeTextForBestFit = true; keys.resizeTextMinSize = 14; keys.resizeTextMaxSize = 20;
             m_Rows.Add(tabRow);
 
@@ -348,9 +353,9 @@ namespace Game.UI.Settings
                 m_ApplyButton.interactable = dirty;
                 var img = m_ApplyButton.GetComponent<Image>();
                 var lbl = m_ApplyButton.GetComponentInChildren<Text>();
-                img.color = dirty ? P.SegmentOn : P.Button;
-                lbl.color = dirty ? P.InkOnLight : P.InkDisabled;
-                if (m_Hint != null) { m_Hint.text = dirty ? T.HintDirty : T.HintClean; m_Hint.color = dirty ? P.Accent : P.InkMuted; }
+                img.color = dirty ? Skins.SkinCatalog.Current.Accent : Skins.SkinCatalog.Current.Button;
+                lbl.color = dirty ? Skins.SkinCatalog.Current.OnAccent : Skins.SkinCatalog.Current.Muted;
+                if (m_Hint != null) { m_Hint.text = dirty ? T.HintDirty : T.HintClean; m_Hint.color = dirty ? Skins.SkinCatalog.Current.Accent : Skins.SkinCatalog.Current.Muted; }
             });
 
             if (FirstItem == null) FirstItem = tabRow[Tab].gameObject;
@@ -413,6 +418,7 @@ namespace Game.UI.Settings
             var open = OpenControlSettings;
             if (Dirty) Apply();
             if (Confirm.Pending) return;
+            m_Skin.Cancel();
             m_OnClose?.Invoke();
             Destroy(gameObject);
             open?.Invoke();
@@ -436,6 +442,8 @@ namespace Game.UI.Settings
         {
             var c = m_Content;
             Header(c, T.SectionHud, ref y);
+            Stepper(c, ref y, "Skórka", () => Skins.SkinCatalog.Current.Info.title,
+                delta => { m_Skin.Step(delta); m_View.Invalidate(); }, null);
             Stepper(c, ref y, T.HudScale, () => Pct(Pending.hudScale),
                 d => Pending.hudScale = PcSettingsData.Step(Pending.hudScale, d, PcSettingsData.HudScaleStep, PcSettingsData.HudScaleMin, PcSettingsData.HudScaleMax), null);
             Segments(c, ref y, T.HudDetail, T.HudDetailLabels, () => (int)m_HudPending.Detail, i => m_HudPending.Detail = (HudDetail)i);
@@ -482,18 +490,18 @@ namespace Game.UI.Settings
         void Preview(RectTransform parent, ref float y)
         {
             const float pw = 480f, ph = 270f;
-            var cap = Label(parent, "PreviewCaption", T.Preview, 20, TextAnchor.LowerLeft, P.InkMuted, Vector2.zero, new Vector2(m_ColW, 28f));
+            var cap = Label(parent, "PreviewCaption", T.Preview, 20, TextAnchor.LowerLeft, Skins.SkinCatalog.Current.Muted, Vector2.zero, new Vector2(m_ColW, 28f));
             PlaceTop(cap.rectTransform, Pad, y, new Vector2(m_ColW, 28f));
             y += 34f;
             var box = Rect("Preview", parent);
             PlaceTop(box, Pad + LabelW, y, new Vector2(pw, ph));
-            box.gameObject.AddComponent<Image>().color = P.Row;
+            box.gameObject.AddComponent<Image>().color = Skins.SkinCatalog.Current.Row;
             var strip = PreviewRect(box, "Strip", P.GaugeTrack);
             var tell = PreviewRect(box, "Telltales", P.GaugeTrack);
-            var ml = PreviewRect(box, "MirrorL", P.InkMuted);
-            var mr = PreviewRect(box, "MirrorR", P.InkMuted);
-            var wl = PreviewRect(box, "MirrorWideL", P.InkMuted);
-            var wr = PreviewRect(box, "MirrorWideR", P.InkMuted);
+            var ml = PreviewRect(box, "MirrorL", Skins.SkinCatalog.Current.Muted);
+            var mr = PreviewRect(box, "MirrorR", Skins.SkinCatalog.Current.Muted);
+            var wl = PreviewRect(box, "MirrorWideL", Skins.SkinCatalog.Current.Muted);
+            var wr = PreviewRect(box, "MirrorWideR", Skins.SkinCatalog.Current.Muted);
             y += ph + 12f;
             m_Refresh.Add(() =>
             {
@@ -533,7 +541,7 @@ namespace Game.UI.Settings
 
         void OnDisable() => FinishDisplayPreview(keep: false, restoreFocus: false);
 
-        void OnDestroy() => UiFocus.Pop(this, true);   // the pad selection goes back to the start menu below
+        void OnDestroy() { m_Skin.Cancel(); UiFocus.Pop(this, true); }   // the pad selection goes back to the start menu below
 
         void RefreshAll()
         {
@@ -616,15 +624,15 @@ namespace Game.UI.Settings
         {
             var mark = Rect("Mark " + text, parent);
             PlaceTop(mark, Pad, y + 10f, new Vector2(6f, 26f));
-            var mi = mark.gameObject.AddComponent<Image>(); mi.color = P.Accent; mi.raycastTarget = false;
-            var l = Label(parent, "Header " + text, text, 24, TextAnchor.MiddleLeft, P.Ink, Vector2.zero, new Vector2(m_ColW - 18f, 44f), m_Strong);
+            var mi = mark.gameObject.AddComponent<Image>(); mi.color = Skins.SkinCatalog.Current.Accent; mi.raycastTarget = false;
+            var l = Label(parent, "Header " + text, text, 24, TextAnchor.MiddleLeft, Skins.SkinCatalog.Current.Ink, Vector2.zero, new Vector2(m_ColW - 18f, 44f), m_Strong);
             PlaceTop(l.rectTransform, Pad + 18f, y, new Vector2(m_ColW - 18f, 44f));
             y += 54f;
         }
 
         void Note(RectTransform parent, ref float y, string text)
         {
-            var l = Label(parent, "Note", text, 21, TextAnchor.UpperLeft, P.InkMuted, Vector2.zero, new Vector2(m_ColW, 56f));
+            var l = Label(parent, "Note", text, 21, TextAnchor.UpperLeft, Skins.SkinCatalog.Current.Muted, Vector2.zero, new Vector2(m_ColW, 56f));
             l.horizontalOverflow = HorizontalWrapMode.Wrap;
             PlaceTop(l.rectTransform, Pad, y, new Vector2(m_ColW, 56f));
             y += 60f;
@@ -634,8 +642,8 @@ namespace Game.UI.Settings
         {
             var row = Rect("Row " + label, parent);
             PlaceTop(row, Pad, y, new Vector2(m_ColW, RowH - 8f));
-            row.gameObject.AddComponent<Image>().color = P.Row;
-            var l = Label(row, "Label", label, 26, TextAnchor.MiddleLeft, P.Ink, new Vector2(20f, 0f), new Vector2(LabelW - 20f, RowH - 8f));
+            row.gameObject.AddComponent<Image>().color = Skins.SkinCatalog.Current.Row;
+            var l = Label(row, "Label", label, 26, TextAnchor.MiddleLeft, Skins.SkinCatalog.Current.Ink, new Vector2(20f, 0f), new Vector2(LabelW - 20f, RowH - 8f));
             l.horizontalOverflow = HorizontalWrapMode.Wrap; l.resizeTextForBestFit = true; l.resizeTextMinSize = 18; l.resizeTextMaxSize = 26;
             y += RowH;
             return row;
@@ -652,11 +660,11 @@ namespace Game.UI.Settings
         {
             var row = Row(parent, label, ref y);
             float bx = LabelW + 20f, bw = 76f, vw = m_ColW - bx - 2f * bw - 20f;
-            var v = Label(row, "Value", "", 26, TextAnchor.MiddleCenter, P.Ink, new Vector2(bx + bw, 0f), new Vector2(vw, RowH - 8f), m_Strong);
+            var v = Label(row, "Value", "", 26, TextAnchor.MiddleCenter, Skins.SkinCatalog.Current.Ink, new Vector2(bx + bw, 0f), new Vector2(vw, RowH - 8f), m_Strong);
             v.horizontalOverflow = HorizontalWrapMode.Wrap; v.resizeTextForBestFit = true; v.resizeTextMinSize = 18; v.resizeTextMaxSize = 26;
             if (step == null)
             {
-                v.color = P.InkMuted; v.alignment = TextAnchor.MiddleRight; v.font = m_Font;
+                v.color = Skins.SkinCatalog.Current.Muted; v.alignment = TextAnchor.MiddleRight; v.font = m_Font;
                 Place(v.rectTransform, Vector2.zero, new Vector2(bx, 0f), new Vector2(m_ColW - bx - 20f, RowH - 8f));
                 m_Refresh.Add(() => v.text = value());
                 return;
@@ -668,7 +676,7 @@ namespace Game.UI.Settings
             {
                 bool on = enabled == null || enabled();
                 minus.interactable = plus.interactable = on;
-                v.text = value(); v.color = on ? P.Ink : P.InkDisabled;
+                v.text = value(); v.color = on ? Skins.SkinCatalog.Current.Ink : Skins.SkinCatalog.Current.Muted;
             });
         }
 
@@ -694,8 +702,8 @@ namespace Game.UI.Settings
                 for (int i = 0; i < imgs.Length; i++)
                 {
                     bool on = i == c;
-                    imgs[i].color = on ? P.SegmentOn : P.Button;
-                    texts[i].color = on ? P.InkOnLight : P.Ink;
+                    imgs[i].color = on ? Skins.SkinCatalog.Current.Accent : Skins.SkinCatalog.Current.Button;
+                    texts[i].color = on ? Skins.SkinCatalog.Current.OnAccent : Skins.SkinCatalog.Current.Ink;
                     texts[i].font = on ? m_Strong : m_Font;
                 }
             });
@@ -769,10 +777,10 @@ namespace Game.UI.Settings
             var box = Rect("Box", root);
             box.anchorMin = box.anchorMax = box.pivot = new Vector2(0.5f, 0.5f);
             box.sizeDelta = new Vector2(820f, 300f);
-            box.gameObject.AddComponent<Image>().color = P.Panel;
-            var t = Label(box, "Title", T.ConfirmTitle, 34, TextAnchor.MiddleLeft, P.Ink, new Vector2(Pad, 200f), new Vector2(820f - 2f * Pad, 70f), m_Strong);
+            box.gameObject.AddComponent<Image>().color = Skins.SkinCatalog.Current.Panel;
+            var t = Label(box, "Title", T.ConfirmTitle, 34, TextAnchor.MiddleLeft, Skins.SkinCatalog.Current.Ink, new Vector2(Pad, 200f), new Vector2(820f - 2f * Pad, 70f), m_Strong);
             t.horizontalOverflow = HorizontalWrapMode.Wrap;
-            m_DialogCountdown = Label(box, "Countdown", "", 26, TextAnchor.MiddleLeft, P.Accent, new Vector2(Pad, 140f), new Vector2(820f - 2f * Pad, 50f));
+            m_DialogCountdown = Label(box, "Countdown", "", 26, TextAnchor.MiddleLeft, Skins.SkinCatalog.Current.Accent, new Vector2(Pad, 140f), new Vector2(820f - 2f * Pad, 50f));
             m_DialogCountdown.text = string.Format(CultureInfo.InvariantCulture, T.ConfirmCountdown, Confirm.SecondsLeft);
             float bw = 300f;
             var revert = TextButton(box, T.ConfirmRevert, new Vector2(820f - Pad - 2f * bw - 20f, 30f), new Vector2(bw, 72f), RevertDisplay).GetComponent<Button>();
@@ -842,12 +850,12 @@ namespace Game.UI.Settings
             var rt = Rect(text, parent);
             Place(rt, Vector2.zero, bottomLeft, size);
             var img = rt.gameObject.AddComponent<Image>();
-            img.color = P.Button;
+            img.color = Skins.SkinCatalog.Current.Button;
             var b = rt.gameObject.AddComponent<Button>();
             b.targetGraphic = img;
             b.onClick.AddListener(onClick);
             UiFocus.Decorate(b);   // amber frame = pad / keyboard focus, muted frame = mouse hover (ADR 0265)
-            var l = Label(rt, "Label", text, fontSize, TextAnchor.MiddleCenter, P.Ink, Vector2.zero, size);
+            var l = Label(rt, "Label", text, fontSize, TextAnchor.MiddleCenter, Skins.SkinCatalog.Current.Ink, Vector2.zero, size);
             l.horizontalOverflow = HorizontalWrapMode.Wrap; l.resizeTextForBestFit = true; l.resizeTextMinSize = 16; l.resizeTextMaxSize = fontSize;
             return rt.gameObject;
         }

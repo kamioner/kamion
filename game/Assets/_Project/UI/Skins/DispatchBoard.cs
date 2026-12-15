@@ -74,6 +74,8 @@ namespace Game.UI.Skins
             UnityEngine.Object.Destroy(panel);
         }
 
+        public void ShowOffers() { offers = true; Refresh(); }
+
         public void Refresh()
         {
             var root = document.rootVisualElement;
@@ -89,7 +91,7 @@ namespace Game.UI.Skins
             if (!offers)
             {
                 var open = view.Q<Button>("offers");
-                open.clicked += () => { offers = true; Refresh(); };
+                open.clicked += ShowOffers;
                 open.Focus();
                 return;
             }
