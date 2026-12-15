@@ -7716,3 +7716,7 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 ### podlaskie-087-112 • ADR 0503
 Świat High i Low, 11 uwag poza trasą, obie trasy OK.
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-087-112
+
+### podlaskie-087-112 • ADR 0503
+Eksport 1293 pkt, szwy N 3 braki service, E OK, 0 kolizji.
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-087-112 --out artifacts/tile-podlaskie-087-112-s25/junctions
