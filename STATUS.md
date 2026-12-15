@@ -7747,3 +7747,6 @@ Po zatwierdzeniu wyjątku, coverage i udostępnieniu cache: pwsh scripts/stage-p
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-odbior-g21-s25
 [codex-odbior-g21-s25] Integracja 7caa98b69, zachowane obie końcówki STATUS.md.
 Dalej: pwsh scripts/test.ps1 -BuildTarget Win64
+
+[codex-odbior-g21-s25] Unity Win64 kompilacja i prefabrykaty OK, truck.log exit 0.
+Dalej: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Pc -BuildTarget Win64
