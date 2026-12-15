@@ -7703,3 +7703,6 @@ Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/
 
 tile-podlaskie-092-059-s25 — ADR 0500, staging 12 SHA, prywatne osm, gugik i derived, brak generated
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-092-059
+
+tile-podlaskie-092-059-s25 — build_region offline gotowy, NMT 2025
+Następnie: Get-Content Data/Regions/podlaskie-092-059/roads.graph.json -First 30
