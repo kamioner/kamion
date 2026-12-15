@@ -7782,3 +7782,9 @@ SHA 12/12 OK. Staging zablokowany przez rezerwę 40 GiB na D. Junction nadal wsp
 
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 
+
+## tile-podlaskie-093-137-s25 · ADR 0478
+77 testów GIS zaliczonych w 100,05 s.
+
+Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-093-137-s25\osm.py C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep3-s25\artifacts\codex-podlasie-prep3-s25\cache\Data\raw\osm\podlaskie-261108.osm.pbf
+
