@@ -7760,3 +7760,6 @@ Następnie: Get-Content Data/Regions/podlaskie-092-136/roads.graph.json -First 3
 
 podlaskie-092-136 • DK8 w obie strony po 6 węzłów, 9 kamer i kontroli
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-136-s25
+
+podlaskie-092-136 • Orto i BDOT10k dla 6 bloków, 1 wzorzec Augustowa. PBF potwierdza 8 t/oś DK16
+Następnie: Get-Content artifacts/tile-podlaskie-092-136-s25/world.log -Tail 10
