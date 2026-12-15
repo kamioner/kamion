@@ -7678,3 +7678,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B t
 
 ## podlaskie-093-057 — QA 75 zaliczonych, 2 pominięte, trasa bez przeszkód
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B "C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-093-057-s25/audit.py"
+
+## podlaskie-093-057 — BDOT 271 z 271 w obu tierach, High route_s0462 do profilu
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/qa/edge_closures_check.py podlaskie-093-057
