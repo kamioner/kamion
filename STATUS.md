@@ -7653,3 +7653,7 @@ Następnie: uv run --no-project python artifacts/codex-podlasie-produkty-s25/sto
 ### Magazyn – 117 odbiorów
 106 światów i 11 archiwów niepełnych. 77 PASS. Odtworzony 120-107 z nieaktualnym statusem wyłączony.
 Następnie: uv run --no-project python artifacts/codex-podlasie-produkty-s25/store.py (Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts/codex-podlasie-produkty-s25/list1627.txt') remove
+
+### Magazyn – 137 odbiorów
+Nowa rewizja 120-107 ma już własny exit=0, zachować osobno. Lista 18:07 w dowodach.
+Następnie: uv run --no-project python artifacts/codex-podlasie-produkty-s25/store.py (Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts/codex-podlasie-produkty-s25/list1807.txt') remove
