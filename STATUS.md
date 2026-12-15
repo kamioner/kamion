@@ -7715,3 +7715,6 @@ Dalej: $rid='podlaskie-080-085'; & 'C:\Users\matma\Documents\Claude\kamion\artif
 
 ## tile-podlaskie-080-085-s25 • audyt obu kierunków, orto i 29 przecięć, ADR 0514
 Dalej: $rid='podlaskie-080-085'; & 'C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region $rid --check-route
+
+## tile-podlaskie-080-085-s25 • check-route OK, 26 węzłów
+Dalej: $rid='podlaskie-080-085'; & 'C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region $rid --context --refresh-restrictions
