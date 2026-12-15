@@ -7696,3 +7696,5 @@ Dalej — wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-111-11
 
 ### podlaskie-111-115 • Szew S 19 dróg bez FAIL, oba kierunki 0 kolizji, 3 próbki poza bbox
 Dalej — wgpy.cmd firmy.py
+### podlaskie-111-115 • 10 JSON generated z prywatnego stagingu w indeksie, 130 GLB zgodnych z SHA, 24 unikalne kamery. Katalog generated w checkout pominięty (skip-worktree).
+Dalej — git ls-tree HEAD Data/Regions/podlaskie-111-115/generated/
