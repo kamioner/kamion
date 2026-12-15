@@ -7681,3 +7681,6 @@ Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-076-126
 
 ## ADR 0492 — QA GLB i orto, 0 kolizji, brak grafów sąsiadów
 Dalej: Get-Content Data/Regions/podlaskie-076-126/turn_restrictions.json
+
+## ADR 0492 — ADR 0492, ograniczenia OSM i dwa wjazdy do hal z orto
+Dalej: git ls-files Data/Regions/podlaskie-076-126/generated
