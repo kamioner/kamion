@@ -7768,3 +7768,7 @@ Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd too
 ## podlaskie-084-099 ADR 0545
 Sprawdzenie trasy DK64
 Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-084-099 --context --refresh-restrictions
+
+## podlaskie-084-099 ADR 0545
+Świat i ograniczenia, 5 lane_blind_end poza trasą
+Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-084-099
