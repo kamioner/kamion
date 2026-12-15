@@ -7827,3 +7827,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 B-616 | 5 prób zielonych, w tym brak i ucięcie obu plików.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-616 | WORKING_VALUE 1012/169084 B, bilans 0/0 B błędu. 77 testów budżetowych OK. Teren UNVERIFIED.
+Dalej: Get-Content artifacts/g25-bajty-s25/WYNIKI.md -Encoding utf8
