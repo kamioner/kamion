@@ -63,6 +63,8 @@ namespace Game.UI.Navigation
         public System.Action StopTripChoiceRefresh;
         public bool TripChoicesPlanning { get; set; }
         public string CargoOfferStatus { get; set; }
+        // EPSG:2180 point used to qualify the current batch, independent of an active trip.
+        public double OfferX, OfferY;
         public System.Action<string> RequestTrip;
 
         /// <summary>ADR 0307 (D91): the combination the road limits are compared with. The weight follows
