@@ -7757,3 +7757,6 @@ Rejestr i coverage 4+4 obecne. Brak 11 plików lokalnie, derived to junction. Do
 0468 · 77 testów GIS OK. Kandydat DW677 N–S, 7 punktów QA, 8 kamer, bez korekt. Następnie po udostępnieniu wejść — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-064-098 -CheckOnly
 
 0468 · ADR i raport częściowy C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-064-098-s25/WYNIKI.md. -CheckOnly nie znajduje lokalnego cache prep3. Po dostarczeniu wejść i potwierdzeniu prywatnych zapisów — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-064-098 -DetachDerived
+
+B-322 | caf065c69: RefuelVolume i RampSettlement dostępne, brak księgi kosztów. D102 sprawdzone.
+Następnie: Get-Content game/Assets/_Project/Gameplay/DeliveryReceipt.cs
