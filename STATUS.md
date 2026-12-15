@@ -7759,3 +7759,7 @@ Następnie: Get-Content artifacts/tile-podlaskie-098-115-s25/tests.log
 ## tile-podlaskie-098-115-s25
 ADR 0526, 9 przecięć, 64+64 GLB, kontrola OSM i orto
 Następnie: Get-Content docs/adr/0526-region-podlaskie-098-115.md
+
+## tile-podlaskie-098-115-s25
+Przekazanie GIS, odbiór Win64 i szwów oczekuje
+Następnie: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-098-115-s25/WYNIKI.md'
