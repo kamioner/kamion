@@ -7808,3 +7808,7 @@ Następny krok — Get-Content artifacts/codex-game-triage24-s25/WYNIKI.md -Enco
 ### codex-g24-normalne-s25 · B-618
 GIS przed zmianą 77/77. ContactStrip udostępnia pięć kolumn profilu.
 Następny krok: `Get-Content game/Assets/_Project/World/Runtime/Procedural/RoadJobs.cs`
+
+### codex-g24-normalne-s25 · B-618
+Dodano test łuku w obu kierunkach, zamianę indeksów i degenerację.
+Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g24-normalne-s25`
