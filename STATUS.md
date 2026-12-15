@@ -7709,3 +7709,6 @@ Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd too
 
 tile-podlaskie-080-073-s25 — DW690 W-S i trzy kamery DW, trasa robocza
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-080-073-s25
+
+tile-podlaskie-080-073-s25 — Budżety 75 passed, 2 skipped
+Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-080-073-s25/audit.py
