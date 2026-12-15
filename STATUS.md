@@ -7730,3 +7730,6 @@ Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/ka
 
 M09 · Model czterech ekranów i wejścia TouchControls
 Następny krok — rg M09 docs/design/UI-KONTRAKTY.txt
+
+M09 · DrivingLab High przed, clear i overcast 2400x1080
+Następny krok — rg M09 docs/design/UI-KONTRAKTY.txt
