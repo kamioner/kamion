@@ -7678,3 +7678,5 @@ podlaskie-097-119 — build_world context OK. Dalej: cmd /c C:\Users\matma\Docum
 podlaskie-097-119 — eksport 1070 punktow KRTG 5709 B. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-097-119
 
 podlaskie-097-119 — QA GIS bez kolizji, komplet generated, Win64 oczekuje. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-119-s25/WYNIKI.md
+
+podlaskie-097-119 — ADR 0464 wynik i przekazanie liderowi. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-119-s25/WYNIKI.md
