@@ -7706,3 +7706,4 @@ Rejestr, pin 2025 i SHA 12/12 zgodne. Następnie: pwsh scripts/stage-podlasie.ps
 Staging 12/12 na fizycznej ścieżce D: tego worktree. Ingest zaakceptował indeks. Prywatna kopia generatora w artifacts/tile-podlaskie-080-086-s25/stage. Dalej w stagingu: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-080-086 --offline-index
 build_region offline: 383 węzły, 450 krawędzi, 1764 budynki, Z 138,80. Dalej: wgpy.cmd audit.py (w stagingu)
 DW678 2754,069 m osi. W–E przez rondo, 5 kamer i 5 punktów QA. Następnie pod heavy: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-080-086 --check-route
+GIS i PNG w C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-080-086-s25. Graf pomija 4586,80 m parking_aisle i 126,96 m drive-through z planu. W 17 dróg, 4 przejścia, 0 FAIL. Kolejka heavy: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
