@@ -7706,3 +7706,6 @@ Dalej: $rid='podlaskie-080-085'; & 'C:\Users\matma\Documents\Claude\kamion\artif
 
 ## tile-podlaskie-080-085-s25 • ingest wskazał zatwierdzony indeks offline
 Dalej: $rid='podlaskie-080-085'; & 'C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region $rid --offline-index
+
+## tile-podlaskie-080-085-s25 • NMT 2025 Z 142.93, 142 krawędzie, 428 budynków
+Dalej: $rid='podlaskie-080-085'; & 'C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd' -c "import json;print(len(json.load(open('Data/Regions/podlaskie-080-085/roads.graph.json'))['edges']))"
