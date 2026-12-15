@@ -7773,3 +7773,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g16-stacja-s25
 
 B-333 · 77/77 testów GIS w 421,14 s. Po PHONE_RUN i slocie heavy:
 pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+B-333 · PlayMode Win64 5/5 stacji, 34 błędy poza zestawem. Slot zwolniony.
+Lider: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g16-stacja-s25/WYNIKI.md' -Encoding utf8
