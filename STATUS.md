@@ -7768,3 +7768,5 @@ Fala 23 · 30 rozłącznych ścieżek, 62 dokumenty porównawcze, 11 zgodnych ko
 ## B-602 · codex-g23-cena-s25
 07668c261 zawiera bf34e0957. Capture traci wersję przy null i dopuszcza ujemny koszt. M06 wymaga ceny dodatniej.
 Dalej: git diff --check -- game/Assets/_Project/Gameplay/FuelPriceState.cs
+Dodano 5 stanów i wersję także dla odrzuconych cen. Koszt pochodzi z Capture.
+Dalej: git diff --cached --check -- game/Assets/_Project/Tests/EditMode/Wave23B602Tests.cs
