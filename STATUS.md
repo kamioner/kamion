@@ -7733,3 +7733,6 @@ Następny krok — rg M09 docs/design/UI-KONTRAKTY.txt
 
 M09 · DrivingLab High przed, clear i overcast 2400x1080
 Następny krok — rg M09 docs/design/UI-KONTRAKTY.txt
+
+M09 · Osiem UXML, dwa arkusze i walidacja kontraktu
+Następny krok — rg PointerDown game/Assets/_Project/Input/TouchSteeringWheel.cs

@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet service" picking-mode="Ignore">
+        <ui:Label name="status" />
+        <ui:Label class="heading" text="Trening" />
+        <ui:VisualElement class="line"><ui:Label class="caption" text="Sprzęgło" /><ui:Label name="data-sprzeglo" /></ui:VisualElement>
+        <ui:VisualElement class="line"><ui:Label class="caption" text="Cofanie" /><ui:Label name="data-cofanie" /></ui:VisualElement>
+        <ui:VisualElement class="commands"><ui:Button name="action-powtorz" text="Powtórz" class="selected" /></ui:VisualElement>
+        <ui:Button name="back" text="Wróć" />
+    </ui:VisualElement>
+</ui:UXML>
