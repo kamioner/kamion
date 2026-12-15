@@ -7788,3 +7788,6 @@ Następny krok — Get-Content Data/Regions/podlaskie-093-136/route_endpoints.js
 
 ### podlaskie-093-136 — BDOT 295 centroidów, ADR 0480, staging oczekuje na miejsce
 Następny krok — Set-Location (git rev-parse --show-toplevel); Get-PSDrive D
+
+### podlaskie-120-107 — c39f0b5f9, merge main bez zmian, CheckOnly nadal odrzuca kartę 142 (check-final.log)
+Następny krok — & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
