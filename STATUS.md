@@ -7708,3 +7708,7 @@ Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd'
 ### ADR 0511 podlaskie-103-151
 build_region offline po sprawdzeniu 12 wejść.
 Następnie: Get-Content Data/Regions/podlaskie-103-151/roads.graph.json
+
+### ADR 0511 podlaskie-103-151
+ADR i orto, 6 szwów N, maksymalna różnica Z 0,31 m.
+Następnie: Get-Content artifacts/tile-podlaskie-103-151-s25/check.log
