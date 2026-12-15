@@ -7748,3 +7748,7 @@ Następny krok — Get-Content docs/11_DECYZJE_WLASCICIELA.md -Tail 16
 
 Fala 22 · 80 rozłącznych ścieżek, 62 karty porównawcze, 77 testów GIS zielonych, 30 propozycji S25.
 Następny krok — Get-Content artifacts/codex-game-triage22-s25/WYNIKI.md
+
+### ADR 0473 Suwałki 089-151
+Rejestr i indeks 4+4 zgodne, pin 2025. Junctiony wspólne, brak lokalnego cache prep3. Prywatna kopia wejść do kontroli SHA.
+Dalej: pwsh artifacts/tile-podlaskie-089-151-s25/input.ps1 artifacts/tile-podlaskie-089-151-s25/cache
