@@ -7767,3 +7767,5 @@ Fala 23 · 30 rozłącznych ścieżek, 62 dokumenty porównawcze, 11 zgodnych ko
 
 B-601 · Start 160a35527 zawiera bf34e0957, CashReconciliation bez zmian. Find zwraca oryginalny Day lub null.
 Dalej: Get-Content game/Assets/_Project/Gameplay/FirstBalanceMismatch.cs
+B-601 · 5 przypadków EditMode, GIS 77/77. Offline dzień 6 dla obu znaków 0,01 PLN.
+Dalej po kontroli PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
