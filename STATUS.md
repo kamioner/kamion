@@ -7742,3 +7742,6 @@ Dalej: $ pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-08-s25
 
 M08 — GIS 77/77, EditMode 1/1, PlayMode 4/4. GC.Alloc 0/500 dla kabiny.
 Dalej: $ magick identify artifacts/codex-ui-08-s25/*.png
+
+M08 — Przegląd 16 kompozycji High. Oczyszczono końce wierszy metadanych M08.
+Dalej: $ git show --stat 6c930ed99
