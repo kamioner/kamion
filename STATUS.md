@@ -7702,3 +7702,4 @@ podlaskie-110-113 — ADR 0498, 208 centroidów BDOT w polu, szew E bez FAIL. W/
 Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/seams.py --tiles 'podlaskie-110-113,dk19-sokolka-19,podlaskie-111-113,podlaskie-110-112,dk19-sokolka-21' --json 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-110-113-s25/all.json' --md 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-110-113-s25/all.md'
 
 tile-podlaskie-089-113-s25 ADR 0505. Prywatny staging E, 12 plików SHA OK, odpięto derived, generated brak. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-089-113 --offline-index
+0505 build_region 25,55 s, 14 węzłów, 13 krawędzi, 139 budynków. Dalej: Get-Content Data/Regions/podlaskie-089-113/roads.graph.json
