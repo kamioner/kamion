@@ -7687,3 +7687,6 @@ Następnie `pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM01` po dodaniu
 
 ### codex-ui-01-s25 · PlayMode, zrzuty i GC jazdy
 Następnie `pwsh scripts/unity-slot.ps1 -Status -Pool heavy` i visual-qa High.
+
+### codex-ui-01-s25 · Walidacja 44/44, odświeżanie karier po utworzeniu i zapis regionu jak w BootMenu
+Następnie `pwsh scripts/unity-slot.ps1 -Status -Pool heavy`. Kolejka visual-qa trwa.

@@ -24,7 +24,7 @@ namespace Game.UI.Skins.M01
     {
         public readonly StartMenuOptions Options;
         public readonly IReadOnlyList<BootRegionChoice> Regions;
-        public readonly IReadOnlyList<Career> Careers;
+        public IReadOnlyList<Career> Careers { get; private set; }
         public Action Resume, Yard, Settings, Quit;
         public Action<string> SelectCareer;
         // Return a localized error on rejection, null on success.
@@ -50,12 +50,8 @@ namespace Game.UI.Skins.M01
                          IReadOnlyList<Career> careers = null, string activeId = null)
         {
             Options = options;
-            Careers = careers ?? Array.Empty<Career>();
             Regions = regions ?? Array.Empty<BootRegionChoice>();
-            ActiveId = activeId;
-            CareerIndex = Careers.Count == 0 ? -1 : 0;
-            for (int i = 0; i < Careers.Count; i++)
-                if (Careers[i].Id == activeId) CareerIndex = i;
+            SetCareers(careers, activeId);
             RegionIndex = BootMenu.InitialRegionIndex(Regions, PlayerPrefs.GetString(BootMenu.PrefRegion, ""));
             if (RegionIndex < 0 && Regions.Count > 0) RegionIndex = 0;
             for (int i = 0; i < Regions.Count; i++)
@@ -65,6 +61,16 @@ namespace Game.UI.Skins.M01
                 else if (Regions[index].Available || !r.Available) continue;
                 last[r.Group] = i;
             }
+        }
+
+        // Host refreshes the snapshot here after a successful creation.
+        public void SetCareers(IReadOnlyList<Career> careers, string activeId)
+        {
+            Careers = careers ?? Array.Empty<Career>();
+            ActiveId = activeId;
+            CareerIndex = Careers.Count == 0 ? -1 : 0;
+            for (int i = 0; i < Careers.Count; i++)
+                if (Careers[i].Id == activeId) CareerIndex = i;
         }
 
         public void NextGroup()
@@ -89,6 +95,8 @@ namespace Game.UI.Skins.M01
             var region = Regions[RegionIndex];
             if (!region.Available || region.Start == null) return;
             PlayerPrefs.SetString(BootMenu.PrefRegion, region.Id);
+            PlayerPrefs.Save();
+            Debug.Log(Options.StartLine("region " + region.Id));
             region.Start();
         }
 

@@ -44,6 +44,7 @@ namespace Game.Tests
             SkinCatalog.Select(original, false);
             if (saved == null) PlayerPrefs.DeleteKey(BootMenu.PrefRegion);
             else PlayerPrefs.SetString(BootMenu.PrefRegion, saved);
+            PlayerPrefs.Save();
             Object.Destroy(host);
             Object.Destroy(panel);
         }

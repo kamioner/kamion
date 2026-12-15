@@ -1,5 +1,5 @@
-.sheet.m01 { width: 570px; border-top-width: 5px; border-top-color: var(--accent); }
-.m01 .heading { font-size: 40px; margin-bottom: var(--gap); }
+.sheet.m01 { align-self: flex-start; width: 570px; border-top-width: 5px; border-top-color: var(--accent); }
+.m01 .heading { font-size: 34px; -unity-font-style: bold; border-bottom-width: 2px; border-bottom-color: var(--ink); padding-bottom: 10px; margin-bottom: var(--gap); }
 .m01 .identity { font-size: 27px; padding: 12px; background-color: var(--row); margin-bottom: var(--gap); }
 .m01 .detail { color: var(--muted); margin-bottom: 5px; }
 .m01 .primary { background-color: var(--accent); color: var(--on-accent); -unity-font-style: bold; }
