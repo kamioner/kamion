@@ -7764,3 +7764,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m p
 
 0473 pytest 77/77. Pełny graf W-E skraca trasę przez ulice lokalne, via na DW652 n2350004122. E-W 2376,179 m.
 Dalej po przydziale heavy w artifacts/tile-podlaskie-089-151-s25/cache : & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-089-151 --check-route
+
+0473 check-route OK W-E 35 i E-W 30 węzłów. Heavy zwolniony.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-089-151-s25
