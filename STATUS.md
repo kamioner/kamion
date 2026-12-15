@@ -7712,3 +7712,4 @@ check-route OK W-E 20, E-W 18. Następnie pod heavy: wgpy.cmd tools/worldgen/roa
 E-W 0 braków, W-E 13. Wybrano E-W. OSM default poza polem. Dalej pod heavy w stagingu: wgpy.cmd world0513.py --region podlaskie-080-086 --context --refresh-restrictions
 Wymuszono ponowny odczyt przez Git po zamianie końców o identycznym rozmiarze i czasie pliku. Dalej: git show HEAD:Data/Regions/podlaskie-080-086/route_endpoints.json
 Druga budowa 255 punktów, 231 linii, E-W 0 przeszkód i braków. SHA 128/128. 10 JSON w Git z prywatnego stagingu, lokalnie skip-worktree tylko dla tych nowych plików (zakaz zapisu do generated). Dalej: git ls-tree -r HEAD -- Data/Regions/podlaskie-080-086
+Raport C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-080-086-s25/WYNIKI.md. E–W GIS OK, W–E 13 braków. Win64 oczekuje. Lider przed integracją: git ls-tree -r 72ee908f3a9c0ab3e15c03feed96d2f3e9583367 -- Data/Regions/podlaskie-080-086
