@@ -7715,3 +7715,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 tile-podlaskie-092-059-s25 — Świat context z odświeżonymi ograniczeniami
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' scripts/export-route.py --region podlaskie-092-059
+
+tile-podlaskie-092-059-s25 — Eksport 801 punktów, testy 75 OK i 2 pominięte, cztery punkty QA
+Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/junction_topview.py --region podlaskie-092-059
