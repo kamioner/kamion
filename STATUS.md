@@ -7672,3 +7672,6 @@ Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-
 
 tile-podlaskie-097-117-s25 Świat context, ograniczenia i eksport KRTG
 Następny krok — & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-097-117
+
+tile-podlaskie-097-117-s25 75 testów OK, 2 pominięte, kolizja krawężnika na 1098 m
+Następny krok — Get-Content artifacts/tile-podlaskie-097-117-s25/route_obstacles.json
