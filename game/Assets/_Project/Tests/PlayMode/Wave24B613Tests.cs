@@ -73,9 +73,11 @@ namespace Game.Tests.PlayMode
             {
                 var go = new GameObject($"B613-{id}");
                 SceneManager.MoveGameObjectToScene(go, scene);
+                go.transform.position = new Vector3(0, height + PivotHeight, z);
+                go.AddComponent<BoxCollider>().isTrigger = true;
                 var rb = go.AddComponent<Rigidbody>();
                 rb.useGravity = false;
-                rb.position = new Vector3(0, height + PivotHeight, z);
+
                 cars.Add(new Car { Id = id, Rb = rb, Body = new TrafficBody(rb, TrafficProfiles.Car, Lane) });
             }
 
@@ -88,7 +90,7 @@ namespace Game.Tests.PlayMode
                 if (queue)
                 {
                     Add(3, 18, Deck - road);
-                    Add(4, 25, Deck - road);
+                    Add(4, 18 + TrafficProfiles.Car.Length + (float)FollowingController.Clearance, Deck - road);
                 }
 
                 var physics = scene.GetPhysicsScene();
@@ -100,7 +102,7 @@ namespace Game.Tests.PlayMode
                     {
                         Level level = flat ? Level.Flat : Match(car.Contact, 0, Deck);
                         if (level == Level.Tie || level == Level.Unmatched)
-                            Assert.Fail($"{name}/{tick}/{car.Id}: {level}");
+                            Assert.Fail($"{name}/{tick}/{car.Id}: {level} y={car.Contact}");
                         if (!groups.TryGetValue(level, out var group))
                             groups.Add(level, group = new Group());
                         group.Cars.Add(car);
@@ -189,3 +191,4 @@ namespace Game.Tests.PlayMode
         }
     }
 }
+
