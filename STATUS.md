@@ -7706,3 +7706,4 @@ tile-podlaskie-060-112-s25 Region 135 węzłów 158 krawędzi 910 budynków. Dal
 tile-podlaskie-060-112-s25 DW647 E-S check 13 węzłów, odwrotny w reverse.log, punkty QA. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-060-112-s25
 tile-podlaskie-060-112-s25 Ograniczenia odświeżone, uzupełniono PRG w stagingu po błędzie far_field. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-060-112-s25
 tile-podlaskie-060-112-s25 World i eksport 728 punktów w prywatnym stagingu. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+tile-podlaskie-060-112-s25 Budżety 75 passed 2 skipped. Dalej wgpy.cmd artifacts/tile-podlaskie-060-112-s25/stage/tools/worldgen/qa_report.py --region podlaskie-060-112
