@@ -7709,3 +7709,6 @@ Następnie: Get-Content Data/Regions/podlaskie-092-059/roads.graph.json -First 3
 
 tile-podlaskie-092-059-s25 — 4 kamery Zachodniej, 17 przecięć, orto 8192², 276 BDOT i 14 OSM
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-059-s25
+
+tile-podlaskie-092-059-s25 — Zachodnia 1601,874 m, check-route w obu kierunkach OK po 3 węzły
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-059-s25
