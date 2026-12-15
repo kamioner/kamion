@@ -7812,3 +7812,9 @@ Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 ### podlaskie-084-099 • odbiór GIS warunkowy
 77/77 testów w 279,88 s. Potwierdzono KRTG i 23 pliki regionu z uwzględnieniem EOL. Brak 4 rastrów wejściowych i 250 produktów derived. Wlot W 0,93 m poza polem, szwy i player oczekują. Dowody w artifacts/tile-podlaskie-084-099-s25/WYNIKI.md.
 Następny krok po przywróceniu prep3 — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-084-099 -CheckOnly
+R318. git merge main bez zmian. Budżety 77 passed, 8 junction, brak BLOCK.
+Następnie: Get-Content scripts/export-bialystok-seams.py
+R318. Odtworzono B-1031–1034 na czterech plikach, wyniki w pomiar.txt.
+Następnie: Get-Content tests/gis/test_world_roads.py -Head 68
+R318. Izolacja 7/7 ścieżek prywatnych. Raport i dowody gotowe.
+Następnie: Get-Content artifacts/codex-backlog-r318-s25/WYNIKI.md
