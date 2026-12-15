@@ -7763,3 +7763,6 @@ Następnie: Get-Content Data/Regions/podlaskie-058-102/generated/roads_qa.json
 
 ## ADR 0533 • podlaskie-058-102 • ADR i raport GIS, odbiór Win64 oczekuje
 Następnie: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-058-102-s25/WYNIKI.md'
+
+## ADR 0533 • podlaskie-058-102 • Kontrola sumy szwów 26 (W5 E4 S15 N2)
+Następnie: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-058-102-s25/seams.txt'
