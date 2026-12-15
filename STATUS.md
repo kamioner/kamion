@@ -7678,3 +7678,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 ## podlaskie-092-060 — korekta DK19 na 672966774 zgodnie z 092-061, pominięte access=no, testy 75 OK 2 skip
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-060-s25
+
+## podlaskie-092-060 — ostateczny world3 1998 m przez Białostocką, 9 zgłoszeń spójności trasy
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
