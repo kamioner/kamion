@@ -7704,3 +7704,4 @@ Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/
 tile-podlaskie-089-113-s25 ADR 0505. Prywatny staging E, 12 plików SHA OK, odpięto derived, generated brak. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-089-113 --offline-index
 0505 build_region 25,55 s, 14 węzłów, 13 krawędzi, 139 budynków. Dalej: Get-Content Data/Regions/podlaskie-089-113/roads.graph.json
 0505 Trasa W–E, 7 przecięć, QA z grafu, graf.png. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-089-113-s25
+0505 check-route 6/6, build_world 695,74 s, eksport 2189 m. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd artifacts/tile-podlaskie-089-113-s25/private/tools/worldgen/qa/route_obstacles.py --tiles podlaskie-089-113 --out artifacts/tile-podlaskie-089-113-s25/route_obstacles.json
