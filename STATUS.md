@@ -7808,3 +7808,5 @@ Następny krok — Get-Content artifacts/codex-game-triage24-s25/WYNIKI.md -Enco
 ### B-612 | codex-g24-bariera-s25
 D103 i API sprawdzone. HEAD d05aa29f3 zawiera ca6bca8dd, bez różnic w Gameplay/Traffic.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-612 | Budżety GIS 77/77, 100,90 s. Dowód artifacts/g24-bariera-s25/budget.txt.
+Następnie: git diff --check
