@@ -7720,3 +7720,7 @@ Nastepnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaski
 ### podlaskie-103-108 / ADR 0519
 Swiat z kontekstem i restrykcjami
 Nastepnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-103-108
+
+### podlaskie-103-108 / ADR 0519
+Eksport 1205 punktow, 0 kolizji, pytest 75 OK 2 skip
+Nastepnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-103-108
