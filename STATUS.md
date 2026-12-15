@@ -7662,3 +7662,5 @@ Po aktualizacji do e61d7d86b sprawdzono numery 1–160 i 160 unikalnych ID. Żad
 Ponowny pomiar na 630a7da82 po aktualizacji z main — 77/77 testów GIS zaliczonych w 268,23 s. Liczba kart przed i po tym wznowieniu wynosi 80 w zakresie 81–160. Treść kart bez zmian. Lider — przydziel ADR po przeglądzie `Get-Content artifacts/codex-podlasie-karty3-s25/zadania/81*/task.md -Encoding utf8`.
 
 podlaskie-097-119 — ADR 0464 staging prywatny 8 SHA OK. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-097-119
+
+podlaskie-097-119 — ingest zaakceptowany indeks offline. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-097-119 --offline-index
