@@ -7764,3 +7764,7 @@ Następnie: Get-Content Data/Regions/podlaskie-084-099/roads.graph.json
 ## podlaskie-084-099 ADR 0545
 DK64 W-E 2499,12 m, 14 kamer, maxaxleload 10
 Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-084-099 --check-route
+
+## podlaskie-084-099 ADR 0545
+Sprawdzenie trasy DK64
+Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-084-099 --context --refresh-restrictions
