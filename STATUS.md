@@ -7706,3 +7706,6 @@ Dalej: $rid='podlaskie-093-061'; pwsh scripts/stage-podlasie.ps1 -Region podlask
 
 podlaskie-093-061 ADR 0501 — Staging prywatny, 12 SHA i ingest offline
 Dalej: $rid='podlaskie-093-061'; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-093-061 --offline-index
+
+podlaskie-093-061 ADR 0501 — build_region 79,97 s, graf i teren
+Dalej: $rid='podlaskie-093-061'; Get-Content Data/Regions/podlaskie-093-061/roads.graph.json -First 40
