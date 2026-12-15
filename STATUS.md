@@ -7680,3 +7680,5 @@ Filtr słuchacza ma trzy odbicia i wspólny limit dla stref. BindUnderpasses prz
 Następnie `git diff --check` i próba dwóch poziomów w PlayMode.
 Makieta WORKING_VALUE i zapis WAV/CSV w teście. Dwa poziomy po 81 bloków.
 Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g21-wiadukt-s25` po PHONE_RUN, budżety i PlayMode.
+B-539 PlayMode 2/2, GIS 77/77. Pełny PlayMode 395/468, 32 błędy poza próbą, 3 nierozstrzygnięte, 38 pominiętych. Slot zwolniony.
+Następnie `Get-Content artifacts/g21-wiadukt-s25/WYNIKI.md` i odsłuch WAV przez lidera.
