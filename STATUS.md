@@ -7681,3 +7681,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 tile-podlaskie-070-088-s25 — 77 testów zaliczonych, heavy zwolniony
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-070-088
+
+tile-podlaskie-070-088-s25 — ADR 0491, QA szwów i orto, 0 kolizji w obwiedni, odbiór Win64 oczekuje
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-070-088-s25
