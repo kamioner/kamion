@@ -7762,3 +7762,6 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-po
 
 ### tile-podlaskie-091-090-s25 — Końcowy build E–S 1390 punktów, 2779 m
 Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-091-090 --out artifacts/tile-podlaskie-091-090-s25/final.json`
+
+### tile-podlaskie-091-090-s25 — ADR 0529, ponownie 75 testów OK i 2 pominięte, brak kolizji E–S
+Następny krok: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-091-090-s25/WYNIKI.md`
