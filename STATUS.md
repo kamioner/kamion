@@ -7706,3 +7706,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 
 podlaskie-091-060 ADR 0502 — Graf 5 węzłów i 4 krawędzie, NMT 2025, 3 kadry QA
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-091-060 --check-route
+
+podlaskie-091-060 ADR 0502 — Eksport 1044 punktów, szew E bez FAIL, testy 75 OK 2 pominięte
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-091-060
