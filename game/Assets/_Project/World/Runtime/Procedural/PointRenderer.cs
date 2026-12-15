@@ -50,7 +50,8 @@ namespace TileLab
             var bounds = new Bounds[library.prototypes.Length];
             var cached = new bool[bounds.Length];
             var cells = new List<WorldInstanceSet.Cell>();
-            var runs = new List<WorldInstanceSet.Run>(source.Count);
+            var runs = new WorldInstanceSet.Run[source.Count];
+            int runCount = 0;
             var hlods = new List<WorldInstanceSet.Hlod>();
             var seen = new HashSet<long>();
             int start = 0;
@@ -58,7 +59,7 @@ namespace TileLab
             {
                 long key = source[i].Cell;
                 if (!seen.Add(key)) throw new InvalidDataException($"Non-contiguous cell {key}");
-                var cell = new WorldInstanceSet.Cell { runStart = runs.Count };
+                var cell = new WorldInstanceSet.Cell { runStart = runCount };
                 string forest = null;
                 int trees = 0;
                 do
@@ -91,27 +92,29 @@ namespace TileLab
                     for (int j = start; j < start + r.Count; j++)
                     {
                         var box = Transform(bounds[p], matrices[j]);
-                        if (runs.Count == cell.runStart && j == start) cell.bounds = box;
+                        if (runCount == cell.runStart && j == start) cell.bounds = box;
                         else cell.bounds.Encapsulate(box);
                     }
                     var run = new WorldInstanceSet.Run { prototype = p, start = start, count = r.Count,
                         forest = member, highOnly = r.HighOnly };
-                    if (runs.Count > cell.runStart && runs[^1].prototype == p &&
-                        runs[^1].forest == member && runs[^1].highOnly == r.HighOnly)
+                    if (runCount > cell.runStart && runs[runCount - 1].prototype == p &&
+                        runs[runCount - 1].forest == member && runs[runCount - 1].highOnly == r.HighOnly)
                     {
-                        run.start = runs[^1].start;
-                        run.count += runs[^1].count;
-                        runs[^1] = run;
+                        run.start = runs[runCount - 1].start;
+                        run.count += runs[runCount - 1].count;
+                        runs[runCount - 1] = run;
                     }
-                    else runs.Add(run);
+                    else runs[runCount++] = run;
                     start += r.Count;
                 } while (i < source.Count && source[i].Cell == key);
 
-                cell.runCount = runs.Count - cell.runStart;
+                cell.runCount = runCount - cell.runStart;
                 // WorldInstances suppresses forest runs even for a null HLOD mesh.
                 // Only attach a complete replacement, otherwise keep individual trees.
-                if (forest != null && ids.Remove(forest, out int index))
+                if (forest != null && ids.TryGetValue(forest, out int index))
                 {
+                    if (index < 0) throw new InvalidDataException($"Canopy {forest} spans multiple cells");
+                    ids[forest] = -1;
                     var h = canopy.hlods[index];
                     if (h.trees == trees && Drawable(h.mesh, h.materialStart, library.materials))
                     {
@@ -150,7 +153,8 @@ namespace TileLab
             set.noShadowMaterials = library.noShadowMaterials;
             set.matrices = matrices;
             set.cells = cells.ToArray();
-            set.runs = runs.ToArray();
+            if (runCount != runs.Length) Array.Resize(ref runs, runCount);
+            set.runs = runs;
             set.hlods = hlods.ToArray();
             set.hlodGroups = groups.ToArray();
             return set;
