@@ -7730,3 +7730,6 @@ Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/ka
 
 ## codex-ui-11-s25 · Cztery widoki w dwóch skórkach
 Następnie `Get-Content game/Assets/_Project/UI/Skins/SkinCatalog.cs`
+
+## codex-ui-11-s25 · Model i walidacja kontraktu M11
+Następnie `Get-Content game/Assets/_Project/UI/Skins/Modules/M11/M11Model.cs`
