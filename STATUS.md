@@ -7670,3 +7670,5 @@ Ponowny pomiar na 630a7da82 po aktualizacji z main — 77/77 testów GIS zaliczo
 [podlaskie-097-118 ADR 0463] DK8 S–N check-route OK 4 węzły. Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-097-118-s25`
 
 [podlaskie-097-118 ADR 0463] Szwy S N 5 dróg OK, reverse OK, testy 75 plus 2 skip, uzupełnienie tekstur stagingu. Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-097-118-s25`
+
+[podlaskie-097-118 ADR 0463] Świat High Low po 64 fragmenty, eksport DK8 i 10 JSON generated. Następnie `git ls-files Data/Regions/podlaskie-097-118/generated`
