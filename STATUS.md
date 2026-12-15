@@ -7752,3 +7752,6 @@ Następny krok — Get-Content artifacts/codex-game-triage22-s25/WYNIKI.md
 ### ADR 0473 Suwałki 089-151
 Rejestr i indeks 4+4 zgodne, pin 2025. Junctiony wspólne, brak lokalnego cache prep3. Prywatna kopia wejść do kontroli SHA.
 Dalej: pwsh artifacts/tile-podlaskie-089-151-s25/input.ps1 artifacts/tile-podlaskie-089-151-s25/cache
+
+0473 staging -CheckOnly 12/12 SHA i rozmiar OK. Prywatne drzewo artifacts/tile-podlaskie-089-151-s25/cache.
+Dalej: Set-Location artifacts/tile-podlaskie-089-151-s25/cache; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-089-151 --offline-index
