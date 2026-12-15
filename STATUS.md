@@ -7768,3 +7768,6 @@ Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Vehic
 
 [codex-odbior-g21-s25] SplitBrake 2/2, M02 gotowe oba tła High.
 Dalej: pwsh scripts/test.ps1 -BuildTarget Win64
+
+[codex-odbior-g21-s25] Edit 2310 PASS 0 FAIL, Play 488 PASS 1 timeout audio 1 WorldC. SplitBrake i M02 PASS.
+Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
