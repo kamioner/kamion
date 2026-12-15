@@ -175,3 +175,8 @@ Wolne przed (B) C 74312597504, D 26126823424, E 75078922240. Rozmiary logiczne, 
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-ktl-03-network-s25 5571008576
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-ktl-15-tilescheduler-s25 5575575396
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-ktl-09-terrainjobs-s25 7440315354 (Git wyrejestrował, po błędzie długości ścieżki usunięto osieroconą resztę)
+- E:\kamion-wt\codex-g21-gps-s25 5573269986
+- E:\kamion-wt\codex-traffic-06-s25 5572381692
+- E:\kamion-wt\codex-ui-02-s25 5568925929
+
+Zachowano 28 nieśledzonych plików .meta w katalogu meta/ przy kopii raportu w głównych artifacts. Weryfikacja SHA-256.
