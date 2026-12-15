@@ -7816,3 +7816,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-odbior-g21-
 
 [codex-odbior-g21-s25] Maczka czeka na zwolnienie uchwytu sceny przed powtórzeniem nazwy B516-S8.
 Dalej: pwsh scripts/test.ps1 -BuildTarget Win64
+
+[codex-odbior-g21-s25] Edit 2340 PASS, Maczka PASS, Play 524 PASS 1 timeout audio 1 WorldC.
+Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
