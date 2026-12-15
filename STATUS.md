@@ -7818,3 +7818,7 @@ R318. Odtworzono B-1031–1034 na czterech plikach, wyniki w pomiar.txt.
 Następnie: Get-Content tests/gis/test_world_roads.py -Head 68
 R318. Izolacja 7/7 ścieżek prywatnych. Raport i dowody gotowe.
 Następnie: Get-Content artifacts/codex-backlog-r318-s25/WYNIKI.md
+
+### B-620 · codex-g25-ogrodzenie-s25
+D104, ADR 0546. Start 8cfcb26a5 zawiera 625905a21, bez różnic w tilelab i parcels.py. Prototyp offline.
+Następny krok po dodaniu próby: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave25_b620.py
