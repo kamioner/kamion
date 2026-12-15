@@ -7773,3 +7773,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 podlaskie-065-101 · QA 0 kolizji, brak próbki 0,139 m za E. GIS i orto obejrzane
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+podlaskie-065-101 · ADR 0543, WYNIKI.md, końcowe 75 passed i 2 skipped (brak danych C), wcześniej 77 passed. Player oczekuje.
+Po integracji: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-065-101,podlaskie-066-101 --json artifacts/tile-podlaskie-065-101-s25/east.json --md artifacts/tile-podlaskie-065-101-s25/east.md
