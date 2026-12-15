@@ -1,0 +1,108 @@
+{
+ "by_source": {
+  "skirt:yard_asphalt": 1,
+  "skirt:yard_concrete": 2,
+  "skirt:yard_slabs": 1
+ },
+ "count": 4,
+ "cycle_retaining": {
+  "faces": 184,
+  "max_face_dz_m": 1.398
+ },
+ "max_m": 0.347,
+ "p99_m": 0.347,
+ "skirt_area": [
+  {
+   "e": 507.0,
+   "exposed_m2": 0.129,
+   "mat": "yard_slabs",
+   "max_h": 0.338,
+   "n": -739.0,
+   "points": 1,
+   "run_m": 2.521,
+   "src": "bdot:2C9A9AB7-52A5-0F0D-E053-CA2BA8C04DCD:0#0:edge",
+   "visible": true
+  },
+  {
+   "e": 217.9,
+   "exposed_m2": 0.099,
+   "mat": "yard_asphalt",
+   "max_h": 0.347,
+   "n": 693.0,
+   "points": 1,
+   "run_m": 1.632,
+   "src": "osm:way/275980550:0#0:edge",
+   "visible": true
+  },
+  {
+   "e": 197.8,
+   "exposed_m2": 0.07,
+   "mat": "yard_concrete",
+   "max_h": 0.321,
+   "n": 701.5,
+   "points": 1,
+   "run_m": 1.128,
+   "src": "bdot:2C9A9AB9-82BB-0F0D-E053-CA2BA8C04DCD:0#0:edge",
+   "visible": true
+  },
+  {
+   "e": -525.4,
+   "exposed_m2": 0.032,
+   "mat": "yard_concrete",
+   "max_h": 0.2,
+   "n": -592.0,
+   "points": 1,
+   "run_m": 0.956,
+   "src": "bdot:48f37a3b-f27d-11e8-9b2d-f01faf546c5e:0#1:edge",
+   "visible": true
+  }
+ ],
+ "sliver_m2": 0.02,
+ "thin_steep_faces_skipped": 76,
+ "thresh_m": 0.15,
+ "verge_strips": {
+  "max_m": 0.568,
+  "skirt": 0,
+  "steep_grass": 7,
+  "worst": [
+   "steep_grass",
+   "j:n11951739459:corner2:vg",
+   602.4,
+   839.6
+  ]
+ },
+ "worst": [
+  {
+   "e": 217.9,
+   "h": 0.347,
+   "kind": "skirt",
+   "mat": "yard_asphalt",
+   "n": 693.0,
+   "src": "osm:way/275980550:0#0:edge"
+  },
+  {
+   "e": 507.0,
+   "h": 0.338,
+   "kind": "skirt",
+   "mat": "yard_slabs",
+   "n": -739.0,
+   "src": "bdot:2C9A9AB7-52A5-0F0D-E053-CA2BA8C04DCD:0#0:edge"
+  },
+  {
+   "e": 197.8,
+   "h": 0.321,
+   "kind": "skirt",
+   "mat": "yard_concrete",
+   "n": 701.5,
+   "src": "bdot:2C9A9AB9-82BB-0F0D-E053-CA2BA8C04DCD:0#0:edge"
+  },
+  {
+   "e": -525.4,
+   "h": 0.2,
+   "kind": "skirt",
+   "mat": "yard_concrete",
+   "n": -592.0,
+   "src": "bdot:48f37a3b-f27d-11e8-9b2d-f01faf546c5e:0#1:edge"
+  }
+ ]
+}
