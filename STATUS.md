@@ -7773,3 +7773,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-323: GIS 77/77 zielone.
 Następnie po kontroli PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g16-klient-s25
+
+B-323: 2/2 zaliczone, EditMode 2290 zaliczonych, 189 pominiętych, 2 błędy przyczepy i audio. Raport artifacts/codex-g16-klient-s25/WYNIKI.md. Slot zwolniony.
+Lider przed integracją: git diff c1e04cd0b..codex-g16-klient-s25 -- game/Assets/_Project/Gameplay/CustomerOffers.cs
