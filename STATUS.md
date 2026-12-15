@@ -7709,3 +7709,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 
 podlaskie-091-060 ADR 0502 — Eksport 1044 punktów, szew E bez FAIL, testy 75 OK 2 pominięte
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-091-060
+
+podlaskie-091-060 ADR 0502 — QA GIS i raport gotowe, generated.tar osobno, Win64 oczekuje
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-091-060-s25/WYNIKI.md'
