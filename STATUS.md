@@ -7747,3 +7747,7 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 ## tile-podlaskie-098-115-s25
 Oba kierunki OK, świat 373 s, eksport 1066 punktów w prywatnym stagingu
 Następnie: Set-Location artifacts/tile-podlaskie-098-115-s25/stage; & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-098-115
+
+## tile-podlaskie-098-115-s25
+QA GIS 0 kolizji, próbka 0,478 m poza E wymaga sąsiada
+Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
