@@ -7716,3 +7716,7 @@ Następnie: Get-Content artifacts/tile-podlaskie-103-151-s25/check.log
 ### ADR 0511 podlaskie-103-151
 DW663, kontrola obu kierunków i cztery kamery.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-151-s25
+
+### ADR 0511 podlaskie-103-151
+Świat DW663 z odświeżonymi ograniczeniami.
+Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' scripts/export-route.py --region podlaskie-103-151
