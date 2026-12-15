@@ -7706,3 +7706,6 @@ Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd t
 
 ## podlaskie-094-099 ADR 0516 — build_region offline OK 66,96 s
 Następnie: Get-Content Data/Regions/podlaskie-094-099/terrain.json
+
+## podlaskie-094-099 ADR 0516 — GIS 23913,24 m, 1082 BDOT i 174 OSM, 37 cięć granic
+Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-094-099-s25/cuts.tsv
