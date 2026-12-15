@@ -7722,3 +7722,6 @@ Następnie: Get-Content artifacts/tile-podlaskie-094-098-s25/finalClosures.log,a
 
 ADR 0517 • GIS 080030ff7. Odbiór Win64 oczekuje na lidera, szew z 094-099 wymaga kontroli zapór, pasa i B-18. Raport artifacts/tile-podlaskie-094-098-s25/WYNIKI.md.
 Następnie: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-094-098-s25/WYNIKI.md'
+
+podlaskie-094-098 • usunięto pusty wiersz na końcu JSON kamer po git diff --check.
+Następnie: git diff --check 9a3c049e4 HEAD
