@@ -7684,3 +7684,6 @@ pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-534. GIS 77 PASS. EditMode 2243 PASS, 189 skip, 3 FAIL. Empty po 4 s 2188,7 rpm, bez zmiany w 5 s. Wydłużono okno ochrony obu mas do 9 s WORKING_VALUE. Dalej po PHONE_RUN pod heavy:
 pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-534. Testy własne 5/5, GIS 77/77. EditMode 2244 PASS, 189 skip, 2 FAIL poza kartą (NavRouting, TrailerAxleSync). Raport i XML w obu katalogach. Dalej dla lidera:
+Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\g21-zjazd-s25\WYNIKI.md' -Encoding utf8
