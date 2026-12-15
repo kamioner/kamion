@@ -1,0 +1,22 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m17">
+        <ui:Label class="heading" text="Plan wielu odbiorów" />
+        <ui:Button name="next" enable-rich-text="false" />
+        <ui:VisualElement class="field">
+            <ui:Label class="caption" text="Stanowisko" />
+            <ui:Label class="value" name="data-stanowiska" enable-rich-text="false" />
+        </ui:VisualElement>
+        <ui:VisualElement class="field">
+            <ui:Label class="caption" text="Kolejność" />
+            <ui:ScrollView class="history grow" horizontal-scroller-visibility="Hidden">
+                <ui:Label class="value" name="data-kolejnosc" enable-rich-text="false" />
+            </ui:ScrollView>
+        </ui:VisualElement>
+        <ui:VisualElement class="field">
+            <ui:Label class="caption" text="Chłodnia" />
+            <ui:Label class="value" name="data-chlodnia" enable-rich-text="false" />
+        </ui:VisualElement>
+        <ui:Button name="action-dodaj-wizyte" text="Dodaj wizytę" />
+        <ui:Button name="action-zapisz-objazd" text="Zapisz objazd" class="primary" />
+    </ui:VisualElement>
+</ui:UXML>
