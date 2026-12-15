@@ -7817,3 +7817,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-607: GIS 77/77 w 169,62 s. Po PHONE_RUN i zajęciu heavy g24-tankowanie-s25 uruchom:
 pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-607: 7/7 OK, 3 paragony i 58,50 PLN przed i po retry. EditMode 2317 OK, 189 pominiętych, 1 błąd TrailerAxleSyncTests. Slot zwolniony. XML w artifacts/g24-tankowanie-s25.
+Następnie: git diff d05aa29f3 HEAD --stat
