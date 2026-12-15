@@ -7724,3 +7724,6 @@ Dalej: $rid='podlaskie-080-085'; & 'C:\Users\matma\Documents\Claude\kamion\artif
 
 ## tile-podlaskie-080-085-s25 • eksport trasy kontrolnej
 Dalej: $rid='podlaskie-080-085'; & 'C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region $rid
+
+## tile-podlaskie-080-085-s25 • GIS 64+64, testy 75 OK 2 skip, szwy i player oczekują na sąsiadów i import
+Dalej: $rid='podlaskie-080-085'; & 'C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-080-085,podlaskie-080-086 --json artifacts/seam-080-086.json --md artifacts/seam-080-086.md
