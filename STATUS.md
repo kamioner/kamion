@@ -7733,3 +7733,6 @@ Następnie: Get-Content game/Assets/_Project/UI/Skins/Resources/Skins/dysp/style
 
 M12 · Dwie skórki, powrót z historii i bramka błędu. Streaming pasywny.
 Następnie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+
+M12 · Testy PlayMode, warstwy PNG i próbnik GC podczas jazdy. Oczekiwanie na slot.
+Następnie: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM12
