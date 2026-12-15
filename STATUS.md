@@ -7816,3 +7816,7 @@ Następny krok — pwsh artifacts/quality.ps1
 ### codex-ktl-jakosc-s25
 TileScheduler dla dróg i domów, śledzenie najwolniejszego etapu. Seria 1 odrzucona przez shader diagnostyczny
 Następny krok — pwsh artifacts/quality.ps1
+
+### codex-ktl-jakosc-s25
+QA High 12 PNG, 77 testów OK, 9.453 ms ponad 3 ms, raport w artifacts/codex-ktl-jakosc-s25
+Następny krok — Get-Content artifacts/codex-ktl-jakosc-s25/WYNIKI.md
