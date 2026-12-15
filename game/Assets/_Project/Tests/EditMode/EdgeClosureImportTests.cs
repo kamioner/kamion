@@ -13,6 +13,22 @@ namespace Game.Tests
     {
         static Type Builder => Type.GetType("Game.World.Import.WorldEdgeBuilder, Game.World.Import.Editor", true);
 
+        [Test]
+        public void PodlasieSideRoadPairsOnlyWithItsUniqueOppositeCut()
+        {
+            WorldBoundary.Closure[] Read(string tile) =>
+                ((System.Collections.Generic.List<WorldBoundary.Closure>)Builder.GetMethod("PlanRegionClosures")
+                    .Invoke(null, new object[] { "podlaskie-" + tile })).ToArray();
+            var west = Read("104-095");
+            var east = Read("105-095");
+            int row = Array.FindIndex(east, c => c.seamKey?.StartsWith("w129304683/") == true);
+            Assert.IsTrue(EdgeClosureRules.PairedCut(east, row, west));
+            Assert.IsFalse(EdgeClosureRules.PairedCut(east, row, east));
+            var duplicate = Array.Find(west, c => c.seamKey == east[row].seamKey);
+            Assert.IsFalse(EdgeClosureRules.PairedCut(east, row, new[] { duplicate, duplicate }));
+            Assert.IsFalse(EdgeClosureRules.PairedCut(east, row, null));
+        }
+
         static GameObject Surface(Transform parent, string name, float y)
         {
             var go = new GameObject(name);

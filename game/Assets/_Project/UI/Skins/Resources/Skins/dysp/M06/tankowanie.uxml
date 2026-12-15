@@ -1,0 +1,19 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m06">
+        <ui:Label class="heading" text="Tankowanie" />
+        <ui:VisualElement class="line">
+            <ui:Label class="key" text="Do zatankowania" />
+            <ui:Label class="value" name="data-litry" />
+        </ui:VisualElement>
+        <ui:VisualElement class="line">
+            <ui:Label class="key" text="Cena stała" />
+            <ui:Label class="value" name="data-stala-cena-z-danych" />
+        </ui:VisualElement>
+        <ui:VisualElement class="line">
+            <ui:Label class="key" text="Do zapłaty" />
+            <ui:Label class="value" name="data-koszt" />
+        </ui:VisualElement>
+        <ui:Button name="action-tankuj" text="Tankuj" class="selected" />
+        <ui:Button name="action-przerwij" text="Przerwij" />
+    </ui:VisualElement>
+</ui:UXML>

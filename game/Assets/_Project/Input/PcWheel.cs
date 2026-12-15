@@ -10,12 +10,17 @@ namespace Game.Controls
         struct Pedal
         {
             readonly AxisControl axis;
+            AxisCalibrator travel;
+            public bool Bidirectional => travel.HasSample && travel.Max - travel.Centre > .35f && travel.Centre - travel.Min > .35f;
+            public AxisCalibration Capture() => travel.Covers(.9f)
+                ? travel.ToPedal(travel.Centre, calibration.deadZoneLow, calibration.deadZoneHigh) : null;
             readonly AxisCalibration calibration;
             readonly bool calibrated;
             AutoPedal auto;
 
             public Pedal(InputDevice device, WheelAxisBinding binding, AxisCalibration saved)
             {
+                travel = default;
                 axis = Resolve(device, binding);
                 calibration = saved ?? binding?.calibration ?? new AxisCalibration();
                 calibrated = saved != null || binding?.calibrated == true;
@@ -26,6 +31,8 @@ namespace Game.Controls
             {
                 if (axis == null) return null;
                 float raw = sample(axis);
+                if (!travel.HasSample) travel.MarkCentre(raw);
+                travel.Observe(raw);
                 return calibrated ? WheelAxisMath.Pedal(raw, calibration)
                     : auto.Value(raw, calibration.deadZoneLow, calibration.deadZoneHigh);
             }
@@ -36,7 +43,34 @@ namespace Game.Controls
         readonly WheelProfileSet profiles;
         InputDevice device;
         Pedal throttle, brake, clutch;
-        AxisControl combined;
+        AxisControl combined, steer;
+        AxisCalibrator wheelTravel;
+        WheelDeviceProfile bound;
+        public float? Steering { get; private set; }
+
+        public bool Capture()
+        {
+            if (device == null || !device.added || dirty || !wheelTravel.Covers(bound.steer.expectedSpan)) return false;
+            float centre = sample(steer);
+            float margin = (wheelTravel.Max - wheelTravel.Min) * .3f;
+            if (centre < wheelTravel.Min + margin || centre > wheelTravel.Max - margin) return false;
+            wheelTravel.MarkCentre(centre);
+            var record = settings.CalibrationFor(bound.id) ?? new WheelCalibrationRecord { profileId = bound.id };
+            record.steer = wheelTravel.ToSteering(0);
+            record.hasSteer = true;
+            var gas = throttle.Capture();
+            var service = brake.Capture();
+            var coupling = clutch.Capture();
+            // The user swept both pedals with feet initially off. Opposite excursions
+            // on gas with no independent brake travel indicate combined mode.
+            if (combined == null && throttle.Bidirectional && service == null)
+                settings.combinedAxis = true;
+            if (combined == null && !settings.combinedAxis && gas != null) { record.throttle = gas; record.hasThrottle = true; }
+            if (combined == null && service != null) { record.brake = service; record.hasBrake = true; }
+            if (coupling != null) { record.clutch = coupling; record.hasClutch = true; }
+            settings.SetCalibration(record);
+            return true;
+        }
         AxisCalibration combinedCalibration;
         bool dirty = true;
 
@@ -59,12 +93,13 @@ namespace Game.Controls
         }
 
         static AxisControl Resolve(InputDevice d, WheelAxisBinding binding) =>
-            binding?.Present == true ? d.TryGetChildControl<AxisControl>(binding.control) : null;
+            HidWheelDriverInput.Axis(d, binding);
 
         void Bind()
         {
             dirty = false;
             device = null;
+            for (int pass = 0; pass < 2; pass++)
             foreach (var d in InputSystem.devices)
             {
                 if (!(d is Joystick) || !d.added || !d.enabled) continue;
@@ -85,13 +120,18 @@ namespace Game.Controls
                     }
                     profile = profiles.Find(vendor, product, d.description.product);
                 }
-                if (profile == null || Resolve(d, profile.steer) == null) continue;
+                if (profile == null || (profile.id == "generic") != (pass == 1) || Resolve(d, profile.steer) == null) continue;
                 device = d;
+                steer = Resolve(d, profile.steer);
+                bound = profile;
+                wheelTravel.Reset();
                 var saved = settings.CalibrationFor(profile.id);
                 throttle = new Pedal(d, profile.throttle, saved?.hasThrottle == true ? saved.throttle : null);
                 brake = new Pedal(d, profile.brake, saved?.hasBrake == true ? saved.brake : null);
                 clutch = new Pedal(d, profile.clutch, saved?.hasClutch == true ? saved.clutch : null);
-                combined = profile.combinedPedals ? Resolve(d, profile.combined) : null;
+                var gasAxis = Resolve(d, profile.throttle);
+                combined = settings.Shared(profile, gasAxis, Resolve(d, profile.brake))
+                    ? Resolve(d, profile.combined) ?? gasAxis : null;
                 combinedCalibration = profile.combined?.calibration ?? new AxisCalibration();
                 return;
             }
@@ -99,20 +139,27 @@ namespace Game.Controls
 
         public void Read(out float? gas, out float? serviceBrake, out float? clutchPedal)
         {
-            gas = serviceBrake = clutchPedal = null;
+            Steering = gas = serviceBrake = clutchPedal = null;
             if (!settings.enabled) return;
             if (dirty || (device != null && !device.added)) Bind();
             if (device == null || !device.enabled) return;
-            clutchPedal = clutch.Read(sample);
+            float raw = sample(steer);
+            wheelTravel.Observe(raw);
+            var stored = settings.CalibrationFor(bound.id);
+            var cal = stored?.hasSteer == true ? stored.steer : bound.steer.calibration;
+            float signed = WheelAxisMath.Steer(raw, cal);
+            Steering = .5f + .5f * Math.Sign(signed) * WheelAxisMath.PedalDeadZones(Math.Abs(signed), settings.centreDead, 0);
+            float? Shape(float? value) => value.HasValue ? settings.Shape(value.Value) : (float?)null;
+            clutchPedal = Shape(clutch.Read(sample));
             if (combined == null)
             {
-                gas = throttle.Read(sample);
-                serviceBrake = brake.Read(sample);
+                gas = Shape(throttle.Read(sample));
+                serviceBrake = Shape(brake.Read(sample));
                 return;
             }
             WheelAxisMath.SplitCombined(sample(combined), combinedCalibration, out float t, out float b);
-            gas = t;
-            serviceBrake = b;
+            gas = settings.Shape(settings.swapCombined ? b : t);
+            serviceBrake = settings.Shape(settings.swapCombined ? t : b);
         }
     }
 
@@ -129,8 +176,37 @@ namespace Game.Controls
         public IForceFeedbackSink Sink = NullForceFeedbackSink.Instance;
 
         /// <summary>Loads player settings (PlayerPrefs) and the shipped profiles. Call from Awake, not a constructor.</summary>
+        #if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
+        DirectInputWheel native;
+        InputDevice attempted;
+#endif
+        public void UpdateOutput(bool driving)
+        {
+            if (!driving || !Input.Connected || !Input.Enabled || !Input.Settings.forceFeedbackEnabled)
+            {
+                Stop();
+                return;
+            }
+#if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
+            if (native != null && attempted != Input.Device) Stop();
+            if (attempted == Input.Device || Sink != NullForceFeedbackSink.Instance || !Input.Settings.enableDeviceForce) return;
+            attempted = Input.Device;
+            HidWheelDriverInput.ReadIds(attempted, out int vid, out int pid);
+            if (vid != 0x046d || (pid != 0xc24f && pid != 0xc260 && pid != 0xc262) || Input.Profile?.forceFeedback != true) return;
+            var backend = new DirectInputWheel();
+            try
+            {
+                if (backend.Open((pid << 16) | vid)) Sink = native = backend;
+                else UnityEngine.Debug.LogWarning("Brak siły na kierownicy. Sprawdź sterownik i dostęp do urządzenia.");
+            }
+            catch (Exception ex) { UnityEngine.Debug.LogWarning("DirectInput: " + ex.Message); }
+            finally { if (native == null) backend.Dispose(); }
+#endif
+        }
+
         public void Load()
         {
+            Stop();
             Input.Settings = WheelSettings.Load();
             Input.Profiles = WheelProfiles.LoadDefault();
             ForceFeedback.Settings = Input.Settings.forceFeedback;
@@ -142,7 +218,8 @@ namespace Game.Controls
         /// autopilot). Loads = normal load of the steered axle's left / right wheel end [N].
         /// </summary>
         public float StepForceFeedback(float dt, bool driving, float forwardSpeed, float aligningTorqueNm, float steeringRatio,
-                                       float steeredLoadLeftN, float steeredLoadRightN)
+                                       float steeredLoadLeftN, float steeredLoadRightN, float lateral = 0,
+                                       float texture = 0, float impulse = 0)
         {
             var inp = new ForceFeedbackInputs
             {
@@ -155,6 +232,7 @@ namespace Game.Controls
                 PastSoftLockDeg = Input.PastSoftLockDeg,
                 SteeredLoadLeftN = steeredLoadLeftN,
                 SteeredLoadRightN = steeredLoadRightN,
+                LateralN = lateral, TextureN = texture, LateralImpulseNs = impulse,
             };
             return ForceFeedback.Step(dt, inp, Sink);
         }
@@ -164,6 +242,15 @@ namespace Game.Controls
         {
             ForceFeedback.Reset();
             Sink.Stop();
+#if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
+            attempted = null;
+            if (native != null)
+            {
+                native.Dispose();
+                native = null;
+                Sink = NullForceFeedbackSink.Instance;
+            }
+#endif
         }
 
         public void Dispose()

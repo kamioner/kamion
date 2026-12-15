@@ -1,0 +1,23 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet">
+        <ui:Label class="title" text="Wznów kurs" />
+        <ui:VisualElement class="row">
+            <ui:Label class="key" text="Wersja zapisu" />
+            <ui:Label class="value" name="data-wersja" />
+        </ui:VisualElement>
+        <ui:VisualElement class="row">
+            <ui:Label class="key" text="Punkt wznowienia" />
+            <ui:Label class="value" name="data-punkt" />
+        </ui:VisualElement>
+        <ui:VisualElement class="row">
+            <ui:Label class="key" text="Region" />
+            <ui:Label class="value" name="data-brak-regionu" />
+        </ui:VisualElement>
+        <ui:Label name="status" />
+        <ui:VisualElement class="actions">
+            <ui:Button class="primary" name="action-wczytaj" text="Wczytaj" />
+            <ui:Button class="secondary" name="action-wroc-do-bazy" text="Wróć do bazy" />
+        </ui:VisualElement>
+        <ui:Button name="back" text="Wróć" />
+    </ui:VisualElement>
+</ui:UXML>

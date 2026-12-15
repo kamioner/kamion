@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:VisualElement class="sheet m04">
+    <ui:Label class="heading" text="Klienci" />
+    <ui:Label name="data-prog-3" />
+    <ui:ScrollView name="data-oplacone-dostawy" />
+    <ui:Button name="action-pokaz-oferty" text="Pokaż oferty" class="primary" />
+    <ui:Label name="status" />
+    <ui:Button name="action-wroc" text="Wróć" />
+  </ui:VisualElement>
+</ui:UXML>

@@ -34,6 +34,8 @@ namespace Game.Vehicle.Physics
         /// </summary>
         public Vec3 ExternalTractorForce, ExternalTractorTorque, ExternalTrailerForce, ExternalTrailerTorque;
 
+        public LandingLegContact LandingLegs { get; private set; }
+
         /// <summary>Coupling request: while armed, the jaw locks automatically when the kingpin enters the capture window.</summary>
         public bool CouplingArmed;
         public bool HasTrailer => Trailer != null;
@@ -60,6 +62,7 @@ namespace Game.Vehicle.Physics
             if (Trailer != null) { Trailer.Coupled = false; Trailer.TowingWheels = null; }
             FifthWheel.ResetState();
             CouplingArmed = false;
+            LandingLegs = default;
             Trailer = trailer;
             FifthWheel.Contact.SetGeometry(Tractor.Def.bodyBoxes, trailer?.Def.bodyBoxes);
             TrailerForce = Vec3.Zero; TrailerTorque = Vec3.Zero;
@@ -134,6 +137,7 @@ namespace Game.Vehicle.Physics
                 Trailer.Brakes.ParkValveApplied = false;
             }
             Trailer.Step(dt, trailerState, red, yellow, ground);
+            LandingLegs = LandingLegContact.Read(Trailer, trailerState);
             Vec3 fB = Trailer.TotalForce, tB = Trailer.TotalTorque;
 
             Vec3 anchorA = Tractor.Def.fifthWheel.position, anchorB = Trailer.KingpinLocal;

@@ -10,7 +10,7 @@ namespace Game.UI.Navigation
     /// re-planning after leaving the route. One per driving session; the full map, the HUD minimap and the cab navigation
     /// screen read it. Position from the truck transform in the region frame (x = east, z = north, ADR 0003).
     /// - Per frame: tracking (projection, next manoeuvre, off-route timer) - zero GC (EditMode + PlayMode tests).
-    /// - Re-plan (A*, pre-allocated buffers, no GC) only when off the route for <see cref="RouteTracker.RerouteHoldS"/>.
+    /// - Re-plan (A*, bounded expansions per Update) only when off the route for <see cref="RouteTracker.RerouteHoldS"/>.
     /// - The destination survives a restart / killed process (PlayerPrefs per region, written when it changes).
     /// </summary>
     [DefaultExecutionOrder(90)]
@@ -29,6 +29,8 @@ namespace Game.UI.Navigation
 
         RouteGraph m_Graph;
         RoutePlanner m_Planner;
+        readonly RouteWorkQueue m_Work = new RouteWorkQueue(256); // WORKING_VALUE, expansions per frame
+        int m_WorkLeg;
         RoutePath m_Path;
         readonly RouteTracker m_Tracker = new RouteTracker();
         NavGuidance m_Guide;
@@ -195,6 +197,7 @@ namespace Game.UI.Navigation
             bool hadPin = HasPin && m_Trip == null;
             Vector2 pin = Pin + oldToNew;
             AnchorX -= oldToNew.x; AnchorY -= oldToNew.y;
+            m_Work.Cancel();
             m_Graph = g;
             m_NoReturn = default;
             m_StreetT = 0f;
@@ -267,10 +270,11 @@ namespace Game.UI.Navigation
                 if (m_RestoreAt < 0f && HasPosition && m_Trip == null) { SetPin(m_RestoreGoal); PlanToPin(); }
             }
             AdvanceTripPlan();
+            AdvanceReroute();
             m_Tracker.Update(Path, Position, HeadingDeg, SpeedMs, dt, ref m_Guide);
             if (m_Guide.NeedsReroute && HasPin)
             {
-                if (m_Trip != null) ReplanTripLeg(); else Replan(true);
+                if (!m_Work.Pending) BeginReroute();
                 m_Tracker.ClearOffRoute();
             }
             if (Voice.Active && m_Guide.HasRoute && m_Guide.OnRoute) Voice.Update(m_Trip != null && m_Trip.Combined != null ? m_Trip.NamesGraph : m_Graph, Path, ref m_Guide, SpeedMs, Time.unscaledTime);
@@ -348,6 +352,7 @@ namespace Game.UI.Navigation
         /// <summary>For tests: replace the routing graph (e.g. a synthetic one with reachability flags, M27).</summary>
         public void SetGraphForTest(RouteGraph g)
         {
+            m_Work.Cancel();
             m_Graph = g;
             m_NoReturn = default;
             m_Planner = new RoutePlanner(g);
@@ -380,6 +385,7 @@ namespace Game.UI.Navigation
         public bool SetPin(Vector2 p)
         {
             if (m_Graph == null) return false;
+            m_Work.Cancel();
             TripNotice = null;
             if (m_Trip != null) EndTrip(false);   // a pin from the map replaces the trip (ADR 0302)
             int any = m_Graph.Snap(p, RoutePlanner.SnapGoalM, out _, out _, out _);
@@ -410,6 +416,7 @@ namespace Game.UI.Navigation
         {
             if (m_Trip != null) return LastStatus;   // ADR 0302: the trip plans itself (incrementally)
             if (!HasPin || m_Graph == null) return LastStatus = PlanStatus.GoalOffRoad;
+            m_Work.Cancel();
             Replan(false);
             if (LastStatus == PlanStatus.Ok) SaveDestination(Pin);
             return LastStatus;
@@ -433,6 +440,7 @@ namespace Game.UI.Navigation
         public void ClearRoute()
         {
             if (m_Trip != null) EndTrip(true);
+            m_Work.Cancel();
             TripNotice = null;
             HasPin = false;
             m_Path?.Clear();
@@ -477,6 +485,7 @@ namespace Game.UI.Navigation
             if (trip == null) return;
             AnchorX = frameX; AnchorY = frameY;
             m_Trip = trip;
+            m_Work.Cancel();
             TripNotice = null;
             Truck = CurrentTruckLimits();
             m_RestoreAt = -1f;
@@ -518,6 +527,7 @@ namespace Game.UI.Navigation
             if (m_Trip == null) return;
             Debug.Log($"[NAV] trip {m_Trip.Id} ended");
             forget &= !m_Trip.Strict;
+            m_Work.Cancel();
             m_Trip = null; m_TripPlanning = false;
             HasPin = false;
             m_Tracker.Reset();
@@ -540,6 +550,7 @@ namespace Game.UI.Navigation
             if (t == null || t.Failed || t.Current < 0 || !HasPosition) return false;
             Truck = CurrentTruckLimits();
             if (t.Truck.SameAs(Truck)) return false;
+            m_Work.Cancel();
             t.ReplanRemaining(Truck);
             m_TripPlanning = true;
             m_Tracker.Reset();
@@ -589,6 +600,78 @@ namespace Game.UI.Navigation
 
         /// <summary>Off the route during a trip: re-plan the truck's leg only (one A* in this tile, no allocation) and
         /// recompose. Off the corridor (tile not on the trip) there is nothing to plan in: the route stays drawn.</summary>
+        void BeginReroute()
+        {
+            var trip = m_Trip;
+            m_WorkLeg = trip?.Current ?? -1;
+            if (trip != null && (m_WorkLeg < 0 || m_TripPlanning || RefreshTripLimits())) return;
+            var leg = trip?.Legs[m_WorkLeg];
+            bool last = trip == null || m_WorkLeg == trip.Legs.Length - 1;
+            bool strict = trip != null && trip.Strict;
+            long revision = m_Work.Begin(Position, HasPosition ? HeadingDeg : float.NaN,
+                leg == null ? PinOnRoad : leg.Exit, Truck, trip != null, strict, last,
+                strict && !last ? leg.ExitPortal : (Vector2?)null);
+            if (m_Work.Supply(revision, m_Work.PageRead, leg == null ? m_Graph : leg.Graph,
+                leg == null ? m_Planner : leg.Planner) && !m_Work.Pending)
+                FinishReroute(leg);
+        }
+
+        void AdvanceReroute()
+        {
+            if (!m_Work.Pending) return;
+            var leg = m_Trip?.Legs[m_WorkLeg];
+            if (m_Work.Tick(m_Work.Revision, m_Work.PageRead, leg == null ? m_Path : leg.Path))
+                FinishReroute(leg);
+        }
+
+        void FinishReroute(NavTrip.Leg leg)
+        {
+            LastPlanMs = m_Work.WorkMs;
+            LastRerouteTime = Time.unscaledTime;
+            RerouteCount++;
+            LastStatus = m_Work.Status;
+            if (leg != null)
+            {
+                if (LastStatus == PlanStatus.AlreadyThere)
+                {
+                    leg.Path.Clear();
+                    LastStatus = PlanStatus.Ok;
+                }
+                if (m_Trip.Strict && LastStatus == PlanStatus.Ok && m_WorkLeg + 1 < m_Trip.Legs.Length)
+                {
+                    var next = m_Trip.Legs[m_WorkLeg + 1];
+                    if (next.Planned && !Joins(leg, next)) LastStatus = PlanStatus.NoPath;
+                }
+                leg.Status = LastStatus;
+                leg.Planned = LastStatus == PlanStatus.Ok;
+                leg.PlanMs = LastPlanMs;
+                leg.Relaxed = m_Work.Relaxed;
+                if (!leg.Planned && m_Trip.Strict) { InterruptCargo(NavText.CargoNoLegalRoute); return; }
+                if (leg.Planned) m_Trip.Compose(AnchorX, AnchorY);
+            }
+            m_Tracker.Update(Path, Position, HeadingDeg, SpeedMs, 0f, ref m_Guide);
+        }
+
+        static bool Joins(NavTrip.Leg from, NavTrip.Leg to)
+        {
+            if (from.Path.DirectedCount == 0 || to.Path.DirectedCount == 0 ||
+                from.Path.Count == 0 || to.Path.Count == 0) return false;
+            int a = from.Path.Directed[from.Path.DirectedCount - 1], b = to.Path.Directed[0];
+            var ga = from.Graph; var gb = to.Graph;
+            return SameCut(ga.NodePos[ga.EndNode(a)], gb.NodePos[gb.StartNode(b)], from, to) &&
+                SameCut(from.Path.Points[from.Path.Count - 1], to.Path.Points[0], from, to) &&
+                Vector2.Dot(ga.DirectionAt(a, ga.GeomLength(a >> 1), 1f), gb.DirectionAt(b, 0f, 1f)) > 0.5f;
+        }
+
+        static bool SameCut(Vector2 end, Vector2 start, NavTrip.Leg from, NavTrip.Leg to)
+        {
+            // Same cut through the road, allowing float coordinates in different tile frames (WORKING_VALUE).
+            const double toleranceM = 0.05;
+            double dx = (from.AnchorX - to.AnchorX) + end.x - start.x;
+            double dy = (from.AnchorY - to.AnchorY) + end.y - start.y;
+            return dx * dx + dy * dy <= toleranceM * toleranceM;
+        }
+
         void ReplanTripLeg()
         {
             var t = m_Trip;

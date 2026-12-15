@@ -7711,3 +7711,54 @@ Następnie: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM05
 
 M05 Po korekcie PlayMode 5/5, EditMode 1/1, obejrzano 16 paneli i 4 kadry, zwolniono heavy
 Następnie: git diff 966bbbeb9^ HEAD -- game/Assets/_Project/UI/Skins
+## podlaskie-110-113 / ADR 0498
+Potwierdzono rejestr i indeksy prep3. Brak sześciu rastrów lokalnie, skopiowano paczki 2011 i OSM do prywatnego stagingu.
+Dalej po uzupełnieniu rastrów: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-110-113 -CacheRoot artifacts/tile-podlaskie-110-113-s25/cache -DetachDerived
+
+podlaskie-110-113 — 77 testów budżetowych zaliczonych (93,68 s), budgets.log.
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-110-113 -CacheRoot artifacts/tile-podlaskie-110-113-s25/cache -CheckOnly
+
+podlaskie-110-113 — prywatny staging 10/10 SHA, NMT 2025 i orto 2024 z URL indeksów.
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/ingest.py --region podlaskie-110-113
+
+podlaskie-110-113 — ingest wskazał offline-index, build_region 54 węzły, 52 krawędzie, 226 budynków.
+Dalej po zapisaniu trasy: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-110-113 --check-route
+
+podlaskie-110-113 — Konopnickiej N–S i S–N po 8 węzłów, 2218,045 m osi. Cztery kamery i punkty QA.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-110-113-s25
+
+podlaskie-110-113 — świat i eksport 1109 pkt, zero przeszkód. Trzy pary przed ResolveClosures, pięć ostrzeżeń poza trasą.
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-110-113
+
+podlaskie-110-113 — ADR 0498, 208 centroidów BDOT w polu, szew E bez FAIL. W/N/S i Win64 oczekują.
+Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/seams.py --tiles 'podlaskie-110-113,dk19-sokolka-19,podlaskie-111-113,podlaskie-110-112,dk19-sokolka-21' --json 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-110-113-s25/all.json' --md 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-110-113-s25/all.md'
+
+podlaskie-093-061 ADR 0501 — Karta 116, pin 2025 i wspólny junction do odpięcia
+Dalej: $rid='podlaskie-093-061'; pwsh scripts/stage-podlasie.ps1 -Region podlaskie-093-061 -CacheRoot C:/Users/matma/Documents/Claude/kamion/artifacts/../.claude/worktrees/codex-podlasie-prep3-s25/artifacts/codex-podlasie-prep3-s25/cache -DetachDerived
+
+podlaskie-093-061 ADR 0501 — Staging prywatny, 12 SHA i ingest offline
+Dalej: $rid='podlaskie-093-061'; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-093-061 --offline-index
+
+podlaskie-093-061 ADR 0501 — build_region 79,97 s, graf i teren
+Dalej: $rid='podlaskie-093-061'; Get-Content Data/Regions/podlaskie-093-061/roads.graph.json -First 40
+
+podlaskie-093-061 ADR 0501 — Trasa S–E i 8 miejsc QA
+Dalej: $rid='podlaskie-093-061'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-093-061-s25
+
+podlaskie-093-061 ADR 0501 — Budżety 75 zaliczonych, 2 pominięte
+Dalej: $rid='podlaskie-093-061'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-093-061-s25
+
+podlaskie-093-061 ADR 0501 — ADR 0501, zgodne 2 portale południowe i audyt OSM
+Dalej: $rid='podlaskie-093-061'; Get-Content artifacts/tile-podlaskie-093-061-s25/slot.log -Tail 1
+
+podlaskie-093-061 ADR 0501 — Kontrola trasy w obu kierunkach
+Dalej: $rid='podlaskie-093-061'; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-093-061 --context --refresh-restrictions (pod heavy)
+
+podlaskie-093-061 ADR 0501 — Świat i eksport 853 punktów, zero kolizji
+Dalej: $rid='podlaskie-093-061'; Get-Content artifacts/tile-podlaskie-093-061-s25/route_obstacles.json
+
+podlaskie-093-061 ADR 0501 — QA GIS i szew S, player oczekuje na uzgodnienie
+Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-093-061-s25/WYNIKI.md'
+
+M05 Scalono main 30b303fdc przez git merge-tree po zatrzymaniu git stash create. GUID Modules.meta z main.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-05-s25

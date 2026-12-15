@@ -1,1 +1,10 @@
-overrides: []
+overrides:
+  - id: podlaskie-106-093-transformer-656707572
+    kind: building
+    target: {building: "osm:way/656707572"}
+    reason: >-
+      OSM transformer_tower in buildings.geojson. Keep the existing flat roof and
+      footprint. Grey plaster, runoff and metal coping are WORKING_VALUE.
+    confidence: low
+    verify: High clear and overcast route_s1021, left of crossing
+    set: {wall_material: plaster_grey, transformer_trim: true}

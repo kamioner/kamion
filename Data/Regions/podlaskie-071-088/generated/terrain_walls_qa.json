@@ -1,0 +1,77 @@
+{
+ "by_source": {
+  "skirt:j:road_asphalt": 2,
+  "skirt:yard_gravel": 1
+ },
+ "count": 3,
+ "cycle_retaining": {
+  "faces": 0,
+  "max_face_dz_m": 0.0
+ },
+ "max_m": 0.284,
+ "p99_m": 0.284,
+ "skirt_area": [
+  {
+   "e": 912.8,
+   "exposed_m2": 2.787,
+   "mat": "road_asphalt",
+   "max_h": 0.284,
+   "n": -140.3,
+   "points": 2,
+   "run_m": 45.658,
+   "src": "j:n1130351748",
+   "visible": true
+  },
+  {
+   "e": -300.4,
+   "exposed_m2": 0.154,
+   "mat": "yard_gravel",
+   "max_h": 0.24,
+   "n": 318.3,
+   "points": 1,
+   "run_m": 1.874,
+   "src": "bdot:776e0313-357c-11ef-bda3-480fcf3c9bd7:0#0:edge",
+   "visible": true
+  }
+ ],
+ "sliver_m2": 0.02,
+ "thin_steep_faces_skipped": 75,
+ "thresh_m": 0.15,
+ "verge_strips": {
+  "max_m": 0.5,
+  "skirt": 0,
+  "steep_grass": 9,
+  "worst": [
+   "steep_grass",
+   "c:w429576524:4287310004-4287309998:R:vg",
+   -132.2,
+   1023.9
+  ]
+ },
+ "worst": [
+  {
+   "e": 877.0,
+   "h": 0.284,
+   "kind": "skirt",
+   "mat": "road_asphalt",
+   "n": -119.8,
+   "src": "j:n1130351748"
+  },
+  {
+   "e": 912.8,
+   "h": 0.273,
+   "kind": "skirt",
+   "mat": "road_asphalt",
+   "n": -140.3,
+   "src": "j:n1130351748"
+  },
+  {
+   "e": -300.4,
+   "h": 0.24,
+   "kind": "skirt",
+   "mat": "yard_gravel",
+   "n": 318.3,
+   "src": "bdot:776e0313-357c-11ef-bda3-480fcf3c9bd7:0#0:edge"
+  }
+ ]
+}

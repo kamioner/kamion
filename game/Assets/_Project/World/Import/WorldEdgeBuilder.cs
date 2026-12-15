@@ -383,6 +383,7 @@ namespace Game.World.Import
             public Vector2 edgeEN, edgeDir;        // point on the region edge, unit direction of the road leaving the region
             public Vector2 closureEN, closureDir;  // closure centre and the road direction there (towards the edge)
             public Streaming.TileSide exitSide;   // actual graph cut, independent of the tangent at the setback
+            public string seamKey;
             public float width;
             public string road;
         }
@@ -481,7 +482,14 @@ namespace Game.World.Import
                         if (!Under(b)) best = b;
                     if (best >= 0f) (cp, cd) = PointBack(pts, edgePt, edgeDir, best);
                 }
+                // Neighbouring graphs split the same way at different interior nodes.
+                // Keep the original EPSG:2180 doubles, before local float conversion.
+                var way = (e.Get("id") as string)?.Split(':')[0];
+                var geometry = Arr(e.Get("geometry"));
+                var cut = Arr(geometry[fromB ? 0 : geometry.Count - 1]);
                 exits.Add(new RoadExit { edgeEN = edgePt, edgeDir = edgeDir, closureEN = cp, closureDir = cd,
+                    seamKey = way != null && way.StartsWith("w") && long.TryParse(way.Substring(1), out _)
+                        ? FormattableString.Invariant($"{way}/{Num(cut[0]):R}/{Num(cut[1]):R}") : null,
                     exitSide = Streaming.EdgeSides.NearestSide(edgePt.x, edgePt.y, min.x, min.y, max.x, max.y),
                     width = clamped, road = Sanitize(nm ?? hw) });
             }
@@ -603,6 +611,7 @@ namespace Game.World.Import
                     localPos = new Vector3(ex.closureEN.x, 0f, ex.closureEN.y),
                     headingDeg = Mathf.Atan2(d.x, d.y) * Mathf.Rad2Deg,
                     exitSide = ex.exitSide,
+                    seamKey = ex.seamKey,
                     widthM = ex.width, road = ex.road,
                 });
             }

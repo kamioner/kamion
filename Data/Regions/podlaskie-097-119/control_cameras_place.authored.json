@@ -1,0 +1,78 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override OSM podlaskie-261108, EPSG:2180. QA framing WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "p097119-south",
+      "pos_en": [
+        62,
+        -1000
+      ],
+      "heading_deg": 175,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "south"
+    },
+    {
+      "id": "p097119-north",
+      "pos_en": [
+        518,
+        1000
+      ],
+      "heading_deg": 8,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "north"
+    },
+    {
+      "id": "p097119-roundabout",
+      "pos_en": [
+        471,
+        710
+      ],
+      "heading_deg": 20,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "roundabout"
+    },
+    {
+      "id": "p097119-west",
+      "pos_en": [
+        162,
+        627
+      ],
+      "heading_deg": 10,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "west"
+    },
+    {
+      "id": "p097119-east",
+      "pos_en": [
+        188,
+        741
+      ],
+      "heading_deg": 190,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "east"
+    },
+    {
+      "id": "p097119-dryga",
+      "pos_en": [
+        51,
+        -571
+      ],
+      "heading_deg": 5,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "dryga"
+    }
+  ]
+}

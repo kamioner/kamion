@@ -1,0 +1,22 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:VisualElement class="sheet m04">
+    <ui:Label class="heading" text="Lusterka" />
+    <ui:VisualElement class="pair">
+      <ui:Button name="data-profil" />
+      <ui:Button name="windows" />
+    </ui:VisualElement>
+    <ui:VisualElement name="data-podglad" class="layout" />
+    <ui:VisualElement name="data-katy">
+      <ui:SliderInt name="yaw" low-value="-12" high-value="12" />
+      <ui:SliderInt name="pitch" low-value="-6" high-value="6" />
+    </ui:VisualElement>
+    <ui:SliderInt name="data-rozmiar" low-value="15" high-value="30" />
+    <ui:Button name="wide" />
+    <ui:VisualElement class="pair">
+      <ui:Button name="action-resetuj" text="Przywróć domyślne" />
+      <ui:Button name="action-ustaw" text="Zastosuj" class="primary" />
+    </ui:VisualElement>
+    <ui:Label name="status" />
+    <ui:Button name="action-wroc" text="Wróć" />
+  </ui:VisualElement>
+</ui:UXML>

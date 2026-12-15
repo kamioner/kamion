@@ -1,0 +1,66 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108. Camera framing and QA extent WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "s111114_west",
+      "pos_en": [
+        -983.48,
+        374.246
+      ],
+      "heading_deg": 251,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "west"
+    },
+    {
+      "id": "s111114_dw673",
+      "pos_en": [
+        -983.48,
+        374.246
+      ],
+      "heading_deg": 71,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "dw673"
+    },
+    {
+      "id": "s111114_center",
+      "pos_en": [
+        -755.277,
+        465.075
+      ],
+      "heading_deg": 67,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "center"
+    },
+    {
+      "id": "s111114_north",
+      "pos_en": [
+        -516.19,
+        705.285
+      ],
+      "heading_deg": 33,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "north"
+    },
+    {
+      "id": "s111114_dw674",
+      "pos_en": [
+        -756.968,
+        68.766
+      ],
+      "heading_deg": 312,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "dw674"
+    }
+  ]
+}

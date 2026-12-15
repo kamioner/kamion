@@ -1,0 +1,10 @@
+overrides:
+  - id: zambrow-magazyn-plac
+    kind: paved_area
+    material: yard_paving
+    polygon_epsg2180: [[718083.5,571790.5],[718090.5,571790.5],[718090.5,571787.5],[718094,571787.5],[718094,571777],[718104,571777],[718104,571746],[718119,571746],[718119,571741],[718079,571741],[718079,571735],[718073,571735],[718073,571741],[718033,571741],[718033,571760],[718042,571756],[718061,571756],[718061,571766],[718083.5,571766]]
+    reason: >-
+      GUGiK ORTO 2024, N-34-117, yard south and east of BDOT10k warehouse
+      bdot:326d85c2-357c-11ef-a43b-480fcf3c9bd7. Yard surface and generated docks WORKING_VALUE.
+    confidence: medium
+    verify: vehicle access, dock positions and swept path in Win64

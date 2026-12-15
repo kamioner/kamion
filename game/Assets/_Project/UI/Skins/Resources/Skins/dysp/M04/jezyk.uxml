@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:VisualElement class="sheet m04">
+    <ui:Label class="heading" text="Język" />
+    <ui:Label name="data-dostepne-teksty" />
+    <ui:Button name="action-wybierz" text="Wybierz polski" class="primary" />
+    <ui:Label name="status" />
+    <ui:Button name="action-wroc" text="Wróć" />
+  </ui:VisualElement>
+</ui:UXML>

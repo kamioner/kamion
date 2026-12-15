@@ -1,0 +1,281 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0148",
+   "look_at": [
+    398.955,
+    -816.357,
+    165.268
+   ],
+   "note": "driver eye 2.5 m, control route s = 148 m of 2068 m (Sportowa)",
+   "pos": [
+    401.758,
+    -876.323,
+    166.01
+   ],
+   "route_s_m": 147.714,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0443",
+   "look_at": [
+    405.886,
+    -525.522,
+    165.551
+   ],
+   "note": "driver eye 2.5 m, control route s = 443 m of 2068 m (Białostocka)",
+   "pos": [
+    398.95,
+    -585.144,
+    167.628
+   ],
+   "route_s_m": 443.142,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0739",
+   "look_at": [
+    449.757,
+    -233.373,
+    166.298
+   ],
+   "note": "driver eye 2.5 m, control route s = 739 m of 2068 m (Białostocka)",
+   "pos": [
+    442.697,
+    -292.969,
+    167.328
+   ],
+   "route_s_m": 738.57,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1034",
+   "look_at": [
+    492.659,
+    58.894,
+    166.445
+   ],
+   "note": "driver eye 2.5 m, control route s = 1034 m of 2068 m (Białostocka)",
+   "pos": [
+    486.671,
+    -0.824,
+    167.681
+   ],
+   "route_s_m": 1033.998,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1329",
+   "look_at": [
+    531.977,
+    351.69,
+    166.74
+   ],
+   "note": "driver eye 2.5 m, control route s = 1329 m of 2068 m (Białostocka)",
+   "pos": [
+    525.737,
+    291.99,
+    167.749
+   ],
+   "route_s_m": 1329.427,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1625",
+   "look_at": [
+    571.726,
+    644.426,
+    166.806
+   ],
+   "note": "driver eye 2.5 m, control route s = 1625 m of 2068 m (Główna)",
+   "pos": [
+    565.642,
+    584.701,
+    168.237
+   ],
+   "route_s_m": 1624.855,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1920",
+   "look_at": [
+    611.695,
+    937.133,
+    166.369
+   ],
+   "note": "driver eye 2.5 m, control route s = 1920 m of 2068 m (Główna)",
+   "pos": [
+    604.813,
+    877.509,
+    167.868
+   ],
+   "route_s_m": 1920.283,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "dw685_115079_s",
+   "look_at": [
+    396.939,
+    -1059.167,
+    160.885
+   ],
+   "note": "place camera: Sportowa, szew S",
+   "pos": [
+    398.684,
+    -959.182,
+    164.377
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "dw685_115079_fab",
+   "look_at": [
+    375.412,
+    -725.565,
+    162.103
+   ],
+   "note": "place camera: Wlot Fabryka Chemiczna",
+   "pos": [
+    399.604,
+    -822.595,
+    165.595
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "dw685_115079_bial",
+   "look_at": [
+    503.296,
+    133.247,
+    163.301
+   ],
+   "note": "place camera: Białostocka, wjazdy",
+   "pos": [
+    489.379,
+    34.22,
+    166.794
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "dw685_115079_gl",
+   "look_at": [
+    534.206,
+    371.923,
+    164.066
+   ],
+   "note": "place camera: Główna, zmiana nazwy",
+   "pos": [
+    548.123,
+    470.95,
+    167.558
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "dw685_115079_n",
+   "look_at": [
+    629.018,
+    1060.495,
+    163.253
+   ],
+   "note": "place camera: Główna, szew N",
+   "pos": [
+    615.101,
+    961.468,
+    166.745
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 315.216,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    -92.376,
+    165.528
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -1008.666,
+    -57.607,
+    165.619
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    -200.128,
+    164.476
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    989.003,
+    -185.356,
+    164.371
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    397.976,
+    -1023.0,
+    164.547
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    398.391,
+    -986.002,
+    164.693
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    623.853,
+    1023.0,
+    167.523
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    618.586,
+    986.367,
+    167.346
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-115-079",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

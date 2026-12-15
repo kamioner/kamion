@@ -1,0 +1,36 @@
+.sheet {
+    width: 580px;
+    max-width: 95%;
+    margin-left: auto;
+    margin-right: 4%;
+    margin-top: 64px;
+    flex-shrink: 0;
+    padding: 28px;
+    background-color: var(--panel);
+    border-top-width: 5px;
+    border-top-color: var(--accent);
+    color: var(--ink);
+    font-size: var(--size);
+}
+.title { font-size: 32px; -unity-font-style: bold; margin-bottom: 20px; }
+.sheet > * { flex-shrink: 0; }
+.row { min-height: 58px; align-items: center; flex-direction: row; padding: 12px; border-bottom-width: 1px; border-bottom-color: var(--muted); }
+.key { width: 44%; color: var(--muted); }
+.value { flex-grow: 1; flex-basis: 0; white-space: normal; -unity-text-align: middle-right; }
+#status { margin-top: 18px; margin-bottom: 18px; white-space: normal; color: var(--accent); }
+.actions { min-height: 60px; flex-direction: row; }
+.sheet Button {
+    flex-grow: 1;
+    min-height: 52px;
+    background-image: none;
+    background-color: var(--button);
+    color: var(--ink);
+    border-radius: var(--radius);
+    border-width: 2px;
+    border-color: transparent;
+    font-size: 20px;
+}
+.sheet Button.primary { background-color: var(--accent); color: var(--on-accent); }
+.sheet Button:hover, .sheet Button:focus { border-color: var(--ink); }
+.sheet Button:disabled { background-color: var(--row); color: var(--muted); opacity: 0.85; }
+#back { margin-top: var(--gap); }

@@ -1206,7 +1206,7 @@ namespace Game.World.Streaming
             {
                 t.closureNeighbour[i] = EdgeClosureRules.ConnectedNeighbour(Graph, t.index, i, sides, t.closureE, t.closureN, Links?.Corridors);
                 if (t.closureNeighbour[i] < 0 && Graph.NeighborOn(t.index, sides[i]) >= 0)
-                    Debug.LogWarning($"[STREAM] connection data gap: {Graph.Tiles[t.index].id} {sides[i]} {t.closures[i].name} has no unique portal, keeping closed");
+                    Debug.Log($"[STREAM] {Graph.Tiles[t.index].id} {sides[i]} {t.closures[i].name} requires a matching graph cut");
             }
         }
 
@@ -1448,6 +1448,19 @@ namespace Game.World.Streaming
             for (int i = 0; i < t.closures.Length; i++)
             {
                 int other = t.closureNeighbour[i];
+                if (other < 0 && t.boundary != null && t.closures[i] != null && (open & t.closureSide[i]) != 0)
+                {
+                    int row = ParseIndex(t.closures[i].name);
+                    var neighbours = Graph.Neighbors[tile];
+                    for (int k = 0; k < neighbours.Length; k++)
+                    {
+                        if (Graph.NeighborSides[tile][k] != t.closureSide[i]) continue;
+                        var boundary = m_Tiles[neighbours[k]].boundary;
+                        if (boundary == null || !EdgeClosureRules.PairedCut(t.boundary.closures, row, boundary.closures)) continue;
+                        if (other >= 0) { other = -1; break; }
+                        other = neighbours[k];
+                    }
+                }
                 t.closureOpen[i] = other >= 0 && EdgeClosureRules.SeamReady(Policy.StateOf(tile),
                     Policy.StateOf(other), m_Tiles[other].root != null, other == leaving);
                 if (t.closures[i] != null) t.closures[i].SetActive(!t.closureOpen[i]);
