@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:VisualElement class="sheet m04">
+    <ui:Label class="heading" text="Informacje i licencje" />
+    <ui:ScrollView name="data-licencje">
+      <ui:VisualElement name="data-autorzy" />
+    </ui:ScrollView>
+    <ui:Button name="action-przewin" text="Dalej" class="primary" />
+    <ui:Label name="status" />
+    <ui:Button name="action-wroc" text="Wróć" />
+  </ui:VisualElement>
+</ui:UXML>
