@@ -7675,3 +7675,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-07
 
 ## ADR 0492 — Świat i eksport DK65 1042 punkty 2084 m, heavy zwolniony
 Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## ADR 0492 — Budżety 75 zaliczonych, 2 pominięte, manifest far field
+Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-076-126
