@@ -7821,3 +7821,6 @@ Następnie: Get-Content artifacts/codex-backlog-r318-s25/WYNIKI.md
 
 B-628 · 8cfcb26a5 zawiera 625905a21. MenuBinder odtwarza etykietę z pola error, ClearDraft czyści oba pola i błąd.
 Następnie pod slotem heavy: pwsh scripts/visual-qa.ps1 -Scene Boot -Tier High -Lighting clear
+
+B-628 · cztery zestawy GIS przez wgpy.cmd, 77 passed w 206,23 s. Dowód g25-blad-s25/budgets.txt.
+Trwa oczekiwanie na heavy dla ujęć przed, następnie pwsh scripts/visual-qa.ps1 -Scene Boot -Tier High -Lighting overcast
