@@ -7773,3 +7773,6 @@ Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 
 AI-09 — offline 77/77 testów budżetowych, 71,11 s. Przed Unity sprawdź PHONE_RUN.
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-09-s25
+
+AI-09 — RegionalLoop PASS seed 109, 1 obsłużony i 1 pominięty. PlayMode 480/561, 36 błędów poza kartą, 3 nierozstrzygnięte, 42 pominięte. Slot zwolniony.
+Następny krok lidera — Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-traffic-09-s25\failures.txt
