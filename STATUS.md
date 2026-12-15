@@ -7681,3 +7681,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B "
 
 ## podlaskie-093-057 — BDOT 271 z 271 w obu tierach, High route_s0462 do profilu
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/qa/edge_closures_check.py podlaskie-093-057
+
+## podlaskie-093-057 — ADR 0460 i raport GIS. Oczekuje odbiór z 093-058 po dostarczeniu pary.
+Dalej po udostępnieniu produktów: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/qa/seams.py --tiles podlaskie-093-057,podlaskie-093-058 --json 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-093-057-s25/seam-N.json' --md 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-093-057-s25/seam-N.md'
