@@ -7721,3 +7721,6 @@ Dalej: $rid='podlaskie-080-085'; & 'C:\Users\matma\Documents\Claude\kamion\artif
 
 ## tile-podlaskie-080-085-s25 • build_world ukończony
 Dalej: $rid='podlaskie-080-085'; & 'C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd' scripts/export-route.py --region $rid
+
+## tile-podlaskie-080-085-s25 • eksport trasy kontrolnej
+Dalej: $rid='podlaskie-080-085'; & 'C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region $rid
