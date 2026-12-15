@@ -7684,3 +7684,5 @@ M02 · Modele DriveCheckpoint, InputAction i DisplayConfirmTimer. Dalej: Get-Con
 M02 · Binder, 7 UXML i 2 USS, dziedziczenie lekcji. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-02-s25
 
 M02 · Testy PlayMode i próba obrazu bez utrwalania. Walidacja nazw OK. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-02-s25
+
+M02 · HighOverlays dla KAMION_M02_CAPTURE, Roslyn z atrapami i próby modelu OK. Dalej po slocie: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM02
