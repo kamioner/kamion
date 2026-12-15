@@ -7842,3 +7842,5 @@ Dalej: Get-Content artifacts/codex-game-triage26-s25/WYNIKI.md -Encoding utf8
 
 codex-g26-dok-s25 B-703 | Przed zmianą TryApply w AtDock nie sprawdzał warunków. DockRetry rozróżnia odmowę przyjazdu i utratę warunków przy potwierdzaniu.
 Dalej: Get-Content game/Assets/_Project/Gameplay/DockRetry.cs
+codex-g26-dok-s25 | Dodano 5 przypadków EditMode WORKING_VALUE, w tym odjazd, powrót i duplikaty.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g26-dok-s25
