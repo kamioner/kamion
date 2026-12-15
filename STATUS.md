@@ -7733,3 +7733,5 @@ Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/ka
 ### ADR 0524 Jedwabne — Ingest wskazał zaakceptowany indeks offline Następnie wgpy.cmd tools/worldgen/build_region.py --region podlaskie-072-105 --offline-index
 
 ### ADR 0524 Jedwabne — Region z indeksu offline w 55 s Następnie Get-Content Data/Regions/podlaskie-072-105/region.yaml
+
+### ADR 0524 Jedwabne — Kadry QA DW668 i Łomżyńskiej Następnie wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-072-105 --check-route
