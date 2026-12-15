@@ -7676,3 +7676,5 @@ Lider — `Get-Content artifacts/codex-game-triage21-s25/WYNIKI.md -Encoding utf
 ### codex-nav-industrialc-s25 — diagnoza
 56669ba9a zmienia flagi 152–156 z 4 na 32 przy tych samych 550 węzłach i 646 krawędziach. Reach zalicza do tranzytu dojazdy docelowe wbrew ADR 0358.
 Następnie: dotnet test tools/nav-runner/Tests --filter FullyQualifiedName~Region_ManyPairs
+Runner .NET z tymczasową atrapą interfejsu serializacji i tekstów UI potwierdził 124/133. Import WorldC High Win64 OK, 64 chunki.
+Następnie: pwsh scripts/visual-qa.ps1 -Scene WorldC_High -Tier High -Pc -BuildTarget Win64 -Lighting clear -Cameras dk8_dk19_exit
