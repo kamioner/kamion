@@ -7808,3 +7808,7 @@ Następny krok — Get-Content artifacts/codex-game-triage24-s25/WYNIKI.md -Enco
 ### ADR 0466 — wznowienie Łomży
 Scalono main do 9f757cb36. CheckOnly nie znalazł lokalnego cache prep3. Zgodne SHA 4/15, brak 8 rastrów i 3 paczek 2062. Derived nadal współdzielone.
 Następny krok — Import-Csv ../../../artifacts/tile-podlaskie-065-099-s25/seams.csv | Where-Object side -eq N
+
+### ADR 0466 — prywatny staging
+Z poziomu zarejestrowanej ścieżki E: tego samego worktree skrypt -DetachDerived potwierdził 15/15 SHA, 520613514 B z CacheRoot wyznaczonego przez prep3. Odłączono junctions, brak generated.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-065-099 --offline-index --output-root artifacts/private0466
