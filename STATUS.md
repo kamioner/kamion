@@ -7672,3 +7672,7 @@ Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jo
 ### codex-game-triage21-s25 · odbiór
 GIS 77/77 w 78,74 s. 45 unikalnych ścieżek, 0 kolizji z 58 kartami. Raport obejmuje 20 odroczeń.
 Lider — `Get-Content artifacts/codex-game-triage21-s25/WYNIKI.md -Encoding utf8`, zacznij od B-516 i B-518.
+
+### codex-g21-wiadukt-s25 · B-539
+Sprawdzone zasady i tor AmbientAudio. Brak stref, bazą będzie niezmieniony PCM. Makieta bez importu.
+Następnie `Get-Content game/Assets/_Project/Audio/AmbientAudio.cs` i podłączenie filtra.
