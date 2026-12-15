@@ -24,3 +24,22 @@ Baza 7caa98b69. Po falach 20 i 21 pozostało 20 z 45 pozycji S24. Żadna nie spe
 | [B-542 monitor](zadania/wstrzymane/monitor.md) | UI-01–02, 08–10 | Potwierdź odpowiedniki UI i odbierz GPS z M08 |
 | [B-543 zasieg](zadania/wstrzymane/zasieg.md) | B-511, UI-08–09 | Brak M08 i M09 oraz akceptacji treści HUD |
 | [B-544 zapis](zadania/wstrzymane/zapis.md) | B-514, B-320 | Brak DeliveryRecovery z B-320 |
+
+## Kolejność dla lidera
+
+1. Nie uruchamiać rekurencyjnie zadania/. Najpierw przywrócić kolejkę B-320 i B-322 z fali 16. Po odbiorze B-320 sprawdzić B-544 oraz ścieżki B-329 → B-538 i B-330 → B-537. Po B-322 sprawdzić B-522. D102 nie określa zasad z B-521 i B-523–526.
+2. Po zgodzie na podział pakietów i odbiorze KTL-18 wrócić do B-519 na makiecie. D104 nie zatwierdza migracji. Dla ruchu po AI-09 sprawdzić B-528, dalej według tabeli. B-540 dopiero po B-533. D103 ogranicza próby do scen testowych.
+3. D105 rozstrzyga wygląd. Numeracja starego UI nie odpowiada wprost modułom skórek. Sprawdzić funkcje M05, M08 i M09 przed B-541–543. Przy integracji szeregować B-523 i B-525 w DeliveryFlow, B-528 i B-530 w TrafficProfiles oraz B-529, B-531 i B-532 w TrafficTick.
+4. Przy progu poniżej 10 gotowych pozycji proponuję [30 tytułów S25](../../docs/owner/BACKLOG-S25.md). Zacząć przegląd od B-602, B-609, B-617 i B-625, po jednym z każdego kierunku. Numeracja robocza, bez zgody na wdrożenie.
+
+## Kontrola i dowody
+
+Na gałęzi codex-game-triage22-s25 przybyło 20 szkiców (commit 12d417443), 0 aktywnych kart, 30 tytułów, raport i wpisy STATUS.md. W 80 ścieżkach modułów, testów i meta wykryto 0 powtórzeń, 0 istniejących plików i 0 trafień nazw plików w 17 kartach codex-ui-skorki-s25, 25 codex-ruch-ai-plan-s25 i 20 codex-swiat-runtime-s25. Wspólne pliki tylko do odczytu. STATUS.md scala lider. Przed startem ponowić kontrolę na nowej bazie.
+
+Testy na pierwszym planie — 77 passed in 217.32s. Polecenie z worktree
+
+~~~powershell
+cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+~~~
+
+Tylko Markdown. Bez implementacji, Unity, importu i visual-qa. Obraz gry bez zmian.

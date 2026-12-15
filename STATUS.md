@@ -7745,3 +7745,6 @@ Po zatwierdzeniu wyjątku, coverage i udostępnieniu cache: pwsh scripts/stage-p
 
 Fala 22 · 20 szkiców S24 wstrzymanych po przeglądzie zależności. 0 do startu.
 Następny krok — Get-Content docs/11_DECYZJE_WLASCICIELA.md -Tail 16
+
+Fala 22 · 80 rozłącznych ścieżek, 62 karty porównawcze, 77 testów GIS zielonych, 30 propozycji S25.
+Następny krok — Get-Content artifacts/codex-game-triage22-s25/WYNIKI.md
