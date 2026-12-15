@@ -7750,3 +7750,6 @@ Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.
 
 ### tile-podlaskie-091-090-s25 — Kontrola S–E 42 węzły, E–S 43, oba kody 0
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-091-090-s25`
+
+### tile-podlaskie-091-090-s25 — Świat High i Low, trasa 2758 m, dwie relacje OSM
+Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-091-090`

@@ -1,0 +1,346 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0172",
+   "look_at": [
+    -183.305,
+    -794.295,
+    124.744
+   ],
+   "note": "driver eye 2.5 m, control route s = 172 m of 2756 m (unnamed)",
+   "pos": [
+    -172.577,
+    -853.347,
+    126.15
+   ],
+   "route_s_m": 172.258,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0517",
+   "look_at": [
+    -239.203,
+    -454.348,
+    128.264
+   ],
+   "note": "driver eye 2.5 m, control route s = 517 m of 2756 m (Brańska)",
+   "pos": [
+    -227.506,
+    -513.229,
+    127.419
+   ],
+   "route_s_m": 516.775,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0861",
+   "look_at": [
+    -297.394,
+    -114.785,
+    129.122
+   ],
+   "note": "driver eye 2.5 m, control route s = 861 m of 2756 m (Brańska)",
+   "pos": [
+    -285.766,
+    -173.673,
+    131.011
+   ],
+   "route_s_m": 861.292,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1206",
+   "look_at": [
+    -169.754,
+    13.6,
+    122.988
+   ],
+   "note": "driver eye 2.5 m, control route s = 1206 m of 2756 m (Płonkowska)",
+   "pos": [
+    -221.039,
+    44.758,
+    123.96
+   ],
+   "route_s_m": 1205.809,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1550",
+   "look_at": [
+    135.922,
+    137.176,
+    123.066
+   ],
+   "note": "driver eye 2.5 m, control route s = 1550 m of 2756 m (Generała Władysława Sikorskiego)",
+   "pos": [
+    85.446,
+    104.692,
+    124.167
+   ],
+   "route_s_m": 1550.326,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1895",
+   "look_at": [
+    435.97,
+    306.396,
+    122.147
+   ],
+   "note": "driver eye 2.5 m, control route s = 1895 m of 2756 m (Generała Władysława Sikorskiego)",
+   "pos": [
+    384.339,
+    275.761,
+    123.563
+   ],
+   "route_s_m": 1894.842,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s2239",
+   "look_at": [
+    694.678,
+    533.29,
+    123.195
+   ],
+   "note": "driver eye 2.5 m, control route s = 2239 m of 2756 m (Generała Władysława Sikorskiego)",
+   "pos": [
+    651.487,
+    491.605,
+    124.185
+   ],
+   "route_s_m": 2239.359,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s2584",
+   "look_at": [
+    945.79,
+    769.044,
+    122.943
+   ],
+   "note": "driver eye 2.5 m, control route s = 2584 m of 2756 m (Generała Władysława Sikorskiego)",
+   "pos": [
+    904.935,
+    725.007,
+    124.15
+   ],
+   "route_s_m": 2583.876,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "south_0",
+   "look_at": [
+    -138.155,
+    -1112.72,
+    121.932
+   ],
+   "note": "place camera: OSM 99432443",
+   "pos": [
+    -150.342,
+    -1013.465,
+    125.424
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "south_180",
+   "look_at": [
+    -162.529,
+    -914.21,
+    121.932
+   ],
+   "note": "place camera: OSM 99432443",
+   "pos": [
+    -150.342,
+    -1013.465,
+    125.424
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "branska_0",
+   "look_at": [
+    -259.989,
+    179.274,
+    119.02
+   ],
+   "note": "place camera: OSM 703409983",
+   "pos": [
+    -292.546,
+    84.722,
+    122.512
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "branska_180",
+   "look_at": [
+    -325.103,
+    -9.83,
+    119.02
+   ],
+   "note": "place camera: OSM 703409983",
+   "pos": [
+    -292.546,
+    84.722,
+    122.512
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "sikorskiego_0",
+   "look_at": [
+    12.367,
+    49.953,
+    119.395
+   ],
+   "note": "place camera: OSM 267796235",
+   "pos": [
+    -82.739,
+    19.051,
+    122.887
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "sikorskiego_180",
+   "look_at": [
+    -177.845,
+    -11.851,
+    119.395
+   ],
+   "note": "place camera: OSM 267796235",
+   "pos": [
+    -82.739,
+    19.051,
+    122.887
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "east_0",
+   "look_at": [
+    1072.061,
+    899.138,
+    119.977
+   ],
+   "note": "place camera: OSM 267796264",
+   "pos": [
+    1002.595,
+    827.204,
+    123.469
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "east_180",
+   "look_at": [
+    933.129,
+    755.27,
+    119.977
+   ],
+   "note": "place camera: OSM 267796264",
+   "pos": [
+    1002.595,
+    827.204,
+    123.469
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 271.88,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    578.462,
+    121.445
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -1010.449,
+    575.014,
+    121.42
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    849.569,
+    124.069
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    997.73,
+    822.112,
+    123.928
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -149.096,
+    -1023.0,
+    126.003
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    -150.616,
+    -1010.085,
+    125.944
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    64.429,
+    1023.0,
+    121.541
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    35.683,
+    999.15,
+    121.35
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-091-090",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
