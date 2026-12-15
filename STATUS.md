@@ -7706,3 +7706,6 @@ Następnie: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd too
 
 ## ADR 0521 Drohiczyn — Ingest wskazał zatwierdzony indeks offline
 Następnie: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-086-058 --offline-index
+
+## ADR 0521 Drohiczyn — Region offline wygenerowany w 49,42 s
+Następnie: Get-Content Data/Regions/podlaskie-086-058/terrain.json
