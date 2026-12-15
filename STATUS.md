@@ -7680,3 +7680,7 @@ Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/wo
 ## podlaskie-111-113
 Offline NMT 2025, 24 węzły, 23 krawędzie, 494 budynki.
 Dalej: Get-Content Data/Regions/podlaskie-111-113/roads.graph.json
+
+## podlaskie-111-113
+DW674 N-E check-route OK, 3 węzły, 3 kamery.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-111-113-s25
