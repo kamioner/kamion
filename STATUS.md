@@ -7680,3 +7680,5 @@ Dodano 5 prób EditMode, w tym obrót i kontakt bez narożników.
 Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 GIS 77/77 w 89,41 s.
 Następnie po PHONE_RUN i zajęciu heavy `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
+B-527 EditMode 5/5, pełny 2244/2435, 189 pominiętych, 2 błędy poza kartą. Slot zwolniony.
+Lider — `git diff HEAD~4 HEAD -- game/Assets/_Project` i przegląd XML w artifacts/g21-brama-s25.
