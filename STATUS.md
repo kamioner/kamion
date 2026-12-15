@@ -7698,3 +7698,6 @@ Dalej — wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-111-11
 Dalej — wgpy.cmd firmy.py
 ### podlaskie-111-115 • 10 JSON generated z prywatnego stagingu w indeksie, 130 GLB zgodnych z SHA, 24 unikalne kamery. Katalog generated w checkout pominięty (skip-worktree).
 Dalej — git ls-tree HEAD Data/Regions/podlaskie-111-115/generated/
+
+### podlaskie-111-115 • ADR 0499, audyt hali i frontów, odbiór Win64 oczekuje
+Dalej — git diff --stat 190269ee7 HEAD
