@@ -7839,3 +7839,7 @@ Dalej: rg '^# |^- `' artifacts/codex-game-triage26-s25/zadania --no-ignore
 
 codex-game-triage26-s25 | 12/30 kart S26, 36 unikalnych ścieżek, 28 odwołań bez braków, 0 trafień w 722 kartach. Osobne listy UI i kierownic niedostępne; zapis tych prób tylko w testach. Doprecyzowano B-701 i B-723.
 Dalej: Get-Content artifacts/codex-game-triage26-s25/WYNIKI.md -Encoding utf8
+
+### codex-g26-powrot-s25 · B-715
+Start bf8d33b20, potomek 24702b62f. Sprawdzono kontrakt Restore i ADR 0546. Przed zmianą brak projektu próby.
+Następny krok po dodaniu próby — `dotnet run --project tests/g26-b715/Probe.csproj`
