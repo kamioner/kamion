@@ -45,7 +45,7 @@ def measure(root, spec, side, budget):
     data = spec[side]
     route = spec["route"]
     times = data["enter_s"]
-    require(route and route == data["visited"] and len(times) == len(route)
+    require(len(route) >= 2 and route[0] == route[-1] and route == data["visited"] and len(times) == len(route)
             and set(route) == set(data["tiles"]) == set(spec["classes"]), "route coverage")
     require(all(math.isfinite(t) and t >= 0 for t in times)
             and all(a < b for a, b in zip(times, times[1:])), "visit times")
@@ -65,10 +65,16 @@ def measure(root, spec, side, budget):
         if f["t_s"] >= metrics["warmup_s"]:
             samples[spec["classes"][route[visit]]].append(f["frame_ms"])
     require(len(seen) == len(route) and set(samples) == set(spec["classes"].values()), "missing samples")
+    paths = [root / v for v in [*data["tiles"].values(), data["library"]]]
+    resolved = {p.resolve() for p in paths}
+    require(len(resolved) == len(paths) and not any(resolved.intersection(p.parents) for p in resolved),
+            "overlapping tile/library paths")
+    require((root / data["player"]).stat().st_size > 0, "empty player")
     tiles = {k: size(root / v) for k, v in data["tiles"].items()}
     shared = size(root / data["library"])
     values = {"bytes": shared + sum(tiles.values()), "fps": metrics["mean_fps"],
               "gc": metrics["gc"]["collections_in_window"],
+              "private_mb": metrics["process"]["private_mb"]["peak"],
               "ram_mb": metrics["process"]["working_set_mb"]["peak"],
               "vram_mb": metrics["process"]["gpu_dedicated_mb"]["peak"]}
     values.update({p: metrics["frame_ms"][p] for p in ("p50", "p95", "p99")})
@@ -86,6 +92,8 @@ def gate(path):
     require((root / a["run"]).resolve() != (root / b["run"]).resolve(), "same run")
     require(a["weather"] == b["weather"] and a["weather"], "weather")
     old, new = (measure(root, spec, side, budget) for side in ("baseline", "candidate"))
+    require(not any(m["pc"]["run"]["isEditor"] or m["pc"]["run"]["development"]
+                    or m["pc"]["run"]["platform"] != "WindowsPlayer" for m in (old, new)), "release players")
     require((root / a["player"]).resolve() != (root / b["player"]).resolve(), "same player")
     for key in ("system", "display"):
         require(old["pc"][key] and old["pc"][key] == new["pc"][key], key)
@@ -100,12 +108,20 @@ def gate(path):
     for key, cam in a["cameras"].items():
         other = b["cameras"][key]
         require(cam["pose"] == other["pose"] and len(cam["pose"]) == 6, key)
+        require(all(math.isfinite(x) for x in cam["pose"]), "invalid camera")
         pair = []
+        dimensions = []
+        require((root / cam["png"]).resolve() != (root / other["png"]).resolve(), "same image")
         for shot in (cam, other):
             png = root / shot["png"]
             with png.open("rb") as f:
                 require(f.read(8) == b"\x89PNG\r\n\x1a\n", str(png))
+                require(f.read(8) == bytes.fromhex("0000000d49484452"), "missing IHDR")
+                dimensions.append(f.read(8))
+                f.seek(-12, 2)
+                require(f.read() == bytes.fromhex("0000000049454e44ae426082"), "truncated png")
             pair.append(digest(png))
+        require(dimensions[0] == dimensions[1], "camera resolution")
         review = spec.get("review", {}).get(key, {})
         cameras[key] = dict(pair=pair, difference=review.get("difference"))
         if review.get("pair") != pair or review.get("approved") is not True or not review.get("difference"):

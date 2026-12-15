@@ -7864,3 +7864,6 @@ Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd to
 
 KTLR 1132252 B, 23 węzły, 24767 zgodnych próbek, odczyt PointRenderer i JunctionJobs.
 Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-ktl-jakosc2-s25/check.py artifacts/codex-ktl-jakosc2-s25
+
+Przygotowany adapter High z 27 atlasami i SkyModel. Bramka przetestowana syntetycznie na PASS, regresji, braku akceptacji i przerwanej trasie.
+Dalej pwsh tools/tilelab/quality/quality.ps1
