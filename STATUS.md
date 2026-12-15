@@ -7842,3 +7842,6 @@ Dalej: Get-Content artifacts/codex-game-triage26-s25/WYNIKI.md -Encoding utf8
 
 B-701 | YardResume: 3 wyniki, region i domknięte granice placu, bez zapisu.
 Dalej: Get-Content game/Assets/_Project/Tests/EditMode/Wave16DeliveryRecoveryTests.cs
+
+B-701 | 7 przypadków EditMode, odczyt z dysku po AutoSave.
+Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
