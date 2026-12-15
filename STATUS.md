@@ -7814,3 +7814,5 @@ Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 Następny krok po przywróceniu prep3 — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-084-099 -CheckOnly
 R318. git merge main bez zmian. Budżety 77 passed, 8 junction, brak BLOCK.
 Następnie: Get-Content scripts/export-bialystok-seams.py
+R318. Odtworzono B-1031–1034 na czterech plikach, wyniki w pomiar.txt.
+Następnie: Get-Content tests/gis/test_world_roads.py -Head 68
