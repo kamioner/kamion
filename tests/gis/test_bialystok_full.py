@@ -234,6 +234,29 @@ def test_city_duplicate_plan_candidate(city_menu):
     assert variant == dict(regions=[], candidates=[rid, rid])
 
 
+@pytest.mark.parametrize("header,rows,missing", [
+    ("stage,id,label", "0,bialystok-bagnowka,A\n", "description"),
+    ("description", "", "id, stage, label"),
+])
+def test_city_menu_missing_columns(city_menu, header, rows, missing):
+    rid = "bialystok-bagnowka"
+    sync = city_menu(rows, header=header)
+    cat = dict(regions=[], candidates=[{"id": rid}])
+    variant = dict(regions=[], candidates=[rid])
+    with pytest.raises(SystemExit, match=rf"menu\.csv: missing columns: {missing}$"):
+        sync(cat, variant, [])
+    assert cat == dict(regions=[], candidates=[{"id": rid}])
+    assert variant == dict(regions=[], candidates=[rid])
+
+
+def test_city_menu_reordered_columns(city_menu):
+    rid = "bialystok-bagnowka"
+    sync = city_menu(f"Opis,A,{rid},0\n", header="description,label,id,stage")
+    cat = dict(regions=[], candidates=[])
+    sync(cat, dict(regions=[], candidates=[rid]), [])
+    assert cat["candidates"][0]["description"] == "Opis"
+
+
 def test_city_menu_missing_row(city_menu):
     rid = "bialystok-bagnowka"
     sync = city_menu("")
