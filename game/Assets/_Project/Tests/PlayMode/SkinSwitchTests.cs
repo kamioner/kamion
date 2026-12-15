@@ -28,15 +28,15 @@ namespace Game.Tests
             var model = new HudReadout();
             model.SetSpeed(0);
             model.SetGear("N");
-            int samples = GcAllocCounter.Count(() =>
+            System.Action update = () =>
             {
                 for (int i = 0; i < 500; i++)
                 {
                     model.SetGear((i & 1) == 0 ? "R" : "N");
                     model.SetSpeed(i % 90);
                 }
-            });
-            Assert.AreEqual(0, samples);
+            };
+            GcAllocCounter.AssertZero(update, update);
         }
 
         [Test]
