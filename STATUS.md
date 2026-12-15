@@ -7718,3 +7718,6 @@ Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd'
 
 tile-podlaskie-092-059-s25 — Eksport 801 punktów, testy 75 OK i 2 pominięte, cztery punkty QA
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/junction_topview.py --region podlaskie-092-059
+
+tile-podlaskie-092-059-s25 — ADR 0500, E 9 dróg bez FAIL, ostatnia próbka 0,155 m poza N, odbiór Win64 oczekuje
+Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-092-059,podlaskie-092-060 --md artifacts/tile-podlaskie-092-059-s25/north.md --json artifacts/tile-podlaskie-092-059-s25/north.json
