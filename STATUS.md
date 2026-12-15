@@ -7772,3 +7772,5 @@ B-610 · Test analizatora i dwa przebiegi po 2000 próbek po rozgrzewce (WORKING
 Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
 B-610 · PlayMode 2/2 B-610, pełny zestaw 480/562, 37 błędów, 3 nierozstrzygnięte, 42 pominięte. Slot zwolniony.
 Dalej: Import-Csv artifacts/g23-szarpanie-s25/samples.csv | Group-Object case
+B-610 · Potwierdzono z CSV wzrost RMS końca 2,4563 → 4,2955 m/s³. Raport i XML skopiowane.
+Dalej: Get-Content artifacts/g23-szarpanie-s25/WYNIKI.md
