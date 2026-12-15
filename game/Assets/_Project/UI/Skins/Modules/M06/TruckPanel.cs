@@ -130,7 +130,8 @@ namespace Game.UI.Skins.M06
                 default:
                     var rig = model.Rig;
                     var trailer = rig?.Coupled == true ? rig.Trailer : null;
-                    Field("naczepa", trailer != null ? trailer.Def.id : rig == null ? null : "Nie podłączono");
+                    var name = trailer?.Def.id == "curtainsider_tridem_13_6" ? "Firanka 13,6 m" : trailer?.Def.id;
+                    Field("naczepa", trailer != null ? name : rig == null ? null : "Nie podłączono");
                     Field("masa", rig == null ? null : Number(rig.Tractor.MassProps.Mass + (trailer?.Mass ?? 0)) + " kg");
                     Field("osie", rig == null ? null : expanded ?
                         "Ciągnik\n" + Loads(rig.Tractor.Group) + (trailer == null ? "" : "\nNaczepa\n" + Loads(trailer.Group)) :
@@ -150,3 +151,4 @@ namespace Game.UI.Skins.M06
         }
     }
 }
+

@@ -1,6 +1,9 @@
 using System.Collections;
 using System.IO;
 using Game.Gameplay;
+using Game.Rendering;
+using Game.Core;
+using Game.Controls;
 using Game.UI.CabDisplays;
 using Game.UI.Skins;
 using Game.UI.Skins.M06;
@@ -169,6 +172,72 @@ namespace Game.Tests
             GcAllocCounter.AssertZero(drive, drive);
         }
 
+        [Test]
+        public void MovingRigSampling()
+        {
+            const float dt = 0.01f;
+            var previous = Physics.simulationMode;
+            var ground = GameObject.CreatePrimitive(PrimitiveType.Cube);
+
+            VehicleBody truck = null;
+            TrailerBody trailer = null;
+            try
+            {
+                Physics.simulationMode = SimulationMode.Script;
+                var origin = Vector3.down * 600f;
+                ground.transform.position = origin + Vector3.down * 0.5f;
+                ground.transform.localScale = new Vector3(900, 1, 900);
+                ground.AddComponent<GroundSurface>().kind = SurfaceKind.DryAsphalt;
+                Physics.SyncTransforms();
+                var data = VehicleDataAsset.LoadDefault();
+                var mats = GrayboxMaterials.CreateRuntime();
+                truck = GrayboxTractorBuilder.Build(data, null, mats);
+                trailer = GrayboxTrailerBuilder.Build(data, null, mats);
+                truck.ResetPose(origin, Quaternion.identity);
+                trailer.Initialize(truck.Data, CargoPreset.Gross40t, truck.Model.MassProps.Mass);
+                truck.ConnectTrailer(trailer, true);
+                CombinationPlacement.Tractor(truck.Model, origin, Quaternion.identity, out var p, out var q);
+                truck.SetPose(p, q);
+                CombinationPlacement.Coupled(truck.Model, p, q, trailer.Model, 0f, out var tp, out var tq);
+                trailer.SetPose(tp, tq);
+                truck.Model.InitParking(false);
+                truck.Input = new DriverInput { Selector = GearSelector.Drive };
+                truck.SetMoving(30f / 3.6f, 0);
+                Physics.SyncTransforms();
+
+                var model = new TruckModel();
+                var cab = new CabDisplaySource();
+                var state = new CabDisplayState();
+                double time = 0;
+                System.Action sample = () =>
+                {
+                    cab.Sample(truck.Model, trailer.Model, truck.Coupled, null, truck.transform, null, time, ref state);
+                    model.Sample(state, truck.Combination);
+                };
+                int samples = 0;
+                Assert.Greater(GcAllocCounter.Count(() => System.GC.KeepAlive(new byte[64])), 0);
+                for (int step = 0; step < 600; step++)
+                {
+                    truck.Input.Throttle = Mathf.Clamp01((30f - (float)truck.SpeedKmh) * 0.15f);
+                    truck.Tick(dt);
+                    Physics.Simulate(dt);
+                    time += dt;
+                    if (step < 100) sample();
+                    else samples += GcAllocCounter.Count(sample);
+                }
+                Debug.Log($"[M06] 500 samples GC.Alloc={samples} km/h={state.SpeedKmh}");
+                Assert.IsTrue(truck.Coupled);
+                Assert.Greater(state.SpeedKmh, 0);
+                Assert.AreEqual(0, samples);
+            }
+            finally
+            {
+                Physics.simulationMode = previous;
+                if (truck != null) Object.DestroyImmediate(truck.gameObject);
+                if (trailer != null) Object.DestroyImmediate(trailer.gameObject);
+                Object.DestroyImmediate(ground);
+            }
+        }
         [UnityTest]
         public IEnumerator CaptureLayers()
         {
@@ -214,3 +283,4 @@ namespace Game.Tests
         }
     }
 }
+

@@ -7687,3 +7687,6 @@ Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM06
 
 M06 · 6 testów PlayMode M06 z pomiarem GC i eksportem PNG
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-06-s25
+
+M06 · Polska nazwa naczepy i 7/7 PlayMode z GC jadącego zestawu, GIS 77/77
+Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -Tier High -Lighting clear -Cameras chase-hud
