@@ -7710,3 +7710,5 @@ podlaskie-089-112 ADR 0504 — Oś W-S 98071996 i sześć punktów QA. Dalej: & 
 podlaskie-089-112 ADR 0504 — Budowa świata i eksport trasy. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-089-112
 
 podlaskie-089-112 ADR 0504 — QA W bez FAIL, S różnica Z 13 cm, testy 75 OK i 2 pominięte. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-089-112,dk65-monki-05 --md C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-089-112-s25/seams-s.md --json C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-089-112-s25/seams-s.json
+
+podlaskie-089-112 ADR 0504 — ADR i raport, odbiór S oraz Win64 oczekuje po integracji. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-089-112,dk65-monki-07,dk65-monki-05,podlaskie-090-112,podlaskie-089-113 --md C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-089-112-s25/all.md --json C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-089-112-s25/all.json
