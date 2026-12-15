@@ -7684,3 +7684,6 @@ Następny krok — Get-Content game/Assets/_Project/Tests/PlayMode/Wave21RoutePr
 
 B-520 · Próba porównawcza i kontrola Ready w PlayMode
 Następny krok — pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+
+B-520 · Pomiar offline 17 do 8 jednostek WORKING_VALUE i meta testu
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g21-aktywacja-s25
