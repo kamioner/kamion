@@ -7704,3 +7704,7 @@ Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/
 ### ADR 0511 podlaskie-103-151
 Staging prep3, NMT 2018 i orto 2024.
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-103-151
+
+### ADR 0511 podlaskie-103-151
+build_region offline po sprawdzeniu 12 wejść.
+Następnie: Get-Content Data/Regions/podlaskie-103-151/roads.graph.json
