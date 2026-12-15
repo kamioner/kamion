@@ -7804,3 +7804,6 @@ Następny krok — Get-Content artifacts/codex-game-triage24-s25/zadania/*.md -E
 ### codex-game-triage24-s25 — raport
 WYNIKI.md zawiera kolejność, zależności i zakres pomiarów. Zweryfikowano odnośniki.
 Następny krok — Get-Content artifacts/codex-game-triage24-s25/WYNIKI.md -Encoding utf8
+
+B-603 · Start d05aa29f3 zawiera ca6bca8dd. Dodano CompanyDaySeries.Project z wyliczonym zamknięciem i bez obserwacji.
+Następnie testy granic i skoku — git diff --check
