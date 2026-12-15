@@ -7768,3 +7768,7 @@ Fala 23 · 30 rozłącznych ścieżek, 62 dokumenty porównawcze, 11 zgodnych ko
 ### B-609 g23-hamowanie-s25
 Baza zgodna z bf34e0957 w zakresie ruchu, budżety GIS 77/77.
 Dalej: git diff --check -- game/Assets/_Project/Tests/PlayMode/Wave23B609Tests.cs
+
+### B-609 g23-hamowanie-s25
+Test dwóch ustawień, niezależnej kontroli i powtórki z CSV.
+Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
