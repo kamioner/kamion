@@ -7764,3 +7764,15 @@ Pin NMT 2025, indeks 4+4. Lokalny staging niekompletny, derived jest junction. D
 0466 • ADR i raport częściowy. Po dostarczeniu lokalnego cache: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-065-099 -CheckOnly
 Fala 23 · 10 kart S25 na bf34e0957. Dalej sprawdź zapis komendą: Select-String '^- ' artifacts/codex-game-triage23-s25/zadania/*.md
 Fala 23 · 30 rozłącznych ścieżek, 62 dokumenty porównawcze, 11 zgodnych kopii. Lider: Get-Content artifacts/codex-game-triage23-s25/WYNIKI.md
+
+## B-602 · codex-g23-cena-s25
+07668c261 zawiera bf34e0957. Capture traci wersję przy null i dopuszcza ujemny koszt. M06 wymaga ceny dodatniej.
+Dalej: git diff --check -- game/Assets/_Project/Gameplay/FuelPriceState.cs
+Dodano 5 stanów i wersję także dla odrzuconych cen. Koszt pochodzi z Capture.
+Dalej: git diff --cached --check -- game/Assets/_Project/Tests/EditMode/Wave23B602Tests.cs
+Dodano 6 przypadków WORKING_VALUE, w tym 1,25 l × 6,123 PLN/l.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+GIS 77/77. Następny krok po kontroli PHONE_RUN i zajęciu heavy (g23-cena-s25), zwolnienie w finally.
+pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+Win64 B-602 6/6, całość 2277 zal., 189 pom., 1 błąd TrailerAxleSyncTests. Raport i XML w artifacts/g23-cena-s25. 11 wygenerowanych .meta poza commitem.
+Lider: git diff 07668c261..codex-g23-cena-s25
