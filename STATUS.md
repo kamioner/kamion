@@ -7677,3 +7677,4 @@ B-536 | Przed 450/450 .NET. Pomiar siły i momentu stóp względem środka masy,
 B-536 | Rampa proceduralna, dwa prześwity i powtórzenie postoju. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g21-podpory-s25
 B-536 | GIS 77/77. Dalej po PHONE_RUN i heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 B-536 | PlayMode 395/468, 32 NullReference, 3 inconclusive, 38 skipped. B-536 2/2, B-077 PASS. Dodany zapis maksimum przed szczytem. Dalej: dotnet test tools/physics-runner/Tests/Tests.csproj --no-restore
+B-536 | Powtórka 2/2, B-077 PASS, pełny PlayMode 32 błędy. Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g21-podpory-s25/WYNIKI.md
