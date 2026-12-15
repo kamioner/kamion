@@ -7663,3 +7663,4 @@ Ponowny pomiar na 630a7da82 po aktualizacji z main — 77/77 testów GIS zaliczo
 n## 0494 podlaskie-076-124 — 15.12 preflight. Rejestr i 4+4 WFS potwierdzone. Junction derived, brak cache w lokalnym prep3. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-076-124 -CacheRoot ./artifacts/tile-podlaskie-076-124-s25/cache -DetachDerived
 - 0494 Prywatny staging 12/12 SHA. Dalej: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-076-124
 - 0494 Ingest wskazał indeks offline, build_region OK, NMT 2025. Dalej: Get-Content Data/Regions/podlaskie-076-124/roads.graph.json
+- 0494 Trasa E do N 35 węzłów, osiem kamer, orto.png. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-076-124-s25
