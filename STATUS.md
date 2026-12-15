@@ -7716,3 +7716,7 @@ Nastepnie: Get-Content Data/Regions/podlaskie-103-108/roads.graph.json -First 20
 ### podlaskie-103-108 / ADR 0519
 Fabryczna W-E i E-W po 13 wezlow, 3 punkty QA
 Nastepnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-108-s25
+
+### podlaskie-103-108 / ADR 0519
+Swiat z kontekstem i restrykcjami
+Nastepnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-103-108
