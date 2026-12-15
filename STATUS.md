@@ -7770,3 +7770,5 @@ D105 M14 · 10 przypadków PlayMode, w tym GC jazdy i przechwytywanie warstw. W 
 Po zajęciu slotu i sprawdzeniu PHONE_RUN: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -Tier High -Lighting clear -Cameras chase-hud
 D105 M14 · SaveCohort wybiera poprzednią kompletną generację. Kadra może porównać koszt przy podpisaniu z saldem DeliveryLedger. Dodany test braku środków i kompletu.
 Po zajęciu slotu i sprawdzeniu PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM14
+D105 M14 · PlayMode 11/11, po rozgrzewce 0 próbek GC.Alloc w 500 krokach symulacji. High clear i overcast, obejrzane 16 kompozycji. Heavy zwolniony.
+Lider przed integracją: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-ui-14-s25/WYNIKI.md
