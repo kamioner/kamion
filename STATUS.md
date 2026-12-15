@@ -7763,3 +7763,6 @@ Dalej po zajęciu slotu: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-j
 
 0541 build_world 784,46 s, po 64 chunki, eksport 965 punktów, 1928 m. KRTG w dowodach.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/qa/edge_closures_check.py podlaskie-107-093
+
+0541 QA 75 passed, 2 skipped. Na trasie 0 przeszkód. Weryfikacja w1102519429 i player oczekują. JSON generated pozostają wyłącznie w artifacts/tile-podlaskie-107-093-s25/private/generated.
+Dalej po integracji N: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/qa/seams.py --tiles podlaskie-107-093,podlaskie-107-094
