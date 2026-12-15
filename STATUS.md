@@ -7788,3 +7788,5 @@ B-324: GIS 77/77 w 95,99 s. Po sprawdzeniu PHONE_RUN i zajęciu heavy, zwolnieni
 Następny krok: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 B-324: pierwszy EditMode 2295/2487, 189 pominiętych, 3 błędy. Obsłużono brak księgi przed pierwszym kursem.
 Następny krok po PHONE_RUN i heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+B-324: 2/2, EditMode 2297 zaliczonych, 189 pominiętych, 1 błąd TrailerAxleSync. Raport i XML w artifacts/codex-g16-firma-s25. Integracja NavStreamFollower po stronie lidera.
+Następny krok: git grep -n deliveries.bin -- game/Assets/_Project/Gameplay/NavStreamFollower.cs
