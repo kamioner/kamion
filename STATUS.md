@@ -7708,3 +7708,6 @@ Następnie: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM05
 
 M05 PlayMode 5/5, 0 GC.Alloc na 500 kroków, korekta przewijania i podglądu mapy
 Następnie: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM05
+
+M05 Po korekcie PlayMode 5/5, EditMode 1/1, obejrzano 16 paneli i 4 kadry, zwolniono heavy
+Następnie: git diff 966bbbeb9^ HEAD -- game/Assets/_Project/UI/Skins
