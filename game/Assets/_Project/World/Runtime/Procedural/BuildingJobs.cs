@@ -30,6 +30,16 @@ namespace TileLab
         {
             public int Material, BayOffset;
             public float V;
+            public int FirstOpening, OpeningCount;
+        }
+
+        // Near facade_kit cells instead of a far row. Sorted, non-overlapping
+        // horizontal spans, measured from the left as seen from outside.
+        public struct Opening
+        {
+            public float Left, Width, Sill, Height;
+            public Vector2 AtlasMin, AtlasMax;
+            public int Material;
         }
 
         public struct Vertex
@@ -48,6 +58,7 @@ namespace TileLab
         [ReadOnly] public NativeArray<Vector2> Points;
         [ReadOnly] public NativeArray<int> FirstRow;
         [ReadOnly] public NativeArray<Row> Rows;
+        [ReadOnly] public NativeArray<Opening> Openings;
         public NativeList<Vertex> Vertices;
         public NativeList<Triangle> Triangles;
 
@@ -144,22 +155,37 @@ namespace TileLab
                 int row = FirstRow[edge];
                 const float pitch = 3f, rowHeight = 2.8f; // facade_atlas.py
                 float width = Mathf.Floor(length / pitch) * pitch;
-                if (row < 0 || width == 0 || house.Floors <= 0)
+                if (row < 0 || house.Floors <= 0)
                     Plain(a,b);
                 else
                 {
                     float inset = (length-width)/(2*length);
                     Vector2 left = a+(b-a)*inset, right = b-(b-a)*inset;
-                    if (inset > 0) { Plain(a,left); Plain(right,b); }
+                    bool allFar = true;
+                    for (int f = 0; f < house.Floors; ++f)
+                        if (Rows[row+f].OpeningCount > 0) { allFar = false; break; }
+                    if (allFar && width > 0 && inset > 0) { Plain(a,left); Plain(right,b); }
                     float bottom = house.Ground;
                     for (int f = 0; f < house.Floors; ++f)
                     {
                         Row plan = Rows[row+f];
                         float top = f+1 == house.Floors ? house.Eave :
                             house.Ground + (house.Eave-house.Ground)*(f+1)/house.Floors;
-                        float u = plan.BayOffset*pitch, v = plan.V;
-                        Face(V(left,bottom,u,v), V(left,top,u,v+rowHeight),
-                             V(right,top,u+width,v+rowHeight), V(right,bottom,u+width,v), plan.Material);
+                        if (plan.OpeningCount > 0)
+                            Near(a,b,length,bottom,top,plan);
+                        else if (width == 0)
+                            Panel(a,b,0,bottom,top);
+                        else
+                        {
+                            if (!allFar && inset > 0)
+                            {
+                                Panel(a,left,0,bottom,top);
+                                Panel(right,b,length*inset+width,bottom,top);
+                            }
+                            float u = plan.BayOffset*pitch, v = plan.V;
+                            Face(V(left,bottom,u,v), V(left,top,u,v+rowHeight),
+                                 V(right,top,u+width,v+rowHeight), V(right,bottom,u+width,v), plan.Material);
+                        }
                         bottom = top;
                     }
                 }
@@ -175,7 +201,39 @@ namespace TileLab
             }
         }
 
-        void Plain(Vector2 a, Vector2 b) => Gable(a,b,house.Eave,house.Eave,0,house.Ground);
+        void Near(Vector2 a, Vector2 b, float length, float bottom, float top, Row row)
+        {
+            float cursor = 0;
+            Vector2 previous = a;
+            for (int i = 0; i < row.OpeningCount; ++i)
+            {
+                Opening cell = Openings[row.FirstOpening+i];
+                float end = cell.Left + cell.Width;
+                float sill = bottom + cell.Sill, head = sill + cell.Height;
+                if (cell.Left < cursor || end > length || end <= cell.Left ||
+                    sill < bottom || head > top || head <= sill) continue;
+                Vector2 l = a+(b-a)*(cell.Left/length);
+                Vector2 r = end == length ? b : a+(b-a)*(end/length);
+                if (cell.Left > cursor) Panel(previous,l,cursor,bottom,top);
+                if (sill > bottom) Panel(l,r,cell.Left,bottom,sill);
+                if (head < top) Panel(l,r,cell.Left,head,top);
+                Vector2 lo = cell.AtlasMin, hi = cell.AtlasMax;
+                Face(V(l,sill,lo.x,lo.y), V(l,head,lo.x,hi.y),
+                     V(r,head,hi.x,hi.y), V(r,sill,hi.x,lo.y), cell.Material);
+                cursor = end;
+                previous = r;
+            }
+            if (cursor < length) Panel(previous,b,cursor,bottom,top);
+        }
+
+        void Panel(Vector2 a, Vector2 b, float u, float bottom, float top)
+        {
+            float end = u + (b-a).magnitude;
+            float v = bottom-house.Ground, h = top-house.Ground;
+            Face(V(a,bottom,u,v), V(a,top,u,h), V(b,top,end,h), V(b,bottom,end,v), house.Wall);
+        }
+
+        void Plain(Vector2 a, Vector2 b) => Panel(a,b,0,house.Ground,house.Eave);
 
         void Gable(Vector2 a, Vector2 b, float ha, float hb, float u, float y)
         {
