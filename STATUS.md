@@ -7748,3 +7748,7 @@ Następny krok — Get-Content docs/11_DECYZJE_WLASCICIELA.md -Tail 16
 
 Fala 22 · 80 rozłącznych ścieżek, 62 karty porównawcze, 77 testów GIS zielonych, 30 propozycji S25.
 Następny krok — Get-Content artifacts/codex-game-triage22-s25/WYNIKI.md
+
+### Karta 90 · ADR 0475 · Suwałki
+Rejestr i pin 2025 zgodne. OSM SHA zgodne, brak lokalnie 11 wejść GUGiK. Junction derived do main pozostawiony bez zapisu.
+Następny krok — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-090-152 -CheckOnly
