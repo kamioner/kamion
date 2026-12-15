@@ -7757,3 +7757,6 @@ Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd t
 
 podlaskie-092-136 • Graf, teren i orto z indeksu offline w 55,3 s
 Następnie: Get-Content Data/Regions/podlaskie-092-136/roads.graph.json -First 30
+
+podlaskie-092-136 • DK8 w obie strony po 6 węzłów, 9 kamer i kontroli
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-136-s25
