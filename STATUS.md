@@ -7706,3 +7706,6 @@ Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd'
 
 tile-podlaskie-092-059-s25 — build_region offline gotowy, NMT 2025
 Następnie: Get-Content Data/Regions/podlaskie-092-059/roads.graph.json -First 30
+
+tile-podlaskie-092-059-s25 — 4 kamery Zachodniej, 17 przecięć, orto 8192², 276 BDOT i 14 OSM
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-059-s25
