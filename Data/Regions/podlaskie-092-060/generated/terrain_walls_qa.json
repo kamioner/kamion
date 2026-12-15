@@ -1,0 +1,49 @@
+{
+ "by_source": {
+  "skirt:yard_asphalt": 1
+ },
+ "count": 1,
+ "cycle_retaining": {
+  "faces": 153,
+  "max_face_dz_m": 0.512
+ },
+ "max_m": 0.309,
+ "p99_m": 0.309,
+ "skirt_area": [
+  {
+   "e": 613.4,
+   "exposed_m2": 0.06,
+   "mat": "yard_asphalt",
+   "max_h": 0.309,
+   "n": 864.2,
+   "points": 1,
+   "run_m": 0.972,
+   "src": "osm:way/243727535:0#2:edge",
+   "visible": true
+  }
+ ],
+ "sliver_m2": 0.02,
+ "thin_steep_faces_skipped": 29,
+ "thresh_m": 0.15,
+ "verge_strips": {
+  "max_m": 0.61,
+  "skirt": 0,
+  "steep_grass": 12,
+  "worst": [
+   "steep_grass",
+   "j:n353341950:corner0:vg",
+   953.6,
+   -344.4
+  ]
+ },
+ "worst": [
+  {
+   "e": 613.4,
+   "h": 0.309,
+   "kind": "skirt",
+   "mat": "yard_asphalt",
+   "n": 864.2,
+   "src": "osm:way/243727535:0#2:edge"
+  }
+ ]
+}
