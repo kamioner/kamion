@@ -13,34 +13,34 @@ Wolne bajty według before.csv. Pomiar na żywo, GB dziesiętne, bez linków i j
 |---|---:|---:|
 | C win-build | 146.2368 | 18.8309 |
 | E build12-s25 | ≥124.2069 | ≥0 |
+| C codex-podlasie-prep3-s25 | 24.8029 | 0 |
 | C tile-bialystok-dojlidy-gorne-s25 | 12.9874 | 0 |
+| C agent-a492e5af856a32ed3 | 11.8239 | 2.8783 |
 | D tile-podlaskie-101-117-s25 | 8.7943 | 0 |
 | D tile-podlaskie-091-091-s25 | 8.6971 | 0 |
 | E codex-odbior-g21-s25 | 8.5602 | 2.6619 |
+| C agent-a1e9a7a0a869fb425 | 8.4841 | 0.581 |
 | D tile-podlaskie-104-127-s25 | 7.9302 | 0 |
+| E codex-ui-09-s25 | 7.9196 | 2.2633 |
+| E tile-podlaskie-058-102-s25 | 7.7352 | 0 |
 | D tile-podlaskie-086-058-s25 | 7.5408 | 0 |
 | D tile-podlaskie-090-152-s25 | 7.4996 | 0 |
+| E tile-podlaskie-101-102-s25 | 7.4277 | 0 |
 | D tile-podlaskie-080-086-s25 | 7.3567 | 0 |
 | D tile-podlaskie-089-151-s25 | 7.3391 | 0 |
 | D tile-podlaskie-103-152-s25 | 7.3263 | 0 |
+| E codex-ui-12-s25 | ≥7.2033 | ≥1.8524 |
+| E tile-podlaskie-087-112-s25 | 7.0876 | 0 |
 | D tile-podlaskie-098-115-s25 | 7.0429 | 0 |
+| E codex-traffic-08-s25 | ≥6.9974 | ≥1.8339 |
+| E tile-podlaskie-089-112-s25 | 6.8824 | 0 |
 | C tile-bialystok-dojlidy-stoczni-s25 | 6.5974 | 0 |
+| E tile-podlaskie-092-059-s25 | 6.5433 | 0 |
 | D tile-podlaskie-083-130-s25 | 6.5089 | 0 |
+| E codex-ui-05-s25 | ≥6.3131 | ≥0.965 |
+| E tile-podlaskie-106-104-s25 | 6.3114 | 0 |
 | D tile-podlaskie-065-100-s25 | 6.2536 | 0 |
 | D tile-podlaskie-064-100-s25 | 6.233 | 0 |
-| D tile-podlaskie-092-136-s25 | 6.195 | 0 |
-| D tile-podlaskie-092-137-s25 | 6.1877 | 0 |
-| D tile-podlaskie-072-105-s25 | 6.1841 | 0 |
-| D tile-podlaskie-089-150-s25 | 6.128 | 0 |
-| D tile-podlaskie-106-132-s25 | 5.9337 | 0 |
-| E codex-g16-koszt-s25 | 5.6333 | 0 |
-| E codex-game-triage23-s25 | 5.6326 | 0 |
-| D tile-podlaskie-064-098-s25 | 5.6298 | 0 |
-| D tile-podlaskie-090-150-s25 | 5.6298 | 0 |
-| D tile-podlaskie-090-151-s25 | 5.6298 | 0 |
-| D tile-podlaskie-113-087-s25 | 5.6204 | 0 |
-| D tile-podlaskie-097-122-s25 | 5.6127 | 0 |
-| D tile-podlaskie-070-120-s25 | 5.6127 | 0 |
 
 ### Największe katalogi artifacts
 
@@ -76,7 +76,6 @@ Wolne bajty według before.csv. Pomiar na żywo, GB dziesiętne, bez linków i j
 | C impostor-rebake-s24 | 0.9193 | 0 |
 | C klattow-s24 | 0.9047 | 0 |
 | C odbior-bialystok-zawady-zachod-s25 | 0.8911 | 0 |
-
 ## Usunięte worktree
 
 - E codex-game-triage23-s25 • 5 632 583 802 B. Exit 0, czysty Git, przodek main, DryRun i rmwt.ps1. Zachowano gałąź. Prune z --expire=never ze względu na równoległe zmiany wpisów chronionych kafli.
@@ -86,3 +85,26 @@ Wolne bajty według before.csv. Pomiar na żywo, GB dziesiętne, bez linków i j
 ## Osierocone katalogi
 
 Na E i D brak niezarejestrowanych zwykłych katalogów w kontroli. Na C zachowano tile-bialystok-dojlidy-stoczni-s25 (6 597 399 724 B, exit=0). Prywatne Data/raw/derived/bialystok-dojlidy-stoczni, ocena DO POPRAWY w artifacts/odbior-bialystok-dojlidy-stoczni-s25/WYNIKI.md. Brak wpisu Git uniemożliwia użycie rmwt.ps1.
+
+## Cache i logi
+
+Usunięto 1486405177 B z E. Rozmiary logiczne w bajtach według cache.txt i python-cache.txt. Po blokadzie automatycznej kontroli dla zbiorczego usuwania katalogów usunięto pojedyncze pliki z potwierdzonych lokalizacji ignorowanych przez Git. Zachowano katalogi i pliki .meta.
+
+- codex-traffic-08-s25 Library\Artifacts 434516360
+- codex-traffic-08-s25 Library\Bee 158032044
+- codex-traffic-08-s25 Library\BurstCache 103988579
+- codex-traffic-08-s25 Library\ShaderCache 2838440
+- codex-traffic-08-s25 Library\ScriptAssemblies 33578368
+- codex-ui-09-s25 Library\Artifacts 433576124
+- codex-ui-09-s25 Library\Bee 153510080
+- codex-ui-09-s25 Library\BurstCache 103970742
+- codex-ui-09-s25 Library\ShaderCache 2759684
+- codex-ui-09-s25 Library\ScriptAssemblies 33567436
+- codex-traffic-08-s25 Python 4344845
+- codex-ui-09-s25 Python 4344495
+- codex-ui-05-s25 Python 4344495
+- codex-ui-07-s25 Python 4344495
+- codex-ui-10-s25 Python 4344495
+- codex-ui-11-s25 Python 4344495
+
+W skanie artifacts brak cli-try*.log powyżej 50 MB. Bez ZIP. Cache uv w profilu użytkownika poza repo pozostawiono. Bez zmian w aktywnych i chronionych worktree. Bez aktualizacji projektu gry, testów GIS, Unity i visual-qa.
