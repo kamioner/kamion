@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m13 powiadomienie">
+        <ui:Label class="title" text="Powiadomienie" />
+        <ui:Label name="data-wynik-operacji" enable-rich-text="false" />
+        <ui:Button name="action-otworz-na-postoju" text="Otwórz" class="primary" />
+    </ui:VisualElement>
+</ui:UXML>

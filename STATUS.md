@@ -7767,3 +7767,6 @@ Fala 23 · 30 rozłącznych ścieżek, 62 dokumenty porównawcze, 11 zgodnych ko
 
 M13 · 2 kadry High przed, model i kontrakt 4 ekranów
 Następny krok: Get-Content game/Assets/_Project/UI/Skins/Modules/M13/M13Contract.cs
+
+M13 · binder i 8 szablonów dysp/list
+Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/SkinM12.cs
