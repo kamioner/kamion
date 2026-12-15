@@ -1,0 +1,230 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0135",
+   "look_at": [
+    -222.685,
+    -846.41,
+    104.588
+   ],
+   "note": "driver eye 2.5 m, control route s = 135 m of 1081 m (Generała Władysława Sikorskiego)",
+   "pos": [
+    -195.849,
+    -900.116,
+    105.493
+   ],
+   "route_s_m": 135.111,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0405",
+   "look_at": [
+    -412.815,
+    -699.271,
+    106.459
+   ],
+   "note": "driver eye 2.5 m, control route s = 405 m of 1081 m (Nowogrodzka)",
+   "pos": [
+    -353.086,
+    -705.397,
+    107.171
+   ],
+   "route_s_m": 405.332,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0676",
+   "look_at": [
+    -680.464,
+    -662.093,
+    106.177
+   ],
+   "note": "driver eye 2.5 m, control route s = 676 m of 1081 m (Nowogrodzka)",
+   "pos": [
+    -620.721,
+    -668.097,
+    107.71
+   ],
+   "route_s_m": 675.553,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0946",
+   "look_at": [
+    -949.355,
+    -635.411,
+    107.303
+   ],
+   "note": "driver eye 2.5 m, control route s = 946 m of 1081 m (Nowogrodzka)",
+   "pos": [
+    -889.427,
+    -639.036,
+    108.536
+   ],
+   "route_s_m": 945.774,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "dw645_w",
+   "look_at": [
+    -1093.676,
+    -619.913,
+    103.98
+   ],
+   "note": "place camera: Wylot zachodni",
+   "pos": [
+    -994.224,
+    -630.366,
+    107.472
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "dw645_e",
+   "look_at": [
+    -840.306,
+    -646.942,
+    104.278
+   ],
+   "note": "place camera: Wjazdy od zachodu",
+   "pos": [
+    -939.758,
+    -636.489,
+    107.771
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "dw645_luk",
+   "look_at": [
+    -260.758,
+    -729.186,
+    102.897
+   ],
+   "note": "place camera: Łuk od zachodu",
+   "pos": [
+    -358.195,
+    -706.691,
+    106.39
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "dw645_n",
+   "look_at": [
+    -295.977,
+    -683.555,
+    101.828
+   ],
+   "note": "place camera: Łuk od południa",
+   "pos": [
+    -255.303,
+    -774.91,
+    105.32
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "dw645_s",
+   "look_at": [
+    -126.082,
+    -1079.8,
+    101.394
+   ],
+   "note": "place camera: Szew z 064-099",
+   "pos": [
+    -168.344,
+    -989.169,
+    104.886
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 255.722,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    -980.114,
+    105.505
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -987.577,
+    -990.948,
+    105.676
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    -742.54,
+    105.246
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    993.025,
+    -720.527,
+    104.519
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -141.88,
+    -1023.0,
+    105.577
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    -157.536,
+    -989.376,
+    105.435
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    -250.164,
+    1023.0,
+    103.744
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -235.626,
+    988.907,
+    103.716
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-064-100",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
