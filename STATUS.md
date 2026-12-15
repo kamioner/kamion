@@ -7673,3 +7673,4 @@ Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jo
 GIS 77/77 w 78,74 s. 45 unikalnych ścieżek, 0 kolizji z 58 kartami. Raport obejmuje 20 odroczeń.
 Lider — `Get-Content artifacts/codex-game-triage21-s25/WYNIKI.md -Encoding utf8`, zacznij od B-516 i B-518.
 B-536 | B-077 scalone. TrailerModel.LegContact liczy już obie stopy przed więzem. Zachować pojedyncze naliczenie. Dalej: dotnet test tools/physics-runner/Tests/Tests.csproj
+B-536 | Przed 450/450 .NET. Pomiar siły i momentu stóp względem środka masy, kompilacja Sim OK. Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/KerbStrikeParityTests.cs
