@@ -7758,3 +7758,5 @@ Region 181 węzłów, 207 krawędzi, 1080 budynków, NMT 2025.
 Dalej: Get-Content Data/Regions/podlaskie-065-100/roads.graph.json
 Forteczna 89399159, 3 punkty QA, 27 przecięć, obejrzano axis.png.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-065-100-s25
+Pierwszy check-route zatrzymany przez lod_policy.json. Podłączono zasoby worktree.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-065-100-s25
