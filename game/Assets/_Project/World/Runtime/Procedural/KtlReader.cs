@@ -108,3 +108,106 @@ namespace TileLab
             }
             return new Header(data, count, total);
         }
+
+        public readonly ref struct Tile
+        {
+            readonly ReadOnlySpan<byte> data;
+            public readonly Header Info;
+            public ReadOnlySpan<byte> SourcesHash => data.Slice(52, 32);
+            public ReadOnlySpan<byte> OverridesHash => data.Slice(84, 32);
+
+            public Tile(ReadOnlySpan<byte> input, uint generator, uint library, ReadOnlySpan<byte> hash)
+            {
+                Info = Validate(input, generator, library, hash);
+                data = input;
+            }
+
+            public Section this[int index] => index >= 0 && index < Info.SectionCount
+                ? Entry(data, index) : throw new ArgumentOutOfRangeException(nameof(index));
+
+            public void Read(int index, Span<byte> destination)
+            {
+                Section s = this[index];
+                if (!s.Supported) throw new NotSupportedException("Unsupported optional KTL2 section");
+                if (destination.Length != s.RawBytes || data.Overlaps(destination))
+                    throw new ArgumentException("Expected separate buffer of exactly RawBytes");
+                Decode(data.Slice(s.Offset, s.StoredBytes), s.RawBytes, destination, true);
+            }
+        }
+
+        // IEEE CRC32, reflected polynomial. Table is fixed size, independent of input.
+        static readonly uint[] Table = BuildTable();
+
+        static uint[] BuildTable()
+        {
+            var table = new uint[256];
+            for (uint i = 0; i < table.Length; i++)
+            {
+                uint c = i;
+                for (int bit = 0; bit < 8; bit++)
+                    c = (c >> 1) ^ ((c & 1) == 0 ? 0u : 0xEDB88320u);
+                table[i] = c;
+            }
+            return table;
+        }
+
+        static uint Checksum(ReadOnlySpan<byte> block)
+        {
+            uint crc = uint.MaxValue;
+            foreach (byte value in block)
+                crc = Table[(crc ^ value) & 255] ^ (crc >> 8);
+            return ~crc;
+        }
+
+        static InvalidDataException BadBlock() => new InvalidDataException("Malformed KTL2 LZ4 block");
+
+        static int Length(ReadOnlySpan<byte> block, ref int pos, int nibble, int remaining)
+        {
+            int length = nibble;
+            if (nibble == 15)
+            {
+                int extra;
+                do
+                {
+                    if (pos == block.Length) throw BadBlock();
+                    extra = block[pos++];
+                    length += extra;
+                    if (length > remaining) throw BadBlock();
+                } while (extra == 255);
+            }
+            if (length > remaining) throw BadBlock();
+            return length;
+        }
+
+        // Same parser for dry run and materialization. No dictionary or size prefix.
+        static void Decode(ReadOnlySpan<byte> block, int size, Span<byte> output, bool write)
+        {
+            int pos = 0, produced = 0;
+            while (pos < block.Length)
+            {
+                int token = block[pos++];
+                int literals = Length(block, ref pos, token >> 4, size - produced);
+                if (literals > block.Length - pos) throw BadBlock();
+                if (write) block.Slice(pos, literals).CopyTo(output.Slice(produced));
+                pos += literals;
+                produced += literals;
+                if (pos == block.Length)
+                {
+                    if (produced != size || literals < Math.Min(5, size)) throw BadBlock();
+                    return;
+                }
+                if (block.Length - pos < 2 || size - produced < 12) throw BadBlock();
+                int distance = BinaryPrimitives.ReadUInt16LittleEndian(block.Slice(pos));
+                pos += 2;
+                if (distance == 0 || distance > produced) throw BadBlock();
+                int match = 4 + Length(block, ref pos, token & 15, size - produced - 4);
+                // Forward copy deliberately permits self-overlapping matches.
+                if (write)
+                    for (int i = 0; i < match; i++)
+                        output[produced + i] = output[produced + i - distance];
+                produced += match;
+            }
+            throw BadBlock();
+        }
+    }
+}
