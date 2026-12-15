@@ -7754,3 +7754,5 @@ Rejestr i pin 2025 zgodne. OSM SHA zgodne, brak lokalnie 11 wejść GUGiK. Junct
 Następny krok — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-090-152 -CheckOnly
 WFS NMT i ORTO 4/4, prywatny staging artifacts/0475, 12 SHA zgodnych. Bez zmian junctionów.
 Następny krok — Push-Location artifacts/0475; & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-090-152 --offline-index
+build_region offline 52,88 s. Kotwica Z 179,6 m, 951 węzłów, 1144 krawędzie, 1915 obrysów BDOT i 179 OSM.
+Następny krok — & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-090-152-s25\audit.py C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-090-152-s25
