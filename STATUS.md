@@ -7808,3 +7808,6 @@ Następny krok — Get-Content artifacts/codex-game-triage24-s25/WYNIKI.md -Enco
 ### B-607 codex-g24-tankowanie-s25
 Start d05aa29f3 zawiera ca6bca8dd. Ledger rozpoznaje retry po ReceiptId, koszt po DeliveryId. Brak śladu pary.
 Następnie: git diff --check
+
+B-607: FuelAttributionTrace, 3 kategorie kosztu i 6 pozycji czasu.
+Następnie: git diff --cached --check
