@@ -7709,3 +7709,6 @@ Następnie: Get-Content Data/Regions/podlaskie-094-099/terrain.json
 
 ## podlaskie-094-099 ADR 0516 — GIS 23913,24 m, 1082 BDOT i 174 OSM, 37 cięć granic
 Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-094-099-s25/cuts.tsv
+
+## podlaskie-094-099 ADR 0516 — Powstania Styczniowego i kamery QA
+Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-094-099 --context --refresh-restrictions
