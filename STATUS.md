@@ -7731,3 +7731,7 @@ Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/ka
 ## tile-podlaskie-098-115-s25
 ADR 0526, prep3 CheckOnly 12 wejść, wykryto współdzielony derived
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-098-115 -CacheRoot $cache -DetachDerived -CheckOnly
+
+## tile-podlaskie-098-115-s25
+Staging prywatny, 12 SHA256 zgodnych, pin NMT 2025
+Następnie: Set-Location artifacts/tile-podlaskie-098-115-s25/stage; & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/build_region.py --region podlaskie-098-115 --offline-index
