@@ -35,6 +35,7 @@ namespace Game.UI.Skins.M16
             var focus = host.panel?.focusController.focusedElement as VisualElement;
             bool restore = root == null || (focus != null && root.Contains(focus));
             string name = root != null && focus != null ? focus.name : null;
+            var offset = root?.Q<ScrollView>()?.scrollOffset;
             var next = M16Contract.Create(SkinCatalog.Current, model.Page);
             root?.RemoveFromHierarchy();
             root = next;
@@ -69,10 +70,15 @@ namespace Game.UI.Skins.M16
                     break;
             }
             host.Add(root);
+            if (offset.HasValue)
+            {
+                var scroll = root.Q<ScrollView>();
+                scroll?.schedule.Execute(() => scroll.scrollOffset = offset.Value);
+            }
             if (restore)
             {
                 var target = string.IsNullOrEmpty(name) ? null : root.Q(name);
-                if (target == null || !target.focusable || !target.enabledInHierarchy)
+                if (target == null || target.style.display == DisplayStyle.None || !target.focusable || !target.enabledInHierarchy)
                     target = (VisualElement)root.Q<TextField>() ??
                         root.Query<Button>().Where(b => b.enabledInHierarchy).First() ?? back;
                 target.Focus();
@@ -92,11 +98,15 @@ namespace Game.UI.Skins.M16
         {
             Field("cel-pln").text = model.Goal.HasValue ? "Cel   " + M16Model.Money(model.Goal) : "Nie ustalono celu";
             Field("wykonanie").text = "Przychód   " + M16Model.Money(model.Revenue);
+            if (model.Goal > 0 && model.Revenue.HasValue)
+                Field("wykonanie").text += $"   ·   {(double)model.Revenue.Value / (double)model.Goal.Value:P0}";
             var input = root.Q<TextField>("amount");
             var feedback = root.Q<Label>("feedback");
             input.SetValueWithoutNotify(model.Draft);
             input.SetEnabled(model.Save != null);
             if (model.Save == null) feedback.text = "Zapis celu niedostępny";
+            else if (model.Draft.Length > 0 && !model.Amount(out var draft) && draft != model.Goal)
+                feedback.text = "Podaj dodatnią kwotę z dokładnością do grosza";
             string action = model.Goal.HasValue ? "zmien" : "ustaw";
             root.Q<Button>(model.Goal.HasValue ? "action-ustaw" : "action-zmien").style.display = DisplayStyle.None;
             var save = Bind(action, () =>

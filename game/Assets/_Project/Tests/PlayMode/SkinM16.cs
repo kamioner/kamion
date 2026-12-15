@@ -124,7 +124,9 @@ namespace Game.Tests
             try
             {
                 var ledger = new DeliveryLedger(path);
-                ledger.ConfirmUnload(ledger.Accept("a", 900m), 150m);
+                var delivery = ledger.Accept("a", 900m);
+                ledger.ConfirmUnload(delivery, 150m);
+                Assert.AreEqual(DeliveryLedger.Result.AlreadyPaid, ledger.ConfirmUnload(delivery, 150m));
                 ledger.Accept("b", 0m);
                 panel = new M16Binder(root, M16Model.Target(null,
                     ledger.Read().Deliveries.Select(d => d.Payment), value => { saved = value; return true; }));
@@ -142,6 +144,7 @@ namespace Game.Tests
                 Submit("action-zmien");
                 yield return null;
                 Assert.AreEqual(300m, saved);
+                StringAssert.Contains("50", root.Q<Label>("data-wykonanie").text.Split('·')[1]);
             }
             finally
             {
