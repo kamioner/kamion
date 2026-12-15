@@ -7764,3 +7764,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 podlaskie-065-101 · region 110 węzłów, 124 krawędzie, 738 budynków, NMT 118.43 m
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-065-101-s25/qa.py
+
+podlaskie-065-101 · DK64 N-E i E-N, trzy punkty QA i cztery kamery
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-065-101-s25
