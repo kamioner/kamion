@@ -1,0 +1,457 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0149",
+   "look_at": [
+    -816.202,
+    356.723,
+    133.76
+   ],
+   "note": "driver eye 2.5 m, control route s = 149 m of 2080 m (Armii Krajowej)",
+   "pos": [
+    -875.767,
+    363.919,
+    135.17
+   ],
+   "route_s_m": 148.569,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0446",
+   "look_at": [
+    -521.117,
+    323.049,
+    135.678
+   ],
+   "note": "driver eye 2.5 m, control route s = 446 m of 2080 m (Armii Krajowej)",
+   "pos": [
+    -580.873,
+    328.851,
+    136.563
+   ],
+   "route_s_m": 445.706,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0743",
+   "look_at": [
+    -237.836,
+    283.751,
+    135.934
+   ],
+   "note": "driver eye 2.5 m, control route s = 743 m of 2080 m (Armii Krajowej)",
+   "pos": [
+    -289.459,
+    283.716,
+    137.436
+   ],
+   "route_s_m": 742.844,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1040",
+   "look_at": [
+    57.076,
+    250.206,
+    139.327
+   ],
+   "note": "driver eye 2.5 m, control route s = 1040 m of 2080 m (Armii Krajowej)",
+   "pos": [
+    -2.875,
+    254.392,
+    140.001
+   ],
+   "route_s_m": 1039.982,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1337",
+   "look_at": [
+    351.915,
+    213.317,
+    139.471
+   ],
+   "note": "driver eye 2.5 m, control route s = 1337 m of 2080 m (Armii Krajowej)",
+   "pos": [
+    292.181,
+    219.182,
+    141.168
+   ],
+   "route_s_m": 1337.119,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1634",
+   "look_at": [
+    646.683,
+    175.869,
+    138.153
+   ],
+   "note": "driver eye 2.5 m, control route s = 1634 m of 2080 m (Armii Krajowej)",
+   "pos": [
+    586.96,
+    181.85,
+    139.458
+   ],
+   "route_s_m": 1634.257,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1931",
+   "look_at": [
+    937.85,
+    117.659,
+    139.377
+   ],
+   "note": "driver eye 2.5 m, control route s = 1931 m of 2080 m (Armii Krajowej)",
+   "pos": [
+    879.141,
+    130.127,
+    140.348
+   ],
+   "route_s_m": 1931.394,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_01_above",
+   "look_at": [
+    -273.657,
+    292.075,
+    134.887
+   ],
+   "note": "roundabout from ~40 m: Rondo Księdza Prałata Romana Wodyńskiego",
+   "pos": [
+    -203.657,
+    372.075,
+    176.887
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_02_above",
+   "look_at": [
+    -367.369,
+    -240.616,
+    133.438
+   ],
+   "note": "roundabout from ~40 m: Rondo Niepodległości",
+   "pos": [
+    -297.369,
+    -160.616,
+    175.438
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "qa_198331274_0",
+   "look_at": [
+    -68.645,
+    903.045,
+    133.303
+   ],
+   "note": "place camera: OSM 198331274",
+   "pos": [
+    -43.691,
+    999.882,
+    136.795
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "qa_198331274_180",
+   "look_at": [
+    -18.737,
+    1096.719,
+    133.303
+   ],
+   "note": "place camera: OSM 198331274",
+   "pos": [
+    -43.691,
+    999.882,
+    136.795
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "qa_rondo640128430_0",
+   "look_at": [
+    -465.821,
+    -218.194,
+    131.529
+   ],
+   "note": "place camera: OSM 640128430",
+   "pos": [
+    -366.146,
+    -226.249,
+    135.021
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "qa_rondo640128430_180",
+   "look_at": [
+    -266.471,
+    -234.304,
+    131.529
+   ],
+   "note": "place camera: OSM 640128430",
+   "pos": [
+    -366.146,
+    -226.249,
+    135.021
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "qa_rondo640128434_0",
+   "look_at": [
+    -173.061,
+    278.738,
+    133.048
+   ],
+   "note": "place camera: OSM 640128434",
+   "pos": [
+    -272.966,
+    274.376,
+    136.54
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "qa_rondo640128434_180",
+   "look_at": [
+    -372.871,
+    270.014,
+    133.048
+   ],
+   "note": "place camera: OSM 640128434",
+   "pos": [
+    -272.966,
+    274.376,
+    136.54
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "qa_696419265_0",
+   "look_at": [
+    -922.212,
+    382.576,
+    131.658
+   ],
+   "note": "place camera: OSM 696419265",
+   "pos": [
+    -1022.149,
+    379.034,
+    135.15
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "qa_696419265_180",
+   "look_at": [
+    -1122.086,
+    375.492,
+    131.658
+   ],
+   "note": "place camera: OSM 696419265",
+   "pos": [
+    -1022.149,
+    379.034,
+    135.15
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "qa_696419267_0",
+   "look_at": [
+    -921.577,
+    377.53,
+    131.663
+   ],
+   "note": "place camera: OSM 696419267",
+   "pos": [
+    -1021.407,
+    371.704,
+    135.155
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "qa_696419267_180",
+   "look_at": [
+    -1121.237,
+    365.878,
+    131.663
+   ],
+   "note": "place camera: OSM 696419267",
+   "pos": [
+    -1021.407,
+    371.704,
+    135.155
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "qa_70398868_0",
+   "look_at": [
+    850.489,
+    138.504,
+    136.366
+   ],
+   "note": "place camera: OSM 70398868",
+   "pos": [
+    947.758,
+    115.295,
+    139.859
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "qa_70398868_180",
+   "look_at": [
+    1045.027,
+    92.086,
+    136.366
+   ],
+   "note": "place camera: OSM 70398868",
+   "pos": [
+    947.758,
+    115.295,
+    139.859
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "qa_99432527_0",
+   "look_at": [
+    -966.003,
+    -526.411,
+    125.979
+   ],
+   "note": "place camera: OSM 99432527",
+   "pos": [
+    -1019.762,
+    -610.731,
+    129.471
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "qa_99432527_180",
+   "look_at": [
+    -1073.521,
+    -695.051,
+    125.979
+   ],
+   "note": "place camera: OSM 99432527",
+   "pos": [
+    -1019.762,
+    -610.731,
+    129.471
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 287.569,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    378.968,
+    135.719
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -986.013,
+    378.253,
+    135.516
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    97.101,
+    140.63
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    987.038,
+    105.921,
+    140.474
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    0.0,
+    -1023.0,
+    128.28
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    0.0,
+    -986.0,
+    128.48
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    -37.474,
+    1023.0,
+    137.468
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -46.958,
+    987.203,
+    137.231
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-091-077",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
