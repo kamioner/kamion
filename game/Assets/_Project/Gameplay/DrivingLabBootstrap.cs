@@ -297,6 +297,8 @@ namespace Game.Gameplay
         {
             if (vehicle == null) vehicle = FindInScene<VehicleBody>();
             if (trailer == null) trailer = FindInScene<TrailerBody>();
+            // Older lab prefabs may lose the serialized resource link. No scene save.
+            if (vehicle != null && vehicle.Data == null) vehicle.SetDataForBuilder(VehicleDataAsset.LoadDefault());
         }
 
         T FindInScene<T>() where T : Component
@@ -403,7 +405,7 @@ namespace Game.Gameplay
         void OpenControlSettings()
         {
             if (m_SettingsPanel != null) return;
-            m_SettingsPanel = ControlSettingsPanel.Create(null, Controls, ApplyControls, null, Gyro.Calibrate);
+            m_SettingsPanel = ControlSettingsPanel.Create(null, Controls, ApplyControls, PcWheel.Load, Gyro.Calibrate);
             m_SettingsPanel.transform.SetParent(transform, false);
         }
 
@@ -846,18 +848,38 @@ namespace Game.Gameplay
         /// <summary>Force feedback from the physics of the last step (ADR 0263): steered-axle aligning torque and loads.</summary>
         void StepPcWheelForceFeedback(VehicleModel m)
         {
-            float loadL = 0f, loadR = 0f;
+            float loadL = 0f, loadR = 0f, lateral = 0f, texture = 0f;
+            var tuning = PcWheel.ForceFeedback.Settings;
             var wheels = m.Wheels;
             for (int i = 0; i < wheels.Length; i++)
             {
                 var w = wheels[i];
                 if (!w.Steered || !w.Contact) continue;
+                // Mechanical trail shares the contact patch's remaining grip.
+                double trail = w.Tire.Def.pneumaticTrail0;
+                if (trail > 0) lateral -= (float)(w.AligningTorque / trail);
+                float roughness = (SurfaceKind)w.SurfaceId switch
+                {
+                    SurfaceKind.Cobbles => tuning.cobbles,
+                    SurfaceKind.Gravel => tuning.gravel,
+                    SurfaceKind.Concrete => tuning.concrete,
+                    _ => tuning.asphalt
+                };
+                texture += roughness * (float)w.Fz;
                 if (w.Side < 0) loadL += (float)w.Fz; else loadR += (float)w.Fz;
             }
-            bool driving = !m_SteerBypass && Time.timeScale > 0f && m_SettingsPanel == null;
+            bool driving = WheelDriving;
             PcWheel.StepForceFeedback(Time.fixedDeltaTime, driving, (float)m.SpeedForward, (float)m.AligningTorqueTotal,
-                (float)m.Steering.Def.steeringRatio, loadL, loadR);
+                (float)m.Steering.Def.steeringRatio, loadL, loadR, lateral, texture, vehicle.TakeSteeringImpulse());
         }
+
+        bool m_AppPaused;
+        bool WheelDriving => m_SteerDirect && !m_AppPaused && Application.isFocused && !m_SteerBypass &&
+            Time.timeScale > 0f && m_SettingsPanel == null && !Game.UI.Layout.UiFocus.HasModal;
+
+        void LateUpdate() => PcWheel.UpdateOutput(vehicle != null && vehicle.Initialized && WheelDriving);
+        void OnDisable() => PcWheel.Stop();
+        void OnApplicationQuit() => PcWheel.Stop();
 
         void Update()
         {
@@ -1069,6 +1091,7 @@ namespace Game.Gameplay
 
         void OnApplicationPause(bool paused)
         {
+            m_AppPaused = paused;
             if (!paused) return;
             m_InputLog?.Flush(Time.unscaledTime);
             Gyro.Suspend();
@@ -1080,6 +1103,6 @@ namespace Game.Gameplay
 
         void OnDestroy() { m_InputLog?.Flush(Time.unscaledTime); PcWheel.Dispose(); }
 
-        void OnApplicationFocus(bool focus) { if (!focus) OnApplicationPause(true); }
+        void OnApplicationFocus(bool focus) { if (!focus) PcWheel.Stop(); }
     }
 }
