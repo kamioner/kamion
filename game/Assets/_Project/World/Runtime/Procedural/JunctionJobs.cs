@@ -37,6 +37,7 @@ namespace TileLab
 
         [ReadOnly] public NativeArray<Edge> Edges;
         public NativeArray<Crossing> Scratch; // Edges.Length
+        public NativeArray<long> Rows; // Edges.Length, sorted (northing, edge index)
         public NativeList<Triangle> Output;
         public NativeArray<int> Status; // one element, zero on success
 
@@ -52,26 +53,24 @@ namespace TileLab
 
         int Sweep()
         {
-            if (Scratch.Length < Edges.Length) return InvalidInput;
-            int row = int.MaxValue;
+            if (Scratch.Length < Edges.Length || Rows.Length != Edges.Length) return InvalidInput;
+
             for (int i = 0; i < Edges.Length; i++)
             {
                 Edge e = Edges[i];
                 if ((uint)e.Material >= 32 || !Valid(e.A) || !Valid(e.B)) return InvalidInput;
-                row = Math.Min(row, Math.Min(e.A.N, e.B.N));
+                Rows[i] = ((long)e.A.N << 32) | (uint)i;
             }
 
-            while (true)
+            Rows.Sort();
+            int first = 0;
+            while (first < Rows.Length)
             {
-                int next = int.MaxValue;
-                for (int i = 0; i < Edges.Length; i++)
-                {
-                    Edge e = Edges[i];
-                    if (e.A.N > row) next = Math.Min(next, e.A.N);
-                    if (e.B.N > row) next = Math.Min(next, e.B.N);
-                }
-                if (next == int.MaxValue) return 0;
-
+                int row = North(first);
+                int upper = first + 1;
+                while (upper < Rows.Length && North(upper) == row) upper++;
+                if (upper == Rows.Length) break;
+                int next = North(upper);
                 int count = 0;
                 for (int i = 0; i < Edges.Length; i++)
                 {
@@ -103,15 +102,18 @@ namespace TileLab
                         {
                             int slot = 0;
                             for (uint bits = mask; bits > 1; bits >>= 1) slot++;
-                            Strip(left, right, slot);
+                            Strip(left, right, slot, first, upper);
                         }
                     }
                     mask ^= 1u << right.Material;
                 }
                 if (mask != 0) return OpenContour;
-                row = next;
+                first = upper;
             }
+            return 0;
         }
+
+        int North(int i) => (int)(Rows[i] >> 32);
 
         // Bound products and differences for signed 64-bit interpolation.
         static bool Valid(Point p) =>
@@ -138,22 +140,22 @@ namespace TileLab
 
         // Keep all contour nodes on horizontal seams, including hole tips
         // and intermediate samples from a finer neighbouring strip.
-        Point NextNode(Point start, Point end)
+        Point NextNode(Point start, Point end, int first)
         {
-            for (int i = 0; i < Edges.Length; i++)
+            for (int i = first; i < Rows.Length && North(i) == start.N; i++)
             {
-                Point p = Edges[i].A; // every node starts one directed edge
-                if (p.N == start.N && p.E > start.E && p.E < end.E) end = p;
+                Point p = Edges[(int)Rows[i]].A; // every node starts one directed edge
+                if (p.E > start.E && p.E < end.E) end = p;
             }
             return end;
         }
 
-        void Strip(Crossing left, Crossing right, int slot)
+        void Strip(Crossing left, Crossing right, int slot, int first, int upper)
         {
             Point low = left.Low, high = left.High;
             while (low.E < right.Low.E || high.E < right.High.E)
             {
-                Point a = NextNode(low, right.Low), b = NextNode(high, right.High);
+                Point a = NextNode(low, right.Low, first), b = NextNode(high, right.High, upper);
                 bool advanceLow = high.E == right.High.E ||
                     (low.E < right.Low.E && Math.Abs(a.E - high.E) <= Math.Abs(b.E - low.E));
                 Output.Add(new Triangle { A = low, B = high, C = advanceLow ? a : b, Material = slot });
