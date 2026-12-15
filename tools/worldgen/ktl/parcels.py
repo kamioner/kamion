@@ -68,6 +68,8 @@ def pack_parcels(bbox, masks):
         raise ValueError("tile outside u16 range")
     tile = sg.set_precision(sg.box(0, 0, width, height), 1)
     origin = np.array([west, south])
+    clip = sg.box(*tile.bounds)
+    border = set(clip.exterior.coords)
     inputs = []
     for mask in masks:
         material = Material(mask.material)
@@ -77,14 +79,29 @@ def pack_parcels(bbox, masks):
         key = (mask.source, int(material), priority, mask.variant)
         local = sg.transform(mask.geometry, lambda xy: xy * 25 - origin)
         # Clip in floating point before rounding shared boundary intersections.
-        for poly in _polygons(sg.make_valid(local).intersection(sg.box(*tile.bounds))):
+        valid = sg.make_valid(local)
+        # Include endpoints contributed only by the neighbour (zero area here).
+        for x, y in sg.get_coordinates(valid.intersection(clip.boundary)):
+            border.add((round(x), round(y)))
+        for poly in _polygons(valid.intersection(clip)):
             for part in _polygons(_snap(poly)):
                 inputs.append((key, part.normalize()))
 
     inputs.sort(key=lambda item: (item[0], item[1].wkb))
     polygons = [part for _, part in inputs]
     tree = sg.STRtree(polygons)
-    lines = sg.union_all([tile.boundary, *(p.boundary for p in polygons)], grid_size=1)
+    def perimeter(point):
+        x, y = point
+        if y == 0:
+            return x
+        if x == width:
+            return width + y
+        if y == height:
+            return 2 * width + height - x
+        return 2 * (width + height) - y
+
+    boundary = sg.LinearRing(sorted(border, key=perimeter))
+    lines = sg.union_all([boundary, *(p.boundary for p in polygons)], grid_size=1)
     faces = sg.polygonize(sg.get_parts(lines))
     records = []
     for face in faces.geoms:
