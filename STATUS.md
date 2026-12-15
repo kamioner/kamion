@@ -7675,3 +7675,6 @@ Następnie C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tool
 
 podlaskie-093-058 — DK19 obie trasy po 23 węzły
 Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-093-058-s25
+
+podlaskie-093-058 — Świat context i eksport trasy
+Następnie C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-093-058
