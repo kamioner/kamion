@@ -7690,3 +7690,6 @@ Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie
 
 ### podlaskie-111-115 • world i export OK, 1266 próbek DK19, GLB w stagingu
 Dalej — wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-111-115
+
+### podlaskie-111-115 • Testy budżetowe 75 passed, 2 skipped
+Dalej — wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-111-115
