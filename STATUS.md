@@ -7731,3 +7731,5 @@ Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/ka
 ## tile-podlaskie-070-120-s25 • ADR 0538
 Rejestr i pin 2025 potwierdzone. CheckOnly 12/12. D: 39,68 GiB, staging zatrzymany przez próg 40 GiB. Junctiony bez zmian.
 Dalej po zwolnieniu miejsca z katalogu Git D:/kamion-wt/tile-podlaskie-070-120-s25: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-070-120 -CacheRoot C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep3-s25/artifacts/codex-podlasie-prep3-s25/cache -DetachDerived
+S61 13 way, 4 przecięcia, wlot południowy do zatwierdzenia. Testy GIS 77/77. ADR 0538 proponowany.
+Dalej: Get-PSDrive D
