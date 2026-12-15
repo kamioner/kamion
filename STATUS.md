@@ -7806,13 +7806,17 @@ WYNIKI.md zawiera kolejność, zależności i zakres pomiarów. Zweryfikowano od
 Następny krok — Get-Content artifacts/codex-game-triage24-s25/WYNIKI.md -Encoding utf8
 
 ### B-614 · g24-zatoka-s25
-Sprawdzono D103 i API. Start d05aa29f3 zawiera ca6bca8dd, bez różnic w Traffic. Brak pliku testu.  
+Sprawdzono D103 i API. Start d05aa29f3 zawiera ca6bca8dd, bez różnic w Traffic. Brak pliku testu.
 Następny krok: `git diff --no-index -- /dev/null game/Assets/_Project/Tests/PlayMode/Wave24B614Tests.cs`
 
 ### B-614 · g24-zatoka-s25
-Dodano dwa porządki zgłoszeń i kontrolę nieaktualnego żądania w czwartym ticku.  
+Dodano dwa porządki zgłoszeń i kontrolę nieaktualnego żądania w czwartym ticku.
 Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 
 ### B-614 · g24-zatoka-s25
 Budżety GIS 77/77, PHONE_RUN wolny.
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g24-zatoka-s25`
+
+### B-614 · g24-zatoka-s25
+B-614 2/2 PASS. PlayMode 534/613, 34 porażki poza B-614. Slot zwolniony, 11 nowych meta Unity poza commitem.
+Następny krok: `git diff d05aa29f3 HEAD -- game/Assets/_Project/Tests/PlayMode/Wave24B614Tests.cs`
