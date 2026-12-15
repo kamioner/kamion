@@ -7724,3 +7724,6 @@ Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-
 
 podlaskie-103-152 • Przebudowa E–W i eksport 2352 m, 1177 punktów
 Następny krok — & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-103-152 --out artifacts/tile-podlaskie-103-152-s25/route_obstacles.json
+
+podlaskie-103-152 • Odbiór GIS E–W bez kolizji, 75 testów OK i 2 pominięte, szew S i Win64 otwarte
+Następny krok — Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-103-152-s25/WYNIKI.md
