@@ -136,6 +136,7 @@ namespace Game.UI.Skins.M05
                 data.Selected = entry.Id;
                 Field("odbiorcy", entry.Recipient ?? "Brak danych odbiorcy");
             }
+            var preferred = data.Selected;
             foreach (var item in data.Receipts)
             {
                 string text = $"{item.Definition}   /   {Money(item.Payment)}";
@@ -143,7 +144,7 @@ namespace Game.UI.Skins.M05
                 var row = new Button { name = "receipt-" + item.Id, text = text, tooltip = item.Id.ToString() };
                 row.clicked += () => Select(item, row);
                 rows.Add(row);
-                if (selected == null || item.Id == data.Selected) Select(item, row);
+                if (selected == null || item.Id == preferred) Select(item, row);
             }
             if (selected == null) Field("odbiorcy", data.Receipts.Count == 0 ? "Brak kwitów" : "Brak wyników");
             open.SetEnabled(selected != null && data.Open != null);
@@ -151,3 +152,4 @@ namespace Game.UI.Skins.M05
         }
     }
 }
+

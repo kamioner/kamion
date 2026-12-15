@@ -7684,3 +7684,6 @@ Następnie: Get-Content docs/design/UI-KONTRAKTY.txt | Select-String M05
 
 M05 Binder z obsługą powrotu, zmiany skóry i braku szablonu
 Następnie: Get-Content game/Assets/_Project/UI/Skins/Resources/Skins/list/variables.uss
+
+M05 Siedem UXML, dwa arkusze i zachowanie wybranego kwitu
+Następnie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy

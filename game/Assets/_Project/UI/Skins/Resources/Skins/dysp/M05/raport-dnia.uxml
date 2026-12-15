@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:ScrollView class="sheet">
+        <ui:Label class="caption" text="DYSPOZYTORNIA   /   ROZLICZENIA" />
+        <ui:Label class="title" text="Raport dnia" />
+        <ui:VisualElement class="entry">
+            <ui:Label class="key" text="Saldo o 00:00" />
+            <ui:Label class="value" name="data-saldo-o-00-00" />
+        </ui:VisualElement>
+        <ui:Button name="action-otworz-szczegoly" text="Otwórz szczegóły" />
+        <ui:Button name="back" text="Wróć" />
+    </ui:ScrollView>
+</ui:UXML>

@@ -1,0 +1,27 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:ScrollView class="sheet">
+        <ui:Label class="caption" text="LIST PRZEWOZOWY   /   TRASA" />
+        <ui:Label class="title" text="Plan pętli" />
+        <ui:Image name="map" />
+        <ui:VisualElement class="entry">
+            <ui:Label class="key" text="Sieć drogowa" />
+            <ui:Label class="value" name="data-graf" />
+        </ui:VisualElement>
+        <ui:VisualElement class="entry">
+            <ui:Label class="key" text="Most" />
+            <ui:Label class="value" name="data-most" />
+        </ui:VisualElement>
+        <ui:VisualElement class="entry">
+            <ui:Label class="key" text="Wizyty" />
+            <ui:Label class="value" name="data-wizyty" />
+        </ui:VisualElement>
+        <ui:VisualElement class="entry">
+            <ui:Label class="key" text="Przebieg" />
+            <ui:Label class="value" name="data-postep" />
+        </ui:VisualElement>
+        <ui:Button name="action-dodaj-postoj" text="Dodaj postój" />
+        <ui:Button name="action-usun-cel" text="Usuń cel" />
+        <ui:Button name="action-porownaj" text="Porównaj trasy" />
+        <ui:Button name="back" text="Wróć" />
+    </ui:ScrollView>
+</ui:UXML>
