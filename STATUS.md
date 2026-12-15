@@ -7677,3 +7677,5 @@ B-535 · 77f0dc670 po odbiorze fal 19/20. Żółty przewód ma filtr 60/100 ms, 
 Dalej: Get-Content game/Assets/_Project/Vehicle/Physics/Components/Pneumatics.cs
 B-535 · Zapisano próby bazowe przed zmianą w artifacts/g21-przewod-s25/before-{100,200}.csv. Wszystkie trzy osie mają jednakowy przebieg ciśnienia.
 Dalej: dotnet run --project artifacts/g21-przewod-s25 -- after
+B-535 · ServiceLine z historią sygnału, odczyt na podkroku także dla ABS, obejście awaryjne. WORKING_VALUE 300 m/s, 20 ms wydzielone z pilota. Kompilacja Sim i próba po zmianie OK.
+Dalej: dotnet test tools/physics-runner/Tests/Tests.csproj -p:NuGetAudit=false
