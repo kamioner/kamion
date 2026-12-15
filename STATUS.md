@@ -7847,3 +7847,7 @@ Następny krok po dodaniu próby — `dotnet run --project tests/g26-b715/Probe.
 ### B-715 · próba net10.0
 10/10 przypadków, kod 0. Łuk 2300 → 2306 → 2300 cm, koniec bez przesunięcia. GIS 77/77.
 Następny krok — `Get-Content artifacts/codex-g26-powrot-s25/stdout.txt`
+
+### B-715 · dowody
+Raport, stdout, kod wyjścia i GIS w artifacts/codex-g26-powrot-s25 oraz artifacts/g26-powrot-s25.
+Następny krok lidera — `dotnet run --project tests/g26-b715/Probe.csproj`
