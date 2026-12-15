@@ -7749,3 +7749,5 @@ podlaskie-067-110 build_region 118,84 s, orto i NMT bez luk.
 Dalej po wyborze osi: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-067-110 --check-route
 podlaskie-067-110 DW648 2839,274 m, S61 1884,532 m. 23 przecięcia, 12 kamer, 10 pól QA. Brak odbioru sąsiadów.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-110-s25
+podlaskie-067-110 DW648 oba kierunki przez centrum, S61 S-W i W-S OK.
+Dalej pod heavy: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-067-110 --context --refresh-restrictions
