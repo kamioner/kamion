@@ -7821,3 +7821,6 @@ Następnie: Get-Content artifacts/codex-backlog-r318-s25/WYNIKI.md
 
 B-1034 — CheckOnly przed poprawką: 4 błędne ID zaakceptowane, 3 przypadki kontrolne zielone.
 Dalej: git diff -- artifacts/codex-bialystok-prep-s25/stage-tile.ps1
+
+B-1034 — wspólna kontrola ID paczek i zapasowego NMT. 117/117 testów zielonych z budżetami.
+Dalej dla lidera: git diff 6b4581719^ codex-b1034-s25 -- artifacts/codex-bialystok-prep-s25/stage-tile.ps1 tests/scripts/test_stage_tile.py
