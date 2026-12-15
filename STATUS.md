@@ -7678,3 +7678,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B t
 
 ## podlaskie-115-079 — Graf 240 węzłów i 282 krawędzie, 1864 budynki, Z 164,30
 Dalej: Get-Content Data/Regions/podlaskie-115-079/roads.graph.json -Raw | ConvertFrom-Json
+
+## podlaskie-115-079 — DW685 S–N, pięć kamer i punktów QA
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/roads/build_world.py --region podlaskie-115-079 --check-route (heavy)
