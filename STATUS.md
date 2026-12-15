@@ -7770,3 +7770,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-08
 
 0473 świat 2809,46 s, eksport OK, slot zwolniony. 64+64 chunki w prywatnym stagingu, 0 kolizji, 3 próbki bez nawierzchni. Korekta: pliku route_links brakowało tylko dla obstacles. closures zwraca 1 dla pary na E.
 Dalej: Set-Location artifacts/tile-podlaskie-089-151-s25/cache; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' ../inspect_qa.py
+
+0473 GIS warunkowo. Inspekcja 5 widoków QA i orto, 3 braki wyłącznie poza bbox. ADR i raport, Win64 oczekuje na lidera i kartę 86.
+Dalej dla lidera: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-089-151-s25/WYNIKI.md'
