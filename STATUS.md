@@ -7805,3 +7805,5 @@ Następnie — Get-Content Data/SourceManifests/wave-offline-*-podlaskie-115-094
 Następnie — Get-Content Data/Regions/podlaskie-115-094/generated/world_manifest.json -First 10
 0531 — prywatny rebuild pod artifacts/tile-podlaskie-115-094-s25/rebuild. Graf 253/306 i 1706 budynków.
 Następnie — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-115-094-s25
+0531 Michałowo — odtworzono 128/128 chunków zgodnych SHA i trasę. 77 testów OK. Tło prywatne, 1 lane_blind_end do kontroli, odbiór Win64 oczekuje.
+Następnie — Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-115-094-s25/WYNIKI.md'
