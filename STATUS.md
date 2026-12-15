@@ -7684,3 +7684,6 @@ Dalej — wgpy.cmd tools/worldgen/ingest.py --region podlaskie-111-115
 
 ### podlaskie-111-115 • build_region offline OK, 6 plików regionu
 Dalej — wgpy.cmd audit.py
+
+### podlaskie-111-115 • DK19 S-N, 5 kamer i 6 kontroli, S19 access=no
+Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-111-115-s25
