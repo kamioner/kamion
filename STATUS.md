@@ -7724,3 +7724,7 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 ### podlaskie-087-112 • ADR 0503
 Filtr 3 wjazdów driveway na szwie N wg OSM i grafu Moniek.
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-087-112 --context --refresh-restrictions
+
+### podlaskie-087-112 • ADR 0503
+Regeneracja po uzgodnieniu szwu z Mońkami.
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-087-112,monki,dk65-monki-07
