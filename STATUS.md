@@ -7755,3 +7755,6 @@ Dalej: pwsh artifacts/tile-podlaskie-089-151-s25/input.ps1 artifacts/tile-podlas
 
 0473 staging -CheckOnly 12/12 SHA i rozmiar OK. Prywatne drzewo artifacts/tile-podlaskie-089-151-s25/cache.
 Dalej: Set-Location artifacts/tile-podlaskie-089-151-s25/cache; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-089-151 --offline-index
+
+0473 build_region offline OK 432/496, 2225 budynków, 0 braków NMT. Ingest rozpoznał zaakceptowany indeks.
+Dalej po zajęciu heavy w artifacts/tile-podlaskie-089-151-s25/cache : & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-089-151 --check-route
