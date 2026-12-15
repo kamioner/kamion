@@ -7730,3 +7730,6 @@ Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/ka
 
 AI-08 | TrafficBay korzysta z B-335 i B-309. Rezerwacja, anulowanie, wjazd i wyjazd. Wszystkie zależności obecne.
 Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/TrafficColumnTests.cs
+
+AI-08 | Test PlayMode w scenie lokalnej, seed 108, obie kolejności, przejazd przez TrafficColumn i ponowny przydział.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-08-s25
