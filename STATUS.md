@@ -7741,3 +7741,6 @@ Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 
 ### ADR 0534 Staging prywatny, ingest offline, build_region 51 s OK
 Następnie: Get-Content Data/Regions/podlaskie-083-130/roads.graph.json -First 20
+
+### ADR 0534 DW665 2840,663 m, wlot S roboczy i 6 punktów QA
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-083-130-s25
