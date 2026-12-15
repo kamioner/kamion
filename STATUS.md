@@ -7736,3 +7736,6 @@ Następny krok — rg M09 docs/design/UI-KONTRAKTY.txt
 
 M09 · Osiem UXML, dwa arkusze i walidacja kontraktu
 Następny krok — rg PointerDown game/Assets/_Project/Input/TouchSteeringWheel.cs
+
+M09 · Binder z obsługą gestów i fokusu
+Następny krok — rg MovingRigSampling game/Assets/_Project/Tests/PlayMode/SkinM06.cs
