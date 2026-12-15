@@ -7760,3 +7760,6 @@ Rejestr i coverage 4+4 obecne. Brak 11 plików lokalnie, derived to junction. Do
 
 B-322 | caf065c69: RefuelVolume i RampSettlement dostępne, brak księgi kosztów. D102 sprawdzone.
 Następnie: Get-Content game/Assets/_Project/Gameplay/DeliveryReceipt.cs
+
+B-322 | Dodano ustawienia D102 i FuelLedger, cena 6.50 WORKING_VALUE, koszty według GUID.
+Następnie: git diff --check
