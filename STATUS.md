@@ -7771,3 +7771,6 @@ Dalej: pwsh scripts/test.ps1 -BuildTarget Win64
 
 [codex-odbior-g21-s25] Edit 2310 PASS 0 FAIL, Play 488 PASS 1 timeout audio 1 WorldC. SplitBrake i M02 PASS.
 Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+[codex-odbior-g21-s25] Play powtórzony 488 PASS, timeout audio 554,596 s. Obejrzano DrivingLab i M02.
+Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
