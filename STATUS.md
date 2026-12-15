@@ -7762,3 +7762,6 @@ Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/ka
 
 M05 Scalono main 30b303fdc przez git merge-tree po zatrzymaniu git stash create. GUID Modules.meta z main.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-05-s25
+
+M05 po 70b290190 walidator 0, EditMode 1/1, PlayMode 5/5, GIS 77/77, GC.Alloc 0/500. Raport artifacts/codex-ui-05-s25/WYNIKI.md. Rejestracja hostów u lidera.
+Następny krok lidera po rejestracji pod slotem heavy i bez PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM05
