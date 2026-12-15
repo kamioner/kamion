@@ -7779,3 +7779,6 @@ Dalej: $ pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM16
 
 M16 · Wskaźnik celu, kontrola powtórnej wypłaty i importery zasobów
 Dalej: $ pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+
+M16 · Raport źródeł i luk API, kontrola XML 32/32
+Dalej: $ pwsh scripts/unity-slot.ps1 -Status -Pool heavy
