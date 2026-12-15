@@ -7747,3 +7747,6 @@ DW686 N–E i E–N po 34 węzły, kamery i punkty QA. Następnie `pwsh scripts/
 
 ### ADR 0531 Michałowo 2026-12-15T14:53:58
 Świat High i Low, ograniczenia i eksport DW686. Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py`.
+
+### ADR 0531 Michałowo 2026-12-15T14:59:34
+QA GIS, 75 zaliczonych, 2 pominięte. Odbiór Win64 po decyzji lidera. Następnie `pwsh scripts/unity-slot.ps1 -Status -Pool heavy`.
