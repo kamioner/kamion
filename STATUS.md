@@ -7839,3 +7839,7 @@ Dalej: rg '^# |^- `' artifacts/codex-game-triage26-s25/zadania --no-ignore
 
 codex-game-triage26-s25 | 12/30 kart S26, 36 unikalnych ścieżek, 28 odwołań bez braków, 0 trafień w 722 kartach. Osobne listy UI i kierownic niedostępne; zapis tych prób tylko w testach. Doprecyzowano B-701 i B-723.
 Dalej: Get-Content artifacts/codex-game-triage26-s25/WYNIKI.md -Encoding utf8
+
+### B-704 · codex-g26-polnoc-s25
+Baza bf8d33b20, budżety 77/77. FromConfirmed mapuje opłaconą dostawę i czas potwierdzenia bez zapisu.
+Następnie: Get-Content game/Assets/_Project/Gameplay/CompanyDaySeries.cs
