@@ -7761,3 +7761,4 @@ Rejestr i coverage 4+4 obecne. Brak 11 plików lokalnie, derived to junction. Do
 Pin NMT 2025, indeks 4+4. Lokalny staging niekompletny, derived jest junction. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 0466 • 77 testów OK w 128,67 s. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/tile-podlaskie-065-099-s25/osm.py
 0466 • DW645 S-W i W-S ciągłe w OSM. Propozycja S-W, 6 kamer i 4 punkty kontroli. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-065-099 -CheckOnly
+0466 • ADR i raport częściowy. Po dostarczeniu lokalnego cache: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-065-099 -CheckOnly
