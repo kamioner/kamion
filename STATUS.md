@@ -7687,3 +7687,6 @@ Następnie `Get-Content game/Assets/_Project/UI/Skins/SkinCatalog.cs`
 
 ## codex-ui-04-s25 · Wiązanie M04, podgląd DesktopHudLayout, licencje i próg ofert
 Następnie `pwsh scripts/unity-slot.ps1 -Status -Pool heavy`
+
+## codex-ui-04-s25 · Testy PlayMode M04 z księgą dostaw i pomiarem GC
+Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-04-s25`

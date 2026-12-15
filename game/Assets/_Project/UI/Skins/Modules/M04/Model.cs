@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Game.Controls;
 using Game.Core.About;
-using Game.Core.Settings;
+
 
 namespace Game.UI.Skins.M04
 {
@@ -34,6 +34,17 @@ namespace Game.UI.Skins.M04
         public IReadOnlyList<Client> Clients = Array.Empty<Client>();
         public Action<string> Offers;
         public string SelectedId;
+
+        public void SetClients<T>(IReadOnlyList<T> rows, Func<T, string> id, Func<T, int> paid, Func<string, string> name)
+        {
+            var clients = new Client[rows.Count];
+            for (int i = 0; i < rows.Count; i++)
+            {
+                string key = id(rows[i]);
+                clients[i] = new Client(key, name(key), paid(rows[i]));
+            }
+            Clients = clients;
+        }
         public Action<string> ChooseLanguage;
         public Action Back;
         public Func<string, string> Load = AboutPanel.LoadText;
