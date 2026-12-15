@@ -44,6 +44,33 @@ namespace Game.UI.Skins.M09
             }
         }
 
+        // Host passes FollowingController.Count and the local BayQueue / routing status.
+        public void Traffic(int count, string jam, string detour, Action wait, Action reroute)
+        {
+            Queue = count.ToString();
+            Jam = jam;
+            Detour = detour;
+            Wait = wait;
+            Reroute = reroute;
+        }
+
+        // Host verifies the entire combination is parked before supplying the rest command.
+        public void Stop(string place, TimeSpan duration, Action rest, Action resume)
+        {
+            Place = place;
+            Duration = string.IsNullOrEmpty(place) ? null : duration.ToString("c");
+            Rest = rest;
+            Resume = resume;
+        }
+
+        // ClutchExercise.Trial.Total.ToString() and ReverseTrace.Attempt.Result.
+        public void Training(string clutch, string reverse, Action repeat)
+        {
+            Clutch = clutch;
+            Reverse = reverse;
+            Repeat = repeat;
+        }
+
         internal string Read(Page page, int i) => page switch
         {
             Page.Phone => !Ready ? null : i == 0 ? Steering : i == 1 ? Pressure : Gear,
@@ -62,3 +89,4 @@ namespace Game.UI.Skins.M09
         };
     }
 }
+

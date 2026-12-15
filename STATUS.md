@@ -7739,3 +7739,6 @@ Następny krok — rg PointerDown game/Assets/_Project/Input/TouchSteeringWheel.
 
 M09 · Binder z obsługą gestów i fokusu
 Następny krok — rg MovingRigSampling game/Assets/_Project/Tests/PlayMode/SkinM06.cs
+
+M09 · Adaptery usług i pięć testów PlayMode z pomiarem GC
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-09-s25
