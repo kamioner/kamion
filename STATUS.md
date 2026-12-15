@@ -7672,3 +7672,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-09
 
 ## podlaskie-092-060 — build_world przerwany ENOSPC, częściowe GLB wyłączone z odbioru.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-060-s25
+
+## podlaskie-092-060 — world2 OK, KRTG w dowodach, eksport 2011 m
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-092-060
