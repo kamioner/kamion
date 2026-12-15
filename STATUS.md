@@ -7685,3 +7685,6 @@ Dalej po uzupełnieniu rastrów: pwsh scripts/stage-podlasie.ps1 -Region podlask
 
 podlaskie-110-113 — 77 testów budżetowych zaliczonych (93,68 s), budgets.log.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-110-113 -CacheRoot artifacts/tile-podlaskie-110-113-s25/cache -CheckOnly
+
+podlaskie-110-113 — prywatny staging 10/10 SHA, NMT 2025 i orto 2024 z URL indeksów.
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/ingest.py --region podlaskie-110-113
