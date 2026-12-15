@@ -7709,3 +7709,6 @@ Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.c
 
 ## 0520 podlaskie-104-127 — Region offline NMT 2025, 743 budynki, 128 krawędzi
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-104-127-s25/audit.py
+
+## 0520 podlaskie-104-127 — Pomiary DW670 i DW673, roboczy wlot S, punkty QA
+Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-127-s25
