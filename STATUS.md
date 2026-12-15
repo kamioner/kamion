@@ -7768,3 +7768,4 @@ Fala 23 · 30 rozłącznych ścieżek, 62 dokumenty porównawcze, 11 zgodnych ko
 B-625: HEAD 07668c261 zawiera bf34e0957. Sprawdzono kontrakt rejestru i D105.
 Dalej: git diff --check
 
+Budżety GIS 77/77. Dalej: git status --short
