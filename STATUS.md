@@ -7785,3 +7785,6 @@ Następny krok — Get-PSDrive D
 
 ### podlaskie-093-136 — DW664 2066,42 m W–E, 6 kamer i 6 kontroli, NMT i orto pełne
 Następny krok — Get-Content Data/Regions/podlaskie-093-136/route_endpoints.json
+
+### podlaskie-093-136 — BDOT 295 centroidów, ADR 0480, staging oczekuje na miejsce
+Następny krok — Set-Location (git rev-parse --show-toplevel); Get-PSDrive D
