@@ -7780,3 +7780,5 @@ Lider: git diff 07668c261..codex-g23-cena-s25
 ### codex-g16-firma-s25 B-324
 Sprawdzono B-320 i B-322. Wspólny katalog wystarczy dla obu, NavStreamFollower poza kartą.
 Następny krok: git diff -- game/Assets/_Project/Gameplay/CompanyProfile.cs
+B-324: CompanyProfile.Store przełącza trzy usługi przez GUID, zapisuje wybór atomowo i odtwarza go przy starcie.
+Następny krok: Get-Content game/Assets/_Project/Tests/EditMode/Wave16DeliveryRecoveryTests.cs
