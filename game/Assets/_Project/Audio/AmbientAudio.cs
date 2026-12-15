@@ -45,6 +45,16 @@ namespace TruckSim.Audio
 
         public bool Ready => m_Bed != null && m_Bed.Valid;
 
+        /// <summary>Bind generated under-deck volumes to the active ear, independent of yard and cab levels.</summary>
+        public UnderpassMix BindUnderpasses(AudioListener listener, Transform[] spans)
+        {
+            if (!listener.TryGetComponent<UnderpassMix>(out var mix))
+                mix = listener.gameObject.AddComponent<UnderpassMix>();
+            mix.spans = spans ?? System.Array.Empty<Transform>();
+            mix.Refresh();
+            return mix;
+        }
+
         public void Configure(VehicleAudioLibrary lib)
         {
             m_Lib = lib;
