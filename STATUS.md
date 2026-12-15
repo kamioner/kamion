@@ -7799,3 +7799,5 @@ Następny krok po udostępnieniu cache prep3 w worktree — pwsh scripts/stage-p
 
 0531 Michałowo — wznowienie po git merge main (ca6bca8dd). WIP w historii, derived wspólny, brak world. Bez zapisu do cache.
 Następnie — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-115-094 -CheckOnly
+0531 — pytest 77/77 w 105,69 s. PBF i 3 ZIP zgodne. Brak 4 rastrów w cache prep3.
+Następnie — Get-Content Data/SourceManifests/wave-offline-*-podlaskie-115-094.json
