@@ -7733,3 +7733,6 @@ Następnie `Get-Content game/Assets/_Project/UI/Skins/SkinCatalog.cs`
 
 ## codex-ui-11-s25 · Model i walidacja kontraktu M11
 Następnie `Get-Content game/Assets/_Project/UI/Skins/Modules/M11/M11Model.cs`
+
+## codex-ui-11-s25 · Obsługa akcji, powrotu i zmiany skóry
+Następnie `pwsh scripts/unity-slot.ps1 -Status -Pool heavy`
