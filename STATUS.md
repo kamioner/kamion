@@ -7811,3 +7811,7 @@ Następny krok — New-Item game/Assets/_Project/Tests/PlayMode/Wave24B629Tests.
 
 B-629 — dodane 2 testy PlayMode, po 2 przebiegi WORKING_VALUE. Stary przycisk ma licznik kliknięć kontrolnych.
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g24-akcja-s25
+
+B-629 — wgpy, 4 pliki GIS, 77 passed w 102,13 s. Dowód budget.txt.
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g24-akcja-s25
+Po sprawdzeniu PHONE_RUN i zajęciu slotu — pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
