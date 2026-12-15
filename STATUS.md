@@ -7745,3 +7745,5 @@ Po zatwierdzeniu wyjątku, coverage i udostępnieniu cache: pwsh scripts/stage-p
 
 tile-podlaskie-067-110-s25 ADR 0535. Staging offline 12 SHA, prywatne katalogi na E, NMT 2025.
 Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-067-110 --offline-index
+podlaskie-067-110 build_region 118,84 s, orto i NMT bez luk.
+Dalej po wyborze osi: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-067-110 --check-route
