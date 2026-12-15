@@ -7748,3 +7748,6 @@ Następny krok — Get-Content docs/11_DECYZJE_WLASCICIELA.md -Tail 16
 
 Fala 22 · 80 rozłącznych ścieżek, 62 karty porównawcze, 77 testów GIS zielonych, 30 propozycji S25.
 Następny krok — Get-Content artifacts/codex-game-triage22-s25/WYNIKI.md
+
+ADR 0471 Suwałki • podlaskie-090-151 • stage -CheckOnly odrzucony, brak 1 węzła NMT w buforowanym polu, derived współdzielony. Lider musi uzupełnić GRID1 EVRF i zatwierdzić coverage.
+Następny krok — cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
