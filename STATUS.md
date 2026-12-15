@@ -7745,3 +7745,6 @@ Po zatwierdzeniu wyjątku, coverage i udostępnieniu cache: pwsh scripts/stage-p
 
 ## tile-podlaskie-096-128-s25 • ADR 0539 staging SHA
 Dalej: $rid='podlaskie-096-128'; cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-096-128
+
+## tile-podlaskie-096-128-s25 • Indeks offline i graf Sztabina
+Dalej: $rid='podlaskie-096-128'; Get-Content Data/Regions/podlaskie-096-128/region.yaml
