@@ -7845,3 +7845,6 @@ Dalej: Get-Content game/Assets/_Project/Tests/EditMode/Wave16DeliveryRecoveryTes
 
 B-701 | 7 przypadków EditMode, odczyt z dysku po AutoSave.
 Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+
+B-701 | GIS 77/77.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g26-plac-s25
