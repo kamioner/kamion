@@ -1,0 +1,30 @@
+.sheet.m15 {
+    width: 510px;
+    max-width: 90%;
+    margin-left: 48px;
+    margin-top: 85px;
+    background-color: var(--panel);
+    padding: 24px;
+    border-radius: var(--radius);
+    font-size: var(--size);
+}
+.m15 Label { color: var(--ink); white-space: normal; }
+.m15 .title { font-size: 32px; -unity-font-style: bold; border-bottom-color: var(--accent); border-bottom-width: 2px; padding-bottom: 12px; }
+.m15 #photo { height: 180px; margin-top: var(--gap); }
+.m15 .caption { color: var(--muted); font-size: 19px; margin-top: 18px; }
+.m15 ScrollView { max-height: 230px; }
+.m15 .value { background-color: var(--row); padding: 10px; }
+.m15 .total { color: var(--accent); -unity-font-style: bold; margin-bottom: 12px; }
+.m15 Button {
+    background-image: none;
+    background-color: var(--button);
+    color: var(--ink);
+    font-size: var(--size);
+    margin: var(--gap) 0 0 0;
+    min-height: 50px;
+    border-width: 2px;
+    border-color: var(--button);
+    border-radius: var(--radius);
+}
+.m15 Button:hover, .m15 Button:focus { border-color: var(--accent); }
+.m15 Button:disabled { color: var(--muted); background-color: var(--row); opacity: 1; }

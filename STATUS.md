@@ -7766,3 +7766,5 @@ Fala 23 · 10 kart S25 na bf34e0957. Dalej sprawdź zapis komendą: Select-Strin
 Fala 23 · 30 rozłącznych ścieżek, 62 dokumenty porównawcze, 11 zgodnych kopii. Lider: Get-Content artifacts/codex-game-triage23-s25/WYNIKI.md
 M15 · Model czterech ekranów, VehicleDataAsset, Station i progi klientów M04. Brak usług transakcji i poziomów.
 Następnie: rg 'M15/' docs/design/UI-KONTRAKTY.txt
+M15 · 8 UXML, 2 USS, kontrakt i binder z powrotem fokusu, blokadą tuningu podczas jazdy i dziedziczeniem dysp.
+Następnie: Get-Content game/Assets/_Project/Tests/PlayMode/SkinM12.cs
