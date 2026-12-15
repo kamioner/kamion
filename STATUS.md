@@ -7680,3 +7680,5 @@ podlaskie-093-059 — Wynik testów w budgets.log. Następnie Get-Content C:/Use
 podlaskie-093-059 — QA GIS i KRTG w artefaktach, WARN plinth_dark s=1032 m. Następnie Get-FileHash Data/Regions/podlaskie-093-059/generated/* -Algorithm SHA256
 
 podlaskie-093-059 — ADR 0458 i sumy SHA-256. Następnie git diff --check HEAD~10 HEAD
+
+podlaskie-093-059 — Raport WYNIKI.md, odbiór playera i par szwów oczekuje. Następnie & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-093-060,podlaskie-093-059,podlaskie-093-058
