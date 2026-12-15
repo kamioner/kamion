@@ -7751,3 +7751,6 @@ Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd too
 
 ## ADR 0533 • podlaskie-058-102 • Indeks offline i build_region
 Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-058-102 --check-route
+
+## ADR 0533 • podlaskie-058-102 • DW648 i wspólny odcinek w obu kierunkach, kamery QA
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-058-102-s25
