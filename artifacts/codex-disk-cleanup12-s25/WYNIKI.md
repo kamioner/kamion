@@ -88,3 +88,4 @@ GB dziesiętne, suma długości plików bez punktów ponownej analizy. Skan na �
 Kopia lokalnego STATUS.md poprzedniego sprzątania w STATUS11.md. Prune z --expire=never chroni równoległe wpisy.
 
 - Usunięto C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-disk-cleanup11-s25 przez rmwt po DryRun, exit=0 i is-ancestor main. 5572287417 235134 B. Gałąź zachowana.
+- Usunięto E:\kamion-wt\codex-game-triage22-s25 przez rmwt po DryRun, exit=0 i is-ancestor main. 5626026338 156560 B. Gałąź zachowana.
