@@ -127,3 +127,184 @@ Po exit, kontroli kolejek, czystego Git, is-ancestor main i DryRun. Razem 222627
 - codex-ktl-16-ktlprovider-s25 5564952701 B
 - codex-ktl-14-contactstrip-s25 5570450982 B
 - codex-ktl-13-pointrenderer-s25 5563666824 B
+### E • kamion-wt
+- E build12-s25 203209228372 B
+- E tile-podlaskie-092-061-s25 8723288047 B
+- E tile-podlaskie-066-085-s25 8089298436 B
+- E tile-podlaskie-093-062-s25 8010244019 B
+- E codex-traffic-05-s25 7796291997 B
+- E codex-ui-skorki-s25 7621416014 B
+- E tile-podlaskie-095-099-s25 7175019262 B
+- E tile-podlaskie-070-089-s25 7145184415 B
+- E tile-podlaskie-093-056-s25 7044444924 B
+- E tile-podlaskie-097-117-s25 6953272760 B
+- E tile-podlaskie-097-118-s25 6916911693 B
+- E tile-podlaskie-093-057-s25 6842079129 B
+- E tile-podlaskie-094-065-s25 6808274257 B
+- E tile-podlaskie-095-066-s25 6790844222 B
+- E tile-podlaskie-068-087-s25 6731674252 B
+- E tile-podlaskie-069-088-s25 6730604863 B
+- E tile-podlaskie-064-083-s25 6709940764 B
+- E tile-podlaskie-099-074-s25 6699271020 B
+- E tile-podlaskie-093-064-s25 6689305701 B
+- E tile-podlaskie-067-086-s25 6641121544 B
+- E tile-podlaskie-065-084-s25 6631139257 B
+- E tile-podlaskie-115-078-s25 6233744357 B
+- E tile-podlaskie-097-119-s25 6058510377 B
+- E codex-g11-polskie-nazwy-s25 4949317221 B
+Na E brak pomiaru dla poniższych katalogów. Zniknęły w trakcie skanowania poza tym zadaniem.
+- E:\kamion-wt\tile-podlaskie-096-067-s25
+- E:\kamion-wt\tile-podlaskie-097-068-s25
+- E:\kamion-wt\tile-podlaskie-098-069-s25
+- E:\kamion-wt\tile-podlaskie-098-071-s25
+- E:\kamion-wt\tile-podlaskie-099-072-s25
+- E:\kamion-wt\tile-podlaskie-100-075-s25
+Library na E, liczba pomiarów dodatnich 3.
+- E:\kamion-wt\build12-s25 49555724129 B
+- E:\kamion-wt\codex-traffic-05-s25 2225190697 B
+- E:\kamion-wt\codex-ui-skorki-s25 2057121549 B
+## Bilans 2026-12-15 03:36
+- C 136056868864 → 73458806784 B, zmiana -62.598 GB
+- D 26126823424 → 26126823424 B, zmiana 0 GB
+- E 101579382784 → 67025395712 B, zmiana -34.554 GB
+Usunięto w tym zadaniu 22,263 GB logicznie na C, 0 GB na D i E. Zmiana wolnego miejsca obejmuje inne operacje. Po zakończeniu usuwania powtórny dry run prune był pusty, wykonano git worktree prune (exit 0). Nie usuwano gałęzi.
+## Decyzje lidera
+1. Na D najpierw odebrać chronione produkty i sprawdzić post12-integ3 oraz post12-integ4 przed scaleniem. Na E analogicznie sprawdzić codex-g11-polskie-nazwy-s25.
+2. Pozostawiono scalony codex-podlasie-prep3-s25 (24,803 GB). Raport prep3 wskazuje na jedyną kopię wejść (19 277 267 938 B) i polecenie stage-podlasie z jawnym CacheRoot w tym worktree. Przed usunięciem potwierdzić przekazanie wejść.
+3. Ponowić uv cache prune po zwolnieniu blokady i rozstrzygnąć usuwanie sierot po zabezpieczeniu produktów. Bez Unity, visual QA i testów GIS. Zmiany w Git dotyczą wyłącznie raportu.
+### Niezarejestrowane katalogi na koniec (do ponownej weryfikacji)
+- E:\kamion-wt\codex-ui-skorki-s25
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g19-oferty-s25
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g21-brama-s25
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g21-katalog-s25
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g21-maczka-s25
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g21-przewod-s25
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g21-wiadukt-s25
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-odbior-g19-g20-s25
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-regen-generatory-s25
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-swiat-runtime-s25
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-testy-napraw-s25
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-dojlidy-zabludowska-s25
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-dojlidy-stoczni-s25
+## Niescalone gałęzie lokalne z końcowym exit (119)
+Stan względem main 2a7197ca2. Exit inny niż 0 wymaga kontroli wyniku.
+- codex-b092-s25 (exit=0)
+- codex-b092fix-s25 (exit=0)
+- codex-b103-s25 (exit=0)
+- codex-b106-s25 (exit=0)
+- codex-b113-s25 (exit=0)
+- codex-b113fix-s25 (exit=0)
+- codex-b116-s25 (exit=0)
+- codex-b116fix-s25 (exit=0)
+- codex-b131-s25 (exit=0)
+- codex-b134-s25 (exit=0)
+- codex-b135-s25 (exit=0)
+- codex-b135fix-s25 (exit=0)
+- codex-b136-s25 (exit=0)
+- codex-b136fix-s25 (exit=0)
+- codex-b137-s25 (exit=0)
+- codex-b137fix-s25 (exit=0)
+- codex-b138-s25 (exit=0)
+- codex-b139-s25 (exit=0)
+- codex-b141-s25 (exit=0)
+- codex-b142-s25 (exit=0)
+- codex-b144-s25 (exit=0)
+- codex-b146-s25 (exit=0)
+- codex-b147-s25 (exit=0)
+- codex-b152-s25 (exit=0)
+- codex-b153-s25 (exit=0)
+- codex-b154-s25 (exit=0)
+- codex-b155-s25 (exit=0)
+- codex-b155fix-s25 (exit=0)
+- codex-b156-s25 (exit=0)
+- codex-b156fix-s25 (exit=0)
+- codex-b157-s25 (exit=0)
+- codex-b157fix-s25 (exit=0)
+- codex-b158-s25 (exit=0)
+- codex-b158fix-s25 (exit=0)
+- codex-b162-s25 (exit=0)
+- codex-b163-s25 (exit=0)
+- codex-b165-s25 (exit=0)
+- codex-b165fix-s25 (exit=0)
+- codex-b167-s25 (exit=0)
+- codex-b168-s25 (exit=0)
+- codex-b169-s25 (exit=0)
+- codex-b169fix-s25 (exit=0)
+- codex-b170-s25 (exit=0)
+- codex-b171-s25 (exit=0)
+- codex-b171fix-s25 (exit=0)
+- codex-b172-s25 (exit=0)
+- codex-b173-s25 (exit=0)
+- codex-b174-s25 (exit=0)
+- codex-b175-s25 (exit=0)
+- codex-b176-s25 (exit=0)
+- codex-b177-s25 (exit=0)
+- codex-b181-s25 (exit=0)
+- codex-b186-s25 (exit=0)
+- codex-b188-s25 (exit=0)
+- codex-b189-s25 (exit=0)
+- codex-b189fix-s25 (exit=0)
+- codex-b190-s25 (exit=0)
+- codex-b191-s25 (exit=0)
+- codex-b192-s25 (exit=0)
+- codex-b193-s25 (exit=0)
+- codex-b194-s25 (exit=0)
+- codex-b195-s25 (exit=0)
+- codex-b195fix-s25 (exit=0)
+- codex-b196-s25 (exit=0)
+- codex-b197-s25 (exit=0)
+- codex-b198-s25 (exit=0)
+- codex-b199-s25 (exit=0)
+- codex-b199fix-s25 (exit=0)
+- codex-b200-s25 (exit=0)
+- codex-b201-s25 (exit=0)
+- codex-b206-s25 (exit=0)
+- codex-b207-s25 (exit=0)
+- codex-b208-s25 (exit=0)
+- codex-b209-s25 (exit=0)
+- codex-b210-s25 (exit=0)
+- codex-b211-s25 (exit=0)
+- codex-b212-s25 (exit=0)
+- codex-b213-s25 (exit=0)
+- codex-b229-s25 (exit=0)
+- codex-b231-s25 (exit=0)
+- codex-b234-s25 (exit=0)
+- codex-b239-s25 (exit=0)
+- codex-b240-s25 (exit=0)
+- codex-b241-s25 (exit=0)
+- codex-b243-s25 (exit=0)
+- codex-b246-s25 (exit=0)
+- codex-b247-s25 (exit=0)
+- codex-b249-s25 (exit=0)
+- codex-b250-s25 (exit=0)
+- codex-b252-s25 (exit=0)
+- codex-b254-s25 (exit=0)
+- codex-b255-s25 (exit=0)
+- codex-b256-s25 (exit=0)
+- codex-b257-s25 (exit=0)
+- codex-b258-s25 (exit=0)
+- codex-b259-s25 (exit=0)
+- codex-b260-s25 (exit=0)
+- codex-b261-s25 (exit=0)
+- codex-b262-s25 (exit=0)
+- codex-b263-s25 (exit=0)
+- codex-b264-s25 (exit=0)
+- codex-b266-s25 (exit=0)
+- codex-b267-s25 (exit=0)
+- codex-b268-s25 (exit=0)
+- codex-b269-s25 (exit=0)
+- codex-b270-s25 (exit=0)
+- codex-b271-s25 (exit=0)
+- codex-b272-s25 (exit=0)
+- codex-b455-s25 (exit=0)
+- codex-b549-s25 (exit=0)
+- codex-b551-s25 (exit=0)
+- codex-b556-s25 (exit=0)
+- codex-g11-polskie-nazwy-s25 (exit=0)
+- codex-post12-integ-s25 (exit=0)
+- codex-post12-integ2-s25 (exit=0)
+- codex-post12-integ3-s25 (exit=0)
+- codex-post12-integ4-s25 (exit=0)
+- mistral-review-integration2-s25 (exit=0)
+- mistral-review-w20-vqa-s25 (exit=0)
