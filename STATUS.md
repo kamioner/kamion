@@ -7770,3 +7770,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 podlaskie-065-101 · check 11 węzłów, świat 1022,93 s, eksport 430 pkt 858 m. Slot zwolniony.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-065-101 --out artifacts/tile-podlaskie-065-101-s25/obstacles.json
+
+podlaskie-065-101 · QA 0 kolizji, brak próbki 0,139 m za E. GIS i orto obejrzane
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
