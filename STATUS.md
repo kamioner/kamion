@@ -7706,3 +7706,4 @@ podlaskie-079-086 Wlot W roboczy, 7 punktów QA. Dalej pwsh scripts/unity-slot.p
 podlaskie-079-086 Świat i eksport 1469 punktów. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 podlaskie-079-086 Budżety 75 OK 2 pominięte, 0 kolizji, 2 braki nawierzchni. Dalej wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-079-086
 podlaskie-079-086 ADR 0512, pusty rejestr poprawek i audyt OSM. Dalej git diff --check HEAD~5 HEAD
+podlaskie-079-086 Raport WYNIKI.md gotowy, odbiór playera oczekuje. Po dostarczeniu sąsiadów wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-079-086,podlaskie-078-086,podlaskie-080-086,podlaskie-079-085,podlaskie-079-087 --json seams.json --md seams.md
