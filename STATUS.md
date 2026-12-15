@@ -7733,3 +7733,6 @@ Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/TrafficColumnTes
 
 AI-08 | Test PlayMode w scenie lokalnej, seed 108, obie kolejności, przejazd przez TrafficColumn i ponowny przydział.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-08-s25
+
+AI-08 | GIS 77/77, TrafficBayTests 1/1 seed 108, deltaS 0,044 m. PlayMode 446/523, 35 błędów poza Traffic, 3 nierozstrzygnięte, 39 pominiętych. Slot zwolniony.
+Następny krok: Get-Content artifacts/codex-traffic-08-s25/failed.txt
