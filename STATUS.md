@@ -7773,3 +7773,6 @@ Dalej: $ Get-Content game/Assets/_Project/UI/Skins/Modules/M16/M16Contract.cs
 
 M16 · Wiązania akcji i stan przy zmianie skóry
 Dalej: $ Get-Content game/Assets/_Project/Tests/PlayMode/SkinM12.cs
+
+M16 · Testy PlayMode i kontrola nazw obu skórek
+Dalej: $ pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM16
