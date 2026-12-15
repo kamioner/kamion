@@ -1,0 +1,30 @@
+.m03 .section {
+    color: var(--accent);
+    -unity-font-style: bold;
+    font-size: 17px;
+    padding-bottom: 8px;
+    border-bottom-width: 3px;
+    border-bottom-color: var(--accent);
+}
+.m03 .heading { margin-bottom: var(--gap); }
+.m03 Slider, .m03 Toggle, .m03 #target {
+    min-height: 48px;
+    padding: 8px;
+    background-color: var(--row);
+    margin-bottom: 4px;
+}
+.m03 Slider Label { min-width: 235px; }
+.m03 #status, .m03 #data-nasluch, .m03 #data-konflikt, .m03 #data-utrata-pada {
+    margin-top: 6px;
+    color: var(--muted);
+}
+.m03 #action-reguluj, .m03 #action-zmien-czulosc, .m03 #action-przypisz, .m03 #action-testuj-na-postoju {
+    background-color: var(--accent);
+    color: var(--on-accent);
+    -unity-font-style: bold;
+}
+.m03 Button:focus, .m03 Slider:focus, .m03 Toggle:focus {
+    border-width: 3px;
+    border-color: var(--ink);
+}
+.m03.sheet { width: 650px; }
