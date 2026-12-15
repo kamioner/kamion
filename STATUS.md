@@ -7732,3 +7732,5 @@ tile-podlaskie-097-122-s25 ADR 0536. CheckOnly 12/12 SHA OK. Staging zatrzymany 
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 tile-podlaskie-097-122-s25 77/77 testów bazowych OK (69,72 s). D nadal poniżej progu.
 Dalej: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-097-122-s25/inputs.csv'
+tile-podlaskie-097-122-s25 ADR 0536, oś DK8 2056,467 m, 2 końce i 4 kamery z OSM. Graf UNVERIFIED.
+Po zwolnieniu miejsca: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-097-122 -CacheRoot 'C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep3-s25/artifacts/codex-podlasie-prep3-s25/cache' -DetachDerived
