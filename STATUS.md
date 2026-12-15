@@ -7845,3 +7845,5 @@ Brak obu skryptów. Potwierdzono contentSha256 w metadanych Windows i D106. Pró
 Następny krok po dodaniu skryptu i fikstur: pwsh -NoProfile -File tests/scripts/test-g26-b729-match.ps1
 B-729 · Dodano odczyt trzech kopii i liczniki PNG. Brak pliku zwrócił UNVERIFIED, exit 2.
 Następny krok: pwsh -NoProfile -File tests/scripts/test-g26-b729-match.ps1
+B-729 · 7 prób WORKING_VALUE, exit 0. MATCH 1, REJECTED 3, UNVERIFIED 3.
+Następny krok: git diff --check bf8d33b20 HEAD
