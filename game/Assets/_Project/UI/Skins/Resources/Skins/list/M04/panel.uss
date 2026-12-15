@@ -1,0 +1,16 @@
+.sheet.m04 { border-top-width: 5px; border-top-color: var(--accent); }
+.m04 .heading { margin-bottom: var(--gap); }
+.m04 .pair { flex-direction: row; }
+.m04 .pair Button { flex: 1; -unity-text-align: middle-center; }
+.m04 .primary { background-color: var(--accent); color: var(--on-accent); -unity-font-style: bold; }
+.m04 Button:focus, .m04 Button:hover { border-color: var(--ink); }
+.m04 ScrollView { height: 420px; background-color: var(--row); margin-top: var(--gap); padding: 10px; }
+.m04 ScrollView Label { margin-bottom: 12px; font-size: 19px; }
+.m04 ScrollView .section { -unity-font-style: bold; font-size: 23px; }
+.m04 .layout { width: 320px; height: 180px; align-self: center; margin: 12px; background-color: var(--row); }
+.m04 .layout VisualElement { position: absolute; background-color: var(--muted); }
+.m04 SliderInt { min-height: 48px; }
+.m04 SliderInt Label { min-width: 46%; }
+.m04 SliderInt .unity-base-slider__tracker { background-color: var(--muted); }
+.m04 SliderInt .unity-base-slider__dragger { background-color: var(--accent); }
+.m04 SliderInt:focus { background-color: var(--row); }

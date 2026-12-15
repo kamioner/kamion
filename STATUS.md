@@ -7681,3 +7681,6 @@ Następny krok lidera po podłączeniu sekcji: cmd /c C:\Users\matma\Documents\C
 
 ## codex-ui-04-s25 · Model M04 i adapter preferencji lusterek
 Następnie `Get-Content docs/design/UI-KONTRAKTY.txt`
+
+## codex-ui-04-s25 · Siedem szablonów M04 i style obu skórek
+Następnie `Get-Content game/Assets/_Project/UI/Skins/SkinCatalog.cs`
