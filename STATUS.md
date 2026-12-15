@@ -7718,3 +7718,6 @@ Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd too
 
 tile-podlaskie-080-073-s25 — check-route OK 20 węzłów
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-080-073-s25
+
+tile-podlaskie-080-073-s25 — Świat High Low, eksport i QA z wyjątkami
+Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-080-073 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-080-073-s25/obstacles.json
