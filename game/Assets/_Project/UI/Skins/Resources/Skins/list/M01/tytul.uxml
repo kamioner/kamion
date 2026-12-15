@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m01">
+        <ui:Label class="heading" text="Kamion" />
+        <ui:Label class="identity" name="data-profil" />
+        <ui:Label class="detail" name="data-swiatlo" />
+        <ui:Label class="detail" name="data-jakosc" />
+        <ui:Label class="detail" name="data-fps" />
+        <ui:Button name="action-wznow" text="Wznów" class="primary" />
+        <ui:Button name="action-region" text="Wybierz region" />
+        <ui:Button name="action-plac" text="Plac manewrowy" />
+        <ui:Button name="action-profile" text="Profile" />
+        <ui:Button name="action-opcje" text="Opcje" />
+        <ui:Button name="action-wyjdz" text="Wyjdź" />
+    </ui:VisualElement>
+</ui:UXML>

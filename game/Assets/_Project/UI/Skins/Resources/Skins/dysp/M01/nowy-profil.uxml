@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m01">
+        <ui:Label class="heading" text="Nowy profil" />
+        <ui:TextField label="Kierowca" name="data-kierowca" />
+        <ui:TextField label="Nazwa firmy" name="data-nazwa-jednej-firmy" />
+        <ui:Label name="error" />
+        <ui:Button name="action-utworz" text="Utwórz profil" class="primary" />
+        <ui:Button name="action-anuluj" text="Anuluj" />
+    </ui:VisualElement>
+</ui:UXML>

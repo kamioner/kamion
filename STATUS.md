@@ -7681,3 +7681,6 @@ Następny krok lidera po podłączeniu sekcji: cmd /c C:\Users\matma\Documents\C
 
 ### codex-ui-01-s25 · Model startu i kontrakt karier
 Następnie `Get-Content docs/design/UI-KONTRAKTY.txt -First 4` i wiązania M01.
+
+### codex-ui-01-s25 · Binder i widoki obu skórek, formularz list dziedziczony
+Następnie `pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM01` po dodaniu testu i zajęciu heavy.

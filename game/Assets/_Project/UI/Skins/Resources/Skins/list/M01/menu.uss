@@ -1,0 +1,11 @@
+.sheet.m01 { width: 570px; border-top-width: 5px; border-top-color: var(--accent); }
+.m01 .heading { font-size: 40px; margin-bottom: var(--gap); }
+.m01 .identity { font-size: 27px; padding: 12px; background-color: var(--row); margin-bottom: var(--gap); }
+.m01 .detail { color: var(--muted); margin-bottom: 5px; }
+.m01 .primary { background-color: var(--accent); color: var(--on-accent); -unity-font-style: bold; }
+.m01 Button:focus, .m01 Button:hover { border-color: var(--ink); }
+.m01 Button:disabled { opacity: 0.55; }
+.m01 TextField { margin-bottom: var(--gap); flex-direction: column; align-items: stretch; }
+.m01 TextField Label { min-width: 100%; margin-bottom: 6px; }
+.m01 .unity-text-field__input { background-color: var(--button); color: var(--ink); padding: 10px; --unity-cursor-color: var(--ink); }
+.m01 .unity-text-field__input:focus { border-color: var(--accent); }
