@@ -7780,3 +7780,6 @@ Lider: git diff 07668c261..codex-g23-cena-s25
 ### tile-podlaskie-102-079-s25 • ADR 0481
 SHA 12 wejść sprawdzone. Staging zablokowany progiem 40 GiB na D: (19,02 GiB wolne), junctiony bez zmian.
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+ADR 0481 • 77/77 testów w 101,73 s, budgets.log. Bez zmian plików po pytest.
+Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-102-079-s25/audit.py' 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep3-s25\artifacts\codex-podlasie-prep3-s25\cache'
