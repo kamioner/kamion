@@ -7676,3 +7676,6 @@ Lider — `Get-Content artifacts/codex-game-triage21-s25/WYNIKI.md -Encoding utf
 ## 2026-12-15 • podlaskie-071-089 • ADR 0489
 Preflight. 4/12 SHA zgodne w dostępnych wejściach, brak 8 rastrów lokalnie, wspólne junction i 928821248 B wolne na C. Staging wstrzymany. Następnie odczyt BDOT i OSM bez cache.
 `& C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m zipfile -l Data/raw/gugik/bdot10k-2014/2014_GPKG.zip`
+
+Pomiar surowy EPSG:2180. 1330 centroidów BDOT, DK63 2488,515 m i DK66 3287,916 m. Oba kierunki W–S w sieci primary z łącznikami. Dowody audit.log. Następnie
+`& C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
