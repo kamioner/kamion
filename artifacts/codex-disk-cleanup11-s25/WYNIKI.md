@@ -18,8 +18,7 @@ GB = 10⁹ B. Równolegle trwały inne operacje, więc zmiana wolnego miejsca ob
 - Na C pozostawiono codex-podlasie-prep3-s25 wskazywany przez procesy oraz tile-bialystok-dojlidy-stoczni-s25 z prywatnym kaflem. Potwierdzić odbiór i zakończenie procesów.
 - Zachować chronione kafle do odbioru. Ewentualne czyszczenie globalnego uv wymaga rozszerzenia zakresu.
 
-### Niescalone gałęzie ze statusem exit= według main 
-4f6c907e433ab58dd8c4fb0d0f2d5ff31c343aff
+### Niescalone gałęzie ze statusem exit= według main 4f6c907e433ab58dd8c4fb0d0f2d5ff31c343aff
 Liczba 124. Gwiazdka oznacza wpis w rejestrze worktree. Status zakończenia nie przesądza o przyjęciu wyniku.
 - codex-b092-s25 exit=0
 - codex-b092fix-s25 exit=0
