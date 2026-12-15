@@ -7702,3 +7702,6 @@ Następnie: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -Tier High -Cameras
 
 M05 Import i TruckAssetBuilder.BuildBatch zakończone kodem 0
 Następnie: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -Tier High -Cameras chase-hud -Lighting clear
+
+M05 DrivingLab High clear i overcast, cztery kadry kontrolne
+Następnie: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM05
