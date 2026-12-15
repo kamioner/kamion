@@ -127,8 +127,12 @@ def model():
                     window(x,1.84,1.8)
                 box(0,-D-.67,3.38,7,1.45,.19,"999588")
                 box(0,-D-1.32,4.4,7,.065,.08,charcoal)
+                for i in (-1,1):
+                    box(i*3.46,-D-.69,4.4,.065,1.32,.08,charcoal)
+                    for k in range(7):
+                        box(i*3.46,-D-.11-k*.2,3.89,.04,.04,1,charcoal,lod=int(k in (0,6)))
                 for j in range(36):
-                    box(-3.45+.197*j,-D-1.32,3.89,.034,.04,1,charcoal,lod=0)
+                    box(-3.45+.197*j,-D-1.32,3.89,.034,.04,1,charcoal,lod=int(j%5==0))
                 box(0,-D-.09,4.55,1,.2,2.17,glass)
             if idx==4:
                 for x in (-2,2):
@@ -289,7 +293,7 @@ def weather(m):
     pos=node("NewGeometry").outputs["Position"]
     scale=node("VectorMath")
     scale.operation="MULTIPLY"
-    scale.inputs[1].default_value=(3,3,.48) if m==materials[0] else (.67,.67,1)
+    scale.inputs[1].default_value=(3,3,.48) if m.name.startswith(name+"_body") else (.67,.67,1)
     link(pos,scale.inputs[0])
     noise=node("TexNoise")
     noise.inputs["Scale"].default_value=2.8
@@ -306,10 +310,28 @@ def weather(m):
     mul=node("Math")
     mul.operation="MULTIPLY"
     link(ramp(sep.outputs[2],.04,.63,.44,1),mul.inputs[0])
-    link(ramp(noise.outputs[0],.28,.72,.56,1),mul.inputs[1])
+    contrast = .69 if timber or fence or idx in (5,10) else .85
+    if not m.name.startswith(name+"_body"):
+        contrast = .9
+    streaks = ramp(noise.outputs[0],.28,.72,contrast,1)
+    if idx==6 and m.name.startswith(name+"_body"):
+        # Horizontal mortar courses on the masonry barn.
+        courses=node("Math")
+        courses.operation="MULTIPLY"
+        link(sep.outputs[2],courses.inputs[0])
+        courses.inputs[1].default_value=12
+        frac=node("Math")
+        frac.operation="FRACT"
+        link(courses.outputs[0],frac.inputs[0])
+        joint=node("Math")
+        joint.operation="MULTIPLY"
+        link(streaks,joint.inputs[0])
+        link(ramp(frac.outputs[0],.06,.16,1.24,.92),joint.inputs[1])
+        streaks=joint.outputs[0]
+    link(streaks,mul.inputs[1])
     em=node("Emission")
     link(mul.outputs[0],em.inputs[0])
-    if m==materials[1]:
+    if m.name.startswith(name+"_glass"):
         em.inputs[1].default_value=1.15
     link(em.outputs[0],nt.nodes["Material Output"].inputs[0])
 
@@ -402,4 +424,5 @@ def export(ob):
         source_high_triangles=high_tris,materials="original procedural",lod=[name+".glb",name+"_lod1.glb"]))
 
 run()
+
 

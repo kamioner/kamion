@@ -7808,3 +7808,4 @@ codex-gpu-bake-wies-s25 • Zweryfikowano GTX 1070 CUDA, referencje i format GLB
 codex-gpu-bake-wies-s25 • Obejrzano 24 podglądy Cycles LOD1. Poprawić krzyżujące się połacie, stopnie i witryny. Dalej: blender -b --factory-startup -P art-source/world/podlasie/bake.py -- final soce_cherry
 codex-gpu-bake-wies-s25 • Próbny bake CUDA Soce, skorygowano kalenicę i eksport COLOR_0, sprawdzono binarnie. Dalej: blender -b --factory-startup --python-exit-code 1 -P art-source/world/podlasie/bake.py -- final
 codex-gpu-bake-wies-s25 • Seria CUDA 24 GLB, kontrola clear i overcast. Do korekty kontrast zabrudzeń. Dalej: blender -b --factory-startup -P art-source/world/podlasie/bake.py -- final kostka_loggia
+codex-gpu-bake-wies-s25 • Poprawiono maski zużycia i barierki. Ponowny bake, przegląd 24 PNG i kontrola GLB. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-gpu-bake-wies-s25
