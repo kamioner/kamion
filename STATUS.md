@@ -7770,3 +7770,6 @@ Następny krok: Get-Content game/Assets/_Project/UI/Skins/Modules/M13/M13Contrac
 
 M13 · binder i 8 szablonów dysp/list
 Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/SkinM12.cs
+
+M13 · testy PlayMode, adapter ustawień obrazu i pomiar GC
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-13-s25

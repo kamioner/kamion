@@ -40,6 +40,10 @@ namespace Game.UI.Skins.M13
                 new[] { inspect }, valid && Present(reason), stopped);
         }
 
+        public static M13Model DisplayChange(Game.UI.Settings.PcSettingsPanel settings, string choice) =>
+            Dialog("Po anulowaniu wrócą poprzednie ustawienia obrazu.", choice,
+                settings.RevertDisplay, settings.KeepDisplay);
+
         public static M13Model Dialog(string consequence, string choice, Action cancel, Action confirm) =>
             new M13Model("dialog", new[] { Present(consequence) ? consequence : "Brak opisu skutków",
                 Present(choice) ? choice : "Brak wyboru" }, new[] { cancel, confirm },
