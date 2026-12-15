@@ -7675,3 +7675,5 @@ Lider — `Get-Content artifacts/codex-game-triage21-s25/WYNIKI.md -Encoding utf
 
 B-535 · 77f0dc670 po odbiorze fal 19/20. Żółty przewód ma filtr 60/100 ms, pilot i komora 150/200 ms, zwolnienie 300 ms na stopień. Brak czasu transportu. WORKING_VALUE długości ze współrzędnych osi względem sworznia.
 Dalej: Get-Content game/Assets/_Project/Vehicle/Physics/Components/Pneumatics.cs
+B-535 · Zapisano próby bazowe przed zmianą w artifacts/g21-przewod-s25/before-{100,200}.csv. Wszystkie trzy osie mają jednakowy przebieg ciśnienia.
+Dalej: dotnet run --project artifacts/g21-przewod-s25 -- after
