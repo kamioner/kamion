@@ -7704,3 +7704,5 @@ Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/
 podlaskie-089-112 ADR 0504 — Staging prywatny, 12 SHA zgodnych. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-089-112
 
 podlaskie-089-112 ADR 0504 — Graf 15 węzłów i 11 krawędzi, 184 budynki. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-089-112 --check-route
+
+podlaskie-089-112 ADR 0504 — Oś W-S 98071996 i sześć punktów QA. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-089-112 --context --refresh-restrictions
