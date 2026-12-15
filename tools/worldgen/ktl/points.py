@@ -1,7 +1,7 @@
 """KTL2 points v1, raw LE section. Coordinates in metres relative to tile centre.
 
 Header: magic, prototype count, group count, point count. UTF8 names prefixed
-by u16 length. Groups: cell E,N from SW, prototype index, count. Records:
+by u16 length. Groups: signed cell E,N from SW, prototype index, count. Records:
 u64 ID, flags, E/N (4 cm), U (cm above base), yaw (0.0001 rad modulo tau).
 Wide records use signed i32 coordinates in the same units. Tree payload:
 variant, height cm, lean mrad. Sparse overrides are u16-sized JSON objects.
@@ -17,7 +17,7 @@ from pathlib import Path
 from struct import Struct
 
 _HEADER = Struct("<4sHII")
-_GROUP = Struct("<BBHH")
+_GROUP = Struct("<bbHH")
 _ID = Struct("<QB")
 _POS = (Struct("<HHHH"), Struct("<iiiH"))
 _TREE = Struct("<BHh")
@@ -124,7 +124,7 @@ def decode_points(data, *, half_m=1024, base_cm=0):
         return data[offset-size:offset]
 
     magic, count, groups, total = read(_HEADER)
-    if magic != b"PTS1" or groups > total or total > len(data) // 17:
+    if magic != b"PTS1" or groups > total or total > len(data) // (_ID.size + _POS[0].size):
         raise ValueError("invalid point header")
     names = [blob().decode() for _ in range(count)]
     result = {}
