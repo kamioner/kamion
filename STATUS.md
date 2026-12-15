@@ -7696,3 +7696,7 @@ Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/wo
 ### podlaskie-075-126
 Świat context i ograniczenia
 Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-075-126
+
+### podlaskie-075-126
+Eksport trasy i QA GIS
+Dalej: git status --short
