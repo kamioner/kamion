@@ -7775,3 +7775,6 @@ Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -
 
 podlaskie-092-136 • ADR 0477, budżety 75 zaliczonych i 2 pominięte, dwa braki poza rdzeniem
 Następnie: Get-Content artifacts/tile-podlaskie-092-136-s25/WYNIKI.md
+
+podlaskie-092-136 • Raport i dowody skopiowane. Odbiór Win64 oczekuje na uzgodnienie
+Następnie: git diff --stat 3229a9756 tile-podlaskie-092-136-s25
