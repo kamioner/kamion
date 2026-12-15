@@ -7688,3 +7688,5 @@ M02 · Testy PlayMode i próba obrazu bez utrwalania. Walidacja nazw OK. Dalej: 
 M02 · HighOverlays dla KAMION_M02_CAPTURE, Roslyn z atrapami i próby modelu OK. Dalej po slocie: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM02
 
 M02 · GIS 77/77, PlayMode 5/5, brak TRAKT w visual-qa. Korekta kolizji na renderach i GC z HUD. Dalej: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM02
+
+M02 · PlayMode 6/6, GIS 77/77, 16 PNG na tłach High z D105, 0 GC.Alloc w 500 iteracjach HUD z panelem. Brak TRAKT w lokalnym DrivingLab. Slot zwolniony. Lider: git diff codex-ui-02-s25~6 codex-ui-02-s25 -- game/Assets/_Project/UI/Skins
