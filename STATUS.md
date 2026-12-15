@@ -7715,3 +7715,6 @@ Następny krok — & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgp
 
 podlaskie-103-152 • DW653 check-route W–E 54 węzły i E–W 59 węzłów, oba OK
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-152-s25
+
+podlaskie-103-152 • Świat i eksport 2363 m, 1182 punkty, 52 zgłoszenia poza trasą
+Następny krok — & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-103-152 --out artifacts/tile-podlaskie-103-152-s25/route_obstacles.json
