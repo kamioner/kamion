@@ -7756,3 +7756,7 @@ Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd too
 ## podlaskie-084-099 ADR 0545
 Ingest wskazał zatwierdzony indeks offline
 Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-084-099 --offline-index
+
+## podlaskie-084-099 ADR 0545
+Region offline 63,39 s
+Następnie: Get-Content Data/Regions/podlaskie-084-099/roads.graph.json
