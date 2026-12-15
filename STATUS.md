@@ -7684,3 +7684,6 @@ Następnie `Get-Content docs/design/UI-KONTRAKTY.txt`
 
 ## codex-ui-04-s25 · Siedem szablonów M04 i style obu skórek
 Następnie `Get-Content game/Assets/_Project/UI/Skins/SkinCatalog.cs`
+
+## codex-ui-04-s25 · Wiązanie M04, podgląd DesktopHudLayout, licencje i próg ofert
+Następnie `pwsh scripts/unity-slot.ps1 -Status -Pool heavy`
