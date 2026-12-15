@@ -7768,3 +7768,5 @@ D105 M14 · Model czterech ekranów, RouteBookmark i blokada nieznanej wersji. D
 D105 M14 · Binder, kontrakt, 8 UXML i 2 USS. Nazwy i typy 24/24, GIS 77/77. Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/SkinM12.cs
 D105 M14 · 10 przypadków PlayMode, w tym GC jazdy i przechwytywanie warstw. W kolejce heavy.
 Po zajęciu slotu i sprawdzeniu PHONE_RUN: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -Tier High -Lighting clear -Cameras chase-hud
+D105 M14 · SaveCohort wybiera poprzednią kompletną generację. Kadra może porównać koszt przy podpisaniu z saldem DeliveryLedger. Dodany test braku środków i kompletu.
+Po zajęciu slotu i sprawdzeniu PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM14

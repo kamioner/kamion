@@ -23,6 +23,17 @@ namespace Game.UI.Skins.M14
             Message = accept == null && keep == null ? "Brak dostępnej operacji." : "";
         }
 
+        // Pass only previously published headers, never the interrupted generation.
+        public static M14Model FromHeaders(string reason, int? version, Func<bool> retry,
+            string profile, System.Collections.Generic.IEnumerable<SaveCohort.Header> published,
+            Func<SaveCohort, bool> keep)
+        {
+            Func<bool> previous = null;
+            if (keep != null && SaveCohort.TrySelect(profile, published, out var cohort, out _))
+                previous = () => keep(cohort);
+            return SaveError(reason, version, retry, previous);
+        }
+
         public static M14Model SaveError(string reason, int? version, Func<bool> retry, Func<bool> keepPrevious)
         {
             bool pending = !string.IsNullOrWhiteSpace(reason);
@@ -49,9 +60,18 @@ namespace Game.UI.Skins.M14
                 restore == null ? null : () => restore(saved));
         }
 
-        public static M14Model Staff(string candidate, string rateWithUnit, Func<bool> hire)
+        public static M14Model Staff(string candidate, string rateWithUnit, Func<bool> hire,
+            decimal? balancePln = null, decimal? dueOnHirePln = null)
         {
             bool present = !string.IsNullOrWhiteSpace(candidate);
+            // DeliveryLedger.Read().Balance comes through the gameplay host.
+            // Compare only the amount due at signing, never the periodic rate.
+            bool covered = !dueOnHirePln.HasValue || (dueOnHirePln >= 0 && balancePln >= dueOnHirePln);
+            if (present && !covered)
+                return new M14Model("kadra", candidate, rateWithUnit, null)
+                {
+                    Message = balancePln < dueOnHirePln ? "Brak środków na zatrudnienie." : "Nie potwierdzono kosztu zatrudnienia."
+                };
             return new M14Model("kadra", present ? candidate : "Brak kandydatów",
                 present ? rateWithUnit : null, present && !string.IsNullOrWhiteSpace(rateWithUnit) ? hire : null);
         }

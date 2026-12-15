@@ -141,6 +141,16 @@ namespace Game.Tests
         }
 
         [Test]
+        public void MissingCohortAndInsufficientFunds()
+        {
+            using (new M14Binder(root, M14Model.FromHeaders("Błąd", DriveCheckpoint.CurrentVersion,
+                () => true, "alpha", new SaveCohort.Header[0], _ => true)))
+                Assert.False(root.Q<Button>("action-zachowaj-poprzedni").enabledSelf);
+            using (new M14Binder(root, M14Model.Staff("A", "42 zł/h", () => true, 0m, 1m)))
+                Assert.False(root.Q<Button>("action-zatrudnij").enabledSelf);
+        }
+
+        [Test]
         public void EmptyAndProtected()
         {
             bool Unexpected() => throw new System.InvalidOperationException();
