@@ -7684,3 +7684,6 @@ Dalej: Get-Content docs/design/UI-KONTRAKTY.txt
 
 ## codex-ui-03-s25 · Kontrakt, binder i osiem widoków dwóch skórek
 Dalej: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM03
+
+## codex-ui-03-s25 · Testy PlayMode i walidacja nazw 8 UXML
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-03-s25
