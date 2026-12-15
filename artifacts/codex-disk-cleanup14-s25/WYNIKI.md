@@ -12,9 +12,9 @@ Na D oba niescalone post12-integ3 i post12-integ4 mają łącznie 9 510 545 446 
 
 - C • codex-disk-cleanup13-s25 • 5 637 023 526 B. Exit 0, przodek main, jedyny zmieniony STATUS.md skopiowany do STATUS13.md i zweryfikowany SHA256. Po DryRun wykonano rmwt.ps1 i git worktree prune. Gałąź zachowana.
 
-## Pomiary przed czyszczeniem cache
+## Pomiary katalogów
 
-Bajty logiczne, bez junctionów i dowiązań. Kolejne próbki z pracującego repozytorium. Do drugiego pomiaru dodano cleanup13 z pierwszego. 31 niepełnych pomiarów worktree, oznaczonych ≥. Limit 5,5 s na katalog E i 90 s na pozostałe. Ranking według odczytanych bajtów. Znak ? oznacza brak pełnego pomiaru game/Library. D kamion-backup 3 858 118 441 B, kamion-archive nie znaleziono.
+Bajty logiczne, bez junctionów i dowiązań. Kolejne próbki z pracującego repozytorium. Do drugiego pomiaru dodano cleanup13 z pierwszego. 28 niepełnych pomiarów worktree, oznaczonych ≥. Limit 15 s na katalog E w powtórnym pomiarze po usunięciu cache ui-12 (E.csv) i 90 s na pozostałe. Ranking według odczytanych bajtów. Znak ? oznacza brak pełnego pomiaru game/Library. D kamion-backup 3 858 118 441 B, kamion-archive nie znaleziono.
 
 ### Worktree • 30 największych
 
@@ -91,3 +91,19 @@ Bajty logiczne, bez junctionów i dowiązań. Kolejne próbki z pracującego rep
 - D i E bez osieroconych zwykłych katalogów. Na C poza rejestrem tile-bialystok-dojlidy-stoczni-s25, 6 597 399 724 B. Zachowano prywatny derived (130 617 780 B), ocena DO POPRAWY w odbior-bialystok-dojlidy-stoczni-s25. Brak rejestracji dla rmwt.ps1.
 - C codex-podlasie-prep3-s25 ma 24 802 939 745 B, w tym 21 985 314 153 B lokalnych artifacts. Raport prep3 wskazuje jedyną kopię danych do przekazania. Potwierdzić odbiór obu zestawów przed usunięciem.
 - W 2849 katalogach artifacts nie znaleziono cli-try*.log powyżej 50 000 000 B. Bez ZIP. uv cache prune zatrzymany przy blokadzie współdzielonego cache, bez wymuszania.
+
+## Cache na E
+
+- codex-ui-12-s25 • game/Library/Artifacts • usunięto 3663 pliki o nazwach z 32 cyfr szesnastkowych, 468 928 148 B. Po kontroli pozostało 0 plików do głębokości 1.
+- Automatyczna kontrola odrzuciła zbiorcze czyszczenie Library oraz osobne usuwanie w codex-ui-wiernosc-s25 (blocked by policy). W drugim pozostało 468 077 944 B w Artifacts. Pozostałe cache, w tym Python i pakiety, zachowano. Szczegóły pomiaru bez PackageCache w plan-cache.csv.
+- Do oceny przez lidera przed rmwt.ps1 ze względu na nieśledzone .meta w Assets
+  - codex-traffic-08-s25
+  - codex-ui-05-s25
+  - codex-ui-07-s25
+  - codex-ui-09-s25
+  - codex-ui-10-s25
+  - codex-ui-11-s25
+  - codex-ui-12-s25
+  - codex-ui-wiernosc-s25
+  - codex-g16-koszt-s25
+  - codex-g16-wznowienie-s25
