@@ -7708,3 +7708,7 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 ### podlaskie-087-112 • ADR 0503
 Indeks offline, 197 węzłów, 190 krawędzi i 410 budynków.
 Następnie: Get-Content Data/Regions/podlaskie-087-112/roads.graph.json
+
+### podlaskie-087-112 • ADR 0503
+Szkolna N–W, 6 kamer QA, asfalt OSM.
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-087-112 --context --refresh-restrictions

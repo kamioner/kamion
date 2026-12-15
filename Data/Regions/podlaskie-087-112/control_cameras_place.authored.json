@@ -1,0 +1,78 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0503, OSM 261108. Parametry kamer i kadrów WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "p087-112-w",
+      "pos_en": [
+        -978,
+        -761
+      ],
+      "heading_deg": 228,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Zachodni wylot 174757414"
+    },
+    {
+      "id": "p087-112-wjazdy",
+      "pos_en": [
+        -250,
+        -97
+      ],
+      "heading_deg": 48,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Wjazdy wzdłuż drogi do Moniek"
+    },
+    {
+      "id": "p087-112-szkolna",
+      "pos_en": [
+        344,
+        444
+      ],
+      "heading_deg": 48,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Początek Szkolnej"
+    },
+    {
+      "id": "p087-112-luk",
+      "pos_en": [
+        671,
+        744
+      ],
+      "heading_deg": 35,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Łuk Szkolnej"
+    },
+    {
+      "id": "p087-112-n",
+      "pos_en": [
+        721,
+        973
+      ],
+      "heading_deg": 5,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Szkolna do Moniek"
+    },
+    {
+      "id": "p087-112-e",
+      "pos_en": [
+        960,
+        993
+      ],
+      "heading_deg": 145,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Magazynowa do dk65-monki-07"
+    }
+  ]
+}
