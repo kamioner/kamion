@@ -7684,3 +7684,5 @@ AI-06 Zależności 01–05 obecne, budżety GIS 77/77. Dalej: Get-Content game/A
 AI-06 Siły, skręt i rzut obrysu TrafficBody. Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/TrafficFixture.cs
 
 AI-06 Próba łuku w izolowanej scenie PhysX. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-06-s25 po PHONE_RUN
+
+AI-06 TrafficBodyTests PASS 2,0500 m w obu próbach, PlayMode 33 błędy poza kartą, slot zwolniony. Dalej: Get-Content artifacts/codex-traffic-06-s25/WYNIKI.md
