@@ -7780,3 +7780,5 @@ Lider: git diff 07668c261..codex-g23-cena-s25
 ### ADR 0479 Augustów
 Preflight prep3 12/12 SHA OK, rejestr i pin 2025 obecne. Derived wspólne, używam prywatnej kopii projektu pod artifacts.
 Dalej: Get-Content scripts/stage-podlasie.ps1
+Staging prywatny artifacts/tile-podlaskie-091-137-s25/private, 12 SHA. Offline region 72,26 s, 383 węzły / 414 krawędzi / 847 budynków.
+Dalej: Get-Content Data/Regions/podlaskie-091-137/region.yaml
