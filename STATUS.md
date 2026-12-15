@@ -7712,3 +7712,6 @@ Następnie: Get-Content Data/Regions/podlaskie-086-058/terrain.json
 
 ## ADR 0521 Drohiczyn — DK62 W-E do QA, nacisk 8 t wg OSM, cztery kamery
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-086-058-s25
+
+## ADR 0521 Drohiczyn — 6 kierunków połączonych, pytest 75 OK i 2 pominięte
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-086-058-s25
