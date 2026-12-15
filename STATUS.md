@@ -7767,3 +7767,6 @@ Fala 23 · 30 rozłącznych ścieżek, 62 dokumenty porównawcze, 11 zgodnych ko
 
 B-333 · FuelStation łączy B-310 i B-322 dla kursu Driving. Bez zmian scen.
 Dalej: Get-Content game/Assets/_Project/Gameplay/DeliveryLedger.cs
+
+B-333 · 5 prób PlayMode, granica 3-4-5, ponowienie i saldo.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g16-stacja-s25
