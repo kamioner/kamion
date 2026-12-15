@@ -233,8 +233,9 @@ namespace Game.Tests
             if (string.IsNullOrEmpty(dir)) yield break;
             Directory.CreateDirectory(dir);
             // DrivingLab's art prefab is not shipped in every checkout.
-            var truck = GrayboxTractorBuilder.Build(VehicleDataAsset.LoadDefault(), owner.transform,
+            var truck = GrayboxTractorBuilder.Build(VehicleDataAsset.LoadDefault(), null,
                 GrayboxMaterials.CreateRuntime());
+            truck.transform.SetParent(owner.transform);
             truck.enabled = false;
             truck.GetComponent<Rigidbody>().isKinematic = true;
             var light = new GameObject("Studio").AddComponent<Light>();
@@ -243,6 +244,8 @@ namespace Game.Tests
             light.transform.rotation = Quaternion.Euler(40, -110, 0);
             var nav = Game.UI.Navigation.NavigationService.Install(owner, truck.transform,
                 truck.GetComponent<Rigidbody>(), null, "bialystok-industrial-c");
+            // Let URP finish initial material setup before the single-shot camera render.
+            for (int i = 0; i < 15; i++) yield return null;
             var layer = RenderTexture.GetTemporary(1920, 1080, 24, RenderTextureFormat.ARGB32);
             settings.targetTexture = layer;
             // WORKING_VALUE fixtures for visual QA only.

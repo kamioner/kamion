@@ -7774,3 +7774,5 @@ M15 · GIS 77/77, PlayMode 9/9, GC.Alloc 0/500. Po obejrzeniu PNG poprawione naz
 Następnie pod zajętym heavy po kontroli PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM15
 M15 · Próba z DrivingLab 8/9, brakuje prefabu TRAKT. Test miniatury używa GrayboxTractorBuilder i Station.
 Następnie pod heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM15
+M15 · Poprawiono argument TractorDimensions. 9/9, kadr pierwszej kamery wymaga rozgrzewki. Zmniejszono przerwę między przyciskami dla HUD.
+Następnie pod heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM15
