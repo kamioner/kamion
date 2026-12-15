@@ -7657,3 +7657,7 @@ Następnie: uv run --no-project python artifacts/codex-podlasie-produkty-s25/sto
 ### Magazyn – 137 odbiorów
 Nowa rewizja 120-107 ma już własny exit=0, zachować osobno. Lista 18:07 w dowodach.
 Następnie: uv run --no-project python artifacts/codex-podlasie-produkty-s25/store.py (Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts/codex-podlasie-produkty-s25/list1807.txt') remove
+
+### Magazyn – 150 odbiorów
+Migracja magazynu na F przez junction w czasie kopiowania 101-102, wymagane ponowienie SHA. Lista 21:01.
+Następnie: uv run --no-project python artifacts/codex-podlasie-produkty-s25/store.py (Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts/codex-podlasie-produkty-s25/list2101.txt') remove
