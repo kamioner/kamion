@@ -126,5 +126,155 @@ namespace TileLab
                 indices[i + 2] = c;
             }
         }
+
+        // Subtract a convex ground-level segment, including both ditches.
+        // Clockwise in E/N. Bridge spans must be excluded by the graph adapter.
+        public struct Footprint
+        {
+            public Vector3 left0, left1, right1, right0;
+
+            public static Footprint From(NativeArray<Vertex> vertices, int segment)
+            {
+                int i = segment * Columns;
+                return new Footprint
+                {
+                    left0 = vertices[i].position,
+                    left1 = vertices[i + Columns].position,
+                    right1 = vertices[i + 2 * Columns - 1].position,
+                    right0 = vertices[i + Columns - 1].position
+                };
+            }
+
+            // Reject folded profiles before using either mesh, e.g. on tight bends.
+            public bool Valid =>
+                Area(left0, left1, right1) > 0 && Area(left1, right1, right0) > 0 &&
+                Area(right1, right0, left0) > 0 && Area(right0, left0, left1) > 0;
+
+            bool Outside(Vector3 a, Vector3 b) =>
+                Area(a, b, left0) <= 0 && Area(a, b, left1) <= 0 &&
+                Area(a, b, right0) <= 0 && Area(a, b, right1) <= 0;
+
+            static bool Outside(Triangle t, Vector3 a, Vector3 b) =>
+                Area(a, b, t.a) <= 0 && Area(a, b, t.b) <= 0 && Area(a, b, t.c) <= 0;
+
+            // Upward-wound terrain. A separating axis avoids fragmenting near misses.
+            bool Overlaps(Triangle t) =>
+                !Outside(t.a, t.b) && !Outside(t.b, t.c) && !Outside(t.c, t.a) &&
+                !Outside(t, left0, left1) && !Outside(t, left1, right1) &&
+                !Outside(t, right1, right0) && !Outside(t, right0, left0);
+
+            // Only the inside polygon advances to the next half-plane. A triangle
+            // clipped by four lines has at most seven corners.
+            static void Split(ref FixedList128Bytes<Vector3> poly, Vector3 a, Vector3 b,
+                NativeList<Triangle> output)
+            {
+                if (poly.Length < 3) return;
+                FixedList128Bytes<Vector3> inside = default, outside = default;
+                Vector3 p = poly[poly.Length - 1];
+                float dp = Area(a, b, p);
+                for (int i = 0; i < poly.Length; i++)
+                {
+                    Vector3 q = poly[i];
+                    float dq = Area(a, b, q);
+                    if ((dp < 0 && dq > 0) || (dp > 0 && dq < 0))
+                    {
+                        // Same operation order on both sides of a shared terrain edge.
+                        Vector3 hit = dp < 0 ? p + (q - p) * (dp / (dp - dq))
+                                            : q + (p - q) * (dq / (dq - dp));
+                        inside.Add(hit);
+                        outside.Add(hit);
+                    }
+                    if (dq >= 0) inside.Add(q);
+                    if (dq <= 0) outside.Add(q);
+                    p = q;
+                    dp = dq;
+                }
+                for (int i = 2; i < outside.Length; i++)
+                    if (Area(outside[0], outside[i - 1], outside[i]) > 0)
+                        output.Add(new Triangle(outside[0], outside[i - 1], outside[i]));
+                poly = inside;
+            }
+
+            public void Subtract(Triangle t, NativeList<Triangle> output)
+            {
+                if (!Overlaps(t))
+                {
+                    output.Add(t);
+                    return;
+                }
+                FixedList128Bytes<Vector3> poly = default;
+                poly.Add(t.a);
+                poly.Add(t.b);
+                poly.Add(t.c);
+                Split(ref poly, left0, left1, output);
+                Split(ref poly, right1, right0, output);
+                Split(ref poly, left1, right1, output);
+                Split(ref poly, right0, left0, output);
+            }
+
+            static void Join(ref Vector3 p, Vector3 a, Vector3 b)
+            {
+                // WORKING_VALUE: 1 mm tolerance for float intersections in tile space.
+                const float epsilon = 0.001f;
+                Vector3 d = b - a;
+                float length2 = d.x * d.x + d.z * d.z;
+                if (length2 == 0) return;
+                float u = Mathf.Clamp01(((p.x - a.x) * d.x + (p.z - a.z) * d.z) / length2);
+                Vector3 hit = a + d * u;
+                float x = hit.x - p.x, z = hit.z - p.z;
+                if (x * x + z * z <= epsilon * epsilon) p.y = hit.y;
+            }
+
+            public void JoinRims(ref Vector3 p)
+            {
+                Join(ref p, left0, left1);
+                Join(ref p, right0, right1);
+            }
+        }
+
+        // One job per terrain batch in the road corridor. CSR offsets delimit the
+        // spatially filtered, ID-sorted candidate list for each source triangle.
+        // Include touching segments for rim joins. Caller owns both reusable lists.
+        [BurstCompile(FloatMode = FloatMode.Strict)]
+        public struct CutTerrain : IJob
+        {
+            [ReadOnly] public NativeArray<Triangle> terrain;
+            [ReadOnly] public NativeArray<Footprint> footprints;
+            [ReadOnly] public NativeArray<int> offsets, candidates;
+            public NativeList<Triangle> result, scratch;
+
+            public void Execute()
+            {
+                result.Clear();
+                for (int i = 0; i < terrain.Length; i++)
+                {
+                    int start = result.Length;
+                    result.Add(terrain[i]);
+                    int first = offsets[i], end = offsets[i + 1];
+                    for (int j = first; j < end && result.Length > start; j++)
+                    {
+                        Footprint f = footprints[candidates[j]];
+                        scratch.Clear();
+                        for (int k = start; k < result.Length; k++)
+                            f.Subtract(result[k], scratch);
+                        result.ResizeUninitialized(start);
+                        result.AddRange(scratch.AsArray());
+                    }
+                    // Adjust heights only after all cuts, never on a plane extension.
+                    for (int k = start; k < result.Length; k++)
+                    {
+                        Triangle t = result[k];
+                        for (int j = first; j < end; j++)
+                        {
+                            Footprint f = footprints[candidates[j]];
+                            f.JoinRims(ref t.a);
+                            f.JoinRims(ref t.b);
+                            f.JoinRims(ref t.c);
+                        }
+                        result[k] = t;
+                    }
+                }
+            }
+        }
     }
 }
