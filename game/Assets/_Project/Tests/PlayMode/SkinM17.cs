@@ -248,7 +248,7 @@ namespace Game.Tests
                     panel?.Dispose();
                     SkinCatalog.Select(id, false);
                     panel = new M17Binder(root, page);
-                    if (page.Page == M17Model.Plan) Submit("action-dodaj-wizyte");;
+                    if (page.Page == M17Model.Plan) Submit("action-dodaj-wizyte");
                     var old = RenderTexture.active;
                     RenderTexture.active = layer;
                     GL.Clear(true, true, Color.clear);

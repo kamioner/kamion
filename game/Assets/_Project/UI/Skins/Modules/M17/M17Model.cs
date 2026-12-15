@@ -16,10 +16,13 @@ namespace Game.UI.Skins.M17
             public readonly string Id, Name;
             internal readonly string[] Values;
             internal readonly bool Available;
-            internal Entry(string id, string name, bool available, params string[] values)
+            internal readonly string Page;
+
+            Entry(string page, string id, string name, bool available, params string[] values)
             {
                 if (string.IsNullOrWhiteSpace(id) || string.IsNullOrWhiteSpace(name))
                     throw new ArgumentException("Missing station or branch");
+                Page = page;
                 Id = id;
                 Name = name;
                 Values = values;
@@ -28,22 +31,23 @@ namespace Game.UI.Skins.M17
 
             // DockModes.TryResolve / host's pickup catalog
             public static Entry Visit(string placeId, string name, bool chilled) =>
-                new(placeId, name, true, name, "", chilled ? "Wymagana" : "Cysterna do mleka");
+                new(Plan, placeId, name, true, name, "", chilled ? "Wymagana" : "Cysterna do mleka");
 
             // SideBay.CanLoad
             public static Entry Ramp(string id, string name, bool left, bool canLoad) =>
-                new(id, name, canLoad, left ? "Lewa" : "Prawa", canLoad ? "Zestaw w obrysie" : "Sprawdź pozycję i dostęp");
+                new(Bay, id, name, canLoad, left ? "Lewa" : "Prawa", canLoad ? "Zestaw w obrysie" : "Sprawdź pozycję i dostęp");
 
             // StraightExit.IsClear and FuelQuote.Calculate for a full tank
             public static Entry Parking(string id, string name, bool clear, bool? left, decimal? maximum) =>
-                new(id, name, clear && (!left.HasValue || maximum >= 0),
+                new(Stop, id, name, clear && (!left.HasValue || maximum >= 0),
                     clear ? "Wolny na wprost" : "Zablokowany",
                     left.HasValue ? (left.Value ? "Lewa" : "Prawa") : "Tylko postój",
-                    !left.HasValue ? "—" : maximum?.ToString("N2", CultureInfo.GetCultureInfo("pl-PL")) + (maximum.HasValue ? " zł" : "Brak ceny"));
+                    !left.HasValue ? "—" : maximum.HasValue
+                        ? maximum.Value.ToString("N2", CultureInfo.GetCultureInfo("pl-PL")) + " zł" : "Brak ceny");
 
             // CompanyDirectory gate, simulation dates supplied by host, BackhaulIndex.Find
             public static Entry Branch(string id, string name, string dates, bool hasReturn) =>
-                new(id, name, hasReturn, name, string.IsNullOrWhiteSpace(dates) ? "Brak wizyt" : dates);
+                new(Client, id, name, hasReturn, name, string.IsNullOrWhiteSpace(dates) ? "Brak wizyt" : dates);
         }
 
         public string Page { get; }
@@ -63,6 +67,8 @@ namespace Game.UI.Skins.M17
         {
             Page = page;
             entries = options.ToArray();
+            if (entries.Any(e => e == null || e.Page != page))
+                throw new ArgumentException("Entry does not match screen", nameof(options));
             if (entries.Select(e => e.Id).Distinct().Count() != entries.Length)
                 throw new ArgumentException("Duplicate station or branch");
             this.submit = submit;

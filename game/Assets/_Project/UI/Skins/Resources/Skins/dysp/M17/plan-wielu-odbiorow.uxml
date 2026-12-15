@@ -8,7 +8,9 @@
         </ui:VisualElement>
         <ui:VisualElement class="field">
             <ui:Label class="caption" text="Kolejność" />
-            <ui:Label class="value" name="data-kolejnosc" enable-rich-text="false" />
+            <ui:ScrollView class="history grow">
+                <ui:Label class="value" name="data-kolejnosc" enable-rich-text="false" />
+            </ui:ScrollView>
         </ui:VisualElement>
         <ui:VisualElement class="field">
             <ui:Label class="caption" text="Chłodnia" />

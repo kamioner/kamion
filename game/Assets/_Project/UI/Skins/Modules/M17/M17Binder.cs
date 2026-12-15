@@ -46,7 +46,12 @@ namespace Game.UI.Skins.M17
             Refresh();
             host.Add(root);
             if (driving) root.style.display = DisplayStyle.None;
-            else if (restore) (focus is Button && !string.IsNullOrEmpty(focus.name) ? root.Q<Button>(focus.name) ?? Default() : Default()).Focus();
+            else if (restore)
+            {
+                var previous = focus is Button && !string.IsNullOrEmpty(focus.name)
+                    ? root.Q<Button>(focus.name) : null;
+                (previous ?? Default()).Focus();
+            }
         }
 
         Button Default() => cycle.enabledSelf ? cycle : add?.enabledSelf == true ? add : submit;
@@ -72,7 +77,8 @@ namespace Game.UI.Skins.M17
                 root.Q<Label>(fields[i]).text = entry == null ? (i == 0 ? "Brak danych" : "—") :
                     fields[i] == "data-kolejnosc" ? model.Order : entry.Values[i];
             cycle.SetEnabled(model.CanCycle);
-            if (model.Page != M17Model.Client)
+            if (model.Page == M17Model.Plan) cycle.text = "Następne stanowisko   ›";
+            else if (model.Page != M17Model.Client)
                 cycle.text = entry == null ? "Brak stanowisk" : model.CanCycle ? entry.Name + "   ›" : entry.Name;
             else cycle.text = "Filtruj według oddziału   ›";
             add?.SetEnabled(model.CanAdd);
@@ -98,4 +104,3 @@ namespace Game.UI.Skins.M17
         }
     }
 }
-

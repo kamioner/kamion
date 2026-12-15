@@ -7,7 +7,9 @@
         </ui:VisualElement>
         <ui:VisualElement class="field">
             <ui:Label class="caption" text="Daty wizyt" />
-            <ui:Label class="value" name="data-daty-wizyt" enable-rich-text="false" />
+            <ui:ScrollView class="history grow">
+                <ui:Label class="value" name="data-daty-wizyt" enable-rich-text="false" />
+            </ui:ScrollView>
         </ui:VisualElement>
         <ui:Button name="action-filtruj" text="Filtruj" />
         <ui:Button name="action-pokaz-powrot" text="Pokaż powrót" class="primary" />

@@ -1,4 +1,5 @@
 .sheet.m17 {
+    height: auto;
     width: 550px;
     max-width: 92%;
     margin-left: 48px;
@@ -15,3 +16,4 @@
 .m17 Button.primary { background-color: var(--accent); color: var(--on-accent); -unity-font-style: bold; }
 .m17 Button:hover, .m17 Button:focus { border-color: var(--ink); }
 .m17 Button:disabled { background-color: var(--row); color: var(--muted); opacity: 1; }
+.m17 .history { max-height: 208px; }
