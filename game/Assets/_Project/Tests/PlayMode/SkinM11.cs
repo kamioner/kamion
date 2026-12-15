@@ -153,6 +153,32 @@ namespace Game.Tests
             GcAllocCounter.AssertZero(update, update);
         }
 
+        [UnityTest]
+        public IEnumerator MovingRig()
+        {
+            Object.DontDestroyOnLoad(owner);
+            yield return UnityEngine.SceneManagement.SceneManager.LoadSceneAsync("DrivingLab");
+            var lab = Object.FindAnyObjectByType<DrivingLabBootstrap>();
+            Assert.NotNull(lab);
+            var model = new M11Model("rampa");
+            using var binder = new M11Binder(host, model, null);
+            // WORKING_VALUE: initial speed for a short rolling test, preformatted dashboard strings.
+            Vector3 velocity = lab.vehicle.transform.forward * 3f;
+            lab.vehicle.Body.linearVelocity = velocity;
+            lab.trailer.Body.linearVelocity = velocity;
+            Action update = () =>
+            {
+                for (int i = 0; i < 500; i++)
+                    model.Ramp("0°", (i & 1) == 0 ? "2 m" : "1 m", false, "Koryguj", null, null);
+            };
+            update();
+            yield return new WaitForFixedUpdate();
+            float speed = lab.vehicle.Body.linearVelocity.magnitude;
+            Assert.Greater(speed, 0f);
+            GcAllocCounter.AssertZero(update, update);
+            Debug.Log($"M11 DrivingLab {speed:F2} m/s, 500 updates, GC.Alloc = 0");
+        }
+
         // Optional QA fixture. Inputs are High chase-hud captures from visual-qa.
         [UnityTest]
         public IEnumerator Overlay()
