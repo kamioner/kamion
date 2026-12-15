@@ -7692,3 +7692,7 @@ Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytes
 ## podlaskie-111-113
 QA 75 passed, 2 skipped, trasa bez przeszkód.
 Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-111-113-s25/audit.log
+
+## podlaskie-111-113
+ADR 0497, sześć portali, odbiór playera oczekuje.
+Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-111-113,podlaskie-111-114
