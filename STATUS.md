@@ -7677,3 +7677,4 @@ tile-podlaskie-111-114-s25 — Region offline 574 węzły 682 krawędzie 2210 bu
 tile-podlaskie-111-114-s25 — DK19 W-N, punkty QA i test obu kierunków. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-111-114-s25
 tile-podlaskie-111-114-s25 — Świat i eksport 510 punktów, testy 75 OK 2 pominięte. Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-111-114
 tile-podlaskie-111-114-s25 — ADR 0496, pomiary GIS, przegląd orto i doków. Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+tile-podlaskie-111-114-s25 — Raport WYNIKI.md i SHA w artifacts, odbiór playera oczekuje. Dalej: git diff --stat 249ed2958 HEAD
