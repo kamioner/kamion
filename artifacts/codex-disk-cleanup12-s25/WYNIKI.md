@@ -94,3 +94,7 @@ Kopia lokalnego STATUS.md poprzedniego sprzątania w STATUS11.md. Prune z --expi
 
 Pozostawiono tile-bialystok-dojlidy-stoczni-s25 (6 597 399 724 B, exit=0, brak wpisu Git). Prywatny Data/raw/derived bez junction, brak potwierdzenia odbioru. Na D i E brak osieroconych zwykłych katalogów w kontroli.
 
+
+## Cache
+
+- codex-ui-10-s25 usunięto 559973660 B z game/Library (Artifacts, Bee, ShaderCache, BurstCache, ScriptAssemblies).
