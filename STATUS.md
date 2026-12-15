@@ -7669,3 +7669,6 @@ Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B too
 
 podlaskie-075-125 ADR 0493 — DW665 32 węzły w obu kierunkach, 8 kamer, 5 punktów QA
 Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B tools/worldgen/roads/build_world.py --region podlaskie-075-125 --context --refresh-restrictions (po Acquire heavy)
+
+podlaskie-075-125 ADR 0493 — Budowa świata DW665 i eksport
+Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B tools/worldgen/qa/edge_closures_check.py podlaskie-075-125
