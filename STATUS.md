@@ -7703,3 +7703,6 @@ Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/
 
 podlaskie-091-060 ADR 0502 — Staging prywatny, 12 plików po SHA, brak luk rastrów
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-091-060 --offline-index
+
+podlaskie-091-060 ADR 0502 — Graf 5 węzłów i 4 krawędzie, NMT 2025, 3 kadry QA
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-091-060 --check-route
