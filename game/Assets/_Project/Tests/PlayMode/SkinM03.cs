@@ -13,6 +13,74 @@ namespace Game.Tests
 {
     public sealed class SkinM03
     {
+        // Opt-in preview. The backplate is a High PC visual-qa frame from this checkout.
+        [UnityTest]
+        public IEnumerator PreviewOnDrivingLab()
+        {
+            string dir = System.Environment.GetEnvironmentVariable("KAMION_M03_PREVIEW");
+            if (string.IsNullOrEmpty(dir)) yield break;
+            string original = SkinCatalog.Current.Info.id;
+            var panel = ScriptableObject.CreateInstance<PanelSettings>();
+            panel.themeStyleSheet = Resources.Load<ThemeStyleSheet>("Skins/Runtime");
+            var target = RenderTexture.GetTemporary(1920, 1080, 24);
+            panel.targetTexture = target;
+            var go = new GameObject("M03Preview");
+            var background = new Texture2D(2, 2);
+            var shot = new Texture2D(1920, 1080, TextureFormat.RGB24, false);
+            using var actions = new DrivingActions();
+            try
+            {
+                go.SetActive(false);
+                var doc = go.AddComponent<UIDocument>();
+                doc.panelSettings = panel;
+                go.SetActive(true);
+                yield return null;
+                var host = doc.rootVisualElement;
+                var model = new M03Model
+                {
+                    Audio = new PcVolumeSettings(),
+                    Camera = ControlSettings.Defaults(),
+                    Bindings = new InputBindingsStore { Tuning = new PadUserTuning { StickExponent = PadUserTuning.ExponentMin } },
+                    Actions = actions
+                };
+                foreach (var weather in new[] { "clear", "overcast" })
+                {
+                    Assert.True(background.LoadImage(System.IO.File.ReadAllBytes($"{dir}/przed-{weather}/chase-hud.png")));
+                    host.style.backgroundImage = new StyleBackground(background);
+                    host.MarkDirtyRepaint();
+                    foreach (var skin in new[] { "dysp", "list" })
+                    {
+                        SkinCatalog.Select(skin, false);
+                        foreach (var page in new[] { "dzwiek", "sterowanie", "przypisania", "kierownica" })
+                        {
+                            using var binder = new M03Binder(host, model, page, null);
+                            for (int i = 0; i < 12; i++) yield return null;
+                            var old = RenderTexture.active;
+                            try
+                            {
+                                RenderTexture.active = target;
+                                shot.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
+                                shot.Apply();
+                            }
+                            finally { RenderTexture.active = old; }
+                            System.IO.File.WriteAllBytes($"{dir}/{skin}-{page}-{weather}.png", shot.EncodeToPNG());
+                        }
+                    }
+                }
+            }
+            finally
+            {
+                SkinCatalog.Select(original, false);
+                go.SetActive(false);
+                panel.targetTexture = null;
+                RenderTexture.ReleaseTemporary(target);
+                Object.Destroy(background);
+                Object.Destroy(shot);
+                Object.Destroy(go);
+                Object.Destroy(panel);
+            }
+        }
+
         [TestCase("dzwiek", "action-reguluj")]
         [TestCase("sterowanie", "action-zmien-czulosc")]
         [TestCase("przypisania", "action-przypisz")]
@@ -122,3 +190,4 @@ namespace Game.Tests
         }
     }
 }
+

@@ -7687,3 +7687,6 @@ Dalej: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM03
 
 ## codex-ui-03-s25 · Testy PlayMode i walidacja nazw 8 UXML
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-03-s25
+
+## codex-ui-03-s25 · Podgląd paneli na kadrach High, GIS 77 z 77
+Dalej: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM03
