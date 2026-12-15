@@ -7773,3 +7773,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 B-604 | GIS 77/77. Następnie po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g23-kwity-s25
 try { pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 } finally { pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner g23-kwity-s25 }
+
+B-604 | EditMode 4/4 B-604, 2275/2465 zaliczonych, 189 pominiętych, 1 błąd TrailerAxleSyncTests. Slot zwolniony. 11 nowych .meta Unity poza commitem.
+Lider: git diff 160a35527..codex-g23-kwity-s25 -- game/Assets/_Project
