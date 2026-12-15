@@ -224,7 +224,9 @@ def _resample(pts: list[list[float]], maxspeed: list[float]):
 def _require_unique_ids(specs, kind: str) -> None:
     first_index = {}
     for index, spec in enumerate(specs):
-        id_ = spec["id"]
+        id_ = spec.get("id")
+        if not isinstance(id_, str) or not id_.strip():
+            raise ValueError(f"{kind}s[{index}].id must be a non-blank string")
         if id_ in first_index:
             raise ValueError(f"duplicate {kind} ID {id_!r} at {kind}s[{first_index[id_]}] and {kind}s[{index}]")
         first_index[id_] = index

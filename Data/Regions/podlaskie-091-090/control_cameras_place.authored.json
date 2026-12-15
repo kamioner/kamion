@@ -1,0 +1,102 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108, EPSG:2180. QA framing WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "south_0",
+      "pos_en": [
+        -150.342,
+        -1013.465
+      ],
+      "heading_deg": 173,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 99432443"
+    },
+    {
+      "id": "south_180",
+      "pos_en": [
+        -150.342,
+        -1013.465
+      ],
+      "heading_deg": 353,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 99432443"
+    },
+    {
+      "id": "branska_0",
+      "pos_en": [
+        -292.546,
+        84.722
+      ],
+      "heading_deg": 19,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 703409983"
+    },
+    {
+      "id": "branska_180",
+      "pos_en": [
+        -292.546,
+        84.722
+      ],
+      "heading_deg": 199,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 703409983"
+    },
+    {
+      "id": "sikorskiego_0",
+      "pos_en": [
+        -82.739,
+        19.051
+      ],
+      "heading_deg": 72,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 267796235"
+    },
+    {
+      "id": "sikorskiego_180",
+      "pos_en": [
+        -82.739,
+        19.051
+      ],
+      "heading_deg": 252,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 267796235"
+    },
+    {
+      "id": "east_0",
+      "pos_en": [
+        1002.595,
+        827.204
+      ],
+      "heading_deg": 44,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 267796264"
+    },
+    {
+      "id": "east_180",
+      "pos_en": [
+        1002.595,
+        827.204
+      ],
+      "heading_deg": 224,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 267796264"
+    }
+  ]
+}

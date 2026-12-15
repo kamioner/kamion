@@ -141,3 +141,13 @@ def test_build_requires_unique_link_ids_before_tile_filtering(tmp_path, monkeypa
     rows[0]["id"] = rows[1]["id"] = "a"
     with pytest.raises(ValueError, match=r"duplicate link ID 'a'.*links\[0\].*links\[1\]"):
         build()
+
+
+@pytest.mark.parametrize("fields", [{}, {"id": None}, {"id": ""}, {"id": "  "}, {"id": 7}])
+def test_build_rejects_invalid_link_id_before_tile_filtering(tmp_path, monkeypatch, fields):
+    monkeypatch.setattr(RL.TG, "load_tiles", lambda regions: [])
+    src = tmp_path / "route_links.yaml"
+    rows = [{"id": "a", "tile": "west"}, {"tile": "east", **fields}]
+    src.write_text(RL.yaml.safe_dump({"links": rows}), encoding="utf-8")
+    with pytest.raises(ValueError, match=r"links\[1\]\.id"):
+        RL.build(src, tmp_path)
