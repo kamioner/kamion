@@ -7751,3 +7751,6 @@ Następny krok — Get-Content artifacts/codex-game-triage22-s25/WYNIKI.md
 
 ### podlaskie-092-137 • ADR 0476, staging offline 12 SHA, prywatne katalogi
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-092-137
+
+### podlaskie-092-137 • build_region offline 54,74 s, ingest wskazał indeks
+Następnie: Get-Content Data/Regions/podlaskie-092-137/roads.graph.json -TotalCount 30
