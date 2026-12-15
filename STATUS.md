@@ -7718,3 +7718,6 @@ Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-
 
 podlaskie-103-152 • Świat i eksport 2363 m, 1182 punkty, 52 zgłoszenia poza trasą
 Następny krok — & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-103-152 --out artifacts/tile-podlaskie-103-152-s25/route_obstacles.json
+
+podlaskie-103-152 • Kontrola W–E kolizja krawężnika na 576–588 m, wybrano E–W bez kolizji
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-152-s25
