@@ -7727,3 +7727,6 @@ Dalej: $rid='podlaskie-093-061'; Get-Content artifacts/tile-podlaskie-093-061-s2
 
 podlaskie-093-061 ADR 0501 — QA GIS i szew S, player oczekuje na uzgodnienie
 Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-093-061-s25/WYNIKI.md'
+
+AI-08 | TrafficBay korzysta z B-335 i B-309. Rezerwacja, anulowanie, wjazd i wyjazd. Wszystkie zależności obecne.
+Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/TrafficColumnTests.cs
