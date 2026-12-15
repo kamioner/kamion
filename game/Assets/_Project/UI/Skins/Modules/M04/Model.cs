@@ -65,7 +65,10 @@ namespace Game.UI.Skins.M04
         public void Reset()
         {
             Windows = ControlSettings.Defaults().mirrorInsets;
-            Draft = HudPrefsData.Defaults;
+            var defaults = HudPrefsData.Defaults;
+            defaults.Detail = Draft.Detail;
+            defaults.Cab = Draft.Cab;
+            Draft = defaults;
         }
 
         static void Save(HudPrefsData draft, bool windows)

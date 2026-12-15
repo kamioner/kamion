@@ -138,6 +138,7 @@ namespace Game.UI.Skins.M04
             var offers = Get<Button>("action-pokaz-oferty");
             offers.SetEnabled(false);
             status.text = "Brak klientów.";
+            if (model.Clients.Count == 0) model.SelectedId = null;
             void Select(Client client, Button button)
             {
                 model.SelectedId = client.Id;

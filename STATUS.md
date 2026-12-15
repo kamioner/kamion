@@ -7690,3 +7690,6 @@ Następnie `pwsh scripts/unity-slot.ps1 -Status -Pool heavy`
 
 ## codex-ui-04-s25 · Testy PlayMode M04 z księgą dostaw i pomiarem GC
 Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-04-s25`
+
+## codex-ui-04-s25 · PlayMode 6 z 6, nazwy 8 z 8, korekta listy i metadanych po imporcie
+Następnie `pwsh scripts/test.ps1 -Platform PlayMode -Filter Game.Tests.SkinM04`
