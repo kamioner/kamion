@@ -7818,3 +7818,6 @@ R318. Odtworzono B-1031–1034 na czterech plikach, wyniki w pomiar.txt.
 Następnie: Get-Content tests/gis/test_world_roads.py -Head 68
 R318. Izolacja 7/7 ścieżek prywatnych. Raport i dowody gotowe.
 Następnie: Get-Content artifacts/codex-backlog-r318-s25/WYNIKI.md
+
+B-1032. Test przed poprawką wykazał 5 błędów przy 44 zaliczonych przypadkach.
+Następnie po zmianie walidatora: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_route_links_paths.py
