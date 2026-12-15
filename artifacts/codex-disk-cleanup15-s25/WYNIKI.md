@@ -23,3 +23,46 @@ prep3 zostaje do przekazania jedynej kopii danych. D ma dwa niescalone post12 i 
 - C codex-g23-dojazd-s25 • 8130294753 B • kopie SHA256 w saved/codex-g23-dojazd-s25 – 11 plików
 - C codex-g23-hamowanie-s25 • 7964552684 B • kopie SHA256 w saved/codex-g23-hamowanie-s25 – 11 plików
 - C codex-g23-klient-s25 • 8130492131 B • kopie SHA256 w saved/codex-g23-klient-s25 – 11 plików
+
+## D i archiwa, bajty
+D:/kamion-archive exists=False B=0
+D:/kamion-backup exists=True B=3858118441
+D:/kamion-wt/codex-post12-integ3-s25 exists=True B=4751441118
+D:/kamion-wt/codex-post12-integ4-s25 exists=True B=4759104328
+
+## 30 największych katalogów artifacts według rozmiaru logicznego
+
+Bez junctionów, build11-s25, build12-s25, record i codex-redo-runner-s25. Brak cli-try*.log powyżej 50 MB w skanowanym zakresie. uv cache prune przerwane po 300 s przez blokadę, bez --force.
+
+- produkty-podlasie • 126702563081 B
+- regen-wave-20-s25 • 14523318211 B
+- regen-wave-19-s25 • 13879171996 B
+- codex-podlasie-odbior1-s25 • 12168335316 B
+- codex-podlasie-prep2-s25 • 10039926117 B
+- codex-bialystok-produkty2-s25 • 9985794102 B
+- odbior-bialystok-dojlidy-kolonia-s25 • 9102770981 B
+- codex-podlasie-popraw1-s25 • 6381283237 B
+- codex-slope2-w669-s25 • 5830495486 B
+- regen-wave-14-s24 • 4201925233 B
+- drive-feel-s24 • 3486543423 B
+- codex-podlasie-prep-s25 • 3269479129 B
+- codex-w19-seams-s25 • 2798496305 B
+- codex-gis-fix-s24 • 2461195814 B
+- patches2-s24 • 2090744830 B
+- vqa-wave5 • 1903314021 B
+- fields4-s24 • 1687873739 B
+- budget-w7-s24 • 1638993631 B
+- fields-s24 • 1483576783 B
+- s8-north-s24 • 1393570120 B
+- banks-verges-s24 • 1248827546 B
+- tile-bialystok-pieczurki-s25 • 1196130782 B
+- plaza-barn-fix-s24 • 1136364102 B
+- regen-wave-15-s25 • 1005138678 B
+- vegetation-r3 • 970987956 B
+- odbior-bialystok-bagnowka-s25 • 921073736 B
+- impostor-rebake-s24 • 919332808 B
+- klattow-s24 • 904681767 B
+- odbior-bialystok-zawady-zachod-s25 • 891055711 B
+- full-build-3-s24 • 870736887 B
+
+## Dalsze usunięcia
