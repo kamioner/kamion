@@ -7756,3 +7756,7 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd t
 ## podlaskie-064-100 • ADR 0469
 Offline 75,27 s, 151 węzłów, 164 krawędzie, 1144 budynki
 Następnie: Get-Content Data/Regions/podlaskie-064-100/region.yaml
+
+## podlaskie-064-100 • ADR 0469
+DW645 oba kierunki po 17 węzłów, 5 kamer i 3 punkty QA
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-064-100-s25
