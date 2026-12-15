@@ -7784,3 +7784,7 @@ Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m 
 ## podlaskie-084-099 ADR 0545
 Budżety 75 zaliczonych, 2 pominięte
 Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-084-099-s25/route_obstacles.json
+
+## podlaskie-084-099 ADR 0545
+ADR 0545 i kontrola orto, start 0,93 m poza W
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-084-099-s25/WYNIKI.md
