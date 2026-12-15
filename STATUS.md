@@ -7685,3 +7685,5 @@ B-535 · Dwa testy EditMode obejmują kolejność, zbieżność, brak przedwczes
 Dalej: dotnet test tools/physics-runner/Tests/Tests.csproj --no-restore
 B-535 · Pełna fizyka .NET 450/450, budżety GIS 77/77.
 Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g21-przewod-s25
+B-535 · EditMode 2241 PASS, 189 pominiętych, 2 FAIL poza kartą (routing i cienie), ServiceLine 2/2. Slot zwolniony. XML i WYNIKI.md w artifacts/g21-przewod-s25. Unity utworzyło nieśledzone bialystok-antoniuk_route.bytes.meta poza zakresem.
+Dalej dla lidera: git diff 77f0dc670 codex-g21-przewod-s25 -- game/Assets/_Project/Vehicle/Physics/Components
