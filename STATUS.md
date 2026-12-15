@@ -7704,3 +7704,5 @@ Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/
 tile-podlaskie-091-077-s25 ADR 0515. Staging prywatny, 12 SHA OK. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-091-077
 
 tile-podlaskie-091-077-s25 – 291 krawędzi, 1989 budynków, DK66 W-E i QA. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-091-077 --check-route (heavy)
+
+tile-podlaskie-091-077-s25 – ADR i audyt PBF, limit osi DK66 10 t. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-091-077 --check-route (kolejka heavy)
