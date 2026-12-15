@@ -7706,3 +7706,5 @@ tile-podlaskie-101-117-s25 — Staging prywatny 11 SHA, pin NMT 2025. Dalej wgpy
 tile-podlaskie-101-117-s25 — Janów GIS z indeksu offline. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-101-117 --check-route
 
 tile-podlaskie-101-117-s25 — DW671 W–E przez rondo, 5 kamer i 5 punktów QA. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-101-117-s25
+
+tile-podlaskie-101-117-s25 — Orto i graf DW671 sprawdzone w obu kierunkach. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-101-117-s25
