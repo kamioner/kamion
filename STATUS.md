@@ -7715,3 +7715,6 @@ Dalej: $wg='C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'; p
 
 ### ADR 0522 podlaskie-085-118 — Kontrola grafu S-W i W-S
 Dalej: $wg='C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'; cmd /c $wg tools/worldgen/roads/build_world.py --region podlaskie-085-118 --context --refresh-restrictions
+
+### ADR 0522 podlaskie-085-118 — Generator swiata z kontekstem
+Dalej: $wg='C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'; cmd /c $wg scripts/export-route.py --region podlaskie-085-118
