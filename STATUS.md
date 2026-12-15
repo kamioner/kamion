@@ -7731,3 +7731,5 @@ Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/ka
 tile-podlaskie-107-069-s25 • Staging prywatny i kontrola SHA prep3. Dalej: $wg='C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'; & $wg tools/worldgen/ingest.py --region podlaskie-107-069
 
 tile-podlaskie-107-069-s25 • Ingest wskazał zatwierdzony indeks offline. Dalej: $wg='C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'; & $wg tools/worldgen/build_region.py --region podlaskie-107-069 --offline-index
+
+tile-podlaskie-107-069-s25 • Region offline NMT 2025 i orto 2024. Dalej: $wg='C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'; & $wg tools/worldgen/qa_report.py --region podlaskie-107-069
