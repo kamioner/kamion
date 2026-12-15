@@ -7702,3 +7702,4 @@ podlaskie-110-113 — ADR 0498, 208 centroidów BDOT w polu, szew E bez FAIL. W/
 Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/seams.py --tiles 'podlaskie-110-113,dk19-sokolka-19,podlaskie-111-113,podlaskie-110-112,dk19-sokolka-21' --json 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-110-113-s25/all.json' --md 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-110-113-s25/all.md'
 podlaskie-079-086 Staging prywatny i SHA OK. Dalej wgpy.cmd tools/worldgen/ingest.py --region podlaskie-079-086
 podlaskie-079-086 Offline NMT 2025 i build_region OK. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-079-086 --check-route
+podlaskie-079-086 Wlot W roboczy, 7 punktów QA. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-079-086-s25
