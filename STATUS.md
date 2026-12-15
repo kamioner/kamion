@@ -7681,3 +7681,6 @@ Następnie C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tool
 
 podlaskie-093-058 — 75 testów OK, 2 pominięte. QA 0 koliderów i 1 próbka bez nawierzchni
 Następnie Get-Content artifacts/tile-podlaskie-093-058-s25/route_obstacles.json
+
+podlaskie-093-058 — ADR 0459, szwy N i S bez różnic osi i Z, gotowe do odbioru łączonego
+Następnie git show --stat 48ca52cea
