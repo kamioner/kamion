@@ -153,3 +153,19 @@ Wolne przed (B) C 74312597504, D 26126823424, E 75078922240. Rozmiary logiczne, 
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a1e9a7a0a869fb425 580964730
 - D:\kamion-archive 0 B (tylko pomiar)
 - D:\kamion-backup 3858118441 B (tylko pomiar)
+
+## Usunięte osierocone katalogi (B)
+
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g19-oferty-s25 1981516675
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g21-brama-s25 1982853514
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g21-katalog-s25 1982858779
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g21-maczka-s25 1980966603
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g21-przewod-s25 1989475703
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g21-wiadukt-s25 1980964493
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-kierownica-g29-s25 1979675322
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-odbior-g19-g20-s25 1980456404
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-regen-generatory-s25 18288224439
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-swiat-runtime-s25 2604338114
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-testy-napraw-s25 3483519
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-dojlidy-zabludowska-s25 6212451017
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\odbior-bialystok-pieczurki-s25 3135997193
