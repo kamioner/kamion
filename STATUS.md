@@ -7715,3 +7715,6 @@ Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaski
 
 ## 0520 podlaskie-104-127 — Sześć relacji przejezdnych w grafie
 Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-127-s25
+
+## 0520 podlaskie-104-127 — Świat w stagingu i odświeżone ograniczenia
+Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-104-127-s25/stage/scripts/export-route.py --region podlaskie-104-127
