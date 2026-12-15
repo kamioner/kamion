@@ -7703,3 +7703,4 @@ Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/
 
 AI-07 — B-334 i 06 obecne. TrafficColumn indeksuje obrysy i przekazuje odstępy do B-334. Dalej: git diff --check
 AI-07 — próby prostej i łuku w izolowanej fizyce. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-07-s25 (po PHONE_RUN i pytest)
+AI-07 — GIS 77/77, TrafficColumnTests 2/2, minimum 2 m. Pełny PlayMode 36 błędów poza kartą. Slot zwolniony. Dalej: Select-String -Pattern FAILED -Path C:/Users/matma/Documents/Claude/kamion/artifacts/codex-traffic-07-s25/run.txt
