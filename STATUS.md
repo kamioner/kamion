@@ -7712,3 +7712,7 @@ Nastepnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tool
 ### podlaskie-103-108 / ADR 0519
 build_region 52 s, kod 0
 Nastepnie: Get-Content Data/Regions/podlaskie-103-108/roads.graph.json -First 20
+
+### podlaskie-103-108 / ADR 0519
+Fabryczna W-E i E-W po 13 wezlow, 3 punkty QA
+Nastepnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-108-s25

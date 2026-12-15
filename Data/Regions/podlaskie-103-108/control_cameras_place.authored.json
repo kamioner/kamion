@@ -1,0 +1,42 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0519, kamery WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "fabryczna-w",
+      "pos_en": [
+        -989.68,
+        543.78
+      ],
+      "heading_deg": 281.59,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Fabryczna, zachodni szew"
+    },
+    {
+      "id": "fabryczna-e",
+      "pos_en": [
+        992.35,
+        -572.5
+      ],
+      "heading_deg": 116.47,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Fabryczna, wschodni szew"
+    },
+    {
+      "id": "fabryczna-k",
+      "pos_en": [
+        217.12,
+        -213.16
+      ],
+      "heading_deg": 128.53,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Rozwidlenie przy Kościelnej"
+    }
+  ]
+}
