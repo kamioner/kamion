@@ -7811,3 +7811,5 @@ B-603 · 4 testy EditMode, m.in. skok przez 4 północe i odczyt powtórny.
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-603 · Offline 4 dni, 2 puste, 115,50 PLN (WORKING_VALUE). GIS 77/77.
 Następnie po PHONE_RUN i zajęciu heavy g24-polnoc-s25 — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+B-603 · EditMode Win64 4/4 B-603, razem 2314 zaliczonych, 189 pominiętych, 1 błąd TrailerAxleSyncTests. Slot zwolniony. 11 obcych .meta z Unity poza commitem.
+Następnie lider — git diff d05aa29f3..codex-g24-polnoc-s25 -- game/Assets/_Project
