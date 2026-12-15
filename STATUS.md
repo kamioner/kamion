@@ -7812,3 +7812,7 @@ Następny krok — pwsh artifacts/quality.ps1
 ### codex-ktl-jakosc-s25
 Maska współdzieli indeksy NMT, 1128736 B, zgodne 24767 powtórzonych próbek
 Następny krok — pwsh artifacts/quality.ps1
+
+### codex-ktl-jakosc-s25
+TileScheduler dla dróg i domów, śledzenie najwolniejszego etapu. Seria 1 odrzucona przez shader diagnostyczny
+Następny krok — pwsh artifacts/quality.ps1

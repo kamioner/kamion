@@ -25,9 +25,12 @@ namespace TileLab
         double worst;
         int frames;
 
+        string stage;
+        string worstStage;
         object Pause()
         {
-            worst = Math.Max(worst,slice.Elapsed.TotalMilliseconds);
+            double elapsed = slice.Elapsed.TotalMilliseconds;
+            if (elapsed>worst) { worst = elapsed; worstStage = stage; }
             frames++;
             slice.Reset();
             return null;
@@ -53,9 +56,17 @@ namespace TileLab
             return mat;
         }
 
+        static Geometry Submit(TileScheduler queue, Geometry part, Material material, bool solid)
+        {
+            queue.Enqueue(part.points,part.indices,material,solid);
+            return new Geometry();
+        }
+
         IEnumerator Generate(BinaryReader input, bool profiles)
         {
             slice.Start();
+            stage = "road";
+            var queue = new TileScheduler(transform);
             int edges = input.ReadInt32();
             var g = new Geometry();
             var gravel = new Geometry();
@@ -67,22 +78,30 @@ namespace TileLab
                 bool rural = profiles && input.ReadByte()==1;
                 g.Road(input,rural ? gravel : null,paint);
                 if (Due) { yield return Pause(); slice.Start(); }
-                if (g.points.Count >= 2048) g.Publish(transform,road,true);
+                if (g.points.Count >= 2048) g = Submit(queue,g,road,true);
                 if (Due) { yield return Pause(); slice.Start(); }
-                if (gravel.points.Count >= 4096) gravel.Publish(transform,shoulder,false);
+                if (gravel.points.Count >= 4096) gravel = Submit(queue,gravel,shoulder,false);
                 if (Due) { yield return Pause(); slice.Start(); }
-                if (paint.points.Count >= 4096) paint.Publish(transform,white,false);
+                if (paint.points.Count >= 4096) paint = Submit(queue,paint,white,false);
                 if (Due) { yield return Pause(); slice.Start(); }
             }
-            g.Publish(transform,road,true);
+            g = Submit(queue,g,road,true);
             yield return Pause();
             slice.Start();
-            gravel.Publish(transform,shoulder,false);
+            gravel = Submit(queue,gravel,shoulder,false);
             yield return Pause();
             slice.Start();
-            paint.Publish(transform,white,false);
+            paint = Submit(queue,paint,white,false);
             yield return Pause();
             slice.Start();
+            stage = "road-mesh";
+            while (queue.Busy)
+            {
+                queue.Tick(TileScheduler.BudgetMs*.8);
+                yield return Pause();
+                slice.Start();
+            }
+            stage = "decode";
             var steps = new int[1024];
             var offsets = new int[1024];
             var bytes = new byte[1024*33*33*2];
@@ -109,6 +128,9 @@ namespace TileLab
                 steps=nativeSteps, offsets=nativeOffsets, samples=src, columns=32, rows=32,
                 northWest=new Vector3(-1024,0,1024), unitsPerMetre=1
             };
+            yield return Pause();
+            slice.Start();
+            stage = "terrain";
             double longest = 0;
             for (int k=0; k<1024;)
             {
@@ -140,19 +162,29 @@ namespace TileLab
             Debug.Log($"KTL terrain publish max_ms={longest:F4}");
             yield return Pause();
             slice.Start();
+            stage = "buildings";
             var roofs = new Geometry();
             int houses = input.ReadInt32();
             for (int i=0; i<houses; i++)
             {
                 g.House(input,roofs);
-                if (g.points.Count>=2048) g.Publish(transform,wall,true);
+                if (g.points.Count>=2048) g = Submit(queue,g,wall,true);
                 if (Due) { yield return Pause(); slice.Start(); }
             }
-            g.Publish(transform,wall,true);
+            g = Submit(queue,g,wall,true);
             yield return Pause(); slice.Start();
-            roofs.Publish(transform,roof,false);
+            Submit(queue,roofs,roof,false);
             yield return Pause();
             slice.Start();
+            queue.Seal();
+            stage = "building-mesh";
+            while (queue.Busy)
+            {
+                queue.Tick(TileScheduler.BudgetMs*.8);
+                yield return Pause();
+                slice.Start();
+            }
+            stage = "instances";
             var set = ScriptableObject.CreateInstance<WorldInstanceSet>();
             set.materials = library.materials;
             set.prototypes = library.prototypes;
@@ -250,7 +282,7 @@ namespace TileLab
             else yield return Generate(input,magic==0x514c544b);
             total.Stop();
 
-            var stats = new List<string> { FormattableString.Invariant($"load_ms={total.Elapsed.TotalMilliseconds:F3} max_slice_ms={worst:F3} yields={frames} load_peak_bytes={Peak()}") };
+            var stats = new List<string> { FormattableString.Invariant($"load_ms={total.Elapsed.TotalMilliseconds:F3} max_slice_ms={worst:F3} stage={worstStage} yields={frames} load_peak_bytes={Peak()}") };
             var times = new List<string> {"weather,camera,ms"};
             foreach (string weather in new[]{"clear","overcast"})
             {
