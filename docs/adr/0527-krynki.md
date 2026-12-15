@@ -13,3 +13,7 @@ Proponuję W Sokólska 509618273 (817931, 610593,18) ↔ S 41552574 (818795,25, 
 ## Odbiór
 
 Po stagingu sprawdzić w orto promieniste wloty placu Jagiellońskiego, drzewa w środku, osie widokowe i cofnięte budynki gospodarcze. Bez potwierdzenia nie przypisywać typologii. Dowody w artifacts/tile-podlaskie-120-107-s25.
+
+## Kontrola po wznowieniu
+
+Na c1e04cd0b karta 142 pozostaje w blocked81-160.csv. CheckOnly zwraca „No approved coverage”. Węzły wszystkich 15 ways z obu wariantów i próbek DW676 są obecne w PBF. Filtr nodes.py nie wykrył na nich ani na ways jawnych tagów ograniczeń HGV, gabarytów, barier lub budowy. Kierunkowość ronda wynika także z junction=roundabout. Wynik dotyczy wyłącznie wyciągu podlaskie-261108. Do czasu decyzji o masce i wlocie W–S pozostaje wariantem roboczym.
