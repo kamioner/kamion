@@ -145,6 +145,17 @@ namespace Game.World.Streaming
             public ITileSceneSource leaseSource;
             public string leaseTier;
             public PendingLoad pendingLoad;
+            public RoutePrefetch owner;
+            public LoadCommitments.Read read;
+
+            public void ReleaseRead()
+            {
+                if (owner == null) return;
+                if (read.Ready) owner.Commitments.Unloaded(read);
+                else owner.Finish(read, TileRetryGate.Outcome.PermanentError);
+                owner = null;
+                read = null;
+            }
         }
 
         // The load can outlive its streamer. Keep its exact scene handle through activation and cleanup.
@@ -198,7 +209,7 @@ namespace Game.World.Streaming
                 if (m_Owner != null)
                 {
                     m_Owner.ReleaseLease(m_Tile);
-                    m_Owner.MarkMissing(m_Tile.index);
+                    m_Owner.MarkMissing(m_Tile.index, true);
                 }
                 else m_Release?.Invoke();
             }
@@ -430,6 +441,16 @@ namespace Game.World.Streaming
         BranchDemand m_Demand;
         BranchDemand.Request[] m_Requests;
         int m_Ahead = -1;
+        RoutePrefetch m_Prefetch;
+        public System.Action<string, AsyncOperation> promoteLoad;
+        public System.Func<string, int, bool> allowChunk;
+
+        public void FollowRoute(RoutePrefetch plan)
+        {
+            if (plan == null) throw new System.ArgumentNullException(nameof(plan));
+            plan.Install(this);
+            m_Prefetch = plan;
+        }
         public int VisitIndex => m_Lap?.VisitIndex ?? -1;
         public string NextVisit => m_Lap?.NextTileId;
 
@@ -588,6 +609,7 @@ namespace Game.World.Streaming
             foreach (string id in visits)
                 if (Graph.IndexOf(id) < 0) throw new System.ArgumentException("Unknown region: " + id, nameof(visits));
             m_Lap = cursor;
+            m_Prefetch = null;
             m_Axles ??= new AxleResidency(Graph);
             m_Demand ??= new BranchDemand();
             m_Requests ??= new BranchDemand.Request[Graph.Count];
@@ -616,7 +638,19 @@ namespace Game.World.Streaming
             int busy = 0;
             for (int j = 0; j < Graph.Count; j++)
                 if (Policy.StateOf(j) == TileState.Loading || Policy.StateOf(j) == TileState.Activating) busy++;
-            if (busy >= settings.maxConcurrentLoads || !m_Demand.TryStart(out m_Requests[i])) return;
+            if (busy >= settings.maxConcurrentLoads) return;
+            var tile = m_Tiles[i];
+            if (m_Prefetch != null && !m_Prefetch.Due(VisitIndex, NextVisit)) return;
+            if (!m_Demand.TryStart(out m_Requests[i])) return;
+            if (m_Prefetch != null)
+            {
+                if (!m_Prefetch.Begin(NextVisit, contentTier, settings.MemoryOf(Graph.Tiles[i]), out tile.read))
+                {
+                    CompleteDemand(i, false);
+                    return;
+                }
+                tile.owner = m_Prefetch;
+            }
             Policy.SetState(i, TileState.Loading);
             BeginLoad(m_Tiles[i]);
         }
@@ -634,7 +668,12 @@ namespace Game.World.Streaming
             {
                 m_Ahead = NextVisit == null ? -1 : Graph.IndexOf(NextVisit);
                 if (m_Ahead < 0) m_Demand.Select();
-                else m_Demand.Select(NextVisit);
+                else
+                {
+                    m_Demand.Select(NextVisit);
+                    if (Policy.StateOf(m_Ahead) == TileState.Loading && m_Tiles[m_Ahead].op != null)
+                        promoteLoad?.Invoke(NextVisit, m_Tiles[m_Ahead].op);
+                }
             }
             m_Decided = true;
             for (int k = 0; k < n; k++)
@@ -802,7 +841,7 @@ namespace Game.World.Streaming
             if (m_CreateRegion != null)
             {
                 Scene scene = m_CreateRegion(region);
-                if (!scene.IsValid() || !scene.isLoaded) { MarkMissing(t.index); return; }
+                if (!scene.IsValid() || !scene.isLoaded) { MarkMissing(t.index, true); return; }
                 LoadCount++;
                 OnTileLoaded(t, scene);
                 return;
@@ -894,11 +933,20 @@ namespace Game.World.Streaming
             Debug.Log($"[STREAM] load {t.sceneName} (resident {Policy.ResidentCount()} tiles)");
         }
 
-        void MarkMissing(int tile)
+        void MarkMissing(int tile, bool transient = false)
         {
             CompleteDemand(tile, false);
             // Never asked again: the policy skips unavailable tiles; the seam with it stays closed.
             Policy.SetState(tile, TileState.Unloaded);
+            var t = m_Tiles[tile];
+            if (transient && t.owner != null)
+            {
+                t.owner.Finish(t.read, TileRetryGate.Outcome.TransientReadError);
+                t.owner = null;
+                t.read = null;
+                return;
+            }
+            t.ReleaseRead();
             Policy.SetUnavailable(tile);
         }
 
@@ -968,6 +1016,7 @@ namespace Game.World.Streaming
                 // At least one chunk per frame, then while the budget lasts.
                 while (t.nextChunk < t.chunks.Length)
                 {
+                    if (allowChunk != null && !allowChunk(Graph.Tiles[i].id, t.nextChunk)) return;
                     var c = t.chunks[t.nextChunk++];
                     if (c != null) c.SetActive(true);
                     if (m_Clock.Elapsed.TotalMilliseconds >= activationBudgetMs) break;
@@ -977,6 +1026,7 @@ namespace Game.World.Streaming
                 if (t.instances != null) t.instances.enabled = true;
                 Physics.SyncTransforms();
                 Policy.SetState(i, TileState.Ready);
+                t.owner?.Finish(t.read, TileRetryGate.Outcome.Success);
                 CompleteDemand(i, true);
                 LastActivationMs = (Time.realtimeSinceStartup - t.activateStart) * 1000f;
                 float dist = DistanceToTileM(i);
@@ -1012,7 +1062,7 @@ namespace Game.World.Streaming
             Clear(t);
             PushFarRects();
             t.op = t.scene.IsValid() && t.scene.isLoaded ? SceneManager.UnloadSceneAsync(t.scene) : null;
-            if (t.op == null) { Policy.SetState(i, TileState.Unloaded); ReleaseLease(t); }
+            if (t.op == null) { Policy.SetState(i, TileState.Unloaded); t.ReleaseRead(); ReleaseLease(t); }
             Debug.Log($"[STREAM] unload {t.sceneName}");
         }
 
@@ -1033,6 +1083,7 @@ namespace Game.World.Streaming
                 if (t.op != null && !t.op.isDone) continue;
                 t.op = null;
                 Policy.SetState(i, TileState.Unloaded);
+                t.ReleaseRead();
                 ReleaseLease(t);   // the scene is gone: its pack bundles may go (ref-counted, ADR 0273 §4)
                 m_UnloadAssetsPending = true;
             }
@@ -1512,6 +1563,7 @@ namespace Game.World.Streaming
                 }
 
                 var release = TakeLease(tile);
+                if (tile.owner != null) release += tile.ReleaseRead;
                 if (tile.pendingLoad != null) tile.pendingLoad.Retire(release);
                 else if (!tile.fromStartScene) ReleaseAfterUnload(tile.scene, tile.op, release);
                 else release?.Invoke();
