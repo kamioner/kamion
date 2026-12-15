@@ -7779,3 +7779,6 @@ Lider: git diff 07668c261..codex-g23-cena-s25
 
 ### podlaskie-093-136 — ADR 0480, 12 SHA OK, staging zatrzymany przy 31,19 GiB na D
 Następny krok — & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
+
+### podlaskie-093-136 — 77 testów GIS zaliczonych w 92,79 s
+Następny krok — Get-PSDrive D
