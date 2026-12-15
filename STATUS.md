@@ -7751,3 +7751,6 @@ Następny krok — Get-Content artifacts/codex-game-triage22-s25/WYNIKI.md
 
 podlaskie-092-136 • Prywatny staging, 12 wejść SHA256
 Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-092-136
+
+podlaskie-092-136 • Ingest wskazał zaakceptowany indeks offline, NMT 2025
+Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-092-136 --offline-index
