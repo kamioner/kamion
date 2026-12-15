@@ -7741,3 +7741,6 @@ Staging prywatny, 8 SHA zgodnych z prep3. Następnie `cmd /c C:\Users\matma\Docu
 
 ### ADR 0531 Michałowo 2026-12-15T11:33:46
 Graf i rastry z zaakceptowanego indeksu offline. Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-115-094 --check-route`.
+
+### ADR 0531 Michałowo 2026-12-15T11:34:49
+DW686 N–E i E–N po 34 węzły, kamery i punkty QA. Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-115-094-s25`.

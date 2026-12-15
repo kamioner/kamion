@@ -1,0 +1,66 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108 DW686. QA framing WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "dw686_north",
+      "pos_en": [
+        -478.645,
+        967.88
+      ],
+      "heading_deg": 290,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "north"
+    },
+    {
+      "id": "dw686_crossing",
+      "pos_en": [
+        -301.516,
+        692.204
+      ],
+      "heading_deg": 332,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "crossing"
+    },
+    {
+      "id": "dw686_centre",
+      "pos_en": [
+        77.404,
+        78.021
+      ],
+      "heading_deg": 318,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "centre"
+    },
+    {
+      "id": "dw686_return",
+      "pos_en": [
+        -24.846,
+        187.382
+      ],
+      "heading_deg": 150,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "return"
+    },
+    {
+      "id": "dw686_east",
+      "pos_en": [
+        805.825,
+        -580.967
+      ],
+      "heading_deg": 126,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "east"
+    }
+  ]
+}
