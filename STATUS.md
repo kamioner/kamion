@@ -7745,3 +7745,6 @@ Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex
 
 M09 · Zapis warstw 20:9 z UI Toolkit
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-09-s25
+
+M09 · GIS 77/77, PlayMode 5/5, nazwy 50/50, GC 0/500, obejrzano 16 podglądów
+Następny krok — git diff --stat f98f436ec^..codex-ui-09-s25
