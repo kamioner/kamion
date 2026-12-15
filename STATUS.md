@@ -7678,3 +7678,7 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 KTL 05 — poprawiono szew z 3 różnic do 0, po obu stronach 81 węzłów. 77 testów zielonych.
 Następny krok lidera po podłączeniu sekcji: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/ktl-5/check.py
+
+## D105 · codex-ui-wiernosc-s25
+Zapisano dwa kadry High przed zmianami
+Dalej: `Get-Content game/Assets/_Project/UI/Skins/DispatchBoard.cs`
