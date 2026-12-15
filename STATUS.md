@@ -7780,3 +7780,7 @@ Lider: git diff 07668c261..codex-g23-cena-s25
 ## ADR 0483 • podlaskie-103-079
 ADR 0483, prep3 SHA sprawdzone, staging zatrzymany przez prog 40 GiB na D
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## ADR 0483 • podlaskie-103-079
+77 testow GIS zaliczonych w 101,44 s, SHA256.csv obejmuje 12 wejsc
+Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/tile-podlaskie-103-079-s25/audit.py
