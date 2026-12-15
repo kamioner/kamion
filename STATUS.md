@@ -7783,3 +7783,6 @@ Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 
 ADR 0481 • 77/77 testów w 101,73 s, budgets.log. Bez zmian plików po pytest.
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-102-079-s25/audit.py' 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep3-s25\artifacts\codex-podlasie-prep3-s25\cache'
+
+ADR 0481 • NMT 142,78 m, 29 dopasowań W/N, kandydat N–E i 5 kamer. Bez akceptacji HGV.
+Po zapewnieniu miejsca w D:\kamion-wt\tile-podlaskie-102-079-s25 wykonaj: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-102-079 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep3-s25\artifacts\codex-podlasie-prep3-s25\cache' -DetachDerived
