@@ -7735,3 +7735,6 @@ S61 13 way, 4 przecięcia, wlot południowy do zatwierdzenia. Testy GIS 77/77. A
 Dalej: Get-PSDrive D
 Orto i BDOT obejrzane, 310 centroidów, Z 140,75 m. Raport artifacts/tile-podlaskie-070-120-s25/WYNIKI.md. Odbiór GIS i playera czeka na miejsce.
 Dalej po zapewnieniu >40 GiB + 434281013 B: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-070-120 -CacheRoot C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep3-s25/artifacts/codex-podlasie-prep3-s25/cache -DetachDerived
+
+### tile-podlaskie-091-090-s25 — ADR 0529, prywatny staging i zgodne SHA 12 wejść
+Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-091-090`
