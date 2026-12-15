@@ -7768,3 +7768,4 @@ Fala 23 · 30 rozłącznych ścieżek, 62 dokumenty porównawcze, 11 zgodnych ko
 ### codex-g23-osie-s25 · B-617
 Start 160a35527 zawiera bf34e0957. Sprawdzono ADR, API i budżety (77/77 przed).
 Dalej: New-Item game/Assets/_Project/Tests/PlayMode/Wave23B617Tests.cs -ItemType File
+Makieta B-617 i cztery próby PlayMode z CSV. Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g23-osie-s25
