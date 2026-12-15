@@ -7681,3 +7681,6 @@ Następny krok lidera po podłączeniu sekcji: cmd /c C:\Users\matma\Documents\C
 
 B-545 | B-518 scalone, 77/77 GIS. PlanToPin ma synchronicznych odbiorców, automatyczny rerouting wykonuje pełne A*.
 Następny krok: Get-Content game/Assets/_Project/Core/Navigation/RoutePlanner.cs
+
+B-545 | Kolejka A* i zmiany celu/strony w automatycznym przeliczaniu GPS. Limit 256 WORKING_VALUE. Pierwsze planowanie ręczne i NavTrip.StepPlan bez zmian.
+Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/NavReachabilityServiceTests.cs
