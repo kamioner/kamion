@@ -7681,3 +7681,6 @@ Następny krok lidera po podłączeniu sekcji: cmd /c C:\Users\matma\Documents\C
 
 B-520 · Kolejka FIFO drogi i detali z bramką allowChunk B-516
 Następny krok — Get-Content game/Assets/_Project/Tests/PlayMode/Wave21RoutePrefetchTests.cs
+
+B-520 · Próba porównawcza i kontrola Ready w PlayMode
+Następny krok — pwsh scripts/unity-slot.ps1 -Status -Pool heavy
