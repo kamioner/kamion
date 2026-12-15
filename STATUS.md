@@ -7708,3 +7708,7 @@ Nastepnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tool
 ### podlaskie-103-108 / ADR 0519
 Ingest kod 1, zaakceptowany indeks offline
 Nastepnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-103-108 --offline-index
+
+### podlaskie-103-108 / ADR 0519
+build_region 52 s, kod 0
+Nastepnie: Get-Content Data/Regions/podlaskie-103-108/roads.graph.json -First 20
