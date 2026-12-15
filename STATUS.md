@@ -7684,3 +7684,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/FuelQuote.cs
 
 M06 · Model kabiny, wyceny, naciski osi i wiązania M06
 Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM06
+
+M06 · 6 testów PlayMode M06 z pomiarem GC i eksportem PNG
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-06-s25
