@@ -7724,3 +7724,7 @@ Nastepnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scri
 ### podlaskie-103-108 / ADR 0519
 Eksport 1205 punktow, 0 kolizji, pytest 75 OK 2 skip
 Nastepnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-103-108
+
+### podlaskie-103-108 / ADR 0519
+ADR 0519, GIS i orto sprawdzone, odbior warunkowy
+Nastepnie: Get-Content artifacts/tile-podlaskie-103-108-s25/WYNIKI.md
