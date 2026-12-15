@@ -38,7 +38,7 @@ namespace Game.Controls
             };
             device = InputSystem.AddDevice(new InputDeviceDescription
             {
-                interfaceName = "HID", product = "LabWheel" + pid, capabilities = descriptor.ToJson()
+                interfaceName = "HID", product = "LabWheel" + pid + (raw ? "Z" : "Slider"), capabilities = descriptor.ToJson()
             });
         }
 
