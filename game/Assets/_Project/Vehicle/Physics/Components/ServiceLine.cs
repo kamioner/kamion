@@ -5,7 +5,7 @@ namespace Game.Vehicle.Physics
     public sealed class ServiceLine
     {
         // WORKING_VALUE: straight kingpin-to-axle runs, effective propagation speed [m/s].
-        public static double DelaySeconds(double positionZ) => System.Math.Abs(positionZ) / 300.0;
+        public static double DelaySeconds(double positionZ) => System.Math.Abs(positionZ) / 340.0;
 
         // 128 fixed steps cover the tridem even at 1 kHz.
         const int Capacity = 128;
