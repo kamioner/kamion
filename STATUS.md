@@ -7767,3 +7767,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 podlaskie-065-101 · DK64 N-E i E-N, trzy punkty QA i cztery kamery
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-065-101-s25
+
+podlaskie-065-101 · check 11 węzłów, świat 1022,93 s, eksport 430 pkt 858 m. Slot zwolniony.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-065-101 --out artifacts/tile-podlaskie-065-101-s25/obstacles.json
