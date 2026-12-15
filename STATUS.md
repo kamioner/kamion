@@ -7761,3 +7761,5 @@ Wizna build_world zakończony, log world.log.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-075-101
 Wizna eksport i QA GIS, kody w times.txt.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Testy 75 passed, 2 skipped. Slot zwolniony. Raporty GIS i KRTG w artifacts/tile-podlaskie-075-101-s25.
+Dalej: Get-Content Data/Regions/podlaskie-075-101/generated/road_consistency_qa.json
