@@ -17,8 +17,8 @@ tile, mode = sys.argv[1:]
 if mode not in ("cpu", "gpu") or tile not in ("bialystok-bojary", "dk65-01"):
     raise ValueError("expected tile and cpu/gpu")
 os.environ["KAMION_OFFLINE"] = "1"
-os.environ["KAMION_GPU"] = str(int(mode == "gpu"))
-if mode == "gpu" and os.name == "nt":
+
+if mode == "gpu" and os.name == "nt" and Path(".gpu/lib/nvidia/cuda_nvrtc/bin").exists():
     dll = os.add_dll_directory(str(Path(".gpu/lib/nvidia/cuda_nvrtc/bin").resolve()))
 evidence = Path("artifacts/codex-gpu-generator-s25")
 prefix = evidence / f"{tile}-{mode}"
@@ -110,4 +110,3 @@ for path in (root / "Data").rglob("*"):
 result = dict(encoding=encoding, seconds=end-stages[0][1], stages=rows, sha256=hashes)
 prefix.with_suffix(".json").write_text(json.dumps(result, indent=2))
 print(rows)
-
