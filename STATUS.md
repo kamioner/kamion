@@ -7804,3 +7804,6 @@ Następny krok — Get-Content artifacts/codex-game-triage24-s25/zadania/*.md -E
 ### codex-game-triage24-s25 — raport
 WYNIKI.md zawiera kolejność, zależności i zakres pomiarów. Zweryfikowano odnośniki.
 Następny krok — Get-Content artifacts/codex-game-triage24-s25/WYNIKI.md -Encoding utf8
+
+GPU VQA Podlasie — 134 zestawy kamer (779 ujęć), 98 manifestów w gałęzi. Izolowana kopia Unity w artifacts/q.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool unity -Owner codex-gpu-vqa-podlasie-s25
