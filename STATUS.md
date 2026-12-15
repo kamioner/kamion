@@ -7736,3 +7736,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
 
 M12 · Testy PlayMode, warstwy PNG i próbnik GC podczas jazdy. Oczekiwanie na slot.
 Następnie: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM12
+
+M12 · GIS 77/77, nazwy 26/26, TruckAssetBuilder exit 0. PlayMode i QA czekają na heavy.
+Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-ui-12-s25/test.txt -Tail 10
