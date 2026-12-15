@@ -27,6 +27,7 @@ namespace Game.World
             public float headingDeg;
             [Tooltip("Actual tile edge reached by the road; None in legacy scenes (heading-based fallback)")]
             public Streaming.TileSide exitSide;
+            public string seamKey; // OSM way + exact graph cut, independent of setback and tile-local splits
             [Tooltip("Width of the closed road [m]")]
             public float widthM;
             public string road;

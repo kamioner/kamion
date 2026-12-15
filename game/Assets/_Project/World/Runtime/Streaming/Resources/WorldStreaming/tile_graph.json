@@ -652,6 +652,11 @@
      "seamM": 0.0
     },
     {
+     "id": "podlaskie-104-096",
+     "side": "SE",
+     "seamM": 0.0
+    },
+    {
      "id": "bialystok-dojlidy-gorne",
      "side": "SW",
      "seamM": 0.0
@@ -673,6 +678,11 @@
    "memorySource": "UNKNOWN: conservative default",
    "neighbors": [
     {
+     "id": "podlaskie-104-096",
+     "side": "E",
+     "seamM": 2048.0
+    },
+    {
      "id": "bialystok-dojlidy-stoczni",
      "side": "N",
      "seamM": 2048.0
@@ -685,6 +695,11 @@
     {
      "id": "bialystok-dojlidy-kolonia",
      "side": "NW",
+     "seamM": 0.0
+    },
+    {
+     "id": "podlaskie-104-095",
+     "side": "SE",
      "seamM": 0.0
     },
     {
@@ -3788,6 +3803,259 @@
    ]
   },
   {
+   "id": "podlaskie-104-095",
+   "needsNeighbourContext": false,
+   "xmin": 785163.0,
+   "ymin": 584959.0,
+   "xmax": 787211.0,
+   "ymax": 587007.0,
+   "anchorX": 786187.0,
+   "anchorY": 585983.0,
+   "anchorZ": 162.29,
+   "worldMemoryMB": 252.4,
+   "worldMemoryHighMB": 622.4,
+   "memorySource": "UNKNOWN: conservative default",
+   "neighbors": [
+    {
+     "id": "podlaskie-105-095",
+     "side": "E",
+     "seamM": 2048.0
+    },
+    {
+     "id": "podlaskie-104-096",
+     "side": "N",
+     "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-dojlidy-zabludowska",
+     "side": "NW",
+     "seamM": 0.0
+    },
+    {
+     "id": "podlaskie-105-094",
+     "side": "SE",
+     "seamM": 0.0
+    }
+   ]
+  },
+  {
+   "id": "podlaskie-104-096",
+   "needsNeighbourContext": false,
+   "xmin": 785163.0,
+   "ymin": 587007.0,
+   "xmax": 787211.0,
+   "ymax": 589055.0,
+   "anchorX": 786187.0,
+   "anchorY": 588031.0,
+   "anchorZ": 155.25,
+   "worldMemoryMB": 252.4,
+   "worldMemoryHighMB": 622.4,
+   "memorySource": "UNKNOWN: conservative default",
+   "neighbors": [
+    {
+     "id": "podlaskie-104-095",
+     "side": "S",
+     "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-dojlidy-zabludowska",
+     "side": "W",
+     "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-dojlidy-stoczni",
+     "side": "NW",
+     "seamM": 0.0
+    },
+    {
+     "id": "podlaskie-105-095",
+     "side": "SE",
+     "seamM": 0.0
+    }
+   ]
+  },
+  {
+   "id": "podlaskie-105-093",
+   "needsNeighbourContext": false,
+   "xmin": 787211.0,
+   "ymin": 580863.0,
+   "xmax": 789259.0,
+   "ymax": 582911.0,
+   "anchorX": 788235.0,
+   "anchorY": 581887.0,
+   "anchorZ": 158.72,
+   "worldMemoryMB": 252.4,
+   "worldMemoryHighMB": 622.4,
+   "memorySource": "UNKNOWN: conservative default",
+   "neighbors": [
+    {
+     "id": "podlaskie-106-093",
+     "side": "E",
+     "seamM": 2048.0
+    },
+    {
+     "id": "podlaskie-105-094",
+     "side": "N",
+     "seamM": 2048.0
+    },
+    {
+     "id": "podlaskie-106-092",
+     "side": "SE",
+     "seamM": 0.0
+    }
+   ]
+  },
+  {
+   "id": "podlaskie-105-094",
+   "needsNeighbourContext": true,
+   "xmin": 787211.0,
+   "ymin": 582911.0,
+   "xmax": 789259.0,
+   "ymax": 584959.0,
+   "anchorX": 788235.0,
+   "anchorY": 583935.0,
+   "anchorZ": 154.51,
+   "worldMemoryMB": 252.4,
+   "worldMemoryHighMB": 622.4,
+   "memorySource": "UNKNOWN: conservative default",
+   "neighbors": [
+    {
+     "id": "podlaskie-105-095",
+     "side": "N",
+     "seamM": 2048.0
+    },
+    {
+     "id": "podlaskie-105-093",
+     "side": "S",
+     "seamM": 2048.0
+    },
+    {
+     "id": "podlaskie-104-095",
+     "side": "NW",
+     "seamM": 0.0
+    },
+    {
+     "id": "podlaskie-106-093",
+     "side": "SE",
+     "seamM": 0.0
+    }
+   ]
+  },
+  {
+   "id": "podlaskie-105-095",
+   "needsNeighbourContext": true,
+   "xmin": 787211.0,
+   "ymin": 584959.0,
+   "xmax": 789259.0,
+   "ymax": 587007.0,
+   "anchorX": 788235.0,
+   "anchorY": 585983.0,
+   "anchorZ": 161.91,
+   "worldMemoryMB": 252.4,
+   "worldMemoryHighMB": 622.4,
+   "memorySource": "UNKNOWN: conservative default",
+   "neighbors": [
+    {
+     "id": "podlaskie-105-094",
+     "side": "S",
+     "seamM": 2048.0
+    },
+    {
+     "id": "podlaskie-104-095",
+     "side": "W",
+     "seamM": 2048.0
+    },
+    {
+     "id": "podlaskie-104-096",
+     "side": "NW",
+     "seamM": 0.0
+    }
+   ]
+  },
+  {
+   "id": "podlaskie-106-091",
+   "needsNeighbourContext": false,
+   "xmin": 789259.0,
+   "ymin": 576767.0,
+   "xmax": 791307.0,
+   "ymax": 578815.0,
+   "anchorX": 790283.0,
+   "anchorY": 577791.0,
+   "anchorZ": 156.01,
+   "worldMemoryMB": 252.4,
+   "worldMemoryHighMB": 622.4,
+   "memorySource": "UNKNOWN: conservative default",
+   "neighbors": [
+    {
+     "id": "podlaskie-106-092",
+     "side": "N",
+     "seamM": 2048.0
+    }
+   ]
+  },
+  {
+   "id": "podlaskie-106-092",
+   "needsNeighbourContext": false,
+   "xmin": 789259.0,
+   "ymin": 578815.0,
+   "xmax": 791307.0,
+   "ymax": 580863.0,
+   "anchorX": 790283.0,
+   "anchorY": 579839.0,
+   "anchorZ": 151.45,
+   "worldMemoryMB": 252.4,
+   "worldMemoryHighMB": 622.4,
+   "memorySource": "UNKNOWN: conservative default",
+   "neighbors": [
+    {
+     "id": "podlaskie-106-093",
+     "side": "N",
+     "seamM": 2048.0
+    },
+    {
+     "id": "podlaskie-106-091",
+     "side": "S",
+     "seamM": 2048.0
+    },
+    {
+     "id": "podlaskie-105-093",
+     "side": "NW",
+     "seamM": 0.0
+    }
+   ]
+  },
+  {
+   "id": "podlaskie-106-093",
+   "needsNeighbourContext": false,
+   "xmin": 789259.0,
+   "ymin": 580863.0,
+   "xmax": 791307.0,
+   "ymax": 582911.0,
+   "anchorX": 790283.0,
+   "anchorY": 581887.0,
+   "anchorZ": 150.92,
+   "worldMemoryMB": 252.4,
+   "worldMemoryHighMB": 622.4,
+   "memorySource": "UNKNOWN: conservative default",
+   "neighbors": [
+    {
+     "id": "podlaskie-106-092",
+     "side": "S",
+     "seamM": 2048.0
+    },
+    {
+     "id": "podlaskie-105-093",
+     "side": "W",
+     "seamM": 2048.0
+    },
+    {
+     "id": "podlaskie-105-094",
+     "side": "NW",
+     "seamM": 0.0
+    }
+   ]
+  },
+  {
    "id": "s8-01",
    "needsNeighbourContext": false,
    "xmin": 766731.0,
@@ -4258,6 +4526,14 @@
    "side": "S",
    "x": 783980.969,
    "y": 589055.0,
+   "gapM": 0.0
+  },
+  {
+   "from": "bialystok-dojlidy-zabludowska",
+   "to": "podlaskie-104-096",
+   "side": "E",
+   "x": 785163.0,
+   "y": 587932.956,
    "gapM": 0.0
   },
   {
@@ -4733,6 +5009,62 @@
    "gapM": 0.0
   },
   {
+   "from": "podlaskie-104-095",
+   "to": "podlaskie-105-095",
+   "side": "E",
+   "x": 787211.0,
+   "y": 585272.315,
+   "gapM": 0.0
+  },
+  {
+   "from": "podlaskie-104-096",
+   "to": "podlaskie-104-095",
+   "side": "S",
+   "x": 785955.673,
+   "y": 587007.0,
+   "gapM": 0.0
+  },
+  {
+   "from": "podlaskie-105-093",
+   "to": "podlaskie-106-093",
+   "side": "E",
+   "x": 789259.0,
+   "y": 581973.02,
+   "gapM": 0.002
+  },
+  {
+   "from": "podlaskie-105-094",
+   "to": "podlaskie-105-093",
+   "side": "S",
+   "x": 788181.857,
+   "y": 582911.0,
+   "gapM": 0.003
+  },
+  {
+   "from": "podlaskie-105-095",
+   "to": "podlaskie-105-094",
+   "side": "S",
+   "x": 787300.683,
+   "y": 584959.0,
+   "gapM": 0.0
+  },
+  {
+   "from": "podlaskie-106-092",
+   "to": "podlaskie-106-091",
+   "side": "S",
+   "x": 790133.238,
+   "y": 578815.0,
+   "gapM": 0.002
+  },
+  {
+   "from": "podlaskie-106-093",
+   "to": "podlaskie-106-092",
+   "side": "S",
+   "x": 790876.49,
+   "y": 580863.0,
+   "gapM": 0.003
+  },
+  {
    "from": "s8-01",
    "to": "s8-02",
    "side": "W",
@@ -4853,13 +5185,21 @@
    ]
   },
   {
-   "id": "bialystok-krywlany..bialystok-dojlidy-zabludowska",
+   "id": "bialystok-krywlany..podlaskie-106-091",
    "tiles": [
     "bialystok-krywlany",
     "bialystok-dojlidy",
     "bialystok-dojlidy-kolonia",
     "bialystok-dojlidy-stoczni",
-    "bialystok-dojlidy-zabludowska"
+    "bialystok-dojlidy-zabludowska",
+    "podlaskie-104-096",
+    "podlaskie-104-095",
+    "podlaskie-105-095",
+    "podlaskie-105-094",
+    "podlaskie-105-093",
+    "podlaskie-106-093",
+    "podlaskie-106-092",
+    "podlaskie-106-091"
    ]
   },
   {

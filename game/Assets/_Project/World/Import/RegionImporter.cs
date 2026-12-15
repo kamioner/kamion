@@ -797,6 +797,8 @@ namespace Game.World.Import
                 if (layer == "markings")
                 {
                     nd = new RoadPaintLaneField(g.Find("road")).Transfer(nd, out var paintLaneStats);
+                    FabMaterials.FilterDrainage(nd, FabMaterials.Has);
+                    if (nd.Primitives.Count == 0) continue;
                     Debug.Log($"[PAINT_LANE] {ch.Id}/{tier}: accepted={paintLaneStats.AcceptedComponents} rejected={paintLaneStats.RejectedComponents} changedVerts={paintLaneStats.ChangedVertices} area={paintLaneStats.AcceptedArea:F3}m2");
                 }
                 var mats = new Material[nd.Primitives.Count];

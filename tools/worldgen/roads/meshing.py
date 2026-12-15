@@ -1889,7 +1889,14 @@ def _patch_mat(net, j):
     if compact is not None:
         mats = [S.surface_material(c, c.section(c.length / 2, net.sec_list)) for c in compact.ring]
         return max(sorted(set(mats)), key=mats.count)
-    mats = [S.surface_material(a.chain, a.chain.section(a.s(1.0), net.sec_list)) for a in j.arms]
+    sections = [a.chain.section(a.s(1.0), net.sec_list) for a in j.arms]
+    mats = [S.surface_material(a.chain, sec) for a, sec in zip(j.arms, sections)]
+    # A resurfacing variant must not split the paved through-road vote and
+    # turn a trunk crossing into gravel (DK19, n1426870535).
+    if "road_gravel" in mats:
+        trunk = [mat for mat, sec in zip(mats, sections) if sec.highway == "trunk"]
+        if len(trunk) >= 2 and all(m in ("road_asphalt", "road_asphalt_new") for m in trunk):
+            return max(sorted(set(trunk)), key=trunk.count)
     return max(sorted(set(mats)), key=mats.count)
 
 

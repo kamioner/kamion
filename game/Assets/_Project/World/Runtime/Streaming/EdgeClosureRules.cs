@@ -110,6 +110,21 @@ namespace Game.World.Streaming
             }
         }
 
+        // Secondary roads have no route portal. Require one exact graph cut on
+        // each side; old scenes and ambiguous continuations remain closed.
+        public static bool PairedCut(WorldBoundary.Closure[] local, int row, WorldBoundary.Closure[] remote)
+        {
+            if (local == null || row < 0 || row >= local.Length || remote == null) return false;
+            var cut = local[row];
+            if (string.IsNullOrEmpty(cut.seamKey) || cut.exitSide == TileSide.None) return false;
+            for (int i = 0; i < local.Length; i++)
+                if (i != row && local[i].seamKey == cut.seamKey) return false;
+            int matches = 0;
+            foreach (var other in remote)
+                if (other.seamKey == cut.seamKey && other.exitSide == TileGraph.Opposite(cut.exitSide)) matches++;
+            return matches == 1;
+        }
+
         public static bool SeamReady(TileState owner, TileState neighbour, bool neighbourPresent, bool leaving) =>
             owner == TileState.Ready && neighbour == TileState.Ready && neighbourPresent && !leaving;
 
