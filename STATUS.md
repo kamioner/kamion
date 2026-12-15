@@ -7813,3 +7813,6 @@ Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 [codex-odbior-g21-s25] GIS 77/77, integracja main 3d1ec766e z UI-05.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-odbior-g21-s25
+
+[codex-odbior-g21-s25] Maczka czeka na zwolnienie uchwytu sceny przed powtórzeniem nazwy B516-S8.
+Dalej: pwsh scripts/test.ps1 -BuildTarget Win64
