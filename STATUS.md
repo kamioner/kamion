@@ -7712,3 +7712,6 @@ Dalej: $ pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-
 
 ## tile-podlaskie-059-111-s25 — Generacja świata i eksport trasy
 Dalej: $ wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-059-111
+
+## tile-podlaskie-059-111-s25 — ADR 0508, QA GIS i szew północny
+Dalej: $ wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-059-111,podlaskie-059-112 --json seams.json --md seams.md
