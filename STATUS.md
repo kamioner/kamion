@@ -7768,3 +7768,5 @@ B-615 | Przed zmianą 160a35527, bf34e0957 jest przodkiem, trzy pliki odniesieni
 Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/TrafficColumnTests.cs
 B-615 | 4 harmonogramy, 1050 ticków, CSV i kontrola przesunięcia o tick (WORKING_VALUE).
 Następny krok: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+B-615 | Budżety GIS 77/77 zielone przez wgpy.cmd.
+Następny krok po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g23-ruszanie-s25
