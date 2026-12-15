@@ -7804,3 +7804,7 @@ Następny krok — Get-Content artifacts/codex-game-triage24-s25/zadania/*.md -E
 ### codex-game-triage24-s25 — raport
 WYNIKI.md zawiera kolejność, zależności i zakres pomiarów. Zweryfikowano odnośniki.
 Następny krok — Get-Content artifacts/codex-game-triage24-s25/WYNIKI.md -Encoding utf8
+
+### ADR 0466 — wznowienie Łomży
+Scalono main do 9f757cb36. CheckOnly nie znalazł lokalnego cache prep3. Zgodne SHA 4/15, brak 8 rastrów i 3 paczek 2062. Derived nadal współdzielone.
+Następny krok — Import-Csv ../../../artifacts/tile-podlaskie-065-099-s25/seams.csv | Where-Object side -eq N
