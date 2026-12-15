@@ -7769,3 +7769,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 B-320: GIS 77/77, 126.73 s. PHONE_RUN nieaktywny.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g16-wznowienie-s25
+
+B-320: 10/10, EditMode 2280/2471, 189 pominiętych, 2 błędy cieni i lampy. Slot zwolniony, 11 nieśledzonych .meta Unity pozostawiono.
+Dalej: Get-Content artifacts/codex-g16-wznowienie-s25/WYNIKI.md
