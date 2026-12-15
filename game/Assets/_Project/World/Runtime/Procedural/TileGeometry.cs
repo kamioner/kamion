@@ -82,7 +82,47 @@ namespace TileLab
             return new Vector3(x, input.ReadUInt16()*0.01f, z);
         }
 
-        public void Road(BinaryReader input, Geometry gravel = null, Geometry paint = null)
+        public void Junction(BinaryReader input)
+        {
+            var edges = new List<JunctionJobs.Edge>();
+            int rings = input.ReadUInt16();
+            for (int r=0; r<rings; r++)
+            {
+                int count = input.ReadUInt16();
+                if (count < 3) throw new InvalidDataException("Short contour");
+                JunctionJobs.Point first = default, previous = default;
+                for (int i=0; i<count; i++)
+                {
+                    var point = new JunctionJobs.Point {
+                        E=input.ReadInt32(), N=input.ReadInt32(), U=input.ReadUInt16() };
+                    if (i==0) first=point;
+                    else edges.Add(new JunctionJobs.Edge { A=previous, B=point });
+                    previous=point;
+                }
+                edges.Add(new JunctionJobs.Edge { A=previous, B=first });
+            }
+            using var source = new NativeArray<JunctionJobs.Edge>(edges.ToArray(),Allocator.TempJob);
+            using var scratch = new NativeArray<JunctionJobs.Crossing>(edges.Count,Allocator.TempJob);
+            using var rows = new NativeArray<long>(edges.Count,Allocator.TempJob);
+            using var triangles = new NativeList<JunctionJobs.Triangle>(Allocator.TempJob);
+            using var status = new NativeArray<int>(1,Allocator.TempJob);
+            new JunctionJobs { Edges=source, Scratch=scratch, Rows=rows, Output=triangles, Status=status }.Run();
+            if (status[0]!=0 || triangles.Length==0)
+                throw new InvalidDataException($"Junction contour {status[0]}");
+            foreach (var t in triangles)
+            {
+                Add(t.A);
+                Add(t.B);
+                Add(t.C);
+            }
+            void Add(JunctionJobs.Point v)
+            {
+                indices.Add(points.Count);
+                points.Add(new Vector3(v.E*.01f-1024,v.U*.01f+.08f,v.N*.01f-1024));
+            }
+        }
+
+        public void Road(BinaryReader input, Geometry gravel = null, Geometry paint = null, int profile = 0)
         {
             input.ReadUInt32(); // node pair
             float half = input.ReadUInt16()*0.005f;
@@ -102,20 +142,21 @@ namespace TileLab
                 {
                     // WORKING_VALUE, KTLQ two-lane rural section. Keep junctions clear.
                     float margin = Mathf.Min(distance, (count-1-i)*length);
-                    if (margin >= 9)
+                    if (profile != 0 || margin >= 9)
                     {
-                        var profile = new RoadJobs.Side { halfWidth=half, laneWidth=half, gravel=1, gravelGrade=-0.05f };
-                        var from = new RoadJobs.Station { axis=a, right=new Vector2(last.x,last.z)/half, left=profile, rightSide=profile };
-                        var to = new RoadJobs.Station { axis=b, right=new Vector2(side.x,side.z)/half, left=profile, rightSide=profile };
+                        var section = new RoadJobs.Side { halfWidth=half, laneWidth=half, gravel=(profile & 3)==2 ? .55f : 1f, gravelGrade=-0.05f };
+                        var from = new RoadJobs.Station { axis=a, right=new Vector2(last.x,last.z)/half, left=section, rightSide=section };
+                        var to = new RoadJobs.Station { axis=b, right=new Vector2(side.x,side.z)/half, left=section, rightSide=section };
                         for (int sign=-1; sign<=1; sign+=2)
                         {
                             var p = RoadJobs.Sample(from,RoadJobs.Crown+sign*3).position;
                             var q = RoadJobs.Sample(to,RoadJobs.Crown+sign*3).position;
                             if (sign<0) gravel.Quad(p,q,b-side,a-last);
                             else gravel.Quad(a+last,b+side,q,p);
-                            Stripe(paint,a,b,last,side,sign*(half-.2f),half);
+                            if (paint != null) Stripe(paint,a,b,last,side,sign*(half-.2f),half);
                         }
                         // WORKING_VALUE: 4 m paint / 8 m gap, measured along the edge.
+                        if (paint != null)
                         for (float dash = Mathf.Floor(distance/12)*12; dash<distance+length; dash+=12)
                         {
                             float t0 = Mathf.Max(0,(dash-distance)/length);

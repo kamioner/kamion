@@ -10,7 +10,9 @@ import struct
 
 import numpy as np
 from scipy.spatial import cKDTree
-from scipy.ndimage import distance_transform_edt
+from scipy.ndimage import distance_transform_edt, gaussian_filter
+from shapely import Polygon, set_precision, union_all
+from collections import Counter, defaultdict
 from PIL import Image, ImageDraw
 
 
@@ -49,11 +51,47 @@ def ground_mask(graph, sources):
     return ((np.asarray(cover) << 6) | np.rint(63*clearance).astype(np.uint8)).tobytes()
 
 
-def upgrade(source, graph, sources):
+def filtered_mask(cover, sigma):
+    # KTLR WORKING_VALUE: 4 bits clearance, 15 meadow-to-crop levels + forest.
+    # Filter before decimation on the entire tile, never on individual patches.
+    kind = cover >> 6
+    blue = gaussian_filter(np.choose(kind, [5.5, 0., 14., 5.5]), sigma)
+    value = np.where(kind == 3, 15, np.rint(blue)).astype(np.uint8)
+    return (value << 4) | np.rint((cover & 63) * (15 / 63)).astype(np.uint8)
+
+
+def pack_junctions(arms):
+    data = bytearray(struct.pack("<H", len(arms)))
+    for node, strips in sorted(arms.items()):
+        surface = union_all([set_precision(p, 1) for p, _ in strips], grid_size=1)
+        if surface.geom_type != "Polygon" or not surface.is_valid:
+            raise ValueError(f"disconnected junction {node}")
+        # Preserve the cut station heights. Interpolate new union vertices on
+        # the nearest strip boundary, with stable input order at ties.
+        rings = [surface.exterior, *surface.interiors]
+        data.extend(struct.pack("<H", len(rings)))
+        for ring in rings:
+            data.extend(struct.pack("<H", len(ring.coords)-1))
+            for x, z in list(ring.coords)[:-1]:
+                def height(strip):
+                    _, (a, b) = strip
+                    delta = b[:2]-a[:2]
+                    t = np.clip(np.dot([x,z]-a[:2], delta)/np.dot(delta, delta), 0, 1)
+                    return np.linalg.norm([x,z]-a[:2]-t*delta), round(a[2]+t*(b[2]-a[2]))
+                y = min(map(height, strips))[1]
+                data.extend(struct.pack("<iiH", int(x), int(z), y))
+    return data
+
+
+def upgrade(source, graph, sources, detailed=False):
     edges = sorted(graph["edges"], key=lambda e: e["id"])
     if source[:8] != struct.pack("<4sI", b"KTL1", len(edges)):
         raise ValueError("expected matching KTL1 graph")
     out = bytearray(b"KTLQ" + source[4:8])
+    degree = Counter(e[k] for e in edges for k in ("from", "to"))
+    arms = defaultdict(list)
+    if detailed:
+        out[3] = ord("R")
     offset = 8
     west, south, east, north = graph["bbox"]
     stations = []
@@ -69,8 +107,33 @@ def upgrade(source, graph, sources):
         rural = (attrs.get("highway") == "primary" and attrs.get("surface") == "asphalt"
                  and width == 640 and attrs.get("bridge") in (None, "no")
                  and attrs.get("tunnel") in (None, "no"))
-        out.append(int(rural))
-        out.extend(source[offset:end])
+        if detailed:
+            paved = attrs.get("surface") in ("asphalt", "paving_stones", "concrete")
+            profile = 1 if rural else 2 if paved else 3
+            lo, hi = 0, count
+            cm = points.astype(float) * [4, 4, 1]
+            for k, i, j, flag in (("from", 0, 1, 4), ("to", -1, -2, 8)):
+                if degree[edge[k]] < 3 or count < 4:
+                    continue
+                a, b = cm[i], cm[j]
+                dx, dz = b[:2]-a[:2]
+                if not (dx or dz):
+                    continue
+                normal = np.array([dz, -dx])*width/(2*np.hypot(dx, dz))
+                poly = Polygon([a[:2]-normal, b[:2]-normal, b[:2]+normal, a[:2]+normal])
+                arms[edge[k]].append((poly, (a, b)))
+                profile |= flag
+                if i == 0:
+                    lo += 1
+                else:
+                    hi -= 1
+            out.append(profile)
+            out.extend(source[offset:offset+6])
+            out.extend(struct.pack("<H", hi-lo))
+            out.extend(points[lo:hi].tobytes())
+        else:
+            out.append(int(rural))
+            out.extend(source[offset:end])
         offset = end
         if rural:
             stations.append(xy)
@@ -81,6 +144,13 @@ def upgrade(source, graph, sources):
     ends = cKDTree(np.concatenate([s[[0, -1]] for s in stations])) if stations else None
     changed = 0
     cover = np.frombuffer(ground_mask(graph, sources), np.uint8).reshape(1025, 1025)
+    if detailed:
+        contours = pack_junctions(arms)
+        out.extend(contours)
+        print(f"junctions={len(arms)} contour_bytes={len(contours)}")
+        fine, coarse = filtered_mask(cover, 1), filtered_mask(cover, 2)
+        coarse[::32, :] = fine[::32, :]
+        coarse[:, ::32] = fine[:, ::32]
     masks = bytearray()
     for patch in range(1024):
         step = source[offset]
@@ -88,6 +158,8 @@ def upgrade(source, graph, sources):
             raise ValueError("bad NMT spacing")
         size = (64 // step + 1)**2
         row, col = divmod(patch, 32)
+        if detailed:
+            cover = fine if step == 2 else coarse
         masks.extend(cover[row*32:row*32+33:step//2, col*32:col*32+33:step//2].tobytes())
         heights = np.frombuffer(source, "<u2", size, offset + 1)
         if tree and step == 2:
@@ -112,9 +184,10 @@ if __name__ == "__main__":
     parser.add_argument("source", type=Path)
     parser.add_argument("graph", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--detailed", action="store_true")
     args = parser.parse_args()
     sources = args.graph.parent / "generated/streetscape_sources.json"
     data, roads, samples = upgrade(args.source.read_bytes(), json.loads(args.graph.read_bytes()),
-                                   json.loads(sources.read_bytes()))
+                                   json.loads(sources.read_bytes()), args.detailed)
     args.output.write_bytes(data)
     print(f"bytes={len(data)} rural={roads} lowered_samples_including_shared={samples}")

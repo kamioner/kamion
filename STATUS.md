@@ -7861,3 +7861,6 @@ Dalej pwsh artifacts/codex-ktl-jakosc2-s25/quality.ps1
 
 Karta 20. Bramka pc_metrics, różnice, p95 wg klasy, weryfikacja par kamer. Brak manifestu zwraca INVALID.
 Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/pcperf/ktl_gate.py artifacts/codex-ktl-jakosc2-s25/ab.json
+
+KTLR 1132252 B, 23 węzły, 24767 zgodnych próbek, odczyt PointRenderer i JunctionJobs.
+Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-ktl-jakosc2-s25/check.py artifacts/codex-ktl-jakosc2-s25

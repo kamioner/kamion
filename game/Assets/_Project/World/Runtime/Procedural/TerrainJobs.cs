@@ -17,6 +17,7 @@ namespace TileLab
             [ReadOnly] public NativeArray<int> steps, offsets;
             [ReadOnly] public NativeArray<ushort> samples;
             public int columns, rows;
+            public bool filteredCover;
             public int unitsPerMetre; // 1 for KTL1, 2 for half-metre samples
             public Vector3 northWest; // y = common height datum
             public int Size => 64 * unitsPerMetre;
@@ -147,15 +148,21 @@ namespace TileLab
                 high = vertexCount == 0 ? pos : Vector3.Max(high,pos);
                 vertices[vertexCount] = new Vertex {
                     position = pos, normal = new Vector3(dx,1,dz).normalized,
-                    masks = hasCover ? DecodeMask(cover[sample]) : new Color32(255,0,100,0),
+                    masks = hasCover ? DecodeMask(cover[sample],grid.filteredCover) : new Color32(255,0,100,0),
                     uv = new Vector2(pos.x,pos.z)*(hasCover ? 1f : .2f)
                 };
                 return vertexCount++;
             }
 
             // WorldPBR _GROUNDMASKS: clearance, forest, ADR 0334 field flag, bare ground.
-            static Color32 DecodeMask(byte value)
+            static Color32 DecodeMask(byte value, bool filtered)
             {
+                if (filtered)
+                {
+                    int level = value >> 4;
+                    return new Color32((byte)((value & 15)*17), (byte)(level==15 ? 255 : 0),
+                        (byte)(level==15 ? 100 : (level*255+7)/14), 0);
+                }
                 int kind = value >> 6;
                 return new Color32((byte)(((value & 63)*255+31)/63), (byte)(kind==3 ? 255 : 0),
                     (byte)(kind==1 ? 0 : kind==2 ? 255 : 100), 0);
