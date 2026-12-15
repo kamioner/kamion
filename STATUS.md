@@ -7692,3 +7692,7 @@ Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/wo
 ### podlaskie-075-126
 Lokalna trasa S–W i kamery szwów
 Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-075-126 --context --refresh-restrictions
+
+### podlaskie-075-126
+Świat context i ograniczenia
+Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-075-126
