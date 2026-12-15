@@ -7820,3 +7820,5 @@ R318. Izolacja 7/7 ścieżek prywatnych. Raport i dowody gotowe.
 Następnie: Get-Content artifacts/codex-backlog-r318-s25/WYNIKI.md
 B-622. HEAD 8cfcb26a5 zawiera 625905a21, bez zmian Procedural. Rozładunek przez Cancel po Ready.
 Następnie pod heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-622. Przygotowana reprodukcja offline w artifacts/g25-anulowanie-s25/repro.cs.txt. Trwa oczekiwanie na heavy dla GIS.
+Następnie pod heavy: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Lighting clear -BuildTarget Win64
