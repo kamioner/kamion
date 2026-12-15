@@ -121,3 +121,9 @@ Kafle chronione na D zajmują łącznie 172277579659 B. D:\kamion-backup zajmuje
 - C codex-g19-oferty-s25 1494599724 B
 - C codex-odbior-g19-g20-s25 1493055087 B
 - C agent-a1e9a7a0a869fb425 580964730 B
+## Usunięte przez rmwt.ps1 na C
+Po exit, kontroli kolejek, czystego Git, is-ancestor main i DryRun. Razem 22262745686 B logicznie. Gałęzie pozostawione w chwili usunięcia.
+- codex-ktl-19-tilesavemap-s25 5563675179 B
+- codex-ktl-16-ktlprovider-s25 5564952701 B
+- codex-ktl-14-contactstrip-s25 5570450982 B
+- codex-ktl-13-pointrenderer-s25 5563666824 B
