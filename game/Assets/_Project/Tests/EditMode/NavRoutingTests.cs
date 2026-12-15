@@ -151,6 +151,8 @@ namespace Game.Tests
                 int d = p.Directed[i], e = d >> 1;
                 if (RouteGraph.Reversed(d)) Assert.IsFalse(g.IsOneway(e), "one-way edge " + e + " driven backwards");
                 if (i == 0) continue;
+                if (i + 1 < p.DirectedCount)
+                    Assert.IsTrue((g.EdgeFlags[e] & RouteGraph.FlagHgvDestination) == 0, "delivery-only transit on " + e);
                 int prev = p.Directed[i - 1];
                 Assert.AreEqual(g.EndNode(prev), g.StartNode(d), "route is connected");
                 Assert.IsTrue(g.TurnAllowed(prev >> 1, g.StartNode(d), e), "turn restriction respected");
@@ -231,7 +233,7 @@ namespace Game.Tests
             var planner = new RoutePlanner(g);
             var p = RoutePath.For(g);
             // Strongly connected truck core around a node on Andersa: forward and backward reachable (one-way aware node graph
-            // without no-truck edges).
+            // with truck transit limits, before turn restrictions).
             // The 2 km clip leaves parts connected only outside the region (e.g. Olsztyńska / Buska, 55 nodes): not routable.
             int seed = g.EdgeFrom[307];
             bool[] fwd = Reach(g, seed, true), bwd = Reach(g, seed, false);
@@ -276,7 +278,8 @@ namespace Game.Tests
                 int n = stack.Pop();
                 for (int e = 0; e < g.EdgeCount; e++)
                 {
-                    if ((g.EdgeFlags[e] & RouteGraph.FlagNoTruck) != 0) continue;   // trucks may not use it (access / hgv = no)
+                    // ADR 0358: delivery-only edges can be endpoints, but cannot connect the transit core.
+                    if (!RoutePlanner.TruckMayExit(g, e)) continue;
                     bool ow = g.IsOneway(e);
                     int a = g.EdgeFrom[e], b = g.EdgeTo[e];
                     if (forward)
