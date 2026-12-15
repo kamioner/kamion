@@ -7672,3 +7672,6 @@ Dalej — Get-Content Data/Regions/podlaskie-093-056/roads.graph.json
 
 ### podlaskie-093-056 — DK19 oba kierunki OK, 5 kamer
 Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-093-056-s25
+
+### podlaskie-093-056 — World + eksport 1098 punktow, heavy zwolniony
+Dalej — C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
