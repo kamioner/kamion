@@ -7738,3 +7738,6 @@ Dalej po zapewnieniu >40 GiB + 434281013 B: pwsh scripts/stage-podlasie.ps1 -Reg
 
 ### tile-podlaskie-091-090-s25 — ADR 0529, prywatny staging i zgodne SHA 12 wejść
 Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-091-090`
+
+### tile-podlaskie-091-090-s25 — Ingest rozpoznał zaakceptowany indeks offline, NMT 2025
+Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-091-090 --offline-index`
