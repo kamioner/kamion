@@ -7801,3 +7801,5 @@ Następny krok po udostępnieniu cache prep3 w worktree — pwsh scripts/stage-p
 Następnie — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-115-094 -CheckOnly
 0531 — pytest 77/77 w 105,69 s. PBF i 3 ZIP zgodne. Brak 4 rastrów w cache prep3.
 Następnie — Get-Content Data/SourceManifests/wave-offline-*-podlaskie-115-094.json
+0531 — prywatny staging odtworzony, 8 SHA zgodnych. Cztery JSON zgodne po odtworzeniu CRLF.
+Następnie — Get-Content Data/Regions/podlaskie-115-094/generated/world_manifest.json -First 10
