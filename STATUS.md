@@ -7763,3 +7763,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 podlaskie-092-136 • Orto i BDOT10k dla 6 bloków, 1 wzorzec Augustowa. PBF potwierdza 8 t/oś DK16
 Następnie: Get-Content artifacts/tile-podlaskie-092-136-s25/world.log -Tail 10
+
+podlaskie-092-136 • Świat High i Low, 27 uwag poza trasą, heavy zwolniony
+Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-092-136
