@@ -69,10 +69,15 @@ namespace TileLab
                 for (int column = 0; column < Width - 1; ++column)
                 {
                     int a = row + column, b = a + Width;
-                    AddTriangle(a, b, b + 1, ref t);
-                    AddTriangle(a, b + 1, a + 1, ref t);
+                    // A missing or tapering shoulder may collapse at either station.
+                    bool shoulder = column == 0 || column == Width - 2;
+                    if (!shoulder || !vertices[b].Equals(vertices[b + 1]))
+                        AddTriangle(a, b, b + 1, ref t);
+                    if (!shoulder || !vertices[a].Equals(vertices[a + 1]))
+                        AddTriangle(a, b + 1, a + 1, ref t);
                 }
             }
+            if (t != indices) Array.Resize(ref triangles, t);
         }
 
         void AddTriangle(int a, int b, int c, ref int t)
