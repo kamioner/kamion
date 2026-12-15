@@ -7812,3 +7812,7 @@ Następny krok — Import-Csv ../../../artifacts/tile-podlaskie-065-099-s25/seam
 ### ADR 0466 — prywatny staging
 Z poziomu zarejestrowanej ścieżki E: tego samego worktree skrypt -DetachDerived potwierdził 15/15 SHA, 520613514 B z CacheRoot wyznaczonego przez prep3. Odłączono junctions, brak generated.
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-065-099 --offline-index --output-root artifacts/private0466
+
+### ADR 0466 — GIS
+Indeks offline przyjęty. Build 534 węzły, 650 krawędzi, 2723 budynki, NMT 2049² bez luk, orto 8192². Osobny katalog artifacts/private0466.
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-065-099-s25
