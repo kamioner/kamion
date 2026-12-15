@@ -7719,3 +7719,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 podlaskie-094-098 • world2 373,54 s, High/Low po 64 GLB, przeszkody 0/0 w obu kierunkach. Powrót bez nawierzchni w jednej próbce N=1024,811. 75 passed, 2 skipped. Odświeżono far field po eksporcie.
 Następnie: Get-Content artifacts/tile-podlaskie-094-098-s25/finalClosures.log,artifacts/tile-podlaskie-094-098-s25/detail.log
+
+ADR 0517 • GIS 080030ff7. Odbiór Win64 oczekuje na lidera, szew z 094-099 wymaga kontroli zapór, pasa i B-18. Raport artifacts/tile-podlaskie-094-098-s25/WYNIKI.md.
+Następnie: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-094-098-s25/WYNIKI.md'
