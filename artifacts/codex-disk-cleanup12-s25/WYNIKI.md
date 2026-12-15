@@ -87,5 +87,10 @@ GB dziesiętne, suma długości plików bez punktów ponownej analizy. Skan na �
 
 Kopia lokalnego STATUS.md poprzedniego sprzątania w STATUS11.md. Prune z --expire=never chroni równoległe wpisy.
 
-- Usunięto C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-disk-cleanup11-s25 przez rmwt po DryRun, exit=0 i is-ancestor main. 5572287417 235134 B. Gałąź zachowana.
-- Usunięto E:\kamion-wt\codex-game-triage22-s25 przez rmwt po DryRun, exit=0 i is-ancestor main. 5626026338 156560 B. Gałąź zachowana.
+- Usunięto C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-disk-cleanup11-s25 przez rmwt po DryRun, exit=0 i is-ancestor main. 5572287417 B. Gałąź zachowana.
+- Usunięto E:\kamion-wt\codex-game-triage22-s25 przez rmwt po DryRun, exit=0 i is-ancestor main. 5626026338 B. Gałąź zachowana.
+
+## Osierocone katalogi
+
+Pozostawiono tile-bialystok-dojlidy-stoczni-s25 (6 597 399 724 B, exit=0, brak wpisu Git). Prywatny Data/raw/derived bez junction, brak potwierdzenia odbioru. Na D i E brak osieroconych zwykłych katalogów w kontroli.
+
