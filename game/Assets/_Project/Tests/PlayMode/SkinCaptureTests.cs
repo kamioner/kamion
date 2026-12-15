@@ -10,6 +10,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using UnityEngine.UIElements;
 
 namespace Game.Tests
 {
@@ -131,6 +132,16 @@ namespace Game.Tests
                     map.OpenBase();
                     yield return Capture(prefix + "baza.png", "Dispatch");
                     map.ShowOffers();
+                    yield return null;
+                    var board = GameObject.Find("Dispatch").GetComponent<UIDocument>().rootVisualElement;
+                    var first = board.Q<ScrollView>("choices").Q<Button>();
+                    using (var submit = NavigationSubmitEvent.GetPooled())
+                    {
+                        submit.target = first;
+                        first.SendEvent(submit);
+                    }
+                    Assert.IsTrue(board.Q<Button>("confirm").enabledSelf, "Kurs wybrany bez wysyłania");
+                    Assert.AreEqual(trips[0].label, board.Q<Label>("to").text);
                     yield return Capture(prefix + "oferty.png", "Dispatch");
                     Assert.IsNull(requested);
                     map.Close();

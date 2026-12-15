@@ -182,7 +182,7 @@ namespace Game.UI.Navigation
             if (m_NeedGlyphs) RequestGlyphs();
             bool night = m_Nav.Night;
             // Keep the large PC map surface matte in daylight. Guidance keeps its day/night contrast.
-            bool darkBase = night || m_Hud.Layout.Desktop;
+            bool darkBase = night || (m_Hud.Layout.Desktop && Skins.SkinCatalog.Current.Data.darkMap);
             var terrain = darkBase ? P.NavNight : P.NavDay;
             var pal = night ? P.NavNight : P.NavDay;
             if (m_Hud.Layout.Desktop)

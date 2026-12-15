@@ -19,6 +19,7 @@ namespace Game.UI.Skins
         public string panel, ink, muted, accent, onAccent, row, button, font;
         public int size, gap, radius, speed, gear;
         public float opacity;
+        public bool darkMap;
 
         public static Color Parse(string value)
         {
@@ -71,6 +72,8 @@ namespace Game.UI.Skins
             style = Load<StyleSheet>("style");
             foreach (var view in new[] { "Base", "Offers", "Hud", "Settings" })
                 if (Array.IndexOf(info.required, view) < 0) throw new FormatException(info.id + "/" + view);
+            Require<Label>(Fragment("Departure"), "direction");
+            Require<Label>(Fragment("Journey"), "goal");
             Create("Base");
             Create("Offers");
         }
@@ -96,6 +99,20 @@ namespace Game.UI.Skins
         {
             var tree = Fragment(view);
             Require<Image>(tree, "yard");
+            foreach (var field in new[] { "region", "clock" }) Require<Label>(tree, field);
+            if (view == "Base")
+            {
+                Require<Image>(tree, "tractor");
+                Require<Image>(tree, "trailer");
+                foreach (var field in new[] { "truck", "coupling", "load", "fuel", "driving", "destination", "pickup" })
+                    Require<Label>(tree, field);
+            }
+            else
+            {
+                Require<Image>(tree, "map");
+                foreach (var field in new[] { "number", "kind", "from", "to", "freight", "end" })
+                    Require<Label>(tree, field);
+            }
             Require<Label>(tree, "status");
             Require<Button>(tree, "back");
             if (view == "Base") Require<Button>(tree, "offers");

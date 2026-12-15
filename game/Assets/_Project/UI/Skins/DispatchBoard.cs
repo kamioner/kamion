@@ -96,15 +96,7 @@ namespace Game.UI.Skins
             view.Q<Label>("fuel").text = station.Fuel;
             view.Q<Label>("driving").text = station.Drive;
             view.Q<Label>("destination").text = station.Destination;
-            string pickup = "Brak dostępnych załadunków";
-            foreach (var id in model.Ids)
-            {
-                var job = station.Job(id);
-                if (job == null) continue;
-                pickup = job.label;
-                break;
-            }
-            view.Q<Label>("pickup").text = pickup;
+            view.Q<Label>("pickup").text = station.Pickup(model.Ids);
         }
 
         void Detail(VisualElement view, int index)
@@ -117,7 +109,8 @@ namespace Game.UI.Skins
             view.Q<Label>("kind").text = cargo != null ? "Zlecenie przewozu" : "Karta trasy";
             view.Q<Label>("from").text = cargo == null ? station.Region : Station.Place(cargo.tiles[0]);
             view.Q<Label>("to").text = index < model.Labels.Length ? model.Labels[index] : id;
-            view.Q<Label>("freight").text = cargo?.cargoPreset ?? "Przejazd bez zlecenia";
+            view.Q<Label>("freight").text = Enum.TryParse<Game.Vehicle.Runtime.CargoPreset>(cargo?.cargoPreset, out var preset)
+                ? Game.Vehicle.Runtime.CargoPresets.DisplayNamePl(preset) : cargo?.cargoPreset ?? "Przejazd bez zlecenia";
             view.Q<Label>("end").text = Station.Place(route?.goalTile);
         }
 

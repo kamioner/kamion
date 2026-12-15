@@ -7694,3 +7694,7 @@ Dalej: `pwsh scripts/test.ps1 -Platform PlayMode -Filter Skin`
 ## D105 · codex-ui-wiernosc-s25
 GIS 77/77, import metadanych i dłuższy limit zrzutów po timeout 180 s
 Dalej: `pwsh scripts/test.ps1 -Platform PlayMode -Filter Skin`
+
+## D105 · codex-ui-wiernosc-s25
+Kadrowanie po bryłach fizyki, najbliższy załadunek, warianty map i kontrola wyboru
+Dalej: `pwsh scripts/test.ps1 -Platform PlayMode -Filter Skin`

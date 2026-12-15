@@ -2,6 +2,7 @@ using System;
 using Game.UI.Navigation;
 using Game.UI.CabDisplays;
 using Game.Vehicle.Runtime;
+using Game.Vehicle.Physics;
 using UnityEngine;
 
 namespace Game.UI.Skins
@@ -11,6 +12,7 @@ namespace Game.UI.Skins
     {
         readonly NavTripsData routes = NavTripsData.LoadDefault();
         readonly NavTripsData jobs;
+        readonly NavigationService source;
         public readonly string Region, Clock, Drive, Fuel, Truck, Trailer, Load, Destination;
         public readonly RenderTexture TractorPhoto, TrailerPhoto, Yard;
 
@@ -18,6 +20,7 @@ namespace Game.UI.Skins
         {
             var json = Resources.Load<TextAsset>("Nav/cargo_trips.authored");
             jobs = json ? JsonUtility.FromJson<NavTripsData>(json.text) : new NavTripsData();
+            source = nav;
             Region = Place(nav.regionId);
             Destination = nav.Trip?.Label ?? (nav.HasPin ? nav.NameOf(nav.PinName) : "Bez wyznaczonej trasy");
             var vehicle = nav.truck ? nav.truck.GetComponentInParent<VehicleBody>() :
@@ -36,30 +39,61 @@ namespace Game.UI.Skins
             camera.cullingMask &= ~(1 << 5);
             try
             {
-                var tractor = BodyBounds(vehicle.transform);
+                var tractor = BodyBounds(vehicle.transform, vehicle.Model.Def.bodyBoxes);
                 TractorPhoto = Photo(camera, tractor, vehicle.transform, false);
                 if (trailer)
                 {
-                    var box = BodyBounds(trailer.transform);
+                    var box = BodyBounds(trailer.transform, trailer.Model.Def.bodyBoxes);
                     TrailerPhoto = Photo(camera, box, trailer.transform, false);
                     if (vehicle.Coupled) tractor.Encapsulate(box);
                 }
                 Yard = Photo(camera, tractor, vehicle.transform, true);
             }
+            catch { Dispose(); throw; }
             finally { UnityEngine.Object.Destroy(camera.gameObject); }
+        }
+
+        public string Pickup(string[] available)
+        {
+            double nearest = double.PositiveInfinity;
+            string label = "Brak dostępnych załadunków";
+            foreach (var id in available)
+            {
+                var job = Job(id);
+                if (job == null) continue;
+                double x = job.pickupX - source.OfferX, y = job.pickupY - source.OfferY;
+                double distance = x * x + y * y;
+                if (distance >= nearest) continue;
+                nearest = distance;
+                label = job.label;
+            }
+            return label;
         }
 
         public NavTripData Job(string id) => jobs.Find(id);
         public NavTripData Route(string id) => Job(id) ?? routes.Find(id);
         public static string TimeText(int minutes) => $"{minutes / 60:00}:{minutes % 60:00}";
-        public static string Place(string tile) => tile?.Replace('-', ' ') ?? "—";
+        public static string Place(string tile)
+        {
+            if (string.IsNullOrEmpty(tile)) return "—";
+            string place = tile.Replace('-', ' ').Replace("bialystok", "Białystok");
+            return char.ToUpperInvariant(place[0]) + place.Substring(1);
+        }
 
-        static Bounds BodyBounds(Transform body)
+        static Bounds BodyBounds(Transform body, BodyBoxDefinition[] boxes)
         {
             var bounds = new Bounds(body.position, Vector3.zero);
-            foreach (var mesh in body.GetComponentsInChildren<MeshRenderer>())
-                if (mesh.enabled && mesh.GetComponentInParent<Rigidbody>() == body.GetComponent<Rigidbody>())
-                    bounds.Encapsulate(mesh.bounds);
+            // Render bounds may also include the light cones. Use chassis geometry in metres.
+            foreach (var box in boxes)
+            {
+                var c = box.center;
+                var h = box.size;
+                for (int i = 0; i < 8; i++)
+                    bounds.Encapsulate(body.TransformPoint(
+                        (float)(c.x + ((i & 1) == 0 ? -.5 : .5) * h.x),
+                        (float)(c.y + ((i & 2) == 0 ? -.5 : .5) * h.y),
+                        (float)(c.z + ((i & 4) == 0 ? -.5 : .5) * h.z)));
+            }
             return bounds;
         }
 
@@ -70,11 +104,11 @@ namespace Game.UI.Skins
             camera.targetTexture = rt;
             try
             {
-                var direction = body.TransformDirection(new Vector3(1, .32f, wide ? .85f : .45f)).normalized;
+                var direction = body.TransformDirection(new Vector3(1, .25f, wide ? .70f : .20f)).normalized;
                 var rotation = Quaternion.LookRotation(-direction, Vector3.up);
                 float radius = Mathf.Max(1f, box.extents.magnitude);
-                var target = box.center - (wide ? rotation * Vector3.right * radius * .42f : Vector3.zero);
-                camera.transform.SetPositionAndRotation(target + direction * radius * (wide ? 2.45f : 2f), rotation);
+                var target = box.center - (wide ? rotation * Vector3.right * radius * .39f : Vector3.zero);
+                camera.transform.SetPositionAndRotation(target + direction * radius * (wide ? 2.65f : 2.04f), rotation);
                 camera.fieldOfView = 40;
                 camera.Render();
                 return rt;

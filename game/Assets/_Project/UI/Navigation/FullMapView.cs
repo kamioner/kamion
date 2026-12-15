@@ -101,6 +101,7 @@ namespace Game.UI.Navigation
             if (!m_Visible || m_Board != null) return;
             SyncDispatch();
             m_Dispatch.Select(null);
+            DrawMap(Skins.SkinCatalog.Current);
             m_Board = new Skins.DispatchBoard(m_Dispatch, ReturnToMap, m_Canvas?.Texture, m_Nav);
             GetComponent<GraphicRaycaster>().enabled = false;
             m_UiCanvas.enabled = false;
@@ -676,12 +677,15 @@ namespace Game.UI.Navigation
         }
 
         /// <summary>Redraws the map now (captures, tests).</summary>
-        public void DrawNow()
+        public void DrawNow() => DrawMap(null);
+
+        void DrawMap(Skins.Skin skin)
         {
             if (m_Canvas == null) return;
             m_Dirty = false; m_RedrawT = 0f;
-            bool night = m_Nav.Night;
+            bool night = skin == null ? m_Nav.Night : skin.Data.darkMap;
             var pal = night ? P.NavNight : P.NavDay;
+            if (skin != null) pal.Route = skin.Accent;
             if (m_Under == null || m_UnderNight != night || m_UnderVer != m_Nav.MapVersion) { m_Under = m_Nav.StaticMap(night); m_UnderNight = night; m_UnderVer = m_Nav.MapVersion; m_Canvas.SetUnderlay(m_Under); }   // ADR 0300
             var d = m_Canvas;
             float W = m_DesignSize.x, H = m_DesignSize.y;
@@ -1019,4 +1023,3 @@ namespace Game.UI.Navigation
         void OnDisable() { m_Id[0] = m_Id[1] = int.MinValue; m_Count = 0; }
     }
 }
-
