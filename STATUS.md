@@ -7768,3 +7768,5 @@ B-610 · D103, makieta prosta, trzy pliki odniesienia zgodne z bf34e0957 na zast
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-610 · 77/77 testów budżetowych, 68,48 s.
 Dalej: Get-Content game/Assets/_Project/Gameplay/Traffic/TrafficBody.cs
+B-610 · Test analizatora i dwa przebiegi po 2000 próbek po rozgrzewce (WORKING_VALUE).
+Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
