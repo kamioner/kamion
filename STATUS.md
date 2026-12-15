@@ -7733,3 +7733,6 @@ Dalej: $ rg "M08/" docs/design/UI-KONTRAKTY.txt
 
 M08 — High przed zmianami: DrivingLab clear i overcast, 1920x1080.
 Dalej: $ rg ManCount game/Assets/_Project/Core/Navigation/RoutePath.cs
+
+M08 — M08: model, binder, 4 kontrakty, 7 UXML i 2 USS.
+Dalej: $ pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM08

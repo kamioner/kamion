@@ -1,0 +1,31 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:VisualElement class="sheet m08 gps">
+    <ui:VisualElement class="line head">
+      <ui:Label text="Nawigacja" />
+      <ui:Label name="status" />
+    </ui:VisualElement>
+    <ui:VisualElement class="line">
+      <ui:Label class="key" text="Manewr" />
+      <ui:Label class="value" name="data-manewr" />
+    </ui:VisualElement>
+    <ui:VisualElement class="line">
+      <ui:Label class="key" text="Za" />
+      <ui:Label class="value" name="data-metry" />
+    </ui:VisualElement>
+    <ui:VisualElement class="line">
+      <ui:Label class="key" text="Miejscowość" />
+      <ui:Label class="value" name="data-wies" />
+    </ui:VisualElement>
+    <ui:VisualElement class="line">
+      <ui:Label class="key" text="Przyjazd" />
+      <ui:Label class="value" name="data-eta" />
+    </ui:VisualElement>
+    <ui:VisualElement class="line">
+      <ui:Label class="key" text="Trasa" />
+      <ui:Label class="value" name="data-objazd" />
+    </ui:VisualElement>
+    <ui:VisualElement class="line controls">
+      <ui:Button name="action-otworz-mape" text="Otwórz mapę" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

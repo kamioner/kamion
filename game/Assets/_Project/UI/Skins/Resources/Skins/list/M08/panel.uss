@@ -1,0 +1,48 @@
+.m08 {
+    position: absolute;
+    bottom: 20px;
+    right: 24px;
+    width: 440px;
+    max-width: 95%;
+    background-color: var(--panel);
+    color: var(--ink);
+    font-size: 21px;
+    border-radius: var(--radius);
+}
+.m08.gps { left: 24px; right: auto; }
+.m08 .line {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 34px;
+    padding: 2px 14px;
+}
+.m08 .head {
+    background-color: var(--accent);
+    color: var(--on-accent);
+    -unity-font-style: bold;
+    min-height: 44px;
+    margin-bottom: 5px;
+}
+.m08 .key { color: var(--muted); }
+.m08 .value {
+    white-space: normal;
+    flex-shrink: 1;
+    -unity-text-align: middle-right;
+    -unity-font-style: bold;
+}
+.m08 .alert { color: #982900; }
+.m08 #data-klaster, .m08 #data-metry { font-size: 32px; color: var(--accent); }
+.m08 .controls { padding: 8px; }
+.m08 Button {
+    background-image: none;
+    background-color: var(--button);
+    color: var(--ink);
+    border-width: 0;
+    border-radius: var(--radius);
+    flex-grow: 1;
+    height: 44px;
+    font-size: 20px;
+}
+.m08 Button:hover, .m08 Button:focus { background-color: var(--accent); color: var(--on-accent); }
+.m08 Button:disabled { opacity: 0.6; }
