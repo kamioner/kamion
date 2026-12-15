@@ -7681,3 +7681,6 @@ Dalej: Get-Content Data/Regions/podlaskie-115-079/roads.graph.json -Raw | Conver
 
 ## podlaskie-115-079 — DW685 S–N, pięć kamer i punktów QA
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/roads/build_world.py --region podlaskie-115-079 --check-route (heavy)
+
+## podlaskie-115-079 — DW685 check-route po 40 węzłów S-N i N-S
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-115-079-s25
