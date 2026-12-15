@@ -7766,3 +7766,6 @@ Dalej: Get-Content scripts/test.ps1
 
 B-320: 10 prób EditMode, oba przerwania, zerowa kwota, wersje i obcy GUID.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-320: GIS 77/77, 126.73 s. PHONE_RUN nieaktywny.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g16-wznowienie-s25
