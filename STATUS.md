@@ -7819,3 +7819,6 @@ Dalej: pwsh scripts/test.ps1 -BuildTarget Win64
 
 [codex-odbior-g21-s25] Edit 2340 PASS, Maczka PASS, Play 524 PASS 1 timeout audio 1 WorldC.
 Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+[codex-odbior-g21-s25] Odbiór 29/29, Edit 2340 i Play 525 PASS, 0 FAIL, WorldC nierozstrzygnięty. Heavy zwolniony.
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g21-s25\WYNIKI.md'
