@@ -87,7 +87,7 @@
   "schema": "truck-sim-pl/far-field-qa/1",
   "streaming_building_policy": {
     "check_source_and_compressed_footprint": true,
-    "excluded_buildings": 0,
+    "excluded_buildings": 22,
     "inputs_sha256": {
       "Data/Regions/bialystok-antoniuk/route_start.json": "c4ade3f72bbde99423df651521d07389801dcc34c04d643107e6fb19a5af5041",
       "Data/Regions/bialystok-bacieczki-dobrzyniewo/route_start.json": "1cab329d003fb301b8fdffcf98928a336907f71fb6bdd3cfcd0dea318fc420a6",
@@ -196,6 +196,7 @@
       "Data/Regions/podlaskie-066-085/route_start.json": "27b1a7f1e21a279335f5c057702baa492080df137bb4df9798f979f4252e8f29",
       "Data/Regions/podlaskie-067-085/route_start.json": "6ad09ad4b19a44a95070de396683eb266eb90cb78d33616524b477b7cdabf4cc",
       "Data/Regions/podlaskie-067-086/route_start.json": "1b3df5e539259a419bf5ce4e0afb7e8362dba11996e0a30525674a6c1efd189e",
+      "Data/Regions/podlaskie-067-110/route_start.json": "2f6a727bc715d061601e4f27990741033e46661c87496dd44a7b9c17a3ec3c63",
       "Data/Regions/podlaskie-068-086/route_start.json": "7cf808675b21b2f8131c81ea3c373dde3ed1838dd9ba0293da02c2916d6f9d9d",
       "Data/Regions/podlaskie-068-087/route_start.json": "0f9d54272fc819081e458fc8f466f344c36d2998372a9ed54d36b07625defa97",
       "Data/Regions/podlaskie-069-087/route_start.json": "f156656bdf003e04ee35ec672b103c36b5027cffdd3904043900e9335baed5d8",
@@ -307,7 +308,7 @@
       "tools/worldgen/regions.py": "211d65786e1f1f01b29ead2c3bb6f6228c7b60896faea99ae911d55567493347"
     },
     "reserve_all_registered_tiles": true,
-    "retained_buildings": 705,
+    "retained_buildings": 683,
     "route_clearance_m": 400.0,
     "schema": "far-field-building-ownership/1",
     "source_buildings": 705,
@@ -315,7 +316,7 @@
   },
   "tiers": {
     "High": {
-      "bytes": 3678188,
+      "bytes": 3641696,
       "file": "Data/raw/derived/podlaskie-067-110/world/far_field.glb",
       "power_lod": {
         "pylons": 0,
@@ -325,21 +326,21 @@
       "sectors": {
         "far_east": {
           "by_material": {
-            "far_field_buildings": 3081,
+            "far_field_buildings": 2909,
             "forest_edge_mixed_far_atlas": 7794
           },
           "submeshes": 2,
-          "triangles": 10875,
-          "vertices": 17211
+          "triangles": 10703,
+          "vertices": 16867
         },
         "far_north": {
           "by_material": {
-            "far_field_buildings": 4067,
+            "far_field_buildings": 3981,
             "forest_edge_mixed_far_atlas": 8142
           },
           "submeshes": 2,
-          "triangles": 12209,
-          "vertices": 20539
+          "triangles": 12123,
+          "vertices": 20365
         },
         "far_south": {
           "by_material": {
@@ -352,15 +353,15 @@
         },
         "far_west": {
           "by_material": {
-            "far_field_buildings": 1404,
+            "far_field_buildings": 1308,
             "forest_edge_mixed_far_atlas": 12512
           },
           "submeshes": 2,
-          "triangles": 13916,
-          "vertices": 19236
+          "triangles": 13820,
+          "vertices": 19038
         }
       },
-      "sha256": "d48faafabc6dc018ed25cc8792397d607b9a41e1aef6a0bbad63c8206820d66e",
+      "sha256": "a22753d6c1f1fdfc1b6a49a3c1d2d31c887d7b122355bed52b608a2e5b0c9840",
       "skyline": {
         "landmark_stack_proxies": [],
         "min_building_h_m": 24.0,
@@ -369,11 +370,11 @@
         "submeshes": 0,
         "triangles": 0
       },
-      "total_triangles": 52830,
-      "total_vertices": 79654
+      "total_triangles": 52476,
+      "total_vertices": 78938
     },
     "Low": {
-      "bytes": 333212,
+      "bytes": 322212,
       "file": "Data/raw/derived/podlaskie-067-110/world/far_field.low.glb",
       "power_lod": {
         "pylons": 0,
@@ -392,12 +393,12 @@
         },
         "far_north": {
           "by_material": {
-            "far_field_buildings": 687,
+            "far_field_buildings": 601,
             "forest_edge_mixed_far_atlas": 746
           },
           "submeshes": 2,
-          "triangles": 1433,
-          "vertices": 2367
+          "triangles": 1347,
+          "vertices": 2193
         },
         "far_south": {
           "by_material": {
@@ -410,15 +411,15 @@
         },
         "far_west": {
           "by_material": {
-            "far_field_buildings": 144,
+            "far_field_buildings": 90,
             "forest_edge_mixed_far_atlas": 1450
           },
           "submeshes": 2,
-          "triangles": 1594,
-          "vertices": 2034
+          "triangles": 1540,
+          "vertices": 1926
         }
       },
-      "sha256": "0d9773eabdcfbfed55da6315a008f4c58aab219a4761a45f6dec296552349564",
+      "sha256": "badf988109e96a3d173ac3e5812f6b036c1c56c8f10fe53b70f5c363d9a9e86d",
       "skyline": {
         "landmark_stack_proxies": [],
         "min_building_h_m": 24.0,
@@ -427,8 +428,8 @@
         "submeshes": 0,
         "triangles": 0
       },
-      "total_triangles": 5829,
-      "total_vertices": 8591
+      "total_triangles": 5689,
+      "total_vertices": 8309
     }
   }
 }

@@ -7755,3 +7755,5 @@ podlaskie-067-110 build_world exit 0. Eksport trasy exit 0.
 Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-067-110
 podlaskie-067-110 QA v1: 0 koliderów, 2 detale w skrajni, 2 pary zamknięć N, testy 75 OK 2 skip. Reguły małego miasta i lokal DW648.
 Dalej pod heavy: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-067-110 --context --refresh-restrictions
+podlaskie-067-110 build_world exit 0. Eksport trasy exit 0.
+Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-067-110
