@@ -1,0 +1,102 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108 © OpenStreetMap contributors ODbL. EPSG:2180. QA framing WORKING_VALUE. Axis cameras EN from 704267 592127.",
+  "cameras": [
+    {
+      "id": "seam_n_out",
+      "pos_en": [
+        211.651,
+        1017.989
+      ],
+      "heading_deg": 27.93,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "N OSM 87353184 out"
+    },
+    {
+      "id": "seam_n_in",
+      "pos_en": [
+        211.651,
+        1017.989
+      ],
+      "heading_deg": 207.93,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "N OSM 87353184 in"
+    },
+    {
+      "id": "seam_w_out",
+      "pos_en": [
+        -1008.172,
+        360.343
+      ],
+      "heading_deg": 276.64,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "W OSM 273305821 out"
+    },
+    {
+      "id": "seam_w_in",
+      "pos_en": [
+        -1008.172,
+        360.343
+      ],
+      "heading_deg": 96.64,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "W OSM 273305821 in"
+    },
+    {
+      "id": "seam_e_out",
+      "pos_en": [
+        1013.26,
+        -903.362
+      ],
+      "heading_deg": 147.52,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "E OSM 341875983 out"
+    },
+    {
+      "id": "seam_e_in",
+      "pos_en": [
+        1013.26,
+        -903.362
+      ],
+      "heading_deg": 327.52,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "E OSM 341875983 in"
+    },
+    {
+      "id": "seam_s_out",
+      "pos_en": [
+        -165.497,
+        -1004.755
+      ],
+      "heading_deg": 173.25,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "S OSM 558862856 out"
+    },
+    {
+      "id": "seam_s_in",
+      "pos_en": [
+        -165.497,
+        -1004.755
+      ],
+      "heading_deg": 353.25,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "S OSM 558862856 in"
+    }
+  ]
+}
