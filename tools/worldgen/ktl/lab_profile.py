@@ -90,6 +90,8 @@ def upgrade(source, graph, sources, detailed=False):
     out = bytearray(b"KTLQ" + source[4:8])
     degree = Counter(e[k] for e in edges for k in ("from", "to"))
     arms = defaultdict(list)
+    spans = {}
+    phases = []
     if detailed:
         out[3] = ord("R")
     offset = 8
@@ -120,7 +122,10 @@ def upgrade(source, graph, sources, detailed=False):
                 if not (dx or dz):
                     continue
                 normal = np.array([dz, -dx])*width/(2*np.hypot(dx, dz))
-                poly = Polygon([a[:2]-normal, b[:2]-normal, b[:2]+normal, a[:2]+normal])
+                # Match the first remaining segment at the cut, including bends.
+                dx2, dz2 = cm[2*j-i, :2]-b[:2]
+                cut = normal if not (dx2 or dz2) else np.array([dz2, -dx2])*width/(2*np.hypot(dx2, dz2))
+                poly = Polygon([a[:2]-normal, b[:2]-cut, b[:2]+cut, a[:2]+normal])
                 arms[edge[k]].append((poly, (a, b)))
                 profile |= flag
                 if i == 0:
@@ -128,6 +133,14 @@ def upgrade(source, graph, sources, detailed=False):
                 else:
                     hi -= 1
             out.append(profile)
+            if rural:
+                # The Knyszyn-w primary chain has consistent directed edges.
+                lengths = np.linalg.norm(np.diff(cm, axis=0), axis=1)
+                if edge["to"] in spans:
+                    raise ValueError("ambiguous primary predecessor")
+                spans[edge["to"]] = (edge["from"], lengths.sum())
+                phases.append((len(out), edge["from"], lengths[:lo].sum()))
+                out.extend(bytes(2))
             out.extend(source[offset:offset+6])
             out.extend(struct.pack("<H", hi-lo))
             out.extend(points[lo:hi].tobytes())
@@ -145,6 +158,15 @@ def upgrade(source, graph, sources, detailed=False):
     changed = 0
     cover = np.frombuffer(ground_mask(graph, sources), np.uint8).reshape(1025, 1025)
     if detailed:
+        for pos, node, distance in phases:
+            seen = set()
+            while node in spans:
+                if node in seen:
+                    raise ValueError("cyclic primary chain")
+                seen.add(node)
+                node, length = spans[node]
+                distance += length
+            struct.pack_into("<H", out, pos, round(distance) % 1200)
         contours = pack_junctions(arms)
         out.extend(contours)
         print(f"junctions={len(arms)} contour_bytes={len(contours)}")

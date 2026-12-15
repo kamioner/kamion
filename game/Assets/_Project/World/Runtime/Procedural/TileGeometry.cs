@@ -124,12 +124,12 @@ namespace TileLab
 
         public void Road(BinaryReader input, Geometry gravel = null, Geometry paint = null, int profile = 0)
         {
+            float distance = (profile & 3)==1 ? input.ReadUInt16()*.01f : 0f;
             input.ReadUInt32(); // node pair
             float half = input.ReadUInt16()*0.005f;
             int count = input.ReadUInt16();
             var a = Point(input) + Vector3.up*0.08f;
             Vector3 last = default;
-            float distance = 0;
             for (int i=1; i<count; i++)
             {
                 var b = Point(input) + Vector3.up*0.08f;
@@ -155,7 +155,7 @@ namespace TileLab
                             else gravel.Quad(a+last,b+side,q,p);
                             if (paint != null) Stripe(paint,a,b,last,side,sign*(half-.2f),half);
                         }
-                        // WORKING_VALUE: 4 m paint / 8 m gap, measured along the edge.
+                        // WORKING_VALUE: 4 m paint / 8 m gap. KTLR carries phase over trimmed junctions.
                         if (paint != null)
                         for (float dash = Mathf.Floor(distance/12)*12; dash<distance+length; dash+=12)
                         {

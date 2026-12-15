@@ -43,14 +43,9 @@
 
 
             File.WriteAllLines(prefix+".csv",times);
-            
+
             if (baseline) { second=true; SceneManager.LoadScene(0); }
             else Application.Quit();
         }
     }
 }
-
-
-
-
-

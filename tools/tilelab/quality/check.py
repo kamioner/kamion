@@ -18,6 +18,9 @@ for edge in graph["edges"]:
     b+=1
     n=8+6*struct.unpack_from("<H",base,a+6)[0]
     flags=data[b-1]
+    if flags&3==1:
+        assert struct.unpack_from("<H",data,b)[0]<1200
+        b+=2
     lo=6 if flags&4 else 0
     hi=6 if flags&8 else 0
     size=8+6*struct.unpack_from("<H",data,b+6)[0]

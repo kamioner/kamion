@@ -97,4 +97,3 @@
             if (Mathf.Abs(area-96)>.01f) throw new InvalidDataException("Island area");
             Debug.Log("Island hole test area="+area);
         }
-

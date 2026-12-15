@@ -7867,3 +7867,6 @@ Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd ar
 
 Przygotowany adapter High z 27 atlasami i SkyModel. Bramka przetestowana syntetycznie na PASS, regresji, braku akceptacji i przerwanej trasie.
 Dalej pwsh tools/tilelab/quality/quality.ps1
+
+Po korekcie stycznej i fazy osi na 9 odcinkach wynik KTLR 1132280 B. Kontrola deterministyczna PASS.
+Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/pcperf/tests

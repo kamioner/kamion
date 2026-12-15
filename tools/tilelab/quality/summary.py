@@ -17,4 +17,3 @@ for weather in ["clear","overcast"]:
             with Image.open(folder/f"{mode}-{weather}-{c}.png") as im:
                 sheet.paste(im.resize((320,180),Image.Resampling.LANCZOS),(320*i,180*j))
     sheet.save(p/(weather+".png"))
-

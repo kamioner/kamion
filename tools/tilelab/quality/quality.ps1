@@ -52,8 +52,3 @@ try {
  Get-Content "$d/$mode.txt"
  }
 } finally {pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner $owner}
-
-
-
-
-
