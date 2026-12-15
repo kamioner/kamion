@@ -7842,3 +7842,5 @@ Dalej: Get-Content artifacts/codex-game-triage26-s25/WYNIKI.md -Encoding utf8
 
 B-706 · bf8d33b20 → ReceiptOfferReturn. Odczyt kwitu, wpisu i bramy, filtr bieżącej listy po IsUnlocked. Pusta lista wyłącza akcję.
 Dalej przygotuj próby według wzorca: Get-Content game/Assets/_Project/Tests/EditMode/Wave16CustomerOffersTests.cs
+B-706 · 2 próby EditMode z ustawieniami zasobu, w tym ponowne otwarcie i obca księga.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g26-oferty-s25
