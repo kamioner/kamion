@@ -1,0 +1,87 @@
+{
+  "seconds": 44.872500199999195,
+  "stages": [
+    [
+      "init",
+      0.0169,
+      106.2
+    ],
+    [
+      "OSM layers",
+      15.8503,
+      1144.6
+    ],
+    [
+      "road graph",
+      1.475,
+      817.5
+    ],
+    [
+      "terrain",
+      12.2659,
+      1030.8
+    ],
+    [
+      "buildings",
+      4.4147,
+      857.6
+    ],
+    [
+      "ortho",
+      7.2311,
+      1585.1
+    ],
+    [
+      "rail sources",
+      3.2326,
+      1075.0
+    ],
+    [
+      "done: 235 nodes, 229 edges, 460 buildings",
+      0.3862,
+      859.6
+    ]
+  ],
+  "sha256": {
+    "Data\\raw\\derived\\dk65-01\\heightmap_2049.png": [
+      "d979c519a983f6f9e2d650dfb0be4ba06e580fd295d659a723d3550333530e36",
+      "d979c519a983f6f9e2d650dfb0be4ba06e580fd295d659a723d3550333530e36"
+    ],
+    "Data\\raw\\derived\\dk65-01\\heightmap_2049.r16": [
+      "42737186994473fb5b307c9225dfff613020ab13b7e6472ccf80fb57b931e6cf",
+      "42737186994473fb5b307c9225dfff613020ab13b7e6472ccf80fb57b931e6cf"
+    ],
+    "Data\\raw\\derived\\dk65-01\\ortho_0p25m.src": [
+      "ec78fab189a465205373d805607887f61e56de1da287ee0d916c4b4063f621af",
+      "43f959601fc0b3364d2c1f0a6ddbaa4ba9f11173870f605991b6b2013b5aa952"
+    ],
+    "Data\\raw\\derived\\dk65-01\\ortho_0p25m.tif": [
+      "c5c50d4d4c0368fb58e6686c3243843642e63d6177597944798a6345fe955bd6",
+      "c5c50d4d4c0368fb58e6686c3243843642e63d6177597944798a6345fe955bd6"
+    ],
+    "Data\\Regions\\dk65-01\\buildings.geojson": [
+      "fd9c83b2f41b8d8b2fc37ba2bdddc33252a9e0c4c8d49f4f875b5eff5bfe212d",
+      "dc8ef37a654c78d9588f75d74191f1bd3c6bbfffc155b8e7343b12823e3cb252"
+    ],
+    "Data\\Regions\\dk65-01\\build_manifest.json": [
+      "bdee287d8145686e714611cd34f97704d39a08add655c6390064183dbfd7d168",
+      "259605b9141b19b20dfd1d34018ac75d9e29deb3b81b849beab0affb966563a5"
+    ],
+    "Data\\Regions\\dk65-01\\ortho.json": [
+      "6b722692582684b0ec7c516fa3779c953666f5d57759ef4682ff20f3fe8bc06c",
+      "6b722692582684b0ec7c516fa3779c953666f5d57759ef4682ff20f3fe8bc06c"
+    ],
+    "Data\\Regions\\dk65-01\\region.yaml": [
+      "25777f2ce74427f158d9a325ca46dc18aad1adec0a687273eb8134d69b38f774",
+      "b05e4f1f2296c5b032fd21bd9aff572b90f83d172f872252d13cd7ab20ec420a"
+    ],
+    "Data\\Regions\\dk65-01\\roads.graph.json": [
+      "f5ae19e6535c5f45ddfe193d463079d9addc12c7ac39bd0607c769848456fc9b",
+      "3a41106ecc34ce419a0eb7f9463904d5909d8e89824239c745870611ab206433"
+    ],
+    "Data\\Regions\\dk65-01\\terrain.json": [
+      "41202891b3ca2fa998f0d00676c870556e470b11471d03f255115dd24146bacd",
+      "41202891b3ca2fa998f0d00676c870556e470b11471d03f255115dd24146bacd"
+    ]
+  }
+}
