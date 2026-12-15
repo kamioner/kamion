@@ -7679,3 +7679,6 @@ Po zajęciu heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 
 podlaskie-071-088 • docks 0 → 2. Próba siatki 1 mm dała side location conflict. Bez modyfikacji generatora wspólnego.
 Po zajęciu heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts\tile-podlaskie-071-088-s25/repair.py
+
+podlaskie-071-088 • repair.py 978,85 s, 64+64 chunki, 20 unikalnych kamer. Eksport 1026 pkt. QA trasy 0 koliderów, 0 wizualnych, 0 luk.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts\tile-podlaskie-071-088-s25/audit.py
