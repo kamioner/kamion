@@ -7750,3 +7750,4 @@ Fala 22 · 80 rozłącznych ścieżek, 62 karty porównawcze, 77 testów GIS zie
 Następny krok — Get-Content artifacts/codex-game-triage22-s25/WYNIKI.md
 ADR 0474 podlaskie-089-150 – staging prywatny artifacts/tile-podlaskie-089-150-s25/private, 12 SHA. Dalej z katalogu stagingu: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-089-150
 0474 build_region offline OK, 415/454, 1414 obiektów. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-089-150 --check-route (heavy)
+0474 DW653 W-E i 5 punktów QA, dw653.png. Uzupełniono lod_policy po błędzie importu. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-089-150-s25
