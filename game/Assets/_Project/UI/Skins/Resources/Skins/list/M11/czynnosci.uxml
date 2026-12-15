@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet maneuver">
+        <ui:Label class="heading" text="Czynności"/>
+        <ui:Label name="data-dostepne-kroki" class="reading"/>
+        <ui:Label name="data-przyczyna-blokady" class="reading"/>
+        <ui:Button name="prev" text="Poprzednia czynność"/>
+        <ui:Button name="next" text="Następna czynność"/>
+        <ui:Button name="action-wybierz" text="Wybierz"/>
+        <ui:Button name="back" text="Wróć"/>
+    </ui:VisualElement>
+</ui:UXML>

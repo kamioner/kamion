@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet maneuver">
+        <ui:Label class="heading" text="Rampa"/>
+        <ui:Label name="data-kat" class="reading"/>
+        <ui:Label name="data-metry" class="reading"/>
+        <ui:Label name="data-obrys" class="reading"/>
+        <ui:Label name="data-blokada" class="reading"/>
+        <ui:Button name="action-koryguj" text="Koryguj"/>
+        <ui:Button name="action-zatrzymaj" text="Zatrzymaj"/>
+        <ui:Button name="back" text="Wróć"/>
+    </ui:VisualElement>
+</ui:UXML>
