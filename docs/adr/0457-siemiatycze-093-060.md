@@ -25,3 +25,16 @@ Orto 2024 i BDOT potwierdzają lokalizacje cerkwi i obu kościołów. Kaplica w 
 klasztoru, Sala Królestwa w obrysie domu, funkcje do kontroli. Nie zastępujemy
 typologii na podstawie samego punktu. Odbiór wymaga weryfikacji zapór z aktywnym
 sąsiadem 092-060 i przejazdu przez szew w playerze.
+
+## Odtworzenie kontekstu i wyniki
+W tej rewizji roads/context.py wywołuje load_layers() bez bbox. Domyślne okno
+Białegostoku daje 0 punktów i 0 linii. W prywatnym procesie przed uruchomieniem
+build_world.py ustawiono osm_extract.BBOX_WGS84 na tuple z osm_bbox_wgs84
+w sources.authored.json (regional.py w dowodach). --context --refresh-restrictions
+dało 208 punktów i 284 linie. Lider powinien przenieść wybór bbox do generatora.
+Nie nadpisywać wyniku domyślnym --context przed tą zmianą.
+
+ADR 0300 nie wykazał kolizji. Obie próbki bez podłoża wypadają poza polem
+(E lokalne −1025,907 i N lokalne −1024,534). Sprawdzić ciągłość W i S w playerze.
+Na trasie pozostały lane_blind_end przy n6797479873 i n6797479868. Bez potwierdzenia
+relacji pasów nie wymuszamy skrętów. Odbiór warunkowy.

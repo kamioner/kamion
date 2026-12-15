@@ -7674,3 +7674,5 @@ Dalej: Get-Content artifacts/tile-podlaskie-093-060-s25/tests.log -Tail 5
 Dalej: & artifacts/tile-podlaskie-093-060-s25/run.ps1 (po ustawieniu zmiennych stagingu)
 Export OK, 228 punktów. Domyślny bbox kontekstu 0/0, regionalny 208/284. Dodano 6 kontroli orto–GLB.
 Dalej: & artifacts/tile-podlaskie-093-060-s25/regional.ps1 (slot heavy, prywatny staging)
+Finalny build 2612,786 s, kontekst 208/284, SHA 128 GLB OK, 77 testów OK, 0 kolizji. Otwarte 2 lane_blind_end na trasie, odbiór Win64 i szwy.
+Dalej: Get-Content artifacts/tile-podlaskie-093-060-s25/WYNIKI.md
