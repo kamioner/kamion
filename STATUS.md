@@ -7804,3 +7804,6 @@ Następny krok — Get-Content artifacts/codex-game-triage24-s25/zadania/*.md -E
 ### codex-game-triage24-s25 — raport
 WYNIKI.md zawiera kolejność, zależności i zakres pomiarów. Zweryfikowano odnośniki.
 Następny krok — Get-Content artifacts/codex-game-triage24-s25/WYNIKI.md -Encoding utf8
+
+B-623 | d05aa29f3 zawiera ca6bca8dd. Odczyt API ContactStrip i D104, brak testu Wave24B623.
+Następnie: Get-Content game/Assets/_Project/Tests/PlayMode/Wave24B623Tests.cs
