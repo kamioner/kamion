@@ -7682,3 +7682,6 @@ Następnie po przywróceniu zapasu: pwsh scripts/stage-podlasie.ps1 -Region podl
 
 0487 • OSM W–E 2837,895 m, E–W 2875,671 m przez rondo. 5 kamer, 1408 centroidów BDOT, Z 165,74 m. Staging zablokowany.
 Po zwolnieniu miejsca: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-115-077 -CacheRoot ../codex-podlasie-prep3-s25/artifacts/codex-podlasie-prep3-s25/cache -DetachDerived
+
+0487 • Raport i dowody artifacts/tile-podlaskie-115-077-s25/WYNIKI.md. Odbiór GIS i playera oczekuje.
+Po zapewnieniu 40 GiB ponad staging: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-115-077 -CacheRoot ../codex-podlasie-prep3-s25/artifacts/codex-podlasie-prep3-s25/cache -DetachDerived
