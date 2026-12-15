@@ -7812,3 +7812,7 @@ Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 ### podlaskie-084-099 • odbiór GIS warunkowy
 77/77 testów w 279,88 s. Potwierdzono KRTG i 23 pliki regionu z uwzględnieniem EOL. Brak 4 rastrów wejściowych i 250 produktów derived. Wlot W 0,93 m poza polem, szwy i player oczekują. Dowody w artifacts/tile-podlaskie-084-099-s25/WYNIKI.md.
 Następny krok po przywróceniu prep3 — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-084-099 -CheckOnly
+
+### codex-game-triage25-s25 · karty
+10 ostatnich tematów S25, 22 unikalne ścieżki zapisu. Brak trafień nazw w kartach UI, AI, KTL i fal 16, 23, 24.
+Następny krok — `Get-Content docs/11_DECYZJE_WLASCICIELA.md -Tail 22` przed propozycją S26.
