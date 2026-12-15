@@ -7664,3 +7664,5 @@ Ponowny pomiar na 630a7da82 po aktualizacji z main — 77/77 testów GIS zaliczo
 podlaskie-097-119 — ADR 0464 staging prywatny 8 SHA OK. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-097-119
 
 podlaskie-097-119 — ingest zaakceptowany indeks offline. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-097-119 --offline-index
+
+podlaskie-097-119 — region offline NMT 2025. Dalej: Get-Content Data/Regions/podlaskie-097-119/roads.graph.json
