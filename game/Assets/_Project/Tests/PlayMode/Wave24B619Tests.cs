@@ -19,7 +19,7 @@ public class Wave24B619Tests
         var part = type.GetNestedType("Part");
         var rows = Array.CreateInstance(point, 10);
         int i = 0;
-        foreach (int z in new[] { -1, 3 })
+        foreach (int z in new[] { -1, 4 })
             for (int x = -2; x <= 2; x++)
                 rows.SetValue(Activator.CreateInstance(point, Cm(x), Cm(Road(x, z)), Cm(z)), i++);
         var parts = Array.CreateInstance(part, 1);
