@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet drive" picking-mode="Ignore">
+        <ui:Label name="status" />
+        <ui:VisualElement class="wheel"><ui:Label name="data-skret" /><ui:Button name="action-dotknij" text="Skręt" class="selected" /></ui:VisualElement>
+        <ui:VisualElement class="foot">
+            <ui:VisualElement class="readout"><ui:Label name="data-pedaly" /><ui:Label name="data-bieg" /></ui:VisualElement>
+            <ui:VisualElement class="commands"><ui:Button name="action-hamulec" text="Hamulec" /><ui:Button name="action-przytrzymaj" text="Gaz" /></ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Button name="back" text="Wróć" />
+    </ui:VisualElement>
+</ui:UXML>

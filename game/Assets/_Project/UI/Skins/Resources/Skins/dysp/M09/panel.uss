@@ -1,0 +1,19 @@
+.sheet.service { width: 36%; max-width: 650px; min-width: 420px; margin-top: 6%; border-left-width: 5px; border-color: var(--accent); }
+.heading { font-size: 34px; -unity-font-style: bold; margin-bottom: 16px; }
+.line { flex-direction: row; padding: 10px 0; border-bottom-width: 1px; border-color: var(--button); }
+.line Label { flex-shrink: 1; white-space: normal; }
+.caption { color: var(--muted); width: 34%; }
+.commands, .readout { flex-direction: row; justify-content: space-between; }
+.commands Button { flex-grow: 1; -unity-text-align: middle-center; }
+.sheet.drive { position: absolute; top: 0; bottom: 0; left: 0; right: 0; width: auto; margin: 0; background-color: transparent; }
+.drive #back, .drive #status { position: absolute; top: 4%; left: 4%; }
+.drive #status { left: 35%; background-color: var(--panel); }
+.wheel, .foot { position: absolute; bottom: 5%; background-color: var(--panel); padding: 16px; border-radius: var(--radius); }
+.wheel { left: 4%; align-items: center; }
+.foot { right: 4%; }
+.drive Button { -unity-text-align: middle-center; font-size: 26px; }
+.drive #action-dotknij { width: 222px; height: 222px; border-radius: 111px; }
+.drive .commands Button { width: 170px; height: 222px; }
+.drive #data-bieg { color: var(--accent); -unity-font-style: bold; margin-left: 20px; }
+.drive #back { width: 138px; }
+.drive Button:active { background-color: var(--accent); color: var(--on-accent); }
