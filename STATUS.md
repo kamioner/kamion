@@ -7709,3 +7709,6 @@ Dalej: $wg='C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'; c
 
 ### ADR 0522 podlaskie-085-118 — Region offline 11 wezlow 10 krawedzi 7 budynkow
 Dalej: $wg='C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'; Get-Content Data/Regions/podlaskie-085-118/roads.graph.json
+
+### ADR 0522 podlaskie-085-118 — OSM S-W i 14 kamer, orto map.png north.png
+Dalej: $wg='C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-085-118-s25
