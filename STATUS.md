@@ -7741,3 +7741,6 @@ Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.
 
 ### tile-podlaskie-091-090-s25 — Ingest rozpoznał zaakceptowany indeks offline, NMT 2025
 Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-091-090 --offline-index`
+
+### tile-podlaskie-091-090-s25 — Graf 484 węzły, 541 krawędzi, 1818 budynków
+Następny krok: `Get-Content Data/Regions/podlaskie-091-090/region.yaml`
