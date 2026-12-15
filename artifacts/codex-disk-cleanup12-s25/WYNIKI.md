@@ -98,3 +98,4 @@ Pozostawiono tile-bialystok-dojlidy-stoczni-s25 (6 597 399 724 B, exit=0, brak w
 ## Cache
 
 - codex-ui-10-s25 usunięto 559973660 B z game/Library (Artifacts, Bee, ShaderCache, BurstCache, ScriptAssemblies).
+- codex-ui-07-s25 usunięto 560238589 B z game/Library (Artifacts, Bee, ShaderCache, BurstCache, ScriptAssemblies).
