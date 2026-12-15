@@ -18,6 +18,10 @@ namespace Game.UI.Skins.M10
         Action primary, check;
         bool pending;
         TrailerBody trailer;
+        DiagnosticsOverlay diagnostics;
+        Action toggle;
+        string scenarioName, fpsText;
+        int lastFps = -1;
 
         public M10Model(string page) => Page = page;
         public bool Available => !string.IsNullOrWhiteSpace(First) && !string.IsNullOrWhiteSpace(Second);
@@ -37,9 +41,29 @@ namespace Game.UI.Skins.M10
 
         public void Diagnostics(DiagnosticsSampler sampler, string scenario, DiagnosticsOverlay overlay)
         {
-            Update(sampler ? $"{sampler.Snapshot.Frames.MeanFps:F1} kl./s" : null, scenario,
-                overlay ? () => { overlay.SetVisible(!overlay.Visible); Diagnostics(sampler, scenario, overlay); } : null,
-                notice: overlay && overlay.Visible ? "Nakładka włączona" : "Nakładka wyłączona");
+            diagnostics = overlay;
+            scenarioName = scenario;
+            int fps = sampler ? (int)Math.Round((double)sampler.Snapshot.Frames.MeanFps) : -1;
+            if (fps != lastFps)
+            {
+                lastFps = fps;
+                fpsText = fps < 0 ? null : $"{fps} kl./s";
+            }
+            RefreshDiagnostics();
+        }
+
+        void RefreshDiagnostics()
+        {
+            toggle ??= ToggleDiagnostics;
+            Update(fpsText, scenarioName, diagnostics ? toggle : null,
+                notice: !diagnostics ? "Nakładka niedostępna" :
+                    diagnostics.Visible ? "Nakładka włączona" : "Nakładka wyłączona");
+        }
+
+        void ToggleDiagnostics()
+        {
+            if (diagnostics) diagnostics.SetVisible(!diagnostics.Visible);
+            RefreshDiagnostics();
         }
 
         public void Offer(NavigationService nav, string id, string place)

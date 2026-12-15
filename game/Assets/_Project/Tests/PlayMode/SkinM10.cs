@@ -24,7 +24,6 @@ namespace Game.Tests
         string original;
         M10Binder panel;
 
-
         [SetUp]
         public void Setup()
         {
@@ -36,7 +35,6 @@ namespace Game.Tests
             var document = owner.AddComponent<UIDocument>();
             document.panelSettings = settings;
             root = document.rootVisualElement;
-
         }
 
         [TearDown]
