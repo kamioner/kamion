@@ -7712,3 +7712,6 @@ Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-po
 
 ## podlaskie-094-099 ADR 0516 — Powstania Styczniowego i kamery QA
 Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-094-099 --context --refresh-restrictions
+
+## podlaskie-094-099 ADR 0516 — build_world context i ograniczenia
+Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-094-099

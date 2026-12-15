@@ -1,0 +1,181 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0067",
+   "look_at": [
+    845.15,
+    249.124,
+    117.415
+   ],
+   "note": "driver eye 2.5 m, control route s = 67 m of 400 m (Powstania Styczniowego)",
+   "pos": [
+    805.977,
+    294.637,
+    117.577
+   ],
+   "route_s_m": 66.613,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0200",
+   "look_at": [
+    930.184,
+    146.604,
+    122.372
+   ],
+   "note": "driver eye 2.5 m, control route s = 200 m of 400 m (Powstania Styczniowego)",
+   "pos": [
+    889.708,
+    190.999,
+    120.927
+   ],
+   "route_s_m": 199.838,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0333",
+   "look_at": [
+    1019.535,
+    47.789,
+    129.729
+   ],
+   "note": "driver eye 2.5 m, control route s = 333 m of 400 m (Powstania Styczniowego)",
+   "pos": [
+    977.955,
+    91.071,
+    127.601
+   ],
+   "route_s_m": 333.064,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "choroszcz_se",
+   "look_at": [
+    863.052,
+    224.58,
+    113.005
+   ],
+   "note": "place camera: Podejscie do odcinka 40",
+   "pos": [
+    801.486,
+    303.381,
+    116.497
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "choroszcz_nw",
+   "look_at": [
+    839.854,
+    255.377,
+    117.392
+   ],
+   "note": "place camera: Powrot w strone centrum",
+   "pos": [
+    902.786,
+    177.662,
+    120.884
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "choroszcz_e",
+   "look_at": [
+    1023.195,
+    42.866,
+    121.48
+   ],
+   "note": "place camera: Rozwidlenie przed szwem E",
+   "pos": [
+    956.282,
+    117.18,
+    124.972
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 268.454,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    -195.582,
+    118.006
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -986.919,
+    -203.887,
+    117.88
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    42.911,
+    130.962
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    1007.861,
+    60.674,
+    129.663
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    176.214,
+    -1023.0,
+    122.422
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    194.786,
+    -990.847,
+    121.34
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    626.192,
+    1023.0,
+    118.55
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    633.551,
+    1001.156,
+    118.59
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-094-099",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
