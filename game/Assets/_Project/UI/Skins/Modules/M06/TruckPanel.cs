@@ -151,4 +151,3 @@ namespace Game.UI.Skins.M06
         }
     }
 }
-

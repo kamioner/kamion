@@ -7690,3 +7690,6 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui
 
 M06 · Polska nazwa naczepy i 7/7 PlayMode z GC jadącego zestawu, GIS 77/77
 Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -Tier High -Lighting clear -Cameras chase-hud
+
+M06 · Walidator Unity OK, 16 PNG M06 High i 4 kadry kontrolne, porządki formatowania
+Następny krok: git diff --check 2b84e95eb^ HEAD
