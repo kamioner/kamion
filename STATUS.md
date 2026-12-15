@@ -7804,3 +7804,7 @@ Następny krok — Get-Content artifacts/codex-game-triage24-s25/zadania/*.md -E
 ### codex-game-triage24-s25 — raport
 WYNIKI.md zawiera kolejność, zależności i zakres pomiarów. Zweryfikowano odnośniki.
 Następny krok — Get-Content artifacts/codex-game-triage24-s25/WYNIKI.md -Encoding utf8
+
+### codex-g24-normalne-s25 · B-618
+GIS przed zmianą 77/77. ContactStrip udostępnia pięć kolumn profilu.
+Następny krok: `Get-Content game/Assets/_Project/World/Runtime/Procedural/RoadJobs.cs`
