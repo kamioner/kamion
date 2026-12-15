@@ -7743,3 +7743,7 @@ Następnie: Get-Content Data/Regions/podlaskie-098-115/region.yaml
 ## tile-podlaskie-098-115-s25
 Oś W–E przez 1639236405, pięć punktów QA
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-098-115-s25
+
+## tile-podlaskie-098-115-s25
+Oba kierunki OK, świat 373 s, eksport 1066 punktów w prywatnym stagingu
+Następnie: Set-Location artifacts/tile-podlaskie-098-115-s25/stage; & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-098-115
