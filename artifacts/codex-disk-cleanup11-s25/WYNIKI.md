@@ -180,3 +180,9 @@ Wolne przed (B) C 74312597504, D 26126823424, E 75078922240. Rozmiary logiczne, 
 - E:\kamion-wt\codex-ui-02-s25 5568925929
 
 Zachowano 28 nieśledzonych plików .meta w katalogu meta/ przy kopii raportu w głównych artifacts. Weryfikacja SHA-256.
+
+## Ponowna kontrola osieroconych katalogów i cache (B)
+
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-popraw1-s25 2000298979
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g21-zjazd-s25 1045007
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g21-podpory-s25 1986308736
