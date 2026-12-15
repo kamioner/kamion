@@ -7678,3 +7678,6 @@ Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typolo
 
 ## ADR 0492 — Budżety 75 zaliczonych, 2 pominięte, manifest far field
 Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-076-126
+
+## ADR 0492 — QA GLB i orto, 0 kolizji, brak grafów sąsiadów
+Dalej: Get-Content Data/Regions/podlaskie-076-126/turn_restrictions.json
