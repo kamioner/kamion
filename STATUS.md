@@ -7747,3 +7747,4 @@ Po zatwierdzeniu wyjątku, coverage i udostępnieniu cache: pwsh scripts/stage-p
  tile-podlaskie-106-104-s25 DW676 S-E i E-S po 15 wezlow. Dalej Get-Content Data/Regions/podlaskie-106-104/roads.graph.json
  tile-podlaskie-106-104-s25 QA orto 6 okien i 4 kamery. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-106-104-s25
  tile-podlaskie-106-104-s25 swiat context. Dalej & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-106-104
+ tile-podlaskie-106-104-s25 eksport trasy. Dalej & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
