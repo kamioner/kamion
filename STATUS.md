@@ -7870,3 +7870,6 @@ Dalej pwsh tools/tilelab/quality/quality.ps1
 
 Po korekcie stycznej i fazy osi na 9 odcinkach wynik KTLR 1132280 B. Kontrola deterministyczna PASS.
 Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/pcperf/tests
+
+991 testów PC/GIS PASS, wstępna kompilacja C# adaptera przeciw .NET Standard 2.1 PASS. Kolejka heavy przed buildem.
+Dalej Get-Content artifacts/codex-ktl-jakosc2-s25/editor.log -Tail 10
