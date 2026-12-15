@@ -7770,3 +7770,4 @@ M17 · Test usług, akcji, fokusu, GC i warstw, naprawiono GUID importerów. Dal
 M17 · PlayMode 7/7, 500 próbek SetDriving bez GC.Alloc. Po PNG ograniczono wysokość paneli i dodano przewijanie. Dalej: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM17
 M17 · PNG ujawnił zerową wysokość historii list. Poprawiono flex-basis i dodano asercję viewportu. Dalej: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM17
 M17 · Na PNG widoczne daty i kolejność, wyłączono zbędny suwak poziomy. Dalej: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM17
+M17 · QA High clear/overcast, PlayMode 7/7, EditMode 1/1, budżety 77/77, nazwy 32/32. Lider przed integracją: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-ui-17-s25/WYNIKI.md
