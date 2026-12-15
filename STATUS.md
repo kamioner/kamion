@@ -7703,3 +7703,6 @@ Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/
 
 ## tile-podlaskie-080-085-s25 • ADR 0514, staging prywatny, 12 SHA OK
 Dalej: $rid='podlaskie-080-085'; & 'C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region $rid
+
+## tile-podlaskie-080-085-s25 • ingest wskazał zatwierdzony indeks offline
+Dalej: $rid='podlaskie-080-085'; & 'C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region $rid --offline-index
