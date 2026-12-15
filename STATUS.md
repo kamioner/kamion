@@ -7693,3 +7693,7 @@ Następnie `pwsh scripts/unity-slot.ps1 -Status -Pool heavy`. Kolejka visual-qa 
 
 ### codex-ui-01-s25 · DrivingLab bez prefabu TRAKT, test GC przez VehicleLab i kadry playera #12
 Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-01-s25` i kontrole Boot, PlayMode, GIS.
+
+### codex-ui-01-s25 · Wyniki końcowe
+EditMode 1/1, PlayMode 5/5, GIS 77/77, 0 alokacji na 2000 kroków VehicleLab. 16 PNG UI na kadrach #12. DrivingLab bez TRAKT, kontrola Boot bez zmian.
+Lider przed integracją hostów — `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-ui-01-s25\WYNIKI.md`.
