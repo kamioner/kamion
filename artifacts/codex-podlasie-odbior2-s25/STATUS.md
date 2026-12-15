@@ -1,3 +1,4 @@
 134 manifesty, próbka 20 z pięcioma miastami. Uruchomiono seams.py dla całego zbioru i Dojlid.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-podlasie-odbior2-s25/verify.py
 106 szwów, 614 dróg, 4 FAIL. Obsługa magazynu stage i Data. Dalej: pwsh artifacts/codex-podlasie-odbior2-s25/unity.ps1
+SHA produktów 20/20 zgodne, 098-115 null i pusta lista. BDOT wszystkie punkty pokryte w High i Low. Unity czeka na heavy. Dalej: Get-ChildItem C:/Users/matma/Documents/Claude/kamion/artifacts/codex-podlasie-odbior2-s25/*-import.log
