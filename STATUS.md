@@ -7758,3 +7758,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 podlaskie-065-101 · 15 SHA zgodnych, staging prywatny
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-065-101
+
+podlaskie-065-101 · ingest 1, zaakceptowany indeks offline
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-065-101 --offline-index
