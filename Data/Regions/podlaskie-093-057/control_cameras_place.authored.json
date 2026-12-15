@@ -1,0 +1,66 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108 DK19, local EN. Framing WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "p093057_north",
+      "pos_en": [
+        -157.025,
+        1000.004
+      ],
+      "heading_deg": 343.41,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Szew N 093-058"
+    },
+    {
+      "id": "p093057_turna",
+      "pos_en": [
+        88.605,
+        204.392
+      ],
+      "heading_deg": 185.56,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Turna Mała/Duża"
+    },
+    {
+      "id": "p093057_west",
+      "pos_en": [
+        -106.868,
+        -891.963
+      ],
+      "heading_deg": 191.93,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Wloty 971704006 i 244999440"
+    },
+    {
+      "id": "p093057_east",
+      "pos_en": [
+        -124.543,
+        -975.105
+      ],
+      "heading_deg": 12.07,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Skrzyżowanie od południa"
+    },
+    {
+      "id": "p093057_south",
+      "pos_en": [
+        -129.769,
+        -999.552
+      ],
+      "heading_deg": 192.07,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Szew S 093-056"
+    }
+  ]
+}
