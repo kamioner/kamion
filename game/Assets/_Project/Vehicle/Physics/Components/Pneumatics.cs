@@ -68,7 +68,7 @@ namespace Game.Vehicle.Physics
         /// supply = pressure of the feeding reservoir. Returns the free air drawn from the supply [NL].
         /// </summary>
         public static double UpdateChamber(WheelState w, double target, double supply, double chamberVolumeL,
-            double tauApply, double tauApply2, double tauRelease, double dumpTau, double slowFactor, double dt)
+            double tauApply, double tauApply2, double tauRelease, double dumpTau, double slowFactor, double dt, double transport = 0)
         {
             double limit = Math.Max(0, supply - 0.1);
             if (target > limit) target = limit;
@@ -79,6 +79,9 @@ namespace Game.Vehicle.Physics
             if (tauApply2 > 0)
             {
                 double tl = target > w.LinePressure ? tauApply : tauRelease;
+                // WORKING_VALUE: reassign 25 ms of the common pilot lag to transport.
+                // Keep the chamber stage and the differences between axle runs intact.
+                tl -= Math.Min(2 * transport, Math.Min(0.025, tl * 0.5));
                 w.LinePressure = MathUtil.FirstOrder(w.LinePressure, target, tl, dt);
                 stageTarget = w.LinePressure;
                 tauApply = tauApply2;
@@ -311,7 +314,8 @@ namespace Game.Vehicle.Physics
             ConsumedNL += LeakLpm / 60.0 * dt;
             if (Reservoir < 0) Reservoir = 0;
 
-            _demandP = Emergency ? _d.maxChamberPressureBar : Math.Min(controlLine * _d.relayGain, _d.maxChamberPressureBar);
+            _line.Push(dt, controlLine);
+            _remaining = dt;
             // (ABS flag keeps the previous step until BeginSubsteps.)
             var ws = wheels.Wheels;
             for (int i = 0; i < ws.Length; i++)
@@ -328,7 +332,15 @@ namespace Game.Vehicle.Physics
             }
         }
 
-        double _demandP;
+        readonly ServiceLine _line = new ServiceLine();
+        double _remaining;
+
+        double Demand(AxleDefinition axle)
+        {
+            if (Emergency) return _d.maxChamberPressureBar;
+            double signal = _line.Read(_remaining + ServiceLine.DelaySeconds(axle.positionZ));
+            return Math.Min(signal * _d.relayGain, _d.maxChamberPressureBar);
+        }
 
         /// <summary>Resets the per-step ABS activity flag (call before the first substep).</summary>
         public void BeginSubsteps() { AbsAnyActive = false; }
@@ -337,7 +349,7 @@ namespace Game.Vehicle.Physics
         public void UpdateChambers(double h, WheelGroup wheels)
         {
             double pMax = _d.maxChamberPressureBar;
-            double demandP = _demandP;
+            _remaining = Math.Max(0, _remaining - h);
             var ws = wheels.Wheels;
             // ABS decisions. Per side (2 modulators): every wheel of the side is sensed and the side's modulator
             // follows the most critical wheel (select-low), so no axle of a tridem can lock unnoticed.
@@ -350,7 +362,7 @@ namespace Game.Vehicle.Physics
                     {
                         var s = ws[i];
                         if (s.Side != side) continue;
-                        double t = demandP * LoadFactor(wheels, s.AxleIndex);
+                        double t = Demand(s.Axle) * LoadFactor(wheels, s.AxleIndex);
                         Pneumatics.AbsStep(s, AbsEnabled && !Emergency, 0.16, 0.06, 12.0, 4.0, 1.5, s.ChamberPressure > t ? s.ChamberPressure : t);
                         mode = Math.Max(mode, Severity(s.AbsMode));
                         active |= s.AbsActive;
@@ -366,11 +378,12 @@ namespace Game.Vehicle.Physics
                 var ax = w.Axle;
                 double lsf = LoadFactor(wheels, w.AxleIndex);
                 w.LoadSensingFactor = lsf;
-                double target = demandP * lsf;
+                double target = Demand(ax) * lsf;
                 if (!_d.absPerSide)
                     Pneumatics.AbsStep(w, AbsEnabled && !Emergency, 0.16, 0.06, 12.0, 4.0, 1.5, w.ChamberPressure > target ? w.ChamberPressure : target);
                 double nl = Pneumatics.UpdateChamber(w, target, Reservoir, ax.brakeChamberVolumeL, ax.brakeApplyTimeConstant,
-                    ax.brakeApplySecondTimeConstant, ax.brakeReleaseTimeConstant, 0.045, 3.0, h);
+                    ax.brakeApplySecondTimeConstant, ax.brakeReleaseTimeConstant, 0.045, 3.0, h,
+                    Emergency ? 0 : ServiceLine.DelaySeconds(ax.positionZ));
                 Reservoir -= Pneumatics.DeltaP(nl, _d.reservoirVolumeL);
                 ConsumedNL += nl;
                 w.BrakePressure = w.ChamberPressure / pMax;
@@ -403,10 +416,12 @@ namespace Game.Vehicle.Physics
         public void InitServiceChambers(WheelGroup wheels, double controlLine)
         {
             double pMax = _d.maxChamberPressureBar;
+            _line.Reset(controlLine);
+            _remaining = 0;
             double demand = Math.Min(controlLine * _d.relayGain, pMax);
             foreach (var w in wheels.Wheels)
             {
-                w.ChamberPressure = demand * LoadFactor(wheels, w.AxleIndex);
+                w.LinePressure = w.ChamberPressure = demand * LoadFactor(wheels, w.AxleIndex);
                 w.BrakePressure = w.ChamberPressure / pMax;
                 w.BrakeTorque = Pneumatics.BrakeTorque(w, _d.thresholdPressureBar, pMax, _d.springReleaseStartBar, _d.springReleaseFullBar);
             }
