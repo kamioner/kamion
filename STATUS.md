@@ -7666,3 +7666,6 @@ Dalej: pwsh artifacts/qa25/rebuild.ps1
 
 Wykończenie stacji tylko dla osm:way/656707572 przez overrides.yaml po trzech regresjach 0238. Generator grafu 106→114, wloty boczne powiązane przez way i EPSG:2180. Pierwszy eksport przerwał brak atlasu dalekiego planu w magazynie.
 Dalej: pwsh artifacts/qa25/rebuild.ps1
+
+Odbiór po poprawkach: 79/79 GIS, 78/78 EditMode, 8/8 końcowych High VQA z sąsiadami. Pokrycie punktu w1266303325 przez 105-093 potwierdzone w GLB. Produkty i raport w artifacts/codex-podlasie-popraw1-s25.
+Dalej: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-podlasie-popraw1-s25/WYNIKI.md' -Encoding utf8
