@@ -7766,3 +7766,6 @@ Dalej: $rid='podlaskie-096-128'; cmd /c C:/Users/matma/Documents/Claude/kamion/s
 
 ## tile-podlaskie-096-128-s25 • Ponowny eksport po korekcie
 Dalej: $rid='podlaskie-096-128'; Get-Content artifacts/tile-podlaskie-096-128-s25/times.txt
+
+## tile-podlaskie-096-128-s25 • ADR 0539 i odbiór warunkowy GIS, testy 75 passed 2 skipped
+Dalej: $rid='podlaskie-096-128'; Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-096-128-s25/WYNIKI.md
