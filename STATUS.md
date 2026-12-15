@@ -7757,3 +7757,5 @@ Wizna build_region 50,79 s, 73 węzły, 86 krawędzi, 777 budynków, Z 121,53 m,
 Dalej: Get-Content Data/Regions/podlaskie-075-101/roads.graph.json -Raw | ConvertFrom-Json
 DK64 W–E i E–W po 11 węzłów, 10 kamer, 5 punktów. Wlot W roboczy.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-075-101-s25
+Wizna build_world zakończony, log world.log.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-075-101
