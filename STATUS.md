@@ -7709,3 +7709,6 @@ Dalej: $rid='podlaskie-093-061'; & 'C:/Users/matma/Documents/Claude/kamion/scrip
 
 podlaskie-093-061 ADR 0501 — build_region 79,97 s, graf i teren
 Dalej: $rid='podlaskie-093-061'; Get-Content Data/Regions/podlaskie-093-061/roads.graph.json -First 40
+
+podlaskie-093-061 ADR 0501 — Trasa S–E i 8 miejsc QA
+Dalej: $rid='podlaskie-093-061'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-093-061-s25
