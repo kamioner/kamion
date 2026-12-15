@@ -1,0 +1,7 @@
+{
+  "provenance": "authored_override ADR 0503",
+  "drop_service": [],
+  "drop_osm_ways": [1473313272, 1473313273, 1473313280],
+  "reason": "Na północnym szwie monki/graph_filter.authored.json pomija service=driveway. Te trzy nieutwardzone wjazdy z podlaskie-261108 urywają się na granicy grafu. Zachowujemy pozostałe wjazdy.",
+  "verify": "qa/seams.py podlaskie-087-112,monki"
+}

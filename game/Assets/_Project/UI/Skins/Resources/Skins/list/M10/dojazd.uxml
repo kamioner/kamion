@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:VisualElement class="sheet m10">
+    <ui:Label text="Dojazd" class="heading"/>
+    <ui:VisualElement class="entry">
+      <ui:Label class="key" text="Wjazd"/>
+      <ui:Label name="data-wjazd" class="value"/>
+    </ui:VisualElement>
+    <ui:VisualElement class="entry">
+      <ui:Label class="key" text="Zatoka"/>
+      <ui:Label name="data-zatoka" class="value"/>
+    </ui:VisualElement>
+    <ui:Label name="status"/>
+    <ui:Button name="action-prowadz-do-rampy" class="primary" text="Prowadź do rampy"/>
+    <ui:Button name="back" text="Wróć"/>
+  </ui:VisualElement>
+</ui:UXML>

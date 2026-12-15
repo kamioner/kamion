@@ -1,0 +1,23 @@
+.sheet.m10 {
+    align-self: flex-start;
+    width: 620px;
+    max-width: 90%;
+    border-top-width: 5px;
+    border-top-color: var(--accent);
+}
+.m10 .heading {
+    border-bottom-width: 2px;
+    border-bottom-color: var(--ink);
+    padding-bottom: 14px;
+}
+.m10 .entry {
+    margin-top: var(--gap);
+    padding: 10px;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--muted);
+}
+.m10 .key { width: 150px; color: var(--muted); font-size: 19px; }
+.m10 .value { color: var(--accent); flex-shrink: 1; -unity-font-style: bold; }
+.m10 Button.primary { background-color: var(--accent); color: var(--on-accent); }
+.m10 Button.primary:focus, .m10 Button.primary:hover { border-color: var(--ink); }
+.m10 Button:disabled { opacity: 0.6; }

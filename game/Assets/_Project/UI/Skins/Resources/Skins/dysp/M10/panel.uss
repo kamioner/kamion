@@ -1,0 +1,17 @@
+.sheet.m10 {
+    width: 540px;
+    max-width: 90%;
+    border-left-width: 5px;
+    border-left-color: var(--accent);
+}
+.m10 .entry {
+    margin-top: var(--gap);
+    padding: 10px;
+    background-color: var(--row);
+    flex-direction: row;
+}
+.m10 .key { width: 150px; color: var(--muted); font-size: 19px; }
+.m10 .value { flex-shrink: 1; -unity-font-style: bold; }
+.m10 Button.primary { background-color: var(--accent); color: var(--on-accent); }
+.m10 Button.primary:focus, .m10 Button.primary:hover { border-color: var(--ink); }
+.m10 Button:disabled { opacity: 0.6; }

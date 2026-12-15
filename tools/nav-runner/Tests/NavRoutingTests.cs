@@ -106,6 +106,8 @@ namespace NavRunner.Tests
                 int d = p.Directed[i], e = d >> 1;
                 if (RouteGraph.Reversed(d)) Assert.False(g.IsOneway(e), "one-way edge " + e + " driven backwards");
                 if (i == 0) continue;
+                if (i + 1 < p.DirectedCount)
+                    Assert.True((g.EdgeFlags[e] & RouteGraph.FlagHgvDestination) == 0, "delivery-only transit on " + e);
                 int prev = p.Directed[i - 1];
                 Assert.Equal(g.EndNode(prev), g.StartNode(d));
                 Assert.True(g.TurnAllowed(prev >> 1, g.StartNode(d), e), "turn restriction respected");
@@ -209,7 +211,8 @@ namespace NavRunner.Tests
                 int n = stack.Pop();
                 for (int e = 0; e < g.EdgeCount; e++)
                 {
-                    if ((g.EdgeFlags[e] & RouteGraph.FlagNoTruck) != 0) continue;
+                    // ADR 0358: delivery-only edges can be endpoints, but cannot connect the transit core.
+                    if (!RoutePlanner.TruckMayExit(g, e)) continue;
                     bool ow = g.IsOneway(e);
                     int a = g.EdgeFrom[e], b = g.EdgeTo[e];
                     if (forward)

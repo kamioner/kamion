@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override, OSM podlaskie-261108, © OpenStreetMap contributors ODbL. Framing WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "dk8_south",
+      "pos_en": [
+        818.844,
+        -989.848
+      ],
+      "heading_deg": 192.64,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "south"
+    },
+    {
+      "id": "dk8_bridge_s",
+      "pos_en": [
+        859.637,
+        -794.064
+      ],
+      "heading_deg": 10.31,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "bridge_s"
+    },
+    {
+      "id": "dk8_bridge_n",
+      "pos_en": [
+        909.079,
+        -312.11
+      ],
+      "heading_deg": 1.82,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "bridge_n"
+    },
+    {
+      "id": "dk8_north",
+      "pos_en": [
+        938.927,
+        989.011
+      ],
+      "heading_deg": 1.42,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "north"
+    }
+  ]
+}

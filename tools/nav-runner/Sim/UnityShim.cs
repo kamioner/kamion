@@ -9,10 +9,21 @@ using System.IO;
 
 namespace UnityEngine
 {
+    public interface ISerializationCallbackReceiver
+    {
+        void OnBeforeSerialize();
+        void OnAfterDeserialize();
+    }
+
     public static class JsonUtility
     {
-        public static T FromJson<T>(string json) => System.Text.Json.JsonSerializer.Deserialize<T>(json,
-            new System.Text.Json.JsonSerializerOptions { IncludeFields = true });
+        public static T FromJson<T>(string json)
+        {
+            var data = System.Text.Json.JsonSerializer.Deserialize<T>(json,
+                new System.Text.Json.JsonSerializerOptions { IncludeFields = true });
+            if (data is ISerializationCallbackReceiver receiver) receiver.OnAfterDeserialize();
+            return data;
+        }
     }
 
     public static class Mathf
@@ -186,5 +197,18 @@ namespace UnityEngine.Profiling
         public int sampleBlockCount => (int)Math.Min(int.MaxValue, m_Bytes);
         public void FilterToCurrentThread() { }
         public void CollectFromAllThreads() { }
+    }
+}
+
+namespace Game.UI.Navigation
+{
+    // NavTrip references these UI states. The headless host has no text renderer or localisation.
+    internal static class NavText
+    {
+        public const string CargoAbsent = nameof(CargoAbsent);
+        public const string CargoWaiting = nameof(CargoWaiting);
+        public const string CargoOutside = nameof(CargoOutside);
+        public const string CargoWrongRig = nameof(CargoWrongRig);
+        public const string CargoOfferSearch = nameof(CargoOfferSearch);
     }
 }

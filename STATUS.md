@@ -7728,5 +7728,22 @@ Dalej: $rid='podlaskie-093-061'; Get-Content artifacts/tile-podlaskie-093-061-s2
 podlaskie-093-061 ADR 0501 — QA GIS i szew S, player oczekuje na uzgodnienie
 Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-093-061-s25/WYNIKI.md'
 
+## tile-podlaskie-070-120-s25 • ADR 0538
+Rejestr i pin 2025 potwierdzone. CheckOnly 12/12. D: 39,68 GiB, staging zatrzymany przez próg 40 GiB. Junctiony bez zmian.
+Dalej po zwolnieniu miejsca z katalogu Git D:/kamion-wt/tile-podlaskie-070-120-s25: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-070-120 -CacheRoot C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep3-s25/artifacts/codex-podlasie-prep3-s25/cache -DetachDerived
+S61 13 way, 4 przecięcia, wlot południowy do zatwierdzenia. Testy GIS 77/77. ADR 0538 proponowany.
+Dalej: Get-PSDrive D
+Orto i BDOT obejrzane, 310 centroidów, Z 140,75 m. Raport artifacts/tile-podlaskie-070-120-s25/WYNIKI.md. Odbiór GIS i playera czeka na miejsce.
+Dalej po zapewnieniu >40 GiB + 434281013 B: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-070-120 -CacheRoot C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep3-s25/artifacts/codex-podlasie-prep3-s25/cache -DetachDerived
+
+### ADR 0527 — Krynki
+Karta 142 w blocked81-160.csv, brak osm_bbox_wgs84. CheckOnly odrzucony, derived to junction. Bez zapisu do cache.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Budżety 77/77 w 82,85 s. Dalej kontrola PRG i OSM: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-120-107-s25/audit.py
+ADR 0527 proponowany. BDOT potwierdza granicę, luka po tolerancji 7434,70 m². W↔S do decyzji lidera. 77 testów OK, brak 8 rastrów lokalnie.
+Po zatwierdzeniu wyjątku, coverage i udostępnieniu cache: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-120-107 -CheckOnly
+
 [codex-odbior-g21-s25] Zakres z 6c58b8e65 zgodny z main, 10 kart G21.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-odbior-g21-s25
+[codex-odbior-g21-s25] Integracja 7caa98b69, zachowane obie końcówki STATUS.md.
+Dalej: pwsh scripts/test.ps1 -BuildTarget Win64
