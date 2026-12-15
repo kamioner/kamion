@@ -7755,3 +7755,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 podlaskie-065-101 · 77 testów budżetowych zaliczonych (149,46 s). Odtworzenie prywatnego cache z manifestów po WFS.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-065-101-s25/fetch.py
+
+podlaskie-065-101 · 15 SHA zgodnych, staging prywatny
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-065-101
