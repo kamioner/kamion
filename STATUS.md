@@ -7766,3 +7766,5 @@ Fala 23 · 10 kart S25 na bf34e0957. Dalej sprawdź zapis komendą: Select-Strin
 Fala 23 · 30 rozłącznych ścieżek, 62 dokumenty porównawcze, 11 zgodnych kopii. Lider: Get-Content artifacts/codex-game-triage23-s25/WYNIKI.md
 D105 M14 · Model czterech ekranów, RouteBookmark i blokada nieznanej wersji. Dalej: rg "M14/" docs/design/UI-KONTRAKTY.txt
 D105 M14 · Binder, kontrakt, 8 UXML i 2 USS. Nazwy i typy 24/24, GIS 77/77. Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/SkinM12.cs
+D105 M14 · 10 przypadków PlayMode, w tym GC jazdy i przechwytywanie warstw. W kolejce heavy.
+Po zajęciu slotu i sprawdzeniu PHONE_RUN: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -Tier High -Lighting clear -Cameras chase-hud
