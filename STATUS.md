@@ -7704,3 +7704,6 @@ Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/
 ### tile-podlaskie-094-098-s25 • ADR 0517
 prep3 12/12 SHA, 4 NMT 2025 i 4 orto 2024. Odpięte junctiony po stagingu na D:, osobny katalog produktów w artifacts/tile-podlaskie-094-098-s25/private.
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/ingest.py --region podlaskie-094-098
+
+podlaskie-094-098 • build_region --offline-index 67,84 s, 100 węzłów i 100 krawędzi, 234 budynki, Z 129,86 m. Ingest skierował na offline (kod 1).
+Następnie: Get-Content Data/Regions/podlaskie-094-098/roads.graph.json -Raw | ConvertFrom-Json
