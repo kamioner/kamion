@@ -11,3 +11,5 @@
 .m16 .choice { -unity-text-align: middle-left; }
 .m16 .unity-text-field__input { background-color: var(--row); color: var(--ink); padding: 10px; }
 .m16 TextField:focus .unity-text-field__input { border-color: var(--accent); }
+.m16-overlay { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.m16 ScrollView { max-height: 580px; flex-basis: auto; }

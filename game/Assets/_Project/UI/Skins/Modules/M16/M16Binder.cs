@@ -40,6 +40,7 @@ namespace Game.UI.Skins.M16
             root?.RemoveFromHierarchy();
             root = next;
             root.pickingMode = PickingMode.Ignore;
+            root.AddToClassList("m16-overlay");
             var back = root.Q<Button>("back");
             back.clicked += () => { Dispose(); close?.Invoke(); };
             switch (model.Page)
@@ -108,7 +109,9 @@ namespace Game.UI.Skins.M16
             else if (model.Draft.Length > 0 && !model.Amount(out var draft) && draft != model.Goal)
                 feedback.text = "Podaj dodatnią kwotę z dokładnością do grosza";
             string action = model.Goal.HasValue ? "zmien" : "ustaw";
-            root.Q<Button>(model.Goal.HasValue ? "action-ustaw" : "action-zmien").style.display = DisplayStyle.None;
+            var hidden = root.Q<Button>(model.Goal.HasValue ? "action-ustaw" : "action-zmien");
+            hidden.SetEnabled(false);
+            hidden.style.display = DisplayStyle.None;
             var save = Bind(action, () =>
             {
                 if (!model.Amount(out var amount) || model.Save == null) return;

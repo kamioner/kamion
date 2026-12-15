@@ -7782,3 +7782,6 @@ Dalej: $ pwsh scripts/unity-slot.ps1 -Status -Pool heavy
 
 M16 · Raport źródeł i luk API, kontrola XML 32/32
 Dalej: $ pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+
+M16 · Po 9 z 10 testów poprawiono wysokość warstwy i wyłączono ukrytą akcję
+Dalej: $ pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter SkinM16
