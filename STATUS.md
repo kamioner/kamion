@@ -7672,3 +7672,4 @@ Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jo
 ### codex-game-triage21-s25 · odbiór
 GIS 77/77 w 78,74 s. 45 unikalnych ścieżek, 0 kolizji z 58 kartami. Raport obejmuje 20 odroczeń.
 Lider — `Get-Content artifacts/codex-game-triage21-s25/WYNIKI.md -Encoding utf8`, zacznij od B-516 i B-518.
+tile-podlaskie-111-114-s25 — Staging prywatny E, 12 SHA zgodnych, NMT 2025. Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-111-114
