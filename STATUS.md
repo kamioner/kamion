@@ -7830,3 +7830,12 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 B-616 | WORKING_VALUE 1012/169084 B, bilans 0/0 B błędu. 77 testów budżetowych OK. Teren UNVERIFIED.
 Dalej: Get-Content artifacts/g25-bajty-s25/WYNIKI.md -Encoding utf8
+
+codex-game-triage26-s25 | Baza 24702b62f, dyspozycja 22:25: z 30 tematów S26 wybrano B-701–706, 708, 715, 722, 723, 729, 730. Sprawdzono API i referencje asmdef; TileLab poza zestawem EditMode.
+Dalej: Get-Content docs/owner/BACKLOG-S26.md | Select-String 'B-70[1-68]|B-715|B-72[239]|B-730'
+
+codex-game-triage26-s25 | Rozpisano 12 kart w zadania/, w tym 6 dla pętli dostaw, 3 próby Unity bez zmian produkcyjnych, 1 próba .NET i 2 kontrole HDD.
+Dalej: rg '^# |^- `' artifacts/codex-game-triage26-s25/zadania --no-ignore
+
+codex-game-triage26-s25 | 12/30 kart S26, 36 unikalnych ścieżek, 28 odwołań bez braków, 0 trafień w 722 kartach. Osobne listy UI i kierownic niedostępne; zapis tych prób tylko w testach. Doprecyzowano B-701 i B-723.
+Dalej: Get-Content artifacts/codex-game-triage26-s25/WYNIKI.md -Encoding utf8
