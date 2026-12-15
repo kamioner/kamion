@@ -7724,3 +7724,6 @@ Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.c
 
 ## 0520 podlaskie-104-127 — Budżety 75 zaliczonych, 2 pominięte
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-104-127-s25/stage/tools/worldgen/qa_report.py --region podlaskie-104-127
+
+## 0520 podlaskie-104-127 — QA GIS i GLB, zero przeszkód na trasie, szwy jednostronne
+Następnie Get-Content artifacts/tile-podlaskie-104-127-s25/verify.log
