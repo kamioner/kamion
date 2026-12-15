@@ -7681,3 +7681,6 @@ Następny krok lidera po podłączeniu sekcji: cmd /c C:\Users\matma\Documents\C
 
 ## codex-ui-03-s25 · Model miksu, czułości, nasłuchu i odczytu HID
 Dalej: Get-Content docs/design/UI-KONTRAKTY.txt
+
+## codex-ui-03-s25 · Kontrakt, binder i osiem widoków dwóch skórek
+Dalej: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM03

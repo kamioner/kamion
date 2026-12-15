@@ -93,6 +93,7 @@ namespace Game.UI.Skins.M03
             return false;
         }
 
+        public bool HasNext => Find(Index + 1, out _, out _, out _);
         public string Target => Find(Index, out _, out _, out var label) ? label : "Brak przypisań";
         public void Move(int direction)
         {
@@ -135,3 +136,4 @@ namespace Game.UI.Skins.M03
         }
     }
 }
+
