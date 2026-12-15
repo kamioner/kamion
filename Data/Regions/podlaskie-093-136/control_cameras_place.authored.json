@@ -1,0 +1,78 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108, ADR 0480. QA framing and extents WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "dw664_west",
+      "pos_en": [
+        -989.113,
+        849.63
+      ],
+      "heading_deg": 274.68,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW664 west"
+    },
+    {
+      "id": "dw664_crossing1",
+      "pos_en": [
+        -808.111,
+        854.29
+      ],
+      "heading_deg": 73.46,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW664 crossing1"
+    },
+    {
+      "id": "dw664_bridge1",
+      "pos_en": [
+        -625.437,
+        906.359
+      ],
+      "heading_deg": 256.41,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW664 bridge1"
+    },
+    {
+      "id": "dw664_crossing2",
+      "pos_en": [
+        -496.516,
+        916.446
+      ],
+      "heading_deg": 268.34,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW664 crossing2"
+    },
+    {
+      "id": "dw664_bridge2",
+      "pos_en": [
+        96.071,
+        957.727
+      ],
+      "heading_deg": 78.82,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW664 bridge2"
+    },
+    {
+      "id": "dw664_east",
+      "pos_en": [
+        989.015,
+        957.504
+      ],
+      "heading_deg": 88.33,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW664 east"
+    }
+  ]
+}

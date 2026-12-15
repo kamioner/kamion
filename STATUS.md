@@ -7776,3 +7776,15 @@ GIS 77/77. Następny krok po kontroli PHONE_RUN i zajęciu heavy (g23-cena-s25),
 pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 Win64 B-602 6/6, całość 2277 zal., 189 pom., 1 błąd TrailerAxleSyncTests. Raport i XML w artifacts/g23-cena-s25. 11 wygenerowanych .meta poza commitem.
 Lider: git diff 07668c261..codex-g23-cena-s25
+
+### podlaskie-093-136 — ADR 0480, 12 SHA OK, staging zatrzymany przy 31,19 GiB na D
+Następny krok — & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
+
+### podlaskie-093-136 — 77 testów GIS zaliczonych w 92,79 s
+Następny krok — Get-PSDrive D
+
+### podlaskie-093-136 — DW664 2066,42 m W–E, 6 kamer i 6 kontroli, NMT i orto pełne
+Następny krok — Get-Content Data/Regions/podlaskie-093-136/route_endpoints.json
+
+### podlaskie-093-136 — BDOT 295 centroidów, ADR 0480, staging oczekuje na miejsce
+Następny krok — Set-Location (git rev-parse --show-toplevel); Get-PSDrive D
