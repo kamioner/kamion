@@ -1,0 +1,23 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m06">
+        <ui:Label class="heading" text="Manifest" />
+        <ui:VisualElement class="line">
+            <ui:Label class="key" text="Naczepa" />
+            <ui:Label class="value" name="data-naczepa" />
+        </ui:VisualElement>
+        <ui:VisualElement class="line">
+            <ui:Label class="key" text="Masa zestawu" />
+            <ui:Label class="value" name="data-masa" />
+        </ui:VisualElement>
+        <ui:VisualElement class="line">
+            <ui:Label class="key" text="Osie" />
+            <ui:Label class="value" name="data-osie" />
+        </ui:VisualElement>
+        <ui:VisualElement class="line">
+            <ui:Label class="key" text="Chłodnia" />
+            <ui:Label class="value" name="data-chlodnia" />
+        </ui:VisualElement>
+        <ui:Button name="action-obejrzyj-rozklad" text="Obejrzyj rozkład" class="selected" />
+        <ui:Button name="back" text="Wróć" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -7678,3 +7678,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 KTL 05 — poprawiono szew z 3 różnic do 0, po obu stronach 81 węzłów. 77 testów zielonych.
 Następny krok lidera po podłączeniu sekcji: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/ktl-5/check.py
+
+M06 · 4 szablony dysp i dziedziczenie struktury list, 2 arkusze USS
+Następny krok: Get-Content game/Assets/_Project/Gameplay/FuelQuote.cs
