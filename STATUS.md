@@ -7763,3 +7763,6 @@ Następnie: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd too
 
 tile-podlaskie-101-102-s25 — QA W i S bez FAIL, 75 zaliczonych i 2 pominięte, 6 porównań z orto
 Następnie: Get-Content artifacts/tile-podlaskie-101-102-s25/seams.md
+
+tile-podlaskie-101-102-s25 — ADR 0540, audyt OSM i wyjątki szwów oraz High
+Następnie: Get-Content artifacts/tile-podlaskie-101-102-s25/audit.log
