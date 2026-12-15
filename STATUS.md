@@ -7682,3 +7682,5 @@ Następny krok lidera po podłączeniu sekcji: cmd /c C:\Users\matma\Documents\C
 M02 · Modele DriveCheckpoint, InputAction i DisplayConfirmTimer. Dalej: Get-Content docs/design/UI-KONTRAKTY.txt
 
 M02 · Binder, 7 UXML i 2 USS, dziedziczenie lekcji. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-02-s25
+
+M02 · Testy PlayMode i próba obrazu bez utrwalania. Walidacja nazw OK. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-02-s25

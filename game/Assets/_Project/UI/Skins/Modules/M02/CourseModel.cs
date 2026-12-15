@@ -76,12 +76,42 @@ namespace Game.UI.Skins.M02
             return m;
         }
 
-        public static CourseModel Graphics(PcSettingsData pending) =>
-            Graphics(pending, Screen.mainWindowDisplayInfo.name, () =>
+        public static CourseModel Graphics(PcSettingsData pending)
+        {
+            var copy = pending?.Clone().Sanitize();
+            return Graphics(copy, Screen.mainWindowDisplayInfo.name, () => Preview(copy));
+        }
+
+        // BeginDisplayPreview commits other pending settings. This trial must not save anything.
+        static Action Preview(PcSettingsData copy)
+        {
+            if (!PcSettingsRuntime.IsDesktopPlayer) return null;
+            int width = Screen.width, height = Screen.height;
+            var mode = Screen.fullScreenMode;
+            var refresh = Screen.currentResolution.refreshRateRatio;
+            string tier = Game.Rendering.QualityTiers.Current;
+            int sync = QualitySettings.vSyncCount, fps = Application.targetFrameRate;
+            void Undo()
             {
-                var preview = PcSettingsRuntime.BeginDisplayPreview(pending);
-                return preview.Revert;
-            });
+                Screen.SetResolution(width, height, mode, refresh);
+                Game.Rendering.QualityTiers.Apply(tier, persist: false);
+                QualitySettings.vSyncCount = sync;
+                Application.targetFrameRate = fps;
+            }
+            try
+            {
+                PcSettingsRuntime.ApplyDisplay(copy.display);
+                string requested = TierChoices.ToQualityLevel(copy.graphicsTier) ?? PcSettingsRuntime.AutoTier();
+                if (!Game.Rendering.QualityTiers.Apply(requested, persist: false)) { Undo(); return null; }
+                PcSettingsRuntime.ApplyFramePacing(copy);
+                return Undo;
+            }
+            catch
+            {
+                Undo();
+                throw;
+            }
+        }
 
         public static CourseModel Graphics(PcSettingsData pending, string monitor, Func<Action> preview)
         {
