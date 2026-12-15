@@ -7684,3 +7684,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B t
 
 ## podlaskie-115-079 — DW685 check-route po 40 węzłów S-N i N-S
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-115-079-s25
+
+## podlaskie-115-079 — Świat i eksport 1035 punktów, 0 koliderów, 2 pary zapór do kontroli
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
