@@ -7825,3 +7825,6 @@ Następny krok po dodaniu próby: cmd /c C:\Users\matma\Documents\Claude\kamion\
 
 B-620 · Dodano compare_fences i próby WORKING_VALUE, 5 passed. Wcięcie 0 → 2 m, brama 0 m.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-620 · Budżety 77 passed, testy karty 5 passed. Raport i logi w artifacts/g25-ogrodzenie-s25 i artifacts/codex-g25-ogrodzenie-s25.
+Następny krok lidera po integracji: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave25_b620.py
