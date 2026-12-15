@@ -7760,3 +7760,5 @@ DW655 i DW662, cztery testy --check-route OK (39–42 węzły), 53 końce granic
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-090-152-s25
 77 testów GIS OK. Pierwsza budowa przerwana przy eksporcie tekstur, uzupełniono prywatne art-source/world.
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-090-152-s25
+Drugi build przerwany przez brak pamięci NumPy, world-memory.log. Slot zwolniony.
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-090-152-s25
