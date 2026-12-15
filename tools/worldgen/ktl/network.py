@@ -5,7 +5,9 @@ metadata order. Each stream starts with absolute E,N,U (<3H, 65535 escapes
 to a following i32 per component), then signed byte deltas (-128 escapes
 to i32). Units 4 cm, 4 cm, cm relative to SW and base_cm. Each point also
 has <Hhh station increment in mm, curvature in 1/km, crossfall in 1/10000
-(-32768 = crown). Positive lateral is chain left. Runs start at sample index.
+(-32768 = crown). Positive lateral is chain left. Runs are [first sample, edge ID, half width mm, direction, bridge, L..., R...].
+Side fields from verge onwards use mm. Spans are [chain, start mm, end mm,
+reverse] in chain station order, before applying travel direction.
 Arc = [edge index, from node, to node, reverse chain]. Turns reference arcs.
 Restriction indices and flags retain KRTG semantics including via-way paths.
 LZ4, CRC and section limits belong to the outer tile writer/reader.
@@ -27,9 +29,9 @@ def _routing(region, net, restrictions):
     closed = nav.load_closed_edges(region, graph)
     t = nav.build(graph, net.origin, restrictions, closed_edges=closed)
     active = {e['id'] for e in graph['edges']} - closed
-    ids = sorted({e[k] for e in graph['edges'] if e['id'] in active for k in ('from', 'to')})
+    used = {e[k] for e in graph['edges'] if e['id'] in active for k in ('from', 'to')}
     # KRTG also keeps isolated nodes unless orphaned by a closure.
-    orphan = {e[k] for e in graph['edges'] if e['id'] in closed for k in ('from', 'to')} - set(ids)
+    orphan = {e[k] for e in graph['edges'] if e['id'] in closed for k in ('from', 'to')} - used
     ids = sorted(n['id'] for n in graph['nodes'] if n['id'] not in orphan)
     t['nodes'] = [[nid, boundary] for nid, (_, _, boundary) in zip(ids, t['nodes'], strict=True)]
     for edge in t['edges']:
@@ -106,6 +108,8 @@ def encode_network(net, region, base_cm, restrictions=None):
     if restrictions is None:
         path = pipeline.REGIONS / region / 'turn_restrictions.json'
         restrictions = json.loads(path.read_text(encoding='utf8'))['restrictions']
+    if getattr(net, "region_id", region) != region:
+        raise ValueError("network and tile region differ")
     t = _routing(region, net, restrictions)
     bbox = pipeline.load_region(region)['bbox']
     sw = np.array([bbox['xmin'], bbox['ymin']])
@@ -158,3 +162,16 @@ def decode_network(blob):
     if pos != len(blob):
         raise ValueError('trailing network bytes')
     return t
+
+
+def arc_axis(network, arc_index):
+    """Decoded EPSG:2180 E,N and EVRF height along a directed arc, including both cuts."""
+    edge, _, _, reverse = network['arcs'][arc_index]
+    eid = network['edges'][edge]['id']
+    chain, lo, hi, _ = network['spans'][eid]
+    points = np.asarray(network['chains'][chain]['points'], dtype=float)
+    s = points[:, 3]
+    start, end = lo / 1000, hi / 1000
+    cuts = np.column_stack([np.interp([start, end], s, col) for col in points[:, :3].T])
+    axis = np.vstack((cuts[0], points[(s > start) & (s < end), :3], cuts[1]))
+    return axis[::-1] if reverse else axis
