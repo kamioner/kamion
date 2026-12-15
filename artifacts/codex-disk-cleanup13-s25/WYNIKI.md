@@ -80,3 +80,5 @@ Wolne bajty według before.csv. Pomiar na żywo, GB dziesiętne, bez linków i j
 ## Usunięte worktree
 
 - E codex-game-triage23-s25 • 5 632 583 802 B. Exit 0, czysty Git, przodek main, DryRun i rmwt.ps1. Zachowano gałąź. Prune z --expire=never ze względu na równoległe zmiany wpisów chronionych kafli.
+
+- C codex-disk-cleanup12-s25 • 5 621 644 786 B. Exit 0, jedyny lokalny diff STATUS.md zabezpieczony w STATUS12.md (zgodna suma SHA256), przodek main, DryRun i rmwt.ps1. Zachowano gałąź. Prune z --expire=never ze względu na równoległe zmiany wpisów chronionych kafli.
