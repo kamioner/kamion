@@ -7818,3 +7818,7 @@ R318. Odtworzono B-1031–1034 na czterech plikach, wyniki w pomiar.txt.
 Następnie: Get-Content tests/gis/test_world_roads.py -Head 68
 R318. Izolacja 7/7 ścieżek prywatnych. Raport i dowody gotowe.
 Następnie: Get-Content artifacts/codex-backlog-r318-s25/WYNIKI.md
+
+### codex-g25-wpis-s25 · B-624
+Odczyt D105, ADR 0546, M16 i SkinM16. HEAD 8cfcb26a5 zawiera 625905a21, brak różnic M16. Plan trzech prób na UIDocument.
+Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/SkinM16.cs | Select-String 'M16Model.Target' -Context 1,20
