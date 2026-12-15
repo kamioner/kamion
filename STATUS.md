@@ -7738,3 +7738,6 @@ Dalej po zapewnieniu >40 GiB + 434281013 B: pwsh scripts/stage-podlasie.ps1 -Reg
 
 ### ADR 0531 Michałowo 2026-12-15T11:32:05
 Staging prywatny, 8 SHA zgodnych z prep3. Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-115-094`.
+
+### ADR 0531 Michałowo 2026-12-15T11:33:46
+Graf i rastry z zaakceptowanego indeksu offline. Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-115-094 --check-route`.
