@@ -7752,3 +7752,4 @@ ADR 0474 podlaskie-089-150 – staging prywatny artifacts/tile-podlaskie-089-150
 0474 build_region offline OK, 415/454, 1414 obiektów. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-089-150 --check-route (heavy)
 0474 DW653 W-E i 5 punktów QA, dw653.png. Uzupełniono lod_policy po błędzie importu. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-089-150-s25
 0474 world 1888 s, eksport 1191 pkt, 77 passed. Dalej w stagingu: wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-089-150
+0474 GIS i raport gotowe, N 14 dróg bez FAIL, E czeka na kartę 87. Po integracji: wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-089-150,podlaskie-090-150,podlaskie-089-151
