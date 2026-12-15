@@ -7706,3 +7706,6 @@ Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd too
 
 tile-podlaskie-080-073-s25 — Ingest offline i build_region
 Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-080-073 --check-route
+
+tile-podlaskie-080-073-s25 — DW690 W-S i trzy kamery DW, trasa robocza
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-080-073-s25
