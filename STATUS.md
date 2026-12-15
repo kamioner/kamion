@@ -7704,3 +7704,7 @@ Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/
 ### podlaskie-103-108 / ADR 0519
 Prywatny staging prep3, 10 plikow SHA OK, NMT 2025
 Nastepnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-103-108
+
+### podlaskie-103-108 / ADR 0519
+Ingest kod 1, zaakceptowany indeks offline
+Nastepnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-103-108 --offline-index
