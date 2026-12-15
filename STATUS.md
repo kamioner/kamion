@@ -7676,3 +7676,5 @@ Lider — `Get-Content artifacts/codex-game-triage21-s25/WYNIKI.md -Encoding utf
 ### codex-g21-wiadukt-s25 · B-539
 Sprawdzone zasady i tor AmbientAudio. Brak stref, bazą będzie niezmieniony PCM. Makieta bez importu.
 Następnie `Get-Content game/Assets/_Project/Audio/AmbientAudio.cs` i podłączenie filtra.
+Filtr słuchacza ma trzy odbicia i wspólny limit dla stref. BindUnderpasses przyjmuje wygenerowane objętości.
+Następnie `git diff --check` i próba dwóch poziomów w PlayMode.
