@@ -7676,3 +7676,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-07
 
 podlaskie-071-088 • GEOS non-noded intersection paved.py:224. Testy 75 OK, 2 skip. Plac z orto 2024.
 Po zajęciu heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts\tile-podlaskie-071-088-s25/retry.py
+
+podlaskie-071-088 • docks 0 → 2. Próba siatki 1 mm dała side location conflict. Bez modyfikacji generatora wspólnego.
+Po zajęciu heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts\tile-podlaskie-071-088-s25/repair.py
