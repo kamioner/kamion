@@ -7663,3 +7663,4 @@ Ponowny pomiar na 630a7da82 po aktualizacji z main — 77/77 testów GIS zaliczo
 WIP 0485 Hajnówka. Prywatny staging 12/12 SHA OK, odpięto derived. Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-115-078
 WIP 0485 ingest accepted offline index. Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-115-078 --offline-index
 WIP 0485 build_region 538/634, 3441 budynków, komplet NMT i orto. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/audit485.py
+WIP 0485 W–E 44, E–W 45, N–E 30, E–N 27 węzłów. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-115-078-s25
