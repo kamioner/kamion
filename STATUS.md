@@ -7818,3 +7818,15 @@ R318. Odtworzono B-1031–1034 na czterech plikach, wyniki w pomiar.txt.
 Następnie: Get-Content tests/gis/test_world_roads.py -Head 68
 R318. Izolacja 7/7 ścieżek prywatnych. Raport i dowody gotowe.
 Następnie: Get-Content artifacts/codex-backlog-r318-s25/WYNIKI.md
+
+B-616 | 8cfcb26a5 zawiera 625905a21. Brak lokalnej pary i ID w KTL1. Plan pomiaru WORKING_VALUE.
+Dalej: Get-Content tools/tilelab/pack.py
+
+B-616 | Parser KTL1 i rozłączne zakresy GLB, CSV z deltą GLB minus KTL.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave25_b616.py
+
+B-616 | 5 prób zielonych, w tym brak i ucięcie obu plików.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-616 | WORKING_VALUE 1012/169084 B, bilans 0/0 B błędu. 77 testów budżetowych OK. Teren UNVERIFIED.
+Dalej: Get-Content artifacts/g25-bajty-s25/WYNIKI.md -Encoding utf8
