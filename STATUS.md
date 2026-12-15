@@ -7804,3 +7804,4 @@ Następny krok — Get-Content artifacts/codex-game-triage24-s25/zadania/*.md -E
 ### codex-game-triage24-s25 — raport
 WYNIKI.md zawiera kolejność, zależności i zakres pomiarów. Zweryfikowano odnośniki.
 Następny krok — Get-Content artifacts/codex-game-triage24-s25/WYNIKI.md -Encoding utf8
+B-619 · Sprawdzono ADR 0546 i API. HEAD d05aa29f3 zawiera ca6bca8dd. Dalej po dodaniu próby: git diff --cached --check
