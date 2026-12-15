@@ -7699,3 +7699,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-05-
 
 M05 Budżety GIS 77/77, 635,05 s
 Następnie: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -Tier High -Cameras chase-hud -Lighting clear
+
+M05 Import i TruckAssetBuilder.BuildBatch zakończone kodem 0
+Następnie: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -Tier High -Cameras chase-hud -Lighting clear
