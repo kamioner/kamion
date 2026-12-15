@@ -7755,3 +7755,6 @@ Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd t
 
 0542 GIS 39 węzłów, 39 krawędzi, 286 budynków
 Dalej w stagingu: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-107-094 --check-route
+
+0542 Oś S–E 214529446 i punkty QA, ponowić kontrolę po dodaniu lod_policy
+Dalej w stagingu: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-107-094 --check-route
