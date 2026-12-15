@@ -1,0 +1,19 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m17">
+        <ui:Label class="heading" text="Wybór miejsca" />
+        <ui:Button name="next" enable-rich-text="false" />
+        <ui:VisualElement class="field">
+            <ui:Label class="caption" text="Wylot" />
+            <ui:Label class="value" name="data-wylot" enable-rich-text="false" />
+        </ui:VisualElement>
+        <ui:VisualElement class="field">
+            <ui:Label class="caption" text="Strona wlewu" />
+            <ui:Label class="value" name="data-strona-wlewu" enable-rich-text="false" />
+        </ui:VisualElement>
+        <ui:VisualElement class="field">
+            <ui:Label class="caption" text="Maksymalny koszt" />
+            <ui:Label class="value" name="data-maksymalny-koszt" enable-rich-text="false" />
+        </ui:VisualElement>
+        <ui:Button name="action-wskaz-stanowisko" text="Wskaż stanowisko" class="primary" />
+    </ui:VisualElement>
+</ui:UXML>
