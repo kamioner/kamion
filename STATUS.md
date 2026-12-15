@@ -7744,3 +7744,6 @@ Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.
 
 ### tile-podlaskie-091-090-s25 — Graf 484 węzły, 541 krawędzi, 1818 budynków
 Następny krok: `Get-Content Data/Regions/podlaskie-091-090/region.yaml`
+
+### tile-podlaskie-091-090-s25 — Trasa S–E, cztery punkty QA i osiem kamer
+Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-091-090 --check-route`
