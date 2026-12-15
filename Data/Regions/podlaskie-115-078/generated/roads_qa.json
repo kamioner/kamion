@@ -12229,29 +12229,6 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.05,
-   "bridge_m": 0.0,
-   "grade_limit": 0.12,
-   "highway": [
-    "service"
-   ],
-   "id": "c:w823837406:7691814172-7691814245",
-   "lanes": [
-    2
-   ],
-   "length_m": 5.1,
-   "max_grade": 0.0199,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.01,
-   "sidewalk_frac": 0.0,
-   "width_m": [
-    5.5
-   ],
-   "width_src": [
-    "PTB2022 §17 ust.1 standard"
-   ]
-  },
-  {
    "axis_smoothing_dev_max_m": 0.0,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
@@ -12608,7 +12585,7 @@
     "span_m": 21.5
    }
   ],
-  "chains": 543,
+  "chains": 542,
   "clearance_by_class_m": {
    "A": 5.0,
    "D": 4.5,
@@ -12635,7 +12612,7 @@
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 1128844,
+  "footprint_nodes": 1128812,
   "fork_abreast": [],
   "fork_shifts": [
    {
@@ -13497,8 +13474,8 @@
   "seam_tapers": [],
   "sides_on_carriageway_culled": {
    "kerb_tris": 2045,
-   "parts": 360,
-   "side_tris": 312
+   "parts": 359,
+   "side_tris": 310
   },
   "signalised_junctions": 1,
   "through_lines": {
@@ -13513,7 +13490,7 @@
   },
   "verge_strips": {
    "chunks": 56,
-   "tris": 98945
+   "tris": 98916
   },
   "walled_ramps": []
  }
