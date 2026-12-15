@@ -7761,3 +7761,6 @@ Dalej w stagingu: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs
 
 0542 Eksport 460 punktów i testy 75 OK, 2 pominięte
 Dalej w stagingu: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-107-094 --out C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-107-094-s25/route_obstacles.json
+
+0542 GIS gotowy, S ΔXY/ΔZ 0, 64+64 GLB w artifacts/tile-podlaskie-107-094-s25/staging, 2 próbki poza rdzeniem. WYNIKI.md w C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-107-094-s25. Win64 oczekuje.
+Dalej po uzgodnieniu importu: Test-Path 'C:/Users/matma/Documents/Claude/kamion/artifacts/locks/PHONE_RUN'
