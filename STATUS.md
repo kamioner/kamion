@@ -7727,3 +7727,6 @@ Dalej: $rid='podlaskie-093-061'; Get-Content artifacts/tile-podlaskie-093-061-s2
 
 podlaskie-093-061 ADR 0501 — QA GIS i szew S, player oczekuje na uzgodnienie
 Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-093-061-s25/WYNIKI.md'
+
+tile-podlaskie-097-122-s25 ADR 0536. CheckOnly 12/12 SHA OK. Staging zatrzymany przez próg 40 GiB na D, junctiony bez zmian.
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
