@@ -18,6 +18,26 @@ namespace NavRunner.Tests
         }
 
         [Fact]
+        public void Tykocin_FromIndustrialCThroughKnyszynska_RequiresNoRelaxation()
+        {
+            string file = Path.Combine(Application.dataPath, "_Project", "Gameplay", "Resources", "Nav", "nav_trips.json");
+            var data = JsonUtility.FromJson<NavTripsData>(File.ReadAllText(file)).Find("tykocin");
+            var trip = new NavTrip(data, Anchor);
+            trip.SetCurrent("bialystok-industrial-c");
+            // Spawn and heading from NavTripDk8MaczkaTests. Keep the real exit seam on the fourth tile.
+            var start = new Vector2(729.5f, -395.7f);
+            foreach (string region in new[] { "bialystok-industrial-c", "bialystok-maczka", "bialystok-kleeberga", "bialystok-knyszynska" })
+            {
+                var leg = trip.Legs[trip.StepCount];
+                Assert.Equal(region, leg.RegionId);
+                trip.StepPlan(start, -152f);
+                Assert.False(trip.Failed, trip.FailReason);
+                Assert.Equal(PlanStatus.Ok, leg.Status);
+                Assert.False(leg.Relaxed, region);
+            }
+        }
+
+        [Fact]
         public void Tykocin_ComposeAndTileSwitchKeepCurrentRoundaboutUntilExit()
         {
             string file = Path.Combine(Application.dataPath, "_Project", "Gameplay", "Resources", "Nav", "nav_trips.json");
