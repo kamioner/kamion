@@ -7727,3 +7727,6 @@ Dalej: $rid='podlaskie-093-061'; Get-Content artifacts/tile-podlaskie-093-061-s2
 
 podlaskie-093-061 ADR 0501 — QA GIS i szew S, player oczekuje na uzgodnienie
 Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-093-061-s25/WYNIKI.md'
+
+147 / ADR 0532. SHA 10/10 OK. D: 42607321088 B, staging zatrzymany przez próg 40 GiB. Junctiony wspólne bez zapisu.
+Dalej: & "C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd" -c "import osmium, pyproj, shapely"
