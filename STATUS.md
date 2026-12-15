@@ -7718,3 +7718,6 @@ Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd s
 
 ## podlaskie-094-099 ADR 0516 — Eksport trasy kontrolnej
 Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-094-099
+
+## podlaskie-094-099 ADR 0516 — ADR 0516, E i N 0 FAIL, 75 passed 2 skipped, odbiór Win64 oczekuje
+Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-094-099-s25/WYNIKI.md
