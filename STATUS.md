@@ -7742,3 +7742,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 Budżety 77/77 w 82,85 s. Dalej kontrola PRG i OSM: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-120-107-s25/audit.py
 ADR 0527 proponowany. BDOT potwierdza granicę, luka po tolerancji 7434,70 m². W↔S do decyzji lidera. 77 testów OK, brak 8 rastrów lokalnie.
 Po zatwierdzeniu wyjątku, coverage i udostępnieniu cache: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-120-107 -CheckOnly
+
+## ADR 0533 • podlaskie-058-102 • Rejestr i indeks 4+4 potwierdzone, brak lokalnych rastrów
+Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-058-102 -CheckOnly
