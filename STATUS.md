@@ -7684,3 +7684,6 @@ Dalej: Get-Content Data/Regions/podlaskie-076-126/turn_restrictions.json
 
 ## ADR 0492 — ADR 0492, ograniczenia OSM i dwa wjazdy do hal z orto
 Dalej: git ls-files Data/Regions/podlaskie-076-126/generated
+
+## ADR 0492 — Raport WYNIKI.md i SHA w artifacts, integracja oczekuje na sąsiadów
+Dalej: wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-076-126,dk65-grajewo-23,podlaskie-075-126,podlaskie-077-126,podlaskie-076-127
