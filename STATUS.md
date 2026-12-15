@@ -7708,3 +7708,4 @@ tile-podlaskie-060-112-s25 Ograniczenia odświeżone, uzupełniono PRG w staging
 tile-podlaskie-060-112-s25 World i eksport 728 punktów w prywatnym stagingu. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 tile-podlaskie-060-112-s25 Budżety 75 passed 2 skipped. Dalej wgpy.cmd artifacts/tile-podlaskie-060-112-s25/stage/tools/worldgen/qa_report.py --region podlaskie-060-112
 tile-podlaskie-060-112-s25 QA W 17 dróg bez FAIL, 0 kolizji, 2 próbki poza polem. Dalej Get-Content artifacts/tile-podlaskie-060-112-s25/seams.md
+tile-podlaskie-060-112-s25 ADR 0507 i raport gotowe, player oczekuje. Dalej Get-Content artifacts/tile-podlaskie-060-112-s25/WYNIKI.md
