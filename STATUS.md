@@ -7730,3 +7730,6 @@ Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/ka
 
 M08 — Zweryfikowano 4 kontrakty D105. Trwa import przed visual-qa High.
 Dalej: $ rg "M08/" docs/design/UI-KONTRAKTY.txt
+
+M08 — High przed zmianami: DrivingLab clear i overcast, 1920x1080.
+Dalej: $ rg ManCount game/Assets/_Project/Core/Navigation/RoutePath.cs
