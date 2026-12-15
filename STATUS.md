@@ -7709,3 +7709,6 @@ Następny krok — Get-Content Data/Regions/podlaskie-103-152/region.yaml
 
 podlaskie-103-152 • DW653 W–E, 18 przecięć granic, 5 kamer i 5 punktów QA
 Następny krok — & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-103-152 --check-route
+
+podlaskie-103-152 • 75 testów OK, 2 pominięte. Szew S w794910760 różnica 0,31 m między NMT 2024 i 2018
+Następny krok — & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-103-152-s25/pairs.py
