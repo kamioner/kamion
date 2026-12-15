@@ -7678,3 +7678,7 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 KTL 05 — poprawiono szew z 3 różnic do 0, po obu stronach 81 węzłów. 77 testów zielonych.
 Następny krok lidera po podłączeniu sekcji: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/ktl-5/check.py
+
+## podlaskie-110-113 / ADR 0498
+Potwierdzono rejestr i indeksy prep3. Brak sześciu rastrów lokalnie, skopiowano paczki 2011 i OSM do prywatnego stagingu.
+Dalej po uzupełnieniu rastrów: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-110-113 -CacheRoot artifacts/tile-podlaskie-110-113-s25/cache -DetachDerived
