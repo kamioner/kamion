@@ -7770,3 +7770,5 @@ B-610 · 77/77 testów budżetowych, 68,48 s.
 Dalej: Get-Content game/Assets/_Project/Gameplay/Traffic/TrafficBody.cs
 B-610 · Test analizatora i dwa przebiegi po 2000 próbek po rozgrzewce (WORKING_VALUE).
 Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+B-610 · PlayMode 2/2 B-610, pełny zestaw 480/562, 37 błędów, 3 nierozstrzygnięte, 42 pominięte. Slot zwolniony.
+Dalej: Import-Csv artifacts/g23-szarpanie-s25/samples.csv | Group-Object case
