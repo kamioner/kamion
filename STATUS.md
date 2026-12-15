@@ -7745,3 +7745,6 @@ Po zatwierdzeniu wyjątku, coverage i udostępnieniu cache: pwsh scripts/stage-p
 
 tile-podlaskie-101-102-s25 — ADR 0540, rejestr i pin 2025 potwierdzone. derived wymaga odłączenia.
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-101-102 -CacheRoot C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep3-s25/artifacts/codex-podlasie-prep3-s25/cache -DetachDerived
+
+tile-podlaskie-101-102-s25 — Staging 12 plików po SHA, prywatne derived na E, indeks offline
+Następnie: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-101-102 --offline-index
