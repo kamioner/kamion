@@ -7718,3 +7718,6 @@ Dalej: $rid='podlaskie-080-085'; & 'C:\Users\matma\Documents\Claude\kamion\artif
 
 ## tile-podlaskie-080-085-s25 • check-route OK, 26 węzłów
 Dalej: $rid='podlaskie-080-085'; & 'C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region $rid --context --refresh-restrictions
+
+## tile-podlaskie-080-085-s25 • build_world ukończony
+Dalej: $rid='podlaskie-080-085'; & 'C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd' scripts/export-route.py --region $rid
