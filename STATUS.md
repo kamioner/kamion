@@ -7800,3 +7800,7 @@ Następny krok po udostępnieniu cache prep3 w worktree — pwsh scripts/stage-p
 ### codex-ktl-jakosc-s25
 KTLQ dla laboratorium, 9 profili, 821008 B. Brak karty 20.
 Następny krok — Get-Content game/Assets/_Project/World/Runtime/Procedural/TileProbe.cs
+
+### codex-ktl-jakosc-s25
+TileProbe korzysta z TerrainJobs i poboczy RoadJobs w KTLQ
+Następny krok — pwsh artifacts/quality.ps1

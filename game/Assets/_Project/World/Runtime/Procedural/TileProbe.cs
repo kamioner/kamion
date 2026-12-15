@@ -21,7 +21,7 @@ namespace TileLab
         readonly Clock slice = new();
         readonly Clock total = new();
         string output;
-        bool Due => slice.Elapsed.TotalMilliseconds >= 3; // WORKING_VALUE
+        bool Due => slice.Elapsed.TotalMilliseconds >= TileScheduler.BudgetMs * .65; // WORKING_VALUE
         double worst;
         int frames;
 
@@ -33,65 +33,93 @@ namespace TileLab
             return null;
         }
 
-        IEnumerator Generate(BinaryReader input)
+        IEnumerator Generate(BinaryReader input, bool profiles)
         {
             slice.Start();
             int edges = input.ReadInt32();
             var g = new Geometry();
+            var gravel = new Geometry();
+            var paint = new Geometry();
+            var shoulder = new Material(road) { color = new Color(.56f,.48f,.37f), mainTexture = null };
+            var white = new Material(road) { color = new Color(.83f,.82f,.75f), mainTexture = null };
             for (int i=0; i<edges; i++)
             {
-                g.Road(input);
+                bool rural = profiles && input.ReadByte()==1;
+                g.Road(input,rural ? gravel : null,paint);
+                if (g.points.Count >= 4096) g.Publish(transform,road,true);
+                if (Due) { yield return Pause(); slice.Start(); }
+                if (paint.points.Count >= 4096) paint.Publish(transform,white,false);
                 if (Due) { yield return Pause(); slice.Start(); }
             }
             g.Publish(transform,road,true);
             yield return Pause();
             slice.Start();
+            gravel.Publish(transform,shoulder,false);
+            yield return Pause();
+            slice.Start();
+            paint.Publish(transform,white,false);
+            yield return Pause();
+            slice.Start();
             var steps = new int[1024];
             var offsets = new int[1024];
-            var samples = new List<ushort>();
+            var samples = new List<ushort>(320000);
             for (int k=0; k<1024; k++)
             {
                 offsets[k] = samples.Count;
                 steps[k] = input.ReadByte();
+                if (steps[k]!=2 && steps[k]!=8) throw new InvalidDataException("NMT spacing");
                 int w = 64/steps[k]+1;
                 for (int i=0; i<w*w; i++) samples.Add(input.ReadUInt16());
                 if (Due) { yield return Pause(); slice.Start(); }
             }
             using var src = new NativeArray<ushort>(samples.ToArray(),Allocator.Persistent);
-            using var dst = new NativeArray<Vector3>(samples.Count,Allocator.Persistent);
             using var nativeSteps = new NativeArray<int>(steps,Allocator.Persistent);
             using var nativeOffsets = new NativeArray<int>(offsets,Allocator.Persistent);
-            var job = new Heights { steps=nativeSteps, offsets=nativeOffsets, samples=src, vertices=dst }.Schedule(1024,8);
-            try
+            var grid = new TerrainJobs.Grid {
+                steps=nativeSteps, offsets=nativeOffsets, samples=src, columns=32, rows=32,
+                northWest=new Vector3(-1024,0,1024), unitsPerMetre=1
+            };
+            double longest = 0;
+            for (int k=0; k<1024;)
             {
-                yield return Pause();
-                while (!job.IsCompleted) yield return null;
-            }
-            finally { job.Complete(); }
-            slice.Start();
-            for (int k=0; k<1024; k++)
-            {
-                int w = 64/steps[k]+1;
-                int start = g.points.Count;
-                for (int i=0; i<w*w; i++) g.points.Add(dst[offsets[k]+i]);
-                for (int j=0; j<w-1; j++)
-                for (int i=0; i<w-1; i++)
+                int first = k;
+                do { k++; } while (k<1024 && offsets[k]-offsets[first]<TileScheduler.TerrainFlushVertices);
+                var data = Mesh.AllocateWritableMeshData(1);
+                bool published = false;
+                try
                 {
-                    int a = start+j*w+i;
-                    g.indices.Add(a); g.indices.Add(a+1); g.indices.Add(a+w);
-                    g.indices.Add(a+1); g.indices.Add(a+w+1); g.indices.Add(a+w);
+                    var job = TerrainJobs.Schedule(grid,first,k-first,data[0]);
+                    try
+                    {
+                        JobHandle.ScheduleBatchedJobs();
+                        if (!job.IsCompleted || Due) { yield return Pause(); slice.Start(); }
+                        while (!job.IsCompleted) { yield return Pause(); slice.Start(); }
+                    }
+                    finally { job.Complete(); }
+                    var mesh = new Mesh();
+                    TerrainJobs.Publish(data,mesh,ref longest);
+                    published = true;
+                    var patch = new GameObject("NMT");
+                    patch.transform.SetParent(transform,false);
+                    patch.AddComponent<MeshFilter>().sharedMesh = mesh;
+                    patch.AddComponent<MeshRenderer>().sharedMaterial = ground;
                 }
-                if (g.points.Count >= 8000 || k == 1023) g.Publish(transform,ground,false);
+                finally { if (!published) data.Dispose(); }
                 if (Due) { yield return Pause(); slice.Start(); }
             }
+            Debug.Log($"KTL terrain publish max_ms={longest:F4}");
+            yield return Pause();
+            slice.Start();
             var roofs = new Geometry();
             int houses = input.ReadInt32();
             for (int i=0; i<houses; i++)
             {
                 g.House(input,roofs);
+                if (g.points.Count>=2048) g.Publish(transform,wall,true);
                 if (Due) { yield return Pause(); slice.Start(); }
             }
             g.Publish(transform,wall,true);
+            yield return Pause(); slice.Start();
             roofs.Publish(transform,roof,false);
             yield return Pause();
             slice.Start();
@@ -178,7 +206,8 @@ namespace TileLab
             yield return null;
             total.Start();
             using var input = new BinaryReader(new MemoryStream(File.ReadAllBytes(Path.Combine(output,"knyszyn-w.ktl"))));
-            if (input.ReadUInt32()!=0x314c544b) throw new InvalidDataException();
+            uint magic=input.ReadUInt32();
+            if (magic!=0x314c544b && magic!=0x514c544b) throw new InvalidDataException();
             if (before)
             {
                 yield return SceneManager.LoadSceneAsync(1,LoadSceneMode.Additive);
@@ -188,7 +217,7 @@ namespace TileLab
                 root.GetComponent<WorldInstances>().enabled = true;
                 input.BaseStream.Seek(-72,SeekOrigin.End);
             }
-            else yield return Generate(input);
+            else yield return Generate(input,magic==0x514c544b);
             total.Stop();
 
             var stats = new List<string> { FormattableString.Invariant($"load_ms={total.Elapsed.TotalMilliseconds:F3} max_slice_ms={worst:F3} yields={frames} load_peak_bytes={Peak()}") };
@@ -222,3 +251,4 @@ namespace TileLab
         }
     }
 }
+

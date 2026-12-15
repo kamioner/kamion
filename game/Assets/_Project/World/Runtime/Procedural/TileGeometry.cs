@@ -82,13 +82,14 @@ namespace TileLab
             return new Vector3(x, input.ReadUInt16()*0.01f, z);
         }
 
-        public void Road(BinaryReader input)
+        public void Road(BinaryReader input, Geometry gravel = null, Geometry paint = null)
         {
             input.ReadUInt32(); // node pair
             float half = input.ReadUInt16()*0.005f;
             int count = input.ReadUInt16();
             var a = Point(input) + Vector3.up*0.08f;
             Vector3 last = default;
+            float distance = 0;
             for (int i=1; i<count; i++)
             {
                 var b = Point(input) + Vector3.up*0.08f;
@@ -96,9 +97,43 @@ namespace TileLab
                 if (side.sqrMagnitude == 0) continue;
                 if (last == default) last = side;
                 Quad(a-last,b-side,b+side,a+last);
+                float length = Vector3.Distance(a,b);
+                if (gravel != null)
+                {
+                    // WORKING_VALUE, KTLQ two-lane rural section. Keep junctions clear.
+                    float margin = Mathf.Min(distance, (count-1-i)*length);
+                    if (margin >= 9)
+                    {
+                        var profile = new RoadJobs.Side { halfWidth=half, laneWidth=half, gravel=1, gravelGrade=-0.05f };
+                        var from = new RoadJobs.Station { axis=a, right=new Vector2(last.x,last.z)/half, left=profile, rightSide=profile };
+                        var to = new RoadJobs.Station { axis=b, right=new Vector2(side.x,side.z)/half, left=profile, rightSide=profile };
+                        for (int sign=-1; sign<=1; sign+=2)
+                        {
+                            var p = RoadJobs.Sample(from,RoadJobs.Crown+sign*3).position;
+                            var q = RoadJobs.Sample(to,RoadJobs.Crown+sign*3).position;
+                            if (sign<0) gravel.Quad(p,q,b-side,a-last);
+                            else gravel.Quad(a+last,b+side,q,p);
+                            Stripe(paint,a,b,last,side,sign*(half-.2f),half);
+                        }
+                        Stripe(paint,a,b,last,side,0,half);
+                    }
+                }
+                distance += length;
                 last = side;
                 a = b;
             }
+        }
+
+        static void Stripe(Geometry paint, Vector3 a, Vector3 b, Vector3 start, Vector3 end, float x, float half)
+        {
+            // WORKING_VALUE. Interpolate on the same two triangles as the road.
+            float u = (x-.06f)/half, v = (x+.06f)/half;
+            a.y += .012f;
+            b.y += .012f;
+            var l = Vector3.Lerp(a-start,b+end,(u+1)*.5f);
+            var r = Vector3.Lerp(a-start,b+end,(v+1)*.5f);
+            paint.Quad(a+start*u,l,r,a+start*v);
+            paint.Quad(l,b+end*u,b+end*v,r);
         }
 
         public void Publish(Transform root, Material material, bool solid)
@@ -123,3 +158,4 @@ namespace TileLab
         }
     }
 }
+
