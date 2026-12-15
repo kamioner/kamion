@@ -7737,3 +7737,5 @@ Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/ka
 ### ADR 0524 Jedwabne — Kadry QA DW668 i Łomżyńskiej Następnie wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-072-105 --check-route
 
 ### ADR 0524 Jedwabne — ADR i audyt OSM, orto, szwów oraz różnicy parkingów Następnie wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+### ADR 0524 Jedwabne — Budżety 75 zaliczonych, 2 pominięte Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-072-105-s25
