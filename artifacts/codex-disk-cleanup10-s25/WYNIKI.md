@@ -14,3 +14,9 @@ GB dziesiętne, rozmiary logiczne bez punktów ponownej analizy. Aliasy na C pom
 - tile-bialystok-dojlidy-stoczni-s25 6597399724 B
 ## Kontrola
 Na D 28 zarejestrowanych worktree. 25 chronionych kafli, chroniony codex-build12-integ3-s25 i dwa niescalone post12. Brak D:\kamion-archive. Wstępny dry run prep3 potwierdził odłączanie junctionów. Raport prep3 wskazuje na jedyną kopię wejść do stagingu.
+## D i przebieg kontroli
+Kafle chronione na D zajmują łącznie 172277579659 B. D:\kamion-backup zajmuje 3858118441 B. Wszystkie 28 pomiarów game/Library na D dały 0 B.
+- Automatyczna kontrola odrzuciła komendę zabezpieczenia danych i usunięcia siedmiu sierot oraz osobną komendę usunięcia Library codex-swiat-runtime-s25 (3888940049 B). Komunikat „blocked by policy”. Bez zmian.
+- Przed usunięciem sierot zabezpieczyć produkty GLB z codex-regen-generatory-s25 oraz prywatny derived/bialystok-dojlidy-stoczni, którego zabrakło w głównym repo podczas kontroli.
+- uv cache prune zakończył się po 300 s oczekiwania na blokadę. Bez wymuszania. W pomiarze artifacts brak cli-try*.log powyżej 50 MB.
+- Próba git worktree prune -n wskazała w trakcie pracy chroniony tile-podlaskie-100-075-s25. Nie wykonano globalnego prune.
