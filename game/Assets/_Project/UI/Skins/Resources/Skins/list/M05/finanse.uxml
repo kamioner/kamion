@@ -1,21 +1,23 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
-    <ui:ScrollView class="sheet">
-        <ui:Label class="caption" text="LIST PRZEWOZOWY   /   ROZLICZENIA" />
-        <ui:Label class="title" text="Finanse" />
-        <ui:Label name="period" class="caption" />
-        <ui:VisualElement class="entry">
-            <ui:Label class="key" text="Saldo" />
-            <ui:Label class="value" name="data-pln" />
-        </ui:VisualElement>
-        <ui:VisualElement class="entry">
-            <ui:Label class="key" text="Wpływy" />
-            <ui:Label class="value" name="data-wplywy" />
-        </ui:VisualElement>
-        <ui:VisualElement class="entry">
-            <ui:Label class="key" text="Koszt paliwa" />
-            <ui:Label class="value" name="data-paliwo" />
-        </ui:VisualElement>
-        <ui:Button name="action-zmien-okres" text="Zmień okres" />
-        <ui:Button name="back" text="Wróć" />
-    </ui:ScrollView>
+    <ui:VisualElement class="sheet">
+        <ui:ScrollView>
+            <ui:Label class="caption" text="LIST PRZEWOZOWY   /   ROZLICZENIA" />
+            <ui:Label class="title" text="Finanse" />
+            <ui:Label name="period" class="caption" />
+            <ui:VisualElement class="entry">
+                <ui:Label class="key" text="Saldo" />
+                <ui:Label class="value" name="data-pln" />
+            </ui:VisualElement>
+            <ui:VisualElement class="entry">
+                <ui:Label class="key" text="Wpływy" />
+                <ui:Label class="value" name="data-wplywy" />
+            </ui:VisualElement>
+            <ui:VisualElement class="entry">
+                <ui:Label class="key" text="Koszt paliwa" />
+                <ui:Label class="value" name="data-paliwo" />
+            </ui:VisualElement>
+            <ui:Button name="action-zmien-okres" text="Zmień okres" />
+            <ui:Button name="back" text="Wróć" />
+        </ui:ScrollView>
+    </ui:VisualElement>
 </ui:UXML>

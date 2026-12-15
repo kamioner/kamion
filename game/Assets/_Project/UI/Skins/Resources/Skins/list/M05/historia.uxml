@@ -1,15 +1,17 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
-    <ui:ScrollView class="sheet">
-        <ui:Label class="caption" text="LIST PRZEWOZOWY   /   ROZLICZENIA" />
-        <ui:Label class="title" text="Historia przewozów" />
-        <ui:TextField name="query" label="Kwit lub odbiorca" />
-        <ui:Button name="action-filtruj" text="Filtruj" />
-        <ui:ScrollView name="data-kwity" />
-        <ui:VisualElement class="entry">
-            <ui:Label class="key" text="Odbiorca" />
-            <ui:Label class="value" name="data-odbiorcy" />
-        </ui:VisualElement>
-        <ui:Button name="action-otworz" text="Otwórz kwit" />
-        <ui:Button name="back" text="Wróć" />
-    </ui:ScrollView>
+    <ui:VisualElement class="sheet">
+        <ui:ScrollView>
+            <ui:Label class="caption" text="LIST PRZEWOZOWY   /   ROZLICZENIA" />
+            <ui:Label class="title" text="Historia przewozów" />
+            <ui:TextField name="query" label="Kwit lub odbiorca" />
+            <ui:Button name="action-filtruj" text="Filtruj" />
+            <ui:ScrollView name="data-kwity" />
+            <ui:VisualElement class="entry">
+                <ui:Label class="key" text="Odbiorca" />
+                <ui:Label class="value" name="data-odbiorcy" />
+            </ui:VisualElement>
+            <ui:Button name="action-otworz" text="Otwórz kwit" />
+            <ui:Button name="back" text="Wróć" />
+        </ui:ScrollView>
+    </ui:VisualElement>
 </ui:UXML>

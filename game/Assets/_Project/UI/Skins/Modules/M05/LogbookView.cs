@@ -51,6 +51,7 @@ namespace Game.UI.Skins.M05
             if (!template) throw new FormatException(file);
             root?.RemoveFromHierarchy();
             root = template.CloneTree();
+            root.style.flexGrow = 1;
             root.styleSheets.Add(Resources.Load<StyleSheet>(skin.Root + "variables"));
             root.styleSheets.Add(Resources.Load<StyleSheet>("Skins/dysp/M05/layout"));
             var extra = Resources.Load<StyleSheet>(skin.Root + "M05/variant");
@@ -92,7 +93,7 @@ namespace Game.UI.Skins.M05
             Field("most", data.Bridge ?? "Brak danych");
             var visits = trip == null ? "" : string.Join("  →  ", TownPassage.Visits(trip.Legs.Select(l => l.RegionId)));
             Field("wizyty", visits.Length == 0 ? "Brak wizyt" : visits);
-            Field("postep", trip == null ? "Nie wybrano trasy" : trip.Current < 0 ?
+            Field("postep", trip == null ? (nav && nav.HasPin ? "Cel na mapie" : "Nie wybrano trasy") : trip.Current < 0 ?
                 "Planowanie" : $"Etap {trip.Current + 1} z {trip.Legs.Length}");
             Bind("action-dodaj-postoj", data.AddStop);
             Action remove = data.RemoveTarget;

@@ -7705,3 +7705,6 @@ Następnie: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -Tier High -Cameras
 
 M05 DrivingLab High clear i overcast, cztery kadry kontrolne
 Następnie: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM05
+
+M05 PlayMode 5/5, 0 GC.Alloc na 500 kroków, korekta przewijania i podglądu mapy
+Następnie: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM05

@@ -177,7 +177,23 @@ namespace Game.Tests
             string dir = Environment.GetEnvironmentVariable("KAMION_M05_CAPTURE");
             if (string.IsNullOrEmpty(dir)) Assert.Ignore("KAMION_M05_CAPTURE");
             var nav = Route();
-            var model = new Logbook { Navigation = nav };
+            var map = Game.UI.Navigation.FullMapView.Create(nav);
+            try
+            {
+                map.OverrideScreen(new Vector2(1920, 1080), new Rect(0, 0, 1920, 1080), 96);
+                map.Open();
+                map.DrawNow();
+                yield return CapturePages(new Logbook { Navigation = nav, MapTexture = map.MapCanvas.Texture }, dir);
+            }
+            finally
+            {
+                map.Close();
+                Object.Destroy(map.gameObject);
+            }
+        }
+
+        IEnumerator CapturePages(Logbook model, string dir)
+        {
             // Synthetic fixtures, never persisted to the player profile.
             model.SetDay(3, 1200m);
             model.Periods.Add(new Logbook.Period { Name = "Dzień 3", Balance = 1200m, Income = 340m, Fuel = 90m });
