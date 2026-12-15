@@ -7776,3 +7776,7 @@ GIS 77/77. Następny krok po kontroli PHONE_RUN i zajęciu heavy (g23-cena-s25),
 pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 Win64 B-602 6/6, całość 2277 zal., 189 pom., 1 błąd TrailerAxleSyncTests. Raport i XML w artifacts/g23-cena-s25. 11 wygenerowanych .meta poza commitem.
 Lider: git diff 07668c261..codex-g23-cena-s25
+
+### ADR 0479 Augustów
+Preflight prep3 12/12 SHA OK, rejestr i pin 2025 obecne. Derived wspólne, używam prywatnej kopii projektu pod artifacts.
+Dalej: Get-Content scripts/stage-podlasie.ps1
