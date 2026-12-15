@@ -7678,3 +7678,6 @@ Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaski
 
 podlaskie-093-058 — Świat context i eksport trasy
 Następnie C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-093-058
+
+podlaskie-093-058 — 75 testów OK, 2 pominięte. QA 0 koliderów i 1 próbka bez nawierzchni
+Następnie Get-Content artifacts/tile-podlaskie-093-058-s25/route_obstacles.json
