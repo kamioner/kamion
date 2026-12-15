@@ -7804,3 +7804,7 @@ Następny krok — Get-Content artifacts/codex-game-triage24-s25/zadania/*.md -E
 ### codex-game-triage24-s25 — raport
 WYNIKI.md zawiera kolejność, zależności i zakres pomiarów. Zweryfikowano odnośniki.
 Następny krok — Get-Content artifacts/codex-game-triage24-s25/WYNIKI.md -Encoding utf8
+
+### B-607 codex-g24-tankowanie-s25
+Start d05aa29f3 zawiera ca6bca8dd. Ledger rozpoznaje retry po ReceiptId, koszt po DeliveryId. Brak śladu pary.
+Następnie: git diff --check
