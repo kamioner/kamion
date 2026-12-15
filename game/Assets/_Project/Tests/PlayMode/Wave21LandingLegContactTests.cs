@@ -77,7 +77,7 @@ namespace Game.Tests
                 Physics.SyncTransforms();
 
                 double peak = 0, closest = double.MaxValue;
-                string summit = null;
+                string summit = null, peakSample = null;
                 int parked = 0;
                 double EnergyJ() => Energy(tractor.Body) + Energy(trailer.Body);
                 for (int step = 0; step < 1500; step++)
@@ -96,10 +96,11 @@ namespace Game.Tests
                     string Sample() => System.FormattableString.Invariant(
                         $"B536 WORKING_VALUE h={height} z={foot.z:F3} gap_m={gap:F5} N={legs.NormalLoad:F2} F_N={legs.Force.Magnitude:F2} M_Nm={legs.Torque.Magnitude:F2} E_J={EnergyJ():F6}");
                     if (step == 0 || parked == 1) Debug.Log(Sample());
-                    if (distance < closest) { closest = distance; summit = Sample(); }
+                    if (distance < closest && distance < .1) { closest = distance; summit = Sample(); }
                     if (legs.NormalLoad > peak)
                     {
                         peak = legs.NormalLoad;
+                        peakSample = Sample();
                         Assert.That(legs.Force.Magnitude, Is.GreaterThan(0));
                         Assert.That(legs.Torque.Magnitude, Is.GreaterThan(0));
                     }
@@ -108,6 +109,7 @@ namespace Game.Tests
                     Physics.Simulate(Dt);
                     if (parked == 600) break;
                 }
+                if (touches) Debug.Log($"B536 peak {peakSample}");
                 Debug.Log($"B536 summit {summit} peak_N={peak}");
                 Assert.That(parked, Is.EqualTo(600));
                 Assert.That(closest, Is.LessThan(.1));
