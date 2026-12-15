@@ -7782,3 +7782,5 @@ Lider: git diff 07668c261..codex-g23-cena-s25
 ## ADR 0482 2026-12-15T17:30:45 podlaskie-102-078 77 testów GIS zaliczonych w 103,10 s Następnie & $py "$out/audit.py" $cache
 
 ## ADR 0482 2026-12-15T17:32:26 podlaskie-102-078 DK66 dwa kierunki OSM i cztery punkty QA, porównanie orto i BDOT Następnie git diff 3d1ec766e HEAD -- Data/Regions/podlaskie-102-078
+
+## ADR 0482 2026-12-15T17:33:01 podlaskie-102-078 ADR 0482, odbiór oczekuje na miejsce na fizycznym D Następnie pwsh scripts/stage-podlasie.ps1 -Region podlaskie-102-078 -DetachDerived -CacheRoot 'C:\Users\matma\Documents\Claude\kamion/.claude/worktrees/codex-podlasie-prep3-s25/artifacts/codex-podlasie-prep3-s25/cache'
