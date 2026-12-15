@@ -7752,3 +7752,7 @@ Następny krok — Get-Content artifacts/codex-game-triage22-s25/WYNIKI.md
 ## podlaskie-084-099 ADR 0545
 Prywatny staging i kontrola SHA
 Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-084-099
+
+## podlaskie-084-099 ADR 0545
+Ingest wskazał zatwierdzony indeks offline
+Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-084-099 --offline-index
