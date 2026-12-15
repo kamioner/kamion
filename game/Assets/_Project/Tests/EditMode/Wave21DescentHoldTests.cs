@@ -45,13 +45,13 @@ namespace Game.Tests
             truck.TrailerConnected = true;
             if (preset == CargoPreset.Gross40t) Assert.AreEqual(40000, truck.TotalMass, 0.01);
 
-            var road = new Slope(protection ? 0.12 : 0.035);
+            var road = new Slope(protection ? 0.16 : 0.035);
             var forward = road.Pitch * Vec3.Forward;
             var state = new ChassisState { Rotation = road.Pitch,
                 Position = road.Pitch * Vec3.Up * -truck.Group.StaticGroundOffset(1) };
             state.CenterOfMassWorld = state.LocalToWorld(truck.MassProps.CenterOfMass);
             var input = new DriverInput { Selector = GearSelector.Drive, RetarderLever = 1 };
-            int gear = protection ? 8 : 10;
+            int gear = protection ? 9 : 10;
             double initialRpm = protection ? 2100 : 1450;
             double speed = initialRpm * MathUtil.RpmToRadS * truck.WheelRadiusRef /
                 (truck.Amt.GearRatio(gear) * truck.Def.driveline.finalDriveRatio);
@@ -61,7 +61,7 @@ namespace Game.Tests
             bool previousBraking = false, braking = false, interrupted = false, recovered = false;
             TestContext.WriteLine($"WORKING_VALUE {preset} kg={truck.TotalMass} hold={hold} protection={protection}");
             TestContext.WriteLine("step gear rpm engineBrakeNm clutchNm state hold gap");
-            for (int i = 0; i < (protection ? 800 : 2000); i++)
+            for (int i = 0; i < (protection ? 500 : 2000); i++)
             {
                 state.LinearVelocity = forward * speed;
                 var command = DescentHold.Apply(input, truck, hold);
@@ -91,6 +91,24 @@ namespace Game.Tests
             return (gaps, truck.Amt.ShiftCount, up);
         }
 
+        [Test]
+        public void AboveBrakingCeilingForcesUpshiftEvenWithHold()
+        {
+            var truck = VehicleDataAsset.LoadDefault().CreateModel();
+            var amt = truck.Amt;
+            const int gear = 9;
+            double omega = (amt.Def.engineBrakeUpshiftRpm + 1) * MathUtil.RpmToRadS;
+            double axle = omega / (amt.GearRatio(gear) * truck.Def.driveline.finalDriveRatio);
+            truck.InitializeMoving(axle * truck.WheelRadiusRef, gear);
+            var input = new DriverInput { Selector = GearSelector.Drive, RetarderLever = 1 };
+            var command = DescentHold.Apply(input, truck, true);
+            Assert.IsFalse(command.ManualMode);
+            amt.EngineBrakeRequest = true;
+            amt.Update(Dt, command, axle * truck.WheelRadiusRef, axle, truck.Engine,
+                truck.TotalMass, -0.16, truck.WheelRadiusRef);
+            Assert.Greater(amt.TargetGear, gear);
+            Assert.AreEqual(AmtState.ShiftTorqueRamp, amt.State);
+        }
         [TestCase(CargoPreset.Empty)]
         [TestCase(CargoPreset.Gross40t)]
         public void OptionalChanges(CargoPreset preset)

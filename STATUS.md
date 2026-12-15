@@ -7678,3 +7678,6 @@ Dalej: Get-Content game/Assets/_Project/Vehicle/Physics/VehicleModel.cs
 
 B-534. Dwa profile, dwie masy, krok 10 ms WORKING_VALUE. Dalej pod slotem heavy:
 cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-534. Ograniczono hold do zakresu redukcji. Próba ochronna 16%, bieg 9 WORKING_VALUE i osobny wymuszony próg. Kolejka heavy w toku, dalej pod slotem po PHONE_RUN:
+pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64

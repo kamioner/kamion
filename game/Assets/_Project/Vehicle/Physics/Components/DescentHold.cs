@@ -15,7 +15,7 @@ namespace Game.Vehicle.Physics
             var amt = truck.Amt;
             // Keep automatic prediction and mandatory upshifts near the braking ceiling.
             // ManualDrive alone protects only against stall. Never interrupt a shift in progress.
-            double ceiling = Math.Min(truck.Engine.Def.maxRpm, amt.Def.engineBrakeUpshiftRpm);
+            double ceiling = Math.Min(amt.Def.engineBrakeDownshiftRpm, amt.Def.engineBrakeUpshiftRpm);
             double rpm = truck.Engine.Rpm;
             if (amt.State == AmtState.Drive && amt.Gear > 0 &&
                 rpm >= amt.Def.manualMinRpmAfterShift && rpm < ceiling)
