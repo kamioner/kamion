@@ -1,0 +1,72 @@
+Tytuł|M01/tytul|pending|data-profil,data-swiatlo,data-jakosc,data-fps|action-wznow,action-plac,action-opcje,action-wyjdz
+Wybór regionu|M01/wybor-regionu|pending|data-grupa,data-dostepnosc,data-tranzyt|action-zmien-grupe,action-jedz
+Nowy profil|M01/nowy-profil|pending|data-kierowca,data-nazwa-jednej-firmy|action-utworz,action-anuluj
+Profile|M01/profile|pending|data-firma,data-saldo,data-ostatnia-jazda|action-wybierz,action-dodaj
+Zapis|M02/zapis|pending|data-czas,data-region,data-zestaw|action-zapisz,action-potwierdz-nadpisanie
+Wczytanie|M02/wczytanie|pending|data-wersja,data-punkt,data-brak-regionu|action-wczytaj,action-wroc-do-bazy
+Pierwsza jazda|M02/pierwsza-jazda|pending|data-kroki,data-przypisania|action-dalej,action-pomin
+Grafika|M02/grafika|pending|data-monitor,data-jakosc,data-fps|action-testuj,action-przywroc-po-czasie
+Dźwięk|M03/dzwiek|pending|data-gps,data-ui,data-kabina,data-plac|action-reguluj,action-wycisz
+Sterowanie|M03/sterowanie|pending|data-pad,data-mysz,data-kamera|action-zmien-czulosc
+Przypisania|M03/przypisania|pending|data-nasluch,data-konflikt,data-utrata-pada|action-przypisz,action-anuluj
+Kierownica|M03/kierownica|pending|data-osie,data-pedaly,data-strefy|action-testuj-na-postoju
+Lusterka|M04/lusterka|pending|data-profil,data-katy,data-rozmiar,data-podglad|action-ustaw,action-resetuj
+Rozgrywka|Settings|canvas|Panel,Row Skórka,Value|−,+
+Język|M04/jezyk|pending|data-dostepne-teksty|action-wybierz
+Informacje|M04/informacje|pending|data-autorzy,data-licencje|action-przewin,action-wroc
+Pulpit|Base|uxml|status|offers,back
+Oferty|Offers|uxml|status,choices|confirm,back
+Klienci|M04/klienci|pending|data-oplacone-dostawy,data-prog-3|action-pokaz-oferty
+Mapa|M05/mapa|pending|data-graf,data-most,data-wizyty,data-postep|action-dodaj-postoj,action-usun-cel,action-porownaj
+Finanse|M05/finanse|pending|data-pln,data-paliwo,data-wplywy|action-zmien-okres
+Raport dnia|M05/raport-dnia|pending|data-saldo-o-00-00|action-otworz-szczegoly
+Historia|M05/historia|pending|data-kwity,data-odbiorcy|action-filtruj,action-otworz
+Ciągnik|M06/ciagnik|pending|data-stan,data-paliwo,data-szkody|action-wybierz-serwis
+Serwis|M06/serwis|pending|data-usterki,data-wycena|action-zatwierdz
+Tankowanie|M06/tankowanie|pending|data-litry,data-stala-cena-z-danych|action-tankuj,action-przerwij
+Manifest|M06/manifest|pending|data-naczepa,data-masa,data-osie,data-chlodnia|action-obejrzyj-rozklad
+Poczta|M07/poczta|pending|data-nadawca,data-oferta|action-czytaj,action-przejdz
+Radio|M07/radio|pending|data-stacja,data-poziom|action-wybierz,action-wycisz
+Zdjęcia|M07/zdjecia|pending|data-kamera,data-album|action-ukryj-hud,action-zapisz
+Minimalny|Hud|canvas|DesktopStrip,Speed,Gear|-
+Rozszerzony|M07/rozszerzony|pending|data-obroty,data-tempomat,data-retarder,data-paliwo,data-czas-pracy,data-osie|action-zwin,action-panel
+Kabina|M08/kabina|pending|data-klaster,data-din,data-zegar,data-gps|action-przelacz-widok
+Ostrzeżenia|M08/ostrzezenia|pending|data-abs,data-hamulec,data-cisnienie,data-odmowa-biegu,data-skrajnia|action-usun-przyczyne
+GPS|M08/gps|pending|data-manewr,data-metry,data-wies,data-eta,data-objazd|action-otworz-mape
+Kamery i lustra|M08/kamery-i-lustra|pending|data-kabina,data-zza,data-cofanie,data-boki|action-zmien-kamere,action-profil
+Telefon|M09/telefon|pending|data-skret,data-pedaly,data-bieg|action-dotknij,action-przytrzymaj
+Zdarzenia drogowe|M09/zdarzenia-drogowe|pending|data-kolejka,data-zator,data-objazd|action-czekaj,action-zmien-trase
+Postój|M09/postoj|pending|data-miejsce,data-czas|action-odpocznij,action-wznow
+Trening|M09/trening|pending|data-sprzeglo,data-cofanie|action-powtorz
+Panel techniczny|M10/panel-techniczny|pending|data-telemetria,data-scenariusz|action-przelacz-nakladke
+Przyjęcie|M10/przyjecie|pending|data-warunki,data-miejsce|action-przyjmij,action-wroc
+Dojazd|M10/dojazd|pending|data-wjazd,data-zatoka|action-prowadz-do-rampy
+Sprzęg|M10/sprzeg|pending|data-id,data-zatrzask|action-polacz,action-sprawdz
+Rampa|M11/rampa|pending|data-kat,data-metry,data-obrys,data-blokada|action-koryguj,action-zatrzymaj
+Załadunek|M11/zaladunek|pending|data-manifest,data-postep|action-potwierdz
+Czynności|M11/czynnosci|pending|data-dostepne-kroki,data-przyczyna-blokady|action-wybierz
+Rozładunek|M11/rozladunek|pending|data-postojowy,data-pozycja|action-rozladuj
+Kwit|M12/kwit|pending|data-pln,data-koszt,data-wynik|action-zamknij,action-historia
+Ocena klienta|M12/ocena-klienta|pending|data-uwagi,data-liczba-wyplat|action-dalej
+Ładowanie|M12/ladowanie|pending|data-region,data-etap|action-wroc-przy-bledzie
+Streaming|M12/streaming|pending|data-gotowosc-portalu|action-czekaj-tylko-przy-blokadzie
+Pauza|M13/pauza|pending|data-aktywny-kurs|action-wznow,action-opcje,action-zapisz
+Mandat|M13/mandat|pending|data-powod,data-kwota|action-obejrzyj-po-zatrzymaniu
+Dialog|M13/dialog|pending|data-skutek,data-wybor|action-anuluj,action-potwierdz
+Powiadomienie|M13/powiadomienie|pending|data-wynik-operacji|action-otworz-na-postoju
+Błąd zapisu|M14/blad-zapisu|pending|data-zawieszony-zapis,data-wersja|action-ponow,action-zachowaj-poprzedni
+Odzyskanie planu|M14/odzyskanie-planu|pending|data-ostatnia-pelna-lista|action-przywroc
+Kadra|M14/kadra|pending|data-kandydat,data-stawka|action-zatrudnij
+Garaże|M14/garaze|pending|data-lokalizacja,data-miejsca|action-kup
+Salon|M15/salon|pending|data-model,data-cena|action-porownaj
+Tuning|M15/tuning|pending|data-czesci,data-suma|action-przymierz,action-zatwierdz
+Umiejętności|M15/umiejetnosci|pending|data-poziom,data-warunki|action-wybierz
+Osiągnięcia|M15/osiagniecia|pending|data-cele,data-stan|action-filtruj
+Sieć|M16/siec|pending|data-uczestnicy,data-polaczenie|action-dolacz,action-wyjdz
+Województwa|M16/wojewodztwa|pending|data-regiony,data-dostep|action-wybierz-na-mapie
+Cel przychodu|M16/cel-przychodu|pending|data-cel-pln,data-wykonanie|action-ustaw,action-zmien
+Fracht powrotny|M16/fracht-powrotny|pending|data-oddzial,data-zwroty,data-marza|action-porownaj,action-przyjmij
+Plan wielu odbiorów|M17/plan-wielu-odbiorow|pending|data-stanowiska,data-kolejnosc,data-chlodnia|action-dodaj-wizyte,action-zapisz-objazd
+Rampa boczna|M17/rampa-boczna|pending|data-strona,data-obrys|action-wybierz-stanowisko
+Wybór miejsca|M17/wybor-miejsca|pending|data-wylot,data-strona-wlewu,data-maksymalny-koszt|action-wskaz-stanowisko
+Rejestr kontrahenta|M17/rejestr-kontrahenta|pending|data-oddzialy,data-daty-wizyt|action-filtruj,action-pokaz-powrot

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.IO;
+using System.Linq;
 using Game.UI.Driving;
 using Game.Controls;
 using Game.UI.Navigation;
@@ -108,6 +109,10 @@ namespace Game.Tests
                 {
                     SkinCatalog.Select(id, false);
                     string prefix = Path.Combine(dir, id + "-");
+                    var stripRoot = hud.GetComponentsInChildren<Transform>(true).Single(t => t.name == "DesktopStrip");
+                    var main = stripRoot.Find("MainRow");
+                    Assert.NotNull(main.Find("Speed").GetComponent<UnityEngine.UI.Text>());
+                    Assert.NotNull(main.Find("Gear").GetComponent<UnityEngine.UI.Text>());
                     yield return Capture(prefix + "hud.png");
                     map.Open();
                     map.DrawNow();
@@ -120,7 +125,14 @@ namespace Game.Tests
                     var settings = PcSettingsPanel.Create(camera);
                     settings.ShowTab(PcSettingsTexts.TabGameplay);
                     yield return Capture(prefix + "ustawienia.png");
+                    var row = settings.GetComponentsInChildren<Transform>(true).Single(t => t.name == "Row Skórka");
+                    Assert.NotNull(row.Find("Value").GetComponent<UnityEngine.UI.Text>());
+                    Assert.NotNull(row.Find("−").GetComponent<UnityEngine.UI.Button>());
+                    row.Find("+").GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
+                    yield return null;
+                    Assert.AreNotEqual(id, SkinCatalog.Current.Info.id);
                     settings.Cancel();
+                    Assert.AreEqual(id, SkinCatalog.Current.Info.id);
                     yield return null;
                 }
             }

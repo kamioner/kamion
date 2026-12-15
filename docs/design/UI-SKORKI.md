@@ -28,3 +28,9 @@ Game.Gameplay zależy od Game.UI. Widoki dostają dane i delegaty, bez zależno�
 Wybór jest lokalny w PlayerPrefs pod ui.skin obok istniejących preferencji UI. Osobne kariery wymagają podpięcia identyfikatora profilu, kiedy powstanie usługa profili. Przywracanie nieznanego id wybiera dysp. Rejestr wczytuje zasoby dołączone w czasie budowania gry.
 
 Pulpit i oferty mają kontrakty UXML. Dwa adaptery Canvas zachowują geometrię w C#. Pozycje z UI-INWENTARZ bez wdrożonego widoku są raportowane jako oczekujące. Docelowy moduł dodaje model, szablon bazowy, kontrakt i testy akcji. Przed przełączeniem hosta sprawdzić fokus, powrót i obsługę pustych danych.
+
+## Kontrakty inwentarza
+
+UI-KONTRAKTY.txt zawiera po jednym wierszu na ekran. Kolumny oddzielone znakiem | oznaczają nazwę z inwentarza, względną ścieżkę szablonu bez rozszerzenia, stan, pola i akcje. Stan pending to propozycja wiązań do weryfikacji w karcie M01–M17. Walidator wymaga zgodności spisu, zgłasza brak wdrożenia i kontroluje nazwy już dostarczonych UXML, również w katalogach kart. Akcje są typu Button. Wdrożenie wymaga jeszcze hosta i modelu. Canvas sprawdzają testy PlayMode z KAMION_SKIN_CAPTURE ustawionym na katalog zrzutów.
+
+W Offers opcjonalny Image map pokazuje bieżącą teksturę FullMapView. Przyciski obsługują listę, interakcje z mapą pozostają w widoku mapy. Baza jest dostępna po otwarciu mapy przyciskiem Baza. Testowy podgląd w DrivingLab ładuje nazwy z nav_trips.json i mapę bialystok-industrial-c, bez księgowania przewozu. Dla visual-qa ustaw KAMION_QA_SKIN na dysp albo list oraz przekaż -Pc -Tier High -Cameras chase-hud.

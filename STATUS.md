@@ -7678,3 +7678,6 @@ Następnie `pwsh scripts/test.ps1 -Platform PlayMode -Filter Skin`
 
 Skórki D105 — mapa w Liście i kadry przez FullMapView z trasami treningowymi.
 Następnie `pwsh scripts/test.ps1 -Filter Skin`
+
+Skórki D105 — 72 kontrakty, kontrola wiązań i cofania wyboru w panelu.
+Następnie `pwsh scripts/test.ps1 -Filter Skin`

@@ -115,6 +115,7 @@ namespace Game.UI.Settings
                     break;
                 case T.TabGameplay:
                     m_Skin.Default();
+                    m_View.Invalidate();
                     Pending.hudScale = d.hudScale; m_HudPending.Detail = h.Detail; m_HudPending.Cab = h.Cab; m_TouchPending = TouchControlsMode.Auto;
                     break;
                 case T.TabMirrors:
