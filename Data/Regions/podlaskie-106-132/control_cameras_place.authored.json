@@ -1,0 +1,78 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108 DW673, EPSG:2180. QA framing WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "dw673_north_nw",
+      "pos_en": [
+        368.828,
+        995.866
+      ],
+      "heading_deg": 201.61,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "106-133"
+    },
+    {
+      "id": "dw673_north_wn",
+      "pos_en": [
+        368.828,
+        995.866
+      ],
+      "heading_deg": 21.61,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "106-133"
+    },
+    {
+      "id": "dw673_bend_nw",
+      "pos_en": [
+        -641.686,
+        -94.29
+      ],
+      "heading_deg": 206.2,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Batorego, wlot od wschodu"
+    },
+    {
+      "id": "dw673_bend_wn",
+      "pos_en": [
+        -665.93,
+        -149.13
+      ],
+      "heading_deg": 22.05,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Batorego, wlot od wschodu"
+    },
+    {
+      "id": "dw673_west_nw",
+      "pos_en": [
+        -1002.046,
+        -824.02
+      ],
+      "heading_deg": 227.04,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "105-132"
+    },
+    {
+      "id": "dw673_west_wn",
+      "pos_en": [
+        -1002.046,
+        -824.02
+      ],
+      "heading_deg": 47.04,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "105-132"
+    }
+  ]
+}
