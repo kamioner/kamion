@@ -7849,3 +7849,5 @@ B-729 · 7 prób WORKING_VALUE, exit 0. MATCH 1, REJECTED 3, UNVERIFIED 3.
 Następny krok: git diff --check bf8d33b20 HEAD
 B-729 · 77 testów GIS PASS, exit 0. Raport i stdout w artifacts/codex-g26-archiwum-s25 oraz artifacts/g26-archiwum-s25.
 Następny krok lidera: pwsh -NoProfile -File tests/scripts/test-g26-b729-match.ps1
+B-708 · Start cd4900734, D103. Wave16 sprawdza przydział bez śladu zatoru. PHONE_RUN wolny przy kontroli offline.
+Następny krok: git diff --check -- game/Assets/_Project/Tests/PlayMode/Wave26B708Tests.cs
