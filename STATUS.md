@@ -7703,3 +7703,6 @@ Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/
 
 podlaskie-093-061 ADR 0501 — Karta 116, pin 2025 i wspólny junction do odpięcia
 Dalej: $rid='podlaskie-093-061'; pwsh scripts/stage-podlasie.ps1 -Region podlaskie-093-061 -CacheRoot C:/Users/matma/Documents/Claude/kamion/artifacts/../.claude/worktrees/codex-podlasie-prep3-s25/artifacts/codex-podlasie-prep3-s25/cache -DetachDerived
+
+podlaskie-093-061 ADR 0501 — Staging prywatny, 12 SHA i ingest offline
+Dalej: $rid='podlaskie-093-061'; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-093-061 --offline-index
