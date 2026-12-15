@@ -7753,3 +7753,6 @@ Dalej: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Pc -BuildTarget 
 
 [codex-odbior-g21-s25] DrivingLab przed testami, High clear i overcast, logi w artefaktach.
 Dalej: pwsh scripts/test.ps1 -BuildTarget Win64
+
+[codex-odbior-g21-s25] Pełny Edit 2298/2461, Play 486/527. Trzy timeouty, SplitBrake i brak WorldC.
+Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
