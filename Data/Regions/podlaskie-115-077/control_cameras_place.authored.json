@@ -1,0 +1,66 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override (ADR 0487), OSM podlaskie-261108, EPSG:2180",
+  "cameras": [
+    {
+      "id": "p115_077_rondo_w",
+      "pos_en": [
+        416.38,
+        789.91
+      ],
+      "heading_deg": 23.93,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "QA rondo_w, way 687457865, oś OSM. Parametry kamery WORKING_VALUE."
+    },
+    {
+      "id": "p115_077_rondo_e",
+      "pos_en": [
+        484.28,
+        830.04
+      ],
+      "heading_deg": 275.61,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "QA rondo_e, way 1465614096, oś OSM. Parametry kamery WORKING_VALUE."
+    },
+    {
+      "id": "p115_077_most",
+      "pos_en": [
+        331.84,
+        671.94
+      ],
+      "heading_deg": 36.02,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "QA most, way 624647616, oś OSM. Parametry kamery WORKING_VALUE."
+    },
+    {
+      "id": "p115_077_szew_e",
+      "pos_en": [
+        989.07,
+        894.6
+      ],
+      "heading_deg": 87.64,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "QA szew_e, way 181335205, oś OSM. Parametry kamery WORKING_VALUE."
+    },
+    {
+      "id": "p115_077_szew_w",
+      "pos_en": [
+        -995.15,
+        -801.7
+      ],
+      "heading_deg": 235.52,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "QA szew_w, way 38993648, oś OSM. Parametry kamery WORKING_VALUE."
+    }
+  ]
+}
