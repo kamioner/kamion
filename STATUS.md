@@ -7843,3 +7843,5 @@ Dalej: Get-Content artifacts/codex-game-triage26-s25/WYNIKI.md -Encoding utf8
 ## B-729 · przegląd
 Brak obu skryptów. Potwierdzono contentSha256 w metadanych Windows i D106. Próby tylko na kopiach WORKING_VALUE.
 Następny krok po dodaniu skryptu i fikstur: pwsh -NoProfile -File tests/scripts/test-g26-b729-match.ps1
+B-729 · Dodano odczyt trzech kopii i liczniki PNG. Brak pliku zwrócił UNVERIFIED, exit 2.
+Następny krok: pwsh -NoProfile -File tests/scripts/test-g26-b729-match.ps1
