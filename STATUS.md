@@ -7735,3 +7735,7 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-098-115 -CacheRoot
 ## tile-podlaskie-098-115-s25
 Staging prywatny, 12 SHA256 zgodnych, pin NMT 2025
 Następnie: Set-Location artifacts/tile-podlaskie-098-115-s25/stage; & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/build_region.py --region podlaskie-098-115 --offline-index
+
+## tile-podlaskie-098-115-s25
+build_region offline OK po uzupełnieniu Admin i Overrides
+Następnie: Get-Content Data/Regions/podlaskie-098-115/region.yaml
