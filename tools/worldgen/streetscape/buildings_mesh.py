@@ -2211,7 +2211,8 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
         poly, p, typ = b["poly"], b["props"], b["typ"]
         st_mode = bool(b.get("small_town"))
         rural_shed = typ == "shed" and bool(b["ovr"].get("rural_outbuilding", b.get("rural_outbuilding")))
-        transformer = typ == "shed" and p.get("function") in ("transformer_tower", "stacja transformatorowa")
+        transformer = (typ == "shed" and b["ovr"].get("transformer_trim")
+                       and p.get("function") in ("transformer_tower", "stacja transformatorowa"))
         sub = b.get("sub") or TY.DEFAULT_SUBTYPE.get(typ, typ)
         counts[typ] = counts.get(typ, 0) + 1
         ring = np.asarray(poly.exterior.coords)
@@ -2265,7 +2266,6 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
             if wall not in HOUSE_WALL_OVERRIDES:
                 raise ValueError(f"building {b['id']}: unsupported house wall_material {wall!r}")
         elif transformer:
-            # WORKING_VALUE: neutral plaster, with the flat utility roof retained.
             wall = b["ovr"].get("wall_material") or "plaster_grey"
         elif typ == "shed":
             wall = ((b["ovr"].get("wall_material") or rural_shed_pick(key, RURAL_SHED_WALLS, "rswall")) if rural_shed

@@ -7663,3 +7663,6 @@ Dalej: pwsh artifacts/qa25/unity.ps1
 
 Unity 77/77, 7 importów i 20 VQA OK. 106-091 59/59. DK19 n1426870535: żwir 2 vs asfalt 1+1, priorytet asfaltowej DK. Stacja transformatorowa: szary tynk, zacieki i obróbka attyki WORKING_VALUE.
 Dalej: pwsh artifacts/qa25/rebuild.ps1
+
+Wykończenie stacji tylko dla osm:way/656707572 przez overrides.yaml po trzech regresjach 0238. Generator grafu 106→114, wloty boczne powiązane przez way i EPSG:2180. Pierwszy eksport przerwał brak atlasu dalekiego planu w magazynie.
+Dalej: pwsh artifacts/qa25/rebuild.ps1
