@@ -7706,3 +7706,6 @@ Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B too
 
 ## tile-podlaskie-059-112-s25 — build_region offline OK, pin NMT 2025
 Dalej: Get-Content Data/Regions/podlaskie-059-112/region.yaml
+
+## tile-podlaskie-059-112-s25 — DK63 W-S i S-W, 8 kamer, dwa ronda
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-059-112-s25
