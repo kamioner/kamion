@@ -163,19 +163,30 @@ namespace TileLab
                 !Outside(t, left0, left1) && !Outside(t, left1, right1) &&
                 !Outside(t, right1, right0) && !Outside(t, right0, left0);
 
+            // A cut on a shared station can round a few float ULPs beyond
+            // the next segment. Classify that narrow band as inside both caps
+            // so that no terrain slivers survive beneath the carriageway.
+            static float DistanceSign(Vector3 a, Vector3 b, Vector3 p, float tolerance)
+            {
+                float area = Area(a, b, p);
+                return area < 0 && area >= -tolerance ? 0 : area;
+            }
+
             // Only the inside polygon advances to the next half-plane. A triangle
             // clipped by four lines has at most seven corners.
             static void Split(ref FixedList128Bytes<Vector3> poly, Vector3 a, Vector3 b,
-                NativeList<Triangle> output)
+                NativeList<Triangle> output, bool cap = false)
             {
                 if (poly.Length < 3) return;
                 FixedList128Bytes<Vector3> inside = default, outside = default;
+                bool hasOutside = false;
                 Vector3 p = poly[poly.Length - 1];
-                float dp = Area(a, b, p);
+                float tolerance = cap ? 0.0002f * (Mathf.Abs(b.x - a.x) + Mathf.Abs(b.z - a.z)) : 0; // WORKING_VALUE, m
+                float dp = DistanceSign(a, b, p, tolerance);
                 for (int i = 0; i < poly.Length; i++)
                 {
                     Vector3 q = poly[i];
-                    float dq = Area(a, b, q);
+                    float dq = DistanceSign(a, b, q, tolerance);
                     if ((dp < 0 && dq > 0) || (dp > 0 && dq < 0))
                     {
                         // Same operation order on both sides of a shared terrain edge.
@@ -184,12 +195,13 @@ namespace TileLab
                         inside.Add(hit);
                         outside.Add(hit);
                     }
+                    if (dq < 0) hasOutside = true;
                     if (dq >= 0) inside.Add(q);
                     if (dq <= 0) outside.Add(q);
                     p = q;
                     dp = dq;
                 }
-                for (int i = 2; i < outside.Length; i++)
+                for (int i = 2; hasOutside && i < outside.Length; i++)
                     if (Area(outside[0], outside[i - 1], outside[i]) > 0)
                         output.Add(new Triangle(outside[0], outside[i - 1], outside[i]));
                 poly = inside;
@@ -208,8 +220,8 @@ namespace TileLab
                 poly.Add(t.c);
                 // Bound the longitudinal interval first. Otherwise a side cut can
                 // extend past a station and leave a terrain edge spanning two rims.
-                Split(ref poly, left1, right1, output);
-                Split(ref poly, right0, left0, output);
+                Split(ref poly, left1, right1, output, true);
+                Split(ref poly, right0, left0, output, true);
                 Split(ref poly, left0, left1, output);
                 Split(ref poly, right1, right0, output);
             }
@@ -293,7 +305,6 @@ namespace TileLab
                             f.JoinRims(t.b, t.c, flanges);
                             f.JoinRims(t.c, t.a, flanges);
                         }
-
                     }
                 }
             }
