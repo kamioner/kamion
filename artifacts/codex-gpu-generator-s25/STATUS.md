@@ -2,3 +2,5 @@ Sprawdzono gałąź i sterownik (gpu.txt). Następny krok:
 pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-gpu-generator-s25
 CPU Bojary i DK65-01, prywatny staging i dmon. Następny krok:
 git diff -- tools/worldgen/terrain.py
+Przywrócono rail_sources po wykryciu zapisu poza stagingiem. Powtórzono oba profile z kontrolą zapisu i R16.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_gpu_height.py
