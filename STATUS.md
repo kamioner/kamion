@@ -7710,3 +7710,5 @@ tile-podlaskie-101-117-s25 — DW671 W–E przez rondo, 5 kamer i 5 punktów QA.
 tile-podlaskie-101-117-s25 — Orto i graf DW671 sprawdzone w obu kierunkach. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-101-117-s25
 
 tile-podlaskie-101-117-s25 — Świat i eksport DW671 gotowe w prywatnym stagingu. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+tile-podlaskie-101-117-s25 — ADR 0523 i QA 75 passed 2 skipped. Dalej git diff --stat 9a3c049e4 HEAD
