@@ -216,3 +216,6 @@ Skutek: zlecenie codex-swiat-runtime-s25 (pomiar, ADR formatu, prototyp w Unity,
 ## D105 — UI z drugiej próby jako system skórek (14.12.2026)
 Po odrzuceniu czterech kierunków („ai slop”) druga próba (codex-ui-projekt2-s25: Dyspozytornia, List przewozowy, na prawdziwych klatkach gry) została przyjęta: „Dobra, na razie takie coś jest ok, tylko trzeba to tak wprowadzić, by w przyszłości nowy UI był łatwo integrowalny, jak skórka czy coś”.
 Skutek: wdrożenie jako system skórek (ViewModel ekranu + widok + skórka z tokenami/USS/szablonami, rejestr, walidator kontraktu, przełączanie w Ustawieniach); Dyspozytornia domyślna, List przewozowy alternatywna. Zlecenie codex-ui-skorki-s25.
+
+## D106 — co przenieść na zewnętrzny HDD 4 TB (15.12.2026)
+Właściciel wybrał wszystkie cztery grupy: magazyn modeli kafli (~105 GB), stare buildy gry z win-build/artifacts/win (~73 GB), stare raporty i rendery zakończonych zleceń (~85 GB) oraz dane źródłowe GUGiK/OSM Data/raw (~110 GB). W starych miejscach zostają junction. Data/raw przenosimy tylko, gdy żadne zlecenie kafla nie działa. Skrypt: artifacts/lead-s25/hdd-migrate.ps1 (kopiuj → weryfikuj liczbę plików i bajty → usuń źródło).
