@@ -7752,3 +7752,7 @@ Następny krok — Get-Content artifacts/codex-game-triage22-s25/WYNIKI.md
 ## podlaskie-064-100 • ADR 0469
 Staging prywatny, 15 plików SHA, pin 2025
 Następnie: & C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-064-100 --offline-index
+
+## podlaskie-064-100 • ADR 0469
+Offline 75,27 s, 151 węzłów, 164 krawędzie, 1144 budynki
+Następnie: Get-Content Data/Regions/podlaskie-064-100/region.yaml
