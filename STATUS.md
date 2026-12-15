@@ -7687,3 +7687,6 @@ Następnie: Get-Content game/Assets/_Project/UI/Skins/Resources/Skins/list/varia
 
 M05 Siedem UXML, dwa arkusze i zachowanie wybranego kwitu
 Następnie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+
+M05 Poprawiono identyfikatory importerów Unity, walidacja XML 8/8
+Następnie: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM05
