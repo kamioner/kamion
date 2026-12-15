@@ -7784,3 +7784,7 @@ Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pyt
 ## ADR 0483 • podlaskie-103-079
 77 testow GIS zaliczonych w 101,44 s, SHA256.csv obejmuje 12 wejsc
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/tile-podlaskie-103-079-s25/audit.py
+
+## ADR 0483 • podlaskie-103-079
+DW689 357,129 m W-S, kotwica 141,23 m, orto i NMT sprawdzone w pamieci
+Dalej: Get-PSDrive D
