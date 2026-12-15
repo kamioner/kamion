@@ -7771,3 +7771,5 @@ Dalej: git diff --check
 Budżety GIS 77/77. Dalej: git status --short
 Dodano test panelu, FontEngine i symulację Ł. Dalej po PHONE_RUN i slocie heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 Pierwszy PlayMode CS0117. Poprawiono na TryGetGlyphIndex. Dalej po blokadach: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+B-625 2/2, trzy PNG obejrzane, brak utraty glifów. PlayMode 35 błędów poza klasą. Raport w obu katalogach dowodów.
+Dalej dla lidera: Select-String artifacts/tests/*.xml -Pattern 'result="Failed"'
