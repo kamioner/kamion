@@ -7670,3 +7670,5 @@ Trasa DK19 W–S, kamery DK19/DW693, graf obu kierunków w audit.log.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-093-060-s25
 ADR 0457, przejrzane orto.png (30 POI i 4 kontrole DK19), różnice BDOT i parking_aisle wyjaśnione.
 Dalej: Get-Content artifacts/tile-podlaskie-093-060-s25/tests.log -Tail 5
+77 testów OK, check-route 10 węzłów. Eksport props zatrzymany przez brak PNG w stagingu. Uzupełniono art-source/world.
+Dalej: & artifacts/tile-podlaskie-093-060-s25/run.ps1 (po ustawieniu zmiennych stagingu)
