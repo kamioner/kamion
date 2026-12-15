@@ -7780,3 +7780,5 @@ Lider: git diff 07668c261..codex-g23-cena-s25
 ## ADR 0482 2026-12-15T17:28:48 podlaskie-102-078 SHA 12 wejść OK, staging zatrzymany przez próg 40 GiB na D Następnie pwsh scripts/stage-podlasie.ps1 -Region podlaskie-102-078 -DetachDerived -CacheRoot $cache
 
 ## ADR 0482 2026-12-15T17:30:45 podlaskie-102-078 77 testów GIS zaliczonych w 103,10 s Następnie & $py "$out/audit.py" $cache
+
+## ADR 0482 2026-12-15T17:32:26 podlaskie-102-078 DK66 dwa kierunki OSM i cztery punkty QA, porównanie orto i BDOT Następnie git diff 3d1ec766e HEAD -- Data/Regions/podlaskie-102-078
