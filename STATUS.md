@@ -7750,3 +7750,6 @@ Dalej: pwsh scripts/test.ps1 -BuildTarget Win64
 
 [codex-odbior-g21-s25] Unity Win64 kompilacja i prefabrykaty OK, truck.log exit 0.
 Dalej: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Pc -BuildTarget Win64
+
+[codex-odbior-g21-s25] DrivingLab przed testami, High clear i overcast, logi w artefaktach.
+Dalej: pwsh scripts/test.ps1 -BuildTarget Win64
