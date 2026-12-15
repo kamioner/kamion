@@ -7821,3 +7821,5 @@ Następnie: Get-Content artifacts/codex-backlog-r318-s25/WYNIKI.md
 
 B-1032. Test przed poprawką wykazał 5 błędów przy 44 zaliczonych przypadkach.
 Następnie po zmianie walidatora: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_route_links_paths.py
+B-1032. Walidacja tekstowego ID przed filtrowaniem. Testy ścieżek 49/49, budżety 77/77.
+Następnie: git diff HEAD~2 HEAD -- tools/worldgen/streaming/route_links.py tests/gis/test_route_links_paths.py
