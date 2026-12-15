@@ -7839,3 +7839,6 @@ Dalej: rg '^# |^- `' artifacts/codex-game-triage26-s25/zadania --no-ignore
 
 codex-game-triage26-s25 | 12/30 kart S26, 36 unikalnych ścieżek, 28 odwołań bez braków, 0 trafień w 722 kartach. Osobne listy UI i kierownic niedostępne; zapis tych prób tylko w testach. Doprecyzowano B-701 i B-723.
 Dalej: Get-Content artifacts/codex-game-triage26-s25/WYNIKI.md -Encoding utf8
+
+B-702 | Dodano GateRedirect, 3 stany i punkt katalogowy. Przed zmianą brak GateRedirect i prób B-702.
+Dalej: Get-Content game/Assets/_Project/Gameplay/GateRedirect.cs
