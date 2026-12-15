@@ -7816,3 +7816,7 @@ Następny krok po przywróceniu prep3 — pwsh scripts/stage-podlasie.ps1 -Regio
 ### codex-game-triage25-s25 · karty
 10 ostatnich tematów S25, 22 unikalne ścieżki zapisu. Brak trafień nazw w kartach UI, AI, KTL i fal 16, 23, 24.
 Następny krok — `Get-Content docs/11_DECYZJE_WLASCICIELA.md -Tail 22` przed propozycją S26.
+
+### codex-game-triage25-s25 · zamknięcie
+Zweryfikowano 30/30 ID S25 i dopisano 30 propozycji S26. Raport zawiera kolejność i zależności.
+Następny krok lidera — `Get-Content artifacts/codex-game-triage25-s25/WYNIKI.md`.
