@@ -1,1 +1,20 @@
-overrides: []
+overrides:
+  - id: stawiski-fasady-0535
+    kind: facade_rules
+    small_town: true
+    reason: >-
+      Stawiski 0957548, OT_ADMS_A i OT_BUBD_A 2006, orto 2024, research/podlasie/miasteczka/stawiski.
+      Niska zabudowa i przejście ku polom. Wymiary detali ADR 0336/0348 WORKING_VALUE.
+    confidence: medium
+  - id: stawiski-dw648-lokal-0535
+    target: {building: "bdot:2BE1E6E9-91C6-EE98-E053-CA2BA8C0736E"}
+    reason: >-
+      OT_BUBD_A i orto 2024 potwierdzają wąski lokal przy DW648. Generowany daszek od strony jezdni
+      wchodził w obrys zestawu na 576-578 m (route_obstacles, ADR 0535).
+      Zachowujemy obrys. Wejście boczne i układ okien WORKING_VALUE.
+    confidence: low
+    verify: Zdjęcie terenowe wejścia od strony DW648 i ściany bocznej.
+    set:
+      facades:
+        - {facing: [N, NW], min_len_m: 3.8, max_len_m: 4.3, windows: column, door: false}
+        - {facing: [E, NE], min_len_m: 8.0, max_len_m: 8.8, windows: column, door: true}
