@@ -7669,3 +7669,6 @@ Dalej: Get-Content Data/Regions/podlaskie-092-060/region.yaml
 
 ## podlaskie-092-060 — DK19 N-E 31 węzłów, E-N 32, 8 kamer i 8 kontroli
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-060-s25
+
+## podlaskie-092-060 — build_world przerwany ENOSPC, częściowe GLB wyłączone z odbioru.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-060-s25
