@@ -7676,3 +7676,7 @@ Lider — `Get-Content artifacts/codex-game-triage21-s25/WYNIKI.md -Encoding utf
 ## podlaskie-111-113
 ADR 0497, prywatny staging, 9 SHA zgodnych.
 Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-111-113 --offline-index
+
+## podlaskie-111-113
+Offline NMT 2025, 24 węzły, 23 krawędzie, 494 budynki.
+Dalej: Get-Content Data/Regions/podlaskie-111-113/roads.graph.json
