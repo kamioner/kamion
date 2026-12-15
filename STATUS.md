@@ -7703,3 +7703,6 @@ Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/
 
 ### ADR 0522 podlaskie-085-118 — Staging prywatny D, 12 plikow SHA, NMT 2022
 Dalej: $wg='C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'; cmd /c $wg tools/worldgen/ingest.py --region podlaskie-085-118
+
+### ADR 0522 podlaskie-085-118 — Ingest 1 accepted offline index
+Dalej: $wg='C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'; cmd /c $wg tools/worldgen/build_region.py --region podlaskie-085-118 --offline-index
