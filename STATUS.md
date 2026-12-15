@@ -7710,3 +7710,5 @@ tile-podlaskie-091-077-s25 – ADR i audyt PBF, limit osi DK66 10 t. Dalej: cmd 
 tile-podlaskie-091-077-s25 – check-route OK, 27 węzłów. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-091-077 --context --refresh-restrictions (heavy)
 
 tile-podlaskie-091-077-s25 – generacja świata i eksport DK66. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-091-077
+
+tile-podlaskie-091-077-s25 – QA offline, 75 zaliczonych, 2 pominięte, szew W do odbioru. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-091-077,podlaskie-090-077 --json seams.json --md seams.md (po integracji sąsiada)
