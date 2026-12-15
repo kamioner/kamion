@@ -7715,3 +7715,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 ## ADR 0521 Drohiczyn — 6 kierunków połączonych, pytest 75 OK i 2 pominięte
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-086-058-s25
+
+## ADR 0521 Drohiczyn — Świat i eksport DK62, KRTG w dowodach
+Następnie: Get-Content Data/Regions/podlaskie-086-058/turn_restrictions.json
