@@ -7751,3 +7751,6 @@ Następny krok — Get-Content artifacts/codex-game-triage22-s25/WYNIKI.md
 
 ADR 0541 / podlaskie-107-093 – staging prep3 12/12 SHA, prywatne osm i gugik, produkty przekierowane do artifacts/tile-podlaskie-107-093-s25/private na E:.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/ingest.py --region podlaskie-107-093
+
+0541 ingest przyjął indeks offline, build_region 56,26 s, 31 węzłów, 24 krawędzie, 127 budynków, Z 152,56 m.
+Dalej: Get-Content Data/Regions/podlaskie-107-093/roads.graph.json
