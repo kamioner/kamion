@@ -7751,3 +7751,5 @@ Następny krok — Get-Content artifacts/codex-game-triage22-s25/WYNIKI.md
  
 Wizna ADR 0544 • staging prep3 12/12 SHA, prywatne osm/gugik/derived i generated na E:, NMT 2025.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-075-101
+Ingest Wizna exit 1, accepted offline index (ingest.log).
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-075-101 --offline-index
