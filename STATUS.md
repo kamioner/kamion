@@ -7796,3 +7796,6 @@ Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-job
 ### podlaskie-107-069 — odbiór GIS warunkowy po wznowieniu
 77/77 testów w 109,13 s. PBF i 22 pliki regionu zgodne po uwzględnieniu EOL. Brak prywatnego world i 11 wejść GUGiK. Raport w artifacts/tile-podlaskie-107-069-s25/WYNIKI.md.
 Następny krok po udostępnieniu cache prep3 w worktree — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-107-069 -CheckOnly
+
+0531 Michałowo — wznowienie po git merge main (ca6bca8dd). WIP w historii, derived wspólny, brak world. Bez zapisu do cache.
+Następnie — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-115-094 -CheckOnly
