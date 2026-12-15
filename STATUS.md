@@ -7796,3 +7796,7 @@ Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-job
 ### podlaskie-107-069 — odbiór GIS warunkowy po wznowieniu
 77/77 testów w 109,13 s. PBF i 22 pliki regionu zgodne po uwzględnieniu EOL. Brak prywatnego world i 11 wejść GUGiK. Raport w artifacts/tile-podlaskie-107-069-s25/WYNIKI.md.
 Następny krok po udostępnieniu cache prep3 w worktree — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-107-069 -CheckOnly
+
+### podlaskie-107-093 — WIP wznowienia ADR 0541
+git merge main bez zmian. Region zgodny z aa4010b9d. Brak private i arkusza ASC w lokalnym prep3, log resume-check.log. Następny krok
+cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-107-093,podlaskie-106-093,podlaskie-107-094 --json C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-107-093-s25/resume.json --md C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-107-093-s25/resume.md
