@@ -7735,3 +7735,6 @@ Następnie po przygotowaniu wejść: pwsh scripts/stage-podlasie.ps1 -Region pod
 ### ADR 0534 wejścia
 Prywatny cache prep3, 12/12 SHA OK. Staging z fizycznej ścieżki Git zatrzymany przy 38,83 GiB na D (minimum 40).
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+### ADR 0534 77 testów OK, ponowiono staging przy 44,36 GiB
+Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/ingest.py --region podlaskie-083-130
