@@ -7715,3 +7715,6 @@ Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd t
 
 ## podlaskie-094-099 ADR 0516 — build_world context i ograniczenia
 Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-094-099
+
+## podlaskie-094-099 ADR 0516 — Eksport trasy kontrolnej
+Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-094-099
