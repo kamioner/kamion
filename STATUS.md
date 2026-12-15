@@ -7709,3 +7709,6 @@ Dalej: $ Get-Content Data/Regions/podlaskie-059-111/roads.graph.json -First 30
 
 ## tile-podlaskie-059-111-s25 — Kamery i trasa DW647 do kontroli
 Dalej: $ pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-059-111-s25
+
+## tile-podlaskie-059-111-s25 — Generacja świata i eksport trasy
+Dalej: $ wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-059-111
