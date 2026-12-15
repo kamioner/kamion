@@ -7712,3 +7712,7 @@ Następnie: Get-Content Data/Regions/podlaskie-087-112/roads.graph.json
 ### podlaskie-087-112 • ADR 0503
 Szkolna N–W, 6 kamer QA, asfalt OSM.
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-087-112 --context --refresh-restrictions
+
+### podlaskie-087-112 • ADR 0503
+Świat High i Low, 11 uwag poza trasą, obie trasy OK.
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-087-112
