@@ -7727,3 +7727,6 @@ Dalej: $rid='podlaskie-093-061'; Get-Content artifacts/tile-podlaskie-093-061-s2
 
 podlaskie-093-061 ADR 0501 — QA GIS i szew S, player oczekuje na uzgodnienie
 Dalej: $rid='podlaskie-093-061'; Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-093-061-s25/WYNIKI.md'
+
+## podlaskie-106-132 ADR 0530 — kontrola wejść
+4/8 SHA zgodne w widocznych wejściach, brak rastrów, derived junction. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-106-132 -CheckOnly
