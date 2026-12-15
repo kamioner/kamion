@@ -7807,3 +7807,6 @@ Następny krok — Get-Content artifacts/codex-game-triage24-s25/WYNIKI.md -Enco
 
 GPU VQA Podlasie — 134 zestawy kamer (779 ujęć), 98 manifestów w gałęzi. Izolowana kopia Unity w artifacts/q.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool unity -Owner codex-gpu-vqa-podlasie-s25
+
+VQA — 91 par manifest + GLB. Import bez budowy sceny zakończył się brakiem sceny na 3 kaflach. Dodano WorldSceneBuilder i WorldSkyBake w kopii QA.
+Następny krok: pwsh artifacts/q/run.ps1
