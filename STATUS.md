@@ -7681,3 +7681,6 @@ Następny krok lidera po podłączeniu sekcji: cmd /c C:\Users\matma\Documents\C
 
 ### podlaskie-111-115 • ADR 0499, staging 12 SHA OK, odłączono junctiony
 Dalej — wgpy.cmd tools/worldgen/ingest.py --region podlaskie-111-115
+
+### podlaskie-111-115 • build_region offline OK, 6 plików regionu
+Dalej — wgpy.cmd audit.py
