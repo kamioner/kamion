@@ -7672,3 +7672,7 @@ Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jo
 ### codex-game-triage21-s25 · odbiór
 GIS 77/77 w 78,74 s. 45 unikalnych ścieżek, 0 kolizji z 58 kartami. Raport obejmuje 20 odroczeń.
 Lider — `Get-Content artifacts/codex-game-triage21-s25/WYNIKI.md -Encoding utf8`, zacznij od B-516 i B-518.
+
+## tile-podlaskie-115-077-s25 • ADR 0487
+CheckOnly 11/11 SHA, 411742336 B. C wolne 931696640 B, staging wymaga zachowania 40 GiB. Bez zapisu do junctionów.
+Po zwolnieniu miejsca przez lidera: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-115-077 -CacheRoot ../codex-podlasie-prep3-s25/artifacts/codex-podlasie-prep3-s25/cache -DetachDerived
