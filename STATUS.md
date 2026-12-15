@@ -7678,3 +7678,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 KTL 05 — poprawiono szew z 3 różnic do 0, po obu stronach 81 węzłów. 77 testów zielonych.
 Następny krok lidera po podłączeniu sekcji: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/ktl-5/check.py
+
+### codex-ui-01-s25 · Model startu i kontrakt karier
+Następnie `Get-Content docs/design/UI-KONTRAKTY.txt -First 4` i wiązania M01.
