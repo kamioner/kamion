@@ -1,0 +1,48 @@
+{
+ "schema": "truck-sim-pl/turn-restrictions/1",
+ "source": "podlaskie-261108.osm.pbf",
+ "source_sha256": "0ff26cd42f175a5711c69b6d3087a9dcd3bb93367eda16809c75a11ce6c3869d",
+ "license": "ODbL 1.0, © OpenStreetMap contributors",
+ "note": "OSM type=restriction relations touching the region's ways. Turns without a relation are NOT verified (UNVERIFIED): absence in OSM does not mean the turn is legal.",
+ "restrictions": [
+  {
+   "id": 19692278,
+   "restriction": "no_right_turn",
+   "hgv_only": false,
+   "from_way": 1436548787,
+   "to_way": 1436548788,
+   "via_node": 3687922889,
+   "via_is_way": false
+  },
+  {
+   "id": 19692279,
+   "restriction": "no_left_turn",
+   "hgv_only": false,
+   "from_way": 1436548789,
+   "to_way": 1436548788,
+   "via_node": 3687922889,
+   "via_is_way": false
+  },
+  {
+   "id": 21199200,
+   "restriction": "no_left_turn",
+   "hgv_only": false,
+   "from_way": 363385375,
+   "to_way": 384661261,
+   "via_node": 11942475716,
+   "via_is_way": false
+  },
+  {
+   "id": 21199201,
+   "restriction": "no_left_turn",
+   "hgv_only": false,
+   "from_way": 384661263,
+   "to_way": 363385515,
+   "via_node": 3675537696,
+   "via_is_way": false
+  }
+ ],
+ "parking_aisle_ways": [
+  1436548788
+ ]
+}

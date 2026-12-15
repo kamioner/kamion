@@ -1,0 +1,362 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0173",
+   "look_at": [
+    -798.482,
+    325.003,
+    122.091
+   ],
+   "note": "driver eye 2.5 m, control route s = 173 m of 2769 m (Jurowiecka)",
+   "pos": [
+    -858.448,
+    327.561,
+    123.537
+   ],
+   "route_s_m": 173.077,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0519",
+   "look_at": [
+    -453.147,
+    305.937,
+    119.593
+   ],
+   "note": "driver eye 2.5 m, control route s = 519 m of 2769 m (Jurowiecka)",
+   "pos": [
+    -513.121,
+    303.648,
+    120.96
+   ],
+   "route_s_m": 519.232,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0865",
+   "look_at": [
+    -109.682,
+    348.938,
+    119.649
+   ],
+   "note": "driver eye 2.5 m, control route s = 865 m of 2769 m (Jurowiecka)",
+   "pos": [
+    -168.999,
+    339.771,
+    120.673
+   ],
+   "route_s_m": 865.386,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1212",
+   "look_at": [
+    233.113,
+    327.539,
+    122.13
+   ],
+   "note": "driver eye 2.5 m, control route s = 1212 m of 2769 m (Jurowiecka)",
+   "pos": [
+    173.681,
+    335.937,
+    122.794
+   ],
+   "route_s_m": 1211.541,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1558",
+   "look_at": [
+    76.013,
+    65.412,
+    120.776
+   ],
+   "note": "driver eye 2.5 m, control route s = 1558 m of 2769 m (Białostocka)",
+   "pos": [
+    103.483,
+    118.837,
+    122.309
+   ],
+   "route_s_m": 1557.695,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1904",
+   "look_at": [
+    -81.408,
+    -242.05,
+    119.716
+   ],
+   "note": "driver eye 2.5 m, control route s = 1904 m of 2769 m (Białostocka)",
+   "pos": [
+    -62.768,
+    -184.925,
+    121.027
+   ],
+   "route_s_m": 1903.85,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s2250",
+   "look_at": [
+    -165.38,
+    -577.858,
+    119.961
+   ],
+   "note": "driver eye 2.5 m, control route s = 2250 m of 2769 m (Białostocka)",
+   "pos": [
+    -152.974,
+    -519.116,
+    121.128
+   ],
+   "route_s_m": 2250.004,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s2596",
+   "look_at": [
+    -247.239,
+    -914.193,
+    121.087
+   ],
+   "note": "driver eye 2.5 m, control route s = 2596 m of 2769 m (Białostocka)",
+   "pos": [
+    -235.25,
+    -855.374,
+    121.965
+   ],
+   "route_s_m": 2596.158,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_01_above",
+   "look_at": [
+    268.879,
+    318.499,
+    120.69
+   ],
+   "note": "roundabout from ~40 m: Rondo Arcybiskupa Edwarda Ozorowskiego",
+   "pos": [
+    338.879,
+    398.499,
+    162.69
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_02_above",
+   "look_at": [
+    788.776,
+    564.418,
+    128.871
+   ],
+   "note": "roundabout from ~40 m: Rondo Niepodległości",
+   "pos": [
+    858.776,
+    644.418,
+    170.871
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "west",
+   "look_at": [
+    -1079.879,
+    273.163,
+    119.518
+   ],
+   "note": "place camera: west Wasilków",
+   "pos": [
+    -990.0,
+    317.0,
+    123.01
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "south",
+   "look_at": [
+    -288.192,
+    -1081.03,
+    118.578
+   ],
+   "note": "place camera: south Wasilków",
+   "pos": [
+    -264.0,
+    -984.0,
+    122.07
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "rondo",
+   "look_at": [
+    324.437,
+    305.505,
+    119.008
+   ],
+   "note": "place camera: rondo Wasilków",
+   "pos": [
+    227.0,
+    328.0,
+    122.5
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "rynek",
+   "look_at": [
+    826.027,
+    563.917,
+    126.188
+   ],
+   "note": "place camera: rynek Wasilków",
+   "pos": [
+    727.0,
+    550.0,
+    129.68
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "east",
+   "look_at": [
+    1081.756,
+    529.024,
+    124.168
+   ],
+   "note": "place camera: east Wasilków",
+   "pos": [
+    982.0,
+    536.0,
+    127.66
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "north",
+   "look_at": [
+    912.234,
+    1050.863,
+    128.538
+   ],
+   "note": "place camera: north Wasilków",
+   "pos": [
+    907.0,
+    951.0,
+    132.03
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "wjazd",
+   "look_at": [
+    -237.808,
+    -876.97,
+    118.488
+   ],
+   "note": "place camera: wjazd Wasilków",
+   "pos": [
+    -262.0,
+    -974.0,
+    121.98
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 269.781,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    300.999,
+    123.672
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -990.291,
+    318.54,
+    123.582
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    533.436,
+    127.752
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    986.101,
+    536.205,
+    128.138
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -274.224,
+    -1023.0,
+    122.953
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    -264.88,
+    -987.167,
+    122.616
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    911.304,
+    1023.0,
+    133.862
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    909.229,
+    986.057,
+    133.052
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-101-102",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
