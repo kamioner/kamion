@@ -7669,3 +7669,6 @@ Następny krok — & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wg
 
 tile-podlaskie-097-117-s25 Końce DK8 i 6 kamer kontroli wlotów i szwów
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-097-117-s25
+
+tile-podlaskie-097-117-s25 Świat context, ograniczenia i eksport KRTG
+Następny krok — & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-097-117
