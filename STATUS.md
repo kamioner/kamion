@@ -7739,3 +7739,6 @@ Następnie: pwsh scripts/test.ps1 -Platform PlayMode -Filter SkinM12
 
 M12 · GIS 77/77, nazwy 26/26, TruckAssetBuilder exit 0. PlayMode i QA czekają na heavy.
 Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-ui-12-s25/test.txt -Tail 10
+
+M12 · PlayMode 10/10, GC.Alloc 0/500, QA High clear i overcast, 16 kompozycji. Slot zwolniony.
+Lider: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-ui-12-s25/WYNIKI.md
