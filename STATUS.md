@@ -7703,3 +7703,6 @@ Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/
 
 ## tile-podlaskie-059-112-s25 — ADR 0506, staging prywatny, 12 SHA OK
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/build_region.py --region podlaskie-059-112 --offline-index
+
+## tile-podlaskie-059-112-s25 — build_region offline OK, pin NMT 2025
+Dalej: Get-Content Data/Regions/podlaskie-059-112/region.yaml
