@@ -75,3 +75,9 @@ Bez junctionów, build11-s25, build12-s25, record i codex-redo-runner-s25. Brak 
 - C codex-g23-saldo-s25 • 8128839922 B • kopie SHA256 w saved/codex-g23-saldo-s25 – 11 plików
 - C codex-g23-szarpanie-s25 • 7965223165 B • kopie SHA256 w saved/codex-g23-szarpanie-s25 – 11 plików
 - E codex-traffic-08-s25 • 7183745447 B • kopie SHA256 w saved/codex-traffic-08-s25 – 11 plików
+- C codex-traffic-09-s25 • 7947223074 B • kopie SHA256 w saved/codex-traffic-09-s25 – 11 plików
+- C codex-ui-13-s25 • 7966642649 B • kopie SHA256 w saved/codex-ui-13-s25 – 11 plików
+- C codex-ui-14-s25 • 7754200620 B • kopie SHA256 w saved/codex-ui-14-s25 – 11 plików
+- C codex-ui-15-s25 • 7800261565 B • kopie SHA256 w saved/codex-ui-15-s25 – 11 plików
+- C codex-ui-16-s25 • 7972456101 B • kopie SHA256 w saved/codex-ui-16-s25 – 11 plików
+- C codex-ui-17-s25 • 7754687266 B • kopie SHA256 w saved/codex-ui-17-s25 – 11 plików
