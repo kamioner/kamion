@@ -7693,3 +7693,6 @@ Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-04-
 
 ## codex-ui-04-s25 · PlayMode 6 z 6, nazwy 8 z 8, korekta listy i metadanych po imporcie
 Następnie `pwsh scripts/test.ps1 -Platform PlayMode -Filter Game.Tests.SkinM04`
+
+## codex-ui-04-s25 · M04 zakończone, PlayMode 15/15, GIS 77/77, walidacja i PNG High w artifacts/codex-ui-04-s25
+Następnie `git diff --stat codex-ui-04-s25~6 codex-ui-04-s25`
