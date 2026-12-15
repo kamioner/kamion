@@ -7804,3 +7804,7 @@ Następny krok — Get-Content artifacts/codex-game-triage24-s25/zadania/*.md -E
 ### codex-game-triage24-s25 — raport
 WYNIKI.md zawiera kolejność, zależności i zakres pomiarów. Zweryfikowano odnośniki.
 Następny krok — Get-Content artifacts/codex-game-triage24-s25/WYNIKI.md -Encoding utf8
+
+### B-629 · codex-g24-akcja-s25
+D105 i M06 sprawdzone. HEAD d05aa29f3 zawiera ca6bca8dd, bez różnic w 4 plikach karty.
+Następny krok — New-Item game/Assets/_Project/Tests/PlayMode/Wave24B629Tests.cs -ItemType File
