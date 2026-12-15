@@ -7812,3 +7812,7 @@ Następny krok: `Get-Content game/Assets/_Project/World/Runtime/Procedural/RoadJ
 ### codex-g24-normalne-s25 · B-618
 Dodano test łuku w obu kierunkach, zamianę indeksów i degenerację.
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g24-normalne-s25`
+
+### codex-g24-normalne-s25 · B-618
+PlayMode B-618 2/2, wykryto 618/0 odcinek 8 trójkąt 66. Pełny zestaw 34 błędy.
+Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
