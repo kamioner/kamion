@@ -7739,3 +7739,6 @@ Następnie `pwsh scripts/unity-slot.ps1 -Status -Pool heavy`
 
 ## codex-ui-11-s25 · Testy PlayMode i zrzuty na tle visual-qa
 Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-11-s25`
+
+## codex-ui-11-s25 · Odpięcie starego widoku i buforowanie fokusu, kompilacja Roslyn i 8 szablonów OK
+Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-11-s25`

@@ -12,6 +12,7 @@ namespace Game.UI.Skins.M11
         Label first, second, outline, reason;
         Button primary, stop, prev, next, cancel;
         string focus;
+        Button focused;
 
         public M11Binder(VisualElement host, M11Model model, Action back, VisualElement opener = null)
         {
@@ -27,7 +28,8 @@ namespace Game.UI.Skins.M11
         void Build()
         {
             var view = M11Contract.Create(SkinCatalog.Current, model.Page);
-            root?.RemoveFromHierarchy();
+            if (root != null) Detach();
+            focused = null;
             root = view;
             var names = M11Contract.Names(model.Page);
             primary = root.Q<Button>(names[0]);
@@ -59,7 +61,11 @@ namespace Game.UI.Skins.M11
 
         void Remember(FocusInEvent e)
         {
-            if (e.target is Button button) focus = button.name;
+            if (e.target is Button button)
+            {
+                focus = button.name;
+                focused = button;
+            }
         }
 
         public void RestoreFocus()
@@ -88,7 +94,7 @@ namespace Game.UI.Skins.M11
                 next.SetEnabled(model.Steps.Length > 1);
             }
             primary.SetEnabled(model.Primary != null);
-            if (focus != null && root.Q<Button>(focus)?.enabledSelf == false) RestoreFocus();
+            if (focused != null && !focused.enabledSelf) RestoreFocus();
         }
 
         void Previous() => model.Move(-1);
@@ -112,6 +118,15 @@ namespace Game.UI.Skins.M11
             if (root == null) return;
             SkinCatalog.Changed -= Build;
             model.Changed -= Refresh;
+            Detach();
+            root = null;
+            opener?.Focus();
+        }
+
+        void Detach()
+        {
+            root.UnregisterCallback<FocusInEvent>(Remember);
+            root.UnregisterCallback<NavigationCancelEvent>(Cancel);
             primary.clicked -= Submit;
             cancel.clicked -= Close;
             if (stop != null) stop.clicked -= Stop;
@@ -121,8 +136,6 @@ namespace Game.UI.Skins.M11
                 next.clicked -= Next;
             }
             root.RemoveFromHierarchy();
-            root = null;
-            opener?.Focus();
         }
     }
 }
