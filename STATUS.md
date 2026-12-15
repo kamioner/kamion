@@ -7786,3 +7786,6 @@ Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 
 ADR 0481 • NMT 142,78 m, 29 dopasowań W/N, kandydat N–E i 5 kamer. Bez akceptacji HGV.
 Po zapewnieniu miejsca w D:\kamion-wt\tile-podlaskie-102-079-s25 wykonaj: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-102-079 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep3-s25\artifacts\codex-podlasie-prep3-s25\cache' -DetachDerived
+
+ADR 0481 • raport i decyzja warunkowa. Blokada 40 GiB, dalsze GIS i player UNVERIFIED.
+Następnie po zwolnieniu miejsca: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-102-079 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep3-s25\artifacts\codex-podlasie-prep3-s25\cache' -DetachDerived
