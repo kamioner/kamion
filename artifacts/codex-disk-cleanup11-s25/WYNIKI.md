@@ -174,3 +174,4 @@ Wolne przed (B) C 74312597504, D 26126823424, E 75078922240. Rozmiary logiczne, 
 
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-ktl-03-network-s25 5571008576
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-ktl-15-tilescheduler-s25 5575575396
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-ktl-09-terrainjobs-s25 7440315354 (Git wyrejestrował, po błędzie długości ścieżki usunięto osieroconą resztę)
