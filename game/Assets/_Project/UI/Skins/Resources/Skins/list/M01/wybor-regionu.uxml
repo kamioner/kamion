@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m01">
+        <ui:Label class="heading" text="Wybór regionu" />
+        <ui:Label class="identity" name="data-grupa" />
+        <ui:Label class="detail" name="data-dostepnosc" />
+        <ui:Label class="detail" name="data-tranzyt" />
+        <ui:Button name="action-jedz" text="Jedź" class="primary" />
+        <ui:Button name="action-zmien-grupe" text="Zmień grupę" />
+        <ui:Button name="action-nastepny" text="Następny region" />
+        <ui:Button name="action-wroc" text="Wróć" />
+    </ui:VisualElement>
+</ui:UXML>

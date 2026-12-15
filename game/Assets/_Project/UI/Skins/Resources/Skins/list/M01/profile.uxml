@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m01">
+        <ui:Label class="heading" text="Profile" />
+        <ui:Label class="identity" name="data-firma" />
+        <ui:Label class="detail" name="data-saldo" />
+        <ui:Label class="detail" name="data-ostatnia-jazda" />
+        <ui:Button name="action-wybierz" text="Wybierz" class="primary" />
+        <ui:Button name="action-nastepny" text="Następna firma" />
+        <ui:Button name="action-dodaj" text="Dodaj profil" />
+        <ui:Button name="action-wroc" text="Wróć" />
+    </ui:VisualElement>
+</ui:UXML>
