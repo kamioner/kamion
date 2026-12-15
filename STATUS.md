@@ -7778,3 +7778,5 @@ Win64 B-602 6/6, całość 2277 zal., 189 pom., 1 błąd TrailerAxleSyncTests. R
 Lider: git diff 07668c261..codex-g23-cena-s25
 
 ## ADR 0482 2026-12-15T17:28:48 podlaskie-102-078 SHA 12 wejść OK, staging zatrzymany przez próg 40 GiB na D Następnie pwsh scripts/stage-podlasie.ps1 -Region podlaskie-102-078 -DetachDerived -CacheRoot $cache
+
+## ADR 0482 2026-12-15T17:30:45 podlaskie-102-078 77 testów GIS zaliczonych w 103,10 s Następnie & $py "$out/audit.py" $cache
