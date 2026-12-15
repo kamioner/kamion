@@ -7690,3 +7690,6 @@ Następnie `pwsh scripts/unity-slot.ps1 -Status -Pool heavy` i visual-qa High.
 
 ### codex-ui-01-s25 · Walidacja 44/44, odświeżanie karier po utworzeniu i zapis regionu jak w BootMenu
 Następnie `pwsh scripts/unity-slot.ps1 -Status -Pool heavy`. Kolejka visual-qa trwa.
+
+### codex-ui-01-s25 · DrivingLab bez prefabu TRAKT, test GC przez VehicleLab i kadry playera #12
+Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-01-s25` i kontrole Boot, PlayMode, GIS.

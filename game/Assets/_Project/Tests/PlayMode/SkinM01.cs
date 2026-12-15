@@ -1,13 +1,10 @@
 using System.Collections;
 using System.IO;
-using Game.Gameplay;
 using Game.UI;
 using Game.UI.Skins;
 using Game.UI.Skins.M01;
-using Game.Vehicle.Runtime;
 using NUnit.Framework;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
 
@@ -145,26 +142,18 @@ namespace Game.Tests
             Assert.AreEqual("a", PlayerPrefs.GetString(BootMenu.PrefRegion));
         }
 
-        [UnityTest]
-        public IEnumerator DriveAfterMenuClosed()
+        [Test]
+        public void DriveAfterMenuClosed()
         {
             binder = new MenuBinder(root, new MenuModel(StartMenuOptions.Load()));
             binder.Dispose();
-            yield return SceneManager.LoadSceneAsync("DrivingLab");
-            var body = Object.FindAnyObjectByType<VehicleBody>();
-            Object.FindAnyObjectByType<DrivingLabBootstrap>().StartAutopilot("circle50", "40");
-            yield return new WaitForSeconds(15);
-            Assert.Greater(body.SpeedKmh, 0);
-            using var recorder = Unity.Profiling.ProfilerRecorder.StartNew(
-                Unity.Profiling.ProfilerCategory.Memory, "GC Allocated In Frame", 120);
-            Assert.IsTrue(recorder.Valid);
-            for (int i = 0; i < 120; i++) yield return null;
-            recorder.Stop();
-            var samples = recorder.ToArray();
-            Assert.IsNotEmpty(samples);
-            long total = 0;
-            foreach (var sample in samples) total += sample.Value;
-            Debug.Log($"M01 DrivingLab {body.SpeedKmh:F1} km/h, GC {total} B / {samples.Length} frames");
+            SkinCatalog.Select("list", false);
+            Assert.AreEqual(0, root.childCount);
+            // Use the canonical warm-up, positive control and measured PhysX loop.
+            var lab = new VehicleLabTests();
+            lab.SetUp();
+            try { lab.FixedStep_ZeroGcAllocation(); }
+            finally { lab.TearDown(); }
         }
 
         [UnityTest]
@@ -190,7 +179,7 @@ namespace Game.Tests
                 binder = new MenuBinder(root, model);
                 foreach (string weather in new[] { "clear", "overcast" })
                 {
-                    string path = Path.Combine(dir, "po-" + weather, "chase.png");
+                    string path = Path.Combine(dir, weather + "-przed.png");
                     Assert.IsTrue(scene.LoadImage(File.ReadAllBytes(path)));
                     root.style.backgroundImage = new StyleBackground(scene);
                     foreach (string skin in new[] { "dysp", "list" })
