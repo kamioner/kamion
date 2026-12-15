@@ -7843,3 +7843,7 @@ Dalej: Get-Content artifacts/codex-game-triage26-s25/WYNIKI.md -Encoding utf8
 ### codex-g26-powrot-s25 · B-715
 Start bf8d33b20, potomek 24702b62f. Sprawdzono kontrakt Restore i ADR 0546. Przed zmianą brak projektu próby.
 Następny krok po dodaniu próby — `dotnet run --project tests/g26-b715/Probe.csproj`
+
+### B-715 · próba net10.0
+10/10 przypadków, kod 0. Łuk 2300 → 2306 → 2300 cm, koniec bez przesunięcia. GIS 77/77.
+Następny krok — `Get-Content artifacts/codex-g26-powrot-s25/stdout.txt`
