@@ -7718,3 +7718,6 @@ Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B too
 
 ## tile-podlaskie-059-112-s25 — QA 75 passed, 2 skipped, dwa braki nawierzchni, closures exit 1
 Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-059-112-s25/route_obstacles.json
+
+## tile-podlaskie-059-112-s25 — ADR 0506, audyt obu LOD i szwów, odbiór Win64 oczekuje
+Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-059-112-s25/WYNIKI.md
