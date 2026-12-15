@@ -7760,3 +7760,5 @@ Forteczna 89399159, 3 punkty QA, 27 przecięć, obejrzano axis.png.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-065-100-s25
 Pierwszy check-route zatrzymany przez lod_policy.json. Podłączono zasoby worktree.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-065-100-s25
+Oba check-route OK, world 907 s, export 175 pkt, 75 passed 2 skipped. KRTG prywatny.
+Dalej: Get-ChildItem artifacts/tile-podlaskie-065-100-s25/Data/raw/derived/podlaskie-065-100/world/chunk*.glb
