@@ -7758,3 +7758,6 @@ Dalej w stagingu: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs
 
 0542 Oś S–E 214529446 i punkty QA, ponowić kontrolę po dodaniu lod_policy
 Dalej w stagingu: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-107-094 --check-route
+
+0542 Eksport 460 punktów i testy 75 OK, 2 pominięte
+Dalej w stagingu: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-107-094 --out C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-107-094-s25/route_obstacles.json
