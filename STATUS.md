@@ -7678,3 +7678,6 @@ Następny krok — Get-Content artifacts/tile-podlaskie-097-117-s25/route_obstac
 
 tile-podlaskie-097-117-s25 Korekta toru na wjeździe, trzy rzuty skrzyżowań, zero kolizji
 Następny krok — & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' artifacts/tile-podlaskie-097-117-s25/audit.py
+
+tile-podlaskie-097-117-s25 BDOT 182 centroidy, 2 przystanki, kontrola orto i SHA produktów
+Następny krok — Get-Content artifacts/tile-podlaskie-097-117-s25/source.log
