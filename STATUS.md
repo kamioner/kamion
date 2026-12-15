@@ -7794,3 +7794,6 @@ Następny krok — & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgp
 
 ### podlaskie-120-107 — 77/77 GIS w 103,27 s, tests-final.log
 Następny krok — Select-String '676' C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-120-107-s25/audit.log
+
+### podlaskie-120-107 — ADR 0527, wyjaśniono długość DW676. Lider zatwierdza maskę PRG, coverage, cache i wlot W–S.
+Następny krok po dopuszczeniu — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-120-107 -CheckOnly -CacheRoot $CacheRoot
