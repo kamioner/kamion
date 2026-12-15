@@ -7709,3 +7709,6 @@ Następnie: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd too
 
 ## ADR 0521 Drohiczyn — Region offline wygenerowany w 49,42 s
 Następnie: Get-Content Data/Regions/podlaskie-086-058/terrain.json
+
+## ADR 0521 Drohiczyn — DK62 W-E do QA, nacisk 8 t wg OSM, cztery kamery
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-086-058-s25

@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108, EPSG:2180. Camera framing and QA extents WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "drohiczyn_east",
+      "pos_en": [
+        994.633,
+        -226.47
+      ],
+      "heading_deg": 101.79,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "east"
+    },
+    {
+      "id": "drohiczyn_town",
+      "pos_en": [
+        -117.014,
+        4.446
+      ],
+      "heading_deg": 276.47,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "town"
+    },
+    {
+      "id": "drohiczyn_west",
+      "pos_en": [
+        -1020.612,
+        60.237
+      ],
+      "heading_deg": 287.0,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "west"
+    },
+    {
+      "id": "drohiczyn_north",
+      "pos_en": [
+        881.258,
+        1000.966
+      ],
+      "heading_deg": 39.84,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "north"
+    }
+  ]
+}
