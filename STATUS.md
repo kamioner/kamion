@@ -7813,3 +7813,6 @@ Następnie: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.
 
 B-623 | GIS 77/77. Następnie po PHONE_RUN i rezerwacji heavy (g24-kolejnosc-s25):
 pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+B-623 | PlayMode Win64 PASS dla B-623, 70 V / 216 I, zmiana tylko V[37] części 8/1. Całość 532/612 zaliczone, 35 błędów, 3 nierozstrzygnięte, 42 pominięte. GIS 77/77.
+Następnie lider: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/g24-kolejnosc-s25/failures.txt
