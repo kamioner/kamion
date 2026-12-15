@@ -7712,3 +7712,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 tile-podlaskie-080-073-s25 — Budżety 75 passed, 2 skipped
 Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-080-073-s25/audit.py
+
+tile-podlaskie-080-073-s25 — Audyt PBF, orto i ADR 0518
+Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-080-073 --check-route
