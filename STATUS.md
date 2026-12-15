@@ -7704,3 +7704,5 @@ Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/
 tile-podlaskie-101-117-s25 — Staging prywatny 11 SHA, pin NMT 2025. Dalej wgpy.cmd tools/worldgen/ingest.py --region podlaskie-101-117
 
 tile-podlaskie-101-117-s25 — Janów GIS z indeksu offline. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-101-117 --check-route
+
+tile-podlaskie-101-117-s25 — DW671 W–E przez rondo, 5 kamer i 5 punktów QA. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-101-117-s25
