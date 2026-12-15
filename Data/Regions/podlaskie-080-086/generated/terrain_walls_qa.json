@@ -1,0 +1,108 @@
+{
+ "by_source": {
+  "skirt:path_asphalt": 1,
+  "skirt:yard_asphalt": 2,
+  "skirt:yard_gravel": 1
+ },
+ "count": 4,
+ "cycle_retaining": {
+  "faces": 1373,
+  "max_face_dz_m": 0.918
+ },
+ "max_m": 0.337,
+ "p99_m": 0.336,
+ "skirt_area": [
+  {
+   "e": -742.6,
+   "exposed_m2": 0.129,
+   "mat": "path_asphalt",
+   "max_h": 0.286,
+   "n": -810.5,
+   "points": 1,
+   "run_m": 1.639,
+   "src": "bdot:5ba21af4-3579-11ef-9ed1-480fcf3c9bd7:0#0:edge",
+   "visible": true
+  },
+  {
+   "e": 465.5,
+   "exposed_m2": 0.123,
+   "mat": "yard_gravel",
+   "max_h": 0.284,
+   "n": -437.4,
+   "points": 1,
+   "run_m": 1.851,
+   "src": "bdot:feab1fbc-3578-11ef-8072-480fcf3c9bd7:0#0:edge",
+   "visible": true
+  },
+  {
+   "e": -992.0,
+   "exposed_m2": 0.109,
+   "mat": "yard_asphalt",
+   "max_h": 0.337,
+   "n": -261.8,
+   "points": 1,
+   "run_m": 1.902,
+   "src": "osm:way/295639583:0#0:edge",
+   "visible": true
+  },
+  {
+   "e": -318.3,
+   "exposed_m2": 0.068,
+   "mat": "yard_asphalt",
+   "max_h": 0.318,
+   "n": -297.5,
+   "points": 1,
+   "run_m": 1.115,
+   "src": "osm:way/270880288:0#1:edge",
+   "visible": true
+  }
+ ],
+ "sliver_m2": 0.02,
+ "thin_steep_faces_skipped": 51,
+ "thresh_m": 0.15,
+ "verge_strips": {
+  "max_m": 0.611,
+  "skirt": 4,
+  "steep_grass": 14,
+  "worst": [
+   "steep_grass",
+   "j:n1130319480:corner2:vg",
+   -731.3,
+   -559.1
+  ]
+ },
+ "worst": [
+  {
+   "e": -992.0,
+   "h": 0.337,
+   "kind": "skirt",
+   "mat": "yard_asphalt",
+   "n": -261.8,
+   "src": "osm:way/295639583:0#0:edge"
+  },
+  {
+   "e": -318.3,
+   "h": 0.318,
+   "kind": "skirt",
+   "mat": "yard_asphalt",
+   "n": -297.5,
+   "src": "osm:way/270880288:0#1:edge"
+  },
+  {
+   "e": -742.6,
+   "h": 0.286,
+   "kind": "skirt",
+   "mat": "path_asphalt",
+   "n": -810.5,
+   "src": "bdot:5ba21af4-3579-11ef-9ed1-480fcf3c9bd7:0#0:edge"
+  },
+  {
+   "e": 465.5,
+   "h": 0.284,
+   "kind": "skirt",
+   "mat": "yard_gravel",
+   "n": -437.4,
+   "src": "bdot:feab1fbc-3578-11ef-8072-480fcf3c9bd7:0#0:edge"
+  }
+ ]
+}
