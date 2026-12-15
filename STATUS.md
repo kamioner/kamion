@@ -7637,3 +7637,7 @@ Następnie: uv run --no-project python artifacts/codex-podlasie-produkty-s25/sto
 ### Magazyn – C zakończony
 21 odebranych, w tym 9 z C. Trzy częściowe GIS bez build_world potwierdzone raportami autorów.
 Następnie: uv run --no-project python artifacts/codex-podlasie-produkty-s25/store.py E: D: remove
+
+### Magazyn – 69 odebranych
+099-074 zawiera referencję sąsiada 099-075. Sprawdzać własne manifesty. Lista końcowa w final-list.txt.
+Następnie: uv run --no-project python artifacts/codex-podlasie-produkty-s25/store.py (Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts/codex-podlasie-produkty-s25/final-list.txt') remove
