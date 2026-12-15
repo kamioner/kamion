@@ -7675,3 +7675,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-09
 
 ## podlaskie-092-060 — world2 OK, KRTG w dowodach, eksport 2011 m
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-092-060
+
+## podlaskie-092-060 — korekta DK19 na 672966774 zgodnie z 092-061, pominięte access=no, testy 75 OK 2 skip
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-060-s25
