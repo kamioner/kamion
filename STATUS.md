@@ -7764,3 +7764,7 @@ Pin NMT 2025, indeks 4+4. Lokalny staging niekompletny, derived jest junction. D
 0466 • ADR i raport częściowy. Po dostarczeniu lokalnego cache: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-065-099 -CheckOnly
 Fala 23 · 10 kart S25 na bf34e0957. Dalej sprawdź zapis komendą: Select-String '^- ' artifacts/codex-game-triage23-s25/zadania/*.md
 Fala 23 · 30 rozłącznych ścieżek, 62 dokumenty porównawcze, 11 zgodnych kopii. Lider: Get-Content artifacts/codex-game-triage23-s25/WYNIKI.md
+
+### B-605 | codex-g23-klient-s25
+Start 07668c261 zawiera bf34e0957. D102 i odczyt rejestru sprawdzone. Brak listy ID w PaidClients.
+Dalej: Get-Content game/Assets/_Project/Gameplay/ClientProgress.cs
