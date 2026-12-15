@@ -17,4 +17,3 @@ for i in range(544, 556):
 route["length_m"] = round(sum(map(math.dist, points, points[1:])), 2)
 route["note"] += " | authored_override ADR 0462: west offset at roundabout entry"
 path.write_text(json.dumps(route, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
-

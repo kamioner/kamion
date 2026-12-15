@@ -7684,3 +7684,6 @@ Następny krok — Get-Content artifacts/tile-podlaskie-097-117-s25/source.log
 
 tile-podlaskie-097-117-s25 ADR 0462 i warunki odbioru z sąsiadem
 Następny krok — git diff --stat 56d07bfd7 HEAD
+
+tile-podlaskie-097-117-s25 Kontrola różnic i sum po końcowym formatowaniu
+Następny krok — git diff --check 56d07bfd7 HEAD
