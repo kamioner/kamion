@@ -7752,3 +7752,5 @@ Następny krok — Get-Content artifacts/codex-game-triage22-s25/WYNIKI.md
 ### Karta 90 · ADR 0475 · Suwałki
 Rejestr i pin 2025 zgodne. OSM SHA zgodne, brak lokalnie 11 wejść GUGiK. Junction derived do main pozostawiony bez zapisu.
 Następny krok — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-090-152 -CheckOnly
+WFS NMT i ORTO 4/4, prywatny staging artifacts/0475, 12 SHA zgodnych. Bez zmian junctionów.
+Następny krok — Push-Location artifacts/0475; & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-090-152 --offline-index
