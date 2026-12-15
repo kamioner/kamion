@@ -1,0 +1,78 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM 261108, WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "h115078_west",
+      "pos_en": [
+        -999.481,
+        280.844
+      ],
+      "heading_deg": 272.8,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "west"
+    },
+    {
+      "id": "h115078_east",
+      "pos_en": [
+        992.673,
+        97.835
+      ],
+      "heading_deg": 99.0,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "east"
+    },
+    {
+      "id": "h115078_north",
+      "pos_en": [
+        397.905,
+        1017.504
+      ],
+      "heading_deg": 0.7,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "north"
+    },
+    {
+      "id": "h115078_sportowa",
+      "pos_en": [
+        397.398,
+        875.712
+      ],
+      "heading_deg": 177.6,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "sportowa"
+    },
+    {
+      "id": "h115078_centrum",
+      "pos_en": [
+        405.844,
+        190.757
+      ],
+      "heading_deg": 165.6,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "centrum"
+    },
+    {
+      "id": "h115078_bridge",
+      "pos_en": [
+        110.946,
+        669.258
+      ],
+      "heading_deg": 64.1,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "bridge"
+    }
+  ]
+}
