@@ -7678,3 +7678,25 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 KTL 05 — poprawiono szew z 3 różnic do 0, po obu stronach 81 węzłów. 77 testów zielonych.
 Następny krok lidera po podłączeniu sekcji: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/ktl-5/check.py
+
+## podlaskie-110-113 / ADR 0498
+Potwierdzono rejestr i indeksy prep3. Brak sześciu rastrów lokalnie, skopiowano paczki 2011 i OSM do prywatnego stagingu.
+Dalej po uzupełnieniu rastrów: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-110-113 -CacheRoot artifacts/tile-podlaskie-110-113-s25/cache -DetachDerived
+
+podlaskie-110-113 — 77 testów budżetowych zaliczonych (93,68 s), budgets.log.
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-110-113 -CacheRoot artifacts/tile-podlaskie-110-113-s25/cache -CheckOnly
+
+podlaskie-110-113 — prywatny staging 10/10 SHA, NMT 2025 i orto 2024 z URL indeksów.
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/ingest.py --region podlaskie-110-113
+
+podlaskie-110-113 — ingest wskazał offline-index, build_region 54 węzły, 52 krawędzie, 226 budynków.
+Dalej po zapisaniu trasy: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-110-113 --check-route
+
+podlaskie-110-113 — Konopnickiej N–S i S–N po 8 węzłów, 2218,045 m osi. Cztery kamery i punkty QA.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-110-113-s25
+
+podlaskie-110-113 — świat i eksport 1109 pkt, zero przeszkód. Trzy pary przed ResolveClosures, pięć ostrzeżeń poza trasą.
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-110-113
+
+podlaskie-110-113 — ADR 0498, 208 centroidów BDOT w polu, szew E bez FAIL. W/N/S i Win64 oczekują.
+Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/seams.py --tiles 'podlaskie-110-113,dk19-sokolka-19,podlaskie-111-113,podlaskie-110-112,dk19-sokolka-21' --json 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-110-113-s25/all.json' --md 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-110-113-s25/all.md'
