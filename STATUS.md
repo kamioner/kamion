@@ -7666,3 +7666,5 @@ podlaskie-097-119 — ADR 0464 staging prywatny 8 SHA OK. Dalej: cmd /c C:\Users
 podlaskie-097-119 — ingest zaakceptowany indeks offline. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-097-119 --offline-index
 
 podlaskie-097-119 — region offline NMT 2025. Dalej: Get-Content Data/Regions/podlaskie-097-119/roads.graph.json
+
+podlaskie-097-119 — DK8 S-N i N-S w grafie oraz 6 kamer QA. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-097-119-s25
