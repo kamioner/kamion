@@ -7672,3 +7672,5 @@ podlaskie-097-119 — DK8 S-N i N-S w grafie oraz 6 kamer QA. Dalej: pwsh script
 podlaskie-097-119 — audyt orto BDOT i OSM, pytest 75 OK 2 skip. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-119-s25/check.log
 
 podlaskie-097-119 — check-route OK 12 wezlow. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-097-119-s25
+
+podlaskie-097-119 — build_world context OK. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-097-119
