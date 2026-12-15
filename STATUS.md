@@ -7778,3 +7778,5 @@ Win64 B-602 6/6, całość 2277 zal., 189 pom., 1 błąd TrailerAxleSyncTests. R
 Lider: git diff 07668c261..codex-g23-cena-s25
 
 tile-podlaskie-103-078-s25 — ADR 0484, SHA 12 wejść OK, staging zatrzymany przez próg 40 GiB na D. Następnie pwsh scripts/stage-podlasie.ps1 -Region podlaskie-103-078 -CacheRoot $cache -DetachDerived
+
+tile-podlaskie-103-078-s25 — 77 testów budżetowych zaliczonych. Następnie wgpy.cmd audit.py
