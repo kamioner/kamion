@@ -7808,3 +7808,6 @@ Następny krok — Get-Content artifacts/codex-game-triage24-s25/WYNIKI.md -Enco
 ### B-629 · codex-g24-akcja-s25
 D105 i M06 sprawdzone. HEAD d05aa29f3 zawiera ca6bca8dd, bez różnic w 4 plikach karty.
 Następny krok — New-Item game/Assets/_Project/Tests/PlayMode/Wave24B629Tests.cs -ItemType File
+
+B-629 — dodane 2 testy PlayMode, po 2 przebiegi WORKING_VALUE. Stary przycisk ma licznik kliknięć kontrolnych.
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g24-akcja-s25
