@@ -1,0 +1,125 @@
+using System.Collections.Generic;
+using System.IO;
+using Unity.Burst;
+using Unity.Collections;
+using Unity.Jobs;
+using UnityEngine;
+
+namespace TileLab
+{
+    // One contiguous vertex buffer. Match coarse boundary heights at fine patch edges.
+    [BurstCompile]
+    struct Heights : IJobParallelFor
+    {
+        [ReadOnly] public NativeArray<int> offsets;
+        [ReadOnly] public NativeArray<int> steps;
+        [ReadOnly] public NativeArray<ushort> samples;
+        [NativeDisableParallelForRestriction] public NativeArray<Vector3> vertices;
+
+        public void Execute(int patch)
+        {
+            int step = steps[patch], width = 64 / step + 1;
+            int x = patch % 32, y = patch / 32;
+            for (int j = 0; j < width; j++)
+            for (int i = 0; i < width; i++)
+            {
+                int k = offsets[patch] + j * width + i;
+                float h = samples[k];
+                if (step == 2)
+                {
+                    bool vertical = (i == 0 && x > 0 && steps[patch-1] == 8) ||
+                                    (i == 32 && x < 31 && steps[patch+1] == 8);
+                    bool horizontal = (j == 0 && y > 0 && steps[patch-32] == 8) ||
+                                      (j == 32 && y < 31 && steps[patch+32] == 8);
+                    int r = vertical ? j % 4 : horizontal ? i % 4 : 0;
+                    if (r != 0)
+                    {
+                        int stride = vertical ? width : 1;
+                        h = (samples[k-r*stride]*(4-r) + samples[k+(4-r)*stride]*r)*0.25f;
+                    }
+                }
+                vertices[k] = new Vector3(x*64+i*step-1024, h*0.01f, 1024-y*64-j*step);
+            }
+        }
+    }
+
+    sealed class Geometry
+    {
+        public readonly List<Vector3> points = new();
+        public readonly List<int> indices = new();
+
+        public void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d)
+        {
+            int k = points.Count;
+            points.Add(a); points.Add(b); points.Add(c); points.Add(d);
+            indices.Add(k); indices.Add(k+1); indices.Add(k+2);
+            indices.Add(k); indices.Add(k+2); indices.Add(k+3);
+        }
+
+        public void House(BinaryReader input, Geometry roofs)
+        {
+            Vector3 p = Point(input);
+            float w = input.ReadUInt16()*0.005f, d = input.ReadUInt16()*0.005f;
+            float h = input.ReadUInt16()*0.01f;
+            var rot = Quaternion.Euler(0, -input.ReadInt16()*0.005729578f, 0);
+            float rise = input.ReadByte() == 1 ? Mathf.Min(h*0.4f, Mathf.Min(w,d)*0.7f) : 0;
+            Vector3 x = rot*Vector3.right*w, z = rot*Vector3.forward*d;
+            if (d > w) (x,z) = (z,-x);
+            var e = p + Vector3.up*(h-rise);
+            Vector3 a=e-x-z, b=e-x+z, c=e+x+z, f=e+x-z;
+            Vector3 down = Vector3.down*(h-rise+1);
+            Quad(b,a,a+down,b+down); Quad(c,b,b+down,c+down);
+            Quad(f,c,c+down,f+down); Quad(a,f,f+down,a+down);
+            var l = e-x+Vector3.up*rise;
+            var r = e+x+Vector3.up*rise;
+            roofs.Quad(a,l,r,f); roofs.Quad(l,b,c,r);
+            if (rise > 0) { Quad(b,l,a,a); Quad(f,r,c,c); }
+        }
+
+        public static Vector3 Point(BinaryReader input)
+        {
+            float x = input.ReadUInt16()*0.04f-1024, z = input.ReadUInt16()*0.04f-1024;
+            return new Vector3(x, input.ReadUInt16()*0.01f, z);
+        }
+
+        public void Road(BinaryReader input)
+        {
+            input.ReadUInt32(); // node pair
+            float half = input.ReadUInt16()*0.005f;
+            int count = input.ReadUInt16();
+            var a = Point(input) + Vector3.up*0.08f;
+            Vector3 last = default;
+            for (int i=1; i<count; i++)
+            {
+                var b = Point(input) + Vector3.up*0.08f;
+                var side = Vector3.Cross(Vector3.up,b-a).normalized*half;
+                if (side.sqrMagnitude == 0) continue;
+                if (last == default) last = side;
+                Quad(a-last,b-side,b+side,a+last);
+                last = side;
+                a = b;
+            }
+        }
+
+        public void Publish(Transform root, Material material, bool solid)
+        {
+            if (points.Count == 0) return;
+            var mesh = new Mesh { indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+            mesh.SetVertices(points);
+            mesh.SetTriangles(indices,0);
+            mesh.RecalculateNormals();
+            var uv = new Vector2[points.Count];
+            for (int i=0; i<points.Count; i++)
+                uv[i] = new Vector2(points[i].x+points[i].y,points[i].z+points[i].y)*0.2f;
+            mesh.uv = uv;
+            mesh.RecalculateTangents();
+            var go = new GameObject(material.name);
+            go.transform.SetParent(root,false);
+            go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            go.AddComponent<MeshRenderer>().sharedMaterial = material;
+            if (solid) go.AddComponent<MeshCollider>().sharedMesh = mesh;
+            points.Clear();
+            indices.Clear();
+        }
+    }
+}
