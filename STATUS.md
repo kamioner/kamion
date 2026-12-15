@@ -7747,3 +7747,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 ### ADR 0534 Generacja świata i eksport trasy DW665
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/qa_report.py --region podlaskie-083-130
+
+### ADR 0534 QA obu kierunków FAIL, kolizje Warszawska, ADR i raport
+Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/qa/route_obstacles.py --tiles podlaskie-083-130 --out 'C:\Users\matma\Documents\Claude\kamion\artifacts/tile-podlaskie-083-130-s25/recheck.json'
