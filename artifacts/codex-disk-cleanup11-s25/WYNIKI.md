@@ -186,3 +186,11 @@ Zachowano 28 nieśledzonych plików .meta w katalogu meta/ przy kopii raportu w 
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-popraw1-s25 2000298979
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g21-zjazd-s25 1045007
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g21-podpory-s25 1986308736
+
+## Zakończone w trakcie pomiarów, rmwt.ps1 na E (B z pomiaru przed)
+
+- E:\kamion-wt\codex-ui-01-s25 5568923791
+- E:\kamion-wt\codex-ui-03-s25 5568969746
+- E:\kamion-wt\codex-ui-04-s25 5571857238
+
+Po obu rundach zachowano łącznie 57 plików .meta.
