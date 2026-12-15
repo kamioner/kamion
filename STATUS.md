@@ -7687,3 +7687,6 @@ Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/NavReachabilityS
 
 B-545 | Próby PlayMode na grafie WORKING_VALUE. Dwa wywołania w klatce, zmiana celu, odczyt strony, brak strony i brak drogi.
 Następny krok: if (!(Test-Path 'C:/Users/matma/Documents/Claude/kamion/artifacts/locks/PHONE_RUN')) { pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g21-gps-s25 }
+
+B-545 | PlayMode kolejka 2/2, pełny 406/480 (33 failed), GIS po 77/77. Raport i XML w artifacts/codex-g21-gps-s25 oraz artifacts/g21-gps-s25. Slot zwolniony.
+Następny krok lidera: Select-String -Path artifacts/codex-g21-gps-s25/playmode.txt -Pattern FAILED
