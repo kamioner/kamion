@@ -7821,3 +7821,5 @@ Następnie: Get-Content artifacts/codex-backlog-r318-s25/WYNIKI.md
 
 B-1031 — przed poprawką 2 błędy, 1 test przeszedł.
 Następny krok po walidacji nagłówka — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bialystok_full.py
+B-1031 — walidacja przed wierszami, 326 testów przeszło.
+Następny krok lidera — git diff codex-b1031-s25~2 codex-b1031-s25
