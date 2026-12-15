@@ -7805,3 +7805,4 @@ Następny krok — Get-Content artifacts/codex-game-triage24-s25/zadania/*.md -E
 WYNIKI.md zawiera kolejność, zależności i zakres pomiarów. Zweryfikowano odnośniki.
 Następny krok — Get-Content artifacts/codex-game-triage24-s25/WYNIKI.md -Encoding utf8
 codex-gpu-bake-wies-s25 • Zweryfikowano GTX 1070 CUDA, referencje i format GLB. 12 propozycji BDOT. Dalej: blender -b --factory-startup -P art-source/world/podlasie/bake.py -- preview
+codex-gpu-bake-wies-s25 • Obejrzano 24 podglądy Cycles LOD1. Poprawić krzyżujące się połacie, stopnie i witryny. Dalej: blender -b --factory-startup -P art-source/world/podlasie/bake.py -- final soce_cherry
