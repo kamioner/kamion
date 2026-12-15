@@ -7788,3 +7788,8 @@ Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.c
 
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-093-137-s25\osm.py C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep3-s25\artifacts\codex-podlasie-prep3-s25\cache\Data\raw\osm\podlaskie-261108.osm.pbf
 
+
+## tile-podlaskie-093-137-s25 · ADR 0478
+Pomiary OSM i NMT, ADR i raport. Po zapewnieniu rezerwy na D wznowić staging.
+
+Następnie pwsh scripts/stage-podlasie.ps1 -Region podlaskie-093-137 -CacheRoot "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep3-s25\artifacts\codex-podlasie-prep3-s25\cache" -DetachDerived
