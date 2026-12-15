@@ -131,3 +131,27 @@ def unpack(data, base, station_counts=()):
         strips.append(values[i:i+3*count].reshape(count, 3))
         i += 3*count
     return np.ma.array(grid, mask=~mask), strips
+
+
+def refine(z, fine, extra_blocks):
+    """Rank by squared 2 m residual, breaking ties in scan order.
+
+    Allow 2*(33**2-9**2) extra bytes per block without escapes.
+    """
+    if extra_blocks < 0:
+        raise ValueError("negative block count")
+    result = np.array(fine, dtype=bool, copy=True)
+    heights = centimetres(z[::FINE, ::FINE]).astype(np.float64)
+    k = COARSE // FINE
+    a = heights[::k, ::k]
+    score = np.zeros_like(result, dtype=float)
+    cells = BLOCK // COARSE
+    for v, u in np.ndindex(k, k):
+        predicted = ((k-max(u, v))*a[:-1, :-1] + min(u, v)*a[1:, 1:]
+                     + max(u-v, 0)*a[:-1, 1:] + max(v-u, 0)*a[1:, :-1])
+        residual = k*heights[v:-1:k, u:-1:k] - predicted
+        score += (residual**2).reshape(COUNT, cells, COUNT, cells).sum(axis=(1, 3))
+    score[result] = 0
+    order = np.argsort(-score.ravel(), kind="stable")
+    result.flat[order[:min(extra_blocks, np.count_nonzero(score))]] = True
+    return result
