@@ -7768,3 +7768,5 @@ M15 · Model czterech ekranów, VehicleDataAsset, Station i progi klientów M04.
 Następnie: rg 'M15/' docs/design/UI-KONTRAKTY.txt
 M15 · 8 UXML, 2 USS, kontrakt i binder z powrotem fokusu, blokadą tuningu podczas jazdy i dziedziczeniem dysp.
 Następnie: Get-Content game/Assets/_Project/Tests/PlayMode/SkinM12.cs
+M15 · Dodano SkinM15, kontrola XML 26/26 nazw i typów. Testy Unity jeszcze nieuruchomione.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-15-s25
