@@ -7703,3 +7703,6 @@ Dalej po integracji: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/
 
 ## tile-podlaskie-059-111-s25 — Staging prep3 i izolacja
 Dalej: $ wgpy.cmd tools/worldgen/ingest.py --region podlaskie-059-111
+
+## tile-podlaskie-059-111-s25 — Region offline NMT 2025
+Dalej: $ Get-Content Data/Regions/podlaskie-059-111/roads.graph.json -First 30
