@@ -7757,3 +7757,6 @@ Dalej: $rid='podlaskie-096-128'; cmd /c C:/Users/matma/Documents/Claude/kamion/s
 
 ## tile-podlaskie-096-128-s25 • Eksport i kontrole GIS
 Dalej: $rid='podlaskie-096-128'; Get-Content artifacts/tile-podlaskie-096-128-s25/times.txt
+
+## tile-podlaskie-096-128-s25 • Korekta B8F2 i typologia Sztabina
+Dalej: $rid='podlaskie-096-128'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-128-s25
