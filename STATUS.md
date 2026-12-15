@@ -7803,3 +7803,7 @@ Następny krok — cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-job
 
 ADR 0543 — 77/77 testów w 89,94 s (resume-tests.log).
 Następny krok — Get-Content Data/Regions/podlaskie-065-101/roads.graph.json -Raw | ConvertFrom-Json
+
+### podlaskie-065-101 — odbiór warunkowy ADR 0543
+Na wspólnej granicy z 065-100 (Y = 597247) potwierdzono 8/8 par końców w grafach na ca6bca8dd. Różnica współrzędnych 0 m w zapisanej precyzji. Identyczne osm_way i highway, zgodna orientacja, wszystkie dwukierunkowe. Nie potwierdzono wysokości ani przejazdu. Grafów W, E i N brak. Zgodne 22 pliki regionu po uwzględnieniu EOL, cztery manifesty i KRTG. Brak 11 wejść i world. Raport artifacts/tile-podlaskie-065-101-s25/WYNIKI.md.
+Po przywróceniu prywatnego cache — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-065-101 -CheckOnly
