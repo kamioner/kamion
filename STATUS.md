@@ -7756,3 +7756,6 @@ Dalej: pwsh scripts/test.ps1 -BuildTarget Win64
 
 [codex-odbior-g21-s25] Pełny Edit 2298/2461, Play 486/527. Trzy timeouty, SplitBrake i brak WorldC.
 Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+[codex-odbior-g21-s25] 10 testów kontraktów KTL w EditMode.
+Dalej: pwsh scripts/test.ps1 -BuildTarget Win64
