@@ -7678,3 +7678,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 KTL 05 — poprawiono szew z 3 różnic do 0, po obu stronach 81 węzłów. 77 testów zielonych.
 Następny krok lidera po podłączeniu sekcji: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/ktl-5/check.py
+
+### podlaskie-111-115 • ADR 0499, staging 12 SHA OK, odłączono junctiony
+Dalej — wgpy.cmd tools/worldgen/ingest.py --region podlaskie-111-115
