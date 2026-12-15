@@ -39,7 +39,7 @@ namespace Game.Tests
             string face = role + " " + font.name;
             Assert.AreEqual(FontEngineError.Success, FontEngine.LoadFontFace(font, 32), skin + " / " + face);
             Debug.Log($"B625 {skin} / {face} / {FontEngine.GetFaceInfo().styleName}");
-            errors.AddRange(Missing(skin, face, Sample, c => FontEngine.GetGlyphIndex(c) != 0));
+            errors.AddRange(Missing(skin, face, Sample, c => FontEngine.TryGetGlyphIndex(c, out uint index) && index != 0));
         }
 
         static void Capture(RenderTexture target, string name)
