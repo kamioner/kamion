@@ -7957,3 +7957,7 @@ Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie
 ## podlaskie-097-078 ADR 0591
 Generacja świata i eksport DK66.
 Dalej — & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-097-078
+
+## podlaskie-097-078 ADR 0591
+QA 75 passed, 2 skipped, 0 kolizji, 1 no-surface.
+Dalej — Get-Content artifacts/tile-podlaskie-097-078-s25/route_obstacles.json
