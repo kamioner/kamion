@@ -7941,3 +7941,7 @@ Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game
 ### ADR 0571 · podlaskie-118-098
 Przydział 0571, brak cache prep4 pod wskazaną ścieżką. Kontrola WFS w wfs.log.
 Dalej — `pwsh scripts/stage-podlasie.ps1 -Region podlaskie-118-098 -CacheRoot artifacts/podlaskie-118-098-input -DetachDerived`
+
+### ADR 0571 · podlaskie-118-098
+WFS 8/8, staging prywatny 12 SHA-256.
+Dalej — `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-118-098`
