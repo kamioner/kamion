@@ -219,3 +219,6 @@ Skutek: wdrożenie jako system skórek (ViewModel ekranu + widok + skórka z tok
 
 ## D106 — co przenieść na zewnętrzny HDD 4 TB (15.12.2026)
 Właściciel wybrał wszystkie cztery grupy: magazyn modeli kafli (~105 GB), stare buildy gry z win-build/artifacts/win (~73 GB), stare raporty i rendery zakończonych zleceń (~85 GB) oraz dane źródłowe GUGiK/OSM Data/raw (~110 GB). W starych miejscach zostają junction. Data/raw przenosimy tylko, gdy żadne zlecenie kafla nie działa. Skrypt: artifacts/lead-s25/hdd-migrate.ps1 (kopiuj → weryfikuj liczbę plików i bajty → usuń źródło).
+
+## D107 — testy Unity zbiorczo przy odbiorze fali (16.12.2026)
+Wąskie gardło: CPU (i5-10400F, 6 rdzeni) i kolejka slotów heavy; każda karta funkcji otwierała Unity osobno. Właściciel: „tak” — karty gry robią kompilację i testy offline (Roslyn/.NET, pytest), testy EditMode/PlayMode piszą, a uruchamia je zbiorczo odbiór całej fali w Unity. Nagłówek kart: artifacts/lead-s25/card-header-game.txt.
