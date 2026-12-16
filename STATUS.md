@@ -8036,3 +8036,5 @@ Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -Cache
 [podlaskie-094-060 ADR 0644] DW693 W-N kamery i punkty QA. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-094-060-s25
 
 [podlaskie-094-060 ADR 0644] World i eksport 679 punktów. Następnie wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+[podlaskie-094-060 ADR 0644] Budżety 75 OK 2 skip. Następnie wgpy.cmd artifacts/staging-podlaskie-094-060/tools/worldgen/qa/route_obstacles.py --region podlaskie-094-060
