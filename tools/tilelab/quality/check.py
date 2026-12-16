@@ -112,3 +112,5 @@ print('tree',sum(v for k,v in pts.items() if k.startswith('tree_')),'zero',sum(v
 print(pts.most_common(24))
 print("missing atlases", [(k,v) for k,v in pts.items() if k.startswith("tree_") and
                           not Path(f"art-source/world/vegetation/impostor_{k}.png").exists()])
+print("props", sorted(k for k in pts if not k.startswith("tree_") or k.startswith("tree_floor")))
+(p/"props.txt").write_text("\n".join(sorted(k for k in pts if not k.startswith("tree_") or k.startswith("tree_floor"))), encoding="utf-8")

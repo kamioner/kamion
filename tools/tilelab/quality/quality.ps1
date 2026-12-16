@@ -42,6 +42,14 @@ $code+=Get-Content "$PSScriptRoot/Adapter.txt" -Raw
 $code+=Get-Content "$PSScriptRoot/Run.txt" -Raw
 $code|Set-Content "$l/Assets/TileProbe.cs"
 Copy-Item "$PSScriptRoot/Build.txt" "$l/Assets/Editor/Build.cs"
+Copy-Item "$r/../../Import/GlbReader.cs","$r/../../Import/MiniJson.cs" "$l/Assets/Editor"
+Copy-Item "$d/props.txt" "$l/props.txt"
+$libs=@(Get-Item Data/raw/derived/knyszyn-w/props/street_props.glb,art-source/world/vegetation/trees.glb)
+foreach($name in (Get-Content "$d/props.txt") -like 'fab_*'){
+    $libs+=Get-ChildItem art-source/world/megascans/_generated -Recurse -Filter "$name.glb" | Sort-Object FullName | Select-Object -First 1
+}
+$libs.FullName | Set-Content "$l/libs.txt"
+Copy-Item "$PSScriptRoot/Props.shader" "$l/Assets"
 Copy-Item "$PSScriptRoot/Vegetation.shader" "$l/Assets"
 Copy-Item game/Assets/_Project/Environment/Shaders/KamionFieldMosaic.hlsl "$l/Assets"
 Copy-Item "$PSScriptRoot/Ground.txt" "$l/Assets/Ground.shader"
@@ -65,4 +73,3 @@ try {
  Get-Content "$d/$mode.txt"
  }
 } finally {pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner $owner}
-

@@ -1,3 +1,5 @@
+using Game.World.Import;
+using System.Collections.Generic;
 using System;
 using System.IO;
 using System.Linq;
@@ -7,10 +9,56 @@ using UnityEngine;
 
 public static class Build
 {
+    // Diagnostic library only. Preserve local geometry and bake material factors
+    // into a single instanced submesh. No texture dependencies in the player.
+    static void Props(TileLab.TileProbe probe)
+    {
+        var names = new HashSet<string>(File.ReadAllLines("props.txt"));
+        var meshes = new List<Mesh>();
+        foreach (var path in File.ReadAllLines("libs.txt"))
+        {
+            var lib = GlbReader.Load(path);
+            foreach (var item in lib.Nodes)
+            {
+                if (!names.Remove(item.Name)) continue;
+                var node = lib.Find(item.Name+".lod1") ?? item;
+                var points = new List<Vector3>();
+                var colors = new List<Color32>();
+                var indices = new List<int>();
+                foreach (var part in node.Primitives)
+                {
+                    int start = points.Count;
+                    points.AddRange(part.Positions);
+                    foreach (int i in part.Indices) indices.Add(start+i);
+                    var info = lib.Materials.Find(m => m.Name == part.Material);
+                    Color tint = (info?.BaseColorFactor ?? Color.gray).gamma;
+                    // WORKING_VALUE for textured props without albedo in this lab.
+                    if (info?.HasBaseColorTexture == true)
+                        tint *= item.Name.Contains("grass") || item.Name.StartsWith("tree_floor") ||
+                            item.Name=="fab_boxwood" || item.Name=="fab_elderberry"
+                            ? new Color(.32f,.39f,.18f) : Color.gray;
+                    for (int i=0;i<part.Positions.Length;i++) colors.Add(tint);
+                }
+                var mesh = new Mesh { name=item.Name, indexFormat=UnityEngine.Rendering.IndexFormat.UInt32 };
+                mesh.SetVertices(points);
+                mesh.SetColors(colors);
+                mesh.SetTriangles(indices,0);
+                mesh.RecalculateNormals();
+                AssetDatabase.CreateAsset(mesh,"Assets/"+item.Name+".asset");
+                meshes.Add(mesh);
+            }
+        }
+        if (names.Count>0) throw new Exception("Missing props "+string.Join(",",names));
+        probe.props=meshes.ToArray();
+        probe.propMaterial=new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/Props.shader")) { enableInstancing=true };
+        AssetDatabase.CreateAsset(probe.propMaterial,"Assets/Props.mat");
+    }
+
     public static void Run()
     {
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
         var p = new GameObject("Probe").AddComponent<TileLab.TileProbe>();
+        Props(p);
         p.ground = AssetDatabase.GetBuiltinExtraResource<Material>("Default-Material.mat");
         p.wall = new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/Ground.shader"));
         AssetDatabase.CreateAsset(p.wall,"Assets/Ground.mat");

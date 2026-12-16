@@ -7888,3 +7888,6 @@ Następnie: pwsh tools/tilelab/quality/quality.ps1
 
 D104 r3. Iteracyjne granice instancji, kontrola czasu w grupach i rozdzielenie publikacji. Pomiar bazowy oczekuje w heavy.
 Następnie: Get-Content tools/tilelab/quality/Build.txt
+
+D104 r3. Wszystkie 50 nazw dodatkowych prototypów znalezione w GLB. Adapter diagnostyczny używa LOD1 lub siatki bazowej i barw zastępczych.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/tilelab/quality/check.py artifacts/codex-ktl-jakosc3-s25
