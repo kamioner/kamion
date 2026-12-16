@@ -7991,3 +7991,6 @@ Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
 
 ADR 0613, karta 227. Rejestr i indeksy są, cache prep4 niedostępny. Odtwarzam wejścia prywatnie z manifestów.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-114-121 -CacheRoot artifacts/tile-podlaskie-114-121-s25/cache -DetachDerived
+
+0613 12 SHA OK, prywatne osm, gugik, derived
+Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-114-121
