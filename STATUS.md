@@ -7965,3 +7965,7 @@ Dalej — Get-Content artifacts/tile-podlaskie-097-078-s25/route_obstacles.json
 ## podlaskie-097-078 ADR 0591
 4 kamery top_road z GLB, brak powierzchni 0,291 m poza W.
 Dalej — Get-FileHash Data/Regions/podlaskie-097-078/generated/world_manifest.json
+
+## podlaskie-097-078 ADR 0591
+ADR i raport, magazyn 261 plików, odbiór oczekuje na 098-078 i Unity.
+Dalej — & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-097-078,podlaskie-098-078 --json seam-E.json --md seam-E.md
