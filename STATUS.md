@@ -8004,3 +8004,7 @@ Dalej: Get-FileHash Data/raw/derived/podlaskie-103-077/world/chunk*.glb
 ## podlaskie-103-077 ADR 0599
 ADR 0599, odbiór Win64 oczekuje
 Dalej: Get-FileHash artifacts/tile-podlaskie-103-077-s25/*_route.bytes
+
+## podlaskie-103-077 ADR 0599
+Magazyn F 269 plików ze zgodnym SHA, raport WYNIKI.md
+Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-103-077,podlaskie-102-077 --json artifacts/tile-podlaskie-103-077-s25/W.json --md artifacts/tile-podlaskie-103-077-s25/W.md
