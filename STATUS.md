@@ -7997,3 +7997,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tool
 
 podlaskie-088-114 ADR 0618 — build_region offline 48 węzłów, 181 budynków
 Dalej: Get-Content Data/Regions/podlaskie-088-114/roads.graph.json
+
+podlaskie-088-114 ADR 0618 — Trasa S–E 98072529 i kamery
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-088-114-s25
