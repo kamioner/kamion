@@ -7997,3 +7997,6 @@ Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' '
 
 tile-podlaskie-076-101-s25 • Szwy W i E sprawdzone, produkty w magazynie zweryfikowane SHA
 Dalej — git diff --stat a2ff3f385 HEAD
+
+tile-podlaskie-076-101-s25 • ADR 0605 i raport, odbiór Win64 oczekuje na uzgodnienie
+Dalej — git diff --stat a2ff3f385 HEAD
