@@ -7921,3 +7921,5 @@ B-838 | Dodane niezależne migawki obu modeli, porównania co krok i próba prze
 Następnie pod slotem heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 B-838 | Pierwszy EditMode 2420/2611, 189 pominiętych, 2 błędy. Poprawiona próba spoczynku (Off przed granicą). High 8/8 PNG identycznych SHA256, obejrzane.
 Następnie pod slotem heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter 'Wave29B838Tests;ArtPrefab_ContactShadows_FollowAllSuspensionPivots'
+B-838 | 5/5 PASS, rozbieżności 32/32 → 0/32. EditMode 2421 PASS, 189 pominiętych, 1 błąd cieni naczepy potwierdzony także na bazie. Slot zwolniony.
+Następnie lider: git diff 969ecc1d0..codex-g29-b838-s25 -- game/Assets/_Project
