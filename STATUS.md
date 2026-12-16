@@ -7927,3 +7927,6 @@ Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Wave2
 
 G24–27 — B627 PASS po ograniczeniu poprawki do flex-wrap w obu USS, 98 → 0 px
 Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+G24–27 — EditMode po poprawce USS 2421 PASS, 0 FAIL, 161 pominiętych
+Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
