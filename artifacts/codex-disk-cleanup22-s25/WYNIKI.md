@@ -158,3 +158,8 @@ Dwa odbiory pozostały po błędzie Filename too long w rmwt. Podano rozmiary sp
 - C codex-odbior-g32-g33-s25 8994864188 B usunięto, pozostało 0 B
 - C codex-traffic-18-s25 1982379554 B usunięto, pozostało 0 B
 - E codex-ui-12-s25 97436 B usunięto, pozostało 0 B
+
+## Cache i blokady
+- Cache Unity i Pythona usunięte wraz z katalogami. Niescalone worktree pozostawiono w całości. uv cache prune nie znalazł zbędnych wpisów. Brak cli-try*.log powyżej 50 MB w artifacts, więc nie powstały ZIP-y.
+- D:/kamion-wt/codex-g32-b906-s25/artifacts/logs/test-editmode-20261216-190630.log nadal zajęty po dwóch próbach. Zachowano alias. Ponowić po zwolnieniu uchwytu i ponownej kontroli statusu oraz rejestracji.
+- Zachowano wszystkie gałęzie. Kontrola git worktree prune wykonana. Bez zmian projektu, uruchamiania Unity, visual-qa i testów GIS.
