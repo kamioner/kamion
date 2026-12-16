@@ -7932,3 +7932,6 @@ Staging prywatny, 12 SHA zgodnych. Następnie `wgpy.cmd tools/worldgen/ingest.py
 
 ### podlaskie-110-099 • ADR 0555
 Region offline zbudowany, pin NMT 2025. Następnie `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-110-099 --check-route`.
+
+### podlaskie-110-099 • ADR 0555
+Punkty QA i trasa W–N, kontrola wymaga lod_policy. Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-110-099-s25`.
