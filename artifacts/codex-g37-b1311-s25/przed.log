@@ -1,0 +1,7 @@
+WORKING_VALUE | PLN | DefinitionId=A | null=open
+[A=30, B=70] LINQ: 30/100 => 0,3
+[] LINQ: 0/0 => undefined
+[A=null] LINQ: 0/0 => undefined
+[A=0] LINQ: 0/0 => undefined
+[A=null, A=0,15, a=2, A=0,85] LINQ: 1,00/3,00 => 0,3333333333333333333333333333
+[B=70] LINQ: 0/70 => 0
