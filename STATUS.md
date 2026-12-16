@@ -7945,3 +7945,7 @@ Dalej — `pwsh scripts/stage-podlasie.ps1 -Region podlaskie-118-098 -CacheRoot 
 ### ADR 0571 · podlaskie-118-098
 WFS 8/8, staging prywatny 12 SHA-256.
 Dalej — `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-118-098`
+
+### ADR 0571 · podlaskie-118-098
+Ingest wskazał indeks offline, build_region zakończony.
+Dalej — `Get-Content Data/Regions/podlaskie-118-098/roads.graph.json`
