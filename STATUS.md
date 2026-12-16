@@ -8039,3 +8039,6 @@ Następny krok — uv run --no-project python artifacts/codex-podlasie-produkty2
 
 94 odebrane, budżety 77/77. Dodatkowe scalenia po zamknięciu w extra.txt.
 Następny krok — uv run --no-project python artifacts/codex-podlasie-produkty2-s25/store.py tile-podlaskie-076-123-s25 tile-podlaskie-076-128-s25 tile-podlaskie-078-124-s25 tile-podlaskie-079-087-s25 tile-podlaskie-088-114-s25 tile-podlaskie-091-061-s25 tile-podlaskie-091-135-s25 tile-podlaskie-091-138-s25 tile-podlaskie-092-138-s25 tile-podlaskie-093-138-s25 tile-podlaskie-094-061-s25 tile-podlaskie-112-112-s25 remove
+
+Odbiór 106 kafli, 131755 plików, 145973297647 B. 96 pełnych zestawów GLB, 10 do wznowienia. Kontrola ścieżek na F po WinError 3 przez długi alias C. Raport i instrukcja gotowe.
+Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion/artifacts/codex-podlasie-produkty2-s25/WYNIKI.md'

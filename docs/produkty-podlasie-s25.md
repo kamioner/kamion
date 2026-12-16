@@ -9,3 +9,11 @@ Katalog odbioru to C:\Users\matma\Documents\Claude\kamion\artifacts\produkty-pod
 5. Przed aktywacją sprawdź ADR i WYNIKI autora, ograniczenia tras, szwy z sąsiadami i przejazd. Import i visual-qa High clear oraz overcast wymagają slotu heavy. Porównaj PNG na tych samych kamerach. Sama weryfikacja plików nie potwierdza grywalności.
 
 Po ponownym użyciu nazwy kafla kolejna dostawa ma własny manifest w revisions/<SHA>. Licz ścieżki względem katalogu danego manifestu. Brak GLB w późniejszej rewizji nie unieważnia wcześniejszego odbioru. Przed wykorzystaniem sprawdź zgodność wersji. Część katalogów na C jest przekierowana do F:\kamion-archiwum\produkty-podlasie. Przy niedostępnym F przerwij import.
+
+## Runda 2 z 16 grudnia
+
+Wybierz katalog z kolumny „Katalog manifestu” w artifacts/codex-podlasie-produkty2-s25/WYNIKI.md. Otwórz go względem F:\kamion-archiwum\produkty-podlasie. Junction kafla w magazynie na C prowadzi do tego samego katalogu bazowego. Długie ścieżki cache przez C mogą zwracać WinError 3. W takim przypadku użyj krótszej ścieżki fizycznej na F. Plik manifest.json w korzeniu kafla może pochodzić ze starszej dostawy.
+
+W tej rundzie stage zachowuje nazwy prywatnych katalogów autora. Dla 080-087 i 104-098 katalogi derived oraz generated leżą obok siebie w stage/tile-<kafel>-s25. Dla 115-094 wybierz manifest z rebuild wskazany w manifests. Przy wielu kopiach wybierz zestaw zgodny ze wszystkimi sumami świata. Z routes użyj pliku nazwanego dokładnie <kafel>_route.bytes. Nie importuj materiałów sąsiadów z kontroli szwów.
+
+Paczki z glb równym 128 wymagają uzupełnienia i weryfikacji far_field. Przy glb równym 0 przeczytaj evidence/WYNIKI.md przed wznowieniem generacji. Do odbioru pełnego świata stosuj kroki 1–5 powyżej.
