@@ -7889,3 +7889,6 @@ Następny krok lidera — Get-Content artifacts/codex-game-triage28-s25/zadania/
 
 B-805 — Nav0168Tests i Wave18RouteBookmarkTests nie sprawdzają granicy grafów. Próba WORKING_VALUE przed zmianą 1,1,0,1. Dwa identyczne skręty w kolejce dały 1 klip.
 Następny krok po dodaniu obsługi ID i wizyty — dotnet run --project artifacts/codex-g28-b805-s25/probe.csproj -p:DefineConstants=AFTER
+
+B-805 — NavVoiceDriver i ResolveVisit, próba offline po zmianie 1,0,1,1. Dwa identyczne klipy w kolejce. Adapter trasy do podłączenia przez lidera.
+Następny krok — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (po PHONE_RUN i heavy).

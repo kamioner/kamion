@@ -262,6 +262,12 @@ namespace Game.Core.Navigation
             int window = System.Math.Min(m_Count, NoRepeatWindow);
             for (int i = 0; i < window; i++)
                 if (m_Items[(m_Head + m_Count - 1 - i + Capacity) % Capacity] == c) return false;
+            return Append(c);
+        }
+
+        // Stable commands already passed the manoeuvre/visit check. Equal audio is valid.
+        internal bool Append(VoiceClip c)
+        {
             if (m_Count >= Capacity) return false;
             m_Items[(m_Head + m_Count) % Capacity] = c;
             m_Count++;
@@ -303,12 +309,14 @@ namespace Game.Core.Navigation
         int m_Version = int.MinValue;
         int m_Man = -1;
         int m_Said = TierNone;
+        readonly System.Collections.Generic.HashSet<(string id, int visit)> m_Spoken = new();
+        int m_StableTier;
 
         /// <summary>Tier said last for the current manoeuvre (TierNone..TierNow) and how many announcements were made for it.</summary>
-        public int LastTier => m_Said;
+        public int LastTier => m_StableTier != TierNone ? m_StableTier : m_Said;
         public int CurrentManeuver => m_Man;
 
-        public void Reset() { m_Path = null; m_Version = int.MinValue; m_Man = -1; m_Said = TierNone; }
+        public void Reset() { m_Spoken.Clear(); m_StableTier = TierNone; m_Path = null; m_Version = int.MinValue; m_Man = -1; m_Said = TierNone; }
 
         /// <summary>Far trigger [m] at this speed: 2000 / 1000 / 500.</summary>
         public static float FarM(float speedMs)
@@ -353,6 +361,7 @@ namespace Game.Core.Navigation
         /// <summary>Plans the sentences for the current guidance state; returns how many clips were enqueued.</summary>
         public int Update(RouteGraph g, RoutePath p, ref NavGuidance gd, float speedMs, NavVoiceQueue q)
         {
+            m_StableTier = TierNone;
             if (p == null || gd.Next < 0 || gd.Next >= p.ManCount) return 0;
             if (!ReferenceEquals(p, m_Path) || p.Version != m_Version) { m_Path = p; m_Version = p.Version; m_Man = -1; m_Said = TierNone; }
             if (gd.Next < m_Man) return 0;                                  // flip back to a passed manoeuvre: ignore
@@ -364,6 +373,23 @@ namespace Game.Core.Navigation
             int enq = 0;
             for (int i = 0; i < n; i++) if (q.Enqueue(m_Buf[i])) enq++;
             return enq;
+        }
+
+        // One command per directed manoeuvre and RouteBookmark.VisitIndex.
+        // Keep history through graph swaps and origin shifts. Reset only for a new trip.
+        public int Update(RouteGraph g, RoutePath p, ref NavGuidance gd, float speedMs,
+            NavVoiceQueue q, string maneuverId, int visitIndex)
+        {
+            if (string.IsNullOrWhiteSpace(maneuverId) || visitIndex < 0) return 0;
+            var key = (maneuverId, visitIndex);
+            int tier = TierFor(gd.NextM, speedMs);
+            if (tier == TierNone || m_Spoken.Contains(key)) return 0;
+            int n = NavVoice.PlanBand(g, p, ref gd, BandForTier(tier, gd.NextM), m_Buf);
+            if (n == 0 || q.Count + n > NavVoiceQueue.Capacity) return 0;
+            for (int i = 0; i < n; i++) q.Append(m_Buf[i]);
+            m_Spoken.Add(key);
+            m_StableTier = tier;
+            return n;
         }
     }
     /// <summary>
@@ -387,6 +413,9 @@ namespace Game.Core.Navigation
         readonly NavVoiceQueue m_Queue = new NavVoiceQueue();
         readonly VoiceClip[] m_Out = new VoiceClip[NavVoiceQueue.Capacity];
 
+        // Optional trip adapter supplies the same global ID on both sides of a seam.
+        public System.Func<RouteGraph, RoutePath, int, (string maneuverId, int visitIndex)> ResolveVisit;
+
         public bool Active => LogEnabled || Spoken != null;
         public void Reset() { m_Driver.Reset(); m_Queue.Clear(); }
 
@@ -394,7 +423,13 @@ namespace Game.Core.Navigation
         public void Update(RouteGraph g, RoutePath p, ref NavGuidance gd, float speedMs, float timeS)
         {
             if (!Active || g == null || p == null) return;
-            if (m_Driver.Update(g, p, ref gd, speedMs, m_Queue) == 0) return;
+            if (gd.Next < 0 || gd.Next >= p.ManCount) return;
+            if (ResolveVisit != null)
+            {
+                var visit = ResolveVisit(g, p, gd.Next);
+                if (m_Driver.Update(g, p, ref gd, speedMs, m_Queue, visit.maneuverId, visit.visitIndex) == 0) return;
+            }
+            else if (m_Driver.Update(g, p, ref gd, speedMs, m_Queue) == 0) return;
             int n = 0;
             while (n < m_Out.Length && m_Queue.TryDequeue(out VoiceClip c)) m_Out[n++] = c;
             if (n == 0) return;
