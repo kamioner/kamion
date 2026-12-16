@@ -7864,3 +7864,5 @@ Następny krok lidera — `Get-Content artifacts/codex-game-triage27-s25/zadania
 
 B-724 | df2f7c875, przed zmianą 77/77 GIS. SplitCombined przyjmuje środek i oba końce.
 Następny krok — `Get-Content game/Assets/_Project/Input/WheelAxis.cs | Select-String SplitCombined`
+B-724 | Detektor po ID, weryfikacja SplitCombined, 10 przypadków syntetycznych. 
+Następny krok po PHONE_RUN — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g27-os-s25
