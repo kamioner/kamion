@@ -7911,3 +7911,5 @@ Następny krok lidera — Get-Content artifacts/codex-game-triage29-s25/WYNIKI.m
 
 B-821: NavRoutingTests sprawdza kurs, NavTruckLimitsTests limity, Wave18SideBayTests załadunek. Brak wspólnej próby zamknięcia wyjazdu.
 Dalej: rg -n 'Snap|StrictCargo' game/Assets/_Project/Core/Navigation/RoutePlanner.cs
+B-821: adapter filtruje kierunek, zakazy i limity przed odległością. Portal wymaga granicy kafla, więc używam węzła bramy i kontroli pierwszego ID.
+Dalej: Get-Content game/Assets/_Project/Core/Navigation/RoutePlanner.cs | Select-Object -Skip 311 -First 36
