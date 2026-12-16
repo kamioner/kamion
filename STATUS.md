@@ -7988,3 +7988,7 @@ Następny krok — `git diff --check a2ff3f385 HEAD`
 ## codex-game-triage31-s25 — odbiór
 11 kart, 43 rozłączne ścieżki po ograniczeniu B-904, GIS 77/77. Raport i dowody skopiowane do artifacts/codex-game-triage31-s25.
 Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
+
+## B-905 próba bazowa 14bedd13a
+Raport o północy pomija wypłatę po paragonie o tym samym GUID. Wynik 187 zamiast 287 PLN (WORKING_VALUE).
+Następny krok — `Get-Content game/Assets/_Project/Gameplay/CompanyProfile.cs`
