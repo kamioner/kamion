@@ -7992,3 +7992,7 @@ Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/
 ## podlaskie-103-077 ADR 0599
 DK66 S-W 17 i W-S 15 węzłów, 5 pól QA
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-077-s25
+
+## podlaskie-103-077 ADR 0599
+Świat i eksport 1395 punktów, KRTG w dowodach
+Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-103-077 --out artifacts/tile-podlaskie-103-077-s25/route_obstacles.json

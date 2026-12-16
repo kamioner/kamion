@@ -1,0 +1,53 @@
+{
+ "by_source": {
+  "steep_grass:j:verge_grass": 3
+ },
+ "count": 3,
+ "cycle_retaining": {
+  "faces": 314,
+  "max_face_dz_m": 3.064
+ },
+ "max_m": 0.563,
+ "p99_m": 0.562,
+ "skirt_area": [],
+ "sliver_m2": 0.02,
+ "thin_steep_faces_skipped": 0,
+ "thresh_m": 0.15,
+ "verge_strips": {
+  "max_m": 0.67,
+  "skirt": 0,
+  "steep_grass": 42,
+  "worst": [
+   "steep_grass",
+   "j:n12117418026:corner2:vg",
+   -126.2,
+   732.9
+  ]
+ },
+ "worst": [
+  {
+   "e": -74.3,
+   "h": 0.563,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": 598.7,
+   "src": "j:n12117418000:corner2"
+  },
+  {
+   "e": -75.3,
+   "h": 0.5,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": 598.3,
+   "src": "j:n12117418000:corner2"
+  },
+  {
+   "e": -76.0,
+   "h": 0.5,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": 598.2,
+   "src": "j:n12117418000:corner2"
+  }
+ ]
+}
