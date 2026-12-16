@@ -7961,3 +7961,7 @@ Dalej — & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' t
 ## podlaskie-097-078 ADR 0591
 QA 75 passed, 2 skipped, 0 kolizji, 1 no-surface.
 Dalej — Get-Content artifacts/tile-podlaskie-097-078-s25/route_obstacles.json
+
+## podlaskie-097-078 ADR 0591
+4 kamery top_road z GLB, brak powierzchni 0,291 m poza W.
+Dalej — Get-FileHash Data/Regions/podlaskie-097-078/generated/world_manifest.json
