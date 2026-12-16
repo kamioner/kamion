@@ -8027,3 +8027,4 @@ Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -Cache
 
 ## tile-podlaskie-066-097-s25 • ADR 0634
 Krok 1. Prywatna kopia wejść, 8/8 SHA zgodnych. Cache prep4 niedostępny, rastry z URL manifestów. Dalej w prywatnej kopii roboczej — wgpy.cmd tools/worldgen/ingest.py --region podlaskie-066-097
+Krok 2. Ingest wskazał indeks offline, build_region zakończony kodem 0. Dalej — wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-066-097 --check-route
