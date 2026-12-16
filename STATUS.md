@@ -7913,3 +7913,5 @@ B-841 — Wave18 sprawdza samo dt=0, Wave21 pogłos. Pętlę TyreSpray tworzy Tr
 Dalej: git diff --check
 B-841 — dodany test dwóch pauz i kontroli bez pauz, 30 klatek WORKING_VALUE. Wave19 pokrywa pojedynczy krok zerowy.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g29-b841-s25
+B-841 PASS, 30 próbek, 1 pętla, GIS 77 PASS. PlayMode 623/702 PASS, 34 błędy poza B-841, 3 nierozstrzygnięte, 42 pominięte. Slot zwolniony.
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\g29-b841-s25/WYNIKI.md'
