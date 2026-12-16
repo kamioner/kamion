@@ -12,7 +12,7 @@ namespace Game.Tests.EditMode
     // WORKING_VALUE: synthetic trip, fuel and PLN balance.
     public sealed class B907Tests
     {
-        const string Drive = "{\"version\":1,\"regionId\":\"r\",\"roadId\":\"s\",\"tripId\":\"trip\"}";
+        const string Drive = "{\"version\":1,\"regionId\":\"r\",\"roadId\":\"s\",\"tripId\":\"trip\",\"lane\":1,\"tractor\":{\"east\":1,\"north\":2,\"height\":3,\"yawDegrees\":4},\"trailer\":{\"east\":5,\"north\":6,\"height\":7,\"yawDegrees\":8}}";
 
         [Serializable] public class TractorData { public int fuel; }
         [Serializable] public class LedgerData { public int pln; }
