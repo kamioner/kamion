@@ -7957,3 +7957,7 @@ Następnie
 ## podlaskie-098-078 · ADR 0590 · Oba kierunki OK, świat i eksport 1034 punktów
 Następnie 
     cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-098-078
+
+## podlaskie-098-078 · ADR 0590 · QA bez kolizji, próbka 0,328 m za W. Cztery kamery top_road
+Następnie 
+    cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-098-078 --context --refresh-restrictions
