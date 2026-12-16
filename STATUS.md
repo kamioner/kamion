@@ -7889,3 +7889,6 @@ Następny krok lidera — Get-Content artifacts/codex-game-triage28-s25/zadania/
 
 prep4: 100 Region, PRG, 6 testów OK. ADR 0547–0646. 218 poza PRG.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' artifacts/codex-podlasie-prep4-s25/download.py artifacts/codex-podlasie-prep4-s25
+
+prep4: 485 plików, 100 indeksów i 200 manifestów. 99 kompletów, 218 zablokowana PRG/NMT.
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-103-098 -CacheRoot artifacts/codex-podlasie-prep4-s25/cache -CheckOnly
