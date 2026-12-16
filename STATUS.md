@@ -7915,3 +7915,5 @@ B-838 | Cztery budżety GIS 77/77, ślad w artifacts/g29-b838-s25/gis.txt.
 Następnie: rg 'ControlCameras' game/Assets/_Project/Core/Scenes/Boot.unity -A 40
 B-838 | Próba bazowa z publicznym Wetness i nowym napędem Off. Oczekiwany brak historii startu.
 Następnie pod slotem heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Wave29B838Tests
+B-838 | Baza de327c38f 4/4 czerwone, utracony start i parkowanie. Boot High clear/overcast 8 PNG obejrzanych.
+Następnie: Get-Content game/Assets/_Project/Core/RainTransition.cs
