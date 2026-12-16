@@ -7912,3 +7912,6 @@ Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 G24–27 — EditMode 2418 PASS, 0 FAIL, 161 pominiętych, RegionSelect przeszedł bez zmian.
 Dalej: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Pc -BuildTarget Win64 -Lighting clear
+
+G24–27 — po.png obejrzany, kabina i zestaw w obu pogodach. Dołączono main 35727dd92, w game tylko B713 i B727 EditMode.
+Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-odbior-g24-g27-s25
