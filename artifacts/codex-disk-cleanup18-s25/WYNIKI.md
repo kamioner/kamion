@@ -141,3 +141,11 @@ Rozmiary logiczne w bajtach bez punktów ponownej analizy. Pomiar kroczący przy
 - codex-traffic-16-s25 8034435573
 - codex-g30-b842-s25 8076527031
 - codex-game-triage31-s25 5735187838
+
+## Pozostałości i cache
+
+- C / codex-g30-b820-s25 — 8074086580 bajtów przed rmwt. Git wyrejestrował worktree, ale zgłosił za długą ścieżkę. Pozostało 28360 plików (1092103402 bajty). Automatyczna kontrola odrzuciła zbiorcze usuwanie osieroconych katalogów. Kolejne wywołania Git z core.longpaths wyłącznie w procesie zakończyły się poprawnie.
+- E / codex-ui-12-s25 — 97424 bajty. Jedyny log Play Mode jest zablokowany przez proces. Pozostawiono.
+- W artifacts/codex-disk-cleanup18-s25/zachowane zachowano 88 nieśledzonych plików .meta (5984 bajty) z kontrolą SHA-256. Gałęzie zachowano. Po rmwt wykonano git worktree prune.
+- Cache usunięto razem z worktree. Niescalone, chronione i aktywne katalogi pozostawiono w całości. uv cache prune nie znalazł zbędnych wpisów. Brak cli-try*.log ponad 50 MB w skanowanym zakresie.
+- Łączny ubytek logiczny na C po odjęciu pozostałości i zachowanych metadanych wynosi 91927988983 bajtów. Na D i E usunięto 0 bajtów. To nie jest pomiar fizycznej alokacji.
