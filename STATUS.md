@@ -8030,3 +8030,6 @@ Dalej po odtworzeniu SHA: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-091-
 
 091-059 12 SHA zgodnych, staging prywatny
 Następnie: C:\Users\matma\Documents\Claude\kamion\artifacts/../scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-091-059
+
+091-059 build_region offline OK
+Następnie: Get-Content Data/Regions/podlaskie-091-059/region.yaml
