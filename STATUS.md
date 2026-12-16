@@ -7956,3 +7956,6 @@ Dalej: Get-Content artifacts/tile-podlaskie-113-100-s25/times.txt
 
 podlaskie-113-100 ADR 0559 — ADR 0559, szwy W i S bez FAIL, 3 próbki poza rdzeniem
 Dalej: Get-Content artifacts/tile-podlaskie-113-100-s25/seams.md
+
+podlaskie-113-100 ADR 0559 — Magazyn 259 plików 550331367 B, SHA OK, odbiór Win64 oczekuje
+Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-113-100-s25/WYNIKI.md
