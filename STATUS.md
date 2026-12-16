@@ -7990,3 +7990,4 @@ Następny krok — `git diff --check a2ff3f385 HEAD`
 Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
 ADR 0620 podlaskie-110-116 — prywatny staging 12 SHA zgodnych, NMT 2025. Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-110-116
 ADR 0620 podlaskie-110-116 — region offline i graf OSM. Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-110-116
+ADR 0620 podlaskie-110-116 — DW673 W-S i cztery punkty QA. Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-110-116 --context --refresh-restrictions (heavy)
