@@ -64,6 +64,15 @@ namespace Game.Core.Navigation
         /// <param name="headingDeg">Truck heading clockwise from north.</param>
         /// <param name="speedMs">Forward speed (driving against the route counts only when moving).</param>
         public void Update(RoutePath p, Vector2 pos, float headingDeg, float speedMs, float dt, ref NavGuidance g)
+            => Track(p, pos, headingDeg, speedMs, dt, ref g, false, true);
+
+        /// <summary>Ordered itinerary. Supply the accepted visit and destination indices from the same plan.</summary>
+        public void Update(RoutePath p, Vector2 pos, float headingDeg, float speedMs, float dt, ref NavGuidance g,
+            int visitIndex, int finalVisitIndex)
+            => Track(p, pos, headingDeg, speedMs, dt, ref g, true, visitIndex >= 0 && visitIndex == finalVisitIndex);
+
+        void Track(RoutePath p, Vector2 pos, float headingDeg, float speedMs, float dt, ref NavGuidance g,
+            bool ordered, bool atDestinationVisit)
         {
             g.Next = -1; g.Then = -1; g.NeedsReroute = false; g.NextExit = 0; g.RemainingSeconds = 0f;
             g.NextLaneCount = 0; g.NextLaneCls = 0; g.NextLanesAllowed = 0; g.NextLanesRec = 0; g.NextLaneSrc = -1;
@@ -75,8 +84,10 @@ namespace Game.Core.Navigation
             int n = p.Count;
             int a = 1, b = n - 1;
             if (m_Seg >= 1) { a = Mathf.Max(1, m_Seg - 8); b = Mathf.Min(n - 1, m_Seg + 40); }
-            float off = Project(p, pos, a, b, out int seg, out float s);
-            if (m_Seg >= 1 && off > 40f) { off = Project(p, pos, 1, n - 1, out seg, out s); m_EtaValid = false; }   // re-acquire after a jump / reset
+            // At a shared start/end point the ordinary first-match projection would restart the lap.
+            bool preferEnd = ordered && atDestinationVisit;
+            float off = Project(p, pos, a, b, out int seg, out float s, preferEnd);
+            if (m_Seg >= 1 && off > 40f) { off = Project(p, pos, 1, n - 1, out seg, out s, preferEnd); m_EtaValid = false; }   // re-acquire after a jump / reset
             m_Seg = seg;
             g.Segment = seg; g.RouteS = s; g.OffRouteM = off;
             g.RemainingM = Mathf.Max(0f, p.Length - s);
@@ -97,7 +108,7 @@ namespace Game.Core.Navigation
             bool offNow = off > OffRouteM || against;
             m_OffT = offNow ? m_OffT + dt : 0f;
             g.OnRoute = !offNow || m_OffT < RerouteHoldS;
-            g.Arrived = g.RemainingM <= ArriveM && off <= OffRouteM;
+            g.Arrived = atDestinationVisit && (!ordered || !against) && g.RemainingM <= ArriveM && off <= OffRouteM;
             g.NeedsReroute = !g.Arrived && m_OffT >= RerouteHoldS;
 
             for (int k = 0; k < p.ManCount; k++)
@@ -121,16 +132,18 @@ namespace Game.Core.Navigation
         /// <summary>Re-arms the off-route timer after a re-plan was issued (avoid planning every frame while still off).</summary>
         public void ClearOffRoute() => m_OffT = 0f;
 
-        static float Project(RoutePath p, Vector2 pos, int a, int b, out int seg, out float s)
+        static float Project(RoutePath p, Vector2 pos, int a, int b, out int seg, out float s, bool preferEnd = false)
         {
             float best = float.MaxValue; seg = a; s = 0f;
-            for (int i = a; i <= b; i++)
+            for (int k = a; k <= b + (preferEnd && b < p.Count - 1 ? 1 : 0); k++)
             {
+                int i = k <= b ? k : p.Count - 1;
                 Vector2 p0 = p.Points[i - 1], ab = p.Points[i] - p0;
                 float l2 = ab.sqrMagnitude;
                 float t = l2 > 1e-8f ? Mathf.Clamp01(Vector2.Dot(pos - p0, ab) / l2) : 0f;
                 float d2 = (pos - (p0 + ab * t)).sqrMagnitude;
-                if (d2 < best) { best = d2; seg = i; s = p.S[i - 1] + t * (p.S[i] - p.S[i - 1]); }
+                if (d2 < best || (preferEnd && i == p.Count - 1 && d2 == best))
+                { best = d2; seg = i; s = p.S[i - 1] + t * (p.S[i] - p.S[i - 1]); }
             }
             return Mathf.Sqrt(best);
         }
