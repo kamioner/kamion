@@ -7991,3 +7991,6 @@ Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
 
 tile-podlaskie-108-114-s25 — ADR 0615, prywatny staging 9/9 SHA
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-108-114
+
+tile-podlaskie-108-114-s25 — Indeks offline, graf, BDOT i rastry
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-108-114 --check-route
