@@ -7992,3 +7992,7 @@ Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
 ### podlaskie-097-125 · ADR 0612
 Prywatny staging, 12 SHA zgodnych, pin NMT 2025
 Następnie → cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-097-125
+
+### podlaskie-097-125 · ADR 0612
+Ingest wskazał zaakceptowany indeks offline (exit 1)
+Następnie → cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-097-125 --offline-index
