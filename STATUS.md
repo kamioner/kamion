@@ -7821,3 +7821,6 @@ Następnie: Get-Content artifacts/codex-backlog-r318-s25/WYNIKI.md
 
 B-626 | 8cfcb26a5 zawiera 625905a21, brak różnic M12. Oba UXML mają pln → koszt → wynik. Start bindera na zamknij.
 Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g25-klawiatura-s25
+
+B-626 | 77/77 GIS, obejrzane 8 PNG Boot High przed. Dodane dwie próby M12 na wirtualnej klawiaturze.
+Dalej pod heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
