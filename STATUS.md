@@ -8031,3 +8031,5 @@ Brak pięciu rastrów we własnym worktree. Prywatny staging w artifacts/tile-po
 podlaskie-093-138 staging 9/9 SHA OK. Następnie w artifacts/tile-podlaskie-093-138-s25/stage — wgpy.cmd tools/worldgen/build_region.py --region podlaskie-093-138 --offline-index
 
 podlaskie-093-138 build_region offline OK 267/305, 370 obrysów. Następnie: Get-Content Data/Regions/podlaskie-093-138/roads.graph.json
+
+podlaskie-093-138 DW662 S-W oraz W-S, axis.png, kamery. Następnie po uzyskaniu heavy: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-093-138 --check-route
