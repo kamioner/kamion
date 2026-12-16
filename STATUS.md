@@ -7993,3 +7993,4 @@ podlaskie-110-115 build_region offline OK, 142 węzły, 169 krawędzi, 410 budyn
 podlaskie-110-115 DW673 N–S, 5 kamer i 3 punkty QA. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-110-115-s25
 podlaskie-110-115 świat OK, oba kierunki 15 węzłów, eksport 2416 m. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-110-115
 podlaskie-110-115 QA GIS W/N/E 10 dróg 0 FAIL, S bez grafu. 3 braki próbek przy rondzie. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-110-115-s25
+podlaskie-110-115 ADR 0617. 75 passed, 2 skipped. Magazyn 265 plików SHA OK. Lider po dostarczeniu grafu S: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-110-115,dk19-sokolka-21 --md artifacts/south.md --json artifacts/south.json
