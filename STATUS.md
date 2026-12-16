@@ -7949,3 +7949,6 @@ Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaski
 
 podlaskie-081-101 • Świat 694,60 s, trasa 1070 punktów, spójność 0 błędów
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-081-101
+
+podlaskie-081-101 • QA W i E bez FAIL i uwag, 0 przeszkód, budżety 75 OK 2 skip
+Następnie Get-FileHash Data/raw/derived/podlaskie-081-101/world/*.glb
