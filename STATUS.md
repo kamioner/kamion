@@ -7867,3 +7867,5 @@ Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g27-
 
 B-718 | Boot High przed zmianą, 4 clear i 4 overcast.
 Dalej: Get-Content game/Assets/_Project/UI/Skins/DispatchBoard.cs -First 42
+B-718 | Dodano stan klienta i wyboru na sesję.
+Dalej: git show HEAD --stat
