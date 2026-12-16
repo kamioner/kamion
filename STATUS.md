@@ -7946,3 +7946,6 @@ Następnie: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-099-078
 
 ### ADR 0587 podlaskie-099-078 — Region offline z NMT 2025
 Następnie: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-099-078 --check-route
+
+### ADR 0587 podlaskie-099-078 — DK66 i punkty QA
+Następnie: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-099-078 --context --refresh-restrictions
