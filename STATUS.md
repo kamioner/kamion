@@ -7988,3 +7988,6 @@ Następny krok — `git diff --check a2ff3f385 HEAD`
 ## codex-game-triage31-s25 — odbiór
 11 kart, 43 rozłączne ścieżki po ograniczeniu B-904, GIS 77/77. Raport i dowody skopiowane do artifacts/codex-game-triage31-s25.
 Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
+
+B-934 | baza 14bedd13a, kontakt per koło już w WheelGroup. Brak pełnego testu Fx na granicy w obu kierunkach.
+Dalej: Get-Content game/Assets/_Project/Vehicle/Runtime/SurfaceTable.cs
