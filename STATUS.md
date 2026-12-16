@@ -8024,3 +8024,6 @@ Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -Cache
 ## tile-podlaskie-112-115-s25 · ADR 0622
 ADR 0622 proponowany. Ponowny staging zatrzymany przez próg 40 GiB. Dowody w WYNIKI.md.
 Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -CacheRoot artifacts/podlaskie-112-115/cache -DetachDerived
+
+## codex-podlasie-popraw3-s25 — diagnoza
+Dwa fałszywe przypisania do szwu (34 i 46 mm), dwa różne NMT. Węzeł n3057799671 łączy się z w97643078. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-podlasie-popraw3-s25/archive.py
