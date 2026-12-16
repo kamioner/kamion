@@ -8032,3 +8032,4 @@ QA W–N 145040915 i punkty E/S. Dalej po slocie: wgpy.cmd tools/worldgen/roads/
 Budżety 75 passed, 2 skipped. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-076-128-s25
 QA NMT bez luk. Uzupełniono art-source/world w stagingu po błędzie lod_policy. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-076-128-s25
 Świat i eksport 439 punktów. Przeszkody 0. Dalej: Get-Content artifacts/local252/Data/Regions/podlaskie-076-128/generated/road_consistency_qa.json
+ADR 0638. Produkty w katalogu dowodów products/Data. Lider ustala wlot i odtwarza produkty przed importem. Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
