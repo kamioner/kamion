@@ -7932,3 +7932,6 @@ Dalej pod slotem heavy po PHONE_RUN: pwsh scripts/visual-qa.ps1 -Scene Boot -Tie
 
 B-820 | Boot przed High clear/overcast po 4 PNG, obejrzane, bez GPS. Dodano porównanie mapy, RouteTracker i osobny test Explicit pominiętej B.
 Dalej po PHONE_RUN pod heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+B-820 | GIS 77 passed. Pierwszy PlayMode 628/708, makieta nie miała Combined przy otwieraniu mapy. Przypisano wspólną trasę i sprawdzenie OnRoute dla X.
+Dalej po PHONE_RUN pod heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Game.Tests.Wave30B820Tests.SkippedBDisappearsFromMap

@@ -54,7 +54,7 @@ namespace Game.Tests
                 var camera = host.AddComponent<Camera>();
                 camera.enabled = false;
                 map = FullMapView.Create(nav, camera);
-                map.Open();
+
 
                 var path = new RoutePath(8, 8) { Count = 4 };
                 for (int i = 0; i < path.Count; i++)
@@ -62,6 +62,8 @@ namespace Game.Tests
                     path.S[i] = i * 100;
                     path.Points[i] = Vector2.right * path.S[i];
                 }
+                typeof(NavTrip).GetProperty(nameof(NavTrip.Combined)).SetValue(trip, path);
+                map.Open();
                 var tracker = new RouteTracker();
                 var guidance = new NavGuidance();
                 var progress = new string[samples.Length];
@@ -70,7 +72,7 @@ namespace Game.Tests
                 {
                     trip.SetCurrent(samples[i].ToString());
                     var pos = new Vector2(metres[i], samples[i] == 'X' ? 100 : 0);
-                    tracker.Update(path, pos, 90, 10, 1, ref guidance, trip.Current, Plan.Length - 1);
+                    tracker.Update(path, pos, 90, 10, RouteTracker.RerouteHoldS + 1, ref guidance, trip.Current, Plan.Length - 1);
                     typeof(NavigationService).GetField("m_Guide", Private).SetValue(nav, guidance);
                     typeof(FullMapView).GetMethod("SyncVisits", Private).Invoke(map, null);
                     typeof(FullMapView).GetMethod("RefreshTripProgress", Private).Invoke(map, new object[] { true });
@@ -78,6 +80,7 @@ namespace Game.Tests
                     var rows = map.GetComponentsInChildren<Text>()
                         .Where(t => t.name.StartsWith("Visit") && t.name != "VisitProgress").Select(t => t.text).ToArray();
                     TestContext.WriteLine($"{samples} {pos} {samples[i]} index={trip.Current} {progress[i]} [{string.Join(" | ", rows)}]");
+                    Assert.AreEqual(samples[i] != 'X', guidance.OnRoute);
                     Assert.AreEqual(expected[i], trip.Current);
                     Assert.AreEqual(i == samples.Length - 1, guidance.Arrived);
                     StringAssert.StartsWith(guidance.Arrived ? NavText.Arrived : NavText.Remaining, progress[i]);
