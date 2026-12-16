@@ -7947,3 +7947,5 @@ tile-podlaskie-119-099-s25 — DK65 S-E i punkty QA. Dalej: & C:\Users\matma\Doc
 tile-podlaskie-119-099-s25 — Budowa świata i eksport. Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-119-099
 
 tile-podlaskie-119-099-s25 — QA GIS, szwy S i E, budżety 75 passed 2 skipped. Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-119-099-s25/pack.py C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-119-099-s25
+
+tile-podlaskie-119-099-s25 — ADR 0574, paczka 5505a4baf i WYNIKI.md. Po uzgodnieniu Win64 lider sprawdza PHONE_RUN, następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-119-099-s25
