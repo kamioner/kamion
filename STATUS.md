@@ -7992,3 +7992,6 @@ Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
 ## codex-traffic-18-s25 — AI-18
 Sprawdzono kartę 17 i D103. TrafficHorn odczytuje wejście gracza i odlicza pełne kroki bez zagrożenia osobno dla każdego kierowcy.
 Następny krok — git diff --check po dodaniu TrafficHornTests.
+
+AI-18 — dwa scenariusze TrafficFixture.Bay, ziarno 10318. Testy gotowe do uruchomienia.
+Następny krok po kontroli PHONE_RUN — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-18-s25
