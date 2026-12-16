@@ -7939,3 +7939,5 @@ B-812 po zmianie 12/12, GIS 77/77. Pełny PlayMode 630/707 zielonych, 32 błędy
 Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game/Assets/_Project/Tests/PlayMode
 ‌tile-podlaskie-112-117-s25 • ADR 0579, potwierdzony wpis w rejestrze, pin 2025, wspólny derived. Brakuje 8 rastrów lokalnie.
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-117 -CacheRoot artifacts/tile-podlaskie-112-117-s25/cache -CheckOnly
+‌podlaskie-112-117 WFS i SHA 12/12, prywatny staging artifacts/tile-podlaskie-112-117-s25/cache.
+Następnie: Set-Location artifacts/tile-podlaskie-112-117-s25/cache; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/build_region.py --region podlaskie-112-117 --offline-index
