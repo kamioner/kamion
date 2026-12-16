@@ -8035,3 +8035,5 @@ podlaskie-093-138 build_region offline OK 267/305, 370 obrysów. Następnie: Get
 podlaskie-093-138 DW662 S-W oraz W-S, axis.png, kamery. Następnie po uzyskaniu heavy: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-093-138 --check-route
 
 podlaskie-093-138 build_world 1131,8 s, eksport 810 punktów. Następnie: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-093-138
+
+podlaskie-093-138 ADR 0639 proponowany, 77 testów OK, limit 7,5 t. Lider przed importem: Get-Content artifacts/tile-podlaskie-093-138-s25/WYNIKI.md
