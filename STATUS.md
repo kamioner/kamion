@@ -8006,3 +8006,6 @@ Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/wo
 
 0613 Kontrola grafu DK19 w obu kierunkach
 Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-114-121 --context --refresh-restrictions
+
+0613 Rdzeń i KRTG, luka PRG 18196406 m2 blokuje far field
+Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-114-121
