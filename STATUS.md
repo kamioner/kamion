@@ -8082,3 +8082,4 @@ codex-odbior-g34-g35-s25 a0ccf72ae, scalenia 18+16, B845 w toku u G34. Dalej: pw
 codex-odbior-g34-g35-s25 EditMode Win64 exit 1. Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 codex-odbior-g34-g35-s25 PlayMode Win64 exit 1. Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 codex-odbior-g34-g35-s25 przed-clear Win64 exit 0. Dalej: Get-ChildItem artifacts/codex-odbior-g34-g35-s25/przed-clear
+codex-odbior-g34-g35-s25 przed-overcast Win64 exit 0. Dalej: Get-ChildItem artifacts/codex-odbior-g34-g35-s25/przed-overcast
