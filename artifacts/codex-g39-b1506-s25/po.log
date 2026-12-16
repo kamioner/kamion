@@ -1,0 +1,7 @@
+WORKING_VALUE bay=13x3 truck=12x2.5 margin=1 before=False after=False min=13x3.5 missing=0x0.5
+WORKING_VALUE bay=13x3.5 truck=12x2.5 margin=1 before=True after=True min=13x3.5 missing=0x0
+WORKING_VALUE bay=12x4 truck=12x2.5 margin=1 before=False after=False min=13x3.5 missing=1x0
+WORKING_VALUE bay=11x3 truck=12x2.5 margin=1 before=False after=False min=13x3.5 missing=2x0.5
+WORKING_VALUE bay=3.5x13 truck=12x2.5 margin=1 before=False after=False min=13x3.5 missing=9.5x0
+WORKING_VALUE bay=14x4 truck=12x2.5 margin=1 before=True after=True min=13x3.5 missing=0x0
+PASS 6 comparisons, zero margin, 8 invalid inputs

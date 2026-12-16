@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <UseSharedCompilation>false</UseSharedCompilation>
+  </PropertyGroup>
+  <ItemGroup>
+    <SourceCopy Include="../../../game/Assets/_Project/Gameplay/TruckBayFit.cs;../../../game/Assets/_Project/Gameplay/BayShortfall.cs" />
+    <Compile Remove="TruckBayFit.cs;BayShortfall.cs" />
+    <Compile Include="TruckBayFit.cs;BayShortfall.cs" />
+  </ItemGroup>
+  <Target Name="CopyGameplay" BeforeTargets="CoreCompile">
+    <Copy SourceFiles="@(SourceCopy)" DestinationFolder="$(MSBuildProjectDirectory)" />
+  </Target>
+</Project>
