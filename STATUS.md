@@ -8113,3 +8113,6 @@ Następnie: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 
 G32–33: PlayMode 691 PASS 0 FAIL 1 WorldC 42 pominięte
 Następnie: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+G32–33: Końcowy EditMode 2638 PASS 0 FAIL 161 pominiętych
+Następnie: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Pc -Tier High -Lighting clear
