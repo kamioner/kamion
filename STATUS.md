@@ -7982,3 +7982,4 @@ ADR 0606 podlaskie-093-077 Region offline OK. Dalej Get-Content Data/Regions/pod
 ADR 0606 podlaskie-093-077 DK66 W-E i QA. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-093-077-s25
 0606 orto i OSM sprawdzone, 75 passed 2 skipped. Dalej po slocie wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-093-077 --check-route
 ADR 0606 podlaskie-093-077 World i eksport OK. Dalej wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-093-077
+ADR 0606 podlaskie-093-077 QA GIS i magazyn gotowe, Win64 oczekuje. Po integracji wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-092-077,podlaskie-093-077,podlaskie-094-077
