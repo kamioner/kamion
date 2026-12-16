@@ -2,3 +2,5 @@
 Następnie dodanie logiki i ponowienie próby przez `dotnet run --project artifacts/codex-g36-b1201-s25/proba`.
 2. FindLongest przeszedł 6/6 asercji .NET, oba remisy dały dni 4–5.
 Następnie testy NUnit i kontrola przez `git diff --cached --check`.
+3. Dodano 6 przypadków NUnit i WYNIKI.md. GUID unikalne w Assets, diff --check czysty. Unity UNVERIFIED.
+Następnie lider w ramach odbioru fali po zajęciu slotu wykonuje `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
