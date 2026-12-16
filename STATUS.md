@@ -7992,3 +7992,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-11
 
 podlaskie-114-120 — testy budżetowe wykonane, wynik w tests.log
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-114-120-s25
+
+podlaskie-114-120 — rdzeń i eksport 1042 pkt, far field odrzucony przez PRG
+Dalej: Get-Content artifacts/tile-podlaskie-114-120-s25/world.log -Tail 10
