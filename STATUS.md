@@ -7938,3 +7938,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tool
 
 podlaskie-116-098 | budowa świata i eksport DK65
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-116-098
+
+podlaskie-116-098 | GIS QA 0 kolizji, alarm zapór E, 75 testów OK i 2 pominięte
+Dalej: Get-Content artifacts/tile-podlaskie-116-098-s25/edges.log
