@@ -128,6 +128,15 @@ namespace Game.Vehicle.Physics
 
         public double Supply, Front, Rear, ParkTrailer;   // bar gauge
         public bool CompressorLoaded;
+        int _pendingCutOuts;
+
+        // Identical pulses need only a count. Physics and the single audio consumer run on the main thread.
+        public int DrainCompressorCutOuts()
+        {
+            int count = _pendingCutOuts;
+            _pendingCutOuts = 0;
+            return count;
+        }
         public double TrailerSupplyLine, TrailerControlLine; // red / yellow [bar]
         public bool LowPressureWarning;
         /// <summary>Fault injection: leak rates [NL/min] per reservoir (0 supply, 1 front, 2 rear, 3 park/trailer).</summary>
@@ -151,6 +160,7 @@ namespace Game.Vehicle.Physics
             Supply = Math.Min(bar, _a.cutOutBar);
             Front = Rear = Math.Min(Supply, _a.cutOutBar);
             ParkTrailer = Math.Min(Supply, _a.cutOutBar);
+            _pendingCutOuts = 0;
             CompressorLoaded = Supply < _a.cutInBar;
         }
 
@@ -165,7 +175,11 @@ namespace Game.Vehicle.Physics
         {
             // --- compressor & governor ---
             double lowest = Math.Min(Supply, Math.Min(Front, Rear));
-            if (Supply >= _a.cutOutBar) CompressorLoaded = false;
+            if (Supply >= _a.cutOutBar)
+            {
+                if (CompressorLoaded) _pendingCutOuts++;
+                CompressorLoaded = false;
+            }
             else if (lowest < _a.cutInBar || Supply < _a.cutInBar) CompressorLoaded = true;
             if (CompressorLoaded && engineRunning)
             {
