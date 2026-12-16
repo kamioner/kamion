@@ -8044,3 +8044,7 @@ Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-091-061 -
 ## podlaskie-091-061 ADR 0643
 Świat i eksport 730 punktów, KRTG w dowodach
 Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## podlaskie-091-061 ADR 0643
+Budżety 75 PASS 2 SKIP, szwy E i S bez FAIL
+Dalej: Get-Content Data/Regions/podlaskie-091-061/generated/road_consistency_qa.json
