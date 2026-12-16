@@ -7908,3 +7908,7 @@ Get-Content artifacts/codex-game-triage29-s25/zadania/*.md | Select-String '^- .
 Fala 29 | b8bb236a3, 40/40 unikalnych ścieżek, GIS 77/77 w 90,57 s. Raport w artifacts/codex-game-triage29-s25/WYNIKI.md.
 cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 Następny krok lidera — Get-Content artifacts/codex-game-triage29-s25/WYNIKI.md
+
+## codex-podlasie-popraw2-s25
+D1 i G1. Przeliczone 8 punktów EN, 6 kamer pomostów korzysta z przecięcia siatki kolizji.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_control_camera_clearance.py

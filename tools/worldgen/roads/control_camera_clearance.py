@@ -222,3 +222,46 @@ def place(cameras, graph, origin, clearance):
     ids = {c["id"].replace("_", "-") for c in cameras}
     result.extend(edge_views(graph, origin, clearance, ids))
     return result
+
+
+def top_road_height(xy, collision):
+    """Highest vertical intersection with a drivable triangle, only for explicit deck views."""
+    heights = []
+    for vertices, faces in collision:
+        if np.any(xy < vertices[:, :2].min(axis=0)) or np.any(xy > vertices[:, :2].max(axis=0)):
+            continue
+        triangles = vertices[faces]
+        en = triangles[:, :, :2]
+        inside = ((en.min(axis=1) <= xy) & (xy <= en.max(axis=1))).all(axis=1)
+        for tri in triangles[inside]:
+            try:
+                weights = np.linalg.solve(np.vstack((tri[:, :2].T, np.ones(3))), [*xy, 1])
+            except np.linalg.LinAlgError:
+                continue
+            if weights.min() >= -1e-8:
+                heights.append(float(weights @ tri[:, 2]))
+    if not heights:
+        raise ValueError(f"No road surface below top_road camera at {xy}")
+    return max(heights)
+
+
+def place_camera(entry, hf, collision):
+    """Authored local EN. Keep terrain as default, including views under bridges."""
+    import math
+
+    xy = np.asarray(entry["pos_en"], dtype=float)
+    surface = entry.get("surface", "terrain")
+    if surface == "top_road":
+        base = top_road_height(xy, collision)
+    elif surface == "terrain":
+        base = float(hf.sample(*xy))
+    else:
+        raise ValueError(f"Unknown camera surface {surface}")
+    eye = base + float(entry.get("eye_m", 1.7))
+    heading = math.radians(float(entry["heading_deg"]))
+    target = xy + 100 * np.array([math.sin(heading), math.cos(heading)])
+    z = eye + 100 * math.tan(math.radians(float(entry.get("pitch_deg", 0))))
+    return {"id": entry["id"], "type": "persp", "fov_deg": float(entry.get("fov_deg", 60)),
+            "pos": [round(float(x), 3) for x in (*xy, eye)],
+            "look_at": [round(float(x), 3) for x in (*target, z)],
+            "note": f"place camera: {entry['note']}"}
