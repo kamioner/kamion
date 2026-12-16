@@ -153,7 +153,7 @@ namespace Game.Gameplay
         CabinBusFilter m_Bus;
         float m_CabBusGain = 1f, m_NextBusLookup;
         float m_BrakePeak, m_BrakeHeld;
-        bool m_PrevPark, m_PrevCompressor, m_HasPrev;
+        bool m_PrevPark, m_HasPrev;
         AmtState m_PrevAmt;
         // ADR 0142
         bool m_El;
@@ -444,6 +444,20 @@ namespace Game.Gameplay
             BumpEvents++;
         }
 
+        PurgeReader m_Purges;
+
+        public struct PurgeReader
+        {
+            bool previous;
+
+            public int Drain(AirBrakeSystem air)
+            {
+                bool purge = previous && !air.CompressorLoaded;
+                previous = air.CompressorLoaded;
+                return purge ? 1 : 0;
+            }
+        }
+
         void Update() => AudioStep(Time.deltaTime);
 
         /// <summary>
@@ -523,7 +537,7 @@ namespace Game.Gameplay
                 m_BrakePeak = 0f; m_BrakeHeld = 0f;
             }
             bool park = vehicle.Input.ParkingBrake;
-            bool comp = m.Air.CompressorLoaded;
+            int purges = m_Purges.Drain(m.Air);
             var amt = m.Amt.State;
             if (m_HasPrev)
             {
@@ -534,7 +548,7 @@ namespace Game.Gameplay
                     else if (m_Lib.parkingBrakeRelease != null) Play(m_Lib.parkingBrakeRelease, m_Lib.parkingBrakeReleaseCab, cabView, pv * 0.8f);
                     else Play(m_Lib.airBrakeRelease, m_Lib.airBrakeReleaseCab, cabView, pv * 0.5f);
                 }
-                if (m_PrevCompressor && !comp)
+                for (int i = 0; i < purges; i++)
                 {
                     // governor cut-out: alternate the loud purge and the softer 'psst' so it never repeats identically
                     m_PurgeAlt = !m_PurgeAlt;
@@ -558,8 +572,8 @@ namespace Game.Gameplay
                     if (!Driveline0176) PlaySet(up ? m_Lib.elGearshiftUp : m_Lib.elGearshiftDown, m_Lib.gearshiftAir, m_Lib.gearshiftAirCab, cabView, pv * 0.6f);
                 }
             }
-            else m_Drive.Reset();
-            m_PrevPark = park; m_PrevCompressor = comp; m_PrevAmt = amt; m_HasPrev = true;
+            else m_Drive.Reset(); m_Purges = default;
+            m_PrevPark = park; m_PrevAmt = amt; m_HasPrev = true;
             UpdateDrivelineEvents(m, cabView, pv);
 
             // ---- flasher relay (edges queued by OnFlasherEdge from the stalk's flasher) ----
@@ -788,6 +802,6 @@ namespace Game.Gameplay
         }
 
         /// <summary>Called after a respawn: avoids one-shots for the state jump.</summary>
-        public void ResetEvents() { m_Drive.Reset(); m_HasPrev = false; m_BrakePeak = 0f; m_BrakeHeld = 0f; m_PrevCouple = -1; m_BumpResetDelay = 0.5f; m_BrakeSquealGate = default; m_TrailerRattleGate = default; m_PrevHornHeld = false; m_HornMinHold = 0f; }
+        public void ResetEvents() { m_Drive.Reset(); m_Purges = default; m_HasPrev = false; m_BrakePeak = 0f; m_BrakeHeld = 0f; m_PrevCouple = -1; m_BumpResetDelay = 0.5f; m_BrakeSquealGate = default; m_TrailerRattleGate = default; m_PrevHornHeld = false; m_HornMinHold = 0f; }
     }
 }
