@@ -7775,3 +7775,6 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd s
 
 ### podlaskie-092-137 • Ponowny eksport i kontrola przeszkód DK16
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+### podlaskie-092-137 • ADR 0476, 75 zaliczonych, 2 pominięte, luka przy rondzie i 7 par zamknięć
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-092-137-s25/WYNIKI.md
