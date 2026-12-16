@@ -8032,3 +8032,7 @@ Następnie `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.
 ### podlaskie-072-087 • ADR 0629
 Region offline, 282 budynki, oś N–S 2357 m i kamery QA.
 Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-072-087-s25`
+
+### podlaskie-072-087 • ADR 0629
+Kontrola N–S i S–N po 14 węzłów, kod 0.
+Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-072-087-s25`
