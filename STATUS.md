@@ -7930,3 +7930,6 @@ Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/
 ## tile-podlaskie-106-099-s25 — ADR 0551
 Staging prywatny D, 12 wejść SHA OK, odpięto współdzielony derived, generated nie istnieje.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-106-099
+
+podlaskie-106-099 — ingest 1, accepted offline index
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-106-099 --offline-index
