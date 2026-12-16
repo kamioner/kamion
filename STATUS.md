@@ -7994,3 +7994,5 @@ B-902 | before.xml: 1/2, GPS po off nadal S8. Ochrona [0], kontrola bez kursu OK
 Dalej: git diff --check
 B-902 | Uzupełniono próbę o mapowanie DefinitionId → brama → CompanyId.
 Dalej pod slotem: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter B902Tests
+B-902 | Powtórka 1/2, odbiorca customer. HasRoute zwalnia plan GPS, unikalny wybór zachowuje kolejność i rozpoczęte odczyty.
+Dalej po PHONE_RUN pod heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
