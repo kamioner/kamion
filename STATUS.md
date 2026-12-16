@@ -8030,3 +8030,6 @@ Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 podlaskie-070-087 — build_region offline OK, pin NMT 2025
 Następny krok: Get-Content Data/Regions/podlaskie-070-087/roads.graph.json -First 20
+
+podlaskie-070-087 — N–W 2054,51 m, obie trasy po 10 węzłów i 5 kamer
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-070-087-s25
