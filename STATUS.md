@@ -7941,3 +7941,5 @@ Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game
 podlaskie-100-078 ADR 0586. Brak cache prep4 we wskazanej lokalizacji. Odtwarzanie z indeksów WFS i manifestów SHA. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-100-078 -DetachDerived
 
 podlaskie-100-078 ADR 0586 12 SHA OK, prywatny staging. Dalej: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-100-078
+
+podlaskie-100-078 ADR 0586 region offline OK. Dalej: Get-Content Data/Regions/podlaskie-100-078/roads.graph.json
