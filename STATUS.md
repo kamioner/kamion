@@ -7992,3 +7992,6 @@ Dalej: & C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wg
 
 podlaskie-104-076 • Świat i eksport 468 punktów, 936 m
 Dalej: & C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-104-076 --out artifacts/tile-podlaskie-104-076-s25/route_obstacles.json
+
+podlaskie-104-076 • QA 936 m bez przeszkód, W trzy drogi bez FAIL, brak wlotu track 123554607 w GLB
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-076-s25
