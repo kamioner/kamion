@@ -8076,3 +8076,6 @@ Następnie sprawdź źródła poleceniem `Get-ChildItem Data/raw/gugik -Recurse 
 
 Podlasie karty5 · 313 kart, indeks, 1193 przypisania arkuszy, 1583 przecięcia ADMS_A. Pierwszych 116 pól obejmuje 15 połączeń.
 Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+Podlasie karty5 · Kontrola 313/313 kart i GIS 77/77 PASS. Raport w artifacts/codex-podlasie-karty5-s25/WYNIKI.md.
+Lider przed przydziałem ADR może wykonać `Get-Content artifacts/codex-podlasie-karty5-s25/zadania/261*/task.md`.
