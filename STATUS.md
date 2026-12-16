@@ -7642,3 +7642,6 @@ Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-build12-petla
 
 S25 | Import 45/45 Low+High, staging czysty. SHA chunk_2_6.low zgodny.
 Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-build12-petla2-s25/run12-batch.ps1 test
+
+S25 | MaczkaSignBelowViaductUsesInstanceHeightOnlyOnce 1/1 PASS, XML w dowodach.
+Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-build12-petla2-s25/run12-batch.ps1 after
