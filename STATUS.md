@@ -8077,3 +8077,7 @@ Następny krok: git grep -n D107 -- artifacts/codex-game-triage35-s25/zadania
 
 Fala 35 · sprawdzono 64 unikalne ścieżki, bez kolizji w 856 dokumentach. Raport gotowy.
 Następny krok lidera: Get-Content artifacts/codex-game-triage35-s25/WYNIKI.md -Encoding utf8
+
+Fala 36 · S30 ma 16 kart. Zaproponowano 15 pozycji S31. Dalej: Get-Content docs/owner/BACKLOG-S31.md -Encoding utf8
+Fala 36 · 15 kart, 60 nowych ścieżek, brak kolizji w 3293 dokumentach. Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt
+Fala 36 · potwierdzono 17 zleceń w kolejce. Dalej: Get-Content artifacts/codex-game-triage36-s25/WYNIKI.md -Encoding utf8
