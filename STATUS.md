@@ -7861,3 +7861,6 @@ Dalej — Get-Content game/Assets/_Project/Gameplay/DeliveryReceipt.cs
 
 B-325 · odczyt aktywnej firmy, czas kwitu i widok raportu dnia
 Dalej — Get-Content game/Assets/_Project/Gameplay/FuelLedger.cs
+
+B-325 · 2 próby PlayMode czasu i uzgodnienia z saldem
+Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
