@@ -1,0 +1,50 @@
+{
+  "junctions": [
+    {
+      "id": "dk19-south",
+      "center_2180": [
+        806441.274,
+        638207
+      ],
+      "size_m": 140,
+      "note": "DK19 south"
+    },
+    {
+      "id": "dk19-east",
+      "center_2180": [
+        807691,
+        639393.049
+      ],
+      "size_m": 140,
+      "note": "DK19 east"
+    },
+    {
+      "id": "dk19-bridge",
+      "center_2180": [
+        807364.726,
+        639338.331
+      ],
+      "size_m": 140,
+      "note": "DK19 bridge"
+    },
+    {
+      "id": "kowale-viaduct",
+      "note": "w1427565379 over both DK19 carriageways, route_obstacles",
+      "size_m": 140,
+      "center_2180": [
+        807232,
+        639259
+      ]
+    },
+    {
+      "id": "east-closure",
+      "note": "w248353378 / w778116275",
+      "size_m": 100,
+      "center_2180": [
+        807691,
+        638730
+      ]
+    }
+  ],
+  "provenance": "OSM podlaskie-261108, EPSG:2180, camera EN relative to 806667 639231. Framing WORKING_VALUE."
+}
