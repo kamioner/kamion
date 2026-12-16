@@ -7994,3 +7994,6 @@ Dalej: Get-Content game/Assets/_Project/Vehicle/Runtime/SurfaceTable.cs
 
 B-934 | 120 pomiarów osi na bazie i po dodaniu B934Tests, zgodne. Sucha naczepa przy mokrym ciągniku zachowuje 14986,82 N/oś (moduł). Bez zmiany solvera.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g31-b934-s25
+
+B-934 | GIS 77/77, EditMode Win64 B934 2/2, 120 pomiarów zgodnych z bazą. Pełny EditMode 2444 zaliczone, 189 pominiętych, 1 błąd ContactShadowCaster poza kartą. Raport artifacts/g31-b934-s25/WYNIKI.md.
+Lider po sprawdzeniu prefabu i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
