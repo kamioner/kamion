@@ -8091,3 +8091,4 @@ Scalono main, zgodne asercje 1 ULP, zachowane testy. Dalej po PHONE_RUN: pwsh sc
 Po merge 7adfc7f33 EditMode 2638 PASS, 161 pominiętych, 0 FAIL. Dalej po PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 PlayMode 693 PASS, 1 FAIL B845, 1 WorldC, 42 pominięte. Dalej: rg -n EvictedPagesAreCollectibleOnEveryReturn game/Assets
 B845 oddaje klatkę przed GC bez zmiany asercji. Dalej po PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+PlayMode 694 PASS, 0 FAIL, WorldC bez importu, 42 pominięte. Heavy zwolniony. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
