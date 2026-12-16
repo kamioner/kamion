@@ -7824,3 +7824,5 @@ B-622. Przygotowana reprodukcja offline w artifacts/g25-anulowanie-s25/repro.cs.
 Następnie pod heavy: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Lighting clear -BuildTarget Win64
 B-622. GIS 77/77. Próby przed w DrivingLab, dodany test PlayMode i meta.
 Następnie pod heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+B-622. Próba PlayMode Win64, zapis wyjścia w tests.txt.
+Następnie pod heavy: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Lighting clear -BuildTarget Win64
