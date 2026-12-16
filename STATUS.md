@@ -8055,3 +8055,4 @@ Następnie lider otwiera indeks poleceniem `Get-Content artifacts/codex-game-tri
 
 B-1020 · Start c2c25c0f3 zawiera 8d1d2d65b. Klucz to region, firma i brama.
 Próba kontrolna zachowuje indeks 0. Następnie po dodaniu modelu uruchom `dotnet run --project artifacts/g34-b1020-s25/proba`.
+B-1020 · Model i NUnit gotowe. .NET potwierdził 6 scenariuszy i brak wyboru. Następnie sprawdź budżety przez `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
