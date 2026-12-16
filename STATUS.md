@@ -7867,3 +7867,6 @@ Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cm
 
 B-325 · 77/77 GIS PASS, diff --check czysty.
 Dalej po kontroli PHONE_RUN — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g16-raport-s25
+
+B-325 · nowe PlayMode 2/2 PASS, pełne 563 PASS i 33 FAIL, 8/8 PNG zgodnych. Slot zwolniony. Do integracji callback i panel.
+Dalej — Get-Content artifacts/codex-g16-raport-s25/WYNIKI.md
