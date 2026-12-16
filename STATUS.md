@@ -7986,3 +7986,6 @@ Dalej w stagingu: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgp
 
 podlaskie-103-076 • ingest wskazał offline-index. Po skopiowaniu Overrides build_region OK, 17 węzłów, 15 krawędzi, 371 budynków. DK66 8 t/oś.
 Dalej: Get-Content Data/Regions/podlaskie-103-076/roads.graph.json
+
+podlaskie-103-076 • E–N po 827738184, trzy kamery i cztery punkty. Po błędzie lod_policy uzupełniono staging.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-076-s25
