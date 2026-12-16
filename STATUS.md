@@ -7953,3 +7953,5 @@ podlaskie-100-078 ADR 0586 świat i eksport 1125 punktów. Dalej: wgpy.cmd tools
 podlaskie-100-078 ADR 0586 QA 75 passed 2 skipped, zero kolizji. Dalej: wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-100-078,podlaskie-101-078,podlaskie-100-077
 
 podlaskie-100-078 ADR 0586 szwy W E S bez FAIL, próbka na E do kontroli. Dalej: Get-FileHash Data/raw/derived/podlaskie-100-078/world/chunk_0_0.glb
+
+podlaskie-100-078 ADR 0586 ADR i magazyn 262 SHA, player oczekuje. Dalej: Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produkty-podlasie/podlaskie-100-078/manifest.json'
