@@ -7942,3 +7942,4 @@ ADR 0567 • podlaskie-083-100 • staging prywatny, 12 SHA zgodnych. Dalej wgpy
 podlaskie-083-100 region 22/19, 131 budynków. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-083-100-s25
 podlaskie-083-100 DK64 9 węzłów S–W i W–S, świat i eksport OK. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 podlaskie-083-100 QA GIS S i W OK, 75 passed 2 skipped, magazyn zweryfikowany. Po uzgodnieniu Win64 i PHONE_RUN dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-083-100-s25
+podlaskie-083-100 usunięto pusty wiersz po JSON. Dalej git diff --check 76165dba7^ HEAD
