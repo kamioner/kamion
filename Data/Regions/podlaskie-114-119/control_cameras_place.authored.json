@@ -1,0 +1,78 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM 261108, framing WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "west",
+      "pos_en": [
+        -1006.68,
+        -752.02
+      ],
+      "heading_deg": 29,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "778000228"
+    },
+    {
+      "id": "ramp",
+      "pos_en": [
+        -627.57,
+        156.684
+      ],
+      "heading_deg": 18,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "1455585414"
+    },
+    {
+      "id": "merge",
+      "pos_en": [
+        -474.149,
+        921.35
+      ],
+      "heading_deg": 7,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "1455585419"
+    },
+    {
+      "id": "north",
+      "pos_en": [
+        -483.536,
+        989.161
+      ],
+      "heading_deg": 186,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "1455585418"
+    },
+    {
+      "id": "southbound",
+      "pos_en": [
+        -582.463,
+        383.914
+      ],
+      "heading_deg": 193,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "1428765118"
+    },
+    {
+      "id": "village",
+      "pos_en": [
+        480.143,
+        -301.864
+      ],
+      "heading_deg": 194,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "197919039"
+    }
+  ]
+}
