@@ -7994,3 +7994,6 @@ Kontrola DK66. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podla
 
 ## tile-podlaskie-096-077-s25
 World i export OK. Dalej wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-096-077
+
+## tile-podlaskie-096-077-s25
+QA offline 0 kolizji, 1 próbka bez nawierzchni. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
