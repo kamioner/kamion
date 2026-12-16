@@ -8056,3 +8056,7 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-pod
 ## tile-podlaskie-079-087-s25 ADR 0627
 Świat High i Low po 64 chunki, 6 zakazów, szew S zgodny, 77 testów OK.
 Następny krok: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-079-087-s25/obstacles.json'
+
+## tile-podlaskie-079-087-s25 ADR 0627
+Raport i SHA gotowe. Ostatnia próbka 3,7 cm za N. Lider przejmuje prywatne produkty przed usunięciem worktree.
+Następny krok: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-079-087-s25/WYNIKI.md'
