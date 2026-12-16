@@ -7914,3 +7914,6 @@ Następny krok: Get-Content game/Assets/_Project/Core/Navigation/RoutePlanner.cs
 
 B-819 | Opcjonalny limit prób i filtr Plan obejmujący końce oraz rozwijane krawędzie. Dotychczasowe sygnatury zachowane.
 Następny krok: git diff --check
+
+B-819 | Makieta z wylotem, wsią i niskim przejazdem, testy zamknięcia końców. Parametry WORKING_VALUE.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
