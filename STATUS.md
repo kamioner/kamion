@@ -8008,3 +8008,5 @@ tile-podlaskie-087-114-s25 — ADR 0621, prywatny staging i SHA wejść. Następ
 tile-podlaskie-087-114-s25 — 75 passed 2 skipped, ingest zalecił offline-index. Następnie '& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-087-114 --offline-index'
 
 tile-podlaskie-087-114-s25 — region i NMT 2025 z kotwicą 167,27 m. Następnie 'Get-Content Data/Regions/podlaskie-087-114/roads.graph.json'
+
+tile-podlaskie-087-114-s25 — Oś i punkty QA z grafu. Następnie 'pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-087-114-s25'
