@@ -7927,3 +7927,4 @@ Następny krok → cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 Fala 30 · GIS 77/77. Po sprawdzeniu KTL-18 zamiana B-817 na B-842. 10 kart, 36 różnych ścieżek.
 Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/WYNIKI.md
  podlaskie-115-099 ADR 0563 — Prywatny staging i SHA OK. Dalej & wgpy.cmd tools/worldgen/ingest.py --region podlaskie-115-099
+ podlaskie-115-099 ADR 0563 — build_region offline OK. Dalej Get-Content Data/Regions/podlaskie-115-099/roads.graph.json
