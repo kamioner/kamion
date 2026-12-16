@@ -7943,3 +7943,5 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-117 -CacheRoot
 Następnie: Set-Location artifacts/tile-podlaskie-112-117-s25/cache; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/build_region.py --region podlaskie-112-117 --offline-index
 podlaskie-112-117 build_region OK, 68 węzłów, 66 krawędzi i 257 budynków.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-112-117-s25
+podlaskie-112-117 S19 4 portale, dwie trasy QA i 4 kamery. 
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-112-117-s25
