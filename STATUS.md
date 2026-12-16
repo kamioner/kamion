@@ -7992,3 +7992,5 @@ Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
 ## B-908 — baza 14bedd13a
 Offline 0/2. Na nowym GUID makieta wypłaca na starej rampie A. Stary GUID poprawnie odrzucony.
 Następny krok — `Get-Content game/Assets/_Project/Gameplay/DeliveryFlow.cs`
+B-908 — offline 2/2 po przypisaniu kluczy ramp, wypłata dopiero w C. Integracja OfferAcceptance poza zakresem.
+Następny krok po PHONE_RUN — `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g31-b908-s25`

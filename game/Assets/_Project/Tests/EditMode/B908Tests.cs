@@ -23,7 +23,7 @@ namespace Game.Tests.EditMode
         {
             var first = Guid.NewGuid();
             var second = Guid.NewGuid();
-            var flow = new DeliveryFlow(first, Client);
+            var flow = new DeliveryFlow(first, Client, Pickup, Old);
             int payouts = 0;
             decimal balance = 0;
             bool ok = true;
@@ -36,7 +36,7 @@ namespace Game.Tests.EditMode
 
             void Send(Guid id, long seq, string dock, Signal signal, Stage stage, int count, bool expected = false)
             {
-                bool changed = flow.TryApply(id, seq, signal);
+                bool changed = flow.TryApply(id, seq, signal, dock);
                 if (changed && signal == Signal.UnloadConfirmed)
                 {
                     payouts++;
@@ -50,7 +50,7 @@ namespace Game.Tests.EditMode
             Send(first, 0, Pickup, Signal.Coupled, Stage.Driving, 0, true);
             Send(first, 1, Old, Signal.DockReached, Stage.AtDock, 0, true);
             Send(first, 2, Old, Signal.UnloadConfirmed, Stage.Unloaded, 1, true);
-            flow = new DeliveryFlow(second, Client);
+            flow = new DeliveryFlow(second, Client, Pickup, Destination);
             Check("accept 2 inside A", Stage.AwaitingCoupling, 1);
 
             void Delayed(Stage stage)
