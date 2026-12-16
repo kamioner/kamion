@@ -76,9 +76,86 @@ namespace Game.Gameplay
             return f;
         }
 
+        WorldStreamer m_Stream;
+        NavTrip m_Selected;
+        RoutePrefetch m_Plan;
+        int m_FirstLeg, m_PathVersion, m_LastLeg;
+        long m_Revision;
+
+        void ClearPlan()
+        {
+            if (m_Plan != null && m_Stream != null)
+                m_Stream.FollowLap(System.Array.Empty<string>());
+            m_Plan = null;
+        }
+
+        void OnDisable()
+        {
+            ClearPlan();
+            m_Selected = null;
+        }
+
+        void SyncPlan(WorldStreamer ws, NavTrip trip, bool planning, NavGuidance guide, float speed)
+        {
+            if (ws != m_Stream || trip != m_Selected)
+            {
+                ClearPlan();
+                m_Stream = ws;
+                m_Selected = trip;
+                if (trip != null) m_Revision++;
+            }
+            if (ws == null || ws.Graph == null || trip == null || planning || trip.Failed ||
+                !trip.PlanDone || trip.Current < 0 || trip.Combined == null)
+            {
+                ClearPlan();
+                return;
+            }
+
+            int leg = trip.Current;
+            // Compose starts at the current leg. A new path on the same leg is a reroute.
+            if (m_Plan != null && (leg < m_LastLeg || leg > m_LastLeg + 1 ||
+                (leg == m_LastLeg && trip.Combined.Version != m_PathVersion)))
+            {
+                ClearPlan();
+                m_Revision++;
+            }
+            m_LastLeg = leg;
+            m_PathVersion = trip.Combined.Version;
+            var settings = ws.settings;
+            if (m_Plan == null)
+            {
+                int count = trip.Legs.Length - leg;
+                if (count < 2) return;
+                var ids = new string[count];
+                var lengths = new double[count - 1];
+                for (int i = 0; i < count; i++)
+                {
+                    var part = trip.Legs[leg + i];
+                    ids[i] = part.RegionId;
+                    if (!part.Planned || part.Path == null || ws.Graph.IndexOf(ids[i]) < 0 ||
+                        (i > 0 && ids[i] == ids[i - 1])) return;
+                    if (i < lengths.Length) lengths[i] = part.Path.Length;
+                }
+                m_FirstLeg = leg;
+                var ledger = new LoadCommitments((long)(settings.memoryBudgetMB * 1048576d));
+                // WORKING_VALUE: one second between transient retries.
+                m_Plan = new RoutePrefetch(ids, lengths, ledger,
+                    new TileRetryGate(() => Time.realtimeSinceStartupAsDouble, 1));
+                m_Plan.PlanRevision = m_Revision;
+                ws.FollowRoute(m_Plan);
+            }
+            // The Ready cursor can lag the GPS. Due requires both visits to agree.
+            const long safetyMs = 30000; // WORKING_VALUE: speculative head start over proximity
+            m_Plan.UpdateProgress(leg - m_FirstLeg, guide.RouteS,
+                guide.HasRoute && guide.OnRoute ? speed : 0,
+                (long)(settings.loadTimeS * 1000), (long)((settings.activationTimeS + settings.cookTimeS) * 1000), safetyMs);
+        }
+
         void Update()
         {
             StepChoices();
+            SyncPlan(WorldStreamer.Active, nav != null ? nav.Trip : null, nav != null && nav.TripPlanning,
+                nav != null ? nav.Guidance : default, nav != null ? nav.SpeedMs : 0);
             m_T -= Time.unscaledDeltaTime;
             if (m_T > 0f) return;
             m_T = intervalS;
@@ -141,7 +218,7 @@ namespace Game.Gameplay
             SetOrdinaryChoices();
             nav.RequestTrip = id =>
             {
-                if (string.IsNullOrEmpty(id)) { nav.EndTrip(true); return; }
+                if (string.IsNullOrEmpty(id)) { nav.EndTrip(true); ClearPlan(); return; }
                 var w = WorldStreamer.Active;
                 if (w != null && StartTrip(w, id)) w.routeDestination = id;   // the route autopilot follows the choice too
             };
@@ -325,6 +402,7 @@ namespace Game.Gameplay
                 m_OfferPlans.Remove(job.id);
             }
             nav.StartTrip(trip, g.Tiles[cur].anchorX, g.Tiles[cur].anchorY, remember: job == null);
+            ClearPlan();
             return true;
         }
 

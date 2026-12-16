@@ -11,6 +11,8 @@ namespace Game.World.Streaming
         readonly RouteHorizon.Entry[] next = new RouteHorizon.Entry[1];
         readonly TileRetryGate retry;
         public LoadCommitments Commitments { get; }
+        public long PlanRevision { get; set; }
+        public (long revision, int visit, double meters, string tileId)? FirstRequest { get; private set; }
         int sampleVisit = -1;
         double progress, speed;
         long? load, activation;
@@ -53,7 +55,16 @@ namespace Game.World.Streaming
             double bytes = Math.Ceiling(memoryMB * 1048576d);
             if (!(bytes > 0 && bytes < long.MaxValue) ||
                 !Commitments.TryReserve(id, tier, (long)bytes, out read)) return false;
-            if (retry.TryBegin(id, true)) return true; // catalogue checked by WorldStreamer
+            if (retry.TryBegin(id, true)) // catalogue checked by WorldStreamer
+            {
+                if (!FirstRequest.HasValue)
+                {
+                    FirstRequest = (PlanRevision, sampleVisit, progress, id);
+                    UnityEngine.Debug.Log(FormattableString.Invariant(
+                        $"[STREAM] speculative first revision={PlanRevision} visit={sampleVisit} meters={progress:F2} id={id}"));
+                }
+                return true;
+            }
             Commitments.Cancel(read);
             read = null;
             return false;
