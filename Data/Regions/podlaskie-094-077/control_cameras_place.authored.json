@@ -1,0 +1,9 @@
+{
+  "schema":"truck-sim-pl/place-cameras/1",
+  "provenance":"authored_override ADR 0603, oś OSM 221221765, parametry widoku WORKING_VALUE",
+  "cameras":[
+    {"id":"dk66-west","pos_en":[-936,-138.7],"heading_deg":287,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"Skrzyżowanie i szew W."},
+    {"id":"dk66-luk","pos_en":[96,-464.17],"heading_deg":107,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"Łuk od zachodu."},
+    {"id":"dk66-east","pos_en":[980,-30.83],"heading_deg":60,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"Przejazd do 095-077."}
+  ]
+}

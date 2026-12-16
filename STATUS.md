@@ -7980,3 +7980,6 @@ Następnie → Get-ChildItem artifacts/codex-game-backlog28-s25/zadania/*.md
 ## tile-podlaskie-094-077-s25 · ADR 0603
 Karta 217. Brak cache prep4 pod podaną ścieżką. Prywatna kopia generatora w artifacts/tile-podlaskie-094-077-s25/stage, pobranie wg indeksu WFS i SHA w toku.
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-077 -CacheRoot ./artifacts/tile-podlaskie-094-077-s25/stage -CheckOnly
+
+podlaskie-094-077 · 77 testów OK, DK66 2227,485 m, maxaxleload=10. Punkty QA i końce wg OSM.
+Następnie po SHA: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-094-077-s25/artifacts/tile-podlaskie-094-077-s25/stage/tools/worldgen/build_region.py' --region podlaskie-094-077 --offline-index
