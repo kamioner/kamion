@@ -1,0 +1,21 @@
+WORKING_VALUE dock=(0,0,0,4,10) trailer=(x,0,0,2,8) tolerance=0.25 m gap=2 s
+t=0 x=1,25 Fits=True
+t=2 x=1,25 Fits=True
+t=3 x=1,26 Fits=False
+t=4 x=1,25 Fits=True
+t=5 x=1,25 Fits=True
+t=6 x= Fits=missing
+t=7 x=1,25 Fits=True
+t=10 x=1,25 Fits=True
+t=11 x=1,25 Fits=True
+n=0 start=- duration=0
+n=1 start=0 duration=0
+n=2 start=0 duration=2
+n=3 start=- duration=0
+n=4 start=4 duration=0
+n=5 start=4 duration=1
+n=6 start=- duration=0
+n=7 start=7 duration=0
+n=8 start=10 duration=0
+n=9 start=10 duration=1
+PASS
