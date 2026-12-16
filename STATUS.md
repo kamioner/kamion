@@ -8044,3 +8044,5 @@ Baza .NET PASS, Orphans 3 → 2 po przywróceniu A. Log artifacts/g33-b1003-s25/
 Dalej dodanie filtra w pliku z polecenia `Get-Content game/Assets/_Project/Gameplay/PaidClients.cs`.
 Filtr i NUnit gotowe. Próba .NET PASS, B zachowuje oba ID, A 1 → 0.
 Dalej `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+Budżety 77 PASS. Raport i próba w artifacts/g33-b1003-s25 i artifacts/codex-g33-b1003-s25.
+D107, lider po zajęciu slotu przy odbiorze fali: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
