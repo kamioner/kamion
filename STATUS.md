@@ -7865,3 +7865,5 @@ Następny krok lidera — `Get-Content artifacts/codex-game-triage27-s25/zadania
 ## B-721 · g27-nazwy-s25
 D105 i zakres sprawdzone. GIS 77/77.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g27-nazwy-s25
+B-721 · Boot High przed, clear i overcast. Slot zwolniony.
+Dalej: git status --short
