@@ -8012,3 +8012,6 @@ Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/
 
 0613 Eksport 904 pkt, kolizje pod wiaduktem w obu kierunkach i blokada importu E
 Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+0613 Szew S 11 dróg bez FAIL, punkty QA wiaduktu i zamknięć
+Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-114-121
