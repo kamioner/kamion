@@ -8100,3 +8100,6 @@ Następnie uruchom pwsh artifacts/codex-odbior-g36-g38-s25/run.ps1
 
 G36–38 Win64 compile exit 0 
 Następnie uruchom pwsh artifacts/codex-odbior-g36-g38-s25/run.ps1 -from 1
+
+G36–38 Win64 przed-clear exit 0 PNG 59
+Następnie uruchom pwsh artifacts/codex-odbior-g36-g38-s25/run.ps1 -from 2
