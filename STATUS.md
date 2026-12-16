@@ -8047,3 +8047,8 @@ Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-1001 · Budżety 77/77, raport artifacts/g33-b1001-s25/WYNIKI.md. Unity UNVERIFIED.
 Następnie lider w zbiorczym odbiorze D107 po zajęciu slotu uruchamia `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
+
+G34 · Z BACKLOG-S29 wybrano 18 kart offline D107, w tym dwie próby regresji AI.
+Następnie sprawdź ścieżki poleceniem `Select-String '^- ' artifacts/codex-game-triage34-s25/zadania/*.md | Group-Object Line | Where-Object Count -gt 1`.
+G34 · 68 unikalnych ścieżek, 0 trafień w 85 kartach, GIS 77/77. Raport i kolejność w WYNIKI.md.
+Następnie lider otwiera indeks poleceniem `Get-Content artifacts/codex-game-triage34-s25/WYNIKI.md -Encoding utf8` i zleca karty zgodnie z D107.
