@@ -77,6 +77,11 @@ Wolne przed (B) C 225541242880, D 173002858496, E 239509733376. Rozmiary logiczn
 - codex-g17-osie-s25 767535632
 - bialystok-bacieczki-polnoc 730802696
 - regen-wave-s24 718573892
-- D:\kamion-archive (tylko pomiar) 0
-- D:\kamion-backup (tylko pomiar) 0
+- D:\kamion-archive brak katalogu
+- D:\kamion-backup brak katalogu
 Logi cli-try ponad 50 MiB: 0
+## Usunięte przez rmwt po DryRun, exit=0 i is-ancestor main (B)
+- C codex-disk-cleanup15-s25 5703641561 B, kopie lokalnych zmian w saved po SHA-256 (1 plików)
+- C codex-g27-kat-s25 5721162600 B, kopie lokalnych zmian w saved po SHA-256 (11 plików)
+- C codex-g27-zjazdy-s25 5721130948 B, kopie lokalnych zmian w saved po SHA-256 (11 plików)
+- C codex-podlasie-produkty-s25 5519995117 B, kopie lokalnych zmian w saved po SHA-256 (0 plików)
