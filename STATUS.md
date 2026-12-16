@@ -7917,3 +7917,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 AI-14 | GIS 77/77, PHONE_RUN nieobecny.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-14-s25
+
+AI-14 | Win64 4/4 Passed seed 10314, całość 626/705 Passed, 34 Failed poza AI-14, 3 Inconclusive, 42 Skipped. Slot zwolniony. 11 obcych .meta nieśledzonych.
+Dalej dla lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-traffic-14-s25\WYNIKI.md', 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-traffic-14-s25\Failed.txt'
