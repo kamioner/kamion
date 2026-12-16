@@ -8073,3 +8073,15 @@ Następnie: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 
 G32–33: PlayMode 683 PASS 1 FAIL HornRattle 1 nierozstrzygnięty WorldC 42 pominięte
 Następnie: git merge main
+### B-1011 — próba bazowa
+.NET zwrócił A i B, bez informacji o rampie. C pozostała dostępna.
+Następnie po dodaniu modelu: Copy-Item game/Assets/_Project/Gameplay/RampWithdrawal.cs artifacts/g34-b1011-s25/proba/
+
+B-1011 — model i NUnit gotowe. Próba .NET PASS, 1/2 zbieżności, 9 par stanów i brak mapowania.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-1011 — 77 testów budżetowych PASS. Raport lokalny, Unity UNVERIFIED do odbioru D107.
+Następnie dla lidera: Get-Content artifacts/g34-b1011-s25/WYNIKI.md
+
+G32–33: merge main z traffic-20 i B940 B941
+Następnie: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
