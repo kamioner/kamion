@@ -5,7 +5,7 @@
         }
         IEnumerator Start(){
             var args=Environment.GetCommandLineArgs();int arg=Array.IndexOf(args,"-tileLab");
-            output=args[arg+1];bool baseline=!second;string prefix=Path.Combine(output,baseline?"before":"after");
+            output=args[arg+1];bool baseline=false;string prefix=Path.Combine(output,baseline?"before":"after");
             QualitySettings.SetQualityLevel(Array.IndexOf(QualitySettings.names,"High"));
             QualitySettings.vSyncCount=0;Application.targetFrameRate=-1;
             var cam=new GameObject("Camera").AddComponent<Camera>();cam.clearFlags=CameraClearFlags.SolidColor;cam.farClipPlane=3500;
@@ -51,8 +51,7 @@
 
             File.WriteAllLines(prefix+".csv",times);
 
-            if (baseline) { second=true; SceneManager.LoadScene(0); }
-            else Application.Quit();
+            Application.Quit();
         }
     }
 }

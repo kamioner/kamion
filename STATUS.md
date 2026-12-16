@@ -7894,3 +7894,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 D104 r3. Maska BDOT 897² R8 i ścianki wyspy. Kafel 1 940 119 B, zapas 59 881 B.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/tilelab/quality/check.py artifacts/codex-ktl-jakosc3-s25/verify
+
+D104 r3. Baza High 13,075 ms instances, 77 testów OK. Zachowane przed w baseline i before*. Oddzielny start po zmianach.
+Następnie: pwsh tools/tilelab/quality/quality.ps1
