@@ -190,3 +190,4 @@ Rozmiary logiczne w bajtach. Zabezpieczone pliki poza kontrolą wersji w saved, 
 - C codex-g27-zwezenie-s25 • 8029521434 B • kopie .meta 11
 - C codex-g16-raport-s25 • 8361541871 B • kopie .meta 11
 - C codex-g25-klawiatura-s25 • 8114810125 B • kopie .meta 11
+- C codex-g25-ostrzezenia-s25 • 8023927308 B • kopie .meta 11
