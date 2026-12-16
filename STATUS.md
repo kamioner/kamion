@@ -7889,3 +7889,6 @@ Następny krok lidera — Get-Content artifacts/codex-game-triage28-s25/zadania/
 
 B-801 | B-516 testuje gotowy plan w PlayMode, brak zmiany celu GPS. Baza jest potomkiem 388013a18.
 Następny krok: git diff -- game/Assets/_Project/Gameplay/NavStreamFollower.cs game/Assets/_Project/World/Runtime/Streaming/RoutePrefetch.cs
+
+B-801 | GPS przekazuje zaakceptowany plan i RouteS. Ślad po rezerwacji i bramce retry. Bez zmian Ready.
+Następny krok: Get-Content game/Assets/_Project/Tests/EditMode/FullMapEtaTests.cs
