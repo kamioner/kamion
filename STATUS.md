@@ -7827,3 +7827,6 @@ Dalej pod heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -BuildTar
 
 B-626 | 624 PlayMode, 36 FAIL w tym dwie próby bez reakcji na KeyboardState. Zachowany XML i źródło. Obejrzane 8 PNG po. Powtórka na granicy UI Toolkit z KeyDown, nawigacją i KeyUp.
 Dalej pod heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+B-626 | UI Toolkit 2/2 PASS, PlayMode 546/624 PASS, 33 FAIL poza kartą. GIS 77/77. Raport i XML w artifacts/g25-klawiatura-s25. Routing KeyboardState do osobnej diagnostyki.
+Dalej dla lidera: Get-Content artifacts/g25-klawiatura-s25/WYNIKI.md
