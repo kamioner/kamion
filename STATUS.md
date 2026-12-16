@@ -7928,3 +7928,4 @@ Fala 30 · GIS 77/77. Po sprawdzeniu KTL-18 zamiana B-817 na B-842. 10 kart, 36 
 Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/WYNIKI.md
 
 114-099 ADR 0561 • staging artifacts/st z HEAD, 12/12 SHA i rozmiar OK. Dalej w stagingu & $wg -B tools/worldgen/build_region.py --region podlaskie-114-099 --offline-index
+114-099 • build_region offline OK, Z 166,34 m, 4 węzły / 3 krawędzie / 0 budynków. Dalej & $wg -B tools/worldgen/roads/build_world.py --region podlaskie-114-099 --check-route
