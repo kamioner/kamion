@@ -8031,3 +8031,5 @@ podlaskie-078-124 ADR 0631 — Region offline NMT 2025. Dalej Get-Content Data/R
 podlaskie-078-124 — GIS 7491,52 m, 219 obrysów, 4 punkty QA i 8 kamer. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-078-124 --check-route
 
 podlaskie-078-124 ADR 0631 — Trasa W-E i E-W 19 wezlow. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-078-124 --context --refresh-restrictions
+
+podlaskie-078-124 ADR 0631 — Swiat z ograniczeniami. Dalej wgpy.cmd scripts/export-route.py --region podlaskie-078-124
