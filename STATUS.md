@@ -7886,3 +7886,6 @@ S27 · fala 28 · 10 kart B-801–808, 813 i 815 z osobnymi testami. Audio w Pla
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 S27 · fala 28 · 40/40 różnych ścieżek, 77 testów GIS PASS w 105,40 s. WYNIKI.md zawiera kolejność i granice kontroli.
 Następny krok lidera — Get-Content artifacts/codex-game-triage28-s25/zadania/b802.md
+
+B-805 — Nav0168Tests i Wave18RouteBookmarkTests nie sprawdzają granicy grafów. Próba WORKING_VALUE przed zmianą 1,1,0,1. Dwa identyczne skręty w kolejce dały 1 klip.
+Następny krok po dodaniu obsługi ID i wizyty — dotnet run --project artifacts/codex-g28-b805-s25/probe.csproj -p:DefineConstants=AFTER
