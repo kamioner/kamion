@@ -8006,3 +8006,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\c
 
 tile-podlaskie-108-114-s25 — QA GIS i sześć porównań orto–GLB
 Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-108-114-s25/measure.log
+
+tile-podlaskie-108-114-s25 — ADR 0615, kontrola sześciu obrysów i osi
+Następnie: Get-FileHash Data/Regions/podlaskie-108-114/generated/world_manifest.json
