@@ -7936,3 +7936,5 @@ podlaskie-105-098 ADR 0549 — Region offline OK. Dalej `Get-Content Data/Region
 podlaskie-105-098 ADR 0549 — DK65 W-N i N-W check-route OK. Dalej `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-105-098 --context --refresh-restrictions`
 
 podlaskie-105-098 ADR 0549 — Budowa i eksport DK65. Dalej `wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+podlaskie-105-098 ADR 0549 — Budżety 75 OK 2 pominięte, szwy W N bez FAIL. Dalej `wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-105-098`
