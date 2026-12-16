@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <UseSharedCompilation>false</UseSharedCompilation>
+    <Gameplay>../../../game/Assets/_Project/Gameplay</Gameplay>
+  </PropertyGroup>
+  <ItemGroup>
+    <Source Include="$(Gameplay)/TripNetSummary.cs;$(Gameplay)/ClientRateLeaders.cs" />
+  </ItemGroup>
+  <Target Name="CopyGameplay" BeforeTargets="BeforeBuild">
+    <Copy SourceFiles="@(Source)" DestinationFolder="$(IntermediateOutputPath)" />
+    <ItemGroup>
+      <Compile Include="@(Source->'$(IntermediateOutputPath)%(Filename)%(Extension)')" />
+    </ItemGroup>
+  </Target>
+</Project>
