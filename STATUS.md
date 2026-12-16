@@ -7938,3 +7938,6 @@ Następnie: Get-Content Data/Regions/podlaskie-109-099/roads.graph.json
 
 podlaskie-109-099 • DK65 W-E i pięć kamer na osiach, orto i graf sprawdzone
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-109-099-s25
+
+podlaskie-109-099 • ADR 0554, 7 przecięć, przystanek 10903504380, brama poza polem
+Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-109-099-s25/slot.log -Tail 1
