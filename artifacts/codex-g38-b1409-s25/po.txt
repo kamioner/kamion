@@ -1,0 +1,8 @@
+WORKING_VALUE capacity=50 current=40 request=20 reserve=5 price=6.12345 PLN/l
+route=42 baseline (added,final)=(10, 50) (added,PLN)=(10, 61.23450)
+after detour=3 deficit=0 covered=True
+route=45 baseline (added,final)=(10, 50) (added,PLN)=(10, 61.23450)
+after detour=0 deficit=0 covered=True
+route=46 baseline (added,final)=(10, 50) (added,PLN)=(10, 61.23450)
+after detour=0 deficit=1 covered=False
+PASS baseline, balance, full tank, missing price, precision, ties, unchanged input, invalid inputs
