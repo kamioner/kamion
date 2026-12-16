@@ -7936,3 +7936,5 @@ tile-podlaskie-103-098-s25 — DK65 W-E i sześć kamer. Dalej: & 'C:/Users/matm
 tile-podlaskie-103-098-s25 — świat High Low i eksport DK65. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py
 
 tile-podlaskie-103-098-s25 — QA 75 zaliczonych 2 pominięte, szwy W S N bez FAIL, E oczekuje. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-103-098,podlaskie-104-098
+
+tile-podlaskie-103-098-s25 — ADR 0547, magazyn 265 plików SHA, Win64 oczekuje. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-103-098,podlaskie-104-098
