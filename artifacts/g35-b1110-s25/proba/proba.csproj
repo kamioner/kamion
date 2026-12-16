@@ -6,7 +6,7 @@
   </PropertyGroup>
   <Target Name="CopyGameplay" BeforeTargets="CoreCompile">
     <ItemGroup>
-      <Gameplay Include="../../../game/Assets/_Project/Gameplay/RefuelVolume.cs;../../../game/Assets/_Project/Gameplay/FuelQuote.cs;../../../game/Assets/_Project/Gameplay/QuoteArchive.cs;../../../game/Assets/_Project/Gameplay/QuoteAvailability.cs" />
+      <Gameplay Include="../../../game/Assets/_Project/Gameplay/RefuelVolume.cs;../../../game/Assets/_Project/Gameplay/FuelQuote.cs;../../../game/Assets/_Project/Gameplay/QuoteArchive.cs;../../../game/Assets/_Project/Gameplay/QuoteAvailability.cs;../../../game/Assets/_Project/Gameplay/QuoteCostDirection.cs" />
     </ItemGroup>
     <Copy SourceFiles="@(Gameplay)" DestinationFolder="$(IntermediateOutputPath)Gameplay">
       <Output TaskParameter="CopiedFiles" ItemName="Compile" />
