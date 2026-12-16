@@ -8043,3 +8043,5 @@ B-1010 · Próba bazowa WORKING_VALUE, S = 0/100/200/300 m, powrót do początku
 Następnie po dodaniu zakresu i asercji uruchom `dotnet run --project artifacts/g33-b1010-s25/probe`.
 B-1010 · SecondsBetween i 3 testy EditMode. Próba .NET 13/13, pętla 30 s, suma 37,199997 s przy całości 37,2 s.
 Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+B-1010 · GIS 77/77, dowody artifacts/g33-b1010-s25/WYNIKI.md. Unity UNVERIFIED (D107).
+Lider w zbiorczym odbiorze po zajęciu slotu — `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
