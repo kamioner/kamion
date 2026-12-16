@@ -8,8 +8,14 @@ Day D(int day, decimal change) => CompanyDaySeries.Project(day, 100m,
 
 void Check(int start, int count, decimal loss, string reason, params Day[] days)
 {
-    Console.WriteLine($"WORKING_VALUE start={start} [day:delta PLN] " +
+    Console.WriteLine($"WORKING_VALUE start={start} [day:delta PLN]" + (days.Length == 0 ? "" : " ") +
         string.Join(" ", days.Select(d => $"{d.SimulationDay}:{d.CalculatedClosingPln - d.OpeningPln}")));
+    var before = days.ToArray();
+    var result = CompanyLossRun.Calculate(days, start);
+    if (!before.SequenceEqual(days) || result.DayCount != count ||
+        result.LossPln != loss || result.Reason.ToString() != reason)
+        throw new Exception($"Unexpected result or mutation at {start}: {result.DayCount}, {result.LossPln}, {result.Reason}");
+    Console.WriteLine($"PASS days={result.DayCount} PLN={result.LossPln} reason={result.Reason} unchanged=true");
 }
 
 Check(3, 2, 6m, "Zero", D(0,-8), D(1,0), D(2,-4), D(3,-2));

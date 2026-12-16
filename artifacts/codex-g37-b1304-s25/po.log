@@ -1,0 +1,16 @@
+WORKING_VALUE start=3 [day:delta PLN] 0:-8 1:0 2:-4 3:-2
+PASS days=2 PLN=6 reason=Zero unchanged=true
+WORKING_VALUE start=2 [day:delta PLN] 3:-8 2:-0,01 1:2
+PASS days=1 PLN=0,01 reason=Profit unchanged=true
+WORKING_VALUE start=3 [day:delta PLN] 1:-8 3:-2
+PASS days=1 PLN=2 reason=Gap unchanged=true
+WORKING_VALUE start=2 [day:delta PLN] 1:-8 3:-2
+PASS days=0 PLN=0 reason=MissingDay unchanged=true
+WORKING_VALUE start=0 [day:delta PLN]
+PASS days=0 PLN=0 reason=MissingDay unchanged=true
+WORKING_VALUE start=1 [day:delta PLN] 1:-0,1 0:-0,2 1:1
+PASS days=2 PLN=0,3 reason=StartOfHistory unchanged=true
+WORKING_VALUE start=1 [day:delta PLN] 0:-8 1:0
+PASS days=0 PLN=0 reason=Zero unchanged=true
+WORKING_VALUE start=1 [day:delta PLN] 0:-8 1:1
+PASS days=0 PLN=0 reason=Profit unchanged=true
