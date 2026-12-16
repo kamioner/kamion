@@ -8006,3 +8006,6 @@ Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlask
 
 podlaskie-088-114 ADR 0618 — check-route S–E i E–S po 5 węzłów
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-088-114-s25
+
+podlaskie-088-114 ADR 0618 — Dodano opisy kamer po KeyError note, budżety 75 OK 2 pominięte
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-088-114-s25
