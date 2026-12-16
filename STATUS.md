@@ -8033,3 +8033,5 @@ podlaskie-078-124 — GIS 7491,52 m, 219 obrysów, 4 punkty QA i 8 kamer. Dalej 
 podlaskie-078-124 ADR 0631 — Trasa W-E i E-W 19 wezlow. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-078-124 --context --refresh-restrictions
 
 podlaskie-078-124 ADR 0631 — Swiat z ograniczeniami. Dalej wgpy.cmd scripts/export-route.py --region podlaskie-078-124
+
+podlaskie-078-124 ADR 0631 — Eksport trasy. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
