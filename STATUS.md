@@ -7942,3 +7942,4 @@ podlaskie-078-101 ADR 0585 GIS offline 8 węzłów 71 budynków. Dalej wgpy.cmd 
 podlaskie-078-101 ADR 0585 DK64 N-W i W-N OK, QA szwów. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-078-101 --context --refresh-restrictions
 podlaskie-078-101 ADR 0585 ADR i pomiar frontów na orto. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-078-101 --context --refresh-restrictions
 podlaskie-078-101 ADR 0585 World i eksport DK64, GIS 75 OK 2 pominięte. Dalej wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-078-101,podlaskie-079-101
+podlaskie-078-101 ADR 0585 Szew E 2 drogi bez błędów, 255 produktów z SHA, odbiór Win64 oczekuje. Dalej git diff --stat bf06e916a HEAD
