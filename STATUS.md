@@ -8000,3 +8000,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 tile-podlaskie-108-114-s25 — Świat i eksport W-E 1166 punktów
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
+
+tile-podlaskie-108-114-s25 — 75 testów OK, 2 pominięte, 0 przeszkód
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-108-114
