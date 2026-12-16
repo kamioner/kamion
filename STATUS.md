@@ -7848,3 +7848,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
 
 B-701 | GIS 77/77.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g26-plac-s25
+
+B-701 | EditMode 7/7, po dwóch odczytach 1 wpis. Pełny przebieg 2330 OK, 189 pominiętych, 1 błąd TrailerAxleSyncTests:225. Slot zwolniony.
+Dalej: Get-Content artifacts/g26-plac-s25/WYNIKI.md -Encoding utf8
