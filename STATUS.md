@@ -8075,3 +8075,5 @@ AI-25 D103 — brak obu źródeł AI-24 na gałęzi. Próba narożnika i PASS za
 Następny krok — git diff --check po dodaniu liczników i próby A/B.
 AI-25 — bufor klatek, czas i alokacje kroków, GC, odmowy, pamięć, CSV i progi AI. Brak danych puli blokuje ocenę.
 Następny krok — dotnet run --project artifacts/codex-traffic-25-s25/check po przygotowaniu kopii.
+AI-25 — testy A/B i bufora. .NET 10 kopia z CoreModule i atrapami dwóch atrybutów testowych, odmowy 0/2, ziarno 125.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
