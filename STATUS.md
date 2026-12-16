@@ -7870,3 +7870,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 AI-11 — 77 testów GIS przeszło w 122,25 s.
 Następnie po kontroli PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-11-s25
+
+AI-11 — PlayMode 3/3 PASS (10311), pełny zestaw 33/648 błędów poza Traffic. Slot zwolniony. 11 obcych .meta pozostawiono nieśledzonych.
+Następnie lider: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-traffic-11-s25\WYNIKI.md'
