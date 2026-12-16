@@ -8030,3 +8030,6 @@ Następnie wgpy.cmd tools/worldgen/ingest.py --region podlaskie-077-126
 
 ### podlaskie-077-126 ADR 0636 — Ingest zaakceptował indeks offline
 Następnie wgpy.cmd tools/worldgen/build_region.py --region podlaskie-077-126 --offline-index
+
+### podlaskie-077-126 ADR 0636 — Region offline NMT 2025
+Następnie Get-Content Data/Regions/podlaskie-077-126/roads.graph.json
