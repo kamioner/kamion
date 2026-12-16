@@ -7929,3 +7929,4 @@ Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/
 
 114-099 ADR 0561 • staging artifacts/st z HEAD, 12/12 SHA i rozmiar OK. Dalej w stagingu & $wg -B tools/worldgen/build_region.py --region podlaskie-114-099 --offline-index
 114-099 • build_region offline OK, Z 166,34 m, 4 węzły / 3 krawędzie / 0 budynków. Dalej & $wg -B tools/worldgen/roads/build_world.py --region podlaskie-114-099 --check-route
+114-099 • W–E oraz E–W po 3 węzły, 6 kamer. Dalej po Acquire heavy & $wg -B tools/worldgen/roads/build_world.py --region podlaskie-114-099 --context --refresh-restrictions
