@@ -7964,3 +7964,7 @@ Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-po
 
 podlaskie-082-101 — Magazyn 260 plików 503131235 B, zweryfikowane SHA-256, player oczekuje
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-082-101,podlaskie-082-100 --json artifacts/tile-podlaskie-082-101-s25/s.json --md artifacts/tile-podlaskie-082-101-s25/s.md
+
+### podlaskie-123-099 ADR 0596
+11 wejść zgodnych z SHA, prywatny staging.
+Dalej: $rid='podlaskie-123-099'; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-123-099
