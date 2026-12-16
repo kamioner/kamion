@@ -7940,3 +7940,6 @@ Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game
 
 tile-podlaskie-115-098-s25 ADR 0564, kontrola ścieżek, brak rastrów w raw
 Dalej — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-115-098 -CacheRoot artifacts/inputs -DetachDerived
+
+tile-podlaskie-115-098-s25 OSM 525721487, szwy N i E, punkty QA
+Dalej — wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-115-098 --check-route
