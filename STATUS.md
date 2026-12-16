@@ -7989,3 +7989,6 @@ Dalej: Get-Content Data/Regions/podlaskie-104-076/roads.graph.json
 
 podlaskie-104-076 • Trasa DK66 S–W i W–S, cztery punkty QA i cztery kamery
 Dalej: & C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-104-076 --context --refresh-restrictions
+
+podlaskie-104-076 • Świat i eksport 468 punktów, 936 m
+Dalej: & C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-104-076 --out artifacts/tile-podlaskie-104-076-s25/route_obstacles.json
