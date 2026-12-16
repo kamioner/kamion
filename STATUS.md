@@ -8034,3 +8034,4 @@ Kontrola zakończona. 40 różnych ścieżek, 0 trafień w 108 dokumentach, GIS 
 Następny krok lidera — `git diff --stat 25e300746 codex-game-triage32-s25`.
 B-938: makieta A/B/A na bazie 8d4fe8073. Dalej po PHONE_RUN i heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter B938Tests
 B-938: przed.xml 2 stare zakupy. SampleCompany izoluje wycenę i autoryzację, limit PLN w CanBuy. Dalej po PHONE_RUN i heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+B-938: model PASS 2→0, GIS 77 PASS, EditMode 1 błąd TrailerAxleSyncTests. Brak odbioru menu. Raport artifacts/g32-b938-s25/WYNIKI.md. Lider: rg "PrepareFuel|new TruckModel" game/Assets/_Project -g "*.cs"
