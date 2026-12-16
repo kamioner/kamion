@@ -7997,3 +7997,6 @@ Następny krok — `Get-Content game/Assets/_Project/Tests/EditMode/HornRattleTe
 
 B-912 dwa testy EditMode, także zmiana strony podczas przerwy po innym odgłosie.
 Następny krok — `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g31-b912-s25` po PHONE_RUN.
+
+B-912 GIS 77/77, B912Tests 2/2. EditMode 2444 zaliczone, 189 pominiętych, 1 awaria poza kartą (brak ContactShadowCaster, TrailerAxleSyncTests.cs:225). Slot zwolniony.
+Następny krok lidera — `git diff 14bedd13a codex-g31-b912-s25 -- game/Assets/_Project/Gameplay`
