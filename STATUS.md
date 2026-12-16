@@ -7935,3 +7935,6 @@ Dalej — C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools
 
 ### tile-podlaskie-104-098-s25 — region offline, kotwica NMT 151.53 m
 Dalej — Get-Content Data/Regions/podlaskie-104-098/roads.graph.json
+
+### tile-podlaskie-104-098-s25 — DK65 po 32 węzły w obu kierunkach, 4 kamery
+Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-098-s25
