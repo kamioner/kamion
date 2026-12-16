@@ -7930,3 +7930,6 @@ Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/
 ## podlaskie-107-099 ADR 0552
 Staging prywatny, 12 SHA OK, derived odpięty, generated nie istnieje.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-107-099
+
+podlaskie-107-099 build_region OK, 2346,152 m, biuro BDOT, DK65 po 4 węzły W-E i E-W, 6 kamer.
+Dalej pod heavy: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-107-099 --context --refresh-restrictions
