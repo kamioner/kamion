@@ -1,0 +1,11 @@
+WORKING_VALUE 20 L, 15 L, 4 PLN/L, (10,12), (0,9)
+BASE FuelQuote first purchase 5 L, 20 PLN; no route result
+REPLAY leg 2, remaining 8 L, shortfall 1 L, 20 PLN
+PASS StopBeforeSecond
+PASS FullTankExactRange
+PASS EqualRequestsKeepOrder
+PASS MissingPrice
+PASS UnroundedTotal
+PASS Empty
+PASS Unchanged
+PASS invalid inputs

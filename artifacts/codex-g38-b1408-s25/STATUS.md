@@ -2,3 +2,5 @@
 Dalej: Get-Content game/Assets/_Project/Gameplay/RefuelVolume.cs
 2. FuelPlanReplay zatrzymał się przed odcinkiem 2 z 8 l, brak 1 l, koszt 20 PLN (WORKING_VALUE).
 Dalej: dotnet run --project artifacts/codex-g38-b1408-s25/proba
+3. Próba .NET przeszła, dodano 7 testów EditMode bez uruchamiania Unity.
+Dalej: git diff --check febbc8e81
