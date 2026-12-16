@@ -7943,3 +7943,4 @@ WFS i 12 SHA zgodne w prywatnym artifacts/staging-podlaskie-113-117. Dalej w sta
 Graf 59/52, 138 budynków, kamery i trasa S19. Dalej pod heavy `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-113-117 --check-route`.
 ADR 0584, orto i BDOT porównane. Wstępny szew W 8 dróg, 0 FAIL. W kolejce heavy, dalej `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-113-117 --context --refresh-restrictions`.
 Oba check-route OK (W–N 2, N–W 3). Dalej pod heavy `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-113-117 --context --refresh-restrictions`.
+Świat i eksport OK, 77 testów OK. Dalej w stagingu `wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-113-117` i kontrola usługowych na N.
