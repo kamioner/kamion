@@ -1,0 +1,3460 @@
+{
+ "buildings": {
+  "balconies": 0,
+  "dock_facades": [],
+  "docks": 0,
+  "facade_signs": 4,
+  "frontage_props": [],
+  "frontages": 0,
+  "hall_wall_runoff_tris": {
+   "with_uv1": 376,
+   "without_uv1": 0
+  },
+  "house_canopies_under_eave_skipped": 7,
+  "house_roofs": {
+   "flat": 2,
+   "gable:lod1": 16,
+   "gable:lod1+multi": 15,
+   "hip:lod1": 3
+  },
+  "lod1_house_openings": 620,
+  "lod1_house_openings_fallback_mat": 3,
+  "lod1_house_openings_framed": 0,
+  "pavilion_fronts": 0,
+  "roof_masts": [],
+  "roofs_other": {},
+  "subtypes": {
+   "biurowiec": 4,
+   "dom": 36,
+   "gospodarczy": 37,
+   "hala": 1
+  },
+  "typologies": {
+   "hall": 1,
+   "house": 36,
+   "office": 4,
+   "shed": 37
+  },
+  "wooden_houses": {
+   "board_tris_lod0": 0,
+   "boarding_runs": 0,
+   "longest_run_m": 0.0,
+   "runs_over_tile": 0
+  }
+ },
+ "cycleways": {
+  "bdot_replaced": [],
+  "built": 0,
+  "by_kind": {
+   "ddr": 0,
+   "segregated": 0
+  },
+  "length_m": 0,
+  "overrides_applied": [],
+  "overrides_stale": [],
+  "planned_m2": 0,
+  "skipped": {
+   "override": 0,
+   "shared": 0,
+   "unpaved": 0
+  },
+  "ways": 0
+ },
+ "field_bales": {
+  "edge": 2,
+  "enabled": true,
+  "row": 43,
+  "silage": 1,
+  "straw": 44
+ },
+ "furniture": {
+  "bridge_median_lamps": {
+   "placed": 0,
+   "removed": 0
+  },
+  "built_up": {
+   "advance": [],
+   "advance_dropped": [],
+   "boundaries": [],
+   "classification": "ADR 0279 D33: D-42..D-43 (OSM, else BDOT10k rule); kerb not used",
+   "osm_boundary_nodes": 0,
+   "placed": {}
+  },
+  "bus_stop_wear_candidates": [],
+  "crossing_signs": 0,
+  "depot_yards": {
+   "applied": [],
+   "stale": []
+  },
+  "direction_boards": 0,
+  "embankment_check": {
+   "ground": "NMT (decks removed) at the profile end + 5 / 7 / 9 m",
+   "max_drop_m": 0.0,
+   "p95_drop_m": 0.0,
+   "runs": [],
+   "rural_sides": 0,
+   "threshold_m": 2.0
+  },
+  "fences": {
+   "concrete_m": 0,
+   "panel_m": 0,
+   "retaining_m": 0,
+   "retaining_on_ramp_wall_m": 0
+  },
+  "frontage_cars": {
+   "placed": 0,
+   "skipped": 0
+  },
+  "gate3_landmarks": {
+   "signs": [],
+   "stale": []
+  },
+  "gates": {
+   "applied": [],
+   "closure_lines": [],
+   "replaced_osm": 0,
+   "stale": []
+  },
+  "guardrail_runs": [],
+  "guardrails_m": {
+   "approach": 0,
+   "authored": 0,
+   "authored_deck_joins": 0,
+   "bridge": 0,
+   "embankment": 0,
+   "median": 0,
+   "no_guardrail": 0,
+   "pavement_cut_segments": 0,
+   "pier": 0,
+   "structure": 0
+  },
+  "guardrails_pier": {
+   "built_m": 0.0,
+   "gap_m": 4.5,
+   "piers": 0,
+   "runs": []
+  },
+  "guide_posts_u1a": {
+   "left": 0,
+   "right": 0,
+   "skipped": {
+    "built_up": 0,
+    "class": 45,
+    "kerb_or_bridge": 0,
+    "prop": 0,
+    "rail": 0
+   }
+  },
+  "junction_signs": {},
+  "lamps": {
+   "by_family": {
+    "lamp_8m": 52,
+    "lamp_old_concrete_9m": 68,
+    "lamp_old_steel_8m": 24
+   },
+   "osm": 0,
+   "osm_overridden": 0,
+   "rule": 144,
+   "support_adjustments": []
+  },
+  "lamps_on_narrow_islands": {
+   "items": [],
+   "moved": 0,
+   "radius_m": 1.0,
+   "removed": 0
+  },
+  "landmarks": {
+   "gantries": [],
+   "landmarks": [],
+   "stale": []
+  },
+  "life": {
+   "bins": 0,
+   "bus_stop_oil": {
+    "applied": [],
+    "rejected": []
+   },
+   "cones": 0,
+   "containers": 0,
+   "coupled": 0,
+   "dock_trailers": 0,
+   "pallets": 0,
+   "parking": {
+    "bays": 0,
+    "body_share": {},
+    "cars": 0,
+    "oil_stains": 0,
+    "reversed_share": 0.0,
+    "vans": 0
+   },
+   "skips": 0,
+   "solo_tractors": 0,
+   "stall_lines": 0,
+   "start_view_vehicles_skipped": 0,
+   "tyre_scrub_shapes": {},
+   "tyre_scrub_tracks": 0,
+   "yard_drains": 0,
+   "yard_trailers": 0
+  },
+  "limit_signs": {
+   "placed": {},
+   "rule": "ADR 0307: B-16 / B-18 15 m before a bridge / tunnel with maxheight / maxweight in roads.graph.json",
+   "structures": []
+  },
+  "low_props_vis_ground": true,
+  "megascans": {
+   "added_drainage_triangles": 26,
+   "added_props": 152,
+   "available": [
+    "birch-tree-trunk",
+    "boxwood",
+    "elderberry",
+    "granite-rock",
+    "grass-clumps",
+    "linden-branch",
+    "metal-manhole-cover",
+    "modular-curb",
+    "round-drain-cover",
+    "silver-birch-bark",
+    "small-granite-rock",
+    "square-rusty-drain",
+    "street-curbs",
+    "trash-bag-pack",
+    "wild-grass"
+   ],
+   "drainage_atlas": true,
+   "drainage_replacements": 244,
+   "drainage_source_counts": {
+    "metal-manhole-cover": 13,
+    "round-drain-cover": 128,
+    "square-rusty-drain": 116
+   },
+   "gully_replacements": 244,
+   "manholes": 13,
+   "placed_source_count": 8,
+   "placed_source_counts": {
+    "elderberry": 36,
+    "granite-rock": 9,
+    "grass-clumps": 67,
+    "metal-manhole-cover": 13,
+    "round-drain-cover": 128,
+    "small-granite-rock": 17,
+    "square-rusty-drain": 116,
+    "wild-grass": 23
+   },
+   "placed_sources": [
+    "elderberry",
+    "granite-rock",
+    "grass-clumps",
+    "metal-manhole-cover",
+    "round-drain-cover",
+    "small-granite-rock",
+    "square-rusty-drain",
+    "wild-grass"
+   ],
+   "placement_status": "WORKING_VALUE",
+   "props": {
+    "elderberry": 36,
+    "granite-rock": 9,
+    "grass-clumps": 67,
+    "small-granite-rock": 17,
+    "wild-grass": 23
+   },
+   "region_prop_cap_WORKING_VALUE": 320,
+   "yard_drain_replacements": 0
+  },
+  "noise_barriers": {
+   "cut_on_deck_carriageway_m": 0.0,
+   "m_by_source": {
+    "bdot": 0,
+    "osm": 0,
+    "override": 0
+   },
+   "m_by_style": {},
+   "on_screened_deck_m": 0.0,
+   "signs_moved_off_wall": [],
+   "style_rule_m": {},
+   "zones_stale": []
+  },
+  "noise_barriers_m": 0,
+  "osm_signs": {
+   "give_way_stop": 0,
+   "placed": {},
+   "skipped_far": 0,
+   "unknown": {}
+  },
+  "points": {},
+  "pole_footing_steps": {
+   "count": 18,
+   "max_m": 0.112,
+   "worst": [
+    {
+     "e": 712.9,
+     "n": -131.9,
+     "p": "lamp_old_steel_8m",
+     "step_m": 0.112
+    },
+    {
+     "e": 843.5,
+     "n": -392.5,
+     "p": "lamp_8m",
+     "step_m": 0.111
+    },
+    {
+     "e": 708.8,
+     "n": -163.6,
+     "p": "lamp_old_steel_8m",
+     "step_m": 0.107
+    },
+    {
+     "e": 817.8,
+     "n": -377.1,
+     "p": "lamp_8m",
+     "step_m": 0.101
+    },
+    {
+     "e": 895.0,
+     "n": -423.3,
+     "p": "lamp_8m",
+     "step_m": 0.092
+    },
+    {
+     "e": 990.6,
+     "n": -496.8,
+     "p": "lamp_8m",
+     "step_m": 0.088
+    },
+    {
+     "e": 744.5,
+     "n": -257.8,
+     "p": "lamp_8m",
+     "step_m": 0.077
+    },
+    {
+     "e": 1004.3,
+     "n": -523.4,
+     "p": "lamp_8m",
+     "step_m": 0.068
+    },
+    {
+     "e": 793.0,
+     "n": -361.5,
+     "p": "lamp_8m",
+     "step_m": 0.068
+    },
+    {
+     "e": 753.7,
+     "n": -286.9,
+     "p": "lamp_8m",
+     "step_m": 0.065
+    },
+    {
+     "e": 971.0,
+     "n": -472.8,
+     "p": "lamp_8m",
+     "step_m": 0.064
+    },
+    {
+     "e": 771.6,
+     "n": -341.0,
+     "p": "lamp_8m",
+     "step_m": 0.063
+    },
+    {
+     "e": 858.0,
+     "n": -58.8,
+     "p": "lamp_8m",
+     "step_m": 0.063
+    },
+    {
+     "e": -295.5,
+     "n": -900.4,
+     "p": "lamp_8m",
+     "step_m": 0.062
+    },
+    {
+     "e": -298.5,
+     "n": -960.3,
+     "p": "lamp_8m",
+     "step_m": 0.06
+    },
+    {
+     "e": 869.3,
+     "n": -407.9,
+     "p": "lamp_8m",
+     "step_m": 0.059
+    },
+    {
+     "e": 920.8,
+     "n": -438.7,
+     "p": "lamp_8m",
+     "step_m": 0.057
+    },
+    {
+     "e": -258.4,
+     "n": -156.8,
+     "p": "lamp_old_steel_8m",
+     "step_m": 0.056
+    }
+   ]
+  },
+  "poles_reseated": 0,
+  "poles_under_decks": {
+   "items": [],
+   "removed": 0
+  },
+  "power_lines": 2,
+  "power_supports_added": 17,
+  "props_off_carriageway": {
+   "moved": 0,
+   "removed": [],
+   "still_on_road": 0
+  },
+  "props_on_level_carriageway": {
+   "items": [],
+   "removed": 0
+  },
+  "roundabout_signs": {
+   "c9_islands": 0,
+   "diagram_at": [],
+   "diagrams": 0,
+   "diagrams_replaced": [],
+   "exit_boards": 0,
+   "moved_before_barrier": 0
+  },
+  "route_checks": [],
+  "route_signs": [],
+  "signal_approaches": 0,
+  "speed_signs": 0,
+  "wire_max_seg_m": 4.946,
+  "wire_max_turn_deg": 1.72,
+  "yard_wear": {
+   "applied": [],
+   "asphalt_patch_uv": {
+    "invalid_uv": 0,
+    "normalised": 34
+   },
+   "stale": [],
+   "traffic_oil_parts": 2
+  }
+ },
+ "garden_canopies": {
+  "added_instances": 0,
+  "capped": 0,
+  "instances": 13,
+  "list": [],
+  "source": "G7 # 12 ceilings (research/g7-street-greenery/README.md)",
+  "widened": 0
+ },
+ "garden_fronts": {
+  "front_m": 438.0,
+  "heights_m": [
+   2.76,
+   2.6,
+   1.2,
+   3.34,
+   3.02,
+   3.5,
+   1.24,
+   2.41,
+   2.41,
+   3.36,
+   2.91,
+   1.24,
+   1.49
+  ],
+  "list": [
+   {
+    "front_m": 14.8,
+    "h_m": 2.76,
+    "habit": "untrimmed",
+    "kind": "thuja",
+    "m": 14.1,
+    "plot": "bdot:97ef3a46-3578-11ef-9018-480fcf3c9bd7",
+    "w_m": 1.09
+   },
+   {
+    "front_m": 16.2,
+    "h_m": 2.6,
+    "habit": "clipped",
+    "kind": "thuja",
+    "m": 15.3,
+    "plot": "bdot:98095216-3578-11ef-ae41-480fcf3c9bd7",
+    "w_m": 0.93
+   },
+   {
+    "front_m": 17.9,
+    "h_m": 1.2,
+    "kind": "broadleaf",
+    "m": 17.0,
+    "plot": "bdot:9817a9e9-3578-11ef-88d4-480fcf3c9bd7",
+    "w_m": 0.76
+   },
+   {
+    "front_m": 17.0,
+    "h_m": 3.34,
+    "habit": "clipped",
+    "kind": "thuja",
+    "m": 16.1,
+    "plot": "bdot:9817a9eb-3578-11ef-bc8f-480fcf3c9bd7",
+    "w_m": 1.18
+   },
+   {
+    "front_m": 18.9,
+    "h_m": 0.0,
+    "kind": "low",
+    "m": 8.6,
+    "plot": "bdot:9817a9ed-3578-11ef-8f01-480fcf3c9bd7",
+    "w_m": 0.9
+   },
+   {
+    "front_m": 22.9,
+    "h_m": 3.02,
+    "habit": "clipped",
+    "kind": "thuja",
+    "m": 22.0,
+    "plot": "bdot:982146ce-3578-11ef-b987-480fcf3c9bd7",
+    "w_m": 1.0
+   },
+   {
+    "front_m": 21.0,
+    "h_m": 3.5,
+    "habit": "untrimmed",
+    "kind": "thuja",
+    "m": 20.1,
+    "plot": "bdot:99572edc-3578-11ef-aeef-480fcf3c9bd7",
+    "w_m": 1.02
+   },
+   {
+    "front_m": 24.2,
+    "h_m": 1.24,
+    "kind": "broadleaf",
+    "m": 23.3,
+    "plot": "bdot:9a185bef-3578-11ef-98cf-480fcf3c9bd7",
+    "w_m": 0.78
+   },
+   {
+    "front_m": 19.3,
+    "h_m": 0.0,
+    "kind": "low",
+    "m": 18.4,
+    "plot": "bdot:9a589922-3578-11ef-8c4a-480fcf3c9bd7",
+    "w_m": 0.9
+   },
+   {
+    "front_m": 17.1,
+    "h_m": 2.41,
+    "habit": "clipped",
+    "kind": "thuja",
+    "m": 16.4,
+    "plot": "bdot:9a7548e2-3578-11ef-96e2-480fcf3c9bd7",
+    "w_m": 1.08
+   },
+   {
+    "front_m": 21.3,
+    "h_m": 0.0,
+    "kind": "low",
+    "m": 20.4,
+    "plot": "bdot:9b2f4a1f-3578-11ef-8e2e-480fcf3c9bd7",
+    "w_m": 0.9
+   },
+   {
+    "front_m": 27.0,
+    "h_m": 0.0,
+    "kind": "low",
+    "m": 26.3,
+    "plot": "bdot:9b76b361-3578-11ef-8450-480fcf3c9bd7",
+    "w_m": 0.9
+   },
+   {
+    "front_m": 10.1,
+    "h_m": 2.41,
+    "habit": "clipped",
+    "kind": "thuja",
+    "m": 5.9,
+    "plot": "bdot:9b792459-3578-11ef-b049-480fcf3c9bd7",
+    "w_m": 1.05
+   },
+   {
+    "front_m": 22.9,
+    "h_m": 0.0,
+    "kind": "low",
+    "m": 22.0,
+    "plot": "bdot:9f543bc4-3578-11ef-9f5c-480fcf3c9bd7",
+    "w_m": 0.9
+   },
+   {
+    "front_m": 20.0,
+    "h_m": 0.0,
+    "kind": "low",
+    "m": 19.1,
+    "plot": "bdot:9f7cab3e-3578-11ef-8573-480fcf3c9bd7",
+    "w_m": 0.9
+   },
+   {
+    "front_m": 20.0,
+    "h_m": 3.36,
+    "habit": "untrimmed",
+    "kind": "thuja",
+    "m": 19.3,
+    "plot": "bdot:a9d32736-3578-11ef-afd2-480fcf3c9bd7",
+    "w_m": 0.81
+   },
+   {
+    "front_m": 21.5,
+    "h_m": 2.91,
+    "habit": "clipped",
+    "kind": "thuja",
+    "m": 20.6,
+    "plot": "bdot:a9d7e22c-3578-11ef-98d8-480fcf3c9bd7",
+    "w_m": 0.88
+   },
+   {
+    "front_m": 34.0,
+    "h_m": 0.0,
+    "kind": "low",
+    "m": 31.2,
+    "plot": "bdot:a9da5333-3578-11ef-a079-480fcf3c9bd7",
+    "w_m": 0.9
+   },
+   {
+    "front_m": 24.3,
+    "h_m": 1.24,
+    "kind": "broadleaf",
+    "m": 23.4,
+    "plot": "bdot:a9da533f-3578-11ef-9cc2-480fcf3c9bd7",
+    "w_m": 0.79
+   },
+   {
+    "front_m": 24.9,
+    "h_m": 0.0,
+    "kind": "low",
+    "m": 24.2,
+    "plot": "bdot:adb2f984-3578-11ef-8def-480fcf3c9bd7",
+    "w_m": 0.9
+   },
+   {
+    "front_m": 22.6,
+    "h_m": 1.49,
+    "kind": "broadleaf",
+    "m": 21.9,
+    "plot": "bdot:adb2f986-3578-11ef-a418-480fcf3c9bd7",
+    "w_m": 0.63
+   }
+  ],
+  "m": {
+   "broadleaf": 85.6,
+   "thuja": 149.8
+  },
+  "plots": {
+   "broadleaf": 4,
+   "low": 8,
+   "thuja": 9
+  },
+  "segments": 24,
+  "shrubs": 81,
+  "skipped": {},
+  "source": "research/g7-street-greenery/README.md (G7 # 15-21); positions are rule, not survey",
+  "tris_high": 4586,
+  "tris_low": 2262,
+  "widths_m": [
+   1.09,
+   0.93,
+   0.76,
+   1.18,
+   1.0,
+   1.02,
+   0.78,
+   1.08,
+   1.05,
+   0.81,
+   0.88,
+   0.79,
+   0.63
+  ]
+ },
+ "garden_plan": {
+  "broadleaf": 4,
+  "by_plot": {
+   "bdot:97ef3a46-3578-11ef-9018-480fcf3c9bd7": "thuja",
+   "bdot:98095214-3578-11ef-9cb0-480fcf3c9bd7": "none",
+   "bdot:98095216-3578-11ef-ae41-480fcf3c9bd7": "thuja",
+   "bdot:9817a9e9-3578-11ef-88d4-480fcf3c9bd7": "broadleaf",
+   "bdot:9817a9eb-3578-11ef-bc8f-480fcf3c9bd7": "thuja",
+   "bdot:9817a9ed-3578-11ef-8f01-480fcf3c9bd7": "low",
+   "bdot:982146ce-3578-11ef-b987-480fcf3c9bd7": "thuja",
+   "bdot:990146a2-3578-11ef-bfdc-480fcf3c9bd7": "none",
+   "bdot:99572edc-3578-11ef-aeef-480fcf3c9bd7": "thuja",
+   "bdot:99f6f12a-3578-11ef-8248-480fcf3c9bd7": "none",
+   "bdot:9a185bef-3578-11ef-98cf-480fcf3c9bd7": "broadleaf",
+   "bdot:9a185bf1-3578-11ef-b12a-480fcf3c9bd7": "none",
+   "bdot:9a21d1b8-3578-11ef-84c6-480fcf3c9bd7": "none",
+   "bdot:9a268cca-3578-11ef-8a81-480fcf3c9bd7": "none",
+   "bdot:9a589922-3578-11ef-8c4a-480fcf3c9bd7": "low",
+   "bdot:9a6bac04-3578-11ef-97ba-480fcf3c9bd7": "none",
+   "bdot:9a7548e2-3578-11ef-96e2-480fcf3c9bd7": "thuja",
+   "bdot:9ad235ee-3578-11ef-9a51-480fcf3c9bd7": "none",
+   "bdot:9b2cd92b-3578-11ef-b4bb-480fcf3c9bd7": "none",
+   "bdot:9b2f4a1f-3578-11ef-8e2e-480fcf3c9bd7": "low",
+   "bdot:9b76b361-3578-11ef-8450-480fcf3c9bd7": "low",
+   "bdot:9b792459-3578-11ef-b049-480fcf3c9bd7": "thuja",
+   "bdot:9f543bc4-3578-11ef-9f5c-480fcf3c9bd7": "low",
+   "bdot:9f7cab3e-3578-11ef-8573-480fcf3c9bd7": "low",
+   "bdot:a9ce6c46-3578-11ef-85be-480fcf3c9bd7": "none",
+   "bdot:a9d0b636-3578-11ef-a89a-480fcf3c9bd7": "none",
+   "bdot:a9d32736-3578-11ef-afd2-480fcf3c9bd7": "thuja",
+   "bdot:a9d7e22c-3578-11ef-98d8-480fcf3c9bd7": "thuja",
+   "bdot:a9da5333-3578-11ef-a079-480fcf3c9bd7": "low",
+   "bdot:a9da533f-3578-11ef-9cc2-480fcf3c9bd7": "broadleaf",
+   "bdot:ad5ac755-3578-11ef-a21f-480fcf3c9bd7": "none",
+   "bdot:adb2f984-3578-11ef-8def-480fcf3c9bd7": "low",
+   "bdot:adb2f986-3578-11ef-a418-480fcf3c9bd7": "broadleaf"
+  },
+  "low": 8,
+  "none": 12,
+  "plots": 33,
+  "plots_with_front": 33,
+  "source": "research/g7-street-greenery/README.md (G7 # 15-18)",
+  "thuja": 9
+ },
+ "garden_trees": {
+  "claimed_crowns": 0,
+  "conifers": [],
+  "conifers_converted": 0,
+  "library_instances": 0,
+  "list": [],
+  "moved_behind_fence": 0,
+  "skipped": {},
+  "small_full": {
+   "orchard": [
+    0,
+    0
+   ],
+   "young": [
+    0,
+    0
+   ]
+  },
+  "source": "crowns: GUGiK orthophoto 2024 (plot_canopy.json); habit / height: G7 # 6-7, 11-14",
+  "species": {},
+  "street_strip": 0,
+  "trees": 0,
+  "tris_high": 0,
+  "tris_low": 0
+ },
+ "hero_bridges": {
+  "applied": [],
+  "stale": []
+ },
+ "hero_buildings": {
+  "applied": [],
+  "stale": []
+ },
+ "hero_depots": {
+  "applied": [],
+  "stale": []
+ },
+ "mesh_budget": {
+  "frame_estimate": [
+   {
+    "by_category_high": {
+     "buildings": 6243,
+     "forest_hlod": 41997,
+     "furniture": 26341,
+     "props": 10163,
+     "roads": 37508,
+     "terrain": 946228,
+     "trees_lod1": 136,
+     "trees_lod2": 1740,
+     "water": 10582
+    },
+    "by_category_low": {
+     "buildings": 5129,
+     "forest_hlod": 3277,
+     "furniture": 0,
+     "props": 4390,
+     "roads": 37508,
+     "terrain": 241528,
+     "trees_lod2": 134,
+     "water": 0
+    },
+    "camera": "route_s0141",
+    "materials_high": 45,
+    "materials_low": 45,
+    "tris_high": 1080938,
+    "tris_low": 291966
+   },
+   {
+    "by_category_high": {
+     "buildings": 19380,
+     "forest_hlod": 52262,
+     "furniture": 25600,
+     "props": 17066,
+     "roads": 26707,
+     "terrain": 938440,
+     "trees_lod0": 348,
+     "trees_lod1": 2926,
+     "trees_lod2": 960,
+     "water": 36150
+    },
+    "by_category_low": {
+     "buildings": 4595,
+     "forest_hlod": 15002,
+     "furniture": 587,
+     "props": 4516,
+     "roads": 26707,
+     "terrain": 239596,
+     "trees_lod1": 272,
+     "trees_lod2": 114,
+     "water": 0
+    },
+    "camera": "route_s0422",
+    "materials_high": 41,
+    "materials_low": 41,
+    "tris_high": 1119839,
+    "tris_low": 291389
+   },
+   {
+    "by_category_high": {
+     "buildings": 24575,
+     "forest_hlod": 51279,
+     "furniture": 22710,
+     "props": 19053,
+     "roads": 21560,
+     "terrain": 929106,
+     "trees_lod0": 348,
+     "trees_lod1": 820,
+     "trees_lod2": 816,
+     "water": 25568
+    },
+    "by_category_low": {
+     "buildings": 4360,
+     "forest_hlod": 25316,
+     "furniture": 10879,
+     "props": 5858,
+     "roads": 21560,
+     "terrain": 237720,
+     "trees_lod1": 272,
+     "trees_lod2": 166,
+     "water": 0
+    },
+    "camera": "route_s0704",
+    "materials_high": 42,
+    "materials_low": 42,
+    "tris_high": 1095835,
+    "tris_low": 306131
+   },
+   {
+    "by_category_high": {
+     "buildings": 9525,
+     "forest_hlod": 23270,
+     "furniture": 8276,
+     "props": 9900,
+     "roads": 18622,
+     "terrain": 815628,
+     "trees_lod0": 2916,
+     "trees_lod1": 272,
+     "trees_lod2": 2432,
+     "water": 27872
+    },
+    "by_category_low": {
+     "buildings": 1950,
+     "forest_hlod": 16319,
+     "furniture": 3612,
+     "props": 3893,
+     "roads": 18622,
+     "terrain": 207200,
+     "trees_lod1": 688,
+     "trees_lod2": 144,
+     "water": 0
+    },
+    "camera": "route_s0986",
+    "materials_high": 41,
+    "materials_low": 41,
+    "tris_high": 918713,
+    "tris_low": 252428
+   },
+   {
+    "by_category_high": {
+     "buildings": 6504,
+     "forest_hlod": 23721,
+     "furniture": 4667,
+     "props": 8482,
+     "roads": 15915,
+     "terrain": 806315,
+     "trees_lod0": 348,
+     "trees_lod1": 3396,
+     "trees_lod2": 2858,
+     "water": 12776
+    },
+    "by_category_low": {
+     "buildings": 1372,
+     "forest_hlod": 23034,
+     "furniture": 2841,
+     "props": 4795,
+     "roads": 15915,
+     "terrain": 204370,
+     "trees_lod1": 272,
+     "trees_lod2": 200,
+     "water": 0
+    },
+    "camera": "route_s1267",
+    "materials_high": 41,
+    "materials_low": 41,
+    "tris_high": 884982,
+    "tris_low": 252799
+   },
+   {
+    "by_category_high": {
+     "buildings": 5602,
+     "forest_hlod": 11296,
+     "furniture": 3860,
+     "props": 11112,
+     "roads": 12618,
+     "terrain": 458104,
+     "trees_lod1": 42022,
+     "trees_lod2": 3678
+    },
+    "by_category_low": {
+     "buildings": 890,
+     "forest_hlod": 12072,
+     "furniture": 2895,
+     "props": 1826,
+     "roads": 12618,
+     "terrain": 116337,
+     "trees_lod2": 894
+    },
+    "camera": "route_s1549",
+    "materials_high": 39,
+    "materials_low": 39,
+    "tris_high": 548292,
+    "tris_low": 147532
+   },
+   {
+    "by_category_high": {
+     "buildings": 2312,
+     "forest_hlod": 6077,
+     "furniture": 803,
+     "props": 5954,
+     "roads": 8371,
+     "terrain": 534028,
+     "trees_lod0": 437400,
+     "trees_lod1": 419410,
+     "trees_lod2": 4872
+    },
+    "by_category_low": {
+     "buildings": 379,
+     "forest_hlod": 6889,
+     "furniture": 603,
+     "props": 3627,
+     "roads": 8371,
+     "terrain": 135272,
+     "trees_lod1": 112792,
+     "trees_lod2": 4000
+    },
+    "camera": "route_s1830",
+    "materials_high": 31,
+    "materials_low": 31,
+    "tris_high": 1419227,
+    "tris_low": 271933
+   },
+   {
+    "by_category_high": {
+     "buildings": 0,
+     "forest_hlod": 3412,
+     "furniture": 0,
+     "props": 9172,
+     "roads": 3439,
+     "terrain": 304563,
+     "trees_lod0": 495862,
+     "trees_lod1": 521020,
+     "trees_lod2": 3254
+    },
+    "by_category_low": {
+     "buildings": 0,
+     "forest_hlod": 3876,
+     "furniture": 0,
+     "props": 4566,
+     "roads": 3439,
+     "terrain": 76723,
+     "trees_lod1": 143980,
+     "trees_lod2": 3696
+    },
+    "camera": "route_s2112",
+    "materials_high": 6,
+    "materials_low": 6,
+    "tris_high": 1340722,
+    "tris_low": 236280
+   },
+   {
+    "by_category_high": {
+     "buildings": 5595,
+     "forest_hlod": 35018,
+     "furniture": 25681,
+     "props": 12558,
+     "roads": 40672,
+     "terrain": 666744,
+     "trees_lod2": 2126,
+     "water": 10582
+    },
+    "by_category_low": {
+     "buildings": 4981,
+     "forest_hlod": 1647,
+     "furniture": 0,
+     "props": 11301,
+     "roads": 40672,
+     "terrain": 171592,
+     "trees_lod2": 106,
+     "water": 0
+    },
+    "camera": "south_n",
+    "materials_high": 44,
+    "materials_low": 44,
+    "tris_high": 798976,
+    "tris_low": 230299
+   },
+   {
+    "by_category_high": {
+     "buildings": 24433,
+     "forest_hlod": 52177,
+     "furniture": 22067,
+     "props": 8362,
+     "roads": 21472,
+     "terrain": 895306,
+     "trees_lod1": 1450,
+     "trees_lod2": 762,
+     "water": 25568
+    },
+    "by_category_low": {
+     "buildings": 4209,
+     "forest_hlod": 28355,
+     "furniture": 10879,
+     "props": 2590,
+     "roads": 21472,
+     "terrain": 229016,
+     "trees_lod2": 158,
+     "water": 0
+    },
+    "camera": "cross_n",
+    "materials_high": 42,
+    "materials_low": 42,
+    "tris_high": 1051597,
+    "tris_low": 296679
+   },
+   {
+    "by_category_high": {
+     "buildings": 3421,
+     "forest_hlod": 4528,
+     "furniture": 1234,
+     "props": 5087,
+     "roads": 9622,
+     "terrain": 440362,
+     "trees_lod0": 186606,
+     "trees_lod1": 206156,
+     "trees_lod2": 3260
+    },
+    "by_category_low": {
+     "buildings": 542,
+     "forest_hlod": 5290,
+     "furniture": 1003,
+     "props": 1938,
+     "roads": 9622,
+     "terrain": 111106,
+     "trees_lod1": 47772,
+     "trees_lod2": 1752
+    },
+    "camera": "fork_e",
+    "materials_high": 34,
+    "materials_low": 34,
+    "tris_high": 860276,
+    "tris_low": 179025
+   },
+   {
+    "by_category_high": {
+     "buildings": 0,
+     "forest_hlod": 671,
+     "furniture": 0,
+     "roads": 0,
+     "terrain": 270336,
+     "trees_lod0": 4238,
+     "trees_lod1": 6870,
+     "trees_lod2": 428
+    },
+    "by_category_low": {
+     "buildings": 0,
+     "forest_hlod": 884,
+     "furniture": 0,
+     "roads": 0,
+     "terrain": 67584,
+     "trees_lod1": 1452,
+     "trees_lod2": 118
+    },
+    "camera": "edge-west",
+    "materials_high": 1,
+    "materials_low": 1,
+    "tris_high": 282543,
+    "tris_low": 70038
+   },
+   {
+    "by_category_high": {
+     "buildings": 0,
+     "forest_hlod": 3470,
+     "furniture": 0,
+     "props": 1559,
+     "roads": 3439,
+     "terrain": 304563,
+     "trees_lod0": 425244,
+     "trees_lod1": 440918,
+     "trees_lod2": 3326
+    },
+    "by_category_low": {
+     "buildings": 0,
+     "forest_hlod": 4227,
+     "furniture": 0,
+     "props": 770,
+     "roads": 3439,
+     "terrain": 76723,
+     "trees_lod1": 125388,
+     "trees_lod2": 2936
+    },
+    "camera": "edge-east",
+    "materials_high": 6,
+    "materials_low": 6,
+    "tris_high": 1182519,
+    "tris_low": 213483
+   },
+   {
+    "by_category_high": {
+     "buildings": 0,
+     "furniture": 0,
+     "props": 11452,
+     "roads": 2350,
+     "terrain": 270408,
+     "trees_lod2": 18
+    },
+    "by_category_low": {
+     "buildings": 0,
+     "furniture": 0,
+     "props": 526,
+     "roads": 2350,
+     "terrain": 67656,
+     "trees_lod2": 18
+    },
+    "camera": "edge-south",
+    "materials_high": 8,
+    "materials_low": 8,
+    "tris_high": 284228,
+    "tris_low": 70550
+   },
+   {
+    "by_category_high": {
+     "buildings": 0,
+     "forest_hlod": 2544,
+     "furniture": 290,
+     "props": 240,
+     "roads": 0,
+     "terrain": 270336,
+     "trees_lod1": 164706,
+     "trees_lod2": 2902
+    },
+    "by_category_low": {
+     "buildings": 0,
+     "forest_hlod": 3016,
+     "furniture": 290,
+     "props": 180,
+     "roads": 0,
+     "terrain": 67584,
+     "trees_lod2": 1856
+    },
+    "camera": "edge-north",
+    "materials_high": 2,
+    "materials_low": 2,
+    "tris_high": 441018,
+    "tris_low": 72926
+   }
+  ],
+  "lod_policy": {
+   "High": {
+    "bld": 700,
+    "forest_hlod_cull_m": 1000000000.0,
+    "forest_hlod_m": 120,
+    "furn": 1000000000.0,
+    "lod_bias": 1.5,
+    "terrain": [
+     [
+      330,
+      0
+     ],
+     [
+      600,
+      1
+     ],
+     [
+      1000000000.0,
+      2
+     ]
+    ],
+    "tree": [
+     [
+      35,
+      "tris_lod0"
+     ],
+     [
+      80,
+      "tris_lod1"
+     ],
+     [
+      1500,
+      "tris_lod2"
+     ]
+    ]
+   },
+   "Low": {
+    "bld": 0,
+    "forest_hlod_cull_m": 1000,
+    "forest_hlod_m": 70,
+    "furn": 400,
+    "lod_bias": 0.5,
+    "terrain": [
+     [
+      330,
+      1
+     ],
+     [
+      600,
+      2
+     ],
+     [
+      1000000000.0,
+      3
+     ]
+    ],
+    "tree": [
+     [
+      35,
+      "tris_lod1"
+     ],
+     [
+      400,
+      "tris_lod2"
+     ]
+    ]
+   }
+  },
+  "note": "frame estimate = chunks/instances within 1.6 km in a 120 deg wedge (everything within 200 m), no occlusion culling; forest HLOD cells beyond forest_hlod_m replace their trees; docs/06 par. 6 hypotheses: Low <= 400-600 k tris, High <= 1.5-2 M",
+  "per_chunk": [
+   {
+    "chunk": "0_0",
+    "instances": 4166,
+    "materials": 1,
+    "trees": 4166,
+    "tris_forest_hlod": 2744,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "0_1",
+    "instances": 4368,
+    "materials": 1,
+    "trees": 4368,
+    "tris_forest_hlod": 2686,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "0_2",
+    "instances": 4361,
+    "materials": 1,
+    "trees": 4361,
+    "tris_forest_hlod": 2702,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "0_3",
+    "instances": 4143,
+    "materials": 1,
+    "trees": 4143,
+    "tris_forest_hlod": 2626,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "0_4",
+    "instances": 999,
+    "materials": 1,
+    "trees": 999,
+    "tris_forest_hlod": 884,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "0_5",
+    "instances": 53,
+    "materials": 1,
+    "trees": 53,
+    "tris_forest_hlod": 0,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "0_6",
+    "instances": 37,
+    "materials": 1,
+    "trees": 37,
+    "tris_forest_hlod": 0,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "0_7",
+    "instances": 10,
+    "materials": 1,
+    "trees": 10,
+    "tris_forest_hlod": 0,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "1_0",
+    "instances": 3996,
+    "materials": 1,
+    "trees": 3996,
+    "tris_forest_hlod": 2556,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "1_1",
+    "instances": 4200,
+    "materials": 1,
+    "trees": 4200,
+    "tris_forest_hlod": 2560,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "1_2",
+    "instances": 3950,
+    "materials": 1,
+    "trees": 3950,
+    "tris_forest_hlod": 2449,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "1_3",
+    "instances": 2639,
+    "materials": 1,
+    "trees": 2639,
+    "tris_forest_hlod": 1846,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "1_4",
+    "instances": 749,
+    "materials": 1,
+    "trees": 745,
+    "tris_forest_hlod": 678,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "1_5",
+    "instances": 16,
+    "materials": 1,
+    "trees": 15,
+    "tris_forest_hlod": 0,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "1_6",
+    "instances": 32,
+    "materials": 1,
+    "trees": 32,
+    "tris_forest_hlod": 0,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "1_7",
+    "instances": 41,
+    "materials": 1,
+    "trees": 41,
+    "tris_forest_hlod": 0,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "2_0",
+    "instances": 3659,
+    "materials": 2,
+    "trees": 3657,
+    "tris_forest_hlod": 2401,
+    "tris_high_static": 135271,
+    "tris_low_static": 33895
+   },
+   {
+    "chunk": "2_1",
+    "instances": 3864,
+    "materials": 1,
+    "trees": 3864,
+    "tris_forest_hlod": 2511,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "2_2",
+    "instances": 1222,
+    "materials": 28,
+    "trees": 1217,
+    "tris_forest_hlod": 1038,
+    "tris_high_static": 138010,
+    "tris_low_static": 35730
+   },
+   {
+    "chunk": "2_3",
+    "instances": 61,
+    "materials": 37,
+    "trees": 35,
+    "tris_forest_hlod": 0,
+    "tris_high_static": 152549,
+    "tris_low_static": 44505
+   },
+   {
+    "chunk": "2_4",
+    "instances": 64,
+    "materials": 37,
+    "trees": 13,
+    "tris_forest_hlod": 0,
+    "tris_high_static": 172819,
+    "tris_low_static": 59263
+   },
+   {
+    "chunk": "2_5",
+    "instances": 32,
+    "materials": 10,
+    "trees": 10,
+    "tris_forest_hlod": 0,
+    "tris_high_static": 139326,
+    "tris_low_static": 37950
+   },
+   {
+    "chunk": "2_6",
+    "instances": 43,
+    "materials": 9,
+    "trees": 24,
+    "tris_forest_hlod": 0,
+    "tris_high_static": 137469,
+    "tris_low_static": 36093
+   },
+   {
+    "chunk": "2_7",
+    "instances": 26,
+    "materials": 8,
+    "trees": 7,
+    "tris_forest_hlod": 0,
+    "tris_high_static": 137590,
+    "tris_low_static": 36214
+   },
+   {
+    "chunk": "3_0",
+    "instances": 1480,
+    "materials": 2,
+    "trees": 1472,
+    "tris_forest_hlod": 1239,
+    "tris_high_static": 135458,
+    "tris_low_static": 34082
+   },
+   {
+    "chunk": "3_1",
+    "instances": 2184,
+    "materials": 2,
+    "trees": 2180,
+    "tris_forest_hlod": 1558,
+    "tris_high_static": 135459,
+    "tris_low_static": 34083
+   },
+   {
+    "chunk": "3_2",
+    "instances": 1945,
+    "materials": 22,
+    "trees": 1944,
+    "tris_forest_hlod": 1669,
+    "tris_high_static": 135847,
+    "tris_low_static": 34380
+   },
+   {
+    "chunk": "3_3",
+    "instances": 102,
+    "materials": 26,
+    "trees": 83,
+    "tris_forest_hlod": 74,
+    "tris_high_static": 139741,
+    "tris_low_static": 37862
+   },
+   {
+    "chunk": "3_4",
+    "instances": 49,
+    "materials": 33,
+    "trees": 39,
+    "tris_forest_hlod": 0,
+    "tris_high_static": 144777,
+    "tris_low_static": 38852
+   },
+   {
+    "chunk": "3_5",
+    "instances": 37,
+    "materials": 24,
+    "trees": 11,
+    "tris_forest_hlod": 0,
+    "tris_high_static": 139732,
+    "tris_low_static": 37691
+   },
+   {
+    "chunk": "3_6",
+    "instances": 28,
+    "materials": 1,
+    "trees": 24,
+    "tris_forest_hlod": 0,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "3_7",
+    "instances": 20,
+    "materials": 1,
+    "trees": 20,
+    "tris_forest_hlod": 0,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "4_0",
+    "instances": 3803,
+    "materials": 1,
+    "trees": 3803,
+    "tris_forest_hlod": 2550,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "4_1",
+    "instances": 3412,
+    "materials": 1,
+    "trees": 3412,
+    "tris_forest_hlod": 2117,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "4_2",
+    "instances": 4729,
+    "materials": 1,
+    "trees": 4729,
+    "tris_forest_hlod": 2588,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "4_3",
+    "instances": 995,
+    "materials": 1,
+    "trees": 995,
+    "tris_forest_hlod": 1007,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "4_4",
+    "instances": 25,
+    "materials": 26,
+    "trees": 22,
+    "tris_forest_hlod": 0,
+    "tris_high_static": 136966,
+    "tris_low_static": 34732
+   },
+   {
+    "chunk": "4_5",
+    "instances": 39,
+    "materials": 25,
+    "trees": 21,
+    "tris_forest_hlod": 0,
+    "tris_high_static": 138667,
+    "tris_low_static": 36743
+   },
+   {
+    "chunk": "4_6",
+    "instances": 39,
+    "materials": 1,
+    "trees": 32,
+    "tris_forest_hlod": 0,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "4_7",
+    "instances": 15,
+    "materials": 1,
+    "trees": 14,
+    "tris_forest_hlod": 0,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "5_0",
+    "instances": 1623,
+    "materials": 1,
+    "trees": 1623,
+    "tris_forest_hlod": 1320,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "5_1",
+    "instances": 913,
+    "materials": 1,
+    "trees": 913,
+    "tris_forest_hlod": 744,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "5_2",
+    "instances": 4410,
+    "materials": 1,
+    "trees": 4410,
+    "tris_forest_hlod": 2566,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "5_3",
+    "instances": 4309,
+    "materials": 1,
+    "trees": 4309,
+    "tris_forest_hlod": 2733,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "5_4",
+    "instances": 3059,
+    "materials": 31,
+    "trees": 3041,
+    "tris_forest_hlod": 1817,
+    "tris_high_static": 143876,
+    "tris_low_static": 40384
+   },
+   {
+    "chunk": "5_5",
+    "instances": 925,
+    "materials": 6,
+    "trees": 923,
+    "tris_forest_hlod": 960,
+    "tris_high_static": 135207,
+    "tris_low_static": 33831
+   },
+   {
+    "chunk": "5_6",
+    "instances": 48,
+    "materials": 1,
+    "trees": 48,
+    "tris_forest_hlod": 0,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "5_7",
+    "instances": 35,
+    "materials": 1,
+    "trees": 35,
+    "tris_forest_hlod": 0,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "6_0",
+    "instances": 892,
+    "materials": 14,
+    "trees": 884,
+    "tris_forest_hlod": 763,
+    "tris_high_static": 136672,
+    "tris_low_static": 34008
+   },
+   {
+    "chunk": "6_1",
+    "instances": 1577,
+    "materials": 1,
+    "trees": 1574,
+    "tris_forest_hlod": 1176,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "6_2",
+    "instances": 4915,
+    "materials": 1,
+    "trees": 4915,
+    "tris_forest_hlod": 2594,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "6_3",
+    "instances": 2566,
+    "materials": 11,
+    "trees": 2564,
+    "tris_forest_hlod": 1728,
+    "tris_high_static": 135380,
+    "tris_low_static": 33922
+   },
+   {
+    "chunk": "6_4",
+    "instances": 1318,
+    "materials": 31,
+    "trees": 1295,
+    "tris_forest_hlod": 762,
+    "tris_high_static": 142870,
+    "tris_low_static": 39361
+   },
+   {
+    "chunk": "6_5",
+    "instances": 2930,
+    "materials": 6,
+    "trees": 2923,
+    "tris_forest_hlod": 2078,
+    "tris_high_static": 136357,
+    "tris_low_static": 34981
+   },
+   {
+    "chunk": "6_6",
+    "instances": 17,
+    "materials": 1,
+    "trees": 17,
+    "tris_forest_hlod": 0,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "6_7",
+    "instances": 22,
+    "materials": 1,
+    "trees": 22,
+    "tris_forest_hlod": 0,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "7_0",
+    "instances": 21,
+    "materials": 1,
+    "trees": 21,
+    "tris_forest_hlod": 0,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "7_1",
+    "instances": 313,
+    "materials": 8,
+    "trees": 313,
+    "tris_forest_hlod": 388,
+    "tris_high_static": 135258,
+    "tris_low_static": 33802
+   },
+   {
+    "chunk": "7_2",
+    "instances": 1261,
+    "materials": 1,
+    "trees": 1261,
+    "tris_forest_hlod": 972,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   },
+   {
+    "chunk": "7_3",
+    "instances": 279,
+    "materials": 21,
+    "trees": 270,
+    "tris_forest_hlod": 193,
+    "tris_high_static": 137197,
+    "tris_low_static": 34957
+   },
+   {
+    "chunk": "7_4",
+    "instances": 4273,
+    "materials": 18,
+    "trees": 4258,
+    "tris_forest_hlod": 2337,
+    "tris_high_static": 138066,
+    "tris_low_static": 36577
+   },
+   {
+    "chunk": "7_5",
+    "instances": 5013,
+    "materials": 6,
+    "trees": 4992,
+    "tris_forest_hlod": 2476,
+    "tris_high_static": 138168,
+    "tris_low_static": 36792
+   },
+   {
+    "chunk": "7_6",
+    "instances": 2321,
+    "materials": 6,
+    "trees": 2317,
+    "tris_forest_hlod": 1545,
+    "tris_high_static": 136042,
+    "tris_low_static": 34666
+   },
+   {
+    "chunk": "7_7",
+    "instances": 1946,
+    "materials": 1,
+    "trees": 1946,
+    "tris_forest_hlod": 1511,
+    "tris_high_static": 135168,
+    "tris_low_static": 33792
+   }
+  ]
+ },
+ "osm_hedges": {
+  "gaps": 0,
+  "hedges": 0,
+  "m": 0.0,
+  "ways": 0
+ },
+ "paved_m2_by_material": {},
+ "paved_m2_by_source": {},
+ "pavements": {
+  "enabled": false
+ },
+ "plantings": {
+  "hedge_m2": 0.0,
+  "hedges": 0,
+  "islands": [],
+  "shrubs": 0,
+  "stale": [],
+  "tris": 0
+ },
+ "plots": {
+  "access": {
+   "moved": 0,
+   "removed": 1,
+   "removed_junction": 0,
+   "removed_no_carriageway": 1
+  },
+  "age": {
+   "new": 15,
+   "old": 3,
+   "prl": 15
+  },
+  "big_trees": 0,
+  "bins": 12,
+  "bushes": 0,
+  "canopy": false,
+  "crossing_kerb": {
+   "crossings": 0,
+   "dropped": 0,
+   "shortened": 0,
+   "skipped_bridge": 0,
+   "skipped_near_junction": 0,
+   "skipped_off_chain": 0
+  },
+  "crossing_kerb_drops": 0,
+  "drives": 23,
+  "fence_m": {
+   "bars": 176,
+   "boards_brown": 23,
+   "boards_rust": 18,
+   "brick_bars": 62,
+   "brick_boards": 33,
+   "brick_picket": 53,
+   "chainlink": 899,
+   "chainlink_galv": 527,
+   "concrete": 628,
+   "lamella": 435,
+   "panel_graphite": 64,
+   "picket_paint": 104,
+   "picket_raw": 16,
+   "picket_wood": 21,
+   "stone_bars": 20,
+   "stone_picket": 18,
+   "wall": 503
+  },
+  "fence_step_zone_hits": 0,
+  "fence_stubs_dropped": 1,
+  "flower_cards": 248,
+  "fruit_trees": 20,
+  "gates": 23,
+  "hedge_m": 0,
+  "inst_trees": 13,
+  "inst_trees_kept": 13,
+  "inst_trees_street": 0,
+  "instances": 0,
+  "kerb_drops": 23,
+  "list": [
+   {
+    "access": {
+     "chain": "c:w329587006:3364751782-1984497920",
+     "d_cw": 2.2,
+     "kerbed": true,
+     "q": [
+      459.97,
+      -217.6
+     ],
+     "walk": "curb_concrete"
+    },
+    "age": "new",
+    "c": [
+     449.6,
+     -197.6
+    ],
+    "door": [
+     [
+      449.9,
+      -202.43,
+      0.112,
+      -0.994
+     ]
+    ],
+    "front": "brick_bars",
+    "gate": {
+     "kind": "swing",
+     "m": [
+      459.72,
+      -215.41
+     ],
+     "n": [
+      0.112,
+      -0.994
+     ]
+    },
+    "id": "bdot:97ef3a46-3578-11ef-9018-480fcf3c9bd7",
+    "side": "chainlink",
+    "wicket": {
+     "m": [
+      457.11,
+      -215.7
+     ],
+     "n": [
+      0.112,
+      -0.994
+     ]
+    }
+   },
+   {
+    "access": {
+     "chain": "c:w329587006:3364751782-1984497920",
+     "d_cw": 2.81,
+     "kerbed": true,
+     "q": [
+      -59.42,
+      -284.97
+     ],
+     "walk": "curb_concrete"
+    },
+    "age": "new",
+    "c": [
+     -42.4,
+     -258.0
+    ],
+    "door": [
+     [
+      -36.18,
+      -268.51,
+      -0.117,
+      -0.993
+     ]
+    ],
+    "front": "lamella",
+    "gate": {
+     "kind": "slide",
+     "m": [
+      -59.09,
+      -282.18
+     ],
+     "n": [
+      -0.118,
+      -0.993
+     ]
+    },
+    "id": "bdot:98095214-3578-11ef-9cb0-480fcf3c9bd7",
+    "side": "wall",
+    "wicket": {
+     "m": [
+      -56.51,
+      -282.48
+     ],
+     "n": [
+      -0.118,
+      -0.993
+     ]
+    }
+   },
+   {
+    "access": {
+     "chain": "c:w1055087271:9695128545-1984497920",
+     "d_cw": 1.66,
+     "kerbed": true,
+     "q": [
+      -240.26,
+      259.01
+     ],
+     "walk": "curb_concrete"
+    },
+    "age": "new",
+    "c": [
+     -255.6,
+     251.3
+    ],
+    "door": [
+     [
+      -248.72,
+      251.51,
+      0.998,
+      -0.059
+     ]
+    ],
+    "front": "lamella",
+    "gate": {
+     "kind": "swing",
+     "m": [
+      -241.92,
+      259.1
+     ],
+     "n": [
+      0.998,
+      -0.06
+     ]
+    },
+    "id": "bdot:98095216-3578-11ef-ae41-480fcf3c9bd7",
+    "side": "lamella",
+    "wicket": {
+     "m": [
+      -242.06,
+      256.76
+     ],
+     "n": [
+      0.998,
+      -0.06
+     ]
+    }
+   },
+   {
+    "access": {
+     "chain": "c:w329586996:3364751786-3364751779",
+     "d_cw": 2.36,
+     "kerbed": true,
+     "q": [
+      -334.68,
+      -65.84
+     ],
+     "walk": "curb_concrete"
+    },
+    "age": "prl",
+    "c": [
+     -317.2,
+     -76.4
+    ],
+    "door": [],
+    "front": "picket_paint",
+    "gate": {
+     "kind": "slide",
+     "m": [
+      -332.32,
+      -65.98
+     ],
+     "n": [
+      -0.998,
+      0.06
+     ]
+    },
+    "id": "bdot:9817a9e9-3578-11ef-88d4-480fcf3c9bd7",
+    "side": "picket_paint",
+    "wicket": {
+     "m": [
+      -332.48,
+      -68.58
+     ],
+     "n": [
+      -0.998,
+      0.06
+     ]
+    }
+   },
+   {
+    "access": {
+     "chain": "c:w1055087271:9695128545-1984497920",
+     "d_cw": 2.95,
+     "kerbed": true,
+     "q": [
+      -261.78,
+      -96.96
+     ],
+     "walk": "curb_concrete"
+    },
+    "age": "prl",
+    "c": [
+     -282.3,
+     -105.5
+    ],
+    "door": [
+     [
+      -269.97,
+      -102.95,
+      1.0,
+      -0.028
+     ]
+    ],
+    "front": "panel_graphite",
+    "gate": {
+     "kind": "swing",
+     "m": [
+      -264.73,
+      -96.88
+     ],
+     "n": [
+      1.0,
+      -0.028
+     ]
+    },
+    "id": "bdot:9817a9eb-3578-11ef-bc8f-480fcf3c9bd7",
+    "side": "chainlink_galv",
+    "wicket": {
+     "m": [
+      -264.8,
+      -99.23
+     ],
+     "n": [
+      1.0,
+      -0.028
+     ]
+    }
+   },
+   {
+    "access": {
+     "chain": "c:w329586996:3364751786-3364751779",
+     "d_cw": 2.3,
+     "kerbed": true,
+     "q": [
+      -326.98,
+      19.58
+     ],
+     "walk": "curb_concrete"
+    },
+    "age": "prl",
+    "c": [
+     -312.7,
+     8.6
+    ],
+    "door": [
+     [
+      -321.7,
+      6.78,
+      -0.998,
+      0.056
+     ]
+    ],
+    "front": "brick_picket",
+    "gate": {
+     "kind": "swing",
+     "m": [
+      -324.68,
+      19.45
+     ],
+     "n": [
+      -0.998,
+      0.056
+     ]
+    },
+    "id": "bdot:9817a9ed-3578-11ef-8f01-480fcf3c9bd7",
+    "side": "chainlink_galv",
+    "wicket": {
+     "m": [
+      -324.83,
+      16.83
+     ],
+     "n": [
+      -0.998,
+      0.056
+     ]
+    }
+   },
+   {
+    "access": {
+     "chain": "c:w329586996:3364751786-3364751779",
+     "d_cw": 2.68,
+     "kerbed": true,
+     "q": [
+      -337.4,
+      -96.04
+     ],
+     "walk": "curb_concrete"
+    },
+    "age": "new",
+    "c": [
+     -320.2,
+     -109.6
+    ],
+    "door": [
+     [
+      -331.32,
+      -114.23,
+      -0.996,
+      0.087
+     ]
+    ],
+    "front": "wall",
+    "gate": {
+     "kind": "slide",
+     "m": [
+      -334.73,
+      -96.28
+     ],
+     "n": [
+      -0.996,
+      0.09
+     ]
+    },
+    "id": "bdot:982146ce-3578-11ef-b987-480fcf3c9bd7",
+    "side": "wall",
+    "wicket": {
+     "m": [
+      -334.96,
+      -98.87
+     ],
+     "n": [
+      -0.996,
+      0.09
+     ]
+    }
+   },
+   {
+    "access": null,
+    "age": "old",
+    "c": [
+     -184.5,
+     -231.2
+    ],
+    "door": [],
+    "front": "picket_raw",
+    "gate": null,
+    "id": "bdot:990146a2-3578-11ef-bfdc-480fcf3c9bd7",
+    "side": "chainlink_galv",
+    "wicket": {
+     "m": [
+      -192.29,
+      -256.46
+     ],
+     "n": [
+      -0.108,
+      -0.994
+     ]
+    }
+   },
+   {
+    "access": null,
+    "age": "prl",
+    "c": [
+     758.5,
+     -53.6
+    ],
+    "door": [
+     [
+      751.01,
+      -57.66,
+      -0.984,
+      0.176
+     ]
+    ],
+    "front": "boards_brown",
+    "gate": null,
+    "id": "bdot:99572edc-3578-11ef-aeef-480fcf3c9bd7",
+    "side": "concrete",
+    "wicket": {
+     "m": [
+      746.41,
+      -67.65
+     ],
+     "n": [
+      -0.176,
+      -0.984
+     ]
+    }
+   },
+   {
+    "access": {
+     "chain": "c:w329586996:3364751786-3364751779",
+     "d_cw": 2.59,
+     "kerbed": true,
+     "q": [
+      -352.66,
+      -198.69
+     ],
+     "walk": "curb_concrete"
+    },
+    "age": "new",
+    "c": [
+     -372.5,
+     -205.2
+    ],
+    "door": [
+     [
+      -366.11,
+      -206.72,
+      0.996,
+      -0.09
+     ]
+    ],
+    "front": "brick_boards",
+    "gate": {
+     "kind": "slide",
+     "m": [
+      -355.24,
+      -198.46
+     ],
+     "n": [
+      0.996,
+      -0.09
+     ]
+    },
+    "id": "bdot:99f6f12a-3578-11ef-8248-480fcf3c9bd7",
+    "side": "chainlink",
+    "wicket": {
+     "m": [
+      -355.5,
+      -201.33
+     ],
+     "n": [
+      0.996,
+      -0.09
+     ]
+    }
+   },
+   {
+    "access": {
+     "chain": "c:w1198562880:3364751781-3364751785",
+     "d_cw": 1.67,
+     "kerbed": true,
+     "q": [
+      -432.91,
+      -6.92
+     ],
+     "walk": "curb_concrete"
+    },
+    "age": "prl",
+    "c": [
+     -450.6,
+     -17.7
+    ],
+    "door": [
+     [
+      -444.08,
+      -19.83,
+      0.995,
+      -0.104
+     ]
+    ],
+    "front": "chainlink",
+    "gate": {
+     "kind": "slide",
+     "m": [
+      -434.57,
+      -6.74
+     ],
+     "n": [
+      0.994,
+      -0.107
+     ]
+    },
+    "id": "bdot:9a185bef-3578-11ef-98cf-480fcf3c9bd7",
+    "side": "chainlink",
+    "wicket": {
+     "m": [
+      -434.85,
+      -9.33
+     ],
+     "n": [
+      0.994,
+      -0.107
+     ]
+    }
+   },
+   {
+    "access": {
+     "chain": "c:w1198562880:3364751781-3364751785",
+     "d_cw": 2.78,
+     "kerbed": true,
+     "q": [
+      -428.33,
+      34.85
+     ],
+     "walk": "curb_concrete"
+    },
+    "age": "prl",
+    "c": [
+     -442.9,
+     46.3
+    ],
+    "door": [
+     [
+      -438.01,
+      46.22,
+      0.992,
+      -0.123
+     ]
+    ],
+    "front": "brick_boards",
+    "gate": {
+     "kind": "slide",
+     "m": [
+      -431.08,
+      35.19
+     ],
+     "n": [
+      0.992,
+      -0.123
+     ]
+    },
+    "id": "bdot:9a185bf1-3578-11ef-b12a-480fcf3c9bd7",
+    "side": "chainlink_galv",
+    "wicket": {
+     "m": [
+      -430.73,
+      38.05
+     ],
+     "n": [
+      0.992,
+      -0.123
+     ]
+    }
+   },
+   {
+    "access": null,
+    "age": "new",
+    "c": [
+     222.0,
+     -129.5
+    ],
+    "door": [
+     [
+      220.14,
+      -135.42,
+      -0.095,
+      -0.995
+     ]
+    ],
+    "front": "lamella",
+    "gate": null,
+    "id": "bdot:9a21d1b8-3578-11ef-84c6-480fcf3c9bd7",
+    "side": "wall",
+    "wicket": {
+     "m": [
+      228.78,
+      -144.18
+     ],
+     "n": [
+      -0.095,
+      -0.995
+     ]
+    }
+   },
+   {
+    "access": {
+     "chain": "c:w1198562880:3364751781-3364751785",
+     "d_cw": 1.66,
+     "kerbed": true,
+     "q": [
+      -418.04,
+      128.62
+     ],
+     "walk": "curb_concrete"
+    },
+    "age": "old",
+    "c": [
+     -433.5,
+     120.8
+    ],
+    "door": [
+     [
+      -427.91,
+      124.33,
+      0.993,
+      -0.114
+     ]
+    ],
+    "front": "boards_rust",
+    "gate": {
+     "kind": "swing",
+     "m": [
+      -419.69,
+      128.8
+     ],
+     "n": [
+      0.994,
+      -0.108
+     ]
+    },
+    "id": "bdot:9a268cca-3578-11ef-8a81-480fcf3c9bd7",
+    "side": "chainlink",
+    "wicket": {
+     "m": [
+      -419.95,
+      126.46
+     ],
+     "n": [
+      0.994,
+      -0.108
+     ]
+    }
+   },
+   {
+    "access": {
+     "chain": "c:w329586996:3364751786-3364751779",
+     "d_cw": 1.64,
+     "kerbed": true,
+     "q": [
+      -343.52,
+      -91.59
+     ],
+     "walk": "curb_concrete"
+    },
+    "age": "new",
+    "c": [
+     -358.7,
+     -80.0
+    ],
+    "door": [
+     [
+      -349.8,
+      -83.76,
+      0.996,
+      -0.089
+     ]
+    ],
+    "front": "bars",
+    "gate": {
+     "kind": "swing",
+     "m": [
+      -345.16,
+      -91.45
+     ],
+     "n": [
+      0.996,
+      -0.088
+     ]
+    },
+    "id": "bdot:9a589922-3578-11ef-8c4a-480fcf3c9bd7",
+    "side": "lamella",
+    "wicket": {
+     "m": [
+      -344.95,
+      -89.1
+     ],
+     "n": [
+      0.996,
+      -0.088
+     ]
+    }
+   },
+   {
+    "access": {
+     "chain": "c:w1055087271:9695128545-1984497920",
+     "d_cw": 1.69,
+     "kerbed": true,
+     "q": [
+      -260.65,
+      -180.97
+     ],
+     "walk": "curb_concrete"
+    },
+    "age": "prl",
+    "c": [
+     -241.0,
+     -190.1
+    ],
+    "door": [
+     [
+      -240.23,
+      -190.57,
+      -0.998,
+      0.056
+     ]
+    ],
+    "front": "bars",
+    "gate": {
+     "kind": "swing",
+     "m": [
+      -258.96,
+      -181.06
+     ],
+     "n": [
+      -0.998,
+      0.056
+     ]
+    },
+    "id": "bdot:9a6bac04-3578-11ef-97ba-480fcf3c9bd7",
+    "side": "bars",
+    "wicket": {
+     "m": [
+      -259.09,
+      -183.41
+     ],
+     "n": [
+      -0.998,
+      0.056
+     ]
+    }
+   },
+   {
+    "access": null,
+    "age": "prl",
+    "c": [
+     -41.1,
+     -93.7
+    ],
+    "door": [
+     [
+      -42.29,
+      -101.92,
+      -0.124,
+      -0.992
+     ]
+    ],
+    "front": "stone_picket",
+    "gate": null,
+    "id": "bdot:9a7548e2-3578-11ef-96e2-480fcf3c9bd7",
+    "side": "chainlink",
+    "wicket": {
+     "m": [
+      -50.65,
+      -108.03
+     ],
+     "n": [
+      -0.108,
+      -0.994
+     ]
+    }
+   },
+   {
+    "access": null,
+    "age": "old",
+    "c": [
+     -397.5,
+     140.2
+    ],
+    "door": [
+     [
+      -406.62,
+      135.54,
+      -0.088,
+      -0.996
+     ],
+     [
+      -401.13,
+      137.87,
+      -0.997,
+      0.083
+     ]
+    ],
+    "front": "chainlink",
+    "gate": null,
+    "id": "bdot:9ad235ee-3578-11ef-9a51-480fcf3c9bd7",
+    "side": "chainlink_galv",
+    "wicket": {
+     "m": [
+      -412.83,
+      146.51
+     ],
+     "n": [
+      -0.997,
+      0.083
+     ]
+    }
+   },
+   {
+    "access": {
+     "chain": "c:w329587006:3364751782-1984497920",
+     "d_cw": 2.83,
+     "kerbed": true,
+     "q": [
+      -4.64,
+      -290.8
+     ],
+     "walk": "curb_concrete"
+    },
+    "age": "new",
+    "c": [
+     9.0,
+     -268.3
+    ],
+    "door": [
+     [
+      12.52,
+      -273.72,
+      -0.106,
+      -0.994
+     ]
+    ],
+    "front": "wall",
+    "gate": {
+     "kind": "swing",
+     "m": [
+      -4.34,
+      -287.98
+     ],
+     "n": [
+      -0.109,
+      -0.994
+     ]
+    },
+    "id": "bdot:9b2cd92b-3578-11ef-b4bb-480fcf3c9bd7",
+    "side": "chainlink",
+    "wicket": {
+     "m": [
+      -2.0,
+      -288.24
+     ],
+     "n": [
+      -0.109,
+      -0.994
+     ]
+    }
+   },
+   {
+    "access": {
+     "chain": "c:w329586996:3364751786-3364751779",
+     "d_cw": 2.72,
+     "kerbed": true,
+     "q": [
+      -327.25,
+      93.83
+     ],
+     "walk": "curb_concrete"
+    },
+    "age": "prl",
+    "c": [
+     -349.6,
+     107.0
+    ],
+    "door": [
+     [
+      -347.03,
+      106.58,
+      0.996,
+      -0.091
+     ]
+    ],
+    "front": "picket_wood",
+    "gate": {
+     "kind": "swing",
+     "m": [
+      -329.96,
+      94.07
+     ],
+     "n": [
+      0.996,
+      -0.086
+     ]
+    },
+    "id": "bdot:9b2f4a1f-3578-11ef-8e2e-480fcf3c9bd7",
+    "side": "concrete",
+    "wicket": {
+     "m": [
+      -329.75,
+      96.41
+     ],
+     "n": [
+      0.996,
+      -0.086
+     ]
+    }
+   },
+   {
+    "access": null,
+    "age": "prl",
+    "c": [
+     -340.7,
+     205.9
+    ],
+    "door": [
+     [
+      -336.64,
+      207.74,
+      0.994,
+      -0.107
+     ]
+    ],
+    "front": "bars",
+    "gate": null,
+    "id": "bdot:9b76b361-3578-11ef-8450-480fcf3c9bd7",
+    "side": "concrete",
+    "wicket": null
+   },
+   {
+    "access": null,
+    "age": "prl",
+    "c": [
+     -328.2,
+     304.0
+    ],
+    "door": [
+     [
+      -316.71,
+      304.6,
+      0.997,
+      -0.078
+     ]
+    ],
+    "front": "chainlink_galv",
+    "gate": null,
+    "id": "bdot:9b792459-3578-11ef-b049-480fcf3c9bd7",
+    "side": "chainlink_galv",
+    "wicket": null
+   },
+   {
+    "access": {
+     "chain": "c:w1198562880:3364751781-3364751785",
+     "d_cw": 1.63,
+     "kerbed": true,
+     "q": [
+      -427.5,
+      -12.65
+     ],
+     "walk": "curb_concrete"
+    },
+    "age": "prl",
+    "c": [
+     -413.1,
+     -26.3
+    ],
+    "door": [
+     [
+      -419.76,
+      -26.83,
+      -0.994,
+      0.108
+     ]
+    ],
+    "front": "panel_graphite",
+    "gate": {
+     "kind": "swing",
+     "m": [
+      -425.88,
+      -12.82
+     ],
+     "n": [
+      -0.994,
+      0.108
+     ]
+    },
+    "id": "bdot:9f543bc4-3578-11ef-9f5c-480fcf3c9bd7",
+    "side": "concrete",
+    "wicket": {
+     "m": [
+      -426.13,
+      -15.16
+     ],
+     "n": [
+      -0.994,
+      0.108
+     ]
+    }
+   },
+   {
+    "access": {
+     "chain": "c:w1198562880:3364751781-3364751785",
+     "d_cw": 2.61,
+     "kerbed": true,
+     "q": [
+      -450.68,
+      -223.98
+     ],
+     "walk": "curb_concrete"
+    },
+    "age": "new",
+    "c": [
+     -434.8,
+     -215.7
+    ],
+    "door": [
+     [
+      -440.41,
+      -215.44,
+      -0.994,
+      0.105
+     ]
+    ],
+    "front": "bars",
+    "gate": {
+     "kind": "swing",
+     "m": [
+      -448.08,
+      -224.28
+     ],
+     "n": [
+      -0.994,
+      0.112
+     ]
+    },
+    "id": "bdot:9f7cab3e-3578-11ef-8573-480fcf3c9bd7",
+    "side": "chainlink",
+    "wicket": {
+     "m": [
+      -447.82,
+      -221.94
+     ],
+     "n": [
+      -0.994,
+      0.112
+     ]
+    }
+   },
+   {
+    "access": null,
+    "age": "prl",
+    "c": [
+     -200.7,
+     -209.9
+    ],
+    "door": [
+     [
+      -200.56,
+      -215.81,
+      -0.11,
+      -0.994
+     ]
+    ],
+    "front": "concrete",
+    "gate": null,
+    "id": "bdot:a9ce6c46-3578-11ef-85be-480fcf3c9bd7",
+    "side": "concrete",
+    "wicket": {
+     "m": [
+      -208.83,
+      -219.63
+     ],
+     "n": [
+      -0.11,
+      -0.994
+     ]
+    }
+   },
+   {
+    "access": {
+     "chain": "c:w329587006:3364751782-1984497920",
+     "d_cw": 2.6,
+     "kerbed": true,
+     "q": [
+      425.81,
+      -223.33
+     ],
+     "walk": "curb_concrete"
+    },
+    "age": "new",
+    "c": [
+     409.4,
+     -204.3
+    ],
+    "door": [
+     [
+      415.18,
+      -202.62,
+      0.164,
+      -0.986
+     ]
+    ],
+    "front": "wall",
+    "gate": {
+     "kind": "swing",
+     "m": [
+      425.4,
+      -220.76
+     ],
+     "n": [
+      0.161,
+      -0.987
+     ]
+    },
+    "id": "bdot:a9d0b636-3578-11ef-a89a-480fcf3c9bd7",
+    "side": "lamella",
+    "wicket": {
+     "m": [
+      423.08,
+      -221.14
+     ],
+     "n": [
+      0.161,
+      -0.987
+     ]
+    }
+   },
+   {
+    "access": {
+     "chain": "c:w329587006:3364751782-1984497920",
+     "d_cw": 2.8,
+     "kerbed": true,
+     "q": [
+      491.41,
+      -212.33
+     ],
+     "walk": "curb_concrete"
+    },
+    "age": "prl",
+    "c": [
+     499.4,
+     -193.8
+    ],
+    "door": [
+     [
+      501.68,
+      -196.39,
+      0.154,
+      -0.988
+     ]
+    ],
+    "front": "stone_bars",
+    "gate": {
+     "kind": "swing",
+     "m": [
+      490.98,
+      -209.56
+     ],
+     "n": [
+      0.152,
+      -0.988
+     ]
+    },
+    "id": "bdot:a9d32736-3578-11ef-afd2-480fcf3c9bd7",
+    "side": "chainlink",
+    "wicket": {
+     "m": [
+      493.58,
+      -209.16
+     ],
+     "n": [
+      0.152,
+      -0.988
+     ]
+    }
+   },
+   {
+    "access": {
+     "chain": "c:w1198562880:3364751781-3364751785",
+     "d_cw": 2.53,
+     "kerbed": true,
+     "q": [
+      -449.21,
+      -155.55
+     ],
+     "walk": "curb_concrete"
+    },
+    "age": "new",
+    "c": [
+     -466.2,
+     -142.5
+    ],
+    "door": [
+     [
+      -457.7,
+      -144.43,
+      0.995,
+      -0.099
+     ]
+    ],
+    "front": "lamella",
+    "gate": {
+     "kind": "swing",
+     "m": [
+      -451.73,
+      -155.3
+     ],
+     "n": [
+      0.995,
+      -0.099
+     ]
+    },
+    "id": "bdot:a9d7e22c-3578-11ef-98d8-480fcf3c9bd7",
+    "side": "concrete",
+    "wicket": {
+     "m": [
+      -451.49,
+      -152.96
+     ],
+     "n": [
+      0.995,
+      -0.099
+     ]
+    }
+   },
+   {
+    "access": null,
+    "age": "prl",
+    "c": [
+     -458.3,
+     -68.7
+    ],
+    "door": [
+     [
+      -451.45,
+      -77.23,
+      0.994,
+      -0.106
+     ],
+     [
+      -449.68,
+      -61.07,
+      0.995,
+      -0.103
+     ],
+     [
+      -450.36,
+      -67.37,
+      0.994,
+      -0.112
+     ]
+    ],
+    "front": "brick_picket",
+    "gate": null,
+    "id": "bdot:a9da5333-3578-11ef-a079-480fcf3c9bd7",
+    "side": "concrete",
+    "wicket": null
+   },
+   {
+    "access": {
+     "chain": "c:w329586996:3364751786-3364751779",
+     "d_cw": 1.67,
+     "kerbed": true,
+     "q": [
+      -340.26,
+      -55.35
+     ],
+     "walk": "curb_concrete"
+    },
+    "age": "new",
+    "c": [
+     -358.7,
+     -40.9
+    ],
+    "door": [
+     [
+      -347.43,
+      -34.77,
+      0.996,
+      -0.091
+     ]
+    ],
+    "front": "panel_graphite",
+    "gate": {
+     "kind": "swing",
+     "m": [
+      -341.92,
+      -55.19
+     ],
+     "n": [
+      0.996,
+      -0.091
+     ]
+    },
+    "id": "bdot:a9da533f-3578-11ef-9cc2-480fcf3c9bd7",
+    "side": "lamella",
+    "wicket": {
+     "m": [
+      -341.71,
+      -52.85
+     ],
+     "n": [
+      0.996,
+      -0.091
+     ]
+    }
+   },
+   {
+    "access": null,
+    "age": "new",
+    "c": [
+     -33.4,
+     -169.9
+    ],
+    "door": [
+     [
+      -34.78,
+      -178.9,
+      -0.111,
+      -0.994
+     ]
+    ],
+    "front": "wall",
+    "gate": null,
+    "id": "bdot:ad5ac755-3578-11ef-a21f-480fcf3c9bd7",
+    "side": "chainlink",
+    "wicket": {
+     "m": [
+      -26.12,
+      -185.19
+     ],
+     "n": [
+      -0.111,
+      -0.994
+     ]
+    }
+   },
+   {
+    "access": {
+     "chain": "c:w1055087271:9695128545-1984497920",
+     "d_cw": 1.62,
+     "kerbed": true,
+     "q": [
+      -257.34,
+      -23.36
+     ],
+     "walk": "curb_concrete"
+    },
+    "age": "new",
+    "c": [
+     -276.7,
+     -35.3
+    ],
+    "door": [
+     [
+      -265.57,
+      -29.99,
+      0.998,
+      -0.062
+     ]
+    ],
+    "front": "brick_bars",
+    "gate": {
+     "kind": "swing",
+     "m": [
+      -258.95,
+      -23.26
+     ],
+     "n": [
+      0.998,
+      -0.062
+     ]
+    },
+    "id": "bdot:adb2f984-3578-11ef-8def-480fcf3c9bd7",
+    "side": "chainlink",
+    "wicket": {
+     "m": [
+      -259.12,
+      -25.88
+     ],
+     "n": [
+      0.998,
+      -0.062
+     ]
+    }
+   },
+   {
+    "access": {
+     "chain": "c:w1055087271:9695128545-1984497920",
+     "d_cw": 1.64,
+     "kerbed": true,
+     "q": [
+      -249.19,
+      111.39
+     ],
+     "walk": "curb_concrete"
+    },
+    "age": "new",
+    "c": [
+     -269.9,
+     124.6
+    ],
+    "door": [
+     [
+      -255.58,
+      129.94,
+      0.995,
+      -0.097
+     ]
+    ],
+    "front": "brick_bars",
+    "gate": {
+     "kind": "swing",
+     "m": [
+      -250.83,
+      111.49
+     ],
+     "n": [
+      0.998,
+      -0.059
+     ]
+    },
+    "id": "bdot:adb2f986-3578-11ef-a418-480fcf3c9bd7",
+    "side": "wall",
+    "wicket": {
+     "m": [
+      -250.67,
+      114.11
+     ],
+     "n": [
+      0.998,
+      -0.059
+     ]
+    }
+   }
+  ],
+  "overgrowth": 41,
+  "plot_m2_median": 757.9,
+  "plots": 33,
+  "shrubs": 203,
+  "sliding_gates": 6,
+  "spruces": 10,
+  "street_wires": {
+   "chains": 4,
+   "chains_without_lamps": 0,
+   "drops": 20,
+   "span_m": 1821,
+   "spans": 61,
+   "tris": 1022
+  },
+  "styles_front": {
+   "bars": 4,
+   "boards_brown": 1,
+   "boards_rust": 1,
+   "brick_bars": 3,
+   "brick_boards": 2,
+   "brick_picket": 2,
+   "chainlink": 2,
+   "chainlink_galv": 1,
+   "concrete": 1,
+   "lamella": 4,
+   "panel_graphite": 3,
+   "picket_paint": 1,
+   "picket_raw": 1,
+   "picket_wood": 1,
+   "stone_bars": 1,
+   "stone_picket": 1,
+   "wall": 4
+  },
+  "styles_side": {
+   "bars": 1,
+   "chainlink": 10,
+   "chainlink_galv": 6,
+   "concrete": 7,
+   "lamella": 4,
+   "picket_paint": 1,
+   "wall": 4
+  },
+  "thujas": 260,
+  "track_drives": 3,
+  "tris": 19968,
+  "tris_by": {
+   "bins": 216,
+   "fence": 8296,
+   "flowers": 566,
+   "gate": 3686,
+   "overgrowth": 620,
+   "shrub": 2132,
+   "small_tree": 200,
+   "spruce": 450,
+   "thuja_row": 3802
+  },
+  "tris_by_low": {
+   "bins": 216,
+   "fence": 8296,
+   "gate": 3686,
+   "small_tree": 200,
+   "spruce": 200,
+   "thuja_row": 3640
+  },
+  "tris_low": 16238,
+  "verge_overlays": 23,
+  "wickets": 33
+ },
+ "region": "podlaskie-080-087",
+ "road_clearance": {
+  "checked": 101259,
+  "clear_h_m": 4.7,
+  "edge_margin_m": 1.5,
+  "lowered": 0,
+  "max_shift_m": 1.2,
+  "removed": 27,
+  "removed_final": 0,
+  "shifted": 98,
+  "shifted_lowered": 58,
+  "violations_after": 0
+ },
+ "schema": "truck-sim-pl/streetscape-qa/1",
+ "terrain_soft_nodes": 0,
+ "vegetation": {
+  "farmland": {
+   "b_mean_after": 0.2953,
+   "b_mean_before": 0.6244,
+   "b_std_after": 0.2464,
+   "b_std_before": 0.262,
+   "cells_m2": 2512911,
+   "encoding": "COLOR_0.b flag (0.00 grassland, 1.00 arable), mosaic per pixel (ADR 0298 / 0334 r3)",
+   "garden_b_mean_after": 0.2763,
+   "garden_b_mean_before": 0.6214,
+   "garden_b_std_after": 0.0501,
+   "garden_b_std_before": 0.2625,
+   "garden_cells_m2": 53542,
+   "layout": "ESTIMATED strips (no cadastral parcels in the repo)",
+   "share": 0.5985,
+   "strip_stubs_removed": 164
+  },
+  "field_plants": {
+   "baulk": 684,
+   "clump": 158,
+   "fallow": 66
+  },
+  "forest_clearings": {
+   "applied": [],
+   "stale": []
+  },
+  "forest_floor": 5025,
+  "forest_hlod": {
+   "cell_m": 64.0,
+   "cells": 433,
+   "forest_trees": 100103,
+   "trees_replaced_far": 99210,
+   "triangles": 69146
+  },
+  "forest_mantle": 9099,
+  "forest_stands": {
+   "applied": [],
+   "stale": []
+  },
+  "oak_share": {
+   "candidates_from": [
+    "tree_linden",
+    "tree_maple"
+   ],
+   "oaks": 24,
+   "patch": [
+    150.0,
+    0.6,
+    0.85
+   ]
+  },
+  "tree_groups": {
+   "groups": 0,
+   "lines": 0,
+   "rows_grouped": 0,
+   "trees": 0
+  },
+  "tree_stands": [],
+  "trees": {
+   "tree_alder": 15661,
+   "tree_birch": 23143,
+   "tree_birchyoung": 10035,
+   "tree_floor": 5025,
+   "tree_linden": 9538,
+   "tree_maple": 15590,
+   "tree_pine": 6364,
+   "tree_pineyoung": 728,
+   "tree_shrub": 16573,
+   "tree_spruce": 3627
+  },
+  "understorey": 23504
+ }
+}
