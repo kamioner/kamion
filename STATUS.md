@@ -8067,3 +8067,6 @@ Następnie: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 po Truck
 
 G32–33: TruckAssetBuilder zakończony kodem 0
 Następnie: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+G32–33: EditMode 2551 PASS 161 pominiętych 0 FAIL
+Następnie: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
