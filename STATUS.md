@@ -7938,3 +7938,4 @@ Po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTa
 B-812 po zmianie 12/12, GIS 77/77. Pełny PlayMode 630/707 zielonych, 32 błędy poza kartą. Dowody artifacts/g30-b812-s25.
 Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game/Assets/_Project/Tests/PlayMode
 podlaskie-078-101 ADR 0585 Prywatny staging 15 SHA zgodnych. Dalej wgpy.cmd tools/worldgen/ingest.py --region podlaskie-078-101
+podlaskie-078-101 ADR 0585 GIS offline 8 węzłów 71 budynków. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-078-101 --check-route
