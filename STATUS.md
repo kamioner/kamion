@@ -7979,3 +7979,6 @@ Następnie → Get-ChildItem artifacts/codex-game-backlog28-s25/zadania/*.md
 
 ## tile-podlaskie-096-077-s25
 ADR 0600 staging SHA OK. Dalej wgpy.cmd tools/worldgen/ingest.py --region podlaskie-096-077
+
+## tile-podlaskie-096-077-s25
+Ingest wskazał indeks offline. Dalej wgpy.cmd tools/worldgen/build_region.py --region podlaskie-096-077 --offline-index
