@@ -7980,3 +7980,6 @@ Następnie → Get-ChildItem artifacts/codex-game-backlog28-s25/zadania/*.md
 ## tile-podlaskie-092-077-s25 • ADR 0609
 Rejestr i OSM SHA OK. Brak cache prep4, odtwarzanie wejść z manifestów w prywatnym katalogu. Junctiony nadal tylko do odczytu.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-092-077 -CacheRoot artifacts/tile-podlaskie-092-077-s25/cache -DetachDerived
+
+tile-podlaskie-092-077-s25 • DK66 2257,658 m, 4 way z maxaxleload=10, szew W spójny z kartą 130. Punkty QA i wloty do sprawdzenia na grafie.
+Dalej po stagingu: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-092-077 --offline-index
