@@ -35,4 +35,3 @@ static void Check(bool ok)
 {
     if (!ok) throw new Exception("Assertion failed");
 }
-
