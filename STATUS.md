@@ -8006,3 +8006,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-10
 
 ## podlaskie-104-075 • ADR 0614 • Świat i eksport S-N, testy 75 OK 2 pominięte
 Dalej: wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-104-075
+
+## podlaskie-104-075 • ADR 0614 • Szew N bez FAIL, próbka 0,774 m poza rdzeniem
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts/tile-podlaskie-104-075-s25/seam.md
