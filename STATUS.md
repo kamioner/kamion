@@ -7911,3 +7911,5 @@ Następny krok lidera — Get-Content artifacts/codex-game-triage29-s25/WYNIKI.m
 
 B-841 — Wave18 sprawdza samo dt=0, Wave21 pogłos. Pętlę TyreSpray tworzy TruckAudioController, AmbientAudio steruje tłem.
 Dalej: git diff --check
+B-841 — dodany test dwóch pauz i kontroli bez pauz, 30 klatek WORKING_VALUE. Wave19 pokrywa pojedynczy krok zerowy.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g29-b841-s25
