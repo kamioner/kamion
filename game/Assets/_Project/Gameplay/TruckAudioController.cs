@@ -56,7 +56,7 @@ namespace Game.Gameplay
         [Range(0f, 1f)] public float elCabEngineScale = 0.7f;
         [Range(0f, 1f)] public float hornVolume = 0.9f, doorVolume = 0.8f, switchVolume = 0.45f, coupleVolume = 0.9f;
         [Range(0f, 1f)] public float bumpVolume = 0.8f, beeperVolume = 0.45f, gearWhineVolume = 0.10f, cabHornFactor = 0.7f;
-        [Tooltip("Suspension compression rate [m/s] above which a bump thump plays (WORKING_VALUE, 0.3 s cooldown).")]
+        [Tooltip("Suspension compression rate [m/s] above which a bump thump plays (WORKING_VALUE, per axle).")]
         public float bumpRateThreshold = 0.45f;
         [Header("ADR 0176: engine-brake flap events (both sets; no recording exists). WORKING_VALUE, owner listening test")]
         [Range(0f, 1f)] public float engineBrakeEventVolume = 0.5f, cabEngineBrakeEventFactor = 0.7f;
@@ -158,7 +158,7 @@ namespace Game.Gameplay
         // ADR 0142
         bool m_El;
         PerspectiveLoop m_Horn, m_Beeper, m_GearWhine;
-        float m_HornGain, m_HornTap, m_HornMinHold, m_BumpCooldown, m_SynthCabBed = 0.5f;
+        float m_HornGain, m_HornTap, m_HornMinHold, m_BumpResetDelay, m_SynthCabBed = 0.5f;
         bool m_PrevHornHeld;
         int m_PrevCouple = -1, m_PrevLever;
         bool m_PrevManual, m_PrevCruise;
@@ -396,6 +396,54 @@ namespace Game.Gameplay
             return s;
         }
 
+        // WheelGroup stores the two ends of each axle consecutively. Track the rising
+        // edge on the pair, so a sustained compression cannot mask another axle.
+        struct AxleContacts
+        {
+            WheelState[] wheels;
+            bool[] compressed;
+
+            public void Sample(TruckAudioController audio, WheelState[] current, bool muted)
+            {
+                if (wheels != current)
+                {
+                    wheels = current;
+                    compressed = new bool[wheels.Length / 2];
+                }
+                for (int axle = 0; axle < compressed.Length; axle++)
+                {
+                    var left = wheels[2 * axle];
+                    var right = wheels[2 * axle + 1];
+                    float rate = Mathf.Max(left.Contact ? (float)left.CompressionRate : 0f,
+                                           right.Contact ? (float)right.CompressionRate : 0f);
+                    bool high = rate > audio.bumpRateThreshold;
+                    if (high && !compressed[axle] && !muted) audio.PlayBump(rate);
+                    compressed[axle] = high;
+                }
+            }
+        }
+
+        AxleContacts m_TractorContacts, m_TrailerContacts;
+
+        void FixedUpdate()
+        {
+            if (vehicle == null || !vehicle.Initialized) return;
+            m_BumpResetDelay = Mathf.Max(0f, m_BumpResetDelay - Time.fixedDeltaTime);
+            bool muted = m_BumpResetDelay > 0f || !m_El || m_Lib == null || !m_Lib.elSuspBump.IsValid;
+            m_TractorContacts.Sample(this, vehicle.Model.Wheels, muted);
+            if (vehicle.Coupled && vehicle.Trailer != null && vehicle.Trailer.Initialized)
+                m_TrailerContacts.Sample(this, vehicle.Trailer.Model.Wheels, muted);
+            else
+                m_TrailerContacts = default;
+        }
+
+        void PlayBump(float rate)
+        {
+            float g = Mathf.Clamp01((rate - bumpRateThreshold) / bumpRateThreshold);
+            Play(m_Lib.elSuspBump.ext, m_Lib.elSuspBump.cab, m_Interior > 0.5f, bumpVolume * (0.35f + 0.65f * g));
+            BumpEvents++;
+        }
+
         void Update() => AudioStep(Time.deltaTime);
 
         /// <summary>
@@ -596,7 +644,7 @@ namespace Game.Gameplay
 
         /// <summary>
         /// ADR 0142 cues: horn (hold flag / tap / settings preview), door preview, and in the ElevenLabs set: fifth-wheel
-        /// coupling (FifthWheel.CouplingEvents), suspension bumps (max wheel compression rate), cab switch clicks (changes
+        /// coupling (FifthWheel.CouplingEvents), cab switch clicks (changes
         /// of selector, A/M mode, endurance-brake stalk, brake cruise), reversing beeper (selector R, engine running),
         /// gear whine.
         /// </summary>
@@ -639,23 +687,6 @@ namespace Game.Gameplay
             }
             m_PrevCouple = couple; m_PrevSelector = input.Selector; m_PrevManual = input.ManualMode;
             m_PrevLever = input.RetarderLever; m_PrevCruise = cruise;
-
-            // suspension bump: fastest compression among the tractor wheels in contact
-            m_BumpCooldown = Mathf.Max(0f, m_BumpCooldown - dt);
-            if (m_El && m_BumpCooldown <= 0f && m_Lib.elSuspBump.IsValid)
-            {
-                float rate = 0f;
-                var w = m.Wheels;
-                for (int i = 0; i < w.Length; i++)
-                    if (w[i].Contact && (float)w[i].CompressionRate > rate) rate = (float)w[i].CompressionRate;
-                if (rate > bumpRateThreshold)
-                {
-                    float g = Mathf.Clamp01((rate - bumpRateThreshold) / bumpRateThreshold);
-                    Play(m_Lib.elSuspBump.ext, m_Lib.elSuspBump.cab, cabView, bumpVolume * (0.35f + 0.65f * g));
-                    m_BumpCooldown = 0.3f;
-                    BumpEvents++;
-                }
-            }
 
             bool running = !m.Engine.Stalled && m.Engine.Rpm > 300.0;
             if (m_Beeper != null)
@@ -757,6 +788,6 @@ namespace Game.Gameplay
         }
 
         /// <summary>Called after a respawn: avoids one-shots for the state jump.</summary>
-        public void ResetEvents() { m_Drive.Reset(); m_HasPrev = false; m_BrakePeak = 0f; m_BrakeHeld = 0f; m_PrevCouple = -1; m_BumpCooldown = 0.5f; m_BrakeSquealGate = default; m_TrailerRattleGate = default; m_PrevHornHeld = false; m_HornMinHold = 0f; }
+        public void ResetEvents() { m_Drive.Reset(); m_HasPrev = false; m_BrakePeak = 0f; m_BrakeHeld = 0f; m_PrevCouple = -1; m_BumpResetDelay = 0.5f; m_BrakeSquealGate = default; m_TrailerRattleGate = default; m_PrevHornHeld = false; m_HornMinHold = 0f; }
     }
 }

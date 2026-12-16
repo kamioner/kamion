@@ -7930,3 +7930,5 @@ B-840 baza 428a939c4. Próba dwóch prędkości, cofnięcia i powrotu. Brak test
 Dalej pod slotem heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Wave30B840Tests
 B-840 poprawiono brak vehicle w izolowanej próbie (2 wyjątki przed kontaktem).
 Dalej pod slotem heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Wave30B840Tests
+B-840 baza 5/15 i 3/15. FixedUpdate śledzi zbocze kompresji każdej osi zestawu.
+Dalej po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
