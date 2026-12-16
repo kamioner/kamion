@@ -7951,3 +7951,5 @@ tile-podlaskie-080-101-s25 world + eksport KRTG i GIS. Następnie & C:/Users/mat
 tile-podlaskie-080-101-s25 pytest 75 OK 2 skipped. Następnie & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/qa/route_obstacles.py --help
 
 tile-podlaskie-080-101-s25 ADR i kontrola skrzyżowań, 0 kolizji DK64. Następnie & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-080-101-s25/pack.py
+
+tile-podlaskie-080-101-s25 Magazyn 260 plików SHA OK, Win64 oczekuje. Następnie Test-Path C:/Users/matma/Documents/Claude/kamion/artifacts/produkty-podlasie/podlaskie-081-101/manifest.json
