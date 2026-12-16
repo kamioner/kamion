@@ -1,0 +1,31 @@
+{
+ "bounds": [
+  793355.0,
+  593151.0,
+  795403.0,
+  595199.0
+ ],
+ "file": "Data/raw/derived/podlaskie-108-099/ortho_0p25m.tif",
+ "in_git": false,
+ "res_m": 0.25,
+ "sha256": "073310d55ae43a8e56bacd76100c7af336b7761134dd4701d9330257ecec3bbc",
+ "size_px": [
+  8192,
+  8192
+ ],
+ "source_crs": [
+  "EPSG:2180"
+ ],
+ "source_manifest": "wave-offline-orto-podlaskie-108-099",
+ "source_mask": {
+  "missing_pixels": 0,
+  "total_pixels": 67108864
+ },
+ "source_res_m": [
+  [
+   0.25,
+   0.25
+  ]
+ ],
+ "use": "visual reference + alignment QA only (docs/05 §3); never a game texture"
+}
