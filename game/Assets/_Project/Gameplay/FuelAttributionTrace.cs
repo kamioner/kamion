@@ -28,8 +28,16 @@ namespace Game.Gameplay
         public decimal CostB { get; }
         public decimal CostOutsidePair { get; }
 
+        // Null means the caller supplied no odometer stream.
+        public double? EmptyKm { get; }
+        public double? AssignedKm { get; }
+        public double? UnresolvedKm { get; }
+        public decimal TotalCost => CostA + CostB + CostOutsidePair;
+        public decimal LedgerCost { get; }
+        public decimal CostDifference => TotalCost - LedgerCost;
+
         public FuelAttributionTrace(FuelLedger.Snapshot snapshot, Guid deliveryA, Guid deliveryB,
-            long endASeconds, long startBSeconds)
+            long endASeconds, long startBSeconds, EmptyMileage mileage = null)
         {
             if (snapshot == null) throw new ArgumentNullException(nameof(snapshot));
             if (deliveryA == Guid.Empty) throw new ArgumentException("Missing delivery A.", nameof(deliveryA));
@@ -37,6 +45,11 @@ namespace Game.Gameplay
                 throw new ArgumentException("Expected a distinct delivery B.", nameof(deliveryB));
             if (endASeconds < 0) throw new ArgumentOutOfRangeException(nameof(endASeconds));
             if (startBSeconds < endASeconds) throw new ArgumentOutOfRangeException(nameof(startBSeconds));
+
+            EmptyKm = mileage?.EmptyKm;
+            AssignedKm = mileage?.LoadedKm;
+            UnresolvedKm = mileage?.UnresolvedKm;
+            LedgerCost = snapshot.TotalCost;
 
             var rows = new List<Row>(snapshot.Costs.Count);
             foreach (var receipt in snapshot.Costs)
