@@ -7918,3 +7918,6 @@ Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner code
 
 G24–27 — baza końcowa f8078e03d z B721 i B627
 Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+G24–27 — EditMode końcowy 2421 PASS, 0 FAIL, 161 pominiętych
+Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
