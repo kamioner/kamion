@@ -8036,3 +8036,5 @@ B-906 | Baza 8d4fe8073. Makieta dwóch przerwań. FuelStation zapisuje PLN przed
 Następny krok po PHONE_RUN i heavy — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter B906Tests
 B-906 | EditMode 1/2. Po obciążeniu odczyt 70 zamiast 82 L. before.xml zachowany.
 Następny krok — Get-Content game/Assets/_Project/Gameplay/FuelLedger.cs
+B-906 | Snapshot.RecoverTank dla kopii sprzed zakupu. Testy dwóch restartów, dopełnienia i konfliktu ID.
+Następny krok po PHONE_RUN i heavy — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64

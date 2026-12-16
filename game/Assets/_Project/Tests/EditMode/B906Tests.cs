@@ -13,6 +13,24 @@ namespace Game.Tests.EditMode
         const decimal Opening = 500m;
         static readonly Guid Operation = new Guid("90600000-0000-4000-8000-000000000001");
 
+        [Test]
+        public void RecoveryChecksIdentityAndUsesActualTopUp()
+        {
+            string root = Path.Combine(Application.temporaryCachePath, Guid.NewGuid().ToString("N"));
+            try
+            {
+                var ledger = new FuelLedger(root, EconomySettings.Load(Path.Combine(root, "settings.json")));
+                var trip = Guid.NewGuid();
+                ledger.Purchase(Operation, trip, 60, Capacity, Before, Capacity);
+                var snapshot = ledger.Read();
+                Assert.AreEqual(Capacity, snapshot.RecoverTank(Operation, trip, Capacity, Before));
+                Assert.AreEqual(Before, snapshot.RecoverTank(Guid.NewGuid(), trip, Capacity, Before));
+                Assert.Throws<InvalidDataException>(() => snapshot.RecoverTank(Operation, Guid.NewGuid(), Capacity, Before));
+                Assert.Throws<InvalidDataException>(() => snapshot.RecoverTank(Operation, trip, Capacity, Capacity));
+            }
+            finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
+        }
+
         [TestCase(false)]
         [TestCase(true)]
         public void RestartTwiceThenRetry(bool afterDebit)
@@ -34,12 +52,13 @@ namespace Game.Tests.EditMode
                 Assert.AreEqual(Operation, receipt.ReceiptId);
                 Assert.AreEqual(Before + Requested, expected);
                 decimal paid = Opening - (decimal)Requested * settings.FuelPricePerLitre;
-                Check("control", control, expected, true);
+                Check("control", control.Read(), expected, true);
 
                 string checkpoint = Path.Combine(root, "pending");
                 using (var writer = new BinaryWriter(File.Create(checkpoint)))
                 {
                     writer.Write(Operation.ToByteArray());
+                    writer.Write(trip.ToByteArray());
                     writer.Write(Before);
                 }
 
@@ -55,18 +74,22 @@ namespace Game.Tests.EditMode
                 }
                 Assert.Throws<IOException>(Interrupt);
                 Trace("stop", fuel.Read(), tank);
+                Assert.AreEqual(afterDebit ? Before : expected, tank);
+                Assert.AreEqual(afterDebit ? 1 : 0, fuel.Read().Costs.Count);
 
                 for (int i = 1; i <= 2; i++)
                 {
                     fuel = new FuelLedger(root, EconomySettings.Load(price));
                     using var reader = new BinaryReader(File.OpenRead(checkpoint));
                     var id = new Guid(reader.ReadBytes(16));
-                    tank = reader.ReadDouble();
+                    var savedTrip = new Guid(reader.ReadBytes(16));
+                    var snapshot = fuel.Read();
+                    tank = snapshot.RecoverTank(id, savedTrip, Capacity, reader.ReadDouble());
                     Assert.AreEqual(Operation, id);
-                    Check("restart" + i, fuel, tank, afterDebit);
+                    Check("restart" + i, snapshot, tank, afterDebit);
                 }
                 Pump(fuel).TryRefuel(course, Operation, 60, Vector3.zero, false, Capacity, ref tank, Requested);
-                Check("retry", fuel, tank, true);
+                Check("retry", fuel.Read(), tank, true);
 
                 FuelStation Pump(FuelLedger ledger) => new FuelStation(Vector3.zero, 5, ledger, deliveries);
 
@@ -76,9 +99,9 @@ namespace Game.Tests.EditMode
                         $"B906 {phase} afterDebit={afterDebit} id={Operation} count={snapshot.Costs.Count} PLN={snapshot.NetBalance(deliveries.Read())} L={litres}"));
                 }
 
-                void Check(string phase, FuelLedger ledger, double litres, bool committed)
+                void Check(string phase, FuelLedger.Snapshot snapshot, double litres, bool committed)
                 {
-                    var snapshot = ledger.Read();
+
                     Trace(phase, snapshot, litres);
                     Assert.AreEqual(committed ? 1 : 0, snapshot.Costs.Count);
                     Assert.AreEqual(committed ? paid : Opening, snapshot.NetBalance(deliveries.Read()));
