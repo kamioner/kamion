@@ -7864,3 +7864,6 @@ Następny krok lidera — `Get-Content artifacts/codex-game-triage27-s25/zadania
 
 B-707 | df2f7c875 zawiera da186130a. Brak testu B707. D103 ogranicza próbę do makiety. Gotowe API Outline.Sample i TrafficTick.Step.
 Następny krok — New-Item -ItemType File game/Assets/_Project/Tests/PlayMode/Wave27B707Tests.cs
+
+B-707 | Dodano 4 próby PlayMode, skręty w obie strony i puste strefy. Start wg położenia 3,1,2.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
