@@ -8094,3 +8094,6 @@ Następny krok: git log main -50 --oneline
 
 W kolejce zweryfikowano 17 wpisów g39, odbioru g36–38 i triage40. G38 bez scaleń w febbc8e81.
 Następny krok: git log main --oneline --grep='merge: codex-g38-'
+
+Odbiór D107 g36–38, baza 56bd151e3, 45 kart i 90 plików C# obecnych, w tym g38.
+Następnie uruchom pwsh artifacts/codex-odbior-g36-g38-s25/run.ps1
