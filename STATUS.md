@@ -7821,3 +7821,6 @@ Następnie: Get-Content artifacts/codex-backlog-r318-s25/WYNIKI.md
 
 B-627 · 8cfcb26a5 zawiera 625905a21, M12 bez różnic. Budżety GIS 77/77. Model kwitu jest niemutowalny, odświeżenie przez zmianę skórki.
 Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g25-waluta-s25
+
+B-627 · Boot High przed, clear i overcast, obejrzano 8 PNG (przed.jpg). Kamery pokazują scenę kontrolną bez kwitu.
+Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/SkinM12*.cs
