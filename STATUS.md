@@ -7946,3 +7946,6 @@ Następnie `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-120-
 
 ## podlaskie-120-099 ADR 0578 — DK65 oba kierunki OK i kamery
 Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-120-099-s25`
+
+## podlaskie-120-099 ADR 0578 — świat i eksport OK
+Następnie `wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-120-099`
