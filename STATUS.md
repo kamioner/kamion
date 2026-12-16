@@ -8094,3 +8094,6 @@ Następny krok: git log main -50 --oneline
 
 W kolejce zweryfikowano 17 wpisów g39, odbioru g36–38 i triage40. G38 bez scaleń w febbc8e81.
 Następny krok: git log main --oneline --grep='merge: codex-g38-'
+
+## codex-game-triage40-s25 · S35
+B-1601–1615, niezależne obliczenia dla ładunków paletowych. Następnie: Get-Content artifacts/codex-game-triage40-s25/plan.txt
