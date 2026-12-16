@@ -7988,3 +7988,7 @@ Następny krok — `git diff --check a2ff3f385 HEAD`
 ## codex-game-triage31-s25 — odbiór
 11 kart, 43 rozłączne ścieżki po ograniczeniu B-904, GIS 77/77. Raport i dowody skopiowane do artifacts/codex-game-triage31-s25.
 Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
+
+## B-908 — baza 14bedd13a
+Offline 0/2. Na nowym GUID makieta wypłaca na starej rampie A. Stary GUID poprawnie odrzucony.
+Następny krok — `Get-Content game/Assets/_Project/Gameplay/DeliveryFlow.cs`
