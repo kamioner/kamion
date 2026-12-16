@@ -139,3 +139,21 @@ Wolne przed pracą w bajtach — C 33868091392, D 33997533184, E 160406761472. P
 - 2274136938  D:\kamion-wt\codex-g31-b937-s25\game\Library
 - 604640495  C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g30-b820-s25\game\Library
 - 580964730  C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a1e9a7a0a869fb425\game\Library
+
+D:/kamion-archive i D:/kamion-backup nie istnieją.
+
+## Usunięte przez rmwt.ps1 po kontroli exit=0 oraz is-ancestor main
+
+Kopie zmian lokalnych sprawdzono SHA-256 w katalogu zachowane obok raportu centralnego. Rozmiary zmierzono ponownie przed każdym usunięciem.
+
+- D: codex-g31-b904-s25 — 8231707280 B, zachowane pliki poza commitem — 11
+- D: codex-g31-b907-s25 — 8231388259 B, zachowane pliki poza commitem — 11
+- D: codex-g31-b908-s25 — 8224246864 B, zachowane pliki poza commitem — 11
+- D: codex-g31-b912-s25 — 8231444802 B, zachowane pliki poza commitem — 11
+- D: codex-g31-b921-s25 — 8224441152 B, zachowane pliki poza commitem — 11
+- D: codex-g31-b922-s25 — 8231429181 B, zachowane pliki poza commitem — 11
+- D: codex-g31-b923-s25 — 8233694098 B, zachowane pliki poza commitem — 11
+- D: codex-g31-b934-s25 — 8229294734 B, zachowane pliki poza commitem — 11
+- C: codex-disk-cleanup18-s25 — 5725912209 B, zachowane pliki poza commitem — 1
+- C: codex-g30-b835-s25 — 8014539594 B, zachowane pliki poza commitem — 11
+- C: codex-traffic-17-s25 — 8056503787 B, zachowane pliki poza commitem — 11
