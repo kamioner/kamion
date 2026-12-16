@@ -8003,3 +8003,6 @@ Budżety 75 passed 2 skipped. Dalej wgpy.cmd tools/worldgen/qa/seams.py --tiles 
 
 ## tile-podlaskie-096-077-s25
 Szwy 7 dróg bez FAIL, brak podparcia końca N. Dalej Get-Content Data/Regions/podlaskie-096-077/route_start.json
+
+## tile-podlaskie-096-077-s25
+Kopia produktów sprawdzona SHA-256. Dalej Get-Content docs/adr/0600-podlaskie-096-077.md
