@@ -38,9 +38,9 @@ namespace Game.Tests
             return label;
         }
 
-        static void Tab(VisualElement source)
+        static void NextField(VisualElement source)
         {
-            using var key = KeyDownEvent.GetPooled('\t', KeyCode.Tab, EventModifiers.None);
+            using var key = NavigationMoveEvent.GetPooled(NavigationMoveEvent.Direction.Next, EventModifiers.None);
             key.target = source;
             source.SendEvent(key);
         }
@@ -91,6 +91,8 @@ namespace Game.Tests
                         host.AddComponent<UIDocument>().panelSettings = settings;
                         host.SetActive(true);
                         var root = host.GetComponent<UIDocument>().rootVisualElement;
+                        root.focusable = true;
+                        root.tabIndex = -1;
                         root.style.backgroundColor = skin.Panel;
                         root.style.paddingLeft = root.style.paddingRight = skin.Data.gap;
                         var sender = Field(root, skin, "Nadawca", false);
@@ -104,12 +106,13 @@ namespace Game.Tests
                             to.text = (swap ? first : second).CompanyName;
                             yield return null;
                             yield return null;
-                            Tab(root);
+                            root.Focus();
+                            NextField(root);
                             yield return null;
-                            Assert.IsTrue(from.focusController.focusedElement == from);
-                            Tab(from);
+                            Assert.AreSame(from, root.focusController.focusedElement, id + " pierwszy fokus");
+                            NextField(from);
                             yield return null;
-                            Assert.IsTrue(to.focusController.focusedElement == to);
+                            Assert.AreSame(to, root.focusController.focusedElement, id + " drugi fokus");
                             Save(target, Path.Combine(output, $"{id}-{width}-{swap}.png"));
                             var expected = new[] { "Nadawca", swap ? second.CompanyName : first.CompanyName,
                                 "Odbiorca", swap ? first.CompanyName : second.CompanyName };

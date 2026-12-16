@@ -7869,3 +7869,5 @@ B-721 · Boot High przed, clear i overcast. Slot zwolniony.
 Dalej: git status --short
 B-721 · Próba dwóch skórek i szerokości, kontrola fokusu, TSV oraz PNG.
 Dalej pod slotem heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+B-721 · PlayMode 561/640, 34 błędy. Zastąpiono surowy Tab zdarzeniem Next od korzenia.
+Dalej pod slotem heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
