@@ -1,0 +1,18 @@
+[r/c/a,r/c/a] -> [r/c/a] equal=False
+PASS Shortened prefix=1 first=r/c/a -> -
+[] -> [] equal=True
+PASS Identical prefix=0 first=- -> -
+[r/c/a] -> [r/c/a,r/c/a] equal=False
+PASS Extended prefix=1 first=- -> r/c/a
+[r/c/a,r/c/a] -> [r/c/a,R/c/a] equal=False
+PASS Diverged prefix=1 first=r/c/a -> R/c/a
+[r/c/a] -> [r/C/a] equal=False
+PASS Diverged prefix=0 first=r/c/a -> r/C/a
+[r/c/a] -> [r/c/A] equal=False
+PASS Diverged prefix=0 first=r/c/a -> r/c/A
+[r/c/a,r/c/a] -> [r/c/a,r/c/a] equal=True
+PASS Identical prefix=2 first=- -> -
+PASS before ArgumentNullException
+PASS after ArgumentNullException
+PASS before ArgumentException
+PASS after ArgumentException

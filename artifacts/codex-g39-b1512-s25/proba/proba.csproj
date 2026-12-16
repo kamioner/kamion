@@ -5,7 +5,7 @@
     <Source>../../../game/Assets/_Project/Gameplay</Source>
   </PropertyGroup>
   <ItemGroup>
-    <GameCode Include="$(Source)/CompanyDirectory.cs;$(Source)/GateWaypoint.cs;$(Source)/DeliveryReceipt.cs;$(Source)/DeliveryLedger.cs" />
+    <GameCode Include="$(Source)/CompanyDirectory.cs;$(Source)/GateWaypoint.cs;$(Source)/DeliveryReceipt.cs;$(Source)/DeliveryLedger.cs;$(Source)/GatePlanDivergence.cs" />
   </ItemGroup>
   <Target Name="CopyGame" BeforeTargets="CoreCompile">
     <Copy SourceFiles="@(GameCode)" DestinationFolder="$(IntermediateOutputPath)game" />
