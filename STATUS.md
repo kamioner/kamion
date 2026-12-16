@@ -8077,3 +8077,6 @@ Następny krok: git grep -n D107 -- artifacts/codex-game-triage35-s25/zadania
 
 Fala 35 · sprawdzono 64 unikalne ścieżki, bez kolizji w 856 dokumentach. Raport gotowy.
 Następny krok lidera: Get-Content artifacts/codex-game-triage35-s25/WYNIKI.md -Encoding utf8
+
+prep5 261–573. Dodano 313 Region i odświeżono PRG, 188 testów katalogu OK. 6 wyjątków w remaining.log.
+Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-podlasie-prep5-s25/index.py
