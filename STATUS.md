@@ -7953,3 +7953,5 @@ podlaskie-122-099 ADR 0588 — 75 testów OK 2 pominięte, ustawiono top_road dl
 podlaskie-122-099 ADR 0588 — rdzeń po top_road, powtórzony błąd PRG w far field. Dalej «Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-122-099-s25/world.log -Tail 10»
 
 podlaskie-122-099 ADR 0588 — ADR i szew W 0 FAIL 0 UWAGA, brak far field. Dalej «Get-FileHash Data/raw/derived/podlaskie-122-099/world/*.glb»
+
+podlaskie-122-099 ADR 0588 — magazyn 255 plików SHA zgodne, odbiór wstrzymany do naprawy PRG. Dalej «Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-122-099-s25/WYNIKI.md»
