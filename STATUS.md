@@ -8043,3 +8043,5 @@ B-1009 | Baza ed085c4bc, oba źródła zgodne z 58c28bb1b. Próba WORKING_VALUE 
 Następny krok — po dodaniu modelu i asercji: dotnet run --project artifacts/g33-b1009-s25/probe
 B-1009 | Model i NUnit gotowe. Próba .NET sprawdziła 15 pełnych okien i przypadki braku wyniku.
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-1009 | GIS 77/77, raport i logi w artifacts/g33-b1009-s25 oraz artifacts/codex-g33-b1009-s25. Unity UNVERIFIED do D107.
+Następny krok lidera — git diff --stat ed085c4bc codex-g33-b1009-s25
