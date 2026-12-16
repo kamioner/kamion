@@ -3,3 +3,6 @@ Następnie dodanie porównania i kontrola przez `dotnet run --project artifacts/
 
 TryFind i NUnit gotowe. .NET 8/8 PASS (WORKING_VALUE), w tym zmiana każdej firmy.
 Następnie kontrola zakresu przez `git diff --stat 630693abc HEAD` i raport.
+
+Budżety 77 PASS. Raport gotowy, Unity UNVERIFIED do odbioru fali.
+Następnie kontrola końcowa przez `git diff --check 630693abc HEAD`.
