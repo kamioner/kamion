@@ -7942,3 +7942,5 @@ tile-podlaskie-082-100-s25 — ADR 0569, 4 NMT i 3 orto w indeksie. Brak lokalne
 Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 tile-podlaskie-082-100-s25 — 77/77 testów budżetowych w 144,50 s przed generowaniem.
 Następny krok: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+tile-podlaskie-082-100-s25 — DK64 1550,275 m E–N, maxaxleload=10, oneway=no. SHA zgodne 4/11, brak 7 rastrów.
+Następny krok: Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-082-100.json
