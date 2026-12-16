@@ -8028,3 +8028,7 @@ Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -Cache
 ## tile-podlaskie-081-084-s25 · ADR 0628
 Staging prywatny, 12/12 SHA zgodnych po odtworzeniu cache.
 Następnie — cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-081-084
+
+## tile-podlaskie-081-084-s25 · ADR 0628
+Region offline 53 węzły, 55 krawędzi, 178 budynków.
+Następnie — Get-Content Data/Regions/podlaskie-081-084/roads.graph.json
