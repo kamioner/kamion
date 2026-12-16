@@ -8024,3 +8024,6 @@ Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -Cache
 ## tile-podlaskie-112-115-s25 · ADR 0622
 ADR 0622 proponowany. Ponowny staging zatrzymany przez próg 40 GiB. Dowody w WYNIKI.md.
 Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -CacheRoot artifacts/podlaskie-112-115/cache -DetachDerived
+
+ podlaskie-081-086 ADR 0625. Cache prep4 niedostępny, wspólne junctiony bez zmian. Następny krok po odtworzeniu wejść 
+pwsh scripts/stage-podlasie.ps1 -Region podlaskie-081-086 -DetachDerived
