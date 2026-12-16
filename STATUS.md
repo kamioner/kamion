@@ -7941,3 +7941,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tool
 
 podlaskie-116-098 | GIS QA 0 kolizji, alarm zapór E, 75 testów OK i 2 pominięte
 Dalej: Get-Content artifacts/tile-podlaskie-116-098-s25/edges.log
+
+podlaskie-116-098 | ADR 0565, magazyn 267 plików po SHA
+Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-116-098-s25/WYNIKI.md
