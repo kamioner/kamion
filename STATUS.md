@@ -7958,3 +7958,6 @@ Następnie: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_t
 
 ### ADR 0587 podlaskie-099-078 — Budżety 75 OK 2 pominięte, szew E 2 drogi OK
 Następnie: wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-099-078-s25/pack.py
+
+### ADR 0587 podlaskie-099-078 — ADR i magazyn 259 SHA, odbiór Win64 oczekuje
+Następnie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
