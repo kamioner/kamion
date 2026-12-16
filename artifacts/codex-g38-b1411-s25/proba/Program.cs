@@ -12,3 +12,6 @@ foreach (var offer in offers) Console.WriteLine(offer);
 foreach (var route in new[] { ("A","C"), ("A","B"), ("B","C"), ("A","D"), ("D","C") })
     Console.WriteLine($"{route} = [{string.Join(",", index.Find(route.Item1, route.Item2))}]");
 if (index.Find("A","C").Count != 0) throw new Exception("direct");
+var pairs = ViaDepotBackhaul.Find(index, "A", "C", via);
+if (pairs.Count != 1 || pairs[0] != ("B","ab","bc")) throw new Exception("via");
+Console.WriteLine("Via = " + pairs[0]);
