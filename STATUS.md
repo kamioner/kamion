@@ -7940,3 +7940,6 @@ Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game
 
 ### ADR 0587 podlaskie-099-078 — Brak cache prep4, weryfikacja manifestów
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-099-078 -DetachDerived
+
+### ADR 0587 podlaskie-099-078 — 12 SHA zgodnych, prywatny staging
+Następnie: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-099-078
