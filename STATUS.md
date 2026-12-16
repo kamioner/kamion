@@ -7991,3 +7991,6 @@ Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
 
 B-921 | 14bedd13a | Makieta WORKING_VALUE, historia od końca. Project zwrócił 0 (2 kwity), 1 (zakup), 2 (pusto), 3–4 (wypłaty). Brak testu granic.
 Następny krok po dodaniu próby: git diff --check
+
+B-921 | Dodano 4 przypadki EditMode bez zmian API. Przy remisie próba wybiera najwcześniejszą serię.
+Następny krok: cmd /c "C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd" -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
