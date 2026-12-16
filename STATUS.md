@@ -7939,3 +7939,5 @@ B-812 po zmianie 12/12, GIS 77/77. Pełny PlayMode 630/707 zielonych, 32 błędy
 Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game/Assets/_Project/Tests/PlayMode
 
 [podlaskie-083-099 ADR 0566] Staging prywatny 12 SHA OK. Dalej — wgpy.cmd tools/worldgen/ingest.py --region podlaskie-083-099
+
+[podlaskie-083-099 ADR 0566] Graf i teren offline. Dalej — Get-Content Data/Regions/podlaskie-083-099/roads.graph.json
