@@ -7868,3 +7868,6 @@ Następnie po uzyskaniu slotu heavy `pwsh scripts/visual-qa.ps1 -Scene DrivingLa
 
 B-720 · 77/77 GIS, obejrzano 2 kadry High przed zmianą. Cofnięto QualitySettings.
 Następnie `git status --short`
+
+B-720 · Zapamiętanie przycisku i klucza oraz odtworzenie fokusu po przebudowie.
+Następnie `git diff --check`
