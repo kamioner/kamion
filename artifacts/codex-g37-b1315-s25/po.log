@@ -1,0 +1,13 @@
+WORKING_VALUE PLN
+50/20 netto=30
+55/25 netto=30
+61/30 netto=31
+budzet=20 baza=30 doplata poza modelem OfferMargin
+budzet=10 baza=brak doplata poza modelem OfferMargin
+PASS budget=20 base=0 net=30 upgrade=2 extra=10 unchanged
+PASS budget=10 base= net= upgrade= extra= unchanged
+PASS budget=25 base=0 net=30 upgrade=2 extra=5 unchanged
+PASS budget=30 base=2 net=31 upgrade= extra= unchanged
+PASS budget=20 base= net= upgrade= extra= unchanged
+PASS budget=20 base=2 net=30 upgrade= extra= unchanged
+PASS budget=21,99 base=5 net=-1 upgrade=2 extra=0,02 unchanged
