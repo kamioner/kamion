@@ -11,13 +11,14 @@ namespace Game.Tests.EditMode
         public void Maczka_RepeatedTarget_CancelBeforeActivationThenReady()
         {
             var control = new LoadPhaseTrace();
+            var baseline = new System.Collections.Generic.Dictionary<long, LoadPhaseTrace.Operation>();
             var trace = new LoadPhaseTrace();
             var lap = new LapCursor(new[] { "Maczka", "S8", "Maczka", "S8" });
             Assert.IsTrue(lap.TryEnter("Maczka"));
             var first = trace.Begin(1, lap.VisitIndex, lap.NextTileId, "High", 0);
             void Tick(LoadPhaseTrace.Attempt attempt, long ms, float progress, bool activating = false)
             {
-                control.Sample(attempt.Id.ToString(), ms, progress, null, activating);
+                baseline[attempt.Id] = control.Sample(attempt.Id.ToString(), ms, progress, null, activating);
                 attempt.Sample(ms, progress, null, activating);
             }
 
@@ -50,7 +51,7 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(15, second.Phases.ActivationMs);
             foreach (var attempt in new[] { first, second })
             {
-                var old = control.Sample(attempt.Id.ToString(), 95, 1, null);
+                var old = baseline[attempt.Id];
                 var pause = attempt.Phases.LongestPause.Value;
                 Assert.AreEqual(old.LongestPause.Value.DurationMs, pause.DurationMs);
                 Assert.AreEqual(LoadPhaseTrace.CounterTrend.Missing, pause.ProcessCounter);

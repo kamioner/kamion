@@ -7893,3 +7893,5 @@ B-802 · Ślad operacji w WorldStreamer od BeginLoad do Ready, błędu lub anulo
 Następnie: Get-Content game/Assets/_Project/Tests/EditMode/S24LoadPhaseTraceTests.cs
 B-802 · Makieta Maczka → S8, wizyty 0 i 2, późna próbka po anulowaniu (WORKING_VALUE).
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-802 · 77/77 GIS. Kontrola odczytuje obiekt bez dodatkowej próbki.
+Następnie po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g28-b802-s25
