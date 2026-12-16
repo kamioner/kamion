@@ -7864,3 +7864,6 @@ Następny krok lidera — `Get-Content artifacts/codex-game-triage27-s25/zadania
 
 B-719 · Analiza D105 i DispatchBoard, budżety 77/77. PHONE_RUN nieobecny przy kontroli.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g27-podglad-s25
+
+B-719 · Obejrzano 8 PNG Boot High przed zmianą, brak Offers w Boot.
+Dalej: Get-Content game/Assets/_Project/UI/Skins/SkinCatalog.cs
