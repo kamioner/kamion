@@ -70,7 +70,7 @@ namespace Game.Gameplay.Traffic
         {
             if (IsOpen(source) || !routes.TryGetValue(slot, out var owner) || owner != source)
                 return false;
-            if (pool.TryReturn(slot, safeBoundary && (!contact || !contact.Blocked)))
+            if (pool.TryReturn(slot, safeBoundary && (!contact || contact.ActivePairs == 0)))
             {
                 routes.Remove(slot);
                 return true;

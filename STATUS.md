@@ -8065,3 +8065,6 @@ Następnie dla lidera: Get-Content artifacts/g34-b1011-s25/WYNIKI.md
 
 AI-22 — odpinanie generacji, anulowanie dojazdów i hamowanie. Brakuje AI-21, adapter przez Action.
 Następny krok — Get-Content game/Assets/_Project/Tests/PlayMode/TrafficPoolTests.cs
+
+AI-22 — test PlayMode seed 122, kontrola ActivePairs. Roslyn na kopii z DLL Unity i NUnit, 0 błędów i ostrzeżeń.
+Następny krok — dotnet run --project artifacts/codex-traffic-22-s25/check
