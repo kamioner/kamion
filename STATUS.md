@@ -7994,3 +7994,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-114 -CacheRoot arti
 
 podlaskie-088-114 ADR 0618 — Prywatny staging i SHA gotowe
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-088-114
+
+podlaskie-088-114 ADR 0618 — build_region offline 48 węzłów, 181 budynków
+Dalej: Get-Content Data/Regions/podlaskie-088-114/roads.graph.json
