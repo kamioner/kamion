@@ -7980,3 +7980,7 @@ Następnie → Get-ChildItem artifacts/codex-game-backlog28-s25/zadania/*.md
 ## podlaskie-103-077 ADR 0599
 Prywatny staging, 12 SHA zgodnych
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-103-077
+
+## podlaskie-103-077 ADR 0599
+Ingest potwierdził indeks offline
+Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-103-077 --offline-index
