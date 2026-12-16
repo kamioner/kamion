@@ -7871,3 +7871,5 @@ B-721 · Próba dwóch skórek i szerokości, kontrola fokusu, TSV oraz PNG.
 Dalej pod slotem heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 B-721 · PlayMode 561/640, 34 błędy. Zastąpiono surowy Tab zdarzeniem Next od korzenia.
 Dalej pod slotem heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+B-721 · 8/8 wariantów Next, fizyczny Tab UNVERIFIED. GIS 77/77. PlayMode 558/640, 37 błędów poza kartą. Boot 8 identycznych par. Slot zwolniony.
+Lider: Get-Content artifacts/g27-nazwy-s25/WYNIKI.md
