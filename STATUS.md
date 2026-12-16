@@ -8080,3 +8080,5 @@ Następny krok lidera: Get-Content artifacts/codex-game-triage35-s25/WYNIKI.md -
 
 ### codex-podlasie-odbior3-s25 — main aktualny, 97/100 manifestów, próbka w archive.py w katalogu dowodów. Trwa seams.py (239 + Dojlidy).
 Dalej: cmd /c ..\..\..\scripts\cli-jobs\wgpy.cmd ..\..\..\artifacts\codex-podlasie-odbior3-s25\archive.py
+
+[codex-podlasie-odbior3-s25] 211 szwów, 1027 dróg, 4 FAIL w seams.md. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd ../../../artifacts/codex-podlasie-odbior3-s25/archive.py
