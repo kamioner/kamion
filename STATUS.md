@@ -7945,3 +7945,5 @@ tile-podlaskie-079-101-s25 ADR 0580 build_region offline OK. Następnie Get-Cont
 tile-podlaskie-079-101-s25 ADR 0580 DK64 N-E i kamery. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-079-101-s25
 
 tile-podlaskie-079-101-s25 ADR 0580 check-route N-E i E-N OK. Następnie & C:/Users/matma/Documents/Claude/kamion/artifacts/../scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-079-101 --context --refresh-restrictions
+
+tile-podlaskie-079-101-s25 ADR 0580 build_world i export. Następnie & C:/Users/matma/Documents/Claude/kamion/artifacts/../scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-079-101
