@@ -8110,3 +8110,6 @@ Następnie: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 
 G32–33: TrafficPortalTests tolerancja jednego ULP po przesunięciu o 500 m
 Następnie: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+G32–33: PlayMode 691 PASS 0 FAIL 1 WorldC 42 pominięte
+Następnie: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
