@@ -7940,3 +7940,5 @@ tile-podlaskie-111-100-s25 | world context refresh restrictions OK | Dalej — w
 tile-podlaskie-111-100-s25 | eksport 1099 punktów | Dalej — wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-111-100
 
 tile-podlaskie-111-100-s25 | QA GIS brak kolizji, próbka poza W | Dalej — wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
+
+tile-podlaskie-111-100-s25 | szwy W E 0 FAIL, testy 75 OK 2 pominięte | Dalej — wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-111-100-s25/audit.py
