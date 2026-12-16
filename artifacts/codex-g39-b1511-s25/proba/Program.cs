@@ -30,8 +30,10 @@ foreach (var (plan, report, east, expected) in cases)
 {
     var a = Point(plan);
     var b = Point(report, east);
-    var result = a == null || b == null ? "Unknown" : a.GateId == b.GateId ? "Match" : "WrongGate";
+    var baseline = a == null || b == null ? "Unknown" : a.GateId == b.GateId ? "Match" : "WrongGate";
+    var result = args.Length == 1 && args[0] == "--baseline" ? baseline : GateArrivalCheck.Compare(a, b).ToString();
     Console.WriteLine($"{plan} -> {report} east={east} expected={expected} actual={result}");
     if (result == expected) passed++;
 }
 Console.WriteLine($"WORKING_VALUE {passed}/{cases.Length}");
+if (args.Length == 0 && passed != cases.Length) throw new Exception("Arrival mismatch");
