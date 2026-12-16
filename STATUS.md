@@ -8036,3 +8036,6 @@ Następnie: pwsh artifacts/codex-podlasie-popraw3-s25/unity.ps1 -Low
 
 6/12 build_world. 071-088 GEOS TopologyException w _trim_spikes, ponowienie obliczenia na siatce 1 mm.
 Następnie: & artifacts/codex-podlasie-popraw3-s25/build.ps1 -Tiles (Get-Content artifacts/codex-podlasie-popraw3-s25/ids.txt | Select-Object -Skip 6)
+
+Ponowienie ujawniło konflikt stron w geometrii wejściowej. Dodane make_valid przed ponowieniem na siatce.
+Następnie: & artifacts/codex-podlasie-popraw3-s25/build.ps1 -Tiles (Get-Content artifacts/codex-podlasie-popraw3-s25/ids.txt | Select-Object -Skip 6)

@@ -228,6 +228,10 @@ def _trim_spikes(g):
             raise
         # The mitred opening can recreate coincident edges with floating point
         # noise (071-088). Snap only this diagnostic overlay to graph precision.
+        if not g.is_valid:
+            g = shapely.make_valid(g).buffer(0)
+        if not opened.is_valid:
+            opened = shapely.make_valid(opened).buffer(0)
         rest = shapely.difference(g, opened, grid_size=0.001)
     spikes = [sp.buffer(0.01) for sp in getattr(rest, "geoms", [rest])
               if not sp.is_empty and sp.geom_type == "Polygon" and 1e-4 <= sp.area <= SPIKE_MAX_M2]
