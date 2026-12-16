@@ -7871,3 +7871,6 @@ Następnie `git status --short`
 
 B-720 · Zapamiętanie przycisku i klucza oraz odtworzenie fokusu po przebudowie.
 Następnie `git diff --check`
+
+B-720 · Próby UIDocument dla 2 skórek i 4 dróg zamknięcia.
+Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g27-fokus-s25`
