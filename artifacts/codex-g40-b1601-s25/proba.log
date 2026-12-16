@@ -1,0 +1,14 @@
+WORKING_VALUE mm, rzędy x kolumny
+PASS Pallets 2400x2400 800x1200 allow=True Compatible 2x3=6 rotated=False
+PASS Pallets 2400x2399 800x1200 allow=True Compatible 2x2=4 rotated=True
+PASS Pallets 2400x2399 800x1200 allow=False Compatible 1x3=3 rotated=False
+PASS null 2400x2400 800x1200 allow=True Unknown -
+PASS None 2400x2400 800x1200 allow=True Incompatible -
+PASS 8 0x0 0x0 allow=True Unknown -
+PASS None 0x0 0x0 allow=True Incompatible -
+PASS Pallets, Refrigeration 1x1 2x3 allow=True Compatible 0x0=0 rotated=False
+PASS Pallets 2147483647x2147483647 1x1 allow=True Compatible 2147483647x2147483647=4611686014132420609 rotated=False
+PASS invalid 0 1 1 1
+PASS invalid 1 -1 1 1
+PASS invalid 1 1 0 1
+PASS invalid 1 1 1 -1
