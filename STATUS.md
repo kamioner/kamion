@@ -8032,5 +8032,7 @@ Zapisano 10 kart. B-938 zastępuje B-931, bo podgląd pedałów nie obsługuje j
 Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 Kontrola zakończona. 40 różnych ścieżek, 0 trafień w 108 dokumentach, GIS 77/77. Raport w artifacts/codex-game-triage32-s25/WYNIKI.md.
 Następny krok lidera — `git diff --stat 25e300746 codex-game-triage32-s25`.
-`nFala 33 — po rezerwacji 21 z 42 pozycji S28 brak samodzielnej dziesiątki. S29 zawiera 30 propozycji.
+Fala 33 — po rezerwacji 21 z 42 pozycji S28 brak samodzielnej dziesiątki. S29 zawiera 30 propozycji.
 Następny krok — `Get-Content docs/owner/BACKLOG-S29.md`.
+Fala 33 — 10 kart D107. B-1009 czyta model z zakresu B-921 bez zapisu do niego.
+Następny krok — `git diff --check 58c28bb1b HEAD`.
