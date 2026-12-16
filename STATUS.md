@@ -7932,3 +7932,6 @@ Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd t
 
 podlaskie-113-100 ADR 0559 — Ingest kod 1, indeks prep4
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-113-100 --offline-index
+
+podlaskie-113-100 ADR 0559 — Region z indeksu offline, NMT 2025
+Dalej: Get-ChildItem Data/Regions/podlaskie-113-100
