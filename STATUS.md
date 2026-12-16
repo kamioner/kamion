@@ -7920,3 +7920,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 B-819 | GIS 77/77 w 194,20 s. Przed Unity PHONE_RUN i slot heavy, zwolnienie w finally.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g29-b819-s25
+
+B-819 | EditMode 3/3 B-819, pełny 2419/2609, 189 pominiętych, błąd TrailerAxleSyncTests.cs:225. Dowody w artifacts/g29-b819-s25. Slot zwolniony.
+Następny krok lidera: Get-Content game/Assets/_Project/Tests/EditMode/TrailerAxleSyncTests.cs | Select-Object -Skip 218 -First 12
