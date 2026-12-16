@@ -8042,3 +8042,5 @@ Następny krok lidera — `git diff --stat 58c28bb1b codex-game-triage33-s25`.
 ## B-1004 • codex-g33-b1004-s25
 Baza zgodna z 58c28bb1b w CashReconciliation. Próba WORKING_VALUE 100 → 90, 90, 100 PLN dała różnice −10, 0, +10 PLN.
 Następnie po dodaniu sum i asercji: dotnet run --project artifacts/g33-b1004-s25/Probe
+B-1004 • Dodano CumulativeDifferencesPln i 2 testy EditMode. .NET PASS dla 5 serii, w tym −10, −10, 0 i luka [−10].
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
