@@ -7892,3 +7892,6 @@ Następny krok po PHONE_RUN i slocie heavy — pwsh scripts/test.ps1 -Platform E
 
 B-807 · przed poprawką 1/3 PASS. Druga doba 12 PLN zamiast 16 lub 0. XML przed.xml, slot zwolniony.
 Następny krok — Get-Content game/Assets/_Project/Gameplay/FuelLedger.cs
+
+B-807 · odczyt stawki dla nowego zakupu po sprawdzeniu ID i objętości. Brak ceny odrzuca porcję.
+Następny krok po PHONE_RUN i slocie heavy — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
