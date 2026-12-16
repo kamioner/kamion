@@ -7941,3 +7941,5 @@ Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-117 -CacheRoot artifacts/tile-podlaskie-112-117-s25/cache -CheckOnly
 ‌podlaskie-112-117 WFS i SHA 12/12, prywatny staging artifacts/tile-podlaskie-112-117-s25/cache.
 Następnie: Set-Location artifacts/tile-podlaskie-112-117-s25/cache; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/build_region.py --region podlaskie-112-117 --offline-index
+podlaskie-112-117 build_region OK, 68 węzłów, 66 krawędzi i 257 budynków.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-112-117-s25
