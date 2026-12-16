@@ -7991,3 +7991,5 @@ Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
 
 B-923 • 14bedd13a, makieta WORKING_VALUE. Kwit nie ma wizyt ani etykiet, brak filtra. Ślad artifacts/g31-b923-s25/przed.txt.
 Po dodaniu kopii wizyt i porównania uruchom: pwsh artifacts/g31-b923-s25/probe.ps1
+B-923 • WithRoute i MatchesRoute, test regresji. Makieta po zmianie: 5 wizyt, Tykocin, zgodna tak, odwrotna nie, stary kwit 0 wizyt.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g31-b923-s25

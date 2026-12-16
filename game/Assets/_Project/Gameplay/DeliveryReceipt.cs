@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace Game.Gameplay
 {
@@ -24,8 +25,51 @@ namespace Game.Gameplay
         public Status State { get; }
         public decimal? Payment { get; }
 
+        public readonly struct Visit
+        {
+            public string RegionId { get; }
+            public string Label { get; }
+
+            public Visit(string regionId, string label)
+            {
+                if (string.IsNullOrWhiteSpace(regionId)) throw new ArgumentException(nameof(regionId));
+                if (string.IsNullOrWhiteSpace(label)) throw new ArgumentException(nameof(label));
+                RegionId = regionId;
+                Label = label;
+            }
+        }
+
+        readonly IReadOnlyList<Visit> visits;
+        public Guid ProfileId { get; }
+        public IReadOnlyList<Visit> Visits => visits ?? Array.Empty<Visit>();
+
+        // Issue once using the actual traversal. Ledger-only reads have no route evidence.
+        public DeliveryReceipt WithRoute(Guid profileId, IEnumerable<Visit> traversal)
+        {
+            if (profileId == Guid.Empty) throw new ArgumentException(nameof(profileId));
+            if (traversal == null) throw new ArgumentNullException(nameof(traversal));
+            if (State == Status.UnknownDelivery || Visits.Count != 0)
+                throw new InvalidOperationException("Cannot attach a route to this receipt.");
+
+            var copy = new List<Visit>(traversal);
+            if (copy.Count == 0 || copy.Exists(visit => visit.RegionId == null))
+                throw new ArgumentException("Missing route visit.", nameof(traversal));
+            return new DeliveryReceipt(this, profileId, copy);
+        }
+
+        DeliveryReceipt(DeliveryReceipt receipt, Guid profileId, List<Visit> traversal)
+        {
+            DeliveryId = receipt.DeliveryId;
+            State = receipt.State;
+            Payment = receipt.Payment;
+            ProfileId = profileId;
+            visits = traversal.AsReadOnly();
+        }
+
         DeliveryReceipt(Guid id, DeliveryLedger.Delivery delivery)
         {
+            ProfileId = Guid.Empty;
+            visits = null;
             DeliveryId = id;
             Payment = delivery?.Payment;
             State = delivery == null ? Status.UnknownDelivery

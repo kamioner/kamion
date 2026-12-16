@@ -43,6 +43,18 @@ namespace Game.Gameplay
 
         public int Count => gates.Count;
 
+        // Archived visits remain searchable even when their region packs are gone.
+        public static bool MatchesRoute(DeliveryReceipt receipt, Guid profileId, IReadOnlyList<string> regionIds)
+        {
+            if (regionIds == null) throw new ArgumentNullException(nameof(regionIds));
+            var visits = receipt.Visits;
+            if (receipt.ProfileId != profileId || visits.Count == 0 || visits.Count != regionIds.Count)
+                return false;
+            for (int i = 0; i < visits.Count; i++)
+                if (visits[i].RegionId != regionIds[i]) return false;
+            return true;
+        }
+
         public CompanyDirectory(string schema, IEnumerable<Gate> entries)
         {
             if (schema != Schema) throw new FormatException($"Unsupported company directory schema: {schema}");
