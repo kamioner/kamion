@@ -7961,3 +7961,6 @@ Dalej — wgpy.cmd scripts/export-route.py --region podlaskie-115-098
 
 tile-podlaskie-115-098-s25 Trasa 393 punkty, QA i testy 75 OK 2 pominięte
 Dalej — wgpy.cmd artifacts/tile-podlaskie-115-098-s25/pairs.py
+
+tile-podlaskie-115-098-s25 Szwy N i E, pokrycie GLB 393 punktów
+Dalej — Get-Content artifacts/tile-podlaskie-115-098-s25/combined.log
