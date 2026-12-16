@@ -7867,3 +7867,6 @@ Następny krok: Get-Content game/Assets/_Project/Input/Wave27ReconnectGate.cs
 
 B-726 · 3 testy syntetyczne. Budżety: 77 passed in 182.51s (0:03:02)
 Następny krok: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+
+B-726 · EditMode Win64 3/3 B-726, ogółem 2338 zaliczonych, 189 pominiętych, 1 błąd TrailerAxleSyncTests. Slot zwolniony. XML i ślad w artifacts/codex-g27-wznowienie-s25.
+Następny krok: Get-Content artifacts/codex-g27-wznowienie-s25/WYNIKI.md
