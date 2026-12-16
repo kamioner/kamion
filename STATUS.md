@@ -8044,3 +8044,6 @@ Dalej po dodaniu właściwości: Copy-Item game/Assets/_Project/Gameplay/Receipt
 
 B-1005 · Model i NUnit gotowe. Próba .NET 5/5, zmiana dnia tylko 1→2 i 2→1.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-1005 · Budżety 77/77. WYNIKI.md i logi w obu katalogach. Unity UNVERIFIED do D107.
+Dalej dla lidera przy odbiorze fali po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
