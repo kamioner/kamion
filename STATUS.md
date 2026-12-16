@@ -7910,3 +7910,5 @@ cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytes
 Następny krok lidera — Get-Content artifacts/codex-game-triage29-s25/WYNIKI.md
 B-837 | RouteGroundTests mierzy hamowanie na jednolitym asfalcie, Wave15RainTransitionTests bada deszcz. Brak zamiany stron i pomiaru My. WheelGroup już pobiera tarcie każdego styku.
 Następny krok — Get-Content game/Assets/_Project/Vehicle/Physics/Components/WheelGroup.cs
+B-837 | Dodano 4 warianty na tym samym stanowisku z UnityGroundQuery i WheelGroup. Weryfikacja UNVERIFIED.
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g29-b837-s25
