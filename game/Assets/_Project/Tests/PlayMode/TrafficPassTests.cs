@@ -4,7 +4,7 @@ using Game.Gameplay.Traffic;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
-using Vehicle = Game.Gameplay.Traffic.TrafficPass.Vehicle;
+using PassVehicle = Game.Gameplay.Traffic.TrafficPass.Vehicle;
 using Phase = Game.Gameplay.Traffic.TrafficPass.Phase;
 using Indicator = Game.Gameplay.Traffic.TrafficPass.Indicator;
 
@@ -19,9 +19,9 @@ namespace Game.Tests
         float Dt => (float)scene.StepSeconds;
         float Front => 20 + 25 * (float)scene.Seconds;
         float Rear => 68 + 15 * (float)scene.Seconds;
-        Vehicle Car => new Vehicle(pass.LeftFraction > 0.5f ? 0 : 1,
+        PassVehicle Car => new PassVehicle(pass.LeftFraction > 0.5f ? 0 : 1,
             Front - TrafficProfiles.Car.Length, Front, 25);
-        Vehicle Rig => new Vehicle(1, Rear, Rear + TrafficProfiles.Truck.Length, 15);
+        PassVehicle Rig => new PassVehicle(1, Rear, Rear + TrafficProfiles.Truck.Length, 15);
 
         [SetUp]
         public void Open()
@@ -44,7 +44,7 @@ namespace Game.Tests
             yield return scene.Close();
         }
 
-        bool Tick(params Vehicle[] others)
+        bool Tick(params PassVehicle[] others)
         {
             var before = pass.State;
             bool accepted = pass.Step(1, Car, Rig, others, 400, Dt);
@@ -93,7 +93,7 @@ namespace Game.Tests
         {
             S8();
             Assert.IsTrue(Tick());
-            Assert.IsFalse(Tick(new Vehicle(0, Front, Front + 5, 25)));
+            Assert.IsFalse(Tick(new PassVehicle(0, Front, Front + 5, 25)));
             Assert.IsNull(pass.Owner);
             Assert.AreEqual(Indicator.Off, pass.Signal);
             Assert.AreEqual(0, pass.LeftFraction);
@@ -112,7 +112,7 @@ namespace Game.Tests
         public void RejectsClosingRearTrafficAndShortKnownRoad()
         {
             S8();
-            Assert.IsFalse(Tick(new Vehicle(0, 0, 4, 35)));
+            Assert.IsFalse(Tick(new PassVehicle(0, 0, 4, 35)));
             Assert.IsFalse(pass.Step(1, Car, Rig, default, 200, Dt));
             Assert.IsNull(pass.Owner);
         }
@@ -122,7 +122,7 @@ namespace Game.Tests
         {
             S8();
             Until(Phase.SignalRight);
-            Assert.IsTrue(Tick(new Vehicle(1, Front, Front + 5, 25)));
+            Assert.IsTrue(Tick(new PassVehicle(1, Front, Front + 5, 25)));
             Assert.IsTrue(pass.Brake);
             Assert.AreEqual(1, pass.LeftFraction);
             Assert.AreEqual(1, pass.Owner);
@@ -136,7 +136,7 @@ namespace Game.Tests
             S8();
             Until(Phase.Passing);
             while (Front < Rear && scene.Seconds < 10) Tick();
-            Assert.IsTrue(Tick(new Vehicle(0, Front, Front + 5, 25)));
+            Assert.IsTrue(Tick(new PassVehicle(0, Front, Front + 5, 25)));
             Assert.IsTrue(pass.Brake);
             Assert.AreEqual(1, pass.Owner);
             Assert.AreEqual(1, pass.LeftFraction);

@@ -7944,3 +7944,5 @@ AI-16 | TrafficPass rezerwuje parę pasów, prognozuje odstępy, wystawia sygna�
 Dalej: Get-Content game/Assets/_Project/Gameplay/Traffic/TrafficPass.cs
 AI-16 | 6 przypadków TrafficPassTests w TrafficFixture, seed 10316. Kontrola git diff --check.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-16-s25
+AI-16 | Pierwszy PlayMode przerwany przez CS0118. Zmieniono alias Vehicle kolidujący z Game.Vehicle na PassVehicle.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-16-s25
