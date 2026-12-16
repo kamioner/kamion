@@ -8101,3 +8101,6 @@ Następnie lider może powtórzyć `dotnet run --project artifacts/g34-b1030-s25
 
 G32–33: merge main c250c424d zawiera już poprawkę B912 e1d533b63
 Następnie: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+G32–33: CS0118 alias PassVehicle w TrafficSnapshotTests
+Następnie: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
