@@ -8062,3 +8062,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-1011 — 77 testów budżetowych PASS. Raport lokalny, Unity UNVERIFIED do odbioru D107.
 Następnie dla lidera: Get-Content artifacts/g34-b1011-s25/WYNIKI.md
+
+AI-21 — TrafficPortal wykorzystuje TrafficConnector.Port i stan TrafficTick. Brak TrafficPool (20).
+Następny krok — Get-Content game/Assets/_Project/Tests/PlayMode/TrafficFixture.cs
