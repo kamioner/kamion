@@ -14,3 +14,13 @@ Console.WriteLine("Base: " + string.Join(" | ", days.Select(d => $"{d.Simulation
 Console.WriteLine($"Empty: {empty.Count} days");
 if (!days.Select(d => d.CalculatedClosingPln).SequenceEqual(new[]{10m,-2.25m,-2.25m,2.75m})
     || days[2].EventIds.Count != 0 || empty.Count != 0) throw new Exception("Projection");
+foreach (var input in new[] { days.AsEnumerable(), days.Reverse() })
+{
+    var result = DayBalanceExtremes.FindMinimum(input);
+    if (result.MinimumClosingPln != -2.25m || !result.SimulationDays.SequenceEqual(new[]{5,6}))
+        throw new Exception("Minimum");
+    Console.WriteLine($"PASS {result.MinimumClosingPln} PLN days [{string.Join(",", result.SimulationDays)}]");
+}
+var none = DayBalanceExtremes.FindMinimum(empty);
+if (none.MinimumClosingPln != null || none.SimulationDays.Count != 0) throw new Exception("Empty");
+Console.WriteLine("PASS empty: null []");
