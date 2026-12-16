@@ -8037,3 +8037,6 @@ Dalej pod slotem heavy w artifacts/tile-podlaskie-091-135-s25/cache — cmd /c C
 
 podlaskie-091-135 world 636 s, KRTG 26/26, eksport 177 punktów. Przeszkody 0/0, testy 75 OK i 2 skip. Produkty w artifacts/tile-podlaskie-091-135-s25/cache.
 Dalej — magick montage artifacts/tile-podlaskie-091-135-s25/junctions/*.jpg -tile 1x -geometry 780x artifacts/tile-podlaskie-091-135-s25/views.jpg
+
+podlaskie-091-135 ADR 0637. Obejrzano mapy i cztery porównania. Zachód wymaga kontroli ResolveClosures, brak 4 grafów sąsiadów. Odbiór Win64 oczekuje.
+Dalej po integracji zachodu — cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-091-135,podlaskie-090-135 --json artifacts/tile-podlaskie-091-135-s25/west.json --md artifacts/tile-podlaskie-091-135-s25/west.md
