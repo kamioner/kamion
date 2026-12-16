@@ -8041,3 +8041,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffi
 
 AI-20 | Budżety GIS 77/77, slot zwolniony.
 Następnie pod heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+AI-20 | TrafficPoolTests 1/1 PASS seed 120. PlayMode 649/728, 33 błędy poza kartą. XML i WYNIKI.md w artifacts/codex-traffic-20-s25.
+Lider na pełnym projekcie pod heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
