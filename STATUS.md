@@ -8064,3 +8064,6 @@ Następnie: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Pc 
 
 G32–33: DrivingLab High przed regeneracją clear i overcast
 Następnie: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 po TruckAssetBuilder.BuildBatch
+
+G32–33: TruckAssetBuilder zakończony kodem 0
+Następnie: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
