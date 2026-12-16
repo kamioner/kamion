@@ -55,10 +55,12 @@ namespace Game.Tests
             Assert.AreEqual(-12.375m, r.State.Inlets[0].Balance);
             Assert.AreEqual(7, r.State.Signals[0].RemainingTicks);
             Assert.AreEqual(71u, r.State.RandomState);
-            var tick = r.CreateTick();
+            var tick = r.CreateTick(3);
             tick.Step(false, (agents, i) => agents[i].Speed, (agents, requests, i) => requests[i]);
             Assert.AreEqual(63.75, tick.Agents[0].S);
             Assert.AreEqual(390, tick.Agents[1].S);
+            tick.Register(new TrafficTick.Agent(r.State.NextId, 0, 0));
+            Assert.AreEqual(3, tick.Count);
 
             sample.Agents[1].Route = new[] { Right, new S.Lane { Tile = "B", Revision = 1 } };
             Assert.AreEqual(S.Status.Loaded, S.Restore(sample.Encode(), l => l.Tile != "B", a => false, out r));
@@ -77,6 +79,10 @@ namespace Game.Tests
             Assert.IsEmpty(r.Bays);
             Assert.AreEqual(1, r.ById.Count);
             Assert.AreEqual(S.Status.Missing, S.Restore(null, null, null, out r));
+            Assert.IsEmpty(r.ById);
+            var xml = System.Text.Encoding.UTF8.GetString(bytes);
+            var unknown = System.Text.Encoding.UTF8.GetBytes(xml.Replace("<Version>1</Version>", "<Version>2</Version>"));
+            Assert.AreEqual(S.Status.Invalid, S.Restore(unknown, null, null, out r));
             Assert.IsEmpty(r.ById);
             Array.Resize(ref bytes, bytes.Length / 2);
             Assert.AreEqual(S.Status.Invalid, S.Restore(bytes, null, null, out r));

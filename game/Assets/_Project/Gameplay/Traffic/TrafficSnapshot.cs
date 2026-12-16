@@ -83,9 +83,9 @@ namespace Game.Gameplay.Traffic
 
             internal Result(TrafficSnapshot state) => State = state;
 
-            public TrafficTick CreateTick()
+            public TrafficTick CreateTick(int capacity)
             {
-                var tick = new TrafficTick(Math.Max(1, ById.Count), State.StepSeconds);
+                var tick = new TrafficTick(capacity, State.StepSeconds);
                 foreach (var a in State.Agents)
                     tick.Register(new TrafficTick.Agent(a.Id, a.S, a.Speed));
                 // TrafficTick starts at zero. Session clock = State.Tick + tick.Tick.

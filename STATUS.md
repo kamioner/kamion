@@ -8071,3 +8071,6 @@ Następny krok: dotnet run --project artifacts/ai23
 
 AI-23 — ID 0, osobna przestrzeń XML dla faz PKS, testy migracji, roszczeń i porównania decyzji. .NET 3/3 PASS, seed 123, kroki 7–16. Unity nie uruchamiano.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+AI-23 — 77/77 GIS, .NET 3/3 po próbach obcej wersji i rejestracji po wznowieniu. Raport w artifacts/codex-traffic-23-s25/WYNIKI.md.
+Następny krok lidera przy odbiorze fali: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-23-s25
