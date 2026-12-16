@@ -7821,3 +7821,6 @@ Następnie: Get-Content artifacts/codex-backlog-r318-s25/WYNIKI.md
 
 B-608 | 8cfcb26a5 zawiera 625905a21. DeliveryReceipt bez nazwy. Budżety przed 77/77.
 Dalej po PHONE_RUN i slocie heavy: pwsh scripts/visual-qa.ps1 -Scene Boot -Tier High -Lighting clear -BuildTarget Win64 -Width 960 -Height 540
+
+B-608 | Boot High przed 8 PNG obejrzanych. Historia po parze GUID i 6 testów. Zapis bez zmian.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g25-firma-s25
