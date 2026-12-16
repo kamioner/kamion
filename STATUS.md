@@ -7943,3 +7943,5 @@ tile-podlaskie-117-098-s25 ADR 0568 — Staging prywatny 12 SHA OK. Dalej wgpy.c
 tile-podlaskie-117-098-s25 ADR 0568 — Ingest wskazał indeks offline. Dalej wgpy.cmd tools/worldgen/build_region.py --region podlaskie-117-098 --offline-index
 
 tile-podlaskie-117-098-s25 ADR 0568 — Region 288 węzłów 306 krawędzi 928 budynków. Dalej Get-Content Data/Regions/podlaskie-117-098/terrain.json
+
+tile-podlaskie-117-098-s25 ADR 0568 — DK65 W-E 12 węzłów E-W 11 OK. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-117-098-s25
