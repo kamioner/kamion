@@ -7961,3 +7961,6 @@ Dalej — Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podl
 
 ## tile-podlaskie-097-121-s25 · ADR 0583 i kontrola południowego szwu
 Dalej — Get-FileHash C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-121-s25/inputs.sha256
+
+## tile-podlaskie-097-121-s25 · Magazyn zweryfikowany, 263 pliki, odbiór Win64 oczekuje
+Dalej — Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-121-s25/WYNIKI.md
