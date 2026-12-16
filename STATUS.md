@@ -7926,3 +7926,14 @@ Następny krok → cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 
 Fala 30 · GIS 77/77. Po sprawdzeniu KTL-18 zamiana B-817 na B-842. 10 kart, 36 różnych ścieżek.
 Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/WYNIKI.md
+
+B-812 baza 428a939c4. Brak próby ShiftEngage → Idle w DrivelineSfxTests.
+Dalej: Get-Content game/Assets/_Project/Audio/EngineLayerGrid.cs
+B-812 GIS 77/77. Dodano trzy przebiegi PlayMode na bazie produkcyjnej.
+Po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Wave30B812Tests
+B-812 baza XML potwierdza nadmiarową flagę 4 po anulowaniu (3 zamiast 2).
+Dalej: git diff -- game/Assets/_Project/Audio/DrivelineSfx.cs
+B-812 AmtClutchClosed tylko przy ShiftEngage → Drive. API bez zmian.
+Po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+B-812 po zmianie 12/12, GIS 77/77. Pełny PlayMode 630/707 zielonych, 32 błędy poza kartą. Dowody artifacts/g30-b812-s25.
+Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game/Assets/_Project/Tests/PlayMode

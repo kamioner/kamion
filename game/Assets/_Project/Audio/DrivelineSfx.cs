@@ -6,7 +6,7 @@ namespace TruckSim.Audio
     /// <list type="bullet">
     /// <item>AMT phases (numeric values of <c>Game.Vehicle.Physics.AmtState</c>): entering ShiftNeutral = the sliding
     /// sleeve leaves the dog teeth (<see cref="AmtDisengage"/>); entering ShiftEngage = dog clutch engages
-    /// (<see cref="AmtEngage"/>); leaving ShiftEngage = the clutch is closed again and its actuator vents
+    /// (<see cref="AmtEngage"/>); completing ShiftEngage into Drive = the clutch is closed again and its actuator vents
     /// (<see cref="AmtClutchClosed"/>).</item>
     /// <item>Exhaust-flap engine brake from the actuator state <c>Engine.EngineBrakeState</c> (first-order, 0..1):
     /// engage when the state rises 0.12 above its last minimum, release when it falls below 0.88 of its maximum since
@@ -23,6 +23,7 @@ namespace TruckSim.Audio
 
         public const int AmtDisengage = 1, AmtEngage = 2, AmtClutchClosed = 4, EbrakeEngage = 8, EbrakeRelease = 16;
 
+        const int AmtDrive = 2;
         int m_PrevAmt;
         bool m_Init, m_EbOn, m_WasShifting;
         float m_EbMin, m_EbMax;
@@ -58,7 +59,8 @@ namespace TruckSim.Audio
             {
                 if (amtState == AmtShiftNeutral) ev |= AmtDisengage;
                 if (amtState == AmtShiftEngage) ev |= AmtEngage;
-                if (m_PrevAmt == AmtShiftEngage && !IsShifting(amtState)) ev |= AmtClutchClosed;
+                // Selecting neutral during engagement returns to Idle with the clutch open.
+                if (m_PrevAmt == AmtShiftEngage && amtState == AmtDrive) ev |= AmtClutchClosed;
                 m_PrevAmt = amtState;
             }
             if (IsShifting(amtState))
