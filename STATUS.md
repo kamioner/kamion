@@ -8079,3 +8079,4 @@ Fala 35 · sprawdzono 64 unikalne ścieżki, bez kolizji w 856 dokumentach. Rapo
 Następny krok lidera: Get-Content artifacts/codex-game-triage35-s25/WYNIKI.md -Encoding utf8
 
 codex-odbior-g34-g35-s25 a0ccf72ae, scalenia 18+16, B845 w toku u G34. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-odbior-g34-g35-s25
+codex-odbior-g34-g35-s25 EditMode Win64 exit 1. Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
