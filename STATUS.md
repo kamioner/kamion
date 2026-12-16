@@ -7887,3 +7887,5 @@ AI-12 · Sprawdzono D103 i zależność AI-11. TrafficConflict obsługuje rezerw
 Dalej — `Get-Content game/Assets/_Project/Gameplay/Traffic/TrafficConflict.cs` i implementacja reguł wlotów.
 AI-12 · Reguły wlotów, STOP i rozpoznawanie zamkniętego cyklu przed rezerwacją AI-11.
 Dalej — `Get-Content game/Assets/_Project/Tests/PlayMode/TrafficFixture.cs` i próby krzyżówki.
+AI-12 · 6 przypadków PlayMode na TrafficFixture.Junction, ziarno 10312.
+Dalej — `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-12-s25` po kontroli PHONE_RUN.
