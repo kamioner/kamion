@@ -7916,3 +7916,5 @@ B-837 | Usunięty niedostępny atrybut NUnit po CS0246. Slot zwolniony, brak XML
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g29-b837-s25
 B-837 | Passed, My ±6873,95 Nm, kontrola 0 Nm. GIS 77/77. EditMode 2417 passed, 189 skipped, 1 failed (TrailerAxleSyncTests). XML i ślad w artifacts/g29-b837-s25.
 Następny krok — Get-Content scripts/visual-qa.ps1
+B-837 | DrivingLab High clear i overcast, 4 PNG, SHA-256 zgodne parami. QualitySettings cofnięty. Pozostały nieśledzone .meta Unity poza kartą.
+Następny krok lidera — Get-Content artifacts/g29-b837-s25/WYNIKI.md
