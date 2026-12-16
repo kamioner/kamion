@@ -8088,3 +8088,6 @@ Następnie: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 G32–33: 0e6255178 EditMode 2625 PASS 161 pominiętych 0 FAIL
 Następnie: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+G32–33: PlayMode 684 PASS 1 FAIL B912 1 WorldC 42 pominięte
+Następnie: git merge main
