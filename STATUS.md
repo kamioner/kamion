@@ -8073,3 +8073,5 @@ Następnie lider może powtórzyć `dotnet run --project artifacts/g34-b1030-s25
 
 AI-25 D103 — brak obu źródeł AI-24 na gałęzi. Próba narożnika i PASS zablokowane. Dostępne TrafficFixture i TrafficDemand.
 Następny krok — git diff --check po dodaniu liczników i próby A/B.
+AI-25 — bufor klatek, czas i alokacje kroków, GC, odmowy, pamięć, CSV i progi AI. Brak danych puli blokuje ocenę.
+Następny krok — dotnet run --project artifacts/codex-traffic-25-s25/check po przygotowaniu kopii.
