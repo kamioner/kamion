@@ -8083,3 +8083,6 @@ Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cm
 
 prep5 — staging rozpoznaje karty od 261 i 20 powiatów tej partii. Trwa pobieranie do prywatnego cache.
 Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-podlasie-prep5-s25/manifests.py
+
+prep5 — 500/1289 plików po pierwszym pobraniu, 12 nowych manifestów powiatowych. Wznowienie z kontrolą miejsca.
+Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-podlasie-prep5-s25/download.py
