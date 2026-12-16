@@ -8041,3 +8041,6 @@ Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 
 
 ## codex-odbior-g28-g31-s25 — DrivingLab przed, 118 PNG bez ciągnika
 Następny krok: & "C:/Program Files/Unity/Hub/Editor/6000.3.28f1/Editor/Unity.exe" -batchmode -quit -projectPath "$pwd/game" -buildTarget Win64 -executeMethod Game.Editor.Setup.TruckAssetBuilder.BuildBatch
+
+## codex-odbior-g28-g31-s25 — TruckAssetBuilder zakończony kodem 0 bez zmian w śledzonych zasobach
+Następny krok: & "C:/Program Files/Unity/Hub/Editor/6000.3.28f1/Editor/Unity.exe" -batchmode -buildTarget Win64 -projectPath "$pwd/game" -runTests -testPlatform EditMode -testResults "$pwd/artifacts/codex-odbior-g28-g31-s25/edit2.xml"
