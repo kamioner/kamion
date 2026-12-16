@@ -7991,3 +7991,6 @@ Dalej: $rid='podlaskie-102-077'; Set-Location .stage/input; & 'C:/Users/matma/Do
 
 podlaskie-102-077 • QA W i E 12 dróg bez FAIL, trasa bez przeszkód w GLB
 Dalej: $rid='podlaskie-102-077'; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+podlaskie-102-077 • 77 testów OK, produkty z SHA w magazynie na F
+Dalej: $rid='podlaskie-102-077'; Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produkty-podlasie/podlaskie-102-077/manifest.json'
