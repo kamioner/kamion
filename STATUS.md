@@ -7934,3 +7934,7 @@ Następny krok po dodaniu próby i sprawdzeniu PHONE_RUN: pwsh scripts/unity-slo
 ### B-845 — próba PlayMode
 WORKING_VALUE 4 regiony, limit 2, rozgrzewka + 6 powrotów. Runtime bez zmian.
 Następny krok pod slotem heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+### B-845 — przed
+B-845 PASS, 7 powrotów z rozgrzewką, live=2, retained=0. PlayMode 33 błędy poza B-845.
+Następny krok po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
