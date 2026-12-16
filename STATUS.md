@@ -8045,3 +8045,6 @@ Następnie wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_ty
 
 ### podlaskie-077-126 ADR 0636 — 75 testów OK 2 pominięte KRTG w dowodach
 Następnie wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-077-126,podlaskie-076-126
+
+### podlaskie-077-126 ADR 0636 — ADR i QA zachodni szew zgodny, player oczekuje
+Następnie wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-077-126,podlaskie-078-126 --json east.json --md east.md
