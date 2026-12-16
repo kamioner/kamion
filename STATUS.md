@@ -7946,3 +7946,5 @@ tile-podlaskie-082-100-s25 — DK64 1550,275 m E–N, maxaxleload=10, oneway=no.
 Następny krok: Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-082-100.json
 tile-podlaskie-082-100-s25 — prywatny staging 11/11 SHA, 4 NMT i 3 orto z przypiętych URL GUGiK. Odpięto lokalne junctiony.
 Następny krok w prywatnym stagingu: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-082-100
+tile-podlaskie-082-100-s25 — build_region --offline-index OK, 11 węzłów, 8 krawędzi, 124 budynki, Z 113,20 m.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-082-100-s25
