@@ -7891,3 +7891,5 @@ B-802 · 0e706ef32. Cztery testy S24LoadPhaseTraceTests sprawdzają pauzy, reset
 Następnie: Get-Content game/Assets/_Project/World/Runtime/Streaming/LoadPhaseTrace.cs
 B-802 · Ślad operacji w WorldStreamer od BeginLoad do Ready, błędu lub anulowania. Zachowane API.
 Następnie: Get-Content game/Assets/_Project/Tests/EditMode/S24LoadPhaseTraceTests.cs
+B-802 · Makieta Maczka → S8, wizyty 0 i 2, późna próbka po anulowaniu (WORKING_VALUE).
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
