@@ -5,7 +5,7 @@
     <LangVersion>9</LangVersion>
   </PropertyGroup>
   <ItemGroup>
-    <SourceFile Include="../../../game/Assets/_Project/Gameplay/BackhaulIndex.cs" />
+    <SourceFile Include="../../../game/Assets/_Project/Gameplay/BackhaulIndex.cs;../../../game/Assets/_Project/Gameplay/BackhaulClosingWindow.cs" />
   </ItemGroup>
   <Target Name="CopyGameplay" BeforeTargets="CoreCompile">
     <Copy SourceFiles="@(SourceFile)" DestinationFolder="$(IntermediateOutputPath)">
