@@ -8024,3 +8024,6 @@ Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -Cache
 ## tile-podlaskie-112-115-s25 · ADR 0622
 ADR 0622 proponowany. Ponowny staging zatrzymany przez próg 40 GiB. Dowody w WYNIKI.md.
 Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -CacheRoot artifacts/podlaskie-112-115/cache -DetachDerived
+
+## tile-podlaskie-066-097-s25 • ADR 0634
+Krok 1. Prywatna kopia wejść, 8/8 SHA zgodnych. Cache prep4 niedostępny, rastry z URL manifestów. Dalej w prywatnej kopii roboczej — wgpy.cmd tools/worldgen/ingest.py --region podlaskie-066-097
