@@ -7879,3 +7879,5 @@ Następny krok lidera — `Get-Content artifacts/codex-game-triage27-s25/zadania
 0467 · ADR i C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-064-099-s25/WYNIKI.md gotowe. Po merge 75 passed, 2 skipped. Przed Win64 z kartą 81 sprawdzić konflikt E — & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-064-099
 codex-odbior-g22-g23-s25 — scalono 759b6bbf5 z zachowaniem obu dzienników.
 Dalej — pwsh scripts/test.ps1 -BuildTarget Win64
+codex-odbior-g22-g23-s25 — EditMode Win64, kod 0, log EditMode.txt.
+Dalej — Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g22-g23-s25\EditMode.txt -Tail 5
