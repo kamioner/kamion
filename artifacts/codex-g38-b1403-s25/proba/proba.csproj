@@ -5,13 +5,11 @@
     <UseSharedCompilation>false</UseSharedCompilation>
   </PropertyGroup>
   <ItemGroup>
-    <SourceCopy Include="../../../game/Assets/_Project/Gameplay/CargoFit.cs" />
-    <Compile Include="obj/source/*.cs" />
+    <SourceCopy Include="../../../game/Assets/_Project/Gameplay/CargoFit.cs;../../../game/Assets/_Project/Gameplay/CargoFallbackFleet.cs" />
   </ItemGroup>
   <Target Name="CopyGameplay" BeforeTargets="CoreCompile">
     <Copy SourceFiles="@(SourceCopy)" DestinationFolder="obj/source" />
     <ItemGroup>
-      <Compile Remove="obj/source/*.cs" />
       <Compile Include="obj/source/*.cs" />
     </ItemGroup>
   </Target>
