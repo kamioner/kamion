@@ -8088,3 +8088,6 @@ Fala 38 · potwierdzono 16 wpisów. Dalej uruchom Get-Content C:/Users/matma/Doc
 ## codex-game-triage39-s25
 S34 B-1501–1515 proponuje 15 niezależnych funkcji. W bazie febbc8e81 scalono g36 i g37, brak g38.
 Następny krok: Get-Content docs/owner/BACKLOG-S34.md
+
+15 kart S34 gotowych. Sprawdzono rozłączność 60 ścieżek i brak kolizji z dostępnymi zleceniami.
+Następny krok: git log main -50 --oneline
