@@ -7961,3 +7961,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 podlaskie-082-101 — QA 0 koliderów, 0 braków nawierzchni, jasny materiał na DK64
 Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-082-101-s25/WYNIKI.md
+
+podlaskie-082-101 — Magazyn 260 plików 503131235 B, zweryfikowane SHA-256, player oczekuje
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-082-101,podlaskie-082-100 --json artifacts/tile-podlaskie-082-101-s25/s.json --md artifacts/tile-podlaskie-082-101-s25/s.md
