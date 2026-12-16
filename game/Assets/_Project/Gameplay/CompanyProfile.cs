@@ -44,6 +44,22 @@ namespace Game.Gameplay
 
             public CompanyProfile Active { get; private set; }
 
+            public DeliveryReceipt.Acceptance Accept(string definitionId, decimal openingBalanceIfNew)
+            {
+                var profile = Active ?? throw new InvalidOperationException("No active company.");
+                return new DeliveryReceipt.Acceptance(profile.Id,
+                    profile.Ledger.Accept(definitionId, openingBalanceIfNew));
+            }
+
+            public DeliveryLedger.Result ConfirmUnload(DeliveryReceipt.Acceptance acceptance, decimal payment)
+            {
+                var profile = Active;
+                if (profile == null || profile.Id != acceptance.ProfileId)
+                    return DeliveryLedger.Result.UnknownDelivery;
+
+                return profile.Ledger.ConfirmUnload(acceptance.DeliveryId, payment);
+            }
+
             public Store() : this(Application.persistentDataPath, EconomySettings.Load()) { }
 
             public Store(string saveRoot, EconomySettings settings)

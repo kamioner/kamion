@@ -21,12 +21,40 @@ namespace Game.Gameplay
         public int CompaniesPerProfile => companiesPerProfile;
         public int ReportSimulationHour => reportSimulationHour;
 
+        string settingsPath;
+        bool packaged;
+
         // A complete external file takes precedence over the packaged defaults.
         public static EconomySettings Load(string filePath = null)
         {
             filePath ??= Path.Combine(Application.persistentDataPath, "EconomySettings.json");
-            string json = File.Exists(filePath) ? File.ReadAllText(filePath)
+            bool external = File.Exists(filePath);
+            string json = external ? File.ReadAllText(filePath)
                 : Resources.Load<TextAsset>("EconomySettings")?.text;
+            var settings = Parse(json);
+            settings.settingsPath = Path.GetFullPath(filePath);
+            settings.packaged = !external;
+            return settings;
+        }
+
+        // Sample only at a new purchase. Never substitute defaults for a lost external price.
+        internal decimal? ReadPurchasePrice()
+        {
+            try
+            {
+                if (packaged && !File.Exists(settingsPath)) return FuelPricePerLitre;
+                var current = Parse(File.ReadAllText(settingsPath));
+                if (current.Currency != Currency) return null;
+                return current.FuelPricePerLitre;
+            }
+            catch (IOException) { return null; }
+            catch (UnauthorizedAccessException) { return null; }
+            catch (InvalidDataException) { return null; }
+            catch (ArgumentException) { return null; } // Malformed JSON.
+        }
+
+        static EconomySettings Parse(string json)
+        {
             if (string.IsNullOrWhiteSpace(json)) throw new InvalidDataException("Missing economy settings.");
             var settings = JsonUtility.FromJson<EconomySettings>(json);
             if (settings == null || string.IsNullOrWhiteSpace(settings.currency)
@@ -88,13 +116,13 @@ namespace Game.Gameplay
 
         const int Version = 1;
         readonly string path;
-        readonly decimal price;
+        readonly EconomySettings settings;
 
         public FuelLedger(string companyDirectory, EconomySettings settings)
         {
             path = Path.Combine(Path.GetFullPath(companyDirectory), "fuel.bin");
-            price = settings.FuelPricePerLitre;
-            if (price <= 0) throw new ArgumentException("Load economy settings first.", nameof(settings));
+            if (settings.FuelPricePerLitre <= 0) throw new ArgumentException("Load economy settings first.", nameof(settings));
+            this.settings = settings;
         }
 
         public Snapshot Read() => new Snapshot(Load());
@@ -117,7 +145,9 @@ namespace Game.Gameplay
             var fill = RefuelVolume.Calculate(capacityLitres, currentLitres, requestedLitres);
             decimal litres = (decimal)fill.AddedLitres;
             if (litres == 0) return null;
-            var receipt = new Receipt(receiptId, deliveryId, simulationSeconds, litres, price);
+            var price = settings.ReadPurchasePrice();
+            if (!price.HasValue) return null;
+            var receipt = new Receipt(receiptId, deliveryId, simulationSeconds, litres, price.Value);
             receipts.Add(receipt);
             Save(receipts);
             return receipt;

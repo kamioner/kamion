@@ -68,6 +68,18 @@ namespace Game.World.Streaming
         public Operation Sample(string id, long timeMs, float progress, long? processReadBytes, bool activating = false)
         {
             if (string.IsNullOrEmpty(id)) throw new ArgumentException(nameof(id));
+            ValidateAndTrack(timeMs, progress, processReadBytes);
+            if (!_operations.TryGetValue(id, out var operation))
+            {
+                operation = new Operation();
+                _operations.Add(id, operation);
+            }
+            operation.Observe(timeMs, progress, processReadBytes, _epoch, activating);
+            return operation;
+        }
+
+        void ValidateAndTrack(long timeMs, float progress, long? processReadBytes)
+        {
             if (timeMs < _timeMs) throw new ArgumentOutOfRangeException(nameof(timeMs));
             if (float.IsNaN(progress) || progress < 0 || progress > 1)
                 throw new ArgumentOutOfRangeException(nameof(progress));
@@ -77,13 +89,67 @@ namespace Game.World.Streaming
             // Another operation can witness a reset even if this ID misses the drop.
             if (processReadBytes < _lastBytes) _epoch++;
             _lastBytes = processReadBytes ?? _lastBytes;
-            if (!_operations.TryGetValue(id, out var operation))
+        }
+
+        public enum Outcome { Loading, Cancelled, Failed, Ready }
+
+        // A tile holds only its current attempt. Completed visits never accumulate in _operations.
+        public sealed class Attempt
+        {
+            readonly LoadPhaseTrace trace;
+            public readonly long Id, Trip;
+            public readonly int Visit;
+            public readonly string Target, Tier;
+            public readonly Operation Phases = new Operation();
+            public Outcome State { get; private set; }
+            public float? ReadyDistanceM { get; private set; }
+            public long StartMs { get; }
+            public long? EndMs { get; private set; }
+
+            internal Attempt(LoadPhaseTrace trace, long id, long trip, int visit, string target, string tier, long ms)
             {
-                operation = new Operation();
-                _operations.Add(id, operation);
+                this.trace = trace;
+                Id = id;
+                Trip = trip;
+                Visit = visit;
+                Target = target;
+                Tier = tier;
+                StartMs = ms;
             }
-            operation.Observe(timeMs, progress, processReadBytes, _epoch, activating);
-            return operation;
+
+            public void Sample(long ms, float progress, long? processReadBytes = null, bool activating = false)
+            {
+                if (State != Outcome.Loading) return;
+                trace.ValidateAndTrack(ms, progress, processReadBytes);
+                Phases.Observe(ms, progress, processReadBytes, trace._epoch, activating);
+            }
+
+            public void Finish(long ms, Outcome outcome, float? distanceM = null)
+            {
+                if (State != Outcome.Loading) return;
+                if (outcome == Outcome.Loading || (outcome == Outcome.Ready) != distanceM.HasValue)
+                    throw new ArgumentException(nameof(outcome));
+                trace.ValidateAndTrack(ms, 1, null);
+                if (Phases.ActivationStartMs.HasValue)
+                    Phases.Observe(ms, 1, null, trace._epoch, true);
+                State = outcome;
+                ReadyDistanceM = distanceM;
+                EndMs = ms;
+            }
+
+            public override string ToString()
+            {
+                var pause = Phases.LongestPause;
+                return FormattableString.Invariant($"[P1] trip={Trip} visit={Visit} op={Id} target={Target} tier={Tier} status={State} startMs={StartMs} endMs={EndMs} pauseMs={pause?.DurationMs.ToString() ?? "unknown"} processIO={pause?.ProcessCounter ?? CounterTrend.Missing} activationMs={(Phases.ActivationStartMs.HasValue ? Phases.ActivationMs.ToString() : "unknown")} readyDistanceM={ReadyDistanceM?.ToString("R", System.Globalization.CultureInfo.InvariantCulture) ?? "unknown"}");
+            }
+        }
+
+        long nextId;
+
+        public Attempt Begin(long trip, int visit, string target, string tier, long ms)
+        {
+            ValidateAndTrack(ms, 0, null);
+            return new Attempt(this, ++nextId, trip, visit, target, tier, ms);
         }
     }
 }

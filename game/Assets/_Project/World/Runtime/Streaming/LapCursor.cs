@@ -25,6 +25,7 @@ namespace Game.World.Streaming
 
         /// <summary>Zero-based visit, or -1 before the first accepted entry.</summary>
         public int VisitIndex { get; private set; } = -1;
+        public int FinalVisitIndex => visits.Length - 1;
         public string NextTileId => VisitIndex + 1 < visits.Length ? visits[VisitIndex + 1] : null;
 
         /// <summary>Only the expected entry advances. Replays and out-of-order signals leave progress intact.</summary>

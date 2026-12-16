@@ -7887,6 +7887,28 @@ Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 S27 · fala 28 · 40/40 różnych ścieżek, 77 testów GIS PASS w 105,40 s. WYNIKI.md zawiera kolejność i granice kontroli.
 Następny krok lidera — Get-Content artifacts/codex-game-triage28-s25/zadania/b802.md
 
+B-801 | B-516 testuje gotowy plan w PlayMode, brak zmiany celu GPS. Baza jest potomkiem 388013a18.
+Następny krok: git diff -- game/Assets/_Project/Gameplay/NavStreamFollower.cs game/Assets/_Project/World/Runtime/Streaming/RoutePrefetch.cs
+
+B-801 | GPS przekazuje zaakceptowany plan i RouteS. Ślad po rezerwacji i bramce retry. Bez zmian Ready.
+Następny krok: Get-Content game/Assets/_Project/Tests/EditMode/FullMapEtaTests.cs
+
+B-801 | Makieta EditMode z trzema przebiegami, próg 600 m WORKING_VALUE, odczyt z bliskości przy 950 m.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g28-b801-s25
+
+B-801 | Czwarty wariant zmienia cel w trakcie planowania S8. Sprawdza też brak starego celu w czasie planowania Tykocina.
+Następny krok po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-801 | 4/4 PASS, GIS 77/77. EditMode 2393 PASS, 189 pominiętych, 1 FAIL TrailerAxleSyncTests:225. Slot zwolniony, XML i raport w artifacts/g28-b801-s25.
+Następny krok lidera: git diff 973056191..17a564dc2 -- game
+
+Fala 29 | 10 kart S27 z b733f0ad8. Następny krok — kontrola list zapisu.
+Get-Content artifacts/codex-game-triage29-s25/zadania/*.md | Select-String '^- .*game/' | Group-Object Line | Where-Object Count -gt 1
+
+Fala 29 | b8bb236a3, 40/40 unikalnych ścieżek, GIS 77/77 w 90,57 s. Raport w artifacts/codex-game-triage29-s25/WYNIKI.md.
+cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Następny krok lidera — Get-Content artifacts/codex-game-triage29-s25/WYNIKI.md
+
 G24–27 Win64 — HEAD = main d5ae0a9a7, świeży projekt. Zakres lidera 16.12.
 Dalej po PHONE_RUN i heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
@@ -7933,3 +7955,6 @@ Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 
 G24–27 — PlayMode po poprawce 652 PASS, 0 FAIL, 1 B-008, 41 pominiętych.
 Dalej: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Pc -BuildTarget Win64 -Lighting clear
+
+G24–27 — final.png i kwit.png sprawdzone. Dodatkowy odbiór B719 na 969ecc1d0.
+Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-odbior-g24-g27-s25

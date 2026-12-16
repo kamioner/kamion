@@ -82,7 +82,7 @@ namespace TileLab
             return new Vector3(x, input.ReadUInt16()*0.01f, z);
         }
 
-        public void Junction(BinaryReader input)
+        public void Junction(BinaryReader input, bool skirt=false)
         {
             var edges = new List<JunctionJobs.Edge>();
             int rings = input.ReadUInt16();
@@ -114,6 +114,18 @@ namespace TileLab
                 Add(t.A);
                 Add(t.B);
                 Add(t.C);
+            }
+            if (skirt)
+            {
+                // Both sides of the narrow rim, independent of input winding.
+                foreach (var edge in edges)
+                {
+                    int start=points.Count;
+                    Add(edge.A); Add(edge.B); Add(edge.A);
+                    Add(edge.B); Add(edge.A); Add(edge.B);
+                    for (int i=2;i<=4;i++) points[start+i] += Vector3.down*.24f; // WORKING_VALUE
+                    for (int i=5;i>=0;i--) indices.Add(start+i);
+                }
             }
             void Add(JunctionJobs.Point v)
             {
