@@ -7935,3 +7935,6 @@ Dalej po PHONE_RUN pod heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTar
 
 B-820 | GIS 77 passed. Pierwszy PlayMode 628/708, makieta nie miała Combined przy otwieraniu mapy. Przypisano wspólną trasę i sprawdzenie OnRoute dla X.
 Dalej po PHONE_RUN pod heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Game.Tests.Wave30B820Tests.SkippedBDisappearsFromMap
+
+B-820 | BRAK ODBIORU. Kontrola i powrót PASS, Explicit FAIL (B widoczna w C). PlayMode 629/708, 33 failed poza kartą, 3 inconclusive, 43 skipped. GIS 77 PASS. Boot High 8/8 par identycznych.
+Lider po PHONE_RUN pod heavy, po rozszerzeniu zakresu o historię wizyt i FullMapView: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Game.Tests.Wave30B820Tests.SkippedBDisappearsFromMap
