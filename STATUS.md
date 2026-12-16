@@ -7982,3 +7982,6 @@ ADR 0600 staging SHA OK. Dalej wgpy.cmd tools/worldgen/ingest.py --region podlas
 
 ## tile-podlaskie-096-077-s25
 Ingest wskazał indeks offline. Dalej wgpy.cmd tools/worldgen/build_region.py --region podlaskie-096-077 --offline-index
+
+## tile-podlaskie-096-077-s25
+Region offline OK. Dalej Get-Content Data/Regions/podlaskie-096-077/roads.graph.json
