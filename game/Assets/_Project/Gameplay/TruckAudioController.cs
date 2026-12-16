@@ -444,20 +444,6 @@ namespace Game.Gameplay
             BumpEvents++;
         }
 
-        PurgeReader m_Purges;
-
-        public struct PurgeReader
-        {
-            bool previous;
-
-            public int Drain(AirBrakeSystem air)
-            {
-                bool purge = previous && !air.CompressorLoaded;
-                previous = air.CompressorLoaded;
-                return purge ? 1 : 0;
-            }
-        }
-
         void Update() => AudioStep(Time.deltaTime);
 
         /// <summary>
@@ -537,7 +523,20 @@ namespace Game.Gameplay
                 m_BrakePeak = 0f; m_BrakeHeld = 0f;
             }
             bool park = vehicle.Input.ParkingBrake;
-            int purges = m_Purges.Drain(m.Air);
+            int purges = m.Air.DrainCompressorCutOuts();
+            for (int i = 0; i < purges; i++)
+            {
+                // governor cut-out: alternate the loud purge and the softer 'psst' so it never repeats identically
+                m_PurgeAlt = !m_PurgeAlt;
+                if (Driveline0176 && m_Lib.airDryerPurgeV2.IsValid)
+                {
+                    // ADR 0176: physical blow-down v2, two takes alternated
+                    var pp = m_PurgeAlt && m_Lib.airDryerPurgeV2B.IsValid ? m_Lib.airDryerPurgeV2B : m_Lib.airDryerPurgeV2;
+                    Play(pp.ext, pp.cab, cabView, pv * 0.85f);
+                }
+                else if (m_PurgeAlt && m_Lib.airDryerPurgeB != null) PlaySet(m_Lib.elAirDryerPurgeB, m_Lib.airDryerPurgeB, m_Lib.airDryerPurgeBCab, cabView, pv * 0.9f);
+                else PlaySet(m_Lib.elAirDryerPurge, m_Lib.airDryerPurge, m_Lib.airDryerPurgeCab, cabView, pv * 0.8f);
+            }
             var amt = m.Amt.State;
             if (m_HasPrev)
             {
@@ -547,19 +546,6 @@ namespace Game.Gameplay
                     if (m_El && m_Lib.elParkingBrakeRelease.IsValid) Play(m_Lib.elParkingBrakeRelease.ext, m_Lib.elParkingBrakeRelease.cab, cabView, pv * 0.8f);
                     else if (m_Lib.parkingBrakeRelease != null) Play(m_Lib.parkingBrakeRelease, m_Lib.parkingBrakeReleaseCab, cabView, pv * 0.8f);
                     else Play(m_Lib.airBrakeRelease, m_Lib.airBrakeReleaseCab, cabView, pv * 0.5f);
-                }
-                for (int i = 0; i < purges; i++)
-                {
-                    // governor cut-out: alternate the loud purge and the softer 'psst' so it never repeats identically
-                    m_PurgeAlt = !m_PurgeAlt;
-                    if (Driveline0176 && m_Lib.airDryerPurgeV2.IsValid)
-                    {
-                        // ADR 0176: physical blow-down v2, two takes alternated
-                        var pp = m_PurgeAlt && m_Lib.airDryerPurgeV2B.IsValid ? m_Lib.airDryerPurgeV2B : m_Lib.airDryerPurgeV2;
-                        Play(pp.ext, pp.cab, cabView, pv * 0.85f);
-                    }
-                    else if (m_PurgeAlt && m_Lib.airDryerPurgeB != null) PlaySet(m_Lib.elAirDryerPurgeB, m_Lib.airDryerPurgeB, m_Lib.airDryerPurgeBCab, cabView, pv * 0.9f);
-                    else PlaySet(m_Lib.elAirDryerPurge, m_Lib.airDryerPurge, m_Lib.airDryerPurgeCab, cabView, pv * 0.8f);
                 }
                 bool shiftStart = (amt == AmtState.ShiftTorqueRamp || amt == AmtState.ShiftNeutral) &&
                                   m_PrevAmt != AmtState.ShiftTorqueRamp && m_PrevAmt != AmtState.ShiftNeutral;
@@ -802,6 +788,12 @@ namespace Game.Gameplay
         }
 
         /// <summary>Called after a respawn: avoids one-shots for the state jump.</summary>
-        public void ResetEvents() { m_Drive.Reset(); m_Purges = default; m_HasPrev = false; m_BrakePeak = 0f; m_BrakeHeld = 0f; m_PrevCouple = -1; m_BumpResetDelay = 0.5f; m_BrakeSquealGate = default; m_TrailerRattleGate = default; m_PrevHornHeld = false; m_HornMinHold = 0f; }
+        public void ResetEvents()
+        {
+            if (vehicle != null && vehicle.Initialized) vehicle.Model.Air.DrainCompressorCutOuts();
+            m_PurgeAlt = false;
+            m_Drive.Reset();
+            m_HasPrev = false; m_BrakePeak = 0f; m_BrakeHeld = 0f; m_PrevCouple = -1; m_BumpResetDelay = 0.5f; m_BrakeSquealGate = default; m_TrailerRattleGate = default; m_PrevHornHeld = false; m_HornMinHold = 0f;
+        }
     }
 }

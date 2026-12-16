@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Game.Gameplay;
 using Game.Vehicle.Physics;
 using NUnit.Framework;
 
@@ -11,14 +10,12 @@ namespace Game.Tests
         readonly AirSystemDefinition config = new AirSystemDefinition { baselineConsumptionLpm = 0 };
         readonly WheelGroup wheels = new WheelGroup(new AxleDefinition[0], null, new SolverSettings(), null, 0, 0, "");
         AirBrakeSystem air;
-        TruckAudioController.PurgeReader reader;
         readonly List<string> events = new List<string>();
 
         [SetUp]
         public void Start()
         {
             air = new AirBrakeSystem(config, new BrakeSystemDefinition());
-            reader = default;
             events.Clear();
             Read("init");
         }
@@ -31,7 +28,7 @@ namespace Game.Tests
 
         void Read(string label)
         {
-            int count = reader.Drain(air);
+            int count = air.DrainCompressorCutOuts();
             for (int i = 0; i < count; i++) events.Add(label);
             TestContext.WriteLine($"{label} loaded={air.CompressorLoaded} pulses={count}");
         }

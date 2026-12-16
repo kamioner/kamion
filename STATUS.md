@@ -8041,3 +8041,6 @@ Dalej w zajętym slocie: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget W
 
 B-913 · Bazowy EditMode ed9a7585f 1/3. Odcięcia 2 vs 1, po Charge fałszywy impuls. XML w g32-b913-s25/przed/tests.
 Dalej: rg -n 'CompressorLoaded|PurgeReader' game/Assets/_Project/Gameplay/TruckAudioController.cs game/Assets/_Project/Vehicle/Physics/Components/Pneumatics.cs
+
+B-913 · Odcięcia z Update, drenaż w AudioStep, reset Charge i ResetEvents. Bez zmian siodła.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g32-b913-s25
