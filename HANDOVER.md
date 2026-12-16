@@ -529,6 +529,7 @@ aw\derived\<kafel> /MIR` dla każdego przebudowanego kafla; przed reimportem spr
 - 22.11 01:2x (s24) :17 — 4 agentów wznowionych po limicie pracuje.
 - 22.11 :xx (s24) **Scalony monuments-s24 (ADR 0325)**: figura Zygmunta Augusta (2380 tris, kryza/korona/łańcuchy/płaszcz bez rąk — jak rzeźba; twarz toporna, w cieniu ciemna), bruk Placu Czarnieckiego: granit w romby z czerwonymi pasami (krata 2,255 m / 53,75° z ortofoto), tekstury +16,6 MB High; EditMode 1412/0. Kafle NIE synchronizowane (fala 6 przebudowuje bez tego kodu → knyszyn/tykocin do przebudowy po fali). Do usunięcia ręcznie: C:\artifacts\monuments-s24 (rendery Blendera poza repo, blokada zabezpieczeń). Pozostali: regen-wave-6, road-surface, banks-verges.
 - 22.11 :17 (s24) — 3 agentów w toku (fala 6/build #4, road-surface, banks-verges).
+- **16.12 18:50 (s25)** Scalono: triage33, kafle 072-087, 075-124. Zlecone: fala 33 wg D107 (bez Unity). C 221 / D 128 / E 240 GB, 29 procesów codex. Cloud: brak środowiska.
 - **16.12 18:20 (s25)** D107: karty gry bez Unity (testy offline), Unity tylko w odbiorze fali. Codex Cloud: CLI obsługuje, czeka na środowisko od właściciela (chatgpt.com/codex, repo kamioner/kamion). Scalono 7 kafli Podlasia. Zlecone: triage33, odbior-g28-g31. C 139 / D 134 / E 240 GB, 31 procesów codex.
 - **16.12 17:50 (s25)** Scalono 6: disk-cleanup20, 5 kafli Podlasia. C 105 / D 148 / E 219 GB, 38 procesów codex.
 - **16.12 17:20 (s25)** Scalono 9: triage32, traffic-19 (TrafficDemand), 7 kafli Podlasia. Zlecone na D:: fala 32, traffic-20. C 116 / D 208 / E 169 GB, 33 procesy codex.
