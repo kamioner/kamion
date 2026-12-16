@@ -1,0 +1,20 @@
+WORKING_VALUE base=B limit=8 km
+(locked, P3, B, False)
+(far, P9, B, True)
+(z, P8, B, True)
+(Z, P8, B, True)
+(other, P3, b, True)
+(tie, T, B, True)
+Find(P3,B) 3 km []
+Find(P9,B) 9 km [far]
+Find(P8,B) 8 km [z,Z]
+PASS winner=P8 8 km [z,Z]
+PASS unchanged
+PASS locked, ordinal base and radius
+PASS ordinal source and empty route
+PASS empty input
+PASS tie
+PASS nearer later
+PASS invalid distances and zero
+PASS snapshot 86399s
+PASS snapshot 86401s
