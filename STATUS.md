@@ -7965,3 +7965,7 @@ Dalej — `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 
 ### ADR 0571 · podlaskie-118-098
 GIS 0 kolizji, próbka poza E potwierdzona na GLB 119-098. Porównano 4 drogi W i E.
 Dalej — `pwsh scripts/unity-slot.ps1 -Status -Pool heavy`
+
+### ADR 0571 · podlaskie-118-098
+Magazyn produktów GLB, KRTG i generated zweryfikowany SHA-256.
+Dalej — `Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-118-098-s25/budgets.log' -Tail 5`
