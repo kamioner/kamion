@@ -7912,3 +7912,6 @@ Następny krok lidera — Get-Content artifacts/codex-game-triage29-s25/WYNIKI.m
 ## codex-podlasie-popraw2-s25
 D1 i G1. Przeliczone 8 punktów EN, 6 kamer pomostów korzysta z przecięcia siatki kolizji.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_control_camera_clearance.py
+
+Regresje lokalnych EN, wysokości i przejazdu pod mostem oraz cztery zestawy budżetowe. 87 passed w 126,17 s.
+Następnie: pwsh artifacts/codex-podlasie-popraw2-s25/render.ps1
