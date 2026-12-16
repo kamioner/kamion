@@ -7861,3 +7861,7 @@ Po 12 kartach fali 26 wybrano 13 z pozostałych 18 tematów S26. Karty w artifac
 Następny krok — `Get-ChildItem artifacts/codex-game-triage27-s25/zadania/*.md | Select-String '^- ' | Group-Object Line | Where-Object Count -gt 1`
 Zweryfikowano 29 odwołań i 40 rozłącznych ścieżek zapisu. Kolejność oraz 5 pozostałych tematów w WYNIKI.md.
 Następny krok lidera — `Get-Content artifacts/codex-game-triage27-s25/zadania/skret.md`
+
+## B-721 · g27-nazwy-s25
+D105 i zakres sprawdzone. GIS 77/77.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g27-nazwy-s25
