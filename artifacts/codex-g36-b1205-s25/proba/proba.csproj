@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <NoWarn>$(NoWarn);CS0649</NoWarn>
+    <Gameplay>../../../game/Assets/_Project/Gameplay</Gameplay>
+  </PropertyGroup>
+  <ItemGroup>
+    <SourceCopy Include="$(Gameplay)/FuelLedger.cs;$(Gameplay)/DeliveryLedger.cs;$(Gameplay)/DeliveryReceipt.cs;$(Gameplay)/RefuelVolume.cs" />
+  </ItemGroup>
+  <Target Name="CopyGameplay" BeforeTargets="CoreCompile">
+    <Copy SourceFiles="@(SourceCopy)" DestinationFolder="$(IntermediateOutputPath)Gameplay">
+      <Output TaskParameter="CopiedFiles" ItemName="Compile" />
+    </Copy>
+  </Target>
+</Project>
