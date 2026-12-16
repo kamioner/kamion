@@ -7931,3 +7931,5 @@ B-812 baza 428a939c4. Brak próby ShiftEngage → Idle w DrivelineSfxTests.
 Dalej: Get-Content game/Assets/_Project/Audio/EngineLayerGrid.cs
 B-812 GIS 77/77. Dodano trzy przebiegi PlayMode na bazie produkcyjnej.
 Po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Wave30B812Tests
+B-812 baza XML potwierdza nadmiarową flagę 4 po anulowaniu (3 zamiast 2).
+Dalej: git diff -- game/Assets/_Project/Audio/DrivelineSfx.cs
