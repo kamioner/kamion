@@ -19,7 +19,7 @@ static void Check(State expected, int? number, decimal start, params decimal?[] 
     var trips = net.Select(Trip).ToArray();
     var profits = trips.Select(t => t.Profit).ToArray();
     var result = BreakEvenSequence.Evaluate(start, trips);
-    var values = string.Join(",", profits.Select(v => v?.ToString() ?? "null"));
+    var values = string.Join(",", profits.Select(v => v?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "null"));
     Console.WriteLine($"WORKING_VALUE PLN start={start} Profit=[{values}] {result.State} trip={result.TripNumber?.ToString() ?? "null"}");
     if (!profits.SequenceEqual(net) || result != (expected, number)) throw new Exception("Unexpected result");
 }
