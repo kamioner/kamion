@@ -7949,3 +7949,6 @@ Następnie wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-077-1
 
 ### tile-podlaskie-077-101-s25 — świat High Low i eksport DK64
 Następnie wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-077-101
+
+### tile-podlaskie-077-101-s25 — QA szwów i 5 kamer top_road w granicach pola
+Następnie wgpy.cmd artifacts/tile-podlaskie-077-101-s25/osm.py
