@@ -7930,3 +7930,7 @@ Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/
 ### B-845 — baza 428a939c4
 B-804 bada kolejność, Wave21 eksmisje bez GC. Cztery budżety GIS 77/77.
 Następny krok po dodaniu próby i sprawdzeniu PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g30-b845-s25
+
+### B-845 — próba PlayMode
+WORKING_VALUE 4 regiony, limit 2, rozgrzewka + 6 powrotów. Runtime bez zmian.
+Następny krok pod slotem heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
