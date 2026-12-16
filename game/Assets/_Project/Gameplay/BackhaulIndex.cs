@@ -33,5 +33,24 @@ namespace Game.Gameplay
         public IReadOnlyList<string> Find(string deliveryCompanyId, string baseCompanyId) =>
             routes.TryGetValue((deliveryCompanyId, baseCompanyId), out var ids)
                 ? ids : Array.Empty<string>();
+
+        /// <summary>Added IDs follow this snapshot's order, withdrawn IDs follow the previous one.</summary>
+        public (IReadOnlyList<string> Added, IReadOnlyList<string> Withdrawn) ChangesSince(
+            BackhaulIndex previous, string deliveryCompanyId, string baseCompanyId)
+        {
+            if (previous == null) throw new ArgumentNullException(nameof(previous));
+            var before = previous.Find(deliveryCompanyId, baseCompanyId);
+            var after = Find(deliveryCompanyId, baseCompanyId);
+            return (OnlyIn(after, before), OnlyIn(before, after));
+        }
+
+        static IReadOnlyList<string> OnlyIn(IReadOnlyList<string> source, IReadOnlyList<string> other)
+        {
+            var seen = new HashSet<string>(other, StringComparer.Ordinal);
+            var result = new List<string>();
+            foreach (var id in source)
+                if (seen.Add(id)) result.Add(id);
+            return result.AsReadOnly();
+        }
     }
 }

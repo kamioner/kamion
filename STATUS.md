@@ -8041,3 +8041,6 @@ Następny krok lidera — `git diff --stat 58c28bb1b codex-game-triage33-s25`.
 
 B-1001 · Pomiar Find na ed085c4bc, model identyczny z 58c28bb1b. WORKING_VALUE [A,X,C,X] → [N,C,N,A], odwrotnie [R] bez zmian.
 Następnie po dodaniu porównania i asercji uruchom `dotnet run --project artifacts/g33-b1001-s25/probe`.
+
+B-1001 · ChangesSince i 3 testy EditMode. Próba .NET PASS, dodane [N], wycofane [X].
+Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
