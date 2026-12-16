@@ -7845,3 +7845,6 @@ Dodano TripNetSummary z decimal i wynikiem z Profit. Przed zmianą brak modelu.
 Dalej: Get-Content game/Assets/_Project/Gameplay/DeliveryLedger.cs
 B-705 · 5 prób prezentacji i próba historii na kopii ustawień (WORKING_VALUE).
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g26-wynik-s25
+B-705 · EditMode 6/6, całość 2329/2519, 189 pominiętych, 1 błąd TrailerAxleSyncTests. GIS 77/77. Slot zwolniony.
+Unity utworzyło 11 nieśledzonych .meta poza kartą. Raport i XML w artifacts/codex-g26-wynik-s25.
+Dalej: git diff bf8d33b20 HEAD -- game/Assets/_Project/Gameplay/TripNetSummary.cs
