@@ -7935,3 +7935,6 @@ Region offline zbudowany, pin NMT 2025. Następnie `wgpy.cmd tools/worldgen/road
 
 ### podlaskie-110-099 • ADR 0555
 Punkty QA i trasa W–N, kontrola wymaga lod_policy. Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-110-099-s25`.
+
+### podlaskie-110-099 • ADR 0555
+Dopasowano kamery do osi OSM. Następnie `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-110-099 --context --refresh-restrictions`.
