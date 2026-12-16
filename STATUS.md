@@ -7816,3 +7816,6 @@ Następny krok: pwsh artifacts/q/run.ps1
 
 VQA — 114 kompletów i 1304 PNG, druga pauza przy 6402 MiB. Dziewięć braków bez GLB w magazynie.
 Następny krok: pwsh artifacts/q/run.ps1
+
+VQA — 125 kafli, 728 par, 1456 PNG, 190 plansz. 77 testów zielonych. Osiem pustych kamer 093-058, sześć szarych kadrów pod drogą.
+Następny krok: Import-Csv artifacts/codex-gpu-vqa-podlasie-s25/detekcja.csv | Where-Object { [double]$_.tlo -gt 0.92 }
