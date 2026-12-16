@@ -8004,3 +8004,5 @@ Dalej: git diff --check 14bedd13a HEAD
 ### podlaskie-081-085 • ADR 0624
 Karta 238. Brak cache prep4 pod przekazaną ścieżką, 8 rastrów do odtworzenia z przypiętego indeksu WFS. Wspólne junctiony pozostają bez zmian. Prywatna kopia pipeline w artifacts/tile-podlaskie-081-085-s25/stage.
 Następnie `pwsh artifacts/tile-podlaskie-081-085-s25/stage.ps1`
+ADR 0624 • SHA i rozmiary 12/12 zgodne, stage.log, kopia prywatna.
+Dalej w stage: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-081-085 --offline-index
