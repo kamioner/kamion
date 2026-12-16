@@ -1,0 +1,78 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "cameras": [
+    {
+      "id": "se_entry",
+      "pos_en": [
+        -210.456,
+        -992.513
+      ],
+      "heading_deg": 26.95,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK19 entry"
+    },
+    {
+      "id": "se_bridge",
+      "pos_en": [
+        666.718,
+        91.973
+      ],
+      "heading_deg": 63.65,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK19 bridge"
+    },
+    {
+      "id": "se_exit",
+      "pos_en": [
+        974.181,
+        166.084
+      ],
+      "heading_deg": 93.03,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK19 exit"
+    },
+    {
+      "id": "es_entry",
+      "pos_en": [
+        989.149,
+        179.23
+      ],
+      "heading_deg": 274.3,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK19 entry"
+    },
+    {
+      "id": "es_bridge",
+      "pos_en": [
+        796.171,
+        158.979
+      ],
+      "heading_deg": 254.06,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK19 bridge"
+    },
+    {
+      "id": "es_exit",
+      "pos_en": [
+        -219.691,
+        -979.115
+      ],
+      "heading_deg": 206.67,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK19 exit"
+    }
+  ],
+  "provenance": "OSM podlaskie-261108, EPSG:2180, camera EN relative to 806667 639231. Framing WORKING_VALUE."
+}

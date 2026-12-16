@@ -7997,3 +7997,6 @@ Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/wo
 
 0613 Region offline 134 węzły, 127 krawędzi, 351 budynków, Z 142.42
 Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-114-121 --check-route
+
+0613 DK19 S-E i 6 kamer kontrolnych
+Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-114-121 --check-route
