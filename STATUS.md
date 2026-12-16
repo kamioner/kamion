@@ -7992,3 +7992,7 @@ Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
 ### B-922 — baza 14bedd13a
 Makieta WORKING_VALUE, A ma 30 PLN wypłat, 11,875 i -3 PLN netto. Brak zestawienia PLN/h.
 Następny krok — `Get-Content game/Assets/_Project/Gameplay/TripNetSummary.cs`
+
+### B-922 — agregacja
+Makieta po zmianie, A 8,875 PLN / 7200 s = 4,4375 PLN/h, B 9 PLN/h, C brak stawki.
+Następny krok — `Get-Content game/Assets/_Project/Tests/EditMode/Wave26B705Tests.cs`
