@@ -8026,3 +8026,5 @@ ADR 0622 proponowany. Ponowny staging zatrzymany przez próg 40 GiB. Dowody w WY
 Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -CacheRoot artifacts/podlaskie-112-115/cache -DetachDerived
 
 podlaskie-078-124 ADR 0631 — Staging prywatny 12 SHA OK. Dalej wgpy.cmd tools/worldgen/ingest.py --region podlaskie-078-124
+
+podlaskie-078-124 ADR 0631 — Region offline NMT 2025. Dalej Get-Content Data/Regions/podlaskie-078-124/roads.graph.json
