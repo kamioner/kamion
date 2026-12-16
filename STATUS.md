@@ -8004,3 +8004,7 @@ Dalej: git diff --check 14bedd13a HEAD
 ## tile-podlaskie-112-115-s25 · ADR 0622
 Karta 236, indeks 4+4. Brak cache w artifacts prep4, derived współdzielony przed stagingiem.
 Następny krok: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/tile-podlaskie-112-115-s25/input.py
+
+## tile-podlaskie-112-115-s25 · ADR 0622
+WFS 8/8 i SHA 12/12. Staging blokuje rezerwa 40 GiB.
+Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -CacheRoot artifacts/podlaskie-112-115/cache -DetachDerived
