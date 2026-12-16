@@ -7988,3 +7988,6 @@ Następny krok — `git diff --check a2ff3f385 HEAD`
 ## codex-game-triage31-s25 — odbiór
 11 kart, 43 rozłączne ścieżki po ograniczeniu B-904, GIS 77/77. Raport i dowody skopiowane do artifacts/codex-game-triage31-s25.
 Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
+
+ADR 0613, karta 227. Rejestr i indeksy są, cache prep4 niedostępny. Odtwarzam wejścia prywatnie z manifestów.
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-114-121 -CacheRoot artifacts/tile-podlaskie-114-121-s25/cache -DetachDerived
