@@ -7947,3 +7947,6 @@ Dalej — C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools
 
 ### tile-podlaskie-104-098-s25 — ADR 0548, szwy W i E oraz kontrola przeszkód
 Dalej — C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-104-098-s25/pack.py C:/Users/matma/Documents/Claude/kamion/artifacts/produkty-podlasie
+
+### tile-podlaskie-104-098-s25 — magazyn SHA OK, raport WYNIKI.md, Win64 oczekuje na lidera
+Dalej — Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-104-098-s25/WYNIKI.md
