@@ -1,0 +1,8 @@
+WORKING_VALUE (X,Z,yaw,width,length) m/rad
+dock=(0,0,3.1315926535897933,4,10) before=(0.5,0,3.121592653589793,2,8) after=(0,0,-2.851592653589793,2,8) tolerance=0.125
+DockEnvelope.Fits True -> False
+distance m 0.5 -> 0 Improved
+error rad 0.010000000000000231 -> 0.2999999999999998 Worsened
+Fits True -> False
+PASS edge and outside
+PASS missing pose, negative tolerance, NaN yaw, zero dimensions
