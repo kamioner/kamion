@@ -31,6 +31,7 @@ namespace Game.Tests
                 Directory.CreateDirectory(Output);
                 File.WriteAllText(Output + "/wyniki.tsv", "skin\twidth\tfont\tcontrol\tdigitLine\tPLine\tdigitX\tPX\tsplit\tclipped\n");
                 settings.themeStyleSheet = Resources.Load<ThemeStyleSheet>("Skins/Runtime");
+                settings.clearColor = true;
                 settings.targetTexture = target;
                 var document = owner.AddComponent<UIDocument>();
                 document.panelSettings = settings;
@@ -90,6 +91,15 @@ namespace Game.Tests
             Measure(Label label, VisualElement sheet)
         {
             var handle = typeof(TextElement).GetProperty("uitkTextHandle", Flags).GetValue(label);
+            // Temporary TextInfo is shared across labels after repaint.
+            handle.GetType().GetMethod("AddToPermanentCacheAndGenerateMesh", Flags).Invoke(handle, null);
+            try { return ReadGlyphs(label, sheet, handle); }
+            finally { handle.GetType().GetMethod("RemoveFromPermanentCache", Flags).Invoke(handle, null); }
+        }
+
+        static ((int line, float x) digit, (int line, float x) p, bool clipped)
+            ReadGlyphs(Label label, VisualElement sheet, object handle)
+        {
             var info = handle.GetType().GetProperty("textInfo", Flags).GetValue(handle);
             var glyphs = (System.Array)Field(info, "textElementInfo");
             int p = label.text.LastIndexOf('P');
@@ -113,6 +123,7 @@ namespace Game.Tests
                 if (pos.Item2 < -1 || (float)Field(glyphs.GetValue(i), "xAdvance") > rect.width + 1)
                     clipped = true;
             }
+            Debug.Log($"B627 {label.text} paper={paper} rect={rect} elided={label.isElided} end={Field(glyphs.GetValue(p + 2), "xAdvance")}");
             return (Position(p - 2), Position(p), clipped);
         }
 

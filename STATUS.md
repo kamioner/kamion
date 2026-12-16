@@ -7827,3 +7827,6 @@ Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/SkinM12*.cs
 
 B-627 · Próby WORKING_VALUE 570/440 px × 30/42 px, dwie skórki i kontrola LF. Pomiar TextCore, PNG i TSV.
 Dalej po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+B-627 · Pilot 034309 nieważny (wspólne TextInfo i nakładające się klatki). Czyszczenie RT, własny cache etykiety na czas odczytu.
+Dalej pod heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Wave25B627
