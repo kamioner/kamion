@@ -7937,3 +7937,5 @@ B-842 | initial.xml kontrola -1 przed zmianą. Ustawienie GPS po inicjalizacji w
 Dalej pod slotem: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Wave30B842Tests
 B-842 | busy.xml GPS aktywny, kolejka 3, nowe źródło busy=True. Jawne granice klipów w makiecie.
 Dalej pod slotem: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+B-842 | PASS filtr i pełny przebieg, 3/3 klipy, 0 strat, identyczne ślady. PlayMode 627/707, 35 błędów poza B-842, 3 nierozstrzygnięte, 42 pominięte. Boot 16 PNG obejrzanych.
+Dalej lider: Get-Content artifacts/g30-b842-s25/failures.txt
