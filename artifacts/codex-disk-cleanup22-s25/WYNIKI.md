@@ -1,0 +1,101 @@
+# Audyt dysków 2026-12-16T22:45:19
+Wolne przed sprzątaniem w bajtach
+- C 183139762176
+- D 192476610560
+- E 276227026944
+Rozmiary logiczne w bajtach bez dowiązań. Library zawiera się w worktree. Brak D:\kamion-archive i D:\kamion-backup.
+
+## D — do 30 największych przed sprzątaniem
+- 8258413459 codex-g32-b941-s25
+- 8256531810 codex-g32-b940-s25
+- 8086889824 codex-traffic-20-s25
+- 6053890660 codex-g32-b906-s25
+- 5351529866 codex-build12-integ3-s25
+- 4754037599 codex-post12-integ4-s25
+- 4746410713 codex-post12-integ3-s25
+
+## C — do 30 największych przed sprzątaniem
+- 67416577007 win-build
+- 16896089461 codex-podlasie-popraw3-s25
+- 12987399139 tile-bialystok-dojlidy-gorne-s25
+- 11823904239 agent-a492e5af856a32ed3
+- 9709122148 codex-podlasie-odbior3-s25
+- 8994864188 codex-odbior-g32-g33-s25
+- 8982211783 codex-odbior-g34-s25
+- 8948774203 codex-odbior-g28-g31-s25
+- 8484099738 agent-a1e9a7a0a869fb425
+- 7185475357 codex-podlasie-prep5-s25
+- 5799853723 codex-traffic-23-s25
+- 5798991631 codex-traffic-24-s25
+- 5798364616 codex-traffic-22-s25
+- 5790631605 codex-disk-cleanup21-s25
+- 5787314979 codex-traffic-25-s25
+- 5780729772 codex-podlasie-karty5-s25
+- 5779528445 codex-g34-b1030-s25
+- 5779524128 codex-g34-b1019-s25
+- 5779523143 codex-g34-b1021-s25
+- 5779516708 codex-g34-b1022-s25
+- 5779509872 codex-g34-b1027-s25
+- 5779506522 codex-g34-b1018-s25
+- 5779500391 codex-g34-b1013-s25
+- 5779499501 codex-g34-b1023-s25
+- 5779489566 codex-g34-b1025-s25
+- 5779308694 codex-g34-b1016-s25
+- 5779170733 codex-g34-b1014-s25
+- 5779155477 codex-g34-b1020-s25
+- 5779098001 codex-traffic-21-s25
+- 5777003703 codex-g36-b1201-s25
+
+## E — do 30 największych przed sprzątaniem
+- 192037115497 build12-s25
+- 5747390643 codex-podlasie-produkty2-s25
+- 4949317221 codex-g11-polskie-nazwy-s25
+- 97436 codex-ui-12-s25
+
+## artifacts — do 30 największych przed sprzątaniem
+- 38756125486 codex-podlasie-odbior2-s25
+- 15944638343 codex-podlasie-odbior3-s25
+- 11821698308 produkty-podlasie
+- 10039926117 codex-podlasie-prep2-s25
+- 4226637645 codex-gpu-vqa-podlasie-s25
+- 3269479129 codex-podlasie-prep-s25
+- 2082305155 codex-disk-cleanup17-s25
+- 1643733354 build12-s25
+- 1638993631 budget-w7-s24
+- 1483576783 fields-s24
+- 1393570120 s8-north-s24
+- 1248827546 banks-verges-s24
+- 1196130782 tile-bialystok-pieczurki-s25
+- 1136364102 plaza-barn-fix-s24
+- 1005138678 regen-wave-15-s25
+- 970987956 vegetation-r3
+- 921073736 odbior-bialystok-bagnowka-s25
+- 920142038 codex-disk-cleanup19-s25
+- 919332808 impostor-rebake-s24
+- 904681767 klattow-s24
+- 891055711 odbior-bialystok-zawady-zachod-s25
+- 870736887 full-build-3-s24
+- 852185885 road-surface-s24
+- 822360325 tile-podlaskie-091-091-s25
+- 816253066 full-build-4-s24
+- 813216793 odbior-bialystok-dojlidy-stoczni-s25
+- 804663286 hv-wires-s24
+- 799120117 dk8-s8-s24
+- 772779929 codex-g25-anulowanie-s25
+- 772616176 g25-anulowanie-s25
+
+## Library — do 30 największych przed sprzątaniem
+- 82745775440 E build12-s25
+- 18830890837 C win-build
+- 2878327423 C agent-a492e5af856a32ed3
+- 2835076702 C codex-podlasie-odbior3-s25
+- 2671806523 C codex-odbior-g34-s25
+- 2670801857 C codex-odbior-g28-g31-s25
+- 2668757241 C codex-odbior-g32-g33-s25
+- 2477204880 D codex-g32-b906-s25
+- 2475992561 D codex-g32-b940-s25
+- 2469880347 D codex-g32-b941-s25
+- 2274710721 D codex-traffic-20-s25
+- 1493598960 C codex-traffic-18-s25
+- 604640495 C codex-g30-b820-s25
+- 580964730 C agent-a1e9a7a0a869fb425
