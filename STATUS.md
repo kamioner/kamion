@@ -7958,3 +7958,6 @@ Dalej — wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-115-09
 
 tile-podlaskie-115-098-s25 Eksport świata z kontekstem
 Dalej — wgpy.cmd scripts/export-route.py --region podlaskie-115-098
+
+tile-podlaskie-115-098-s25 Trasa 393 punkty, QA i testy 75 OK 2 pominięte
+Dalej — wgpy.cmd artifacts/tile-podlaskie-115-098-s25/pairs.py
