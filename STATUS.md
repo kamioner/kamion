@@ -7914,3 +7914,6 @@ Następny krok → Get-Content game/Assets/_Project/World/Runtime/Streaming/Load
 
 B-816 · Ostatnia pełna para Ready dla kierunku, celu i tieru może przyspieszyć start.
 Następny krok → git diff --check
+
+B-816 · Dodano trzy przypadki EditMode z kontrolą granicy w metrach i przerwaniem po I/O.
+Następny krok → pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g29-b816-s25
