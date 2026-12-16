@@ -29,7 +29,7 @@ public sealed class Wave25B622Tests
         public Generation(GameObject root)
         {
             this.root = root;
-            scheduler = Activator.CreateInstance(type, root.transform);
+            scheduler = Activator.CreateInstance(type, new object[] { root.transform });
             pending = type.GetField("pending", BindingFlags.Instance | BindingFlags.NonPublic);
         }
 

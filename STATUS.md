@@ -7826,3 +7826,5 @@ B-622. GIS 77/77. Próby przed w DrivingLab, dodany test PlayMode i meta.
 Następnie pod heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 B-622. Próba PlayMode Win64, zapis wyjścia w tests.txt.
 Następnie pod heavy: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Lighting clear -BuildTarget Win64
+B-622. Pierwszy XML 542 pass, 36 fail. Naprawione przeciążenie Activator (Transform ma konwersję do bool). Kadry przed i po zapisane.
+Następnie pod heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
