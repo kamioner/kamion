@@ -1,0 +1,22 @@
+WORKING_VALUE (x,z,yaw,width,length) m/rad: Z=A=(0,0,0,4,10), B=(20,0,0,4,10); assigned Z
+(1,25,0,0,2,8) tol=0.25 Fits Z,B,A: True, False, True
+(1,26,0,0,2,8) tol=0.25 Fits Z,B,A: False, False, False
+(20,0,0,2,8) tol=0.25 Fits Z,B,A: False, True, False
+PASS None Unmatched []
+PASS Unique Unmatched [B]
+PASS Unique Confirmed [B]
+PASS Overlap Ambiguous [Z,A]
+PASS Unique Missing [Z]
+PASS Unique UnknownId [Z]
+PASS None Missing []
+PASS None Unmatched []
+PASS Unique Confirmed [R]
+PASS ArgumentNullException
+PASS ArgumentException
+PASS ArgumentException
+PASS ArgumentException
+PASS ArgumentException
+PASS ArgumentException
+PASS ArgumentOutOfRangeException
+PASS ArgumentOutOfRangeException
+PASS all
