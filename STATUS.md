@@ -8004,3 +8004,7 @@ Następnie $rid='podlaskie-112-114'; & 'C:/Users/matma/Documents/Claude/kamion/s
 ### tile-podlaskie-112-114-s25
 103721B S-N i N-S po 5 węzłów, check-route OK.
 Następnie $rid='podlaskie-112-114'; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/roads/build_world.py --region podlaskie-112-114 --context --refresh-restrictions
+
+### tile-podlaskie-112-114-s25
+Świat i eksport 1172 punktów, spójność dróg OK.
+Następnie $rid='podlaskie-112-114'; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/qa/route_obstacles.py --tiles podlaskie-112-114 --out C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-112-114-s25/route_obstacles.json
