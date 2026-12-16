@@ -7943,3 +7943,6 @@ Dalej — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-115-098 -CacheRoot a
 
 tile-podlaskie-115-098-s25 OSM 525721487, szwy N i E, punkty QA
 Dalej — wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-115-098 --check-route
+
+tile-podlaskie-115-098-s25 Staging prywatny, 12 SHA zgodnych
+Dalej — wgpy.cmd tools/worldgen/build_region.py --region podlaskie-115-098 --offline-index
