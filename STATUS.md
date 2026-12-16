@@ -8085,3 +8085,6 @@ Następnie dla lidera: Get-Content artifacts/g34-b1011-s25/WYNIKI.md
 
 G32–33: merge main z traffic-20 i B940 B941
 Następnie: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+G32–33: 0e6255178 EditMode 2625 PASS 161 pominiętych 0 FAIL
+Następnie: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
