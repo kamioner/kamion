@@ -7915,3 +7915,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 Regresje lokalnych EN, wysokości i przejazdu pod mostem oraz cztery zestawy budżetowe. 87 passed w 126,17 s.
 Następnie: pwsh artifacts/codex-podlasie-popraw2-s25/render.ps1
+
+High clear i overcast, 32 PNG. Sąsiedzi usuwają urwany most i zaporę. Skorygowano parę north przy płocie oraz rozmiar bufora PlotViewCull po przypisaniu tablicy w edytorze.
+Następnie: pwsh artifacts/codex-podlasie-popraw2-s25/render.ps1

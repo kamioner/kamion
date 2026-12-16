@@ -65,6 +65,8 @@ namespace Game.World
         {
             if (m_Dirty) Restore();
             if (!Enabled || !cam.TryGetComponent(out IExtraViewCamera _)) return;
+            // ExecuteAlways can run OnEnable before WorldSceneBuilder assigns the plot array.
+            if (m_Off.Length != renderers.Length) m_Off = new bool[renderers.Length];
             Vector3 p = cam.transform.position;
             float r2 = extraViewRangeM * extraViewRangeM;
             for (int i = 0; i < renderers.Length; i++)

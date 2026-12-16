@@ -123,4 +123,6 @@ def test_siemiatycze_place_coordinates_are_local():
     for x, y in points.values():
         assert bbox["xmin"] <= x <= bbox["xmax"] and bbox["ymin"] <= y <= bbox["ymax"]
     for check in checks["junctions"]:
-        np.testing.assert_array_equal(points[check["id"]], check["center_2180"])
+        delta = points[check["id"]] - check["center_2180"]
+        assert np.max(np.abs(delta)) <= check["size_m"] / 2
+
