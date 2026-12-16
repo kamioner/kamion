@@ -7938,3 +7938,7 @@ Następny krok pod slotem heavy: pwsh scripts/test.ps1 -Platform PlayMode -Build
 ### B-845 — przed
 B-845 PASS, 7 powrotów z rozgrzewką, live=2, retained=0. PlayMode 33 błędy poza B-845.
 Następny krok po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+### B-845 — powtórzenie
+Dwa PASS, identyczne ślady, 0 zatrzymanych stron. PlayMode 33/34 błędy poza kartą. Dowody artifacts/g30-b845-s25.
+Następny krok lidera: git diff 428a939c4...codex-g30-b845-s25 -- game/Assets/_Project/Tests/PlayMode/Wave30B845Tests.cs
