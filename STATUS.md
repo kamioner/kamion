@@ -7982,3 +7982,6 @@ Dalej: $rid='podlaskie-102-077'; Set-Location .stage/input; & 'C:/Users/matma/Do
 
 podlaskie-102-077 • Offline GIS 58 węzłów, 57 krawędzi, 150 budynków
 Dalej: $rid='podlaskie-102-077'; Get-Content Data/Regions/podlaskie-102-077/roads.graph.json -First 10
+
+podlaskie-102-077 • DK66 N–E i E–N w grafie, rondo i cztery punkty QA
+Dalej: $rid='podlaskie-102-077'; Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-102-077-s25/audit.log'
