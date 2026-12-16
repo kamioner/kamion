@@ -8035,3 +8035,4 @@ Następny krok lidera — `git diff --stat 25e300746 codex-game-triage32-s25`.
 
 B-941 — makieta v1 i pomiar na bazie. Następnie po PHONE_RUN i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 B-941 — baza przeszła, 0 B na postojach, 41984 B + 24 B po wypłacie. Dodany ślad weryfikacji. Po PHONE_RUN i slocie heavy powtórzyć pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+B-941 — oba przebiegi B941/B907 5/5, GIS 77/77. Pełne EditMode ma błąd TrailerAxleSyncTests. Następnie git diff --stat 8d4fe8073 codex-g32-b941-s25
