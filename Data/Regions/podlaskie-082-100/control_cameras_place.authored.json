@@ -1,0 +1,42 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0569, kamery WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dk64-e",
+      "pos_en": [
+        994.58,
+        203.09
+      ],
+      "heading_deg": 122.8,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Szew E i droga lokalna"
+    },
+    {
+      "id": "dk64-wjazd",
+      "pos_en": [
+        627.64,
+        439.6
+      ],
+      "heading_deg": 302.8,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Wjazd przy DK64"
+    },
+    {
+      "id": "dk64-n",
+      "pos_en": [
+        -249.66,
+        1005.01
+      ],
+      "heading_deg": 302.87,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Szew N"
+    }
+  ]
+}

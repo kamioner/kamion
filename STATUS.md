@@ -7948,3 +7948,5 @@ tile-podlaskie-082-100-s25 — prywatny staging 11/11 SHA, 4 NMT i 3 orto z przy
 Następny krok w prywatnym stagingu: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-082-100
 tile-podlaskie-082-100-s25 — build_region --offline-index OK, 11 węzłów, 8 krawędzi, 124 budynki, Z 113,20 m.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-082-100-s25
+tile-podlaskie-082-100-s25 — 3 kamery i kontrole, E–N po DK64. Check wymaga art-source/world/landmarks/lod_policy.json w stagingu.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-082-100-s25
