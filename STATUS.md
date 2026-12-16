@@ -7892,3 +7892,6 @@ Następny krok: git diff -- game/Assets/_Project/Gameplay/NavStreamFollower.cs g
 
 B-801 | GPS przekazuje zaakceptowany plan i RouteS. Ślad po rezerwacji i bramce retry. Bez zmian Ready.
 Następny krok: Get-Content game/Assets/_Project/Tests/EditMode/FullMapEtaTests.cs
+
+B-801 | Makieta EditMode z trzema przebiegami, próg 600 m WORKING_VALUE, odczyt z bliskości przy 950 m.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g28-b801-s25
