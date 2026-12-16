@@ -8052,3 +8052,13 @@ G34 · Z BACKLOG-S29 wybrano 18 kart offline D107, w tym dwie próby regresji AI
 Następnie sprawdź ścieżki poleceniem `Select-String '^- ' artifacts/codex-game-triage34-s25/zadania/*.md | Group-Object Line | Where-Object Count -gt 1`.
 G34 · 68 unikalnych ścieżek, 0 trafień w 85 kartach, GIS 77/77. Raport i kolejność w WYNIKI.md.
 Następnie lider otwiera indeks poleceniem `Get-Content artifacts/codex-game-triage34-s25/WYNIKI.md -Encoding utf8` i zleca karty zgodnie z D107.
+
+### B-1011 — próba bazowa
+.NET zwrócił A i B, bez informacji o rampie. C pozostała dostępna.
+Następnie po dodaniu modelu: Copy-Item game/Assets/_Project/Gameplay/RampWithdrawal.cs artifacts/g34-b1011-s25/proba/
+
+B-1011 — model i NUnit gotowe. Próba .NET PASS, 1/2 zbieżności, 9 par stanów i brak mapowania.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-1011 — 77 testów budżetowych PASS. Raport lokalny, Unity UNVERIFIED do odbioru D107.
+Następnie dla lidera: Get-Content artifacts/g34-b1011-s25/WYNIKI.md
