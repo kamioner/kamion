@@ -1,0 +1,78 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM 261108 axis, framing WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "p113099_north",
+      "pos_en": [
+        -625.622,
+        1003.375
+      ],
+      "heading_deg": 297.28,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "north"
+    },
+    {
+      "id": "p113099_east",
+      "pos_en": [
+        983.277,
+        444.818
+      ],
+      "heading_deg": 115.18,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "east"
+    },
+    {
+      "id": "p113099_local",
+      "pos_en": [
+        80.29,
+        985.735
+      ],
+      "heading_deg": 31.75,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "local"
+    },
+    {
+      "id": "p113099_west_in",
+      "pos_en": [
+        -70.327,
+        841.898
+      ],
+      "heading_deg": 103.98,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "west_in"
+    },
+    {
+      "id": "p113099_east_in",
+      "pos_en": [
+        36.281,
+        814.796
+      ],
+      "heading_deg": 284.53,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "east_in"
+    },
+    {
+      "id": "p113099_local_in",
+      "pos_en": [
+        4.089,
+        862.605
+      ],
+      "heading_deg": 211.75,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "local_in"
+    }
+  ]
+}
