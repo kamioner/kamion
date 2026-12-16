@@ -7947,3 +7947,5 @@ tile-podlaskie-080-101-s25 region offline OK. Następnie & C:/Users/matma/Docume
 tile-podlaskie-080-101-s25 DK64 W-E i E-W, cztery kamery. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-080-101-s25
 
 tile-podlaskie-080-101-s25 world + eksport KRTG i GIS. Następnie & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py
+
+tile-podlaskie-080-101-s25 pytest 75 OK 2 skipped. Następnie & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/qa/route_obstacles.py --help
