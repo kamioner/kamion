@@ -12,6 +12,7 @@ namespace Game.Gameplay
         public string DefinitionId { get; }
         public Stage Current { get; private set; } = Stage.AwaitingCoupling;
         long lastSequence = -1;
+        readonly string pickupDockId, deliveryDockId;
 
         public DeliveryFlow(Guid deliveryId, string definitionId)
         {
@@ -23,12 +24,34 @@ namespace Game.Gameplay
             DefinitionId = definitionId;
         }
 
+        /// <summary>Use fully qualified dock keys from the accepted offer.</summary>
+        public DeliveryFlow(Guid deliveryId, string definitionId, string pickupDockId, string deliveryDockId)
+            : this(deliveryId, definitionId)
+        {
+            if (string.IsNullOrWhiteSpace(pickupDockId)) throw new ArgumentException(nameof(pickupDockId));
+            if (string.IsNullOrWhiteSpace(deliveryDockId)) throw new ArgumentException(nameof(deliveryDockId));
+            this.pickupDockId = pickupDockId;
+            this.deliveryDockId = deliveryDockId;
+        }
+
         /// <summary>
         /// Supply events in increasing sequence order starting at zero or higher.
         /// Retries keep their original sequence. Returns true only for a stage change.
         /// </summary>
         public bool TryApply(Guid deliveryId, long sequence, Event action)
         {
+            // Physical detachment can happen away from either dock.
+            if (pickupDockId != null && action != Event.Detached) return false;
+            return TryObserve(deliveryId, sequence) && Advance(action);
+        }
+
+        /// <summary>Capture both IDs at observation time, before queuing the event.</summary>
+        public bool TryApply(Guid deliveryId, long sequence, Event action, string observedDockId)
+        {
+            if (pickupDockId == null) return false;
+            var expected = action == Event.Coupled || (action == Event.Detached && Current == Stage.Driving)
+                ? pickupDockId : deliveryDockId;
+            if (observedDockId != expected) return false;
             return TryObserve(deliveryId, sequence) && Advance(action);
         }
 
