@@ -8038,3 +8038,7 @@ Fala 33 — 10 kart D107. B-1009 czyta model z zakresu B-921 bez zapisu do niego
 Następny krok — `git diff --check 58c28bb1b HEAD`.
 Fala 33 — 31 unikalnych ścieżek, 0 trafień w 151 dokumentach, GIS 77/77. Raport WYNIKI.md.
 Następny krok lidera — `git diff --stat 58c28bb1b codex-game-triage33-s25`.
+
+### B-1006 — baza ed085c4bc
+QuoteArchive bez różnic względem 58c28bb1b. Próba bazowa z rzeczywistym FuelQuote i RefuelVolume w before.log.
+Dalej: `Get-Content game/Assets/_Project/Gameplay/QuoteArchive.cs` i dodanie porównania.
