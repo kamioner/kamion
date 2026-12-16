@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108. QA framing WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "dk65_e",
+      "pos_en": [
+        1024,
+        -789.968
+      ],
+      "heading_deg": 270,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "dk65_e"
+    },
+    {
+      "id": "dk65_s",
+      "pos_en": [
+        356.72,
+        -1024
+      ],
+      "heading_deg": 30,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "dk65_s"
+    },
+    {
+      "id": "tir",
+      "pos_en": [
+        594.418,
+        -816.346
+      ],
+      "heading_deg": 80,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "tir"
+    },
+    {
+      "id": "village",
+      "pos_en": [
+        728.466,
+        898.376
+      ],
+      "heading_deg": 90,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "village"
+    }
+  ]
+}
