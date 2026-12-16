@@ -39,6 +39,14 @@ namespace Game.Gameplay
         }
 
         const int Version = 1;
+
+        // Cumulative on the synchronous writer thread, including all profile instances.
+        [ThreadStatic] static long contentBytes;
+        [ThreadStatic] static long headerBytes;
+        [ThreadStatic] static long serializationCount;
+        public static long SerializedContentBytes => contentBytes;
+        public static long SerializedHeaderBytes => headerBytes;
+        public static long SerializationCount => serializationCount;
         readonly string path;
 
         public DeliveryLedger(string filePath)
@@ -121,9 +129,12 @@ namespace Game.Gameplay
             using (var stream = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.None))
             using (var writer = new BinaryWriter(stream, new UTF8Encoding(false, true)))
             {
+                serializationCount++;
                 writer.Write(Version);
                 writer.Write(state.OpeningBalance);
                 writer.Write(state.Entries.Count);
+                long contentStart = stream.Position;
+                headerBytes += contentStart;
                 foreach (var delivery in state.Entries)
                 {
                     writer.Write(delivery.Id.ToByteArray());
@@ -131,6 +142,7 @@ namespace Game.Gameplay
                     writer.Write(delivery.Payment.HasValue);
                     if (delivery.Payment.HasValue) writer.Write(delivery.Payment.Value);
                 }
+                contentBytes += stream.Position - contentStart;
                 writer.Flush();
                 stream.Flush(true);
             }
