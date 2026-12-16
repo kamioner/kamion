@@ -7991,3 +7991,6 @@ Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
 
 ## podlaskie-104-075 • ADR 0614 • WIP 1
 Sprawdzono gałąź i SHA OSM. Cache prep4 niedostępny pod podaną ścieżką, derived współdzielony. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-104-075 -CheckOnly -CacheRoot artifacts/cache
+
+## podlaskie-104-075 • ADR 0614 • 12 SHA zgodnych, odłączono wspólny derived
+Dalej: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-104-075
