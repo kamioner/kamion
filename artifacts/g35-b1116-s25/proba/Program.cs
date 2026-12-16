@@ -18,4 +18,10 @@ void Check(Visit[] input, string expected)
     var receipt = input.Length == 0 ? paid : paid.WithRoute(Guid.NewGuid(), input);
     var before = string.Join(", ", receipt.Visits.Select((v,i) => $"{i}:{v.RegionId}/{v.Label}"));
     Console.WriteLine($"Visits ({input.Length}) [{before}]");
+    var runs = ReceiptRegionRuns.Build(receipt);
+    var actual = string.Join(", ", runs.Select(r =>
+        $"{r.RegionId}[{r.FirstIndex}-{r.LastIndex}] {r.FirstLabel}/{r.LastLabel}"));
+    if (actual != expected || !receipt.Visits.SequenceEqual(input))
+        throw new Exception($"Expected [{expected}], got [{actual}] or visits changed");
+    Console.WriteLine($"PASS ({runs.Count}) [{actual}]");
 }
