@@ -7909,3 +7909,6 @@ Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 
 G24–27 — PlayMode 644 PASS, 0 FAIL, B-008 bez WorldC, 41 pominiętych
 Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+G24–27 — EditMode 2418 PASS, 0 FAIL, 161 pominiętych, RegionSelect przeszedł bez zmian.
+Dalej: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Pc -BuildTarget Win64 -Lighting clear
