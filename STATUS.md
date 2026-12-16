@@ -8000,3 +8000,6 @@ QA offline 0 kolizji, 1 próbka bez nawierzchni. Dalej wgpy.cmd -m pytest -q tes
 
 ## tile-podlaskie-096-077-s25
 Budżety 75 passed 2 skipped. Dalej wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-096-077,podlaskie-096-078,podlaskie-095-077
+
+## tile-podlaskie-096-077-s25
+Szwy 7 dróg bez FAIL, brak podparcia końca N. Dalej Get-Content Data/Regions/podlaskie-096-077/route_start.json
