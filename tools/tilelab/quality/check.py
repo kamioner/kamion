@@ -25,7 +25,12 @@ for edge in graph["edges"]:
     lo=trim if flags&4 else 0
     hi=trim if flags&8 else 0
     size=8+6*struct.unpack_from("<H",data,b+6)[0]
-    assert data[b+8:b+size]==base[a+8+lo:a+n-hi]
+    expected=base[a+8+lo:a+n-hi]
+    if flags&64:
+        for i in range(0,len(expected),6):
+            assert data[b+8+i:b+12+i]==expected[i:i+4]
+    else:
+        assert data[b+8:b+size]==expected
     a+=n;b+=size
 def read16():
     global b
@@ -52,9 +57,18 @@ for _ in range(read16()):
             b+=10
         rings.append(ring)
     assert Polygon(rings[0],rings[1:]).is_valid
+for _ in range(read16()):
+    assert read16()==1 and read16()==4
+    b+=40
 n=struct.unpack_from("<I",data,b)[0]
 b+=4
 assert n==513**2
+from lab_profile import ground_mask
+import numpy as np
+cover=np.frombuffer(ground_mask(graph,src),np.uint8).reshape(1025,1025)
+raw=np.frombuffer(data[b:b+n],np.uint8).reshape(513,513)
+expected=np.choose(cover[::-2,::2]>>6,[100,0,255,100])
+assert np.mean(abs(raw-expected)) < np.mean(abs(raw[::-1]-expected))
 b+=n
 nodes=[]
 for i in range(1024):

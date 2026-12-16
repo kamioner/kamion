@@ -122,7 +122,7 @@ def parcel_texture(cover):
     # common 2 m parcel edges in the distance. Linear data, no colour profile.
     blue = gaussian_filter(np.choose(cover >> 6, [100., 0., 255., 100.]), 1.4)
     # Raw R8 at 4 m: avoid synchronous PNG decode in the publication frame.
-    return np.rint(blue[::2, ::2]).astype(np.uint8).tobytes()
+    return np.rint(blue[::-2, ::2]).astype(np.uint8).tobytes()
 
 
 def upgrade(source, graph, sources, detailed=False):
@@ -136,6 +136,7 @@ def upgrade(source, graph, sources, detailed=False):
     lines = []
     spans = {}
     phases = []
+    markings = []
     if detailed:
         out[3] = ord("R")
     offset = 8
@@ -158,6 +159,14 @@ def upgrade(source, graph, sources, detailed=False):
             profile = 1 if rural else 2 if paved else 3
             if attrs.get("highway") in ("secondary", "tertiary") and paved and width == 640:
                 profile |= 16
+            # KTL1 follows bare NMT, including drainage cuts across short links.
+            # WORKING_VALUE: use the endpoint grade for compact paved connectors.
+            if profile & 16 and degree[edge["from"]]>=3 and degree[edge["to"]]>=3:
+                chain = np.r_[0., np.linalg.norm(np.diff(xy, axis=0), axis=1).cumsum()]
+                if 0 < chain[-1] < 30:
+                    points = points.copy()
+                    points[:, 2] = np.rint(np.interp(chain,[0,chain[-1]],points[[0,-1],2]))
+                    profile |= 64
             roads.append(np.column_stack((xy,points[:, 2])))
             lines.append(LineString(xy))
             lo, hi = 0, count
@@ -190,7 +199,7 @@ def upgrade(source, graph, sources, detailed=False):
                 if edge["to"] in spans:
                     raise ValueError("ambiguous primary predecessor")
                 spans[edge["to"]] = (edge["from"], lengths.sum())
-                phases.append((len(out), edge["from"], lengths[:lo].sum()))
+                phases.append((len(out), edge["from"], cm, lengths, lo, hi))
                 out.extend(bytes(2))
             out.extend(source[offset:offset+6])
             out.extend(struct.pack("<H", hi-lo))
@@ -209,7 +218,8 @@ def upgrade(source, graph, sources, detailed=False):
     changed = 0
     cover = np.frombuffer(ground_mask(graph, sources), np.uint8).reshape(1025, 1025)
     if detailed:
-        for pos, node, distance in phases:
+        for pos, node, cm, lengths, lo, hi in phases:
+            distance = 0
             seen = set()
             while node in spans:
                 if node in seen:
@@ -217,12 +227,31 @@ def upgrade(source, graph, sources, detailed=False):
                 seen.add(node)
                 node, length = spans[node]
                 distance += length
-            struct.pack_into("<H", out, pos, round(distance) % 1200)
+            struct.pack_into("<H", out, pos, round(distance+sum(lengths[:lo])) % 1200)
+            for i, length in enumerate(lengths):
+                if (i<lo or i>=hi-1) and length>0:
+                    a, b = cm[i], cm[i+1]
+                    dx, dz = b[:2]-a[:2]
+                    side = np.array([dz,-dx,0])*6/length
+                    # Continue only the centre dashes across through junctions.
+                    for start in range(int(distance//1200)*1200, int(distance+length)+1, 1200):
+                        u = max(0, (start-distance)/length)
+                        v = min(1, (start+400-distance)/length)
+                        if (v-u)*length < 3:
+                            continue
+                        x, y = a+u*(b-a), a+v*(b-a)
+                        ring = bytearray(struct.pack("<HH",1,4))
+                        for e, n, h in (x-side,y-side,y+side,x+side):
+                            ring.extend(struct.pack("<iiH",round(e),round(n),round(h)+3))
+                        markings.append(ring)
+                distance += length
         contours = pack_junctions(arms)
         out.extend(contours)
         all_stations = np.concatenate(roads)
         road_tree = cKDTree(all_stations[:, :2])
         out.extend(traffic_islands(lines, all_stations))
+        out.extend(struct.pack("<H", len(markings)))
+        out.extend(b"".join(markings))
         texture = parcel_texture(cover)
         out.extend(struct.pack("<I", len(texture)))
         out.extend(texture)

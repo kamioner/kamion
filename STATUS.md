@@ -7879,3 +7879,6 @@ Dalej pwsh tools/tilelab/quality/quality.ps1
 
 Po zmianie na R8 najdłuższy wycinek przypada na instances (14,567 ms). Ujęcie Above pokazało odwrócenie osi N i zapadnięty łącznik.
 Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-ktl-jakosc2-s25/island.py
+
+Po poprawieniu osi maski i niwelety łącznika 1398679 B, 26 fragmentów osi, p95 2,1974 → 2,1362 ms. Slot heavy zwolniony.
+Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

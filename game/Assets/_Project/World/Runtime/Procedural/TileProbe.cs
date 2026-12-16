@@ -103,7 +103,9 @@ namespace TileLab
                 }
                 int islands = input.ReadUInt16();
                 for (int i=0; i<islands; i++) paint.Junction(input);
-                Debug.Log($"KTL junctions={junctions} islands={islands}");
+                int dashes = input.ReadUInt16();
+                for (int i=0; i<dashes; i++) paint.Junction(input);
+                Debug.Log($"KTL junctions={junctions} islands={islands} dashParts={dashes}");
                 Submit(queue,dirt,shoulder,true);
                 yield return Pause();
                 slice.Start();
