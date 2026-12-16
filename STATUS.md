@@ -8046,3 +8046,7 @@ Dalej: `Get-Content game/Assets/_Project/Gameplay/QuoteArchive.cs` i dodanie por
 ### B-1006 — model i testy
 Dodano Compare i testy NUnit. Próba .NET w after.log.
 Dalej: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+### B-1006 — odbiór offline
+.NET 9/9, budżety 77/77. Raport w obu wskazanych katalogach. Unity UNVERIFIED do D107.
+Dalej dla lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g33-b1006-s25\WYNIKI.md` i zbiorcze EditMode B1006Tests.
