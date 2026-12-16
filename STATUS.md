@@ -7957,3 +7957,7 @@ Następnie Get-Content Data/Regions/podlaskie-119-098/roads.graph.json
 ## podlaskie-119-098
 Cztery kamery i punkty szwów, DK65 W-N i N-W.
 Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-119-098-s25
+
+## podlaskie-119-098
+World i eksport 241 punktów, 0 błędów spójności.
+Następnie Set-Location .stage/cache ; cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-119-098
