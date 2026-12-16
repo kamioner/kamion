@@ -1,0 +1,7 @@
+[r/c/a,r/c/a] -> [r/c/a] equal=False
+[] -> [] equal=True
+[r/c/a] -> [r/c/a,r/c/a] equal=False
+[r/c/a,r/c/a] -> [r/c/a,R/c/a] equal=False
+[r/c/a] -> [r/C/a] equal=False
+[r/c/a] -> [r/c/A] equal=False
+[r/c/a,r/c/a] -> [r/c/a,r/c/a] equal=True
