@@ -7636,3 +7636,6 @@ Dalej po overcast: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-b
 
 S25 | Obejrzano oba PNG High route-s0147 przed importem. Staging czysty, heavy zwolniony.
 Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-build12-petla2-s25/run12-batch.ps1 import
+
+S25 | 40/45 OK. s8-03 zgłosił brak chunk_2_6.low.glb, plik istnieje (868204 B). Przywrócono EditorBuildSettings po Unity.
+Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-build12-petla2-s25/run12-batch.ps1 import
