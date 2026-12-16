@@ -7985,3 +7985,6 @@ Ingest wskazał indeks offline. Dalej wgpy.cmd tools/worldgen/build_region.py --
 
 ## tile-podlaskie-096-077-s25
 Region offline OK. Dalej Get-Content Data/Regions/podlaskie-096-077/roads.graph.json
+
+## tile-podlaskie-096-077-s25
+Trasa i QA DK66. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-077-s25
