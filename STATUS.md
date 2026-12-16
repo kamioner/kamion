@@ -7844,3 +7844,5 @@ B-706 · bf8d33b20 → ReceiptOfferReturn. Odczyt kwitu, wpisu i bramy, filtr bi
 Dalej przygotuj próby według wzorca: Get-Content game/Assets/_Project/Tests/EditMode/Wave16CustomerOffersTests.cs
 B-706 · 2 próby EditMode z ustawieniami zasobu, w tym ponowne otwarcie i obca księga.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g26-oferty-s25
+B-706 · Budżety: 77 passed in 124.03s (0:02:04)
+Dalej pod slotem po PHONE_RUN: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
