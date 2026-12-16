@@ -7865,3 +7865,5 @@ Następny krok lidera — `Get-Content artifacts/codex-game-triage27-s25/zadania
 ### B-710 · codex-g27-luk-s25
 D103, baza df2f7c875. TrafficBody odrzuca Truck. Plan pomiaru Gap przez sztywne odwzorowanie Tail i kontrolę narożników.
 Następny krok po napisaniu prób — git diff --check
+B-710 · Dwie separacje WORKING_VALUE, prosta i dwa łuki, 401 próbek na przebieg. SAT i projekcje niezależne od Gap.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
