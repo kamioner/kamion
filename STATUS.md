@@ -7978,3 +7978,4 @@ S28 • Raport i 15 kart skopiowane do artifacts lidera, zgodność SHA-256. Tes
 Następnie → Get-ChildItem artifacts/codex-game-backlog28-s25/zadania/*.md
 ADR 0606 podlaskie-093-077 WFS i staging SHA OK. Dalej wgpy.cmd tools/worldgen/ingest.py --region podlaskie-093-077
 ADR 0606 podlaskie-093-077 Ingest wskazuje indeks offline. Dalej wgpy.cmd tools/worldgen/build_region.py --region podlaskie-093-077 --offline-index
+ADR 0606 podlaskie-093-077 Region offline OK. Dalej Get-Content Data/Regions/podlaskie-093-077/roads.graph.json
