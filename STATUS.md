@@ -7947,3 +7947,5 @@ podlaskie-113-118 ADR 0592 — S19 obie jezdnie i punkty QA. Dalej `wgpy.cmd too
 podlaskie-113-118 ADR 0592 — Eksport S19 i GIS 75 passed 2 skipped. Dalej `Get-Content artifacts/tile-podlaskie-113-118-s25/route_obstacles.json`
 
 podlaskie-113-118 ADR 0592 — Szew 198 bez FAIL, kamery top_road i wiadukt. Dalej `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-113-118 --context --refresh-restrictions`
+
+podlaskie-113-118 ADR 0592 — Cele obu kamer szwów w granicach kafla. Dalej `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-113-118 --context --refresh-restrictions`
