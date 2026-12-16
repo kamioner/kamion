@@ -8053,3 +8053,6 @@ Następny krok: & "C:/Program Files/Unity/Hub/Editor/6000.3.28f1/Editor/Unity.ex
 
 ## codex-odbior-g28-g31-s25 — PlayMode po B912 684 PASS, 0 FAIL, 1 WorldC nierozstrzygnięty, 42 pominięte
 Następny krok: & "C:/Program Files/Unity/Hub/Editor/6000.3.28f1/Editor/Unity.exe" -batchmode -buildTarget Win64 -projectPath "$pwd/game" -runTests -testPlatform EditMode -testResults "$pwd/artifacts/codex-odbior-g28-g31-s25/edit3.xml"
+
+## codex-odbior-g28-g31-s25 — EditMode po B912 2495 PASS, 0 FAIL, 161 pominiętych
+Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Pc -Tier High -Lighting overcast
