@@ -117,3 +117,7 @@ Logi cli-try ponad 50 MiB: 0
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g27-nazwy-s25\tools\worldgen\roads\__pycache__ 1101578
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g27-nazwy-s25\tools\worldgen\streetscape\__pycache__ 2692013
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g27-nazwy-s25\tools\worldgen\terrain_mesh\__pycache__ 67460
+- D:\kamion-wt\codex-traffic-12-s25\game\Library 821876015
+- E:\kamion-wt\codex-odbior-g22-g23-s25\game\Library 1216180225
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g25-waluta-s25\game\Library 1152161070
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g27-nazwy-s25\game\Library 1152754716
