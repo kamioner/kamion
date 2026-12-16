@@ -7997,3 +7997,6 @@ World i export OK. Dalej wgpy.cmd tools/worldgen/qa_report.py --region podlaskie
 
 ## tile-podlaskie-096-077-s25
 QA offline 0 kolizji, 1 próbka bez nawierzchni. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## tile-podlaskie-096-077-s25
+Budżety 75 passed 2 skipped. Dalej wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-096-077,podlaskie-096-078,podlaskie-095-077
