@@ -8034,3 +8034,5 @@ WIP podlaskie-075-124 Kamery DW665, orto 8192², zgodne 3 portale XY i atrybuty 
 Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/roads/build_world.py --region podlaskie-075-124 --check-route # w stage pod heavy
 WIP podlaskie-075-124 Eksport 363 punktów, testy 77/77, szwy N i E bez FAIL
 Następnie: Get-Content artifacts/tile-podlaskie-075-124-s25/obstacles.log
+WIP podlaskie-075-124 ADR 0635, 64+64 GLB, przeszkód 0, closures S exit 1. Odebrać staging przed usunięciem worktree.
+Następnie: Get-Content artifacts/tile-podlaskie-075-124-s25/WYNIKI.md
