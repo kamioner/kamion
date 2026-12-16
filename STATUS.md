@@ -8068,3 +8068,6 @@ Następny krok — Get-Content game/Assets/_Project/Tests/PlayMode/TrafficPoolTe
 
 AI-22 — test PlayMode seed 122, kontrola ActivePairs. Roslyn na kopii z DLL Unity i NUnit, 0 błędów i ostrzeżeń.
 Następny krok — dotnet run --project artifacts/codex-traffic-22-s25/check
+
+AI-22 — .NET PASS, rezerwacja 1 → 0, GIS 77/77. Raport artifacts/codex-traffic-22-s25/WYNIKI.md. Odbiór fali po AI-21, Unity nie uruchamiano.
+Następny krok lidera — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-22-s25
