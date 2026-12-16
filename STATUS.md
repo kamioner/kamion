@@ -7911,3 +7911,6 @@ Następny krok lidera — Get-Content artifacts/codex-game-triage29-s25/WYNIKI.m
 
 B-826 | 969ecc1d0. Wave16 sprawdza próg, S24 pozostałe dostawy, B605 powtórkę, B808 profile. Brakuje zmiany etykiety z przejęciem starej przez inne ID.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-826 | GIS 77/77, 190,25 s. Ślad artifacts/g29-b826-s25/gis.txt.
+Dalej: Get-Content game/Assets/_Project/Gameplay/FuelLedger.cs -First 55
