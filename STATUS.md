@@ -7991,3 +7991,6 @@ Następnie `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 
 podlaskie-095-077 • Eksport 1148 punktów, KRTG w dowodach
 Następnie `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-095-077`
+
+podlaskie-095-077 • ADR 0601, sześć dróg na W i E bez różnic, testy 75 OK i 2 pominięte
+Następnie `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'artifacts/tile-podlaskie-095-077-s25/audit.py' 'C:\Users\matma\Documents\Claude\kamion\artifacts/produkty-podlasie/podlaskie-096-077'`
