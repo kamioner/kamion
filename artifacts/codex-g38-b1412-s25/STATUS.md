@@ -4,3 +4,5 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/BackhaulIndex.cs
 Dalej: Get-Content artifacts/codex-g38-b1412-s25/proba/Program.cs
 3. Dodano 6 przypadków NUnit EditMode, oba GUID unikalne w Assets. Unity UNVERIFIED.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+4. Budżety 77 PASS, zapisano WYNIKI.md. Dalej lider weryfikuje próbę i wykonuje zbiorczy odbiór Unity D107.
+Komenda offline: dotnet run --project artifacts/codex-g38-b1412-s25/proba
