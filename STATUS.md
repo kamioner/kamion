@@ -7964,3 +7964,6 @@ Dalej — wgpy.cmd artifacts/tile-podlaskie-115-098-s25/pairs.py
 
 tile-podlaskie-115-098-s25 Szwy N i E, pokrycie GLB 393 punktów
 Dalej — Get-Content artifacts/tile-podlaskie-115-098-s25/combined.log
+
+tile-podlaskie-115-098-s25 Magazyn 255 plików po SHA, odbiór Win64 oczekuje
+Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-115-098-s25
