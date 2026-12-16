@@ -7933,3 +7933,5 @@ B-828 dodano test zmiany danych i odczytu fuel.bin. API bez zmian.
 Następnie: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-828 GIS 77/77 w 206,53 s.
 Następnie po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g30-b828-s25
+B-828 Passed, różnica −2160 gr. EditMode 2430 OK, 189 pominiętych, 2 błędy audio i naczepy. Slot zwolniony.
+Następnie: Get-Content artifacts/g30-b828-s25/WYNIKI.md
