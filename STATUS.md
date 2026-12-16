@@ -7965,3 +7965,7 @@ Następnie Set-Location .stage/cache ; cmd /c C:/Users/matma/Documents/Claude/ka
 ## podlaskie-119-098
 W i N 3 przecięcia bez FAIL. Ostatnia próbka oddalona o 0,251 mm od siatki. geo.png sprawdzony.
 Następnie cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## podlaskie-119-098
+75 passed, 2 skipped. Staging przeniesiony do lokalnego artifacts.
+Następnie Get-ChildItem C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-119-098-s25/artifacts/tile-podlaskie-119-098-s25/staging/cache/Data/raw/derived/podlaskie-119-098/world
