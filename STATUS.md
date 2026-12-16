@@ -7898,3 +7898,6 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g28-b801
 
 B-801 | Czwarty wariant zmienia cel w trakcie planowania S8. Sprawdza też brak starego celu w czasie planowania Tykocina.
 Następny krok po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-801 | 4/4 PASS, GIS 77/77. EditMode 2393 PASS, 189 pominiętych, 1 FAIL TrailerAxleSyncTests:225. Slot zwolniony, XML i raport w artifacts/g28-b801-s25.
+Następny krok lidera: git diff 973056191..17a564dc2 -- game
