@@ -7996,3 +7996,5 @@ Próba offline na bazie 14bedd13a: 6/6 zgodnych śladów, odczyty wsi 1/1/2 w ka
 Dalej: Copy-Item artifacts/g31-b904-s25/B904Tests.cs game/Assets/_Project/Tests/EditMode/
 Test B904Tests i meta dodane. Ślady przed i po identyczne w 6 przejazdach.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g31-b904-s25
+GIS przez wgpy.cmd, exit 0. Wynik w gis.txt.
+Dalej pod slotem heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
