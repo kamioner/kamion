@@ -7993,3 +7993,5 @@ B-923 • 14bedd13a, makieta WORKING_VALUE. Kwit nie ma wizyt ani etykiet, brak 
 Po dodaniu kopii wizyt i porównania uruchom: pwsh artifacts/g31-b923-s25/probe.ps1
 B-923 • WithRoute i MatchesRoute, test regresji. Makieta po zmianie: 5 wizyt, Tykocin, zgodna tak, odwrotna nie, stary kwit 0 wizyt.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g31-b923-s25
+B-923 • GIS 77/77, B923Tests Passed. EditMode 2443 OK, 189 pominiętych, 1 błąd TrailerAxleSyncTests. Slot zwolniony. XML w artifacts/g31-b923-s25.
+Brak pełnego odbioru: lider musi rozszerzyć zakres o wydanie i zapis historii w profilu. Następnie: rg -n 'DeliveryReceipt.Find|ReceiptCompanyHistory' game/Assets/_Project/Gameplay
