@@ -29,14 +29,22 @@ namespace Game.Controls
         public int EngagedGear { get; private set; }
         float m_OutOfGateS;
 
-        /// <summary>Gate from the button states: the first pressed forward gate (1-based), -1 for reverse, 0 = none.</summary>
+        const int ConflictingGates = -2;
+
+        /// <summary>Forward gate (1-based), -1 for reverse, 0 for none, -2 for multiple forward gates.</summary>
         public static int Slot(bool[] forwardGates, int count, bool reverseGate)
         {
             if (reverseGate) return -1;
             if (forwardGates == null) return 0;
             int n = Math.Min(count, forwardGates.Length);
-            for (int i = 0; i < n; i++) if (forwardGates[i]) return i + 1;
-            return 0;
+            int slot = 0;
+            for (int i = 0; i < n; i++)
+            {
+                if (!forwardGates[i]) continue;
+                if (slot != 0) return ConflictingGates;
+                slot = i + 1;
+            }
+            return slot;
         }
 
         /// <summary>Absolute gear for a gate and range position.</summary>
@@ -58,6 +66,8 @@ namespace Game.Controls
                 return;
             }
             m_OutOfGateS = 0f;
+            // A conflict interrupts continuous time out of gate but cannot select a gear.
+            if (slot == ConflictingGates) return;
             int gear = Gear(slot, rangeHigh);
             if (gear == EngagedGear) return;
             if (gear < 0) intent.Selector = SelectorRequest.Reverse;

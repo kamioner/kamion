@@ -8038,3 +8038,5 @@ Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 B-911 — GIS 77/77. Następny krok po kontroli PHONE_RUN — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g32-b911-s25
 B-911 — przed poprawką 4 konflikty błędne, luz OK. XML i ślad w artifacts/g32-b911-s25.
 Następny krok — Get-Content game/Assets/_Project/Input/HShifterMapper.cs
+B-911 — Slot zwraca -2 przy konflikcie, Update przerywa pomiar luzu i zachowuje bieg.
+Następny krok po PHONE_RUN i zajęciu heavy — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
