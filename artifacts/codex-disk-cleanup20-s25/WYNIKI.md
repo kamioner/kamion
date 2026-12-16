@@ -77,3 +77,72 @@ rmwt wyrejestrował codex-traffic-18-s25, ale przerwał kasowanie z błędem Fil
 Dla dwóch ostatnich potwierdzono SHA-256 5040 plików poza Library względem kopii *-full.zip zadania cleanup19. Kopia zawiera też nazwy wszystkich .meta z b820, pomija część cache Library. Przy prune po D Git zgłosił brak ścieżki tile-podlaskie-103-098-s25. Katalogu już nie było na dysku. Nie kierowano rmwt na żaden kafel. Kolejne prune z granicą 1970-01-02.
 - Usunięto przez rmwt codex-g31-b902-s25. Gałąź zachowana. D 8227251076 B, Library 2477075367 B
 - Usunięto przez rmwt codex-g31-b937-s25. Gałąź zachowana. D 8233082588 B, Library 2478494313 B
+
+## E:\kamion-wt — do 30 największych (19 katalogów)
+
+- 203986837907  E:\kamion-wt\build12-s25
+- 21190800179  E:\kamion-wt\codex-podlasie-odbior2-s25
+- 9478928953  E:\kamion-wt\tile-podlaskie-115-094-s25
+- 8866317949  E:\kamion-wt\tile-podlaskie-065-099-s25
+- 8074103884  E:\kamion-wt\codex-traffic-19-s25
+- 7859844180  E:\kamion-wt\tile-podlaskie-064-099-s25
+- 7841123559  E:\kamion-wt\tile-podlaskie-105-099-s25
+- 7719493190  E:\kamion-wt\tile-podlaskie-083-099-s25
+- 7645090881  E:\kamion-wt\tile-podlaskie-104-098-s25
+- 7636503875  E:\kamion-wt\tile-podlaskie-115-098-s25
+- 7532422948  E:\kamion-wt\tile-podlaskie-085-099-s25
+- 7226694904  E:\kamion-wt\tile-podlaskie-112-100-s25
+- 7216105797  E:\kamion-wt\tile-podlaskie-110-100-s25
+- 7075434050  E:\kamion-wt\tile-podlaskie-109-099-s25
+- 7056240585  E:\kamion-wt\tile-podlaskie-113-099-s25
+- 7046772085  E:\kamion-wt\tile-podlaskie-107-099-s25
+- 5747250595  E:\kamion-wt\codex-podlasie-produkty2-s25
+- 4949317221  E:\kamion-wt\codex-g11-polskie-nazwy-s25
+- 97436  E:\kamion-wt\codex-ui-12-s25
+
+## C:\Users\matma\Documents\Claude\kamion\artifacts — do 30 największych (3172 katalogów)
+
+- 38756125486  C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-odbior2-s25
+- 24402129860  C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty2-s25
+- 23287449969  C:\Users\matma\Documents\Claude\kamion\artifacts\produkty-podlasie
+- 10039926117  C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep2-s25
+- 4226637645  C:\Users\matma\Documents\Claude\kamion\artifacts\codex-gpu-vqa-podlasie-s25
+- 3269479129  C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep-s25
+- 2082305155  C:\Users\matma\Documents\Claude\kamion\artifacts\codex-disk-cleanup17-s25
+- 1638993631  C:\Users\matma\Documents\Claude\kamion\artifacts\budget-w7-s24
+- 1483576783  C:\Users\matma\Documents\Claude\kamion\artifacts\fields-s24
+- 1393570120  C:\Users\matma\Documents\Claude\kamion\artifacts\s8-north-s24
+- 1248827546  C:\Users\matma\Documents\Claude\kamion\artifacts\banks-verges-s24
+- 1196130782  C:\Users\matma\Documents\Claude\kamion\artifacts\tile-bialystok-pieczurki-s25
+- 1136364102  C:\Users\matma\Documents\Claude\kamion\artifacts\plaza-barn-fix-s24
+- 1005138678  C:\Users\matma\Documents\Claude\kamion\artifacts\regen-wave-15-s25
+- 970987956  C:\Users\matma\Documents\Claude\kamion\artifacts\vegetation-r3
+- 921073736  C:\Users\matma\Documents\Claude\kamion\artifacts\odbior-bialystok-bagnowka-s25
+- 920142038  C:\Users\matma\Documents\Claude\kamion\artifacts\codex-disk-cleanup19-s25
+- 919332808  C:\Users\matma\Documents\Claude\kamion\artifacts\impostor-rebake-s24
+- 904681767  C:\Users\matma\Documents\Claude\kamion\artifacts\klattow-s24
+- 891055711  C:\Users\matma\Documents\Claude\kamion\artifacts\odbior-bialystok-zawady-zachod-s25
+- 870736887  C:\Users\matma\Documents\Claude\kamion\artifacts\full-build-3-s24
+- 852185885  C:\Users\matma\Documents\Claude\kamion\artifacts\road-surface-s24
+- 822360325  C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-091-091-s25
+- 816253066  C:\Users\matma\Documents\Claude\kamion\artifacts\full-build-4-s24
+- 813216793  C:\Users\matma\Documents\Claude\kamion\artifacts\odbior-bialystok-dojlidy-stoczni-s25
+- 804663286  C:\Users\matma\Documents\Claude\kamion\artifacts\hv-wires-s24
+- 799120117  C:\Users\matma\Documents\Claude\kamion\artifacts\dk8-s8-s24
+- 772779929  C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g25-anulowanie-s25
+- 772616176  C:\Users\matma\Documents\Claude\kamion\artifacts\g25-anulowanie-s25
+- 767908117  C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-104-127-s25
+
+## Library — do 30 największych (11 katalogów)
+
+- 50084658960  E:\kamion-wt\build12-s25\game\Library
+- 18830890837  C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\win-build\game\Library
+- 2931341960  E:\kamion-wt\codex-podlasie-odbior2-s25\game\Library
+- 2878327423  C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\game\Library
+- 2274542766  E:\kamion-wt\codex-traffic-19-s25\game\Library
+- 1493598960  C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-traffic-18-s25\game\Library
+- 604640495  C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g30-b820-s25\game\Library
+- 580964730  C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a1e9a7a0a869fb425\game\Library
+- 0  D:\kamion-wt\codex-g31-b902-s25\game\Library
+- 0  D:\kamion-wt\codex-g31-b905-s25\game\Library
+- 0  D:\kamion-wt\codex-g31-b937-s25\game\Library
