@@ -7943,3 +7943,5 @@ Rejestr i indeksy 4+4 obecne. Brak cache prep4 pod przekazaną ścieżką, wspó
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-111-116 -DetachDerived -CacheRoot artifacts/podlaskie-111-116/cache
 WFS 8/8, staging 12/12 SHA. Odpięto derived, prywatne osm i gugik.
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-111-116
+Ingest wskazał offline-index. Po dołączeniu Data/Overrides build_region OK, prywatny staging artifacts/podlaskie-111-116/cache.
+Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' artifacts/podlaskie-111-116/cache/tools/worldgen/roads/build_world.py --region podlaskie-111-116 --check-route
