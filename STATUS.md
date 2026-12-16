@@ -8040,3 +8040,5 @@ EditMode przed zmianą 0/2. Pełny Defaults zeruje zakres i ID. XML w artifacts/
 Następny krok — `git grep -n forceFeedback game/Assets/_Project/Input/WheelSettings.cs` i ograniczenie resetu do sił.
 Dodano WheelSettings.ResetForceFeedback i asercję drugiego resetu. Zakres to pojedyncza kopia.
 Następny krok — po PHONE_RUN i slocie heavy `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
+B-939 po zmianie 2/2 na tych samych wejściach, GIS 77/77. Pełny EditMode 2468/2658, 189 pominiętych, 1 błąd TrailerAxleSyncTests. Brak odbioru przełączania urządzeń w grze.
+Następny krok lidera — `git grep -n -E "WheelSettings.Load|ForceFeedback.Settings" -- game/Assets/_Project/Input/PcWheel.cs game/Assets/_Project/UI/ControlSettingsPanel.cs`.
