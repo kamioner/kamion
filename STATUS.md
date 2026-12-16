@@ -7888,3 +7888,5 @@ S27 · fala 28 · 40/40 różnych ścieżek, 77 testów GIS PASS w 105,40 s. WYN
 Następny krok lidera — Get-Content artifacts/codex-game-triage28-s25/zadania/b802.md
 AI-13 · D103 i zależności sprawdzone. Dostępne TrafficFixture.Roundabout, TrafficPriority i TrafficConflict.
 Następny krok — Get-Content game/Assets/_Project/Gameplay/Traffic/TrafficPriority.cs
+AI-13 · TrafficCircle wybiera łącznik na podstawie luki, pasa i miejsca za zjazdem. Rozstrzygnięcie przez TrafficPriority.
+Następny krok — Get-Content game/Assets/_Project/Tests/PlayMode/TrafficFixture.cs
