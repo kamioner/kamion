@@ -8059,3 +8059,5 @@ B-1016 | Korekta maski WORKING_VALUE według ID krawędzi. Ponowiona baza: 5+6 m
 Następnie: dotnet run --project artifacts/g34-b1016-s25/proba
 B-1016 | NoReturnSpan i NUnit, .NET 6/6 PASS. Unity UNVERIFIED (D107).
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-1016 | GIS 77/77 PASS. Raport i próba w artifacts/g34-b1016-s25. Odbiór D107 po stronie lidera.
+Następnie u lidera w ramach fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
