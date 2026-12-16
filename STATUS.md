@@ -7869,3 +7869,5 @@ B-725 · Resolve ocenia całą listę, wstrzymuje wspólny profil i kalibrację 
 Następny krok po dodaniu prób — pwsh scripts/unity-slot.ps1 -Status -Pool heavy
 B-725 · 3 próby EditMode, w tym ponowne użycie ID i porównanie JSON.
 Następny krok po zwolnieniu PHONE_RUN — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g27-usb-s25
+B-725 · Win64 3/3, budżety 77/77. EditMode 2338 zaliczonych, 189 pominiętych, 1 błąd TrailerAxleSyncTests poza kartą. Slot zwolniony. Unity zostawiło 11 nieśledzonych .meta.
+Następny krok lidera przed integracją — git diff df2f7c875..codex-g27-usb-s25 -- game/Assets/_Project/Input/Wave27DeviceMatch.cs
