@@ -7943,3 +7943,5 @@ podlaskie-100-078 ADR 0586. Brak cache prep4 we wskazanej lokalizacji. Odtwarzan
 podlaskie-100-078 ADR 0586 12 SHA OK, prywatny staging. Dalej: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-100-078
 
 podlaskie-100-078 ADR 0586 region offline OK. Dalej: Get-Content Data/Regions/podlaskie-100-078/roads.graph.json
+
+podlaskie-100-078 ADR 0586 DK66 W-E i punkty QA. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-100-078 --check-route

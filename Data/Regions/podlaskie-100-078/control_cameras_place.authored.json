@@ -1,0 +1,66 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108 EPSG:2180, kadry WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dk66_w",
+      "pos_en": [
+        -983,
+        -389
+      ],
+      "heading_deg": 253,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Szew W"
+    },
+    {
+      "id": "dk66_fork",
+      "pos_en": [
+        785,
+        355
+      ],
+      "heading_deg": 63,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Rozdzielenie jezdni"
+    },
+    {
+      "id": "dk66_e",
+      "pos_en": [
+        952,
+        435
+      ],
+      "heading_deg": 65,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Rondo DK66"
+    },
+    {
+      "id": "dk66_exit",
+      "pos_en": [
+        997.099,
+        445.267
+      ],
+      "heading_deg": 144,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Szew E"
+    },
+    {
+      "id": "dk66_return",
+      "pos_en": [
+        979.165,
+        461.527
+      ],
+      "heading_deg": 241,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Powrot na zachod"
+    }
+  ]
+}
