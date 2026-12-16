@@ -8028,3 +8028,6 @@ Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -Cache
 ## podlaskie-091-135 / 0637
 Staging prywatny, 12/12 SHA, NMT 2025 i orto 2024. Cache prep4 niedostępny, odtworzony z manifestów.
 Dalej w artifacts/tile-podlaskie-091-135-s25/cache — cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-091-135
+
+podlaskie-091-135 build_region offline OK 30 węzłów, 26 krawędzi, 31 budynków, Z 120.86 m.
+Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-091-135-s25
