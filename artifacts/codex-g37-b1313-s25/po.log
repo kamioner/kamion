@@ -1,0 +1,10 @@
+WORKING_VALUE PLN: payment / fuel / result
+100 / 20 / 80
+120 / 50 / 70
+PASS delta 20 / 30 / -10
+PASS delta -20 / -30 / 10
+PASS delta 20 / ? / ?
+PASS delta -20 / ? / ?
+PASS delta 0 / ? / ?
+PASS delta 0,01 / 0,01 / 0
+PASS empty, incomplete, unchanged inputs
