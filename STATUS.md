@@ -8037,3 +8037,5 @@ B-940 | Baza 8d4fe8073. Makieta Ready, zmiana grafu i celu, bez zmian runtime.
 Następnie po PHONE_RUN i slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter B940Tests
 B-940 | GIS 77/77, baza EditMode 1/1, Ready 8+8+8 → 1+1+1. Dodano anulowanie przed publikacją.
 Następnie po PHONE_RUN i slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+B-940 | EditMode B940 2/2, B902 2/2, B801 4/4. Pełny przebieg 2468 OK, 189 pominiętych, 1 błąd TrailerAxleSyncTests.cs:225. Slot zwolniony.
+Następnie lider: git diff 8d4fe8073..codex-g32-b940-s25 -- game/Assets/_Project/Tests/EditMode/B940Tests.cs
