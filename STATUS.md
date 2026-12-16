@@ -7934,3 +7934,5 @@ tile-podlaskie-103-098-s25 — build_region offline 377 węzłów 420 krawędzi 
 tile-podlaskie-103-098-s25 — DK65 W-E i sześć kamer. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-103-098
 
 tile-podlaskie-103-098-s25 — świat High Low i eksport DK65. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py
+
+tile-podlaskie-103-098-s25 — QA 75 zaliczonych 2 pominięte, szwy W S N bez FAIL, E oczekuje. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-103-098,podlaskie-104-098
