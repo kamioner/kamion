@@ -7917,3 +7917,5 @@ B-821: makieta 2 łącznic i 2 jezdni, próba zamknięcia oraz granicy wysokośc
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-821: GIS 77/77 w 178,76 s.
 Dalej: Test-Path C:/Users/matma/Documents/Claude/kamion/artifacts/locks/PHONE_RUN
+B-821: 2/2, ID 2, po zamknięciu TruckRestricted. EditMode 2418 OK, 189 pominiętych, 1 błąd cieni naczepy. Slot zwolniony.
+Dalej: Get-Content artifacts/g29-b821-s25/slad.txt
