@@ -7939,3 +7939,5 @@ B-812 po zmianie 12/12, GIS 77/77. Pełny PlayMode 630/707 zielonych, 32 błędy
 Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game/Assets/_Project/Tests/PlayMode
 
 podlaskie-113-118 ADR 0592 — WFS 8/8, staging 12 SHA, prywatne katalogi. Dalej `wgpy.cmd tools/worldgen/ingest.py --region podlaskie-113-118`
+
+podlaskie-113-118 ADR 0592 — Region z indeksu offline. Dalej `wgpy.cmd audit.py`
