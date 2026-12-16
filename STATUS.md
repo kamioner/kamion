@@ -7953,3 +7953,6 @@ Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -
 
 podlaskie-113-100 ADR 0559 — Budżety kod 0
 Dalej: Get-Content artifacts/tile-podlaskie-113-100-s25/times.txt
+
+podlaskie-113-100 ADR 0559 — ADR 0559, szwy W i S bez FAIL, 3 próbki poza rdzeniem
+Dalej: Get-Content artifacts/tile-podlaskie-113-100-s25/seams.md
