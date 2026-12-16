@@ -21,6 +21,7 @@ namespace Game.Gameplay
         public int WiperParkEvents { get; private set; }
         public int BrakeSquealEvents { get; private set; }
         public int TrailerRattleEvents { get; private set; }
+        public int KingpinReversalEvents { get; private set; }
         public AudioClip LastWiperSweep { get; private set; }
         public AudioClip LastBrakeSqueal { get; private set; }
         public AudioClip LastTrailerRattle { get; private set; }
@@ -147,7 +148,9 @@ namespace Game.Gameplay
             m_TrailerRattleSource.PlayOneShot(clip, vol);
             LastTrailerRattle = clip;
             LastTrailerRattleKind = kind;
-            TrailerRattleEvents++;
+            // B912 load transfers can sound even on smooth asphalt.
+            if (m_TrailerRattleGate.LoadReversed) KingpinReversalEvents++;
+            else TrailerRattleEvents++;
         }
 
         VehicleAudioLibrary.PerspectivePair TrailerRattlePair(TrailerRattleKind kind)

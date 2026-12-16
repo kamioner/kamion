@@ -8091,3 +8091,13 @@ Następnie: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 
 G32–33: PlayMode 684 PASS 1 FAIL B912 1 WorldC 42 pominięte
 Następnie: git merge main
+## B-1030 · baza cc099981c
+7 prób WORKING_VALUE zapisano w artifacts/g34-b1030-s25/przed.log. AxisCalibrator jest strukturą, więc kopia przetrwa Reset.
+Następnie po dodaniu modelu i asercji uruchom `dotnet run --project artifacts/g34-b1030-s25/proba`.
+B-1030 · Dodano PedalRangeChange i NUnit EditMode. Próba .NET 7/7 PASS, Unity UNVERIFIED (D107).
+Następnie uruchom `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+B-1030 · Budżety 77/77 PASS. Raport i logi w artifacts/g34-b1030-s25. Odbiór Unity D107 pozostaje u lidera.
+Następnie lider może powtórzyć `dotnet run --project artifacts/g34-b1030-s25/proba` i uwzględnić Game.Tests.B1030Tests w odbiorze fali.
+
+G32–33: merge main c250c424d zawiera już poprawkę B912 e1d533b63
+Następnie: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
