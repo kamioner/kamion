@@ -7943,3 +7943,5 @@ podlaskie-113-099 ADR 0560 — staging prywatny 12 SHA OK. Następnie wgpy.cmd t
 podlaskie-113-099 ADR 0560 — ingest wskazał zaakceptowany indeks offline. Następnie wgpy.cmd tools/worldgen/build_region.py --region podlaskie-113-099 --offline-index
 
 podlaskie-113-099 ADR 0560 — region 4 węzły 3 krawędzie 0 budynków. Następnie Get-Content Data/Regions/podlaskie-113-099/roads.graph.json
+
+podlaskie-113-099 ADR 0560 — DK65 oba kierunki OK 6 kamer. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-113-099-s25
