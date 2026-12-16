@@ -75,3 +75,4 @@ rmwt wyrejestrował codex-traffic-18-s25, ale przerwał kasowanie z błędem Fil
 - E codex-ui-12-s25 97436 B
 
 Dla dwóch ostatnich potwierdzono SHA-256 5040 plików poza Library względem kopii *-full.zip zadania cleanup19. Kopia zawiera też nazwy wszystkich .meta z b820, pomija część cache Library. Przy prune po D Git zgłosił brak ścieżki tile-podlaskie-103-098-s25. Katalogu już nie było na dysku. Nie kierowano rmwt na żaden kafel. Kolejne prune z granicą 1970-01-02.
+- Usunięto przez rmwt codex-g31-b902-s25. Gałąź zachowana. D 8227251076 B, Library 2477075367 B
