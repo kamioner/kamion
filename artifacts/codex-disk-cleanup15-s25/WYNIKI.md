@@ -172,3 +172,4 @@ Rozmiary logiczne w bajtach. Zabezpieczone pliki poza kontrolą wersji w saved, 
 - E codex-gpu-bake-wies-s25 • 5681716348 B • kopie .meta 0
 - E codex-gpu-generator-s25 • 10584147701 B • kopie .meta 0
 - E codex-odbior-g21-s25 • 8678544178 B • kopie .meta 11
+- E codex-podlasie-karty4-s25 • 5671128320 B • kopie .meta 0
