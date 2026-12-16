@@ -105,7 +105,7 @@ namespace Game.Gameplay
             m_TrailerRattleSource.spatialBlend = spatial;
             bool coupled = vehicle.Trailer != null && vehicle.Coupled && vehicle.Trailer.Model != null;
             double simTime = 0;
-            float tSpeedKmh = 0f, bodyVertAccel = 0f, maxComp = 0f, signedPeak = 0f, kingpinY = 0f, massKg = 0f, rough = 0f;
+            float tSpeedKmh = 0f, bodyVertAccel = 0f, maxComp = 0f, signedPeak = 0f, kingpinY = 0f, kingpinZ = 0f, massKg = 0f, rough = 0f;
             double sinceCoupled = 100.0;
             if (coupled)
             {
@@ -115,6 +115,7 @@ namespace Game.Gameplay
                 tSpeedKmh = Mathf.Abs((float)tm.SpeedForward) * 3.6f;
                 bodyVertAccel = Mathf.Abs((float)tm.LocalAcceleration.y);
                 kingpinY = (float)fw.KingpinLoadLocal.y;
+                kingpinZ = (float)fw.KingpinLoadLocal.z;
                 massKg = (float)tm.Mass;
                 sinceCoupled = fw.SinceCoupled;
                 var tw = tm.Wheels;
@@ -135,8 +136,8 @@ namespace Game.Gameplay
                 }
                 rough = totalFz > 1f ? roughFz / totalFz : 0f;
             }
-            if (!m_TrailerRattleGate.Step(dt, simTime, coupled, tSpeedKmh, bodyVertAccel, maxComp, signedPeak,
-                    kingpinY, massKg, rough, sinceCoupled, m_RattleRandom, out var kind, out float gain, out float pitch))
+            if (!m_TrailerRattleGate.StepWithLongitudinalLoad(dt, simTime, coupled, tSpeedKmh, bodyVertAccel, maxComp, signedPeak,
+                    kingpinY, kingpinZ, massKg, rough, sinceCoupled, m_RattleRandom, out var kind, out float gain, out float pitch))
                 return;
             var pair = TrailerRattlePair(kind);
             var clip = Perspective(pair);
