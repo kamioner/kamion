@@ -7885,3 +7885,5 @@ codex-odbior-g22-g23-s25 — PlayMode Win64, kod 1, log PlayMode.txt.
 Dalej — Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g22-g23-s25\PlayMode.txt -Tail 5
 codex-odbior-g22-g23-s25 — High clear i overcast, 77/77 GIS, slot zwolniony.
 Dalej — Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g22-g23-s25/PlayMode.txt -Tail 1
+codex-odbior-g22-g23-s25 — 31 kart PASS, EditMode 2396/2557, PlayMode 608/650, 0 FAIL, B-008 bez WorldC. Raport artifacts/codex-odbior-g22-g23-s25/WYNIKI.md.
+Po imporcie WorldC pod slotem — pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
