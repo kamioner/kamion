@@ -7985,3 +7985,6 @@ Dalej: $rid='podlaskie-102-077'; Get-Content Data/Regions/podlaskie-102-077/road
 
 podlaskie-102-077 • DK66 N–E i E–N w grafie, rondo i cztery punkty QA
 Dalej: $rid='podlaskie-102-077'; Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-102-077-s25/audit.log'
+
+podlaskie-102-077 • Świat i eksport 539 punktów, 5 uwag poza trasą
+Dalej: $rid='podlaskie-102-077'; Set-Location .stage/input; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-102-077
