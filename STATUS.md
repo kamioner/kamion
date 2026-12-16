@@ -8083,3 +8083,4 @@ EditMode 2609 PASS, 189 pominiętych, FAIL cienie naczepy. Dalej: pwsh scripts/v
 DrivingLab przed: 118 PNG, brak kabiny. Dalej: Unity -executeMethod Game.Editor.Setup.TruckAssetBuilder.BuildBatch
 TruckAssetBuilder zakończony kodem 0. Dalej: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -Tier High -BuildTarget Win64 -Lighting clear
 DrivingLab po regeneracji z kabiną i naczepą w obu pogodach. Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+EditMode 2638 PASS, 0 FAIL, 161 pominiętych. Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
