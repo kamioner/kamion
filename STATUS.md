@@ -7926,5 +7926,7 @@ Następny krok → cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 
 Fala 30 · GIS 77/77. Po sprawdzeniu KTL-18 zamiana B-817 na B-842. 10 kart, 36 różnych ścieżek.
 Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/WYNIKI.md
-`nB-840 baza 428a939c4. Próba dwóch prędkości, cofnięcia i powrotu. Brak testu BumpEvents.
+B-840 baza 428a939c4. Próba dwóch prędkości, cofnięcia i powrotu. Brak testu BumpEvents.
+Dalej pod slotem heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Wave30B840Tests
+B-840 poprawiono brak vehicle w izolowanej próbie (2 wyjątki przed kontaktem).
 Dalej pod slotem heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Wave30B840Tests

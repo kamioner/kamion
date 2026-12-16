@@ -27,6 +27,7 @@ namespace Game.Tests
                 trailer.Initialize(body.Data, CargoPreset.Gross40t, body.Model.MassProps.Mass);
                 body.ConnectTrailer(trailer, true);
                 var audio = tractor.AddComponent<TruckAudioController>();
+                audio.vehicle = body;
                 lib.elSuspBump = new VehicleAudioLibrary.PerspectivePair { ext = clip, cab = clip };
                 const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
                 var type = typeof(TruckAudioController);
