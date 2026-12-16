@@ -8024,3 +8024,7 @@ Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -Cache
 ## tile-podlaskie-112-115-s25 · ADR 0622
 ADR 0622 proponowany. Ponowny staging zatrzymany przez próg 40 GiB. Dowody w WYNIKI.md.
 Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -CacheRoot artifacts/podlaskie-112-115/cache -DetachDerived
+
+## codex-traffic-19-s25 AI-19
+AI-09 dostępna. Dodano popyt na pas, interpolację, odliczanie kursów i odmowy.
+Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/TrafficFixture.cs
