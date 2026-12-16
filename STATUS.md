@@ -7892,3 +7892,6 @@ Dalej: Get-Content game/Assets/_Project/Core/SaveCohort.cs
 
 B-806 WIP. Opcjonalna para numer pozycji i ID następnego regionu w Drive v1. TryRead czyta trzy rewizje wybranej generacji.
 Dalej: Get-Content game/Assets/_Project/World/Runtime/Streaming/LoadCommitments.cs
+
+B-806 WIP. Cztery przypadki EditMode, odczyt wyłącznie z tymczasowej makiety profilu.
+Dalej: pwsh scripts/unity-slot.ps1 -Status
