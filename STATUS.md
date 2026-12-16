@@ -7938,3 +7938,6 @@ Dalej: Get-ChildItem Data/Regions/podlaskie-113-100
 
 podlaskie-113-100 ADR 0559 — DK65 W-S, 5 punktów QA i 10 kamer
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-113-100-s25
+
+podlaskie-113-100 ADR 0559 — Oba kierunki DK65 przeszły check-route
+Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-113-100 --context --refresh-restrictions (heavy)
