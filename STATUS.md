@@ -7874,3 +7874,6 @@ Następnie `git diff --check`
 
 B-720 · Próby UIDocument dla 2 skórek i 4 dróg zamknięcia.
 Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g27-fokus-s25`
+
+B-720 · B-720 2/2, PlayMode 563/641, 33 błędy poza kartą. Obejrzano oba PNG po zmianie, slot zwolniony. Usunięto puste końce plików.
+Następnie `git diff --check HEAD~5 HEAD`
