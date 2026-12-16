@@ -7926,3 +7926,6 @@ Następny krok → cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 
 Fala 30 · GIS 77/77. Po sprawdzeniu KTL-18 zamiana B-817 na B-842. 10 kart, 36 różnych ścieżek.
 Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/WYNIKI.md
+
+AI-15 — sprawdzono D103 i API 07/11. Oba dostępne. TrafficColumn sam aplikuje siły, adapter użyje B-334 i TrafficBody.Apply przed symulacją.
+Następnie: Get-Content game/Assets/_Project/Gameplay/Traffic/TrafficProfiles.cs
