@@ -7936,3 +7936,5 @@ tile-podlaskie-111-100-s25 | region offline NMT 2025 | Dalej — Get-Content Dat
 tile-podlaskie-111-100-s25 | DK65 check-route W-E i E-W OK, kamery | Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-111-100-s25
 
 tile-podlaskie-111-100-s25 | world context refresh restrictions OK | Dalej — wgpy.cmd scripts/export-route.py --region podlaskie-111-100
+
+tile-podlaskie-111-100-s25 | eksport 1099 punktów | Dalej — wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-111-100
