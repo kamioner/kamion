@@ -8034,3 +8034,6 @@ Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie
 
 podlaskie-091-135 DW665 352,98 m W–N, 4 punkty QA. Uzupełniono dostęp stagingu do lod_policy.json po błędzie kontroli.
 Dalej pod slotem heavy w artifacts/tile-podlaskie-091-135-s25/cache — cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-091-135 --check-route
+
+podlaskie-091-135 world 636 s, KRTG 26/26, eksport 177 punktów. Przeszkody 0/0, testy 75 OK i 2 skip. Produkty w artifacts/tile-podlaskie-091-135-s25/cache.
+Dalej — magick montage artifacts/tile-podlaskie-091-135-s25/junctions/*.jpg -tile 1x -geometry 780x artifacts/tile-podlaskie-091-135-s25/views.jpg
