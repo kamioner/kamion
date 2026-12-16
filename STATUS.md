@@ -7949,3 +7949,5 @@ podlaskie-085-099 ADR 0562. Orto, pomiar zjazdów, szew W i ADR 0562. Dalej w st
 podlaskie-085-099 ADR 0562. Świat w stagingu, trasa W-S 426 punktów, oba kierunki OK. Dalej w stagingu artifacts/private przez wgpy.cmd lub z katalogu roboczego dla pwsh. wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-085-099
 
 podlaskie-085-099 ADR 0562. 77 testów OK, korekta asfaltu DK64 wg orto. Ponowić świat. Dalej w stagingu artifacts/private przez wgpy.cmd lub z katalogu roboczego dla pwsh. pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-085-099-s25
+
+podlaskie-085-099 ADR 0562. Po regeneracji ciągły asfalt, 0 kolizji, 3 próbki poza polem. Dalej w stagingu artifacts/private przez wgpy.cmd lub z katalogu roboczego dla pwsh. wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
