@@ -7954,3 +7954,5 @@ tile-podlaskie-082-100-s25 — obie trasy OK po 3 węzły, world OK, eksport 776
 Następny krok w stagingu: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-082-100 --out C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-082-100-s25/artifacts/tile-podlaskie-082-100-s25/route_obstacles.json
 tile-podlaskie-082-100-s25 — 64+64 GLB, przeszkody 0, trzy próbki poza bbox. E z 181 bez uwag. ADR 0569.
 Następny krok: Get-FileHash artifacts/tile-podlaskie-082-100-s25/cache/Data/Regions/podlaskie-082-100/generated/world_manifest.json
+tile-podlaskie-082-100-s25 — 256 produktów 532144406 B w magazynie, wszystkie SHA zgodne. WYNIKI.md przekazany. Win64 oczekuje.
+Następny krok lidera: Get-FileHash C:/Users/matma/Documents/Claude/kamion/artifacts/produkty-podlasie/podlaskie-082-100/manifest.json
