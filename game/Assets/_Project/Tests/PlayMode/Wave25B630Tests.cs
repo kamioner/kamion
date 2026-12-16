@@ -29,7 +29,7 @@ namespace Game.Tests
             {
                 camera.targetTexture = target;
                 camera.clearFlags = CameraClearFlags.SolidColor;
-                camera.cullingMask = 1 << 5; // UI
+                camera.cullingMask = ~0; // Canvas root and its UI children
                 SkinCatalog.Select("dysp", false);
                 DrivingHud.QaParkingBrakeTile = true;
                 hud = DrivingHud.Create(camera, new DrivingHudContext { CameraModeOverride = () => CameraMode.Cab });
@@ -82,10 +82,12 @@ namespace Game.Tests
                         first ??= (Vector3[])corners.Clone();
                         if (!bg.enabled) continue;
                         string path = Path.Combine(dir, light + "-" + id);
-                        Save(target, path + ".png");
+                        var ink = Save(camera, target, path + ".png");
                         label.enabled = false;
                         yield return null;
-                        Save(target, path + "-blank.png");
+                        var blank = Save(camera, target, path + "-blank.png");
+                        Assert.IsTrue(ink.Where((pixel, index) => !pixel.Equals(blank[index])).Any(),
+                            "Warning glyphs missing from render");
                         label.enabled = true;
                         Debug.Log($"B630 {light} {id} {label.text} {corners[0]} {corners[2]}");
                     }
@@ -103,8 +105,10 @@ namespace Game.Tests
             }
         }
 
-        static void Save(RenderTexture target, string path)
+        static Color[] Save(Camera camera, RenderTexture target, string path)
         {
+            Canvas.ForceUpdateCanvases();
+            camera.Render();
             var previous = RenderTexture.active;
             var image = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
             try
@@ -112,6 +116,7 @@ namespace Game.Tests
                 RenderTexture.active = target;
                 image.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
                 File.WriteAllBytes(path, image.EncodeToPNG());
+                return image.GetPixels(891, 108, 138, 39);
             }
             finally
             {

@@ -7824,3 +7824,5 @@ B-630: test PlayMode jednego HUD i obu skórek, zapis par i tła pod literami. O
 Dalej pod slotem: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 B-630: 77/77 GIS, High 1920x1080 DrivingLab clear/overcast/night/lowsun PNG.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g25-ostrzezenia-s25
+B-630: pełny PlayMode 544/623, 34 błędy poza B-630. Zrzuty jednolite. Dodano render i kontrolę liter.
+Dalej pod slotem: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Wave25B630Tests
