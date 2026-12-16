@@ -8009,3 +8009,6 @@ Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd'
 
 podlaskie-103-080 • DW684 2612,928 m, kandydat W–E, 5 punktów QA i 8 kamer, puste overrides. 77 testów OK. Bez zatwierdzenia grafu.
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-103-080 -CacheRoot ./artifacts/cache237 -DetachDerived
+
+podlaskie-103-080 • ADR 0623, raport w artifacts/tile-podlaskie-103-080-s25/WYNIKI.md. Ponowienie stagingu zatrzymane przed odpięciem junctionów, 39 806 861 312 B wolnych.
+Po przywróceniu zapasu: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-103-080 -CacheRoot ./artifacts/cache237 -DetachDerived
