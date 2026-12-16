@@ -8029,3 +8029,4 @@ Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -Cache
 Krok 1. Prywatna kopia wejść, 8/8 SHA zgodnych. Cache prep4 niedostępny, rastry z URL manifestów. Dalej w prywatnej kopii roboczej — wgpy.cmd tools/worldgen/ingest.py --region podlaskie-066-097
 Krok 2. Ingest wskazał indeks offline, build_region zakończony kodem 0. Dalej — wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-066-097 --check-route
 Krok 3. DW645 N-S WORKING_VALUE, punkty QA, kontrole kierunków w dir1–3.log. Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-066-097-s25
+Krok 4. build_world i export-route OK, 1082 pkt. Slot zwolniony. Dalej — wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-066-097 --out route_obstacles.json
