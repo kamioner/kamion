@@ -8052,3 +8052,6 @@ G34 · Z BACKLOG-S29 wybrano 18 kart offline D107, w tym dwie próby regresji AI
 Następnie sprawdź ścieżki poleceniem `Select-String '^- ' artifacts/codex-game-triage34-s25/zadania/*.md | Group-Object Line | Where-Object Count -gt 1`.
 G34 · 68 unikalnych ścieżek, 0 trafień w 85 kartach, GIS 77/77. Raport i kolejność w WYNIKI.md.
 Następnie lider otwiera indeks poleceniem `Get-Content artifacts/codex-game-triage34-s25/WYNIKI.md -Encoding utf8` i zleca karty zgodnie z D107.
+
+B-1016 | Baza c2c25c0f3, nawigacja zgodna z 8d1d2d65b. Zapisano 6 wejść WORKING_VALUE, brak API serii.
+Następnie po dodaniu modelu: dotnet run --project artifacts/g34-b1016-s25/proba
