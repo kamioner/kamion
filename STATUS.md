@@ -8006,3 +8006,6 @@ Szwy 7 dróg bez FAIL, brak podparcia końca N. Dalej Get-Content Data/Regions/p
 
 ## tile-podlaskie-096-077-s25
 Kopia produktów sprawdzona SHA-256. Dalej Get-Content docs/adr/0600-podlaskie-096-077.md
+
+## tile-podlaskie-096-077-s25
+ADR 0600 i WYNIKI gotowe, player oczekuje. Lider po uzgodnieniu importu sprawdza Test-Path C:/Users/matma/Documents/Claude/kamion/artifacts/locks/PHONE_RUN
