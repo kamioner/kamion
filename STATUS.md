@@ -8076,3 +8076,6 @@ Następnie po dopisaniu próby: dotnet run --project artifacts/ai24
 
 AI-24 — próba PlayMode napisana, Roslyn 0 ostrzeżeń i błędów. Offline 11 zgodnych zdarzeń, seed 10324, krok 1258 bez rezerwacji.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+AI-24 — budżety GIS 77/77 w 114,93 s. Raport i dowody offline w artifacts/codex-traffic-24-s25 w katalogu głównym kamion.
+Lider po zajęciu heavy w odbiorze fali: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 (zebrać XML i ślad TrafficScenarioTests, zwolnić slot).
