@@ -8032,3 +8032,7 @@ Dalej: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-091-061
 ## podlaskie-091-061 ADR 0643
 Ingest wskazał zaakceptowany indeks offline
 Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-091-061 --offline-index
+
+## podlaskie-091-061 ADR 0643
+Region offline gotowy w 107,32 s
+Dalej: Get-Content Data/Regions/podlaskie-091-061/roads.graph.json
