@@ -105,6 +105,32 @@ namespace Game.Gameplay
 
             public decimal NetBalance(DeliveryLedger.Snapshot deliveries) => deliveries.Balance - TotalCost;
 
+            /// <summary>
+            /// Resolve one interrupted purchase against the same snapshot as NetBalance.
+            /// Always pass the immutable pre-purchase checkpoint, never the live tank.
+            /// </summary>
+            public double RecoverTank(Guid receiptId, Guid deliveryId, double capacityLitres,
+                double litresBeforePurchase)
+            {
+                if (receiptId == Guid.Empty || deliveryId == Guid.Empty)
+                    throw new ArgumentException("Missing purchase identity.");
+                if (!(litresBeforePurchase >= 0 && litresBeforePurchase <= capacityLitres
+                    && capacityLitres < double.PositiveInfinity))
+                    throw new ArgumentException("Invalid tank checkpoint.");
+
+                foreach (var receipt in Costs)
+                {
+                    if (receipt.ReceiptId != receiptId) continue;
+                    double available = capacityLitres - litresBeforePurchase;
+                    if (receipt.DeliveryId != deliveryId || receipt.Litres > (decimal)available)
+                        throw new InvalidDataException("Fuel receipt conflicts with tank checkpoint.");
+                    if (receipt.Litres == (decimal)available) return capacityLitres;
+                    return RefuelVolume.Calculate(capacityLitres, litresBeforePurchase,
+                        (double)receipt.Litres).FinalLitres;
+                }
+                return litresBeforePurchase;
+            }
+
             public decimal? Profit(DeliveryReceipt delivery)
             {
                 decimal? profit = delivery.Payment;
