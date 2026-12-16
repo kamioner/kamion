@@ -7980,3 +7980,6 @@ Następnie → Get-ChildItem artifacts/codex-game-backlog28-s25/zadania/*.md
 ### podlaskie-103-076 • ADR 0607
 Karta 221, źródła zarejestrowane. Cache prep4 niedostępny, derived jest junction. Odtworzenie prywatnej kopii wg manifestów po WFS.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' artifacts/tile-podlaskie-103-076-s25/input.py
+
+podlaskie-103-076 • WFS i SHA 12/12 OK. Odpięto derived, staging w artifacts/tile-podlaskie-103-076-s25/cache, pin 2025.
+Dalej w stagingu: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-103-076
