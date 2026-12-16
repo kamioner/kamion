@@ -7945,3 +7945,7 @@ Następnie
 ## podlaskie-098-078 · ADR 0590 · WFS 8/8, staging 12/12 SHA, prywatne wejścia
 Następnie 
     cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-098-078
+
+## podlaskie-098-078 · ADR 0590 · Region z indeksu offline, pin NMT 2025
+Następnie 
+    Get-Content Data/Regions/podlaskie-098-078/roads.graph.json
