@@ -7984,3 +7984,5 @@ tile-podlaskie-123-100-s25 ingest wskazał offline, build_region OK. Dalej Get-C
 tile-podlaskie-123-100-s25 Trasy PC TIR i DK65 OK, kamery QA. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-123-100 --context --refresh-restrictions
 
 tile-podlaskie-123-100-s25 Świat i eksport. Dalej wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-123-100
+
+tile-podlaskie-123-100-s25 QA 75 OK 2 skip, blokada PRG far_field, magazyn F zweryfikowany. Dalej po decyzji PRG i zajęciu heavy wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-123-100 --context --refresh-restrictions
