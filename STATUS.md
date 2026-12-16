@@ -7945,3 +7945,5 @@ Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game
 [podlaskie-083-099 ADR 0566] DK64 E–N i kamery. Dalej — wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-083-099 --context --refresh-restrictions
 
 [podlaskie-083-099 ADR 0566] Przebieg world i regresja. Dalej — Get-Content artifacts/tile-podlaskie-083-099-s25/times.txt
+
+[podlaskie-083-099 ADR 0566] ADR 0566, kontrola szwów i kopia SHA. Dalej — Get-Content docs/adr/0566-podlaskie-083-099.md
