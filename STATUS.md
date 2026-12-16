@@ -7930,3 +7930,6 @@ Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/
 ## B-839 • 428a939c4
 Brak pełnego testu A–B–A. Dodana próba PlayMode z kontrolą przed Init i dwoma przesunięciami. Runtime bez zmian.
 Następnie po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g30-b839-s25
+
+B-839 na bazie PASS, kontrola i A–B–A po 358 min, Night=True. GIS 77/77. PlayMode 628/707, 34 błędy poza B-839, 3 nierozstrzygnięte, 42 pominięte.
+Następnie po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Game.Tests.Wave30B839Tests
