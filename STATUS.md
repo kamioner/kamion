@@ -7946,3 +7946,6 @@ Następnie wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-077-1
 
 ### tile-podlaskie-077-101-s25 — DK64 trasa i kadry QA
 Następnie wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-077-101 --context --refresh-restrictions
+
+### tile-podlaskie-077-101-s25 — świat High Low i eksport DK64
+Następnie wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-077-101
