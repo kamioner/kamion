@@ -8052,3 +8052,7 @@ G34 · Z BACKLOG-S29 wybrano 18 kart offline D107, w tym dwie próby regresji AI
 Następnie sprawdź ścieżki poleceniem `Select-String '^- ' artifacts/codex-game-triage34-s25/zadania/*.md | Group-Object Line | Where-Object Count -gt 1`.
 G34 · 68 unikalnych ścieżek, 0 trafień w 85 kartach, GIS 77/77. Raport i kolejność w WYNIKI.md.
 Następnie lider otwiera indeks poleceniem `Get-Content artifacts/codex-game-triage34-s25/WYNIKI.md -Encoding utf8` i zleca karty zgodnie z D107.
+
+### B-1026 · baza c2c25c0f3
+Próba .NET na kopii logiki przeszła 2/2 kolejności, ID 0 → 2. Log w artifacts/g34-b1026-s25/przed.log.
+Następnie przygotować test EditMode i skopiować do kompilacji: `Copy-Item game/Assets/_Project/Tests/EditMode/B1026Tests.cs artifacts/g34-b1026-s25/proba`
