@@ -7989,3 +7989,6 @@ Dalej: Get-Content Data/Regions/podlaskie-103-076/roads.graph.json
 
 podlaskie-103-076 • E–N po 827738184, trzy kamery i cztery punkty. Po błędzie lod_policy uzupełniono staging.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-076-s25
+
+podlaskie-103-076 • Kontrole kierunków w check2.log i reverse2.log. Następnie w stagingu pod heavy:
+& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-103-076 --context --refresh-restrictions
