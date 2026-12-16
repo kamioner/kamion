@@ -8015,3 +8015,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tool
 
 podlaskie-088-114 ADR 0618 — QA monki-e 2 FAIL Z, 1 UWAGA, brak kolizji. KRTG w dowodach
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-088-114-s25
+
+podlaskie-088-114 ADR 0618 — ADR, magazyn 262 pliki SHA, budżety 75 OK 2 skip, odbiór S wstrzymany
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-088-114,monki-e
