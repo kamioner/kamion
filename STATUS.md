@@ -8033,3 +8033,6 @@ Następnie: Get-Content artifacts/codex-podlasie-popraw3-s25/seams-run.log -Tail
 
 archive.py 178 szwów, 928 dróg, 0 FAIL, 1 UWAGA. 79 testów PASS. Cofnięcie kamery przy naczepie. Trwa kolejka heavy dla build_world.
 Następnie: pwsh artifacts/codex-podlasie-popraw3-s25/unity.ps1 -Low
+
+6/12 build_world. 071-088 GEOS TopologyException w _trim_spikes, ponowienie obliczenia na siatce 1 mm.
+Następnie: & artifacts/codex-podlasie-popraw3-s25/build.ps1 -Tiles (Get-Content artifacts/codex-podlasie-popraw3-s25/ids.txt | Select-Object -Skip 6)

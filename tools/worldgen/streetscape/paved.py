@@ -221,7 +221,14 @@ def _trim_spikes(g):
     if g.is_empty:
         return g
     opened = g.buffer(-SPIKE_OPEN_M, join_style="mitre").buffer(SPIKE_OPEN_M, join_style="mitre")
-    rest = g.difference(opened)
+    try:
+        rest = g.difference(opened)
+    except shapely.errors.GEOSException as exc:
+        if "TopologyException" not in str(exc):
+            raise
+        # The mitred opening can recreate coincident edges with floating point
+        # noise (071-088). Snap only this diagnostic overlay to graph precision.
+        rest = shapely.difference(g, opened, grid_size=0.001)
     spikes = [sp.buffer(0.01) for sp in getattr(rest, "geoms", [rest])
               if not sp.is_empty and sp.geom_type == "Polygon" and 1e-4 <= sp.area <= SPIKE_MAX_M2]
     if not spikes:
