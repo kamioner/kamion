@@ -6,6 +6,7 @@
     <UseSharedCompilation>false</UseSharedCompilation>
   </PropertyGroup>
   <ItemGroup>
+    <Model Include="../../../game/Assets/_Project/Gameplay/NextClientMilestone.cs" />
     <Model Include="../../../game/Assets/_Project/Gameplay/DeliveryLedger.cs;../../../game/Assets/_Project/Gameplay/ClientUnlockEvidence.cs" />
   </ItemGroup>
   <Target Name="CopyModel" BeforeTargets="CoreCompile">

@@ -18,4 +18,8 @@ static void Check(int threshold, string paid, string clients, string remaining, 
     Console.WriteLine($"WORKING_VALUE threshold={threshold} paid=[{paid}] Remaining=[{string.Join(",", map.Select(p => $"{p.Key}={p.Value.Remaining}"))}]");
     if (string.Join(",", map.Values.Select(e => e.Remaining)) != remaining)
         throw new Exception("Unexpected evidence");
+    var result = NextClientMilestone.Find(map);
+    Console.WriteLine($"IDs=[{string.Join(",", result)}]");
+    if (!result.SequenceEqual(expected.Select(id => id.ToString())))
+        throw new Exception("Unexpected client IDs");
 }
