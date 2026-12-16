@@ -8039,3 +8039,6 @@ Następnie: C:\Users\matma\Documents\Claude\kamion\artifacts/../scripts/cli-jobs
 
 091-059 Świat i eksport 2216 m
 Następnie: C:\Users\matma\Documents\Claude\kamion\artifacts/../scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-091-059
+
+091-059 QA szwów 0 FAIL, testy 75 OK 2 pominięte
+Następnie: C:\Users\matma\Documents\Claude\kamion\artifacts/../scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-091-059 --out artifacts/tile-podlaskie-091-059-s25/route_obstacles.json
