@@ -1,0 +1,92 @@
+{
+ "by_kind": {
+  "lane_blind_end": 3
+ },
+ "cases": [
+  {
+   "chain": "c:w286032399:1662159369-1128972765",
+   "dist_from_stop_m": 7.0,
+   "e": -110.85,
+   "junction": "j:n1129048505",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.2118276,
+   "lon": 22.4880746,
+   "n": -574.68,
+   "on_route": false,
+   "osm_ways": [
+    286032399
+   ],
+   "to_chain": "c:w312551909:2896693174-1129048505",
+   "turn_lanes": null,
+   "what": "kerb"
+  },
+  {
+   "chain": "c:w703091564:6602826005-3184251279",
+   "dist_from_stop_m": 13.7,
+   "e": 279.02,
+   "junction": "j:n1612881172",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.2088764,
+   "lon": 22.4936769,
+   "n": -884.45,
+   "on_route": false,
+   "osm_ways": [
+    703091564
+   ],
+   "to_chain": "c:w148182617:1612881140-1612881172",
+   "turn_lanes": null,
+   "what": "kerb"
+  },
+  {
+   "chain": "c:w148182617:1612881140-1612881172",
+   "dist_from_stop_m": 13.5,
+   "e": 288.35,
+   "junction": "j:n1612881172",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.2088772,
+   "lon": 22.4938169,
+   "n": -883.9,
+   "on_route": false,
+   "osm_ways": [
+    148182617
+   ],
+   "to_chain": "c:w703091564:6602826005-3184251279",
+   "turn_lanes": null,
+   "what": "kerb"
+  }
+ ],
+ "count": 3,
+ "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
+ "on_route": {},
+ "params": {
+  "dz_m": 0.8,
+  "kerb_ring_m": 0.3,
+  "lane_inset_m": 0.45,
+  "outbound_end_margin_m": 1.0,
+  "outbound_probe_m": 3.0,
+  "prop_inset_m": 0.2,
+  "station_m": 2.0,
+  "through_deg": 35.0
+ },
+ "region": "podlaskie-078-102",
+ "route_band_m": 30.0,
+ "route_segments_s_m": null,
+ "schema": "truck-sim-pl/road-consistency-qa/1",
+ "stats": {
+  "approach_lanes": 20,
+  "kerb_tris": 7329,
+  "lane_samples": 8760,
+  "lane_samples_beyond_tile": 12,
+  "marking_tris": 329,
+  "props_checked": 175
+ }
+}
