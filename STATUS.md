@@ -7889,3 +7889,6 @@ Następny krok lidera — Get-Content artifacts/codex-game-triage28-s25/zadania/
 
 B-806 WIP. Wave18 zapisuje indeks, S24 wybiera trzy nagłówki, B701 sprawdza postój. Brakuje kierunku w DriveCheckpoint i próby przerwania na dysku.
 Dalej: Get-Content game/Assets/_Project/Core/SaveCohort.cs
+
+B-806 WIP. Opcjonalna para numer pozycji i ID następnego regionu w Drive v1. TryRead czyta trzy rewizje wybranej generacji.
+Dalej: Get-Content game/Assets/_Project/World/Runtime/Streaming/LoadCommitments.cs

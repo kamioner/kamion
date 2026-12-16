@@ -33,6 +33,24 @@ namespace Game.Core
 
         private SaveCohort() { }
 
+        // The visit travels with Drive. Resolve immutable revisions only after selecting
+        // the whole generation, never by looking up the latest file for each part.
+        public static bool TryRead(string profile, IEnumerable<Header> headers, Func<Header, string> read,
+            out DriveCheckpoint drive, out string tractor, out string ledger)
+        {
+            drive = null;
+            tractor = ledger = null;
+            if (!TrySelect(profile, headers, out var cohort, out _) ||
+                !DriveCheckpoint.TryFromJson(read(cohort.Drive), out var checkpoint)) return false;
+            var vehicle = read(cohort.Tractor);
+            var accounts = read(cohort.Ledger);
+            if (string.IsNullOrWhiteSpace(vehicle) || string.IsNullOrWhiteSpace(accounts)) return false;
+            drive = checkpoint;
+            tractor = vehicle;
+            ledger = accounts;
+            return true;
+        }
+
         private Header Merge(Header previous, Header incoming)
         {
             if (string.IsNullOrWhiteSpace(incoming.RevisionId) ||
