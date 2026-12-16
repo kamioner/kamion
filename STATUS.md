@@ -8036,3 +8036,7 @@ Następny krok: Set-Location artifacts/podlaskie-079-087/cache; & 'C:/Users/matm
 ## tile-podlaskie-079-087-s25 ADR 0627
 Ingest offline i build_region 24 węzły, 26 krawędzi, 56 budynków.
 Następny krok: Get-Content Data/Regions/podlaskie-079-087/roads.graph.json
+
+## tile-podlaskie-079-087-s25 ADR 0627
+Oględziny orto, 8 punktów i 16 kamer QA, 4791.596 m grafu.
+Następny krok: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
