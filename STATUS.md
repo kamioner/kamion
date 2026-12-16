@@ -8039,3 +8039,6 @@ Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 podlaskie-070-087 — GIS, 7 dróg na szwach W i N bez FAIL, 3 próbki bez nawierzchni
 Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+podlaskie-070-087 — budżety 75 OK, 2 pominięte, audyt PBF 2025B
+Następny krok: Get-Content artifacts/tile-podlaskie-070-087-s25/detail.log
