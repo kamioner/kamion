@@ -8027,3 +8027,6 @@ Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -Cache
 
 ### podlaskie-077-126 ADR 0636 — Staging prywatny 12 SHA
 Następnie wgpy.cmd tools/worldgen/ingest.py --region podlaskie-077-126
+
+### podlaskie-077-126 ADR 0636 — Ingest zaakceptował indeks offline
+Następnie wgpy.cmd tools/worldgen/build_region.py --region podlaskie-077-126 --offline-index
