@@ -7940,3 +7940,4 @@ Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game
 podlaskie-078-101 ADR 0585 Prywatny staging 15 SHA zgodnych. Dalej wgpy.cmd tools/worldgen/ingest.py --region podlaskie-078-101
 podlaskie-078-101 ADR 0585 GIS offline 8 węzłów 71 budynków. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-078-101 --check-route
 podlaskie-078-101 ADR 0585 DK64 N-W i W-N OK, QA szwów. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-078-101 --context --refresh-restrictions
+podlaskie-078-101 ADR 0585 ADR i pomiar frontów na orto. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-078-101 --context --refresh-restrictions
