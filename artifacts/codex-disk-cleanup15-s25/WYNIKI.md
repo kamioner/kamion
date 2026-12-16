@@ -150,3 +150,4 @@ Rozmiary logiczne w bajtach. Zabezpieczone pliki poza kontrolą wersji w saved, 
 - C codex-backlog-r318-s25 • 5678703390 B • kopie .meta 0
 - C codex-g25-bajty-s25 • 5678509941 B • kopie .meta 0
 - C codex-g25-ogrodzenie-s25 • 5678155384 B • kopie .meta 0
+- C codex-g26-archiwum-s25 • 5673896823 B • kopie .meta 0
