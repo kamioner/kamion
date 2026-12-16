@@ -7921,3 +7921,6 @@ Dalej po kontroli PHONE_RUN i zajęciu heavy wykonaj: pwsh scripts/test.ps1 -Pla
 
 B-818 EditMode 2/2, ślad zgodny z bazą. Pełny Win64 2418 zdanych, 189 pominiętych, 1 błąd TrailerAxleSyncTests.cs:225 poza kartą. Slot zwolniony.
 Dalej po PHONE_RUN i heavy wykonaj: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -BuildTarget Win64 -Cameras truck-34 -Width 960 -Height 540 -Lighting clear -OutputDir artifacts/codex-g29-b818-s25/po-clear
+
+B-818 zakończone. DrivingLab High clear i overcast po 0 zmienionych pikseli, 14/14 zgodnych próbek. Dowody w artifacts/codex-g29-b818-s25 i artifacts/g29-b818-s25.
+Dalej lider po PHONE_RUN i zajęciu heavy może sprawdzić prefab: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.TrailerAxleSyncTests
