@@ -7828,3 +7828,6 @@ Następnie: git diff --check
 B-621 · Test PlayMode porównuje maski 25 punktów na 97 pozycjach, brak oka i pełne zasłonięcie.
 Następnie po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g25-znak-s25
 Po zajęciu: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+B-621 · 2/2, kontrola 0 m, wysunięcie +2 m i +1.75 m dla środka. High obejrzane, slot zwolniony. Pełny PlayMode 34 błędy poza kartą, 3 nierozstrzygnięte.
+Następnie dla lidera: Get-Content artifacts/g25-znak-s25/WYNIKI.md,artifacts/g25-znak-s25/failures.txt
