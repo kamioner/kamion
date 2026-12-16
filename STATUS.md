@@ -7892,3 +7892,6 @@ Następnie: git grep -n AudioStep -- game/Assets/_Project/Tests/PlayMode
 
 B-813: próba z AudioStep, kontrolą i dwoma powtórzeniami, bez zmian runtime.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g28-b813-s25
+
+B-813: GIS 77/77, PlayMode Win64 1/1. Powtórzenia identyczne, brak nakładania filtrów. Dowody artifacts/g28-b813-s25. Pozostawiono 11 nieśledzonych .meta Unity.
+Następnie (lider): Import-Csv artifacts/g28-b813-s25/trace.csv | Format-Table
