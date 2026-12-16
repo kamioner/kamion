@@ -1,0 +1,15 @@
+overrides:
+  - id: sztabin-b8f2-height
+    target: {building: "bdot:1FDCC428-B8F2-24AD-E053-CA2BA8C0E5DE"}
+    reason: >-
+      ADR 0539. Jedna kondygnacja BDOT10k, obrys na orto 2024. Podstawa LoD1 4.36 m poniżej zakresu NMT.
+      WORKING_VALUE = (4.36 + 122.42) - 123.045 m (mediana 104 próbek NMT w obrysie).
+    verify: Pomiar dachu z NMPT.
+    set: {height_m: 3.73}
+  - id: sztabin-small-town
+    kind: facade_rules
+    small_town: true
+    reason: >-
+      ADR 0336 i 0539. Sztabin, typologia grupa 5, stary trakt. Na orto przy Augustowskiej różne
+      kierunki kalenic i krótkie przedogródki. Zachować obrysy i funkcje BDOT10k.
+    verify: Widok z kabiny na Augustowskiej.

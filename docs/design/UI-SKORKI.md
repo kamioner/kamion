@@ -33,4 +33,12 @@ Pulpit i oferty mają kontrakty UXML. Dwa adaptery Canvas zachowują geometrię 
 
 UI-KONTRAKTY.txt zawiera po jednym wierszu na ekran. Kolumny oddzielone znakiem | oznaczają nazwę z inwentarza, względną ścieżkę szablonu bez rozszerzenia, stan, pola i akcje. Stan pending to propozycja wiązań do weryfikacji w karcie M01–M17. Walidator wymaga zgodności spisu, zgłasza brak wdrożenia i kontroluje nazwy już dostarczonych UXML, również w katalogach kart. Akcje są typu Button. Wdrożenie wymaga jeszcze hosta i modelu. Canvas sprawdzają testy PlayMode z KAMION_SKIN_CAPTURE ustawionym na katalog zrzutów.
 
-W Offers opcjonalny Image map pokazuje bieżącą teksturę FullMapView. Przyciski obsługują listę, interakcje z mapą pozostają w widoku mapy. Baza jest dostępna po otwarciu mapy przyciskiem Baza. Testowy podgląd w DrivingLab ładuje nazwy z nav_trips.json i mapę bialystok-industrial-c, bez księgowania przewozu. Dla visual-qa ustaw KAMION_QA_SKIN na dysp albo list oraz przekaż -Pc -Tier High -Cameras chase-hud.
+## D105 · Plan pracy, odjazdy i prowadzenie
+
+Po otwarciu mapy wybierz Bazę. Station pobiera stan kabiny i zestawu oraz wykonuje trzy ujęcia na czas wizyty z podłączoną naczepą. Dwa mniejsze obrazy są powiązane z tractor i trailer, tło z yard. Kadry bazują na bodyBoxes w definicjach fizyki. Wymiary i parametry kadru to WORKING_VALUE. Pole pickup dotyczy najbliższego dostępnego załadunku według odległości w EPSG:2180 od punktu kwalifikacji. Źródłem uprawnionych ID pozostaje NavStreamFollower.
+
+W Offers wymagany Image map pokazuje bieżącą trasę FullMapView. Wybór w Departure zmienia kartę kursu. Dopiero confirm wywołuje RequestTrip. Zwykła trasa ma kartę trasy, przewóz z katalogu cargo_trips.authored ma dokument zlecenia. Oglądanie dokumentu nie rezerwuje ładunku. Wspólne reguły board.uss są ładowane przed style.uss. Token darkMap wybiera ciemne tło mapy w giełdzie i dziennym GPS. Nocna minimapa zachowuje ciemne tło.
+
+MiniMapView zachowuje Canvas i NavGuidance. Fragment Journey.uxml pokazuje na PC cel, zegar, przyjazd i czas jazdy z kabiny. Etykieta czasu jazdy nie obejmuje pracy na postoju. Fragmenty Journey i Departure dziedziczą po dysp. List korzysta też ze wspólnej struktury Base. Nazwy wymaganych pól w SkinCatalog.Create.
+
+Po zajęciu slotu i sprawdzeniu PHONE_RUN ustaw KAMION_SKIN_CAPTURE na bezwzględny katalog PNG i uruchom pwsh scripts/test.ps1 -Platform PlayMode -Filter 'Skin;NavHudTests'. DrivingLab używa punktów kontrolnych GPS z NavHudTests i nazw z nav_trips.json. Test sprawdza zaznaczenie i brak wysłania żądania. Dla visual-qa ustaw KAMION_QA_SKIN na dysp albo list oraz przekaż -Pc -Tier High -Cameras chase-hud. DrivingLab bez konfiguracji testowej nie instaluje GPS.

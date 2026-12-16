@@ -188,8 +188,10 @@ namespace Game.Gameplay
                 System.IO.Path.Combine(Application.persistentDataPath, "deliveries.bin")), 0m);
             Offers.Begin(CoupledTrailerId());
             var eligible = new List<NavTripData>();
+            nav.OfferX = anchorX + nav.Position.x;
+            nav.OfferY = anchorY + nav.Position.y;
             nav.CargoOfferStatus = m_Jobs?.QualifyOffers(built,
-                nav.HasPosition, m_OfferRegion, anchorX + nav.Position.x, anchorY + nav.Position.y,
+                nav.HasPosition, m_OfferRegion, nav.OfferX, nav.OfferY,
                 m_OfferPreset, eligible) ?? NavText.CargoAbsent;
             m_OfferStart = nav.Position;
             m_OfferHeading = nav.HeadingDeg;

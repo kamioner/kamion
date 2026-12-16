@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108, EPSG:2180. QA framing WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "glowna_s",
+      "pos_en": [
+        73.281,
+        -1016.355
+      ],
+      "heading_deg": 226,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "S Glowna"
+    },
+    {
+      "id": "polna_w",
+      "pos_en": [
+        502.455,
+        -805.502
+      ],
+      "heading_deg": 96,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Polna towards 1018801703"
+    },
+    {
+      "id": "polna_e",
+      "pos_en": [
+        933.795,
+        -756.815
+      ],
+      "heading_deg": 62,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "E Polna"
+    },
+    {
+      "id": "polna_return",
+      "pos_en": [
+        888.7,
+        -781.329
+      ],
+      "heading_deg": 241,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Polna return"
+    }
+  ]
+}

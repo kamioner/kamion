@@ -1,0 +1,30 @@
+{
+  "cameras": [
+    {
+      "fov_deg": 65,
+      "note": "Rozdzielenie jezdni",
+      "id": "aug_s",
+      "heading_deg": 166,
+      "pitch_deg": -2,
+      "eye_m": 1.6,
+      "pos_en": [
+        700.861,
+        558.996
+      ]
+    },
+    {
+      "fov_deg": 65,
+      "note": "Wlot od centrum",
+      "id": "aug_n",
+      "heading_deg": 337,
+      "pitch_deg": -2,
+      "eye_m": 1.6,
+      "pos_en": [
+        735.291,
+        443.868
+      ]
+    }
+  ],
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM 261108, local EN, framing WORKING_VALUE"
+}

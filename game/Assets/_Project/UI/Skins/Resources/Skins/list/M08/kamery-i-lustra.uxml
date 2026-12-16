@@ -1,0 +1,28 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:VisualElement class="sheet m08 kamery-i-lustra">
+    <ui:VisualElement class="line head">
+      <ui:Label text="Kamery i lustra" />
+      <ui:Label name="status" />
+    </ui:VisualElement>
+    <ui:VisualElement class="line">
+      <ui:Label class="key" text="Kabina" />
+      <ui:Label class="value" name="data-kabina" />
+    </ui:VisualElement>
+    <ui:VisualElement class="line">
+      <ui:Label class="key" text="Zza pojazdu" />
+      <ui:Label class="value" name="data-zza" />
+    </ui:VisualElement>
+    <ui:VisualElement class="line">
+      <ui:Label class="key" text="Cofanie" />
+      <ui:Label class="value" name="data-cofanie" />
+    </ui:VisualElement>
+    <ui:VisualElement class="line">
+      <ui:Label class="key" text="Lustra boczne" />
+      <ui:Label class="value" name="data-boki" />
+    </ui:VisualElement>
+    <ui:VisualElement class="line controls">
+      <ui:Button name="action-zmien-kamere" text="Zmień kamerę" />
+      <ui:Button name="action-profil" text="Profil" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

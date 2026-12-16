@@ -1,0 +1,18 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m16">
+        <ui:ScrollView>
+            <ui:Label class="section" text="PLAN FIRMY" />
+            <ui:Label class="title" text="Cel przychodu" />
+            <ui:Label name="data-cel-pln" class="value" />
+            <ui:Label name="data-wykonanie" class="detail" />
+            <ui:Label text="Nowy cel w PLN" />
+            <ui:TextField name="amount" />
+            <ui:Label name="feedback" />
+        </ui:ScrollView>
+        <ui:VisualElement class="actions">
+            <ui:Button name="action-ustaw" text="Ustaw" class="primary" />
+            <ui:Button name="action-zmien" text="Zmień" class="primary" />
+            <ui:Button name="back" text="Wróć" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

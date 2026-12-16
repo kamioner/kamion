@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m17">
+        <ui:Label class="heading" text="Rampa boczna" />
+        <ui:Button name="next" enable-rich-text="false" />
+        <ui:VisualElement class="field">
+            <ui:Label class="caption" text="Strona załadunku" />
+            <ui:Label class="value" name="data-strona" enable-rich-text="false" />
+        </ui:VisualElement>
+        <ui:VisualElement class="field">
+            <ui:Label class="caption" text="Obrys" />
+            <ui:Label class="value" name="data-obrys" enable-rich-text="false" />
+        </ui:VisualElement>
+        <ui:Button name="action-wybierz-stanowisko" text="Wybierz stanowisko" class="primary" />
+    </ui:VisualElement>
+</ui:UXML>

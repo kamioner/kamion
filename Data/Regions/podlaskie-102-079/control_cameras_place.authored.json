@@ -1,0 +1,66 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM 261108, 30 m od szwu na osi, EN 782091 553215, kadry WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dw_ne_in",
+      "pos_en": [
+        982.964,
+        996.068
+      ],
+      "heading_deg": 201.65,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Kontrola szwu NE"
+    },
+    {
+      "id": "dw_ne_out",
+      "pos_en": [
+        994.043,
+        -920.301
+      ],
+      "heading_deg": 87.53,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Kontrola szwu NE"
+    },
+    {
+      "id": "dw_en_in",
+      "pos_en": [
+        994.043,
+        -920.301
+      ],
+      "heading_deg": 267.53,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Kontrola szwu EN"
+    },
+    {
+      "id": "dw_en_out",
+      "pos_en": [
+        982.964,
+        996.068
+      ],
+      "heading_deg": 21.4,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Kontrola szwu EN"
+    },
+    {
+      "id": "dw_wn_in",
+      "pos_en": [
+        -994.347,
+        -251.695
+      ],
+      "heading_deg": 98.72,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Kontrola szwu WN"
+    }
+  ]
+}

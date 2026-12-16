@@ -1,0 +1,23 @@
+/* WORKING_VALUE at 1920 x 1080 */
+.sheet.m13 {
+    position: absolute; left: 5%; top: 155px; width: 470px; max-width: 90%;
+    background-color: var(--panel); padding: 26px; border-radius: var(--radius);
+    border-top-width: 5px; border-top-color: var(--accent);
+    font-size: var(--size);
+}
+.m13 Label { color: var(--ink); white-space: normal; margin-bottom: 10px; }
+.m13 .title {
+    font-size: 30px; -unity-font-style: bold; color: var(--accent);
+    border-bottom-width: 2px; border-bottom-color: var(--muted); padding-bottom: 12px;
+}
+.m13 .caption { color: var(--muted); font-size: 18px; margin-bottom: 0; }
+.m13 #data-kwota, .m13 #data-wybor { -unity-font-style: bold; }
+.m13 Button {
+    height: 54px; margin-top: var(--gap); font-size: var(--size);
+    background-color: var(--button); color: var(--ink); border-radius: var(--radius);
+    border-width: 3px; border-color: var(--button); -unity-font-style: var(--font);
+}
+.m13 Button.primary { background-color: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.m13 Button:hover, .m13 Button:focus { border-color: var(--ink); }
+.m13 Button:disabled { background-color: var(--row); color: var(--muted); border-color: var(--row); }
+.m13.mandat Button:disabled, .m13.powiadomienie Button:disabled { display: none; }

@@ -1,0 +1,19 @@
+{
+  "status": "Propozycja, ADR 0238. Wymiary w metrach, kolory i selekcja WORKING_VALUE. Weryfikować obrys, kierunek ulicy i dach LoD2. Bez automatycznego losowania.",
+  "references": ["research/podlasie/wies/README.md (001–003, 065, 168–170)", "research/podlasie/miasteczka/typologia-grupa5.csv (Suchowola centrum)", "tools/worldgen/streetscape/buildings_mesh.py"],
+  "fields": ["asset", "BDOT10k OT_BUBD_A funkcja lub null dla authored_overrides", "front", "depth", "eaves", "rise", "wall_sRGB", "roof_sRGB"],
+  "variants": [
+    ["soce_cherry","budynek jednorodzinny",7.1,13,3.35,2.95,"8b4940","595958"],
+    ["narew_honey","budynek jednorodzinny",7.8,11,3.2,3.1,"a77a44","747676"],
+    ["kurpie_pine","budynek jednorodzinny",6.6,10,3.1,3.15,"707a65","984f36"],
+    ["kostka_loggia","budynek jednorodzinny",10,9,6.6,0,"c4b79e","504e49"],
+    ["kostka_suterena","budynek jednorodzinny",9,11,4.35,1.55,"d1c6b3","784638"],
+    ["stodola_deski","budynek gospodarczy",16,7,3.6,2.65,"795d48","676662"],
+    ["stodola_cegla","budynek gospodarczy",19,8,4,2.45,"a16851","864533"],
+    ["pawilon_rog","obiekt handlowo-usługowy",12,8,3.8,0,"d5cbb4","476169"],
+    ["remiza_dwa_stanowiska",null,13,10,5,0,"c5bca8","853d33"],
+    ["wiata_beton",null,4.3,1.85,2.45,0,"aca99d","686764"],
+    ["wiata_drewno",null,3.65,1.7,2.25,0.8,"82654d","565e58"],
+    ["plot_sztachetowy",null,4.8,0.16,1.22,0,"877460","504f4a"]
+  ]
+}

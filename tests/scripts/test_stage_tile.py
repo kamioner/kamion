@@ -93,8 +93,16 @@ def test_raw_path_end(tmp_path, suffix):
         assert result.returncode == 0, result.stderr
 
 
-@pytest.mark.parametrize("declared", ["test", "monki", None])
-def test_nmt_fallback_region(tmp_path, declared):
+@pytest.mark.parametrize("field, declared", [
+    ("region", "test"),
+    ("region", "monki"),
+    ("region", None),
+    ("id", "gugik-nmt-monki-gap-fill"),
+    ("id", "GUGIK-nmt-test-gap-fill"),
+    ("id", None),
+    ("id", ["gugik-nmt-test-gap-fill"]),
+])
+def test_nmt_fallback(tmp_path, field, declared):
     prepare_plan(tmp_path)
     region = tmp_path / "Data/Regions/test"
     region.mkdir(parents=True)
@@ -104,20 +112,24 @@ def test_nmt_fallback_region(tmp_path, declared):
     (tmp_path / rel).parent.mkdir()
     (tmp_path / rel).write_bytes(b"F")
     record = dict(local_path=rel, sha256=hashlib.sha256(b"F").hexdigest(), size_bytes=1)
-    data = {"product": "NMT", "files": [record]}
-    if declared is not None:
-        data["region"] = declared
+    data = {"id": manifest, "region": "test", "product": "NMT", "files": [record]}
+    expected = data[field]
+    if declared is None:
+        del data[field]
+    else:
+        data[field] = declared
     (tmp_path / "Data/SourceManifests" / f"{manifest}.json").write_text(json.dumps(data))
 
     result = check_plan(tmp_path)
-    if declared == "test":
+    if declared == expected:
         assert result.returncode == 0, result.stderr
         summary = json.loads(result.stdout)
         assert (summary["Files"], summary["Bytes"]) == (2, 2)
     else:
         assert result.returncode != 0
-        assert "oczekiwano region=test" in result.stderr
-        assert f"odczytano region={declared or '<brak>'}" in result.stderr
+        actual = json.dumps(declared) if isinstance(declared, list) else declared or "<brak>"
+        assert f"oczekiwano {field}={expected}" in result.stderr
+        assert f"odczytano {field}={actual}" in result.stderr
 
 
 def prepare_plan(tmp_path, sizes=(1, 1), valid_sha=True):

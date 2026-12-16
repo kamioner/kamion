@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m16">
+        <ui:ScrollView>
+            <ui:Label class="section" text="KURS DO BAZY" />
+            <ui:Label class="title" text="Fracht powrotny" />
+            <ui:Label name="data-oddzial" class="detail" />
+            <ui:Label name="data-zwroty" class="detail" />
+            <ui:VisualElement name="m16-choices" />
+            <ui:Label name="data-marza" class="value" />
+        </ui:ScrollView>
+        <ui:VisualElement class="actions">
+            <ui:Button name="action-porownaj" text="Porównaj" class="secondary" />
+            <ui:Button name="action-przyjmij" text="Przyjmij" class="primary" />
+            <ui:Button name="back" text="Wróć" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

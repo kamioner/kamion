@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m15">
+        <ui:Label class="title" text="Tuning" />
+        <ui:Label class="caption" text="Silnik i skrzynia biegów" />
+        <ui:ScrollView mode="Vertical">
+            <ui:Label name="data-czesci" class="value" enable-rich-text="false" />
+        </ui:ScrollView>
+        <ui:Label class="caption" text="Razem" />
+        <ui:Label name="data-suma" class="total" enable-rich-text="false" />
+        <ui:Label name="message" enable-rich-text="false" />
+        <ui:Button name="action-przymierz" text="Przymierz" />
+        <ui:Button name="action-zatwierdz" text="Zatwierdź" />
+        <ui:Button name="back" text="Wróć" />
+    </ui:VisualElement>
+</ui:UXML>

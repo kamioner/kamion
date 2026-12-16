@@ -1,0 +1,47 @@
+.sheet { height: 1080px; font-size: var(--size); color: var(--ink); }
+.sheet #yard { position: absolute; width: 100%; height: 100%; }
+.sheet .panel { position: absolute; background-color: var(--panel); padding: 18px; border-radius: var(--radius); }
+.sheet Label { color: var(--ink); white-space: normal; -unity-text-align: middle-left; }
+.sheet .heading { font-size: 27px; padding-bottom: 10px; -unity-font-style: var(--font); }
+.sheet .caption, .sheet #status { color: var(--muted); font-size: 19px; margin-top: 12px; }
+.sheet .key { color: var(--accent); margin-right: 30px; -unity-font-style: bold; }
+.sheet .line, .sheet .mast, .sheet .vehicle, .sheet .meter, .sheet .columns {
+    flex-direction: row; align-items: center;
+}
+.sheet .mast { top: 0; left: 0; right: 0; height: 68px; padding-left: 46px; padding-right: 46px; }
+.sheet .mast .caption, .sheet .meter .caption { margin-top: 0; margin-right: 12px; }
+.sheet .grow { flex-grow: 1; flex-basis: 0; }
+.sheet .plan { left: 48px; top: 120px; width: 530px; }
+.sheet .station { left: 48px; top: 501px; width: 530px; }
+.sheet .vehicle { background-color: var(--row); margin-top: 6px; }
+.sheet .vehicle Image { width: 192px; height: 108px; margin-right: 18px; }
+.sheet .meter { margin-top: 14px; }
+.sheet #fuel { margin-right: 40px; }
+.sheet .pickup { bottom: 52px; left: 48px; width: 530px; }
+.sheet .pickup .caption { margin-top: 0; color: var(--accent); }
+.sheet .table { top: 120px; left: 48px; width: 760px; }
+.sheet .columns { padding: 10px; background-color: var(--row); }
+.sheet .columns Label { color: var(--muted); font-size: 18px; }
+.sheet .order { width: 64px; }
+.sheet .service { width: 120px; }
+.sheet #choices { height: 305px; }
+.sheet Button { background-image: none; background-color: var(--button); color: var(--ink);
+    border-width: 2px; border-color: var(--button); border-radius: var(--radius);
+    min-height: 54px; margin-top: 8px; padding: 10px; -unity-text-align: middle-left; }
+.sheet Button:hover, .sheet Button:focus { border-color: var(--accent); }
+.sheet #choices Button { margin: 0; min-height: 64px; background-color: var(--panel); }
+.sheet #choices Button > TemplateContainer { width: 100%; }
+.sheet #choices Button.selected, .sheet #offers, .sheet #confirm {
+    background-color: var(--accent); color: var(--on-accent); -unity-font-style: bold;
+}
+.sheet #choices Button.selected Label { color: var(--on-accent); }
+.sheet .chart { right: 48px; bottom: 52px; width: 804px; }
+.sheet #map { height: 432px; }
+.sheet .document { left: 48px; bottom: 52px; width: 760px; }
+.sheet .document .line { border-bottom-color: var(--muted); border-bottom-width: 1px; }
+.sheet #confirm { margin-top: 18px; }
+
+.sheet .trip { right: 32px; bottom: 32px; width: 540px; padding: 14px; }
+.sheet .trip .line { justify-content: space-between; }
+.sheet #goal { font-size: 24px; -unity-font-style: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sheet .trip .key { margin-right: 4px; }

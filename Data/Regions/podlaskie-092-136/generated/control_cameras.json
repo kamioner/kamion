@@ -1,0 +1,296 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0141",
+   "look_at": [
+    -977.159,
+    -394.606,
+    123.07
+   ],
+   "note": "driver eye 2.5 m, control route s = 141 m of 848 m (Białostocka)",
+   "pos": [
+    -993.023,
+    -336.707,
+    124.53
+   ],
+   "route_s_m": 141.377,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0424",
+   "look_at": [
+    -911.851,
+    -669.714,
+    122.648
+   ],
+   "note": "driver eye 2.5 m, control route s = 424 m of 848 m (Białostocka)",
+   "pos": [
+    -927.447,
+    -611.745,
+    123.93
+   ],
+   "route_s_m": 424.131,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0707",
+   "look_at": [
+    -846.545,
+    -944.822,
+    122.568
+   ],
+   "note": "driver eye 2.5 m, control route s = 707 m of 848 m (Białostocka)",
+   "pos": [
+    -862.223,
+    -886.876,
+    123.849
+   ],
+   "route_s_m": 706.884,
+   "type": "persp"
+  },
+  {
+   "clearance": {
+    "unresolved": "tile"
+   },
+   "fov_deg": 55.0,
+   "id": "roundabout_01_above",
+   "look_at": [
+    -366.1,
+    988.119,
+    126.24
+   ],
+   "note": "roundabout from ~40 m: Rondo NSZZ „Solidarność”",
+   "pos": [
+    -296.1,
+    1068.119,
+    168.24
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "dk8_west",
+   "look_at": [
+    -1009.993,
+    -254.353,
+    120.161
+   ],
+   "note": "place camera: 091-136",
+   "pos": [
+    -987.498,
+    -351.79,
+    123.653
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "dk8_south",
+   "look_at": [
+    -856.261,
+    -906.512,
+    119.551
+   ],
+   "note": "place camera: 092-135",
+   "pos": [
+    -878.756,
+    -809.075,
+    123.043
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "dk8_entry",
+   "look_at": [
+    -985.644,
+    -354.927,
+    119.822
+   ],
+   "note": "place camera: Białostocka",
+   "pos": [
+    -963.149,
+    -452.364,
+    123.314
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "dk16_west",
+   "look_at": [
+    -1053.034,
+    385.358,
+    120.314
+   ],
+   "note": "place camera: 091-136",
+   "pos": [
+    -974.233,
+    446.924,
+    123.806
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "dk16_north",
+   "look_at": [
+    648.536,
+    1038.797,
+    124.981
+   ],
+   "note": "place camera: 092-137",
+   "pos": [
+    604.699,
+    948.918,
+    128.473
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "dk16_ring",
+   "look_at": [
+    -362.288,
+    1005.257,
+    124.386
+   ],
+   "note": "place camera: rondo",
+   "pos": [
+    -404.55,
+    914.626,
+    127.878
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "dk16_limit",
+   "look_at": [
+    80.539,
+    920.809,
+    123.442
+   ],
+   "note": "place camera: 14 t",
+   "pos": [
+    -19.08,
+    929.525,
+    126.934
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "dw664_east",
+   "look_at": [
+    1086.422,
+    848.365,
+    121.201
+   ],
+   "note": "place camera: 093-136",
+   "pos": [
+    986.666,
+    855.341,
+    124.693
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "dw664_dk16",
+   "look_at": [
+    516.392,
+    885.664,
+    124.462
+   ],
+   "note": "place camera: DK16",
+   "pos": [
+    616.255,
+    880.43,
+    127.954
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 271.467,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    -198.753,
+    124.709
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -1015.184,
+    -235.716,
+    124.429
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    852.436,
+    125.209
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    1000.074,
+    854.316,
+    125.15
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -827.755,
+    -1023.0,
+    123.489
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    -836.529,
+    -987.027,
+    123.496
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    644.155,
+    1023.0,
+    128.276
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    637.952,
+    1011.449,
+    128.394
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-092-136",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet service" picking-mode="Ignore">
+        <ui:Label name="status" />
+        <ui:Label class="heading" text="Zdarzenia drogowe" />
+        <ui:VisualElement class="line"><ui:Label class="caption" text="Kolejka" /><ui:Label name="data-kolejka" /></ui:VisualElement>
+        <ui:VisualElement class="line"><ui:Label class="caption" text="Zator" /><ui:Label name="data-zator" /></ui:VisualElement>
+        <ui:VisualElement class="line"><ui:Label class="caption" text="Objazd" /><ui:Label name="data-objazd" /></ui:VisualElement>
+        <ui:VisualElement class="commands"><ui:Button name="action-czekaj" text="Czekaj" class="selected" /><ui:Button name="action-zmien-trase" text="Zmień trasę" /></ui:VisualElement>
+        <ui:Button name="back" text="Wróć" />
+    </ui:VisualElement>
+</ui:UXML>

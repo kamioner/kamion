@@ -1,0 +1,20 @@
+.sheet.m17 {
+    height: auto;
+    width: 550px;
+    max-width: 92%;
+    margin-left: 48px;
+    margin-top: 116px;
+    padding: 22px;
+    background-color: var(--panel);
+    border-radius: var(--radius);
+}
+.m17 .heading { border-bottom-color: var(--accent); border-bottom-width: 2px; }
+.m17 .field { padding: 10px 0; border-bottom-width: 1px; border-bottom-color: var(--button); flex-direction: row; align-items: center; }
+.m17 .caption { margin-top: 0; width: 44%; }
+.m17 .value { flex-grow: 1; flex-basis: auto; width: 56%; -unity-text-align: middle-right; }
+.m17 Button { margin-top: var(--gap); min-height: 48px; white-space: normal; border-width: 2px; border-color: var(--button); background-color: var(--button); color: var(--ink); }
+.m17 Button.primary { background-color: var(--accent); color: var(--on-accent); -unity-font-style: bold; }
+.m17 Button:hover, .m17 Button:focus { border-color: var(--ink); }
+.m17 Button:disabled { background-color: var(--row); color: var(--muted); opacity: 1; }
+.m17 .history { max-height: 208px; }
+.m17 .history .value { width: 100%; }

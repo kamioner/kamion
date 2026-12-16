@@ -1,9 +1,31 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
-    <ui:VisualElement class="sheet">
-        <ui:Label class="heading" text="Trasy i zlecenia" />
-        <ui:Label name="status" />
+  <ui:VisualElement class="sheet market">
+    <ui:Image name="yard" scale-mode="ScaleAndCrop" />
+    <ui:VisualElement class="mast panel">
+        <ui:Label class="key" text="Kamion" />
+        <ui:Label name="region" class="grow" />
+        <ui:Label text="Zegar" class="caption" /><ui:Label name="clock" />
+    </ui:VisualElement>
+    <ui:VisualElement class="table panel">
+        <ui:Label class="heading" text="Odjazdy z bazy" />
+        <ui:VisualElement class="columns">
+            <ui:Label class="order" text="Lp." /><ui:Label class="grow" text="Kierunek" /><ui:Label class="service" text="Rodzaj" />
+        </ui:VisualElement>
         <ui:ScrollView name="choices" />
-        <ui:Button name="confirm" text="Wybierz kurs" />
+        <ui:Label name="status" />
         <ui:Button name="back" text="Wróć do bazy" />
     </ui:VisualElement>
+    <ui:VisualElement class="chart panel">
+        <ui:Label class="heading" text="Mapa regionu   /   bieżąca trasa GPS" />
+        <ui:Image name="map" />
+    </ui:VisualElement>
+    <ui:VisualElement class="document panel">
+        <ui:VisualElement class="line"><ui:Label class="heading grow" name="kind" text="Brak kursów" /><ui:Label class="key" name="number" /></ui:VisualElement>
+        <ui:Label class="caption" text="01   Wyjazd" /><ui:Label name="from" />
+        <ui:Label class="caption" text="02   Kierunek" /><ui:Label name="to" />
+        <ui:Label class="caption" text="03   Region docelowy" /><ui:Label name="end" />
+        <ui:Label class="caption" text="04   Ładunek" /><ui:Label name="freight" />
+        <ui:Button name="confirm" text="Zatwierdź wybrany kurs" />
+    </ui:VisualElement>
+  </ui:VisualElement>
 </ui:UXML>

@@ -19,6 +19,7 @@ namespace Game.UI.Skins
         public string panel, ink, muted, accent, onAccent, row, button, font;
         public int size, gap, radius, speed, gear;
         public float opacity;
+        public bool darkMap;
 
         public static Color Parse(string value)
         {
@@ -71,6 +72,8 @@ namespace Game.UI.Skins
             style = Load<StyleSheet>("style");
             foreach (var view in new[] { "Base", "Offers", "Hud", "Settings" })
                 if (Array.IndexOf(info.required, view) < 0) throw new FormatException(info.id + "/" + view);
+            Require<Label>(Fragment("Departure"), "direction");
+            Require<Label>(Fragment("Journey"), "goal");
             Create("Base");
             Create("Offers");
         }
@@ -80,14 +83,36 @@ namespace Game.UI.Skins
 
         public Sprite Icon(string name) => Resources.Load<Sprite>(Root + "Icons/" + name) ?? parent?.Icon(name);
 
-        public VisualElement Create(string view)
+        public VisualElement Fragment(string view)
         {
             var template = Resources.Load<VisualTreeAsset>(Root + view);
             if (!template && parent != null) template = parent.Load<VisualTreeAsset>(view);
             if (!template) throw new FormatException(Root + view);
             var tree = template.CloneTree();
             tree.styleSheets.Add(variables);
+            tree.styleSheets.Add(Resources.Load<StyleSheet>("Skins/board"));
             tree.styleSheets.Add(style);
+            return tree;
+        }
+
+        public VisualElement Create(string view)
+        {
+            var tree = Fragment(view);
+            Require<Image>(tree, "yard");
+            foreach (var field in new[] { "region", "clock" }) Require<Label>(tree, field);
+            if (view == "Base")
+            {
+                Require<Image>(tree, "tractor");
+                Require<Image>(tree, "trailer");
+                foreach (var field in new[] { "truck", "coupling", "load", "fuel", "driving", "destination", "pickup" })
+                    Require<Label>(tree, field);
+            }
+            else
+            {
+                Require<Image>(tree, "map");
+                foreach (var field in new[] { "number", "kind", "from", "to", "freight", "end" })
+                    Require<Label>(tree, field);
+            }
             Require<Label>(tree, "status");
             Require<Button>(tree, "back");
             if (view == "Base") Require<Button>(tree, "offers");

@@ -34,7 +34,9 @@ namespace TileLab
 
             // At a shared edge sample the denser owner. Bilinear queries are
             // only used for the normal stencil between stored samples.
-            public float Height(int x, int z)
+            public float Height(int x, int z) => Height(x,z,out _);
+
+            public float Height(int x, int z, out int sample)
             {
                 int s = Size;
                 int col = Math.Min(x/s, columns-1), row = Math.Min(z/s, rows-1);
@@ -44,7 +46,7 @@ namespace TileLab
                 if (x == 0 && col > 0 && steps[p-1] < steps[p]) { p--; x = s; }
                 if (z == 0 && row > 0 && steps[p-columns] < steps[p]) { p -= columns; z = s; }
                 int d = steps[p], w = s/d+1;
-                int k = offsets[p]+z/d*w+x/d;
+                int k = sample = offsets[p]+z/d*w+x/d;
                 if (x%d == 0 && z%d == 0) return samples[k]*0.01f;
                 int right = x == s ? 0 : 1, down = z == s ? 0 : w;
                 float u = (x%d)/(float)d, v = (z%d)/(float)d;
@@ -57,21 +59,27 @@ namespace TileLab
         public struct Vertex
         {
             public Vector3 position, normal;
+            public Color32 masks;
             public Vector2 uv;
         }
 
         static readonly VertexAttributeDescriptor[] Layout = {
             new(VertexAttribute.Position), new(VertexAttribute.Normal),
+            new(VertexAttribute.Color, VertexAttributeFormat.UNorm8, 4),
             new(VertexAttribute.TexCoord0, VertexAttributeFormat.Float32, 2)
         };
 
         // Caller owns data (one writable mesh). Complete before Publish or Dispose.
-        public static JobHandle Schedule(Grid grid, int first, int count, Mesh.MeshData data)
+        public static JobHandle Schedule(Grid grid, int first, int count, Mesh.MeshData data, NativeArray<byte> cover = default)
         {
             if (grid.columns <= 0 || grid.rows <= 0 || (grid.unitsPerMetre != 1 && grid.unitsPerMetre != 2)
                 || (long)grid.columns*grid.rows != grid.steps.Length || grid.offsets.Length != grid.steps.Length
                 || first < 0 || count <= 0 || first > grid.steps.Length-count)
                 throw new ArgumentOutOfRangeException(nameof(count));
+
+            if (cover.IsCreated && (grid.columns != 32 || grid.rows != 32 || grid.unitsPerMetre != 1
+                || cover.Length != grid.samples.Length))
+                throw new ArgumentException("KTLQ cover requires a 2048 m tile");
 
             int vertices = 0, indices = 0;
             // Decoded grid is validated upstream, including halo offsets and shared corners.
@@ -89,19 +97,24 @@ namespace TileLab
             }
             data.SetVertexBufferParams(vertices, Layout);
             data.SetIndexBufferParams(indices, IndexFormat.UInt32);
-            return new Generate { grid = grid, first = first, end = first+count, data = data }.Schedule();
+            return new Generate {
+                // Older grids have no cover. Supply a valid read-only view for Jobs safety.
+                cover = cover.IsCreated ? cover : grid.samples.Reinterpret<byte>(2),
+                hasCover = cover.IsCreated, grid = grid, first = first, end = first+count, data = data }.Schedule();
         }
 
         [BurstCompile]
         struct Generate : IJob
         {
             [ReadOnly] public Grid grid;
+            [ReadOnly] public NativeArray<byte> cover;
+            public bool hasCover;
             public int first, end;
             public Mesh.MeshData data;
 
             public void Execute()
             {
-                var writer = new Writer { grid = grid, vertices = data.GetVertexData<Vertex>(), indices = data.GetIndexData<int>() };
+                var writer = new Writer { grid = grid, cover = cover, hasCover = hasCover, vertices = data.GetVertexData<Vertex>(), indices = data.GetIndexData<int>() };
                 for (int p = first; p < end; p++) writer.Patch(p);
                 data.subMeshCount = 1;
                 data.SetSubMesh(0, new SubMeshDescriptor(0, writer.indexCount) {
@@ -114,6 +127,8 @@ namespace TileLab
         struct Writer
         {
             public Grid grid;
+            public NativeArray<byte> cover;
+            public bool hasCover;
             public NativeArray<Vertex> vertices;
             public NativeArray<int> indices;
             public int vertexCount, indexCount;
@@ -127,14 +142,23 @@ namespace TileLab
                 float scale = grid.unitsPerMetre;
                 float dx = (grid.Height(l,z)-grid.Height(r,z))*scale/(r-l);
                 float dz = (grid.Height(x,b)-grid.Height(x,t))*scale/(b-t);
-                var pos = grid.northWest + new Vector3(x/scale,grid.Height(x,z),-z/scale);
+                var pos = grid.northWest + new Vector3(x/scale,grid.Height(x,z,out int sample),-z/scale);
                 low = vertexCount == 0 ? pos : Vector3.Min(low,pos);
                 high = vertexCount == 0 ? pos : Vector3.Max(high,pos);
                 vertices[vertexCount] = new Vertex {
                     position = pos, normal = new Vector3(dx,1,dz).normalized,
-                    uv = new Vector2(pos.x,pos.z)*0.2f
+                    masks = hasCover ? DecodeMask(cover[sample]) : new Color32(255,0,100,0),
+                    uv = new Vector2(pos.x,pos.z)*(hasCover ? 1f : .2f)
                 };
                 return vertexCount++;
+            }
+
+            // WorldPBR _GROUNDMASKS: clearance, forest, ADR 0334 field flag, bare ground.
+            static Color32 DecodeMask(byte value)
+            {
+                int kind = value >> 6;
+                return new Color32((byte)(((value & 63)*255+31)/63), (byte)(kind==3 ? 255 : 0),
+                    (byte)(kind==1 ? 0 : kind==2 ? 255 : 100), 0);
             }
 
             void Triangle(int a, int b, int c)

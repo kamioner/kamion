@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m14">
+        <ui:Label class="heading" text="Garaże" />
+        <ui:Label class="caption" text="Lokalizacja" />
+        <ui:Label class="value" name="data-lokalizacja" enable-rich-text="false" />
+        <ui:Label class="caption" text="Miejsca postojowe" />
+        <ui:Label class="value" name="data-miejsca" enable-rich-text="false" />
+        <ui:Label name="message" />
+        <ui:VisualElement class="buttons">
+            <ui:Button name="back" text="Wróć" />
+            <ui:Button class="primary" name="action-kup" text="Kup" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

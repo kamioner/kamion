@@ -1,0 +1,16 @@
+.sheet.m12 { width: 570px; max-width: 90%; margin-top: 110px; }
+.m12 .heading { padding-bottom: 16px; border-bottom-width: 4px; border-bottom-color: var(--accent); }
+.m12 .pair {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--gap) 0;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--button);
+}
+.m12 .section { margin-top: var(--gap); }
+.m12 .caption { color: var(--muted); font-size: 19px; }
+.m12 #data-wynik { color: var(--accent); font-size: 30px; -unity-font-style: bold; }
+.m12 Button:focus { border-color: var(--ink); }
+.m12.streaming { margin-top: 48px; padding: 18px; width: 470px; }
+.m12.streaming Button:disabled { opacity: 1; background-color: var(--row); color: var(--ink); }

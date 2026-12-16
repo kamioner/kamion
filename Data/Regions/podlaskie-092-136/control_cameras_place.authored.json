@@ -1,0 +1,114 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108, EPSG:2180. QA framing WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "dk8_west",
+      "pos_en": [
+        -987.498,
+        -351.79
+      ],
+      "heading_deg": 347,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "091-136"
+    },
+    {
+      "id": "dk8_south",
+      "pos_en": [
+        -878.756,
+        -809.075
+      ],
+      "heading_deg": 167,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "092-135"
+    },
+    {
+      "id": "dk8_entry",
+      "pos_en": [
+        -963.149,
+        -452.364
+      ],
+      "heading_deg": 347,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Białostocka"
+    },
+    {
+      "id": "dk16_west",
+      "pos_en": [
+        -974.233,
+        446.924
+      ],
+      "heading_deg": 232,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "091-136"
+    },
+    {
+      "id": "dk16_north",
+      "pos_en": [
+        604.699,
+        948.918
+      ],
+      "heading_deg": 26,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "092-137"
+    },
+    {
+      "id": "dk16_ring",
+      "pos_en": [
+        -404.55,
+        914.626
+      ],
+      "heading_deg": 25,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "rondo"
+    },
+    {
+      "id": "dk16_limit",
+      "pos_en": [
+        -19.08,
+        929.525
+      ],
+      "heading_deg": 95,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "14 t"
+    },
+    {
+      "id": "dw664_east",
+      "pos_en": [
+        986.666,
+        855.341
+      ],
+      "heading_deg": 94,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "093-136"
+    },
+    {
+      "id": "dw664_dk16",
+      "pos_en": [
+        616.255,
+        880.43
+      ],
+      "heading_deg": 273,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK16"
+    }
+  ]
+}
