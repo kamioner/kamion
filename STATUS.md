@@ -7822,3 +7822,6 @@ Następnie: Get-Content artifacts/codex-backlog-r318-s25/WYNIKI.md
 ### codex-g25-wpis-s25 · B-624
 Odczyt D105, ADR 0546, M16 i SkinM16. HEAD 8cfcb26a5 zawiera 625905a21, brak różnic M16. Plan trzech prób na UIDocument.
 Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/SkinM16.cs | Select-String 'M16Model.Target' -Context 1,20
+
+B-624 przed — 8 PNG Boot High clear/overcast obejrzanych, brak panelu M16. Unity utworzyło dodatkowe meta poza indeksem.
+Następny krok: Get-Content game/Assets/_Project/UI/Skins/Modules/M16/M16Model.cs
