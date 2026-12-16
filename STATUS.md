@@ -7980,3 +7980,6 @@ Następnie → Get-ChildItem artifacts/codex-game-backlog28-s25/zadania/*.md
 ## podlaskie-114-120 ADR 0610
 Rejestr i sources obecne, derived wspólny, generated nie istnieje.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-114-120 -DetachDerived
+
+podlaskie-114-120 — 9 SHA OK, prywatny staging, ingest wskazał indeks offline
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-114-120 --offline-index
