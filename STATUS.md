@@ -7947,3 +7947,5 @@ podlaskie-100-078 ADR 0586 region offline OK. Dalej: Get-Content Data/Regions/po
 podlaskie-100-078 ADR 0586 DK66 W-E i punkty QA. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-100-078 --check-route
 
 podlaskie-100-078 ADR 0586 kontrola obu kierunków. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-100-078 --context --refresh-restrictions
+
+podlaskie-100-078 ADR 0586 świat i eksport 1125 punktów. Dalej: wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-100-078
