@@ -1,11 +1,84 @@
 {
-  "schema":"truck-sim-pl/place-cameras/1",
-  "provenance":"OSM podlaskie-261108, EN 804619 633087. Kadry WORKING_VALUE.",
-  "cameras":[
-    {"id":"s19_s","pos_en":[-458,-980],"heading_deg":214,"eye_m":1.6,"fov_deg":65,"pitch_deg":-2,"note":"Szew południowy"},
-    {"id":"s19_link","pos_en":[-188,-590],"heading_deg":213,"eye_m":1.6,"fov_deg":65,"pitch_deg":-2,"note":"Zjazd z S19"},
-    {"id":"s19_cross","pos_en":[224,17],"heading_deg":34,"eye_m":1.6,"fov_deg":65,"pitch_deg":-2,"note":"Przejazd pod drogą lokalną"},
-    {"id":"s19_n","pos_en":[850,982],"heading_deg":34,"eye_m":1.6,"fov_deg":65,"pitch_deg":-2,"note":"Szew północny"},
-    {"id":"village","pos_en":[-598,628],"heading_deg":345,"eye_m":1.6,"fov_deg":65,"pitch_deg":-2,"note":"Zabudowa i zjazdy 206178056"}
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108, EN 804619 633087. Kadry WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "s19_s",
+      "pos_en": [
+        -458,
+        -980
+      ],
+      "heading_deg": 214,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Szew południowy",
+      "surface": "top_road"
+    },
+    {
+      "id": "s19_link",
+      "pos_en": [
+        -188,
+        -590
+      ],
+      "heading_deg": 213,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Łącznica 1460725864 z access=no",
+      "surface": "top_road"
+    },
+    {
+      "id": "s19_cross",
+      "pos_en": [
+        224,
+        17
+      ],
+      "heading_deg": 34,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Dojazd do przejścia 1463225895 od południa",
+      "surface": "top_road"
+    },
+    {
+      "id": "s19_n",
+      "pos_en": [
+        850,
+        982
+      ],
+      "heading_deg": 34,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Szew północny",
+      "surface": "top_road"
+    },
+    {
+      "id": "village",
+      "pos_en": [
+        -598,
+        628
+      ],
+      "heading_deg": 345,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Zabudowa i zjazdy 206178056",
+      "surface": "top_road"
+    },
+    {
+      "id": "bridge",
+      "pos_en": [
+        168.268,
+        -54.336
+      ],
+      "heading_deg": 123,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Wiadukt 1271828659 w kierunku ronda",
+      "surface": "top_road"
+    }
   ]
 }
