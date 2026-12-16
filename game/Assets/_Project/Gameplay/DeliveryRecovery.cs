@@ -21,6 +21,10 @@ namespace Game.Gameplay
             public int version;
             public string checkpoint;
             public string stage;
+            public string fingerprint;
+
+            // The payment journal can advance independently after a crash.
+            public string ComputeFingerprint() => SaveCohort.Fingerprint(stage + "\n" + checkpoint);
         }
 
         public DeliveryRecovery(string directory)
@@ -30,13 +34,23 @@ namespace Game.Gameplay
             ledger = new DeliveryLedger(Path.Combine(directory, "deliveries.bin"));
         }
 
-        static Result Decode(string json, out DriveCheckpoint point, out Stage stage)
+        static Result Decode(string json, out DriveCheckpoint point, out Stage stage,
+            out SaveCohort.Integrity integrity)
         {
+            integrity = SaveCohort.Integrity.Unknown;
             point = null;
             stage = default;
             var gate = SaveVersionGate.Check(json, Version);
             if (gate != Result.Allowed) return gate;
             var record = JsonUtility.FromJson<Record>(json);
+            if (!Game.Core.Settings.UserJson.ReadObjectOrNull(json).ContainsKey(nameof(Record.fingerprint)))
+                integrity = SaveCohort.Integrity.LegacyWithoutFingerprint;
+            else if (record.fingerprint != record.ComputeFingerprint())
+            {
+                integrity = SaveCohort.Integrity.Mismatch;
+                return Result.Invalid;
+            }
+            else integrity = SaveCohort.Integrity.Verified;
             if (!Enum.TryParse(record.stage, out stage) || stage.ToString() != record.stage ||
                 !Enum.IsDefined(typeof(Stage), stage)) return Result.Invalid;
             gate = SaveVersionGate.Check(record.checkpoint, DriveCheckpoint.CurrentVersion);
@@ -59,11 +73,16 @@ namespace Game.Gameplay
         }
 
         public Result Restore(out DriveCheckpoint checkpoint, out DeliveryFlow flow)
+            => Restore(out checkpoint, out flow, out _);
+
+        public Result Restore(out DriveCheckpoint checkpoint, out DeliveryFlow flow,
+            out SaveCohort.Integrity integrity)
         {
+            integrity = SaveCohort.Integrity.Unknown;
             checkpoint = null;
             flow = null;
             if (!File.Exists(path)) return Result.Missing;
-            var gate = Decode(File.ReadAllText(path), out var point, out var stage);
+            var gate = Decode(File.ReadAllText(path), out var point, out var stage, out integrity);
             if (gate != Result.Allowed) return gate;
             var entry = Resolve(ledger.Read(), point, ref stage);
             if (entry == null) return Result.Invalid;
@@ -89,7 +108,7 @@ namespace Game.Gameplay
             bool exists = File.Exists(path);
             if (exists)
             {
-                var gate = Decode(File.ReadAllText(path), out _, out _);
+                var gate = Decode(File.ReadAllText(path), out _, out _, out _);
                 if (gate != Result.Allowed) return gate;
             }
             if (point == null || !point.IsValid || flow == null ||
@@ -100,6 +119,7 @@ namespace Game.Gameplay
             if (entry == null || entry.DefinitionId != flow.DefinitionId) return Result.Invalid;
 
             var record = new Record { version = Version, checkpoint = point.ToJson(), stage = stage.ToString() };
+            record.fingerprint = record.ComputeFingerprint();
             string temp = path + ".tmp";
             using (var stream = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.None))
             using (var writer = new StreamWriter(stream))
