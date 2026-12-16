@@ -1,0 +1,8 @@
+WORKING_VALUE: firstDay=1, opening=0 PLN, events=[], midnight=5, external[3]=0 PLN
+Day.ObservedClosingPln: 1=null, 2=null, 3=null, 4=null
+PASS external[3]=0: [(1, 2), (4, 4)]
+PASS source alone: [(1, 4)]
+PASS subset 2,4: [(2, 2), (4, 4)]
+PASS empty: []
+PASS all observed: []
+PASS reversed input rejected
