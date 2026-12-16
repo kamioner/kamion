@@ -7994,3 +7994,5 @@ Baza 14bedd13a. Oddzielne testy cache i łączy. Klucz obserwowalny przez TileOf
 Dalej: pwsh artifacts/g31-b904-s25/proba.ps1
 Próba offline na bazie 14bedd13a: 6/6 zgodnych śladów, odczyty wsi 1/1/2 w każdym kierunku. Bez potrzeby zmiany runtime.
 Dalej: Copy-Item artifacts/g31-b904-s25/B904Tests.cs game/Assets/_Project/Tests/EditMode/
+Test B904Tests i meta dodane. Ślady przed i po identyczne w 6 przejazdach.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g31-b904-s25
