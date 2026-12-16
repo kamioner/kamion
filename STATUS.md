@@ -8068,3 +8068,6 @@ Następny krok — Get-Content game/Assets/_Project/Tests/PlayMode/TrafficFixtur
 
 AI-21 — dwa testy PlayMode, gotowość obu kafli sprawdzana w kroku. Kompilacja kopii .NET 10 bez błędów i ostrzeżeń.
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+AI-21 — offline 6/6, GIS 77/77, raport artifacts/codex-traffic-21-s25/WYNIKI.md. Unity odłożone do odbioru fali.
+Następny krok dla lidera po integracji AI-20 i zajęciu heavy — pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
