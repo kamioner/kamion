@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseSharedCompilation>false</UseSharedCompilation>
+  </PropertyGroup>
+  <ItemGroup>
+    <Model Include="../../../game/Assets/_Project/Gameplay/DeliveryLedger.cs;../../../game/Assets/_Project/Gameplay/ClientUnlockEvidence.cs" />
+  </ItemGroup>
+  <Target Name="CopyModel" BeforeTargets="CoreCompile">
+    <Copy SourceFiles="@(Model)" DestinationFolder="$(IntermediateOutputPath)model" />
+    <ItemGroup>
+      <Compile Include="@(Model->'$(IntermediateOutputPath)model/%(Filename).cs')" />
+    </ItemGroup>
+  </Target>
+</Project>
