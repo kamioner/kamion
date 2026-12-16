@@ -7990,3 +7990,5 @@ Następny krok — `git diff --check a2ff3f385 HEAD`
 Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
 B-902 | 14bedd13a: makieta B801, kontrola bez kursu, WORKING_VALUE. Brak osobnego receiverId w DeliveryFlow.
 Dalej po PHONE_RUN i slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter B902Tests
+B-902 | before.xml: 1/2, GPS po off nadal S8. Ochrona [0], kontrola bez kursu OK.
+Dalej: git diff --check
