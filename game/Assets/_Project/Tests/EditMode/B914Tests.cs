@@ -60,6 +60,12 @@ namespace Game.Tests
                             model.GetMethod("SetGear").Invoke(hud, new[] { text });
                             var shown = (string)model.GetProperty("Gear").GetValue(hud);
                             TestContext.WriteLine($"{skin} cancel={cancel} {tick} {selector} {rpm} down={down} {amt.State} gear={amt.Gear} target={amt.TargetGear} HUD={shown} {amt.LastShiftRejection}");
+                            if (amt.State == AmtState.ShiftSync)
+                            {
+                                Assert.AreEqual(0, amt.Gear);
+                                Assert.AreEqual(2, amt.TargetGear);
+                            }
+                            if (amt.Gear == 2) Assert.AreEqual(AmtState.ShiftEngage, amt.State);
                             // M alone means manual mode with no engaged ratio during sync.
                             Assert.AreEqual(selector == GearSelector.Neutral ? "N" :
                                 amt.Gear == 0 ? "M" : "M" + amt.Gear, shown);

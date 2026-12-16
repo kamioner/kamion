@@ -8038,3 +8038,6 @@ Po PHONE_RUN i slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarg
 
 B-914 | Bazowy EditMode 1/1. Brak zmian produkcyjnych. Ślad i XML w artifacts/codex-g32-b914-s25.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-914 | GIS 77/77. Dodano asercje dla całej synchronizacji i chwili załączenia przy tych samych wejściach.
+Po PHONE_RUN i slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
