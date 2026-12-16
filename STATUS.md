@@ -7871,3 +7871,4 @@ Następny krok lidera — `Get-Content artifacts/codex-game-triage27-s25/zadania
 
 0467 Scalono main fe26a4bc0, zachowano oba dzienniki. Dalej — & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-064-099
 0467 · 128 GLB zgodnych rozmiarem, SHA rastrów OK. Konflikt E 238234228/85522888 pozostaje. Dalej — & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+0467 · ADR i C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-064-099-s25/WYNIKI.md gotowe. Po merge 75 passed, 2 skipped. Przed Win64 z kartą 81 sprawdzić konflikt E — & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-064-099
