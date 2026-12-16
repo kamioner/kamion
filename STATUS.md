@@ -8016,3 +8016,7 @@ Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.
 ## tile-podlaskie-112-115-s25 · ADR 0622
 Budżety 77 passed w 205,90 s, budgets.log.
 Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/tile-podlaskie-112-115-s25/pre.py
+
+## tile-podlaskie-112-115-s25 · ADR 0622
+Oś OSM 2097,39 m, 3 węzły kolejowe, 7 punktów QA i 14 kamer do sprawdzenia na grafie.
+Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -CacheRoot artifacts/podlaskie-112-115/cache -DetachDerived
