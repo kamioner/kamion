@@ -8084,3 +8084,7 @@ Fala 36 · potwierdzono 17 zleceń w kolejce. Dalej: Get-Content artifacts/codex
 Fala 38 · S32 kończy się na B-1315. Zaproponowano 15 kart S33. Dalej uruchom Get-Content docs/owner/BACKLOG-S33.md
 Fala 38 · 15 kart i 16 zleceń przygotowanych, 60 rozłącznych ścieżek. Dalej uruchom Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt
 Fala 38 · potwierdzono 16 wpisów. Dalej uruchom Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage38-s25/WYNIKI.md
+
+## codex-game-triage39-s25
+S34 B-1501–1515 proponuje 15 niezależnych funkcji. W bazie febbc8e81 scalono g36 i g37, brak g38.
+Następny krok: Get-Content docs/owner/BACKLOG-S34.md
