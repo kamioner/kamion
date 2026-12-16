@@ -8000,3 +8000,6 @@ Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/wo
 
 0613 DK19 S-E i 6 kamer kontrolnych
 Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-114-121 --check-route
+
+0613 Orto i BDOT 243 centroidy, południe 11/11, audyt OSM
+Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-114-121 --check-route
