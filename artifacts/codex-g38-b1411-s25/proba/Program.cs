@@ -15,3 +15,5 @@ if (index.Find("A","C").Count != 0) throw new Exception("direct");
 var pairs = ViaDepotBackhaul.Find(index, "A", "C", via);
 if (pairs.Count != 1 || pairs[0] != ("B","ab","bc")) throw new Exception("via");
 Console.WriteLine("Via = " + pairs[0]);
+Checks.Run();
+Console.WriteLine("PASS order, ordinal, collisions, endpoints, empty, missing, immutable inputs, midnight snapshots");
