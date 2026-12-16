@@ -8038,3 +8038,5 @@ B-906 | EditMode 1/2. Po obciążeniu odczyt 70 zamiast 82 L. before.xml zachowa
 Następny krok — Get-Content game/Assets/_Project/Gameplay/FuelLedger.cs
 B-906 | Snapshot.RecoverTank dla kopii sprzed zakupu. Testy dwóch restartów, dopełnienia i konfliktu ID.
 Następny krok po PHONE_RUN i heavy — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+B-906 | Makieta 3/3, GIS 77/77. EditMode 2468 zaliczonych, 189 pominiętych, 2 błędy audio i naczepy. Brak odbioru integracji stacji.
+Następny krok lidera — rg -n "TryRefuel|RecoverTank" game/Assets/_Project/Gameplay
