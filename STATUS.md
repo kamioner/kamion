@@ -8031,3 +8031,6 @@ Dalej w artifacts/tile-podlaskie-091-135-s25/cache — cmd /c C:/Users/matma/Doc
 
 podlaskie-091-135 build_region offline OK 30 węzłów, 26 krawędzi, 31 budynków, Z 120.86 m.
 Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-091-135-s25
+
+podlaskie-091-135 DW665 352,98 m W–N, 4 punkty QA. Uzupełniono dostęp stagingu do lod_policy.json po błędzie kontroli.
+Dalej pod slotem heavy w artifacts/tile-podlaskie-091-135-s25/cache — cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-091-135 --check-route
