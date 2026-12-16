@@ -7903,3 +7903,6 @@ Dalej: Invoke-UnityBatch -BuildTarget Win64 -LogFile (Join-Path (Get-Location) '
 
 G24–27 — TruckAssetBuilder zakończony TRUCK_RESULT OK
 Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+G24–27 — EditMode 2417 PASS, prefab OK, 1 FAIL RegionSelectTests, 161 pominiętych
+Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
