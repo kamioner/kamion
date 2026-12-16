@@ -7929,3 +7929,6 @@ Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/
 
 B-820 | 428a939c4 | WORKING_VALUE AABCCA → 001223, AAXCCA → 00-223 (X poza planem). Offline metody NavTrip i TownPassage, plan nadal ABCA. FullMapView.SyncVisits przekazuje wszystkie Legs.
 Dalej pod slotem heavy po PHONE_RUN: pwsh scripts/visual-qa.ps1 -Scene Boot -Tier High -Lighting clear -BuildTarget Win64
+
+B-820 | Boot przed High clear/overcast po 4 PNG, obejrzane, bez GPS. Dodano porównanie mapy, RouteTracker i osobny test Explicit pominiętej B.
+Dalej po PHONE_RUN pod heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
