@@ -1,0 +1,286 @@
+# Porządki 16.12.2026 • codex-disk-cleanup17-s25
+## Bilans w GB dziesiętnych (10:19:30)
+
+|Dysk|Wolne przed|Wolne po|Zmiana netto|Usunięte worktree, logicznie|
+|---|---:|---:|---:|---:|
+|C|107,931|454,134|346,204|348,678|
+|D|115,160|129,894|14,734|17,012|
+|E|222,450|180,341|-42,109|0,000|
+
+Zmiana netto obejmuje równoległe zapisy i kopie zabezpieczające. Usunięto 34 worktree i jeden katalog poza rejestrem. Git worktree prune wykonano. Gałęzie zachowano. Bez zmian gry, Unity, testów GIS i visual-qa.
+
+## Decyzje lidera
+Sprawdzić scalenie zakończonych zarejestrowanych zleceń — codex-traffic-15-s25, codex-post12-integ3-s25, codex-post12-integ4-s25, codex-g11-polskie-nazwy-s25. Po odbiorze porównać produkty-podlasie i codex-podlasie-prep2-s25 przed decyzją o retencji. Ponowić kontrolę blokady logu na E. Kopie w zachowane/ oraz ZIP Stoczni pozostają do odbioru.
+
+Wolne przed w B, kolejno C, D, E — 107930533888 115160260608 222449909760. Rozmiary logiczne, bez dowiązań. Rankingi pomijają katalogi chronione i aktywny codex-podlasie-odbior2-s25 na E (przerwany wolny odczyt). D:\kamion-archive i D:\kamion-backup nie znaleziono.
+
+## Worktree i pozostałości według dysku
+- 8775175891 B · D:\kamion-wt\codex-odbior-g24-g27-s25
+- 8236723506 B · D:\kamion-wt\codex-ktl-jakosc3-s25
+- 4759104328 B · D:\kamion-wt\codex-post12-integ4-s25
+- 4751441118 B · D:\kamion-wt\codex-post12-integ3-s25
+- 70233918081 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-gpu-vqa-podlasie-s25
+- 24802939745 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep3-s25
+- 24239149976 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep4-s25
+- 13517188646 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-popraw2-s25
+- 8448189404 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g27-podglad-s25
+- 8246041719 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b838-s25
+- 8210799322 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g30-b835-s25
+- 8210198373 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g30-b828-s25
+- 8210124220 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g30-b836-s25
+- 8208410146 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b821-s25
+- 8208156366 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b816-s25
+- 8208013295 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b827-s25
+- 8206353354 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b819-s25
+- 8206099982 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b826-s25
+- 8206040783 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b829-s25
+- 8205572141 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b805-s25
+- 8205002886 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b801-s25
+- 8204937812 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b804-s25
+- 8204850317 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b815-s25
+- 8204746165 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b806-s25
+- 8204653156 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b803-s25
+- 8202797984 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b808-s25
+- 8197497097 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b807-s25
+- 8196224711 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b802-s25
+- 8034667718 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-traffic-13-s25
+- 8026249337 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b841-s25
+- 8011700146 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b837-s25
+- 8011187397 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b818-s25
+- 8007748132 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-traffic-14-s25
+- 8003318507 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g30-b839-s25
+- 4949317221 B · E:\kamion-wt\codex-g11-polskie-nazwy-s25
+- 97424 B · E:\kamion-wt\codex-ui-12-s25
+## 30 największych katalogów artifacts
+- 11821698308 B · produkty-podlasie
+- 10039926117 B · codex-podlasie-prep2-s25
+- 4226637645 B · codex-gpu-vqa-podlasie-s25
+- 3269479129 B · codex-podlasie-prep-s25
+- 1638993631 B · budget-w7-s24
+- 1483576783 B · fields-s24
+- 1393570120 B · s8-north-s24
+- 1248827546 B · banks-verges-s24
+- 1196130782 B · tile-bialystok-pieczurki-s25
+- 1136364102 B · plaza-barn-fix-s24
+- 1005138678 B · regen-wave-15-s25
+- 970987956 B · vegetation-r3
+- 921073736 B · odbior-bialystok-bagnowka-s25
+- 919332808 B · impostor-rebake-s24
+- 904681767 B · klattow-s24
+- 891055711 B · odbior-bialystok-zawady-zachod-s25
+- 870736887 B · full-build-3-s24
+- 852185885 B · road-surface-s24
+- 816253066 B · full-build-4-s24
+- 813216793 B · odbior-bialystok-dojlidy-stoczni-s25
+- 804663286 B · hv-wires-s24
+- 799120117 B · dk8-s8-s24
+- 772779929 B · codex-g25-anulowanie-s25
+- 772616176 B · g25-anulowanie-s25
+- 767535632 B · codex-g17-osie-s25
+- 730802696 B · bialystok-bacieczki-polnoc
+- 718573892 B · regen-wave-s24
+- 698287087 B · codex-kierownica-g29-s25
+- 671519630 B · codex-physics-val-s25
+- 630726017 B · codex-ui-08-s25
+## Największe game/Library (do 30)
+- 2667804356 B · D:\kamion-wt\codex-odbior-g24-g27-s25
+- 2604148852 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g27-podglad-s25
+- 2478025683 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g30-b828-s25
+- 2477970707 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g30-b835-s25
+- 2477861118 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g30-b836-s25
+- 2477821687 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b819-s25
+- 2477768098 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b802-s25
+- 2477747687 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b821-s25
+- 2477608914 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b826-s25
+- 2477599044 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b829-s25
+- 2477464567 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b827-s25
+- 2477463364 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b816-s25
+- 2477292721 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b801-s25
+- 2477267319 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b808-s25
+- 2477224357 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b804-s25
+- 2477179875 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b815-s25
+- 2477147727 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b806-s25
+- 2477064690 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b805-s25
+- 2476961670 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b803-s25
+- 2475362017 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b807-s25
+- 2471914649 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b838-s25
+- 2278288457 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b837-s25
+- 2275052823 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b818-s25
+- 2273559763 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b841-s25
+- 2273513287 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-traffic-14-s25
+- 2273459393 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-traffic-13-s25
+- 2273052814 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b813-s25
+- 2272398758 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g30-b812-s25
+- 2268940770 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g30-b839-s25
+- 2267728454 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g30-b820-s25
+## Usunięte worktree — 34
+Każda gałąź zachowana, exit i is-ancestor main zweryfikowane. Po błędzie długości ścieżki w rmwt.ps1 dla g27-podglad, g28-b801 i b802 usunięto pozostałości po wyrejestrowaniu. Dalsze procesy Git z core.longpaths=true. Lokalne nieśledzone .meta i zmieniony STATUS.md skopiowane do zachowane/ w centralnych artefaktach zadania i zweryfikowane SHA-256.
+- D:\kamion-wt\codex-ktl-jakosc3-s25 · 8236723506 B
+- D:\kamion-wt\codex-odbior-g24-g27-s25 · 8775175891 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-disk-cleanup16-s25 · 5710314951 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g27-podglad-s25 · 8448189404 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b801-s25 · 8205002886 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b802-s25 · 8196224711 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b803-s25 · 8204653156 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b804-s25 · 8204937812 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b805-s25 · 8205572141 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b806-s25 · 8204746165 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b807-s25 · 8197497097 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b808-s25 · 8202797984 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b813-s25 · 7987782997 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g28-b815-s25 · 8204850317 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b816-s25 · 8208156366 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b818-s25 · 8011187397 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b819-s25 · 8206353354 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b821-s25 · 8208410146 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b826-s25 · 8206099982 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b827-s25 · 8208013295 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b829-s25 · 8206040783 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b837-s25 · 8011700146 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b838-s25 · 8246041719 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g29-b841-s25 · 8026249337 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g30-b812-s25 · 7998834939 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-game-triage29-s25 · 5714765987 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-game-triage30-s25 · 5714872794 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-gpu-vqa-podlasie-s25 · 70233918081 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep3-s25 · 24802939745 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep4-s25 · 24239149976 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-traffic-13-s25 · 8034667718 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-traffic-14-s25 · 8007748132 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g30-b828-s25 · 8210198373 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g30-b836-s25 · 8210124220 B
+
+## Katalogi poza rejestrem
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-dojlidy-stoczni-s25 · 6597399724 B, kopia tile-bialystok-dojlidy-stoczni-s25.zip · 2081103056 B, 13203 plików
+ZIP zachowuje ścieżki zawierające dojlidy-stoczni, pliki .meta i STATUS.md, porównano SHA-256. Na E pozostawiono codex-ui-12-s25 (97 424 B), bo inny proces blokuje test-playmode-20261215-143333.log.
+## Cache i logi
+W usuniętych worktree cache wliczono do rozmiaru katalogów. Osobno usunięto w zakończonym codex-traffic-15-s25 poniższe katalogi. uv cache prune nie znalazł zbędnych wpisów. W 2865 zmierzonych katalogach artifacts nie znaleziono cli-try*.log powyżej 50 MiB.
+- game\Library · 2273817825 B
+- .pytest_cache · 7158 B
+- tests\gis\__pycache__ · 432756 B
+- tools\worldgen\__pycache__ · 28556 B
+- tools\worldgen\qa\__pycache__ · 18122 B
+- tools\worldgen\roads\__pycache__ · 1101597 B
+- tools\worldgen\streetscape\__pycache__ · 2692052 B
+- tools\worldgen\terrain_mesh\__pycache__ · 67464 B
+## Niescalone gałęzie lokalne z exit=0 poza wyłączeniami i kolejkami — 120 względem main f18bae915
+- codex-b092-s25
+- codex-b092fix-s25
+- codex-b103-s25
+- codex-b106-s25
+- codex-b113-s25
+- codex-b113fix-s25
+- codex-b116-s25
+- codex-b116fix-s25
+- codex-b131-s25
+- codex-b134-s25
+- codex-b135-s25
+- codex-b135fix-s25
+- codex-b136-s25
+- codex-b136fix-s25
+- codex-b137-s25
+- codex-b137fix-s25
+- codex-b138-s25
+- codex-b139-s25
+- codex-b141-s25
+- codex-b142-s25
+- codex-b144-s25
+- codex-b146-s25
+- codex-b147-s25
+- codex-b152-s25
+- codex-b153-s25
+- codex-b154-s25
+- codex-b155-s25
+- codex-b155fix-s25
+- codex-b156-s25
+- codex-b156fix-s25
+- codex-b157-s25
+- codex-b157fix-s25
+- codex-b158-s25
+- codex-b158fix-s25
+- codex-b162-s25
+- codex-b163-s25
+- codex-b165-s25
+- codex-b165fix-s25
+- codex-b167-s25
+- codex-b168-s25
+- codex-b169-s25
+- codex-b169fix-s25
+- codex-b170-s25
+- codex-b171-s25
+- codex-b171fix-s25
+- codex-b172-s25
+- codex-b173-s25
+- codex-b174-s25
+- codex-b175-s25
+- codex-b176-s25
+- codex-b177-s25
+- codex-b181-s25
+- codex-b186-s25
+- codex-b188-s25
+- codex-b189-s25
+- codex-b189fix-s25
+- codex-b190-s25
+- codex-b191-s25
+- codex-b192-s25
+- codex-b193-s25
+- codex-b194-s25
+- codex-b195-s25
+- codex-b195fix-s25
+- codex-b196-s25
+- codex-b197-s25
+- codex-b198-s25
+- codex-b199-s25
+- codex-b199fix-s25
+- codex-b200-s25
+- codex-b201-s25
+- codex-b206-s25
+- codex-b207-s25
+- codex-b208-s25
+- codex-b209-s25
+- codex-b210-s25
+- codex-b211-s25
+- codex-b212-s25
+- codex-b213-s25
+- codex-b229-s25
+- codex-b231-s25
+- codex-b234-s25
+- codex-b239-s25
+- codex-b240-s25
+- codex-b241-s25
+- codex-b243-s25
+- codex-b246-s25
+- codex-b247-s25
+- codex-b249-s25
+- codex-b250-s25
+- codex-b252-s25
+- codex-b254-s25
+- codex-b255-s25
+- codex-b256-s25
+- codex-b257-s25
+- codex-b258-s25
+- codex-b259-s25
+- codex-b260-s25
+- codex-b261-s25
+- codex-b262-s25
+- codex-b263-s25
+- codex-b264-s25
+- codex-b266-s25
+- codex-b267-s25
+- codex-b268-s25
+- codex-b269-s25
+- codex-b270-s25
+- codex-b271-s25
+- codex-b272-s25
+- codex-b455-s25
+- codex-b549-s25
+- codex-b551-s25
+- codex-b556-s25
+- codex-g11-polskie-nazwy-s25
+- codex-post12-integ-s25
+- codex-post12-integ2-s25
+- codex-post12-integ3-s25
+- codex-post12-integ4-s25
+- codex-traffic-15-s25
+- mistral-review-integration2-s25
+- mistral-review-w20-vqa-s25
