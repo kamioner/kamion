@@ -7864,3 +7864,5 @@ Następny krok lidera — `Get-Content artifacts/codex-game-triage27-s25/zadania
 
 B-713 | df2f7c875, przodek da186130a potwierdzony. Graf KRTG 41394 B, audyt bez zmian świata.
 Dalej: uv run --no-project python artifacts/g27-zjazdy-s25/probe.py
+B-713 | Offline KRTG v2, 4 zakazy, BFS 14 -> 22 ma 45 krawędzi i 1 zjazd przez 189, 227.
+Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
