@@ -8027,3 +8027,5 @@ Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -Cache
 
  podlaskie-081-086 ADR 0625. Cache prep4 niedostępny, wspólne junctiony bez zmian. Następny krok po odtworzeniu wejść 
 pwsh scripts/stage-podlasie.ps1 -Region podlaskie-081-086 -DetachDerived
+podlaskie-081-086 WFS 4+4, staging 12/12 SHA. Prywatny generator w C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-081-086-s25\artifacts\tile-podlaskie-081-086-s25/private.
+cd C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-081-086-s25\artifacts\tile-podlaskie-081-086-s25/private; & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-081-086
