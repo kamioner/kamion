@@ -8056,3 +8056,6 @@ Następnie lider otwiera indeks poleceniem `Get-Content artifacts/codex-game-tri
 ### B-1012 | codex-g34-b1012-s25
 Baza c2c25c0f3, BackhaulIndex zgodny z 8d1d2d65b. Próba .NET WORKING_VALUE pokazała A,B → C,A i pustą trasę.
 Dalej po dodaniu modelu i testów: `dotnet run --project artifacts/g34-b1012-s25/proba`
+
+B-1012 | Model i dwa testy EditMode gotowe. .NET PASS, historia A,B, kolejny C,A, odwrotnie Z, pusta historia bez zmian.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
