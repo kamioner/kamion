@@ -7949,3 +7949,7 @@ Następnie
 ## podlaskie-098-078 · ADR 0590 · Region z indeksu offline, pin NMT 2025
 Następnie 
     Get-Content Data/Regions/podlaskie-098-078/roads.graph.json
+
+## podlaskie-098-078 · ADR 0590 · DK66 i cztery punkty QA
+Następnie 
+    cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-098-078 --check-route
