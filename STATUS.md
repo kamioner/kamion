@@ -8035,3 +8035,5 @@ Następny krok lidera — `git diff --stat 25e300746 codex-game-triage32-s25`.
 
 B-940 | Baza 8d4fe8073. Makieta Ready, zmiana grafu i celu, bez zmian runtime.
 Następnie po PHONE_RUN i slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter B940Tests
+B-940 | GIS 77/77, baza EditMode 1/1, Ready 8+8+8 → 1+1+1. Dodano anulowanie przed publikacją.
+Następnie po PHONE_RUN i slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64

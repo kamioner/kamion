@@ -18,6 +18,29 @@ namespace Game.Tests
             TruckLimits.Default, false, false, true, null);
 
         [Test]
+        public void NewGoalCancelsAcceptedWorkBeforePublication()
+        {
+            queue = Activator.CreateInstance(type, 256);
+            var graph = NavReachabilityTests.BuildWithOffReach();
+            var output = RoutePath.For(graph);
+            long old = Begin(new Vector2(200, 150));
+            long stale = Read<long>("PageRead");
+            Assert.IsTrue(Call<bool>("Supply", old, stale, graph, null));
+            Assert.IsFalse(Call<bool>("Supply", old, stale, graph, null));
+
+            var next = new Vector2(100, 200);
+            long current = Begin(next);
+            long page = Read<long>("PageRead");
+            Assert.IsFalse(Call<bool>("Supply", old, stale, graph, null));
+            Assert.IsTrue(Call<bool>("Supply", current, page, graph, null));
+            Assert.IsFalse(Call<bool>("Tick", old, stale, output));
+            Assert.IsTrue(Call<bool>("Tick", current, page, output));
+            Assert.IsFalse(Call<bool>("Tick", old, stale, output));
+            Assert.AreEqual(next, output.Destination);
+            Assert.AreEqual(current, Read<long>("PublishedRevision"));
+        }
+
+        [Test]
         public void ReadyBurstGraphChangeAndNewGoalInOneFrame()
         {
             queue = Activator.CreateInstance(type, 256);
@@ -25,7 +48,7 @@ namespace Game.Tests
             var output = RoutePath.For(graph);
             int frame = Time.frameCount, entries = 0, solutions = 0;
 
-            void Burst(long revision, Vector2 goal)
+            void Burst(long revision, Vector2 goal, int expected)
             {
                 long page = Read<long>("PageRead");
                 for (int i = 0; i < 8; i++)
@@ -39,21 +62,21 @@ namespace Game.Tests
                 Assert.Greater(Read<int>("TotalExpanded"), 0);
                 Assert.AreEqual(revision, Read<long>("PublishedRevision"));
                 Assert.AreEqual(goal, output.Destination);
-                Assert.AreEqual(revision, entries);
+                Assert.AreEqual(expected, entries);
                 Assert.AreEqual(entries, solutions);
             }
 
             var first = new Vector2(200, 150);
-            Burst(Begin(first), first);
+            Burst(Begin(first), first, 1);
             graph = NavReachabilityTests.BuildWithOffReach();
             graph.EdgeMaxSpeed[1] = 30;
             long old = Begin(first);
-            Burst(old, first);
+            Burst(old, first, 2);
             long stale = Read<long>("PageRead");
             var next = new Vector2(100, 200);
             long current = Begin(next);
             Assert.IsFalse(Call<bool>("Tick", old, stale, output));
-            Burst(current, next);
+            Burst(current, next, 3);
             Assert.IsFalse(Call<bool>("Supply", old, stale, graph, null));
             Assert.IsFalse(Call<bool>("Tick", old, stale, output));
             Assert.AreEqual(next, output.Destination);
