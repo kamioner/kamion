@@ -7952,3 +7952,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 podlaskie-082-101 — DK64 S-W i W-S po 4 węzły, 4 punkty QA
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-082-101-s25
+
+podlaskie-082-101 — ADR 0570, orto i OSM, 41 BDOT + 6 OSM, 6 przecięć
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-082-101
