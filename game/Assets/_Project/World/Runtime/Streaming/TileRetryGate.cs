@@ -12,6 +12,7 @@ namespace Game.World.Streaming
         {
             public bool InFlight;
             public bool Permanent;
+            public int Failures;
             public int DelayIndex;
             public double RetryAt;
         }
@@ -19,6 +20,24 @@ namespace Game.World.Streaming
         readonly Dictionary<string, Entry> m_Entries = new Dictionary<string, Entry>(StringComparer.Ordinal);
         readonly Func<double> m_Now;
         readonly double[] m_Delays;
+        readonly int m_MaxAttempts;
+
+        /// <summary>Includes the initial read. Exhaustion lasts until the next catalogue snapshot.</summary>
+        public static TileRetryGate WithAttemptLimit(Func<double> clock, int maxAttempts, params double[] delays)
+            => new TileRetryGate(maxAttempts, clock, delays);
+
+        TileRetryGate(int maxAttempts, Func<double> clock, double[] delays) : this(clock, delays)
+        {
+            if (maxAttempts < 1) throw new ArgumentOutOfRangeException(nameof(maxAttempts));
+            m_MaxAttempts = maxAttempts;
+        }
+
+        /// <summary>Neither a pending read nor a retry delay closes the road.</summary>
+        public bool IsUnavailable(string regionId)
+        {
+            lock (m_Entries)
+                return m_Entries.TryGetValue(regionId, out Entry entry) && entry.Permanent;
+        }
 
         /// <summary>Use monotonic seconds. Repeated failures reuse the last configured delay.</summary>
         public TileRetryGate(Func<double> monotonicSeconds, params double[] delaysSeconds)
@@ -61,6 +80,11 @@ namespace Game.World.Streaming
                         m_Entries.Remove(regionId);
                         return;
                     case Outcome.TransientReadError:
+                        if (m_MaxAttempts > 0 && ++entry.Failures >= m_MaxAttempts)
+                        {
+                            entry.Permanent = true;
+                            break;
+                        }
                         entry.RetryAt = m_Now() + m_Delays[entry.DelayIndex];
                         if (entry.DelayIndex < m_Delays.Length - 1) entry.DelayIndex++;
                         break;

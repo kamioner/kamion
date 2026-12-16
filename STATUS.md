@@ -7911,3 +7911,6 @@ Następny krok lidera — Get-Content artifacts/codex-game-triage29-s25/WYNIKI.m
 
 B-819 | S24 sprawdza ponawianie bez limitu i błędy trwałe, NavRestriction0307 bada ograniczenia osobno. Brak wspólnego scenariusza i filtra Plan.
 Następny krok: Get-Content game/Assets/_Project/Core/Navigation/RoutePlanner.cs
+
+B-819 | Opcjonalny limit prób i filtr Plan obejmujący końce oraz rozwijane krawędzie. Dotychczasowe sygnatury zachowane.
+Następny krok: git diff --check
