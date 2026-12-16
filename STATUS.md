@@ -7943,3 +7943,6 @@ Dalej — wgpy.cmd tools/worldgen/ingest.py --region podlaskie-097-121
 
 ## tile-podlaskie-097-121-s25 · Ingest wskazał zatwierdzony indeks offline
 Dalej — wgpy.cmd tools/worldgen/build_region.py --region podlaskie-097-121 --offline-index
+
+## tile-podlaskie-097-121-s25 · Graf, budynki, orto i NMT 2025
+Dalej — Get-Content Data/Regions/podlaskie-097-121/roads.graph.json
