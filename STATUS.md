@@ -7961,3 +7961,7 @@ Następnie
 ## podlaskie-098-078 · ADR 0590 · QA bez kolizji, próbka 0,328 m za W. Cztery kamery top_road
 Następnie 
     cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-098-078 --context --refresh-restrictions
+
+## podlaskie-098-078 · ADR 0590 · Finalny świat top_road, 75 testów OK, 2 pominięte
+Następnie 
+    Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-098-078-s25/detail2.log
