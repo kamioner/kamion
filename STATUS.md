@@ -7989,3 +7989,4 @@ Następny krok — `git diff --check a2ff3f385 HEAD`
 11 kart, 43 rozłączne ścieżki po ograniczeniu B-904, GIS 77/77. Raport i dowody skopiowane do artifacts/codex-game-triage31-s25.
 Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
 ADR 0620 podlaskie-110-116 — prywatny staging 12 SHA zgodnych, NMT 2025. Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-110-116
+ADR 0620 podlaskie-110-116 — region offline i graf OSM. Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-110-116
