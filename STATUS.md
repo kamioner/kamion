@@ -7986,3 +7986,6 @@ Dalej: & C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wg
 
 podlaskie-104-076 • Region 10 węzłów, 7 krawędzi, bez budynków, NMT 145,28–169,61 m
 Dalej: Get-Content Data/Regions/podlaskie-104-076/roads.graph.json
+
+podlaskie-104-076 • Trasa DK66 S–W i W–S, cztery punkty QA i cztery kamery
+Dalej: & C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-104-076 --context --refresh-restrictions
