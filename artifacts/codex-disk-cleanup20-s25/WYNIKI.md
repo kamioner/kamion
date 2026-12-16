@@ -65,3 +65,13 @@ Wolne przed pracą w bajtach — C 194148823040, D 96910696448, E 152253628416. 
 W centralnym katalogu zadania pod zachowane/ są sprawdzone kopie 22 lokalnych .meta i STATUS.md (966687 B). Kolejki sprawdzone, /tmp/p i /tmp/p2 nie występowały.
 - Usunięto przez rmwt codex-g31-b905-s25. Gałąź zachowana.
 - Usunięto przez rmwt codex-disk-cleanup19-s25. Gałąź zachowana.
+
+## Osierocone katalogi
+
+rmwt wyrejestrował codex-traffic-18-s25, ale przerwał kasowanie z błędem Filename too long. Pozostałe .meta zachowano w traffic-meta.zip. Automatyczna kontrola odrzuciła usunięcie poniższych pozostałości (blocked by policy).
+
+- C codex-traffic-18-s25 1982379554 B
+- C codex-g30-b820-s25 1092103402 B
+- E codex-ui-12-s25 97436 B
+
+Dla dwóch ostatnich potwierdzono SHA-256 5040 plików poza Library względem kopii *-full.zip zadania cleanup19. Kopia zawiera też nazwy wszystkich .meta z b820, pomija część cache Library. Przy prune po D Git zgłosił brak ścieżki tile-podlaskie-103-098-s25. Katalogu już nie było na dysku. Nie kierowano rmwt na żaden kafel. Kolejne prune z granicą 1970-01-02.
