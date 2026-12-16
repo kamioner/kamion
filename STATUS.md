@@ -7889,3 +7889,6 @@ Następny krok lidera — Get-Content artifacts/codex-game-triage28-s25/zadania/
 
 B-813: B-539 porównuje wysokości przy stałym Interior, Wave19 zmienia kamerę bez wiaduktu. Brak wspólnej próby.
 Następnie: git grep -n AudioStep -- game/Assets/_Project/Tests/PlayMode
+
+B-813: próba z AudioStep, kontrolą i dwoma powtórzeniami, bez zmian runtime.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g28-b813-s25
