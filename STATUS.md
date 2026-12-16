@@ -7947,3 +7947,5 @@ Ingest wskazał offline-index. Po dołączeniu Data/Overrides build_region OK, p
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' artifacts/podlaskie-111-116/cache/tools/worldgen/roads/build_world.py --region podlaskie-111-116 --check-route
 Trasa DK19–łącznica–S19 i kamery. Pierwsze check i reverse zatrzymane przed kontrolą przez brak lod_policy.json, dołączono art-source/world.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-111-116-s25
+check-route 7/19 węzłów, świat 64+64, eksport 464 punkty, KRTG 2 relacje. Testy 75 passed, 2 skipped. QA spójności 13 poza trasą.
+Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' artifacts/podlaskie-111-116/cache/tools/worldgen/qa/seams.py --tiles podlaskie-111-116,podlaskie-111-115 --md 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-111-116-s25/seams.md'
