@@ -21,7 +21,7 @@ namespace TileLab
         readonly Clock slice = new();
         readonly Clock total = new();
         string output;
-        bool Due => slice.Elapsed.TotalMilliseconds >= TileScheduler.BudgetMs * .65; // WORKING_VALUE
+        bool Due => slice.Elapsed.TotalMilliseconds >= TileScheduler.BudgetMs * .35; // WORKING_VALUE
         double worst;
         int frames;
 
@@ -137,7 +137,7 @@ namespace TileLab
             stage = "road-mesh";
             while (queue.Busy)
             {
-                queue.Tick(TileScheduler.BudgetMs*.8);
+                queue.Tick(TileScheduler.BudgetMs*.4);
                 yield return Pause();
                 slice.Start();
             }
@@ -220,18 +220,19 @@ namespace TileLab
             stage = "building-mesh";
             while (queue.Busy)
             {
-                queue.Tick(TileScheduler.BudgetMs*.8);
+                queue.Tick(TileScheduler.BudgetMs*.4);
                 yield return Pause();
                 slice.Start();
             }
             stage = "instances";
             var ids = new Dictionary<string,int>();
             for (int i=0; i<library.prototypes.Length; i++) ids[library.prototypes[i].name]=i;
-            var runs = new List<PointRenderer.PointRun>();
-            var matrices = new List<Matrix4x4>();
             int groups = input.ReadInt32(), skipped = 0;
+            var runs = new List<PointRenderer.PointRun>(groups);
+            var matrices = new List<Matrix4x4>((int)((input.BaseStream.Length-input.BaseStream.Position)/10));
             for (int i=0; i<groups; i++)
             {
+                if (Due) { yield return Pause(); slice.Start(); }
                 int x=input.ReadByte(), y=input.ReadByte(), len=input.ReadByte(), n=input.ReadUInt16();
                 string model = System.Text.Encoding.UTF8.GetString(input.ReadBytes(len));
                 if (!ids.TryGetValue(model,out int id))
@@ -241,18 +242,26 @@ namespace TileLab
                     continue;
                 }
                 runs.Add(new PointRenderer.PointRun(x*32+y,id,n));
+                float unit = model.StartsWith("tree_",StringComparison.Ordinal)
+                    ? Mathf.Max(.1f,library.prototypes[id].lods[0].bounds.size.y) : 0;
                 for (int j=0; j<n; j++)
                 {
+                    if ((j & 127)==127 && Due) { yield return Pause(); slice.Start(); }
                     var pos = Geometry.Point(input);
                     var rot = Quaternion.Euler(0,-input.ReadUInt16()*0.005729578f,0);
                     var h = input.ReadUInt16()*0.01f;
-                    var scale = h > 0 && model.StartsWith("tree_",StringComparison.Ordinal)
-                        ? h/Mathf.Max(0.1f,library.prototypes[id].lods[0].bounds.size.y) : 1f;
+                    var scale = h > 0 && unit > 0 ? h/unit : 1f;
                     matrices.Add(Matrix4x4.TRS(pos,rot,Vector3.one*scale));
                 }
                 if (Due) { yield return Pause(); slice.Start(); }
             }
-            var set = PointRenderer.Build(library,runs,matrices.ToArray());
+            yield return Pause(); slice.Start();
+            stage = "instance-bounds";
+            WorldInstanceSet set = null;
+            foreach (var _ in PointRenderer.BuildSlices(library,runs,matrices.ToArray(),value => set=value))
+                if (Due) { yield return Pause(); slice.Start(); }
+            yield return Pause(); slice.Start();
+            stage = "instance-publish";
             var host = new GameObject("Points");
             host.SetActive(false);
             host.transform.SetParent(transform,false);

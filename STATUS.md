@@ -7885,3 +7885,6 @@ Następny krok lidera — `Get-Content artifacts/codex-game-backlog27-s25/zadani
 
 D104 r3. Odtworzone wejścia KTLR i kamery z rundy 2, maska już R8.
 Następnie: pwsh tools/tilelab/quality/quality.ps1
+
+D104 r3. Iteracyjne granice instancji, kontrola czasu w grupach i rozdzielenie publikacji. Pomiar bazowy oczekuje w heavy.
+Następnie: Get-Content tools/tilelab/quality/Build.txt
