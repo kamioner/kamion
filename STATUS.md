@@ -7945,3 +7945,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tool
 
 podlaskie-106-099 — QA 0 kolizji, 1 próbka bez powierzchni, budżety 75 OK 2 skip
 Dalej: Get-Content artifacts/tile-podlaskie-106-099-s25/route_obstacles.json
+
+podlaskie-106-099 — ADR 0551, archiwum 261 plików SHA OK, 0 par szwów
+Dalej: Get-Content artifacts/tile-podlaskie-106-099-s25/WYNIKI.md
