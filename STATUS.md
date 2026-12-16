@@ -8032,3 +8032,7 @@ Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.
 ## tile-podlaskie-079-087-s25 ADR 0627
 WFS 8/8, SHA 12/12, 11 przecięć OSM. Prywatny staging w artifacts/podlaskie-079-087/cache.
 Następny krok: Set-Location artifacts/podlaskie-079-087/cache; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-079-087
+
+## tile-podlaskie-079-087-s25 ADR 0627
+Ingest offline i build_region 24 węzły, 26 krawędzi, 56 budynków.
+Następny krok: Get-Content Data/Regions/podlaskie-079-087/roads.graph.json
