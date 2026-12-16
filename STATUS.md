@@ -8062,3 +8062,7 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-1011 — 77 testów budżetowych PASS. Raport lokalny, Unity UNVERIFIED do odbioru D107.
 Następnie dla lidera: Get-Content artifacts/g34-b1011-s25/WYNIKI.md
+
+## B-1030 · baza cc099981c
+7 prób WORKING_VALUE zapisano w artifacts/g34-b1030-s25/przed.log. AxisCalibrator jest strukturą, więc kopia przetrwa Reset.
+Następnie po dodaniu modelu i asercji uruchom `dotnet run --project artifacts/g34-b1030-s25/proba`.
