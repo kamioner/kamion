@@ -7997,3 +7997,6 @@ Następny krok: cmd /c "C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\
 
 B-921 | GIS 77/77, 136.24 s.
 Następny krok po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g31-b921-s25
+
+B-921 | EditMode Win64 4/4, seria 2 dni [3,4], ślady identyczne. Całość 2446 OK, 189 pominiętych, 1 błąd TrailerAxleSyncTests poza kartą. Slot zwolniony, 11 nowych .meta Unity poza commitem.
+Następny krok lidera: git diff 14bedd13a..codex-g31-b921-s25 -- game/Assets/_Project/Tests/EditMode/B921Tests.cs
