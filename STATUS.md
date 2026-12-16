@@ -7964,3 +7964,15 @@ Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-po
 
 podlaskie-082-101 — Magazyn 260 plików 503131235 B, zweryfikowane SHA-256, player oczekuje
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-082-101,podlaskie-082-100 --json artifacts/tile-podlaskie-082-101-s25/s.json --md artifacts/tile-podlaskie-082-101-s25/s.md
+
+S28 • Baza e6bb7997a, sprawdzone S21–S27, UI-01–18 i ślady P1. Zapisano warunki odbioru.
+Następnie → Get-Content docs/owner/BACKLOG-S28.md
+
+S28 • B-901–942, 42 zadania i 6 pytań do właściciela. Porównanie z S21–S27 i UI-01–18 w backlogu.
+Następnie → Get-ChildItem artifacts/codex-game-backlog28-s25/zadania
+
+S28 • Przygotowano 15 kart fali 18, sprawdzono zgodność kryteriów z tabelą.
+Następnie → cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+S28 • Raport i 15 kart skopiowane do artifacts lidera, zgodność SHA-256. Testy GIS 77/77. Bez Unity i zmian kodu.
+Następnie → Get-ChildItem artifacts/codex-game-backlog28-s25/zadania/*.md
