@@ -8036,3 +8036,5 @@ Następny krok lidera — `git diff --stat 25e300746 codex-game-triage32-s25`.
 B-911 — baza 8d4fe8073. Makieta Slot → Update, 4 konflikty i kontrola luzu.
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-911 — GIS 77/77. Następny krok po kontroli PHONE_RUN — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g32-b911-s25
+B-911 — przed poprawką 4 konflikty błędne, luz OK. XML i ślad w artifacts/g32-b911-s25.
+Następny krok — Get-Content game/Assets/_Project/Input/HShifterMapper.cs
