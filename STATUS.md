@@ -7813,3 +7813,6 @@ Następny krok: pwsh artifacts/q/run.ps1
 
 VQA — 62 komplety, 754 PNG, próg pauzy 6413 MiB, slot zwolniony. Dodatkowe produkty dostępne po odświeżeniu.
 Następny krok: pwsh artifacts/q/run.ps1
+
+VQA — 114 kompletów i 1304 PNG, druga pauza przy 6402 MiB. Dziewięć braków bez GLB w magazynie.
+Następny krok: pwsh artifacts/q/run.ps1
