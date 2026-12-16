@@ -7930,3 +7930,7 @@ Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/
 ### podlaskie-110-100 · ADR 0556
 Staging prywatny, 12 SHA sprawdzonych, pin NMT 2025.  
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-110-100 --offline-index
+
+### podlaskie-110-100 · ADR 0556
+Region offline z manifestów, build_region 123,53 s.  
+Dalej: Get-Content Data/Regions/podlaskie-110-100/roads.graph.json
