@@ -16,3 +16,16 @@ var input = rows.Concat(new[] { rows[0], rows[3] }).ToArray();
 Console.WriteLine("WORKING_VALUE D->B previously A-G, now empty. Offer Ramp Before After Coincidence");
 foreach (var r in input)
     Console.WriteLine($"{r.OfferId} {r.RampId ?? "-"} {r.WasOpen?.ToString() ?? "-"} {r.IsOpen?.ToString() ?? "-"} {r.CoincidesWithClosure?.ToString() ?? "-"}");
+var result = new RampLossGroups(input);
+var groups = result.OfferIdsByRamp;
+foreach (var pair in groups)
+    Console.WriteLine($"{pair.Key} ({pair.Value.Count}) {string.Join(",", pair.Value)}");
+Console.WriteLine("Incomplete " + string.Join(",", result.IncompleteOfferIds));
+if (groups.Count != 2 || !groups["R1"].SequenceEqual(new[] {"A","B"})
+    || !groups["R4"].SequenceEqual(new[] {"E"})
+    || !result.IncompleteOfferIds.SequenceEqual(new[] {"D","G"}))
+    throw new Exception("Unexpected groups or incomplete IDs");
+var empty = new RampLossGroups(Array.Empty<RampWithdrawal>());
+if (empty.OfferIdsByRamp.Count != 0 || empty.IncompleteOfferIds.Count != 0)
+    throw new Exception("Expected empty result");
+Console.WriteLine("PASS");
