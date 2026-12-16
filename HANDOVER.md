@@ -529,6 +529,7 @@ aw\derived\<kafel> /MIR` dla każdego przebudowanego kafla; przed reimportem spr
 - 22.11 01:2x (s24) :17 — 4 agentów wznowionych po limicie pracuje.
 - 22.11 :xx (s24) **Scalony monuments-s24 (ADR 0325)**: figura Zygmunta Augusta (2380 tris, kryza/korona/łańcuchy/płaszcz bez rąk — jak rzeźba; twarz toporna, w cieniu ciemna), bruk Placu Czarnieckiego: granit w romby z czerwonymi pasami (krata 2,255 m / 53,75° z ortofoto), tekstury +16,6 MB High; EditMode 1412/0. Kafle NIE synchronizowane (fala 6 przebudowuje bez tego kodu → knyszyn/tykocin do przebudowy po fali). Do usunięcia ręcznie: C:\artifacts\monuments-s24 (rendery Blendera poza repo, blokada zabezpieczeń). Pozostali: regen-wave-6, road-surface, banks-verges.
 - 22.11 :17 (s24) — 3 agentów w toku (fala 6/build #4, road-surface, banks-verges).
+- **16.12 12:20 (s25)** Scalono 7: g30-b820, kafle 082-101, 083-100, 104-098, 105-099, 115-098, 119-098. C 208 / D 114 / E 158 GB, 39 procesów codex.
 - **16.12 11:20 (s25)** Scalono 8: g30 b845/b846, podlasie-popraw2 (093-058 puste kadry 16→0, szare tło pod jezdnią 12→0 przez kamery top_road), kafle 105-098, 106-099, 108-099, 109-099, 110-099. Zlecone: kafle 196–210 (C:), game-backlog28. C 312 / D 115 / E 162 GB.
 - **16.12 10:50 (s25)** Scalono 7: disk-cleanup17, g30-b839, kafle 103-098, 111-100, 113-100, 114-099, 115-099. C 330 / D 117 / E 164 GB, 39 procesów codex.
 - **16.12 10:30 (s25)** Właściciel: konto ula.chrzwska (spend cap) zostaje nieużywane — pracujemy tylko na matmaxalez94 (codex-2), ok. 30 zleceń naraz.
