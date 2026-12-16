@@ -8030,3 +8030,6 @@ Następnie cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.c
 
 ## tile-podlaskie-070-091-s25 — region offline i manifest
 Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-070-091-s25
+
+## tile-podlaskie-070-091-s25 — trasa W-E i punkty QA
+Następnie cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-070-091 --context --refresh-restrictions
