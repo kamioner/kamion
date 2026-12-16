@@ -7976,3 +7976,7 @@ Następnie → cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wg
 
 S28 • Raport i 15 kart skopiowane do artifacts lidera, zgodność SHA-256. Testy GIS 77/77. Bez Unity i zmian kodu.
 Następnie → Get-ChildItem artifacts/codex-game-backlog28-s25/zadania/*.md
+
+### podlaskie-104-076 • ADR 0608
+Karta 222, rejestr i indeksy obecne. Cache prep4 niedostępny, SHA powiatu 2003 z magazynu 101-080 i PBF zgodne. Odtwarzanie rastrów.
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-104-076 -DetachDerived -CacheRoot "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-104-076-s25/artifacts/tile-podlaskie-104-076-s25/cache"
