@@ -7940,3 +7940,5 @@ Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game
 
 AI-16 | D103, RUCH-AI i reguły sprawdzone. TrafficPriority i TrafficPlayer dostępne. Brak lokalnej Library.
 Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/TrafficFixture.cs
+AI-16 | TrafficPass rezerwuje parę pasów, prognozuje odstępy, wystawia sygnał i żądanie hamowania.
+Dalej: Get-Content game/Assets/_Project/Gameplay/Traffic/TrafficPass.cs
