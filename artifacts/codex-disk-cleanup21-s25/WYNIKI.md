@@ -137,3 +137,10 @@ Rozmiary przed w bajtach. Warunki obejmowały exit=0, kolejki, is-ancestor main 
 - C 5772664808 codex-game-triage33-s25
 - C 5779021607 codex-game-triage34-s25
 Git wyrejestrował codex-g32-b906-s25, lecz zgłosił Invalid argument przy usuwaniu katalogu.
+
+## Osierocone katalogi pozostawione na dyskach
+Automatyczna kontrola odrzuciła polecenie rekurencyjnego usuwania poza własnym worktree (blocked by policy). Gałęzie scalone, exit=0, bez zmian śledzonych plików w porównaniu z gałęzią. Liczby obejmują pozostałe bajty i liczbę plików spoza Git bez cache. Listy w plikach .list.
+- D:\kamion-wt\codex-g32-b906-s25 — 6053890660 B, 431 plików
+- E:\kamion-wt\codex-ui-12-s25 — 97436 B, 1 plików
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g30-b820-s25 — 1092103402 B, 3 plików
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-traffic-18-s25 — 1982379554 B, 14 plików
