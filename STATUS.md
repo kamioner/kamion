@@ -8119,3 +8119,6 @@ Następnie: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Pc 
 
 G32–33: DrivingLab po regeneracji 4 x 59 PNG porównanie obejrzane heavy zwolniony
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+G32–33: 21 z 21 PASS GIS 77 PASS raport i dowody skopiowane
+Następnie: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 w projekcie z WorldC po PHONE_RUN i heavy
