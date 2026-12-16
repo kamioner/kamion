@@ -7958,3 +7958,6 @@ Dalej: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Pc -BuildTarget 
 
 G24–27 — final.png i kwit.png sprawdzone. Dodatkowy odbiór B719 na 969ecc1d0.
 Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-odbior-g24-g27-s25
+
+G24–27 — 969ecc1d0 EditMode 2445 PASS, 0 FAIL, 161 pominiętych
+Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
