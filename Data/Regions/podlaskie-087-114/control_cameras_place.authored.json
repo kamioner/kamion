@@ -1,0 +1,102 @@
+{
+  "provenance": "OSM podlaskie-261108, ADR 0621. Kamera i zakres QA WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "north_sn",
+      "pos_en": [
+        -86.401,
+        996.138
+      ],
+      "heading_deg": 322.8,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Szew północny"
+    },
+    {
+      "id": "fork_ns",
+      "pos_en": [
+        147.992,
+        675.709
+      ],
+      "heading_deg": 157.6,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Rozwidlenie"
+    },
+    {
+      "id": "fork_sn",
+      "pos_en": [
+        137.83,
+        611.187
+      ],
+      "heading_deg": 35.2,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Rozwidlenie"
+    },
+    {
+      "id": "west_ns",
+      "pos_en": [
+        91.152,
+        554.739
+      ],
+      "heading_deg": 219.6,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Zakręt zachodni"
+    },
+    {
+      "id": "west_sn",
+      "pos_en": [
+        103.237,
+        501.955
+      ],
+      "heading_deg": 300.0,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Zakręt zachodni"
+    },
+    {
+      "id": "east_ns",
+      "pos_en": [
+        259.033,
+        390.292
+      ],
+      "heading_deg": 135.7,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Zakręt przy wlotach wschodnich"
+    },
+    {
+      "id": "east_sn",
+      "pos_en": [
+        255.568,
+        336.039
+      ],
+      "heading_deg": 51.1,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Zakręt przy wlotach wschodnich"
+    },
+    {
+      "id": "south_ns",
+      "pos_en": [
+        572.201,
+        -993.598
+      ],
+      "heading_deg": 148.9,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Szew z Mońkami"
+    }
+  ],
+  "schema": "truck-sim-pl/place-cameras/1"
+}
