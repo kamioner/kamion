@@ -7996,3 +7996,7 @@ Następny krok — `Get-Content game/Assets/_Project/Gameplay/TripNetSummary.cs`
 ### B-922 — agregacja
 Makieta po zmianie, A 8,875 PLN / 7200 s = 4,4375 PLN/h, B 9 PLN/h, C brak stawki.
 Następny krok — `Get-Content game/Assets/_Project/Tests/EditMode/Wave26B705Tests.cs`
+
+### B-922 — test w pamięci
+Dodano porównanie trzech klientów i dwóch profili z ręcznym wzorcem.
+Następny krok — `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g31-b922-s25` po PHONE_RUN.
