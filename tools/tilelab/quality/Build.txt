@@ -14,7 +14,8 @@ public static class Build
         p.ground = AssetDatabase.GetBuiltinExtraResource<Material>("Default-Material.mat");
         p.wall = new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/Ground.shader"));
         AssetDatabase.CreateAsset(p.wall,"Assets/Ground.mat");
-        p.sky = new Material(Shader.Find("Skybox/Cubemap"));
+        p.sky = new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/Sky.shader"));
+        p.clouds = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/T_ClearClouds.png");
         AssetDatabase.CreateAsset(p.sky,"Assets/Sky.mat");
         p.foliage = new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/Vegetation.shader")) { enableInstancing=true };
         AssetDatabase.CreateAsset(p.foliage,"Assets/Foliage.mat");

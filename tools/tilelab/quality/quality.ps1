@@ -16,6 +16,14 @@ foreach($file in 'SkyModel','LightingPreset'){
     Copy-Item "game/Assets/_Project/Rendering/Runtime/Sky/$file.cs" "$l/Assets"
 }
 Get-ChildItem art-source/world/vegetation/impostor_tree_*.png -Exclude '*_n.png' | Copy-Item -Destination "$l/Assets"
+$render="game/Assets/_Project/Rendering"
+Copy-Item "$render/Resources/Sky/T_ClearClouds.png" "$l/Assets"
+Copy-Item "$render/Shaders/KamionAtmosphere.hlsl" "$l/Assets"
+# Shared HLSL in the built-in diagnostic player. Convert its linear output to gamma.
+$sky=Get-Content "$render/Shaders/Sky.shader" -Raw
+$sky.Replace(' "RenderPipeline" = "UniversalPipeline"','').Replace('Assets/_Project/Rendering/Shaders/KamionAtmosphere.hlsl','KamionAtmosphere.hlsl').Replace('return half4(c, 1.0);','return half4(LinearToSRGB(saturate(c)), 1.0);') | Set-Content "$l/Assets/Sky.shader"
+$atmosphere=Get-Content "$render/Runtime/Sky/WorldAtmosphere.cs" -Raw
+('using UnityEngine; namespace Game.Rendering {' + $atmosphere.Substring($atmosphere.IndexOf('    public static class CloudNoise'))) | Set-Content "$l/Assets/CloudNoise.cs"
 $src=Get-Content "$r/TileProbe.cs" -Raw
 $code=$src.Substring(0,$src.IndexOf('            var host =')).Replace('using UnityEngine.Rendering.Universal;','')
 $code=$code.Replace('stage = "instances";','if (!detailed) yield break;

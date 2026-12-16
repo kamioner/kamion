@@ -4,6 +4,7 @@ Keep the camera tail, centre elevations and object records byte-identical.
 Only the visual grid gets the ditch depression. Never use for wheel contact.
 """
 import argparse
+import io
 import json
 from pathlib import Path
 import struct
@@ -11,7 +12,8 @@ import struct
 import numpy as np
 from scipy.spatial import cKDTree
 from scipy.ndimage import distance_transform_edt, gaussian_filter
-from shapely import Polygon, set_precision, union_all
+from shapely.ops import polygonize
+from shapely import LineString, Polygon, set_precision, union_all
 from collections import Counter, defaultdict
 from PIL import Image, ImageDraw
 
@@ -83,6 +85,47 @@ def pack_junctions(arms):
     return data
 
 
+def traffic_islands(lines, stations):
+    # WORKING_VALUE: only compact enclosed links in the road graph. A raised
+    # edge around the grass, without adding asphalt or changing wheel contact.
+    rings = []
+    tree = cKDTree(stations[:, :2])
+    for loop in polygonize(lines):
+        if loop.area > 1500:
+            continue
+        shape = loop.buffer(-5.4).buffer(1.0, quad_segs=3).simplify(.08)
+        if shape.geom_type != "Polygon" or shape.area < 5 or shape.interiors:
+            continue
+        inside = shape.buffer(-.16, join_style="mitre")
+        if inside.is_empty or inside.geom_type != "Polygon":
+            continue
+        ring = set_precision(shape.difference(inside), .01)
+        if ring.geom_type != "Polygon" or len(ring.interiors) != 1:
+            continue
+        data = bytearray(struct.pack("<H", 2))
+        for boundary in (ring.exterior, *ring.interiors):
+            coords = np.array(boundary.coords)[:-1]
+            distance, idx = tree.query(coords, k=4)
+            weights = 1 / np.maximum(distance, .01)
+            heights = (stations[idx, 2]*weights).sum(axis=1)/weights.sum(axis=1)
+            data.extend(struct.pack("<H", len(coords)))
+            for (x, z), h in zip(coords, heights):
+                data.extend(struct.pack("<iiH", round(x*100), round(z*100), round(h)+6))
+        rings.append(data)
+        print(f"island_area_m2={shape.area:.2f} center={shape.centroid}")
+    return struct.pack("<H", len(rings)) + b"".join(rings)
+
+
+def parcel_texture(cover):
+    # Sample the cover independently of coarse NMT triangles, preserving
+    # common 2 m parcel edges in the distance. Linear data, no colour profile.
+    blue = gaussian_filter(np.choose(cover >> 6, [100., 0., 255., 100.]), 1.4)
+    image = Image.fromarray(np.rint(blue).astype(np.uint8))
+    output = io.BytesIO()
+    image.save(output, format="PNG")
+    return output.getvalue()
+
+
 def upgrade(source, graph, sources, detailed=False):
     edges = sorted(graph["edges"], key=lambda e: e["id"])
     if source[:8] != struct.pack("<4sI", b"KTL1", len(edges)):
@@ -90,6 +133,8 @@ def upgrade(source, graph, sources, detailed=False):
     out = bytearray(b"KTLQ" + source[4:8])
     degree = Counter(e[k] for e in edges for k in ("from", "to"))
     arms = defaultdict(list)
+    roads = []
+    lines = []
     spans = {}
     phases = []
     if detailed:
@@ -112,6 +157,10 @@ def upgrade(source, graph, sources, detailed=False):
         if detailed:
             paved = attrs.get("surface") in ("asphalt", "paving_stones", "concrete")
             profile = 1 if rural else 2 if paved else 3
+            if attrs.get("highway") in ("secondary", "tertiary") and paved and width == 640:
+                profile |= 16
+            roads.append(np.column_stack((xy,points[:, 2])))
+            lines.append(LineString(xy))
             lo, hi = 0, count
             cm = points.astype(float) * [4, 4, 1]
             for k, i, j, flag in (("from", 0, 1, 4), ("to", -1, -2, 8)):
@@ -169,6 +218,13 @@ def upgrade(source, graph, sources, detailed=False):
             struct.pack_into("<H", out, pos, round(distance) % 1200)
         contours = pack_junctions(arms)
         out.extend(contours)
+        all_stations = np.concatenate(roads)
+        road_tree = cKDTree(all_stations[:, :2])
+        out.extend(traffic_islands(lines, all_stations))
+        texture = parcel_texture(cover)
+        out.extend(struct.pack("<I", len(texture)))
+        out.extend(texture)
+        print(f"parcel_bytes={len(texture)}")
         print(f"junctions={len(arms)} contour_bytes={len(contours)}")
         fine, coarse = filtered_mask(cover, 1), filtered_mask(cover, 2)
         coarse[::32, :] = fine[::32, :]
@@ -191,6 +247,14 @@ def upgrade(source, graph, sources, detailed=False):
             fade = np.clip((ends.query(xy)[0] - 12) / 8, 0, 1)
             fade *= np.clip(np.minimum(xy, 2048 - xy).min(axis=1) / 8, 0, 1)
             depth = np.rint(48 * fade * np.clip(1 - abs(distance - 6) / 2, 0, 1))
+            if detailed:
+                # WORKING_VALUE: prevent terrain from hiding the outer lane on
+                # cross slopes. Limit cuts and preserve the original tile seams.
+                dist, near = road_tree.query(xy)
+                above = heights.astype(float)-all_stations[near, 2]+12
+                fade_road = np.clip((7-dist)/2, 0, 1)
+                fade_road *= np.clip(np.minimum(xy, 2048-xy).min(axis=1)/8, 0, 1)
+                depth = np.maximum(depth, np.rint(np.clip(above,0,48)*fade_road))
             changed += np.count_nonzero(depth)
             heights = np.maximum(0, heights - depth).astype("<u2")
         out.append(step)

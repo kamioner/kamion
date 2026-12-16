@@ -41,6 +41,24 @@ for _ in range(read16()):
             b+=10
         rings.append(ring)
     assert Polygon(rings[0],rings[1:]).is_valid
+from io import BytesIO
+from PIL import Image
+for _ in range(read16()):
+    assert read16()==2
+    rings=[]
+    for _ in range(2):
+        ring=[]
+        for _ in range(read16()):
+            ring.append(struct.unpack_from("<ii",data,b))
+            b+=10
+        rings.append(ring)
+    assert Polygon(rings[0],rings[1:]).is_valid
+n=struct.unpack_from("<I",data,b)[0]
+b+=4
+im=Image.open(BytesIO(data[b:b+n]))
+assert im.size==(1025,1025)
+im.verify()
+b+=n
 nodes=[]
 for i in range(1024):
     assert base[a]==data[b]
@@ -81,3 +99,5 @@ for _ in range(groups):
 assert o+72==len(base)
 print('tree',sum(v for k,v in pts.items() if k.startswith('tree_')),'zero',sum(v for k,v in zero.items() if k.startswith('tree_')))
 print(pts.most_common(24))
+print("missing atlases", [(k,v) for k,v in pts.items() if k.startswith("tree_") and
+                          not Path(f"art-source/world/vegetation/impostor_{k}.png").exists()])

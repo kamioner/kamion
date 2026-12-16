@@ -36,12 +36,15 @@ namespace TileLab
             return null;
         }
 
-        Material shoulder, white;
+        Material shoulder, white, parcelGround;
+        Texture2D parcels;
 
         void OnDestroy()
         {
             if (shoulder != null) Destroy(shoulder);
             if (white != null) Destroy(white);
+            if (parcelGround != null) Destroy(parcelGround);
+            if (parcels != null) Destroy(parcels);
         }
 
         Material Detail(Color tint)
@@ -80,7 +83,7 @@ namespace TileLab
                 int kind = flags & 3;
                 var surface = kind==3 ? dirt : g;
                 surface.Road(input,kind==1 || kind==2 ? gravel : null,
-                    kind==1 ? paint : null,detailed ? flags : 0);
+                    kind==1 || (flags & 16)!=0 ? paint : null,detailed ? flags : 0);
                 if (Due) { yield return Pause(); slice.Start(); }
                 if (g.points.Count >= 2048) g = Submit(queue,g,road,true);
                 if (Due) { yield return Pause(); slice.Start(); }
@@ -98,7 +101,27 @@ namespace TileLab
                     g.Junction(input);
                     if (Due) { yield return Pause(); slice.Start(); }
                 }
+                int islands = input.ReadUInt16();
+                for (int i=0; i<islands; i++) paint.Junction(input);
+                Debug.Log($"KTL junctions={junctions} islands={islands}");
                 Submit(queue,dirt,shoulder,true);
+                yield return Pause();
+                slice.Start();
+                stage = "parcel-mask";
+                int length = input.ReadInt32();
+                if (length<=0 || length>2000000) throw new InvalidDataException("Parcel size");
+                var pixels = input.ReadBytes(length);
+                if (pixels.Length!=length) throw new EndOfStreamException();
+                if (ground.HasProperty("_Parcels"))
+                {
+                    parcels = new Texture2D(2,2,TextureFormat.RGBA32,false,true);
+                    if (!parcels.LoadImage(pixels,true) || parcels.width!=1025 || parcels.height!=1025)
+                        throw new InvalidDataException("Parcel texture");
+                    parcels.wrapMode=TextureWrapMode.Clamp;
+                    ground=parcelGround=new Material(ground);
+                    ground.SetTexture("_Parcels",parcels);
+                    ground.SetFloat("_UseParcels",1);
+                }
             }
             g = Submit(queue,g,road,true);
             yield return Pause();

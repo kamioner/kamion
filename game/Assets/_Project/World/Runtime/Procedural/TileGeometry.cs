@@ -153,7 +153,7 @@ namespace TileLab
                             var q = RoadJobs.Sample(to,RoadJobs.Crown+sign*3).position;
                             if (sign<0) gravel.Quad(p,q,b-side,a-last);
                             else gravel.Quad(a+last,b+side,q,p);
-                            if (paint != null) Stripe(paint,a,b,last,side,sign*(half-.2f),half);
+                            if (paint != null && (profile & 16)==0) Stripe(paint,a,b,last,side,sign*(half-.2f),half);
                         }
                         // WORKING_VALUE: 4 m paint / 8 m gap. KTLR carries phase over trimmed junctions.
                         if (paint != null)

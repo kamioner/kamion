@@ -7873,3 +7873,6 @@ Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m
 
 991 testów PC/GIS PASS, wstępna kompilacja C# adaptera przeciw .NET Standard 2.1 PASS. Kolejka heavy przed buildem.
 Dalej Get-Content artifacts/codex-ktl-jakosc2-s25/editor.log -Tail 10
+
+Po obejrzeniu High zmiana ekspozycji, shader Sky i CloudNoise, wyspa 143,17 m² WORKING_VALUE, maska działek i odrzucanie komórek za kamerą. 1209354 B.
+Dalej pwsh tools/tilelab/quality/quality.ps1
