@@ -7939,3 +7939,4 @@ B-812 po zmianie 12/12, GIS 77/77. Pełny PlayMode 630/707 zielonych, 32 błędy
 Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game/Assets/_Project/Tests/PlayMode
 
 ADR 0567 • podlaskie-083-100 • staging prywatny, 12 SHA zgodnych. Dalej wgpy.cmd tools/worldgen/ingest.py --region podlaskie-083-100
+podlaskie-083-100 region 22/19, 131 budynków. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-083-100-s25
