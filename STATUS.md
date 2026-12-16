@@ -7933,3 +7933,6 @@ Następnie po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner
 
 B-839 na bazie PASS, kontrola i A–B–A po 358 min, Night=True. GIS 77/77. PlayMode 628/707, 34 błędy poza B-839, 3 nierozstrzygnięte, 42 pominięte.
 Następnie po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Game.Tests.Wave30B839Tests
+
+B-839 PASS ponownie 1/1. Ślady zgodne, runtime bez zmian. Raport i XML skopiowane pod obiema nazwami. Unity pozostawiło 11 nieśledzonych .meta poza kartą.
+Następnie lider: Get-Content artifacts/g30-b839-s25/WYNIKI.md
