@@ -7932,3 +7932,6 @@ Dalej: dotnet build tools/physics-runner/Sim/Sim.csproj
 
 B-835 | Próba bazowa .NET 40 t, 6%, dt 0,01 s. Po 1,5 s kontrola/opóźnienie: 65,03/76,58 kN i 0,130/0,007 m. Efekt już działa.
 Dalej: dotnet run --project artifacts/g30-b835-s25/probe.csproj --no-restore
+
+B-835 | Test A/B offline zielony. Przy 5 m/s opór 1437,79/1437,72 N. Przywracanie parametrów osi w finally.
+Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g30-b835-s25
