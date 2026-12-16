@@ -7645,3 +7645,6 @@ Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-build12-petla
 
 S25 | MaczkaSignBelowViaductUsesInstanceHeightOnlyOnce 1/1 PASS, XML w dowodach.
 Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-build12-petla2-s25/run12-batch.ps1 after
+
+S25 | Obejrzano po imporcie route-s0147 clear i overcast, RMSE 0 w obu.
+Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-build12-petla2-s25/run12-batch.ps1 build
