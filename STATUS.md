@@ -7824,3 +7824,6 @@ Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g25-
 
 B-627 · Boot High przed, clear i overcast, obejrzano 8 PNG (przed.jpg). Kamery pokazują scenę kontrolną bez kwitu.
 Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/SkinM12*.cs
+
+B-627 · Próby WORKING_VALUE 570/440 px × 30/42 px, dwie skórki i kontrola LF. Pomiar TextCore, PNG i TSV.
+Dalej po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
