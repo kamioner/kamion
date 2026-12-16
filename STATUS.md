@@ -7983,3 +7983,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-104-076 -DetachDerived 
 
 podlaskie-104-076 • Staging 12/12 SHA, ingest wskazał indeks offline
 Dalej: & C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-104-076 --offline-index
+
+podlaskie-104-076 • Region 10 węzłów, 7 krawędzi, bez budynków, NMT 145,28–169,61 m
+Dalej: Get-Content Data/Regions/podlaskie-104-076/roads.graph.json
