@@ -57,6 +57,22 @@ namespace Game.Core
         public int lane;
         public Member tractor, trailer;
 
+        // Optional v1 extension. Direction is the ordered edge regionId -> nextRegionId.
+        // Zero means no itinerary, including documents written before this extension.
+        public int visitNumber;
+        public string nextRegionId;
+
+        public bool TryRestoreVisit(IReadOnlyList<string> route, out int visitIndex, out string nextId)
+        {
+            visitIndex = -1;
+            nextId = null;
+            if (!IsValid || route == null || visitNumber <= 0 || visitNumber >= route.Count ||
+                route[visitNumber - 1] != regionId || route[visitNumber] != nextRegionId) return false;
+            visitIndex = visitNumber - 1;
+            nextId = nextRegionId;
+            return true;
+        }
+
         [Serializable]
         public struct Member
         {
@@ -99,7 +115,9 @@ namespace Game.Core
 
         public bool IsValid => version == CurrentVersion && !string.IsNullOrWhiteSpace(regionId)
             && !string.IsNullOrWhiteSpace(roadId) && !string.IsNullOrWhiteSpace(tripId)
-            && tractor.Valid && trailer.Valid;
+            && tractor.Valid && trailer.Valid
+            && (visitNumber == 0 ? string.IsNullOrEmpty(nextRegionId)
+                : visitNumber > 0 && !string.IsNullOrWhiteSpace(nextRegionId) && nextRegionId != regionId);
 
         // Translation leaves both headings unchanged. Never return only half of the rig.
         public bool TryRestore(Origin origin, out Vector3 tractorLocal, out Vector3 trailerLocal)
@@ -138,10 +156,17 @@ namespace Game.Core
                 || !fields.TryGetValue(nameof(tractor), out var a) || !Complete(a)
                 || !fields.TryGetValue(nameof(trailer), out var b) || !Complete(b)) return false;
 
+            bool hasVisit = fields.TryGetValue(nameof(visitNumber), out var number);
+            if (hasVisit != fields.TryGetValue(nameof(nextRegionId), out var next) ||
+                (hasVisit && (!(number is double count) || count < 0 || count > int.MaxValue ||
+                    count != Math.Truncate(count) || !(next is string)))) return false;
+
             try
             {
                 var candidate = JsonUtility.FromJson<DriveCheckpoint>(json);
                 if (candidate == null || !candidate.IsValid) return false;
+                if (hasVisit && (candidate.visitNumber != (double)number || candidate.nextRegionId != (string)next))
+                    return false;
                 checkpoint = candidate;
                 return true;
             }
