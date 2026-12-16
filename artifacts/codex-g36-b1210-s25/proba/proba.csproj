@@ -6,7 +6,7 @@
   </PropertyGroup>
   <Target Name="CopyGameplay" BeforeTargets="CoreCompile">
     <ItemGroup>
-      <Source Include="$(Gameplay)/DeliveryLedger.cs;$(Gameplay)/DeliveryReceipt.cs;$(Gameplay)/ReceiptRegionRuns.cs" />
+      <Source Include="$(Gameplay)/DeliveryLedger.cs;$(Gameplay)/DeliveryReceipt.cs;$(Gameplay)/ReceiptRegionRuns.cs;$(Gameplay)/RegionReturnSpan.cs" />
     </ItemGroup>
     <Copy SourceFiles="@(Source)" DestinationFolder="$(IntermediateOutputPath)gameplay">
       <Output TaskParameter="CopiedFiles" ItemName="Compile"/>
