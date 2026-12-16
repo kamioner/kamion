@@ -6,3 +6,5 @@ Następnie dodać NUnit i sprawdzić `git diff --cached --check`.
 Następnie sprawdzić GUID po dodaniu testów przez `rg "^guid:" game/Assets/_Project/Tests/EditMode/B1309Tests.cs.meta`.
 4. Dodano 5 testów NUnit EditMode do odbioru fali. Unity UNVERIFIED.
 Następnie zweryfikować raport i zakres przez `git diff a2b6e13f4 --check`.
+5. Raport i logi w katalogu zadania. Oba GUID występują po jednym razie w Assets.
+Lider przed zbiorczym EditMode może powtórzyć `dotnet run --project artifacts/codex-g37-b1309-s25/proba`.
