@@ -7914,3 +7914,5 @@ B-837 | Dodano 4 warianty na tym samym stanowisku z UnityGroundQuery i WheelGrou
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g29-b837-s25
 B-837 | Usunięty niedostępny atrybut NUnit po CS0246. Slot zwolniony, brak XML z pierwszego startu.
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g29-b837-s25
+B-837 | Passed, My ±6873,95 Nm, kontrola 0 Nm. GIS 77/77. EditMode 2417 passed, 189 skipped, 1 failed (TrailerAxleSyncTests). XML i ślad w artifacts/g29-b837-s25.
+Następny krok — Get-Content scripts/visual-qa.ps1
