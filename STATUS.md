@@ -7979,3 +7979,6 @@ Następnie → Get-ChildItem artifacts/codex-game-backlog28-s25/zadania/*.md
 
 podlaskie-095-077 • ADR 0601, prywatny staging i 12 SHA zgodnych
 Następnie `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-095-077`
+
+podlaskie-095-077 • NMT 2025 bez luk, 277 budynków, graf 24 krawędzi
+Następnie `Get-Content Data/Regions/podlaskie-095-077/roads.graph.json`
