@@ -137,3 +137,6 @@ Każda gałąź zachowana, exit i is-ancestor main zweryfikowane. Po błędzie d
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g30-b828-s25 · 8210198373 B
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g30-b836-s25 · 8210124220 B
 
+## Katalogi poza rejestrem
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-dojlidy-stoczni-s25 · 6597399724 B, kopia tile-bialystok-dojlidy-stoczni-s25.zip · 2081103056 B, 13203 plików
+ZIP zachowuje ścieżki zawierające dojlidy-stoczni, pliki .meta i STATUS.md, porównano SHA-256. Na E pozostawiono codex-ui-12-s25 (97 424 B), bo inny proces blokuje test-playmode-20261215-143333.log.
