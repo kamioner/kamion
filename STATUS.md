@@ -7926,3 +7926,5 @@ Następny krok → cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 
 Fala 30 · GIS 77/77. Po sprawdzeniu KTL-18 zamiana B-817 na B-842. 10 kart, 36 różnych ścieżek.
 Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/WYNIKI.md
+
+B-836 baza 428a939c4. Wave21 nie przełącza trybu. Wywołania DescentHold.Apply tylko w testach. Następny krok → pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g30-b836-s25
