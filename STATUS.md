@@ -7908,3 +7908,6 @@ Get-Content artifacts/codex-game-triage29-s25/zadania/*.md | Select-String '^- .
 Fala 29 | b8bb236a3, 40/40 unikalnych ścieżek, GIS 77/77 w 90,57 s. Raport w artifacts/codex-game-triage29-s25/WYNIKI.md.
 cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 Następny krok lidera — Get-Content artifacts/codex-game-triage29-s25/WYNIKI.md
+
+B-819 | S24 sprawdza ponawianie bez limitu i błędy trwałe, NavRestriction0307 bada ograniczenia osobno. Brak wspólnego scenariusza i filtra Plan.
+Następny krok: Get-Content game/Assets/_Project/Core/Navigation/RoutePlanner.cs
