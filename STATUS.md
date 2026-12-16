@@ -7926,3 +7926,6 @@ Następny krok → cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 
 Fala 30 · GIS 77/77. Po sprawdzeniu KTL-18 zamiana B-817 na B-842. 10 kart, 36 różnych ścieżek.
 Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/WYNIKI.md
+
+B-820 | 428a939c4 | WORKING_VALUE AABCCA → 001223, AAXCCA → 00-223 (X poza planem). Offline metody NavTrip i TownPassage, plan nadal ABCA. FullMapView.SyncVisits przekazuje wszystkie Legs.
+Dalej pod slotem heavy po PHONE_RUN: pwsh scripts/visual-qa.ps1 -Scene Boot -Tier High -Lighting clear -BuildTarget Win64
