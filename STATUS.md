@@ -7900,3 +7900,6 @@ Następnie: pwsh tools/tilelab/quality/quality.ps1
 
 D104 r3. Próba 1 12345/12345, p50 1,7288 ms, zimny maks. 10,317 ms. Obejrzane oba zestawienia. Rozdzielone etapy R8 i pomiary cold/warm.
 Następnie: pwsh tools/tilelab/quality/quality.ps1
+
+D104 r3. Druga próba zimna 6,827 ms, kolejne 1,420 i 1,543 ms. Osobny pomiar inicjalizacji R8, granic i drogi bez danych kafla.
+Następnie: pwsh tools/tilelab/quality/quality.ps1

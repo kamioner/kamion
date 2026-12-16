@@ -4,7 +4,7 @@ from PIL import Image
 import numpy as np
 p=Path(sys.argv[1])
 b=p/"archive"
-for mode, path in [("scene", b/"before.csv"), ("before", p/"before.csv"), ("after", p/"after.csv")]:
+for mode, path in [("scene", b/"before.csv"), ("before", p/"before.csv"), ("cold", p/"cold.csv"), ("warm", p/"warm.csv"), ("after", p/"after.csv")]:
     rows=list(csv.DictReader(path.open()))
     assert len(rows)==1080
     for cam in ["all","polna","fields","above"]:
