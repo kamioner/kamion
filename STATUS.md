@@ -8056,3 +8056,5 @@ Następnie lider otwiera indeks poleceniem `Get-Content artifacts/codex-game-tri
 B-1024 | Pomiar starego indeksu w .NET, przed.log. Dalej Get-Content game/Assets/_Project/Core/Navigation/RoutePath.cs
 
 B-1024 | Model ExitFocus i asercje .NET obu przebiegów. Dalej Get-Content game/Assets/_Project/Tests/EditMode/B937Tests.cs
+
+B-1024 | Testy NUnit dla obu skorek i skladowych klucza. Dalej dotnet run --project artifacts/g34-b1024-s25/proba
