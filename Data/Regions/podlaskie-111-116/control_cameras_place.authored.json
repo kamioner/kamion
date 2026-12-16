@@ -1,0 +1,13 @@
+{
+  "schema":"truck-sim-pl/place-cameras/1",
+  "provenance":"OSM podlaskie-261108, EN 800523 628991, kadrowanie WORKING_VALUE",
+  "cameras":[
+    {"id":"dk19_in","pos_en":[653.636,-966.797],"heading_deg":307,"eye_m":2.5,"pitch_deg":-3,"fov_deg":65,"note":"Od 111-115 na rondo"},
+    {"id":"dk19_out","pos_en":[653.636,-966.797],"heading_deg":126,"eye_m":2.5,"pitch_deg":-3,"fov_deg":65,"note":"Wjazdy i południowy szew"},
+    {"id":"dk19_round","pos_en":[502.891,-821.111],"heading_deg":318,"eye_m":2.5,"pitch_deg":-3,"fov_deg":65,"note":"Rondo północne"},
+    {"id":"s19_merge","pos_en":[676.464,-696.423],"heading_deg":43,"eye_m":2.5,"pitch_deg":-3,"fov_deg":65,"note":"Włączenie na S19"},
+    {"id":"s19_return","pos_en":[665.601,-685.914],"heading_deg":224,"eye_m":2.5,"pitch_deg":-3,"fov_deg":65,"note":"Zjazd na DK19"},
+    {"id":"s19_e","pos_en":[975.727,-368.481],"heading_deg":38,"eye_m":2.5,"pitch_deg":-3,"fov_deg":65,"note":"Szew z 112-116"},
+    {"id":"s19_w","pos_en":[963.079,-361.634],"heading_deg":218,"eye_m":2.5,"pitch_deg":-3,"fov_deg":65,"note":"Powrót do węzła"}
+  ]
+}
