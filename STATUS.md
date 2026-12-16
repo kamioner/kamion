@@ -7952,3 +7952,6 @@ Następnie wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-077-101
 
 ### tile-podlaskie-077-101-s25 — QA szwów i 5 kamer top_road w granicach pola
 Następnie wgpy.cmd artifacts/tile-podlaskie-077-101-s25/osm.py
+
+### tile-podlaskie-077-101-s25 — ADR 0594, szwy i 256 produktów z SHA, Win64 oczekuje
+Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-077-101-s25 (po uzgodnieniu importu i sprawdzeniu PHONE_RUN)
