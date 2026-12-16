@@ -1,0 +1,7 @@
+WORKING_VALUE: tank 100 L, initial 0 L, version null. Inputs L x PLN/L
+10x6 | 10x6.0001 | base: (False, True, 0.0010)
+10x6.0001 | 10x6 | base: (False, True, -0.0010)
+10x6 | 12x5 | base: (True, True, 0)
+- | 10x6 | base:  Brakuje pierwszej wyceny.
+10x6 | - | base:  Brakuje drugiej wyceny.
+- | - | base:  Brakuje obu wycen.
