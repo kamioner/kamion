@@ -8000,3 +8000,7 @@ GIS przez wgpy.cmd, exit 0. Wynik w gis.txt.
 Dalej pod slotem heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 EditMode Win64 B904 E/W 2/2. Razem 2444 passed, 189 skipped, 1 failed (TrailerAxleSyncTests.cs:225). Slot zwolniony. 11 wygenerowanych .meta poza commitem.
 Dalej: git diff --check 14bedd13a HEAD
+
+## tile-podlaskie-112-115-s25 · ADR 0622
+Karta 236, indeks 4+4. Brak cache w artifacts prep4, derived współdzielony przed stagingiem.
+Następny krok: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/tile-podlaskie-112-115-s25/input.py
