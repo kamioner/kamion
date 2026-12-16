@@ -8084,3 +8084,5 @@ Dalej: cmd /c ..\..\..\scripts\cli-jobs\wgpy.cmd ..\..\..\artifacts\codex-podlas
 [codex-podlasie-odbior3-s25] 211 szwów, 1027 dróg, 4 FAIL w seams.md. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd ../../../artifacts/codex-podlasie-odbior3-s25/archive.py
 
 [codex-podlasie-odbior3-s25] 20 kopii SHA w produkty, rozbieżności z checkout w copy.log. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd ../../../artifacts/codex-podlasie-odbior3-s25/audit.py
+
+[codex-podlasie-odbior3-s25] 20 zestawień orto, wszystkie punkty BDOT pokryte w High i Low. Dalej: pwsh ../../../artifacts/codex-podlasie-odbior3-s25/unity.ps1
