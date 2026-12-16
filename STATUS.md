@@ -8047,3 +8047,6 @@ Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-1001 · Budżety 77/77, raport artifacts/g33-b1001-s25/WYNIKI.md. Unity UNVERIFIED.
 Następnie lider w zbiorczym odbiorze D107 po zajęciu slotu uruchamia `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
+
+G34 · Z BACKLOG-S29 wybrano 18 kart offline D107, w tym dwie próby regresji AI.
+Następnie sprawdź ścieżki poleceniem `Select-String '^- ' artifacts/codex-game-triage34-s25/zadania/*.md | Group-Object Line | Where-Object Count -gt 1`.
