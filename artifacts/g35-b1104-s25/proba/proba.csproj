@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>9</LangVersion>
+    <SourceDir>../../../game/Assets/_Project/Gameplay</SourceDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Model Include="$(SourceDir)/ApproachVariance.cs;$(SourceDir)/EmptyLegComparison.cs;$(SourceDir)/OfferMargin.cs;$(SourceDir)/FuelQuote.cs;$(SourceDir)/RefuelVolume.cs" />
+  </ItemGroup>
+  <Target Name="CopyModel" BeforeTargets="CoreCompile">
+    <Copy SourceFiles="@(Model)" DestinationFolder="$(IntermediateOutputPath)model">
+      <Output TaskParameter="CopiedFiles" ItemName="Compile" />
+    </Copy>
+  </Target>
+</Project>
