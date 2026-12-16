@@ -8044,3 +8044,7 @@ Następnie `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.
 ### podlaskie-072-087 • ADR 0629
 Poprawiony opis wlotu 257495060, eksport zmienił tylko note. Testy 75 OK i 2 pominięte bez instancji C.
 Następnie `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+### podlaskie-072-087 • ADR 0629
+ADR 0629 i raport, 77/77, 11 punktów szwów, Win64 oczekuje.
+Następnie `Get-Content artifacts/tile-podlaskie-072-087-s25/WYNIKI.md`
