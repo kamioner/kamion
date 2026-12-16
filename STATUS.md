@@ -8031,3 +8031,4 @@ Ingest zaakceptował indeks offline. build_region gotowy w artifacts/local252. D
 QA W–N 145040915 i punkty E/S. Dalej po slocie: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-076-128 --check-route
 Budżety 75 passed, 2 skipped. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-076-128-s25
 QA NMT bez luk. Uzupełniono art-source/world w stagingu po błędzie lod_policy. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-076-128-s25
+Świat i eksport 439 punktów. Przeszkody 0. Dalej: Get-Content artifacts/local252/Data/Regions/podlaskie-076-128/generated/road_consistency_qa.json
