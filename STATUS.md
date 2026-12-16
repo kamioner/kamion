@@ -7995,3 +7995,6 @@ podlaskie-103-076 • Kontrole kierunków w check2.log i reverse2.log. Następni
 
 podlaskie-103-076 • build_world 589,87 s, eksport 659 punktów, testy 75 OK / 2 pominięte. QA 0 koliderów, 3 braki nawierzchni.
 Dalej w stagingu: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-103-076,podlaskie-103-077,podlaskie-104-076
+
+podlaskie-103-076 • szwy N/E 6 dróg bez FAIL i UWAGA. Obejrzano orto, PNG GIS i porównania GLB. ADR 0607.
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' artifacts/tile-podlaskie-103-076-s25/pack.py
