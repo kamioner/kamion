@@ -7847,3 +7847,5 @@ Dodano 3 próby EditMode z plikiem profilu, ponowieniem ID i pauzą.
 Następnie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy -Owner g26-polnoc-s25
 Budżety po zmianie 77/77, przed 77/77. Sprawdzić PHONE_RUN.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g26-polnoc-s25
+B-704 EditMode 3/3. Całość 2326 zaliczonych, 189 pominiętych, 1 błąd TrailerAxleSyncTests. Slot zwolniony, 11 obcych .meta poza commitem.
+Następnie: Get-Content artifacts/g26-polnoc-s25/WYNIKI.md
