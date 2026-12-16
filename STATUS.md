@@ -7944,3 +7944,5 @@ tile-podlaskie-082-100-s25 — 77/77 testów budżetowych w 144,50 s przed gener
 Następny krok: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 tile-podlaskie-082-100-s25 — DK64 1550,275 m E–N, maxaxleload=10, oneway=no. SHA zgodne 4/11, brak 7 rastrów.
 Następny krok: Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-082-100.json
+tile-podlaskie-082-100-s25 — prywatny staging 11/11 SHA, 4 NMT i 3 orto z przypiętych URL GUGiK. Odpięto lokalne junctiony.
+Następny krok w prywatnym stagingu: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-082-100
