@@ -7943,3 +7943,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 podlaskie-082-101 — Budżety 77 PASS w 169,02 s
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-082-101 -CheckOnly
+
+podlaskie-082-101 — 15 SHA zgodnych, prywatny staging
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-082-101
