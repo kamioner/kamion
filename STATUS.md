@@ -8036,3 +8036,6 @@ Następnie cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.c
 
 ## tile-podlaskie-070-091-s25 — świat i eksport 1025 punktów
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-070-091 --out C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-070-091-s25/route_obstacles.json
+
+## tile-podlaskie-070-091-s25 — ADR 0630, szew S i budżety sprawdzone
+Następnie git show --stat HEAD
