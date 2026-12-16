@@ -5,3 +5,5 @@ Następnie przygotować próbę i uruchomić `dotnet run --project artifacts/cod
 Po dodaniu obliczeń ponowić `dotnet run --project artifacts/codex-g37-b1308-s25/proba`.
 3. PASS .NET, sumy różnic 0 / +2 / 0 / +1,9875 PLN (WORKING_VALUE). Kolejność i wejście zachowane.
 Po dodaniu NUnit sprawdzić `git diff --cached --check`.
+4. Dodano NUnit i WYNIKI.md. Oba GUID unikalne w game/Assets, diff --check PASS. Unity UNVERIFIED.
+Lider po zajęciu slotu przy odbiorze fali 37 — `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
