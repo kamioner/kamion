@@ -8055,3 +8055,6 @@ Następnie lider otwiera indeks poleceniem `Get-Content artifacts/codex-game-tri
 
 B-1013 · Próba bazowa .NET odczytała A,A,B,C (WORKING_VALUE), w tym rozliczenie zerowe.
 Dalej po dodaniu modelu: dotnet run --project artifacts/g34-b1013-s25/proba
+
+B-1013 · Model i NUnit gotowe. .NET 9/9 asercji na tej samej księdze.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
