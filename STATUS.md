@@ -7865,3 +7865,6 @@ Następny krok lidera — `Get-Content artifacts/codex-game-triage27-s25/zadania
 ### B-720 · g27-fokus-s25
 Sprawdzono bazę da186130a, D105 i zakres izolowanego modułu. PHONE_RUN wolny przy kontroli.
 Następnie po uzyskaniu slotu heavy `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -Tier High -BuildTarget Win64 -Cameras cab-driver -Width 960 -Height 540 -Lighting clear -OutputDir artifacts/g27-fokus-s25/przed-clear`
+
+B-720 · 77/77 GIS, obejrzano 2 kadry High przed zmianą. Cofnięto QualitySettings.
+Następnie `git status --short`
