@@ -1,2 +1,4 @@
 Baza febbc8e81, brak S34. Próba zachłanna przez Fits dała (0,-1).
 Dalej: Get-Content game/Assets/_Project/Gameplay/TruckBayFit.cs
+BaySharedStop skompilowany z Fits, wynik (Assigned,1,0) na granicy zapasu.
+Dalej: dotnet run --project artifacts/codex-g39-b1508-s25/proba
