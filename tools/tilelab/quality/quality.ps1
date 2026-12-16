@@ -1,6 +1,6 @@
 param([switch]$PrepareOnly)
 $ErrorActionPreference='Stop'
-$owner='codex-ktl-jakosc2-s25'
+$owner='codex-ktl-jakosc3-s25'
 $a='C:/Users/matma/Documents/Claude/kamion/artifacts'
 $d="$PWD/artifacts/$owner"
 $r="game/Assets/_Project/World/Runtime/Procedural"
@@ -65,3 +65,4 @@ try {
  Get-Content "$d/$mode.txt"
  }
 } finally {pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner $owner}
+
