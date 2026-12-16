@@ -8008,3 +8008,5 @@ ADR 0624 • SHA i rozmiary 12/12 zgodne, stage.log, kopia prywatna.
 Dalej w stage: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-081-085 --offline-index
 0624 • build_region offline OK 35,02 s po uzupełnieniu Overrides, NMT 2025.
 Dalej w stage: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd ../audit.py
+0624 • W–S 2081,97 m po osi, oba kierunki w grafie. 3 punkty QA, 4 kamery.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-081-085-s25
