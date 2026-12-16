@@ -4,3 +4,5 @@ Po dodaniu porównania uruchomić `dotnet run --project artifacts/g35-b1113-s25/
 Po napisaniu NUnit sprawdzić `git diff --cached --check`.
 Dodano NUnit EditMode, oba GUID występują po razie w Assets. Kontrola diff czysta.
 Sprawdzić zakres do raportu przez `git diff --stat 630693abc HEAD`.
+Raport i logi gotowe. Unity UNVERIFIED, odbiór zbiorczy lidera.
+Komenda lidera w ramach fali po zajęciu slotu `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
