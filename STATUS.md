@@ -7972,3 +7972,7 @@ Dalej: $rid='podlaskie-123-099'; cmd /c C:\Users\matma\Documents\Claude\kamion\s
 ### podlaskie-123-099 ADR 0596
 Ingest offline, region 8 węzłów, 7 krawędzi, 0 budynków.
 Dalej: $rid='podlaskie-123-099'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-123-099-s25
+
+### podlaskie-123-099 ADR 0596
+4 kamery top_road i 3 punkty QA, uzupełniono staging po błędzie lod_policy.
+Dalej: $rid='podlaskie-123-099'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-123-099-s25
