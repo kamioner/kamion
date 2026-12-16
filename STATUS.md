@@ -7945,3 +7945,7 @@ Dalej — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-097-078 -CacheRoot C
 ## podlaskie-097-078 ADR 0591
 WFS 8/8, staging prywatny 12/12 SHA256.
 Dalej — & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-097-078
+
+## podlaskie-097-078 ADR 0591
+build_region offline OK, pin NMT 2025.
+Dalej — Get-Content Data/Regions/podlaskie-097-078/roads.graph.json -First 20
