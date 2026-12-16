@@ -1,0 +1,8 @@
+WORKING_VALUE now=100 (ID, deadline, travel)=(A, 114, 15), (B, 115, 15), (C, 130, 15)
+Find D->B: A, B, C
+Slack: (A, -1), (B, 0), (C, 15) urgent=(B, 0)
+PASS deadline boundary, locked X
+PASS unchanged inputs
+PASS empty route
+PASS midnight, ordinal, tie, locked X with timing
+PASS all late
