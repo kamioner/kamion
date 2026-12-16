@@ -7953,3 +7953,7 @@ Dalej — `Get-Content Data/Regions/podlaskie-118-098/roads.graph.json`
 ### ADR 0571 · podlaskie-118-098
 DK65 W–E, trzy skrzyżowania, 8 kamer, sześć przecięć szwów.
 Dalej — `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-118-098-s25`
+
+### ADR 0571 · podlaskie-118-098
+ADR 0571, pomiary szwów i ograniczenia OSM, oczekiwanie w kolejce heavy.
+Dalej — `pwsh scripts/unity-slot.ps1 -Status -Pool heavy`
