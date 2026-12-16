@@ -7864,3 +7864,6 @@ Następny krok lidera — `Get-Content artifacts/codex-game-triage27-s25/zadania
 
 B-726 · Przed zmianą brak modułu i testu. Dodano automat z osobnym powodem pauzy i Stop FFB.
 Następny krok: Get-Content game/Assets/_Project/Input/Wave27ReconnectGate.cs
+
+B-726 · 3 testy syntetyczne. Budżety: 77 passed in 182.51s (0:03:02)
+Następny krok: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
