@@ -8042,3 +8042,6 @@ Następnie Get-Content artifacts/tile-podlaskie-077-126-s25/slot.log -Tail 1
 
 ### podlaskie-077-126 ADR 0636 — Przebieg generatora świata i kontrola DW665
 Następnie wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+### podlaskie-077-126 ADR 0636 — 75 testów OK 2 pominięte KRTG w dowodach
+Następnie wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-077-126,podlaskie-076-126
