@@ -7890,3 +7890,5 @@ B-808 — Wave16CompanyProfileTests i Wave26B706Tests nie łączą kolizji ID ku
 Następny krok: Get-Content game/Assets/_Project/Gameplay/DeliveryLedger.cs
 B-808 — Store wiąże profil z kursem przy przyjęciu. Próba kontrolna i chroniona używają tej samej księgi.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g28-b808-s25 (po sprawdzeniu PHONE_RUN)
+B-808 — 77 testów budżetowych przeszło w 142,89 s.
+Następny krok po PHONE_RUN i rezerwacji heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
