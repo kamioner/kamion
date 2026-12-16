@@ -8038,3 +8038,6 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
 
 ## codex-odbior-g28-g31-s25 — EditMode bez GPU 2393 PASS, 7 FAIL, 4 nierozstrzygnięte, 252 pominięte
 Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Pc -Tier High -Lighting clear
+
+## codex-odbior-g28-g31-s25 — DrivingLab przed, 118 PNG bez ciągnika
+Następny krok: & "C:/Program Files/Unity/Hub/Editor/6000.3.28f1/Editor/Unity.exe" -batchmode -quit -projectPath "$pwd/game" -buildTarget Win64 -executeMethod Game.Editor.Setup.TruckAssetBuilder.BuildBatch
