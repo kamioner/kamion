@@ -7988,3 +7988,7 @@ Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/
 ## podlaskie-103-077 ADR 0599
 Region 55 węzłów, 54 krawędzie, 191 budynków
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-103-077
+
+## podlaskie-103-077 ADR 0599
+DK66 S-W 17 i W-S 15 węzłów, 5 pól QA
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-077-s25
