@@ -7988,3 +7988,5 @@ Następny krok — `git diff --check a2ff3f385 HEAD`
 ## codex-game-triage31-s25 — odbiór
 11 kart, 43 rozłączne ścieżki po ograniczeniu B-904, GIS 77/77. Raport i dowody skopiowane do artifacts/codex-game-triage31-s25.
 Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
+B-902 | 14bedd13a: makieta B801, kontrola bez kursu, WORKING_VALUE. Brak osobnego receiverId w DeliveryFlow.
+Dalej po PHONE_RUN i slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter B902Tests
