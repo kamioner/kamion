@@ -7991,3 +7991,6 @@ Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
 
 podlaskie-088-114 ADR 0618 — Brak cache prep4, 7 rastrów do odtworzenia z manifestów
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-114 -CacheRoot artifacts/tile-podlaskie-088-114-s25/cache -DetachDerived
+
+podlaskie-088-114 ADR 0618 — Prywatny staging i SHA gotowe
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-088-114
