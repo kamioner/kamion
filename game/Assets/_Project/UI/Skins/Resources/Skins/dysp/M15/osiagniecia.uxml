@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m15">
+        <ui:Label class="title" text="Osiągnięcia" />
+        <ui:Label class="caption" text="Opłacone dostawy" />
+        <ui:ScrollView mode="Vertical">
+            <ui:Label name="data-cele" class="value" enable-rich-text="false" />
+        </ui:ScrollView>
+        <ui:Label class="caption" text="Postęp" />
+        <ui:Label name="data-stan" class="total" enable-rich-text="false" />
+        <ui:Label name="message" enable-rich-text="false" />
+        <ui:Button name="action-filtruj" text="Tylko ukończone" />
+        <ui:Button name="back" text="Wróć" />
+    </ui:VisualElement>
+</ui:UXML>

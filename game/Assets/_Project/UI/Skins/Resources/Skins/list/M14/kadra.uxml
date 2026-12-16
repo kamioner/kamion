@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m14">
+        <ui:Label class="heading" text="Kadra" />
+        <ui:Label class="caption" text="Kandydat" />
+        <ui:Label class="value" name="data-kandydat" enable-rich-text="false" />
+        <ui:Label class="caption" text="Stawka" />
+        <ui:Label class="value" name="data-stawka" enable-rich-text="false" />
+        <ui:Label name="message" />
+        <ui:VisualElement class="buttons">
+            <ui:Button name="back" text="Wróć" />
+            <ui:Button class="primary" name="action-zatrudnij" text="Zatrudnij" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

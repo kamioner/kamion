@@ -154,6 +154,23 @@ def test_seam_graph_json_preserves_csv(tmp_path, broken):
     assert output.read_bytes() == previous
 
 
+@pytest.mark.parametrize("key, other", [("nodes", "edges"), ("edges", "nodes")])
+@pytest.mark.parametrize("first, last", [("null", "[]"), ("[]", "null")])
+def test_duplicate_graph_key_preserves_csv(tmp_path, key, other, first, last):
+    export = runpy.run_path(str(ROOT / "scripts/export-bialystok-seams.py"))
+    export["seams"].__globals__["ROOT"] = tmp_path
+    rid = "bialystok-bagnowka"
+    graph = tmp_path / "Data/Regions" / rid / "roads.graph.json"
+    graph.parent.mkdir(parents=True)
+    graph.write_text(f'{{"{key}": {first}, "{other}": [], "{key}": {last}}}', encoding="utf-8")
+    output = tmp_path / "seams.csv"
+    output.write_bytes(b"previous")
+    with pytest.raises(ValueError, match=f"duplicate JSON key '{key}'") as error:
+        export["export_csv"](json.loads(CITY.read_bytes()), output)
+    assert rid in str(error.value) and str(graph) in str(error.value)
+    assert output.read_bytes() == b"previous"
+
+
 def test_seam_export_csv(tmp_path):
     export = runpy.run_path(str(ROOT / "scripts/export-bialystok-seams.py"))
     plan = json.loads(CITY.read_bytes())
@@ -232,6 +249,29 @@ def test_city_duplicate_plan_candidate(city_menu):
         sync(cat, variant, [])
     assert cat == dict(regions=[], candidates=[])
     assert variant == dict(regions=[], candidates=[rid, rid])
+
+
+@pytest.mark.parametrize("header,rows,missing", [
+    ("stage,id,label", "0,bialystok-bagnowka,A\n", "description"),
+    ("description", "", "id, stage, label"),
+])
+def test_city_menu_missing_columns(city_menu, header, rows, missing):
+    rid = "bialystok-bagnowka"
+    sync = city_menu(rows, header=header)
+    cat = dict(regions=[], candidates=[{"id": rid}])
+    variant = dict(regions=[], candidates=[rid])
+    with pytest.raises(SystemExit, match=rf"menu\.csv: missing columns: {missing}$"):
+        sync(cat, variant, [])
+    assert cat == dict(regions=[], candidates=[{"id": rid}])
+    assert variant == dict(regions=[], candidates=[rid])
+
+
+def test_city_menu_reordered_columns(city_menu):
+    rid = "bialystok-bagnowka"
+    sync = city_menu(f"Opis,A,{rid},0\n", header="description,label,id,stage")
+    cat = dict(regions=[], candidates=[])
+    sync(cat, dict(regions=[], candidates=[rid]), [])
+    assert cat["candidates"][0]["description"] == "Opis"
 
 
 def test_city_menu_missing_row(city_menu):

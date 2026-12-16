@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0476 WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dk16-s",
+      "pos_en": [
+        673.126,
+        -964.828
+      ],
+      "heading_deg": 206,
+      "eye_m": 2.5,
+      "pitch_deg": 0,
+      "fov_deg": 60,
+      "note": "Szew S"
+    },
+    {
+      "id": "dk16-rondo",
+      "pos_en": [
+        777.876,
+        -759.724
+      ],
+      "heading_deg": 29,
+      "eye_m": 2.5,
+      "pitch_deg": 0,
+      "fov_deg": 60,
+      "note": "Wjazd od S"
+    },
+    {
+      "id": "dk16-e",
+      "pos_en": [
+        923.228,
+        -535.995
+      ],
+      "heading_deg": 34,
+      "eye_m": 2.5,
+      "pitch_deg": 0,
+      "fov_deg": 60,
+      "note": "Szew E"
+    },
+    {
+      "id": "dk16-most",
+      "pos_en": [
+        860.966,
+        -627.382
+      ],
+      "heading_deg": 34,
+      "eye_m": 2.5,
+      "pitch_deg": 0,
+      "fov_deg": 60,
+      "note": "29 Listopada, most 51763092 i przystanki"
+    }
+  ]
+}

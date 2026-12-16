@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m17">
+        <ui:Label class="heading" text="Rejestr kontrahenta" />
+        <ui:VisualElement class="field">
+            <ui:Label class="caption" text="Oddział" />
+            <ui:Label class="value" name="data-oddzialy" enable-rich-text="false" />
+        </ui:VisualElement>
+        <ui:VisualElement class="field">
+            <ui:Label class="caption" text="Daty wizyt" />
+            <ui:ScrollView class="history grow" horizontal-scroller-visibility="Hidden">
+                <ui:Label class="value" name="data-daty-wizyt" enable-rich-text="false" />
+            </ui:ScrollView>
+        </ui:VisualElement>
+        <ui:Button name="action-filtruj" text="Filtruj" />
+        <ui:Button name="action-pokaz-powrot" text="Pokaż powrót" class="primary" />
+    </ui:VisualElement>
+</ui:UXML>

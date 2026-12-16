@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m13 dialog">
+        <ui:Label class="title" text="Potwierdzenie" />
+        <ui:Label name="data-skutek" enable-rich-text="false" />
+        <ui:Label name="data-wybor" enable-rich-text="false" />
+        <ui:Button name="action-anuluj" text="Anuluj" class="primary" />
+        <ui:Button name="action-potwierdz" text="Potwierdź" />
+    </ui:VisualElement>
+</ui:UXML>

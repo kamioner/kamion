@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m15">
+        <ui:Label class="title" text="Salon" />
+        <ui:Label class="caption" text="Model" />
+        <ui:ScrollView mode="Vertical">
+            <ui:Label name="data-model" class="value" enable-rich-text="false" />
+        </ui:ScrollView>
+        <ui:Label class="caption" text="Cena" />
+        <ui:Label name="data-cena" class="total" enable-rich-text="false" />
+        <ui:Image name="photo" />
+        <ui:Label name="message" enable-rich-text="false" />
+        <ui:Button name="action-porownaj" text="Porównaj" />
+        <ui:Button name="back" text="Wróć" />
+    </ui:VisualElement>
+</ui:UXML>

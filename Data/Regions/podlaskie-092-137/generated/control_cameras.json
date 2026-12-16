@@ -1,0 +1,293 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0126",
+   "look_at": [
+    727.787,
+    -857.684,
+    125.22
+   ],
+   "note": "driver eye 2.5 m, control route s = 126 m of 757 m (Karola Brzostowskiego)",
+   "pos": [
+    702.09,
+    -911.931,
+    127.374
+   ],
+   "route_s_m": 126.167,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0379",
+   "look_at": [
+    856.545,
+    -654.541,
+    125.539
+   ],
+   "note": "driver eye 2.5 m, control route s = 379 m of 757 m (Karola Brzostowskiego)",
+   "pos": [
+    825.346,
+    -694.776,
+    126.519
+   ],
+   "route_s_m": 378.5,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0631",
+   "look_at": [
+    986.949,
+    -441.427,
+    124.916
+   ],
+   "note": "driver eye 2.5 m, control route s = 631 m of 757 m (29 Listopada)",
+   "pos": [
+    954.915,
+    -492.2,
+    127.197
+   ],
+   "route_s_m": 630.834,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_01_above",
+   "look_at": [
+    834.776,
+    -665.379,
+    124.651
+   ],
+   "note": "roundabout from ~40 m: Rondo Marconiego",
+   "pos": [
+    904.776,
+    -585.379,
+    166.651
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_02_above",
+   "look_at": [
+    -594.315,
+    787.748,
+    125.072
+   ],
+   "note": "roundabout from ~40 m: Rondo Tuusula",
+   "pos": [
+    -524.315,
+    867.748,
+    167.072
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_03_above",
+   "look_at": [
+    -815.118,
+    0.212,
+    125.579
+   ],
+   "note": "roundabout from ~40 m: ring_c:w1154254598:1893239633-846109858",
+   "pos": [
+    -745.118,
+    80.212,
+    167.579
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_04_above",
+   "look_at": [
+    -811.144,
+    3.731,
+    125.631
+   ],
+   "note": "roundabout from ~40 m: ring_c:w1224390994:846109858-1893239642",
+   "pos": [
+    -741.144,
+    83.731,
+    167.631
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_05_above",
+   "look_at": [
+    -823.135,
+    14.494,
+    125.56
+   ],
+   "note": "roundabout from ~40 m: ring_c:w1224390995:1893239662-659666392",
+   "pos": [
+    -753.135,
+    94.494,
+    167.56
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_06_above",
+   "look_at": [
+    600.013,
+    -291.596,
+    124.749
+   ],
+   "note": "roundabout from ~40 m: ring_c:w245948554:9800023080-9800023082",
+   "pos": [
+    670.013,
+    -211.596,
+    166.749
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dk16-s",
+   "look_at": [
+    629.289,
+    -1054.707,
+    128.036
+   ],
+   "note": "place camera: Szew S",
+   "pos": [
+    673.126,
+    -964.828,
+    128.036
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dk16-rondo",
+   "look_at": [
+    826.357,
+    -672.262,
+    125.669
+   ],
+   "note": "place camera: Wjazd od S",
+   "pos": [
+    777.876,
+    -759.724,
+    125.669
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dk16-e",
+   "look_at": [
+    979.147,
+    -453.091,
+    127.123
+   ],
+   "note": "place camera: Szew E",
+   "pos": [
+    923.228,
+    -535.995,
+    127.123
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dk16-most",
+   "look_at": [
+    916.885,
+    -544.478,
+    126.892
+   ],
+   "note": "place camera: 29 Listopada, most 51763092 i przystanki",
+   "pos": [
+    860.966,
+    -627.382,
+    126.892
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 274.019,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    -654.854,
+    129.582
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -991.441,
+    -674.447,
+    129.738
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    -386.607,
+    125.49
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    1002.722,
+    -418.091,
+    125.629
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    644.155,
+    -1023.0,
+    128.25
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    660.992,
+    -989.934,
+    127.872
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    -427.948,
+    1023.0,
+    125.333
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -411.349,
+    989.817,
+    125.525
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-092-137",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

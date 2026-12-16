@@ -22,7 +22,13 @@ Set-Location '$wt'
 Get-ChildItem '$R\artifacts\locks\heavy-slots' -Filter '$Name*.slot' -EA SilentlyContinue | Remove-Item -Force
 "@ | Set-Content $runner -Encoding utf8
 } elseif ($Tool -eq 'codex') {
+# Konto Codex: artifacts/lead-s25/codex-home.txt (np. C:\Users\matma\.codex-2 = drugie konto); brak pliku = domyślne ~/.codex
+$codexHome = ''; $chf = Join-Path $R 'artifacts\lead-s25\codex-home.txt'
+if (Test-Path $chf) { $codexHome = (Get-Content $chf -TotalCount 1).Trim() }
+$chLine = if ($codexHome) { "`$env:CODEX_HOME = '$codexHome'" } else { '' }
+Set-Content (Join-Path $o 'codex-home.txt') ($(if ($codexHome) { $codexHome } else { 'default' }))
 @"
+$chLine
 Set-Location '$wt'
 Get-Content '$o\prompt.full.md' -Raw | codex exec --skip-git-repo-check -m $Model -c service_tier=fast --dangerously-bypass-approvals-and-sandbox -C '$wt' - *> '$o\cli.log'
 "exit=`$LASTEXITCODE `$(Get-Date -Format s)" | Out-File '$o\cli.status'

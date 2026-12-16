@@ -17,3 +17,9 @@ Po stagingu sprawdzić w orto promieniste wloty placu Jagiellońskiego, drzewa w
 ## Kontrola po wznowieniu
 
 Na c1e04cd0b karta 142 pozostaje w blocked81-160.csv. CheckOnly zwraca „No approved coverage”. Węzły wszystkich 15 ways z obu wariantów i próbek DW676 są obecne w PBF. Filtr nodes.py nie wykrył na nich ani na ways jawnych tagów ograniczeń HGV, gabarytów, barier lub budowy. Kierunkowość ronda wynika także z junction=roundabout. Wynik dotyczy wyłącznie wyciągu podlaskie-261108. Do czasu decyzji o masce i wlocie W–S pozostaje wariantem roboczym.
+
+## Kontrola karty 142 na c39f0b5f9
+
+Plan DW676 1615,2 m zgadza się z sumą siedmiu odcinków secondary i residential po zaokrągleniu do 0,1 m. Wszystkie ref=676 dają 2264,62 m. Różnicę wyjaśniają dwa track (121121308 – 430,90 m i 509622982 – 218,49 m, audit.log). Długość z planu nie potwierdza dostępności tranzytu na północ.
+
+W blocked81-160.csv wpisano 4/4 arkusze obu warstw, 0 braków na 4 464 769 węzłów NMT i 67 108 864 piksele orto. Są to pomiary prep3. Kontrola CheckOnly wciąż odrzuca ID przed weryfikacją lokalnych plików. sources.authored.json zachowuje blokadę PRG. Nie zmieniono zasięgu OSM.
