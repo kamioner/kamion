@@ -15,4 +15,11 @@ void Check(Receipt[] input, decimal price, decimal historical, params decimal[] 
     var snapshot = new FuelLedger.Snapshot(input.ToList());
     if (snapshot.TotalCost != historical) throw new Exception("TotalCost");
     Console.WriteLine($"[{string.Join(", ", input.Select(r => $"{r.Litres}L x {r.PricePerLitre}={r.Cost}"))}] ref={price} TotalCost={snapshot.TotalCost}");
+    var original = input.ToArray();
+    var report = FuelPriceVariance.Calculate(input, price);
+    if (!input.SequenceEqual(original) || !report.Rows.Select(r => r.Receipt).SequenceEqual(original)
+        || !report.Rows.Select(r => r.Difference).SequenceEqual(expected)
+        || report.TotalDifference != expected.Sum() || input.Sum(r => r.Cost) != historical)
+        throw new Exception("Variance or input changed");
+    Console.WriteLine($"PASS [{string.Join(" | ", report.Rows.Select(r => r.Difference))}] total={report.TotalDifference}");
 }
