@@ -111,4 +111,3 @@ Numer fali zgodny ze zleceniem, identyfikatory kart g27 odróżniają ją od his
 1. Najpierw B-802, 803 i 815. Zachować ślad kontrolny bez wymuszenia prefetchu. Potem B-801 i powtórka przy identycznym harmonogramie odczytów.
 2. B-804–806 i 814 sprawdzić na tym samym planie z powtórzonym Białymstokiem. B-807–808 dołączyć przed próbą płatnego kursu. B-809 pozostaje na makiecie.
 3. B-810–813 odebrać na torze F. Następnie lider w playerze porównuje z C oba cele s8 i tykocin z `-stream 1 -autopilot route -speed 80 -nav_log 1` według raportu P1. Oddzielić zimny i ciepły odczyt oraz obciążenie równoległe. Zanotować wersję, p95/p99 klatki, pamięć, odczyty procesu, aktywację i zapas Ready. Osobno przejechać pełną pętlę z zapisem i bez. Zatrzymanie na niegotowej drodze, utrata podłoża, zła wizyta lub podwójna wypłata blokują odbiór. Progi wydajności według docs/03 pozostają WORKING_VALUE.
-
