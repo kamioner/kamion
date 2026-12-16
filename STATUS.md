@@ -7986,3 +7986,6 @@ Następnie po SHA: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wg
 
 podlaskie-094-077 · 12/12 SHA, build_region offline OK po uzupełnieniu Data/Overrides.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-094-077-s25
+
+podlaskie-094-077 · ADR 0603, orto 8192² pełne, 6 domów i 12 gospodarczych BDOT + 2 OSM. Kolejka heavy.
+Po przydziale: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-094-077-s25/artifacts/tile-podlaskie-094-077-s25/stage/tools/worldgen/roads/build_world.py' --region podlaskie-094-077 --check-route
