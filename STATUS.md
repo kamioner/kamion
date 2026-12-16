@@ -7942,3 +7942,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-10
 
 podlaskie-106-099 — świat DK65 i eksport
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-106-099
+
+podlaskie-106-099 — QA 0 kolizji, 1 próbka bez powierzchni, budżety 75 OK 2 skip
+Dalej: Get-Content artifacts/tile-podlaskie-106-099-s25/route_obstacles.json
