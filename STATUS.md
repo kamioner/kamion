@@ -7940,3 +7940,6 @@ Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game
 
 ## tile-podlaskie-079-102-s25 • ADR 0582, prywatne wejścia i SHA zweryfikowane
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-079-102
+
+## tile-podlaskie-079-102-s25 • build_region offline OK
+Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-079-102-s25
