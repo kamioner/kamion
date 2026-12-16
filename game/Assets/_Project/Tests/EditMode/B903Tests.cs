@@ -18,15 +18,26 @@ namespace Game.Tests
         // ADR 0273: one immutable catalogue snapshot per streamer. Revision IDs are WORKING_VALUE.
         sealed class Pack : ITileSceneSource
         {
-            public readonly HashSet<(string, string, string)> Catalog = new HashSet<(string, string, string)>();
-            public string Revision;
+            readonly HashSet<(string, string, string)> catalog = new HashSet<(string, string, string)>
+            {
+                (Road, "High", "r1"), (Road, "Low", "r1"), (Road, "High", "r2"),
+                ("start", "Low", "r2")
+            };
+            (string, string, string) acquired;
+            public Pack(string revision, bool lowR2Installed)
+            {
+                Revision = revision;
+                if (lowR2Installed) catalog.Add((Road, "Low", "r2"));
+            }
+            readonly string Revision;
             public Action<bool> Complete;
             public int Requests, Releases;
-            public bool IsAvailable(string region, string tier) => Catalog.Contains((region, tier, Revision));
+            public bool IsAvailable(string region, string tier) => catalog.Contains((region, tier, Revision));
             public bool FromPack(string region, string tier) => true;
             public IEnumerator Acquire(string region, string tier, Action<bool> done)
             {
                 Assert.IsTrue(IsAvailable(region, tier));
+                acquired = (region, tier, Revision);
                 Requests++;
                 Complete = done;
                 yield break;
@@ -34,7 +45,9 @@ namespace Game.Tests
             public void Release(string region, string tier)
             {
                 Assert.IsTrue(IsAvailable(region, tier));
-                Assert.Less(++Releases, Requests + 1);
+                Assert.AreEqual(acquired, (region, tier, Revision));
+                Releases++;
+                Assert.LessOrEqual(Releases, Requests);
             }
         }
 
@@ -43,15 +56,14 @@ namespace Game.Tests
             readonly GameObject host = new GameObject("B903");
             readonly WorldStreamer streamer;
             readonly object tile;
-            public readonly Pack Source = new Pack();
+            public readonly Pack Source;
             public readonly BoxCollider Surface;
             public readonly string Scene;
             public bool Missing => streamer.Policy.IsUnavailable(1);
 
             public Visit(string tier, string revision, bool installed = true)
             {
-                Source.Revision = revision;
-                if (installed) Source.Catalog.Add((Road, tier, revision));
+                Source = new Pack(revision, installed);
                 var root = host.AddComponent<WorldRegionRoot>();
                 root.regionId = "start";
                 streamer = host.AddComponent<WorldStreamer>();
@@ -110,7 +122,7 @@ namespace Game.Tests
             using var next = new Visit(tier, revision);
             int ms = 0;
             void Trace(string phase) => TestContext.WriteLine(
-                $"{ms}ms {phase} {Road} High/r1 -> {tier}/{revision} scene={next.Scene} " +
+                $"{ms}ms {phase} {Road} High/r1 -> {tier}/{revision} scene={(phase == "High" ? first.Scene : next.Scene)} " +
                 $"requests={first.Source.Requests},{pending.Source.Requests},{next.Source.Requests} " +
                 $"releases={first.Source.Releases},{pending.Source.Releases},{next.Source.Releases} " +
                 $"colliders={first.Surface.enabled},{pending.Surface.enabled},{next.Surface.enabled}");
@@ -135,6 +147,7 @@ namespace Game.Tests
             Trace("Tykocin active");
             Assert.AreEqual(tier == "Low" ? "World_bialystok-maczka_Tile" : first.Scene, next.Scene);
             Assert.AreEqual(1, next.Source.Requests);
+            Assert.AreEqual(0, pending.Source.Releases);
             ms = 120773;
             pending.Source.Complete(true);
             Assert.IsFalse(late.MoveNext(), "retired request must never start loading a scene");
@@ -154,7 +167,10 @@ namespace Game.Tests
         public void MissingLowIsUnavailableBeforeAcquire()
         {
             using var visit = new Visit("Low", "r2", false);
+            Assert.IsTrue(visit.Source.IsAvailable(Road, "High"));
+            Assert.IsTrue(visit.Source.IsAvailable("start", "Low"));
             Assert.IsTrue(visit.Missing);
+            TestContext.WriteLine("bialystok-maczka Low/r2 missing before Acquire");
             Assert.AreEqual(0, visit.Source.Requests);
         }
     }

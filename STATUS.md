@@ -8035,3 +8035,6 @@ Następny krok lidera — `git diff --stat 25e300746 codex-game-triage32-s25`.
 
 B-903 | 8d4fe8073, makieta EditMode, cztery pary wariant/rewizja i brak Low. P1 jako czas symulowany.
 Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g32-b903-s25
+
+B-903 | Baza 5/5, GIS 77/77. Rozszerzony katalog rozróżnia brak Low/r2 przy obecnym Low/r1 i High/r2. Runtime bez zmian.
+Dalej po PHONE_RUN i heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
