@@ -7939,33 +7939,35 @@ B-812 po zmianie 12/12, GIS 77/77. Pełny PlayMode 630/707 zielonych, 32 błędy
 Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game/Assets/_Project/Tests/PlayMode
 
 ## podlaskie-098-078 · ADR 0590 · Brak cache prep4 pod podaną ścieżką. Odtworzenie z manifestów WFS w prywatnym katalogu.
-Następnie 
+Następnie
     pwsh scripts/stage-podlasie.ps1 -Region podlaskie-098-078 -DetachDerived -CacheRoot artifacts/podlaskie-098-078-input
 
 ## podlaskie-098-078 · ADR 0590 · WFS 8/8, staging 12/12 SHA, prywatne wejścia
-Następnie 
+Następnie
     cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-098-078
 
 ## podlaskie-098-078 · ADR 0590 · Region z indeksu offline, pin NMT 2025
-Następnie 
+Następnie
     Get-Content Data/Regions/podlaskie-098-078/roads.graph.json
 
 ## podlaskie-098-078 · ADR 0590 · DK66 i cztery punkty QA
-Następnie 
+Następnie
     cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-098-078 --check-route
 
 ## podlaskie-098-078 · ADR 0590 · Oba kierunki OK, świat i eksport 1034 punktów
-Następnie 
+Następnie
     cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-098-078
 
 ## podlaskie-098-078 · ADR 0590 · QA bez kolizji, próbka 0,328 m za W. Cztery kamery top_road
-Następnie 
+Następnie
     cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-098-078 --context --refresh-restrictions
 
 ## podlaskie-098-078 · ADR 0590 · Finalny świat top_road, 75 testów OK, 2 pominięte
-Następnie 
+Następnie
     Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-098-078-s25/detail2.log
 
 ## podlaskie-098-078 · ADR 0590 · ADR 0590, szwy W/E i SHA magazynu sprawdzone. Oczekuje Win64
-Następnie 
+Następnie
     Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-098-078-s25/WYNIKI.md
+Kontrola końcowa i raport. Następnie
+    git diff --check 02ea60341 HEAD
