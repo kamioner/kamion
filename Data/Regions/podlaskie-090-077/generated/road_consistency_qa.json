@@ -1,0 +1,170 @@
+{
+ "by_kind": {
+  "arrow_no_exit": 2,
+  "lane_blind_end": 5
+ },
+ "cases": [
+  {
+   "chain": "c:w696419277:6539984628-6539984625",
+   "e": -229.0,
+   "junction": "j:n1150065846",
+   "kind": "arrow_no_exit",
+   "lane": 1,
+   "lat": 52.7490114,
+   "lon": 22.8136029,
+   "n": 297.73,
+   "on_route": false,
+   "osm_ways": [
+    696419279,
+    696419277
+   ],
+   "turn_lanes": "through;right",
+   "what": "right"
+  },
+  {
+   "chain": "c:w221208786:1150065846-4226488032",
+   "e": 9.02,
+   "junction": "j:n1840412209",
+   "kind": "arrow_no_exit",
+   "lane": 1,
+   "lat": 52.7488984,
+   "lon": 22.8171223,
+   "n": 297.78,
+   "on_route": false,
+   "osm_ways": [
+    221208786,
+    696419283
+   ],
+   "turn_lanes": "through;right",
+   "what": "right"
+  },
+  {
+   "chain": "c:w99433096:2300388084-2302133001",
+   "dist_from_stop_m": 4.0,
+   "e": -323.94,
+   "junction": "j:n2300388084",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 52.7488428,
+   "lon": 22.8121803,
+   "n": 273.9,
+   "on_route": false,
+   "osm_ways": [
+    99433096
+   ],
+   "to_chain": "c:w99433096:1150065846-2300388084",
+   "turn_lanes": null,
+   "what": "kerb"
+  },
+  {
+   "chain": "c:w221208786:1150065846-4226488032",
+   "dist_from_stop_m": 20.1,
+   "e": 27.99,
+   "junction": "j:n1840412209",
+   "kind": "lane_blind_end",
+   "lane": 1,
+   "lanes_in": 2,
+   "lanes_out": 1,
+   "lat": 52.7490922,
+   "lon": 22.8174206,
+   "n": 320.38,
+   "on_route": false,
+   "osm_ways": [
+    221208786,
+    696419283
+   ],
+   "to_chain": "c:w173199083:1840412229-1840412220",
+   "turn_lanes": "through;right",
+   "what": "none"
+  },
+  {
+   "chain": "c:w696419281:1150071726-6539984630",
+   "dist_from_stop_m": 0.0,
+   "e": 70.04,
+   "junction": "j:n1840412210",
+   "kind": "lane_blind_end",
+   "lane": 1,
+   "lanes_in": 2,
+   "lanes_out": 1,
+   "lat": 52.7490188,
+   "lon": 22.8180378,
+   "n": 314.44,
+   "on_route": false,
+   "osm_ways": [
+    696419281,
+    699071663
+   ],
+   "to_chain": "c:w221156971:2302133040-2300388003",
+   "turn_lanes": "through",
+   "what": "verge_grass"
+  },
+  {
+   "chain": "c:w99432919:1150078883-7128930069",
+   "dist_from_stop_m": 26.2,
+   "e": 243.32,
+   "junction": "j:n1150071763",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 52.7463427,
+   "lon": 22.8203728,
+   "n": 25.39,
+   "on_route": false,
+   "osm_ways": [
+    99432919
+   ],
+   "to_chain": "c:w99432587:1150071763-1150082507",
+   "turn_lanes": null,
+   "what": "verge_grass"
+  },
+  {
+   "chain": "c:w99432745:1150089247-1150090735",
+   "dist_from_stop_m": 9.1,
+   "e": 856.89,
+   "junction": "j:n1150090735",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 52.7472583,
+   "lon": 22.8295508,
+   "n": 160.09,
+   "on_route": false,
+   "osm_ways": [
+    99432745
+   ],
+   "to_chain": "c:w99432745:1150090735-1150059756",
+   "turn_lanes": null,
+   "what": "kerb"
+  }
+ ],
+ "count": 7,
+ "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
+ "on_route": {},
+ "params": {
+  "dz_m": 0.8,
+  "kerb_ring_m": 0.3,
+  "lane_inset_m": 0.45,
+  "outbound_end_margin_m": 1.0,
+  "outbound_probe_m": 3.0,
+  "prop_inset_m": 0.2,
+  "station_m": 2.0,
+  "through_deg": 35.0
+ },
+ "region": "podlaskie-090-077",
+ "route_band_m": 30.0,
+ "route_segments_s_m": null,
+ "schema": "truck-sim-pl/road-consistency-qa/1",
+ "stats": {
+  "approach_lanes": 144,
+  "kerb_tris": 36346,
+  "lane_samples": 39930,
+  "lane_samples_beyond_tile": 36,
+  "lane_samples_in_taper": 27,
+  "marking_tris": 963,
+  "props_checked": 522
+ }
+}

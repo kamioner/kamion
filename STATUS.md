@@ -7982,3 +7982,4 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tool
 Build offline OK, ingest wskazał indeks. Dalej: Get-Content Data/Regions/podlaskie-090-077/roads.graph.json -First 30
 DK66 W-E 12 węzłów, 7 punktów QA. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-090-077-s25
 0611 orto i graf sprawdzone, 18 końców na szwach, 1007 budynków. Po uzyskaniu slotu: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-090-077 --context --refresh-restrictions
+0611 świat 128 GLB, eksport 2102 m, 3 relacje. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-090-077,podlaskie-091-077
