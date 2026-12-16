@@ -7895,3 +7895,5 @@ B-802 · Makieta Maczka → S8, wizyty 0 i 2, późna próbka po anulowaniu (WOR
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-802 · 77/77 GIS. Kontrola odczytuje obiekt bez dodatkowej próbki.
 Następnie po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g28-b802-s25
+B-802 · P1 5/5, GIS 77/77. EditMode 2390 zaliczonych, 189 pominiętych, 1 błąd TrailerAxleSyncTests:225. Slot zwolniony.
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g28-b802-s25\WYNIKI.md
