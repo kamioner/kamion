@@ -7953,3 +7953,5 @@ GLB przed: po 1 kolizji z krawężnikiem, 3 luki wewnętrzne na powrocie. Próba
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-111-116-s25
 GLB po: 0 kontaktów S–E i E–S, po dołączeniu 111-115 i 112-116 także 0 braków nawierzchni. 14 dróg, 0 FAIL, 5 przejść. 75 passed, 2 skipped. Odświeżono far_field po eksporcie.
 Następnie: Get-FileHash 'artifacts/podlaskie-111-116/cache/Data/raw/derived/podlaskie-111-116/world/chunk_0_0.glb'
+Magazyn 264 pliki, 504559512 B, zgodność SHA kopii. ADR 0575. Odbiór Win64 oczekuje na lidera.
+Następnie: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-111-116-s25/WYNIKI.md'
