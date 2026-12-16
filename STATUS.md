@@ -7828,3 +7828,6 @@ Następny krok: Get-Content game/Assets/_Project/UI/Skins/Modules/M16/M16Model.c
 
 B-624 — dodano 3 próby PlayMode, po 2 przebudowy i 1 oczekiwany zapis 123,45 PLN (WORKING_VALUE).
 Następny krok po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g25-wpis-s25
+
+B-624 — 3/3 PlayMode, GIS 77/77, Boot High 8/8 par identycznych. Pełny PlayMode 36 błędów poza B-624. Raport i XML w artifacts/codex-g25-wpis-s25 oraz artifacts/g25-wpis-s25.
+Następny krok lidera: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g25-wpis-s25\failed.txt
