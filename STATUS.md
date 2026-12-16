@@ -7926,3 +7926,6 @@ Następny krok → cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 
 Fala 30 · GIS 77/77. Po sprawdzeniu KTL-18 zamiana B-817 na B-842. 10 kart, 36 różnych ścieżek.
 Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/WYNIKI.md
+
+B-828 baza 428a939c4, Add-Type, WORKING_VALUE 30 l. Marża 304,70 → 283,10 PLN. Brak łącznego testu kwitu i marży.
+Następnie: Get-Content game/Assets/_Project/Gameplay/FuelLedger.cs
