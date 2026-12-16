@@ -7895,3 +7895,6 @@ Dalej: Get-Content game/Assets/_Project/World/Runtime/Streaming/LoadCommitments.
 
 B-806 WIP. Cztery przypadki EditMode, odczyt wyłącznie z tymczasowej makiety profilu.
 Dalej: pwsh scripts/unity-slot.ps1 -Status
+
+B-806 WIP. B806 4/4, regresja 36/36, GIS 77/77. EditMode 2393 PASS, 189 pominiętych, 1 FAIL TrailerAxleSyncTests. Slot zwolniony.
+Dalej: git show --stat 2299d645a
