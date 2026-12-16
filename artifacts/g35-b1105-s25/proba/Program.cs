@@ -17,3 +17,8 @@ static void Check(string name, IEnumerable<DeliveryAfterGap> rows, string expect
     Console.WriteLine($"{name} [id/gap] = [{actual}]");
     if (actual != expected) throw new Exception(name);
 }
+
+Check("longest", LongestBreakReturn.Find(report), "3/3,1/3");
+Check("empty", LongestBreakReturn.Find(empty), "");
+Check("later maximum and duplicate", LongestBreakReturn.Find(new[] { report[1], report[2], report[2], report[0] }), "1/3,3/3");
+Console.WriteLine("PASS");
