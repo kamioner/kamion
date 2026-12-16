@@ -8041,3 +8041,6 @@ Dalej: Import-Csv artifacts/g32-b933-s25/przed.csv | Select-Object -Last 100
 
 B-933 | Okno powrotu 240 s WORKING_VALUE, zachowany prog 1e-9 m i krok 0,01 s.
 Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g32-b933-s25
+
+B-933 | PASS 5,65e-11 m, GIS 77/77. EditMode 2467 OK, 189 pominietych, 1 blad cieni naczepy jak na bazie. 8 PNG bez ciagnika.
+Dalej dla lidera: git diff 8d4fe8073..codex-g32-b933-s25 -- game/Assets/_Project/Tests/EditMode/B933Tests.cs
