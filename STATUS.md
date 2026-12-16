@@ -7943,3 +7943,6 @@ Następnie `wgpy.cmd tools/worldgen/ingest.py --region podlaskie-120-099`
 
 ## podlaskie-120-099 ADR 0578 — region offline OK
 Następnie `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-120-099 --check-route`
+
+## podlaskie-120-099 ADR 0578 — DK65 oba kierunki OK i kamery
+Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-120-099-s25`
