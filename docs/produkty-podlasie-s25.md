@@ -17,3 +17,7 @@ Wybierz katalog z kolumny „Katalog manifestu” w artifacts/codex-podlasie-pro
 W tej rundzie stage zachowuje nazwy prywatnych katalogów autora. Dla 080-087 i 104-098 katalogi derived oraz generated leżą obok siebie w stage/tile-<kafel>-s25. Dla 115-094 wybierz manifest z rebuild wskazany w manifests. Przy wielu kopiach wybierz zestaw zgodny ze wszystkimi sumami świata. Z routes użyj pliku nazwanego dokładnie <kafel>_route.bytes. Nie importuj materiałów sąsiadów z kontroli szwów.
 
 Paczki z glb równym 128 wymagają uzupełnienia i weryfikacji far_field. Przy glb równym 0 przeczytaj evidence/WYNIKI.md przed wznowieniem generacji. Do odbioru pełnego świata stosuj kroki 1–5 powyżej.
+
+## Kontrola przed odbiorem po czyszczeniu SSD
+
+Dla nowych dostaw sprawdź, czy Target z `Get-Item artifacts/produkty-podlasie/<kafel>` wskazuje na `F:\kamion-archiwum\produkty-podlasie\<kafel>`. Odczytaj commit z manifest.json w katalogu dostawy i porównaj z rewizją kafla wybraną do importu. Jeśli link jest zerwany lub rewizja się różni, wstrzymaj import. Odtworzenie game/Library przez Unity wymaga wolnego miejsca na dysku projektu. Przed importem sprawdź je przez `Get-PSDrive C,D,E`.

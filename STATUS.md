@@ -8101,3 +8101,6 @@ Dalej sprawdzenie procesów przed czyszczeniem: Get-Process Unity
 
 Usunięto dwie prywatne Library G34 i G34–35, 5343534491 B logicznych. Pierwszą próbę zapisu indeksu zablokował brak miejsca.
 Dalej: Get-PSDrive C,D,E
+
+Raport i instrukcja odbioru gotowe. Pozostałe cache w zakresie SSD mają status started.
+Lider przed kolejnym importem: Get-PSDrive C,D,E
