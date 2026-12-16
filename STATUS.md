@@ -7986,3 +7986,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jo
 
 podlaskie-114-120 — build_region 131,69 s OK
 Dalej: Get-Content Data/Regions/podlaskie-114-120/region.yaml
+
+podlaskie-114-120 — DK19 oba kierunki OK, 6 kamer i kontrola pasów
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-114-120-s25
