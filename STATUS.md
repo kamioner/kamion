@@ -7952,3 +7952,6 @@ Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.c
 
 podlaskie-081-101 • QA W i E bez FAIL i uwag, 0 przeszkód, budżety 75 OK 2 skip
 Następnie Get-FileHash Data/raw/derived/podlaskie-081-101/world/*.glb
+
+podlaskie-081-101 • ADR 0572, magazyn 261 plików 581762967 B po weryfikacji SHA
+Następnie Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-081-101-s25\WYNIKI.md
