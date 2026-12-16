@@ -8035,3 +8035,4 @@ podlaskie-078-124 ADR 0631 — Trasa W-E i E-W 19 wezlow. Dalej wgpy.cmd tools/w
 podlaskie-078-124 ADR 0631 — Swiat z ograniczeniami. Dalej wgpy.cmd scripts/export-route.py --region podlaskie-078-124
 
 podlaskie-078-124 ADR 0631 — Eksport trasy. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+podlaskie-078-124 ADR 0631 — GIS i eksport, 75 passed, 2 skipped, odbiór Win64 oczekuje. Po uzgodnieniu importu i kontroli PHONE_RUN dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-078-124-s25
