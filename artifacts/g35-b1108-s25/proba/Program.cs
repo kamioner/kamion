@@ -23,5 +23,16 @@ void Check(IReadOnlyList<Row> rows, string profile, int? visible, int? hidden)
 {
     string Names(IReadOnlyList<Row> list) => string.Join(",", list.Select(r => r.DefinitionId));
     Console.Write($"p[{Names(full)}] / {profile}[{Names(rows)}] ");
-    Console.WriteLine($"model wierszy {rows.Count}/{full.Count - rows.Count}");
+    try
+    {
+        var count = new OrphanFilterCount(filter.ProfileId, full, profile, rows);
+        if (count.Visible != visible || count.Hidden != hidden)
+            throw new Exception($"Unexpected counts {count.Visible}/{count.Hidden}");
+        Console.WriteLine($"PASS {count.Visible}/{count.Hidden}");
+    }
+    catch (ArgumentException e) when (visible == null &&
+        e.ParamName == (profile == filter.ProfileId ? "visible" : "visibleProfileId"))
+    {
+        Console.WriteLine($"PASS odrzucono ({e.ParamName})");
+    }
 }
