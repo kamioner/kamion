@@ -7917,3 +7917,6 @@ Następny krok → git diff --check
 
 B-816 · Dodano trzy przypadki EditMode z kontrolą granicy w metrach i przerwaniem po I/O.
 Następny krok → pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g29-b816-s25
+
+B-816 · GIS 77/77, B-816 3/3, High 30→60 m, Low 30→30 m. EditMode ma jeden błąd TrailerAxleSyncTests poza kartą.
+Następny krok → Get-Content artifacts/g29-b816-s25/trace.txt
