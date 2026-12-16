@@ -7982,3 +7982,6 @@ Następnie `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 
 podlaskie-095-077 • NMT 2025 bez luk, 277 budynków, graf 24 krawędzi
 Następnie `Get-Content Data/Regions/podlaskie-095-077/roads.graph.json`
+
+podlaskie-095-077 • DK66 W–E, sześć kamer i cztery punkty QA
+Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-095-077-s25`
