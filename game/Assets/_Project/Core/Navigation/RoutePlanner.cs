@@ -213,10 +213,15 @@ namespace Game.Core.Navigation
         /// </summary>
         public PlanStatus Plan(Vector2 start, float headingDeg, Vector2 goal, RoutePath path,
             Vector2? entryPortal = null, Vector2? exitPortal = null)
+            => Plan(start, headingDeg, goal, path, entryPortal, exitPortal, null);
+
+        /// <summary>Additional hard constraint on graph edge IDs, including both snapped endpoints.</summary>
+        public PlanStatus Plan(Vector2 start, float headingDeg, Vector2 goal, RoutePath path,
+            Vector2? entryPortal, Vector2? exitPortal, System.Predicate<int> edgeAvailable)
         {
             // Planned into a scratch path and copied on success: a failed re-plan keeps the current route.
             m_Scratch ??= RoutePath.For(m_G);
-            var st = PlanInto(start, headingDeg, goal, m_Scratch, entryPortal, exitPortal);
+            var st = PlanInto(start, headingDeg, goal, m_Scratch, entryPortal, exitPortal, edgeAvailable);
             LastFailedDestination = m_Scratch.Destination;
             if (st == PlanStatus.Ok) path.CopyFrom(m_Scratch);
             return st;
@@ -255,7 +260,7 @@ namespace Game.Core.Navigation
         }
 
         PlanStatus PlanInto(Vector2 start, float headingDeg, Vector2 goal, RoutePath path,
-            Vector2? entryPortal, Vector2? exitPortal)
+            Vector2? entryPortal, Vector2? exitPortal, System.Predicate<int> edgeAvailable)
         {
             var g = m_G;
             path.Clear();
@@ -285,6 +290,8 @@ namespace Game.Core.Navigation
             int ge = g.Snap(goal, SnapGoalM, out float gAlong, out Vector2 gPt, out _, truckOnly: false, mainComponentOnly: !AllowTileExit);
             if (ge < 0) ge = g.Snap(goal, SnapGoalM, out gAlong, out gPt, out _, truckOnly: false);
             if (ge < 0) return PlanStatus.GoalOffRoad;
+            if (edgeAvailable != null && (!edgeAvailable(se) || !edgeAvailable(ge)))
+                return PlanStatus.NoPath;
             bool delivery = CargoGoalIsDelivery && !exitPortal.HasValue;
             // A leg starting at the truck may finish the edge it already occupies.
             // Portal starts enter from another tile and still need a delivery on that edge.
@@ -382,6 +389,7 @@ namespace Game.Core.Navigation
                 for (int k = g.OutStart[node]; k < g.OutStart[node + 1]; k++)
                 {
                     int d = g.OutDirected[k], e = d >> 1;
+                    if (edgeAvailable != null && !edgeAvailable(e)) continue;
                     // A stale adjacency entry must not bridge disconnected subgraphs, even on the goal edge.
                     if (g.StartNode(d) != node) continue;
                     float extra;
