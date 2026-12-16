@@ -16,4 +16,11 @@ static void Check(string name, Dictionary<string, Total> clients, decimal? best,
     Console.WriteLine(name);
     foreach (var (id, row) in clients)
         Console.WriteLine($"{id} PLN={row.NetPln} s={row.DrivingSeconds} PLN/h={row.PlnPerHour?.ToString() ?? "null"}");
+    var result = new Game.Gameplay.ClientRateLeaders(clients);
+    string ids = string.Join(",", result.LeaderIds);
+    string absent = string.Join(",", result.WithoutDrivingTimeIds);
+    Console.WriteLine($"max={result.HighestPlnPerHour?.ToString() ?? "null"} leaders=[{ids}] missing=[{absent}]");
+    if (result.HighestPlnPerHour != best || ids != leaders || absent != missing)
+        throw new Exception(name);
+    Console.WriteLine("PASS");
 }
