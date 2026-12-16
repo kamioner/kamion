@@ -7865,3 +7865,5 @@ Następny krok lidera — `Get-Content artifacts/codex-game-triage27-s25/zadania
 ### B-725 · codex-g27-usb-s25
 Baza df2f7c875 zawiera da186130a. Find rozpoznaje model, CalibrationFor używa profileId. Brak rozstrzygnięcia kolizji egzemplarzy.
 Następny krok po dodaniu selektora — git diff --cached --check
+B-725 · Resolve ocenia całą listę, wstrzymuje wspólny profil i kalibrację przy kolizji.
+Następny krok po dodaniu prób — pwsh scripts/unity-slot.ps1 -Status -Pool heavy
