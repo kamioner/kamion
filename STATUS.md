@@ -8031,3 +8031,6 @@ Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/TrafficFixture.c
 
 AI-19: 3 testy PlayMode, budżety 77/77.
 Następny krok po kontroli PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-19-s25
+
+AI-19: PlayMode 3/3, pełny zestaw 646/725 (33 błędy poza kartą), slot zwolniony. Raport artifacts/codex-traffic-19-s25/WYNIKI.md.
+Następny krok lidera: git diff HEAD~3 HEAD -- game/Assets/_Project/Gameplay/Traffic/TrafficDemand.cs game/Assets/_Project/Tests/PlayMode/TrafficDemandTests.cs
