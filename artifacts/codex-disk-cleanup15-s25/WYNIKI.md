@@ -165,3 +165,4 @@ Rozmiary logiczne w bajtach. Zabezpieczone pliki poza kontrolą wersji w saved, 
 - C codex-game-triage26-s25 • 5673875324 B • kopie .meta 0
 - C codex-game-triage27-s25 • 5696536541 B • kopie .meta 0
 - C codex-ktl-jakosc-s25 • 7830785189 B • kopie .meta 0
+- C codex-traffic-10-s25 • 8006611816 B • kopie .meta 11
