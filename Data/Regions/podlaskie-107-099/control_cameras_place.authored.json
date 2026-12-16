@@ -1,0 +1,78 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108, EPSG:2180. QA framing WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "p107099_west_0",
+      "pos_en": [
+        -979.088,
+        -831.425
+      ],
+      "heading_deg": 266.42,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK65 W 106-099"
+    },
+    {
+      "id": "p107099_east_1",
+      "pos_en": [
+        979.095,
+        -706.201
+      ],
+      "heading_deg": 86.28,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK65 E 108-099"
+    },
+    {
+      "id": "p107099_south_2",
+      "pos_en": [
+        582.119,
+        -979.482
+      ],
+      "heading_deg": 188.39,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "197494063 S 107-098"
+    },
+    {
+      "id": "p107099_fork_3",
+      "pos_en": [
+        575.515,
+        -777.701
+      ],
+      "heading_deg": 352.31,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK65 / 197494063"
+    },
+    {
+      "id": "p107099_fork_4",
+      "pos_en": [
+        614.406,
+        -730.152
+      ],
+      "heading_deg": 266.04,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK65 / 197494063"
+    },
+    {
+      "id": "p107099_fork_5",
+      "pos_en": [
+        524.604,
+        -736.123
+      ],
+      "heading_deg": 86.35,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK65 / 197494063"
+    }
+  ]
+}
