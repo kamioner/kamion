@@ -8026,3 +8026,5 @@ ADR 0622 proponowany. Ponowny staging zatrzymany przez próg 40 GiB. Dowody w WY
 Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -CacheRoot artifacts/podlaskie-112-115/cache -DetachDerived
 WIP podlaskie-075-124 ADR 0635. Rejestr i indeksy 4+4 obecne, brak ASC w raw. Izolacja w artifacts/tile-podlaskie-075-124-s25/stage.
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-075-124 -CacheRoot artifacts/tile-podlaskie-075-124-s25/stage -CheckOnly
+WIP podlaskie-075-124 OSM DW665 W–N 724,87 m i punkty QA czterech szwów
+Następnie: Get-Content Data/Regions/podlaskie-075-124/route_endpoints.json
