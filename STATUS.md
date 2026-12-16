@@ -7935,3 +7935,7 @@ Następnie: Get-Content game/Assets/_Project/Tests/PlayMode/TrafficConflictTests
 
 AI-15 — test lokalnej fizyki z ziarnem 115, skręt, postój, ruszenie i cofanie. Wyniki jeszcze UNVERIFIED.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-15-s25
+
+AI-15 — PlayMode Win64 Traffic 41/41, ziarno 115, zwolnienie 25/171, hamowanie 1,260 → 1,140 → 0 m/s, odstęp 1,500 m. GIS 77/77.
+Pełna seria 629/707, 33 błędy poza Traffic, 3 nierozstrzygnięte, 42 pominięte. Heavy zwolniony. Raport artifacts/codex-traffic-15-s25/WYNIKI.md.
+Następnie: Get-Content artifacts/codex-traffic-15-s25/failures.txt
