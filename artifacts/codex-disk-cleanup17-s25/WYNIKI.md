@@ -1,4 +1,17 @@
 # Porządki 16.12.2026 • codex-disk-cleanup17-s25
+## Bilans w GB dziesiętnych (10:19:30)
+
+|Dysk|Wolne przed|Wolne po|Zmiana netto|Usunięte worktree, logicznie|
+|---|---:|---:|---:|---:|
+|C|107,931|454,134|346,204|348,678|
+|D|115,160|129,894|14,734|17,012|
+|E|222,450|180,341|-42,109|0,000|
+
+Zmiana netto obejmuje równoległe zapisy i kopie zabezpieczające. Usunięto 34 worktree i jeden katalog poza rejestrem. Git worktree prune wykonano. Gałęzie zachowano. Bez zmian gry, Unity, testów GIS i visual-qa.
+
+## Decyzje lidera
+Sprawdzić scalenie zakończonych zarejestrowanych zleceń — codex-traffic-15-s25, codex-post12-integ3-s25, codex-post12-integ4-s25, codex-g11-polskie-nazwy-s25. Po odbiorze porównać produkty-podlasie i codex-podlasie-prep2-s25 przed decyzją o retencji. Ponowić kontrolę blokady logu na E. Kopie w zachowane/ oraz ZIP Stoczni pozostają do odbioru.
+
 Wolne przed w B, kolejno C, D, E — 107930533888 115160260608 222449909760. Rozmiary logiczne, bez dowiązań. Rankingi pomijają katalogi chronione i aktywny codex-podlasie-odbior2-s25 na E (przerwany wolny odczyt). D:\kamion-archive i D:\kamion-backup nie znaleziono.
 
 ## Worktree i pozostałości według dysku
@@ -150,3 +163,124 @@ W usuniętych worktree cache wliczono do rozmiaru katalogów. Osobno usunięto w
 - tools\worldgen\roads\__pycache__ · 1101597 B
 - tools\worldgen\streetscape\__pycache__ · 2692052 B
 - tools\worldgen\terrain_mesh\__pycache__ · 67464 B
+## Niescalone gałęzie lokalne z exit=0 poza wyłączeniami i kolejkami — 120 względem main f18bae915
+- codex-b092-s25
+- codex-b092fix-s25
+- codex-b103-s25
+- codex-b106-s25
+- codex-b113-s25
+- codex-b113fix-s25
+- codex-b116-s25
+- codex-b116fix-s25
+- codex-b131-s25
+- codex-b134-s25
+- codex-b135-s25
+- codex-b135fix-s25
+- codex-b136-s25
+- codex-b136fix-s25
+- codex-b137-s25
+- codex-b137fix-s25
+- codex-b138-s25
+- codex-b139-s25
+- codex-b141-s25
+- codex-b142-s25
+- codex-b144-s25
+- codex-b146-s25
+- codex-b147-s25
+- codex-b152-s25
+- codex-b153-s25
+- codex-b154-s25
+- codex-b155-s25
+- codex-b155fix-s25
+- codex-b156-s25
+- codex-b156fix-s25
+- codex-b157-s25
+- codex-b157fix-s25
+- codex-b158-s25
+- codex-b158fix-s25
+- codex-b162-s25
+- codex-b163-s25
+- codex-b165-s25
+- codex-b165fix-s25
+- codex-b167-s25
+- codex-b168-s25
+- codex-b169-s25
+- codex-b169fix-s25
+- codex-b170-s25
+- codex-b171-s25
+- codex-b171fix-s25
+- codex-b172-s25
+- codex-b173-s25
+- codex-b174-s25
+- codex-b175-s25
+- codex-b176-s25
+- codex-b177-s25
+- codex-b181-s25
+- codex-b186-s25
+- codex-b188-s25
+- codex-b189-s25
+- codex-b189fix-s25
+- codex-b190-s25
+- codex-b191-s25
+- codex-b192-s25
+- codex-b193-s25
+- codex-b194-s25
+- codex-b195-s25
+- codex-b195fix-s25
+- codex-b196-s25
+- codex-b197-s25
+- codex-b198-s25
+- codex-b199-s25
+- codex-b199fix-s25
+- codex-b200-s25
+- codex-b201-s25
+- codex-b206-s25
+- codex-b207-s25
+- codex-b208-s25
+- codex-b209-s25
+- codex-b210-s25
+- codex-b211-s25
+- codex-b212-s25
+- codex-b213-s25
+- codex-b229-s25
+- codex-b231-s25
+- codex-b234-s25
+- codex-b239-s25
+- codex-b240-s25
+- codex-b241-s25
+- codex-b243-s25
+- codex-b246-s25
+- codex-b247-s25
+- codex-b249-s25
+- codex-b250-s25
+- codex-b252-s25
+- codex-b254-s25
+- codex-b255-s25
+- codex-b256-s25
+- codex-b257-s25
+- codex-b258-s25
+- codex-b259-s25
+- codex-b260-s25
+- codex-b261-s25
+- codex-b262-s25
+- codex-b263-s25
+- codex-b264-s25
+- codex-b266-s25
+- codex-b267-s25
+- codex-b268-s25
+- codex-b269-s25
+- codex-b270-s25
+- codex-b271-s25
+- codex-b272-s25
+- codex-b455-s25
+- codex-b549-s25
+- codex-b551-s25
+- codex-b556-s25
+- codex-g11-polskie-nazwy-s25
+- codex-post12-integ-s25
+- codex-post12-integ2-s25
+- codex-post12-integ3-s25
+- codex-post12-integ4-s25
+- codex-traffic-15-s25
+- mistral-review-integration2-s25
+- mistral-review-w20-vqa-s25
