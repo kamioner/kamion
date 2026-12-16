@@ -7939,3 +7939,5 @@ B-812 po zmianie 12/12, GIS 77/77. Pełny PlayMode 630/707 zielonych, 32 błędy
 Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game/Assets/_Project/Tests/PlayMode
 
 tile-podlaskie-080-101-s25 ADR 0577 staging SHA 12/12. Następnie & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/ingest.py --region podlaskie-080-101
+
+tile-podlaskie-080-101-s25 ingest 1 accepted offline index, NMT 2025. Następnie & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/build_region.py --region podlaskie-080-101 --offline-index
