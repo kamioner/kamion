@@ -8026,3 +8026,4 @@ ADR 0622 proponowany. Ponowny staging zatrzymany przez próg 40 GiB. Dowody w WY
 Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -CacheRoot artifacts/podlaskie-112-115/cache -DetachDerived
 ADR 0646 podlaskie-112-112 | prywatny staging 10 SHA OK. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-112-112
 podlaskie-112-112 ingest zaakceptował indeks. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-112-112 --offline-index --output-root artifacts/podlaskie-112-112
+podlaskie-112-112 build_region 485 budynków, 18 krawędzi. Dalej: Get-Content Data/Regions/podlaskie-112-112/roads.graph.json
