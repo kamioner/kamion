@@ -4,3 +4,5 @@ Następnie po dodaniu symulacji sprawdź kompilację przez `dotnet build artifac
 Następnie dodaj asercje i wykonaj `dotnet run --project artifacts/codex-g38-b1405-s25/proba`.
 3. Próba .NET PASS. Dodano 4 testy NUnit do odbioru fali.
 Następnie sprawdź zakres przez `git diff --stat f9f5f39e8 HEAD`.
+4. GIS 77 PASS, GUID unikalne, raport WYNIKI.md. Unity UNVERIFIED do odbioru fali.
+Lider może powtórzyć próbę przez `dotnet run --project artifacts/codex-g38-b1405-s25/proba`.
