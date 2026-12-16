@@ -23,8 +23,8 @@ foreach (var (input, expected) in new[] {
 })
 {
     var plan = input.Select(Resolve).ToArray();
-    Console.WriteLine($"[{input}] => " + string.Join(" ", plan.Select(w =>
-        w == null ? "?" : $"{w.RegionId}/{w.CompanyId}/{w.GateId}")));
+    Console.WriteLine(($"[{input}] => " + string.Join(" ", plan.Select(w =>
+        w == null ? "?" : $"{w.RegionId}/{w.CompanyId}/{w.GateId}"))).TrimEnd());
     var original = plan.ToArray();
     var runs = GateStopRuns.Build(plan);
     var actual = string.Join(" ", runs.Select(run => {
