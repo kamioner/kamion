@@ -8004,3 +8004,5 @@ Dalej: git diff --check 14bedd13a HEAD
 tile-podlaskie-087-114-s25 — ADR 0621, SHA 12 wejść, przerwane kopiowanie przy 39,86 GiB. Następnie 'pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-087-114-s25'
 
 tile-podlaskie-087-114-s25 — ADR 0621, prywatny staging i SHA wejść. Następnie '& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-087-114'
+
+tile-podlaskie-087-114-s25 — 75 passed 2 skipped, ingest zalecił offline-index. Następnie '& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-087-114 --offline-index'
