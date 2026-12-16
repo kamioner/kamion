@@ -7892,3 +7892,5 @@ AI-13 · TrafficCircle wybiera łącznik na podstawie luki, pasa i miejsca za zj
 Następny krok — Get-Content game/Assets/_Project/Tests/PlayMode/TrafficFixture.cs
 AI-13 · 3 próby PlayMode w pamięci, ziarno 10313 WORKING_VALUE. Przed Unity budżety offline.
 Następny krok — pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+AI-13 · 77/77 GIS PASS w 108,34 s. Slot zwolniony. Przed Unity sprawdź PHONE_RUN.
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-13-s25
