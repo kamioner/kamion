@@ -7929,3 +7929,6 @@ Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/
 
 ### tile-podlaskie-104-098-s25 — ADR 0548, 12 wejść SHA OK, odłączone junctiony
 Dalej — C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-104-098
+
+### tile-podlaskie-104-098-s25 — ingest wskazał zatwierdzony indeks offline
+Dalej — C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-104-098 --offline-index
