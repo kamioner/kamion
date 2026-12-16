@@ -7943,3 +7943,6 @@ Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.c
 
 podlaskie-081-101 • build_region offline OK 104,69 s, ingest wskazał indeks offline
 Następnie Get-Content Data/Regions/podlaskie-081-101/roads.graph.json
+
+podlaskie-081-101 • DK64 W–E oraz E–W po 4 węzły OK, 6 kamer i 6 punktów QA
+Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-081-101-s25
