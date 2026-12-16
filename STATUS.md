@@ -7981,3 +7981,4 @@ Następnie → Get-ChildItem artifacts/codex-game-backlog28-s25/zadania/*.md
 Izolacja artifacts/private, 12/12 SHA. Następnie wgpy.cmd tools/worldgen/build_region.py --region podlaskie-114-119 --offline-index
 Graf 67/71, 169 budynków, NMT 166,05 m. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-114-119 --check-route pod heavy.
 Trasa W–N, 6 kamer i 6 kontroli. Brak lod_policy w stagingu uzupełniony. Następnie pod heavy wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-114-119 --context --refresh-restrictions
+W–N 9, N–W 8 węzłów. 64+64 GLB, eksport 954 pkt. Blokada far_field 6472610 m² poza PRG/BDOT. Dalej wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-114-119 --out obstacles.json
