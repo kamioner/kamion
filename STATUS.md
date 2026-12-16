@@ -8062,3 +8062,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 ## codex-odbior-g28-g31-s25 — Budżety 77 PASS, heavy zwolniony. XML kart 103 PASS i 1 Explicit
 Następny krok: Get-Content artifacts/codex-odbior-g28-g31-s25/tabela.txt
+
+## codex-odbior-g28-g31-s25 — Raport WYNIKI.md i dowody skopiowane, 47 kart kompletnych oraz B820 z pominięciem Explicit
+Następny krok: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-odbior-g28-g31-s25/WYNIKI.md
