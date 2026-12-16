@@ -7964,3 +7964,6 @@ Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-po
 
 podlaskie-082-101 — Magazyn 260 plików 503131235 B, zweryfikowane SHA-256, player oczekuje
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-082-101,podlaskie-082-100 --json artifacts/tile-podlaskie-082-101-s25/s.json --md artifacts/tile-podlaskie-082-101-s25/s.md
+
+S28 • Baza e6bb7997a, sprawdzone S21–S27, UI-01–18 i ślady P1. Zapisano warunki odbioru.
+Następnie → Get-Content docs/owner/BACKLOG-S28.md
