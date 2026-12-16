@@ -7883,3 +7883,5 @@ codex-odbior-g22-g23-s25 — EditMode Win64, kod 0, log EditMode.txt.
 Dalej — Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g22-g23-s25\EditMode.txt -Tail 5
 codex-odbior-g22-g23-s25 — PlayMode Win64, kod 1, log PlayMode.txt.
 Dalej — Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g22-g23-s25\PlayMode.txt -Tail 5
+codex-odbior-g22-g23-s25 — High clear i overcast, 77/77 GIS, slot zwolniony.
+Dalej — Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g22-g23-s25/PlayMode.txt -Tail 1
