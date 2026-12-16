@@ -145,6 +145,7 @@ namespace Game.World.Streaming
             public ITileSceneSource leaseSource;
             public string leaseTier;
             public PendingLoad pendingLoad;
+            public LoadPhaseTrace.Attempt attempt;
             public RoutePrefetch owner;
             public LoadCommitments.Read read;
 
@@ -436,6 +437,18 @@ namespace Game.World.Streaming
             => Init(graph, startTile, start, null);
 
         System.Func<string, Scene> m_CreateRegion;
+        readonly LoadPhaseTrace m_Trace = new LoadPhaseTrace();
+        long m_Trip;
+        static long TraceMs => (long)(Time.realtimeSinceStartupAsDouble * 1000);
+
+        static void FinishTrace(Tile tile, LoadPhaseTrace.Outcome outcome, float? distance = null)
+        {
+            if (tile.attempt == null) return;
+            tile.attempt.Finish(TraceMs, outcome, distance);
+            Debug.Log(tile.attempt.ToString());
+            tile.attempt = null;
+        }
+
         LapCursor m_Lap;
         AxleResidency m_Axles;
         BranchDemand m_Demand;
@@ -608,6 +621,7 @@ namespace Game.World.Streaming
             var cursor = new LapCursor(visits);
             foreach (string id in visits)
                 if (Graph.IndexOf(id) < 0) throw new System.ArgumentException("Unknown region: " + id, nameof(visits));
+            m_Trip++;
             m_Lap = cursor;
             m_Prefetch = null;
             m_Axles ??= new AxleResidency(Graph);
@@ -838,6 +852,8 @@ namespace Game.World.Streaming
         void BeginLoad(Tile t)
         {
             string region = Graph.Tiles[t.index].id;
+            // Snapshot the triggering visit before any asynchronous work or replanning.
+            t.attempt = m_Trace.Begin(m_Trip, VisitIndex, region, contentTier, TraceMs);
             if (m_CreateRegion != null)
             {
                 Scene scene = m_CreateRegion(region);
@@ -935,6 +951,7 @@ namespace Game.World.Streaming
 
         void MarkMissing(int tile, bool transient = false)
         {
+            FinishTrace(m_Tiles[tile], LoadPhaseTrace.Outcome.Failed);
             CompleteDemand(tile, false);
             // Never asked again: the policy skips unavailable tiles; the seam with it stays closed.
             Policy.SetState(tile, TileState.Unloaded);
@@ -956,9 +973,11 @@ namespace Game.World.Streaming
             {
                 var t = m_Tiles[i];
                 if (t.op == null || Policy.StateOf(i) != TileState.Loading) continue;
+                t.attempt?.Sample(TraceMs, t.op.progress, activating: t.op.allowSceneActivation);
                 // One activation at a time and never while another tile is still enabling its chunks.
                 if (!t.op.allowSceneActivation && t.op.progress >= 0.9f && !AnyActivating())
                 {
+                    t.attempt?.Sample(TraceMs, t.op.progress, activating: true);
                     t.op.allowSceneActivation = true;
                     LastLoadMs = (Time.realtimeSinceStartup - t.loadStart) * 1000f;
                 }
@@ -975,6 +994,7 @@ namespace Game.World.Streaming
         {
             if (Policy.StateOf(t.index) != TileState.Loading)
             {
+                FinishTrace(t, LoadPhaseTrace.Outcome.Cancelled);
                 ReleaseAfterUnload(scene, null, TakeLease(t));
                 return;
             }
@@ -991,12 +1011,14 @@ namespace Game.World.Streaming
             }
             if (root == null)
             {
+                FinishTrace(t, LoadPhaseTrace.Outcome.Failed);
                 CompleteDemand(t.index, false);
                 Debug.LogError($"[STREAM] {scene.name} has no WorldRegionRoot: unloading");
                 Policy.SetState(t.index, TileState.Unloading);
                 t.op = SceneManager.UnloadSceneAsync(scene);
                 return;
             }
+            t.attempt?.Sample(TraceMs, 1, activating: true);
             Register(t, root, route);
             if (t.edgeRoot != null) t.edgeRoot.SetActive(false);
             Place(t);   // before the first render of the new scene
@@ -1030,6 +1052,7 @@ namespace Game.World.Streaming
                 CompleteDemand(i, true);
                 LastActivationMs = (Time.realtimeSinceStartup - t.activateStart) * 1000f;
                 float dist = DistanceToTileM(i);
+                FinishTrace(t, LoadPhaseTrace.Outcome.Ready, dist);
                 Debug.Log(string.Format(CultureInfo.InvariantCulture, "[STREAM] ready {0}: load {1:F0} ms, activation {2:F0} ms ({3} chunks), vehicle {4:F0} m from the tile, resident {5} tiles / {6:F0} MB (ESTIMATED)",
                     t.sceneName, LastLoadMs, LastActivationMs, t.chunks.Length, dist, Policy.ResidentCount(), Policy.ResidentMemoryMB()));
                 RefreshEdgesAround(i);
@@ -1567,6 +1590,7 @@ namespace Game.World.Streaming
             {
                 try
                 {
+                    FinishTrace(tile, LoadPhaseTrace.Outcome.Cancelled);
                     ReleaseFarClones(tile);
                 }
                 catch (System.Exception ex)

@@ -7889,3 +7889,5 @@ Następny krok lidera — Get-Content artifacts/codex-game-triage28-s25/zadania/
 
 B-802 · 0e706ef32. Cztery testy S24LoadPhaseTraceTests sprawdzają pauzy, reset i aktywację. Brak wizyty, anulowania i wywołań z WorldStreamer.
 Następnie: Get-Content game/Assets/_Project/World/Runtime/Streaming/LoadPhaseTrace.cs
+B-802 · Ślad operacji w WorldStreamer od BeginLoad do Ready, błędu lub anulowania. Zachowane API.
+Następnie: Get-Content game/Assets/_Project/Tests/EditMode/S24LoadPhaseTraceTests.cs
