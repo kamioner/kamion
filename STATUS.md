@@ -7994,3 +7994,6 @@ Następny krok po dodaniu histerezy — `pwsh artifacts/g31-b912-s25/probe.ps1`
 
 B-912 odczyt Z i histereza ±5000 N WORKING_VALUE, ślad 0 → 3 Kingpin (5, 12, 14), bez zmian solvera.
 Następny krok — `Get-Content game/Assets/_Project/Tests/EditMode/HornRattleTests.cs` i test regresji.
+
+B-912 dwa testy EditMode, także zmiana strony podczas przerwy po innym odgłosie.
+Następny krok — `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g31-b912-s25` po PHONE_RUN.
