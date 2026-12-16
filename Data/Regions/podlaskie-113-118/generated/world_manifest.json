@@ -8686,7 +8686,7 @@
  ],
  "far_field": {
   "High": {
-   "bytes": 6025264,
+   "bytes": 6023428,
    "file": "Data/raw/derived/podlaskie-113-118/world/far_field.glb",
    "power_lod": {
     "pylons": 0,
@@ -8696,12 +8696,12 @@
    "sectors": {
     "far_east": {
      "by_material": {
-      "far_field_buildings": 1248,
+      "far_field_buildings": 1230,
       "forest_edge_mixed_far_atlas": 23060
      },
      "submeshes": 2,
-     "triangles": 24308,
-     "vertices": 35534
+     "triangles": 24290,
+     "vertices": 35498
     },
     "far_north": {
      "by_material": {
@@ -8731,7 +8731,7 @@
      "vertices": 29204
     }
    },
-   "sha256": "f913015ff93ee5da7571bf6362d4112e4aa60eec92f4905998351df811634d7c",
+   "sha256": "8bff0d2faa0f338c1b0d23265e1060e6499f888b8a96618113fb1b831205483e",
    "skyline": {
     "landmark_stack_proxies": [],
     "min_building_h_m": 24.0,
@@ -8740,11 +8740,11 @@
     "submeshes": 0,
     "triangles": 0
    },
-   "total_triangles": 91998,
-   "total_vertices": 134656
+   "total_triangles": 91980,
+   "total_vertices": 134620
   },
   "Low": {
-   "bytes": 540544,
+   "bytes": 539136,
    "file": "Data/raw/derived/podlaskie-113-118/world/far_field.low.glb",
    "power_lod": {
     "pylons": 0,
@@ -8754,12 +8754,12 @@
    "sectors": {
     "far_east": {
      "by_material": {
-      "far_field_buildings": 348,
+      "far_field_buildings": 330,
       "forest_edge_mixed_far_atlas": 2476
      },
      "submeshes": 2,
-     "triangles": 2824,
-     "vertices": 3946
+     "triangles": 2806,
+     "vertices": 3910
     },
     "far_north": {
      "by_material": {
@@ -8789,7 +8789,7 @@
      "vertices": 2969
     }
    },
-   "sha256": "9076fb119071eb1ba31ded33c25ad6bd5c9f1cbe36798c8788ee9bbc0eccc1ce",
+   "sha256": "ce78585c866ef4de5a3548af183339399ac036fd4d7d7d4e59ee8ebffe304913",
    "skyline": {
     "landmark_stack_proxies": [],
     "min_building_h_m": 24.0,
@@ -8798,8 +8798,8 @@
     "submeshes": 0,
     "triangles": 0
    },
-   "total_triangles": 10433,
-   "total_vertices": 14285
+   "total_triangles": 10415,
+   "total_vertices": 14249
   }
  },
  "field_crops": {

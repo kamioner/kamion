@@ -236,15 +236,15 @@
    "fov_deg": 65.0,
    "id": "s19_s",
    "look_at": [
-    -513.919,
-    -1062.904,
-    161.718
+    -434.674,
+    -989.754,
+    162.295
    ],
    "note": "place camera: Szew południowy",
    "pos": [
-    -458.0,
-    -980.0,
-    165.21
+    -378.755,
+    -906.85,
+    165.787
    ],
    "type": "persp"
   },
@@ -254,13 +254,13 @@
    "look_at": [
     -242.464,
     -673.867,
-    158.918
+    158.915
    ],
-   "note": "place camera: Zjazd z S19",
+   "note": "place camera: Łącznica 1460725864 z access=no",
    "pos": [
     -188.0,
     -590.0,
-    162.41
+    162.407
    ],
    "type": "persp"
   },
@@ -270,13 +270,13 @@
    "look_at": [
     279.919,
     99.904,
-    155.228
+    155.336
    ],
-   "note": "place camera: Przejazd pod drogą lokalną",
+   "note": "place camera: Dojazd do przejścia 1463225895 od południa",
    "pos": [
     224.0,
     17.0,
-    158.72
+    158.828
    ],
    "type": "persp"
   },
@@ -284,15 +284,15 @@
    "fov_deg": 65.0,
    "id": "s19_n",
    "look_at": [
-    905.919,
-    1064.904,
-    168.488
+    855.556,
+    985.488,
+    166.982
    ],
    "note": "place camera: Szew północny",
    "pos": [
-    850.0,
-    982.0,
-    171.98
+    799.637,
+    902.584,
+    170.474
    ],
    "type": "persp"
   },
@@ -302,13 +302,29 @@
    "look_at": [
     -623.882,
     724.593,
-    161.468
+    161.441
    ],
    "note": "place camera: Zabudowa i zjazdy 206178056",
    "pos": [
     -598.0,
     628.0,
-    164.96
+    164.933
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "bridge",
+   "look_at": [
+    252.135,
+    -108.8,
+    160.269
+   ],
+   "note": "place camera: Wiadukt 1271828659 w kierunku ronda",
+   "pos": [
+    168.268,
+    -54.336,
+    163.761
    ],
    "type": "persp"
   },
