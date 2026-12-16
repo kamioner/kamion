@@ -7940,3 +7940,4 @@ Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game
 podlaskie-112-116 ADR 0576 — WFS i SHA 12 wejść OK, prywatny staging. Dalej: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-112-116
 podlaskie-112-116 graf 32/23, 13 budynków, pin 2025. Dalej: Get-Content Data/Regions/podlaskie-112-116/roads.graph.json
 podlaskie-112-116 S19 W–N i N–W sprawdzone, kamery. Dalej pod heavy: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-112-116 --context --refresh-restrictions
+podlaskie-112-116 świat i eksport 769 punktów, slot zwolniony. Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-112-116 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-112-116-s25/route_obstacles.json
