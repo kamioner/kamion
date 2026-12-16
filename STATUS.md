@@ -7941,3 +7941,5 @@ Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game
 ADR 0589 podlaskie-078-102 — Prywatny staging 18 SHA zgodnych. Dalej: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-078-102
 
 ADR 0589 podlaskie-078-102 — Indeks offline i region 18 wezlow 19 krawedzi 55 budynkow. Dalej: Get-Content Data/Regions/podlaskie-078-102/roads.graph.json
+
+ADR 0589 podlaskie-078-102 — DK64 oba kierunki OK i cztery kamery top_road. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-078-102-s25
