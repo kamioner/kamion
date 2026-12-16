@@ -8035,3 +8035,6 @@ Następny krok lidera — `git diff --stat 25e300746 codex-game-triage32-s25`.
 
 ## codex-odbior-g28-g31-s25 — 48 kart i 48 plików testów na 58c28bb1b, trwa oczekiwanie na heavy
 Następny krok: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+
+## codex-odbior-g28-g31-s25 — EditMode bez GPU 2393 PASS, 7 FAIL, 4 nierozstrzygnięte, 252 pominięte
+Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Pc -Tier High -Lighting clear
