@@ -7912,3 +7912,6 @@ Następny krok lidera — Get-Content artifacts/codex-game-triage29-s25/WYNIKI.m
 ### B-818 · codex-g29-b818-s25
 969ecc1d0 zawiera b733f0ad8. Wave18 rozdziela osie i wizyty, Wave19 bada presję pamięci. Brakuje postoju ze zmianą celu i nawrotu w jednym śladzie.
 Dalej wykonaj: Get-Content game/Assets/_Project/World/Runtime/Streaming/StreamingPolicy.cs
+
+B-818 przed zmianą: GIS 77/77, DrivingLab High clear i overcast 2/2. Slot zwolniony. Unity utworzyło 11 obcych .meta, pozostają poza commitem.
+Dalej wykonaj: Get-Content game/Assets/_Project/World/Runtime/Streaming/RouteHorizon.cs
