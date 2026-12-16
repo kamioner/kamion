@@ -7930,3 +7930,5 @@ Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/
 tile-podlaskie-108-099-s25 ADR 0553 staging SHA. Dalej wgpy.cmd tools/worldgen/ingest.py --region podlaskie-108-099
 
 tile-podlaskie-108-099-s25 ingest wskazał indeks offline. Dalej wgpy.cmd tools/worldgen/build_region.py --region podlaskie-108-099 --offline-index
+
+tile-podlaskie-108-099-s25 region offline 140 s. Dalej Get-Content Data/Regions/podlaskie-108-099/roads.graph.json
