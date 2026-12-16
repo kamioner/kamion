@@ -7995,3 +7995,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-11
 
 podlaskie-114-120 — rdzeń i eksport 1042 pkt, far field odrzucony przez PRG
 Dalej: Get-Content artifacts/tile-podlaskie-114-120-s25/world.log -Tail 10
+
+podlaskie-114-120 — ADR 0610, szew S 6 dróg bez FAIL, 273 pliki sprawdzone SHA
+Dalej: Get-Content artifacts/tile-podlaskie-114-120-s25/pack.log
