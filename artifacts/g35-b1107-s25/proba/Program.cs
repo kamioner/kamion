@@ -26,5 +26,20 @@ void Check(string name, DeliveryReceipt[] list, int capacity, int expected, int?
     if (select) selection.Select(rows[5]);
     int index = selection.RestoreIndex(list);
     if (index != expected) throw new Exception(name);
-    Console.WriteLine($"WORKING_VALUE {name} capacity={capacity} index={index}");
+    var result = ReceiptPage.FromIndex(index, capacity);
+    if (result.PageIndex != page || result.Position != position) throw new Exception(name);
+    Console.WriteLine($"WORKING_VALUE {name} capacity={capacity} index={index} => ({page?.ToString() ?? "null"},{position?.ToString() ?? "null"})");
+}
+
+foreach (int capacity in new[] { 0, -1 })
+{
+    try
+    {
+        ReceiptPage.FromIndex(-1, capacity);
+        throw new Exception("Invalid capacity accepted");
+    }
+    catch (ArgumentOutOfRangeException e) when (e.ParamName == "capacity")
+    {
+        Console.WriteLine($"WORKING_VALUE capacity={capacity} rejected");
+    }
 }
