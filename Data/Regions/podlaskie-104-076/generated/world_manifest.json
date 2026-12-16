@@ -1,0 +1,10969 @@
+{
+ "chunk_size_m": 256,
+ "chunks": [
+  {
+   "bounds_local_m": {
+    "e_max": -768,
+    "e_min": -1024,
+    "n_max": 1024,
+    "n_min": 768,
+    "z_max_evrf2007": 153.4,
+    "z_min_evrf2007": 148.0
+   },
+   "bytes": 4746572,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_0_0.glb",
+   "forest_cells": [],
+   "id": "0_0",
+   "instances": {
+    "count": 49,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_0_0.json",
+    "sha256": "f6bd94ed0a58aa5b0c6014e8f1b88440be7bbdb83bd99032da0f319eca370ac9"
+   },
+   "low": {
+    "bytes": 729288,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_0_0.low.glb",
+    "sha256": "8f5424d92d1a9341e1966df8a65a8716b7e194f2f38fb3518b7194a2fb3fe4f7"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "f507a66f9fd6336403b7fb9114bf8b8e04b9f2a94bb72bce5de051c0f20e8fb0",
+   "triangles": {
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": -768,
+    "e_min": -1024,
+    "n_max": 768,
+    "n_min": 512,
+    "z_max_evrf2007": 155.03,
+    "z_min_evrf2007": 149.72
+   },
+   "bytes": 4767916,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_0_1.glb",
+   "forest_cells": [
+    {
+     "bbox_local_m": [
+      -845.05,
+      512.0,
+      -832.0,
+      521.72
+     ],
+     "id": "2_7",
+     "mix": "conifer",
+     "trees": 10,
+     "tris": 44
+    },
+    {
+     "bbox_local_m": [
+      -811.01,
+      576.0,
+      -768.0,
+      623.17
+     ],
+     "id": "3_6",
+     "mix": "conifer",
+     "trees": 123,
+     "tris": 140
+    },
+    {
+     "bbox_local_m": [
+      -832.0,
+      512.0,
+      -768.0,
+      576.0
+     ],
+     "id": "3_7",
+     "mix": "conifer",
+     "trees": 251,
+     "tris": 189
+    }
+   ],
+   "id": "0_1",
+   "instances": {
+    "count": 415,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_0_1.json",
+    "sha256": "d6840e6822490a9660a0ede0ed2d1651c0085434fa77de0c487564250902fb45"
+   },
+   "low": {
+    "bytes": 747416,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_0_1.low.glb",
+    "sha256": "906245da2f1ba467845f2b251216c215b9c81c530d57e57f22cd64240de5352c"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "9064da788c0fe76d6565a2757352f82599d920c43b7bd847e58d793ba4f354bd",
+   "triangles": {
+    "forest_hlod": 373,
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": -768,
+    "e_min": -1024,
+    "n_max": 512,
+    "n_min": 256,
+    "z_max_evrf2007": 154.2,
+    "z_min_evrf2007": 148.71
+   },
+   "bytes": 4955696,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_0_2.glb",
+   "forest_cells": [
+    {
+     "bbox_local_m": [
+      -1024.0,
+      320.0,
+      -960.0,
+      384.0
+     ],
+     "id": "0_10",
+     "mix": "mixed",
+     "trees": 276,
+     "tris": 220
+    },
+    {
+     "bbox_local_m": [
+      -1024.0,
+      256.0,
+      -991.33,
+      320.0
+     ],
+     "id": "0_11",
+     "mix": "mixed",
+     "trees": 153,
+     "tris": 174
+    },
+    {
+     "bbox_local_m": [
+      -1024.0,
+      384.0,
+      -960.0,
+      439.28
+     ],
+     "id": "0_9",
+     "mix": "mixed",
+     "trees": 43,
+     "tris": 170
+    },
+    {
+     "bbox_local_m": [
+      -960.0,
+      348.31,
+      -896.0,
+      384.0
+     ],
+     "id": "1_10",
+     "mix": "mixed",
+     "trees": 119,
+     "tris": 139
+    },
+    {
+     "bbox_local_m": [
+      -960.0,
+      384.0,
+      -896.0,
+      439.28
+     ],
+     "id": "1_9",
+     "mix": "mixed",
+     "trees": 36,
+     "tris": 153
+    },
+    {
+     "bbox_local_m": [
+      -896.0,
+      365.25,
+      -882.13,
+      384.0
+     ],
+     "id": "2_10",
+     "mix": "mixed",
+     "trees": 23,
+     "tris": 53
+    },
+    {
+     "bbox_local_m": [
+      -879.32,
+      448.0,
+      -832.0,
+      512.0
+     ],
+     "id": "2_8",
+     "mix": "conifer",
+     "trees": 217,
+     "tris": 180
+    },
+    {
+     "bbox_local_m": [
+      -896.0,
+      384.0,
+      -832.0,
+      448.0
+     ],
+     "id": "2_9",
+     "mix": "conifer",
+     "trees": 108,
+     "tris": 171
+    },
+    {
+     "bbox_local_m": [
+      -823.83,
+      357.39,
+      -768.0,
+      384.0
+     ],
+     "id": "3_10",
+     "mix": "conifer",
+     "trees": 97,
+     "tris": 140
+    },
+    {
+     "bbox_local_m": [
+      -832.0,
+      448.0,
+      -768.0,
+      512.0
+     ],
+     "id": "3_8",
+     "mix": "conifer",
+     "trees": 262,
+     "tris": 160
+    },
+    {
+     "bbox_local_m": [
+      -832.0,
+      384.0,
+      -768.0,
+      448.0
+     ],
+     "id": "3_9",
+     "mix": "conifer",
+     "trees": 138,
+     "tris": 241
+    }
+   ],
+   "id": "0_2",
+   "instances": {
+    "count": 2840,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_0_2.json",
+    "sha256": "87ff426b950b498a6f63cd9f97e8b97189dcc9c5375567addbd940fdae48cc7d"
+   },
+   "low": {
+    "bytes": 902888,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_0_2.low.glb",
+    "sha256": "9ba4056e7b997ad3e83afd0183e781d6afe0f6f3dd8643506ae880324e98e386"
+   },
+   "materials": [
+    "collision_asphalt",
+    "collision_curb",
+    "curb_concrete",
+    "decal_patch",
+    "decal_seal",
+    "fab_drainage",
+    "road_asphalt",
+    "terrain_grass"
+   ],
+   "sha256": "8488f7e90e64481a58e991b57690da4e011160214e65fbc06885abfb62620540",
+   "triangles": {
+    "forest_hlod": 1801,
+    "markings": 72,
+    "road": 2080,
+    "road_collision": 780,
+    "terrain_lod0": 135232,
+    "terrain_lod1": 33856,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": -768,
+    "e_min": -1024,
+    "n_max": 256,
+    "n_min": 0,
+    "z_max_evrf2007": 152.04,
+    "z_min_evrf2007": 145.98
+   },
+   "bytes": 4783320,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_0_3.glb",
+   "forest_cells": [
+    {
+     "bbox_local_m": [
+      -1024.0,
+      192.0,
+      -1003.62,
+      256.0
+     ],
+     "id": "0_12",
+     "mix": "mixed",
+     "trees": 102,
+     "tris": 140
+    },
+    {
+     "bbox_local_m": [
+      -1024.0,
+      128.0,
+      -989.56,
+      192.0
+     ],
+     "id": "0_13",
+     "mix": "mixed",
+     "trees": 137,
+     "tris": 197
+    },
+    {
+     "bbox_local_m": [
+      -1024.0,
+      64.0,
+      -995.63,
+      128.0
+     ],
+     "id": "0_14",
+     "mix": "mixed",
+     "trees": 123,
+     "tris": 164
+    },
+    {
+     "bbox_local_m": [
+      -1024.0,
+      0.0,
+      -1008.44,
+      64.0
+     ],
+     "id": "0_15",
+     "mix": "mixed",
+     "trees": 59,
+     "tris": 144
+    }
+   ],
+   "id": "0_3",
+   "instances": {
+    "count": 435,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_0_3.json",
+    "sha256": "57c1fc1f46cb82f1992cca9f5069eec5ec00b6819a312b2ae97e52842aa4b54e"
+   },
+   "low": {
+    "bytes": 759848,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_0_3.low.glb",
+    "sha256": "06455b7f63c0e1f09e2a6fda50dc83bbae5088f23130a8fab786fcbb9cbe8605"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "72498ddcd6ebd4ac1e1920378ac3e621ae4e54d1c4150ac5febbf3cec328575c",
+   "triangles": {
+    "forest_hlod": 645,
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": -768,
+    "e_min": -1024,
+    "n_max": 0,
+    "n_min": -256,
+    "z_max_evrf2007": 151.41,
+    "z_min_evrf2007": 144.02
+   },
+   "bytes": 5920520,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_0_4.glb",
+   "forest_cells": [],
+   "id": "0_4",
+   "instances": {
+    "count": 74,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_0_4.json",
+    "sha256": "6b68ed72ebf11bf9c63fe68a48af2b969fccb2fd0f72614f604f4c9aef86a42f"
+   },
+   "low": {
+    "bytes": 789348,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_0_4.low.glb",
+    "sha256": "de9cf3d5f078c2538c6c87eece6b86c66ffe8bda0f229b75a1d2dd866594c003"
+   },
+   "materials": [
+    "collision_asphalt",
+    "collision_grass",
+    "curb_concrete",
+    "cycle_red",
+    "decal_patch",
+    "decal_seal",
+    "marking_white",
+    "retaining_wall",
+    "road_asphalt",
+    "shoulder_gravel",
+    "terrain_grass",
+    "verge_grass",
+    "verge_tufts"
+   ],
+   "sha256": "f0c033bbe759c40df2b78ef1a8de306c90d974f2d14442308ebec1fe436b6f29",
+   "triangles": {
+    "banks": 12490,
+    "banks_low": 0,
+    "markings": 74,
+    "paved": 245,
+    "road": 595,
+    "road_collision": 387,
+    "terrain_lod0": 135642,
+    "terrain_lod1": 34266,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": -768,
+    "e_min": -1024,
+    "n_max": -256,
+    "n_min": -512,
+    "z_max_evrf2007": 151.3,
+    "z_min_evrf2007": 145.02
+   },
+   "bytes": 5799780,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_0_5.glb",
+   "forest_cells": [
+    {
+     "bbox_local_m": [
+      -1024.0,
+      -320.0,
+      -991.11,
+      -257.84
+     ],
+     "id": "0_20",
+     "mix": "conifer",
+     "trees": 46,
+     "tris": 140
+    },
+    {
+     "bbox_local_m": [
+      -1024.0,
+      -384.0,
+      -960.0,
+      -320.0
+     ],
+     "id": "0_21",
+     "mix": "conifer",
+     "trees": 214,
+     "tris": 214
+    },
+    {
+     "bbox_local_m": [
+      -1024.0,
+      -448.0,
+      -960.0,
+      -384.0
+     ],
+     "id": "0_22",
+     "mix": "conifer",
+     "trees": 195,
+     "tris": 249
+    },
+    {
+     "bbox_local_m": [
+      -1024.0,
+      -512.0,
+      -960.0,
+      -448.0
+     ],
+     "id": "0_23",
+     "mix": "conifer",
+     "trees": 286,
+     "tris": 188
+    },
+    {
+     "bbox_local_m": [
+      -960.0,
+      -384.0,
+      -896.0,
+      -348.2
+     ],
+     "id": "1_21",
+     "mix": "mixed",
+     "trees": 52,
+     "tris": 102
+    },
+    {
+     "bbox_local_m": [
+      -960.0,
+      -448.0,
+      -896.0,
+      -384.0
+     ],
+     "id": "1_22",
+     "mix": "conifer",
+     "trees": 105,
+     "tris": 170
+    },
+    {
+     "bbox_local_m": [
+      -960.0,
+      -512.0,
+      -896.0,
+      -448.0
+     ],
+     "id": "1_23",
+     "mix": "conifer",
+     "trees": 229,
+     "tris": 171
+    },
+    {
+     "bbox_local_m": [
+      -896.0,
+      -384.0,
+      -832.0,
+      -345.01
+     ],
+     "id": "2_21",
+     "mix": "mixed",
+     "trees": 178,
+     "tris": 157
+    },
+    {
+     "bbox_local_m": [
+      -896.0,
+      -448.0,
+      -832.0,
+      -384.0
+     ],
+     "id": "2_22",
+     "mix": "mixed",
+     "trees": 231,
+     "tris": 211
+    },
+    {
+     "bbox_local_m": [
+      -896.0,
+      -512.0,
+      -832.0,
+      -448.0
+     ],
+     "id": "2_23",
+     "mix": "mixed",
+     "trees": 93,
+     "tris": 184
+    },
+    {
+     "bbox_local_m": [
+      -832.0,
+      -384.0,
+      -768.0,
+      -340.2
+     ],
+     "id": "3_21",
+     "mix": "mixed",
+     "trees": 206,
+     "tris": 144
+    },
+    {
+     "bbox_local_m": [
+      -832.0,
+      -448.0,
+      -768.0,
+      -384.0
+     ],
+     "id": "3_22",
+     "mix": "mixed",
+     "trees": 278,
+     "tris": 160
+    },
+    {
+     "bbox_local_m": [
+      -832.0,
+      -512.0,
+      -768.0,
+      -448.0
+     ],
+     "id": "3_23",
+     "mix": "mixed",
+     "trees": 202,
+     "tris": 197
+    }
+   ],
+   "id": "0_5",
+   "instances": {
+    "count": 4393,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_0_5.json",
+    "sha256": "c9c2bae77c7697bd90b5fcf88c0dc269039df9fab9d27d9f68a6b7d5a37e700e"
+   },
+   "low": {
+    "bytes": 1110952,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_0_5.low.glb",
+    "sha256": "5a621c2554c796169738a12ba264340e15b09194a90ef00f6be80954be212717"
+   },
+   "materials": [
+    "collision_asphalt",
+    "collision_curb",
+    "collision_grass",
+    "curb_concrete",
+    "cycle_red",
+    "decal_oil",
+    "decal_seal",
+    "fab_drainage",
+    "marking_white",
+    "retaining_wall",
+    "road_asphalt",
+    "road_asphalt_new",
+    "road_gravel",
+    "shoulder_gravel",
+    "terrain_grass",
+    "verge_grass",
+    "verge_tufts"
+   ],
+   "sha256": "541a5985d3eb6eceb92c03629bfd5c2252d0c4289cceb8e7e9a2ea91e2edcc8a",
+   "triangles": {
+    "banks": 5314,
+    "banks_low": 0,
+    "forest_hlod": 2287,
+    "markings": 155,
+    "paved": 1783,
+    "road": 3648,
+    "road_collision": 2466,
+    "terrain_lod0": 137491,
+    "terrain_lod1": 36115,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": -768,
+    "e_min": -1024,
+    "n_max": -512,
+    "n_min": -768,
+    "z_max_evrf2007": 151.74,
+    "z_min_evrf2007": 144.85
+   },
+   "bytes": 5309120,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_0_6.glb",
+   "forest_cells": [
+    {
+     "bbox_local_m": [
+      -1024.0,
+      -576.0,
+      -960.0,
+      -512.0
+     ],
+     "id": "0_24",
+     "mix": "conifer",
+     "trees": 291,
+     "tris": 204
+    },
+    {
+     "bbox_local_m": [
+      -1024.0,
+      -640.0,
+      -960.0,
+      -576.0
+     ],
+     "id": "0_25",
+     "mix": "conifer",
+     "trees": 309,
+     "tris": 186
+    },
+    {
+     "bbox_local_m": [
+      -1024.0,
+      -704.0,
+      -960.0,
+      -640.0
+     ],
+     "id": "0_26",
+     "mix": "conifer",
+     "trees": 280,
+     "tris": 194
+    },
+    {
+     "bbox_local_m": [
+      -1024.0,
+      -768.0,
+      -960.0,
+      -704.0
+     ],
+     "id": "0_27",
+     "mix": "conifer",
+     "trees": 300,
+     "tris": 184
+    },
+    {
+     "bbox_local_m": [
+      -960.0,
+      -576.0,
+      -896.0,
+      -512.0
+     ],
+     "id": "1_24",
+     "mix": "conifer",
+     "trees": 255,
+     "tris": 160
+    },
+    {
+     "bbox_local_m": [
+      -960.0,
+      -640.0,
+      -896.0,
+      -576.0
+     ],
+     "id": "1_25",
+     "mix": "conifer",
+     "trees": 252,
+     "tris": 160
+    },
+    {
+     "bbox_local_m": [
+      -960.0,
+      -704.0,
+      -896.0,
+      -640.0
+     ],
+     "id": "1_26",
+     "mix": "conifer",
+     "trees": 266,
+     "tris": 160
+    },
+    {
+     "bbox_local_m": [
+      -960.0,
+      -768.0,
+      -896.0,
+      -704.0
+     ],
+     "id": "1_27",
+     "mix": "conifer",
+     "trees": 265,
+     "tris": 160
+    },
+    {
+     "bbox_local_m": [
+      -896.0,
+      -576.0,
+      -832.0,
+      -512.0
+     ],
+     "id": "2_24",
+     "mix": "conifer",
+     "trees": 133,
+     "tris": 168
+    },
+    {
+     "bbox_local_m": [
+      -896.0,
+      -640.0,
+      -832.0,
+      -576.0
+     ],
+     "id": "2_25",
+     "mix": "conifer",
+     "trees": 243,
+     "tris": 181
+    },
+    {
+     "bbox_local_m": [
+      -896.0,
+      -704.0,
+      -832.0,
+      -640.0
+     ],
+     "id": "2_26",
+     "mix": "conifer",
+     "trees": 269,
+     "tris": 160
+    },
+    {
+     "bbox_local_m": [
+      -896.0,
+      -768.0,
+      -832.0,
+      -704.0
+     ],
+     "id": "2_27",
+     "mix": "conifer",
+     "trees": 246,
+     "tris": 160
+    },
+    {
+     "bbox_local_m": [
+      -832.0,
+      -531.56,
+      -784.62,
+      -512.0
+     ],
+     "id": "3_24",
+     "mix": "mixed",
+     "trees": 71,
+     "tris": 110
+    },
+    {
+     "bbox_local_m": [
+      -832.0,
+      -640.0,
+      -811.22,
+      -602.36
+     ],
+     "id": "3_25",
+     "mix": "conifer",
+     "trees": 24,
+     "tris": 87
+    },
+    {
+     "bbox_local_m": [
+      -832.0,
+      -704.0,
+      -776.12,
+      -640.0
+     ],
+     "id": "3_26",
+     "mix": "conifer",
+     "trees": 156,
+     "tris": 174
+    },
+    {
+     "bbox_local_m": [
+      -832.0,
+      -768.0,
+      -768.0,
+      -704.0
+     ],
+     "id": "3_27",
+     "mix": "conifer",
+     "trees": 264,
+     "tris": 173
+    }
+   ],
+   "id": "0_6",
+   "instances": {
+    "count": 4909,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_0_6.json",
+    "sha256": "85eb0346734473caec2bc8fe73b02939d4dd25fc544e1965b754dd04071254d3"
+   },
+   "low": {
+    "bytes": 992996,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_0_6.low.glb",
+    "sha256": "cdef5bb256f403c7eaa30f33a6ff0f233047b59dfa26d8cacc7285f560a4f4d4"
+   },
+   "materials": [
+    "collision_asphalt",
+    "collision_grass",
+    "curb_concrete",
+    "cycle_red",
+    "marking_white",
+    "road_asphalt",
+    "road_asphalt_new",
+    "shoulder_gravel",
+    "terrain_grass",
+    "verge_grass",
+    "verge_tufts"
+   ],
+   "sha256": "1ba518c1986076f966e4584c708188f811a98261d4c6c68c256bc4fcb7ad7f39",
+   "triangles": {
+    "banks": 1882,
+    "banks_low": 0,
+    "forest_hlod": 2621,
+    "markings": 60,
+    "paved": 1236,
+    "road": 1793,
+    "road_collision": 1273,
+    "terrain_lod0": 136606,
+    "terrain_lod1": 35230,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": -768,
+    "e_min": -1024,
+    "n_max": -768,
+    "n_min": -1024,
+    "z_max_evrf2007": 149.37,
+    "z_min_evrf2007": 143.88
+   },
+   "bytes": 4823968,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_0_7.glb",
+   "forest_cells": [
+    {
+     "bbox_local_m": [
+      -1024.0,
+      -832.0,
+      -960.0,
+      -768.0
+     ],
+     "id": "0_28",
+     "mix": "conifer",
+     "trees": 299,
+     "tris": 259
+    },
+    {
+     "bbox_local_m": [
+      -1024.0,
+      -896.0,
+      -960.0,
+      -832.0
+     ],
+     "id": "0_29",
+     "mix": "conifer",
+     "trees": 298,
+     "tris": 221
+    },
+    {
+     "bbox_local_m": [
+      -1024.0,
+      -911.71,
+      -960.0,
+      -896.0
+     ],
+     "id": "0_30",
+     "mix": "conifer",
+     "trees": 72,
+     "tris": 121
+    },
+    {
+     "bbox_local_m": [
+      -960.0,
+      -832.0,
+      -896.0,
+      -768.0
+     ],
+     "id": "1_28",
+     "mix": "conifer",
+     "trees": 269,
+     "tris": 160
+    },
+    {
+     "bbox_local_m": [
+      -960.0,
+      -896.0,
+      -896.0,
+      -832.0
+     ],
+     "id": "1_29",
+     "mix": "conifer",
+     "trees": 268,
+     "tris": 195
+    },
+    {
+     "bbox_local_m": [
+      -896.0,
+      -832.0,
+      -832.0,
+      -768.0
+     ],
+     "id": "2_28",
+     "mix": "conifer",
+     "trees": 271,
+     "tris": 160
+    },
+    {
+     "bbox_local_m": [
+      -896.0,
+      -887.07,
+      -832.0,
+      -832.0
+     ],
+     "id": "2_29",
+     "mix": "conifer",
+     "trees": 230,
+     "tris": 172
+    },
+    {
+     "bbox_local_m": [
+      -832.0,
+      -832.0,
+      -768.0,
+      -768.0
+     ],
+     "id": "3_28",
+     "mix": "conifer",
+     "trees": 261,
+     "tris": 160
+    },
+    {
+     "bbox_local_m": [
+      -832.0,
+      -875.67,
+      -768.0,
+      -832.0
+     ],
+     "id": "3_29",
+     "mix": "conifer",
+     "trees": 183,
+     "tris": 156
+    }
+   ],
+   "id": "0_7",
+   "instances": {
+    "count": 2201,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_0_7.json",
+    "sha256": "3053297fb0333dc8528f669d4bea53d3b13ac6cd815d7fb28df8aacc54cbccbe"
+   },
+   "low": {
+    "bytes": 794056,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_0_7.low.glb",
+    "sha256": "e1074bf0490af4022df8dce6b16e34cac05344239fedee0790bb7c1a7f2099a4"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "cdf21efba79c902fe5488f9a0d7e35767fc8ac507b78dd1bcbe30ca29a2816dd",
+   "triangles": {
+    "forest_hlod": 1604,
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": -512,
+    "e_min": -768,
+    "n_max": 1024,
+    "n_min": 768,
+    "z_max_evrf2007": 155.18,
+    "z_min_evrf2007": 150.1
+   },
+   "bytes": 4754904,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_1_0.glb",
+   "forest_cells": [
+    {
+     "bbox_local_m": [
+      -572.52,
+      768.0,
+      -512.0,
+      787.64
+     ],
+     "id": "7_3",
+     "mix": "conifer",
+     "trees": 88,
+     "tris": 136
+    }
+   ],
+   "id": "1_0",
+   "instances": {
+    "count": 117,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_1_0.json",
+    "sha256": "441dd392bb6f768b1665c97af7c4ef9c975c85cc84d1f0fc8c1cdbc487c77534"
+   },
+   "low": {
+    "bytes": 736360,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_1_0.low.glb",
+    "sha256": "4d8648e2a66b6947712dff3ceaeee7ebfc33aa8ad5b99a06c7f4d2486b06c8f6"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "3984c916513e124b49d3e3908e7bbc82c05c6da6e6954a2370ac90fcfa9e4d5e",
+   "triangles": {
+    "forest_hlod": 136,
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": -512,
+    "e_min": -768,
+    "n_max": 768,
+    "n_min": 512,
+    "z_max_evrf2007": 157.29,
+    "z_min_evrf2007": 151.39
+   },
+   "bytes": 4849928,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_1_1.glb",
+   "forest_cells": [
+    {
+     "bbox_local_m": [
+      -768.0,
+      576.0,
+      -704.0,
+      625.71
+     ],
+     "id": "4_6",
+     "mix": "conifer",
+     "trees": 219,
+     "tris": 173
+    },
+    {
+     "bbox_local_m": [
+      -768.0,
+      512.0,
+      -704.0,
+      576.0
+     ],
+     "id": "4_7",
+     "mix": "conifer",
+     "trees": 263,
+     "tris": 186
+    },
+    {
+     "bbox_local_m": [
+      -704.0,
+      576.0,
+      -640.0,
+      625.71
+     ],
+     "id": "5_6",
+     "mix": "conifer",
+     "trees": 228,
+     "tris": 167
+    },
+    {
+     "bbox_local_m": [
+      -704.0,
+      517.19,
+      -640.0,
+      576.0
+     ],
+     "id": "5_7",
+     "mix": "conifer",
+     "trees": 254,
+     "tris": 186
+    },
+    {
+     "bbox_local_m": [
+      -622.12,
+      704.0,
+      -576.0,
+      765.15
+     ],
+     "id": "6_4",
+     "mix": "conifer",
+     "trees": 165,
+     "tris": 186
+    },
+    {
+     "bbox_local_m": [
+      -623.25,
+      657.87,
+      -576.0,
+      704.0
+     ],
+     "id": "6_5",
+     "mix": "conifer",
+     "trees": 131,
+     "tris": 165
+    },
+    {
+     "bbox_local_m": [
+      -640.0,
+      576.0,
+      -576.0,
+      624.58
+     ],
+     "id": "6_6",
+     "mix": "conifer",
+     "trees": 184,
+     "tris": 174
+    },
+    {
+     "bbox_local_m": [
+      -640.0,
+      512.0,
+      -576.0,
+      576.0
+     ],
+     "id": "6_7",
+     "mix": "conifer",
+     "trees": 267,
+     "tris": 169
+    },
+    {
+     "bbox_local_m": [
+      -576.0,
+      704.0,
+      -512.0,
+      768.0
+     ],
+     "id": "7_4",
+     "mix": "conifer",
+     "trees": 262,
+     "tris": 167
+    },
+    {
+     "bbox_local_m": [
+      -576.0,
+      640.0,
+      -512.0,
+      704.0
+     ],
+     "id": "7_5",
+     "mix": "conifer",
+     "trees": 214,
+     "tris": 212
+    },
+    {
+     "bbox_local_m": [
+      -576.0,
+      576.0,
+      -512.0,
+      640.0
+     ],
+     "id": "7_6",
+     "mix": "conifer",
+     "trees": 247,
+     "tris": 176
+    },
+    {
+     "bbox_local_m": [
+      -576.0,
+      512.0,
+      -512.0,
+      576.0
+     ],
+     "id": "7_7",
+     "mix": "conifer",
+     "trees": 266,
+     "tris": 160
+    }
+   ],
+   "id": "1_1",
+   "instances": {
+    "count": 2710,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_1_1.json",
+    "sha256": "6cb8c338925e1aca3e0aa672e2ffa857636fdfe5abf3328878cf6e2a86cd3898"
+   },
+   "low": {
+    "bytes": 815720,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_1_1.low.glb",
+    "sha256": "45f898d3e4469582dca3dc36c465e8bebd5228ee7af3f3a9f1c3a738bd9548d0"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "86c041d7e2071e629623ec734b431776000e97c39df487198a9e1e786129967f",
+   "triangles": {
+    "forest_hlod": 2121,
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": -512,
+    "e_min": -768,
+    "n_max": 512,
+    "n_min": 256,
+    "z_max_evrf2007": 155.97,
+    "z_min_evrf2007": 150.43
+   },
+   "bytes": 4972304,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_1_2.glb",
+   "forest_cells": [
+    {
+     "bbox_local_m": [
+      -768.0,
+      369.12,
+      -704.0,
+      384.0
+     ],
+     "id": "4_10",
+     "mix": "conifer",
+     "trees": 39,
+     "tris": 103
+    },
+    {
+     "bbox_local_m": [
+      -768.0,
+      448.0,
+      -704.0,
+      512.0
+     ],
+     "id": "4_8",
+     "mix": "conifer",
+     "trees": 268,
+     "tris": 173
+    },
+    {
+     "bbox_local_m": [
+      -768.0,
+      384.0,
+      -704.0,
+      448.0
+     ],
+     "id": "4_9",
+     "mix": "conifer",
+     "trees": 143,
+     "tris": 232
+    },
+    {
+     "bbox_local_m": [
+      -704.0,
+      448.0,
+      -640.0,
+      497.3
+     ],
+     "id": "5_8",
+     "mix": "conifer",
+     "trees": 175,
+     "tris": 179
+    },
+    {
+     "bbox_local_m": [
+      -704.0,
+      384.0,
+      -640.0,
+      448.0
+     ],
+     "id": "5_9",
+     "mix": "conifer",
+     "trees": 137,
+     "tris": 265
+    },
+    {
+     "bbox_local_m": [
+      -640.0,
+      448.0,
+      -576.0,
+      512.0
+     ],
+     "id": "6_8",
+     "mix": "conifer",
+     "trees": 267,
+     "tris": 168
+    },
+    {
+     "bbox_local_m": [
+      -640.0,
+      393.59,
+      -576.0,
+      448.0
+     ],
+     "id": "6_9",
+     "mix": "conifer",
+     "trees": 100,
+     "tris": 247
+    },
+    {
+     "bbox_local_m": [
+      -533.46,
+      320.0,
+      -512.0,
+      384.0
+     ],
+     "id": "7_10",
+     "mix": "conifer",
+     "trees": 75,
+     "tris": 132
+    },
+    {
+     "bbox_local_m": [
+      -576.0,
+      448.0,
+      -512.0,
+      512.0
+     ],
+     "id": "7_8",
+     "mix": "conifer",
+     "trees": 260,
+     "tris": 160
+    },
+    {
+     "bbox_local_m": [
+      -576.0,
+      384.0,
+      -512.0,
+      448.0
+     ],
+     "id": "7_9",
+     "mix": "conifer",
+     "trees": 122,
+     "tris": 260
+    }
+   ],
+   "id": "1_2",
+   "instances": {
+    "count": 3389,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_1_2.json",
+    "sha256": "655f97f1fd33f5f75a158b5b407707cdd6ab2f197957b4be66cb6857ca7b537c"
+   },
+   "low": {
+    "bytes": 915824,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_1_2.low.glb",
+    "sha256": "a86f1a89ac3b350e1a9c5598fc3204aafcfed5fb3f4854d819824dce3ecb3c5e"
+   },
+   "materials": [
+    "collision_asphalt",
+    "collision_curb",
+    "curb_concrete",
+    "decal_patch",
+    "decal_seal",
+    "fab_drainage",
+    "road_asphalt",
+    "terrain_grass"
+   ],
+   "sha256": "91dc361c533780b51b3b87fefbee121b29d0c99a83188a89116135dd55908a54",
+   "triangles": {
+    "forest_hlod": 1919,
+    "markings": 358,
+    "road": 2056,
+    "road_collision": 768,
+    "terrain_lod0": 135232,
+    "terrain_lod1": 33856,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": -512,
+    "e_min": -768,
+    "n_max": 256,
+    "n_min": 0,
+    "z_max_evrf2007": 154.84,
+    "z_min_evrf2007": 148.41
+   },
+   "bytes": 4746572,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_1_3.glb",
+   "forest_cells": [],
+   "id": "1_3",
+   "instances": {
+    "count": 33,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_1_3.json",
+    "sha256": "eef6ec763a3bc08fd80854a2cb9f2891cd8421e921526e3efb143d97939c07e5"
+   },
+   "low": {
+    "bytes": 729284,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_1_3.low.glb",
+    "sha256": "4da00cd34cc640d2b73af280c4cea63edfff6e07609189b5451c8e0dbcbd428c"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "6957a7578a3b8cbf20810d86fed8c4ef1fc65b85bd27aa434ea386f33894f594",
+   "triangles": {
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": -512,
+    "e_min": -768,
+    "n_max": 0,
+    "n_min": -256,
+    "z_max_evrf2007": 152.71,
+    "z_min_evrf2007": 145.13
+   },
+   "bytes": 4746580,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_1_4.glb",
+   "forest_cells": [],
+   "id": "1_4",
+   "instances": {
+    "count": 20,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_1_4.json",
+    "sha256": "36452402f58a86ca957d617e4979a86fe1f78ffea94c77095e819bcf2cd63668"
+   },
+   "low": {
+    "bytes": 729288,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_1_4.low.glb",
+    "sha256": "aa2171a250f51a0f391d980441ff1b3343b118cc1dc1b88aae3d563059ee9704"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "bcc2f2515e312a95b70483ed43791a4dc5051752e1dd17f98e1772f30ff224a7",
+   "triangles": {
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": -512,
+    "e_min": -768,
+    "n_max": -256,
+    "n_min": -512,
+    "z_max_evrf2007": 153.61,
+    "z_min_evrf2007": 146.82
+   },
+   "bytes": 4762424,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_1_5.glb",
+   "forest_cells": [
+    {
+     "bbox_local_m": [
+      -768.0,
+      -384.0,
+      -728.98,
+      -337.82
+     ],
+     "id": "4_21",
+     "mix": "mixed",
+     "trees": 104,
+     "tris": 153
+    },
+    {
+     "bbox_local_m": [
+      -768.0,
+      -448.0,
+      -757.79,
+      -384.0
+     ],
+     "id": "4_22",
+     "mix": "mixed",
+     "trees": 42,
+     "tris": 107
+    }
+   ],
+   "id": "1_5",
+   "instances": {
+    "count": 185,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_1_5.json",
+    "sha256": "43460f3e87c4aa1035498c201b6aaacd9c254cb13011dcdf42ff5f1a0ceb3197"
+   },
+   "low": {
+    "bytes": 742668,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_1_5.low.glb",
+    "sha256": "0ee33f0199472aa50b4685238fc91bf8bb5549351093d3b5764803ff3202495a"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "8922395392e5c0256e77a2ca6f59575f0b8b14f1349181ae8b5f671403a30411",
+   "triangles": {
+    "forest_hlod": 260,
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": -512,
+    "e_min": -768,
+    "n_max": -512,
+    "n_min": -768,
+    "z_max_evrf2007": 152.92,
+    "z_min_evrf2007": 147.24
+   },
+   "bytes": 5483280,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_1_6.glb",
+   "forest_cells": [
+    {
+     "bbox_local_m": [
+      -768.0,
+      -768.0,
+      -741.43,
+      -718.99
+     ],
+     "id": "4_27",
+     "mix": "conifer",
+     "trees": 49,
+     "tris": 93
+    }
+   ],
+   "id": "1_6",
+   "instances": {
+    "count": 245,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_1_6.json",
+    "sha256": "f70008f0a90861799bd30df5e1411defa77722f0d119d5f274a9bb1e713a33cc"
+   },
+   "low": {
+    "bytes": 831432,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_1_6.low.glb",
+    "sha256": "723a0fa8156f4097d5463dbe62d4a0427bab478f90504685af5ea38b7f507533"
+   },
+   "materials": [
+    "collision_asphalt",
+    "collision_grass",
+    "curb_concrete",
+    "cycle_red",
+    "marking_white",
+    "road_asphalt",
+    "road_asphalt_new",
+    "shoulder_gravel",
+    "terrain_grass",
+    "verge_grass",
+    "verge_tufts"
+   ],
+   "sha256": "602cd47a6d0a0b9be462e6197f3859b6d5bb77c1f314cc924a3ab271c4f7d379",
+   "triangles": {
+    "banks": 6528,
+    "banks_low": 0,
+    "forest_hlod": 93,
+    "markings": 40,
+    "paved": 514,
+    "road": 1127,
+    "road_collision": 753,
+    "terrain_lod0": 136066,
+    "terrain_lod1": 34690,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": -512,
+    "e_min": -768,
+    "n_max": -768,
+    "n_min": -1024,
+    "z_max_evrf2007": 154.61,
+    "z_min_evrf2007": 146.8
+   },
+   "bytes": 5673428,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_1_7.glb",
+   "forest_cells": [
+    {
+     "bbox_local_m": [
+      -768.0,
+      -832.0,
+      -705.85,
+      -768.0
+     ],
+     "id": "4_28",
+     "mix": "conifer",
+     "trees": 182,
+     "tris": 175
+    },
+    {
+     "bbox_local_m": [
+      -768.0,
+      -864.28,
+      -704.0,
+      -832.0
+     ],
+     "id": "4_29",
+     "mix": "conifer",
+     "trees": 137,
+     "tris": 151
+    }
+   ],
+   "id": "1_7",
+   "instances": {
+    "count": 793,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_1_7.json",
+    "sha256": "51b2b9bf7a8dd0aa5383d672f89307334740050e6708fbec98ab129a57399bc5"
+   },
+   "low": {
+    "bytes": 990708,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_1_7.low.glb",
+    "sha256": "768fc5648fdedc92c62d1067b70bb485cd08d6a8eb3cc46efbe3bedc793423bd"
+   },
+   "materials": [
+    "collision_asphalt",
+    "collision_grass",
+    "curb_concrete",
+    "cycle_red",
+    "marking_white",
+    "road_asphalt",
+    "road_asphalt_new",
+    "shoulder_gravel",
+    "terrain_grass",
+    "verge_grass",
+    "verge_tufts"
+   ],
+   "sha256": "59443849886a46e57cc21652fe4787fbfbde0586296969df25d1c97e02c42121",
+   "triangles": {
+    "banks": 5510,
+    "banks_low": 0,
+    "forest_hlod": 326,
+    "markings": 96,
+    "paved": 1882,
+    "road": 2922,
+    "road_collision": 2029,
+    "terrain_lod0": 137507,
+    "terrain_lod1": 36131,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": -256,
+    "e_min": -512,
+    "n_max": 1024,
+    "n_min": 768,
+    "z_max_evrf2007": 156.64,
+    "z_min_evrf2007": 151.48
+   },
+   "bytes": 4753996,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_2_0.glb",
+   "forest_cells": [
+    {
+     "bbox_local_m": [
+      -512.0,
+      768.0,
+      -455.36,
+      784.85
+     ],
+     "id": "8_3",
+     "mix": "conifer",
+     "trees": 61,
+     "tris": 116
+    }
+   ],
+   "id": "2_0",
+   "instances": {
+    "count": 85,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_2_0.json",
+    "sha256": "d0afd2b80436b01c497b474450a7cfc7ff64be53fdfd10c2e509d8c2c6d3344c"
+   },
+   "low": {
+    "bytes": 735644,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_2_0.low.glb",
+    "sha256": "df9ceca795408189e48cc079bf25bb228c5b685c2d4ba1b723f0553e0d9cac5f"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "61c5c47761989c9c0df9b57dd591a06e508f9a56da6053f2506a874ae8cec02e",
+   "triangles": {
+    "forest_hlod": 116,
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": -256,
+    "e_min": -512,
+    "n_max": 768,
+    "n_min": 512,
+    "z_max_evrf2007": 157.65,
+    "z_min_evrf2007": 152.83
+   },
+   "bytes": 4864800,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_2_1.glb",
+   "forest_cells": [
+    {
+     "bbox_local_m": [
+      -384.0,
+      704.0,
+      -341.69,
+      736.35
+     ],
+     "id": "10_4",
+     "mix": "broadleaf",
+     "trees": 110,
+     "tris": 138
+    },
+    {
+     "bbox_local_m": [
+      -384.0,
+      640.0,
+      -320.0,
+      704.0
+     ],
+     "id": "10_5",
+     "mix": "broadleaf",
+     "trees": 87,
+     "tris": 207
+    },
+    {
+     "bbox_local_m": [
+      -384.0,
+      576.0,
+      -320.0,
+      640.0
+     ],
+     "id": "10_6",
+     "mix": "conifer",
+     "trees": 286,
+     "tris": 160
+    },
+    {
+     "bbox_local_m": [
+      -384.0,
+      512.0,
+      -320.0,
+      576.0
+     ],
+     "id": "10_7",
+     "mix": "conifer",
+     "trees": 261,
+     "tris": 160
+    },
+    {
+     "bbox_local_m": [
+      -320.0,
+      640.0,
+      -256.0,
+      655.38
+     ],
+     "id": "11_5",
+     "mix": "conifer",
+     "trees": 76,
+     "tris": 110
+    },
+    {
+     "bbox_local_m": [
+      -320.0,
+      576.0,
+      -256.0,
+      640.0
+     ],
+     "id": "11_6",
+     "mix": "conifer",
+     "trees": 264,
+     "tris": 160
+    },
+    {
+     "bbox_local_m": [
+      -320.0,
+      512.0,
+      -256.0,
+      576.0
+     ],
+     "id": "11_7",
+     "mix": "conifer",
+     "trees": 265,
+     "tris": 160
+    },
+    {
+     "bbox_local_m": [
+      -512.0,
+      704.0,
+      -448.0,
+      768.0
+     ],
+     "id": "8_4",
+     "mix": "conifer",
+     "trees": 275,
+     "tris": 172
+    },
+    {
+     "bbox_local_m": [
+      -512.0,
+      640.0,
+      -448.0,
+      704.0
+     ],
+     "id": "8_5",
+     "mix": "conifer",
+     "trees": 264,
+     "tris": 160
+    },
+    {
+     "bbox_local_m": [
+      -512.0,
+      576.0,
+      -448.0,
+      640.0
+     ],
+     "id": "8_6",
+     "mix": "conifer",
+     "trees": 259,
+     "tris": 160
+    },
+    {
+     "bbox_local_m": [
+      -512.0,
+      512.0,
+      -448.0,
+      576.0
+     ],
+     "id": "8_7",
+     "mix": "conifer",
+     "trees": 266,
+     "tris": 160
+    },
+    {
+     "bbox_local_m": [
+      -448.0,
+      704.0,
+      -384.0,
+      753.3
+     ],
+     "id": "9_4",
+     "mix": "conifer",
+     "trees": 120,
+     "tris": 181
+    },
+    {
+     "bbox_local_m": [
+      -448.0,
+      640.0,
+      -384.0,
+      704.0
+     ],
+     "id": "9_5",
+     "mix": "conifer",
+     "trees": 144,
+     "tris": 218
+    },
+    {
+     "bbox_local_m": [
+      -448.0,
+      576.0,
+      -384.0,
+      640.0
+     ],
+     "id": "9_6",
+     "mix": "conifer",
+     "trees": 271,
+     "tris": 160
+    },
+    {
+     "bbox_local_m": [
+      -448.0,
+      512.0,
+      -384.0,
+      576.0
+     ],
+     "id": "9_7",
+     "mix": "conifer",
+     "trees": 267,
+     "tris": 160
+    }
+   ],
+   "id": "2_1",
+   "instances": {
+    "count": 3219,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_2_1.json",
+    "sha256": "ce0eb1f2c6f9e10ec5cb1f5d6eecbeb346c008a18834cba639488b290fafb519"
+   },
+   "low": {
+    "bytes": 828896,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_2_1.low.glb",
+    "sha256": "2c71a922b7565416e291101f0febbc71100d87200d0787d0dde6f6ab7bac2ec1"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "09d8323a235c86e3354c24ae3395c890b3b54732916322a87fc057441650544c",
+   "triangles": {
+    "forest_hlod": 2466,
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": -256,
+    "e_min": -512,
+    "n_max": 512,
+    "n_min": 256,
+    "z_max_evrf2007": 157.62,
+    "z_min_evrf2007": 152.78
+   },
+   "bytes": 5011744,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_2_2.glb",
+   "forest_cells": [
+    {
+     "bbox_local_m": [
+      -384.0,
+      320.0,
+      -320.0,
+      384.0
+     ],
+     "id": "10_10",
+     "mix": "conifer",
+     "trees": 275,
+     "tris": 160
+    },
+    {
+     "bbox_local_m": [
+      -384.0,
+      256.0,
+      -320.0,
+      320.0
+     ],
+     "id": "10_11",
+     "mix": "conifer",
+     "trees": 257,
+     "tris": 204
+    },
+    {
+     "bbox_local_m": [
+      -384.0,
+      451.0,
+      -320.0,
+      512.0
+     ],
+     "id": "10_8",
+     "mix": "conifer",
+     "trees": 244,
+     "tris": 197
+    },
+    {
+     "bbox_local_m": [
+      -384.0,
+      384.0,
+      -320.0,
+      424.45
+     ],
+     "id": "10_9",
+     "mix": "conifer",
+     "trees": 148,
+     "tris": 159
+    },
+    {
+     "bbox_local_m": [
+      -320.0,
+      320.0,
+      -256.0,
+      384.0
+     ],
+     "id": "11_10",
+     "mix": "conifer",
+     "trees": 274,
+     "tris": 160
+    },
+    {
+     "bbox_local_m": [
+      -320.0,
+      256.0,
+      -256.0,
+      320.0
+     ],
+     "id": "11_11",
+     "mix": "conifer",
+     "trees": 288,
+     "tris": 167
+    },
+    {
+     "bbox_local_m": [
+      -320.0,
+      454.75,
+      -256.0,
+      512.0
+     ],
+     "id": "11_8",
+     "mix": "conifer",
+     "trees": 241,
+     "tris": 186
+    },
+    {
+     "bbox_local_m": [
+      -320.0,
+      384.0,
+      -256.0,
+      425.68
+     ],
+     "id": "11_9",
+     "mix": "conifer",
+     "trees": 168,
+     "tris": 144
+    },
+    {
+     "bbox_local_m": [
+      -512.0,
+      320.0,
+      -448.0,
+      384.0
+     ],
+     "id": "8_10",
+     "mix": "conifer",
+     "trees": 265,
+     "tris": 160
+    },
+    {
+     "bbox_local_m": [
+      -512.0,
+      291.7,
+      -448.0,
+      320.0
+     ],
+     "id": "8_11",
+     "mix": "conifer",
+     "trees": 115,
+     "tris": 141
+    },
+    {
+     "bbox_local_m": [
+      -512.0,
+      448.0,
+      -448.0,
+      512.0
+     ],
+     "id": "8_8",
+     "mix": "conifer",
+     "trees": 254,
+     "tris": 160
+    },
+    {
+     "bbox_local_m": [
+      -512.0,
+      384.0,
+      -448.0,
+      448.0
+     ],
+     "id": "8_9",
+     "mix": "conifer",
+     "trees": 146,
+     "tris": 265
+    },
+    {
+     "bbox_local_m": [
+      -448.0,
+      320.0,
+      -384.0,
+      384.0
+     ],
+     "id": "9_10",
+     "mix": "conifer",
+     "trees": 267,
+     "tris": 160
+    },
+    {
+     "bbox_local_m": [
+      -448.0,
+      273.56,
+      -384.0,
+      320.0
+     ],
+     "id": "9_11",
+     "mix": "conifer",
+     "trees": 184,
+     "tris": 162
+    },
+    {
+     "bbox_local_m": [
+      -448.0,
+      448.0,
+      -384.0,
+      512.0
+     ],
+     "id": "9_8",
+     "mix": "conifer",
+     "trees": 267,
+     "tris": 223
+    },
+    {
+     "bbox_local_m": [
+      -448.0,
+      384.0,
+      -384.0,
+      448.0
+     ],
+     "id": "9_9",
+     "mix": "conifer",
+     "trees": 146,
+     "tris": 186
+    }
+   ],
+   "id": "2_2",
+   "instances": {
+    "count": 5859,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_2_2.json",
+    "sha256": "f8602806581f3745ebafd97d3e48812d25156384e88c917bbf4e2b5968910cf0"
+   },
+   "low": {
+    "bytes": 946384,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_2_2.low.glb",
+    "sha256": "38672449a339f8d2cbe1d29907b637064991e870d3b8f32ce5687ca12c9efb5d"
+   },
+   "materials": [
+    "collision_asphalt",
+    "collision_curb",
+    "curb_concrete",
+    "decal_patch",
+    "decal_seal",
+    "fab_drainage",
+    "road_asphalt",
+    "terrain_grass"
+   ],
+   "sha256": "bcd7272a09a3ac0a62aa096c9b5c978b6570d6bbff79089d0bb2edfa2981fa29",
+   "triangles": {
+    "forest_hlod": 2834,
+    "markings": 320,
+    "road": 2056,
+    "road_collision": 774,
+    "terrain_lod0": 135304,
+    "terrain_lod1": 33928,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": -256,
+    "e_min": -512,
+    "n_max": 256,
+    "n_min": 0,
+    "z_max_evrf2007": 156.0,
+    "z_min_evrf2007": 148.88
+   },
+   "bytes": 4753052,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_2_3.glb",
+   "forest_cells": [
+    {
+     "bbox_local_m": [
+      -320.0,
+      248.2,
+      -272.2,
+      256.0
+     ],
+     "id": "11_12",
+     "mix": "conifer",
+     "trees": 35,
+     "tris": 92
+    }
+   ],
+   "id": "2_3",
+   "instances": {
+    "count": 65,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_2_3.json",
+    "sha256": "d170573df61d3913fe9c28aea398c237c518f6f281f20fade31d367094c97d29"
+   },
+   "low": {
+    "bytes": 734912,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_2_3.low.glb",
+    "sha256": "a42eb623bc2c73a9676b769be22826865d6a9e0b9567fc00c8398e0f5e9bb129"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "cf61be4985b38ab268f1efac56f7c27f1b2a86614af35b56d0c6e46d1e9dd8a4",
+   "triangles": {
+    "forest_hlod": 92,
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": -256,
+    "e_min": -512,
+    "n_max": 0,
+    "n_min": -256,
+    "z_max_evrf2007": 154.53,
+    "z_min_evrf2007": 146.65
+   },
+   "bytes": 4746572,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_2_4.glb",
+   "forest_cells": [],
+   "id": "2_4",
+   "instances": {
+    "count": 17,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_2_4.json",
+    "sha256": "c543a8dcc1d777ce2d5fcd5e7e858d26f15c24fcc468f3d0760f1b5395fa91ec"
+   },
+   "low": {
+    "bytes": 729280,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_2_4.low.glb",
+    "sha256": "53e1294da3ec695456b4df0ddd965f664344b8e53618986a2c48c73b80b19df9"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "dce966dc55249f5f3be43f671edb2e4c92759cfa4ea621c32389513dbf3864cf",
+   "triangles": {
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": -256,
+    "e_min": -512,
+    "n_max": -256,
+    "n_min": -512,
+    "z_max_evrf2007": 157.37,
+    "z_min_evrf2007": 149.11
+   },
+   "bytes": 6608148,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_2_5.glb",
+   "forest_cells": [],
+   "id": "2_5",
+   "instances": {
+    "count": 10,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_2_5.json",
+    "sha256": "0fe926d7fbaba0cd7b23655c9dc4dfc92dc04c05dab759076da66147c13a8ebc"
+   },
+   "low": {
+    "bytes": 734628,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_2_5.low.glb",
+    "sha256": "e0c64da4d5a66fccb954f48bc4eb60f45e6423bbc9fcd7b74ba680df2a0cbb7f"
+   },
+   "materials": [
+    "collision_grass",
+    "terrain_grass",
+    "verge_tufts",
+    "yard_gravel"
+   ],
+   "sha256": "0b1a162346429b7dd0e2e882479d04dbc05f75e5ecdb33300a6b5a11c7bb8290",
+   "triangles": {
+    "banks": 21557,
+    "banks_low": 0,
+    "paved": 76,
+    "road_collision": 48,
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": -256,
+    "e_min": -512,
+    "n_max": -512,
+    "n_min": -768,
+    "z_max_evrf2007": 157.06,
+    "z_min_evrf2007": 150.19
+   },
+   "bytes": 4746600,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_2_6.glb",
+   "forest_cells": [],
+   "id": "2_6",
+   "instances": {
+    "count": 1,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_2_6.json",
+    "sha256": "67e1be635476196206ba5aee97de0290eca20c0de915c4fd71bdd71009fd055d"
+   },
+   "low": {
+    "bytes": 729300,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_2_6.low.glb",
+    "sha256": "10de2f7cb36fd56c2cbca2ca349acbeb6e4bedd1e7e97ac9420edf7722712b90"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "db6ee0e002ee16e21737db4e7d86ef6950b6dace9563c837cdedd683c389b093",
+   "triangles": {
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": -256,
+    "e_min": -512,
+    "n_max": -768,
+    "n_min": -1024,
+    "z_max_evrf2007": 157.46,
+    "z_min_evrf2007": 150.76
+   },
+   "bytes": 4746600,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_2_7.glb",
+   "forest_cells": [],
+   "id": "2_7",
+   "instances": {
+    "count": 4,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_2_7.json",
+    "sha256": "ea6a857f84190e792d97b64c5b734980b6ee41c74e119430c2b95abc02c944a1"
+   },
+   "low": {
+    "bytes": 729300,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_2_7.low.glb",
+    "sha256": "4cfce29af83ffe0efd3563768e83a455f6bbc82cedca5d5d548031ceaba114bc"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "9b42f3035f64bc060c3710b4ea71a35a6f4faa5839b07160a6704575fbd270fb",
+   "triangles": {
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 0,
+    "e_min": -256,
+    "n_max": 1024,
+    "n_min": 768,
+    "z_max_evrf2007": 158.47,
+    "z_min_evrf2007": 151.5
+   },
+   "bytes": 4746572,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_3_0.glb",
+   "forest_cells": [],
+   "id": "3_0",
+   "instances": {
+    "count": 19,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_3_0.json",
+    "sha256": "5e828ae0f0a00c1b4080463f6766817f430f3e4f91bae487b2329a675b6e1d52"
+   },
+   "low": {
+    "bytes": 729292,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_3_0.low.glb",
+    "sha256": "1c8643be889e17d25e1114ffe9f7c9a012887a338585a678878d92efafce3164"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "b38f00c02fbb1e170a6563d7abe0f2d32731b8dc9c38a526622b9d9985031182",
+   "triangles": {
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 0,
+    "e_min": -256,
+    "n_max": 768,
+    "n_min": 512,
+    "z_max_evrf2007": 159.61,
+    "z_min_evrf2007": 154.8
+   },
+   "bytes": 4793504,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_3_1.glb",
+   "forest_cells": [
+    {
+     "bbox_local_m": [
+      -256.0,
+      640.0,
+      -195.3,
+      659.2
+     ],
+     "id": "12_5",
+     "mix": "conifer",
+     "trees": 77,
+     "tris": 119
+    },
+    {
+     "bbox_local_m": [
+      -256.0,
+      576.0,
+      -192.0,
+      640.0
+     ],
+     "id": "12_6",
+     "mix": "conifer",
+     "trees": 277,
+     "tris": 167
+    },
+    {
+     "bbox_local_m": [
+      -256.0,
+      512.0,
+      -192.0,
+      576.0
+     ],
+     "id": "12_7",
+     "mix": "conifer",
+     "trees": 262,
+     "tris": 160
+    },
+    {
+     "bbox_local_m": [
+      -192.0,
+      576.0,
+      -140.27,
+      636.04
+     ],
+     "id": "13_6",
+     "mix": "conifer",
+     "trees": 132,
+     "tris": 142
+    },
+    {
+     "bbox_local_m": [
+      -192.0,
+      512.0,
+      -128.0,
+      576.0
+     ],
+     "id": "13_7",
+     "mix": "conifer",
+     "trees": 265,
+     "tris": 167
+    },
+    {
+     "bbox_local_m": [
+      -128.0,
+      512.0,
+      -84.23,
+      562.92
+     ],
+     "id": "14_7",
+     "mix": "conifer",
+     "trees": 125,
+     "tris": 174
+    }
+   ],
+   "id": "3_1",
+   "instances": {
+    "count": 1165,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_3_1.json",
+    "sha256": "800c9e9eddeadeaeb98e565fa408b85d1b6394c7ef0cf2ef9c1d061121302f36"
+   },
+   "low": {
+    "bytes": 768852,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_3_1.low.glb",
+    "sha256": "a3d3fbf033fca7b3cf62a4401cb24db9a15166dfc5134d6edea64a1da05f2c12"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "8f7f381c3695b5dbb1afb381cd7ffca363c016ac637764c3bf1d483be8fa52f6",
+   "triangles": {
+    "forest_hlod": 929,
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 0,
+    "e_min": -256,
+    "n_max": 512,
+    "n_min": 256,
+    "z_max_evrf2007": 159.01,
+    "z_min_evrf2007": 154.07
+   },
+   "bytes": 5005140,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_3_2.glb",
+   "forest_cells": [
+    {
+     "bbox_local_m": [
+      -256.0,
+      320.0,
+      -192.0,
+      384.0
+     ],
+     "id": "12_10",
+     "mix": "conifer",
+     "trees": 259,
+     "tris": 160
+    },
+    {
+     "bbox_local_m": [
+      -256.0,
+      261.63,
+      -192.0,
+      320.0
+     ],
+     "id": "12_11",
+     "mix": "conifer",
+     "trees": 209,
+     "tris": 173
+    },
+    {
+     "bbox_local_m": [
+      -256.0,
+      455.98,
+      -192.0,
+      512.0
+     ],
+     "id": "12_8",
+     "mix": "conifer",
+     "trees": 227,
+     "tris": 178
+    },
+    {
+     "bbox_local_m": [
+      -256.0,
+      384.0,
+      -192.0,
+      426.9
+     ],
+     "id": "12_9",
+     "mix": "conifer",
+     "trees": 178,
+     "tris": 144
+    },
+    {
+     "bbox_local_m": [
+      -192.0,
+      320.0,
+      -128.0,
+      384.0
+     ],
+     "id": "13_10",
+     "mix": "conifer",
+     "trees": 265,
+     "tris": 160
+    },
+    {
+     "bbox_local_m": [
+      -192.0,
+      283.63,
+      -128.0,
+      320.0
+     ],
+     "id": "13_11",
+     "mix": "conifer",
+     "trees": 139,
+     "tris": 129
+    },
+    {
+     "bbox_local_m": [
+      -192.0,
+      457.2,
+      -128.0,
+      512.0
+     ],
+     "id": "13_8",
+     "mix": "conifer",
+     "trees": 219,
+     "tris": 170
+    },
+    {
+     "bbox_local_m": [
+      -192.0,
+      384.0,
+      -128.0,
+      428.12
+     ],
+     "id": "13_9",
+     "mix": "conifer",
+     "trees": 174,
+     "tris": 146
+    },
+    {
+     "bbox_local_m": [
+      -128.0,
+      320.0,
+      -64.0,
+      384.0
+     ],
+     "id": "14_10",
+     "mix": "conifer",
+     "trees": 251,
+     "tris": 188
+    },
+    {
+     "bbox_local_m": [
+      -128.0,
+      303.54,
+      -98.34,
+      320.0
+     ],
+     "id": "14_11",
+     "mix": "conifer",
+     "trees": 24,
+     "tris": 64
+    },
+    {
+     "bbox_local_m": [
+      -128.0,
+      458.42,
+      -64.0,
+      512.0
+     ],
+     "id": "14_8",
+     "mix": "conifer",
+     "trees": 230,
+     "tris": 177
+    },
+    {
+     "bbox_local_m": [
+      -128.0,
+      384.0,
+      -64.0,
+      429.34
+     ],
+     "id": "14_9",
+     "mix": "conifer",
+     "trees": 183,
+     "tris": 146
+    },
+    {
+     "bbox_local_m": [
+      -64.0,
+      459.65,
+      -38.46,
+      487.82
+     ],
+     "id": "15_8",
+     "mix": "conifer",
+     "trees": 40,
+     "tris": 91
+    },
+    {
+     "bbox_local_m": [
+      -64.0,
+      384.0,
+      -38.91,
+      429.82
+     ],
+     "id": "15_9",
+     "mix": "conifer",
+     "trees": 57,
+     "tris": 111
+    }
+   ],
+   "id": "3_2",
+   "instances": {
+    "count": 4365,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_3_2.json",
+    "sha256": "d0e6d72eb3ec2153260d085f4eebb0ed11440ab74f02b2ee4627b6f19684e224"
+   },
+   "low": {
+    "bytes": 942176,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_3_2.low.glb",
+    "sha256": "a6c50dd2381bd5aa8e1180864187be17262445d98ae9d5d1e2494b8414fb3e82"
+   },
+   "materials": [
+    "collision_asphalt",
+    "collision_curb",
+    "curb_concrete",
+    "decal_patch",
+    "decal_seal",
+    "fab_drainage",
+    "road_asphalt",
+    "terrain_grass"
+   ],
+   "sha256": "bc788b6972403b6f0668bba28fbd68fc194e0b23b19c6be1e8e1c8104c778e70",
+   "triangles": {
+    "forest_hlod": 2037,
+    "markings": 746,
+    "road": 2048,
+    "road_collision": 768,
+    "terrain_lod0": 135276,
+    "terrain_lod1": 33900,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 0,
+    "e_min": -256,
+    "n_max": 256,
+    "n_min": 0,
+    "z_max_evrf2007": 156.92,
+    "z_min_evrf2007": 149.15
+   },
+   "bytes": 4746572,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_3_3.glb",
+   "forest_cells": [],
+   "id": "3_3",
+   "instances": {
+    "count": 30,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_3_3.json",
+    "sha256": "56a8100d41d3407bb7951f225a9ae8eb3c361b1c76ff3b6f3c33d4696644572e"
+   },
+   "low": {
+    "bytes": 729284,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_3_3.low.glb",
+    "sha256": "a5843a05e8e99a22a58f3fd33a010423e2ad42303bfef934d60ee30b77fea094"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "f25f7423e7eabb8dbd081ed9c0952a07de95e860d14a02296c525d8dc2db8ee6",
+   "triangles": {
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 0,
+    "e_min": -256,
+    "n_max": 0,
+    "n_min": -256,
+    "z_max_evrf2007": 158.81,
+    "z_min_evrf2007": 148.6
+   },
+   "bytes": 5477692,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_3_4.glb",
+   "forest_cells": [],
+   "id": "3_4",
+   "instances": {
+    "count": 16,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_3_4.json",
+    "sha256": "cd42a4595c1a40e66b5c258c3bb7cd0d41b761c84a412051b6c895c47e92bd31"
+   },
+   "low": {
+    "bytes": 729284,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_3_4.low.glb",
+    "sha256": "34a895474eae4f6f18350c4f3718caa2fd787c455b6c4f8041f7ed484e39341d"
+   },
+   "materials": [
+    "terrain_grass",
+    "verge_tufts"
+   ],
+   "sha256": "5b0340251e9ed3ad8faf369584b2fb3bcd27bdfc3e3f908f3efe359af855b470",
+   "triangles": {
+    "banks": 8480,
+    "banks_low": 0,
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 0,
+    "e_min": -256,
+    "n_max": -256,
+    "n_min": -512,
+    "z_max_evrf2007": 160.45,
+    "z_min_evrf2007": 151.73
+   },
+   "bytes": 6193884,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_3_5.glb",
+   "forest_cells": [],
+   "id": "3_5",
+   "instances": {
+    "count": 29,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_3_5.json",
+    "sha256": "c26bc23e09bebc538ad4945dcfc1304a7202323c0807d8076a1f091e667d23ad"
+   },
+   "low": {
+    "bytes": 743536,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_3_5.low.glb",
+    "sha256": "d2a2e59929110d2ad338bd3129e11ba6240c66db6bcb94eaf6a827bd0b1fa3d7"
+   },
+   "materials": [
+    "collision_grass",
+    "terrain_grass",
+    "verge_tufts",
+    "yard_gravel"
+   ],
+   "sha256": "e85d10c4b14d49f90349a5de952a32879628b6d0a9ffc2aa897cbcb99576ba9b",
+   "triangles": {
+    "banks": 16615,
+    "banks_low": 0,
+    "paved": 313,
+    "road_collision": 231,
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 0,
+    "e_min": -256,
+    "n_max": -512,
+    "n_min": -768,
+    "z_max_evrf2007": 161.5,
+    "z_min_evrf2007": 153.08
+   },
+   "bytes": 4746568,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_3_6.glb",
+   "forest_cells": [],
+   "id": "3_6",
+   "instances": {
+    "count": 11,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_3_6.json",
+    "sha256": "3f4abff4e0cd3b55d20d2aa3e8a25d12ae7e85ef5e68a19771cc6331e2153607"
+   },
+   "low": {
+    "bytes": 729284,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_3_6.low.glb",
+    "sha256": "6a914ed9bb9a978363a137cda2d0ade00be8440ed42b540fd46478f1cc3ba7b9"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "01948f90cf54cf426774416342a5a151a14a2cef66e29b57ccf278d2214de3f1",
+   "triangles": {
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 0,
+    "e_min": -256,
+    "n_max": -768,
+    "n_min": -1024,
+    "z_max_evrf2007": 161.38,
+    "z_min_evrf2007": 152.93
+   },
+   "bytes": 4746596,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_3_7.glb",
+   "forest_cells": [],
+   "id": "3_7",
+   "instances": {
+    "count": 34,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_3_7.json",
+    "sha256": "caf6dc1c01d9ac722e93b98180fb051e9b15a538ac9e0216a5011bbb091034a7"
+   },
+   "low": {
+    "bytes": 729296,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_3_7.low.glb",
+    "sha256": "0f20e1cac28e03b7ee6bcc9171a9751b53649d6fadf941a67120c8ce8eb51a59"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "d1f72309cef512f2a75fc2ab78c1ad59f1017eb72532d16ac4a2949223283a7b",
+   "triangles": {
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 256,
+    "e_min": 0,
+    "n_max": 1024,
+    "n_min": 768,
+    "z_max_evrf2007": 158.96,
+    "z_min_evrf2007": 152.45
+   },
+   "bytes": 4784180,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_4_0.glb",
+   "forest_cells": [
+    {
+     "bbox_local_m": [
+      144.66,
+      960.0,
+      192.0,
+      1024.0
+     ],
+     "id": "18_0",
+     "mix": "mixed",
+     "trees": 212,
+     "tris": 193
+    },
+    {
+     "bbox_local_m": [
+      146.64,
+      904.79,
+      192.0,
+      960.0
+     ],
+     "id": "18_1",
+     "mix": "mixed",
+     "trees": 161,
+     "tris": 184
+    },
+    {
+     "bbox_local_m": [
+      192.0,
+      960.0,
+      256.0,
+      1024.0
+     ],
+     "id": "19_0",
+     "mix": "mixed",
+     "trees": 268,
+     "tris": 212
+    },
+    {
+     "bbox_local_m": [
+      192.0,
+      941.08,
+      252.33,
+      960.0
+     ],
+     "id": "19_1",
+     "mix": "mixed",
+     "trees": 116,
+     "tris": 119
+    }
+   ],
+   "id": "4_0",
+   "instances": {
+    "count": 786,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_4_0.json",
+    "sha256": "84105b855f47718486c84f27083537f3469c2850e905570a76f1b1978303445c"
+   },
+   "low": {
+    "bytes": 760592,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_4_0.low.glb",
+    "sha256": "52853c8b5f7e7a9cf5a150443033c66a2d2a2f9fa38604f876bdf242e18ffcf9"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "417acf816612a091d56c8f81008eb5f0f2a2363fd8f4988557987fd45e17fabb",
+   "triangles": {
+    "forest_hlod": 708,
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 256,
+    "e_min": 0,
+    "n_max": 768,
+    "n_min": 512,
+    "z_max_evrf2007": 162.34,
+    "z_min_evrf2007": 156.91
+   },
+   "bytes": 4746588,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_4_1.glb",
+   "forest_cells": [],
+   "id": "4_1",
+   "instances": {
+    "count": 34,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_4_1.json",
+    "sha256": "c272fc5497e915be39869d7056e472c05eb5320742f3a3dbe08d2a65132d214e"
+   },
+   "low": {
+    "bytes": 729292,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_4_1.low.glb",
+    "sha256": "ec078114881875c7a153e66993b48fda448b3dbcd006319df2c40140458a8b42"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "81b9423bdc659a3b795799cfbd797e782d4c4af2658db053496b78ae42704282",
+   "triangles": {
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 256,
+    "e_min": 0,
+    "n_max": 512,
+    "n_min": 256,
+    "z_max_evrf2007": 164.01,
+    "z_min_evrf2007": 154.73
+   },
+   "bytes": 5880348,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_4_2.glb",
+   "forest_cells": [],
+   "id": "4_2",
+   "instances": {
+    "count": 44,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_4_2.json",
+    "sha256": "ca2a1cdd987f394ba6f32cc50ed4e80415c9f41db88893712ed5ed2a38899009"
+   },
+   "low": {
+    "bytes": 823448,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_4_2.low.glb",
+    "sha256": "22db5c38a0bd58de67a4d36d0a86580c1a5ae968c5874283dd664f23bbd32914"
+   },
+   "materials": [
+    "collision_asphalt",
+    "collision_curb",
+    "curb_concrete",
+    "decal_patch",
+    "decal_seal",
+    "fab_drainage",
+    "road_asphalt",
+    "terrain_grass",
+    "verge_tufts"
+   ],
+   "sha256": "ee32bc8166c3d54c691978d55600c4f81988a4f4e0aaa08251f21251054716e4",
+   "triangles": {
+    "banks": 11850,
+    "banks_low": 0,
+    "markings": 128,
+    "road": 2048,
+    "road_collision": 768,
+    "terrain_lod0": 135216,
+    "terrain_lod1": 33840,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 256,
+    "e_min": 0,
+    "n_max": 256,
+    "n_min": 0,
+    "z_max_evrf2007": 159.82,
+    "z_min_evrf2007": 151.32
+   },
+   "bytes": 4746580,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_4_3.glb",
+   "forest_cells": [],
+   "id": "4_3",
+   "instances": {
+    "count": 11,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_4_3.json",
+    "sha256": "c7176ba9cb36abffaab67ec037117150289c72a9faa8e4547673f5db88f77f27"
+   },
+   "low": {
+    "bytes": 729288,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_4_3.low.glb",
+    "sha256": "575f0271276822607a1a22f67f17e9e3867e71036b498d7ce17e633ecc7b7d30"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "0ed41172a92f7d93989151d6539b92efc11d6eab55154523fe63037349e66443",
+   "triangles": {
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 256,
+    "e_min": 0,
+    "n_max": 0,
+    "n_min": -256,
+    "z_max_evrf2007": 158.02,
+    "z_min_evrf2007": 149.57
+   },
+   "bytes": 4746588,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_4_4.glb",
+   "forest_cells": [],
+   "id": "4_4",
+   "instances": {
+    "count": 23,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_4_4.json",
+    "sha256": "a216bad72943eaa01280e779b0763ad350fbeb5be98355a7241b09c8de83dddd"
+   },
+   "low": {
+    "bytes": 729288,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_4_4.low.glb",
+    "sha256": "48e718d42d7895ce294acd7844b2089599b51c6b7acad56d394a5a34b0da1247"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "e47b68b21ce5e0dfecc24bfb75bb890c1d18f3d6a97883e3ec3525b839efd987",
+   "triangles": {
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 256,
+    "e_min": 0,
+    "n_max": -256,
+    "n_min": -512,
+    "z_max_evrf2007": 161.14,
+    "z_min_evrf2007": 154.6
+   },
+   "bytes": 4746592,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_4_5.glb",
+   "forest_cells": [],
+   "id": "4_5",
+   "instances": {
+    "count": 33,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_4_5.json",
+    "sha256": "528f19857842e6548ebb84a9ffc99ac38ec3e0aa9f2fe9e9779e59b69d256b4f"
+   },
+   "low": {
+    "bytes": 729300,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_4_5.low.glb",
+    "sha256": "fcc5f172cf719369188e7448d936e738ede7a54b9854b5f397ee272306838217"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "70669cbed68be4b8376fb5b9e7a576df7af918911a597fb81288c18fd0abddac",
+   "triangles": {
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 256,
+    "e_min": 0,
+    "n_max": -512,
+    "n_min": -768,
+    "z_max_evrf2007": 163.52,
+    "z_min_evrf2007": 155.28
+   },
+   "bytes": 4746604,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_4_6.glb",
+   "forest_cells": [],
+   "id": "4_6",
+   "instances": {
+    "count": 29,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_4_6.json",
+    "sha256": "57a185e661d0345a42c3087b0bc87c616b61403e54e89be50a22e0fb73910671"
+   },
+   "low": {
+    "bytes": 729300,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_4_6.low.glb",
+    "sha256": "f0a6cd28012a706c166b5d50cabfa0f95bd0bc79c606a364c9cb756c774d8d0f"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "29c7959c3b724ecdce4e2b3ce2f5fd3c23eef3f7e7b7d50ae42fe25c29f9807e",
+   "triangles": {
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 256,
+    "e_min": 0,
+    "n_max": -768,
+    "n_min": -1024,
+    "z_max_evrf2007": 163.82,
+    "z_min_evrf2007": 156.4
+   },
+   "bytes": 4746612,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_4_7.glb",
+   "forest_cells": [],
+   "id": "4_7",
+   "instances": {
+    "count": 37,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_4_7.json",
+    "sha256": "9a4595b47fe5328a5392d281442b9f4d53fb58ed81ba432ba2409d1a95890490"
+   },
+   "low": {
+    "bytes": 729304,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_4_7.low.glb",
+    "sha256": "ac2b7513fb0a2ac7ced81b9a4f3288df483742207e1e238dd7871e43970c9807"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "774f8332949e278ecb30a475b9a7e71740b25a6a45f285bc91d7335d95a7e537",
+   "triangles": {
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 512,
+    "e_min": 256,
+    "n_max": 1024,
+    "n_min": 768,
+    "z_max_evrf2007": 159.42,
+    "z_min_evrf2007": 153.11
+   },
+   "bytes": 4793992,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_5_0.glb",
+   "forest_cells": [
+    {
+     "bbox_local_m": [
+      256.0,
+      960.0,
+      320.0,
+      1000.19
+     ],
+     "id": "20_0",
+     "mix": "mixed",
+     "trees": 144,
+     "tris": 188
+    },
+    {
+     "bbox_local_m": [
+      282.49,
+      896.0,
+      320.0,
+      960.0
+     ],
+     "id": "20_1",
+     "mix": "mixed",
+     "trees": 147,
+     "tris": 152
+    },
+    {
+     "bbox_local_m": [
+      300.04,
+      880.75,
+      320.0,
+      896.0
+     ],
+     "id": "20_2",
+     "mix": "mixed",
+     "trees": 27,
+     "tris": 50
+    },
+    {
+     "bbox_local_m": [
+      320.0,
+      960.0,
+      352.52,
+      1024.0
+     ],
+     "id": "21_0",
+     "mix": "mixed",
+     "trees": 72,
+     "tris": 151
+    },
+    {
+     "bbox_local_m": [
+      320.0,
+      896.0,
+      362.75,
+      960.0
+     ],
+     "id": "21_1",
+     "mix": "mixed",
+     "trees": 139,
+     "tris": 174
+    },
+    {
+     "bbox_local_m": [
+      320.0,
+      875.31,
+      361.02,
+      896.0
+     ],
+     "id": "21_2",
+     "mix": "mixed",
+     "trees": 72,
+     "tris": 101
+    }
+   ],
+   "id": "5_0",
+   "instances": {
+    "count": 611,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_5_0.json",
+    "sha256": "8fe90333cc570317bb285f97333acde0485b834523ff71b35871796fba4a851b"
+   },
+   "low": {
+    "bytes": 769064,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_5_0.low.glb",
+    "sha256": "dfdd73ae6a1ca6ddbcfcad9010775e1f66d7242e5f11efff7f8d5916e9bb3847"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "1979ad420b01efafe8a6fd1896dce7b0d3dd03933c9872469547bd244eadffaf",
+   "triangles": {
+    "forest_hlod": 816,
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 512,
+    "e_min": 256,
+    "n_max": 768,
+    "n_min": 512,
+    "z_max_evrf2007": 164.6,
+    "z_min_evrf2007": 156.62
+   },
+   "bytes": 4746596,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_5_1.glb",
+   "forest_cells": [],
+   "id": "5_1",
+   "instances": {
+    "count": 24,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_5_1.json",
+    "sha256": "177ff52d7fb6a55cd7c1043cf571bb38350c17e682d1fb8c95e4f818fadb6ccc"
+   },
+   "low": {
+    "bytes": 729300,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_5_1.low.glb",
+    "sha256": "02facc57145437ccbe4f7ea64469bacd16b0c3fc8e3a0620e7f59c3356fe2a2e"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "8074b6cf3dac74930cab5bec9fa66f9723e195af6ec23a92268c5285ebe755cc",
+   "triangles": {
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 512,
+    "e_min": 256,
+    "n_max": 512,
+    "n_min": 256,
+    "z_max_evrf2007": 167.34,
+    "z_min_evrf2007": 158.21
+   },
+   "bytes": 5899808,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_5_2.glb",
+   "forest_cells": [
+    {
+     "bbox_local_m": [
+      264.23,
+      256.0,
+      320.0,
+      308.78
+     ],
+     "id": "20_11",
+     "mix": "mixed",
+     "trees": 119,
+     "tris": 169
+    },
+    {
+     "bbox_local_m": [
+      320.0,
+      256.0,
+      355.79,
+      294.54
+     ],
+     "id": "21_11",
+     "mix": "mixed",
+     "trees": 65,
+     "tris": 125
+    }
+   ],
+   "id": "5_2",
+   "instances": {
+    "count": 225,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_5_2.json",
+    "sha256": "7a68699c9c92c66e8fba6b82384e6a273e04a32b11d0940fe6c94b72431e62b6"
+   },
+   "low": {
+    "bytes": 845676,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_5_2.low.glb",
+    "sha256": "8f3631faac7f06b3b3cd7f770243f825006c78a4373cffe79d9106c2f2a7bd99"
+   },
+   "materials": [
+    "collision_asphalt",
+    "collision_curb",
+    "curb_concrete",
+    "decal_patch",
+    "decal_seal",
+    "fab_drainage",
+    "road_asphalt",
+    "terrain_grass",
+    "verge_tufts"
+   ],
+   "sha256": "bd291024a5f6885a575d6afe1a8bfbffe5fa6e23ae52331791c03f1b970ff040",
+   "triangles": {
+    "banks": 11762,
+    "banks_low": 0,
+    "forest_hlod": 294,
+    "markings": 328,
+    "road": 2048,
+    "road_collision": 768,
+    "terrain_lod0": 135224,
+    "terrain_lod1": 33848,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 512,
+    "e_min": 256,
+    "n_max": 256,
+    "n_min": 0,
+    "z_max_evrf2007": 162.18,
+    "z_min_evrf2007": 152.72
+   },
+   "bytes": 4770352,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_5_3.glb",
+   "forest_cells": [
+    {
+     "bbox_local_m": [
+      277.88,
+      241.9,
+      320.0,
+      256.0
+     ],
+     "id": "20_12",
+     "mix": "mixed",
+     "trees": 16,
+     "tris": 75
+    },
+    {
+     "bbox_local_m": [
+      287.04,
+      0.0,
+      320.0,
+      33.01
+     ],
+     "id": "20_15",
+     "mix": "broadleaf",
+     "trees": 65,
+     "tris": 98
+    },
+    {
+     "bbox_local_m": [
+      320.0,
+      236.31,
+      346.18,
+      256.0
+     ],
+     "id": "21_12",
+     "mix": "mixed",
+     "trees": 43,
+     "tris": 69
+    },
+    {
+     "bbox_local_m": [
+      320.0,
+      0.0,
+      355.76,
+      31.9
+     ],
+     "id": "21_15",
+     "mix": "broadleaf",
+     "trees": 53,
+     "tris": 83
+    }
+   ],
+   "id": "5_3",
+   "instances": {
+    "count": 198,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_5_3.json",
+    "sha256": "4ec864599ed018e9b676265d9471e362a02248c8f799eee1885a127545b98b3f"
+   },
+   "low": {
+    "bytes": 749808,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_5_3.low.glb",
+    "sha256": "3c08102023c9346f01377c300aabaeea94faffa958a709e10f3dcf2f7b27307b"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "2be75cbed233e066d4d75197a08dd1afe041c669d254eb4f024b11e11f6d16cb",
+   "triangles": {
+    "forest_hlod": 325,
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 512,
+    "e_min": 256,
+    "n_max": 0,
+    "n_min": -256,
+    "z_max_evrf2007": 161.42,
+    "z_min_evrf2007": 151.85
+   },
+   "bytes": 4760764,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_5_4.glb",
+   "forest_cells": [
+    {
+     "bbox_local_m": [
+      287.66,
+      -33.66,
+      320.0,
+      0.0
+     ],
+     "id": "20_16",
+     "mix": "broadleaf",
+     "trees": 62,
+     "tris": 92
+    },
+    {
+     "bbox_local_m": [
+      320.0,
+      -33.66,
+      362.37,
+      0.0
+     ],
+     "id": "21_16",
+     "mix": "broadleaf",
+     "trees": 113,
+     "tris": 121
+    }
+   ],
+   "id": "5_4",
+   "instances": {
+    "count": 193,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_5_4.json",
+    "sha256": "658adc2b9506f9575e8b260b1c643d95f76e8056472c4e26c214bdff89a8cb5f"
+   },
+   "low": {
+    "bytes": 741348,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_5_4.low.glb",
+    "sha256": "2806e72a5246f3b03642bf933fcee5e12333e44143ec110fd81ea165afa05a5f"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "72e856b1c37b639920c7c8f4166869c9e92059fcb5628d9760c1e09a44695663",
+   "triangles": {
+    "forest_hlod": 213,
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 512,
+    "e_min": 256,
+    "n_max": -256,
+    "n_min": -512,
+    "z_max_evrf2007": 163.26,
+    "z_min_evrf2007": 156.28
+   },
+   "bytes": 4746616,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_5_5.glb",
+   "forest_cells": [],
+   "id": "5_5",
+   "instances": {
+    "count": 24,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_5_5.json",
+    "sha256": "b65c4a0229c817e862aa627bebf8b1deaeecc8d69dac9d32e33682f9b54695b3"
+   },
+   "low": {
+    "bytes": 729308,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_5_5.low.glb",
+    "sha256": "c4c215c1321885055b53b441fe846922bbeab8384fb7c395df9ecfc111ccd60a"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "2bb9a80532d6c94ab6e4be407d8404ea8e9a53e8392354a111f7b9c17d635cd6",
+   "triangles": {
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 512,
+    "e_min": 256,
+    "n_max": -512,
+    "n_min": -768,
+    "z_max_evrf2007": 164.93,
+    "z_min_evrf2007": 157.65
+   },
+   "bytes": 4746604,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_5_6.glb",
+   "forest_cells": [],
+   "id": "5_6",
+   "instances": {
+    "count": 35,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_5_6.json",
+    "sha256": "6fdc36255b9720acacaee390b63306e117ababdbc3a556b6d853aba41887352a"
+   },
+   "low": {
+    "bytes": 729308,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_5_6.low.glb",
+    "sha256": "41c3f00020e19a9277a06e17ba48b2e4af1ec5565076815b364280014f169025"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "362b6d34245d91e6007f3d1149cf8718b13fa733941fce8a724b0e6fcab79746",
+   "triangles": {
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 512,
+    "e_min": 256,
+    "n_max": -768,
+    "n_min": -1024,
+    "z_max_evrf2007": 165.23,
+    "z_min_evrf2007": 158.82
+   },
+   "bytes": 4746616,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_5_7.glb",
+   "forest_cells": [],
+   "id": "5_7",
+   "instances": {
+    "count": 20,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_5_7.json",
+    "sha256": "967594dc2828febb918bdcd494a5968082050ab3bb77030a7ccdf4d50604bc38"
+   },
+   "low": {
+    "bytes": 729308,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_5_7.low.glb",
+    "sha256": "f037f65967ccfa77cd0bad8a3b0650553e399c52f2f8addd794ed49da857002f"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "30673e26f266ba1056e610b580d49413247fa59da9f8c58a1e808457c3085d2c",
+   "triangles": {
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 768,
+    "e_min": 512,
+    "n_max": 1024,
+    "n_min": 768,
+    "z_max_evrf2007": 161.32,
+    "z_min_evrf2007": 156.05
+   },
+   "bytes": 4746600,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_6_0.glb",
+   "forest_cells": [],
+   "id": "6_0",
+   "instances": {
+    "count": 14,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_6_0.json",
+    "sha256": "93e8fa477854a186579ca7c348e982228a5a7877cb9ddcd0b53984b3dae8ddf8"
+   },
+   "low": {
+    "bytes": 729300,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_6_0.low.glb",
+    "sha256": "6fd05eccf68d74f0381a98aa1e0860c4d540c47ddbc43978ac66a1d4a88e44b1"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "c17353df50e671100232ed0456c9d400928f35cdf40100dbc62ae2e21954bc7b",
+   "triangles": {
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 768,
+    "e_min": 512,
+    "n_max": 768,
+    "n_min": 512,
+    "z_max_evrf2007": 164.05,
+    "z_min_evrf2007": 157.62
+   },
+   "bytes": 4746584,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_6_1.glb",
+   "forest_cells": [],
+   "id": "6_1",
+   "instances": {
+    "count": 37,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_6_1.json",
+    "sha256": "dbaeb30bf2db60c361def567ab2a470e35c6211f10a168a1211666e117742aa0"
+   },
+   "low": {
+    "bytes": 729284,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_6_1.low.glb",
+    "sha256": "42785a836530e110d434249e7d4701a64744e61940a41ac8c0ec59c0d6f446e6"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "896b6fbb83c9768cbeb8789f2dce173494cc3813d3ac25cd25f996f910ed8d23",
+   "triangles": {
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 768,
+    "e_min": 512,
+    "n_max": 512,
+    "n_min": 256,
+    "z_max_evrf2007": 164.93,
+    "z_min_evrf2007": 160.4
+   },
+   "bytes": 4879124,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_6_2.glb",
+   "forest_cells": [],
+   "id": "6_2",
+   "instances": {
+    "count": 47,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_6_2.json",
+    "sha256": "e86432dc403e5096efea55394fb774b020315de01fc1fb30ae7fe2c70acec21b"
+   },
+   "low": {
+    "bytes": 839752,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_6_2.low.glb",
+    "sha256": "b329437f6dd146c6a9153da9aae8836b17281b076627ebebafdf9457c32658be"
+   },
+   "materials": [
+    "collision_asphalt",
+    "collision_curb",
+    "curb_concrete",
+    "decal_patch",
+    "decal_seal",
+    "fab_drainage",
+    "road_asphalt",
+    "road_gravel",
+    "terrain_grass"
+   ],
+   "sha256": "6021092514c5d210e66f0b3bf40a501df80e0d806fe5fb65b2adc616c2c066c9",
+   "triangles": {
+    "markings": 126,
+    "road": 2424,
+    "road_collision": 910,
+    "terrain_lod0": 135218,
+    "terrain_lod1": 33842,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 768,
+    "e_min": 512,
+    "n_max": 256,
+    "n_min": 0,
+    "z_max_evrf2007": 162.87,
+    "z_min_evrf2007": 155.59
+   },
+   "bytes": 4861320,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_6_3.glb",
+   "forest_cells": [],
+   "id": "6_3",
+   "instances": {
+    "count": 42,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_6_3.json",
+    "sha256": "4e722f0923ef489ddd85ba48339e19f0a441f33fd2ebc2c809fc0fe370ddf6df"
+   },
+   "low": {
+    "bytes": 824884,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_6_3.low.glb",
+    "sha256": "554aa625626f5ce067bb248f4877726fff5ef8f3d25372a93bc0f605a5233dea"
+   },
+   "materials": [
+    "collision_asphalt",
+    "collision_curb",
+    "curb_concrete",
+    "fab_drainage",
+    "road_gravel",
+    "terrain_grass"
+   ],
+   "sha256": "91595db722d2e1d12ee7bff9f28495f85f73047bd2d02618a61aa36d55203ef5",
+   "triangles": {
+    "markings": 34,
+    "road": 2260,
+    "road_collision": 848,
+    "terrain_lod0": 135204,
+    "terrain_lod1": 33828,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 768,
+    "e_min": 512,
+    "n_max": 0,
+    "n_min": -256,
+    "z_max_evrf2007": 161.23,
+    "z_min_evrf2007": 153.14
+   },
+   "bytes": 4884868,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_6_4.glb",
+   "forest_cells": [],
+   "id": "6_4",
+   "instances": {
+    "count": 52,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_6_4.json",
+    "sha256": "ce52934ed9e40040976220685cd8370be12ec039fe14d304661674713d1e053c"
+   },
+   "low": {
+    "bytes": 837952,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_6_4.low.glb",
+    "sha256": "47dc02c4a9528c1505edabd84d08c64b98c91f7f480160b69d20151d0887dba4"
+   },
+   "materials": [
+    "collision_asphalt",
+    "collision_curb",
+    "curb_concrete",
+    "fab_drainage",
+    "road_gravel",
+    "terrain_grass"
+   ],
+   "sha256": "b63e215e629af5bed235599789804cb460074f5fb48a250caa6e3a5dc8275e60",
+   "triangles": {
+    "markings": 30,
+    "road": 2519,
+    "road_collision": 938,
+    "terrain_lod0": 135338,
+    "terrain_lod1": 33962,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 768,
+    "e_min": 512,
+    "n_max": -256,
+    "n_min": -512,
+    "z_max_evrf2007": 166.44,
+    "z_min_evrf2007": 157.31
+   },
+   "bytes": 5847848,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_6_5.glb",
+   "forest_cells": [],
+   "id": "6_5",
+   "instances": {
+    "count": 47,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_6_5.json",
+    "sha256": "76c284cfc9f241cf7d4d7382de5b6ed3c487a54d39ff73376b334905d3cf17a0"
+   },
+   "low": {
+    "bytes": 821412,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_6_5.low.glb",
+    "sha256": "816d20759c907915225e34e41db9ddd37febd6a66901795424ae09a082ae58cb"
+   },
+   "materials": [
+    "collision_asphalt",
+    "collision_curb",
+    "curb_concrete",
+    "fab_drainage",
+    "road_gravel",
+    "terrain_grass",
+    "verge_tufts"
+   ],
+   "sha256": "24973059919b7f3ddf3acc09c5c10acd71f31c4f3bed775258546aeeab87de6c",
+   "triangles": {
+    "banks": 11462,
+    "banks_low": 0,
+    "markings": 32,
+    "road": 2132,
+    "road_collision": 800,
+    "terrain_lod0": 135270,
+    "terrain_lod1": 33894,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 768,
+    "e_min": 512,
+    "n_max": -512,
+    "n_min": -768,
+    "z_max_evrf2007": 166.1,
+    "z_min_evrf2007": 161.17
+   },
+   "bytes": 4821696,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_6_6.glb",
+   "forest_cells": [],
+   "id": "6_6",
+   "instances": {
+    "count": 35,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_6_6.json",
+    "sha256": "597465325296089e1dcb52bf3b093c1fcb040dd48941fcd4fa55dc5e32db96cb"
+   },
+   "low": {
+    "bytes": 789168,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_6_6.low.glb",
+    "sha256": "d7ce91f3baa521faca25520383dce4441e2993fd4131a97d97f470ad8cecb8e4"
+   },
+   "materials": [
+    "collision_asphalt",
+    "collision_curb",
+    "curb_concrete",
+    "fab_drainage",
+    "road_gravel",
+    "terrain_grass"
+   ],
+   "sha256": "6ec4eb821c55a714e26449142157fb8bacdc23707c1844c12ea1e2e8f5d0138b",
+   "triangles": {
+    "markings": 18,
+    "road": 1323,
+    "road_collision": 497,
+    "terrain_lod0": 135248,
+    "terrain_lod1": 33872,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 768,
+    "e_min": 512,
+    "n_max": -768,
+    "n_min": -1024,
+    "z_max_evrf2007": 166.98,
+    "z_min_evrf2007": 159.32
+   },
+   "bytes": 4746620,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_6_7.glb",
+   "forest_cells": [],
+   "id": "6_7",
+   "instances": {
+    "count": 43,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_6_7.json",
+    "sha256": "42d1e4e143205565385e241ed8399976734c280061c9d1fe74b15e00d519136f"
+   },
+   "low": {
+    "bytes": 729308,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_6_7.low.glb",
+    "sha256": "9cc3d5269fdd67f21298c655dc941e753b8021f8fd131c54e5b2fae1c45535eb"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "26572e3aa6a339d147dc516e330276a6f21b689a34423858827c30b652075f4d",
+   "triangles": {
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 1024,
+    "e_min": 768,
+    "n_max": 1024,
+    "n_min": 768,
+    "z_max_evrf2007": 160.99,
+    "z_min_evrf2007": 154.46
+   },
+   "bytes": 4869720,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_7_0.glb",
+   "forest_cells": [],
+   "id": "7_0",
+   "instances": {
+    "count": 32,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_7_0.json",
+    "sha256": "dd6a38dfecf0e4ac55458723338c3328e042b8366328d01675fbaaa679dd7a68"
+   },
+   "low": {
+    "bytes": 830692,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_7_0.low.glb",
+    "sha256": "bcca4e2ee4e99ca96005addef2bd4798f6314dc81774c5467d1b0db5ce0b5b8b"
+   },
+   "materials": [
+    "collision_asphalt",
+    "collision_curb",
+    "curb_concrete",
+    "decal_patch",
+    "decal_seal",
+    "fab_drainage",
+    "marking_white",
+    "road_asphalt",
+    "terrain_grass"
+   ],
+   "sha256": "b3744abb760cd3d089f719a0785ad99159fb3c2924e77f83af245c7647220300",
+   "triangles": {
+    "markings": 493,
+    "road": 1712,
+    "road_collision": 648,
+    "terrain_lod0": 135232,
+    "terrain_lod1": 33856,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 1024,
+    "e_min": 768,
+    "n_max": 768,
+    "n_min": 512,
+    "z_max_evrf2007": 165.99,
+    "z_min_evrf2007": 156.71
+   },
+   "bytes": 5933628,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_7_1.glb",
+   "forest_cells": [],
+   "id": "7_1",
+   "instances": {
+    "count": 13,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_7_1.json",
+    "sha256": "a0028f6067cea0be8805d2c6faa101ae9d0635b2d37f41dde81610d677bf8213"
+   },
+   "low": {
+    "bytes": 729304,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_7_1.low.glb",
+    "sha256": "d83c94d8d4faee3b6dd70302c31c61d9f8f9d476bf28cb2baa006a5cf296211d"
+   },
+   "materials": [
+    "terrain_grass",
+    "verge_tufts"
+   ],
+   "sha256": "6a6e8063bc1918eb1ac1d2db4a41cd799783362faff45e64abbceb08855b52c2",
+   "triangles": {
+    "banks": 13788,
+    "banks_low": 0,
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 1024,
+    "e_min": 768,
+    "n_max": 512,
+    "n_min": 256,
+    "z_max_evrf2007": 164.35,
+    "z_min_evrf2007": 160.38
+   },
+   "bytes": 4971552,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_7_2.glb",
+   "forest_cells": [],
+   "id": "7_2",
+   "instances": {
+    "count": 44,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_7_2.json",
+    "sha256": "beab9b0d6108df8cd72e38c15305e33bb77d67077cff898ce823fa706fbb2628"
+   },
+   "low": {
+    "bytes": 910356,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_7_2.low.glb",
+    "sha256": "d17f0adcd481d971ac37854902b207ac0190c30216a66c946fbb8c736ba5b29f"
+   },
+   "materials": [
+    "collision_asphalt",
+    "collision_curb",
+    "curb_concrete",
+    "decal_oil",
+    "decal_patch",
+    "decal_seal",
+    "fab_drainage",
+    "road_asphalt",
+    "road_gravel",
+    "terrain_grass"
+   ],
+   "sha256": "acfb9966886775f2a0520a7c68a6a62a23768ff2466b0f44f7f79c06da838eee",
+   "triangles": {
+    "markings": 142,
+    "road": 4356,
+    "road_collision": 1446,
+    "terrain_lod0": 135354,
+    "terrain_lod1": 33978,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 1024,
+    "e_min": 768,
+    "n_max": 256,
+    "n_min": 0,
+    "z_max_evrf2007": 164.69,
+    "z_min_evrf2007": 156.37
+   },
+   "bytes": 5859840,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_7_3.glb",
+   "forest_cells": [],
+   "id": "7_3",
+   "instances": {
+    "count": 35,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_7_3.json",
+    "sha256": "34b61e8a4cf1bafb5444db673b047175e7c542ab9218fd368e884b7f5ac0d8d4"
+   },
+   "low": {
+    "bytes": 729292,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_7_3.low.glb",
+    "sha256": "78f8473bb9edc1d2fc26fa57bb5942555c8a6aeccd68ffae80395dcac631002a"
+   },
+   "materials": [
+    "terrain_grass",
+    "verge_tufts"
+   ],
+   "sha256": "3953aa07cfe3c96fec396148adea487a15397c9f21102f8872012c760d5f66bb",
+   "triangles": {
+    "banks": 12930,
+    "banks_low": 0,
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 1024,
+    "e_min": 768,
+    "n_max": 0,
+    "n_min": -256,
+    "z_max_evrf2007": 160.88,
+    "z_min_evrf2007": 154.56
+   },
+   "bytes": 4746604,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_7_4.glb",
+   "forest_cells": [],
+   "id": "7_4",
+   "instances": {
+    "count": 40,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_7_4.json",
+    "sha256": "7501c6d79ab73c126a8dcf0a3cbc54a1f3573537b96fab938fefc37ab520498e"
+   },
+   "low": {
+    "bytes": 729296,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_7_4.low.glb",
+    "sha256": "ec2d5b7d8dd7c8f3afad322655961cf6741b51b7414d990114fc689935b8ae91"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "7d2c88d6eaf5fba3f3957c232374b5a04e73a8826e1f6401f5fa617b9a8f65f9",
+   "triangles": {
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 1024,
+    "e_min": 768,
+    "n_max": -256,
+    "n_min": -512,
+    "z_max_evrf2007": 165.37,
+    "z_min_evrf2007": 158.31
+   },
+   "bytes": 4746620,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_7_5.glb",
+   "forest_cells": [],
+   "id": "7_5",
+   "instances": {
+    "count": 14,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_7_5.json",
+    "sha256": "2ba1c0761ab777d968faf52e179af9017a27dc752c76b6e5142e07a5f50612aa"
+   },
+   "low": {
+    "bytes": 729308,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_7_5.low.glb",
+    "sha256": "0790c8404b7b9f8c78e12febe88d3cc9038526fbb491fdfb72bef036ac9f55c7"
+   },
+   "materials": [
+    "terrain_grass"
+   ],
+   "sha256": "c290d1da7d9b68b8c5ca1fb2a55ab5788a67c5a142f125de1ee5f5a45a3a7830",
+   "triangles": {
+    "terrain_lod0": 135168,
+    "terrain_lod1": 33792,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 1024,
+    "e_min": 768,
+    "n_max": -512,
+    "n_min": -768,
+    "z_max_evrf2007": 167.9,
+    "z_min_evrf2007": 163.02
+   },
+   "bytes": 4793036,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_7_6.glb",
+   "forest_cells": [],
+   "id": "7_6",
+   "instances": {
+    "count": 57,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_7_6.json",
+    "sha256": "c732331202953bed39439fd14c5bc819ecc0a1a989492c29394100cb4037b607"
+   },
+   "low": {
+    "bytes": 767732,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_7_6.low.glb",
+    "sha256": "13ba6390b8b53ceb9715d6ce3b2b739c0ceb195d5e31a41e2e1ad9383204751a"
+   },
+   "materials": [
+    "collision_asphalt",
+    "collision_curb",
+    "curb_concrete",
+    "fab_drainage",
+    "road_gravel",
+    "terrain_grass"
+   ],
+   "sha256": "f5488b43ae235de48249e8930d169ea6be99985fc7cdef91bca73639c7cbb241",
+   "triangles": {
+    "markings": 10,
+    "road": 814,
+    "road_collision": 305,
+    "terrain_lod0": 135198,
+    "terrain_lod1": 33822,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  },
+  {
+   "bounds_local_m": {
+    "e_max": 1024,
+    "e_min": 768,
+    "n_max": -768,
+    "n_min": -1024,
+    "z_max_evrf2007": 169.61,
+    "z_min_evrf2007": 163.81
+   },
+   "bytes": 4864528,
+   "file": "Data/raw/derived/podlaskie-104-076/world/chunk_7_7.glb",
+   "forest_cells": [],
+   "id": "7_7",
+   "instances": {
+    "count": 41,
+    "file": "Data/raw/derived/podlaskie-104-076/world/instances_7_7.json",
+    "sha256": "c3943cef36c147c8a6b942868e0af5c2c1aa31e016d573cfd7c0b81695a97836"
+   },
+   "low": {
+    "bytes": 822868,
+    "file": "Data/raw/derived/podlaskie-104-076/world/chunk_7_7.low.glb",
+    "sha256": "aab6b741ee473b433084f44791cfc7f6eed4ad8107fd8737828f88785464b990"
+   },
+   "materials": [
+    "collision_asphalt",
+    "collision_curb",
+    "curb_concrete",
+    "fab_drainage",
+    "road_gravel",
+    "terrain_grass"
+   ],
+   "sha256": "2e5c619cf03c5c2b37fcf7c766318dfa5f047b0de426413833b8561a8a1c6dfa",
+   "triangles": {
+    "markings": 32,
+    "road": 2150,
+    "road_collision": 806,
+    "terrain_lod0": 135302,
+    "terrain_lod1": 33926,
+    "terrain_lod2": 8704,
+    "terrain_lod3": 2304
+   }
+  }
+ ],
+ "far_field": {
+  "High": {
+   "bytes": 3099184,
+   "file": "Data/raw/derived/podlaskie-104-076/world/far_field.glb",
+   "power_lod": {
+    "pylons": 26,
+    "spans": 24,
+    "unwired_power_pylons": 0
+   },
+   "sectors": {
+    "far_east": {
+     "by_material": {
+      "far_field_buildings": 5496,
+      "forest_edge_mixed_far_atlas": 3058
+     },
+     "submeshes": 2,
+     "triangles": 8554,
+     "vertices": 15304
+    },
+    "far_north": {
+     "by_material": {
+      "far_field_buildings": 1688,
+      "forest_edge_mixed_far_atlas": 3528
+     },
+     "submeshes": 2,
+     "triangles": 5216,
+     "vertices": 8412
+    },
+    "far_south": {
+     "by_material": {
+      "far_field_buildings": 1413,
+      "forest_edge_mixed_far_atlas": 10020
+     },
+     "submeshes": 2,
+     "triangles": 11433,
+     "vertices": 16753
+    },
+    "far_west": {
+     "by_material": {
+      "far_field_buildings": 3170,
+      "forest_edge_mixed_far_atlas": 13788
+     },
+     "submeshes": 2,
+     "triangles": 16958,
+     "vertices": 25488
+    }
+   },
+   "sha256": "53908f3077c0aa34974659093f41e80847b0af897fa75c29d5a8365ec8ce1b02",
+   "skyline": {
+    "landmark_stack_proxies": [],
+    "min_building_h_m": 24.0,
+    "min_chimney_h_m": 40.0,
+    "node": "far_skyline",
+    "submeshes": 1,
+    "triangles": 60
+   },
+   "total_triangles": 42221,
+   "total_vertices": 66077
+  },
+  "Low": {
+   "bytes": 299636,
+   "file": "Data/raw/derived/podlaskie-104-076/world/far_field.low.glb",
+   "power_lod": {
+    "pylons": 22,
+    "spans": 20,
+    "unwired_power_pylons": 0
+   },
+   "sectors": {
+    "far_east": {
+     "by_material": {
+      "far_field_buildings": 151,
+      "forest_edge_mixed_far_atlas": 400
+     },
+     "submeshes": 2,
+     "triangles": 551,
+     "vertices": 861
+    },
+    "far_north": {
+     "by_material": {
+      "far_field_buildings": 217,
+      "forest_edge_mixed_far_atlas": 456
+     },
+     "submeshes": 2,
+     "triangles": 673,
+     "vertices": 1057
+    },
+    "far_south": {
+     "by_material": {
+      "far_field_buildings": 338,
+      "forest_edge_mixed_far_atlas": 1392
+     },
+     "submeshes": 2,
+     "triangles": 1730,
+     "vertices": 2498
+    },
+    "far_west": {
+     "by_material": {
+      "far_field_buildings": 591,
+      "forest_edge_mixed_far_atlas": 1580
+     },
+     "submeshes": 2,
+     "triangles": 2171,
+     "vertices": 3193
+    }
+   },
+   "sha256": "cd248857a099fa437f3db9021454aa5d3c02e054d8c23f8d16c3679047c83c4f",
+   "skyline": {
+    "landmark_stack_proxies": [],
+    "min_building_h_m": 24.0,
+    "min_chimney_h_m": 40.0,
+    "node": "far_skyline",
+    "submeshes": 1,
+    "triangles": 40
+   },
+   "total_triangles": 5165,
+   "total_vertices": 7689
+  }
+ },
+ "field_crops": {
+  "baulk_sward": {
+   "cross_cards": 5475,
+   "forms": {
+    "dock": 406,
+    "mugwort": 1237,
+    "stalks": 4679,
+    "tansy": 952,
+    "tussock": 5055,
+    "tussock_dry": 5383,
+    "yarrow": 441
+   },
+   "plants": 18153,
+   "road_range_m": 90.0
+  },
+  "chunks": {
+   "dropped": 37,
+   "dropped_triangles": 26030,
+   "min_triangles": 8400,
+   "sward_min_triangles": 60,
+   "with_cards": 13
+  },
+  "maize": {
+   "card_row_pitch_m": 1.5,
+   "cross_cards": 4022,
+   "edge_cards": 23263,
+   "edge_zone_m": 4.0,
+   "growth": [
+    0.8,
+    1.03
+   ],
+   "height_m": [
+    2.0,
+    2.48
+   ],
+   "row_cards": 26421,
+   "strays": 2171,
+   "strips": 76
+  },
+  "triangles": 132980
+ },
+ "generator": "world-c/1",
+ "gltf_axes": "glTF(x,y,z) = (-E, U, N); Unity import (x negated) -> (E, U, N)",
+ "instances": "Data/raw/derived/<id>/world/instances_<ci>_<cj>.json: point instances {p: prototype, e, n, z, yaw [, sz scale z][, h/v/lean/ground_base_extend_m for trees]} of art-source/world/props/street_props.glb and art-source/world/vegetation/trees.glb (+ trees_lod2.glb impostors)",
+ "landmark_prototypes": {},
+ "lod_policy": {
+  "High": {
+   "bld": 700,
+   "forest_hlod_cull_m": 1000000000.0,
+   "forest_hlod_m": 120,
+   "furn": 1000000000.0,
+   "lod_bias": 1.5,
+   "terrain": [
+    [
+     330,
+     0
+    ],
+    [
+     600,
+     1
+    ],
+    [
+     1000000000.0,
+     2
+    ]
+   ],
+   "tree": [
+    [
+     35,
+     "tris_lod0"
+    ],
+    [
+     80,
+     "tris_lod1"
+    ],
+    [
+     1500,
+     "tris_lod2"
+    ]
+   ]
+  },
+  "Low": {
+   "bld": 0,
+   "forest_hlod_cull_m": 1000,
+   "forest_hlod_m": 70,
+   "furn": 400,
+   "lod_bias": 0.5,
+   "terrain": [
+    [
+     330,
+     1
+    ],
+    [
+     600,
+     2
+    ],
+    [
+     1000000000.0,
+     3
+    ]
+   ],
+   "tree": [
+    [
+     35,
+     "tris_lod1"
+    ],
+    [
+     400,
+     "tris_lod2"
+    ]
+   ]
+  }
+ },
+ "materials": {
+  "apron_paving_light": {
+   "color": [
+    0.42,
+    0.42,
+    0.415
+   ],
+   "ground_grime": {
+    "damp_darkening": 0.05,
+    "damp_gloss": 0.1,
+    "damp_threshold": 0.85,
+    "joint_dirt": 0.35
+   },
+   "rough": 0.85,
+   "surface": "paving_stones",
+   "texture_set": "paving_20x10_grey"
+  },
+  "apron_sett": {
+   "color": [
+    0.27,
+    0.24,
+    0.21
+   ],
+   "rough": 0.9,
+   "surface": "sett",
+   "texture_set": "sett_granite"
+  },
+  "balcony_panel": {
+   "color": [
+    0.35,
+    0.36,
+    0.36
+   ],
+   "metal": 0.3,
+   "rough": 0.6,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "trapezoid_sheet",
+   "tint_linear": true
+  },
+  "balcony_slab": {
+   "color": [
+    0.52,
+    0.515,
+    0.5
+   ],
+   "rough": 0.9,
+   "sky_occ": [
+    0.0,
+    0.0
+   ]
+  },
+  "barrier_housing": {
+   "color": [
+    0.55,
+    0.4,
+    0.03
+   ],
+   "metal": 0.3,
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "barrier_post": {
+   "color": [
+    0.4,
+    0.41,
+    0.41
+   ],
+   "metal": 0.9,
+   "rough": 0.55,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "barrier_steel": {
+   "color": [
+    0.42,
+    0.425,
+    0.43
+   ],
+   "metal": 1.0,
+   "rough": 0.74,
+   "set_metal": 0.55,
+   "set_smooth": 0.6,
+   "set_tile": true,
+   "shadow_low": false,
+   "sky_occ": [
+    0.0,
+    0.25
+   ],
+   "surface": "steel",
+   "texture_set": "barrier_galv"
+  },
+  "bed_soil": {
+   "color": [
+    0.17,
+    0.13,
+    0.095
+   ],
+   "rough": 0.9,
+   "surface": "grass",
+   "texture_set": "soil_bed"
+  },
+  "bed_stones": {
+   "color": [
+    0.22,
+    0.21,
+    0.195
+   ],
+   "rough": 0.95,
+   "surface": "gravel",
+   "texture_set": "gravel_compacted"
+  },
+  "bench_wood": {
+   "color": [
+    0.18,
+    0.11,
+    0.06
+   ],
+   "rough": 0.8,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "biebrza_rail_blue": {
+   "color": [
+    0.069,
+    0.126,
+    0.174
+   ],
+   "metal": 0.1,
+   "rough": 0.79
+  },
+  "bin_plastic_blue": {
+   "color": [
+    0.03,
+    0.07,
+    0.2
+   ],
+   "rough": 0.6,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "bin_plastic_green": {
+   "color": [
+    0.03,
+    0.1,
+    0.05
+   ],
+   "rough": 0.6,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "bin_plastic_grey": {
+   "color": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "rough": 0.6,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "bin_plastic_yellow": {
+   "color": [
+    0.55,
+    0.4,
+    0.03
+   ],
+   "rough": 0.6,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "board_back": {
+   "color": [
+    0.21,
+    0.22,
+    0.22
+   ],
+   "metal": 0.3,
+   "rough": 0.6,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "bokiny_handrail_oxide": {
+   "color": [
+    0.2,
+    0.093,
+    0.042
+   ],
+   "metal": 0.06,
+   "rough": 0.86
+  },
+  "bokiny_joint_gap": {
+   "color": [
+    0.025,
+    0.024,
+    0.022
+   ],
+   "rough": 0.94
+  },
+  "bokiny_joint_steel": {
+   "color": [
+    0.205,
+    0.2,
+    0.18
+   ],
+   "metal": 0.18,
+   "rough": 0.72
+  },
+  "bokiny_rail_grey": {
+   "color": [
+    0.11,
+    0.12,
+    0.12
+   ],
+   "metal": 0.18,
+   "rough": 0.82
+  },
+  "booth_glass": {
+   "color": [
+    0.03,
+    0.035,
+    0.04
+   ],
+   "rough": 0.05,
+   "sky_occ": [
+    0.0,
+    0.9
+   ]
+  },
+  "booth_panel": {
+   "color": [
+    0.45,
+    0.46,
+    0.45
+   ],
+   "metal": 0.3,
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "sandwich_ribbed"
+  },
+  "brick_red": {
+   "color": [
+    0.224,
+    0.109,
+    0.087
+   ],
+   "macro": [
+    48.0,
+    0.18
+   ],
+   "rough": 0.9,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.3,
+    0.6,
+    0.8
+   ],
+   "texture_set": "brick",
+   "tint_linear": true
+  },
+  "brick_red__far_office": {
+   "base": "brick_red",
+   "color": [
+    0.224,
+    0.109,
+    0.087
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
+  "brick_red__far_ribbon": {
+   "base": "brick_red",
+   "color": [
+    0.224,
+    0.109,
+    0.087
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
+  "bridge_cap_red": {
+   "color": [
+    0.118,
+    0.025,
+    0.02
+   ],
+   "rough": 0.85,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "surface": "concrete",
+   "texture_set": "concrete_precast",
+   "uv": "planar",
+   "vertex_grime": [
+    0.07,
+    0.062,
+    0.055,
+    0.3
+   ]
+  },
+  "bridge_concrete": {
+   "color": [
+    0.26,
+    0.26,
+    0.25
+   ],
+   "rough": 0.85,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "surface": "concrete",
+   "texture_set": "concrete_precast",
+   "uv": "planar",
+   "vertex_grime": [
+    0.165,
+    0.158,
+    0.145,
+    0.3
+   ]
+  },
+  "bridge_concrete_damp": {
+   "color": [
+    0.125,
+    0.121,
+    0.105
+   ],
+   "rough": 0.92,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "surface": "concrete",
+   "texture_set": "retaining_wall_cast"
+  },
+  "bridge_concrete_formed": {
+   "color": [
+    0.235,
+    0.228,
+    0.214
+   ],
+   "rough": 0.88,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "surface": "concrete",
+   "texture_set": "retaining_wall_cast"
+  },
+  "bridge_concrete_revetment": {
+   "color": [
+    0.23,
+    0.224,
+    0.21
+   ],
+   "rough": 0.89,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "surface": "concrete",
+   "texture_set": "concrete_panels_wall"
+  },
+  "bridge_fascia_biebrza": {
+   "color": [
+    0.073,
+    0.12,
+    0.09
+   ],
+   "rough": 0.83,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "bridge_fascia_green": {
+   "color": [
+    0.07,
+    0.17,
+    0.1
+   ],
+   "rough": 0.7,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "bridge_fascia_red": {
+   "color": [
+    0.3,
+    0.05,
+    0.04
+   ],
+   "rough": 0.7,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "bridge_kerb": {
+   "color": [
+    0.19,
+    0.186,
+    0.176
+   ],
+   "rough": 0.9,
+   "surface": "concrete_kerb",
+   "texture_set": "kerb_concrete_1m"
+  },
+  "bridge_soffit": {
+   "color": [
+    0.15,
+    0.15,
+    0.145
+   ],
+   "rough": 0.9,
+   "sky_occ": [
+    0.6,
+    0.0
+   ],
+   "surface": "concrete",
+   "texture_set": "concrete_precast",
+   "uv": "planar"
+  },
+  "bridge_soffit_putry": {
+   "color": [
+    0.15,
+    0.15,
+    0.145
+   ],
+   "ground_bounce": [
+    0.3,
+    0.29,
+    0.27
+   ],
+   "rough": 0.9,
+   "sky_occ": [
+    0.0,
+    0.0
+   ],
+   "surface": "concrete",
+   "texture_set": "concrete_precast",
+   "uv": "planar"
+  },
+  "bridge_steel_oxide": {
+   "color": [
+    0.17,
+    0.1,
+    0.066
+   ],
+   "metal": 0.12,
+   "rough": 0.82,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "cabinet_grey": {
+   "color": [
+    0.35,
+    0.36,
+    0.35
+   ],
+   "rough": 0.6,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "canopy_fascia": {
+   "color": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "canopy_glass": {
+   "color": [
+    0.25,
+    0.27,
+    0.27
+   ],
+   "rough": 0.1,
+   "sky_occ": [
+    0.0,
+    0.9
+   ]
+  },
+  "canopy_steel": {
+   "color": [
+    0.2,
+    0.21,
+    0.22
+   ],
+   "metal": 0.6,
+   "rough": 0.45,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "car_dirt_1": {
+   "alpha": 0.45,
+   "blend": true,
+   "color": [
+    0.15,
+    0.13,
+    0.1
+   ],
+   "rough": 1.0,
+   "texture": "car_dirt"
+  },
+  "car_dirt_2": {
+   "alpha": 0.62,
+   "blend": true,
+   "color": [
+    0.16,
+    0.14,
+    0.11
+   ],
+   "rough": 1.0,
+   "texture": "car_dirt"
+  },
+  "car_dirt_3": {
+   "alpha": 0.78,
+   "blend": true,
+   "color": [
+    0.18,
+    0.165,
+    0.135
+   ],
+   "rough": 1.0,
+   "texture": "car_dirt"
+  },
+  "car_glass": {
+   "color": [
+    0.012,
+    0.014,
+    0.016
+   ],
+   "rough": 0.65
+  },
+  "car_glass_tint": {
+   "alpha": 0.65,
+   "blend": true,
+   "color": [
+    0.01,
+    0.016,
+    0.016
+   ],
+   "dust": 0.35,
+   "lens_alpha": 0.1,
+   "privacy_alpha": 0.8,
+   "reflect": 1.0,
+   "rough": 0.05,
+   "shader": "car_glass"
+  },
+  "car_interior": {
+   "color": [
+    0.022,
+    0.022,
+    0.024
+   ],
+   "rough": 0.9
+  },
+  "car_lamp": {
+   "color": [
+    0.045,
+    0.047,
+    0.05
+   ],
+   "metal": 0.5,
+   "rough": 0.12
+  },
+  "car_light_head": {
+   "color": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "rough": 0.1
+  },
+  "car_light_tail": {
+   "color": [
+    0.22,
+    0.01,
+    0.012
+   ],
+   "rough": 0.12
+  },
+  "car_paint_beige": {
+   "color": [
+    0.36,
+    0.32,
+    0.24
+   ],
+   "metal": 0.3,
+   "rough": 0.4,
+   "texture_set": "car_grime"
+  },
+  "car_paint_black": {
+   "color": [
+    0.035,
+    0.035,
+    0.038
+   ],
+   "flake_lift": 0.025,
+   "metal": 0.3,
+   "paint": [
+    0.55,
+    0.22,
+    0.8,
+    0.45
+   ],
+   "pearl_tint": [
+    1.6,
+    1.9,
+    3.2
+   ],
+   "rough": 0.2,
+   "texture_set": "car_grime_clean"
+  },
+  "car_paint_blue": {
+   "color": [
+    0.045,
+    0.085,
+    0.21
+   ],
+   "metal": 0.4,
+   "paint": [
+    0.7,
+    0.3,
+    0.0,
+    0.48
+   ],
+   "rough": 0.24,
+   "texture_set": "car_grime_clean"
+  },
+  "car_paint_green": {
+   "color": [
+    0.035,
+    0.07,
+    0.045
+   ],
+   "metal": 0.4,
+   "rough": 0.35,
+   "texture_set": "car_grime"
+  },
+  "car_paint_grey": {
+   "color": [
+    0.16,
+    0.165,
+    0.17
+   ],
+   "metal": 0.5,
+   "paint": [
+    0.75,
+    0.28,
+    0.0,
+    0.5
+   ],
+   "rough": 0.26,
+   "texture_set": "car_grime_clean"
+  },
+  "car_paint_red": {
+   "color": [
+    0.32,
+    0.03,
+    0.025
+   ],
+   "metal": 0.2,
+   "paint": [
+    0.0,
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rough": 0.28,
+   "texture_set": "car_grime_clean"
+  },
+  "car_paint_silver": {
+   "color": [
+    0.42,
+    0.43,
+    0.44
+   ],
+   "metal": 0.6,
+   "paint": [
+    0.85,
+    0.3,
+    0.0,
+    0.5
+   ],
+   "rough": 0.28,
+   "texture_set": "car_grime_clean"
+  },
+  "car_paint_white": {
+   "color": [
+    0.68,
+    0.68,
+    0.66
+   ],
+   "paint": [
+    0.0,
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rough": 0.3,
+   "texture_set": "car_grime_clean"
+  },
+  "car_paint_white2": {
+   "color": [
+    0.14,
+    0.19,
+    0.23
+   ],
+   "paint": [
+    0.0,
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rough": 0.36,
+   "texture_set": "car_grime_clean"
+  },
+  "car_plate": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 0.45,
+   "texture": "car_plates"
+  },
+  "car_sill": {
+   "color": [
+    0.035,
+    0.033,
+    0.03
+   ],
+   "rough": 0.8
+  },
+  "car_trim": {
+   "color": [
+    0.025,
+    0.025,
+    0.025
+   ],
+   "rough": 0.6
+  },
+  "car_tyre": {
+   "color": [
+    0.033,
+    0.033,
+    0.033
+   ],
+   "rough": 0.85,
+   "texture": "car_tyre"
+  },
+  "car_tyre_dusty": {
+   "color": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "rough": 0.95,
+   "texture": "car_tyre"
+  },
+  "cardboard": {
+   "color": [
+    0.35,
+    0.25,
+    0.14
+   ],
+   "rough": 0.9,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "chain_bollard": {
+   "alpha_cutoff": 0.5,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture": "chain_bollard"
+  },
+  "chimney_brick": {
+   "color": [
+    0.2,
+    0.092,
+    0.07
+   ],
+   "rough": 0.9,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "brick",
+   "tint_linear": true
+  },
+  "chimney_concrete": {
+   "color": [
+    0.4,
+    0.4,
+    0.38
+   ],
+   "rough": 0.9,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "chimney_red": {
+   "color": [
+    0.35,
+    0.05,
+    0.04
+   ],
+   "rough": 0.85,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "chimney_white": {
+   "color": [
+    0.62,
+    0.62,
+    0.6
+   ],
+   "rough": 0.85,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "cladding_cassette_grey": {
+   "color": [
+    0.33,
+    0.335,
+    0.34
+   ],
+   "metal": 0.2,
+   "panel_m": [
+    3.5,
+    1.15
+   ],
+   "rough": 0.45,
+   "runoff": true,
+   "runoff_strength": 0.5,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_h": 0.6,
+   "texture_set": "sandwich_smooth",
+   "tint_linear": true
+  },
+  "cladding_cassette_grey__far_office": {
+   "base": "cladding_cassette_grey",
+   "color": [
+    0.33,
+    0.335,
+    0.34
+   ],
+   "facade_tint": true,
+   "rough": 0.45,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
+  "cladding_cassette_grey__far_ribbon": {
+   "base": "cladding_cassette_grey",
+   "color": [
+    0.33,
+    0.335,
+    0.34
+   ],
+   "facade_tint": true,
+   "rough": 0.45,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
+  "cladding_vertical_grey": {
+   "color": [
+    0.33,
+    0.335,
+    0.34
+   ],
+   "metal": 0.2,
+   "rough": 0.45,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_h": 0.6,
+   "texture_set": "cladding_vertical",
+   "tint_linear": true
+  },
+  "cladding_vertical_grey__far_office": {
+   "base": "cladding_vertical_grey",
+   "color": [
+    0.33,
+    0.335,
+    0.34
+   ],
+   "facade_tint": true,
+   "rough": 0.45,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
+  "cladding_vertical_grey__far_ribbon": {
+   "base": "cladding_vertical_grey",
+   "color": [
+    0.33,
+    0.335,
+    0.34
+   ],
+   "facade_tint": true,
+   "rough": 0.45,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
+  "collision_asphalt": {
+   "collision": true,
+   "color": [
+    1,
+    0,
+    1
+   ],
+   "rough": 1.0,
+   "surface": "asphalt"
+  },
+  "collision_building": {
+   "collision": true,
+   "color": [
+    1,
+    0,
+    1
+   ],
+   "rough": 1.0,
+   "surface": "concrete"
+  },
+  "collision_curb": {
+   "collision": true,
+   "color": [
+    1,
+    0,
+    1
+   ],
+   "rough": 1.0,
+   "surface": "concrete_kerb"
+  },
+  "collision_fence": {
+   "collision": true,
+   "color": [
+    1,
+    0,
+    1
+   ],
+   "rough": 1.0,
+   "surface": "steel"
+  },
+  "collision_grass": {
+   "collision": true,
+   "color": [
+    1,
+    0,
+    1
+   ],
+   "rough": 1.0,
+   "surface": "grass"
+  },
+  "collision_paving": {
+   "collision": true,
+   "color": [
+    1,
+    0,
+    1
+   ],
+   "rough": 1.0,
+   "surface": "paving_stones"
+  },
+  "collision_steel": {
+   "collision": true,
+   "color": [
+    1,
+    0,
+    1
+   ],
+   "rough": 1.0,
+   "surface": "steel"
+  },
+  "collision_vehicle": {
+   "collision": true,
+   "color": [
+    1,
+    0,
+    1
+   ],
+   "rough": 1.0,
+   "surface": "steel"
+  },
+  "concrete_base": {
+   "color": [
+    0.3,
+    0.3,
+    0.28
+   ],
+   "rough": 0.9,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "concrete_fence": {
+   "color": [
+    0.307,
+    0.299,
+    0.278
+   ],
+   "rough": 0.9,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "fence_concrete"
+  },
+  "concrete_plinth": {
+   "color": [
+    0.3,
+    0.3,
+    0.28
+   ],
+   "furniture_plinth_detail": {
+    "dirt_h": 0.25,
+    "dirt_strength": 0.55,
+    "texture": "furniture_plinth",
+    "tile_m": 1.0
+   },
+   "rough": 0.9,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "concrete_pole": {
+   "color": [
+    0.33,
+    0.33,
+    0.31
+   ],
+   "rough": 0.9,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "concrete_wall": {
+   "color": [
+    0.3,
+    0.3,
+    0.28
+   ],
+   "rough": 0.9,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "cone_base": {
+   "color": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "rough": 0.8,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "cone_orange": {
+   "color": [
+    0.7,
+    0.15,
+    0.02
+   ],
+   "rough": 0.6,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "container_beige": {
+   "color": [
+    0.36,
+    0.31,
+    0.22
+   ],
+   "rough": 0.7,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "container_corrugation"
+  },
+  "container_blue": {
+   "color": [
+    0.05,
+    0.09,
+    0.16
+   ],
+   "rough": 0.7,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "container_corrugation"
+  },
+  "container_doors": {
+   "color": [
+    0.2,
+    0.2,
+    0.19
+   ],
+   "metal": 0.3,
+   "rough": 0.7,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "container_frame": {
+   "color": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "metal": 0.4,
+   "rough": 0.7,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "container_green": {
+   "color": [
+    0.06,
+    0.11,
+    0.07
+   ],
+   "rough": 0.7,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "container_corrugation"
+  },
+  "container_grey": {
+   "color": [
+    0.22,
+    0.23,
+    0.23
+   ],
+   "rough": 0.7,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "container_corrugation"
+  },
+  "container_rust": {
+   "color": [
+    0.17,
+    0.06,
+    0.04
+   ],
+   "rough": 0.75,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "container_corrugation"
+  },
+  "container_white": {
+   "color": [
+    0.55,
+    0.55,
+    0.53
+   ],
+   "rough": 0.7,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "container_corrugation"
+  },
+  "coupling_red": {
+   "color": [
+    0.35,
+    0.03,
+    0.02
+   ],
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "coupling_yellow": {
+   "color": [
+    0.55,
+    0.4,
+    0.02
+   ],
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "curb_concrete": {
+   "color": [
+    0.28,
+    0.278,
+    0.27
+   ],
+   "ground_wear_exclude_local_en": [
+    400.0,
+    -700.0,
+    850.0,
+    -250.0
+   ],
+   "kerb_wear": {
+    "film_threshold": 0.55,
+    "joint_dirt": 0.35,
+    "mineral_film": 0.16
+   },
+   "rough": 0.85,
+   "surface": "concrete_kerb",
+   "texture_set": "kerb_concrete_1m"
+  },
+  "cycle_asphalt": {
+   "color": [
+    0.16,
+    0.151,
+    0.145
+   ],
+   "ground_grime": {
+    "damp_darkening": 0.22
+   },
+   "rough": 0.9,
+   "surface": "asphalt",
+   "texture_set": "asphalt_tint",
+   "uv": "planar"
+  },
+  "cycle_asphalt_red": {
+   "color": [
+    0.22,
+    0.138,
+    0.13
+   ],
+   "ground_grime": {
+    "damp_darkening": 0.22
+   },
+   "rough": 0.9,
+   "surface": "asphalt",
+   "texture_set": "asphalt_tint",
+   "uv": "planar"
+  },
+  "cycle_crossing_red": {
+   "color": [
+    0.134,
+    0.093,
+    0.093
+   ],
+   "decal": true,
+   "depth_offset_m": 0.003,
+   "rough": 0.88,
+   "surface": "asphalt",
+   "texture_set": "asphalt_tint",
+   "uv": "planar"
+  },
+  "cycle_red": {
+   "color": [
+    0.26,
+    0.125,
+    0.11
+   ],
+   "ground_grime": {
+    "damp_darkening": 0.18,
+    "damp_gloss": 0.15,
+    "damp_threshold": 0.65,
+    "joint_dirt": 0.45
+   },
+   "rough": 0.85,
+   "surface": "asphalt",
+   "texture_set": "paving_20x10_tint",
+   "uv": "planar"
+  },
+  "decal_oil": {
+   "color": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "decal": true,
+   "oil_look": {
+    "coverage_gamma": 0.7,
+    "smooth_aged": 0.1,
+    "smooth_fresh": 0.22
+   },
+   "rough": 0.35,
+   "texture_set": "oil_stain_alpha",
+   "traffic_opacity_scale": 1.15
+  },
+  "decal_patch": {
+   "asphalt_patch_seam": {
+    "aged_tone": 0.68,
+    "darkening": 0.8,
+    "fresh_tone": 0.55,
+    "width_m": 0.032
+   },
+   "asphalt_wear": {
+    "low_photo_detail": 0.75
+   },
+   "color": [
+    0.062,
+    0.062,
+    0.06
+   ],
+   "decal": true,
+   "rough": 0.85,
+   "texture_set": "asphalt_patch"
+  },
+  "decal_seal": {
+   "color": [
+    0.022,
+    0.022,
+    0.021
+   ],
+   "decal": true,
+   "decal_alpha": 0.62,
+   "rough": 0.9
+  },
+  "decal_sealant": {
+   "color": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "decal": true,
+   "rough": 0.4
+  },
+  "decal_tyre": {
+   "color": [
+    0.018,
+    0.018,
+    0.017
+   ],
+   "decal": true,
+   "rough": 0.55,
+   "texture_set": "tyre_scrub_alpha"
+  },
+  "decal_yard_patch_dark": {
+   "color": [
+    0.223,
+    0.221,
+    0.213
+   ],
+   "decal": true,
+   "rough": 0.85,
+   "texture_set": "behaton_i_grey"
+  },
+  "decal_yard_patch_light": {
+   "color": [
+    0.237,
+    0.235,
+    0.227
+   ],
+   "decal": true,
+   "rough": 0.85,
+   "texture_set": "behaton_i_grey"
+  },
+  "dock_digits": {
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture": "dock_digits"
+  },
+  "dock_door": {
+   "color": [
+    0.42,
+    0.43,
+    0.44
+   ],
+   "metal": 0.4,
+   "rough": 0.45,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "sectional_door",
+   "tint_linear": true
+  },
+  "dock_light": {
+   "color": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "dock_shelter": {
+   "color": [
+    0.025,
+    0.025,
+    0.025
+   ],
+   "rough": 0.7,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "door_glass": {
+   "color": [
+    0.04,
+    0.045,
+    0.05
+   ],
+   "rough": 0.05,
+   "sky_occ": [
+    0.0,
+    0.9
+   ]
+  },
+  "door_steel": {
+   "color": [
+    0.3,
+    0.31,
+    0.32
+   ],
+   "metal": 0.4,
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "downpipe": {
+   "color": [
+    0.3,
+    0.31,
+    0.31
+   ],
+   "metal": 0.7,
+   "rough": 0.45,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "drain_grate": {
+   "color": [
+    0.035,
+    0.033,
+    0.03
+   ],
+   "decal": true,
+   "procedural": "grate",
+   "rough": 0.6
+  },
+  "drive_cabinet_faded": {
+   "color": [
+    0.5,
+    0.21,
+    0.07
+   ],
+   "rough": 0.75
+  },
+  "driveway_paving_red": {
+   "color": [
+    0.15,
+    0.094,
+    0.084
+   ],
+   "decal": true,
+   "depth_offset_m": 0.006,
+   "ground_grime": {
+    "damp_darkening": 0.18,
+    "damp_gloss": 0.15,
+    "damp_threshold": 0.65,
+    "joint_dirt": 0.45
+   },
+   "paving_variation": {
+    "batch_strength": 0.15,
+    "block_jitter": 0.13,
+    "joint_boost": 0.36,
+    "patch_strength": 0.0,
+    "stain_strength": 0.18,
+    "weed_edge_m": 0.45,
+    "weed_strength": 0.35
+   },
+   "rough": 0.86,
+   "surface": "paving_stones",
+   "texture_set": "paving_20x10_tint",
+   "uv": "planar"
+  },
+  "fab_birch_tree_trunk": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "fab_asset": "birch-tree-trunk",
+   "rough": 0.85,
+   "surface": "detail"
+  },
+  "fab_boxwood": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "fab_asset": "boxwood",
+   "rough": 0.85,
+   "surface": "detail"
+  },
+  "fab_drainage": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "decal": true,
+   "depth_offset_m": 0.002,
+   "rough": 0.85,
+   "surface": "steel"
+  },
+  "fab_elderberry": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "fab_asset": "elderberry",
+   "rough": 0.85,
+   "surface": "detail"
+  },
+  "fab_granite_rock": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "fab_asset": "granite-rock",
+   "rough": 0.85,
+   "surface": "detail"
+  },
+  "fab_grass_clumps": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "fab_asset": "grass-clumps",
+   "rough": 0.85,
+   "surface": "detail"
+  },
+  "fab_linden_branch": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "fab_asset": "linden-branch",
+   "rough": 0.85,
+   "surface": "detail"
+  },
+  "fab_metal_manhole_cover": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "decal": true,
+   "depth_offset_m": 0.002,
+   "fab_asset": "metal-manhole-cover",
+   "rough": 0.85,
+   "surface": "steel"
+  },
+  "fab_modular_curb": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "fab_asset": "modular-curb",
+   "rough": 0.85,
+   "surface": "detail"
+  },
+  "fab_round_drain_cover": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "decal": true,
+   "depth_offset_m": 0.002,
+   "fab_asset": "round-drain-cover",
+   "rough": 0.85,
+   "surface": "steel"
+  },
+  "fab_silver_birch_bark": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "fab_asset": "silver-birch-bark",
+   "rough": 0.85,
+   "surface": "detail"
+  },
+  "fab_small_granite_rock": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "fab_asset": "small-granite-rock",
+   "rough": 0.85,
+   "surface": "detail"
+  },
+  "fab_square_rusty_drain": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "decal": true,
+   "depth_offset_m": 0.002,
+   "fab_asset": "square-rusty-drain",
+   "rough": 0.85,
+   "surface": "steel"
+  },
+  "fab_street_curbs": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "fab_asset": "street-curbs",
+   "rough": 0.85,
+   "surface": "detail"
+  },
+  "fab_trash_bag_pack": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "fab_asset": "trash-bag-pack",
+   "rough": 0.85,
+   "surface": "detail"
+  },
+  "fab_wild_grass": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "fab_asset": "wild-grass",
+   "rough": 0.85,
+   "surface": "detail"
+  },
+  "facade_atlas": {
+   "color": [
+    0.248,
+    0.242,
+    0.234
+   ],
+   "facade_tint": true,
+   "rough": 0.5,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.35
+   ],
+   "texture_set": "facade_atlas"
+  },
+  "far_field_buildings": {
+   "base": "plaster_white",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "glass_color": [
+    0.032,
+    0.038,
+    0.046
+   ],
+   "rough": 0.88,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "vertex_color": true,
+   "window_grid": {
+    "head": 0.82,
+    "pitch_m": 3.0,
+    "sill": 0.3,
+    "uv": "TEXCOORD_1",
+    "win_w": 0.48
+   }
+  },
+  "fence_anthracite": {
+   "color": [
+    0.05,
+    0.055,
+    0.06
+   ],
+   "metal": 0.3,
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "fence_anthracite_mesh": {
+   "alpha_cutoff": 0.5,
+   "color": [
+    0.05,
+    0.055,
+    0.06
+   ],
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture": "fence_mesh"
+  },
+  "fence_galv": {
+   "color": [
+    0.4,
+    0.41,
+    0.41
+   ],
+   "metal": 0.9,
+   "rough": 0.55,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "fence_galv_mesh": {
+   "alpha_cutoff": 0.5,
+   "color": [
+    0.4,
+    0.41,
+    0.41
+   ],
+   "rough": 0.55,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture": "fence_mesh"
+  },
+  "fence_green": {
+   "color": [
+    0.03,
+    0.09,
+    0.05
+   ],
+   "metal": 0.3,
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "fence_green_mesh": {
+   "alpha_cutoff": 0.5,
+   "color": [
+    0.03,
+    0.09,
+    0.05
+   ],
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture": "fence_mesh"
+  },
+  "field_bale": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 0.8,
+   "texture": "field_bale_atlas"
+  },
+  "fieldstone_plinth": {
+   "color": [
+    0.215,
+    0.2,
+    0.172
+   ],
+   "rough": 0.9,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.28,
+    0.7,
+    0.8
+   ],
+   "splash_h": 0.5,
+   "texture_set": "fieldstone",
+   "tint_linear": true
+  },
+  "fire_station": {
+   "color": [
+    0.181,
+    0.221,
+    0.288
+   ],
+   "rough": 0.8,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "surface": "concrete",
+   "texture_set": "fire_station"
+  },
+  "fire_station_alpha": {
+   "alpha_cutoff": 0.5,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 0.6,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture": "fire_station_alpha"
+  },
+  "fire_station_thuja_shell": {
+   "alpha_cutoff": 0.5,
+   "color": [
+    1.7655748795135453,
+    1.5545408983901856,
+    2.45558899801143
+   ],
+   "rough": 0.97,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture": "hedge_shell_thuja"
+  },
+  "forest_canopy_broadleaf": {
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "hlod": true,
+   "rough": 0.95,
+   "texture_ref": "art-source/world/vegetation/forest_canopy_broadleaf.png"
+  },
+  "forest_canopy_conifer": {
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "hlod": true,
+   "rough": 0.95,
+   "texture_ref": "art-source/world/vegetation/forest_canopy_conifer.png"
+  },
+  "forest_canopy_mixed": {
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "hlod": true,
+   "rough": 0.95,
+   "texture_ref": "art-source/world/vegetation/forest_canopy_mixed.png"
+  },
+  "forest_edge_broadleaf": {
+   "alpha_cutoff": 0.5,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "hlod": true,
+   "normal_ref": "art-source/world/vegetation/forest_edge_broadleaf_n.png",
+   "rough": 0.95,
+   "texture_ref": "art-source/world/vegetation/forest_edge_broadleaf.png"
+  },
+  "forest_edge_conifer": {
+   "alpha_cutoff": 0.5,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "hlod": true,
+   "normal_ref": "art-source/world/vegetation/forest_edge_conifer_n.png",
+   "rough": 0.95,
+   "texture_ref": "art-source/world/vegetation/forest_edge_conifer.png"
+  },
+  "forest_edge_mixed": {
+   "alpha_cutoff": 0.5,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "hlod": true,
+   "normal_ref": "art-source/world/vegetation/forest_edge_mixed_n.png",
+   "rough": 0.95,
+   "texture_ref": "art-source/world/vegetation/forest_edge_mixed.png"
+  },
+  "forest_edge_mixed_far_atlas": {
+   "alpha_cutoff": 0.5,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "hlod": true,
+   "normal_ref": "art-source/world/vegetation/forest_edge_mixed_far_atlas_n.png",
+   "rough": 0.95,
+   "texture_ref": "art-source/world/vegetation/forest_edge_mixed_far_atlas.png"
+  },
+  "frontage_galv": {
+   "color": [
+    0.27,
+    0.28,
+    0.285
+   ],
+   "rough": 0.7,
+   "sky_occ": [
+    0.0,
+    0.0
+   ]
+  },
+  "furniture_bollard": {
+   "color": [
+    0.12,
+    0.13,
+    0.13
+   ],
+   "metal": 0.5,
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture": "furniture_bollard"
+  },
+  "furniture_concrete": {
+   "color": [
+    0.33,
+    0.33,
+    0.31
+   ],
+   "rough": 0.9,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture": "furniture_concrete"
+  },
+  "furniture_footing": {
+   "color": [
+    0.3,
+    0.3,
+    0.28
+   ],
+   "rough": 0.9,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture": "furniture_footing"
+  },
+  "furniture_galv": {
+   "color": [
+    0.42,
+    0.43,
+    0.43
+   ],
+   "metal": 0.9,
+   "rough": 0.55,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture": "furniture_galv"
+  },
+  "furniture_grey": {
+   "color": [
+    0.22,
+    0.23,
+    0.23
+   ],
+   "metal": 0.3,
+   "rough": 0.6,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture": "furniture_grey"
+  },
+  "gantry_steel": {
+   "color": [
+    0.25,
+    0.26,
+    0.26
+   ],
+   "metal": 0.3,
+   "rough": 0.7,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "garage_door": {
+   "color": [
+    0.42,
+    0.42,
+    0.4
+   ],
+   "metal": 0.4,
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "sectional_door",
+   "tint_linear": true
+  },
+  "gate_boom": {
+   "color": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "boom_red_white"
+  },
+  "glass": {
+   "color": [
+    0.03,
+    0.035,
+    0.04
+   ],
+   "rough": 0.05,
+   "sky_occ": [
+    0.0,
+    0.9
+   ]
+  },
+  "grajewo_lamp_opal": {
+   "color": [
+    0.55,
+    0.51,
+    0.41
+   ],
+   "rough": 0.56
+  },
+  "grajewo_plaster": {
+   "color": [
+    0.49,
+    0.365,
+    0.185
+   ],
+   "facade_tint": true,
+   "macro": [
+    16.0,
+    0.08
+   ],
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.35,
+    0.85,
+    1.0
+   ],
+   "splash_h": 0.85,
+   "texture_set": "plaster",
+   "tint_linear": true
+  },
+  "grajewo_roof_graphite": {
+   "color": [
+    0.061,
+    0.063,
+    0.066
+   ],
+   "metal": 0.08,
+   "rough": 0.72,
+   "set_metal": 0.08,
+   "set_smooth": 0.48,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "trapezoid_sheet"
+  },
+  "gutter": {
+   "color": [
+    0.3,
+    0.31,
+    0.31
+   ],
+   "metal": 0.7,
+   "rough": 0.45,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "hall_flashing": {
+   "color": [
+    0.045,
+    0.05,
+    0.055
+   ],
+   "facade_tint": true,
+   "metal": 0.3,
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "hall_plinth": {
+   "color": [
+    0.25,
+    0.25,
+    0.24
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.35,
+    0.88,
+    1.0
+   ],
+   "splash_h": 0.75,
+   "texture_set": "concrete_precast",
+   "tint_linear": true
+  },
+  "hall_wall_accent_blue": {
+   "color": [
+    0.06,
+    0.12,
+    0.2
+   ],
+   "facade_tint": true,
+   "macro": [
+    28.0,
+    0.14
+   ],
+   "metal": 0.3,
+   "rough": 0.5,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.78,
+    1.0
+   ],
+   "splash_h": 1.0,
+   "texture_set": "trapezoid_sheet",
+   "tint_linear": true
+  },
+  "hall_wall_accent_green": {
+   "color": [
+    0.05,
+    0.13,
+    0.09
+   ],
+   "facade_tint": true,
+   "macro": [
+    28.0,
+    0.14
+   ],
+   "metal": 0.3,
+   "rough": 0.5,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.78,
+    1.0
+   ],
+   "splash_h": 1.0,
+   "texture_set": "trapezoid_sheet",
+   "tint_linear": true
+  },
+  "hall_wall_accent_red": {
+   "color": [
+    0.22,
+    0.05,
+    0.04
+   ],
+   "facade_tint": true,
+   "macro": [
+    28.0,
+    0.14
+   ],
+   "metal": 0.3,
+   "rough": 0.5,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.78,
+    1.0
+   ],
+   "splash_h": 1.0,
+   "texture_set": "trapezoid_sheet",
+   "tint_linear": true
+  },
+  "hall_wall_graphite": {
+   "color": [
+    0.08,
+    0.085,
+    0.09
+   ],
+   "facade_tint": true,
+   "macro": [
+    28.0,
+    0.14
+   ],
+   "metal": 0.3,
+   "rough": 0.5,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.78,
+    1.0
+   ],
+   "splash_h": 1.0,
+   "texture_set": "trapezoid_sheet",
+   "tint_linear": true
+  },
+  "hall_wall_grey": {
+   "color": [
+    0.46,
+    0.47,
+    0.46
+   ],
+   "facade_tint": true,
+   "macro": [
+    32.0,
+    0.16
+   ],
+   "metal": 0.2,
+   "panel_m": [
+    6.0,
+    1.0
+   ],
+   "rough": 0.5,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.85,
+    1.0
+   ],
+   "splash_h": 1.15,
+   "texture_set": "sandwich_ribbed",
+   "tint_linear": true
+  },
+  "hall_wall_ivory": {
+   "color": [
+    0.52,
+    0.47,
+    0.36
+   ],
+   "facade_tint": true,
+   "macro": [
+    32.0,
+    0.16
+   ],
+   "metal": 0.2,
+   "panel_m": [
+    6.0,
+    1.0
+   ],
+   "rough": 0.5,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.85,
+    1.0
+   ],
+   "splash_h": 1.15,
+   "texture_set": "sandwich_ribbed",
+   "tint_linear": true
+  },
+  "hall_wall_kuronia_grey": {
+   "color": [
+    0.132,
+    0.135,
+    0.127
+   ],
+   "facade_tint": true,
+   "macro": [
+    28.0,
+    0.14
+   ],
+   "metal": 0.3,
+   "rough": 0.5,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.78,
+    1.0
+   ],
+   "splash_h": 1.0,
+   "texture_set": "trapezoid_sheet",
+   "tint_linear": true
+  },
+  "hall_wall_profiled_silver": {
+   "color": [
+    0.4,
+    0.42,
+    0.43
+   ],
+   "facade_tint": true,
+   "macro": [
+    28.0,
+    0.14
+   ],
+   "metal": 0.4,
+   "panel_m": [
+    1.0,
+    6.0
+   ],
+   "rough": 0.45,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.78,
+    1.0
+   ],
+   "splash_h": 1.0,
+   "texture_set": "trapezoid_sheet",
+   "tint_linear": true
+  },
+  "hall_wall_silver": {
+   "color": [
+    0.4,
+    0.42,
+    0.43
+   ],
+   "facade_tint": true,
+   "macro": [
+    32.0,
+    0.16
+   ],
+   "metal": 0.4,
+   "panel_m": [
+    6.0,
+    1.0
+   ],
+   "rough": 0.45,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.85,
+    1.0
+   ],
+   "splash_h": 1.15,
+   "texture_set": "sandwich_ribbed",
+   "tint_linear": true
+  },
+  "hall_wall_smooth": {
+   "color": [
+    0.55,
+    0.56,
+    0.55
+   ],
+   "facade_tint": true,
+   "metal": 0.2,
+   "panel_m": [
+    6.0,
+    1.15
+   ],
+   "rough": 0.45,
+   "runoff_strength": 0.25,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "sandwich_smooth",
+   "tint_linear": true
+  },
+  "hall_wall_white": {
+   "color": [
+    0.55,
+    0.56,
+    0.55
+   ],
+   "facade_tint": true,
+   "macro": [
+    32.0,
+    0.16
+   ],
+   "metal": 0.2,
+   "panel_m": [
+    6.0,
+    1.0
+   ],
+   "rough": 0.5,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.85,
+    1.0
+   ],
+   "splash_h": 1.15,
+   "texture_set": "sandwich_ribbed",
+   "tint_linear": true
+  },
+  "hazard_stripes": {
+   "color": [
+    0.5,
+    0.4,
+    0.05
+   ],
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "hazard_stripes_45deg"
+  },
+  "hedge_berberis": {
+   "color": [
+    0.052,
+    0.017,
+    0.015
+   ],
+   "rough": 0.9,
+   "surface": "grass",
+   "texture_set": "hedge_foliage"
+  },
+  "hedge_hornbeam": {
+   "color": [
+    0.026,
+    0.036,
+    0.014
+   ],
+   "rough": 0.85,
+   "surface": "grass",
+   "texture_set": "hedge_foliage"
+  },
+  "hedge_privet": {
+   "color": [
+    0.02,
+    0.03,
+    0.012
+   ],
+   "rough": 0.85,
+   "surface": "grass",
+   "texture_set": "hedge_foliage"
+  },
+  "hedge_shell_berberis": {
+   "alpha_cutoff": 0.5,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 0.97,
+   "texture": "hedge_shell_berberis"
+  },
+  "hedge_shell_hornbeam": {
+   "alpha_cutoff": 0.5,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 0.97,
+   "texture": "hedge_shell_hornbeam"
+  },
+  "hedge_shell_privet": {
+   "alpha_cutoff": 0.5,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 0.9,
+   "texture": "hedge_shell_privet"
+  },
+  "hedge_shell_thuja": {
+   "alpha_cutoff": 0.5,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 0.97,
+   "texture": "hedge_shell_thuja"
+  },
+  "hedge_sprig_berberis": {
+   "alpha_cutoff": 0.5,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 0.97,
+   "texture": "hedge_sprig_berberis"
+  },
+  "hedge_sprig_hornbeam": {
+   "alpha_cutoff": 0.5,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 0.97,
+   "texture": "hedge_sprig_hornbeam"
+  },
+  "hedge_sprig_privet": {
+   "alpha_cutoff": 0.5,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 0.9,
+   "texture": "hedge_sprig_privet"
+  },
+  "hedge_sprig_thuja": {
+   "alpha_cutoff": 0.5,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 0.97,
+   "texture": "hedge_sprig_thuja"
+  },
+  "hedge_thuja": {
+   "color": [
+    0.016,
+    0.028,
+    0.012
+   ],
+   "rough": 0.85,
+   "surface": "grass",
+   "texture_set": "hedge_foliage"
+  },
+  "insulator": {
+   "color": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "rough": 0.3,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "island_gravel": {
+   "color": [
+    0.41,
+    0.37,
+    0.318
+   ],
+   "rough": 0.95,
+   "set_tile_m": [
+    7.0,
+    7.0
+   ],
+   "surface": "gravel",
+   "texture_set": "gravel_compacted",
+   "vertex_grime": [
+    0.31,
+    0.265,
+    0.218,
+    0.0
+   ],
+   "vertex_weed": [
+    0.075,
+    0.095,
+    0.035
+   ]
+  },
+  "island_sand": {
+   "color": [
+    0.3,
+    0.265,
+    0.21
+   ],
+   "rough": 0.95,
+   "surface": "gravel",
+   "texture_set": "gravel_compacted"
+  },
+  "korycin_belfry_tiles": {
+   "color": [
+    0.135,
+    0.126,
+    0.115
+   ],
+   "rough": 0.84,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "roof_zakladkowa",
+   "tint_linear": true
+  },
+  "korycin_brick": {
+   "color": [
+    0.38,
+    0.274,
+    0.144
+   ],
+   "macro": [
+    21.0,
+    0.11
+   ],
+   "rough": 0.89,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.3,
+    0.6,
+    0.8
+   ],
+   "texture_set": "brick",
+   "tint_linear": true
+  },
+  "korycin_roof_zinc": {
+   "color": [
+    0.35,
+    0.36,
+    0.37
+   ],
+   "metal": 0.15,
+   "rough": 0.58,
+   "set_metal": 0.15,
+   "set_smooth": 0.43,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "trapezoid_sheet",
+   "tint_linear": true
+  },
+  "kp_accent": {
+   "color": [
+    0.5,
+    0.075,
+    0.035
+   ],
+   "metal": 0.2,
+   "rough": 0.55,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "kp_glass_block": {
+   "color": [
+    0.27,
+    0.29,
+    0.3
+   ],
+   "rough": 0.3,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "kp_roof_white": {
+   "color": [
+    0.52,
+    0.52,
+    0.5
+   ],
+   "rough": 0.8,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "kp_wall": {
+   "color": [
+    0.37,
+    0.38,
+    0.38
+   ],
+   "metal": 0.1,
+   "panel_m": [
+    6.0,
+    1.0
+   ],
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "sandwich_ribbed",
+   "weather": true
+  },
+  "lamp_glass": {
+   "color": [
+    0.35,
+    0.35,
+    0.33
+   ],
+   "rough": 0.2
+  },
+  "lamp_glass_sodium": {
+   "color": [
+    0.42,
+    0.33,
+    0.2
+   ],
+   "rough": 0.25
+  },
+  "log_wall_raw": {
+   "color": [
+    0.235,
+    0.172,
+    0.118
+   ],
+   "rough": 0.9,
+   "set_tile": true,
+   "set_tile_m": [
+    4.6,
+    2.55
+   ],
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.3,
+    0.75,
+    1.0
+   ],
+   "splash_h": 0.5,
+   "texture_set": "log_whitewash",
+   "tint_linear": true
+  },
+  "log_wall_white": {
+   "color": [
+    0.6,
+    0.595,
+    0.565
+   ],
+   "rough": 0.9,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.3,
+    0.75,
+    1.0
+   ],
+   "splash_h": 0.5,
+   "texture_set": "log_whitewash",
+   "tint_linear": true
+  },
+  "luminaire_housing": {
+   "color": [
+    0.12,
+    0.12,
+    0.13
+   ],
+   "metal": 0.5,
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "luminaire_old": {
+   "color": [
+    0.3,
+    0.31,
+    0.3
+   ],
+   "metal": 0.2,
+   "rough": 0.55,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "marking_white": {
+   "asphalt_wear": {
+    "drip_band": 0.22,
+    "low_cracks": 1.0,
+    "low_photo_detail": 0.75,
+    "tone": 0.9,
+    "wheel_darkening": 0.45,
+    "wheel_polish": 0.6
+   },
+   "color": [
+    0.55,
+    0.55,
+    0.54
+   ],
+   "decal": true,
+   "depth_offset_m": 0.006,
+   "paint": {
+    "age_wear": 0.25,
+    "asphalt_underlay": true,
+    "dirt": 0.38,
+    "fresh_age_scale": 0.0,
+    "fresh_dirt_scale": 1.0,
+    "fresh_surface_from_road": true,
+    "fresh_underlay_scale": 0.9375,
+    "fresh_wheel_scale": 0.0,
+    "line_w_m": 0.12,
+    "wheel_wear": 0.85
+   },
+   "rough": 0.65,
+   "surface": "paint",
+   "texture_set": "asphalt_worn"
+  },
+  "marking_yard": {
+   "color": [
+    0.46,
+    0.46,
+    0.45
+   ],
+   "decal": true,
+   "rough": 0.7,
+   "surface": "paint"
+  },
+  "monument_bronze": {
+   "bronze_patina": {
+    "ao_strength": 0.46,
+    "patina_color": [
+     0.065,
+     0.125,
+     0.09
+    ],
+    "patina_smooth": 0.18,
+    "patina_strength": 0.85,
+    "rubbed_color": [
+     0.44,
+     0.34,
+     0.205
+    ],
+    "rubbed_metal": 0.85,
+    "rubbed_smooth": 0.56,
+    "rubbed_strength": 0.78
+   },
+   "color": [
+    0.26,
+    0.21,
+    0.14
+   ],
+   "metal": 0.72,
+   "rough": 0.48,
+   "set_metal": 0.72,
+   "set_smooth": 0.88,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "bronze_cast_tint"
+  },
+  "monument_bronze_patina": {
+   "bronze_patina": {
+    "ao_strength": 0.5,
+    "patina_color": [
+     0.06,
+     0.132,
+     0.092
+    ],
+    "patina_smooth": 0.16,
+    "patina_strength": 0.9,
+    "rubbed_color": [
+     0.36,
+     0.285,
+     0.18
+    ],
+    "rubbed_metal": 0.75,
+    "rubbed_smooth": 0.48,
+    "rubbed_strength": 0.58
+   },
+   "color": [
+    0.195,
+    0.172,
+    0.122
+   ],
+   "metal": 0.46,
+   "rough": 0.65,
+   "set_metal": 0.46,
+   "set_smooth": 0.7,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "bronze_cast_tint"
+  },
+  "monument_bronze_rubbed": {
+   "bronze_patina": {
+    "ao_strength": 0.44,
+    "patina_color": [
+     0.065,
+     0.125,
+     0.09
+    ],
+    "patina_smooth": 0.2,
+    "patina_strength": 0.68,
+    "rubbed_color": [
+     0.42,
+     0.325,
+     0.2
+    ],
+    "rubbed_metal": 0.86,
+    "rubbed_smooth": 0.56,
+    "rubbed_strength": 0.75
+   },
+   "color": [
+    0.28,
+    0.225,
+    0.15
+   ],
+   "metal": 0.78,
+   "rough": 0.4,
+   "set_metal": 0.78,
+   "set_smooth": 0.88,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "bronze_cast_tint"
+  },
+  "monument_gilt": {
+   "color": [
+    0.55,
+    0.4,
+    0.1
+   ],
+   "metal": 0.8,
+   "rough": 0.4,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "monument_granite": {
+   "color": [
+    0.215,
+    0.215,
+    0.22
+   ],
+   "rough": 0.38,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_h": 0.25,
+   "texture_set": "granite_honed_tint"
+  },
+  "monument_notice": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "plaster"
+  },
+  "monument_sandstone": {
+   "color": [
+    0.3,
+    0.275,
+    0.235
+   ],
+   "rough": 0.9,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_h": 0.6,
+   "texture_set": "plaster"
+  },
+  "monument_sandstone_aged": {
+   "color": [
+    0.37,
+    0.335,
+    0.265
+   ],
+   "facade_tint": true,
+   "rough": 0.92,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "sandstone_weathered_tint"
+  },
+  "noise_glass": {
+   "alpha": 0.1,
+   "blend": true,
+   "color": [
+    0.03,
+    0.042,
+    0.04
+   ],
+   "dust": 0.75,
+   "rough": 0.04,
+   "screen": {
+    "haze": 0.1,
+    "horizon_sky": 0.85
+   },
+   "shader": "car_glass"
+  },
+  "noise_glass_lined": {
+   "alpha": 0.1,
+   "blend": true,
+   "color": [
+    0.03,
+    0.042,
+    0.04
+   ],
+   "dust": 0.75,
+   "rough": 0.04,
+   "screen": {
+    "haze": 0.02,
+    "haze_color": [
+     0.14,
+     0.145,
+     0.145
+    ],
+    "horizon_sky": 0.85,
+    "stripe": [
+     44.0,
+     0.1,
+     0.12
+    ]
+   },
+   "shader": "car_glass"
+  },
+  "noise_panel": {
+   "color": [
+    0.05,
+    0.06,
+    0.055
+   ],
+   "metal": 0.1,
+   "rough": 0.6,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "noise_cassette"
+  },
+  "noise_panel_dark": {
+   "color": [
+    0.039,
+    0.041,
+    0.04
+   ],
+   "metal": 0.05,
+   "rough": 0.7,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "noise_cassette"
+  },
+  "noise_post": {
+   "color": [
+    0.05,
+    0.058,
+    0.054
+   ],
+   "metal": 0.3,
+   "rough": 0.55,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "noise_post_dark": {
+   "color": [
+    0.055,
+    0.08,
+    0.066
+   ],
+   "metal": 0.2,
+   "rough": 0.6,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "noise_post_light": {
+   "color": [
+    0.42,
+    0.43,
+    0.43
+   ],
+   "metal": 0.35,
+   "rough": 0.45,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "paint_ral1012": {
+   "color": [
+    0.52,
+    0.42,
+    0.06
+   ],
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "paint_ral3020": {
+   "color": [
+    0.55,
+    0.012,
+    0.009
+   ],
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "paint_white_reflective": {
+   "color": [
+    0.7,
+    0.7,
+    0.7
+   ],
+   "rough": 0.4,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "paint_yellow": {
+   "color": [
+    0.6,
+    0.42,
+    0.02
+   ],
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "pallet_foil": {
+   "color": [
+    0.45,
+    0.45,
+    0.43
+   ],
+   "rough": 0.3,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "pallet_wood": {
+   "color": [
+    0.36,
+    0.28,
+    0.18
+   ],
+   "rough": 0.9,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "euro_pallet_side"
+  },
+  "panel_concrete": {
+   "color": [
+    0.3,
+    0.29,
+    0.27
+   ],
+   "facade_tint": true,
+   "macro": [
+    24.0,
+    0.15
+   ],
+   "rough": 0.9,
+   "runoff": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.85,
+    1.0
+   ],
+   "splash_h": 1.25,
+   "texture_set": "large_panel_joints",
+   "tint_linear": true
+  },
+  "panel_concrete__far_block": {
+   "base": "panel_concrete",
+   "color": [
+    0.3,
+    0.29,
+    0.27
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
+  "path_asphalt": {
+   "color": [
+    0.081,
+    0.08,
+    0.079
+   ],
+   "rough": 0.9,
+   "surface": "asphalt",
+   "texture_set": "asphalt_worn"
+  },
+  "pier_yellow": {
+   "color": [
+    0.102,
+    0.092,
+    0.055
+   ],
+   "rough": 0.85,
+   "runoff": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_h": 0.8,
+   "texture_set": "concrete_precast"
+  },
+  "planter_flowers": {
+   "color": [
+    0.3,
+    0.07,
+    0.12
+   ],
+   "facade_tint": true,
+   "rough": 0.95,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "hedge_foliage"
+  },
+  "plaster_accent_green": {
+   "color": [
+    0.26,
+    0.33,
+    0.24
+   ],
+   "facade_tint": true,
+   "macro": [
+    24.0,
+    0.12
+   ],
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.88,
+    1.0
+   ],
+   "splash_h": 1.2,
+   "texture_set": "plaster",
+   "tint_linear": true
+  },
+  "plaster_accent_green__far_block": {
+   "base": "plaster_accent_green",
+   "color": [
+    0.26,
+    0.33,
+    0.24
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
+  "plaster_accent_grey": {
+   "color": [
+    0.2,
+    0.21,
+    0.22
+   ],
+   "facade_tint": true,
+   "macro": [
+    24.0,
+    0.12
+   ],
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.88,
+    1.0
+   ],
+   "splash_h": 1.2,
+   "texture_set": "plaster",
+   "tint_linear": true
+  },
+  "plaster_accent_grey__far_block": {
+   "base": "plaster_accent_grey",
+   "color": [
+    0.2,
+    0.21,
+    0.22
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
+  "plaster_accent_ochre": {
+   "color": [
+    0.52,
+    0.38,
+    0.16
+   ],
+   "facade_tint": true,
+   "macro": [
+    24.0,
+    0.12
+   ],
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.88,
+    1.0
+   ],
+   "splash_h": 1.2,
+   "texture_set": "plaster",
+   "tint_linear": true
+  },
+  "plaster_accent_ochre__far_block": {
+   "base": "plaster_accent_ochre",
+   "color": [
+    0.52,
+    0.38,
+    0.16
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
+  "plaster_accent_terracotta": {
+   "color": [
+    0.42,
+    0.2,
+    0.12
+   ],
+   "facade_tint": true,
+   "macro": [
+    24.0,
+    0.12
+   ],
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.88,
+    1.0
+   ],
+   "splash_h": 1.2,
+   "texture_set": "plaster",
+   "tint_linear": true
+  },
+  "plaster_accent_terracotta__far_block": {
+   "base": "plaster_accent_terracotta",
+   "color": [
+    0.42,
+    0.2,
+    0.12
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
+  "plaster_band_grey": {
+   "color": [
+    0.26,
+    0.27,
+    0.27
+   ],
+   "facade_tint": true,
+   "macro": [
+    24.0,
+    0.12
+   ],
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.88,
+    1.0
+   ],
+   "splash_h": 1.2,
+   "texture_set": "plaster",
+   "tint_linear": true
+  },
+  "plaster_beige": {
+   "color": [
+    0.5,
+    0.44,
+    0.34
+   ],
+   "facade_tint": true,
+   "macro": [
+    24.0,
+    0.12
+   ],
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.88,
+    1.0
+   ],
+   "splash_h": 1.2,
+   "texture_set": "plaster",
+   "tint_linear": true
+  },
+  "plaster_beige__far_office": {
+   "base": "plaster_beige",
+   "color": [
+    0.5,
+    0.44,
+    0.34
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
+  "plaster_beige__far_ribbon": {
+   "base": "plaster_beige",
+   "color": [
+    0.5,
+    0.44,
+    0.34
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
+  "plaster_blue": {
+   "color": [
+    0.12,
+    0.26,
+    0.46
+   ],
+   "facade_tint": true,
+   "macro": [
+    24.0,
+    0.12
+   ],
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.88,
+    1.0
+   ],
+   "splash_h": 1.2,
+   "texture_set": "plaster",
+   "tint_linear": true
+  },
+  "plaster_cream": {
+   "color": [
+    0.506,
+    0.4416,
+    0.3036
+   ],
+   "facade_tint": true,
+   "macro": [
+    24.0,
+    0.12
+   ],
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.88,
+    1.0
+   ],
+   "splash_h": 1.2,
+   "texture_set": "plaster",
+   "tint_linear": true
+  },
+  "plaster_cream__far_block": {
+   "base": "plaster_cream",
+   "color": [
+    0.506,
+    0.4416,
+    0.3036
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
+  "plaster_grey": {
+   "color": [
+    0.62,
+    0.62,
+    0.61
+   ],
+   "facade_tint": true,
+   "macro": [
+    24.0,
+    0.12
+   ],
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.88,
+    1.0
+   ],
+   "splash_h": 1.2,
+   "texture_set": "plaster",
+   "tint_linear": true
+  },
+  "plaster_grey__far_block": {
+   "base": "plaster_grey",
+   "color": [
+    0.62,
+    0.62,
+    0.61
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
+  "plaster_grey__far_office": {
+   "base": "plaster_grey",
+   "color": [
+    0.62,
+    0.62,
+    0.61
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
+  "plaster_grey__far_ribbon": {
+   "base": "plaster_grey",
+   "color": [
+    0.62,
+    0.62,
+    0.61
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
+  "plaster_kuronia_ivory": {
+   "color": [
+    0.85,
+    0.76,
+    0.58
+   ],
+   "facade_tint": true,
+   "macro": [
+    24.0,
+    0.12
+   ],
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.88,
+    1.0
+   ],
+   "splash_h": 1.2,
+   "texture_set": "plaster",
+   "tint_linear": true
+  },
+  "plaster_light": {
+   "color": [
+    0.52,
+    0.5,
+    0.46
+   ],
+   "facade_tint": true,
+   "macro": [
+    24.0,
+    0.12
+   ],
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.88,
+    1.0
+   ],
+   "splash_h": 1.2,
+   "texture_set": "plaster",
+   "tint_linear": true
+  },
+  "plaster_light__far_block": {
+   "base": "plaster_light",
+   "color": [
+    0.52,
+    0.5,
+    0.46
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
+  "plaster_light__far_office": {
+   "base": "plaster_light",
+   "color": [
+    0.52,
+    0.5,
+    0.46
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
+  "plaster_light__far_ribbon": {
+   "base": "plaster_light",
+   "color": [
+    0.52,
+    0.5,
+    0.46
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
+  "plaster_pastel_blue": {
+   "color": [
+    0.36,
+    0.42,
+    0.47
+   ],
+   "facade_tint": true,
+   "macro": [
+    24.0,
+    0.12
+   ],
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.88,
+    1.0
+   ],
+   "splash_h": 1.2,
+   "texture_set": "plaster",
+   "tint_linear": true
+  },
+  "plaster_pastel_blue__far_block": {
+   "base": "plaster_pastel_blue",
+   "color": [
+    0.36,
+    0.42,
+    0.47
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
+  "plaster_peach": {
+   "color": [
+    0.58,
+    0.42,
+    0.32
+   ],
+   "facade_tint": true,
+   "macro": [
+    24.0,
+    0.12
+   ],
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.88,
+    1.0
+   ],
+   "splash_h": 1.2,
+   "texture_set": "plaster",
+   "tint_linear": true
+  },
+  "plaster_peach__far_block": {
+   "base": "plaster_peach",
+   "color": [
+    0.58,
+    0.42,
+    0.32
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
+  "plaster_peach__far_ribbon": {
+   "base": "plaster_peach",
+   "color": [
+    0.58,
+    0.42,
+    0.32
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
+  "plaster_sage": {
+   "color": [
+    0.4,
+    0.45,
+    0.36
+   ],
+   "facade_tint": true,
+   "macro": [
+    24.0,
+    0.12
+   ],
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.88,
+    1.0
+   ],
+   "splash_h": 1.2,
+   "texture_set": "plaster",
+   "tint_linear": true
+  },
+  "plaster_sage__far_block": {
+   "base": "plaster_sage",
+   "color": [
+    0.4,
+    0.45,
+    0.36
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
+  "plaster_slate_blue": {
+   "color": [
+    0.09,
+    0.13,
+    0.2
+   ],
+   "facade_tint": true,
+   "macro": [
+    24.0,
+    0.12
+   ],
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.88,
+    1.0
+   ],
+   "splash_h": 1.2,
+   "texture_set": "plaster",
+   "tint_linear": true
+  },
+  "plaster_white": {
+   "color": [
+    0.76,
+    0.76,
+    0.74
+   ],
+   "facade_tint": true,
+   "macro": [
+    24.0,
+    0.12
+   ],
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.88,
+    1.0
+   ],
+   "splash_h": 1.2,
+   "texture_set": "plaster",
+   "tint_linear": true
+  },
+  "plaster_white__far_block": {
+   "base": "plaster_white",
+   "color": [
+    0.76,
+    0.76,
+    0.74
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
+  "plaster_white__far_office": {
+   "base": "plaster_white",
+   "color": [
+    0.76,
+    0.76,
+    0.74
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
+  "plaster_white__far_ribbon": {
+   "base": "plaster_white",
+   "color": [
+    0.76,
+    0.76,
+    0.74
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
+  "plaster_yellow": {
+   "color": [
+    0.58,
+    0.5,
+    0.28
+   ],
+   "facade_tint": true,
+   "macro": [
+    24.0,
+    0.12
+   ],
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.88,
+    1.0
+   ],
+   "splash_h": 1.2,
+   "texture_set": "plaster",
+   "tint_linear": true
+  },
+  "plaster_yellow__far_block": {
+   "base": "plaster_yellow",
+   "color": [
+    0.58,
+    0.5,
+    0.28
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "runoff": true,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
+  "plate_back": {
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "furniture_sign_fronts": {
+    "gain": 800.0,
+    "type_2_gain": 2857.1428571428573
+   },
+   "metal": 0.6,
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture": "plate_back"
+  },
+  "plate_white": {
+   "color": [
+    0.7,
+    0.7,
+    0.68
+   ],
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "plaza_sett_grey": {
+   "color": [
+    0.235,
+    0.232,
+    0.224
+   ],
+   "macro": [
+    24.0,
+    0.22
+   ],
+   "rough": 0.85,
+   "set_tile": true,
+   "surface": "paving_stones",
+   "texture_set": "sett_rows_tint"
+  },
+  "plaza_sett_lattice": {
+   "color": [
+    0.222,
+    0.194,
+    0.181
+   ],
+   "macro": [
+    28.0,
+    0.16
+   ],
+   "rough": 0.85,
+   "set_tile": true,
+   "surface": "paving_stones",
+   "texture_set": "sett_lattice_tykocin"
+  },
+  "plaza_sett_red": {
+   "color": [
+    0.205,
+    0.114,
+    0.088
+   ],
+   "macro": [
+    24.0,
+    0.16
+   ],
+   "rough": 0.85,
+   "set_tile": true,
+   "surface": "paving_stones",
+   "texture_set": "sett_rows_tint"
+  },
+  "plinth_dark": {
+   "color": [
+    0.24,
+    0.24,
+    0.235
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.92,
+    1.0
+   ],
+   "splash_h": 0.8,
+   "texture_set": "plaster",
+   "tint_linear": true
+  },
+  "plinth_grey": {
+   "color": [
+    0.25,
+    0.25,
+    0.24
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.9,
+    1.0
+   ],
+   "splash_h": 0.5,
+   "texture_set": "plaster",
+   "tint_linear": true
+  },
+  "plot_kit": {
+   "alpha_cutoff": 0.5,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 0.85,
+   "shader": "Kamion/World PlotKit",
+   "texture": "plot_kit",
+   "vertex_color": true
+  },
+  "plot_lawn": {
+   "color": [
+    0.15,
+    0.2,
+    0.06
+   ],
+   "rough": 0.95,
+   "surface": "grass",
+   "texture_set": "grass_verge"
+  },
+  "pylon_steel": {
+   "color": [
+    0.115,
+    0.12,
+    0.12
+   ],
+   "metal": 0.2,
+   "rough": 0.8,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "radule_crown_metal": {
+   "color": [
+    0.46,
+    0.31,
+    0.09
+   ],
+   "metal": 0.27,
+   "rough": 0.58
+  },
+  "radule_flashing": {
+   "color": [
+    0.096,
+    0.109,
+    0.112
+   ],
+   "metal": 0.38,
+   "rough": 0.53
+  },
+  "radule_iron": {
+   "color": [
+    0.037,
+    0.045,
+    0.043
+   ],
+   "metal": 0.2,
+   "rough": 0.64
+  },
+  "radule_lantern_glass": {
+   "color": [
+    0.079,
+    0.061,
+    0.048
+   ],
+   "metal": 0.0,
+   "rough": 0.52
+  },
+  "radule_lime": {
+   "color": [
+    0.62,
+    0.505,
+    0.363
+   ],
+   "facade_tint": true,
+   "macro": [
+    14.0,
+    0.22
+   ],
+   "rough": 0.9,
+   "runoff": true,
+   "runoff_strength": 1.65,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    1.46,
+    0.68,
+    0.8
+   ],
+   "splash_h": 1.65,
+   "texture_set": "plaster",
+   "tint_linear": true
+  },
+  "radule_ochre": {
+   "color": [
+    0.31,
+    0.215,
+    0.129
+   ],
+   "facade_tint": true,
+   "macro": [
+    24.0,
+    0.12
+   ],
+   "rough": 0.9,
+   "runoff": false,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.88,
+    1.0
+   ],
+   "splash_h": 1.2,
+   "texture_set": "plaster",
+   "tint_linear": true
+  },
+  "radule_patina": {
+   "color": [
+    0.033,
+    0.078,
+    0.064
+   ],
+   "metal": 0.24,
+   "rough": 0.72
+  },
+  "radule_plinth": {
+   "color": [
+    0.17,
+    0.151,
+    0.125
+   ],
+   "rough": 0.9,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.42,
+    0.85,
+    0.9
+   ],
+   "splash_h": 0.5,
+   "texture_set": "fieldstone",
+   "tint_linear": true
+  },
+  "radule_sheet": {
+   "color": [
+    0.22,
+    0.228,
+    0.229
+   ],
+   "metal": 0.08,
+   "rough": 0.72,
+   "set_metal": 0.08,
+   "set_smooth": 0.56,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "trapezoid_sheet",
+   "tint_linear": true
+  },
+  "radule_steps": {
+   "color": [
+    0.29,
+    0.272,
+    0.246
+   ],
+   "rough": 0.89,
+   "set_tile": true,
+   "texture_set": "concrete_precast"
+  },
+  "radule_tower_reveal": {
+   "color": [
+    0.245,
+    0.195,
+    0.135
+   ],
+   "facade_tint": true,
+   "macro": [
+    24.0,
+    0.12
+   ],
+   "rough": 0.9,
+   "runoff": false,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.38,
+    0.88,
+    1.0
+   ],
+   "splash_h": 1.2,
+   "texture_set": "plaster",
+   "tint_linear": true
+  },
+  "radule_window_frame": {
+   "color": [
+    0.142,
+    0.102,
+    0.06
+   ],
+   "rough": 0.63
+  },
+  "ramp_wall_blocks": {
+   "color": [
+    0.34,
+    0.33,
+    0.31
+   ],
+   "rough": 0.9,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "concrete_blocks_split"
+  },
+  "ramp_wall_panels": {
+   "color": [
+    0.42,
+    0.42,
+    0.4
+   ],
+   "rough": 0.85,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "concrete_panels_wall"
+  },
+  "ramp_wall_putry": {
+   "color": [
+    0.36,
+    0.36,
+    0.34
+   ],
+   "rough": 0.87,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "concrete_panels_putry"
+  },
+  "reefer_grille": {
+   "color": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "rough": 0.6,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "louvre_slats"
+  },
+  "reefer_unit": {
+   "color": [
+    0.48,
+    0.49,
+    0.48
+   ],
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "reflector_red": {
+   "color": [
+    0.4,
+    0.02,
+    0.02
+   ],
+   "rough": 0.2,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "retaining_wall": {
+   "color": [
+    0.42,
+    0.415,
+    0.395
+   ],
+   "rough": 0.88,
+   "runoff": true,
+   "runoff_strength": 1.3,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_h": 0.55,
+   "texture_set": "retaining_wall_cast"
+  },
+  "reveal_hall": {
+   "color": [
+    0.3,
+    0.31,
+    0.31
+   ],
+   "facade_tint": true,
+   "rough": 0.6,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "reveal_plaster": {
+   "color": [
+    0.6,
+    0.59,
+    0.56
+   ],
+   "facade_tint": true,
+   "rough": 0.85,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "rim": {
+   "color": [
+    0.5,
+    0.51,
+    0.52
+   ],
+   "metal": 0.7,
+   "rough": 0.36
+  },
+  "rim_dark": {
+   "color": [
+    0.05,
+    0.05,
+    0.052
+   ],
+   "metal": 0.5,
+   "rough": 0.6
+  },
+  "rim_dusty": {
+   "color": [
+    0.25,
+    0.25,
+    0.25
+   ],
+   "metal": 0.45,
+   "rough": 0.58
+  },
+  "rim_steel": {
+   "color": [
+    0.07,
+    0.07,
+    0.072
+   ],
+   "metal": 0.6,
+   "rough": 0.55
+  },
+  "road_asphalt": {
+   "asphalt_wear": {
+    "low_cracks": 1.0,
+    "low_photo_detail": 0.75,
+    "tone": 0.9,
+    "wheel_darkening": 0.45
+   },
+   "color": [
+    0.081,
+    0.08,
+    0.079
+   ],
+   "rough": 0.9,
+   "surface": "asphalt",
+   "texture_set": "asphalt_worn"
+  },
+  "road_asphalt_new": {
+   "color": [
+    0.075,
+    0.075,
+    0.073
+   ],
+   "rough": 0.85,
+   "surface": "asphalt",
+   "texture_set": "asphalt_sma_fresh"
+  },
+  "road_cobble": {
+   "color": [
+    0.228,
+    0.218,
+    0.204
+   ],
+   "rough": 0.9,
+   "surface": "sett",
+   "texture_set": "cobble_fieldstone"
+  },
+  "road_concrete": {
+   "color": [
+    0.3,
+    0.297,
+    0.288
+   ],
+   "rough": 0.85,
+   "surface": "concrete",
+   "texture_set": "concrete_cast_5m_joints",
+   "uv1": "along_m"
+  },
+  "road_gravel": {
+   "color": [
+    0.2,
+    0.19,
+    0.17
+   ],
+   "rough": 0.95,
+   "surface": "gravel",
+   "texture_set": "gravel_compacted"
+  },
+  "road_paving": {
+   "color": [
+    0.26,
+    0.255,
+    0.245
+   ],
+   "rough": 0.85,
+   "surface": "paving_stones",
+   "texture_set": "paving_20x10_grey"
+  },
+  "road_sett": {
+   "color": [
+    0.203,
+    0.2,
+    0.193
+   ],
+   "rough": 0.9,
+   "surface": "sett",
+   "texture_set": "sett_granite"
+  },
+  "roof_cement_grey": {
+   "color": [
+    0.15,
+    0.145,
+    0.132
+   ],
+   "macro": [
+    7.0,
+    0.16
+   ],
+   "roof_weather": [
+    0.23333,
+    0.35,
+    1.0,
+    0.8,
+    1.2,
+    1.0,
+    1.2
+   ],
+   "rough": 0.9,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "roof_zakladkowa",
+   "tint_linear": true
+  },
+  "roof_karp_red": {
+   "color": [
+    0.2,
+    0.075,
+    0.05
+   ],
+   "macro": [
+    7.0,
+    0.16
+   ],
+   "roof_weather": [
+    0.18261,
+    0.15,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 0.8,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "roof_karpiowka",
+   "tint_linear": true
+  },
+  "roof_membrane": {
+   "color": [
+    0.07,
+    0.07,
+    0.07
+   ],
+   "roof_felt": true,
+   "rough": 0.85,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "vertex_color": true
+  },
+  "roof_metal_graphite": {
+   "color": [
+    0.055,
+    0.057,
+    0.06
+   ],
+   "roof_weather": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.15,
+    0.8,
+    0.0
+   ],
+   "rough": 0.5,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "roof_metal_tile",
+   "tint_linear": true
+  },
+  "roof_sheet_grey": {
+   "color": [
+    0.105,
+    0.108,
+    0.112
+   ],
+   "metal": 0.2,
+   "roof_weather": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.25,
+    1.0,
+    0.3
+   ],
+   "rough": 0.55,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "trapezoid_sheet",
+   "tint_linear": true
+  },
+  "roof_shingles_grey": {
+   "color": [
+    0.195,
+    0.196,
+    0.192
+   ],
+   "roof_weather": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.2,
+    0.8,
+    1.0
+   ],
+   "rough": 0.9,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "wood_shingles",
+   "tint_linear": true
+  },
+  "roof_tiles_brown": {
+   "color": [
+    0.11,
+    0.065,
+    0.045
+   ],
+   "macro": [
+    7.0,
+    0.16
+   ],
+   "roof_weather": [
+    0.23333,
+    0.35,
+    1.0,
+    0.6,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 0.8,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "roof_zakladkowa",
+   "tint_linear": true
+  },
+  "roof_tiles_old": {
+   "color": [
+    0.145,
+    0.047,
+    0.021
+   ],
+   "macro": [
+    6.0,
+    0.16
+   ],
+   "roof_weather": [
+    0.2,
+    0.35,
+    0.0,
+    0.7,
+    0.8,
+    0.9,
+    0.8
+   ],
+   "rough": 0.85,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "roof_tiles_old",
+   "tint_linear": true
+  },
+  "roof_tiles_red": {
+   "color": [
+    0.2,
+    0.075,
+    0.05
+   ],
+   "macro": [
+    7.0,
+    0.16
+   ],
+   "roof_weather": [
+    0.2,
+    0.35,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 0.75,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "roof_tiles",
+   "tint_linear": true
+  },
+  "roof_vent": {
+   "color": [
+    0.4,
+    0.41,
+    0.41
+   ],
+   "metal": 0.8,
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "rubber_black": {
+   "color": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "rough": 0.85,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "rubble": {
+   "color": [
+    0.22,
+    0.2,
+    0.17
+   ],
+   "rough": 0.95,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "runway_asphalt": {
+   "color": [
+    0.12,
+    0.119,
+    0.116
+   ],
+   "rough": 0.88,
+   "surface": "asphalt",
+   "texture_set": "asphalt_sma_fresh"
+  },
+  "shelter_glass": {
+   "color": [
+    0.05,
+    0.06,
+    0.06
+   ],
+   "rough": 0.05,
+   "sky_occ": [
+    0.0,
+    0.9
+   ]
+  },
+  "shelter_glass_clear": {
+   "alpha": 0.22,
+   "blend": true,
+   "color": [
+    0.06,
+    0.08,
+    0.085
+   ],
+   "dust": 0.5,
+   "rough": 0.04,
+   "screen": {
+    "haze": 0.06,
+    "horizon_sky": 0.85
+   },
+   "shader": "car_glass",
+   "sky_occ": [
+    0.0,
+    0.9
+   ]
+  },
+  "shelter_paint": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 0.55,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture": "bus_shelter_atlas"
+  },
+  "shelter_roof": {
+   "color": [
+    0.15,
+    0.16,
+    0.16
+   ],
+   "metal": 0.4,
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "shoulder_gravel": {
+   "color": [
+    0.135,
+    0.12,
+    0.095
+   ],
+   "rough": 0.95,
+   "surface": "gravel",
+   "texture_set": "gravel_compacted"
+  },
+  "showroom_glass": {
+   "color": [
+    0.26,
+    0.31,
+    0.37
+   ],
+   "rough": 0.05,
+   "sky_occ": [
+    0.0,
+    0.7
+   ]
+  },
+  "sidewalk_paving": {
+   "color": [
+    0.26,
+    0.255,
+    0.245
+   ],
+   "ground_grime": {
+    "damp_darkening": 0.18,
+    "damp_gloss": 0.15,
+    "damp_threshold": 0.65,
+    "joint_dirt": 0.45
+   },
+   "ground_wear_exclude_local_en": [
+    400.0,
+    -700.0,
+    850.0,
+    -250.0
+   ],
+   "rough": 0.85,
+   "surface": "paving_stones",
+   "texture_set": "paving_20x10_grey"
+  },
+  "sidewalk_paving_red": {
+   "color": [
+    0.26,
+    0.125,
+    0.11
+   ],
+   "ground_grime": {
+    "damp_darkening": 0.18,
+    "damp_gloss": 0.15,
+    "damp_threshold": 0.65,
+    "joint_dirt": 0.45
+   },
+   "rough": 0.85,
+   "surface": "paving_stones",
+   "texture_set": "paving_20x10_tint",
+   "uv": "planar"
+  },
+  "sidewalk_slabs": {
+   "color": [
+    0.27,
+    0.267,
+    0.258
+   ],
+   "ground_grime": {
+    "damp_darkening": 0.18,
+    "damp_gloss": 0.15,
+    "damp_threshold": 0.65,
+    "joint_dirt": 0.45
+   },
+   "rough": 0.85,
+   "surface": "paving_stones",
+   "texture_set": "sidewalk_slab_35"
+  },
+  "sidewalk_tactile": {
+   "color": [
+    0.44,
+    0.32,
+    0.06
+   ],
+   "decal": true,
+   "depth_offset_m": 0.006,
+   "rough": 0.88,
+   "surface": "paving_stones",
+   "tactile": {
+    "dome_r_m": 0.014,
+    "pitch_m": 0.05,
+    "relief": 0.85,
+    "tile_m": 0.25
+   },
+   "texture_set": "paving_20x10_tint"
+  },
+  "sign_post_galv": {
+   "color": [
+    0.36,
+    0.37,
+    0.38
+   ],
+   "metal": 0.42,
+   "rough": 0.62,
+   "shader": "Kamion/Furniture Post",
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture": "furniture_galv"
+  },
+  "signal_backplate": {
+   "color": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "rough": 0.7
+  },
+  "signal_border": {
+   "color": [
+    0.55,
+    0.55,
+    0.54
+   ],
+   "rough": 0.4
+  },
+  "signal_green_off": {
+   "color": [
+    0.02,
+    0.1,
+    0.06
+   ],
+   "rough": 0.3
+  },
+  "signal_green_on": {
+   "color": [
+    0.05,
+    0.9,
+    0.5
+   ],
+   "emissive": [
+    0.2,
+    5.0,
+    2.5
+   ],
+   "rough": 0.3
+  },
+  "signal_housing": {
+   "color": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "rough": 0.6
+  },
+  "signal_red_off": {
+   "color": [
+    0.12,
+    0.02,
+    0.02
+   ],
+   "rough": 0.3
+  },
+  "signal_red_on": {
+   "color": [
+    0.9,
+    0.05,
+    0.02
+   ],
+   "emissive": [
+    6.0,
+    0.3,
+    0.1
+   ],
+   "rough": 0.3
+  },
+  "signal_yellow_off": {
+   "color": [
+    0.15,
+    0.1,
+    0.02
+   ],
+   "rough": 0.3
+  },
+  "signal_yellow_on": {
+   "color": [
+    0.95,
+    0.6,
+    0.03
+   ],
+   "emissive": [
+    5.0,
+    2.6,
+    0.1
+   ],
+   "rough": 0.3
+  },
+  "skip_inside": {
+   "color": [
+    0.12,
+    0.09,
+    0.05
+   ],
+   "rough": 0.9,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "skip_paint": {
+   "color": [
+    0.45,
+    0.32,
+    0.03
+   ],
+   "metal": 0.2,
+   "rough": 0.7,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "skylight": {
+   "color": [
+    0.55,
+    0.57,
+    0.58
+   ],
+   "rough": 0.3,
+   "sky_occ": [
+    0.0,
+    0.9
+   ]
+  },
+  "soffit_boards": {
+   "color": [
+    0.55,
+    0.54,
+    0.51
+   ],
+   "rough": 0.85,
+   "sky_occ": [
+    0.0,
+    0.0
+   ]
+  },
+  "steel_checker": {
+   "color": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "metal": 0.8,
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "steel_galv": {
+   "color": [
+    0.42,
+    0.43,
+    0.43
+   ],
+   "metal": 0.9,
+   "rough": 0.55,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "steel_galv_dark": {
+   "color": [
+    0.3,
+    0.31,
+    0.31
+   ],
+   "metal": 0.9,
+   "rough": 0.6,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "steel_painted": {
+   "color": [
+    0.12,
+    0.13,
+    0.13
+   ],
+   "metal": 0.5,
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "steel_painted_grey": {
+   "color": [
+    0.22,
+    0.23,
+    0.23
+   ],
+   "metal": 0.3,
+   "rough": 0.6,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "suprasl_gilt": {
+   "color": [
+    0.54,
+    0.33,
+    0.09
+   ],
+   "rough": 0.48,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "suprasl_lime": {
+   "color": [
+    0.64,
+    0.61,
+    0.55
+   ],
+   "macro": [
+    8.0,
+    0.12
+   ],
+   "rough": 0.91,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "plaster",
+   "tint_linear": true
+  },
+  "suprasl_zendrowka": {
+   "color": [
+    0.191,
+    0.083,
+    0.068
+   ],
+   "rough": 0.9,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "brick",
+   "tint_linear": true
+  },
+  "terrain_grass": {
+   "color": [
+    0.08,
+    0.105,
+    0.038
+   ],
+   "rough": 0.95,
+   "surface": "grass",
+   "texture_set": "grass_verge"
+  },
+  "tractor_paint_black": {
+   "color": [
+    0.02,
+    0.02,
+    0.022
+   ],
+   "metal": 0.3,
+   "paint": [
+    0.3,
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rough": 0.3,
+   "texture_set": "car_grime_clean",
+   "yard_paint": true
+  },
+  "tractor_paint_blue": {
+   "color": [
+    0.025,
+    0.06,
+    0.16
+   ],
+   "metal": 0.3,
+   "paint": [
+    0.3,
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rough": 0.3,
+   "texture_set": "car_grime_clean",
+   "yard_paint": true
+  },
+  "tractor_paint_green": {
+   "color": [
+    0.03,
+    0.08,
+    0.05
+   ],
+   "metal": 0.3,
+   "paint": [
+    0.3,
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rough": 0.3,
+   "texture_set": "car_grime_clean",
+   "yard_paint": true
+  },
+  "tractor_paint_red": {
+   "color": [
+    0.3,
+    0.025,
+    0.02
+   ],
+   "metal": 0.2,
+   "paint": [
+    0.2,
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rough": 0.3,
+   "texture_set": "car_grime_clean",
+   "yard_paint": true
+  },
+  "tractor_paint_silver": {
+   "color": [
+    0.4,
+    0.41,
+    0.42
+   ],
+   "metal": 0.6,
+   "paint": [
+    0.6,
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rough": 0.3,
+   "texture_set": "car_grime_clean",
+   "yard_paint": true
+  },
+  "tractor_paint_white": {
+   "color": [
+    0.66,
+    0.66,
+    0.64
+   ],
+   "paint": [
+    0.0,
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rough": 0.3,
+   "texture_set": "car_grime_clean",
+   "yard_paint": true
+  },
+  "trailer_alu": {
+   "color": [
+    0.45,
+    0.46,
+    0.46
+   ],
+   "metal": 0.9,
+   "rough": 0.4
+  },
+  "trailer_box_white": {
+   "color": [
+    0.31854678,
+    0.33034371,
+    0.31854678
+   ],
+   "rough": 0.45,
+   "set_tile": true,
+   "texture_set": "box_panel"
+  },
+  "trailer_chassis": {
+   "color": [
+    0.03,
+    0.03,
+    0.032
+   ],
+   "metal": 0.5,
+   "rough": 0.6
+  },
+  "trailer_curtain_blue": {
+   "color": [
+    0.00232198,
+    0.00489631,
+    0.0173891
+   ],
+   "rough": 0.82,
+   "set_tile": true,
+   "texture_set": "curtain_folds"
+  },
+  "trailer_curtain_green": {
+   "color": [
+    0.00350102,
+    0.00719441,
+    0.00489631
+   ],
+   "rough": 0.82,
+   "set_tile": true,
+   "texture_set": "curtain_folds"
+  },
+  "trailer_curtain_grey": {
+   "color": [
+    0.03310477,
+    0.03630648,
+    0.03630648
+   ],
+   "rough": 0.82,
+   "set_tile": true,
+   "texture_set": "curtain_folds"
+  },
+  "trailer_curtain_red": {
+   "color": [
+    0.02721178,
+    0.00350102,
+    0.00270898
+   ],
+   "rough": 0.82,
+   "set_tile": true,
+   "texture_set": "curtain_folds"
+  },
+  "trailer_curtain_silver": {
+   "color": [
+    0.10653922,
+    0.11280479,
+    0.11280479
+   ],
+   "rough": 0.72,
+   "set_tile": true,
+   "texture_set": "curtain_folds"
+  },
+  "trailer_curtain_white": {
+   "color": [
+    0.26327341,
+    0.27383842,
+    0.26327341
+   ],
+   "rough": 0.82,
+   "set_tile": true,
+   "texture_set": "curtain_folds"
+  },
+  "trailer_doors": {
+   "color": [
+    0.5,
+    0.51,
+    0.5
+   ],
+   "metal": 0.3,
+   "rough": 0.45
+  },
+  "trailer_front": {
+   "color": [
+    0.4,
+    0.41,
+    0.41
+   ],
+   "metal": 0.3,
+   "rough": 0.5
+  },
+  "trailer_front_dark": {
+   "color": [
+    0.075,
+    0.08,
+    0.085
+   ],
+   "metal": 0.3,
+   "rough": 0.5
+  },
+  "trailer_strap": {
+   "color": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "metal": 0.4,
+   "rough": 0.6
+  },
+  "truss_concrete": {
+   "color": [
+    0.27,
+    0.265,
+    0.25
+   ],
+   "rough": 0.88,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "surface": "concrete",
+   "texture_set": "concrete_precast",
+   "uv": "planar"
+  },
+  "truss_picket": {
+   "cast_shadows": false,
+   "color": [
+    0.58,
+    0.59,
+    0.58
+   ],
+   "rough": 0.6,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "truss_rail_blue": {
+   "color": [
+    0.035,
+    0.16,
+    0.42
+   ],
+   "metal": 0.1,
+   "rough": 0.55,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "truss_steel": {
+   "color": [
+    0.4,
+    0.41,
+    0.41
+   ],
+   "metal": 0.15,
+   "rough": 0.62,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "tyre": {
+   "color": [
+    0.025,
+    0.025,
+    0.025
+   ],
+   "rough": 0.85
+  },
+  "tyre_dusty": {
+   "color": [
+    0.046,
+    0.046,
+    0.046
+   ],
+   "rough": 0.95
+  },
+  "vehicle_contact": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 1.0,
+   "shader": "vehicle_contact"
+  },
+  "vehicle_lod_details": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 0.6,
+   "vehicle_lod_atlas": true
+  },
+  "verge_grass": {
+   "color": [
+    0.08,
+    0.105,
+    0.038
+   ],
+   "rough": 0.95,
+   "surface": "grass",
+   "texture_set": "grass_verge"
+  },
+  "verge_tufts": {
+   "alpha_cutoff": 0.5,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 0.9,
+   "shader": "Kamion/World PlotKit",
+   "texture": "verge_tufts",
+   "vertex_color": true
+  },
+  "viaduct_concrete": {
+   "color": [
+    0.374,
+    0.321,
+    0.271
+   ],
+   "ground_bounce": [
+    0.42,
+    0.41,
+    0.39
+   ],
+   "rough": 0.85,
+   "set_tile": true,
+   "sky_occ": [
+    0.0,
+    0.0
+   ],
+   "surface": "concrete",
+   "texture_set": "viaduct_concrete"
+  },
+  "viaduct_steel": {
+   "alpha_cutoff": 0.5,
+   "cast_shadows": false,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metal": 0.0,
+   "rough": 0.9,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture": "viaduct_steel"
+  },
+  "window_frame": {
+   "color": [
+    0.6,
+    0.6,
+    0.58
+   ],
+   "rough": 0.5,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "window_sill": {
+   "color": [
+    0.45,
+    0.45,
+    0.45
+   ],
+   "metal": 0.6,
+   "rough": 0.4,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "wire": {
+   "color": [
+    0.11,
+    0.11,
+    0.105
+   ],
+   "rough": 0.5,
+   "shader": "wire"
+  },
+  "wood_planks": {
+   "color": [
+    0.22,
+    0.15,
+    0.09
+   ],
+   "rough": 0.85,
+   "set_tile": true,
+   "set_tile_m": [
+    6.0,
+    2.6
+   ],
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.3,
+    0.75,
+    1.0
+   ],
+   "splash_h": 0.5,
+   "texture_set": "wood_siding",
+   "tint_linear": true
+  },
+  "wood_planks_bench": {
+   "color": [
+    0.105,
+    0.066,
+    0.04
+   ],
+   "facade_tint": true,
+   "rough": 0.78,
+   "set_tile": true,
+   "set_tile_m": [
+    3.0,
+    2.6
+   ],
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.3,
+    0.75,
+    1.0
+   ],
+   "splash_h": 0.5,
+   "texture_set": "wood_siding",
+   "tint_linear": true
+  },
+  "wood_planks_graphite": {
+   "color": [
+    0.076,
+    0.088,
+    0.102
+   ],
+   "rough": 0.8,
+   "set_tile": true,
+   "set_tile_m": [
+    6.0,
+    2.6
+   ],
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.3,
+    0.75,
+    1.0
+   ],
+   "splash_h": 0.5,
+   "texture_set": "wood_siding",
+   "tint_linear": true
+  },
+  "wood_planks_green": {
+   "color": [
+    0.08,
+    0.14,
+    0.1
+   ],
+   "rough": 0.85,
+   "set_tile": true,
+   "set_tile_m": [
+    6.0,
+    2.6
+   ],
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.3,
+    0.75,
+    1.0
+   ],
+   "splash_h": 0.5,
+   "texture_set": "wood_siding",
+   "tint_linear": true
+  },
+  "wood_planks_red": {
+   "color": [
+    0.216,
+    0.042,
+    0.025
+   ],
+   "rough": 0.8,
+   "set_tile": true,
+   "set_tile_m": [
+    6.0,
+    2.6
+   ],
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.3,
+    0.75,
+    1.0
+   ],
+   "splash_h": 0.5,
+   "texture_set": "wood_siding",
+   "tint_linear": true
+  },
+  "wood_planks_stain": {
+   "color": [
+    0.125,
+    0.055,
+    0.026
+   ],
+   "rough": 0.8,
+   "set_tile": true,
+   "set_tile_m": [
+    6.0,
+    2.6
+   ],
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.3,
+    0.75,
+    1.0
+   ],
+   "splash_h": 0.5,
+   "texture_set": "wood_siding",
+   "tint_linear": true
+  },
+  "wood_planks_weathered": {
+   "color": [
+    0.215,
+    0.168,
+    0.125
+   ],
+   "rough": 0.88,
+   "set_tile": true,
+   "set_tile_m": [
+    6.0,
+    2.6
+   ],
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.3,
+    0.75,
+    1.0
+   ],
+   "splash_h": 0.5,
+   "texture_set": "wood_siding",
+   "tint_linear": true
+  },
+  "wood_planks_white": {
+   "color": [
+    0.6,
+    0.595,
+    0.565
+   ],
+   "rough": 0.8,
+   "set_tile": true,
+   "set_tile_m": [
+    6.0,
+    2.6
+   ],
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "splash_band": [
+    0.3,
+    0.75,
+    1.0
+   ],
+   "splash_h": 0.5,
+   "texture_set": "boards_painted",
+   "tint_linear": true
+  },
+  "wood_trim_brown": {
+   "color": [
+    0.05,
+    0.027,
+    0.017
+   ],
+   "rough": 0.6,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "wood_trim_white": {
+   "color": [
+    0.4,
+    0.39,
+    0.35
+   ],
+   "rough": 0.75,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
+  },
+  "yard_asphalt": {
+   "color": [
+    0.081,
+    0.08,
+    0.079
+   ],
+   "grime_traffic": {
+    "busy_damp": 0.04,
+    "open_clean": 0.07,
+    "wall_zone_m": 18.0
+   },
+   "rough": 0.9,
+   "surface": "asphalt",
+   "texture_set": "asphalt_worn"
+  },
+  "yard_behaton": {
+   "color": [
+    0.23,
+    0.228,
+    0.22
+   ],
+   "grime_traffic": {
+    "busy_damp": 0.04,
+    "open_clean": 0.07,
+    "wall_zone_m": 18.0
+   },
+   "rough": 0.85,
+   "surface": "paving_stones",
+   "texture_set": "behaton_i_grey"
+  },
+  "yard_concrete": {
+   "color": [
+    0.3,
+    0.297,
+    0.288
+   ],
+   "grime_traffic": {
+    "busy_damp": 0.04,
+    "open_clean": 0.07,
+    "wall_zone_m": 18.0
+   },
+   "rough": 0.85,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "surface": "concrete",
+   "texture_set": "concrete_cast_5m_joints"
+  },
+  "yard_concrete_worn": {
+   "color": [
+    0.235,
+    0.232,
+    0.223
+   ],
+   "cracks": 0.7,
+   "grime_traffic": {
+    "busy_damp": 0.04,
+    "open_clean": 0.07,
+    "wall_zone_m": 18.0
+   },
+   "rough": 0.85,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "surface": "concrete",
+   "texture_set": "concrete_cast_5m_joints"
+  },
+  "yard_gravel": {
+   "color": [
+    0.2,
+    0.19,
+    0.17
+   ],
+   "rough": 0.95,
+   "surface": "gravel",
+   "texture_set": "gravel_compacted"
+  },
+  "yard_paving": {
+   "color": [
+    0.26,
+    0.255,
+    0.245
+   ],
+   "grime_traffic": {
+    "busy_damp": 0.04,
+    "open_clean": 0.07,
+    "wall_zone_m": 18.0
+   },
+   "rough": 0.85,
+   "surface": "paving_stones",
+   "texture_set": "paving_20x10_grey"
+  },
+  "yard_slabs": {
+   "color": [
+    0.27,
+    0.267,
+    0.258
+   ],
+   "grime_traffic": {
+    "busy_damp": 0.04,
+    "open_clean": 0.07,
+    "wall_zone_m": 18.0
+   },
+   "rough": 0.85,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "surface": "concrete",
+   "texture_set": "concrete_slab_3x1.5"
+  }
+ },
+ "nodes": {
+  "banks": "roadside grass cards of kerbless road sides (ADR 0324, material verge_tufts, Kamion/World PlotKit, COLOR_0 = foliage normal); High GLB only",
+  "bridge": "bridge decks, soffits, parapets, abutments, piers (low confidence)",
+  "buildings": "LOD0 buildings with openings, docks, roofs",
+  "buildings_lod1": "LOD1 prisms with the same wall materials",
+  "forest_hlod_<i>_<j>": "forest HLOD cell (64 m): canopy + alpha-tested edge walls; draw it instead of the trees with instance field fc = <i>_<j> when the cell bbox is farther than lod_policy.<profile>.forest_hlod_m; textures: material extras texture_ref (art-source/world/vegetation/forest_*.png)",
+  "furniture": "linear furniture: fences, guard rails, noise barriers, retaining walls",
+  "markings": "horizontal markings decal mesh (lift 0.006 m, use depth offset)",
+  "paved": "yards, parking lots, dock aprons, set-back paths + edging; TEXCOORD_1 = (distance to the area edge m, distance to a building wall m)",
+  "road": "ground-level road surfaces: carriageways, junction patches, kerbs, sidewalks; TEXCOORD_1 = (lane coordinate, distance to carriageway edge m)",
+  "road_collision": "collision: smooth road surfaces (4 m stations, no flanges), paved areas, LOD1 buildings, fences/rails/walls; one primitive per surface material",
+  "terrain_lod<k>": "terrain LODs (with skirts); COLOR_0 = ground masks (R dist to road/20 m, G forest floor, B unmown, A bare soil)",
+  "wires": "power-line conductors as thin ribbons: TEXCOORD_0 = (side -1/+1, physical half width m), COLOR_0 = tangent * 0.5 + 0.5; the engine re-expands them towards the camera to >= 1 px"
+ },
+ "origin_epsg2180": {
+  "x": 786187,
+  "y": 547071
+ },
+ "overrides_applied": [],
+ "overrides_stale": [],
+ "region": "podlaskie-104-076",
+ "schema": "truck-sim-pl/world-manifest/1",
+ "sources_sha256": {
+  "generated/osm_context.json": "1b532bd922b21e941c10c76a125ba9c049d3f2f86bbf510eb2abfc5de5cfbb93",
+  "heightmap.r16 (Data/raw)": "5eae62c86bd9b517baccd1766fae319ff327d0dc17574635acc7206854837cdb",
+  "overrides.ortho_lanes.json": null,
+  "overrides.yaml": "5807867e425d13adc52d5250d29b8530043f64e5680b8f32c94971c10053f761",
+  "roads.graph.json": "ff391e13d6675e35b8663c3e433034dc6a82cf4f09a4b4973e28bc2325741323",
+  "terrain.json": "56ad89e8d443b8f5acb8329b3384541b3b838bed7bcd156846ca3100959446f7"
+ },
+ "terrain_lods": [
+  {
+   "lod": 0,
+   "spacing_m": 1,
+   "suggested_switch_m": 0
+  },
+  {
+   "lod": 1,
+   "spacing_m": 2,
+   "suggested_switch_m": 120
+  },
+  {
+   "lod": 2,
+   "spacing_m": 4,
+   "suggested_switch_m": 300
+  },
+  {
+   "lod": 3,
+   "spacing_m": 8,
+   "suggested_switch_m": 700
+  }
+ ],
+ "units": "metres; local E = x - origin.x, N = y - origin.y; heights absolute PL-EVRF2007-NH",
+ "verge_flora": {
+  "cards": {
+   "bottom": 0,
+   "edge": 1903,
+   "slope": 1691
+  },
+  "ditch_mask_samples": 31,
+  "ditch_parts_to_terrain": 20,
+  "forms": {
+   "chicory": 26,
+   "clover": 121,
+   "dock": 33,
+   "flat_dead": 275,
+   "hawkbit": 24,
+   "mugwort": 49,
+   "rosette": 137,
+   "stalks": 303,
+   "tansy": 33,
+   "tuft": 704,
+   "tuft_dry": 404,
+   "tussock": 458,
+   "tussock_dry": 411,
+   "wisp": 187,
+   "yarrow": 39,
+   "yarrow_low": 51
+  },
+  "keepout_skipped": 0,
+  "sections": 5,
+  "triangles": 7188
+ }
+}
