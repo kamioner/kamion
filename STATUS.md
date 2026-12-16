@@ -8027,3 +8027,6 @@ Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -Cache
 
 091-059 ADR 0645. Brak cache prep4 pod wskazaną ścieżką. Junctiony bez zmian.
 Dalej po odtworzeniu SHA: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-091-059 -CacheRoot artifacts/recovery -DetachDerived
+
+091-059 12 SHA zgodnych, staging prywatny
+Następnie: C:\Users\matma\Documents\Claude\kamion\artifacts/../scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-091-059
