@@ -8048,3 +8048,7 @@ Następnie — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podl
 ## tile-podlaskie-081-084-s25 · ADR 0628
 Świat i eksport OK, KRTG 55/55, trasa 1155 punktów.
 Następnie — Get-Content Data/Regions/podlaskie-081-084/generated/road_consistency_qa.json
+
+## tile-podlaskie-081-084-s25 · ADR 0628
+QA 64+64 GLB, zero kolizji w obu kierunkach, 1 próbka poza N. Player oczekuje.
+Następnie — cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-081-084,podlaskie-081-085 --json artifacts/tile-podlaskie-081-084-s25/seam-N.json --md artifacts/tile-podlaskie-081-084-s25/seam-N.md
