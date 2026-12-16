@@ -8057,3 +8057,5 @@ B-1018 | Baza NavEta PASS 13 przypadków, WORKING_VALUE 15 s jazdy. Następnie m
 Następna komenda: dotnet run --project artifacts/g34-b1018-s25/proba
 B-1018 | Model i NUnit gotowe. .NET PASS 13/13, 75 → 15 s, po minięciu 9 → 9 s (WORKING_VALUE).
 Następna komenda: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-1018 | GIS 77/77, raport artifacts/g34-b1018-s25/WYNIKI.md. Unity UNVERIFIED D107.
+Następna komenda dla lidera po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
