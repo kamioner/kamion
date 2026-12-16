@@ -8035,3 +8035,5 @@ podlaskie-081-086 build_region offline OK po uzupełnieniu kopii Data/Overrides.
 cd C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-081-086-s25\artifacts\tile-podlaskie-081-086-s25/private; & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-081-086 --check-route
 podlaskie-081-086 78 centroidów BDOT w polu, 9 poza, 6 OSM. Obejrzano all-gis.png i west-gis.png. Trasa W–N, 4 kamery.
 pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+podlaskie-081-086 DW678 oba kierunki 7 węzłów. World 569,51 s, eksport 491 punktów, slot zwolniony.
+& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
