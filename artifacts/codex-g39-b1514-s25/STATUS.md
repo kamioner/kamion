@@ -6,3 +6,5 @@ GateReturnLookup i kopia .NET, 10/10 PASS (WORKING_VALUE), po.log.
 Dalej po dodaniu NUnit sprawdzić git diff --cached --check
 NUnit 10 przypadków WORKING_VALUE, Unity UNVERIFIED. GUID unikalne, GIS 77 PASS.
 Dalej sprawdzić git diff 79f9822c2 --check
+Raport gotowy, git diff --check bez błędów. Odbiór Unity po stronie lidera (D107).
+Powtórka offline poleceniem dotnet run --project artifacts/codex-g39-b1514-s25/proba
