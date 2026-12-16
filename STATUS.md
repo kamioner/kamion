@@ -7976,3 +7976,7 @@ Następnie → cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wg
 
 S28 • Raport i 15 kart skopiowane do artifacts lidera, zgodność SHA-256. Testy GIS 77/77. Bez Unity i zmian kodu.
 Następnie → Get-ChildItem artifacts/codex-game-backlog28-s25/zadania/*.md
+
+## podlaskie-114-120 ADR 0610
+Rejestr i sources obecne, derived wspólny, generated nie istnieje.
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-114-120 -DetachDerived
