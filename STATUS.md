@@ -7892,3 +7892,6 @@ Następny krok po dodaniu obsługi ID i wizyty — dotnet run --project artifact
 
 B-805 — NavVoiceDriver i ResolveVisit, próba offline po zmianie 1,0,1,1. Dwa identyczne klipy w kolejce. Adapter trasy do podłączenia przez lidera.
 Następny krok — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (po PHONE_RUN i heavy).
+
+B-805 — 2 próby EditMode bez scen, zmiana grafu i początku świata oraz kolejka.
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g28-b805-s25 (po PHONE_RUN).
