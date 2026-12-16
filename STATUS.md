@@ -7932,3 +7932,6 @@ Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd t
 
 podlaskie-109-099 • Ingest rozpoznał indeks offline (kod 1)
 Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-109-099 --offline-index
+
+podlaskie-109-099 • build_region OK 136,72 s, NMT 2025
+Następnie: Get-Content Data/Regions/podlaskie-109-099/roads.graph.json
