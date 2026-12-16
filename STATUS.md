@@ -8055,3 +8055,5 @@ Następnie lider otwiera indeks poleceniem `Get-Content artifacts/codex-game-tri
 
 B-1016 | Baza c2c25c0f3, nawigacja zgodna z 8d1d2d65b. Zapisano 6 wejść WORKING_VALUE, brak API serii.
 Następnie po dodaniu modelu: dotnet run --project artifacts/g34-b1016-s25/proba
+B-1016 | Korekta maski WORKING_VALUE według ID krawędzi. Ponowiona baza: 5+6 m, przerwa 40 m, ogon 9/12/11 m.
+Następnie: dotnet run --project artifacts/g34-b1016-s25/proba
