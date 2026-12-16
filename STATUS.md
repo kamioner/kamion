@@ -7901,3 +7901,6 @@ Następny krok po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -Buil
 
 B-801 | 4/4 PASS, GIS 77/77. EditMode 2393 PASS, 189 pominiętych, 1 FAIL TrailerAxleSyncTests:225. Slot zwolniony, XML i raport w artifacts/g28-b801-s25.
 Następny krok lidera: git diff 973056191..17a564dc2 -- game
+
+Fala 29 | 10 kart S27 z b733f0ad8. Następny krok — kontrola list zapisu.
+Get-Content artifacts/codex-game-triage29-s25/zadania/*.md | Select-String '^- .*game/' | Group-Object Line | Where-Object Count -gt 1
