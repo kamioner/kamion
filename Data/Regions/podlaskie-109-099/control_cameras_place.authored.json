@@ -1,0 +1,66 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108. QA framing WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "p109099_west",
+      "pos_en": [
+        -999.463,
+        -558.827
+      ],
+      "heading_deg": 74.72,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 240574582"
+    },
+    {
+      "id": "p109099_return",
+      "pos_en": [
+        -760.368,
+        -433.39
+      ],
+      "heading_deg": 232.68,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 567937554"
+    },
+    {
+      "id": "p109099_south",
+      "pos_en": [
+        -825.691,
+        -616.002
+      ],
+      "heading_deg": 115.3,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 174281293"
+    },
+    {
+      "id": "p109099_east",
+      "pos_en": [
+        934.249,
+        821.362
+      ],
+      "heading_deg": 58.73,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 937341095"
+    },
+    {
+      "id": "p109099_forest",
+      "pos_en": [
+        846.19,
+        758.913
+      ],
+      "heading_deg": 53.32,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 240574584"
+    }
+  ]
+}
