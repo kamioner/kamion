@@ -53,7 +53,7 @@ namespace Game.Gameplay.Traffic
             public Lane[] Occupied, Route;
             public TrafficPass.Phase Pass;
             public double SignalSeconds, ShiftSeconds;
-            public TrafficBus.Phase Bus;
+            [XmlElement(Namespace = "urn:traffic:bus")] public TrafficBus.Phase Bus;
             public int Line, NextStop, Served, Skipped;
             public long ParkedAt;
             // Stable resource IDs scoped to the primary tile.
@@ -195,7 +195,7 @@ namespace Game.Gameplay.Traffic
             var ids = new HashSet<int>();
             foreach (var a in Agents)
             {
-                if (a == null || a.Id <= 0 || a.Id >= NextId || !ids.Add(a.Id) ||
+                if (a == null || a.Id < 0 || a.Id >= NextId || !ids.Add(a.Id) ||
                     !Finite(a.S) || a.S < 0 || !Finite(a.Speed) || a.Speed < 0 || !Finite(a.Acceleration) ||
                     !Finite(a.SignalSeconds) || a.SignalSeconds < 0 || !Finite(a.ShiftSeconds) || a.ShiftSeconds < 0 ||
                     a.WaitingTicks < 0 || a.QuietTicks < 0 || a.ParkedAt < 0 || a.ParkedAt > Tick ||
@@ -219,4 +219,3 @@ namespace Game.Gameplay.Traffic
         }
     }
 }
-

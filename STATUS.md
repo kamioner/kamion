@@ -8068,3 +8068,6 @@ Następny krok: dotnet new console -o artifacts/ai23 --no-restore
 
 AI-23 — wersjonowana sekcja, walidacja, filtrowanie tras, odbudowa indeksów i TrafficTick. Roslyn na kopii bez błędów przed dodaniem pustej puli awaryjnej.
 Następny krok: dotnet run --project artifacts/ai23
+
+AI-23 — ID 0, osobna przestrzeń XML dla faz PKS, testy migracji, roszczeń i porównania decyzji. .NET 3/3 PASS, seed 123, kroki 7–16. Unity nie uruchamiano.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
