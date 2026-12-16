@@ -8004,3 +8004,7 @@ Następnie → cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wg
 ### podlaskie-097-125 · ADR 0612
 DK8 N-S, sześć pól QA i dziesięć kamer
 Następnie → cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-097-125 --check-route
+
+### podlaskie-097-125 · ADR 0612
+QA GIS, orto i BDOT10k, audyt OSM i osiem przecięć szwów
+Następnie → cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-097-125 --check-route
