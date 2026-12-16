@@ -7995,3 +7995,6 @@ Dalej pod slotem: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgp
 
 tile-podlaskie-092-077-s25 • check-route W→E i E→W po 7 węzłów, kod 0. Slot zwolniony.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-077-s25
+
+tile-podlaskie-092-077-s25 • świat 762,77 s, eksport 1130 punktów, testy 75 OK i 2 skip. Brak kolizji, do lokalizacji 2 braki nawierzchni.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-092-077 --out artifacts/tile-podlaskie-092-077-s25/route_obstacles.json
