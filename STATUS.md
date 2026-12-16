@@ -7933,3 +7933,5 @@ GIS 77/77. Offline WORKING_VALUE 16 klatek, szczyt 8, pozostało 0. Dalej po PHO
 pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g30-b846-s25
 High clear/overcast przed obejrzane, kadr bez szkła. Dodano test 6 luster i 12 detali. Dalej po PHONE_RUN i zajęciu heavy:
 pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+B-846 PASS, 32 zgodne wpisy, PNG po obejrzane. EditMode 2431 PASS, 189 pominiętych, 1 FAIL poza kartą (TrailerAxleSyncTests.cs:225). Slot zwolniony.
+Lider: git diff 428a939c4..codex-g30-b846-s25 -- game/Assets/_Project/Tests/EditMode
