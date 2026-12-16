@@ -1,3 +1,5 @@
 # B-1211
 Sprawdzono kontrakt GateWaypoint i dokładne klucze CompanyDirectory. HEAD a0ccf72ae zawiera 630693abc. Brak BACKLOG-S31, zakres z karty.
 Dalej: `Get-Content game/Assets/_Project/Gameplay/DeliveryReceipt.cs`
+Model bazowy porównuje tylko GateId. Zgodność 3/7 (WORKING_VALUE), kopie zależności skompilowane bez atrap.
+Dalej: `dotnet run --project artifacts/codex-g36-b1211-s25/proba` po dodaniu YardGateChange.
