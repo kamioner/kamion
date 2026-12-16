@@ -7949,3 +7949,5 @@ podlaskie-112-117 build_world 1307,19 s, trasa 1012 pkt, 0 kolizji, 2 próbki be
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 podlaskie-112-117 QA 77/77, szew S 8 dróg bez FAIL, powrót bez kolizji. ADR 0579. Odbiór Win64 oczekuje.
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/tile-podlaskie-112-117-s25/pack.py
+podlaskie-112-117 magazyn F: 263 pliki, 746296531 B, SHA zgodne. GIS c93dc2662.
+Następnie po uzgodnieniu importu z liderem: Test-Path 'C:/Users/matma/Documents/Claude/kamion/artifacts/locks/PHONE_RUN'
