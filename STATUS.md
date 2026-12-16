@@ -7943,3 +7943,5 @@ tile-podlaskie-096-078-s25 ADR 0593 — Prywatny staging 12/12 SHA256. Następni
 tile-podlaskie-096-078-s25 ADR 0593 — Graf DK66, NMT 2025 i kamery. Następnie 《cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-096-078 --check-route》
 
 tile-podlaskie-096-078-s25 ADR 0593 — Świat i eksport DK66. Następnie 《cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-096-078 --out C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-096-078-s25/route_obstacles.json》
+
+tile-podlaskie-096-078-s25 ADR 0593 — QA GIS, szwy S i E, magazyn i ADR 0593. Następnie 《git show --stat 7337b05bd》
