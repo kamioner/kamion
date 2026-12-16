@@ -8028,3 +8028,5 @@ Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -Cache
 [podlaskie-094-060 ADR 0644] Brak cache prep4. Odtworzenie z manifestów. Następnie pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-060 -CacheRoot artifacts/staging-podlaskie-094-060 -DetachDerived
 
 [podlaskie-094-060 ADR 0644] Staging 12 SHA OK. Następnie wgpy.cmd tools/worldgen/ingest.py --region podlaskie-094-060
+
+[podlaskie-094-060 ADR 0644] Ingest wskazał offline index. Następnie wgpy.cmd tools/worldgen/build_region.py --region podlaskie-094-060 --offline-index
