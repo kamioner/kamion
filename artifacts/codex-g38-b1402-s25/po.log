@@ -1,0 +1,12 @@
+WORKING_VALUE Pallets -> LooseBulk
+P (Pallets) Compatible -> Incompatible
+L (LooseBulk) Incompatible -> Compatible
+U (null) Unknown -> Unknown
+PASS Pallets -> LooseBulk (Gained, Lost, Unknown) = (L, P, U), input unchanged
+PASS Pallets -> LooseBulk (Gained, Lost, Unknown) = (Z,A, Y,B, X,C), input unchanged
+PASS None -> Pallets (Gained, Lost, Unknown) = (P, , U), input unchanged
+PASS LooseBulk -> None (Gained, Lost, Unknown) = (, L, U), input unchanged
+PASS null -> LooseBulk (Gained, Lost, Unknown) = (, , P,L,U), input unchanged
+PASS Pallets -> 9 (Gained, Lost, Unknown) = (, , P,L,U), input unchanged
+PASS 9 -> Pallets (Gained, Lost, Unknown) = (, , P,L,U), input unchanged
+PASS LooseBulk -> null (Gained, Lost, Unknown) = (, , P,L,U), input unchanged
