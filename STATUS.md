@@ -7948,3 +7948,5 @@ tile-podlaskie-108-099-s25 budżety 75 OK 2 pominięte. Dalej Get-FileHash Data/
 tile-podlaskie-108-099-s25 szew W XY zgodny i audyt PBF. Dalej Get-FileHash Data/raw/osm/*.pbf
 
 tile-podlaskie-108-099-s25 ADR 0553 i kopia 257 plików SHA OK. Dalej Get-Content docs/adr/0553-podlaskie-108-099.md
+
+tile-podlaskie-108-099-s25 raport WYNIKI.md gotowy, Win64 oczekuje. Dalej Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-108-099-s25/WYNIKI.md
