@@ -7940,3 +7940,6 @@ Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game
 
 podlaskie-082-101 — ADR 0570, brak pierwszego ASC w głównym cache, junctiony bez zmian
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
+
+podlaskie-082-101 — Budżety 77 PASS w 169,02 s
+Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-082-101 -CheckOnly
