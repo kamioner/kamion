@@ -8000,3 +8000,6 @@ Dalej: Get-Content Data/Regions/podlaskie-088-114/roads.graph.json
 
 podlaskie-088-114 ADR 0618 — Trasa S–E 98072529 i kamery
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-088-114-s25
+
+podlaskie-088-114 ADR 0618 — Orto i OSM sprawdzone, monki-e 3 zgodne XY, różnica Z do 0,20 m
+Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-088-114-s25/check.log
