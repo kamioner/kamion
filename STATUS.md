@@ -7900,3 +7900,6 @@ Dalej: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Pc -BuildTarget 
 
 G24–27 — DrivingLab High clear i overcast, przed.png obejrzany, brak ciągnika.
 Dalej: Invoke-UnityBatch -BuildTarget Win64 -LogFile (Join-Path (Get-Location) 'artifacts/codex-odbior-g24-g27-s25/truck.log') -Arguments @('-executeMethod','Game.Editor.Setup.TruckAssetBuilder.BuildBatch')
+
+G24–27 — TruckAssetBuilder zakończony TRUCK_RESULT OK
+Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
