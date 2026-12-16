@@ -7828,3 +7828,5 @@ B-630: pełny PlayMode 544/623, 34 błędy poza B-630. Zrzuty jednolite. Dodano 
 Dalej pod slotem: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Wave25B630Tests
 B-630: obszar porównania z rogów kafla.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g25-ostrzezenia-s25
+B-630: 1/1 po poprawce, 4 rendery, min 4,25 i mediana 4,67, świt UNVERIFIED. Raport i XML w obu katalogach dowodów.
+Dalej: Get-Content artifacts/g25-ostrzezenia-s25/WYNIKI.md
