@@ -23,12 +23,26 @@ namespace Game.Core.Navigation
         public static float RemainingSeconds(RoutePath p, float routeS)
         {
             if (p == null || p.Count < 2) return 0f;
+            return SumSeconds(p, routeS, p.Length);
+        }
+
+        /// <summary>Travel time [s] between ordered positions [m] on the route.
+        /// Returns null for a missing route or positions outside 0 &lt;= fromS &lt;= toS &lt;= Length.</summary>
+        public static float? SecondsBetween(RoutePath p, float fromS, float toS)
+        {
+            if (p == null || !p.HasRoute || !(0f <= fromS && fromS <= toS && toS <= p.Length))
+                return null;
+            return SumSeconds(p, fromS, toS);
+        }
+
+        static float SumSeconds(RoutePath p, float fromS, float toS)
+        {
             float eta = 0f;
-            for (int i = 1; i < p.Count; i++)
+            for (int i = 1; i < p.Count && p.S[i - 1] < toS; i++)
             {
-                float s1 = p.S[i];
-                if (s1 <= routeS) continue;
-                float from = UnityEngine.Mathf.Max(p.S[i - 1], routeS);
+                float s1 = UnityEngine.Mathf.Min(p.S[i], toS);
+                if (s1 <= fromS) continue;
+                float from = UnityEngine.Mathf.Max(p.S[i - 1], fromS);
                 float kmh = TruckSpeedKmh(p.Class[i - 1], p.Limit[i - 1]);
                 eta += (s1 - from) / (kmh / 3.6f);
             }
