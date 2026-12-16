@@ -7869,3 +7869,5 @@ B-710 · Dwie separacje WORKING_VALUE, prosta i dwa łuki, 401 próbek na przebi
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-710 · Budżety GIS 77/77, PHONE_RUN wolny.
 Następny krok po sprawdzeniu PHONE_RUN — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g27-luk-s25
+B-710 · PlayMode 2/2, odstęp obrysów 3,75000 → 3,24943 m, przecięcie wykryte na 3 trasach. Pełny zestaw 564/641, 32 błędy poza B-710, 3 nierozstrzygnięte, 42 pominięte. Slot zwolniony, 11 obcych .meta pozostawiono.
+Następny krok lidera — git diff df2f7c875...codex-g27-luk-s25 -- game/Assets/_Project/Tests/PlayMode
