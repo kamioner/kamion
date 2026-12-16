@@ -7996,3 +7996,7 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-10
 ## podlaskie-103-077 ADR 0599
 Świat i eksport 1395 punktów, KRTG w dowodach
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-103-077 --out artifacts/tile-podlaskie-103-077-s25/route_obstacles.json
+
+## podlaskie-103-077 ADR 0599
+QA 75 zaliczonych, 2 pominięte, trasa bez przeszkód
+Dalej: Get-FileHash Data/raw/derived/podlaskie-103-077/world/chunk*.glb
