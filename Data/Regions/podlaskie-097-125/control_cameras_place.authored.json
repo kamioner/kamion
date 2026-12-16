@@ -1,0 +1,126 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0612, OSM podlaskie-261108 © OpenStreetMap contributors ODbL, EPSG:2180. Kadry WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "dk8_north_n",
+      "pos_en": [
+        481.287,
+        979.232
+      ],
+      "heading_deg": 354.29,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK8 north"
+    },
+    {
+      "id": "dk8_local_n",
+      "pos_en": [
+        586.885,
+        704.108
+      ],
+      "heading_deg": 334.72,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK8 local"
+    },
+    {
+      "id": "dk8_local_s",
+      "pos_en": [
+        548.648,
+        785.581
+      ],
+      "heading_deg": 155.0,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK8 local"
+    },
+    {
+      "id": "dk8_fork_n",
+      "pos_en": [
+        684.085,
+        498.985
+      ],
+      "heading_deg": 334.64,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK8 fork"
+    },
+    {
+      "id": "dk8_fork_s",
+      "pos_en": [
+        645.545,
+        580.315
+      ],
+      "heading_deg": 154.65,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK8 fork"
+    },
+    {
+      "id": "dk8_bend_n",
+      "pos_en": [
+        880.84,
+        -76.601
+      ],
+      "heading_deg": 12.1,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK8 bend"
+    },
+    {
+      "id": "dk8_bend_s",
+      "pos_en": [
+        892.054,
+        12.218
+      ],
+      "heading_deg": 182.28,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK8 bend"
+    },
+    {
+      "id": "dk8_double_n",
+      "pos_en": [
+        566.56,
+        -867.154
+      ],
+      "heading_deg": 21.3,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK8 double"
+    },
+    {
+      "id": "dk8_double_s",
+      "pos_en": [
+        599.771,
+        -783.508
+      ],
+      "heading_deg": 202.01,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK8 double"
+    },
+    {
+      "id": "dk8_south_s",
+      "pos_en": [
+        524.242,
+        -981.354
+      ],
+      "heading_deg": 198.61,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK8 south"
+    }
+  ]
+}
