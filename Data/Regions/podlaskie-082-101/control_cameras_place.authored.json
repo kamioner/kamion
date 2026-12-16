@@ -1,0 +1,54 @@
+{
+  "cameras": [
+    {
+      "pitch_deg": -2,
+      "fov_deg": 65,
+      "heading_deg": 303,
+      "id": "qa_south",
+      "pos_en": [
+        -300.029,
+        -1010.384
+      ],
+      "note": "Check south",
+      "eye_m": 1.6
+    },
+    {
+      "pitch_deg": -2,
+      "fov_deg": 65,
+      "heading_deg": 123,
+      "id": "qa_west",
+      "pos_en": [
+        -1003.033,
+        -557.877
+      ],
+      "note": "Check west",
+      "eye_m": 1.6
+    },
+    {
+      "pitch_deg": -2,
+      "fov_deg": 65,
+      "heading_deg": 303,
+      "id": "qa_local",
+      "pos_en": [
+        -439.792,
+        -920.274
+      ],
+      "note": "Check local",
+      "eye_m": 1.6
+    },
+    {
+      "pitch_deg": -2,
+      "fov_deg": 65,
+      "heading_deg": 118,
+      "id": "qa_village",
+      "pos_en": [
+        248.567,
+        886.58
+      ],
+      "note": "Check village",
+      "eye_m": 1.6
+    }
+  ],
+  "provenance": "OSM podlaskie-261108, EPSG:2180. QA framing WORKING_VALUE",
+  "schema": "truck-sim-pl/place-cameras/1"
+}

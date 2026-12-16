@@ -7937,3 +7937,30 @@ B-812 AmtClutchClosed tylko przy ShiftEngage → Drive. API bez zmian.
 Po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 B-812 po zmianie 12/12, GIS 77/77. Pełny PlayMode 630/707 zielonych, 32 błędy poza kartą. Dowody artifacts/g30-b812-s25.
 Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game/Assets/_Project/Tests/PlayMode
+
+podlaskie-082-101 — ADR 0570, brak pierwszego ASC w głównym cache, junctiony bez zmian
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
+
+podlaskie-082-101 — Budżety 77 PASS w 169,02 s
+Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-082-101 -CheckOnly
+
+podlaskie-082-101 — 15 SHA zgodnych, prywatny staging
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-082-101
+
+podlaskie-082-101 — build_region 13 węzłów 10 krawędzi 47 budynków
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-082-101 --check-route
+
+podlaskie-082-101 — DK64 S-W i W-S po 4 węzły, 4 punkty QA
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-082-101-s25
+
+podlaskie-082-101 — ADR 0570, orto i OSM, 41 BDOT + 6 OSM, 6 przecięć
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-082-101
+
+podlaskie-082-101 — build_world i eksport 444 punktów, heavy zwolniony
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-082-101 --out artifacts/tile-podlaskie-082-101-s25/route_obstacles.json
+
+podlaskie-082-101 — QA 0 koliderów, 0 braków nawierzchni, jasny materiał na DK64
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-082-101-s25/WYNIKI.md
+
+podlaskie-082-101 — Magazyn 260 plików 503131235 B, zweryfikowane SHA-256, player oczekuje
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-082-101,podlaskie-082-100 --json artifacts/tile-podlaskie-082-101-s25/s.json --md artifacts/tile-podlaskie-082-101-s25/s.md
