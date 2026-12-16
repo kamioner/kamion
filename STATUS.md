@@ -7926,3 +7926,7 @@ Następny krok → cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 
 Fala 30 · GIS 77/77. Po sprawdzeniu KTL-18 zamiana B-817 na B-842. 10 kart, 36 różnych ścieżek.
 Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/WYNIKI.md
+
+## tile-podlaskie-105-099-s25 • ADR 0550
+Staging 9/9 SHA, NMT 2025 i orto 2024.
+Dalej z prywatnego stagingu E:\kamion-wt\tile-podlaskie-105-099-s25/artifacts/tile-podlaskie-105-099-s25/w — C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-105-099
