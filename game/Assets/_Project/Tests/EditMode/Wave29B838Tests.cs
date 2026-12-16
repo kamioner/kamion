@@ -17,9 +17,12 @@ namespace Game.Tests.EditMode
             var rain = new RainTransition(2, 3, 1f);
             drive.CycleMode();
             drive.CycleMode();
-            Advance(drive, rain, WiperDrive.SlowSeconds * cycleFraction);
+            Advance(drive, rain, WiperDrive.SlowSeconds * .25f);
             drive.CycleMode();
             drive.CycleMode();
+            // Switch off before the park boundary, where Slow would start another cycle.
+            Advance(drive, rain, WiperDrive.SlowSeconds * (cycleFraction - .25f));
+            Assert.That(drive.Parks, Is.EqualTo(cycleFraction == 1f ? 1 : 0));
             Assert.That(drive.Mode, Is.EqualTo(WiperMode.Off));
             Assert.That(rain.Wetness, Is.InRange(0.01f, 0.99f));
 

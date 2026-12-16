@@ -7919,3 +7919,5 @@ B-838 | Baza de327c38f 4/4 czerwone, utracony start i parkowanie. Boot High clea
 Następnie: Get-Content game/Assets/_Project/Core/RainTransition.cs
 B-838 | Dodane niezależne migawki obu modeli, porównania co krok i próba przerwy przerywanej.
 Następnie pod slotem heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+B-838 | Pierwszy EditMode 2420/2611, 189 pominiętych, 2 błędy. Poprawiona próba spoczynku (Off przed granicą). High 8/8 PNG identycznych SHA256, obejrzane.
+Następnie pod slotem heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter 'Wave29B838Tests;ArtPrefab_ContactShadows_FollowAllSuspensionPivots'
