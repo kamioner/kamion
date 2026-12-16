@@ -20,7 +20,7 @@ if ($rows.Count -ne 1 -or $rows[0].missing_nmt -ne '0' -or $rows[0].missing_orto
 }
 $row = $rows[0]
 if (!$CacheRoot) {
-    $job = if ([int]$row.card -le 20) { 'codex-podlasie-prep-s25' } elseif ([int]$row.card -le 80) { 'codex-podlasie-prep2-s25' } else { 'codex-podlasie-prep3-s25' }
+    $job = if ([int]$row.card -le 20) { 'codex-podlasie-prep-s25' } elseif ([int]$row.card -le 80) { 'codex-podlasie-prep2-s25' } elseif ([int]$row.card -le 160) { 'codex-podlasie-prep3-s25' } else { 'codex-podlasie-prep4-s25' }
     $CacheRoot = Join-Path $root "artifacts/$job/cache"
 }
 function Read-PodlasieManifest([string]$Id) {

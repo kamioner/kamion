@@ -7892,3 +7892,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' arti
 
 prep4: 485 plików, 100 indeksów i 200 manifestów. 99 kompletów, 218 zablokowana PRG/NMT.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-103-098 -CacheRoot artifacts/codex-podlasie-prep4-s25/cache -CheckOnly
+
+prep4: stage-podlasie wybiera cache prep4. CheckOnly 99 OK, 218 odrzucona. 83 testy OK.
+Dalej: Import-Csv artifacts/codex-podlasie-prep4-s25/coverage.csv | Format-Table
