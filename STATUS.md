@@ -7941,3 +7941,5 @@ Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game
 podlaskie-085-099 ADR 0562. Staging prywatny 10/10 SHA, rastry z URL indeksu prep4. Dalej w stagingu artifacts/private przez wgpy.cmd lub z katalogu roboczego dla pwsh. wgpy.cmd tools/worldgen/ingest.py --region podlaskie-085-099
 
 podlaskie-085-099 ADR 0562. Region offline 17 krawędzi i 25 budynków, komplet pokrycia. Dalej w stagingu artifacts/private przez wgpy.cmd lub z katalogu roboczego dla pwsh. pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-085-099-s25
+
+podlaskie-085-099 ADR 0562. DK64 W-S, punkty QA i kamery. Dalej w stagingu artifacts/private przez wgpy.cmd lub z katalogu roboczego dla pwsh. pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-085-099-s25
