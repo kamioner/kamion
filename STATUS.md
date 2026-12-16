@@ -8018,3 +8018,5 @@ tile-podlaskie-087-114-s25 — Świat z kontekstem i restrykcjami. Następnie '&
 tile-podlaskie-087-114-s25 — Eksport 1256 punktów, 75 passed 2 skipped. Następnie '& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-087-114,monki'
 
 tile-podlaskie-087-114-s25 — Magazyn i SHA sprawdzone, FAIL 0,57 m poza trasą na S. Następnie 'Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-087-114-s25/pairs.md'
+
+tile-podlaskie-087-114-s25 — ADR 0621 i raport odbioru częściowego. Następnie 'Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-087-114-s25/WYNIKI.md'
