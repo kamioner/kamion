@@ -7897,3 +7897,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 D104 r3. Baza High 13,075 ms instances, 77 testów OK. Zachowane przed w baseline i before*. Oddzielny start po zmianach.
 Następnie: pwsh tools/tilelab/quality/quality.ps1
+
+D104 r3. Próba 1 12345/12345, p50 1,7288 ms, zimny maks. 10,317 ms. Obejrzane oba zestawienia. Rozdzielone etapy R8 i pomiary cold/warm.
+Następnie: pwsh tools/tilelab/quality/quality.ps1

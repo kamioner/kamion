@@ -27,10 +27,12 @@ namespace TileLab
 
         string stage;
         string worstStage;
+        readonly Dictionary<string,double> peaks = new();
         object Pause()
         {
             double elapsed = slice.Elapsed.TotalMilliseconds;
             if (elapsed>worst) { worst = elapsed; worstStage = stage; }
+            if (!peaks.TryGetValue(stage,out double peak) || elapsed>peak) peaks[stage]=elapsed;
             frames++;
             slice.Reset();
             return null;
@@ -126,17 +128,25 @@ namespace TileLab
                 if (length!=size*size) throw new InvalidDataException("Parcel size");
                 var pixels = input.ReadBytes(length);
                 if (pixels.Length!=length) throw new EndOfStreamException();
+                yield return Pause(); slice.Start();
+                stage = "parcel-create";
                 if (ground.HasProperty("_Parcels"))
                 {
                     parcels = new Texture2D(size,size,TextureFormat.R8,false,true);
+                    yield return Pause(); slice.Start();
+                    stage = "parcel-upload";
                     parcels.LoadRawTextureData(pixels);
                     parcels.Apply(false,true);
                     parcels.wrapMode=TextureWrapMode.Clamp;
+                    yield return Pause(); slice.Start();
+                    stage = "parcel-material";
                     ground=parcelGround=new Material(ground);
                     ground.SetTexture("_Parcels",parcels);
                     ground.SetFloat("_UseParcels",1);
                 }
             }
+            yield return Pause(); slice.Start();
+            stage = "road-submit";
             g = Submit(queue,g,road,true);
             yield return Pause();
             slice.Start();

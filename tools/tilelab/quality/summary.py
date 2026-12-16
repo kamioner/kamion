@@ -4,8 +4,8 @@ from PIL import Image
 import numpy as np
 p=Path(sys.argv[1])
 b=p/"archive"
-for mode in ["before","after"]:
-    rows=list(csv.DictReader((p/(mode+".csv")).open()))
+for mode, path in [("scene", b/"before.csv"), ("before", p/"before.csv"), ("after", p/"after.csv")]:
+    rows=list(csv.DictReader(path.open()))
     assert len(rows)==1080
     for cam in ["all","polna","fields","above"]:
         x=[float(r["ms"]) for r in rows if cam=="all" or r["camera"]==cam]
