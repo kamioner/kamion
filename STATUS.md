@@ -7967,3 +7967,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 S28 • Baza e6bb7997a, sprawdzone S21–S27, UI-01–18 i ślady P1. Zapisano warunki odbioru.
 Następnie → Get-Content docs/owner/BACKLOG-S28.md
+
+S28 • B-901–942, 42 zadania i 6 pytań do właściciela. Porównanie z S21–S27 i UI-01–18 w backlogu.
+Następnie → Get-ChildItem artifacts/codex-game-backlog28-s25/zadania
