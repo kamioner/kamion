@@ -7764,3 +7764,5 @@ Drugi build przerwany przez brak pamięci NumPy, world-memory.log. Slot zwolnion
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-090-152-s25
 build_world OK 3026,77 s, eksport 1554 pkt, QA 0 kolizji, 2 próbki bez nawierzchni. Na S konflikt Klonowej do rozwiązania wg ADR 0295.
 Następny krok — & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-090-152
+ADR 0475. 192/192 SHA chunków i instancji zgodne. 4 przejazdy bez trafień, braki nawierzchni w distance.log i alternatives.log. Klonowa blokuje odbiór S.
+Następny krok — Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-090-152-s25\edges.log
