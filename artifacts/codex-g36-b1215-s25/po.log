@@ -1,0 +1,9 @@
+saved=X>Y[A,B,C] prefs=C,B,A current=X>Y[A,B] baseline=-
+PASS prefs=[C,B,A] current=[A,B] Suggested B
+saved=X>Y[A,B,C] prefs=C,B,A current=Y>X[A,B] baseline=-
+PASS prefs=[C,B,A] current=[A,B] DifferentPair -
+saved=X>Y[A,B,C] prefs=C,B,A current=X>Y[D] baseline=-
+PASS prefs=[C,B,A] current=[D] NoMatch -
+PASS prefs=[D,a,A] current=[D,A] Suggested A
+PASS prefs=[] current=[A,B,C] NoMatch -
+PASS prefs=[C,C,A] current=[A,B,C] Suggested C
