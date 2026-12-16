@@ -8083,3 +8083,6 @@ Dalej: Get-Content docs/owner/BACKLOG-S32.md
 
 G37 · 15 kart D107, 60 unikalnych ścieżek, sprawdzono 3326 dokumentów zleceń.
 Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt -Tail 16
+
+G37 · potwierdzono zapis 16 task.md i wpisów kolejki. Raport WYNIKI.md.
+Dalej: Get-ChildItem 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g37-*/WYNIKI.md'
