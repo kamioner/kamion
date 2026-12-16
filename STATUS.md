@@ -7996,3 +7996,5 @@ B-937 przed: 1/2, po powrocie s=720 do 30, Next=0, jeden komunikat. Dowód przed
 Następnie: git diff -- game/Assets/_Project/Core/Navigation/RouteTracker.cs
 B-937 przy remisie używam ostatniego RouteS, po resecie bez preferencji. API i NavVoice bez zmian.
 Następnie po blokadach: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+B-937 po 2/2, GIS 77/77. EditMode 2444 OK, 189 pominiętych, 1 błąd TrailerAxleSyncTests poza kartą. Slot zwolniony. Raport artifacts/g31-b937-s25/WYNIKI.md.
+Lider po sprawdzeniu PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter TrailerAxleSyncTests
