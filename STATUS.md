@@ -7890,3 +7890,5 @@ AI-13 · D103 i zależności sprawdzone. Dostępne TrafficFixture.Roundabout, Tr
 Następny krok — Get-Content game/Assets/_Project/Gameplay/Traffic/TrafficPriority.cs
 AI-13 · TrafficCircle wybiera łącznik na podstawie luki, pasa i miejsca za zjazdem. Rozstrzygnięcie przez TrafficPriority.
 Następny krok — Get-Content game/Assets/_Project/Tests/PlayMode/TrafficFixture.cs
+AI-13 · 3 próby PlayMode w pamięci, ziarno 10313 WORKING_VALUE. Przed Unity budżety offline.
+Następny krok — pwsh scripts/unity-slot.ps1 -Status -Pool heavy
