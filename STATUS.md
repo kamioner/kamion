@@ -7936,3 +7936,6 @@ Dalej pod heavy: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy
 
 podlaskie-107-099 świat i eksport OK. 75 passed, 2 skipped. 1 próbka bez podłoża, 0 kolizji.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-106-099,podlaskie-107-099,podlaskie-108-099
+
+podlaskie-107-099 W/E bez FAIL i UWAGA. Magazyn 260 plików SHA OK. OSM HGV 70, eksport ogólny 90. Win64 oczekuje.
+Dalej po integracji S: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-107-099,podlaskie-107-098
