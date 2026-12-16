@@ -7946,3 +7946,4 @@ Oba check-route OK (W–N 2, N–W 3). Dalej pod heavy `wgpy.cmd tools/worldgen/
 Świat i eksport OK, 77 testów OK. Dalej w stagingu `wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-113-117` i kontrola usługowych na N.
 W i N 0 FAIL, test N wymaga regeneracji z grafem c3306957c. Dalej pod heavy `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-113-117 --context --refresh-restrictions`.
 Drugi build z N, eksport i QA obu kierunków, 15 dróg bez FAIL. Dalej `git diff --check dd8bdfe1b^ HEAD` i kontrola SHA magazynu.
+Magazyn 258 plików zweryfikowany, raport WYNIKI.md. Lider po integracji i uzgodnieniu importu sprawdza zamknięcia N, najpierw `wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-113-117`.
