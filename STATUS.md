@@ -7867,3 +7867,5 @@ Baza df2f7c875 zawiera da186130a. Find rozpoznaje model, CalibrationFor używa p
 Następny krok po dodaniu selektora — git diff --cached --check
 B-725 · Resolve ocenia całą listę, wstrzymuje wspólny profil i kalibrację przy kolizji.
 Następny krok po dodaniu prób — pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+B-725 · 3 próby EditMode, w tym ponowne użycie ID i porównanie JSON.
+Następny krok po zwolnieniu PHONE_RUN — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g27-usb-s25
