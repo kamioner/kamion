@@ -7889,3 +7889,5 @@ Następny krok lidera — Get-Content artifacts/codex-game-triage28-s25/zadania/
 
 B-804 | 0e706ef32. Wave18LapCursorTests sprawdza wizyty, NavRoutingTests metę GPS. Brak wspólnej próby.
 Dalej: Get-Content game/Assets/_Project/Core/Navigation/RouteTracker.cs
+B-804 | 77/77 GIS. Dodano indeks celu i wariant Update z kontrolą wizyty, kierunku i remisu na mecie.
+Dalej: Get-Content game/Assets/_Project/Core/Navigation/RoutePath.cs
