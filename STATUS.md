@@ -7895,3 +7895,6 @@ Następny krok — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (
 
 B-805 — 2 próby EditMode bez scen, zmiana grafu i początku świata oraz kolejka.
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g28-b805-s25 (po PHONE_RUN).
+
+B-805 — EditMode 2/2 B-805, pełny 2391 PASS, 189 pominiętych, 1 FAIL TrailerAxleSyncTests. GIS 77/77. XML i raport w artifacts/codex-g28-b805-s25. Slot zwolniony.
+Następny krok lidera — rg -n 'Voice.Update|ResolveVisit' game/Assets/_Project (podłączyć ID i VisitIndex w warstwie trasy).
