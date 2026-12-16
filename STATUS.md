@@ -8016,3 +8016,5 @@ tile-podlaskie-087-114-s25 — Spójność N-S i S-N. Następnie '& C:/Users/mat
 tile-podlaskie-087-114-s25 — Świat z kontekstem i restrykcjami. Następnie '& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-087-114'
 
 tile-podlaskie-087-114-s25 — Eksport 1256 punktów, 75 passed 2 skipped. Następnie '& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-087-114,monki'
+
+tile-podlaskie-087-114-s25 — Magazyn i SHA sprawdzone, FAIL 0,57 m poza trasą na S. Następnie 'Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-087-114-s25/pairs.md'
