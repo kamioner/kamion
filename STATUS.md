@@ -8058,3 +8058,5 @@ B-1024 | Pomiar starego indeksu w .NET, przed.log. Dalej Get-Content game/Assets
 B-1024 | Model ExitFocus i asercje .NET obu przebiegów. Dalej Get-Content game/Assets/_Project/Tests/EditMode/B937Tests.cs
 
 B-1024 | Testy NUnit dla obu skorek i skladowych klucza. Dalej dotnet run --project artifacts/g34-b1024-s25/proba
+
+B-1024 | Offline OK, 77 testów GIS, raport artifacts/g34-b1024-s25/WYNIKI.md. D107 dla lidera. Dalej pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
