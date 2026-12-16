@@ -3,12 +3,12 @@
   "name": "GUGiK PRG — granice powiatów (WFS AdministrativeBoundaries, A02_Granice_powiatow)",
   "provider": "Główny Urząd Geodezji i Kartografii",
   "product": "PRG",
-  "request": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ms%3AA02_Granice_powiatow&SRSNAME=EPSG%3A2180&BBOX=501911.0%2C687779.0%2C706919.0%2C823155.0%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A2180",
+  "request": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ms%3AA02_Granice_powiatow&SRSNAME=EPSG%3A2180&BBOX=501911.0%2C687779.0%2C706919.0%2C831347.0%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A2180",
   "crs": "EPSG:2180 (PL-1992); GML axis order northing, easting -> stored as x = E, y = N",
   "aoi_epsg2180": [
     687779.0,
     501911.0,
-    823155.0,
+    831347.0,
     706919.0
   ],
   "processing": "clip to AOI, simplify 2.0 m (preserve topology), precision 0.1 m",
@@ -18,12 +18,12 @@
     "tools/worldgen/powiaty.py (far_field, lod2_extract, water — ADR 0219)"
   ],
   "in_git": true,
-  "response_sha256": "de920a9869f29da7a73c6f0e0b2657dc56f75716f06a1bb57a74eaf4d27fd068",
+  "response_sha256": "7106c71500e2db82ba46b19ebbeaadfa504499e877282fa3be0548c4a27dc318",
   "files": [
     {
       "local_path": "Data/Admin/powiaty_prg_podlasie.geojson",
-      "sha256": "88e39a962a209f29ee4c1e412b8b55ada8a1573223abc9a496f95bd62220c4e5",
-      "downloaded_utc": "2026-12-14T20:27:04Z"
+      "sha256": "84859fcbcec2486c0af362af2088fa6caa538ff05de3097492354814a3c7f1c6",
+      "downloaded_utc": "2026-12-16T05:55:29Z"
     }
   ],
   "powiaty": {

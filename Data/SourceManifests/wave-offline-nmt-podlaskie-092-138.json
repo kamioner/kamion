@@ -1,0 +1,47 @@
+{
+  "provider": "Główny Urząd Geodezji i Kartografii",
+  "license": "GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)",
+  "license_status": "LEGAL_REVIEW_REQUIRED (statutory basis cited from secondary sources, not from ISAP text)",
+  "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)",
+  "crs": "EPSG:2180 (PL-1992)",
+  "id": "wave-offline-nmt-podlaskie-092-138",
+  "region": "podlaskie-092-138",
+  "product": "NMT",
+  "index_service": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NumerycznyModelTerenuEVRF2007/WFS/Skorowidze",
+  "files": [
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/82178/82178_1696282_N-34-82-B-d-4-1.asc",
+      "godlo": "N-34-82-B-d-4-1",
+      "akt_data": "2025-05-13",
+      "akt_rok": "2025",
+      "char_przestrz": "1.00 m",
+      "uklad_xy": "PL-1992",
+      "uklad_h": "PL-EVRF2007-NH",
+      "blad_sr_wys": "0.12",
+      "blad_sr_syt": "0.11",
+      "format": "ARC/INFO ASCII GRID",
+      "dt_pzgik": "2025-08-22",
+      "local_path": "Data/raw/gugik/podlasie-s25/82178_1696282_N-34-82-B-d-4-1.asc",
+      "sha256": "a7882ce4b5f998495500888586449a06fdb8cc98825574084828f357d5883a81",
+      "size_bytes": 36597758,
+      "downloaded_utc": "2026-12-16T07:05:09+00:00"
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/82178/82178_1696283_N-34-82-B-d-4-2.asc",
+      "godlo": "N-34-82-B-d-4-2",
+      "akt_data": "2025-05-13",
+      "akt_rok": "2025",
+      "char_przestrz": "1.00 m",
+      "uklad_xy": "PL-1992",
+      "uklad_h": "PL-EVRF2007-NH",
+      "blad_sr_wys": "0.12",
+      "blad_sr_syt": "0.11",
+      "format": "ARC/INFO ASCII GRID",
+      "dt_pzgik": "2025-08-22",
+      "local_path": "Data/raw/gugik/podlasie-s25/82178_1696283_N-34-82-B-d-4-2.asc",
+      "sha256": "9bac5eae2f9d93d938a7b43a1afbb6c3b422f5edda5aab528243370ba6a34146",
+      "size_bytes": 36612470,
+      "downloaded_utc": "2026-12-16T07:05:09+00:00"
+    }
+  ]
+}
