@@ -7938,3 +7938,5 @@ tile-podlaskie-111-100-s25 | DK65 check-route W-E i E-W OK, kamery | Dalej — p
 tile-podlaskie-111-100-s25 | world context refresh restrictions OK | Dalej — wgpy.cmd scripts/export-route.py --region podlaskie-111-100
 
 tile-podlaskie-111-100-s25 | eksport 1099 punktów | Dalej — wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-111-100
+
+tile-podlaskie-111-100-s25 | QA GIS brak kolizji, próbka poza W | Dalej — wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
