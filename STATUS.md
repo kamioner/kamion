@@ -8057,3 +8057,5 @@ B-1025 | Baza c2c25c0f3 zgodna z 8d1d2d65b dla trzech źródeł. 6/12 prób Comp
 Następnie po dodaniu modelu i testów: Copy-Item game/Assets/_Project/Gameplay/QuoteAvailability.cs artifacts/g34-b1025-s25/proba
 B-1025 | QuoteAvailability i NUnit gotowe. 12/12 prób .NET, 6/6 przyczyn braku, 6/6 zgodnych porównań.
 Następnie: git diff --check c2c25c0f3 HEAD
+B-1025 | GIS 77/77, raport artifacts/g34-b1025-s25/WYNIKI.md. Unity UNVERIFIED do D107.
+Następnie lider w zbiorczym odbiorze po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
