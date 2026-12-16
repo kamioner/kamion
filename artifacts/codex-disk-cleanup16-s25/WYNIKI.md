@@ -88,3 +88,32 @@ Logi cli-try ponad 50 MiB: 0
 ## Osierocone
 - E codex-ui-12-s25 97424 B. Pozostał log ui-12.
 - C tile-bialystok-dojlidy-stoczni-s25 6597399724 B pozostawiono do potwierdzenia odbioru. Prywatne Data/raw/derived 130617780 B, brak gałęzi pod tą nazwą.
+## Cache usunięte (B)
+- D:\kamion-wt\codex-traffic-12-s25\.pytest_cache 7158
+- D:\kamion-wt\codex-traffic-12-s25\tests\gis\__pycache__ 432756
+- D:\kamion-wt\codex-traffic-12-s25\tools\worldgen\__pycache__ 28468
+- D:\kamion-wt\codex-traffic-12-s25\tools\worldgen\qa\__pycache__ 18078
+- D:\kamion-wt\codex-traffic-12-s25\tools\worldgen\roads\__pycache__ 1100761
+- D:\kamion-wt\codex-traffic-12-s25\tools\worldgen\streetscape\__pycache__ 2690336
+- D:\kamion-wt\codex-traffic-12-s25\tools\worldgen\terrain_mesh\__pycache__ 67288
+- E:\kamion-wt\codex-odbior-g22-g23-s25\.pytest_cache 7158
+- E:\kamion-wt\codex-odbior-g22-g23-s25\tests\gis\__pycache__ 432776
+- E:\kamion-wt\codex-odbior-g22-g23-s25\tools\worldgen\__pycache__ 28476
+- E:\kamion-wt\codex-odbior-g22-g23-s25\tools\worldgen\qa\__pycache__ 18082
+- E:\kamion-wt\codex-odbior-g22-g23-s25\tools\worldgen\roads\__pycache__ 1100837
+- E:\kamion-wt\codex-odbior-g22-g23-s25\tools\worldgen\streetscape\__pycache__ 2690492
+- E:\kamion-wt\codex-odbior-g22-g23-s25\tools\worldgen\terrain_mesh\__pycache__ 67304
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g25-waluta-s25\.pytest_cache 7158
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g25-waluta-s25\tests\gis\__pycache__ 432756
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g25-waluta-s25\tools\worldgen\__pycache__ 28556
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g25-waluta-s25\tools\worldgen\qa\__pycache__ 18122
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g25-waluta-s25\tools\worldgen\roads\__pycache__ 1101597
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g25-waluta-s25\tools\worldgen\streetscape\__pycache__ 2692052
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g25-waluta-s25\tools\worldgen\terrain_mesh\__pycache__ 67464
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g27-nazwy-s25\.pytest_cache 7158
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g27-nazwy-s25\tests\gis\__pycache__ 432751
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g27-nazwy-s25\tools\worldgen\__pycache__ 28554
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g27-nazwy-s25\tools\worldgen\qa\__pycache__ 18121
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g27-nazwy-s25\tools\worldgen\roads\__pycache__ 1101578
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g27-nazwy-s25\tools\worldgen\streetscape\__pycache__ 2692013
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g27-nazwy-s25\tools\worldgen\terrain_mesh\__pycache__ 67460
