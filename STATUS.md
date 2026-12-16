@@ -7952,3 +7952,6 @@ Następnie: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-099-
 
 ### ADR 0587 podlaskie-099-078 — Świat i eksport DK66
 Następnie: wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-099-078
+
+### ADR 0587 podlaskie-099-078 — QA GIS bez kolizji, dwie próbki poza rdzeniem
+Następnie: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
