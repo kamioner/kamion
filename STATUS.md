@@ -7864,3 +7864,5 @@ Następny krok lidera — `Get-Content artifacts/codex-game-triage27-s25/zadania
 
 B-709 · Sprawdzono bazę da186130a i D103. TrafficBody wymaga sztywnej obwiedni zestawu na prostej.
 Następny krok — `git diff --check` po napisaniu Wave27B709Tests.cs.
+B-709 · Dodano dwie próby i rejestrację CSV dla gracza oraz trzech aut.
+Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
