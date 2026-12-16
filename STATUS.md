@@ -7992,3 +7992,4 @@ ADR 0620 podlaskie-110-116 — prywatny staging 12 SHA zgodnych, NMT 2025. Dalej
 ADR 0620 podlaskie-110-116 — region offline i graf OSM. Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-110-116
 ADR 0620 podlaskie-110-116 — DW673 W-S i cztery punkty QA. Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-110-116 --context --refresh-restrictions (heavy)
 ADR 0620 podlaskie-110-116 — świat z kontekstem i restrykcjami. Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-110-116
+ADR 0620 podlaskie-110-116 — eksport i kontrole GIS. Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
