@@ -1,0 +1,2 @@
+Baza a0ccf72ae zawiera 630693abc. Brak S31, zakres z karty. Próba bazowa .NET zapisana w przed.log (WORKING_VALUE, 3 i 0 wpisów).
+Następnie po dodaniu grupowania i asercji: dotnet run --project artifacts/codex-g36-b1213-s25/proba
