@@ -7886,3 +7886,7 @@ S27 · fala 28 · 10 kart B-801–808, 813 i 815 z osobnymi testami. Audio w Pla
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 S27 · fala 28 · 40/40 różnych ścieżek, 77 testów GIS PASS w 105,40 s. WYNIKI.md zawiera kolejność i granice kontroli.
 Następny krok lidera — Get-Content artifacts/codex-game-triage28-s25/zadania/b802.md
+
+## B-803 — baza 0e706ef32
+S24 pokrywa osobno ponowienie i błąd. Wave21 nie łączy ich ze zmianą B na C. Próba offline potwierdziła limit 100 B w obu przebiegach (WORKING_VALUE).
+Dalej po dodaniu próby EditMode — `pwsh artifacts/codex-g28-b803-s25/probe.ps1`
