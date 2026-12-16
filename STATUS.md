@@ -7942,3 +7942,5 @@ tile-podlaskie-111-100-s25 | eksport 1099 punktów | Dalej — wgpy.cmd tools/wo
 tile-podlaskie-111-100-s25 | QA GIS brak kolizji, próbka poza W | Dalej — wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
 
 tile-podlaskie-111-100-s25 | szwy W E 0 FAIL, testy 75 OK 2 pominięte | Dalej — wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-111-100-s25/audit.py
+
+tile-podlaskie-111-100-s25 | audyt OSM i orto, 14 BDOT i 3 OSM | Dalej — wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-111-100-s25/pack.py
