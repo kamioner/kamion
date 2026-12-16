@@ -7934,3 +7934,7 @@ Dalej z prywatnego stagingu E:\kamion-wt\tile-podlaskie-105-099-s25/artifacts/ti
 ## tile-podlaskie-105-099-s25 • ADR 0550
 Graf 6/5, 9 budynków, DK65 S-E i cztery kamery.
 Dalej z prywatnego stagingu E:\kamion-wt\tile-podlaskie-105-099-s25/artifacts/tile-podlaskie-105-099-s25/w — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-105-099-s25
+
+## tile-podlaskie-105-099-s25 • ADR 0550
+Obie trasy OK, świat 439,70 s, eksport 479 próbek.
+Dalej z prywatnego stagingu E:\kamion-wt\tile-podlaskie-105-099-s25/artifacts/tile-podlaskie-105-099-s25/w — C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-105-099 --out E:\kamion-wt\tile-podlaskie-105-099-s25/artifacts/tile-podlaskie-105-099-s25/route_obstacles.json
