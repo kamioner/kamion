@@ -8027,3 +8027,6 @@ Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -Cache
 
 Runda 2. Skan 84 worktree, 60 kandydatów po filtrach. Część magazynu nadal fizycznie na C. Dane w artifacts/codex-podlasie-produkty2-s25/scan.txt.
 Następny krok — uv run --no-project python artifacts/codex-podlasie-produkty2-s25/store.py C: D: E: remove
+
+077-101 zabezpieczony na F, SHA i 130 GLB OK, worktree i gałąź usunięte.
+Następny krok — uv run --no-project python artifacts/codex-podlasie-produkty2-s25/store.py C: D: E: remove
