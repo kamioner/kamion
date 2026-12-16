@@ -8000,3 +8000,7 @@ Następny krok — `Get-Content game/Assets/_Project/Tests/EditMode/Wave26B705Te
 ### B-922 — test w pamięci
 Dodano porównanie trzech klientów i dwóch profili z ręcznym wzorcem.
 Następny krok — `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g31-b922-s25` po PHONE_RUN.
+
+### B-922 — weryfikacja
+GIS 77/77, B922Tests Passed. EditMode 2442 zaliczone, 189 pominiętych, 2 błędy audio i naczepy. Slot zwolniony.
+Następny krok lidera — `git diff 14bedd13a codex-g31-b922-s25 -- game/Assets/_Project`
