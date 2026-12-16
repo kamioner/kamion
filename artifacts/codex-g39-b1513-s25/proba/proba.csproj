@@ -5,7 +5,7 @@
     <UseSharedCompilation>false</UseSharedCompilation>
   </PropertyGroup>
   <ItemGroup>
-    <SourceFile Include="../../../game/Assets/_Project/Gameplay/CompanyDirectory.cs;../../../game/Assets/_Project/Gameplay/GateWaypoint.cs;../../../game/Assets/_Project/Gameplay/DeliveryReceipt.cs;../../../game/Assets/_Project/Gameplay/DeliveryLedger.cs" />
+    <SourceFile Include="../../../game/Assets/_Project/Gameplay/CompanyDirectory.cs;../../../game/Assets/_Project/Gameplay/GateWaypoint.cs;../../../game/Assets/_Project/Gameplay/DeliveryReceipt.cs;../../../game/Assets/_Project/Gameplay/DeliveryLedger.cs;../../../game/Assets/_Project/Gameplay/GateStopRuns.cs" />
   </ItemGroup>
   <Target Name="CopyGameplay" BeforeTargets="CoreCompile">
     <Copy SourceFiles="@(SourceFile)" DestinationFolder="$(IntermediateOutputPath)Gameplay" />

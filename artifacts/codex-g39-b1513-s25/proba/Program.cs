@@ -25,4 +25,18 @@ foreach (var (input, expected) in new[] {
     var plan = input.Select(Resolve).ToArray();
     Console.WriteLine($"[{input}] => " + string.Join(" ", plan.Select(w =>
         w == null ? "?" : $"{w.RegionId}/{w.CompanyId}/{w.GateId}")));
+    var original = plan.ToArray();
+    var runs = GateStopRuns.Build(plan);
+    var actual = string.Join(" ", runs.Select(run => {
+        var w = run.Waypoint;
+        if (!ReferenceEquals(w, original[run.StartIndex]) || run.IsResolved != (w != null))
+            throw new Exception("Waypoint");
+        string code = w == null ? "?" : w.RegionId == "r" ? "r" : w.CompanyId == "c" ? "c" : w.GateId;
+        return $"{run.StartIndex}:{code}/{run.Count}";
+    }));
+    Console.WriteLine($"  [{actual}]");
+    if (actual != expected || !original.SequenceEqual(plan)) throw new Exception(input);
 }
+try { GateStopRuns.Build(null); throw new Exception("Null plan accepted"); }
+catch (ArgumentNullException e) when (e.ParamName == "plan") { }
+Console.WriteLine("PASS (WORKING_VALUE)");
