@@ -7973,3 +7973,7 @@ Dalej — `Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-po
 ### ADR 0571 · podlaskie-118-098
 Cztery zestawy testów budżetowych przeszły, budgets.log.
 Dalej — `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-118-098 --out 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-118-098-s25/route_obstacles.json'`
+
+### ADR 0571 · podlaskie-118-098
+GIS gotowy. Szwy W/E zgodne, szerokość DK65 7,7 m. N i Win64 oczekują.
+Dalej — `Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-118-098-s25/WYNIKI.md'`
