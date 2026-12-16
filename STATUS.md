@@ -8033,3 +8033,6 @@ Następnie: C:\Users\matma\Documents\Claude\kamion\artifacts/../scripts/cli-jobs
 
 091-059 build_region offline OK
 Następnie: Get-Content Data/Regions/podlaskie-091-059/region.yaml
+
+091-059 Oś W-E i 5 kamer QA
+Następnie: C:\Users\matma\Documents\Claude\kamion\artifacts/../scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-091-059 --context --refresh-restrictions
