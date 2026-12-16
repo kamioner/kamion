@@ -7996,3 +7996,7 @@ Następnie → cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wg
 ### podlaskie-097-125 · ADR 0612
 Ingest wskazał zaakceptowany indeks offline (exit 1)
 Następnie → cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-097-125 --offline-index
+
+### podlaskie-097-125 · ADR 0612
+Graf i mozaiki z indeksu prep4
+Następnie → cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-097-125
