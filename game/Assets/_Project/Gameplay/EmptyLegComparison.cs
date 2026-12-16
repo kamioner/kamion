@@ -6,6 +6,8 @@ namespace Game.Gameplay
     {
         public decimal? FuelCostAPln { get; }
         public decimal? FuelCostBPln { get; }
+        public bool HasEstimateA => FuelCostAPln.HasValue;
+        public bool HasEstimateB => FuelCostBPln.HasValue;
         public decimal? DifferencePln => FuelCostAPln - FuelCostBPln;
         public EmptyLegOutcome Outcome => DifferencePln switch
         {

@@ -8041,3 +8041,6 @@ Następny krok lidera — `git diff --stat 58c28bb1b codex-game-triage33-s25`.
 
 B-1008 · Baza ed085c4bc zgodna z 58c28bb1b w Gameplay. Próba .NET przed zmianą 9/9 (WORKING_VALUE).
 Następnie po dodaniu właściwości i NUnit: `Copy-Item game/Assets/_Project/Gameplay/EmptyLegComparison.cs artifacts/g33-b1008-s25/probe; dotnet run --project artifacts/g33-b1008-s25/probe`
+
+B-1008 · HasEstimateA/B i 6 przypadków NUnit. .NET 9/9 po zmianie, bez zmian wyników.
+Następnie: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
