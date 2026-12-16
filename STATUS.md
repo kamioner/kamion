@@ -7936,3 +7936,5 @@ B-840 GIS 77/77, zapis w gis.txt.
 Dalej po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 B-840 pełny PlayMode 630/708, 33 awarie, 3 nierozstrzygnięte, 42 pominięte. B-840 2/2 przy ~10 ms.
 Dalej po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Wave30B840Tests
+B-840 porównanie ~20 ms 5 i 3 → po 15/15, izolacja 2/2. Raport i XML skopiowane.
+Dalej dla lidera: Get-Content artifacts/g30-b840-s25/failures.txt
