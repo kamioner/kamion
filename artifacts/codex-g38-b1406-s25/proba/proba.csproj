@@ -5,7 +5,7 @@
   </PropertyGroup>
   <Target Name="CopyGameplay" BeforeTargets="CoreCompile">
     <ItemGroup>
-      <Gameplay Include="../../../game/Assets/_Project/Gameplay/FuelQuote.cs;../../../game/Assets/_Project/Gameplay/RefuelVolume.cs" />
+      <Gameplay Include="../../../game/Assets/_Project/Gameplay/FuelQuote.cs;../../../game/Assets/_Project/Gameplay/RefuelVolume.cs;../../../game/Assets/_Project/Gameplay/FuelReserveTarget.cs" />
       <Compile Include="@(Gameplay->'$(IntermediateOutputPath)%(Filename).cs')" />
     </ItemGroup>
     <Copy SourceFiles="@(Gameplay)" DestinationFolder="$(IntermediateOutputPath)" />
