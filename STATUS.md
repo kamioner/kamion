@@ -8040,3 +8040,7 @@ Dalej: Get-Content Data/Regions/podlaskie-091-061/roads.graph.json
 ## podlaskie-091-061 ADR 0643
 DW690 N-E i E-N po 4 węzły, 6 kamer QA
 Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-091-061 --context --refresh-restrictions
+
+## podlaskie-091-061 ADR 0643
+Świat i eksport 730 punktów, KRTG w dowodach
+Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
