@@ -7830,3 +7830,6 @@ Dalej po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -B
 
 B-627 · Pilot 034309 nieważny (wspólne TextInfo i nakładające się klatki). Czyszczenie RT, własny cache etykiety na czas odczytu.
 Dalej pod heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Wave25B627
+
+B-627 · 8/8 bez złamania, 2/2 LF wykryte. 440/42 prostokąt kończy się na x=538, papier x=440. Rozdzielono wyjście poza papier i obcięcie, xAdvance zawiera odstęp.
+Dalej pod heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64

@@ -29,7 +29,7 @@ namespace Game.Tests
             try
             {
                 Directory.CreateDirectory(Output);
-                File.WriteAllText(Output + "/wyniki.tsv", "skin\twidth\tfont\tcontrol\tdigitLine\tPLine\tdigitX\tPX\tsplit\tclipped\n");
+                File.WriteAllText(Output + "/wyniki.tsv", "skin\twidth\tfont\tcontrol\tdigitLine\tPLine\tdigitX\tPX\tsplit\tclipped\toverflowPx\n");
                 settings.themeStyleSheet = Resources.Load<ThemeStyleSheet>("Skins/Runtime");
                 settings.clearColor = true;
                 settings.targetTexture = target;
@@ -64,12 +64,12 @@ namespace Game.Tests
                         Assert.AreEqual(font, label.resolvedStyle.fontSize, 0.1);
                         var name = $"{id}-{width}-{font}" + (control ? "-control" : "");
                         Capture(target, label.parent.worldBound, name);
-                        var (digit, p, clipped) = Measure(label, sheet);
+                        var (digit, p, clipped, overflow) = Measure(label, sheet);
                         bool split = digit.line != p.line;
                         File.AppendAllText(Output + "/wyniki.tsv",
-                            $"{id}\t{width}\t{font}\t{control}\t{digit.line}\t{p.line}\t{digit.x}\t{p.x}\t{split}\t{clipped}\n");
-                        if (split != control || clipped || (!control && p.x <= digit.x))
-                            failures.Add($"{name} split={split} clipped={clipped} x={digit.x}/{p.x}");
+                            $"{id}\t{width}\t{font}\t{control}\t{digit.line}\t{p.line}\t{digit.x}\t{p.x}\t{split}\t{clipped}\t{overflow}\n");
+                        if (split != control || clipped || overflow > 0 || (!control && p.x <= digit.x))
+                            failures.Add($"{name} split={split} clipped={clipped} overflow={overflow}px x={digit.x}/{p.x}");
                     }
                 }
                 Assert.IsEmpty(failures, string.Join("\n", failures));
@@ -87,7 +87,7 @@ namespace Game.Tests
         const BindingFlags Flags = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
         static object Field(object obj, string name) => obj.GetType().GetField(name, Flags).GetValue(obj);
 
-        static ((int line, float x) digit, (int line, float x) p, bool clipped)
+        static ((int line, float x) digit, (int line, float x) p, bool clipped, float overflow)
             Measure(Label label, VisualElement sheet)
         {
             var handle = typeof(TextElement).GetProperty("uitkTextHandle", Flags).GetValue(label);
@@ -97,7 +97,7 @@ namespace Game.Tests
             finally { handle.GetType().GetMethod("RemoveFromPermanentCache", Flags).Invoke(handle, null); }
         }
 
-        static ((int line, float x) digit, (int line, float x) p, bool clipped)
+        static ((int line, float x) digit, (int line, float x) p, bool clipped, float overflow)
             ReadGlyphs(Label label, VisualElement sheet, object handle)
         {
             var info = handle.GetType().GetProperty("textInfo", Flags).GetValue(handle);
@@ -114,17 +114,19 @@ namespace Game.Tests
 
             var rect = label.LocalToWorld(label.contentRect);
             var paper = sheet.worldBound;
-            bool clipped = label.isElided || rect.xMin < paper.xMin || rect.xMax > paper.xMax ||
-                           rect.yMin < paper.yMin || rect.yMax > paper.yMax;
+            // xAdvance includes the trailing bearing. Check the actual panel boundary
+            // separately from truncation within the label.
+            float overflow = Mathf.Max(0, rect.xMax - paper.xMax, paper.xMin - rect.xMin,
+                rect.yMax - paper.yMax, paper.yMin - rect.yMin);
+            bool clipped = label.isElided || rect.xMin < 0 || rect.xMax > label.panel.visualTree.worldBound.xMax;
             for (int i = 0; i < p + 3; i++)
             {
                 if (char.IsWhiteSpace(label.text[i])) continue;
-                var pos = Position(i);
-                if (pos.Item2 < -1 || (float)Field(glyphs.GetValue(i), "xAdvance") > rect.width + 1)
-                    clipped = true;
+                var (line, x) = Position(i);
+                if (x < 0 || x >= rect.width) clipped = true;
+                if (i > p) Assert.AreEqual(Position(p).Item1, line, "Split inside PLN");
             }
-            Debug.Log($"B627 {label.text} paper={paper} rect={rect} elided={label.isElided} end={Field(glyphs.GetValue(p + 2), "xAdvance")}");
-            return (Position(p - 2), Position(p), clipped);
+            return (Position(p - 2), Position(p), clipped, overflow);
         }
 
         static void Capture(RenderTexture target, Rect row, string name)
