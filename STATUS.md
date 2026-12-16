@@ -7868,3 +7868,5 @@ B-727 · Budżety GIS 77/77. PHONE_RUN wolny.
 Następny krok — `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g27-kat-s25`
 B-727 · EditMode 2335/2527, 189 pominiętych, 3 błędy. Przy −800° błąd 0,000122°, resztkowa prędkość −0,002441°/s. Teraz mierzę rozstęp kąta przez 0,5 s (WORKING_VALUE).
 Następny krok — `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g27-kat-s25`
+B-727 · 2/2, 126 próbek, maks. błąd 0,000163°. EditMode 2337 zaliczonych, 189 pominiętych, 1 błąd cieni naczepy. Slot zwolniony.
+Następny krok lidera — `Get-Content artifacts/g27-kat-s25/WYNIKI.md`
