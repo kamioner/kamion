@@ -1,0 +1,71 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108, framing WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "s19_wn_w",
+      "pos_en": [
+        -987.434,
+        511.85
+      ],
+      "heading_deg": 54,
+      "surface": "top_road",
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 778000228"
+    },
+    {
+      "id": "s19_wn_n",
+      "pos_en": [
+        -492.456,
+        989.059
+      ],
+      "heading_deg": 39,
+      "surface": "top_road",
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 778000228"
+    },
+    {
+      "id": "s19_nw_n",
+      "pos_en": [
+        -513.019,
+        989.062
+      ],
+      "heading_deg": 219,
+      "surface": "top_road",
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 778000250"
+    },
+    {
+      "id": "s19_nw_w",
+      "pos_en": [
+        -988.188,
+        532.738
+      ],
+      "heading_deg": 233,
+      "surface": "top_road",
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 778000250"
+    },
+    {
+      "id": "village",
+      "pos_en": [
+        -657.335,
+        -62.67
+      ],
+      "heading_deg": 326,
+      "surface": "top_road",
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 36939638"
+    }
+  ]
+}
