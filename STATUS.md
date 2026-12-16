@@ -8027,3 +8027,6 @@ Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -Cache
 
 podlaskie-070-087 — ADR 0632, prywatny staging i SHA 8 wejść
 Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-070-087 --offline-index
+
+podlaskie-070-087 — build_region offline OK, pin NMT 2025
+Następny krok: Get-Content Data/Regions/podlaskie-070-087/roads.graph.json -First 20
