@@ -8030,3 +8030,6 @@ Następny krok — uv run --no-project python artifacts/codex-podlasie-produkty2
 
 077-101 zabezpieczony na F, SHA i 130 GLB OK, worktree i gałąź usunięte.
 Następny krok — uv run --no-project python artifacts/codex-podlasie-produkty2-s25/store.py C: D: E: remove
+
+Po pierwszej partii 56 zweryfikowanych i zwolnionych worktree, 11 do analizy.
+Następny krok — Select-String AssertionError artifacts/codex-podlasie-produkty2-s25/batch.log
