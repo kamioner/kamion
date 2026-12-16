@@ -7988,3 +7988,15 @@ Następny krok — `git diff --check a2ff3f385 HEAD`
 ## codex-game-triage31-s25 — odbiór
 11 kart, 43 rozłączne ścieżki po ograniczeniu B-904, GIS 77/77. Raport i dowody skopiowane do artifacts/codex-game-triage31-s25.
 Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
+
+### B-904 · codex-g31-b904-s25
+Baza 14bedd13a. Oddzielne testy cache i łączy. Klucz obserwowalny przez TileOf i Links[i].id.
+Dalej: pwsh artifacts/g31-b904-s25/proba.ps1
+Próba offline na bazie 14bedd13a: 6/6 zgodnych śladów, odczyty wsi 1/1/2 w każdym kierunku. Bez potrzeby zmiany runtime.
+Dalej: Copy-Item artifacts/g31-b904-s25/B904Tests.cs game/Assets/_Project/Tests/EditMode/
+Test B904Tests i meta dodane. Ślady przed i po identyczne w 6 przejazdach.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g31-b904-s25
+GIS przez wgpy.cmd, exit 0. Wynik w gis.txt.
+Dalej pod slotem heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+EditMode Win64 B904 E/W 2/2. Razem 2444 passed, 189 skipped, 1 failed (TrailerAxleSyncTests.cs:225). Slot zwolniony. 11 wygenerowanych .meta poza commitem.
+Dalej: git diff --check 14bedd13a HEAD
