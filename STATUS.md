@@ -8082,3 +8082,4 @@ G34 pierwsza kompilacja 3x CS0118 w TrafficSnapshotTests, alias PassVehicle. Dal
 EditMode 2609 PASS, 189 pominiętych, FAIL cienie naczepy. Dalej: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -Tier High -BuildTarget Win64 -Lighting clear
 DrivingLab przed: 118 PNG, brak kabiny. Dalej: Unity -executeMethod Game.Editor.Setup.TruckAssetBuilder.BuildBatch
 TruckAssetBuilder zakończony kodem 0. Dalej: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -Tier High -BuildTarget Win64 -Lighting clear
+DrivingLab po regeneracji z kabiną i naczepą w obu pogodach. Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
