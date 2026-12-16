@@ -8051,3 +8051,6 @@ Następnie lider w zbiorczym odbiorze D107 po zajęciu slotu uruchamia `pwsh scr
 ## codex-odbior-g32-g33-s25
 Baza 8d1d2d65b, zakres D107 G32–33 i traffic-20.
 Następnie po PHONE_RUN i heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+EditMode 2509 PASS, 1 FAIL TrailerAxleSync, 189 pominiętych. Kompilacja OK.
+Następnie: git merge main
