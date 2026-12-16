@@ -7976,3 +7976,7 @@ Następnie → cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wg
 
 S28 • Raport i 15 kart skopiowane do artifacts lidera, zgodność SHA-256. Testy GIS 77/77. Bez Unity i zmian kodu.
 Następnie → Get-ChildItem artifacts/codex-game-backlog28-s25/zadania/*.md
+
+### podlaskie-103-076 • ADR 0607
+Karta 221, źródła zarejestrowane. Cache prep4 niedostępny, derived jest junction. Odtworzenie prywatnej kopii wg manifestów po WFS.
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' artifacts/tile-podlaskie-103-076-s25/input.py
