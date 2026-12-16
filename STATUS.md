@@ -7941,3 +7941,7 @@ Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game
 ## podlaskie-098-078 · ADR 0590 · Brak cache prep4 pod podaną ścieżką. Odtworzenie z manifestów WFS w prywatnym katalogu.
 Następnie 
     pwsh scripts/stage-podlasie.ps1 -Region podlaskie-098-078 -DetachDerived -CacheRoot artifacts/podlaskie-098-078-input
+
+## podlaskie-098-078 · ADR 0590 · WFS 8/8, staging 12/12 SHA, prywatne wejścia
+Następnie 
+    cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-098-078
