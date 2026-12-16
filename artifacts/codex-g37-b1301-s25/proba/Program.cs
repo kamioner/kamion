@@ -18,4 +18,11 @@ static void Check(int start, decimal opening, decimal[] changes, decimal reserve
     if (reverse) Array.Reverse(days);
     var closes = string.Join(", ", days.Select(d => $"{d.SimulationDay}={d.CalculatedClosingPln}"));
     Console.WriteLine($"start={start} otwarcie={opening} zmiany=[{string.Join(", ", changes)}] rezerwa={reserve} zamknięcia [dzień=PLN] [{closes}]");
+    var before = days.ToArray();
+    var ids = days.SelectMany(d => d.EventIds).ToArray();
+    var result = ShiftReserveFloor.Calculate(days, reserve);
+    if (result != (expected, day) || !days.SequenceEqual(before) ||
+        !ids.SequenceEqual(days.SelectMany(d => d.EventIds)))
+        throw new Exception($"FAIL {result}, expected ({expected}, {day}) or input changed");
+    Console.WriteLine($"PASS niedobór={result.MaxShortfallPln} dzień={result.FirstSimulationDay?.ToString() ?? "brak"} bez mutacji");
 }

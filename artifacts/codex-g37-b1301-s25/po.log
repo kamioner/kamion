@@ -1,0 +1,11 @@
+WORKING_VALUE PLN
+start=1 otwarcie=60 zmiany=[0, -30, 0] rezerwa=50 zamknięcia [dzień=PLN] [1=60, 2=30, 3=30]
+PASS niedobór=20 dzień=2 bez mutacji
+start=1 otwarcie=0 zmiany=[50] rezerwa=50 zamknięcia [dzień=PLN] [1=50]
+PASS niedobór=0 dzień=brak bez mutacji
+start=1 otwarcie=0 zmiany=[] rezerwa=50 zamknięcia [dzień=PLN] []
+PASS niedobór=0 dzień=brak bez mutacji
+start=7 otwarcie=0 zmiany=[-0,01, 0] rezerwa=50,02 zamknięcia [dzień=PLN] [8=-0,01, 7=-0,01]
+PASS niedobór=50,03 dzień=8 bez mutacji
+start=0 otwarcie=40 zmiany=[0] rezerwa=50 zamknięcia [dzień=PLN] [0=40]
+PASS niedobór=10 dzień=0 bez mutacji
