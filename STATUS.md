@@ -7982,3 +7982,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/Traffic/TrafficPlayer.cs
 
 AI-17 — TrafficContact i próba prostej w lokalnej scenie fizyki, seed 117.
 Następnie po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+AI-17 PASS seed 117, zdarzenia 1 → 2, Traffic 48/48. PlayMode 642/721, 33 failed poza Traffic, 3 inconclusive, 43 skipped. Heavy zwolniony.
+Następnie: Get-Content artifacts/codex-traffic-17-s25/WYNIKI.md
