@@ -7989,3 +7989,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 podlaskie-094-077 · ADR 0603, orto 8192² pełne, 6 domów i 12 gospodarczych BDOT + 2 OSM. Kolejka heavy.
 Po przydziale: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-094-077-s25/artifacts/tile-podlaskie-094-077-s25/stage/tools/worldgen/roads/build_world.py' --region podlaskie-094-077 --check-route
+
+podlaskie-094-077 · heavy zwolniony, obie trasy OK, 1115 pkt, 0 koliderów, 2 próbki bez powierzchni. Szew 215 ΔXY/Z 0.
+Następnie: Get-ChildItem 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-094-077-s25/artifacts/tile-podlaskie-094-077-s25/stage/Data/raw/derived/podlaskie-094-077/world' -Filter '*.glb'
