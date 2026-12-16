@@ -7985,3 +7985,6 @@ Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' t
 
 tile-podlaskie-076-101-s25 • Region offline zbudowany
 Dalej — Get-Content Data/Regions/podlaskie-076-101/region.yaml
+
+tile-podlaskie-076-101-s25 • DK64 trasa, punkty QA i weryfikacja grafu
+Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-076-101 --context --refresh-restrictions
