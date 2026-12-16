@@ -8033,3 +8033,6 @@ Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaski
 
 ## tile-podlaskie-070-091-s25 — trasa W-E i punkty QA
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-070-091 --context --refresh-restrictions
+
+## tile-podlaskie-070-091-s25 — świat i eksport 1025 punktów
+Następnie cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-070-091 --out C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-070-091-s25/route_obstacles.json
