@@ -7945,3 +7945,5 @@ WFS 8/8, staging 12/12 SHA. Odpięto derived, prywatne osm i gugik.
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-111-116
 Ingest wskazał offline-index. Po dołączeniu Data/Overrides build_region OK, prywatny staging artifacts/podlaskie-111-116/cache.
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' artifacts/podlaskie-111-116/cache/tools/worldgen/roads/build_world.py --region podlaskie-111-116 --check-route
+Trasa DK19–łącznica–S19 i kamery. Pierwsze check i reverse zatrzymane przed kontrolą przez brak lod_policy.json, dołączono art-source/world.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-111-116-s25
