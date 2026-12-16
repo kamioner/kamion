@@ -7889,3 +7889,6 @@ Następny krok lidera — Get-Content artifacts/codex-game-triage28-s25/zadania/
 
 B-807 · Wave16 testuje oddzielnie restart, stację i raport. Dodano trzy próby na jednej stacji.
 Następny krok po PHONE_RUN i slocie heavy — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Wave28B807Tests
+
+B-807 · przed poprawką 1/3 PASS. Druga doba 12 PLN zamiast 16 lub 0. XML przed.xml, slot zwolniony.
+Następny krok — Get-Content game/Assets/_Project/Gameplay/FuelLedger.cs
