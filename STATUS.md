@@ -7941,3 +7941,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 podlaskie-109-099 • ADR 0554, 7 przecięć, przystanek 10903504380, brama poza polem
 Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-109-099-s25/slot.log -Tail 1
+
+podlaskie-109-099 • Kontrola trasy DK65
+Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-109-099 --context --refresh-restrictions
