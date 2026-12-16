@@ -8044,3 +8044,7 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
 ## tile-podlaskie-079-087-s25 ADR 0627
 Oba kierunki 2052B połączone, eksport S-N 1090 punktów.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-079-087-s25
+
+## tile-podlaskie-079-087-s25 ADR 0627
+ADR 0627 i kontrola sześciu relacji zakazów w obu kierunkach.
+Następny krok: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-079-087-s25/world.log' -Tail 10
