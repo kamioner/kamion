@@ -87,3 +87,41 @@ def test_unresolved_clearance_is_reported():
     result = adjust(original, clearance)
     assert result["clearance"]["unresolved"] == "building"
     assert result["pos"] == original["pos"]
+
+
+def test_authored_deck_eye_and_underpass():
+    import pytest
+    from roads.control_camera_clearance import place_camera
+    from roads.profile import Heightfield
+
+    hf = Heightfield(np.zeros((3, 3)), [0, 0, 2, 2], [0, 0])
+    entry = dict(id="deck", pos_en=[0.5, 0.5], heading_deg=0, note="", eye_m=1.6)
+    deck = np.array([[0, 0, 4], [2, 0, 6], [0, 2, 8]])
+    meshes = [(deck - [0, 0, dz], np.array([[0, 1, 2]])) for dz in (0, 4)]
+    assert place_camera(entry, hf, meshes)["pos"][2] == 1.6
+    entry["surface"] = "top_road"
+    camera = place_camera(entry, hf, meshes)
+    assert camera["pos"] == [0.5, 0.5, 7.1]
+    assert camera["look_at"] == [0.5, 100.5, 7.1]
+    with pytest.raises(ValueError, match="No road"):
+        place_camera(entry, hf, [])
+
+
+def test_siemiatycze_place_coordinates_are_local():
+    import json
+    from pathlib import Path
+    import yaml
+
+    root = Path(__file__).resolve().parents[2] / "Data/Regions/podlaskie-093-058"
+    region = yaml.safe_load((root / "region.yaml").read_text(encoding="utf-8"))
+    origin = np.array([region["origin"][k] for k in ("x", "y")])
+    bbox = region["bbox"]
+    cameras = json.loads((root / "control_cameras_place.authored.json").read_text(encoding="utf-8"))
+    checks = json.loads((root / "junction_checks.authored.json").read_text(encoding="utf-8"))
+    points = {c["id"]: origin + c["pos_en"] for c in cameras["cameras"]}
+    assert len(points) == 8
+    for x, y in points.values():
+        assert bbox["xmin"] <= x <= bbox["xmax"] and bbox["ymin"] <= y <= bbox["ymax"]
+    for check in checks["junctions"]:
+        delta = points[check["id"]] - check["center_2180"]
+        assert np.max(np.abs(delta)) <= check["size_m"] / 2

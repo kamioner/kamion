@@ -720,15 +720,10 @@ def cameras_generic(region_id, w):
     pl_f = pipeline.REGIONS / region_id / "control_cameras_place.authored.json"
     if pl_f.exists():
         for e in json.loads(pl_f.read_text(encoding="utf-8"))["cameras"]:
-            p = np.array(e["pos_en"], dtype=float)
-            hd = math.radians(float(e["heading_deg"]))
-            d = np.array([math.sin(hd), math.cos(hd)])
-            eye = float(w.hf.sample(np.array([p[0]]), np.array([p[1]]))[0]) + float(e.get("eye_m", 1.7))
-            tgt = p + 100.0 * d
-            zt = eye + 100.0 * math.tan(math.radians(float(e.get("pitch_deg", 0.0))))
-            cams.append({"id": e["id"], "type": "persp", "fov_deg": float(e.get("fov_deg", 60.0)),
-                         "pos": [r(p[0]), r(p[1]), r(eye)], "look_at": [r(tgt[0]), r(tgt[1]), r(zt)],
-                         "note": f"place camera: {e['note']}"})
+            from roads.control_camera_clearance import place_camera
+
+            collision = ((part.V, part.T) for part in w.buf.parts if part.layer == "collision")
+            cams.append(place_camera(e, w.hf, collision))
     bb = w.region["bbox"]
     cx = (bb["xmin"] + bb["xmax"]) / 2 - w.origin[0]
     cy = (bb["ymin"] + bb["ymax"]) / 2 - w.origin[1]
