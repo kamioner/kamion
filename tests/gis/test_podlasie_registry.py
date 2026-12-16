@@ -97,3 +97,20 @@ def test_podlasie_cards_81_160():
         assert tile.bbox == tuple(map(int, row["bbox"].split()))
         assert tile.origin == (tile.bbox[0] + 1024, tile.bbox[1] + 1024)
         assert tile.powiaty == tuple(row["powiat"].split()) + additional.get(card, ())
+
+
+def test_podlasie_cards_161_260():
+    import csv
+    from pathlib import Path
+
+    plan = Path(__file__).parents[2] / "Data/Plans/podlasie-s25/cards161-260.csv"
+    with plan.open(encoding="utf-8-sig") as stream:
+        rows = list(csv.DictReader(stream))
+    assert len({r["id"] for r in rows}) == len(rows) == 100
+    additional = {252: ("2805", "2004")}
+    for card, row in enumerate(rows, 161):
+        tile = REGIONS[row["id"]]
+        assert int(row["card"]) == card and tile.status.endswith(f"karta {card})")
+        assert tile.bbox == tuple(map(int, row["bbox"].split()))
+        assert tile.origin == (tile.bbox[0] + 1024, tile.bbox[1] + 1024)
+        assert tile.powiaty == additional.get(card, tuple(row["powiat"].split()))
