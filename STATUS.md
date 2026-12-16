@@ -7984,3 +7984,7 @@ Dalej: $rid='podlaskie-123-099'; Set-Location artifacts/tile-podlaskie-123-099-s
 ### podlaskie-123-099 ADR 0596
 Eksport 845 punktów. QA stats zgłosił max pustej kolekcji.
 Dalej: $rid='podlaskie-123-099'; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+### podlaskie-123-099 ADR 0596
+W zgodny, 75 passed i 2 skipped. Magazyn 254 pliki INCOMPLETE_FAR_FIELD. ADR 0596.
+Dalej: $rid='podlaskie-123-099'; Get-Content artifacts/tile-podlaskie-123-099-s25/WYNIKI.md
