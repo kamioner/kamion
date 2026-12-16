@@ -7934,3 +7934,5 @@ podlaskie-105-098 ADR 0549 — Ingest wskazał zatwierdzony indeks offline. Dale
 podlaskie-105-098 ADR 0549 — Region offline OK. Dalej `Get-Content Data/Regions/podlaskie-105-098/roads.graph.json`
 
 podlaskie-105-098 ADR 0549 — DK65 W-N i N-W check-route OK. Dalej `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-105-098 --context --refresh-restrictions`
+
+podlaskie-105-098 ADR 0549 — Budowa i eksport DK65. Dalej `wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
