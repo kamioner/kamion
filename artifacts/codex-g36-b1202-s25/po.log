@@ -1,0 +1,10 @@
+WORKING_VALUE day=4 opening=10 PLN changes=[10,-12,22] closes=[20,8,30]
+PASS PLN, peak, opening, trough = (12, 4, False, 5)
+WORKING_VALUE day=4 opening=10 PLN changes=[1,2] closes=[11,13]
+PASS PLN, peak, opening, trough = (0, , False, )
+WORKING_VALUE day=4 opening=10 PLN changes=[-12.25,12.25,-12.25] closes=[-2.25,10.00,-2.25]
+PASS PLN, peak, opening, trough = (12.25, 4, True, 4)
+WORKING_VALUE day=4 opening=10 PLN changes=[0] closes=[10]
+PASS PLN, peak, opening, trough = (0, , False, )
+WORKING_VALUE day=4 opening=10 PLN changes=[] closes=[]
+PASS PLN, peak, opening, trough = (0, , False, )
