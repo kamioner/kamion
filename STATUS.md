@@ -7941,3 +7941,6 @@ Dopasowano kamery do osi OSM. Następnie `wgpy.cmd tools/worldgen/roads/build_wo
 
 ### podlaskie-110-099 • ADR 0555
 Świat i eksport 246 punktów, testy 75 OK i 2 pominięte. Następnie `wgpy.cmd tools/worldgen/qa/route_obstacles.py --region podlaskie-110-099`.
+
+### podlaskie-110-099 • ADR 0555
+ADR 0555, zachodni szew i QA GIS, do kontroli limit HGV. Następnie `Get-FileHash C:\Users\matma\Documents\Claude\kamion\artifacts/produkty-podlasie/podlaskie-110-099/manifest.json`.
