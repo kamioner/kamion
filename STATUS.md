@@ -7998,3 +7998,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-10
 
 podlaskie-104-076 • ADR 0608, W i S bez FAIL, budżety 75 zaliczonych i 2 pominięte
 Dalej: & C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-104-076-s25/pack.py
+
+podlaskie-104-076 • Magazyn F 276 plików 449823255 B, SHA zgodne. Odbiór Win64 oczekuje
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-104-076-s25/WYNIKI.md
