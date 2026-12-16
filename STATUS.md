@@ -7994,3 +7994,6 @@ Następnie `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 
 podlaskie-095-077 • ADR 0601, sześć dróg na W i E bez różnic, testy 75 OK i 2 pominięte
 Następnie `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'artifacts/tile-podlaskie-095-077-s25/audit.py' 'C:\Users\matma\Documents\Claude\kamion\artifacts/produkty-podlasie/podlaskie-096-077'`
+
+podlaskie-095-077 • Magazyn 261 plików z SHA, raport WYNIKI.md, player czeka na uzgodnienie
+Następnie `pwsh scripts/unity-slot.ps1 -Status -Pool heavy -Owner tile-podlaskie-095-077-s25`
