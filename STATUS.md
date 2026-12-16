@@ -7955,3 +7955,6 @@ Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.c
 
 ## tile-podlaskie-079-102-s25 • QA GIS, kontrola szwów OSM i kopia SHA w magazynie
 Następnie Get-FileHash C:\Users\matma\Documents\Claude\kamion/artifacts/produkty-podlasie/podlaskie-079-102/manifest.json
+
+## tile-podlaskie-079-102-s25 • raport WYNIKI.md, po eksporcie 75 OK 2 skip, odbiór Win64 oczekuje
+Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-079-102,podlaskie-079-101 --json C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-079-102-s25/seam-S.json --md C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-079-102-s25/seam-S.md
