@@ -5,9 +5,10 @@
   </PropertyGroup>
   <Target Name="CopySources" BeforeTargets="CoreCompile">
     <ItemGroup>
-      <SourceFile Include="../../../game/Assets/_Project/Gameplay/DeliveryLedger.cs" />
+      <SourceFile Include="../../../game/Assets/_Project/Gameplay/DeliveryLedger.cs;../../../game/Assets/_Project/Gameplay/PendingByRoute.cs" />
       <Compile Include="@(SourceFile->'$(IntermediateOutputPath)%(Filename).cs')" />
     </ItemGroup>
     <Copy SourceFiles="@(SourceFile)" DestinationFolder="$(IntermediateOutputPath)" />
   </Target>
 </Project>
+
