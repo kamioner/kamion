@@ -7940,3 +7940,6 @@ Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game
 
 ### tile-podlaskie-077-101-s25 — ADR 0594, prywatny staging 18/18 SHA
 Następnie wgpy.cmd tools/worldgen/ingest.py --region podlaskie-077-101
+
+### tile-podlaskie-077-101-s25 — build_region z indeksem offline
+Następnie wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-077-101 --check-route
