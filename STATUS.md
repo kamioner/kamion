@@ -7873,8 +7873,24 @@ Następny krok lidera — `Get-Content artifacts/codex-game-triage27-s25/zadania
 0467 · 128 GLB zgodnych rozmiarem, SHA rastrów OK. Konflikt E 238234228/85522888 pozostaje. Dalej — & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 0467 · ADR i C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-064-099-s25/WYNIKI.md gotowe. Po merge 75 passed, 2 skipped. Przed Win64 z kartą 81 sprawdzić konflikt E — & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-064-099
 
+## codex-game-backlog27-s25 · rozpoznanie
+Baza d5ae0a9a7. Sprawdzono P1 Maczki, D102/103/105, zakres UI-01–18 i stan klas streamingu.
+Następny krok — porównać zakresy poleceniem `rg '^\| B-' docs/owner/BACKLOG-S2[12].md --glob '*.md'` (w PowerShell użyj Get-ChildItem docs/owner/BACKLOG-S2[12].md | Select-String '^\| B-').
+S27 · 46 pozycji B-801–846, porównanie z 253 ID S21 i 45 ID S22. Do fali 18 wybrano pierwsze 15.
+Następny krok — `Get-Content docs/owner/BACKLOG-S27.md | Select-String '^\| B-8' | Select-Object -First 15` i przygotowanie kart.
+S27 · przygotowano 15 kart B-801–815 w formacie fali 13. Następny krok
+`cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+S27 · 77 testów GIS PASS, 15 kart i raport skopiowane wraz z backlogiem do katalogu lidera. Bez Unity i zmian gry.
+Następny krok lidera — `Get-Content artifacts/codex-game-backlog27-s25/zadania/B-802.md`.
+S27 · fala 28 · 10 kart B-801–808, 813 i 815 z osobnymi testami. Audio w PlayMode.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+S27 · fala 28 · 40/40 różnych ścieżek, 77 testów GIS PASS w 105,40 s. WYNIKI.md zawiera kolejność i granice kontroli.
+Następny krok lidera — Get-Content artifacts/codex-game-triage28-s25/zadania/b802.md
+
 G24–27 Win64 — HEAD = main d5ae0a9a7, świeży projekt. Zakres lidera 16.12.
 Dalej po PHONE_RUN i heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 G24–27 — 54 karty na d5ae0a9a7. GIS 94 PASS, B715/B729/B730 exit 0, 24 GLB zgodne z metadanymi. Trwa oczekiwanie na heavy.
 Dalej po PHONE_RUN: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+G24–27 — heavy zajęty, main 0e706ef32, siedem kolejnych kart.
+Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64

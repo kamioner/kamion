@@ -1,0 +1,35 @@
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+public static class Build
+{
+    public static void Run()
+    {
+        var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
+        var p = new GameObject("Probe").AddComponent<TileLab.TileProbe>();
+        p.ground = AssetDatabase.GetBuiltinExtraResource<Material>("Default-Material.mat");
+        p.wall = new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/Ground.shader"));
+        AssetDatabase.CreateAsset(p.wall,"Assets/Ground.mat");
+        p.sky = new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/Sky.shader"));
+        p.clouds = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/T_ClearClouds.png");
+        AssetDatabase.CreateAsset(p.sky,"Assets/Sky.mat");
+        p.foliage = new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/Vegetation.shader")) { enableInstancing=true };
+        AssetDatabase.CreateAsset(p.foliage,"Assets/Foliage.mat");
+        p.wall.SetTexture("_Grass",AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Grass.png"));
+        p.asphalt=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Asphalt.jpg");
+        p.gravelMap=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Gravel.jpg");
+        p.atlases = Directory.GetFiles("Assets","impostor_tree_*.png")
+            .OrderBy(x=>x,StringComparer.Ordinal)
+            .Select(x=>AssetDatabase.LoadAssetAtPath<Texture2D>(x.Replace('\\','/'))).ToArray();
+        if (p.atlases.Length==0 || !p.foliage) throw new Exception("Missing vegetation");
+        EditorSceneManager.SaveScene(scene,"Assets/Diagnostic.unity");
+        var report = BuildPipeline.BuildPlayer(new[]{"Assets/Diagnostic.unity"},
+            "out/Diagnostic.exe",BuildTarget.StandaloneWindows64,BuildOptions.None);
+        if (report.summary.result!=UnityEditor.Build.Reporting.BuildResult.Succeeded)
+            throw new Exception("Build failed");
+    }
+}
