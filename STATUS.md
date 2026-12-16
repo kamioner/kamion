@@ -8053,3 +8053,4 @@ Następnie sprawdź ścieżki poleceniem `Select-String '^- ' artifacts/codex-ga
 G34 · 68 unikalnych ścieżek, 0 trafień w 85 kartach, GIS 77/77. Raport i kolejność w WYNIKI.md.
 Następnie lider otwiera indeks poleceniem `Get-Content artifacts/codex-game-triage34-s25/WYNIKI.md -Encoding utf8` i zleca karty zgodnie z D107.
 B-1021 | c2c25c0f3 zawiera 8d1d2d65b. Symulacja indeksu 0/6. Dalej po dodaniu modelu: dotnet run --project artifacts/g34-b1021-s25/proba
+B-1021 | Model 6/6 i powrót. Dalej: Get-Content game/Assets/_Project/Tests/EditMode/B923Tests.cs
