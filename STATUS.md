@@ -7929,3 +7929,6 @@ Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/
 
 podlaskie-116-098 | ADR 0565, prywatny staging 12 SHA-256
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-116-098
+
+podlaskie-116-098 | build_region offline OK, NMT 2025
+Dalej: Get-Content Data/Regions/podlaskie-116-098/roads.graph.json -First 30
