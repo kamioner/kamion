@@ -7882,3 +7882,5 @@ S27 · przygotowano 15 kart B-801–815 w formacie fali 13. Następny krok
 `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 S27 · 77 testów GIS PASS, 15 kart i raport skopiowane wraz z backlogiem do katalogu lidera. Bez Unity i zmian gry.
 Następny krok lidera — `Get-Content artifacts/codex-game-backlog27-s25/zadania/B-802.md`.
+S27 · fala 28 · 10 kart B-801–808, 813 i 815 z osobnymi testami. Audio w PlayMode.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
