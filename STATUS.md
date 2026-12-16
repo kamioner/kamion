@@ -7980,3 +7980,4 @@ ADR 0606 podlaskie-093-077 WFS i staging SHA OK. Dalej wgpy.cmd tools/worldgen/i
 ADR 0606 podlaskie-093-077 Ingest wskazuje indeks offline. Dalej wgpy.cmd tools/worldgen/build_region.py --region podlaskie-093-077 --offline-index
 ADR 0606 podlaskie-093-077 Region offline OK. Dalej Get-Content Data/Regions/podlaskie-093-077/roads.graph.json
 ADR 0606 podlaskie-093-077 DK66 W-E i QA. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-093-077-s25
+0606 orto i OSM sprawdzone, 75 passed 2 skipped. Dalej po slocie wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-093-077 --check-route
