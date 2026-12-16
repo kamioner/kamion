@@ -7947,3 +7947,5 @@ tile-podlaskie-117-098-s25 ADR 0568 — Region 288 węzłów 306 krawędzi 928 b
 tile-podlaskie-117-098-s25 ADR 0568 — DK65 W-E 12 węzłów E-W 11 OK. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-117-098-s25
 
 tile-podlaskie-117-098-s25 ADR 0568 — Świat i eksport OK 75 testów 2 pominięte. Dalej Get-Content artifacts/tile-podlaskie-117-098-s25/route_obstacles.json
+
+tile-podlaskie-117-098-s25 ADR 0568 — ADR i magazyn 260 plików SHA OK. Dalej Get-Content artifacts/tile-podlaskie-117-098-s25/WYNIKI.md
