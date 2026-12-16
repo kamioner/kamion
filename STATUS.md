@@ -7982,3 +7982,6 @@ Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' '
 
 tile-podlaskie-076-101-s25 • WFS 8/8, staging 12 SHA, prywatne katalogi
 Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-076-101
+
+tile-podlaskie-076-101-s25 • Region offline zbudowany
+Dalej — Get-Content Data/Regions/podlaskie-076-101/region.yaml
