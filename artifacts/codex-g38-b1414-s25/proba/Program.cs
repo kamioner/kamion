@@ -21,3 +21,27 @@ void Check(string name, IEnumerable<string> actual, params string[] expected)
 }
 Check("Find", index.Find("D","B"), "P","p","?","P");
 Check("Empty", index.Find("D","C"));
+var original = cargo.ToArray();
+var result = BackhaulCargoFilter.Find(index,"D","B",cargo,Feature.Pallets);
+Check("Compatible",result.Compatible,"P");
+Check("Incompatible",result.Incompatible,"p");
+Check("Unknown",result.Unknown,"?");
+var empty = BackhaulCargoFilter.Find(index,"D","C",cargo,Feature.Pallets);
+Check("Empty groups",empty.Compatible.Concat(empty.Incompatible).Concat(empty.Unknown));
+Check("No trailer data",BackhaulCargoFilter.Find(index,"D","B",cargo,null).Unknown,"P","p","?");
+Check("Unchanged",index.Find("D","B"),"P","p","?","P");
+if (!cargo.SequenceEqual(original)) throw new Exception("Cargo changed");
+var mixed = new Dictionary<string,Feature?>(StringComparer.OrdinalIgnoreCase) {
+    ["P"]=Feature.Pallets, ["Z"]=Feature.None
+};
+foreach (int seconds in new[] {86399, 86401})
+{
+    var snapshot = new BackhaulIndex(new[] {
+        ("Z","D","B",true), ("p","D","B",true), ("P","D","B",seconds >= 86400), ("Z","D","B",true)
+    });
+    var groups = BackhaulCargoFilter.Find(snapshot,"D","B",mixed,Feature.Pallets);
+    Check(seconds+" compatible",groups.Compatible,seconds < 86400 ? new[]{"Z"} : new[]{"Z","P"});
+    Check(seconds+" unknown",groups.Unknown,"p");
+    Check(seconds+" incompatible",groups.Incompatible);
+}
+Console.WriteLine("PASS");

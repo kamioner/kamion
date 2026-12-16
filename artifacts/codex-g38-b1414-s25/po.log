@@ -1,0 +1,17 @@
+WORKING_VALUE D->B Pallets: (P, D, B, True) (p, D, B, True) (?, D, B, True) (X, D, B, False) (P, D, B, True) (R, B, D, True)
+Cargo: [p, LooseBulk] [P, Pallets] [X, Pallets]
+Find=[P,p,?,P]
+Empty=[]
+Compatible=[P]
+Incompatible=[p]
+Unknown=[?]
+Empty groups=[]
+No trailer data=[P,p,?]
+Unchanged=[P,p,?,P]
+86399 compatible=[Z]
+86399 unknown=[p]
+86399 incompatible=[]
+86401 compatible=[Z,P]
+86401 unknown=[p]
+86401 incompatible=[]
+PASS
