@@ -7994,3 +7994,5 @@ ADR 0616 podlaskie-109-115 — Staging prywatny 12 SHA OK. Dalej wgpy.cmd tools/
 ADR 0616 podlaskie-109-115 — build_region offline OK 17 krawędzi 73 budynki. Dalej Get-Content Data/Regions/podlaskie-109-115/roads.graph.json
 
 ADR 0616 podlaskie-109-115 — Trasa kontrolna E, punkty QA. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-109-115 --context --refresh-restrictions
+
+ADR 0616 podlaskie-109-115 — Świat i eksport, logi world i export. Dalej wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-109-115
