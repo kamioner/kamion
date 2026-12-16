@@ -8028,3 +8028,5 @@ Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -Cache
 - tile-podlaskie-094-061-s25 — ADR 0642, staging 8/8 SHA, cache prep4 odtworzony. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-094-061 (w artifacts/tile-podlaskie-094-061-s25/cache)
 
 - tile-podlaskie-094-061-s25 — offline-index, 46 węzłów, 45 krawędzi, 429 budynków. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-094-061 --check-route
+
+- tile-podlaskie-094-061-s25 — punkty QA DW693 i drogi zachodniej, uzupełniono art-source stagingu. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-094-061-s25
