@@ -7984,3 +7984,7 @@ Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/
 ## podlaskie-103-077 ADR 0599
 Ingest potwierdził indeks offline
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-103-077 --offline-index
+
+## podlaskie-103-077 ADR 0599
+Region 55 węzłów, 54 krawędzie, 191 budynków
+Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-103-077
