@@ -7917,3 +7917,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/MidnightSettlement.cs
 
 B-827: adapter zakupu, test porównuje kopię zapisu i jazdę ciągłą o 07 i 00, po dwa odczyty.
 Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g29-b827-s25
+
+B-827: 2/2, GIS 77/77. EditMode 2418 OK, 189 pominiętych, 1 błąd naczepy poza kartą. Slot zwolniony.
+Dalej: Get-Content artifacts/g29-b827-s25/WYNIKI.md
