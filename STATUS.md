@@ -7941,3 +7941,5 @@ Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game
 tile-podlaskie-079-101-s25 ADR 0580 WFS i staging SHA OK. Następnie & C:/Users/matma/Documents/Claude/kamion/artifacts/../scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-079-101
 
 tile-podlaskie-079-101-s25 ADR 0580 build_region offline OK. Następnie Get-Content Data/Regions/podlaskie-079-101/roads.graph.json
+
+tile-podlaskie-079-101-s25 ADR 0580 DK64 N-E i kamery. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-079-101-s25

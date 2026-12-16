@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0580, OSM axis, optics WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "north_0580",
+      "pos_en": [
+        162.41,
+        1016.79
+      ],
+      "heading_deg": 100.38,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": -1,
+      "note": "DK64 QA ADR 0580"
+    },
+    {
+      "id": "axis1_0580",
+      "pos_en": [
+        423.36,
+        969.01
+      ],
+      "heading_deg": 100.38,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": -1,
+      "note": "DK64 QA ADR 0580"
+    },
+    {
+      "id": "axis2_0580",
+      "pos_en": [
+        723.67,
+        914.09
+      ],
+      "heading_deg": 100.34,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": -1,
+      "note": "DK64 QA ADR 0580"
+    },
+    {
+      "id": "east_0580",
+      "pos_en": [
+        984.65,
+        866.48
+      ],
+      "heading_deg": 280.34,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": -1,
+      "note": "DK64 QA ADR 0580"
+    }
+  ]
+}
