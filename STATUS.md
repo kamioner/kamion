@@ -7940,3 +7940,6 @@ Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game
 
 podlaskie-081-101 • ADR 0572, prywatny staging 12 SHA OK, odtworzono 8 rastrów z indeksu WFS
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-081-101
+
+podlaskie-081-101 • build_region offline OK 104,69 s, ingest wskazał indeks offline
+Następnie Get-Content Data/Regions/podlaskie-081-101/roads.graph.json
