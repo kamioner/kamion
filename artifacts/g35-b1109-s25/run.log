@@ -1,0 +1,10 @@
+WORKING_VALUE: 100+0 km, 20 l/100 km, 5 PLN/l, opening 1/A=300 1/B=300 (payments PLN)
+selected=A after=B(350/250) A(300/200) base index=1 opening=200 state=Compared delta=0
+selected=B after=B(350/250) A(300/200) base index=0 opening=200 state=Compared delta=50
+selected=A after=B(350/250) base index=-1 opening=200 state=VariantUnavailable delta=null
+selected=A after=B(350/250) A(300/?) base index=1 opening=200 state=MissingEstimate delta=null
+selected=A after=B(350/250) A(275/175) base index=1 opening=200 state=Compared delta=-25
+selected=A after=A(300/200) A(300/200) base index=-1 opening=200 state=VariantUnavailable delta=null
+selected=A after=A(300/200) base index=-1 opening=200 state=VariantUnavailable delta=null
+selected=A after=A(300/200) base index=0 opening=? state=MissingEstimate delta=null
+PASS

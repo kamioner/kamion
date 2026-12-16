@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <UseSharedCompilation>false</UseSharedCompilation>
+  </PropertyGroup>
+  <Target Name="CopyGameplay" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <SourceName Include="PreviewMarginDelta;OfferPreviewReturn;OfferMargin;FuelQuote;RefuelVolume" />
+    </ItemGroup>
+    <Copy SourceFiles="@(SourceName->'../../../game/Assets/_Project/Gameplay/%(Identity).cs')"
+          DestinationFolder="$(IntermediateOutputPath)gameplay">
+      <Output TaskParameter="CopiedFiles" ItemName="Compile" />
+    </Copy>
+  </Target>
+</Project>
