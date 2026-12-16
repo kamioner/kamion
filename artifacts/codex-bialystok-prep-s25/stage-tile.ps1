@@ -53,6 +53,17 @@ function Read-Manifest([string]$Id) {
     if ($Id -notmatch '^[a-z0-9-]+$') { throw "Nieprawidłowy ID manifestu $Id" }
     Get-Content -LiteralPath (Join-Path $catalog "$Id.json") -Raw | ConvertFrom-Json
 }
+function Assert-ManifestId($manifest, [string]$expectedId) {
+    $actualId = $null
+    if ($null -ne $manifest -and $manifest.PSObject.Properties['id']) {
+        $actualId = $manifest.id
+    }
+    if ($actualId -isnot [string] -or $actualId -cne $expectedId) {
+        if ($null -eq $actualId) { $actualId = '<brak>' }
+        elseif ($actualId -isnot [string]) { $actualId = ConvertTo-Json -InputObject $actualId -Compress }
+        throw "$($Region): oczekiwano id=$expectedId, odczytano id=$actualId"
+    }
+}
 function Test-Record($Record, [string]$Path) {
     (Test-Path -LiteralPath $Path -PathType Leaf) -and
         (Get-Item -LiteralPath $Path).Length -eq [long]$Record.size_bytes -and
@@ -179,15 +190,7 @@ $records = @(
     foreach ($package in $packages) {
         $expectedId = "gugik-$($package.paczka)-$($package.teryt)"
         $manifest = Read-Manifest $expectedId
-        $actualId = $null
-        if ($null -ne $manifest -and $manifest.PSObject.Properties['id']) {
-            $actualId = $manifest.id
-        }
-        if ($actualId -isnot [string] -or $actualId -cne $expectedId) {
-            if ($null -eq $actualId) { $actualId = '<brak>' }
-            elseif ($actualId -isnot [string]) { $actualId = ConvertTo-Json -InputObject $actualId -Compress }
-            throw "$($Region): oczekiwano id=$expectedId, odczytano id=$actualId"
-        }
+        Assert-ManifestId $manifest $expectedId
         $files = $manifest.files
         if (!$files) { throw "Pusta paczka $($package.paczka) $($package.teryt)." }
         $files
@@ -197,6 +200,7 @@ $records = @(
         $pin = (Get-Content -LiteralPath $authored -Raw | ConvertFrom-Json -AsHashtable)['pins']
         if ($pin -and $pin['nmt_fallback_manifest']) {
             $fallback = Read-Manifest $pin['nmt_fallback_manifest']
+            Assert-ManifestId $fallback $pin['nmt_fallback_manifest']
             $actualRegion = $null
             if ($null -ne $fallback -and $fallback.PSObject.Properties['region']) {
                 $actualRegion = $fallback.region

@@ -39,7 +39,7 @@ def seams(plan):
         graph = ROOT / "Data/Regions" / rid / "roads.graph.json"
         if graph.is_file() and graph.stat().st_size:
             try:
-                data = json.loads(graph.read_text(encoding="utf-8"))
+                data = load_unique_json(graph)
             except ValueError as error:
                 raise ValueError(f"{rid}: invalid JSON in {graph}: {error}") from error
             if not isinstance(data, dict) or not all(
@@ -63,7 +63,7 @@ def export_csv(plan, output):
         writer.writerows(rows)
 
 
-def export_plan(path, output):
+def load_unique_json(path):
     def unique_keys(pairs):
         obj = {}
         for key, value in pairs:
@@ -72,8 +72,11 @@ def export_plan(path, output):
             obj[key] = value
         return obj
 
-    plan = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
-    export_csv(plan, output)
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
+
+
+def export_plan(path, output):
+    export_csv(load_unique_json(path), output)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m13 pauza">
+        <ui:Label class="title" text="Pauza" />
+        <ui:Label class="caption" text="Aktywny kurs" />
+        <ui:Label name="data-aktywny-kurs" enable-rich-text="false" />
+        <ui:Button name="action-wznow" text="Wznów jazdę" class="primary" />
+        <ui:Button name="action-opcje" text="Opcje" />
+        <ui:Button name="action-zapisz" text="Zapisz grę" />
+    </ui:VisualElement>
+</ui:UXML>
