@@ -50,6 +50,9 @@ namespace Game.Tests
                 var offers = new OfferAcceptance(new DeliveryLedger("unused"), 0m);
                 typeof(NavStreamFollower).GetProperty("Offers").SetValue(follower, offers);
                 var id = new Guid("82248243-966e-491a-9b43-e5ffbe95a715");
+                var gate = new CompanyDirectory.Gate("S8", "customer", "dock", null, 2500, 1000, 0);
+                var directory = new CompanyDirectory(CompanyDirectory.Schema, new[] { gate });
+                var destinations = new Dictionary<string, CompanyDirectory.Gate> { ["S8"] = gate };
                 if (active)
                 {
                     var flow = new DeliveryFlow(id, "S8");
@@ -67,8 +70,16 @@ namespace Game.Tests
                     decide.Invoke(ws, null);
                     var axes = (AxleResidency)typeof(WorldStreamer).GetField("m_Axles", Private).GetValue(ws);
                     var job = follower.Offers.Active;
+                    string recipient = null;
+                    if (job != null)
+                    {
+                        var dest = destinations[job.DefinitionId];
+                        Assert.IsTrue(directory.TryGetGate(dest.RegionId, dest.CompanyId, dest.GateId, out var entry));
+                        recipient = entry.CompanyId;
+                    }
+                    Assert.AreEqual(active ? "customer" : null, recipient);
                     visits.Add(ws.NextVisit);
-                    TestContext.WriteLine($"active={active} {step} GPS=[{ws.NextVisit}] physical=[{string.Join(",", axes.Protected)}] job=[{job?.DefinitionId}] reads=[{string.Join(",", reads)}]");
+                    TestContext.WriteLine($"active={active} {step} GPS=[{ws.NextVisit}] physical=[{string.Join(",", axes.Protected)}] job=[{job?.DefinitionId}] recipient=[{recipient}] reads=[{string.Join(",", reads)}]");
                     CollectionAssert.AreEqual(new[] { 0 }, axes.Protected);
                     Assert.AreEqual(active ? "S8" : null, job?.DefinitionId);
                     Assert.AreEqual(active ? (Guid?)id : null, job?.DeliveryId);

@@ -7992,3 +7992,5 @@ B-902 | 14bedd13a: makieta B801, kontrola bez kursu, WORKING_VALUE. Brak osobneg
 Dalej po PHONE_RUN i slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter B902Tests
 B-902 | before.xml: 1/2, GPS po off nadal S8. Ochrona [0], kontrola bez kursu OK.
 Dalej: git diff --check
+B-902 | Uzupełniono próbę o mapowanie DefinitionId → brama → CompanyId.
+Dalej pod slotem: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter B902Tests
