@@ -7930,3 +7930,5 @@ Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/
 tile-podlaskie-103-098-s25 — ADR 0547, 12 wejść SHA, prywatny staging. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-103-098
 
 tile-podlaskie-103-098-s25 — build_region offline 377 węzłów 420 krawędzi 1223 budynki. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-103-098
+
+tile-podlaskie-103-098-s25 — DK65 W-E i sześć kamer. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-103-098
