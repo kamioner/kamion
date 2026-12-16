@@ -7930,3 +7930,7 @@ Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/
 ## tile-podlaskie-105-099-s25 • ADR 0550
 Staging 9/9 SHA, NMT 2025 i orto 2024.
 Dalej z prywatnego stagingu E:\kamion-wt\tile-podlaskie-105-099-s25/artifacts/tile-podlaskie-105-099-s25/w — C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-105-099
+
+## tile-podlaskie-105-099-s25 • ADR 0550
+Graf 6/5, 9 budynków, DK65 S-E i cztery kamery.
+Dalej z prywatnego stagingu E:\kamion-wt\tile-podlaskie-105-099-s25/artifacts/tile-podlaskie-105-099-s25/w — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-105-099-s25

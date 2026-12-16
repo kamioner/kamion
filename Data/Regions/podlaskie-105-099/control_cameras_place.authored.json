@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM 348401730, EN 788235 594175, WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "p105099_dk65_south",
+      "pos_en": [
+        142.792,
+        -1019.12
+      ],
+      "heading_deg": 86.27,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "south"
+    },
+    {
+      "id": "p105099_dk65_podlesna",
+      "pos_en": [
+        232.601,
+        -1013.258
+      ],
+      "heading_deg": 86.27,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "podlesna"
+    },
+    {
+      "id": "p105099_dk65_service",
+      "pos_en": [
+        477.11,
+        -997.754
+      ],
+      "heading_deg": 266.39,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "service"
+    },
+    {
+      "id": "p105099_dk65_east",
+      "pos_en": [
+        979.085,
+        -965.851
+      ],
+      "heading_deg": 266.47,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "east"
+    }
+  ]
+}
