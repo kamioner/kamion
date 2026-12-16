@@ -8035,3 +8035,6 @@ Następny krok lidera — `git diff --stat 25e300746 codex-game-triage32-s25`.
 
 B-914 | Baza 8d4fe8073. Makieta bez świata, dwie skórki, redukcja i przerwanie.
 Po PHONE_RUN i slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter B914Tests
+
+B-914 | Bazowy EditMode 1/1. Brak zmian produkcyjnych. Ślad i XML w artifacts/codex-g32-b914-s25.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
