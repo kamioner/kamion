@@ -8098,3 +8098,6 @@ Następny krok: git log main --oneline --grep='merge: codex-g38-'
 ## codex-podlasie-produkty3-s25 17.12
 Brak gałęzi tile-podlaskie-*-s25. Dwa scalone odbiory G34 oraz G34–35 z exit=0 na C, bez śledzonych plików Library. C wolne 39501824 B.
 Dalej sprawdzenie procesów przed czyszczeniem: Get-Process Unity
+
+Usunięto dwie prywatne Library G34 i G34–35, 5343534491 B logicznych. Pierwszą próbę zapisu indeksu zablokował brak miejsca.
+Dalej: Get-PSDrive C,D,E
