@@ -169,3 +169,4 @@ Rozmiary logiczne w bajtach. Zabezpieczone pliki poza kontrolą wersji w saved, 
 - E codex-g16-firma-s25 • 8146674738 B • kopie .meta 11
 - E codex-g16-klient-s25 • 8137204217 B • kopie .meta 11
 - E codex-g16-stacja-s25 • 7941126006 B • kopie .meta 11
+- E codex-gpu-bake-wies-s25 • 5681716348 B • kopie .meta 0
