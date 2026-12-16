@@ -7929,3 +7929,6 @@ Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/
 
 AI-15 — sprawdzono D103 i API 07/11. Oba dostępne. TrafficColumn sam aplikuje siły, adapter użyje B-334 i TrafficBody.Apply przed symulacją.
 Następnie: Get-Content game/Assets/_Project/Gameplay/Traffic/TrafficProfiles.cs
+
+AI-15 — osobne rzuty obu obrysów, limit wyjazdu i hamowanie TrafficBody. Brak zmian sceny.
+Następnie: Get-Content game/Assets/_Project/Tests/PlayMode/TrafficConflictTests.cs
