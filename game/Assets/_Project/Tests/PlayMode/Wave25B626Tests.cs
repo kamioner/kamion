@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,27 +14,33 @@ namespace Game.Tests
     {
         const string Close = "action-zamknij", History = "action-historia";
 
-        // As in B192Wave3Tests, PlayMode has no direct Unity.InputSystem reference.
-        static Type InputType(string name) =>
-            Type.GetType("UnityEngine.InputSystem." + name + ", Unity.InputSystem", true);
-
-        static void Queue(object keyboard, params string[] names)
+        // Reproduce the UI Toolkit event stream at the focused element. In batchmode
+        // a queued keyboard device state need not reach the runtime panel.
+        static IEnumerator Press(VisualElement root, KeyCode key, bool shift = false)
         {
-            var key = InputType("Key");
-            var keys = Array.CreateInstance(key, names.Length);
-            for (int i = 0; i < names.Length; i++)
-                keys.SetValue(Enum.Parse(key, names[i]), i);
-            var type = InputType("LowLevel.KeyboardState");
-            var state = Activator.CreateInstance(type, new object[] { keys });
-            InputType("InputSystem").GetMethods().Single(m => m.Name == "QueueStateEvent" && m.IsGenericMethod)
-                .MakeGenericMethod(type).Invoke(null, new[] { keyboard, state, -1d });
-        }
+            var target = root.panel.focusController.focusedElement as VisualElement;
+            Assert.NotNull(target, $"No focus before {key}");
+            var modifiers = shift ? EventModifiers.Shift : EventModifiers.None;
+            using (var down = KeyDownEvent.GetPooled('\0', key, modifiers))
+                target.SendEvent(down);
 
-        static IEnumerator Press(object keyboard, params string[] keys)
-        {
-            Queue(keyboard, keys);
+            // InputSystemProvider maps Tab using the current Shift state.
+            if (key == KeyCode.Tab)
+            {
+                var direction = shift ? NavigationMoveEvent.Direction.Previous : NavigationMoveEvent.Direction.Next;
+                using var move = NavigationMoveEvent.GetPooled(direction, modifiers);
+                target.SendEvent(move);
+            }
+            else
+            {
+                Assert.AreEqual(KeyCode.Return, key);
+                using var submit = NavigationSubmitEvent.GetPooled(modifiers);
+                target.SendEvent(submit);
+            }
             yield return null;
-            Queue(keyboard);
+            var recipient = root.panel.focusController.focusedElement as VisualElement ?? root;
+            using (var up = KeyUpEvent.GetPooled('\0', key, modifiers))
+                recipient.SendEvent(up);
             yield return null;
             yield return null;
         }
@@ -70,12 +75,8 @@ namespace Game.Tests
             string original = SkinCatalog.Current.Info.id;
             var settings = ScriptableObject.CreateInstance<PanelSettings>();
             var owner = new GameObject("B626");
-            object keyboard = null;
             try
             {
-                keyboard = InputType("InputSystem")
-                    .GetMethod("AddDevice", new[] { typeof(string), typeof(string), typeof(string) })
-                    .Invoke(null, new object[] { "Keyboard", null, null });
                 settings.themeStyleSheet = Resources.Load<ThemeStyleSheet>("Skins/Runtime");
                 var document = owner.AddComponent<UIDocument>();
                 document.panelSettings = settings;
@@ -115,18 +116,18 @@ namespace Game.Tests
                     {
                         foreach (string expected in new[] { History, Close })
                         {
-                            if (reverse) yield return Press(keyboard, "LeftShift", "Tab");
-                            else yield return Press(keyboard, "Tab");
+                            yield return Press(root, KeyCode.Tab, reverse);
+
                             Record(reverse ? "Shift+Tab" : "Tab", expected);
                         }
                     }
                     if (history)
                     {
-                        yield return Press(keyboard, "Tab");
+                        yield return Press(root, KeyCode.Tab);
                         Record("Tab", History);
                     }
                     Assert.AreEqual(0, visits + closed, id);
-                    yield return Press(keyboard, "Enter");
+                    yield return Press(root, KeyCode.Return);
                     var line = string.Join(", ", trace);
                     Debug.Log($"B626 {id} {line}, Enter historia={visits} zamknij={closed}");
                     if (visits != (history ? 1 : 0) || closed != (history ? 0 : 1))
@@ -143,9 +144,6 @@ namespace Game.Tests
                 SkinCatalog.Select(original, false);
                 UnityEngine.Object.Destroy(owner);
                 UnityEngine.Object.Destroy(settings);
-                if (keyboard != null)
-                    InputType("InputSystem").GetMethod("RemoveDevice", new[] { InputType("InputDevice") })
-                        .Invoke(null, new[] { keyboard });
             }
         }
     }

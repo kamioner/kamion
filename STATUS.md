@@ -7824,3 +7824,6 @@ Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g25-
 
 B-626 | 77/77 GIS, obejrzane 8 PNG Boot High przed. Dodane dwie próby M12 na wirtualnej klawiaturze.
 Dalej pod heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+B-626 | 624 PlayMode, 36 FAIL w tym dwie próby bez reakcji na KeyboardState. Zachowany XML i źródło. Obejrzane 8 PNG po. Powtórka na granicy UI Toolkit z KeyDown, nawigacją i KeyUp.
+Dalej pod heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
