@@ -7814,3 +7814,5 @@ B-613 · Pierwszy XML 1/2, Unmatched w kroku 0. Ustawiono pozycję startową prz
 Następny krok po PHONE_RUN i slocie — pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 B-613 · fdb38dd5a PlayMode 2/2, cały zestaw 534/613, 34 błędy poza kartą. CSV 4800 porównań zgodnych. Slot zwolniony.
 Następny krok — git diff --check d05aa29f3 HEAD
+B-613 · Usunięta pusta linia na końcu testu. Raport i dowody w obu katalogach zadania.
+Następny krok lidera — git diff d05aa29f3 codex-g24-wiadukt-s25 -- game/Assets/_Project/Tests/PlayMode/Wave24B613Tests.cs
