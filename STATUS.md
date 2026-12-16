@@ -7979,3 +7979,6 @@ Następnie → Get-ChildItem artifacts/codex-game-backlog28-s25/zadania/*.md
 
 podlaskie-102-077 • ADR 0598, prywatne wejścia 12/12 SHA, cache prep4 niedostępny
 Dalej: $rid='podlaskie-102-077'; Set-Location .stage/input; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-102-077
+
+podlaskie-102-077 • Offline GIS 58 węzłów, 57 krawędzi, 150 budynków
+Dalej: $rid='podlaskie-102-077'; Get-Content Data/Regions/podlaskie-102-077/roads.graph.json -First 10
