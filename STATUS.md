@@ -7980,3 +7980,4 @@ Następnie → Get-ChildItem artifacts/codex-game-backlog28-s25/zadania/*.md
 ## podlaskie-114-119 ADR 0602
 Izolacja artifacts/private, 12/12 SHA. Następnie wgpy.cmd tools/worldgen/build_region.py --region podlaskie-114-119 --offline-index
 Graf 67/71, 169 budynków, NMT 166,05 m. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-114-119 --check-route pod heavy.
+Trasa W–N, 6 kamer i 6 kontroli. Brak lod_policy w stagingu uzupełniony. Następnie pod heavy wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-114-119 --context --refresh-restrictions
