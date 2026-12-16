@@ -7941,3 +7941,6 @@ Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie
 
 ### tile-podlaskie-104-098-s25 — świat i eksport DK65 1027 punktów
 Dalej — C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
+
+### tile-podlaskie-104-098-s25 — budżety 75 zaliczonych, 2 pominięte
+Dalej — C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-104-098 --out C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-104-098-s25/junctions
