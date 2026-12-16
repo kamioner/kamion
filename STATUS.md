@@ -7980,3 +7980,7 @@ Następnie → Get-ChildItem artifacts/codex-game-backlog28-s25/zadania/*.md
 ## codex-game-triage31-s25 — dobór
 Baza a2ff3f385. Z 42 wierszy S28 wybrano 11 prób offline. B-913 dzieli TruckAudioController.cs z B-840.
 Następny krok — `Select-String '^\| B-9(02|04|05|07|08|12|21|22|23|34|37) ' docs/owner/BACKLOG-S28.md`
+
+## codex-game-triage31-s25 — karty
+11 kart EditMode, osobne testy i metadane. B-912 odbiera sygnał po stronie audio.
+Następny krok — `git diff --check a2ff3f385 HEAD`
