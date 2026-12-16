@@ -7924,3 +7924,6 @@ Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 
 G24–27 — PlayMode 651 PASS, 1 FAIL B627 (98 px w obu skórkach), B-008, 41 pominiętych. M12 zawija długi wynik.
 Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Wave25B627Tests
+
+G24–27 — B627 PASS po ograniczeniu poprawki do flex-wrap w obu USS, 98 → 0 px
+Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
