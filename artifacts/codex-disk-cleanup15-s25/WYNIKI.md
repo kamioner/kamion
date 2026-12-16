@@ -192,3 +192,4 @@ Rozmiary logiczne w bajtach. Zabezpieczone pliki poza kontrolą wersji w saved, 
 - C codex-g25-klawiatura-s25 • 8114810125 B • kopie .meta 11
 - C codex-g25-ostrzezenia-s25 • 8023927308 B • kopie .meta 11
 - C codex-g27-filtr-s25 • 8041486036 B • kopie .meta 11
+- C codex-g27-fokus-s25 • 8028136928 B • kopie .meta 11
