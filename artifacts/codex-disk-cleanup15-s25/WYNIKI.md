@@ -86,3 +86,4 @@ Bez junctionów, build11-s25, build12-s25, record i codex-redo-runner-s25. Brak 
 - E codex-ui-08-s25 • 8325800190 B • kopie SHA256 w saved/codex-ui-08-s25 – 11 plików
 - E codex-ui-09-s25 • 7187851113 B • kopie SHA256 w saved/codex-ui-09-s25 – 11 plików
 - E codex-ui-10-s25 • 7131676087 B • kopie SHA256 w saved/codex-ui-10-s25 – 11 plików
+- E codex-ui-11-s25 • 7134305638 B • kopie SHA256 w saved/codex-ui-11-s25 – 11 plików
