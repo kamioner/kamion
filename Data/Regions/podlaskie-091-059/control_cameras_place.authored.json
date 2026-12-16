@@ -1,0 +1,66 @@
+{
+  "cameras": [
+    {
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "heading_deg": 256,
+      "pos_en": [
+        -980.286,
+        0.081
+      ],
+      "id": "west",
+      "eye_m": 1.6,
+      "note": "Kontrola osi i wjazdów"
+    },
+    {
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "heading_deg": 180,
+      "pos_en": [
+        -980.286,
+        0.081
+      ],
+      "id": "south",
+      "eye_m": 1.6,
+      "note": "Kontrola osi i wjazdów"
+    },
+    {
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "heading_deg": 67,
+      "pos_en": [
+        334.121,
+        512.751
+      ],
+      "id": "drive",
+      "eye_m": 1.6,
+      "note": "Kontrola osi i wjazdów"
+    },
+    {
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "heading_deg": 98,
+      "pos_en": [
+        926.117,
+        763.479
+      ],
+      "id": "east",
+      "eye_m": 1.6,
+      "note": "Kontrola osi i wjazdów"
+    },
+    {
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "heading_deg": 247,
+      "pos_en": [
+        926.117,
+        763.479
+      ],
+      "id": "return",
+      "eye_m": 1.6,
+      "note": "Kontrola osi i wjazdów"
+    }
+  ],
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108, local EN 759563 512255, framing WORKING_VALUE"
+}
