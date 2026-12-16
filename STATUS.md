@@ -8080,3 +8080,6 @@ Następny krok lidera: Get-Content artifacts/codex-game-triage35-s25/WYNIKI.md -
 
 prep5 261–573. Dodano 313 Region i odświeżono PRG, 188 testów katalogu OK. 6 wyjątków w remaining.log.
 Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-podlasie-prep5-s25/index.py
+
+prep5 — staging rozpoznaje karty od 261 i 20 powiatów tej partii. Trwa pobieranie do prywatnego cache.
+Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-podlasie-prep5-s25/manifests.py
