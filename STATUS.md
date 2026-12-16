@@ -7936,3 +7936,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tool
 
 podlaskie-106-099 — build_region 0, XYZ 790283 594175 164.25, 3 krawędzie
 Dalej: Get-Content Data/Regions/podlaskie-106-099/roads.graph.json
+
+podlaskie-106-099 — DK65 check-route 0 w obie strony, 3 węzły, 4 kamery
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-106-099-s25
