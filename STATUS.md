@@ -7988,3 +7988,6 @@ Następny krok — `git diff --check a2ff3f385 HEAD`
 ## codex-game-triage31-s25 — odbiór
 11 kart, 43 rozłączne ścieżki po ograniczeniu B-904, GIS 77/77. Raport i dowody skopiowane do artifacts/codex-game-triage31-s25.
 Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
+
+B-921 | 14bedd13a | Makieta WORKING_VALUE, historia od końca. Project zwrócił 0 (2 kwity), 1 (zakup), 2 (pusto), 3–4 (wypłaty). Brak testu granic.
+Następny krok po dodaniu próby: git diff --check
