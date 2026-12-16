@@ -8089,3 +8089,4 @@ PlayMode 694 PASS, 0 FAIL, WorldC bez importu, 42 pominięte. Slot zwolniony. Da
 G34 19/19 PASS, 85 testów kart, GIS 77 PASS. Raport artifacts/codex-odbior-g34-s25/WYNIKI.md. Lider po imporcie WorldC i blokadach: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 Scalono main, zgodne asercje 1 ULP, zachowane testy. Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-odbior-g34-s25
 Po merge 7adfc7f33 EditMode 2638 PASS, 161 pominiętych, 0 FAIL. Dalej po PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+PlayMode 693 PASS, 1 FAIL B845, 1 WorldC, 42 pominięte. Dalej: rg -n EvictedPagesAreCollectibleOnEveryReturn game/Assets
