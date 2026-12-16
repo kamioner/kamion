@@ -8080,3 +8080,6 @@ Następny krok lidera: Get-Content artifacts/codex-game-triage35-s25/WYNIKI.md -
 
 Fala 37 · S32, 15 pozycji od B-1301. Baza a0ccf72ae, S31 zajęte przez g36.
 Dalej: Get-Content docs/owner/BACKLOG-S32.md
+
+G37 · 15 kart D107, 60 unikalnych ścieżek, sprawdzono 3326 dokumentów zleceń.
+Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt -Tail 16
