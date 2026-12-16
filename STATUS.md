@@ -7955,3 +7955,6 @@ Dalej — Get-Content artifacts/tile-podlaskie-115-098-s25/check.log
 
 tile-podlaskie-115-098-s25 Kontrola obu kierunków DK65
 Dalej — wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-115-098 --context --refresh-restrictions
+
+tile-podlaskie-115-098-s25 Eksport świata z kontekstem
+Dalej — wgpy.cmd scripts/export-route.py --region podlaskie-115-098
