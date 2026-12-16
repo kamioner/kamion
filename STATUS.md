@@ -7946,3 +7946,6 @@ Następnie Get-Content Data/Regions/podlaskie-081-101/roads.graph.json
 
 podlaskie-081-101 • DK64 W–E oraz E–W po 4 węzły OK, 6 kamer i 6 punktów QA
 Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-081-101-s25
+
+podlaskie-081-101 • Świat 694,60 s, trasa 1070 punktów, spójność 0 błędów
+Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-081-101
