@@ -7953,3 +7953,6 @@ Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd t
 
 podlaskie-109-099 • QA GIS, 0 kolizji, końce poza polem, 1 kadr High ponad 2 mln
 Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-109-099-s25/archive.py
+
+podlaskie-109-099 • Magazyn 261 SHA OK, szew W bez FAIL, odbiór High oczekuje
+Następnie: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
