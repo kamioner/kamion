@@ -146,3 +146,4 @@ Dla dwóch ostatnich potwierdzono SHA-256 5040 plików poza Library względem ko
 - 0  D:\kamion-wt\codex-g31-b902-s25\game\Library
 - 0  D:\kamion-wt\codex-g31-b905-s25\game\Library
 - 0  D:\kamion-wt\codex-g31-b937-s25\game\Library
+- Usunięto przez rmwt codex-podlasie-odbior2-s25. Gałąź zachowana. E 21190800179 B, Library 2931341960 B
