@@ -7932,3 +7932,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tool
 
 podlaskie-116-098 | build_region offline OK, NMT 2025
 Dalej: Get-Content Data/Regions/podlaskie-116-098/roads.graph.json -First 30
+
+podlaskie-116-098 | DK65 check-route W-E 18, E-W 15 węzłów, 4 kamery
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-116-098 --context --refresh-restrictions
