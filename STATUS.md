@@ -7929,3 +7929,6 @@ Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/
 
 ### podlaskie-110-099 • ADR 0555
 Staging prywatny, 12 SHA zgodnych. Następnie `wgpy.cmd tools/worldgen/ingest.py --region podlaskie-110-099`.
+
+### podlaskie-110-099 • ADR 0555
+Region offline zbudowany, pin NMT 2025. Następnie `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-110-099 --check-route`.
