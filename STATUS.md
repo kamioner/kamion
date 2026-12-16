@@ -7942,3 +7942,7 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-11
 ### podlaskie-110-100 · ADR 0556
 Świat i eksport 815 punktów, testy 75 OK i 2 pominięte.  
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-110-100,podlaskie-110-099 --json artifacts/tile-podlaskie-110-100-s25/S.json --md artifacts/tile-podlaskie-110-100-s25/S.md
+
+### podlaskie-110-100 · ADR 0556
+ADR 0556, S/E zgodne, magazyn 263 pliki SHA. Odbiór Win64 oczekuje.  
+Dalej: Test-Path 'C:/Users/matma/Documents/Claude/kamion/artifacts/locks/PHONE_RUN'
