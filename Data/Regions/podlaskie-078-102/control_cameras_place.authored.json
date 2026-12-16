@@ -1,0 +1,58 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0589 WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "look_east_0589",
+      "pos_en": [
+        951.376,
+        -876.906
+      ],
+      "heading_deg": 270,
+      "eye_m": 2.6,
+      "fov_deg": 60,
+      "pitch_deg": -5,
+      "note": "DK64 E",
+      "surface": "top_road"
+    },
+    {
+      "id": "look_south_0589",
+      "pos_en": [
+        141.151,
+        -974.909
+      ],
+      "heading_deg": 233,
+      "eye_m": 2.6,
+      "fov_deg": 60,
+      "pitch_deg": -5,
+      "note": "DK64 S",
+      "surface": "top_road"
+    },
+    {
+      "id": "look_junction_0589",
+      "pos_en": [
+        334.275,
+        -865.614
+      ],
+      "heading_deg": 248,
+      "eye_m": 2.6,
+      "fov_deg": 60,
+      "pitch_deg": -5,
+      "note": "DK64 local junctions",
+      "surface": "top_road"
+    },
+    {
+      "id": "look_village_0589",
+      "pos_en": [
+        -168.727,
+        -587.267
+      ],
+      "heading_deg": 75,
+      "eye_m": 2.6,
+      "fov_deg": 60,
+      "pitch_deg": -5,
+      "note": "Western approach",
+      "surface": "top_road"
+    }
+  ]
+}
