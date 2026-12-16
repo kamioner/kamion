@@ -7947,3 +7947,5 @@ build_region offline OK 90,82 s, ingest wskazał indeks.
 Dalej: Get-Content Data/Regions/podlaskie-113-119/roads.graph.json -Raw | ConvertFrom-Json
 S19 314,977 m E-S i 280,857 m S-E. Cztery kamery top_road.
 Dalej po heavy: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-113-119 --check-route
+check-route E-S i S-E po 2 węzły, oba OK.
+Dalej po heavy: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-113-119 --context --refresh-restrictions
