@@ -32,7 +32,8 @@ namespace Game.Tests
             Action<double, decimal> purchase = (_, __) => calls++;
             void Sample(string company, decimal balance)
             {
-                type.GetMethod("Sample").Invoke(model, new[] { cab, rig });
+                type.GetMethod("SampleCompany").Invoke(model, new object[] { cab, rig, company, balance });
+                Assert.AreEqual(balance, type.GetProperty("AvailablePln").GetValue(model));
             }
             void Prepare() => type.GetMethod("PrepareFuel").Invoke(model, new object[] { 20d, 6m, calculate });
             bool CanBuy() => (bool)type.GetProperty("CanBuy").GetValue(model);
@@ -48,13 +49,27 @@ namespace Game.Tests
                     Assert.IsTrue(CanBuy());
                     Sample("B", 0m);
                     bool stale = Buy();
+                    Assert.IsNull(type.GetField("Purchase").GetValue(model));
+                    type.GetField("Purchase").SetValue(model, purchase);
                     Prepare();
                     bool empty = CanBuy();
                     Sample("A", 60m);
                     type.GetField("Purchase").SetValue(model, purchase);
                     Prepare();
                     TestContext.WriteLine($"{skin} WORKING_VALUE 90/100 L 20 L x 6 PLN A60 B0 A60 stale={stale} empty={empty} calls={calls} restored={CanBuy()}");
+                    Assert.IsFalse(stale);
+                    Assert.IsFalse(empty);
                     Assert.IsTrue(CanBuy());
+                    Sample("B", 60m);
+                    Assert.IsNull(type.GetProperty("Quote").GetValue(model));
+                    type.GetField("Purchase").SetValue(model, purchase);
+                    Assert.IsFalse(Buy());
+                    Prepare();
+                    Assert.IsTrue(CanBuy());
+                    Sample("B", 59m);
+                    Assert.IsFalse(Buy());
+                    Prepare();
+                    Assert.IsFalse(Buy());
                 }
                 Assert.Zero(calls);
             }
