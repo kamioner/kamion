@@ -7965,3 +7965,7 @@ Następnie
 ## podlaskie-098-078 · ADR 0590 · Finalny świat top_road, 75 testów OK, 2 pominięte
 Następnie 
     Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-098-078-s25/detail2.log
+
+## podlaskie-098-078 · ADR 0590 · ADR 0590, szwy W/E i SHA magazynu sprawdzone. Oczekuje Win64
+Następnie 
+    Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-098-078-s25/WYNIKI.md
