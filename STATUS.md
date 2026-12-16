@@ -7934,3 +7934,5 @@ tile-podlaskie-111-100-s25 | ingest 1 accepted offline index | Dalej — wgpy.cm
 tile-podlaskie-111-100-s25 | region offline NMT 2025 | Dalej — Get-Content Data/Regions/podlaskie-111-100/roads.graph.json
 
 tile-podlaskie-111-100-s25 | DK65 check-route W-E i E-W OK, kamery | Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-111-100-s25
+
+tile-podlaskie-111-100-s25 | world context refresh restrictions OK | Dalej — wgpy.cmd scripts/export-route.py --region podlaskie-111-100
