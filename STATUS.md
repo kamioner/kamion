@@ -7943,3 +7943,6 @@ Następnie wgpy.cmd tools/worldgen/ingest.py --region podlaskie-077-101
 
 ### tile-podlaskie-077-101-s25 — build_region z indeksem offline
 Następnie wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-077-101 --check-route
+
+### tile-podlaskie-077-101-s25 — DK64 trasa i kadry QA
+Następnie wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-077-101 --context --refresh-restrictions

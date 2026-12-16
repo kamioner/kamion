@@ -1,0 +1,66 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108, DK64. Framing WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "dk64_west",
+      "pos_en": [
+        -1004.062,
+        275.848
+      ],
+      "heading_deg": 265.5,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "west"
+    },
+    {
+      "id": "dk64_service",
+      "pos_en": [
+        -1002.068,
+        276.005
+      ],
+      "heading_deg": 85.5,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "service"
+    },
+    {
+      "id": "dk64_bend",
+      "pos_en": [
+        8.986,
+        357.597
+      ],
+      "heading_deg": 85.22,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "bend"
+    },
+    {
+      "id": "dk64_east",
+      "pos_en": [
+        999.606,
+        554.606
+      ],
+      "heading_deg": 77.36,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "east"
+    },
+    {
+      "id": "dk64_return",
+      "pos_en": [
+        999.606,
+        554.606
+      ],
+      "heading_deg": 257.36,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "return"
+    }
+  ]
+}
