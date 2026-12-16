@@ -127,3 +127,17 @@ Rozmiary logiczne w bajtach bez punktów ponownej analizy. Pomiar kroczący przy
 - 2268373230 C / codex-g30-b842-s25
 - 2267863941 C / codex-g30-b820-s25
 - 580964730 C / agent-a1e9a7a0a869fb425
+
+## Usunięte przez rmwt.ps1 na C (bajty)
+
+- codex-disk-cleanup17-s25 5712181507
+- codex-g30-b839-s25 8042029363
+- codex-g30-b845-s25 8076256259
+- codex-g30-b846-s25 8030554853
+- codex-podlasie-popraw2-s25 13708484634
+- codex-traffic-15-s25 5758429536
+- codex-g30-b840-s25 8041623124
+- codex-game-backlog28-s25 5730302071
+- codex-traffic-16-s25 8034435573
+- codex-g30-b842-s25 8076527031
+- codex-game-triage31-s25 5735187838
