@@ -7994,3 +7994,6 @@ Dalej: $rid='podlaskie-102-077'; & 'C:/Users/matma/Documents/Claude/kamion/scrip
 
 podlaskie-102-077 • 77 testów OK, produkty z SHA w magazynie na F
 Dalej: $rid='podlaskie-102-077'; Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produkty-podlasie/podlaskie-102-077/manifest.json'
+
+podlaskie-102-077 • ADR 0598 i warunki odbioru szwów
+Dalej: $rid='podlaskie-102-077'; git show HEAD -- docs/adr/0598-podlaskie-102-077.md
