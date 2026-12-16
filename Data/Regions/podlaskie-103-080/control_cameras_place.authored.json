@@ -1,0 +1,102 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108 © OpenStreetMap contributors ODbL, GUGiK ORTO 2024. WORKING_VALUE camera and crop settings.",
+  "cameras": [
+    {
+      "id": "west_w",
+      "pos_en": [
+        -1006.323,
+        -926.572
+      ],
+      "heading_deg": 213.59,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW684, skrzyżowanie i szew W"
+    },
+    {
+      "id": "east_e",
+      "pos_en": [
+        1003.929,
+        636.301
+      ],
+      "heading_deg": 38.84,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW684, szew E"
+    },
+    {
+      "id": "yard_w",
+      "pos_en": [
+        -169.078,
+        -298.406
+      ],
+      "heading_deg": 233.32,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Dojazd od DW684 na plac przy hali"
+    },
+    {
+      "id": "yard_e",
+      "pos_en": [
+        -220.586,
+        -336.39
+      ],
+      "heading_deg": 53.87,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Dojazd od DW684 na plac przy hali"
+    },
+    {
+      "id": "stop171_w",
+      "pos_en": [
+        -834.668,
+        -785.938
+      ],
+      "heading_deg": 233.46,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Mickiewicza 171"
+    },
+    {
+      "id": "stop171_e",
+      "pos_en": [
+        -886.056,
+        -824.086
+      ],
+      "heading_deg": 53.36,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Mickiewicza 171"
+    },
+    {
+      "id": "stop188_w",
+      "pos_en": [
+        -878.289,
+        -818.32
+      ],
+      "heading_deg": 233.42,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Mickiewicza 188"
+    },
+    {
+      "id": "stop188_e",
+      "pos_en": [
+        -929.706,
+        -856.429
+      ],
+      "heading_deg": 53.49,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Mickiewicza 188"
+    }
+  ]
+}
