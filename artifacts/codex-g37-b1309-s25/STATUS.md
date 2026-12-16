@@ -2,3 +2,5 @@
 Następnie po dodaniu agregacji uruchomić `dotnet run --project artifacts/codex-g37-b1309-s25/proba`.
 2. RoutePayoutRange zgodny z bazą w 5/5 próbach, kolejność i referencje zachowane.
 Następnie dodać NUnit i sprawdzić `git diff --cached --check`.
+3. Cztery zestawy budżetowe GIS przez wgpy.cmd, 77 passed w 167,68 s.
+Następnie sprawdzić GUID po dodaniu testów przez `rg "^guid:" game/Assets/_Project/Tests/EditMode/B1309Tests.cs.meta`.
