@@ -8044,3 +8044,7 @@ Następnie — Get-Content artifacts/tile-podlaskie-081-084-s25/times.txt
 ## tile-podlaskie-081-084-s25 · ADR 0628
 Trasa S–N i N–S po 12 węzłów, check-route OK.
 Następnie — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-081-084-s25
+
+## tile-podlaskie-081-084-s25 · ADR 0628
+Świat i eksport OK, KRTG 55/55, trasa 1155 punktów.
+Następnie — Get-Content Data/Regions/podlaskie-081-084/generated/road_consistency_qa.json
