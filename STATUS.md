@@ -8035,3 +8035,6 @@ Następny krok lidera — `git diff --stat 25e300746 codex-game-triage32-s25`.
 
 B-933 | 8d4fe8073 | Makieta pionowa Gross40t i solo, bez zmian solvera.
 Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g32-b933-s25
+
+B-933 | przed.xml: 94 160,66 N do 0, po 20 s rama nadal -1,11 mm/s, blad 3,90e-7 m. Takze TrailerAxleSyncTests.
+Dalej: Import-Csv artifacts/g32-b933-s25/przed.csv | Select-Object -Last 100
