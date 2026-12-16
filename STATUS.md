@@ -8027,3 +8027,6 @@ Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -Cache
 
 ## tile-podlaskie-070-091-s25 — ADR 0630, prywatny staging 12 SHA OK
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-070-091
+
+## tile-podlaskie-070-091-s25 — region offline i manifest
+Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-070-091-s25
