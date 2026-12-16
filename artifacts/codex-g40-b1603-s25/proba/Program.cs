@@ -1,3 +1,5 @@
+using P = Game.Gameplay.PalletFloorBounds.Placement;
+using Bounds = Game.Gameplay.PalletFloorBounds;
 using System;
 using Game.Gameplay;
 using static Game.Gameplay.CargoFit;
@@ -12,6 +14,7 @@ foreach (var f in new Feature?[] { null, Feature.None, Feature.Pallets })
 }
 
 var rows = Array.ConvertAll(inputs, v => new PalletFloorBounds.Placement(v.Item1,v.Item2,v.Item3,v.Item4,v.Item5));
+var copy = (P[])rows.Clone();
 var expected = new[] { (3L,0L,7L,0L), (0L,0L,0L,0L), (0L,20L,0L,0L), (0L,20L,0L,50L) };
 foreach (var (f, verdict) in new (Feature?, Verdict)[] {
     (null,Verdict.Unknown), (Feature.None,Verdict.Incompatible), (Feature.Pallets,Verdict.Compatible) })
@@ -26,3 +29,29 @@ foreach (var (f, verdict) in new (Feature?, Verdict)[] {
         if (map[id] != expected[i]) throw new Exception(id);
     }
 }
+
+if (!System.Linq.Enumerable.SequenceEqual(copy, rows)) throw new Exception("input");
+foreach (var f in new Feature?[] { null, Feature.None, (Feature)8 })
+{
+    var gate = Bounds.Check(f,0,0,null);
+    if (gate.Status != (f == Feature.None ? Verdict.Incompatible : Verdict.Unknown) || gate.ById.Count != 0)
+        throw new Exception("gate");
+}
+var extreme = new P("X", int.MinValue, int.MaxValue, 1, int.MaxValue);
+var x = Bounds.Check(Feature.Pallets | Feature.Refrigeration,1,1,new[] { extreme }).ById["X"];
+Console.WriteLine($"X {x}");
+if (x != (2147483648L,0L,0L,4294967293L)) throw new Exception("overflow");
+
+static void Reject<T>(Action action) where T : ArgumentException
+{
+    try { action(); }
+    catch (T e) when (e.GetType() == typeof(T)) { return; }
+    throw new Exception("expected " + typeof(T));
+}
+const Feature pallets = Feature.Pallets;
+Reject<ArgumentNullException>(() => Bounds.Check(pallets,1,1,null));
+Reject<ArgumentOutOfRangeException>(() => Bounds.Check(pallets,0,1,rows));
+Reject<ArgumentOutOfRangeException>(() => Bounds.Check(pallets,1,-1,rows));
+foreach (var bad in new[] { rows[0], new P(" ",0,0,1,1), new P("B",0,0,0,1), new P("B",0,0,1,-1) })
+    Reject<ArgumentException>(() => Bounds.Check(pallets,1,1,new[] { rows[0],bad }));
+Console.WriteLine("PASS geometry, gate, unchanged input, extremes, invalid data");
