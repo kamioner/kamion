@@ -51,7 +51,7 @@ namespace Game.Tests.EditMode
             Array.Copy(p.Directed, route, route.Length);
             var errors = Check(g, route);
             TestContext.WriteLine($"entry={Entry} {start} goal={Goal} {goal} directed={string.Join(",", route)}");
-            TestContext.WriteLine($"maneuvers={p.ManCount} errors={errors.Count} first={errors.Find(_ => true) ?? "none"}");
+            TestContext.WriteLine($"maneuvers={p.ManCount} errors={errors.Count} first={(errors.Count == 0 ? "none" : errors[0])}");
             Assert.That(errors, Is.Empty, string.Join(", ", errors));
             Assert.That(route[0] >> 1, Is.EqualTo(Inbound));
             Assert.That(route[route.Length - 1] >> 1, Is.EqualTo(Outbound));
@@ -63,7 +63,11 @@ namespace Game.Tests.EditMode
                 if (p.ManType[m] == Maneuver.Arrive)
                 {
                     Assert.That(m, Is.EqualTo(p.ManCount - 1));
-                    Assert.That(Vector2.Distance(point, goal), Is.LessThan(PointToleranceM));
+                    Assert.That(Vector2.Distance(p.Destination, goal), Is.LessThan(PointToleranceM));
+                    // The clipped portal node and the end of the road polyline differ in KRTG.
+                    var end = g.Points[g.EdgeStart[Outbound + 1] - 1];
+                    Assert.That(Vector2.Distance(point, end), Is.LessThan(PointToleranceM));
+                    TestContext.WriteLine($"arrival offset={Vector2.Distance(point, goal)} m");
                     continue;
                 }
                 while (cursor < route.Length && route[cursor] != p.ManIn[m]) cursor++;
@@ -96,6 +100,7 @@ namespace Game.Tests.EditMode
             var reversed = (int[])route.Clone();
             reversed[flip] ^= 1;
             var negative = Check(g, reversed);
+            Assert.That(negative, Is.Not.Empty);
             TestContext.WriteLine($"negative errors={negative.Count} first={negative[0]}");
             Assert.That(negative, Does.Contain($"oneway edge={route[flip] >> 1}"));
         }
