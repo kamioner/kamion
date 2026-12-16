@@ -7964,3 +7964,6 @@ Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 
 G24–27 — 969ecc1d0 PlayMode 659 PASS, 0 FAIL, 1 B-008, 41 pominiętych. Heavy zwolniony.
 Dalej: uv run --no-project python artifacts/codex-odbior-g24-g27-s25/table.py
+
+G24–27 — raport WYNIKI.md, 66 kart zakresu PASS i 3 dodatkowe, B-008 otwarty.
+Lider po imporcie WorldC i zajęciu slotu: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter G9SignalClearanceTests.WorldC_LaneClearance
