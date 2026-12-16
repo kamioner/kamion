@@ -8015,3 +8015,6 @@ Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytes
 
 0613 Szew S 11 dróg bez FAIL, punkty QA wiaduktu i zamknięć
 Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-114-121
+
+0613 Magazyn 268 plików 815729821 B, testy 75 OK 2 skip, blokady PRG, wiadukt, zamknięcia E
+Dalej: Get-Content docs/adr/0613-kowale-podlaskie-114-121.md
