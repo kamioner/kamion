@@ -7845,3 +7845,5 @@ Baza bf8d33b20, brak Wave26B723Tests. Budżety GIS 77/77. ToPedal wymaga wcześn
 Dalej po dodaniu prób: `git diff --cached --check`
 B-723 dodano 3 przypadki EditMode. Offline 9 par WORKING_VALUE, maksymalny błąd 0. Sprzęt UNVERIFIED.
 Dalej po PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g26-pedal-s25`
+B-723 EditMode Win64 3/3, cały zestaw 2326 zaliczonych, 189 pominiętych, 1 błąd TrailerAxleSyncTests.cs:225. Slot zwolniony, 11 obcych .meta nieśledzonych.
+Lider: `Select-Xml -Path artifacts/codex-g26-pedal-s25/editmode-20261216-024415.xml -XPath "//test-case[@result='Failed']"`
