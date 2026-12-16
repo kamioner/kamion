@@ -9,3 +9,7 @@ OSM Geofabrik podlaskie-261108 © OpenStreetMap contributors ODbL, way 209629106
 Najbliższy obrys leży 41,96 m od osi DK65. Na południowym dojeździe 379017980 domy mają centroidy 18–26 m od osi, zabudowa gospodarcza sięga 72 m. Grupy przy południowym szwie i ok. 250 m wzdłuż drogi rozdzielają pola i drzewa. Przy północnej granicy widać wąskie parcele i dojazdy przez zaplecza. Brak podstaw do powielania regularnej pierzei lub przypisywania funkcji 21 obrysom OSM yes. Zachowujemy obrysy źródłowe bez korekt ręcznych.
 
 Dowody GIS i komendy odtworzenia w artifacts/tile-podlaskie-121-099-s25/WYNIKI.md. Odbiór z kabiny po uzgodnieniu importu Win64.
+
+## Kontrola po wygenerowaniu
+
+Oba kierunki przechodzą przez cztery węzły. Zakaz skrętu w lewo 19145907 dotyczy węzła 279996624 poza polem. Zachodni szew z 120-099 przeszedł porównanie dwóch dróg. Dwie próbki poza rdzeniem wymagają testu w streamingu. W zestawieniu orto–GLB nie widać poszerzenia zatoki. Generator przypisał 21 modelom klasę office bez potwierdzenia funkcji w danych. Obie rozbieżności pozostają do korekty po weryfikacji przez lidera.
