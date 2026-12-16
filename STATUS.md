@@ -7992,3 +7992,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-09
 
 tile-podlaskie-092-077-s25 • orto i SW obejrzane, szew W 4 drogi, 2 przejścia, 0 FAIL. ADR 0609 i szósty punkt QA.
 Dalej pod slotem: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-092-077 --check-route
+
+tile-podlaskie-092-077-s25 • check-route W→E i E→W po 7 węzłów, kod 0. Slot zwolniony.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-077-s25
