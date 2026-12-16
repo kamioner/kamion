@@ -7943,3 +7943,5 @@ tile-podlaskie-080-101-s25 ADR 0577 staging SHA 12/12. Następnie & C:/Users/mat
 tile-podlaskie-080-101-s25 ingest 1 accepted offline index, NMT 2025. Następnie & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/build_region.py --region podlaskie-080-101 --offline-index
 
 tile-podlaskie-080-101-s25 region offline OK. Następnie & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/qa_report.py --region podlaskie-080-101
+
+tile-podlaskie-080-101-s25 DK64 W-E i E-W, cztery kamery. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-080-101-s25
