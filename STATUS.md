@@ -8042,3 +8042,7 @@ Następny krok lidera — `git diff --stat 58c28bb1b codex-game-triage33-s25`.
 ### B-1006 — baza ed085c4bc
 QuoteArchive bez różnic względem 58c28bb1b. Próba bazowa z rzeczywistym FuelQuote i RefuelVolume w before.log.
 Dalej: `Get-Content game/Assets/_Project/Gameplay/QuoteArchive.cs` i dodanie porównania.
+
+### B-1006 — model i testy
+Dodano Compare i testy NUnit. Próba .NET w after.log.
+Dalej: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
