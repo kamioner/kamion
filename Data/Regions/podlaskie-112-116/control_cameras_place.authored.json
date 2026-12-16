@@ -1,0 +1,78 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108. QA framing WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "s19_wn_in",
+      "pos_en": [
+        -1002.318,
+        -279.835
+      ],
+      "heading_deg": 38.28,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "S19 WN OSM 778000228 oneway"
+    },
+    {
+      "id": "s19_wn_mid",
+      "pos_en": [
+        -600.015,
+        331.948
+      ],
+      "heading_deg": 28.25,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "S19 WN OSM 778000228 oneway"
+    },
+    {
+      "id": "s19_wn_out",
+      "pos_en": [
+        -281.696,
+        992.239
+      ],
+      "heading_deg": 24.84,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "S19 WN OSM 778000228 oneway"
+    },
+    {
+      "id": "s19_nw_in",
+      "pos_en": [
+        -295.976,
+        992.158
+      ],
+      "heading_deg": 204.52,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "S19 NW OSM 778000250 oneway"
+    },
+    {
+      "id": "s19_nw_mid",
+      "pos_en": [
+        -609.218,
+        344.743
+      ],
+      "heading_deg": 209.02,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "S19 NW OSM 778000250 oneway"
+    },
+    {
+      "id": "s19_nw_out",
+      "pos_en": [
+        -1002.369,
+        -256.628
+      ],
+      "heading_deg": 218.17,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "S19 NW OSM 778000250 oneway"
+    }
+  ]
+}
