@@ -61,7 +61,7 @@ namespace Game.Tests
             var switched = new List<string>();
             try
             {
-                AudioMixLevels.SetGpsVoice(true);
+
                 SkinCatalog.Select("dysp", false);
                 yield return Run(false, control);
                 yield return Run(true, switched);
@@ -111,7 +111,10 @@ namespace Game.Tests
                 journey = (System.IDisposable)System.Activator.CreateInstance(type, nav, host.transform);
                 var tick = type.GetMethod("Tick");
                 var root = host.GetComponentInChildren<UIDocument>().rootVisualElement;
+                TestContext.WriteLine($"B842 gps={AudioMixLevels.GpsVoice} muted={player.Muted} busy={player.Speaking}");
+                AudioMixLevels.SetGpsVoice(true);
                 player.Enqueue(phrase, count);
+                Assert.AreEqual(count, player.Queue.Count, $"missing={player.Missing}");
                 int announcement = -1;
                 for (int i = 0; i < count; i++)
                 {
@@ -136,7 +139,7 @@ namespace Game.Tests
                     Assert.AreEqual(change && i == 1 ? "list" : "dysp", SkinCatalog.Current.Info.id);
                     player.Step(NavVoicePlayer.ClipGapS);
                     if (i == 0) announcement = player.Queue.PlayingAnnouncement;
-                    Assert.GreaterOrEqual(announcement, 0);
+                    Assert.GreaterOrEqual(announcement, 0, $"busy={player.Speaking} queue={player.Queue.Count} gps={AudioMixLevels.GpsVoice}");
                     Assert.AreEqual(announcement, player.Queue.PlayingAnnouncement);
                     Assert.AreEqual(i + 1, player.Played);
                     Assert.AreSame(bank.clips[i], player.Source.clip);
@@ -164,3 +167,4 @@ namespace Game.Tests
         }
     }
 }
+

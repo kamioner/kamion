@@ -7933,3 +7933,5 @@ B-842 | GIS 77/77, 182,13 s.
 Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g30-b842-s25
 B-842 | Boot High przed 8 PNG obejrzanych. Dodana próba na bazowym odtwarzaczu.
 Dalej pod slotem heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Wave30B842Tests
+B-842 | initial.xml kontrola -1 przed zmianą. Ustawienie GPS po inicjalizacji widoku i diagnostyka kolejki.
+Dalej pod slotem: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Wave30B842Tests
