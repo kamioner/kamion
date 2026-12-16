@@ -7937,3 +7937,5 @@ B-812 AmtClutchClosed tylko przy ShiftEngage → Drive. API bez zmian.
 Po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 B-812 po zmianie 12/12, GIS 77/77. Pełny PlayMode 630/707 zielonych, 32 błędy poza kartą. Dowody artifacts/g30-b812-s25.
 Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game/Assets/_Project/Tests/PlayMode
+
+podlaskie-122-099 ADR 0588 — rejestr i indeks WFS prep4 potwierdzone, staging w toku. Dalej «pwsh scripts/stage-podlasie.ps1 -Region podlaskie-122-099 -CacheRoot artifacts/tile-podlaskie-122-099-s25/cache -DetachDerived»
