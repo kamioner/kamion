@@ -8060,3 +8060,5 @@ B-1019 · SharedExit.FindLast porównuje pary skierowane. .NET 10/10 PASS.
 Dalej: dotnet run --project artifacts/g34-b1019-s25/proba
 B-1019 · 10 przypadków NUnit EditMode przygotowanych do D107.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-1019 · budżety 77/77 PASS, raport artifacts/g34-b1019-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej dla lidera przy odbiorze D107: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
