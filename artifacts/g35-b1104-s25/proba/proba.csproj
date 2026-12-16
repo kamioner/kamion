@@ -6,7 +6,7 @@
     <SourceDir>../../../game/Assets/_Project/Gameplay</SourceDir>
   </PropertyGroup>
   <ItemGroup>
-    <Model Include="$(SourceDir)/ApproachVariance.cs;$(SourceDir)/EmptyLegComparison.cs;$(SourceDir)/OfferMargin.cs;$(SourceDir)/FuelQuote.cs;$(SourceDir)/RefuelVolume.cs" />
+    <Model Include="$(SourceDir)/ApproachVariance.cs;$(SourceDir)/EmptyLegComparison.cs;$(SourceDir)/OfferMargin.cs;$(SourceDir)/FuelQuote.cs;$(SourceDir)/RefuelVolume.cs;$(SourceDir)/ApproachCostTotals.cs" />
   </ItemGroup>
   <Target Name="CopyModel" BeforeTargets="CoreCompile">
     <Copy SourceFiles="@(Model)" DestinationFolder="$(IntermediateOutputPath)model">

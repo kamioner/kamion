@@ -1,0 +1,15 @@
+WORKING_VALUE: plan 10 km, 20 l/100 km, 5 PLN/l
+00000001-0000-0000-0000-000000000000: 14 km, delta 4,0 PLN
+00000002-0000-0000-0000-000000000000: 6 km, delta -4,0 PLN
+00000003-0000-0000-0000-000000000000: brak km, delta brak PLN
+ABC: +4,0 PLN, oszcz. 4,0 PLN, saldo 0,0, brak ID [00000003-0000-0000-0000-000000000000]
+BC: +0 PLN, oszcz. 4,0 PLN, saldo -4,0, brak ID [00000003-0000-0000-0000-000000000000]
+C: +0 PLN, oszcz. 0 PLN, saldo brak, brak ID [00000003-0000-0000-0000-000000000000]
+Pusta mapa: +0 PLN, oszcz. 0 PLN, saldo brak, brak ID []
+00000001-0000-0000-0000-000000000000: 10 km, delta 0 PLN
+Remis: +0 PLN, oszcz. 0 PLN, saldo 0, brak ID []
+00000002-0000-0000-0000-000000000000: 14 km, delta 4,0 PLN
+Przekroczenie: +4,0 PLN, oszcz. 0 PLN, saldo 4,0, brak ID []
+00000003-0000-0000-0000-000000000000: 12 km, delta 2,0 PLN
+Dwa przekroczenia: +6,0 PLN, oszcz. 0 PLN, saldo 6,0, brak ID []
+PASS

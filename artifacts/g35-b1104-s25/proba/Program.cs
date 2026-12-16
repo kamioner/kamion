@@ -17,3 +17,27 @@ var c = new Guid(3, 0, 0, new byte[8]);
 Add(a, 14, 4m);
 Add(b, 6, -4m);
 Add(c, null, null);
+
+void Check(string name, decimal over, decimal saved, decimal? balance, params Guid[] missing)
+{
+    var result = new ApproachCostTotals(trips);
+    Console.WriteLine($"{name}: +{result.OverrunsPln} PLN, oszcz. {result.SavingsPln} PLN, saldo {result.BalancePln?.ToString() ?? "brak"}, brak ID [{string.Join(", ", result.MissingDeliveryIds)}]");
+    if (result.OverrunsPln != over || result.SavingsPln != saved || result.BalancePln != balance
+        || result.MissingDeliveryIds.Count != missing.Length
+        || !new HashSet<Guid>(missing).SetEquals(result.MissingDeliveryIds))
+        throw new Exception(name);
+}
+Check("ABC", 4, 4, 0, c);
+trips.Remove(a);
+Check("BC", 0, 4, -4, c);
+trips.Remove(b);
+Check("C", 0, 0, null, c);
+trips.Clear();
+Check("Pusta mapa", 0, 0, null);
+Add(a, 10, 0);
+Check("Remis", 0, 0, 0);
+Add(b, 14, 4);
+Check("Przekroczenie", 4, 0, 4);
+Add(c, 12, 2);
+Check("Dwa przekroczenia", 6, 0, 6);
+Console.WriteLine("PASS");
