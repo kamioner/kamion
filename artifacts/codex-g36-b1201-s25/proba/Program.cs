@@ -17,5 +17,8 @@ static void Check(int[] active, int midnight, bool omitThird, (int,int,int)? exp
     var days = CompanyDaySeries.Project(1, 0m, events, TimeSpan.FromDays(midnight))
         .Where(d => !omitThird || d.SimulationDay != 3).ToArray();
     Console.Write($"events=[{string.Join(",", active)}] midnight={midnight} omit3={omitThird} days=[{string.Join(" ", days.Select(d => $"{d.SimulationDay}:{d.EventIds.Count}"))}]");
-    Console.WriteLine();
+    var result = OperatingStreak.FindLongest(days);
+    (int,int,int)? actual = result is OperatingStreak s ? (s.StartDay, s.EndDay, s.Length) : null;
+    Console.WriteLine($" => {actual?.ToString() ?? "brak"}");
+    if (actual != expected) throw new Exception($"Expected {expected}, got {actual}");
 }
