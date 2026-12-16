@@ -8038,3 +8038,7 @@ Fala 33 — 10 kart D107. B-1009 czyta model z zakresu B-921 bez zapisu do niego
 Następny krok — `git diff --check 58c28bb1b HEAD`.
 Fala 33 — 31 unikalnych ścieżek, 0 trafień w 151 dokumentach, GIS 77/77. Raport WYNIKI.md.
 Następny krok lidera — `git diff --stat 58c28bb1b codex-game-triage33-s25`.
+
+## B-1004 • codex-g33-b1004-s25
+Baza zgodna z 58c28bb1b w CashReconciliation. Próba WORKING_VALUE 100 → 90, 90, 100 PLN dała różnice −10, 0, +10 PLN.
+Następnie po dodaniu sum i asercji: dotnet run --project artifacts/g33-b1004-s25/Probe
