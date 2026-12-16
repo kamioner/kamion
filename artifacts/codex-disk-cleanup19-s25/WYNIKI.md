@@ -157,3 +157,7 @@ Kopie zmian lokalnych sprawdzono SHA-256 w katalogu zachowane obok raportu centr
 - C: codex-disk-cleanup18-s25 — 5725912209 B, zachowane pliki poza commitem — 1
 - C: codex-g30-b835-s25 — 8014539594 B, zachowane pliki poza commitem — 11
 - C: codex-traffic-17-s25 — 8056503787 B, zachowane pliki poza commitem — 11
+
+## Pozostałości
+
+Automatyczna kontrola odrzuciła usuwanie (blocked by policy), również osobno na E. Zostały C codex-g30-b820-s25 (1092103402 B) i E codex-ui-12-s25 (97436 B). Zablokowała też usunięcie roboczych ZIP w centralnym katalogu raportu (919037095 B, w tym niepełny codex-g30-b820-s25.zip). Oryginały pozostały. Prune wykonano z granicą 1970-01-02 ze względu na wcześniejszy chroniony wpis tile-podlaskie-081-101-s25.
