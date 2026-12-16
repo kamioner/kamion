@@ -7938,3 +7938,6 @@ Punkty QA i trasa W–N, kontrola wymaga lod_policy. Następnie `pwsh scripts/un
 
 ### podlaskie-110-099 • ADR 0555
 Dopasowano kamery do osi OSM. Następnie `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-110-099 --context --refresh-restrictions`.
+
+### podlaskie-110-099 • ADR 0555
+Świat i eksport 246 punktów, testy 75 OK i 2 pominięte. Następnie `wgpy.cmd tools/worldgen/qa/route_obstacles.py --region podlaskie-110-099`.
