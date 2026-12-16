@@ -177,3 +177,4 @@ Rozmiary logiczne w bajtach. Zabezpieczone pliki poza kontrolą wersji w saved, 
 - C codex-g25-anulowanie-s25 • 9542152815 B • kopie .meta 11
 - C codex-g25-blad-s25 • 8317314711 B • kopie .meta 11
 - C codex-g25-firma-s25 • 7970252051 B • kopie .meta 11
+- C codex-g25-wpis-s25 • 8298210236 B • kopie .meta 11
