@@ -7938,3 +7938,7 @@ Dalej: Get-Content Data/Regions/podlaskie-110-100/roads.graph.json
 ### podlaskie-110-100 · ADR 0556
 DK65 S–E i E–S po 11 węzłów, 8 kamer QA.  
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-110-100-s25
+
+### podlaskie-110-100 · ADR 0556
+Świat i eksport 815 punktów, testy 75 OK i 2 pominięte.  
+Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-110-100,podlaskie-110-099 --json artifacts/tile-podlaskie-110-100-s25/S.json --md artifacts/tile-podlaskie-110-100-s25/S.md
