@@ -8010,3 +8010,5 @@ Dalej w stage: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wg
 Dalej w stage: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd ../audit.py
 0624 • W–S 2081,97 m po osi, oba kierunki w grafie. 3 punkty QA, 4 kamery.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-081-085-s25
+0624 • check-route 11/11, world 814,59 s, export 1040 pkt. Slot zwolniony.
+Dalej w stage: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-081-085
