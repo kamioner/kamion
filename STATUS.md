@@ -7949,3 +7949,6 @@ Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.c
 
 ## tile-podlaskie-079-102-s25 • DK64 S-W, punkty QA i testy kierunków
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-079-102 --context --refresh-restrictions
+
+## tile-podlaskie-079-102-s25 • world 64+64 GLB, eksport 579 punktów
+Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-079-102 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-079-102-s25/route_obstacles.json
