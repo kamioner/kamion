@@ -126,4 +126,3 @@ Karty w `artifacts/codex-game-backlog28-s25/zadania/`. Nazwa fali zgodna ze zlec
 1. Uruchomić B-901, B-902, B-904–914 po potwierdzeniu kontraktów bazowych. B-901 i B-902 uzgodnią tożsamość żądania. Dla B-906 i B-907 uzgodnić format odcisku przed integracją.
 2. Po B-906 uruchomić B-915 na tym samym wyniku transakcji.
 3. Po integracji uruchomić B-916. Przy porównaniu z #12/#13 lider wykorzysta tę samą kolejność wizyt i zdarzeń w playerze High, clear i overcast. Oddzielnie zebrać klatki i ślad Ready według ADR 0266. Próbę na makiecie i wynik playera raportować osobno.
-
