@@ -8026,3 +8026,4 @@ ADR 0622 proponowany. Ponowny staging zatrzymany przez próg 40 GiB. Dowody w WY
 Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -CacheRoot artifacts/podlaskie-112-115/cache -DetachDerived
 ### podlaskie-076-123 — ADR 0633, brak cache prep4 pod ścieżką z raportu. Następnie pwsh scripts/stage-podlasie.ps1 -Region podlaskie-076-123 -CacheRoot artifacts/podlaskie-076-123/cache -DetachDerived
 ### podlaskie-076-123 — Oś 1810B E–N i kamery QA. Następnie & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+### podlaskie-076-123 — Staging prywatny SHA 12/12. Następnie & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-076-123
