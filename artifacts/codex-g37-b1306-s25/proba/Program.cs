@@ -12,6 +12,12 @@ void Check(string prefix, Receipt[] input, bool valid, params Receipt[] expected
 {
     var before = input.Where(r => Guid.TryParseExact(prefix, "N", out var id) && r.ReceiptId == id).ToArray();
     Console.WriteLine($"n={input.Length} filter=[{prefix ?? "<null>"}] before={before.Length} [{Ids(before)}]");
+    var snapshot = input.ToArray();
+    bool accepted = FuelReceiptLookup.TryFind(input, prefix, out var matches);
+    if (accepted != valid || !matches.SequenceEqual(expected) || !snapshot.SequenceEqual(input)
+        || matches.Any(r => r.Cost != 5.15m))
+        throw new Exception($"Failed [{prefix}]");
+    Console.WriteLine($"PASS valid={accepted} after={matches.Count} [{Ids(matches.ToArray())}]");
 }
 Check("AB", rows, true, rows[0], rows[2]);
 Check("a", rows, true, rows[0], rows[2]);
