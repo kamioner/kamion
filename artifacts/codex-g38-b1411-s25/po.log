@@ -1,0 +1,12 @@
+WORKING_VALUE A -> C via A,D,B,B,C
+(ab, A, B, True)
+(bc, B, C, True)
+(ad, A, D, True)
+(dc, D, C, False)
+(A, C) = []
+(A, B) = [ab]
+(B, C) = [bc]
+(A, D) = [ad]
+(D, C) = []
+Via = (B, ab, bc)
+PASS order, ordinal, collisions, endpoints, empty, missing, immutable inputs, midnight snapshots
