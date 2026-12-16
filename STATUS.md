@@ -7930,3 +7930,4 @@ Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/
 B-836 baza 428a939c4. Wave21 nie przełącza trybu. Wywołania DescentHold.Apply tylko w testach. Następny krok → pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g30-b836-s25
 B-836 offline WORKING_VALUE 1450 rpm, spadek 3,5%, oba powroty w przed.txt, po jednej redukcji. Następny krok → Get-Content game/Assets/_Project/Vehicle/Physics/Components/DescentHold.cs
 B-836 dodano cztery warianty i kontrolę. Następny krok → pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g30-b836-s25
+B-836 GIS 77/77, EditMode B-836 4/4, pełny 3 błędy audio i cieni. Brak integracji runtime. Następny krok lidera → rg "DescentHold.Apply" game/Assets -g "*.cs"
