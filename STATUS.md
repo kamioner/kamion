@@ -8104,3 +8104,6 @@ Następnie: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 G32–33: CS0118 alias PassVehicle w TrafficSnapshotTests
 Następnie: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+G32–33: 38df2076e EditMode 2638 PASS 161 pominiętych 0 FAIL
+Następnie: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
