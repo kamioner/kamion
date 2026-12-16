@@ -7939,3 +7939,5 @@ B-812 po zmianie 12/12, GIS 77/77. Pełny PlayMode 630/707 zielonych, 32 błędy
 Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game/Assets/_Project/Tests/PlayMode
 
 ADR 0589 podlaskie-078-102 — Prywatny staging 18 SHA zgodnych. Dalej: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-078-102
+
+ADR 0589 podlaskie-078-102 — Indeks offline i region 18 wezlow 19 krawedzi 55 budynkow. Dalej: Get-Content Data/Regions/podlaskie-078-102/roads.graph.json
