@@ -7949,3 +7949,5 @@ S19 314,977 m E-S i 280,857 m S-E. Cztery kamery top_road.
 Dalej po heavy: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-113-119 --check-route
 check-route E-S i S-E po 2 węzły, oba OK.
 Dalej po heavy: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-113-119 --context --refresh-restrictions
+64 GLB na tier. world exit 1 przy far_field, PRG uncovered 139405 m². Budżety 75 OK 2 skip.
+Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-113-119
