@@ -7942,3 +7942,5 @@ tile-podlaskie-108-099-s25 świat High Low. Dalej wgpy.cmd scripts/export-route.
 tile-podlaskie-108-099-s25 eksport i QA bez kolizji, alarm E. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 
 tile-podlaskie-108-099-s25 QA GIS dla pustej zabudowy, obejrzano sheet.png. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-108-099-s25
+
+tile-podlaskie-108-099-s25 budżety 75 OK 2 pominięte. Dalej Get-FileHash Data/raw/derived/podlaskie-108-099/*.r16
