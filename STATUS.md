@@ -8034,3 +8034,5 @@ Kontrola zakończona. 40 różnych ścieżek, 0 trafień w 108 dokumentach, GIS 
 Następny krok lidera — `git diff --stat 25e300746 codex-game-triage32-s25`.
 B-906 | Baza 8d4fe8073. Makieta dwóch przerwań. FuelStation zapisuje PLN przed litrami.
 Następny krok po PHONE_RUN i heavy — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter B906Tests
+B-906 | EditMode 1/2. Po obciążeniu odczyt 70 zamiast 82 L. before.xml zachowany.
+Następny krok — Get-Content game/Assets/_Project/Gameplay/FuelLedger.cs
