@@ -8036,3 +8036,6 @@ Następny krok — Select-String AssertionError artifacts/codex-podlasie-produkt
 
 Po drugiej partii 85 paczek, 75 z 130 GLB, 7 z 128 GLB i 3 bez świata. Lista końcowa w closing.txt.
 Następny krok — uv run --no-project python artifacts/codex-podlasie-produkty2-s25/store.py tile-podlaskie-070-087-s25 tile-podlaskie-070-091-s25 tile-podlaskie-072-087-s25 tile-podlaskie-075-124-s25 tile-podlaskie-080-087-s25 tile-podlaskie-081-084-s25 tile-podlaskie-081-086-s25 tile-podlaskie-091-059-s25 tile-podlaskie-094-060-s25 remove
+
+94 odebrane, budżety 77/77. Dodatkowe scalenia po zamknięciu w extra.txt.
+Następny krok — uv run --no-project python artifacts/codex-podlasie-produkty2-s25/store.py tile-podlaskie-076-123-s25 tile-podlaskie-076-128-s25 tile-podlaskie-078-124-s25 tile-podlaskie-079-087-s25 tile-podlaskie-088-114-s25 tile-podlaskie-091-061-s25 tile-podlaskie-091-135-s25 tile-podlaskie-091-138-s25 tile-podlaskie-092-138-s25 tile-podlaskie-093-138-s25 tile-podlaskie-094-061-s25 tile-podlaskie-112-112-s25 remove
