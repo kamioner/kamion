@@ -7940,3 +7940,6 @@ Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game
 
 ## tile-podlaskie-097-121-s25 · ADR 0583, prywatny staging i kontrola SHA
 Dalej — wgpy.cmd tools/worldgen/ingest.py --region podlaskie-097-121
+
+## tile-podlaskie-097-121-s25 · Ingest wskazał zatwierdzony indeks offline
+Dalej — wgpy.cmd tools/worldgen/build_region.py --region podlaskie-097-121 --offline-index
