@@ -7944,3 +7944,5 @@ tile-podlaskie-108-099-s25 eksport i QA bez kolizji, alarm E. Dalej wgpy.cmd -m 
 tile-podlaskie-108-099-s25 QA GIS dla pustej zabudowy, obejrzano sheet.png. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-108-099-s25
 
 tile-podlaskie-108-099-s25 budżety 75 OK 2 pominięte. Dalej Get-FileHash Data/raw/derived/podlaskie-108-099/*.r16
+
+tile-podlaskie-108-099-s25 szew W XY zgodny i audyt PBF. Dalej Get-FileHash Data/raw/osm/*.pbf
