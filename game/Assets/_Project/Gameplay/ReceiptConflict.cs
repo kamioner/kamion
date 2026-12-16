@@ -13,6 +13,9 @@ namespace Game.Gameplay
 
         public bool AmountChanged => Original.SignedPln != Variant.SignedPln;
         public bool TimeChanged => Original.SimulationTime != Variant.SimulationTime;
+        public int OriginalDayIndex => Original.SimulationTime.Days;
+        public int VariantDayIndex => Variant.SimulationTime.Days;
+        public bool DayChanged => OriginalDayIndex != VariantDayIndex;
 
         private ReceiptConflict(int originalIndex, CashEvent original, int variantIndex, CashEvent variant)
         {
