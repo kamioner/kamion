@@ -7979,3 +7979,6 @@ Następnie → Get-ChildItem artifacts/codex-game-backlog28-s25/zadania/*.md
 
 AI-17 — karta 15 dostępna, cztery zestawy GIS 77/77.
 Następnie: Get-Content game/Assets/_Project/Gameplay/Traffic/TrafficPlayer.cs
+
+AI-17 — TrafficContact i próba prostej w lokalnej scenie fizyki, seed 117.
+Następnie po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
