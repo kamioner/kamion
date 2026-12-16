@@ -7942,3 +7942,4 @@ Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game
 WFS i 12 SHA zgodne w prywatnym artifacts/staging-podlaskie-113-117. Dalej w stagingu `wgpy.cmd tools/worldgen/ingest.py --region podlaskie-113-117`.
 Graf 59/52, 138 budynków, kamery i trasa S19. Dalej pod heavy `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-113-117 --check-route`.
 ADR 0584, orto i BDOT porównane. Wstępny szew W 8 dróg, 0 FAIL. W kolejce heavy, dalej `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-113-117 --context --refresh-restrictions`.
+Oba check-route OK (W–N 2, N–W 3). Dalej pod heavy `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-113-117 --context --refresh-restrictions`.
