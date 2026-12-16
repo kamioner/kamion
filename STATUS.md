@@ -8012,3 +8012,7 @@ Następnie → cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wg
 ### podlaskie-097-125 · ADR 0612
 Kontrola grafu DK8 w obu kierunkach
 Następnie → cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-097-125 --context --refresh-restrictions
+
+### podlaskie-097-125 · ADR 0612
+Świat High i Low, ograniczenia i eksport 1104 punktów
+Następnie → cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-097-125 --out C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-097-125-s25/artifacts/tile-podlaskie-097-125-s25/route_obstacles.json
