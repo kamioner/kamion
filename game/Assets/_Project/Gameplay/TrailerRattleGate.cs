@@ -60,6 +60,7 @@ namespace Game.Gameplay
         // WORKING_VALUE: signed tractor reaction along local Z, in newtons.
         const float LongitudinalThresholdN = 5000f;
         int m_LoadSide;
+        internal bool LoadReversed { get; private set; }
 
         bool ReversedLoad(float loadN)
         {
@@ -88,6 +89,7 @@ namespace Game.Gameplay
             out float gain,
             out float pitch)
         {
+            LoadReversed = false;
             kind = TrailerRattleKind.ChainA;
             gain = 0f;
             pitch = 1f;
@@ -142,6 +144,7 @@ namespace Game.Gameplay
             // A reversal wins even during a chain/tarp cooldown and consumes no random draw.
             if (kind == TrailerRattleKind.Kingpin)
             {
+                LoadReversed = true;
                 gain = 1f;
                 return true;
             }
