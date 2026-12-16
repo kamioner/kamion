@@ -7979,3 +7979,6 @@ Następnie → Get-ChildItem artifacts/codex-game-backlog28-s25/zadania/*.md
 
 tile-podlaskie-076-101-s25 • ADR 0605, brak cache prep4 pod podaną ścieżką, junctiony nadal wspólne
 Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-076-101-s25/wfs.py'
+
+tile-podlaskie-076-101-s25 • WFS 8/8, staging 12 SHA, prywatne katalogi
+Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-076-101
