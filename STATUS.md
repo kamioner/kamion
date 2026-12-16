@@ -7983,3 +7983,6 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-077 -CacheRoot
 
 podlaskie-094-077 · 77 testów OK, DK66 2227,485 m, maxaxleload=10. Punkty QA i końce wg OSM.
 Następnie po SHA: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-094-077-s25/artifacts/tile-podlaskie-094-077-s25/stage/tools/worldgen/build_region.py' --region podlaskie-094-077 --offline-index
+
+podlaskie-094-077 · 12/12 SHA, build_region offline OK po uzupełnieniu Data/Overrides.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-094-077-s25
