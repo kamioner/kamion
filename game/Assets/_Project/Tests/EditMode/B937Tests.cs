@@ -25,8 +25,8 @@ namespace Game.Tests
                 Point(0, 60);
                 path.ManPoint[i] = path.ManEndPoint[i] = path.Count - 1;
                 path.ManType[i] = Maneuver.Right;
-                Point(300, 60);
-                if (i + 1 < visits) Point(300, 0);
+                Point(600, 60);
+                if (i + 1 < visits) Point(600, 0);
             }
 
             var tracker = new RouteTracker();
@@ -50,8 +50,8 @@ namespace Game.Tests
                 Assert.AreEqual(i, gd.Next);
                 Assert.AreEqual(path.ManPoint[i], gd.Segment);
                 Assert.AreEqual(i + 1, voice.Announcements);
-                Sample(300, 60, 90); // company stop, then destination on the second pass
-                if (i + 1 < visits) Sample(300, 0, 180, 5);
+                Sample(600, 60, 90); // company stop, then destination on the second pass
+                if (i + 1 < visits) Sample(600, 0, 180, 5);
             }
             Assert.AreEqual(visits, voice.Announcements);
         }

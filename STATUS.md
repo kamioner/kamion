@@ -7990,3 +7990,5 @@ Następny krok — `git diff --check a2ff3f385 HEAD`
 Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
 B-937 baza 14bedd13a, makieta 1/2 wizyt i ślad kursora z głosem.
 Następnie po PHONE_RUN i slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter B937Tests
+B-937 GIS 77/77. Powrót 600 m (WORKING_VALUE) poza progiem Far.
+Następnie po blokadach: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter B937Tests
