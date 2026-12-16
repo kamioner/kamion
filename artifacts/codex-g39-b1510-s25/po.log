@@ -1,0 +1,16 @@
+WORKING_VALUE m: truck 10 x 2, margin 1; E=[], S=[11x2.99], ?=null, F=[9x3,11x3]
+route: E S ? S E F E S E
+no no ? no no yes no no no 
+PASS (3, 6, 8, False)
+PASS (2, 0, 1, False)
+PASS (1, 0, 0, True)
+PASS (0, -1, -1, True)
+PASS (0, -1, -1, True)
+PASS (0, -1, -1, False)
+PASS (0, -1, -1, False)
+PASS (0, -1, -1, False)
+PASS (0, -1, -1, False)
+PASS (0, -1, -1, False)
+PASS (1, 0, 0, False)
+PASS (0, -1, -1, False)
+PASS input
