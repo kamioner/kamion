@@ -7996,3 +7996,7 @@ Następnie $rid='podlaskie-112-114'; & 'C:/Users/matma/Documents/Claude/kamion/s
 ### tile-podlaskie-112-114-s25
 build_region offline OK po accepted offline index, 150,98 s.
 Następnie $rid='podlaskie-112-114'; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/roads/build_world.py --region podlaskie-112-114 --check-route
+
+### tile-podlaskie-112-114-s25
+Kamery, punkty QA i orto. Budżety 75 OK, 2 pominięte.
+Następnie $rid='podlaskie-112-114'; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/qa/seams.py --tiles podlaskie-112-114,podlaskie-111-114
