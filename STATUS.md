@@ -7989,3 +7989,6 @@ Dalej: Get-Content Data/Regions/podlaskie-114-120/region.yaml
 
 podlaskie-114-120 — DK19 oba kierunki OK, 6 kamer i kontrola pasów
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-114-120-s25
+
+podlaskie-114-120 — testy budżetowe wykonane, wynik w tests.log
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-114-120-s25
