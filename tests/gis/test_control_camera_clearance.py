@@ -125,4 +125,3 @@ def test_siemiatycze_place_coordinates_are_local():
     for check in checks["junctions"]:
         delta = points[check["id"]] - check["center_2180"]
         assert np.max(np.abs(delta)) <= check["size_m"] / 2
-

@@ -7921,3 +7921,6 @@ Następnie: pwsh artifacts/codex-podlasie-popraw2-s25/render.ps1
 
 Druga pętla High. 48 wyjątków PlotViewCull → 0. North-return przesunięta o 60 m na południe od naczepy.
 Następnie: pwsh artifacts/codex-podlasie-popraw2-s25/render.ps1
+
+Końcowe 32 PNG High obejrzane, 87 testów zaliczonych w 126,83 s. Dowody i ograniczenia w artifacts/codex-podlasie-popraw2-s25/WYNIKI.md.
+Następnie lider: git log --oneline -5 codex-podlasie-popraw2-s25
