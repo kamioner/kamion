@@ -3,3 +3,4 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd a
 106 szwów, 614 dróg, 4 FAIL. Obsługa magazynu stage i Data. Dalej: pwsh artifacts/codex-podlasie-odbior2-s25/unity.ps1
 SHA produktów 20/20 zgodne, 098-115 null i pusta lista. BDOT wszystkie punkty pokryte w High i Low. Unity czeka na heavy. Dalej: Get-ChildItem C:/Users/matma/Documents/Claude/kamion/artifacts/codex-podlasie-odbior2-s25/*-import.log
 Po merge fe26a4bc0 sprawdzono 139 kafli i Dojlidy, 108 szwów, 664 drogi, 4 FAIL. 77 testów OK. Dalej pwsh artifacts/codex-podlasie-odbior2-s25/unity.ps1
+Wznowienie omija kompletne zestawy i odświeża heavy na kafel. Dalej pwsh artifacts/codex-podlasie-odbior2-s25/unity.ps1

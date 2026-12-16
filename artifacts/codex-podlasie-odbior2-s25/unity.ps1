@@ -36,6 +36,9 @@ try{
  (Get-Content $import -Raw).Replace('Game.Editor.Setup.BuildScenes.Apply();','// No build settings changes in acceptance.') | Set-Content $import
  foreach($suffix in ($sample -replace '^podlaskie-','')){
   if($Only -and $suffix -notin $Only){continue}
+  if(@('High-clear','High-overcast','Low-clear','Low-overcast' | Where-Object {!(Test-Path "$proof/$suffix/$_/stats.txt") -or !(Get-ChildItem "$proof/$suffix/$_/*.png")}).Count -eq 0){continue}
+  pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner $job
+  if($LASTEXITCODE){throw 'heavy'}
   $i="podlaskie-$suffix"
   $log="$proof/$suffix-import.log"
   Wait-PhoneFree
@@ -57,9 +60,11 @@ try{
   }
  }
 }finally{
+ git checkout -- game/ProjectSettings/QualitySettings.asset
  foreach($file in $editor,$import){[IO.File]::WriteAllBytes((Resolve-Path $file),$orig[$file])}
  pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner $job
 }
+
 
 
 
