@@ -8057,3 +8057,5 @@ B-1022 · Baza c2c25c0f3, PaidClients i DeliveryLedger zgodne z 8d1d2d65b. Prób
 Dalej po dodaniu modelu i testów: dotnet run --project artifacts/g34-b1022-s25/proba
 B-1022 · OrphanFilter i NUnit gotowe. Oba przebiegi .NET po transferze [A], po naprawie [], po wyczyszczeniu [B], po zmianie profilu [B,A]. GUID unikalne.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-1022 · 77 testów budżetowych PASS. Raport i logi w artifacts/g34-b1022-s25/WYNIKI.md. EditMode pozostaje do odbioru D107.
+Następny krok lidera przed odbiorem: git diff c2c25c0f3..codex-g34-b1022-s25 -- game/Assets/_Project
