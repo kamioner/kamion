@@ -7983,3 +7983,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-092-077 -CacheRoot arti
 
 tile-podlaskie-092-077-s25 • DK66 2257,658 m, 4 way z maxaxleload=10, szew W spójny z kartą 130. Punkty QA i wloty do sprawdzenia na grafie.
 Dalej po stagingu: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-092-077 --offline-index
+
+tile-podlaskie-092-077-s25 • staging prywatny 12/12 SHA OK, wejścia prep4 odtworzone, ingest.log.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-092-077 --offline-index
