@@ -7890,3 +7890,5 @@ Następny krok lidera — Get-Content artifacts/codex-game-triage28-s25/zadania/
 ## B-803 — baza 0e706ef32
 S24 pokrywa osobno ponowienie i błąd. Wave21 nie łączy ich ze zmianą B na C. Próba offline potwierdziła limit 100 B w obu przebiegach (WORKING_VALUE).
 Dalej po dodaniu próby EditMode — `pwsh artifacts/codex-g28-b803-s25/probe.ps1`
+B-803 — dodano 2 przypadki EditMode. Ślady offline przed i po identyczne, 16 i 14 zdarzeń. Bez zmian runtime.
+Dalej po PHONE_RUN i zajęciu heavy — `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
