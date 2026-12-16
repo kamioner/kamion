@@ -8032,3 +8032,5 @@ WIP podlaskie-075-124 Offline 12 SHA OK, 20 węzłów, 15 krawędzi, 1 stacja tr
 Następnie: Get-Content Data/Regions/podlaskie-075-124/roads.graph.json
 WIP podlaskie-075-124 Kamery DW665, orto 8192², zgodne 3 portale XY i atrybuty N/E
 Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/roads/build_world.py --region podlaskie-075-124 --check-route # w stage pod heavy
+WIP podlaskie-075-124 Eksport 363 punktów, testy 77/77, szwy N i E bez FAIL
+Następnie: Get-Content artifacts/tile-podlaskie-075-124-s25/obstacles.log
