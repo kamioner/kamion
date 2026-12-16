@@ -7938,3 +7938,5 @@ podlaskie-105-098 ADR 0549 — DK65 W-N i N-W check-route OK. Dalej `wgpy.cmd to
 podlaskie-105-098 ADR 0549 — Budowa i eksport DK65. Dalej `wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 
 podlaskie-105-098 ADR 0549 — Budżety 75 OK 2 pominięte, szwy W N bez FAIL. Dalej `wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-105-098`
+
+podlaskie-105-098 ADR 0549 — ADR i magazyn 130 GLB świata zweryfikowane, player oczekuje. Dalej `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-105-098-s25/WYNIKI.md`
