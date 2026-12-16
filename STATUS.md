@@ -7969,3 +7969,7 @@ Następnie cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.c
 ## podlaskie-119-098
 75 passed, 2 skipped. Staging przeniesiony do lokalnego artifacts.
 Następnie Get-ChildItem C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-119-098-s25/artifacts/tile-podlaskie-119-098-s25/staging/cache/Data/raw/derived/podlaskie-119-098/world
+
+## podlaskie-119-098
+ADR 0573. Magazyn 256 plików, 574251539 B, SHA zgodne. Odbiór Win64 oczekuje.
+Następnie Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-119-098-s25/WYNIKI.md
