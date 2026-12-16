@@ -7918,3 +7918,6 @@ Dalej wykonaj: Get-Content game/Assets/_Project/World/Runtime/Streaming/RouteHor
 
 B-818 offline: bazowy runtime przeszedł 14 próbek. Dodano dwie ścieżki EditMode ze zmianą RouteHorizon na postoju, oddzielnymi wizytami i kontrolą Unload. API bez zmian.
 Dalej po kontroli PHONE_RUN i zajęciu heavy wykonaj: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-818 EditMode 2/2, ślad zgodny z bazą. Pełny Win64 2418 zdanych, 189 pominiętych, 1 błąd TrailerAxleSyncTests.cs:225 poza kartą. Slot zwolniony.
+Dalej po PHONE_RUN i heavy wykonaj: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -BuildTarget Win64 -Cameras truck-34 -Width 960 -Height 540 -Lighting clear -OutputDir artifacts/codex-g29-b818-s25/po-clear
