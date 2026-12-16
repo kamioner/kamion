@@ -8038,3 +8038,6 @@ Następnie: Get-Content game/Assets/_Project/Tests/PlayMode/TrafficBodyTests.cs
 
 AI-20 | Test prostej i lustra, seed 120. AABB z macierzy rotacji.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-20-s25
+
+AI-20 | Budżety GIS 77/77, slot zwolniony.
+Następnie pod heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
