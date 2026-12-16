@@ -7969,3 +7969,7 @@ Dalej — `pwsh scripts/unity-slot.ps1 -Status -Pool heavy`
 ### ADR 0571 · podlaskie-118-098
 Magazyn produktów GLB, KRTG i generated zweryfikowany SHA-256.
 Dalej — `Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-118-098-s25/budgets.log' -Tail 5`
+
+### ADR 0571 · podlaskie-118-098
+Cztery zestawy testów budżetowych przeszły, budgets.log.
+Dalej — `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-118-098 --out 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-118-098-s25/route_obstacles.json'`
