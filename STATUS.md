@@ -7933,3 +7933,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tool
 
 podlaskie-107-099 build_region OK, 2346,152 m, biuro BDOT, DK65 po 4 węzły W-E i E-W, 6 kamer.
 Dalej pod heavy: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-107-099 --context --refresh-restrictions
+
+podlaskie-107-099 świat i eksport OK. 75 passed, 2 skipped. 1 próbka bez podłoża, 0 kolizji.
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-106-099,podlaskie-107-099,podlaskie-108-099
