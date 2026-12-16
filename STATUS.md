@@ -7949,3 +7949,5 @@ podlaskie-122-099 ADR 0588 — DK65 oba kierunki OK i punkty QA. Dalej «pwsh sc
 podlaskie-122-099 ADR 0588 — rdzeń i eksport, far field zablokowany poza PRG. Dalej «& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-122-099»
 
 podlaskie-122-099 ADR 0588 — 75 testów OK 2 pominięte, ustawiono top_road dla 12 kamer DK65. Dalej «pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-122-099-s25»
+
+podlaskie-122-099 ADR 0588 — rdzeń po top_road, powtórzony błąd PRG w far field. Dalej «Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-122-099-s25/world.log -Tail 10»
