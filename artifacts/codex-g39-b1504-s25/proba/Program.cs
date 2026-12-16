@@ -25,3 +25,25 @@ if (result.Before.Fits != first || result.After.Fits != last ||
     Math.Abs(result.Before.AbsoluteYawErrorRadians - .01) > 1e-12 ||
     Math.Abs(result.After.AbsoluteYawErrorRadians - .30) > 1e-12)
     throw new Exception("mixed change");
+
+F target = new F(10,20,0,4,10);
+F edge = new F(11.125,21.125,0,2,8);
+F outside = new F(11.125,21.126,0,2,8);
+var boundary = DockApproachTrend.Compare(target, edge, outside, tolerance);
+if (!boundary.Before.Fits || boundary.After.Fits ||
+    boundary.AngleChange != DockApproachTrend.Change.Unchanged ||
+    boundary.DistanceChange != DockApproachTrend.Change.Worsened ||
+    Math.Abs(boundary.Before.DistanceMetres - 1.125*Math.Sqrt(2)) > 1e-12)
+    throw new Exception("edge");
+Console.WriteLine("PASS edge and outside");
+void Reject<T>(Action action) where T : Exception
+{
+    try { action(); }
+    catch (T) { return; }
+    throw new Exception(typeof(T).Name);
+}
+Reject<ArgumentNullException>(() => DockApproachTrend.Compare(target, null, edge, tolerance));
+Reject<ArgumentOutOfRangeException>(() => DockApproachTrend.Compare(target, edge, edge, -1));
+Reject<ArgumentOutOfRangeException>(() => DockApproachTrend.Compare(target, edge, new F(0,0,double.NaN,2,8), tolerance));
+Reject<ArgumentOutOfRangeException>(() => DockApproachTrend.Compare(default(F), edge, edge, tolerance));
+Console.WriteLine("PASS missing pose, negative tolerance, NaN yaw, zero dimensions");
