@@ -8085,3 +8085,4 @@ codex-odbior-g34-g35-s25 przed-clear Win64 exit 0. Dalej: Get-ChildItem artifact
 codex-odbior-g34-g35-s25 przed-overcast Win64 exit 0. Dalej: Get-ChildItem artifacts/codex-odbior-g34-g35-s25/przed-overcast
 codex-odbior-g34-g35-s25 po-clear Win64 exit 0. Dalej: Get-ChildItem artifacts/codex-odbior-g34-g35-s25/po-clear
 codex-odbior-g34-g35-s25 po-overcast Win64 exit 0. Dalej: Get-ChildItem artifacts/codex-odbior-g34-g35-s25/po-overcast
+codex-odbior-g34-g35-s25 truck Win64 exit 0. Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
