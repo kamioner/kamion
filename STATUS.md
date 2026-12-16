@@ -7911,3 +7911,6 @@ Następny krok lidera — Get-Content artifacts/codex-game-triage29-s25/WYNIKI.m
 
 B-827: B-603 i B-704 nie łączą zakupu i wypłaty po wznowieniu. Brak adaptera paragonu.
 Dalej: Get-Content game/Assets/_Project/Gameplay/FuelLedger.cs
+
+B-827: 77/77 GIS, ślad artifacts/g29-b827-s25/gis.txt. Project deduplikuje po ID zdarzenia.
+Dalej: Get-Content game/Assets/_Project/Gameplay/MidnightSettlement.cs
