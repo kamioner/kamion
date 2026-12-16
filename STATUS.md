@@ -7951,3 +7951,5 @@ podlaskie-122-099 ADR 0588 — rdzeń i eksport, far field zablokowany poza PRG.
 podlaskie-122-099 ADR 0588 — 75 testów OK 2 pominięte, ustawiono top_road dla 12 kamer DK65. Dalej «pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-122-099-s25»
 
 podlaskie-122-099 ADR 0588 — rdzeń po top_road, powtórzony błąd PRG w far field. Dalej «Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-122-099-s25/world.log -Tail 10»
+
+podlaskie-122-099 ADR 0588 — ADR i szew W 0 FAIL 0 UWAGA, brak far field. Dalej «Get-FileHash Data/raw/derived/podlaskie-122-099/world/*.glb»
