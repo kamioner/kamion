@@ -7951,3 +7951,5 @@ podlaskie-113-118 ADR 0592 — Szew 198 bez FAIL, kamery top_road i wiadukt. Dal
 podlaskie-113-118 ADR 0592 — Cele obu kamer szwów w granicach kafla. Dalej `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-113-118 --context --refresh-restrictions`
 
 podlaskie-113-118 ADR 0592 — Regeneracja sześciu kamer i ponowny eksport. Dalej `wgpy.cmd pack.py`
+
+podlaskie-113-118 ADR 0592 — ADR 0592, magazyn 265 plików i WYNIKI.md, odbiór Win64 oczekuje. Dalej `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-113-118-s25/WYNIKI.md`
