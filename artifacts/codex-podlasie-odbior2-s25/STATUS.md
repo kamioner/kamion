@@ -6,3 +6,4 @@ Po merge fe26a4bc0 sprawdzono 139 kafli i Dojlidy, 108 szwów, 664 drogi, 4 FAIL
 Wznowienie omija kompletne zestawy i odświeża heavy na kafel. Dalej pwsh artifacts/codex-podlasie-odbior2-s25/unity.ps1
 Zabezpieczono 20 produktów z weryfikacją SHA kopii. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-podlasie-odbior2-s25/stats.py
 20 importów, 80/80 VQA, 4632 PNG, po ocenie plansz 14 PASS i 6 DO POPRAWY. Dalej Get-Content artifacts/codex-podlasie-odbior2-s25/tabela.md
+Raport końcowy zapisany. Po korektach cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-podlasie-odbior2-s25/archive.py
