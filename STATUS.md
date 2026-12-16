@@ -7861,5 +7861,8 @@ Po 12 kartach fali 26 wybrano 13 z pozostałych 18 tematów S26. Karty w artifac
 Następny krok — `Get-ChildItem artifacts/codex-game-triage27-s25/zadania/*.md | Select-String '^- ' | Group-Object Line | Where-Object Count -gt 1`
 Zweryfikowano 29 odwołań i 40 rozłącznych ścieżek zapisu. Kolejność oraz 5 pozostałych tematów w WYNIKI.md.
 Następny krok lidera — `Get-Content artifacts/codex-game-triage27-s25/zadania/skret.md`
-`nB-727 · df2f7c875 → 2 tryby × 3 zakresy × 21 próbek. Bez zmian modelu.
+
+B-727 · df2f7c875 → 2 tryby × 3 zakresy × 21 próbek. Bez zmian modelu.
 Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+B-727 · Budżety GIS 77/77. PHONE_RUN wolny.
+Następny krok — `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g27-kat-s25`
