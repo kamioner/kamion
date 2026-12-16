@@ -8000,3 +8000,5 @@ GIS przez wgpy.cmd, exit 0. Wynik w gis.txt.
 Dalej pod slotem heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 EditMode Win64 B904 E/W 2/2. Razem 2444 passed, 189 skipped, 1 failed (TrailerAxleSyncTests.cs:225). Slot zwolniony. 11 wygenerowanych .meta poza commitem.
 Dalej: git diff --check 14bedd13a HEAD
+
+tile-podlaskie-087-114-s25 — ADR 0621, SHA 12 wejść, przerwane kopiowanie przy 39,86 GiB. Następnie 'pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-087-114-s25'
