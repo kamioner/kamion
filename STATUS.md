@@ -7929,3 +7929,6 @@ Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/
 
 B-835 | Baza 428a939c4, Wave21 sprawdza ciśnienia bez próby ruszania. Zmienna próby: stała czasowa upustu naczepy.
 Dalej: dotnet build tools/physics-runner/Sim/Sim.csproj
+
+B-835 | Próba bazowa .NET 40 t, 6%, dt 0,01 s. Po 1,5 s kontrola/opóźnienie: 65,03/76,58 kN i 0,130/0,007 m. Efekt już działa.
+Dalej: dotnet run --project artifacts/g30-b835-s25/probe.csproj --no-restore
