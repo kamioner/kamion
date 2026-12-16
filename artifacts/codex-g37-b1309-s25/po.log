@@ -1,0 +1,11 @@
+WORKING_VALUE PLN, DefinitionId=A
+[A=100, A=null, A=130] baza (n,min,max,rozstęp) = 2, 100, 130, 30
+PASS po = 2, 100, 130, 30 | wejście bez zmian
+[A=null] baza (n,min,max,rozstęp) = 0, null, null, null
+PASS po = 0, null, null, null | wejście bez zmian
+[] baza (n,min,max,rozstęp) = 0, null, null, null
+PASS po = 0, null, null, null | wejście bez zmian
+[A=0] baza (n,min,max,rozstęp) = 1, 0, 0, 0
+PASS po = 1, 0, 0, 0 | wejście bez zmian
+[A=12.35, a=900, A=12.34, A=12.35] baza (n,min,max,rozstęp) = 3, 12.34, 12.35, 0.01
+PASS po = 3, 12.34, 12.35, 0.01 | wejście bez zmian

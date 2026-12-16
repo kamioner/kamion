@@ -18,6 +18,12 @@ static void Check(params (string route, decimal? amount)[] rows)
     var expected = (paid.Length, paid.Min(), paid.Max(), paid.Max() - paid.Min());
     string input = string.Join(", ", entries.Select(d => $"{d.DefinitionId}={Show(d.Payment)}"));
     Console.WriteLine($"[{input}] baza (n,min,max,rozstęp) = {expected.Item1}, {Show(expected.Item2)}, {Show(expected.Item3)}, {Show(expected.Item4)}");
+    var before = entries.ToArray();
+    var result = RoutePayoutRange.Calculate(entries, "A");
+    var actual = (result.PaidCount, result.Minimum, result.Maximum, result.Spread);
+    if (actual != expected || !entries.SequenceEqual(before))
+        throw new Exception($"Błąd wyniku lub mutacja dla [{input}] {actual}");
+    Console.WriteLine($"PASS po = {result.PaidCount}, {Show(result.Minimum)}, {Show(result.Maximum)}, {Show(result.Spread)} | wejście bez zmian");
 }
 
 static string Show(decimal? value) => value?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "null";
