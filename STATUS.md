@@ -8054,3 +8054,5 @@ G34 · 68 unikalnych ścieżek, 0 trafień w 85 kartach, GIS 77/77. Raport i kol
 Następnie lider otwiera indeks poleceniem `Get-Content artifacts/codex-game-triage34-s25/WYNIKI.md -Encoding utf8` i zleca karty zgodnie z D107.
 B-1014 · Baza c2c25c0f3, 8 prób .NET WORKING_VALUE. Dla 10/15 km A−B wynosi −7,50 PLN.
 Następnie dodaj model i sprawdź przez `dotnet run --project artifacts/g34-b1014-s25/proba`.
+B-1014 · ApproachVariance i NUnit gotowe. 8/8 prób .NET, dla 10/15 km B−A = +7,50 PLN (WORKING_VALUE).
+Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
