@@ -1,0 +1,11 @@
+WORKING_VALUE | declared=None
+mleko | Refrigeration | Incompatible
+palety-chlodzone | Pallets, Refrigeration | Incompatible
+gotowe | None | Compatible
+brak | null | Unknown
+bit | 8 | Unknown
+jogurt | Refrigeration | Incompatible
++Pallets => []
++Refrigeration => [mleko, jogurt]
++LooseBulk => []
+PASS | baseline, independent additions, order, unchanged input, unknown, duplicates, full
