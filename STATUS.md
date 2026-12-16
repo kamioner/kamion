@@ -7942,3 +7942,4 @@ podlaskie-112-116 graf 32/23, 13 budynków, pin 2025. Dalej: Get-Content Data/Re
 podlaskie-112-116 S19 W–N i N–W sprawdzone, kamery. Dalej pod heavy: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-112-116 --context --refresh-restrictions
 podlaskie-112-116 świat i eksport 769 punktów, slot zwolniony. Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-112-116 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-112-116-s25/route_obstacles.json
 podlaskie-112-116 QA 75 passed, 2 skipped. W/N 16 dróg bez FAIL, 3 próbki poza kaflem N–W. Dalej: wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-112-116-s25/archive.py
+podlaskie-112-116 ADR 0576, magazyn 261 plików SHA OK. Lider po uzgodnieniu Win64: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
