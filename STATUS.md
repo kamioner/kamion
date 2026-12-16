@@ -7945,3 +7945,5 @@ podlaskie-085-099 ADR 0562. Region offline 17 krawędzi i 25 budynków, komplet 
 podlaskie-085-099 ADR 0562. DK64 W-S, punkty QA i kamery. Dalej w stagingu artifacts/private przez wgpy.cmd lub z katalogu roboczego dla pwsh. pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-085-099-s25
 
 podlaskie-085-099 ADR 0562. Orto, pomiar zjazdów, szew W i ADR 0562. Dalej w stagingu artifacts/private przez wgpy.cmd lub z katalogu roboczego dla pwsh. wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-085-099 --check-route (po uzyskaniu heavy)
+
+podlaskie-085-099 ADR 0562. Świat w stagingu, trasa W-S 426 punktów, oba kierunki OK. Dalej w stagingu artifacts/private przez wgpy.cmd lub z katalogu roboczego dla pwsh. wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-085-099
