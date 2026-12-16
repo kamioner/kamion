@@ -1,0 +1,9 @@
+WORKING_VALUE | baza R->H | przed=A,B,C | teraz=C,D,A
+PASS R->H [ABC] / R->H [CDA] valid=True [A,C]
+PASS R->H [AAaBCB] / R->H [CCAA] valid=True [A,C]
+PASS R->H [ABC] / R->H [D] valid=True []
+PASS R->H [] / R->H [A] valid=True []
+PASS R->H [A] / R->H [] valid=True []
+PASS R->H [ABC] / H->R [CDA] valid=False []
+PASS R->H [ABC] / R->X [CDA] valid=False []
+PASS R->H [ABC] / X->H [CDA] valid=False []
