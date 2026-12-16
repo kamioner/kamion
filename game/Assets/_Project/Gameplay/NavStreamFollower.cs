@@ -104,7 +104,8 @@ namespace Game.Gameplay
                 m_Selected = trip;
                 if (trip != null) m_Revision++;
             }
-            if (ws == null || ws.Graph == null || trip == null || planning || trip.Failed ||
+            // A delivery can outlive guidance. Release only our speculative route.
+            if (ws == null || ws.Graph == null || trip == null || !guide.HasRoute || planning || trip.Failed ||
                 !trip.PlanDone || trip.Current < 0 || trip.Combined == null)
             {
                 ClearPlan();
@@ -147,7 +148,7 @@ namespace Game.Gameplay
             // The Ready cursor can lag the GPS. Due requires both visits to agree.
             const long safetyMs = 30000; // WORKING_VALUE: speculative head start over proximity
             m_Plan.UpdateProgress(leg - m_FirstLeg, guide.RouteS,
-                guide.HasRoute && guide.OnRoute ? speed : 0,
+                guide.OnRoute ? speed : 0,
                 (long)(settings.loadTimeS * 1000), (long)((settings.activationTimeS + settings.cookTimeS) * 1000), safetyMs);
         }
 

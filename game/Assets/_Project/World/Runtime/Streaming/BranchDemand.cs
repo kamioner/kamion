@@ -21,7 +21,10 @@ namespace Game.World.Streaming
 
         readonly Dictionary<string, Request> pending = new Dictionary<string, Request>();
         readonly HashSet<string> ready = new HashSet<string>();
-        string[] route = Array.Empty<string>();
+        // Selection belongs to this caller. The session owns pending and ready
+        // resources independently, including reads shared across plan changes.
+        readonly List<string> selected = new List<string>();
+        readonly HashSet<string> unique = new HashSet<string>();
 
         public long Revision { get; private set; }
 
@@ -33,7 +36,10 @@ namespace Game.World.Streaming
             foreach (string id in orderedIds)
                 if (string.IsNullOrEmpty(id)) throw new ArgumentException("Missing resource ID.", nameof(orderedIds));
 
-            route = (string[])orderedIds.Clone();
+            selected.Clear();
+            unique.Clear();
+            foreach (string id in orderedIds)
+                if (unique.Add(id)) selected.Add(id);
             Revision++;
         }
 
@@ -41,7 +47,7 @@ namespace Game.World.Streaming
 
         public bool TryStart(out Request request)
         {
-            foreach (string id in route)
+            foreach (string id in selected)
             {
                 if (ready.Contains(id) || pending.ContainsKey(id)) continue;
                 request = new Request(id, Revision);
