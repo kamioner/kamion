@@ -198,3 +198,4 @@ Rozmiary logiczne w bajtach. Zabezpieczone pliki poza kontrolą wersji w saved, 
 - D codex-game-backlog27-s25 • 5711787487 B • kopie .meta 0
 - D codex-game-triage28-s25 • 5711901330 B • kopie .meta 0
 - C codex-g27-kat-s25 • 2472475743 B • wyłącznie cache, zachowane worktree i gałąź
+- C codex-g27-zjazdy-s25 • 2472385899 B • wyłącznie cache, zachowane worktree i gałąź
