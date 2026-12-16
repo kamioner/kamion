@@ -7804,3 +7804,60 @@ Następny krok — Get-Content artifacts/codex-game-triage24-s25/zadania/*.md -E
 ### codex-game-triage24-s25 — raport
 WYNIKI.md zawiera kolejność, zależności i zakres pomiarów. Zweryfikowano odnośniki.
 Następny krok — Get-Content artifacts/codex-game-triage24-s25/WYNIKI.md -Encoding utf8
+
+### podlaskie-084-099 • wznowienie ADR 0545
+Scalono main do gałęzi zadania. Brak świata w bieżącym derived (junction do main). Bez zapisu do cache.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+### podlaskie-084-099 • odbiór GIS warunkowy
+77/77 testów w 279,88 s. Potwierdzono KRTG i 23 pliki regionu z uwzględnieniem EOL. Brak 4 rastrów wejściowych i 250 produktów derived. Wlot W 0,93 m poza polem, szwy i player oczekują. Dowody w artifacts/tile-podlaskie-084-099-s25/WYNIKI.md.
+Następny krok po przywróceniu prep3 — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-084-099 -CheckOnly
+R318. git merge main bez zmian. Budżety 77 passed, 8 junction, brak BLOCK.
+Następnie: Get-Content scripts/export-bialystok-seams.py
+R318. Odtworzono B-1031–1034 na czterech plikach, wyniki w pomiar.txt.
+Następnie: Get-Content tests/gis/test_world_roads.py -Head 68
+R318. Izolacja 7/7 ścieżek prywatnych. Raport i dowody gotowe.
+Następnie: Get-Content artifacts/codex-backlog-r318-s25/WYNIKI.md
+
+B-616 | 8cfcb26a5 zawiera 625905a21. Brak lokalnej pary i ID w KTL1. Plan pomiaru WORKING_VALUE.
+Dalej: Get-Content tools/tilelab/pack.py
+
+B-616 | Parser KTL1 i rozłączne zakresy GLB, CSV z deltą GLB minus KTL.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave25_b616.py
+
+B-616 | 5 prób zielonych, w tym brak i ucięcie obu plików.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-616 | WORKING_VALUE 1012/169084 B, bilans 0/0 B błędu. 77 testów budżetowych OK. Teren UNVERIFIED.
+Dalej: Get-Content artifacts/g25-bajty-s25/WYNIKI.md -Encoding utf8
+
+codex-game-triage26-s25 | Baza 24702b62f, dyspozycja 22:25: z 30 tematów S26 wybrano B-701–706, 708, 715, 722, 723, 729, 730. Sprawdzono API i referencje asmdef; TileLab poza zestawem EditMode.
+Dalej: Get-Content docs/owner/BACKLOG-S26.md | Select-String 'B-70[1-68]|B-715|B-72[239]|B-730'
+
+codex-game-triage26-s25 | Rozpisano 12 kart w zadania/, w tym 6 dla pętli dostaw, 3 próby Unity bez zmian produkcyjnych, 1 próba .NET i 2 kontrole HDD.
+Dalej: rg '^# |^- `' artifacts/codex-game-triage26-s25/zadania --no-ignore
+
+codex-game-triage26-s25 | 12/30 kart S26, 36 unikalnych ścieżek, 28 odwołań bez braków, 0 trafień w 722 kartach. Osobne listy UI i kierownic niedostępne; zapis tych prób tylko w testach. Doprecyzowano B-701 i B-723.
+Dalej: Get-Content artifacts/codex-game-triage26-s25/WYNIKI.md -Encoding utf8
+
+## B-729 · przegląd
+Brak obu skryptów. Potwierdzono contentSha256 w metadanych Windows i D106. Próby tylko na kopiach WORKING_VALUE.
+Następny krok po dodaniu skryptu i fikstur: pwsh -NoProfile -File tests/scripts/test-g26-b729-match.ps1
+B-729 · Dodano odczyt trzech kopii i liczniki PNG. Brak pliku zwrócił UNVERIFIED, exit 2.
+Następny krok: pwsh -NoProfile -File tests/scripts/test-g26-b729-match.ps1
+B-729 · 7 prób WORKING_VALUE, exit 0. MATCH 1, REJECTED 3, UNVERIFIED 3.
+Następny krok: git diff --check bf8d33b20 HEAD
+B-729 · 77 testów GIS PASS, exit 0. Raport i stdout w artifacts/codex-g26-archiwum-s25 oraz artifacts/g26-archiwum-s25.
+Następny krok lidera: pwsh -NoProfile -File tests/scripts/test-g26-b729-match.ps1
+B-730 · Preflight tylko do odczytu. Obsługa files i pojedynczego local_path OSM. Próba błędnego ID wykazała 3 problemy.
+Następny krok: pwsh -NoProfile -File tests/scripts/test-g26-b730-sources.ps1
+B-730 · 15 prób WORKING_VALUE PASS, w tym blokada odczytu. 15 porównań drzewa i SHA-256 bez różnic.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-730 · GIS 77/77 PASS, exit 0. Raport i dowody w artifacts/g26-zrodla-s25 oraz artifacts/codex-g26-zrodla-s25.
+Następny krok lidera: pwsh -NoProfile -File tests/scripts/test-g26-b730-sources.ps1
+
+### codex-game-triage27-s25 · 16.12
+Po 12 kartach fali 26 wybrano 13 z pozostałych 18 tematów S26. Karty w artifacts/codex-game-triage27-s25/zadania.
+Następny krok — `Get-ChildItem artifacts/codex-game-triage27-s25/zadania/*.md | Select-String '^- ' | Group-Object Line | Where-Object Count -gt 1`
+Zweryfikowano 29 odwołań i 40 rozłącznych ścieżek zapisu. Kolejność oraz 5 pozostałych tematów w WYNIKI.md.
+Następny krok lidera — `Get-Content artifacts/codex-game-triage27-s25/zadania/skret.md`

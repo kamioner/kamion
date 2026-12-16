@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="sheet m13 mandat">
+        <ui:Label class="title" text="Mandat" />
+        <ui:Label name="data-powod" enable-rich-text="false" />
+        <ui:Label name="data-kwota" enable-rich-text="false" />
+        <ui:Button name="action-obejrzyj-po-zatrzymaniu" text="Szczegóły mandatu" class="primary" />
+    </ui:VisualElement>
+</ui:UXML>

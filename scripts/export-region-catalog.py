@@ -248,6 +248,9 @@ def city_menu(pending):
                 if column in seen:
                     raise SystemExit(f"{MENU_TEXT.name}: duplicate column {column!r}")
                 seen.add(column)
+            missing = [name for name in ("id", "stage", "label", "description") if name not in seen]
+            if missing:
+                raise SystemExit(f"{MENU_TEXT.name}: missing columns: {', '.join(missing)}")
             for row in reader:
                 rid = row["id"]
                 if rid not in wanted:
