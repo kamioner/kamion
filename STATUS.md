@@ -7991,3 +7991,6 @@ Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
 
 B-934 | baza 14bedd13a, kontakt per koło już w WheelGroup. Brak pełnego testu Fx na granicy w obu kierunkach.
 Dalej: Get-Content game/Assets/_Project/Vehicle/Runtime/SurfaceTable.cs
+
+B-934 | 120 pomiarów osi na bazie i po dodaniu B934Tests, zgodne. Sucha naczepa przy mokrym ciągniku zachowuje 14986,82 N/oś (moduł). Bez zmiany solvera.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g31-b934-s25
