@@ -7943,3 +7943,5 @@ tile-podlaskie-119-099-s25 — Staging prywatny, 12 SHA zgodnych, ADR 0574. Dale
 tile-podlaskie-119-099-s25 — GIS offline NMT 2025. Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-119-099 --check-route
 
 tile-podlaskie-119-099-s25 — DK65 S-E i punkty QA. Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-119-099 --context --refresh-restrictions
+
+tile-podlaskie-119-099-s25 — Budowa świata i eksport. Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-119-099
