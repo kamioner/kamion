@@ -19,4 +19,9 @@ void Check(params (string Route, decimal? Amount)[] input)
     decimal? share = total == 0 ? null : route / total;
     string data = string.Join(", ", input.Select(x => $"{x.Route}={x.Amount?.ToString() ?? "null"}"));
     Console.WriteLine($"[{data}] LINQ: {route}/{total} => {share?.ToString() ?? "undefined"}");
+    var result = PayoutConcentration.Calculate(rows, "A");
+    if (result.RoutePayout != route || result.CompanyPayout != total || result.Share != share ||
+        !rows.SequenceEqual(before))
+        throw new Exception($"Mismatch or input change: {data}");
+    Console.WriteLine($"PASS: {result.RoutePayout}/{result.CompanyPayout} => {result.Share?.ToString() ?? "undefined"}, unchanged");
 }
