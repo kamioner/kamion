@@ -7932,3 +7932,5 @@ B-840 poprawiono brak vehicle w izolowanej próbie (2 wyjątki przed kontaktem).
 Dalej pod slotem heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Wave30B840Tests
 B-840 baza 5/15 i 3/15. FixedUpdate śledzi zbocze kompresji każdej osi zestawu.
 Dalej po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+B-840 GIS 77/77, zapis w gis.txt.
+Dalej po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
