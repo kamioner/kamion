@@ -7797,3 +7797,6 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-tr
 
 AI-10: GIS 77/77. PlayMode 493/573, w karcie 3/4. Poprawiono RestrTo w teście (edge zamiast directed).
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-10-s25
+
+AI-10: PlayMode Win64 TrafficConnectorTests 4/4 seed 10310, cały zestaw 493/573, 35 błędów poza kartą. Heavy zwolniony.
+Następny krok: Get-Content artifacts/codex-traffic-10-s25/WYNIKI.md
