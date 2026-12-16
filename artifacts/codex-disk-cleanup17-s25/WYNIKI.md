@@ -100,7 +100,7 @@ Wolne przed w B, kolejno C, D, E — 107930533888 115160260608 222449909760. Roz
 - 2272398758 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g30-b812-s25
 - 2268940770 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g30-b839-s25
 - 2267728454 B · C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g30-b820-s25
-## Usunięte worktree — 32
+## Usunięte worktree — 34
 Każda gałąź zachowana, exit i is-ancestor main zweryfikowane. Po błędzie długości ścieżki w rmwt.ps1 dla g27-podglad, g28-b801 i b802 usunięto pozostałości po wyrejestrowaniu. Dalsze procesy Git z core.longpaths=true. Lokalne nieśledzone .meta i zmieniony STATUS.md skopiowane do zachowane/ w centralnych artefaktach zadania i zweryfikowane SHA-256.
 - D:\kamion-wt\codex-ktl-jakosc3-s25 · 8236723506 B
 - D:\kamion-wt\codex-odbior-g24-g27-s25 · 8775175891 B
@@ -134,3 +134,6 @@ Każda gałąź zachowana, exit i is-ancestor main zweryfikowane. Po błędzie d
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep4-s25 · 24239149976 B
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-traffic-13-s25 · 8034667718 B
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-traffic-14-s25 · 8007748132 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g30-b828-s25 · 8210198373 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g30-b836-s25 · 8210124220 B
+
