@@ -8040,3 +8040,7 @@ Następny krok: Get-Content Data/Regions/podlaskie-079-087/roads.graph.json
 ## tile-podlaskie-079-087-s25 ADR 0627
 Oględziny orto, 8 punktów i 16 kamer QA, 4791.596 m grafu.
 Następny krok: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+
+## tile-podlaskie-079-087-s25 ADR 0627
+Oba kierunki 2052B połączone, eksport S-N 1090 punktów.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-079-087-s25
