@@ -7976,7 +7976,7 @@ Następnie → cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wg
 
 S28 • Raport i 15 kart skopiowane do artifacts lidera, zgodność SHA-256. Testy GIS 77/77. Bez Unity i zmian kodu.
 Następnie → Get-ChildItem artifacts/codex-game-backlog28-s25/zadania/*.md
- 
+
 ## tile-podlaskie-094-077-s25 · ADR 0603
 Karta 217. Brak cache prep4 pod podaną ścieżką. Prywatna kopia generatora w artifacts/tile-podlaskie-094-077-s25/stage, pobranie wg indeksu WFS i SHA w toku.
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-077 -CacheRoot ./artifacts/tile-podlaskie-094-077-s25/stage -CheckOnly
@@ -7992,3 +7992,6 @@ Po przydziale: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.c
 
 podlaskie-094-077 · heavy zwolniony, obie trasy OK, 1115 pkt, 0 koliderów, 2 próbki bez powierzchni. Szew 215 ΔXY/Z 0.
 Następnie: Get-ChildItem 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-094-077-s25/artifacts/tile-podlaskie-094-077-s25/stage/Data/raw/derived/podlaskie-094-077/world' -Filter '*.glb'
+
+podlaskie-094-077 · 261 plików i SHA w magazynie, WYNIKI.md gotowy. Odbiór Win64 czeka na uzgodnienie.
+Lider przed importem: Test-Path 'C:/Users/matma/Documents/Claude/kamion/artifacts/locks/PHONE_RUN'
