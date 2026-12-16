@@ -7913,3 +7913,5 @@ B-829 969ecc1d0. S24 i B606 badają granice, B607 koszty. Add-Type WORKING_VALUE
 Następnie: git diff -- game/Assets/_Project/Gameplay
 B-829. Record wydziela nieznany odcinek. Ślad porównuje trzy kategorie kosztów z księgą. Test na jednej księdze.
 Następnie po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+B-829. GIS 77/77, powiązane EditMode 19/19. Pełny EditMode 2417 zaliczonych, 189 pominiętych, 1 błąd TrailerAxleSyncTests.cs:225. Dowody artifacts/g29-b829-s25.
+Następnie lider: git diff 969ecc1d0 codex-g29-b829-s25 -- game/Assets/_Project
