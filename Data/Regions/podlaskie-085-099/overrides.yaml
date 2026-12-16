@@ -1,0 +1,7 @@
+overrides:
+  - id: pl085099-dk64-asphalt
+    target: {osm_way: [183373471]}
+    reason: "ADR 0562. ORTO 2024 N-34-106-C-b-1-2 and OSM show continuous asphalt through n1900237908. Keep both DK64 arms on the same material so two unpaved approaches cannot turn the junction to gravel. Wear WORKING_VALUE."
+    confidence: high
+    verify: "junction_checks.authored.json pl085099-drive"
+    set: {surface: asphalt}
