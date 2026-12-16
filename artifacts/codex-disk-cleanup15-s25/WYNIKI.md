@@ -88,3 +88,48 @@ Bez junctionów, build11-s25, build12-s25, record i codex-redo-runner-s25. Brak 
 - E codex-ui-10-s25 • 7131676087 B • kopie SHA256 w saved/codex-ui-10-s25 – 11 plików
 - E codex-ui-11-s25 • 7134305638 B • kopie SHA256 w saved/codex-ui-11-s25 – 11 plików
 - E codex-ui-wiernosc-s25 • 8180156296 B • kopie SHA256 w saved/codex-ui-wiernosc-s25 – 9 plików
+
+## Pierwotny pomiar worktree z wt.csv
+
+30 największych łącznie. Wartości logiczne w GB. Ostatnia kolumna obejmuje część zajętą przez game/Library.
+
+| Dysk | Worktree | GB | Library GB |
+|---|---|---:|---:|
+| E | build12-s25 | 202,58071 | 49,55122 |
+| C | win-build | 67,41658 | 18,83089 |
+| C | codex-podlasie-prep3-s25 | 24,80294 | 0 |
+| C | tile-bialystok-dojlidy-gorne-s25 | 12,9874 | 0 |
+| C | agent-a492e5af856a32ed3 | 11,8239 | 2,87833 |
+| D | tile-podlaskie-101-117-s25 | 8,79434 | 0 |
+| D | tile-podlaskie-091-091-s25 | 8,69715 | 0 |
+| E | codex-odbior-g21-s25 | 8,6439 | 2,66169 |
+| D | tile-podlaskie-089-150-s25 | 8,4858 | 0 |
+| C | agent-a1e9a7a0a869fb425 | 8,4841 | 0,58096 |
+| E | codex-ui-08-s25 | 8,3258 | 2,09471 |
+| E | codex-ui-wiernosc-s25 | 8,18016 | 2,29802 |
+| C | codex-g23-saldo-s25 | 8,12884 | 2,4741 |
+| E | codex-g16-wznowienie-s25 | 8,12267 | 2,47395 |
+| E | codex-g16-koszt-s25 | 8,12233 | 2,47362 |
+| C | codex-ui-16-s25 | 7,97246 | 2,26681 |
+| C | codex-ui-13-s25 | 7,96664 | 2,26499 |
+| C | codex-g23-szarpanie-s25 | 7,96522 | 2,27033 |
+| C | codex-g23-ruszanie-s25 | 7,96235 | 2,26999 |
+| C | codex-traffic-09-s25 | 7,94722 | 2,27032 |
+| C | codex-g23-glify-s25 | 7,94071 | 2,26713 |
+| D | tile-podlaskie-104-127-s25 | 7,93022 | 0 |
+| D | tile-podlaskie-090-152-s25 | 7,85106 | 0 |
+| C | codex-ui-15-s25 | 7,80026 | 2,09813 |
+| C | codex-ui-17-s25 | 7,75469 | 2,09801 |
+| C | codex-ui-14-s25 | 7,7542 | 2,09794 |
+| E | codex-ui-12-s25 | 7,67078 | 1,83253 |
+| D | tile-podlaskie-086-058-s25 | 7,54077 | 0 |
+| E | tile-podlaskie-091-090-s25 | 7,52246 | 0 |
+| D | tile-podlaskie-083-130-s25 | 7,51677 | 0 |
+
+## Wznowienie 16.12
+
+Po git merge main wolne C 53,562732544 GB, D 117,821448192 GB, E 182,551134208 GB. Ponowienie uv cache prune z poprzedniej sesji zakończone bez zbędnych wpisów (uv2.txt).
+
+## Usunięcia po wznowieniu
+
+Rozmiary logiczne w bajtach. Zabezpieczone pliki poza kontrolą wersji w saved, po weryfikacji SHA-256.
