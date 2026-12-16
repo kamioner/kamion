@@ -7903,3 +7903,6 @@ Następnie: pwsh tools/tilelab/quality/quality.ps1
 
 D104 r3. Druga próba zimna 6,827 ms, kolejne 1,420 i 1,543 ms. Osobny pomiar inicjalizacji R8, granic i drogi bez danych kafla.
 Następnie: pwsh tools/tilelab/quality/quality.ps1
+
+D104 r3. 77 PASS, 12345/12345. Maks. kafla 2,218 ms po inicjalizacji, start biblioteki do 10,2573 ms. PNG obejrzane. Raport i dowody skopiowane.
+Następnie: Get-Content artifacts/codex-ktl-jakosc3-s25/WYNIKI.md
