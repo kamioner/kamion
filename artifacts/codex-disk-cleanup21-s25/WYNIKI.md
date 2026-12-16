@@ -111,3 +111,29 @@ Rozmiary logiczne w bajtach bez dowiązań. Library zawiera się w worktree. W t
 - 1493598960 C codex-traffic-18-s25
 - 604640495 C codex-g30-b820-s25
 - 580964730 C agent-a1e9a7a0a869fb425
+
+## Usunięte przez rmwt.ps1 (22)
+Rozmiary przed w bajtach. Warunki obejmowały exit=0, kolejki, is-ancestor main oraz DryRun. Lokalne pliki .meta i STATUS.md spoza commitów skopiowano do zachowane w katalogu raportu i zweryfikowano SHA-256.
+- D 8256479593 codex-g32-b903-s25
+- D 8250193932 codex-g32-b911-s25
+- D 8248153754 codex-g32-b913-s25
+- D 8256893094 codex-g32-b914-s25
+- D 8116725957 codex-g32-b933-s25
+- D 8253130056 codex-g32-b938-s25
+- D 8255782611 codex-g32-b939-s25
+- E 8074105117 codex-traffic-19-s25
+- C 5753346569 codex-disk-cleanup20-s25
+- C 5773991702 codex-g33-b1001-s25
+- C 5769676362 codex-g33-b1002-s25
+- C 5769682350 codex-g33-b1003-s25
+- C 5774011843 codex-g33-b1004-s25
+- C 5774010291 codex-g33-b1005-s25
+- C 5769201931 codex-g33-b1006-s25
+- C 5773993524 codex-g33-b1007-s25
+- C 5774006377 codex-g33-b1008-s25
+- C 5774015469 codex-g33-b1009-s25
+- C 5773997282 codex-g33-b1010-s25
+- C 5759711100 codex-game-triage32-s25
+- C 5772664808 codex-game-triage33-s25
+- C 5779021607 codex-game-triage34-s25
+Git wyrejestrował codex-g32-b906-s25, lecz zgłosił Invalid argument przy usuwaniu katalogu.
