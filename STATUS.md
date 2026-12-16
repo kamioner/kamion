@@ -7952,3 +7952,6 @@ Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.c
 
 ## tile-podlaskie-079-102-s25 • world 64+64 GLB, eksport 579 punktów
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-079-102 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-079-102-s25/route_obstacles.json
+
+## tile-podlaskie-079-102-s25 • QA GIS, kontrola szwów OSM i kopia SHA w magazynie
+Następnie Get-FileHash C:\Users\matma\Documents\Claude\kamion/artifacts/produkty-podlasie/podlaskie-079-102/manifest.json
