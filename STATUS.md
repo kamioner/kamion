@@ -7934,3 +7934,7 @@ Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/
 ### podlaskie-110-100 · ADR 0556
 Region offline z manifestów, build_region 123,53 s.  
 Dalej: Get-Content Data/Regions/podlaskie-110-100/roads.graph.json
+
+### podlaskie-110-100 · ADR 0556
+DK65 S–E i E–S po 11 węzłów, 8 kamer QA.  
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-110-100-s25

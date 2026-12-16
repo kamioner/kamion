@@ -1,0 +1,102 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM 261108, DK65 axis, framing WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dk65_south_a",
+      "pos_en": [
+        -474.479,
+        -991.747
+      ],
+      "heading_deg": 249,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK65 south"
+    },
+    {
+      "id": "dk65_west_access_a",
+      "pos_en": [
+        -268.033,
+        -925.227
+      ],
+      "heading_deg": 76,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK65 west_access"
+    },
+    {
+      "id": "dk65_west_access_b",
+      "pos_en": [
+        -180.707,
+        -903.455
+      ],
+      "heading_deg": 256,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK65 west_access"
+    },
+    {
+      "id": "dk65_bridge_a",
+      "pos_en": [
+        137.338,
+        -822.886
+      ],
+      "heading_deg": 77,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK65 bridge"
+    },
+    {
+      "id": "dk65_bridge_b",
+      "pos_en": [
+        225.032,
+        -802.64
+      ],
+      "heading_deg": 257,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK65 bridge"
+    },
+    {
+      "id": "dk65_cross_a",
+      "pos_en": [
+        527.481,
+        -732.143
+      ],
+      "heading_deg": 77,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK65 cross"
+    },
+    {
+      "id": "dk65_cross_b",
+      "pos_en": [
+        615.175,
+        -711.897
+      ],
+      "heading_deg": 257,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK65 cross"
+    },
+    {
+      "id": "dk65_east_b",
+      "pos_en": [
+        935.654,
+        -678.544
+      ],
+      "heading_deg": 101,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK65 east"
+    }
+  ]
+}
