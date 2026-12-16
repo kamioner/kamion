@@ -8047,3 +8047,7 @@ Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-1001 · Budżety 77/77, raport artifacts/g33-b1001-s25/WYNIKI.md. Unity UNVERIFIED.
 Następnie lider w zbiorczym odbiorze D107 po zajęciu slotu uruchamia `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
+
+## codex-odbior-g32-g33-s25
+Baza 8d1d2d65b, zakres D107 G32–33 i traffic-20.
+Następnie po PHONE_RUN i heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
