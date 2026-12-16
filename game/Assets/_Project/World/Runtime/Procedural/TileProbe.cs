@@ -36,12 +36,15 @@ namespace TileLab
             return null;
         }
 
-        Material shoulder, white;
+        Material shoulder, white, parcelGround;
+        Texture2D parcels;
 
         void OnDestroy()
         {
             if (shoulder != null) Destroy(shoulder);
             if (white != null) Destroy(white);
+            if (parcelGround != null) Destroy(parcelGround);
+            if (parcels != null) Destroy(parcels);
         }
 
         Material Detail(Color tint)
@@ -62,7 +65,7 @@ namespace TileLab
             return new Geometry();
         }
 
-        IEnumerator Generate(BinaryReader input, bool profiles)
+        IEnumerator Generate(BinaryReader input, bool profiles, bool detailed=false)
         {
             slice.Start();
             stage = "road";
@@ -71,12 +74,16 @@ namespace TileLab
             var g = new Geometry();
             var gravel = new Geometry();
             var paint = new Geometry();
+            var dirt = new Geometry();
             shoulder = profiles ? Detail(new Color(.56f,.48f,.37f)) : null;
             white = profiles ? Detail(new Color(.83f,.82f,.75f)) : null;
             for (int i=0; i<edges; i++)
             {
-                bool rural = profiles && input.ReadByte()==1;
-                g.Road(input,rural ? gravel : null,paint);
+                int flags = profiles ? input.ReadByte() : 0;
+                int kind = flags & 3;
+                var surface = kind==3 ? dirt : g;
+                surface.Road(input,kind==1 || kind==2 ? gravel : null,
+                    kind==1 || (flags & 16)!=0 ? paint : null,detailed ? flags : 0);
                 if (Due) { yield return Pause(); slice.Start(); }
                 if (g.points.Count >= 2048) g = Submit(queue,g,road,true);
                 if (Due) { yield return Pause(); slice.Start(); }
@@ -84,6 +91,39 @@ namespace TileLab
                 if (Due) { yield return Pause(); slice.Start(); }
                 if (paint.points.Count >= 4096) paint = Submit(queue,paint,white,false);
                 if (Due) { yield return Pause(); slice.Start(); }
+            }
+            if (detailed)
+            {
+                stage = "junctions";
+                int junctions = input.ReadUInt16();
+                for (int i=0; i<junctions; i++)
+                {
+                    g.Junction(input);
+                    if (Due) { yield return Pause(); slice.Start(); }
+                }
+                int islands = input.ReadUInt16();
+                for (int i=0; i<islands; i++) paint.Junction(input);
+                int dashes = input.ReadUInt16();
+                for (int i=0; i<dashes; i++) paint.Junction(input);
+                Debug.Log($"KTL junctions={junctions} islands={islands} dashParts={dashes}");
+                Submit(queue,dirt,shoulder,true);
+                yield return Pause();
+                slice.Start();
+                stage = "parcel-mask";
+                int length = input.ReadInt32();
+                if (length!=513*513) throw new InvalidDataException("Parcel size");
+                var pixels = input.ReadBytes(length);
+                if (pixels.Length!=length) throw new EndOfStreamException();
+                if (ground.HasProperty("_Parcels"))
+                {
+                    parcels = new Texture2D(513,513,TextureFormat.R8,false,true);
+                    parcels.LoadRawTextureData(pixels);
+                    parcels.Apply(false,true);
+                    parcels.wrapMode=TextureWrapMode.Clamp;
+                    ground=parcelGround=new Material(ground);
+                    ground.SetTexture("_Parcels",parcels);
+                    ground.SetFloat("_UseParcels",1);
+                }
             }
             g = Submit(queue,g,road,true);
             yield return Pause();
@@ -125,7 +165,7 @@ namespace TileLab
             using var nativeSteps = new NativeArray<int>(steps,Allocator.Persistent);
             using var nativeOffsets = new NativeArray<int>(offsets,Allocator.Persistent);
             var grid = new TerrainJobs.Grid {
-                steps=nativeSteps, offsets=nativeOffsets, samples=src, columns=32, rows=32,
+                filteredCover=detailed, steps=nativeSteps, offsets=nativeOffsets, samples=src, columns=32, rows=32,
                 northWest=new Vector3(-1024,0,1024), unitsPerMetre=1
             };
             yield return Pause();
@@ -185,14 +225,9 @@ namespace TileLab
                 slice.Start();
             }
             stage = "instances";
-            var set = ScriptableObject.CreateInstance<WorldInstanceSet>();
-            set.materials = library.materials;
-            set.prototypes = library.prototypes;
-            set.noShadowMaterials = library.noShadowMaterials;
             var ids = new Dictionary<string,int>();
-            for (int i=0; i<set.prototypes.Length; i++) ids[set.prototypes[i].name]=i;
-            var cells = new List<WorldInstanceSet.Cell>();
-            var runs = new List<WorldInstanceSet.Run>();
+            for (int i=0; i<library.prototypes.Length; i++) ids[library.prototypes[i].name]=i;
+            var runs = new List<PointRenderer.PointRun>();
             var matrices = new List<Matrix4x4>();
             int groups = input.ReadInt32(), skipped = 0;
             for (int i=0; i<groups; i++)
@@ -205,24 +240,19 @@ namespace TileLab
                     input.BaseStream.Seek(10*n,SeekOrigin.Current);
                     continue;
                 }
-                cells.Add(new WorldInstanceSet.Cell {
-                    bounds=new Bounds(new Vector3(x*64-992,130,y*64-992),Vector3.one*110),
-                    runStart=runs.Count,runCount=1 });
-                runs.Add(new WorldInstanceSet.Run { prototype=id,start=matrices.Count,count=n });
+                runs.Add(new PointRenderer.PointRun(x*32+y,id,n));
                 for (int j=0; j<n; j++)
                 {
                     var pos = Geometry.Point(input);
                     var rot = Quaternion.Euler(0,-input.ReadUInt16()*0.005729578f,0);
                     var h = input.ReadUInt16()*0.01f;
                     var scale = h > 0 && model.StartsWith("tree_",StringComparison.Ordinal)
-                        ? h/Mathf.Max(0.1f,set.prototypes[id].lods[0].bounds.size.y) : 1f;
+                        ? h/Mathf.Max(0.1f,library.prototypes[id].lods[0].bounds.size.y) : 1f;
                     matrices.Add(Matrix4x4.TRS(pos,rot,Vector3.one*scale));
                 }
                 if (Due) { yield return Pause(); slice.Start(); }
             }
-            set.cells=cells.ToArray();
-            set.runs=runs.ToArray();
-            set.matrices=matrices.ToArray();
+            var set = PointRenderer.Build(library,runs,matrices.ToArray());
             var host = new GameObject("Points");
             host.SetActive(false);
             host.transform.SetParent(transform,false);
@@ -269,7 +299,7 @@ namespace TileLab
             total.Start();
             using var input = new BinaryReader(new MemoryStream(File.ReadAllBytes(Path.Combine(output,"knyszyn-w.ktl"))));
             uint magic=input.ReadUInt32();
-            if (magic!=0x314c544b && magic!=0x514c544b) throw new InvalidDataException();
+            if (magic!=0x314c544b && magic!=0x514c544b && magic!=0x524c544b) throw new InvalidDataException();
             if (before)
             {
                 yield return SceneManager.LoadSceneAsync(1,LoadSceneMode.Additive);
@@ -279,7 +309,7 @@ namespace TileLab
                 root.GetComponent<WorldInstances>().enabled = true;
                 input.BaseStream.Seek(-72,SeekOrigin.End);
             }
-            else yield return Generate(input,magic==0x514c544b);
+            else yield return Generate(input,magic!=0x314c544b,magic==0x524c544b);
             total.Stop();
 
             var stats = new List<string> { FormattableString.Invariant($"load_ms={total.Elapsed.TotalMilliseconds:F3} max_slice_ms={worst:F3} stage={worstStage} yields={frames} load_peak_bytes={Peak()}") };

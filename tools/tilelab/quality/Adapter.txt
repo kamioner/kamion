@@ -1,0 +1,136 @@
+        public Material sky;
+        public Texture2D clouds;
+        public Material foliage;
+        public Texture2D[] atlases;
+        static bool second;
+        WorldInstanceSet visible;
+        readonly Plane[] planes = new Plane[6];
+        Matrix4x4[][] batches;
+        int[] counts;
+        Camera view;
+
+        void PrepareTrees()
+        {
+            batches=new Matrix4x4[atlases.Length][];
+            counts=new int[atlases.Length];
+            library = ScriptableObject.CreateInstance<WorldInstanceSet>();
+            library.prototypes = new WorldInstanceSet.Prototype[atlases.Length];
+            library.materials = new Material[atlases.Length];
+            for (int i=0;i<atlases.Length;i++)
+            {
+                batches[i]=new Matrix4x4[1023];
+                var atlas = atlases[i];
+                float w = atlas.width/(12f*atlas.height);
+                var mesh = new Mesh {
+                    vertices=new[]{new Vector3(-w,0,0),new Vector3(-w,1,0),new Vector3(w,1,0),new Vector3(w,0,0)},
+                    uv=new[]{Vector2.zero,Vector2.up,Vector2.one,Vector2.right},
+                    triangles=new[]{0,1,2,0,2,3} };
+                mesh.bounds=new Bounds(Vector3.up*.5f,new Vector3(w*2,1,w*2));
+                library.prototypes[i]=new WorldInstanceSet.Prototype {
+                    name=atlas.name.Substring("impostor_".Length), lods=new[]{mesh} };
+                library.materials[i]=new Material(foliage){mainTexture=atlas,enableInstancing=true};
+            }
+        }
+
+        void LateUpdate()
+        {
+            if (!visible || !view) return;
+            GeometryUtility.CalculateFrustumPlanes(view,planes);
+            Array.Clear(counts,0,counts.Length);
+            foreach (var cell in visible.cells)
+            {
+                if (!GeometryUtility.TestPlanesAABB(planes,cell.bounds)) continue;
+                for (int j=cell.runStart;j<cell.runStart+cell.runCount;j++)
+                {
+                    var run=visible.runs[j];
+                    int p=run.prototype;
+                    for (int i=0;i<run.count;i++)
+                    {
+                        batches[p][counts[p]++]=visible.matrices[run.start+i];
+                        if (counts[p]==batches[p].Length) { Draw(p,counts[p]); counts[p]=0; }
+                    }
+                }
+            }
+            for (int p=0;p<counts.Length;p++) if (counts[p]>0) Draw(p,counts[p]);
+        }
+
+        void Draw(int p,int n)
+        {
+            Graphics.DrawMeshInstanced(visible.prototypes[p].lods[0],0,visible.materials[p],
+                batches[p],n,null,ShadowCastingMode.Off,false,0,null,LightProbeUsage.Off);
+        }
+
+        void Weather(bool clear,Camera cam,Light sun)
+        {
+            view=cam;
+            var preset=clear ? LightingPreset.CreateClear() : LightingPreset.CreateOvercast();
+            var model=preset.CreateModel();
+            sun.transform.rotation=Quaternion.LookRotation(-model.SunDirection);
+            var c=model.SunColor;
+            float peak=Mathf.Max(.001f,c.maxColorComponent);
+            sun.color=(c/peak).gamma;
+            // WORKING_VALUE: built-in gamma Lambert response, no URP tonemap.
+            sun.intensity=model.SunLightIntensity*peak*(clear ? .40f : .32f);
+            RenderSettings.ambientMode=AmbientMode.Custom;
+            RenderSettings.ambientProbe=model.AmbientProbe(preset.groundAlbedo,24,preset.ambientSkySaturation);
+            model.GetShaderParameters(out var y,out var x,out var yc,out var e,out var zen,out var misc);
+            sky.SetVector("_SkyPerezY",y);
+            sky.SetVector("_SkyPerezX",x);
+            sky.SetVector("_SkyPerezYc",yc);
+            sky.SetVector("_SkyPerezE",e);
+            sky.SetVector("_SkyZenith",zen);
+            sky.SetVector("_SkyMisc",misc);
+            sky.SetVector("_SkySunDir",model.SunDirection);
+            sky.SetVector("_SkySunColor",model.SunColor);
+            sky.SetVector("_SkyFogColor",model.HorizonColorExposed());
+            sky.SetVector("_SkyOvercastColor",model.AdaptedWhite);
+            sky.SetTexture("_SkyChroma",model.CreateChromaTexture());
+            sky.SetTexture("_KamionClearCloudTex",clouds);
+            sky.SetVector("_KamionCloud",new Vector4(preset.cloudContrast,2,preset.cloudScale,5));
+            if (!clear)
+            {
+                var az=new Vector2(model.SunDirection.x,model.SunDirection.z).normalized;
+                sky.SetTexture("_KamionCloudTex",CloudNoise.Texture);
+                sky.SetVector("_KamionCloudWind",new Vector4(0,0,.37f,.11f));
+                sky.SetVector("_KamionCloudSun",new Vector4(az.x,az.y,1.6f,.035f));
+            }
+            sky.SetMatrix("_KamionClearCloudRotation",Matrix4x4.identity);
+            sky.SetFloat("_KamionClearCloudPhoto",1);
+            sky.SetFloat("_KamionClearCloudCover",preset.clearCloudCover);
+            sky.SetFloat("_KamionClearSkySaturation",preset.clearSkySaturation);
+            sky.SetVector("_KamionSkyCap",new Vector4(.72f,.94f,1,0)); // WORKING_VALUE
+            Debug.Log($"Sky {preset.name} intensity={sun.intensity} gamma={QualitySettings.activeColorSpace}");
+            RenderSettings.skybox=sky;
+            cam.clearFlags=CameraClearFlags.Skybox;
+            RenderSettings.fog=true;
+            RenderSettings.fogColor=model.HorizonColorExposed().gamma;
+            RenderSettings.fogMode=FogMode.Exponential;
+            RenderSettings.fogDensity=3.912f/(1000*preset.visibilityKm);
+            Destroy(preset);
+        }
+
+        void CheckIsland()
+        {
+            using var stream=new MemoryStream();
+            using var writer=new BinaryWriter(stream);
+            writer.Write((ushort)2);
+            foreach (int side in new[]{500,100})
+            {
+                writer.Write((ushort)4);
+                foreach (int i in new[]{0,1,3,2})
+                {
+                    writer.Write((i&1)==0 ? -side : side);
+                    writer.Write((i&2)==0 ? -side : side);
+                    writer.Write((ushort)0);
+                }
+            }
+            stream.Position=0;
+            var test=new Geometry();
+            test.Junction(new BinaryReader(stream));
+            float area=0;
+            var v=test.points;
+            for (int i=0;i<v.Count;i+=3)
+                area+=Vector3.Cross(v[i+1]-v[i],v[i+2]-v[i]).y*.5f;
+            if (Mathf.Abs(area-96)>.01f) throw new InvalidDataException("Island area");
+            Debug.Log("Island hole test area="+area);
+        }
