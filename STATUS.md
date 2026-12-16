@@ -8097,3 +8097,6 @@ Następny krok: git log main --oneline --grep='merge: codex-g38-'
 
 Odbiór D107 g36–38, baza 56bd151e3, 45 kart i 90 plików C# obecnych, w tym g38.
 Następnie uruchom pwsh artifacts/codex-odbior-g36-g38-s25/run.ps1
+
+G36–38 Win64 compile exit 0 
+Następnie uruchom pwsh artifacts/codex-odbior-g36-g38-s25/run.ps1 -from 1
