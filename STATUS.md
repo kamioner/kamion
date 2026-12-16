@@ -7846,3 +7846,5 @@ B-706 · 2 próby EditMode z ustawieniami zasobu, w tym ponowne otwarcie i obca 
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g26-oferty-s25
 B-706 · Budżety: 77 passed in 124.03s (0:02:04)
 Dalej pod slotem po PHONE_RUN: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+B-706 · 2/2 Passed. EditMode 2325 Passed, 189 pominiętych, 1 błąd cieni naczepy. Slot zwolniony. 11 nieśledzonych .meta Unity pozostawionych poza commitem.
+Lider, podłączenie i XML: Get-Content artifacts/g26-oferty-s25/WYNIKI.md
