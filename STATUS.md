@@ -7892,3 +7892,5 @@ S24 pokrywa osobno ponowienie i błąd. Wave21 nie łączy ich ze zmianą B na C
 Dalej po dodaniu próby EditMode — `pwsh artifacts/codex-g28-b803-s25/probe.ps1`
 B-803 — dodano 2 przypadki EditMode. Ślady offline przed i po identyczne, 16 i 14 zdarzeń. Bez zmian runtime.
 Dalej po PHONE_RUN i zajęciu heavy — `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
+B-803 — GIS 77/77, EditMode B-803 2/2 i S24 3/3, zgodność 30/30 zdarzeń. Całość 2391 zaliczonych, 189 pominiętych, 1 porażka TrailerAxleSyncTests:225. Slot zwolniony. Unity pozostawiło 11 nieśledzonych .meta.
+Dalej dla lidera — `git diff 0e706ef32..codex-g28-b803-s25 -- game/Assets/_Project/Tests/EditMode/Wave28B803Tests.cs`
