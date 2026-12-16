@@ -7819,3 +7819,6 @@ Następny krok: pwsh artifacts/q/run.ps1
 
 VQA — 125 kafli, 728 par, 1456 PNG, 190 plansz. 77 testów zielonych. Osiem pustych kamer 093-058, sześć szarych kadrów pod drogą.
 Następny krok: Import-Csv artifacts/codex-gpu-vqa-podlasie-s25/detekcja.csv | Where-Object { [double]$_.tlo -gt 0.92 }
+
+VQA — raport i tabela przekazane do artifacts/codex-gpu-vqa-podlasie-s25, 75 obserwacji w 73 kamerach, 51 braków. Unity i heavy zwolnione.
+Następny krok: Start-Process 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-gpu-vqa-podlasie-s25\index.html'
