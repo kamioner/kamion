@@ -7914,3 +7914,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/FuelLedger.cs
 
 B-827: 77/77 GIS, ślad artifacts/g29-b827-s25/gis.txt. Project deduplikuje po ID zdarzenia.
 Dalej: Get-Content game/Assets/_Project/Gameplay/MidnightSettlement.cs
+
+B-827: adapter zakupu, test porównuje kopię zapisu i jazdę ciągłą o 07 i 00, po dwa odczyty.
+Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g29-b827-s25
