@@ -19,6 +19,18 @@ namespace Game.Gameplay
             Result = result;
         }
 
+        /// <summary>Compares archived values. Cost delta is after minus before, even for the same price list.</summary>
+        public static (bool LitresChanged, bool RateChanged, decimal CostDeltaPln)? Compare(
+            QuoteArchive before, QuoteArchive after)
+        {
+            if (before == null || after == null)
+                return null;
+
+            return (before.AddedLitres != after.AddedLitres,
+                before.PricePlnPerLitre != after.PricePlnPerLitre,
+                after.CostPln - before.CostPln);
+        }
+
         /// <summary>Returns null when the supplied price is missing.</summary>
         public static QuoteArchive Capture(double capacityLitres, double currentLitres,
             double requestedLitres, decimal? pricePlnPerLitre, string priceListVersion)
