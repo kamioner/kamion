@@ -7853,3 +7853,5 @@ B-708 · Start cd4900734, D103. Wave16 sprawdza przydział bez śladu zatoru. PH
 Następny krok: git diff --check -- game/Assets/_Project/Tests/PlayMode/Wave26B708Tests.cs
 B-708 · Makieta WORKING_VALUE, 2 warianty × 2 kolejności, ślad 421 kroków na próbę. Oczekuje na test.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g26-zator-s25
+B-708 · GIS 77/77, PlayMode B-708 PASS, minimum 8 → ~2 m, zwolnienie 0 → 400. Cały PlayMode 36 błędów poza B-708. Slot zwolniony, 11 obcych meta z Unity bez dodawania.
+Następny krok: git diff --check cd4900734 HEAD
