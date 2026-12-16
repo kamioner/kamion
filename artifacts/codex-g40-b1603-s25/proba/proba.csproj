@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <ItemGroup>
+    <Source Include="../../../game/Assets/_Project/Gameplay/CargoFit.cs" />
+    <Source Include="../../../game/Assets/_Project/Gameplay/PalletFloorBounds.cs" Condition="Exists('../../../game/Assets/_Project/Gameplay/PalletFloorBounds.cs')" />
+  </ItemGroup>
+  <Target Name="CopySources" BeforeTargets="CoreCompile">
+    <Copy SourceFiles="@(Source)" DestinationFolder="$(IntermediateOutputPath)">
+      <Output TaskParameter="CopiedFiles" ItemName="Compile" />
+    </Copy>
+  </Target>
+</Project>
