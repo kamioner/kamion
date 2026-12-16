@@ -7976,3 +7976,7 @@ Następnie → cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wg
 
 S28 • Raport i 15 kart skopiowane do artifacts lidera, zgodność SHA-256. Testy GIS 77/77. Bez Unity i zmian kodu.
 Następnie → Get-ChildItem artifacts/codex-game-backlog28-s25/zadania/*.md
+
+## tile-podlaskie-092-077-s25 • ADR 0609
+Rejestr i OSM SHA OK. Brak cache prep4, odtwarzanie wejść z manifestów w prywatnym katalogu. Junctiony nadal tylko do odczytu.
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-092-077 -CacheRoot artifacts/tile-podlaskie-092-077-s25/cache -DetachDerived
