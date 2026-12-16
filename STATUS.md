@@ -7894,3 +7894,6 @@ G24–27 — 54 karty na d5ae0a9a7. GIS 94 PASS, B715/B729/B730 exit 0, 24 GLB z
 Dalej po PHONE_RUN: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 G24–27 — heavy zajęty, main 0e706ef32, siedem kolejnych kart.
 Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+G24–27 — EditMode 2389 PASS, 1 FAIL (brak ContactShadowCaster na prefabie z 17.11), 189 pominiętych.
+Dalej: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Pc -BuildTarget Win64 -Lighting clear
