@@ -8057,3 +8057,5 @@ B-1015 · baza c2c25c0f3, .NET WORKING_VALUE 0,1,1,0,2 zdarzeń, brak modelu wzn
 Po dodaniu modelu i asercji uruchom: dotnet run --project artifacts/g34-b1015-s25/proba
 B-1015 · DeliveryAfterGap.Find i 8 przypadków NUnit. Próba .NET 8/8, wznowienia (4,2), (6,1), błędne kalendarze odrzucone.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-1015 · GIS 77/77, raport artifacts/g34-b1015-s25/WYNIKI.md. Unity UNVERIFIED wg D107.
+Następnie lider zbiorczo: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
