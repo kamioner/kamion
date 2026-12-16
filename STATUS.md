@@ -7933,3 +7933,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tool
 
 podlaskie-106-099 — ingest 1, accepted offline index
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-106-099 --offline-index
+
+podlaskie-106-099 — build_region 0, XYZ 790283 594175 164.25, 3 krawędzie
+Dalej: Get-Content Data/Regions/podlaskie-106-099/roads.graph.json
