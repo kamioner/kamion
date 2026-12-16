@@ -7996,3 +7996,5 @@ ADR 0616 podlaskie-109-115 — build_region offline OK 17 krawędzi 73 budynki. 
 ADR 0616 podlaskie-109-115 — Trasa kontrolna E, punkty QA. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-109-115 --context --refresh-restrictions
 
 ADR 0616 podlaskie-109-115 — Świat i eksport, logi world i export. Dalej wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-109-115
+
+ADR 0616 podlaskie-109-115 — QA 75 passed 2 skipped. Magazyn 255 plików SHA OK. Po dostarczeniu grafu S wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-109-115,dk19-sokolka-20
