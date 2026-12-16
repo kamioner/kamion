@@ -7997,3 +7997,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\c
 
 tile-podlaskie-108-114-s25 — Bogusze W-E i E-W po 13 węzłów, kamery QA
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-108-114-s25
+
+tile-podlaskie-108-114-s25 — Świat i eksport W-E 1166 punktów
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
