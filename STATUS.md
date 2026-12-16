@@ -8030,3 +8030,4 @@ Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -Cache
 ### podlaskie-076-123 — build_region offline OK. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-076-123-s25
 ### podlaskie-076-123 — ADR i GIS, szew N bez uwag. Następnie & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-076-123 --check-route
 ### podlaskie-076-123 — Kontrola trasy i kontekstu. Następnie & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-076-123 --context --refresh-restrictions
+### podlaskie-076-123 — Świat i eksport 941 punktów. Następnie & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-076-123 --out C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-076-123-s25/route_obstacles.json
