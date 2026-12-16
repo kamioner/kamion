@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>9</LangVersion>
+    <UseSharedCompilation>false</UseSharedCompilation>
+  </PropertyGroup>
+  <Target Name="CopyGameplay" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <Gameplay Include="../../../game/Assets/_Project/Gameplay/CashReconciliation.cs;../../../game/Assets/_Project/Gameplay/CompanyDaySeries.cs" />
+      <Gameplay Include="../../../game/Assets/_Project/Gameplay/DayProfitTarget.cs" Condition="Exists('../../../game/Assets/_Project/Gameplay/DayProfitTarget.cs')" />
+    </ItemGroup>
+    <Copy SourceFiles="@(Gameplay)" DestinationFolder="$(IntermediateOutputPath)gameplay" />
+    <ItemGroup>
+      <Compile Include="$(IntermediateOutputPath)gameplay/*.cs" />
+    </ItemGroup>
+  </Target>
+</Project>
