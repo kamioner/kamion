@@ -7943,3 +7943,6 @@ Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.c
 
 ## tile-podlaskie-079-102-s25 • build_region offline OK
 Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-079-102-s25
+
+## tile-podlaskie-079-102-s25 • ortofoto, ADR i kamery, budżety 75 OK 2 pominięte
+Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-079-102 --check-route
