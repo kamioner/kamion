@@ -7875,3 +7875,6 @@ Następny krok lidera — `Get-Content artifacts/codex-game-triage27-s25/zadania
 
 G24–27 Win64 — HEAD = main d5ae0a9a7, świeży projekt. Zakres lidera 16.12.
 Dalej po PHONE_RUN i heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+G24–27 — 54 karty na d5ae0a9a7. GIS 94 PASS, B715/B729/B730 exit 0, 24 GLB zgodne z metadanymi. Trwa oczekiwanie na heavy.
+Dalej po PHONE_RUN: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
