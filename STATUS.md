@@ -8050,3 +8050,6 @@ Następny krok: & "C:/Program Files/Unity/Hub/Editor/6000.3.28f1/Editor/Unity.ex
 
 ## codex-odbior-g28-g31-s25 — PlayMode 683 PASS, 1 FAIL, 1 nierozstrzygnięty, 42 pominięte. B912 osobny licznik zmiany obciążenia
 Następny krok: & "C:/Program Files/Unity/Hub/Editor/6000.3.28f1/Editor/Unity.exe" -batchmode -buildTarget Win64 -projectPath "$pwd/game" -runTests -testPlatform PlayMode -testResults "$pwd/artifacts/codex-odbior-g28-g31-s25/play2.xml"
+
+## codex-odbior-g28-g31-s25 — PlayMode po B912 684 PASS, 0 FAIL, 1 WorldC nierozstrzygnięty, 42 pominięte
+Następny krok: & "C:/Program Files/Unity/Hub/Editor/6000.3.28f1/Editor/Unity.exe" -batchmode -buildTarget Win64 -projectPath "$pwd/game" -runTests -testPlatform EditMode -testResults "$pwd/artifacts/codex-odbior-g28-g31-s25/edit3.xml"
