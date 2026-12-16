@@ -1,0 +1,78 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108, local EN. Framing WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "dk65_west",
+      "pos_en": [
+        -973,
+        782.856
+      ],
+      "heading_deg": 264,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK65 west"
+    },
+    {
+      "id": "dk65_access",
+      "pos_en": [
+        -559,
+        761.259
+      ],
+      "heading_deg": 93,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK65 access"
+    },
+    {
+      "id": "dk65_central",
+      "pos_en": [
+        -39,
+        738.047
+      ],
+      "heading_deg": 87,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK65 central"
+    },
+    {
+      "id": "dk65_roundabout",
+      "pos_en": [
+        631,
+        782.904
+      ],
+      "heading_deg": 87,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK65 roundabout"
+    },
+    {
+      "id": "dk65_return",
+      "pos_en": [
+        786,
+        797.493
+      ],
+      "heading_deg": 266,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK65 return"
+    },
+    {
+      "id": "dk65_east",
+      "pos_en": [
+        967,
+        809.53
+      ],
+      "heading_deg": 86,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK65 east"
+    }
+  ]
+}
