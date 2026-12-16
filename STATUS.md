@@ -7928,3 +7928,5 @@ Fala 30 · GIS 77/77. Po sprawdzeniu KTL-18 zamiana B-817 na B-842. 10 kart, 36 
 Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/WYNIKI.md
 
 podlaskie-105-098 ADR 0549 — Prywatny staging i SHA. Dalej `wgpy.cmd tools/worldgen/ingest.py --region podlaskie-105-098`
+
+podlaskie-105-098 ADR 0549 — Ingest wskazał zatwierdzony indeks offline. Dalej `wgpy.cmd tools/worldgen/build_region.py --region podlaskie-105-098 --offline-index`
