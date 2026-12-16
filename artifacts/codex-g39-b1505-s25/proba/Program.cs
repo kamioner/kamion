@@ -10,3 +10,8 @@ foreach (double x in new[]{1.25,1.26,20})
     var trailer = new F(x,0,0,2,8);
     Console.WriteLine($"({x},0,0,2,8) tol=0.25 Fits Z,B,A: {DockEnvelope.Fits(dock,trailer,.25)}, {DockEnvelope.Fits(far,trailer,.25)}, {DockEnvelope.Fits(dock,trailer,.25)}");
 }
+var checks = new Game.Tests.EditMode.B1505Tests();
+checks.EdgeOverlapPreservesOrderAndDoesNotConfirm();
+checks.AssignmentAndGeometryAreIndependent();
+checks.RejectsInvalidDataEvenOutsideMatchingDocks();
+Console.WriteLine("PASS all");
