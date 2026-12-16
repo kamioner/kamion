@@ -7947,3 +7947,5 @@ podlaskie-122-099 ADR 0588 — build_region offline OK. Dalej «& C:/Users/matma
 podlaskie-122-099 ADR 0588 — DK65 oba kierunki OK i punkty QA. Dalej «pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-122-099-s25»
 
 podlaskie-122-099 ADR 0588 — rdzeń i eksport, far field zablokowany poza PRG. Dalej «& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-122-099»
+
+podlaskie-122-099 ADR 0588 — 75 testów OK 2 pominięte, ustawiono top_road dla 12 kamer DK65. Dalej «pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-122-099-s25»
