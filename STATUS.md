@@ -7991,3 +7991,6 @@ Trasa i QA DK66. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner t
 
 ## tile-podlaskie-096-077-s25
 Kontrola DK66. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-096-077 --context --refresh-restrictions
+
+## tile-podlaskie-096-077-s25
+World i export OK. Dalej wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-096-077
