@@ -7981,3 +7981,4 @@ Następnie → Get-ChildItem artifacts/codex-game-backlog28-s25/zadania/*.md
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-090-077
 Build offline OK, ingest wskazał indeks. Dalej: Get-Content Data/Regions/podlaskie-090-077/roads.graph.json -First 30
 DK66 W-E 12 węzłów, 7 punktów QA. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-090-077-s25
+0611 orto i graf sprawdzone, 18 końców na szwach, 1007 budynków. Po uzyskaniu slotu: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-090-077 --context --refresh-restrictions
