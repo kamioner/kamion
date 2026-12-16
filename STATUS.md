@@ -8040,3 +8040,5 @@ B-911 — przed poprawką 4 konflikty błędne, luz OK. XML i ślad w artifacts/
 Następny krok — Get-Content game/Assets/_Project/Input/HShifterMapper.cs
 B-911 — Slot zwraca -2 przy konflikcie, Update przerywa pomiar luzu i zachowuje bieg.
 Następny krok po PHONE_RUN i zajęciu heavy — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+B-911 — 5/5 po poprawce, EditMode 2471 zaliczonych, 189 pominiętych i znany błąd cieni naczepy. Raport i XML w artifacts/g32-b911-s25.
+Następny krok lidera — git diff 8d4fe8073..codex-g32-b911-s25
