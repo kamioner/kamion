@@ -7833,3 +7833,6 @@ Dalej pod heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Fi
 
 B-627 · 8/8 bez złamania, 2/2 LF wykryte. 440/42 prostokąt kończy się na x=538, papier x=440. Rozdzielono wyjście poza papier i obcięcie, xAdvance zawiera odstęp.
 Dalej pod heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+B-627 · FAIL 440/42 na obu skórkach, 98 px poza kwitem. 8/8 w jednym wierszu, LF 2/2. PlayMode 543/623, 35 błędów. WYNIKI.md i XML 060643 w artifacts/g25-waluta-s25.
+Po osobnej poprawce i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Wave25B627
