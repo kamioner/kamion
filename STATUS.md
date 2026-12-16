@@ -7992,3 +7992,5 @@ Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
 ADR 0616 podlaskie-109-115 — Staging prywatny 12 SHA OK. Dalej wgpy.cmd tools/worldgen/ingest.py --region podlaskie-109-115
 
 ADR 0616 podlaskie-109-115 — build_region offline OK 17 krawędzi 73 budynki. Dalej Get-Content Data/Regions/podlaskie-109-115/roads.graph.json
+
+ADR 0616 podlaskie-109-115 — Trasa kontrolna E, punkty QA. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-109-115 --context --refresh-restrictions
