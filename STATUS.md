@@ -7870,3 +7870,5 @@ B-713 | Test EditMode sprawdza przejścia, manewry i mutację kierunku zjazdu na
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g27-zjazdy-s25
 B-713 | EditMode 2335/2526, 189 pominiętych, 2 porażki. Różnica 0,249586 m pochodzi z polilinii 235. Oddzielono kontrolę celu i geometrii bez zwiększania tolerancji.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g27-zjazdy-s25
+B-713 | PASS 1 zjazd, 0 błędów, mutacja 189 wykryta. GIS 77/77. EditMode 2336 zdanych, 189 pominiętych, 1 błąd TrailerAxleSyncTests. Slot zwolniony.
+Dalej dla lidera: Get-Content artifacts/g27-zjazdy-s25/WYNIKI.md
