@@ -8048,3 +8048,7 @@ Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typolo
 ## podlaskie-091-061 ADR 0643
 Budżety 75 PASS 2 SKIP, szwy E i S bez FAIL
 Dalej: Get-Content Data/Regions/podlaskie-091-061/generated/road_consistency_qa.json
+
+## podlaskie-091-061 ADR 0643
+ADR 0643 i kontrola orto, odbiór Win64 oczekuje
+Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-091-061-s25/WYNIKI.md
