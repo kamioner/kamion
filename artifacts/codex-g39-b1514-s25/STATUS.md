@@ -4,3 +4,5 @@ Model porównawczy po CompanyId wskazał indeks 1 w obcym regionie i 2 za luką.
 Dalej po dodaniu GateReturnLookup uruchomić dotnet run --project artifacts/codex-g39-b1514-s25/proba
 GateReturnLookup i kopia .NET, 10/10 PASS (WORKING_VALUE), po.log.
 Dalej po dodaniu NUnit sprawdzić git diff --cached --check
+NUnit 10 przypadków WORKING_VALUE, Unity UNVERIFIED. GUID unikalne, GIS 77 PASS.
+Dalej sprawdzić git diff 79f9822c2 --check
