@@ -8028,3 +8028,6 @@ Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -Cache
 ## codex-traffic-19-s25 AI-19
 AI-09 dostępna. Dodano popyt na pas, interpolację, odliczanie kursów i odmowy.
 Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/TrafficFixture.cs
+
+AI-19: 3 testy PlayMode, budżety 77/77.
+Następny krok po kontroli PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-19-s25
