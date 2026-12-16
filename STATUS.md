@@ -8036,3 +8036,5 @@ podlaskie-080-087 ADR 0626 — Trasa S–E i E–S po 4 węzły, punkty QA. Dale
 podlaskie-080-087 ADR 0626 — Świat i eksport, testy 75 OK 2 pominięte. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-080-087
 
 podlaskie-080-087 ADR 0626 — QA GIS, szew S i metadane prywatnego buildu. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-080-087-s25/seams.md
+
+podlaskie-080-087 ADR 0626 — ADR i ocena ortofoto, odbiór Win64 oczekuje. Dalej: pwsh scripts/unity-slot.ps1 -Status
