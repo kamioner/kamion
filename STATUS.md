@@ -7895,3 +7895,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-103-098 -CacheRoot arti
 
 prep4: stage-podlasie wybiera cache prep4. CheckOnly 99 OK, 218 odrzucona. 83 testy OK.
 Dalej: Import-Csv artifacts/codex-podlasie-prep4-s25/coverage.csv | Format-Table
+
+prep4: raport i rezerwacja ADR 0547–0646 przekazane. Zachować prywatny cache.
+Lider: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-podlasie-prep4-s25/WYNIKI.md
