@@ -7949,3 +7949,6 @@ Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 ## podlaskie-120-099 ADR 0578 — świat i eksport OK
 Następnie `wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-120-099`
+
+## podlaskie-120-099 ADR 0578 — QA GIS bez kolizji, magazyn 260 plików
+Następnie `wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
