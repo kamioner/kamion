@@ -7944,3 +7944,5 @@ tile-podlaskie-111-100-s25 | QA GIS brak kolizji, próbka poza W | Dalej — wgp
 tile-podlaskie-111-100-s25 | szwy W E 0 FAIL, testy 75 OK 2 pominięte | Dalej — wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-111-100-s25/audit.py
 
 tile-podlaskie-111-100-s25 | audyt OSM i orto, 14 BDOT i 3 OSM | Dalej — wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-111-100-s25/pack.py
+
+tile-podlaskie-111-100-s25 | ADR 0557 i magazyn 255 plików SHA OK | Dalej — Test-Path C:/Users/matma/Documents/Claude/kamion/artifacts/locks/PHONE_RUN
