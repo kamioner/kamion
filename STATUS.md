@@ -7915,3 +7915,6 @@ Dalej wykonaj: Get-Content game/Assets/_Project/World/Runtime/Streaming/Streamin
 
 B-818 przed zmianą: GIS 77/77, DrivingLab High clear i overcast 2/2. Slot zwolniony. Unity utworzyło 11 obcych .meta, pozostają poza commitem.
 Dalej wykonaj: Get-Content game/Assets/_Project/World/Runtime/Streaming/RouteHorizon.cs
+
+B-818 offline: bazowy runtime przeszedł 14 próbek. Dodano dwie ścieżki EditMode ze zmianą RouteHorizon na postoju, oddzielnymi wizytami i kontrolą Unload. API bez zmian.
+Dalej po kontroli PHONE_RUN i zajęciu heavy wykonaj: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
