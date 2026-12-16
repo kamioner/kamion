@@ -8033,3 +8033,6 @@ Następny krok: Get-Content Data/Regions/podlaskie-070-087/roads.graph.json -Fir
 
 podlaskie-070-087 — N–W 2054,51 m, obie trasy po 10 węzłów i 5 kamer
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-070-087-s25
+
+podlaskie-070-087 — świat i eksport 1028 punktów, 6 lane_blind_end poza trasą
+Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-070-087 --out artifacts/tile-podlaskie-070-087-s25/obstacles.json
