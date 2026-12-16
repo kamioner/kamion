@@ -1,1 +1,18 @@
-overrides: []
+schema: truck-sim-pl/overrides/1
+overrides:
+  - id: dk19-south-entry
+    target: {node: n11396910551}
+    reason: >-
+      ADR 0575. ORTO 2024 pokazuje wyspę na wlocie SE. Domyślne łuki wchodzą
+      w obwiednię DK19 na 144 m do S19 i 1108 m z S19. Promień WORKING_VALUE z prób GLB.
+    confidence: low
+    verify: Przejazd w obu kierunkach przy wyspie, kontrola śladu naczepy.
+    set: {curb_radius: 15.0}
+  - id: dk19-west-entry
+    target: {node: n11396910563}
+    reason: >-
+      ADR 0575. Wlot NW z OSM 1228946388. Trzy próbki powrotu bez nawierzchni.
+      Promień WORKING_VALUE z prób siatki, przy 15 m zostaje jedna luka.
+    confidence: low
+    verify: Wjazd od północnego ronda w playerze.
+    set: {curb_radius: 17.0}
