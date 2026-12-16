@@ -8042,3 +8042,5 @@ Następny krok lidera — `git diff --stat 58c28bb1b codex-game-triage33-s25`.
 ### B-1003 | codex-g33-b1003-s25
 Baza .NET PASS, Orphans 3 → 2 po przywróceniu A. Log artifacts/g33-b1003-s25/before.log.
 Dalej dodanie filtra w pliku z polecenia `Get-Content game/Assets/_Project/Gameplay/PaidClients.cs`.
+Filtr i NUnit gotowe. Próba .NET PASS, B zachowuje oba ID, A 1 → 0.
+Dalej `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

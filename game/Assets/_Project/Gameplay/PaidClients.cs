@@ -23,6 +23,18 @@ namespace Game.Gameplay
         public IReadOnlyList<Row> Clients { get; }
         public IReadOnlyList<DeliveryLedger.Delivery> Orphans { get; }
 
+        /// <summary>Unmapped paid deliveries for an exact definition ID, newest payment first.</summary>
+        public IReadOnlyList<DeliveryLedger.Delivery> OrphansForDefinition(string definitionId)
+        {
+            var matches = new List<DeliveryLedger.Delivery>();
+            foreach (var delivery in Orphans)
+            {
+                if (string.Equals(delivery.DefinitionId, definitionId, StringComparison.Ordinal))
+                    matches.Add(delivery);
+            }
+            return matches.AsReadOnly();
+        }
+
         public PaidClients(DeliveryLedger.Snapshot snapshot,
             IReadOnlyDictionary<string, string> clientByDefinition)
         {
