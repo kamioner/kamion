@@ -7949,3 +7949,7 @@ Następnie Set-Location .stage/cache ; cmd /c C:/Users/matma/Documents/Claude/ka
 ## podlaskie-119-098
 Ingest przyjął indeks offline (SystemExit 1 zgodnie z ingest.py).
 Następnie Set-Location .stage/cache ; cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-119-098 --offline-index
+
+## podlaskie-119-098
+Graf 4 węzły, 2 krawędzie, 39 budynków.
+Następnie Get-Content Data/Regions/podlaskie-119-098/roads.graph.json
