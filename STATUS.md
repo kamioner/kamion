@@ -7953,3 +7953,5 @@ Dalej po heavy: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.c
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-113-119
 Eksport 158 pkt, 0 przeszkód i luk nawierzchni.
 Dalej: Get-Content artifacts/tile-podlaskie-113-119-s25/route_obstacles.json
+SHA GLB 128/128 OK, szwy S 5/5 i E 4/4 zgodne, N/W UNVERIFIED.
+Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/tile-podlaskie-113-119-s25/verify.py
