@@ -8061,3 +8061,6 @@ Następnie lider otwiera indeks poleceniem `Get-Content artifacts/codex-game-tri
 
 Odbiór G32–33: włączono c2c25c0f3, zachowano oba wpisy STATUS.
 Następnie: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Pc -Tier High -Lighting clear
+
+G32–33: DrivingLab High przed regeneracją clear i overcast
+Następnie: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 po TruckAssetBuilder.BuildBatch
