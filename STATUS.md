@@ -7951,3 +7951,5 @@ check-route E-S i S-E po 2 węzły, oba OK.
 Dalej po heavy: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-113-119 --context --refresh-restrictions
 64 GLB na tier. world exit 1 przy far_field, PRG uncovered 139405 m². Budżety 75 OK 2 skip.
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-113-119
+Eksport 158 pkt, 0 przeszkód i luk nawierzchni.
+Dalej: Get-Content artifacts/tile-podlaskie-113-119-s25/route_obstacles.json
