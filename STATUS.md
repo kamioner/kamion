@@ -8046,3 +8046,7 @@ Następnie po dodaniu właściwości i testu: Copy-Item game/Assets/_Project/Gam
 ### B-1002 — model i test
 UnlockingDeliveryId oraz NUnit gotowe. .NET PASS dla 5 przypadków, w tym progu 0.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+### B-1002 — odbiór offline
+GIS 77/77 PASS, raport i logi w artifacts/g33-b1002-s25. NUnit pozostaje do odbioru D107.
+Następnie kontrola lidera: git diff ed085c4bc HEAD --check
