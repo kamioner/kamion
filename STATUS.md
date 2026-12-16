@@ -8079,3 +8079,4 @@ Fala 35 · sprawdzono 64 unikalne ścieżki, bez kolizji w 856 dokumentach. Rapo
 Następny krok lidera: Get-Content artifacts/codex-game-triage35-s25/WYNIKI.md -Encoding utf8
 G34 095191d47 = main, 18 kart G34 i traffic-20. Dalej po PHONE_RUN i rezerwacji heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 G34 pierwsza kompilacja 3x CS0118 w TrafficSnapshotTests, alias PassVehicle. Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+EditMode 2609 PASS, 189 pominiętych, FAIL cienie naczepy. Dalej: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -Tier High -BuildTarget Win64 -Lighting clear
