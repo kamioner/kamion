@@ -7957,3 +7957,5 @@ SHA GLB 128/128 OK, szwy S 5/5 i E 4/4 zgodne, N/W UNVERIFIED.
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/tile-podlaskie-113-119-s25/verify.py
 ADR 0595, S-E 141 punktów, 3 braki poza rdzeniem. Blokada PRG w NE.
 Dalej: Get-Content artifacts/tile-podlaskie-113-119-s25/world.log -Tail 10
+Magazyn 266 plików 622846783 B, SHA zgodne. INCOMPLETE_NO_FAR_FIELD. Odbiór Win64 oczekuje.
+Dalej po rozwiązaniu PRG: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-113-119-s25
