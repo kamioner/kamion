@@ -7871,3 +7871,5 @@ B-718 | Dodano stan klienta i wyboru na sesję.
 Dalej: git show HEAD --stat
 B-718 | Dodano 4 próby PlayMode B-718.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g27-filtr-s25
+B-718 | PlayMode 4/4 B-718, całość 565/643, 33 błędy. Obejrzano 8+8 PNG Boot. Slot zwolniony.
+Dalej: Get-Content artifacts/g27-filtr-s25/WYNIKI.md
