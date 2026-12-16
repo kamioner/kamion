@@ -7930,3 +7930,5 @@ Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/
 podlaskie-105-098 ADR 0549 — Prywatny staging i SHA. Dalej `wgpy.cmd tools/worldgen/ingest.py --region podlaskie-105-098`
 
 podlaskie-105-098 ADR 0549 — Ingest wskazał zatwierdzony indeks offline. Dalej `wgpy.cmd tools/worldgen/build_region.py --region podlaskie-105-098 --offline-index`
+
+podlaskie-105-098 ADR 0549 — Region offline OK. Dalej `Get-Content Data/Regions/podlaskie-105-098/roads.graph.json`
