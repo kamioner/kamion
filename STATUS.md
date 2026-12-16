@@ -8030,3 +8030,6 @@ Dwa fałszywe przypisania do szwu (34 i 46 mm), dwa różne NMT. Węzeł n305779
 
 Prywatny staging 12 kafli, profile NMT 121,65 i 137,38 m, przypisanie do granicy wg BBOX_CUT_EPS_M. Trwa archive.py dla 206 manifestów.
 Następnie: Get-Content artifacts/codex-podlasie-popraw3-s25/seams-run.log -Tail 3
+
+archive.py 178 szwów, 928 dróg, 0 FAIL, 1 UWAGA. 79 testów PASS. Cofnięcie kamery przy naczepie. Trwa kolejka heavy dla build_world.
+Następnie: pwsh artifacts/codex-podlasie-popraw3-s25/unity.ps1 -Low

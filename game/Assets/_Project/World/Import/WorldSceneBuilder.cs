@@ -562,7 +562,9 @@ namespace Game.World.Import
 
             if (Clear(pos)) return pos;
             foreach (float lift in new[] { 0f, 1.5f, 3f, 6f, 10f })
-                foreach (float advance in new[] { 0f, 4f, 8f, 12f, 16f, 24f, 32f })
+                // Near a short route exit the trailer may fill the entire remaining sightline.
+                // Try the approach too, keeping the target and the same clearance tests.
+                foreach (float advance in new[] { 0f, 4f, 8f, 12f, 16f, 24f, 32f, -8f, -16f, -24f, -32f })
                 {
                     Vector3 candidate = pos + direction * advance + Vector3.up * lift;
                     if (Vector3.Dot(look - candidate, direction) < 4f) continue;
