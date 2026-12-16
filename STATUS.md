@@ -8087,3 +8087,4 @@ EditMode 2638 PASS, 0 FAIL, 161 pominiętych. Dalej: pwsh scripts/test.ps1 -Plat
 PlayMode 693 PASS, 1 FAIL, 1 nierozstrzygnięty, 42 pominięte. TrafficPortalTests tolerancja 1 ULP po przesunięciu. Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 PlayMode 694 PASS, 0 FAIL, WorldC bez importu, 42 pominięte. Slot zwolniony. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 G34 19/19 PASS, 85 testów kart, GIS 77 PASS. Raport artifacts/codex-odbior-g34-s25/WYNIKI.md. Lider po imporcie WorldC i blokadach: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+Scalono main, zgodne asercje 1 ULP, zachowane testy. Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-odbior-g34-s25

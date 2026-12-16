@@ -60,8 +60,9 @@ namespace Game.Tests
             Assert.AreEqual(42, portal.Local.Id);
             Assert.AreEqual(3, portal.Local.Speed);
             Assert.AreEqual(tick.Agents[0].S - scene.Graph.GeomLength(0), portal.Local.S);
-            // One float ULP at the shifted coordinate (~-498 m) is 2^(8-23) m.
-            Assert.AreEqual(before + 3, LocalX() + 500, 1f / 32768f);
+            // TransformPoint rounds the shifted coordinate to float. One ULP at 500 m is 2^(8-23) m.
+            const float shiftedUlp = 1f / 32768f;
+            Assert.AreEqual(before + 3, LocalX() + 500, shiftedUlp);
             Assert.AreSame(scene.Graph, portal.Tail.Value.Tile);
             Assert.AreEqual(3, portal.TailMetres);
             Advance();
