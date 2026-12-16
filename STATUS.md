@@ -7876,3 +7876,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g27-podglad-s25
 
 B-719 · 3/3, PlayMode 33 awarie poza B-719. Obejrzano 8 PNG Boot po i 4 UI. Włączono czyszczenie bufora między skórkami po wykryciu pozostałości.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g27-podglad-s25
+
+B-719 · Powtórka 3/3, budżety 77/77, PlayMode 33 błędy poza kartą. Obejrzano nowe PNG, brak śladów po zmianie skórki. Slot zwolniony.
+Dalej: Get-Content artifacts/g27-podglad-s25/WYNIKI.md
