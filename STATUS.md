@@ -7873,3 +7873,6 @@ Dalej: Get-Content game/Assets/_Project/UI/Wave27RouteRoles.cs
 
 B-719 · Próby kopii Offers i opcjonalny zapis PNG przez B719_CAPTURE.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g27-podglad-s25
+
+B-719 · 3/3, PlayMode 33 awarie poza B-719. Obejrzano 8 PNG Boot po i 4 UI. Włączono czyszczenie bufora między skórkami po wykryciu pozostałości.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g27-podglad-s25

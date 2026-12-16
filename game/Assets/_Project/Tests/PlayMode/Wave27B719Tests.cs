@@ -59,6 +59,7 @@ namespace Game.Tests
             try
             {
                 panel.themeStyleSheet = Resources.Load<ThemeStyleSheet>("Skins/Runtime");
+                panel.clearColor = true; // Clear uncovered pixels when switching skins.
                 panel.targetTexture = target;
                 var document = host.AddComponent<UIDocument>();
                 document.panelSettings = panel;
