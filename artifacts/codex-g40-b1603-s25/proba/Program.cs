@@ -10,3 +10,19 @@ foreach (var f in new Feature?[] { null, Feature.None, Feature.Pallets })
     var status = Check(Feature.Pallets, f).Status;
     Console.WriteLine($"{f?.ToString() ?? "null"} before={status}");
 }
+
+var rows = Array.ConvertAll(inputs, v => new PalletFloorBounds.Placement(v.Item1,v.Item2,v.Item3,v.Item4,v.Item5));
+var expected = new[] { (3L,0L,7L,0L), (0L,0L,0L,0L), (0L,20L,0L,0L), (0L,20L,0L,50L) };
+foreach (var (f, verdict) in new (Feature?, Verdict)[] {
+    (null,Verdict.Unknown), (Feature.None,Verdict.Incompatible), (Feature.Pallets,Verdict.Compatible) })
+{
+    var (status, map) = PalletFloorBounds.Check(f,100,200,rows);
+    Console.WriteLine($"after={status} count={map.Count} (left,right,rear,front)");
+    if (status != verdict || map.Count != (verdict == Verdict.Compatible ? rows.Length : 0)) throw new Exception();
+    for (int i=0; i<map.Count; i++)
+    {
+        string id = inputs[i].Item1;
+        Console.WriteLine($"{id} {map[id]}");
+        if (map[id] != expected[i]) throw new Exception(id);
+    }
+}
