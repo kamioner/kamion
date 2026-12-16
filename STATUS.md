@@ -7858,3 +7858,6 @@ Następny krok lidera: pwsh -NoProfile -File tests/scripts/test-g26-b730-sources
 
 B-325 · B-312 zegar od startu symulacji, 8 PNG Boot przed zmianą
 Dalej — Get-Content game/Assets/_Project/Gameplay/DeliveryReceipt.cs
+
+B-325 · odczyt aktywnej firmy, czas kwitu i widok raportu dnia
+Dalej — Get-Content game/Assets/_Project/Gameplay/FuelLedger.cs
