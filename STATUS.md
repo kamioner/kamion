@@ -7929,3 +7929,5 @@ Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/
 
 B-828 baza 428a939c4, Add-Type, WORKING_VALUE 30 l. Marża 304,70 → 283,10 PLN. Brak łącznego testu kwitu i marży.
 Następnie: Get-Content game/Assets/_Project/Gameplay/FuelLedger.cs
+B-828 dodano test zmiany danych i odczytu fuel.bin. API bez zmian.
+Następnie: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
