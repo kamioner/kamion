@@ -7961,3 +7961,6 @@ Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner code
 
 G24–27 — 969ecc1d0 EditMode 2445 PASS, 0 FAIL, 161 pominiętych
 Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+G24–27 — 969ecc1d0 PlayMode 659 PASS, 0 FAIL, 1 B-008, 41 pominiętych. Heavy zwolniony.
+Dalej: uv run --no-project python artifacts/codex-odbior-g24-g27-s25/table.py
