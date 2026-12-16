@@ -7943,3 +7943,6 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-099-078 -DetachDer
 
 ### ADR 0587 podlaskie-099-078 — 12 SHA zgodnych, prywatny staging
 Następnie: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-099-078
+
+### ADR 0587 podlaskie-099-078 — Region offline z NMT 2025
+Następnie: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-099-078 --check-route
