@@ -8044,3 +8044,6 @@ Dalej: rg -n 'CompressorLoaded|PurgeReader' game/Assets/_Project/Gameplay/TruckA
 
 B-913 · Odcięcia z Update, drenaż w AudioStep, reset Charge i ResetEvents. Bez zmian siodła.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g32-b913-s25
+
+B-913 · 4c92a46d3. 3/3, GIS 77/77. EditMode 2469 zal., 189 pom., 1 błąd TrailerAxleSyncTests.cs:225 poza kartą. Raport artifacts/g32-b913-s25/WYNIKI.md.
+Dalej dla lidera po PHONE_RUN i slocie: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.TrailerAxleSyncTests.ArtPrefab_ContactShadows_FollowAllSuspensionPivots
