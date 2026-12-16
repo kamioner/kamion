@@ -8081,3 +8081,4 @@ Następny krok lidera: Get-Content artifacts/codex-game-triage35-s25/WYNIKI.md -
 Fala 36 · S30 ma 16 kart. Zaproponowano 15 pozycji S31. Dalej: Get-Content docs/owner/BACKLOG-S31.md -Encoding utf8
 Fala 36 · 15 kart, 60 nowych ścieżek, brak kolizji w 3293 dokumentach. Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt
 Fala 36 · potwierdzono 17 zleceń w kolejce. Dalej: Get-Content artifacts/codex-game-triage36-s25/WYNIKI.md -Encoding utf8
+Fala 38 · S32 kończy się na B-1315. Zaproponowano 15 kart S33. Dalej uruchom Get-Content docs/owner/BACKLOG-S33.md
