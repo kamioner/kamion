@@ -8016,3 +8016,7 @@ Następnie → cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wg
 ### podlaskie-097-125 · ADR 0612
 Świat High i Low, ograniczenia i eksport 1104 punktów
 Następnie → cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-097-125 --out C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-097-125-s25/artifacts/tile-podlaskie-097-125-s25/route_obstacles.json
+
+### podlaskie-097-125 · ADR 0612
+QA GLB i orto, 64+64 chunki, zero przeszkód na trasie N-S
+Następnie → cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
