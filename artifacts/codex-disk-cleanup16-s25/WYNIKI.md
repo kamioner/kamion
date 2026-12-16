@@ -85,3 +85,6 @@ Logi cli-try ponad 50 MiB: 0
 - C codex-g27-kat-s25 5721162600 B, kopie lokalnych zmian w saved po SHA-256 (11 plików)
 - C codex-g27-zjazdy-s25 5721130948 B, kopie lokalnych zmian w saved po SHA-256 (11 plików)
 - C codex-podlasie-produkty-s25 5519995117 B, kopie lokalnych zmian w saved po SHA-256 (0 plików)
+## Osierocone
+- E codex-ui-12-s25 97424 B. Pozostał log ui-12.
+- C tile-bialystok-dojlidy-stoczni-s25 6597399724 B pozostawiono do potwierdzenia odbioru. Prywatne Data/raw/derived 130617780 B, brak gałęzi pod tą nazwą.
