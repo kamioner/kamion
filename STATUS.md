@@ -7938,3 +7938,6 @@ Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g30-
 
 B-835 | XML Win64 B-835 Passed, ogółem 2430/2621, 189 pominiętych, 2 błędy poza kartą. GIS 77/77. Slot zwolniony.
 Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g30-b835-s25
+
+B-835 | DrivingLab High A clear/overcast 4 PNG obejrzane, widoczna naczepa bez widocznego ciągnika. Raport i XML zapisane.
+Dalej po trwającym visual-qa B: git diff --name-only
