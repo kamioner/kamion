@@ -7949,3 +7949,6 @@ Następnie: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-099-
 
 ### ADR 0587 podlaskie-099-078 — DK66 i punkty QA
 Następnie: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-099-078 --context --refresh-restrictions
+
+### ADR 0587 podlaskie-099-078 — Świat i eksport DK66
+Następnie: wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-099-078
