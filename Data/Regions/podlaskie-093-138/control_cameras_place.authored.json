@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108, framing WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "south",
+      "pos_en": [
+        -503.49,
+        -1024.0
+      ],
+      "heading_deg": 4.61,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW662 south"
+    },
+    {
+      "id": "west",
+      "pos_en": [
+        -1024.0,
+        319.237
+      ],
+      "heading_deg": 135.81,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW662 west"
+    },
+    {
+      "id": "junction",
+      "pos_en": [
+        -630.164,
+        -79.8
+      ],
+      "heading_deg": 136.6,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW662 junction"
+    },
+    {
+      "id": "approach",
+      "pos_en": [
+        -460.958,
+        -818.927
+      ],
+      "heading_deg": 17.79,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW662 approach"
+    }
+  ]
+}
