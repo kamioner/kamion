@@ -8056,3 +8056,6 @@ Następnie lider otwiera indeks poleceniem `Get-Content artifacts/codex-game-tri
 ### B-1011 — próba bazowa
 .NET zwrócił A i B, bez informacji o rampie. C pozostała dostępna.
 Następnie po dodaniu modelu: Copy-Item game/Assets/_Project/Gameplay/RampWithdrawal.cs artifacts/g34-b1011-s25/proba/
+
+B-1011 — model i NUnit gotowe. Próba .NET PASS, 1/2 zbieżności, 9 par stanów i brak mapowania.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
