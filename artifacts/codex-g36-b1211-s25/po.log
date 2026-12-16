@@ -1,0 +1,9 @@
+WORKING_VALUE | region/company/gate | baseline | expected | actual
+'R/X/a R/X/b R/Y/c R/X/a' | [1,2,3] | [1] | [1]
+'R/X/a S/X/b' | [1] | [] | []
+'R/X/a R/X/a R/X/b R/X/a' | [2,3] | [2,3] | [2,3]
+'R/X/a R/Y/a R/X/b' | [2] | [] | []
+'R/X/a R/X/A R/x/b S/x/c S/x/d' | [1,2,3,4] | [1,4] | [1,4]
+'R/X/a' | [] | [] | []
+'' | [] | [] | []
+Missing point breaks adjacency: PASS
