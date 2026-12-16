@@ -7932,3 +7932,5 @@ podlaskie-105-098 ADR 0549 — Prywatny staging i SHA. Dalej `wgpy.cmd tools/wor
 podlaskie-105-098 ADR 0549 — Ingest wskazał zatwierdzony indeks offline. Dalej `wgpy.cmd tools/worldgen/build_region.py --region podlaskie-105-098 --offline-index`
 
 podlaskie-105-098 ADR 0549 — Region offline OK. Dalej `Get-Content Data/Regions/podlaskie-105-098/roads.graph.json`
+
+podlaskie-105-098 ADR 0549 — DK65 W-N i N-W check-route OK. Dalej `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-105-098 --context --refresh-restrictions`
