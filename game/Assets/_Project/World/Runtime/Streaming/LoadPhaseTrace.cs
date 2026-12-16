@@ -99,14 +99,14 @@ namespace Game.World.Streaming
             readonly LoadPhaseTrace trace;
             public readonly long Id, Trip;
             public readonly int Visit;
-            public readonly string Target, Tier;
+            public readonly string Target, Tier, Direction;
             public readonly Operation Phases = new Operation();
             public Outcome State { get; private set; }
             public float? ReadyDistanceM { get; private set; }
             public long StartMs { get; }
             public long? EndMs { get; private set; }
 
-            internal Attempt(LoadPhaseTrace trace, long id, long trip, int visit, string target, string tier, long ms)
+            internal Attempt(LoadPhaseTrace trace, long id, long trip, int visit, string target, string tier, long ms, string direction)
             {
                 this.trace = trace;
                 Id = id;
@@ -114,6 +114,7 @@ namespace Game.World.Streaming
                 Visit = visit;
                 Target = target;
                 Tier = tier;
+                Direction = direction;
                 StartMs = ms;
             }
 
@@ -135,6 +136,10 @@ namespace Game.World.Streaming
                 State = outcome;
                 ReadyDistanceM = distanceM;
                 EndMs = ms;
+                if (outcome == Outcome.Ready && Phases.ActivationStartMs is long activation &&
+                    !string.IsNullOrWhiteSpace(Direction) && !string.IsNullOrWhiteSpace(Target) &&
+                    !string.IsNullOrWhiteSpace(Tier))
+                    trace.latest[(Direction, Target, Tier)] = (activation - StartMs, ms - activation);
             }
 
             public override string ToString()
@@ -144,12 +149,23 @@ namespace Game.World.Streaming
             }
         }
 
+        // Keep one complete pair per directed branch and tier across visits.
+        readonly Dictionary<(string direction, string target, string tier), (long load, long activation)> latest =
+            new Dictionary<(string, string, string), (long, long)>();
+
+        internal bool TryGetTiming(string direction, string target, string tier,
+            out (long load, long activation) timing) =>
+            latest.TryGetValue((direction, target, tier), out timing);
+
         long nextId;
 
-        public Attempt Begin(long trip, int visit, string target, string tier, long ms)
+        public Attempt Begin(long trip, int visit, string target, string tier, long ms) =>
+            Begin(trip, visit, target, tier, ms, null);
+
+        public Attempt Begin(long trip, int visit, string target, string tier, long ms, string direction)
         {
             ValidateAndTrack(ms, 0, null);
-            return new Attempt(this, ++nextId, trip, visit, target, tier, ms);
+            return new Attempt(this, ++nextId, trip, visit, target, tier, ms, direction);
         }
     }
 }

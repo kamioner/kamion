@@ -7911,3 +7911,6 @@ Następny krok lidera — Get-Content artifacts/codex-game-triage29-s25/WYNIKI.m
 
 B-816 · S24 i B-802 nie łączą pomiarów z decyzją. Odnoga = Target, kierunek wymaga jawnego wejścia.
 Następny krok → Get-Content game/Assets/_Project/World/Runtime/Streaming/LoadPhaseTrace.cs
+
+B-816 · Ostatnia pełna para Ready dla kierunku, celu i tieru może przyspieszyć start.
+Następny krok → git diff --check
