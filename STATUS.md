@@ -7958,3 +7958,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 podlaskie-082-101 — build_world i eksport 444 punktów, heavy zwolniony
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-082-101 --out artifacts/tile-podlaskie-082-101-s25/route_obstacles.json
+
+podlaskie-082-101 — QA 0 koliderów, 0 braków nawierzchni, jasny materiał na DK64
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-082-101-s25/WYNIKI.md
