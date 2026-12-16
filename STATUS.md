@@ -8036,3 +8036,6 @@ Następnie: Get-Content Data/Regions/podlaskie-091-059/region.yaml
 
 091-059 Oś W-E i 5 kamer QA
 Następnie: C:\Users\matma\Documents\Claude\kamion\artifacts/../scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-091-059 --context --refresh-restrictions
+
+091-059 Świat i eksport 2216 m
+Następnie: C:\Users\matma\Documents\Claude\kamion\artifacts/../scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-091-059
