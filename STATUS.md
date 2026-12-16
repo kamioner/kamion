@@ -7827,3 +7827,6 @@ Trwa oczekiwanie na heavy dla ujęć przed, następnie pwsh scripts/visual-qa.ps
 
 B-628 · obejrzano 8 PNG Boot High przed. Dodano test odtworzenia etykiety, danych, wywołań i resetu po sukcesie.
 Następnie pod heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+B-628 · Passed, wywołania 1 → 2 → 3, nowy formularz pusty. Boot High 8/8 par identycznych. PlayMode 34 błędy poza B-628.
+Raport g25-blad-s25/WYNIKI.md. Lider: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\g25-blad-s25\failed.txt
