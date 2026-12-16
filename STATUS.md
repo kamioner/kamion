@@ -7949,3 +7949,6 @@ Dalej — wgpy.cmd tools/worldgen/build_region.py --region podlaskie-115-098 --o
 
 tile-podlaskie-115-098-s25 Region offline i NMT 2025
 Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-115-098-s25
+
+tile-podlaskie-115-098-s25 ADR i porównanie BDOT z ortofoto
+Dalej — Get-Content artifacts/tile-podlaskie-115-098-s25/check.log
