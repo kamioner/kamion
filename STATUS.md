@@ -7943,3 +7943,5 @@ Brak cache prep4 pod ścieżką z raportu, staging zatrzymany przed odpięciem j
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-113-119 -DetachDerived -CacheRoot artifacts/tile-podlaskie-113-119-s25/cache
 WFS 8/8, staging prywatny 12 SHA zgodnych.
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-113-119
+build_region offline OK 90,82 s, ingest wskazał indeks.
+Dalej: Get-Content Data/Regions/podlaskie-113-119/roads.graph.json -Raw | ConvertFrom-Json
