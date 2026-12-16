@@ -1,0 +1,102 @@
+{
+  "provenance": "authored_override, OSM podlaskie-261108 \u00a9 OpenStreetMap contributors ODbL 1.0, QA WORKING_VALUE",
+  "schema": "truck-sim-pl/place-cameras/1",
+  "cameras": [
+    {
+      "id": "east_forward",
+      "pos_en": [
+        1014.164,
+        -675.772
+      ],
+      "heading_deg": 285.05,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM east"
+    },
+    {
+      "id": "east_reverse",
+      "pos_en": [
+        995.176,
+        -669.794
+      ],
+      "heading_deg": 111.15,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM east"
+    },
+    {
+      "id": "south_road_forward",
+      "pos_en": [
+        565.06,
+        117.902
+      ],
+      "heading_deg": 339.98,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM south-road"
+    },
+    {
+      "id": "south_road_reverse",
+      "pos_en": [
+        544.722,
+        174.349
+      ],
+      "heading_deg": 160.39,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM south-road"
+    },
+    {
+      "id": "north_forward",
+      "pos_en": [
+        287.318,
+        995.251
+      ],
+      "heading_deg": 343.39,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM north"
+    },
+    {
+      "id": "north_reverse",
+      "pos_en": [
+        281.602,
+        1014.417
+      ],
+      "heading_deg": 163.39,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM north"
+    },
+    {
+      "id": "west_road_forward",
+      "pos_en": [
+        -160.01,
+        -391.699
+      ],
+      "heading_deg": 232.33,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM west-road"
+    },
+    {
+      "id": "west_road_reverse",
+      "pos_en": [
+        -205.65,
+        -430.542
+      ],
+      "heading_deg": 46.86,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM west-road"
+    }
+  ]
+}
