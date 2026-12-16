@@ -7941,3 +7941,4 @@ podlaskie-078-101 ADR 0585 Prywatny staging 15 SHA zgodnych. Dalej wgpy.cmd tool
 podlaskie-078-101 ADR 0585 GIS offline 8 węzłów 71 budynków. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-078-101 --check-route
 podlaskie-078-101 ADR 0585 DK64 N-W i W-N OK, QA szwów. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-078-101 --context --refresh-restrictions
 podlaskie-078-101 ADR 0585 ADR i pomiar frontów na orto. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-078-101 --context --refresh-restrictions
+podlaskie-078-101 ADR 0585 World i eksport DK64, GIS 75 OK 2 pominięte. Dalej wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-078-101,podlaskie-079-101
