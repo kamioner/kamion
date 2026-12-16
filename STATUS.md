@@ -7994,3 +7994,6 @@ Sprawdzono gałąź i SHA OSM. Cache prep4 niedostępny pod podaną ścieżką, 
 
 ## podlaskie-104-075 • ADR 0614 • 12 SHA zgodnych, odłączono wspólny derived
 Dalej: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-104-075
+
+## podlaskie-104-075 • ADR 0614 • build_region offline po dodaniu kopii Overrides
+Dalej: Get-Content Data/Regions/podlaskie-104-075/roads.graph.json -First 20
