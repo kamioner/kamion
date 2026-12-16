@@ -8026,3 +8026,5 @@ ADR 0622 proponowany. Ponowny staging zatrzymany przez próg 40 GiB. Dowody w WY
 Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -CacheRoot artifacts/podlaskie-112-115/cache -DetachDerived
 
 podlaskie-080-087 ADR 0626 — Staging prywatny, 12 SHA zgodnych. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-080-087
+
+podlaskie-080-087 ADR 0626 — Ingest wskazał zatwierdzony indeks offline. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-080-087 --offline-index
