@@ -8106,3 +8106,6 @@ Następnie uruchom pwsh artifacts/codex-odbior-g36-g38-s25/run.ps1 -from 2
 
 G36–38 Win64 przed-overcast exit 0 PNG 59
 Następnie uruchom pwsh artifacts/codex-odbior-g36-g38-s25/run.ps1 -from 3
+
+G36–38 Win64 truck exit 0 
+Następnie uruchom pwsh artifacts/codex-odbior-g36-g38-s25/run.ps1 -from 4
