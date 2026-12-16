@@ -7998,3 +7998,6 @@ Dalej w stagingu: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgp
 
 podlaskie-103-076 • szwy N/E 6 dróg bez FAIL i UWAGA. Obejrzano orto, PNG GIS i porównania GLB. ADR 0607.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' artifacts/tile-podlaskie-103-076-s25/pack.py
+
+podlaskie-103-076 • F: 277 plików, 130 GLB i KRTG potwierdzone. Usunięto pusty wiersz na końcu JSON kamer. Odświeżenie SHA archiwum po formatowaniu.
+Dalej: git diff --check a2ff3f385
