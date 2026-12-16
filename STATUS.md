@@ -8041,3 +8041,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-914 | GIS 77/77. Dodano asercje dla całej synchronizacji i chwili załączenia przy tych samych wejściach.
 Po PHONE_RUN i slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-914 | Ślady identyczne 170/170. Pełny EditMode 2467 OK, 189 pominiętych, 1 błąd TrailerAxleSyncTests.cs:225 poza kartą. Slot zwolniony.
+Lider po sprawdzeniu PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter TrailerAxleSyncTests
