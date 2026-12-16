@@ -7994,3 +7994,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-114-121 -CacheRoot arti
 
 0613 12 SHA OK, prywatne osm, gugik, derived
 Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-114-121
+
+0613 Region offline 134 węzły, 127 krawędzi, 351 budynków, Z 142.42
+Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-114-121 --check-route
