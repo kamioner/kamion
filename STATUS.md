@@ -8062,3 +8062,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-1011 — 77 testów budżetowych PASS. Raport lokalny, Unity UNVERIFIED do odbioru D107.
 Następnie dla lidera: Get-Content artifacts/g34-b1011-s25/WYNIKI.md
+
+AI-23 — sprawdzono D103 i API. Brak AI-22 i AI-21, AI-20 obecna. Prywatne liczniki manewru i postoju wymagają późniejszego adaptera.
+Następny krok: dotnet new console -o artifacts/ai23 --no-restore
