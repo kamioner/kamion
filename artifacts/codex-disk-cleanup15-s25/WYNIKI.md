@@ -143,3 +143,4 @@ Rozmiary logiczne w bajtach. Zabezpieczone pliki poza kontrolą wersji w saved, 
 - D codex-g24-tankowanie-s25 • 8162289491 B • kopie .meta 11
 - D codex-g24-wiadukt-s25 • 8028151471 B • kopie .meta 11
 - D codex-g24-zatoka-s25 • 7995956629 B • kopie .meta 11
+- C codex-b1031-s25 • 5678508837 B • kopie .meta 0
