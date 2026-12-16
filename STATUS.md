@@ -7976,3 +7976,7 @@ Następnie → cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wg
 
 S28 • Raport i 15 kart skopiowane do artifacts lidera, zgodność SHA-256. Testy GIS 77/77. Bez Unity i zmian kodu.
 Następnie → Get-ChildItem artifacts/codex-game-backlog28-s25/zadania/*.md
+
+## codex-game-triage31-s25 — dobór
+Baza a2ff3f385. Z 42 wierszy S28 wybrano 11 prób offline. B-913 dzieli TruckAudioController.cs z B-840.
+Następny krok — `Select-String '^\| B-9(02|04|05|07|08|12|21|22|23|34|37) ' docs/owner/BACKLOG-S28.md`
