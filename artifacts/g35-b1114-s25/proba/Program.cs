@@ -15,3 +15,16 @@ var rows = new (string OfferId, string VariantId, OfferMargin Margin)[] {
 Console.WriteLine("ID payment cost result shortfall (PLN)");
 foreach (var (offer, variant, m) in rows)
     Console.WriteLine($"{offer}/{variant} {m.PaymentPln} {m.FuelCostPln?.ToString() ?? "?"} {m.ResultPln?.ToString() ?? "?"} {m.FuelShortfallPln?.ToString() ?? "?"}");
+
+var result = new OfferBreakEvenList(rows);
+Check("Covered", result.Covered, ("A", "y"), ("A", "c"));
+Check("Deficit PLN", result.Deficit, ("A", "z", 0.01m), ("B", "b", 10m));
+Check("Unpriced", result.Unpriced, ("B", "x"), ("A", "a"));
+
+static void Check<T>(string group, System.Collections.Generic.IReadOnlyList<T> actual, params T[] expected)
+{
+    Console.WriteLine($"{group}: {string.Join(", ", actual)}");
+    if (!System.Linq.Enumerable.SequenceEqual(actual, expected))
+        throw new Exception(group);
+    Console.WriteLine("PASS");
+}
