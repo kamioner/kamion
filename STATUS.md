@@ -7955,3 +7955,6 @@ Następnie: wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-099-078
 
 ### ADR 0587 podlaskie-099-078 — QA GIS bez kolizji, dwie próbki poza rdzeniem
 Następnie: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+### ADR 0587 podlaskie-099-078 — Budżety 75 OK 2 pominięte, szew E 2 drogi OK
+Następnie: wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-099-078-s25/pack.py
