@@ -8000,3 +8000,6 @@ GIS przez wgpy.cmd, exit 0. Wynik w gis.txt.
 Dalej pod slotem heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 EditMode Win64 B904 E/W 2/2. Razem 2444 passed, 189 skipped, 1 failed (TrailerAxleSyncTests.cs:225). Slot zwolniony. 11 wygenerowanych .meta poza commitem.
 Dalej: git diff --check 14bedd13a HEAD
+
+podlaskie-103-080 • ADR 0623, karta 237. Brak cache prep4 i lokalnego BDOT 2003. Wspólne junctiony bez zapisów.
+Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-103-080-s25/wfs.py'
