@@ -17,3 +17,30 @@ for (int i = 0; i < offers.Length; i++)
     Console.WriteLine($"{o.Id} | {o.Required?.ToString() ?? "null"} | {status}");
     if (status != expected[i]) throw new Exception(o.Id);
 }
+
+var snapshot = offers.ToArray();
+var result = CargoUpgradeReach.Evaluate(F.None, offers);
+foreach (var u in result.Upgrades)
+    Console.WriteLine($"+{u.Added} => [{string.Join(", ", u.OfferIds)}]");
+Require(result.DeclarationKnown && result.Baseline.Select(b => b.Status).SequenceEqual(expected));
+Require(result.Upgrades.Count == 3 && result.Upgrades.Sum(u => u.OfferIds.Count) == 2);
+Require(result.Upgrades.Single(u => u.Added == F.Refrigeration).OfferIds.SequenceEqual(new[]{"mleko","jogurt"}));
+Require(offers.SequenceEqual(snapshot));
+foreach (F? unknown in new F?[] { null, (F)9 })
+{
+    var r = CargoUpgradeReach.Evaluate(unknown, offers);
+    Require(!r.DeclarationKnown && r.Upgrades.Count == 0 && r.Baseline.All(b => b.Status == V.Unknown));
+}
+var repeated = offers.Append(offers[0]).ToArray();
+var pallets = CargoUpgradeReach.Evaluate(F.Pallets, repeated);
+Require(pallets.Upgrades.Count == 2 && pallets.Upgrades.All(u => u.Added != F.Pallets));
+Require(pallets.Upgrades.Single(u => u.Added == F.Refrigeration).OfferIds
+    .SequenceEqual(new[]{"mleko","palety-chlodzone","jogurt"}));
+var full = CargoUpgradeReach.Evaluate(F.Pallets | F.Refrigeration | F.LooseBulk, offers);
+Require(full.DeclarationKnown && full.Upgrades.Count == 0);
+Console.WriteLine("PASS | baseline, independent additions, order, unchanged input, unknown, duplicates, full");
+
+static void Require(bool ok, [System.Runtime.CompilerServices.CallerLineNumber] int line = 0)
+{
+    if (!ok) throw new Exception($"Failed at line {line}");
+}
