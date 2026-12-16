@@ -1,0 +1,16 @@
+WORKING_VALUE truck 10 x 2 m, margin 1 m
+large 15 x 4 free=True Fits=True
+busy 10 x 3 free=False Fits=False
+narrow 12 x 2,5 free=True Fits=False
+first 11 x 3 free=True Fits=True
+second 11 x 3 free=True Fits=True
+PASS minimum+tie (Selected, first, 33)
+PASS occupied fits (Selected, large, 60)
+PASS occupied (NoFree, , 0)
+PASS empty (NoFree, , 0)
+PASS narrow (NoFit, , 0)
+PASS missing (InvalidInput, , 0)
+PASS bad id (InvalidInput, , 0)
+PASS overflow (InvalidInput, , 0)
+PASS negative margin (InvalidInput, , 0)
+PASS NaN (InvalidInput, , 0)

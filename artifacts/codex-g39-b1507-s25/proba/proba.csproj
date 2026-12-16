@@ -6,10 +6,9 @@
   </PropertyGroup>
   <Target Name="CopyGameplay" BeforeTargets="CoreCompile">
     <ItemGroup>
-      <SourceFile Include="../../../game/Assets/_Project/Gameplay/TruckBayFit.cs" />
+      <SourceFile Include="../../../game/Assets/_Project/Gameplay/TruckBayFit.cs;../../../game/Assets/_Project/Gameplay/BayBestUse.cs" />
       <Compile Include="@(SourceFile->'$(IntermediateOutputPath)%(Filename)%(Extension)')" />
     </ItemGroup>
     <Copy SourceFiles="@(SourceFile)" DestinationFolder="$(IntermediateOutputPath)" />
   </Target>
 </Project>
-
