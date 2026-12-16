@@ -7990,3 +7990,4 @@ Następny krok — `git diff --check a2ff3f385 HEAD`
 Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
 B-907 baza 14bedd13a przyjęła fuel 43 zamiast 42 (WORKING_VALUE). Po poprawce: pwsh artifacts/g31-b907-s25/probe.ps1
 B-907 SHA-256 kompletu i rekordu kursu. Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+B-907 dodano testy regresji, offline po zmianie odrzuca 43 i przyjmuje 42. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

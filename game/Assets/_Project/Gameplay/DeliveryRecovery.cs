@@ -43,7 +43,7 @@ namespace Game.Gameplay
             var gate = SaveVersionGate.Check(json, Version);
             if (gate != Result.Allowed) return gate;
             var record = JsonUtility.FromJson<Record>(json);
-            if (record.fingerprint == null)
+            if (!Game.Core.Settings.UserJson.ReadObjectOrNull(json).ContainsKey(nameof(Record.fingerprint)))
                 integrity = SaveCohort.Integrity.LegacyWithoutFingerprint;
             else if (record.fingerprint != record.ComputeFingerprint())
             {
