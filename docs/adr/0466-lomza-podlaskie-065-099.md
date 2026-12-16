@@ -16,3 +16,9 @@ S → W ma na całej ścieżce maxaxleload 11,5 t. Przy 6611061373 przechodzi z 
 ## Warunki odbioru
 
 Sprawdzić graf i relacje skrętów po ingest, osobno oba kierunki. Porównać W z 064-099, S z 065-098, E z 066-099 i N z 065-100. Punkty QA i kadrowanie WORKING_VALUE. Przed zastosowaniem wm11 potwierdzić funkcję i obrys w BDOT10k i na orto. Potrzebny odbiór Win64, kolizji, streamingu i wydajności.
+
+## Wynik GIS 16.12.2026
+
+Przyjęto roboczo S → W. Graf potwierdza połączenie w obu kierunkach (32 i 29 węzłów). Eksport S → W ma 928 punktów i 1855 m. Ograniczenia OSM zmapowano dla 17/19 relacji. Legalność zestawu pozostaje UNVERIFIED.
+
+Na W zgodność 20/20 par way i N z 064-099 wraz z klasą, kierunkiem i pasami. Dla samodzielnego importu przyjęto setback_m 8 m na 287169485 w world_edge.authored.json (WORKING_VALUE). Przy domyślnym ustawieniu odstęp od zapory 87497303 wynosił 0,49 m przy kącie 39°. Po korekcie symulacja ADR 0295 rozwiązuje wszystkie cztery pozostałe przecięcia. Wymaga sprawdzenia RoadY i konfliktu 238234228/85522888 po stronie sąsiada w Unity.
