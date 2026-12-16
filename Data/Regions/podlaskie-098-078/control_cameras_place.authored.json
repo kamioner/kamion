@@ -1,0 +1,58 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM 261108, framing WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "p098078_w",
+      "note": "DK66 Grabowiec w",
+      "pos_en": [
+        -989.4740949572297,
+        -553.6992438528687
+      ],
+      "heading_deg": 99.44121153977298,
+      "surface": "top_road",
+      "eye_m": 1.6,
+      "pitch_deg": -2,
+      "fov_deg": 65
+    },
+    {
+      "id": "p098078_north_access",
+      "note": "DK66 Grabowiec north_access",
+      "pos_en": [
+        -600.6086025445256,
+        -611.2716643040767
+      ],
+      "heading_deg": 97.52408099780637,
+      "surface": "top_road",
+      "eye_m": 1.6,
+      "pitch_deg": -2,
+      "fov_deg": 65
+    },
+    {
+      "id": "p098078_south_access",
+      "note": "DK66 Grabowiec south_access",
+      "pos_en": [
+        -477.8317097045947,
+        -627.5309009553166
+      ],
+      "heading_deg": 277.7501956031804,
+      "surface": "top_road",
+      "eye_m": 1.6,
+      "pitch_deg": -2,
+      "fov_deg": 65
+    },
+    {
+      "id": "p098078_e",
+      "note": "DK66 Grabowiec e",
+      "pos_en": [
+        989.3062460515648,
+        -823.0291042252211
+      ],
+      "heading_deg": 277.58500786282775,
+      "surface": "top_road",
+      "eye_m": 1.6,
+      "pitch_deg": -2,
+      "fov_deg": 65
+    }
+  ]
+}
