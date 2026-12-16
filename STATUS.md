@@ -8032,3 +8032,5 @@ podlaskie-080-087 ADR 0626 — Ingest wskazał zatwierdzony indeks offline. Dale
 podlaskie-080-087 ADR 0626 — Region z NMT 2025 i orto 2024. Dalej: Get-Content Data/Regions/podlaskie-080-087/roads.graph.json
 
 podlaskie-080-087 ADR 0626 — Trasa S–E i E–S po 4 węzły, punkty QA. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-080-087-s25
+
+podlaskie-080-087 ADR 0626 — Świat i eksport, testy 75 OK 2 pominięte. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-080-087
