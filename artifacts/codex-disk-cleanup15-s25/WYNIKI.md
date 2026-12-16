@@ -136,3 +136,4 @@ Rozmiary logiczne w bajtach. Zabezpieczone pliki poza kontrolą wersji w saved, 
 - D codex-g24-akcja-s25 • 7978747278 B • kopie .meta 11
 - D codex-g24-bariera-s25 • 7995804949 B • kopie .meta 11
 - D codex-g24-kolejnosc-s25 • 7996334297 B • kopie .meta 11
+- D codex-g24-normalne-s25 • 7987336746 B • kopie .meta 11
