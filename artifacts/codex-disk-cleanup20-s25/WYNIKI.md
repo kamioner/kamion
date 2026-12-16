@@ -64,3 +64,4 @@ Wolne przed pracą w bajtach — C 194148823040, D 96910696448, E 152253628416. 
 
 W centralnym katalogu zadania pod zachowane/ są sprawdzone kopie 22 lokalnych .meta i STATUS.md (966687 B). Kolejki sprawdzone, /tmp/p i /tmp/p2 nie występowały.
 - Usunięto przez rmwt codex-g31-b905-s25. Gałąź zachowana.
+- Usunięto przez rmwt codex-disk-cleanup19-s25. Gałąź zachowana.
