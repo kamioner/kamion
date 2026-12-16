@@ -149,3 +149,12 @@ Kopie nieśledzonych plików .meta po kontroli SHA256 w podkatalogu meta raportu
 - C codex-traffic-24-s25 5798991631 B, kopie meta 0
 - C codex-traffic-25-s25 5787314979 B, kopie meta 0
 - E codex-podlasie-produkty2-s25 5747390643 B, kopie meta 0
+
+## Osierocone katalogi
+Dwa odbiory pozostały po błędzie Filename too long w rmwt. Podano rozmiary sprzed całej operacji. Po 11 kopii .meta dla obu odbiorów.
+- D codex-g32-b906-s25 6052474448 B usunięto, pozostało 1416212 B
+- C codex-g30-b820-s25 1092103402 B usunięto, pozostało 0 B
+- C codex-odbior-g28-g31-s25 8948774203 B usunięto, pozostało 0 B
+- C codex-odbior-g32-g33-s25 8994864188 B usunięto, pozostało 0 B
+- C codex-traffic-18-s25 1982379554 B usunięto, pozostało 0 B
+- E codex-ui-12-s25 97436 B usunięto, pozostało 0 B
