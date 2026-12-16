@@ -1,0 +1,18 @@
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g37-b1305-s25\artifacts\codex-g37-b1305-s25\proba\obj\Debug\net10.0\Gameplay\FuelLedger.cs(12,33): warning CS0649: Do pola „EconomySettings.currency” nigdy nie jest przypisywana wartość i będzie ono mieć zawsze wartość domyślną null [C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g37-b1305-s25\artifacts\codex-g37-b1305-s25\proba\proba.csproj]
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g37-b1305-s25\artifacts\codex-g37-b1305-s25\proba\obj\Debug\net10.0\Gameplay\FuelLedger.cs(16,30): warning CS0649: Do pola „EconomySettings.reportSimulationHour” nigdy nie jest przypisywana wartość i będzie ono mieć zawsze wartość domyślną 0 [C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g37-b1305-s25\artifacts\codex-g37-b1305-s25\proba\proba.csproj]
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g37-b1305-s25\artifacts\codex-g37-b1305-s25\proba\obj\Debug\net10.0\Gameplay\FuelLedger.cs(13,33): warning CS0649: Do pola „EconomySettings.fuelPricePerLitre” nigdy nie jest przypisywana wartość i będzie ono mieć zawsze wartość domyślną null [C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g37-b1305-s25\artifacts\codex-g37-b1305-s25\proba\proba.csproj]
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g37-b1305-s25\artifacts\codex-g37-b1305-s25\proba\obj\Debug\net10.0\Gameplay\FuelLedger.cs(15,30): warning CS0649: Do pola „EconomySettings.companiesPerProfile” nigdy nie jest przypisywana wartość i będzie ono mieć zawsze wartość domyślną 0 [C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g37-b1305-s25\artifacts\codex-g37-b1305-s25\proba\proba.csproj]
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g37-b1305-s25\artifacts\codex-g37-b1305-s25\proba\obj\Debug\net10.0\Gameplay\FuelLedger.cs(14,30): warning CS0649: Do pola „EconomySettings.paidDeliveriesForNewOffers” nigdy nie jest przypisywana wartość i będzie ono mieć zawsze wartość domyślną 0 [C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g37-b1305-s25\artifacts\codex-g37-b1305-s25\proba\proba.csproj]
+WORKING_VALUE PLN
+00000001-0000-0000-0000-000000000000 payment=null
+00000002-0000-0000-0000-000000000000 payment=0
+00000003-0000-0000-0000-000000000000 payment=null
+00000001-0000-0000-0000-000000000000 cost=4
+00000001-0000-0000-0000-000000000000 cost=6
+00000002-0000-0000-0000-000000000000 cost=9,0
+00000004-0000-0000-0000-000000000000 cost=2
+TotalCost=21,0
+Open=10 Unmatched=2
+00000001-0000-0000-0000-000000000000 open=10
+00000003-0000-0000-0000-000000000000 open=0
+PASS: split, zero payment, no purchases, unchanged inputs, empty, decimal tie in delivery order

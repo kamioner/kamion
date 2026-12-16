@@ -4,7 +4,7 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
-    <SourceCopy Include="../../../game/Assets/_Project/Gameplay/DeliveryLedger.cs;../../../game/Assets/_Project/Gameplay/FuelLedger.cs;../../../game/Assets/_Project/Gameplay/DeliveryReceipt.cs;../../../game/Assets/_Project/Gameplay/RefuelVolume.cs" />
+    <SourceCopy Include="../../../game/Assets/_Project/Gameplay/DeliveryLedger.cs;../../../game/Assets/_Project/Gameplay/FuelLedger.cs;../../../game/Assets/_Project/Gameplay/DeliveryReceipt.cs;../../../game/Assets/_Project/Gameplay/RefuelVolume.cs;../../../game/Assets/_Project/Gameplay/FuelExposureOpen.cs" />
   </ItemGroup>
   <Target Name="CopyGameplay" BeforeTargets="CoreCompile">
     <Copy SourceFiles="@(SourceCopy)" DestinationFolder="$(IntermediateOutputPath)Gameplay" />
