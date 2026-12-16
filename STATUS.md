@@ -7944,3 +7944,6 @@ Dalej — C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m py
 
 ### tile-podlaskie-104-098-s25 — budżety 75 zaliczonych, 2 pominięte
 Dalej — C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-104-098 --out C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-104-098-s25/junctions
+
+### tile-podlaskie-104-098-s25 — ADR 0548, szwy W i E oraz kontrola przeszkód
+Dalej — C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-104-098-s25/pack.py C:/Users/matma/Documents/Claude/kamion/artifacts/produkty-podlasie
