@@ -8056,3 +8056,5 @@ Następnie lider otwiera indeks poleceniem `Get-Content artifacts/codex-game-tri
 ### B-1017 · pomiar bazowy
 HEAD c2c25c0f3 zawiera 8d1d2d65b. CompanyDirectory 7/7, brak modelu GateWaypoint.
 Następnie po dodaniu modelu: `Copy-Item game/Assets/_Project/Gameplay/GateWaypoint.cs artifacts/g34-b1017-s25/proba; dotnet run --project artifacts/g34-b1017-s25/proba`
+B-1017 · GateWaypoint 7/7 offline, przygotowano 7 przypadków NUnit (D107 UNVERIFIED).
+Następnie: `rg -n '13cd87e71c4a450b89766754ea05a09b|d66444f2bc3c40088898247f0c4e6504' game/Assets -g '*.meta'`
