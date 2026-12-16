@@ -7824,3 +7824,6 @@ Dalej po PHONE_RUN i slocie heavy: pwsh scripts/visual-qa.ps1 -Scene Boot -Tier 
 
 B-608 | Boot High przed 8 PNG obejrzanych. Historia po parze GUID i 6 testów. Zapis bez zmian.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g25-firma-s25
+
+B-608 | 6/6, budżety 77/77, Boot 8/8 par identycznych. EditMode 2318 OK, 189 pominiętych, 1 błąd TrailerAxleSyncTests. Slot zwolniony.
+Dalej dla lidera: Select-String 'ArtPrefab_ContactShadows_FollowAllSuspensionPivots' artifacts/g25-firma-s25/*.xml
