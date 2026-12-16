@@ -8028,3 +8028,5 @@ Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -Cache
 podlaskie-080-087 ADR 0626 — Staging prywatny, 12 SHA zgodnych. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-080-087
 
 podlaskie-080-087 ADR 0626 — Ingest wskazał zatwierdzony indeks offline. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-080-087 --offline-index
+
+podlaskie-080-087 ADR 0626 — Region z NMT 2025 i orto 2024. Dalej: Get-Content Data/Regions/podlaskie-080-087/roads.graph.json
