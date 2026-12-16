@@ -7983,3 +7983,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-114-120 -DetachDerived
 
 podlaskie-114-120 — 9 SHA OK, prywatny staging, ingest wskazał indeks offline
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-114-120 --offline-index
+
+podlaskie-114-120 — build_region 131,69 s OK
+Dalej: Get-Content Data/Regions/podlaskie-114-120/region.yaml
