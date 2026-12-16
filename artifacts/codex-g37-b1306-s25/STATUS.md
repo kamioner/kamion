@@ -4,3 +4,6 @@ Następnie: `Get-Content game/Assets/_Project/Gameplay/FuelLedger.cs -TotalCount
 ## Logika
 TryFind i kopia źródeł .NET. PASS 15/15 WORKING_VALUE, AB zwraca ab02 i ab01, wejście bez zmian.
 Następnie: `Get-Content artifacts/codex-g37-b1306-s25/proba/Program.cs` i przeniesienie prób do NUnit.
+## Odbiór offline
+Dodano NUnit, sprawdzono 2 GUID, GIS 77/77, raport WYNIKI.md. Unity UNVERIFIED (D107).
+Następnie lider przy odbiorze fali: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
