@@ -7938,3 +7938,5 @@ tile-podlaskie-108-099-s25 DK65 punkty QA i trasa W-E. Dalej pwsh scripts/unity-
 tile-podlaskie-108-099-s25 kontrola kierunków DK65. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-108-099 --context --refresh-restrictions
 
 tile-podlaskie-108-099-s25 świat High Low. Dalej wgpy.cmd scripts/export-route.py --region podlaskie-108-099
+
+tile-podlaskie-108-099-s25 eksport i QA bez kolizji, alarm E. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
