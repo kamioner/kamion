@@ -7937,3 +7937,6 @@ B-812 AmtClutchClosed tylko przy ShiftEngage → Drive. API bez zmian.
 Po PHONE_RUN i zajęciu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 B-812 po zmianie 12/12, GIS 77/77. Pełny PlayMode 630/707 zielonych, 32 błędy poza kartą. Dowody artifacts/g30-b812-s25.
 Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game/Assets/_Project/Tests/PlayMode
+
+podlaskie-082-101 — ADR 0570, brak pierwszego ASC w głównym cache, junctiony bez zmian
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
