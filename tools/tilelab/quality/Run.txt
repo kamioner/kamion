@@ -3,33 +3,64 @@
         Material Mat(Color c){
             var m=new Material(ground);m.color=c;m.SetFloat("_Glossiness",0);return m;
         }
+        // Once at library startup, before any tile bytes are read. Measure
+        // Mono first-use costs independently from per-tile generation.
+        IEnumerator CheckLibrary()
+        {
+            var clock=Clock.StartNew();
+            var tex=new Texture2D(2,2,TextureFormat.R8,false,true);
+            tex.LoadRawTextureData(new byte[]{0,64,128,255});
+            tex.Apply(false,true);
+            Destroy(tex);
+            Debug.Log(FormattableString.Invariant($"startup R8 ms={clock.Elapsed.TotalMilliseconds:F4}"));
+            yield return null;
+            clock.Restart();
+            var runs=new List<PointRenderer.PointRun>{new PointRenderer.PointRun(0,0,1)};
+            var test=PointRenderer.Build(library,runs,new[]{Matrix4x4.identity});
+            if (test.cells.Length!=1 || test.runs.Length!=1 || test.cells[0].bounds.size.y<=0)
+                throw new InvalidDataException("Library bounds");
+            Destroy(test);
+            Debug.Log(FormattableString.Invariant($"startup bounds ms={clock.Elapsed.TotalMilliseconds:F4}"));
+            yield return null;
+            clock.Restart();
+            using var stream=new MemoryStream();
+            using var writer=new BinaryWriter(stream);
+            writer.Write(0u);
+            foreach (ushort value in new ushort[]{640,2,0,0,0,0,250,0}) writer.Write(value);
+            stream.Position=0;
+            var testRoad=new Geometry();
+            testRoad.Road(new BinaryReader(stream),new Geometry(),new Geometry(),2);
+            if (testRoad.indices.Count!=6) throw new InvalidDataException("Library road");
+            Debug.Log(FormattableString.Invariant($"startup road ms={clock.Elapsed.TotalMilliseconds:F4}"));
+        }
+
+        static int pass;
         IEnumerator Start(){
             var args=Environment.GetCommandLineArgs();int arg=Array.IndexOf(args,"-tileLab");
-            output=args[arg+1];bool baseline=!second;string prefix=Path.Combine(output,baseline?"before":"after");
+            output=args[arg+1];string prefix=Path.Combine(output,pass==0?"cold":pass==1?"warm":"after");
             QualitySettings.SetQualityLevel(Array.IndexOf(QualitySettings.names,"High"));
             QualitySettings.vSyncCount=0;Application.targetFrameRate=-1;
             var cam=new GameObject("Camera").AddComponent<Camera>();cam.clearFlags=CameraClearFlags.SolidColor;cam.farClipPlane=3500;
             var sun=new GameObject("Sun").AddComponent<Light>();sun.type=LightType.Directional;sun.transform.rotation=Quaternion.Euler(32,135,0);
             var fields=wall; road=Mat(new Color(.29f,.29f,.3f));wall=Mat(new Color(.79f,.75f,.63f));roof=Mat(new Color(.28f,.22f,.2f));ground=fields;
-            if (!baseline)
-            {
-                road.mainTexture=asphalt;
-                road.color=Color.white*.59f; // WORKING_VALUE, gamma lab
-                CheckIsland();
-                PrepareTrees();
-            }
+            road.mainTexture=asphalt;
+            road.color=Color.white*.59f; // WORKING_VALUE, gamma lab
+            CheckIsland();
+            PrepareTrees();
+            if (pass==0) yield return CheckLibrary();
             yield return null;
-            using var input=new BinaryReader(new MemoryStream(File.ReadAllBytes(Path.Combine(output,baseline?"knyszyn-w.ktl":"detail.ktl"))));
+            using var input=new BinaryReader(new MemoryStream(File.ReadAllBytes(Path.Combine(output,"detail.ktl"))));
             input.ReadUInt32();total.Start();
-            yield return Generate(input,true,!baseline);
+            yield return Generate(input,true,true);
             total.Stop();
             File.WriteAllText(prefix+".txt",FormattableString.Invariant($"load_ms={total.Elapsed.TotalMilliseconds:F3} max_slice_ms={worst:F3} stage={worstStage} yields={frames} tier={QualitySettings.names[QualitySettings.GetQualityLevel()]} screen={Screen.width}x{Screen.height} gpu={SystemInfo.graphicsDeviceName}"));
+            foreach (var peak in peaks) Debug.Log(FormattableString.Invariant($"pass={pass} stage={peak.Key} peak_ms={peak.Value:F4}"));
             var times=new List<string>{"weather,camera,ms"};
             foreach(string weather in new[]{"clear","overcast"}){
                 bool clear=weather=="clear";sun.intensity=clear?1.2f:.35f;
                 cam.backgroundColor=clear?new Color(.55f,.72f,.87f):new Color(.68f,.70f,.73f);
                 RenderSettings.ambientMode=AmbientMode.Flat;RenderSettings.ambientLight=Color.white*(clear?.35f:.65f);
-                if (!baseline) Weather(clear,cam,sun);
+                Weather(clear,cam,sun);
                 input.BaseStream.Seek(-72,SeekOrigin.End);
                 foreach (string id in new[]{"polna","fields","above"})
                 {
@@ -51,7 +82,7 @@
 
             File.WriteAllLines(prefix+".csv",times);
 
-            if (baseline) { second=true; SceneManager.LoadScene(0); }
+            if (++pass<3) SceneManager.LoadScene(0);
             else Application.Quit();
         }
     }

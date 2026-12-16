@@ -34,6 +34,16 @@ namespace TileLab
         public static WorldInstanceSet Build(WorldInstanceSet library, IReadOnlyList<PointRun> source,
             Matrix4x4[] matrices, WorldInstanceSet canopy = null)
         {
+            WorldInstanceSet result = null;
+            foreach (var _ in BuildSlices(library, source, matrices, value => result = value, canopy)) { }
+            return result;
+        }
+
+        // Main-thread iterator. The caller decides when to suspend between batches.
+        public static IEnumerable<int> BuildSlices(WorldInstanceSet library, IReadOnlyList<PointRun> source,
+            Matrix4x4[] matrices, Action<WorldInstanceSet> publish, WorldInstanceSet canopy = null)
+        {
+            if (publish == null) throw new ArgumentNullException(nameof(publish));
             if (library == null || source == null || matrices == null)
                 throw new ArgumentException("Missing KTL point data");
             if (canopy == null) canopy = library;
@@ -91,6 +101,7 @@ namespace TileLab
                     }
                     for (int j = start; j < start + r.Count; j++)
                     {
+                        if ((j & 127) == 0) yield return j;
                         var box = Transform(bounds[p], matrices[j]);
                         if (runCount == cell.runStart && j == start) cell.bounds = box;
                         else cell.bounds.Encapsulate(box);
@@ -157,7 +168,7 @@ namespace TileLab
             set.runs = runs;
             set.hlods = hlods.ToArray();
             set.hlodGroups = groups.ToArray();
-            return set;
+            publish(set);
         }
 
         static bool Drawable(Mesh mesh, int first, Material[] materials)

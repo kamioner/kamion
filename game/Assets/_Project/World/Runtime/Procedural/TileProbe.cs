@@ -21,27 +21,30 @@ namespace TileLab
         readonly Clock slice = new();
         readonly Clock total = new();
         string output;
-        bool Due => slice.Elapsed.TotalMilliseconds >= TileScheduler.BudgetMs * .65; // WORKING_VALUE
+        bool Due => slice.Elapsed.TotalMilliseconds >= TileScheduler.BudgetMs * .35; // WORKING_VALUE
         double worst;
         int frames;
 
         string stage;
         string worstStage;
+        readonly Dictionary<string,double> peaks = new();
         object Pause()
         {
             double elapsed = slice.Elapsed.TotalMilliseconds;
             if (elapsed>worst) { worst = elapsed; worstStage = stage; }
+            if (!peaks.TryGetValue(stage,out double peak) || elapsed>peak) peaks[stage]=elapsed;
             frames++;
             slice.Reset();
             return null;
         }
 
-        Material shoulder, white, parcelGround;
+        Material shoulder, white, parcelGround, curb;
         Texture2D parcels;
 
         void OnDestroy()
         {
             if (shoulder != null) Destroy(shoulder);
+            if (curb != null) Destroy(curb);
             if (white != null) Destroy(white);
             if (parcelGround != null) Destroy(parcelGround);
             if (parcels != null) Destroy(parcels);
@@ -102,7 +105,17 @@ namespace TileLab
                     if (Due) { yield return Pause(); slice.Start(); }
                 }
                 int islands = input.ReadUInt16();
-                for (int i=0; i<islands; i++) paint.Junction(input);
+                if (islands>0)
+                {
+                    curb = Detail(new Color(.56f,.54f,.50f)); // WORKING_VALUE
+                    var rim = new Geometry();
+                    for (int i=0; i<islands; i++)
+                    {
+                        rim.Junction(input,true);
+                        if (Due) { yield return Pause(); slice.Start(); }
+                    }
+                    Submit(queue,rim,curb,false);
+                }
                 int dashes = input.ReadUInt16();
                 for (int i=0; i<dashes; i++) paint.Junction(input);
                 Debug.Log($"KTL junctions={junctions} islands={islands} dashParts={dashes}");
@@ -111,20 +124,29 @@ namespace TileLab
                 slice.Start();
                 stage = "parcel-mask";
                 int length = input.ReadInt32();
-                if (length!=513*513) throw new InvalidDataException("Parcel size");
+                int size = length==897*897 ? 897 : 513;
+                if (length!=size*size) throw new InvalidDataException("Parcel size");
                 var pixels = input.ReadBytes(length);
                 if (pixels.Length!=length) throw new EndOfStreamException();
+                yield return Pause(); slice.Start();
+                stage = "parcel-create";
                 if (ground.HasProperty("_Parcels"))
                 {
-                    parcels = new Texture2D(513,513,TextureFormat.R8,false,true);
+                    parcels = new Texture2D(size,size,TextureFormat.R8,false,true);
+                    yield return Pause(); slice.Start();
+                    stage = "parcel-upload";
                     parcels.LoadRawTextureData(pixels);
                     parcels.Apply(false,true);
                     parcels.wrapMode=TextureWrapMode.Clamp;
+                    yield return Pause(); slice.Start();
+                    stage = "parcel-material";
                     ground=parcelGround=new Material(ground);
                     ground.SetTexture("_Parcels",parcels);
                     ground.SetFloat("_UseParcels",1);
                 }
             }
+            yield return Pause(); slice.Start();
+            stage = "road-submit";
             g = Submit(queue,g,road,true);
             yield return Pause();
             slice.Start();
@@ -137,7 +159,7 @@ namespace TileLab
             stage = "road-mesh";
             while (queue.Busy)
             {
-                queue.Tick(TileScheduler.BudgetMs*.8);
+                queue.Tick(TileScheduler.BudgetMs*.4);
                 yield return Pause();
                 slice.Start();
             }
@@ -220,18 +242,19 @@ namespace TileLab
             stage = "building-mesh";
             while (queue.Busy)
             {
-                queue.Tick(TileScheduler.BudgetMs*.8);
+                queue.Tick(TileScheduler.BudgetMs*.4);
                 yield return Pause();
                 slice.Start();
             }
             stage = "instances";
             var ids = new Dictionary<string,int>();
             for (int i=0; i<library.prototypes.Length; i++) ids[library.prototypes[i].name]=i;
-            var runs = new List<PointRenderer.PointRun>();
-            var matrices = new List<Matrix4x4>();
             int groups = input.ReadInt32(), skipped = 0;
+            var runs = new List<PointRenderer.PointRun>(groups);
+            var matrices = new List<Matrix4x4>((int)((input.BaseStream.Length-input.BaseStream.Position)/10));
             for (int i=0; i<groups; i++)
             {
+                if (Due) { yield return Pause(); slice.Start(); }
                 int x=input.ReadByte(), y=input.ReadByte(), len=input.ReadByte(), n=input.ReadUInt16();
                 string model = System.Text.Encoding.UTF8.GetString(input.ReadBytes(len));
                 if (!ids.TryGetValue(model,out int id))
@@ -241,18 +264,26 @@ namespace TileLab
                     continue;
                 }
                 runs.Add(new PointRenderer.PointRun(x*32+y,id,n));
+                float unit = model.StartsWith("tree_",StringComparison.Ordinal)
+                    ? Mathf.Max(.1f,library.prototypes[id].lods[0].bounds.size.y) : 0;
                 for (int j=0; j<n; j++)
                 {
+                    if ((j & 127)==127 && Due) { yield return Pause(); slice.Start(); }
                     var pos = Geometry.Point(input);
                     var rot = Quaternion.Euler(0,-input.ReadUInt16()*0.005729578f,0);
                     var h = input.ReadUInt16()*0.01f;
-                    var scale = h > 0 && model.StartsWith("tree_",StringComparison.Ordinal)
-                        ? h/Mathf.Max(0.1f,library.prototypes[id].lods[0].bounds.size.y) : 1f;
+                    var scale = h > 0 && unit > 0 ? h/unit : 1f;
                     matrices.Add(Matrix4x4.TRS(pos,rot,Vector3.one*scale));
                 }
                 if (Due) { yield return Pause(); slice.Start(); }
             }
-            var set = PointRenderer.Build(library,runs,matrices.ToArray());
+            yield return Pause(); slice.Start();
+            stage = "instance-bounds";
+            WorldInstanceSet set = null;
+            foreach (var _ in PointRenderer.BuildSlices(library,runs,matrices.ToArray(),value => set=value))
+                if (Due) { yield return Pause(); slice.Start(); }
+            yield return Pause(); slice.Start();
+            stage = "instance-publish";
             var host = new GameObject("Points");
             host.SetActive(false);
             host.transform.SetParent(transform,false);

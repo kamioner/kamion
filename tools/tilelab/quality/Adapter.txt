@@ -1,8 +1,10 @@
         public Material sky;
         public Texture2D clouds;
+        public Mesh[] props;
+        public Material propMaterial;
         public Material foliage;
         public Texture2D[] atlases;
-        static bool second;
+
         WorldInstanceSet visible;
         readonly Plane[] planes = new Plane[6];
         Matrix4x4[][] batches;
@@ -11,11 +13,19 @@
 
         void PrepareTrees()
         {
-            batches=new Matrix4x4[atlases.Length][];
-            counts=new int[atlases.Length];
+            int size=atlases.Length+props.Length;
+            batches=new Matrix4x4[size][];
+            counts=new int[size];
             library = ScriptableObject.CreateInstance<WorldInstanceSet>();
-            library.prototypes = new WorldInstanceSet.Prototype[atlases.Length];
-            library.materials = new Material[atlases.Length];
+            library.prototypes = new WorldInstanceSet.Prototype[size];
+            library.materials = new Material[size];
+            for (int i=atlases.Length;i<size;i++)
+            {
+                var mesh=props[i-atlases.Length];
+                library.prototypes[i]=new WorldInstanceSet.Prototype {name=mesh.name,lods=new[]{mesh}};
+                library.materials[i]=propMaterial;
+                batches[i]=new Matrix4x4[1023];
+            }
             for (int i=0;i<atlases.Length;i++)
             {
                 batches[i]=new Matrix4x4[1023];

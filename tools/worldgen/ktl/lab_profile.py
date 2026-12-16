@@ -17,16 +17,17 @@ from collections import Counter, defaultdict
 from PIL import Image, ImageDraw
 
 
-def ground_mask(graph, sources):
+def ground_mask(graph, sources, *, subdivisions=1024):
     """One byte per 2 m node. Top two bits are cover, low six road clearance."""
     if graph["bbox"] != sources["bbox"]:
         raise ValueError("ground envelope mismatch")
     west, _, _, north = graph["bbox"]
 
     def pixels(coords):
-        return [(round((x-west)/2), round((north-y)/2)) for x, y in coords]
+        scale = subdivisions / 2048
+        return [(round((x-west)*scale), round((north-y)*scale)) for x, y in coords]
 
-    cover = Image.new("L", (1025, 1025))
+    cover = Image.new("L", (subdivisions+1, subdivisions+1))
     for layer, kind, code in (("OT_PTTR_A", "roślinność trawiasta", 1),
                               ("OT_PTTR_A", "uprawa na gruntach ornych", 2),
                               ("OT_PTLZ_A", None, 3)):
@@ -43,6 +44,8 @@ def ground_mask(graph, sources):
                     draw.polygon(pixels(hole), 0)
         cover.paste(code, (0, 0, *cover.size), mask)
 
+    if subdivisions != 1024:
+        return cover
     roads = Image.new("L", cover.size, 1)
     draw = ImageDraw.Draw(roads)
     for edge in graph["edges"]:
@@ -117,13 +120,13 @@ def traffic_islands(lines, stations):
     return struct.pack("<H", len(rings)) + b"".join(rings)
 
 
-def parcel_texture(cover):
-    # Sample the cover independently of coarse NMT triangles, preserving
-    # common 2 m parcel edges in the distance. Linear data, no colour profile.
-    blue = gaussian_filter(np.choose(cover >> 6, [100., 0., 255., 100.]), 1.4)
-    # Raw R8 at 4 m: avoid synchronous PNG decode in the publication frame.
-    return np.rint(blue[::-2, ::2]).astype(np.uint8).tobytes()
-
+def parcel_texture(graph, sources):
+    # Rasterise BDOT directly at 4x resolution. Centre the low-pass kernel
+    # on each output node, including both tile endpoints. R8, south first.
+    cover = ground_mask(graph, sources, subdivisions=896*4)
+    blue = cover.point([100, 0, 255, 100] + [0]*252)
+    filtered = gaussian_filter(np.asarray(blue, dtype=np.float32), 3)  # WORKING_VALUE
+    return np.rint(filtered[::-4, ::4]).astype(np.uint8).tobytes()
 
 def upgrade(source, graph, sources, detailed=False):
     edges = sorted(graph["edges"], key=lambda e: e["id"])
@@ -252,7 +255,7 @@ def upgrade(source, graph, sources, detailed=False):
         out.extend(traffic_islands(lines, all_stations))
         out.extend(struct.pack("<H", len(markings)))
         out.extend(b"".join(markings))
-        texture = parcel_texture(cover)
+        texture = parcel_texture(graph, sources)
         out.extend(struct.pack("<I", len(texture)))
         out.extend(texture)
         print(f"parcel_bytes={len(texture)}")
