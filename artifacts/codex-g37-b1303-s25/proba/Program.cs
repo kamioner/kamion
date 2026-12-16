@@ -30,5 +30,16 @@ void Check(int length, params int[] indices)
             expected = (days[i].SimulationDay, window.Last().SimulationDay, total);
     }
     Console.Write($"k={length} [{string.Join(", ", indices.Select(i => $"{i}={changes[i]}"))}] model={expected?.ToString() ?? "none"}");
-    Console.WriteLine();
+    var actual = RollingEarningsPeak.Find(days, length);
+    if (actual != expected || !snapshot.SequenceEqual(days.Select(d =>
+        (d, d.OpeningPln, d.CalculatedClosingPln, d.EventIds.Single()))))
+        throw new Exception("Mismatch or mutation");
+    Console.WriteLine($" actual={actual?.ToString() ?? "none"} unchanged=OK");
+}
+
+foreach (int invalid in new[] {0, -1})
+{
+    try { RollingEarningsPeak.Find(Array.Empty<Day>(), invalid); }
+    catch (ArgumentOutOfRangeException) { Console.WriteLine($"k={invalid} rejected=OK"); continue; }
+    throw new Exception("Invalid length accepted");
 }

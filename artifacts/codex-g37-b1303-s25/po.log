@@ -1,0 +1,10 @@
+WORKING_VALUE | PLN | (first, last, total)
+k=2 [0=-5, 1=-2, 2=-1] model=(1, 2, -3) actual=(1, 2, -3) unchanged=OK
+k=2 [0=-5, 2=-1] model=none actual=none unchanged=OK
+k=2 [] model=none actual=none unchanged=OK
+k=2 [3=1,01, 4=2,02, 6=3, 7=0,03] model=(3, 4, 3,03) actual=(3, 4, 3,03) unchanged=OK
+k=1 [0=-5, 1=-2, 2=-1] model=(2, 2, -1) actual=(2, 2, -1) unchanged=OK
+k=3 [0=-5, 1=-2] model=none actual=none unchanged=OK
+k=2 [0=-5, 1=-2, 3=1,01, 4=2,02] model=(3, 4, 3,03) actual=(3, 4, 3,03) unchanged=OK
+k=0 rejected=OK
+k=-1 rejected=OK
