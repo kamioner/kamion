@@ -1,0 +1,11 @@
+R/C/G -> R/C/G east=0 expected=Match actual=Match
+R/C/G -> R/C/G east=9 expected=Match actual=Match
+R/C/G -> r/c/g east=0 expected=WrongRegion actual=WrongGate
+R/C/G -> R/c/G east=0 expected=WrongCompany actual=Match
+R/C/G -> R/c/g east=0 expected=WrongCompany actual=WrongGate
+R/C/G -> R/C/g east=0 expected=WrongGate actual=WrongGate
+R/C/G -> - east=0 expected=Unknown actual=Unknown
+- -> R/C/G east=0 expected=Unknown actual=Unknown
+- -> - east=0 expected=Unknown actual=Unknown
+R/C/G -> R/C/ G east=0 expected=Unknown actual=Unknown
+WORKING_VALUE 7/10
