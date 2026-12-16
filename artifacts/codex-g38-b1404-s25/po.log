@@ -1,0 +1,14 @@
+WORKING_VALUE declared=None
+0 Refrigeration => Incompatible [Refrigeration]
+1 Refrigeration => Incompatible [Refrigeration]
+2 null => Unknown []
+WORKING_VALUE CargoBatchCheck
+Unknown required=Refrigeration missing=[Refrigeration] unknown=[2]
+Incompatible required=Pallets, Refrigeration, LooseBulk missing=[LooseBulk,Pallets] unknown=[]
+Unknown required=Pallets missing=[] unknown=[0,2,3]
+Unknown required=Pallets missing=[] unknown=[0,1]
+Unknown required=Pallets missing=[] unknown=[0,1]
+Compatible required=None missing=[] unknown=[]
+Compatible required=None missing=[] unknown=[]
+Unknown required=None missing=[] unknown=[]
+PASS
