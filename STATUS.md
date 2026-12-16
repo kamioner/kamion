@@ -8014,3 +8014,5 @@ tile-podlaskie-087-114-s25 — Oś i punkty QA z grafu. Następnie 'pwsh scripts
 tile-podlaskie-087-114-s25 — Spójność N-S i S-N. Następnie '& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-087-114 --context --refresh-restrictions'
 
 tile-podlaskie-087-114-s25 — Świat z kontekstem i restrykcjami. Następnie '& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-087-114'
+
+tile-podlaskie-087-114-s25 — Eksport 1256 punktów, 75 passed 2 skipped. Następnie '& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-087-114,monki'
