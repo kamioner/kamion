@@ -8035,3 +8035,6 @@ Następny krok lidera — `git diff --stat 25e300746 codex-game-triage32-s25`.
 
 B-913 · 8d4fe8073. Makieta i wydzielenie bazowego wykrywania zbocza. PHONE_RUN sprawdzić przed slotem.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g32-b913-s25
+
+B-913 · Przed importem skorygowano zakres resetu odczytu w makiecie bazowej.
+Dalej w zajętym slocie: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter B913Tests

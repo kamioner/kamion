@@ -572,7 +572,7 @@ namespace Game.Gameplay
                     if (!Driveline0176) PlaySet(up ? m_Lib.elGearshiftUp : m_Lib.elGearshiftDown, m_Lib.gearshiftAir, m_Lib.gearshiftAirCab, cabView, pv * 0.6f);
                 }
             }
-            else m_Drive.Reset(); m_Purges = default;
+            else m_Drive.Reset();
             m_PrevPark = park; m_PrevAmt = amt; m_HasPrev = true;
             UpdateDrivelineEvents(m, cabView, pv);
 
