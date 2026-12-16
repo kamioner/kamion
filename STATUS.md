@@ -7953,3 +7953,7 @@ Następnie Set-Location .stage/cache ; cmd /c C:/Users/matma/Documents/Claude/ka
 ## podlaskie-119-098
 Graf 4 węzły, 2 krawędzie, 39 budynków.
 Następnie Get-Content Data/Regions/podlaskie-119-098/roads.graph.json
+
+## podlaskie-119-098
+Cztery kamery i punkty szwów, DK65 W-N i N-W.
+Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-119-098-s25
