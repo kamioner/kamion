@@ -7876,3 +7876,5 @@ Następny krok lidera — `Get-Content artifacts/codex-game-triage27-s25/zadania
 ## codex-game-backlog27-s25 · rozpoznanie
 Baza d5ae0a9a7. Sprawdzono P1 Maczki, D102/103/105, zakres UI-01–18 i stan klas streamingu.
 Następny krok — porównać zakresy poleceniem `rg '^\| B-' docs/owner/BACKLOG-S2[12].md --glob '*.md'` (w PowerShell użyj Get-ChildItem docs/owner/BACKLOG-S2[12].md | Select-String '^\| B-').
+S27 · 46 pozycji B-801–846, porównanie z 253 ID S21 i 45 ID S22. Do fali 18 wybrano pierwsze 15.
+Następny krok — `Get-Content docs/owner/BACKLOG-S27.md | Select-String '^\| B-8' | Select-Object -First 15` i przygotowanie kart.
