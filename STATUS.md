@@ -7941,3 +7941,7 @@ Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game
 ## podlaskie-119-098
 ADR 0573, WFS 8/8. Brak kopii arkuszy prep4, odtwarzam prywatny cache.
 Następnie pwsh C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-119-098-s25/cache.ps1
+
+## podlaskie-119-098
+12 wejść SHA zgodnych, odłączone junctiony. Prywatny projekt .stage/cache.
+Następnie Set-Location .stage/cache ; cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-119-098
