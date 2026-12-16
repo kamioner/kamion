@@ -45,8 +45,8 @@ namespace Game.Tests
             Assert.AreEqual(cursor.FinalVisitIndex, cursor.VisitIndex);
         }
 
-        [Test]
-        public void EvictedPagesAreCollectibleOnEveryReturn()
+        [UnityEngine.TestTools.UnityTest]
+        public System.Collections.IEnumerator EvictedPagesAreCollectibleOnEveryReturn()
         {
             var host = new GameObject("B845");
             try
@@ -61,6 +61,9 @@ namespace Game.Tests
                 for (int lap = 0; lap <= Laps; lap++) // lap zero warms the same cache
                 {
                     Traverse(cache);
+                    // Unwind the traversal and previous weak-reference probes before
+                    // Unity's conservative GC scans the stack for live pages.
+                    yield return null;
                     GC.Collect();
                     GC.WaitForPendingFinalizers();
                     GC.Collect();
