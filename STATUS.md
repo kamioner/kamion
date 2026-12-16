@@ -7996,3 +7996,5 @@ B-902 | Uzupełniono próbę o mapowanie DefinitionId → brama → CompanyId.
 Dalej pod slotem: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter B902Tests
 B-902 | Powtórka 1/2, odbiorca customer. HasRoute zwalnia plan GPS, unikalny wybór zachowuje kolejność i rozpoczęte odczyty.
 Dalej po PHONE_RUN pod heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+B-902 | 2/2 po, GIS 77/77. EditMode 2444 OK, 189 pominiętych, 1 błąd TrailerAxleSyncTests:225 poza zakresem. Raport artifacts/g31-b902-s25/WYNIKI.md.
+Lider: git diff 14bedd13a..b9a241a2f -- game/Assets/_Project
