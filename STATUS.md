@@ -7949,3 +7949,7 @@ Dalej — `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 
 ### ADR 0571 · podlaskie-118-098
 Ingest wskazał indeks offline, build_region zakończony.
 Dalej — `Get-Content Data/Regions/podlaskie-118-098/roads.graph.json`
+
+### ADR 0571 · podlaskie-118-098
+DK65 W–E, trzy skrzyżowania, 8 kamer, sześć przecięć szwów.
+Dalej — `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-118-098-s25`
