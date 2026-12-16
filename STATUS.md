@@ -7821,3 +7821,6 @@ Następnie: Get-Content artifacts/codex-backlog-r318-s25/WYNIKI.md
 
 B-621 · 625905a21 w historii 8cfcb26a5, BuildingJobs bez różnic. Budżety 77/77.
 Następnie po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g25-znak-s25
+
+B-621 · Obejrzano 2 PNG przed zmianą, DrivingLab High clear i overcast. Przywrócono QualitySettings.
+Następnie: git diff --check
