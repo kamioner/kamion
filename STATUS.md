@@ -7949,3 +7949,5 @@ tile-podlaskie-080-101-s25 DK64 W-E i E-W, cztery kamery. Następnie pwsh script
 tile-podlaskie-080-101-s25 world + eksport KRTG i GIS. Następnie & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py
 
 tile-podlaskie-080-101-s25 pytest 75 OK 2 skipped. Następnie & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/qa/route_obstacles.py --help
+
+tile-podlaskie-080-101-s25 ADR i kontrola skrzyżowań, 0 kolizji DK64. Następnie & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-080-101-s25/pack.py
