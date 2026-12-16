@@ -7994,3 +7994,5 @@ Raport o północy pomija wypłatę po paragonie o tym samym GUID. Wynik 187 zam
 Następny krok — `Get-Content game/Assets/_Project/Gameplay/CompanyProfile.cs`
 B-905 dodano próbę EditMode dla dwóch profili, ponowienia paragonu i wypłaty oraz odczytu po restarcie.
 Następny krok — `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g31-b905-s25`
+B-905 GIS 77/77. Raport przed i po 187 PLN, wymagane rozszerzenie zakresu.
+Następny krok po PHONE_RUN i zajęciu heavy — `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
