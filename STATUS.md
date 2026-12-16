@@ -8094,3 +8094,7 @@ Następny krok: git log main -50 --oneline
 
 W kolejce zweryfikowano 17 wpisów g39, odbioru g36–38 i triage40. G38 bez scaleń w febbc8e81.
 Następny krok: git log main --oneline --grep='merge: codex-g38-'
+
+## codex-podlasie-produkty3-s25 17.12
+Brak gałęzi tile-podlaskie-*-s25. Dwa scalone odbiory G34 oraz G34–35 z exit=0 na C, bez śledzonych plików Library. C wolne 39501824 B.
+Dalej sprawdzenie procesów przed czyszczeniem: Get-Process Unity
