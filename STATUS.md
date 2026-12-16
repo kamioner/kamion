@@ -8036,3 +8036,7 @@ Następnie — Get-Content Data/Regions/podlaskie-081-084/roads.graph.json
 ## tile-podlaskie-081-084-s25 · ADR 0628
 Oś S–N przez 11 krawędzi tertiary, 13 przecięć granic, kamery i punkty QA.
 Następnie — Get-Content artifacts/tile-podlaskie-081-084-s25/check.log
+
+## tile-podlaskie-081-084-s25 · ADR 0628
+ADR 0628, magazyny BDOT10k, wiadukt do kontroli, pytest 75 OK i 2 skip.
+Następnie — Get-Content artifacts/tile-podlaskie-081-084-s25/times.txt
