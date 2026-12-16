@@ -7891,3 +7891,5 @@ B-804 | 0e706ef32. Wave18LapCursorTests sprawdza wizyty, NavRoutingTests metę G
 Dalej: Get-Content game/Assets/_Project/Core/Navigation/RouteTracker.cs
 B-804 | 77/77 GIS. Dodano indeks celu i wariant Update z kontrolą wizyty, kierunku i remisu na mecie.
 Dalej: Get-Content game/Assets/_Project/Core/Navigation/RoutePath.cs
+B-804 | 4 warianty EditMode z równoległym pomiarem starego API.
+Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g28-b804-s25
