@@ -8077,3 +8077,6 @@ Następny krok: git grep -n D107 -- artifacts/codex-game-triage35-s25/zadania
 
 Fala 35 · sprawdzono 64 unikalne ścieżki, bez kolizji w 856 dokumentach. Raport gotowy.
 Następny krok lidera: Get-Content artifacts/codex-game-triage35-s25/WYNIKI.md -Encoding utf8
+
+Fala 37 · S32, 15 pozycji od B-1301. Baza a0ccf72ae, S31 zajęte przez g36.
+Dalej: Get-Content docs/owner/BACKLOG-S32.md
