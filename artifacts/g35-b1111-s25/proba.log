@@ -1,0 +1,12 @@
+WORKING_VALUE: A, P, 1 PLN za dostawe, ID 1..4 w kolejnosci zaplat.
+Baza paid=2 threshold=3 Remaining=1 UnlockingDeliveryId=-
+Baza paid=4 threshold=3 Remaining=0 UnlockingDeliveryId=00000003-0000-0000-0000-000000000000
+Baza paid=4 threshold=0 Remaining=0 UnlockingDeliveryId=-
+PASS 2->4: 1 A 00000003-0000-0000-0000-000000000000
+PASS new: 0
+PASS zero: 0
+PASS repeat: 0
+PASS profile: 0
+PASS threshold: 0
+PASS below: 0
+PASS reverse: 0
