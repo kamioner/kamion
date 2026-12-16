@@ -8027,3 +8027,4 @@ Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -Cache
  - ADR 0640 podlaskie-092-138 8 SHA OK, prywatny staging. Dalej wgpy.cmd tools/worldgen/ingest.py --region podlaskie-092-138
  - ADR 0640 podlaskie-092-138 build_region offline OK. Dalej Get-Content Data/Regions/podlaskie-092-138/roads.graph.json
  - ADR 0640 podlaskie-092-138 DW662 QA N-E i E-N po 4 wezly, limit 7.5 t. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-092-138 --context --refresh-restrictions po Acquire heavy
+ - ADR 0640 podlaskie-092-138 world i export OK, pytest 75 pass 2 skip. Dalej wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-092-138,podlaskie-092-137
