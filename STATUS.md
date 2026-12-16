@@ -8115,3 +8115,6 @@ Następnie uruchom pwsh artifacts/codex-odbior-g36-g38-s25/run.ps1 -from 5
 
 G36–38 Win64 po-overcast exit 0 PNG 59
 Następnie uruchom pwsh artifacts/codex-odbior-g36-g38-s25/run.ps1 -from 6
+
+G36–38 EditMode pierwszy XML niepełny, 3 FAIL w nagłówku, Unity ostrzega o miejscu. Slot zwolniony.
+Następnie uruchom compact /C /S:game\Library /I /Q
