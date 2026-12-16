@@ -7935,3 +7935,5 @@ B-842 | Boot High przed 8 PNG obejrzanych. Dodana próba na bazowym odtwarzaczu.
 Dalej pod slotem heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Wave30B842Tests
 B-842 | initial.xml kontrola -1 przed zmianą. Ustawienie GPS po inicjalizacji widoku i diagnostyka kolejki.
 Dalej pod slotem: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Wave30B842Tests
+B-842 | busy.xml GPS aktywny, kolejka 3, nowe źródło busy=True. Jawne granice klipów w makiecie.
+Dalej pod slotem: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64

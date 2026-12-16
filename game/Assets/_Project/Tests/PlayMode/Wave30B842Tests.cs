@@ -105,13 +105,16 @@ namespace Game.Tests
                 bank.clips = phrase.Take(count).Select(c => AudioClip.Create(c.ToString(), 800, 1, 8000, false)).ToArray();
                 bank.Build();
                 var player = NavVoicePlayer.Install(host, nav.Voice, bank);
-                player.enabled = false; // Advance gaps explicitly, let the audio source finish naturally.
+                player.enabled = false; // Drive Step only at controlled clip boundaries.
                 // Journey is internal to Game.UI. Exercise its real Changed subscription and label.
                 var type = typeof(SkinCatalog).Assembly.GetType("Game.UI.Skins.Journey", true);
                 journey = (System.IDisposable)System.Activator.CreateInstance(type, nav, host.transform);
                 var tick = type.GetMethod("Tick");
                 var root = host.GetComponentInChildren<UIDocument>().rootVisualElement;
-                TestContext.WriteLine($"B842 gps={AudioMixLevels.GpsVoice} muted={player.Muted} busy={player.Speaking}");
+                // Batch mode can report a fresh source as busy even without a clip (B-842).
+                player.Source.Stop();
+                yield return null;
+                player.Source.Stop();
                 AudioMixLevels.SetGpsVoice(true);
                 player.Enqueue(phrase, count);
                 Assert.AreEqual(count, player.Queue.Count, $"missing={player.Missing}");
@@ -146,8 +149,7 @@ namespace Game.Tests
                     string row = $"{label} {nav.Path.Destination} PlayingAnnouncement={announcement} played={player.Played} clip={player.Source.clip.name}";
                     trace.Add(row);
                     TestContext.WriteLine($"B842 change={change} skin={SkinCatalog.Current.Info.id} {row}");
-                    float deadline = Time.realtimeSinceStartup + 5;
-                    while (player.Speaking && Time.realtimeSinceStartup < deadline) yield return null;
+                    player.Source.Stop(); // Simulate end of clip without clearing the player queue.
                     Assert.IsFalse(player.Speaking);
                 }
                 player.Step(NavVoicePlayer.AnnouncementGapS);
@@ -167,4 +169,3 @@ namespace Game.Tests
         }
     }
 }
-
