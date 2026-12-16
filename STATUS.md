@@ -7968,3 +7968,7 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 ### podlaskie-123-099 ADR 0596
 11 wejść zgodnych z SHA, prywatny staging.
 Dalej: $rid='podlaskie-123-099'; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-123-099
+
+### podlaskie-123-099 ADR 0596
+Ingest offline, region 8 węzłów, 7 krawędzi, 0 budynków.
+Dalej: $rid='podlaskie-123-099'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-123-099-s25
