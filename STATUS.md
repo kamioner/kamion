@@ -8000,7 +8000,7 @@ GIS przez wgpy.cmd, exit 0. Wynik w gis.txt.
 Dalej pod slotem heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 EditMode Win64 B904 E/W 2/2. Razem 2444 passed, 189 skipped, 1 failed (TrailerAxleSyncTests.cs:225). Slot zwolniony. 11 wygenerowanych .meta poza commitem.
 Dalej: git diff --check 14bedd13a HEAD
- 
+
 ### podlaskie-081-085 • ADR 0624
 Karta 238. Brak cache prep4 pod przekazaną ścieżką, 8 rastrów do odtworzenia z przypiętego indeksu WFS. Wspólne junctiony pozostają bez zmian. Prywatna kopia pipeline w artifacts/tile-podlaskie-081-085-s25/stage.
 Następnie `pwsh artifacts/tile-podlaskie-081-085-s25/stage.ps1`
@@ -8016,3 +8016,5 @@ Dalej w stage: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wg
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 0624 • 77 testów OK, oba braki powierzchni poza rdzeniem. Magazyn C: bez junction.
 Dalej w stage: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd ../pack.py
+0624 • 261 plików w magazynie, 64+64 chunki. Raport WYNIKI.md. Odbiór Win64 oczekuje uzgodnienia.
+Lider przed importem: Test-Path 'C:\Users\matma\Documents\Claude\kamion\artifacts/locks/PHONE_RUN'
