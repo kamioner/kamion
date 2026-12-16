@@ -7893,3 +7893,5 @@ B-804 | 77/77 GIS. Dodano indeks celu i wariant Update z kontrolą wizyty, kieru
 Dalej: Get-Content game/Assets/_Project/Core/Navigation/RoutePath.cs
 B-804 | 4 warianty EditMode z równoległym pomiarem starego API.
 Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g28-b804-s25
+B-804 | 4/4 zielone, pełna pętla 2→1, skrót 2→0. EditMode 2393 OK, 189 pominiętych, 1 błąd TrailerAxleSyncTests. Slot zwolniony.
+Dalej: Get-Content artifacts/codex-g28-b804-s25/WYNIKI.md
