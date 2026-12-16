@@ -7976,3 +7976,7 @@ Dalej: $rid='podlaskie-123-099'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heav
 ### podlaskie-123-099 ADR 0596
 4 kamery top_road i 3 punkty QA, uzupełniono staging po błędzie lod_policy.
 Dalej: $rid='podlaskie-123-099'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-123-099-s25
+
+### podlaskie-123-099 ADR 0596
+DK65 po 4 węzły, build_world przerwany na PRG/BDOT far_field.
+Dalej: $rid='podlaskie-123-099'; Set-Location artifacts/tile-podlaskie-123-099-s25/private; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-123-099
