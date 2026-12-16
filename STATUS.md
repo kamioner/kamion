@@ -7985,3 +7985,6 @@ Następnie `Get-Content Data/Regions/podlaskie-095-077/roads.graph.json`
 
 podlaskie-095-077 • DK66 W–E, sześć kamer i cztery punkty QA
 Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-095-077-s25`
+
+podlaskie-095-077 • Oba kierunki OK, świat i ograniczenia DK66
+Następnie `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' scripts/export-route.py --region podlaskie-095-077`
