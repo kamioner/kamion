@@ -7989,3 +7989,4 @@ Następny krok — `git diff --check a2ff3f385 HEAD`
 11 kart, 43 rozłączne ścieżki po ograniczeniu B-904, GIS 77/77. Raport i dowody skopiowane do artifacts/codex-game-triage31-s25.
 Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
 B-907 baza 14bedd13a przyjęła fuel 43 zamiast 42 (WORKING_VALUE). Po poprawce: pwsh artifacts/g31-b907-s25/probe.ps1
+B-907 SHA-256 kompletu i rekordu kursu. Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy

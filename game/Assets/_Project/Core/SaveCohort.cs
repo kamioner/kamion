@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace Game.Core
 {
@@ -8,6 +10,17 @@ namespace Game.Core
     {
         public enum Part { Drive, Tractor, Ledger }
         public enum Failure { None, InvalidProfile, NoMatchingHeaders, Incomplete, Conflict }
+        public enum Integrity { Unknown, LegacyWithoutFingerprint, Verified, Mismatch }
+
+        const string Prefix = "sha256:";
+
+        // Use as RevisionId at publication, never recompute the expected ID on load.
+        public static string Fingerprint(string content)
+        {
+            using var sha = SHA256.Create();
+            var bytes = sha.ComputeHash(Encoding.UTF8.GetBytes(content));
+            return Prefix + BitConverter.ToString(bytes).Replace("-", "").ToLowerInvariant();
+        }
 
         public readonly struct Header
         {
@@ -37,14 +50,33 @@ namespace Game.Core
         // the whole generation, never by looking up the latest file for each part.
         public static bool TryRead(string profile, IEnumerable<Header> headers, Func<Header, string> read,
             out DriveCheckpoint drive, out string tractor, out string ledger)
+            => TryRead(profile, headers, read, out drive, out tractor, out ledger, out _);
+
+        public static bool TryRead(string profile, IEnumerable<Header> headers, Func<Header, string> read,
+            out DriveCheckpoint drive, out string tractor, out string ledger, out Integrity integrity)
         {
+            integrity = Integrity.Unknown;
             drive = null;
             tractor = ledger = null;
-            if (!TrySelect(profile, headers, out var cohort, out _) ||
-                !DriveCheckpoint.TryFromJson(read(cohort.Drive), out var checkpoint)) return false;
+            if (!TrySelect(profile, headers, out var cohort, out _)) return false;
+            var json = read(cohort.Drive);
             var vehicle = read(cohort.Tractor);
             var accounts = read(cohort.Ledger);
-            if (string.IsNullOrWhiteSpace(vehicle) || string.IsNullOrWhiteSpace(accounts)) return false;
+            if (string.IsNullOrWhiteSpace(json) || string.IsNullOrWhiteSpace(vehicle) ||
+                string.IsNullOrWhiteSpace(accounts)) return false;
+
+            var ids = new[] { cohort.Drive.RevisionId, cohort.Tractor.RevisionId, cohort.Ledger.RevisionId };
+            if (Array.Exists(ids, id => id.StartsWith(Prefix, StringComparison.OrdinalIgnoreCase)))
+            {
+                // A partially protected generation must never fall back to legacy.
+                integrity = Integrity.Mismatch;
+                if (ids[0] != Fingerprint(json) || ids[1] != Fingerprint(vehicle) ||
+                    ids[2] != Fingerprint(accounts)) return false;
+                integrity = Integrity.Verified;
+            }
+            else integrity = Integrity.LegacyWithoutFingerprint;
+
+            if (!DriveCheckpoint.TryFromJson(json, out var checkpoint)) return false;
             drive = checkpoint;
             tractor = vehicle;
             ledger = accounts;
