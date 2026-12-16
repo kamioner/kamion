@@ -8107,3 +8107,6 @@ Następnie: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 G32–33: 38df2076e EditMode 2638 PASS 161 pominiętych 0 FAIL
 Następnie: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+G32–33: TrafficPortalTests tolerancja jednego ULP po przesunięciu o 500 m
+Następnie: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
