@@ -8053,3 +8053,4 @@ Następnie sprawdź ścieżki poleceniem `Select-String '^- ' artifacts/codex-ga
 G34 · 68 unikalnych ścieżek, 0 trafień w 85 kartach, GIS 77/77. Raport i kolejność w WYNIKI.md.
 Następnie lider otwiera indeks poleceniem `Get-Content artifacts/codex-game-triage34-s25/WYNIKI.md -Encoding utf8` i zleca karty zgodnie z D107.
 B-1023 | Próba bazowa .NET, WORKING_VALUE. Następnie model i ponowna próba: dotnet run --project artifacts/g34-b1023-s25/proba
+B-1023 | Model i próby obu układów zaliczone. Następnie NUnit i budżety: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
