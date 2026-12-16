@@ -7948,3 +7948,6 @@ Dalej: Get-Content artifacts/tile-podlaskie-106-099-s25/route_obstacles.json
 
 podlaskie-106-099 — ADR 0551, archiwum 261 plików SHA OK, 0 par szwów
 Dalej: Get-Content artifacts/tile-podlaskie-106-099-s25/WYNIKI.md
+
+podlaskie-106-099 — raport WYNIKI.md, odbiór playera oczekuje
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-106-099,podlaskie-105-099,podlaskie-107-099,podlaskie-106-098,podlaskie-106-100 --json artifacts/tile-podlaskie-106-099-s25/seams.json --md artifacts/tile-podlaskie-106-099-s25/seams.md
