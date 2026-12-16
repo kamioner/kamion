@@ -7941,3 +7941,6 @@ Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g30-
 
 B-835 | DrivingLab High A clear/overcast 4 PNG obejrzane, widoczna naczepa bez widocznego ciągnika. Raport i XML zapisane.
 Dalej po trwającym visual-qa B: git diff --name-only
+
+B-835 | Obejrzano 8 PNG High A/B, lab-combo-34 identyczne, rampy z drobnymi różnicami. Slot zwolniony. Raport w artifacts/g30-b835-s25.
+Dalej dla lidera: git diff 428a939c4..codex-g30-b835-s25 -- game/Assets/_Project/Tests/EditMode/Wave30B835Tests.cs
