@@ -1,0 +1,2 @@
+Baza a2b6e13f4, brak BACKLOG-S33, zakres z karty. CargoFit zwrócił 4 Compatible, 2 Unknown i 1 Incompatible (WORKING_VALUE).
+Następnie po dodaniu selektora i asercji wykonaj `dotnet run --project artifacts/codex-g38-b1403-s25/proba`.
