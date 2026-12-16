@@ -8038,3 +8038,5 @@ Baza 8d4fe8073 ma globalne siły. Próba pełnego Defaults na kopiach A i B.
 Następny krok — po PHONE_RUN i slocie heavy uruchomić `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter B939Tests`.
 EditMode przed zmianą 0/2. Pełny Defaults zeruje zakres i ID. XML w artifacts/g32-b939-s25/before.xml.
 Następny krok — `git grep -n forceFeedback game/Assets/_Project/Input/WheelSettings.cs` i ograniczenie resetu do sił.
+Dodano WheelSettings.ResetForceFeedback i asercję drugiego resetu. Zakres to pojedyncza kopia.
+Następny krok — po PHONE_RUN i slocie heavy `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.

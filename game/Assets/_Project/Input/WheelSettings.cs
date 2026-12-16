@@ -41,6 +41,15 @@ namespace Game.Controls
 
         public static WheelSettings Defaults() => new WheelSettings();
 
+        /// <summary>Reset only the forces on this settings copy. The caller owns persistence and device selection.</summary>
+        public void ResetForceFeedback()
+        {
+            var defaults = Defaults();
+            enableDeviceForce = defaults.enableDeviceForce;
+            forceFeedbackEnabled = defaults.forceFeedbackEnabled;
+            forceFeedback = defaults.forceFeedback;
+        }
+
         public WheelCalibrationRecord CalibrationFor(string profileId)
         {
             if (calibrations == null || string.IsNullOrEmpty(profileId)) return null;

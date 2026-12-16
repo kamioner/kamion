@@ -25,10 +25,12 @@ namespace Game.Tests.EditMode
             expected.forceFeedbackEnabled = defaults.forceFeedbackEnabled;
             expected.forceFeedback = defaults.forceFeedback;
 
-            active = WheelSettings.Defaults();
+            active.ResetForceFeedback();
             var restarted = WheelSettings.FromJson(active.ToJson());
             Debug.Log($"B939 output {restarted.ToJson()}");
             Assert.AreEqual(expected.ToJson(), restarted.ToJson());
+            restarted.ResetForceFeedback();
+            Assert.AreEqual(expected.ToJson(), restarted.ToJson(), "Second reset changed the saved settings");
             Assert.AreEqual(untouched, WheelSettings.FromJson(second.ToJson()).ToJson());
             Assert.AreEqual(devices, JsonUtility.ToJson(profiles));
         }
