@@ -24,6 +24,20 @@ namespace Game.Core
             wetness = float.IsNaN(initialWetness) ? 0 : Math.Clamp(initialWetness, 0f, 1f);
         }
 
+        /// <summary>In-memory copy of the simulation clocks. All instance fields are value types.</summary>
+        public sealed class Snapshot
+        {
+            readonly RainTransition state;
+
+            internal Snapshot(RainTransition source) => state = source.Copy();
+
+            public RainTransition Restore() => state.Copy();
+        }
+
+        RainTransition Copy() => (RainTransition)MemberwiseClone();
+
+        public Snapshot CaptureSnapshot() => new Snapshot(this);
+
         /// <summary>Pass zero simulation seconds when paused. Invalid deltas leave the state intact.</summary>
         public float Advance(bool raining, double simulationDeltaSeconds)
         {

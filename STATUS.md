@@ -7917,3 +7917,5 @@ B-838 | Próba bazowa z publicznym Wetness i nowym napędem Off. Oczekiwany brak
 Następnie pod slotem heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Wave29B838Tests
 B-838 | Baza de327c38f 4/4 czerwone, utracony start i parkowanie. Boot High clear/overcast 8 PNG obejrzanych.
 Następnie: Get-Content game/Assets/_Project/Core/RainTransition.cs
+B-838 | Dodane niezależne migawki obu modeli, porównania co krok i próba przerwy przerywanej.
+Następnie pod slotem heavy po PHONE_RUN: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
