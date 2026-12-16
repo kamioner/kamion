@@ -8078,3 +8078,4 @@ Następny krok: git grep -n D107 -- artifacts/codex-game-triage35-s25/zadania
 Fala 35 · sprawdzono 64 unikalne ścieżki, bez kolizji w 856 dokumentach. Raport gotowy.
 Następny krok lidera: Get-Content artifacts/codex-game-triage35-s25/WYNIKI.md -Encoding utf8
 G34 095191d47 = main, 18 kart G34 i traffic-20. Dalej po PHONE_RUN i rezerwacji heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+G34 pierwsza kompilacja 3x CS0118 w TrafficSnapshotTests, alias PassVehicle. Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64

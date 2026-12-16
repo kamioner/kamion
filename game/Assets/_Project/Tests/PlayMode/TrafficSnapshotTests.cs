@@ -3,7 +3,7 @@ using Game.Core.Navigation;
 using Game.Gameplay.Traffic;
 using NUnit.Framework;
 using S = Game.Gameplay.Traffic.TrafficSnapshot;
-using Vehicle = Game.Gameplay.Traffic.TrafficPass.Vehicle;
+using PassVehicle = Game.Gameplay.Traffic.TrafficPass.Vehicle;
 #if UNITY_5_3_OR_NEWER
 using UnityEngine.TestTools;
 #endif
@@ -122,9 +122,9 @@ namespace Game.Tests
         static void Advance(TrafficPass pass, long tick)
         {
             float front = 20 + 25 * tick * Dt, rear = 68 + 15 * tick * Dt;
-            var car = new Vehicle(pass.LeftFraction > 0.5f ? 0 : 1, front - TrafficProfiles.Car.Length, front, 25);
-            var rig = new Vehicle(1, rear, rear + TrafficProfiles.Truck.Length, 15);
-            pass.Step(0, car, rig, Array.Empty<Vehicle>(), 400, Dt);
+            var car = new PassVehicle(pass.LeftFraction > 0.5f ? 0 : 1, front - TrafficProfiles.Car.Length, front, 25);
+            var rig = new PassVehicle(1, rear, rear + TrafficProfiles.Truck.Length, 15);
+            pass.Step(0, car, rig, Array.Empty<PassVehicle>(), 400, Dt);
         }
 
         // The public pass API has no timer setter. Replay just the known, clear approach
