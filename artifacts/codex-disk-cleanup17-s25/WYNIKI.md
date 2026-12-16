@@ -140,3 +140,13 @@ Każda gałąź zachowana, exit i is-ancestor main zweryfikowane. Po błędzie d
 ## Katalogi poza rejestrem
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-dojlidy-stoczni-s25 · 6597399724 B, kopia tile-bialystok-dojlidy-stoczni-s25.zip · 2081103056 B, 13203 plików
 ZIP zachowuje ścieżki zawierające dojlidy-stoczni, pliki .meta i STATUS.md, porównano SHA-256. Na E pozostawiono codex-ui-12-s25 (97 424 B), bo inny proces blokuje test-playmode-20261215-143333.log.
+## Cache i logi
+W usuniętych worktree cache wliczono do rozmiaru katalogów. Osobno usunięto w zakończonym codex-traffic-15-s25 poniższe katalogi. uv cache prune nie znalazł zbędnych wpisów. W 2865 zmierzonych katalogach artifacts nie znaleziono cli-try*.log powyżej 50 MiB.
+- game\Library · 2273817825 B
+- .pytest_cache · 7158 B
+- tests\gis\__pycache__ · 432756 B
+- tools\worldgen\__pycache__ · 28556 B
+- tools\worldgen\qa\__pycache__ · 18122 B
+- tools\worldgen\roads\__pycache__ · 1101597 B
+- tools\worldgen\streetscape\__pycache__ · 2692052 B
+- tools\worldgen\terrain_mesh\__pycache__ · 67464 B
