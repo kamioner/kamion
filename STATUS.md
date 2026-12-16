@@ -7929,3 +7929,4 @@ Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/
  podlaskie-115-099 ADR 0563 — Prywatny staging i SHA OK. Dalej & wgpy.cmd tools/worldgen/ingest.py --region podlaskie-115-099
  podlaskie-115-099 ADR 0563 — build_region offline OK. Dalej Get-Content Data/Regions/podlaskie-115-099/roads.graph.json
  podlaskie-115-099 ADR 0563 — Trasa DK65 i kamery. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-115-099-s25
+ podlaskie-115-099 ADR 0563 — Świat i eksport OK. Dalej wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-115-099
