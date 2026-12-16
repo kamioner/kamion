@@ -22,6 +22,31 @@ namespace Game.UI.Skins.M06
         public decimal? UnitPrice { get; private set; }
         public (double AddedLitres, decimal CostPln)? Quote { get; private set; }
 
+        public string CompanyId { get; private set; }
+        public decimal? AvailablePln { get; private set; }
+
+        // Bind the new company's callbacks after sampling. Legacy vehicle-only
+        // samples never remove an existing spending limit.
+        public void SampleCompany(in CabDisplayState state, CombinationModel rig,
+            string companyId, decimal balancePln)
+        {
+            bool valid = !string.IsNullOrWhiteSpace(companyId);
+            decimal available = valid ? Math.Max(0m, balancePln) : 0m;
+            if (!valid || CompanyId != companyId)
+            {
+                Purchase = null;
+                Interrupt = null;
+                UnitPrice = null;
+                Quote = null;
+            }
+            else if (AvailablePln != available)
+                Quote = null;
+
+            CompanyId = valid ? companyId : null;
+            AvailablePln = available;
+            Sample(state, rig);
+        }
+
         // Copy only values during driving. Price is valid for one tank reading.
         public void Sample(in CabDisplayState state, CombinationModel rig)
         {
@@ -57,7 +82,8 @@ namespace Game.UI.Skins.M06
 
         public bool CanRepair => Repair != null && RepairPln >= 0 &&
             (!string.IsNullOrWhiteSpace(Faults) || Cab?.AbsFault == true || Cab?.TrailerAbsFault == true);
-        public bool CanBuy => Purchase != null && Quote?.AddedLitres > 0;
+        public bool CanBuy => Purchase != null && Quote?.AddedLitres > 0 &&
+            (!AvailablePln.HasValue || (AvailablePln.Value > 0 && Quote.Value.CostPln <= AvailablePln.Value));
 
         public bool ConfirmRepair()
         {
