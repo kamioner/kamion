@@ -79,9 +79,9 @@ namespace Game.Vehicle.Physics
             if (tauApply2 > 0)
             {
                 double tl = target > w.LinePressure ? tauApply : tauRelease;
-                // WORKING_VALUE: reassign 25 ms of the common pilot lag to transport.
+                // WORKING_VALUE: reassign 24 ms of the common pilot lag to transport.
                 // Keep the chamber stage and the differences between axle runs intact.
-                tl -= Math.Min(2 * transport, Math.Min(0.025, tl * 0.5));
+                tl -= Math.Min(2 * transport, Math.Min(0.024, tl * 0.5));
                 w.LinePressure = MathUtil.FirstOrder(w.LinePressure, target, tl, dt);
                 stageTarget = w.LinePressure;
                 tauApply = tauApply2;

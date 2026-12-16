@@ -1,0 +1,11 @@
+# Magazyn produktów Podlasia S25
+
+Katalog odbioru to C:\Users\matma\Documents\Claude\kamion\artifacts\produkty-podlasie\podlaskie-XXX-YYY. Każdy kafel ma manifest.json. Pole commit identyfikuje scaloną rewizję. Klucze files są względnymi ścieżkami w paczce. Wartości zawierają kolejno bajty, SHA-256 i historyczną ścieżkę źródłową. Ta ostatnia może już nie istnieć. Pole total obejmuje także wejścia i dowody.
+
+1. Wybierz kafel z glb równym 130 i niepustymi routes, worlds oraz manifests. glb równe 0 oznacza brak świata. Takie archiwa służą tylko do wznowienia pracy. Nie aktywuj ich w grze.
+2. Przed importem sprawdź każdy plik z files względem rozmiaru i SHA-256. W GLB wymagaj magic glTF, wersji 2 i długości zgodnej z plikiem. KRTG musi zaczynać się od czterech bajtów ASCII KRTG. Zatrzymaj odbiór przy różnicy.
+3. W izolowanej kopii projektu użyj regionu z rewizji commit. Z worlds odczytaj ścieżkę przykładowego chunku. Skopiuj jego katalog kafla (dwa poziomy powyżej pliku) do prywatnego Data/raw/derived/<kafel>. Z manifests wybierz world_manifest.json własnego regionu i przenieś zawartość katalogu generated do prywatnego Data/Regions/<kafel>/generated. Dla 104-088 źródłem jest qa. Dla 099-074 wybierz bezpośrednio Data/Regions, pomiń zagnieżdżone materiały kontroli szwów. Prefiks stage jest częścią paczki. Nie kopiuj całego stage do projektu.
+4. Porównaj ścieżki, bajty i SHA-256 wszystkich 64 par High/Low i obu far_field z wybranym world_manifest.json. Użyj trasy z routes w game/Assets/_Project/UI/Resources/CabDisplay/Nav/<kafel>_route.bytes. Nie mieszaj manifestów i binariów z różnych dostaw. Nie zapisuj przez junctiony do współdzielonych danych.
+5. Przed aktywacją sprawdź ADR i WYNIKI autora, ograniczenia tras, szwy z sąsiadami i przejazd. Import i visual-qa High clear oraz overcast wymagają slotu heavy. Porównaj PNG na tych samych kamerach. Sama weryfikacja plików nie potwierdza grywalności.
+
+Po ponownym użyciu nazwy kafla kolejna dostawa ma własny manifest w revisions/<SHA>. Licz ścieżki względem katalogu danego manifestu. Brak GLB w późniejszej rewizji nie unieważnia wcześniejszego odbioru. Przed wykorzystaniem sprawdź zgodność wersji. Część katalogów na C jest przekierowana do F:\kamion-archiwum\produkty-podlasie. Przy niedostępnym F przerwij import.

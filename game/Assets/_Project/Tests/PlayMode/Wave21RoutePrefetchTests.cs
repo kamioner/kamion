@@ -114,7 +114,8 @@ namespace Game.Tests
                 Object.Destroy(start);
             }
             yield return null;
-            while (scene.IsValid() && scene.isLoaded) yield return null;
+            // isLoaded clears before Unity releases the scene name for the next replay.
+            while (scene.IsValid()) yield return null;
             Assert.AreEqual(0, ledger.TotalBytes);
         }
     }

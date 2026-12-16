@@ -7757,6 +7757,13 @@ Rejestr i coverage 4+4 obecne. Brak 11 plików lokalnie, derived to junction. Do
 0468 · 77 testów GIS OK. Kandydat DW677 N–S, 7 punktów QA, 8 kamer, bez korekt. Następnie po udostępnieniu wejść — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-064-098 -CheckOnly
 
 0468 · ADR i raport częściowy C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-064-098-s25/WYNIKI.md. -CheckOnly nie znajduje lokalnego cache prep3. Po dostarczeniu wejść i potwierdzeniu prywatnych zapisów — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-064-098 -DetachDerived
+ 
+## tile-podlaskie-064-099-s25 ADR 0467 — staging prywatny, 12 SHA OK, generated brak. Dalej: wgpy.cmd -B tools/worldgen/build_region.py --region podlaskie-064-099 --offline-index
+0467 build_region offline 107,43 s, 885 krawędzi, Z 105,97. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-064-099-s25
+0467 DW645 i DW677 w obu kierunkach OK. Dalej po Acquire heavy: wgpy.cmd -B tools/worldgen/roads/build_world.py --region podlaskie-064-099 --context --refresh-restrictions
+0467 world OOM vegetation.py, slot zwolniony. Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+0467 budżety 75 passed, 2 skipped. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-064-099-s25
+0467 world i export OK. Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-064-099 --out C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-064-099-s25/route_obstacles.json
 ### podlaskie-065-099 • ADR 0466 • kontrola wejść
 Pin NMT 2025, indeks 4+4. Lokalny staging niekompletny, derived jest junction. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 0466 • 77 testów OK w 128,67 s. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/tile-podlaskie-065-099-s25/osm.py
@@ -7845,3 +7852,30 @@ Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex
 
 codex-odbior-g22-g23-s25 — EditMode 2309/2500, 2 FAIL, 189 skipped. Aktualizacja o UI-13.
 Dalej — pwsh scripts/cab-lod0.ps1 -Require
+## B-729 · przegląd
+Brak obu skryptów. Potwierdzono contentSha256 w metadanych Windows i D106. Próby tylko na kopiach WORKING_VALUE.
+Następny krok po dodaniu skryptu i fikstur: pwsh -NoProfile -File tests/scripts/test-g26-b729-match.ps1
+B-729 · Dodano odczyt trzech kopii i liczniki PNG. Brak pliku zwrócił UNVERIFIED, exit 2.
+Następny krok: pwsh -NoProfile -File tests/scripts/test-g26-b729-match.ps1
+B-729 · 7 prób WORKING_VALUE, exit 0. MATCH 1, REJECTED 3, UNVERIFIED 3.
+Następny krok: git diff --check bf8d33b20 HEAD
+B-729 · 77 testów GIS PASS, exit 0. Raport i stdout w artifacts/codex-g26-archiwum-s25 oraz artifacts/g26-archiwum-s25.
+Następny krok lidera: pwsh -NoProfile -File tests/scripts/test-g26-b729-match.ps1
+B-730 · Preflight tylko do odczytu. Obsługa files i pojedynczego local_path OSM. Próba błędnego ID wykazała 3 problemy.
+Następny krok: pwsh -NoProfile -File tests/scripts/test-g26-b730-sources.ps1
+B-730 · 15 prób WORKING_VALUE PASS, w tym blokada odczytu. 15 porównań drzewa i SHA-256 bez różnic.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-730 · GIS 77/77 PASS, exit 0. Raport i dowody w artifacts/g26-zrodla-s25 oraz artifacts/codex-g26-zrodla-s25.
+Następny krok lidera: pwsh -NoProfile -File tests/scripts/test-g26-b730-sources.ps1
+
+### codex-game-triage27-s25 · 16.12
+Po 12 kartach fali 26 wybrano 13 z pozostałych 18 tematów S26. Karty w artifacts/codex-game-triage27-s25/zadania.
+Następny krok — `Get-ChildItem artifacts/codex-game-triage27-s25/zadania/*.md | Select-String '^- ' | Group-Object Line | Where-Object Count -gt 1`
+Zweryfikowano 29 odwołań i 40 rozłącznych ścieżek zapisu. Kolejność oraz 5 pozostałych tematów w WYNIKI.md.
+Następny krok lidera — `Get-Content artifacts/codex-game-triage27-s25/zadania/skret.md`
+
+0467 Scalono main fe26a4bc0, zachowano oba dzienniki. Dalej — & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-064-099
+0467 · 128 GLB zgodnych rozmiarem, SHA rastrów OK. Konflikt E 238234228/85522888 pozostaje. Dalej — & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+0467 · ADR i C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-064-099-s25/WYNIKI.md gotowe. Po merge 75 passed, 2 skipped. Przed Win64 z kartą 81 sprawdzić konflikt E — & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-064-099
+codex-odbior-g22-g23-s25 — scalono 759b6bbf5 z zachowaniem obu dzienników.
+Dalej — pwsh scripts/test.ps1 -BuildTarget Win64

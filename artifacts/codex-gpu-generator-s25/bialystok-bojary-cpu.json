@@ -1,0 +1,88 @@
+{
+  "encoding": [
+    [
+      false,
+      0.10361210000701249
+    ]
+  ],
+  "seconds": 98.13017700001365,
+  "stages": [
+    [
+      "init",
+      0.0092,
+      130.1
+    ],
+    [
+      "OSM layers",
+      25.2109,
+      1165.3
+    ],
+    [
+      "road graph",
+      6.8334,
+      839.6
+    ],
+    [
+      "terrain",
+      15.4722,
+      1069.5
+    ],
+    [
+      "buildings",
+      33.9242,
+      882.0
+    ],
+    [
+      "ortho",
+      16.3788,
+      1584.7
+    ],
+    [
+      "done: 1322 nodes, 1534 edges, 3336 buildings",
+      0.3015,
+      861.6
+    ]
+  ],
+  "sha256": {
+    "Data\\raw\\derived\\bialystok-bojary\\heightmap_2049.png": [
+      "6e3e43b9bceab46be63695b80317df773d4e4b1188a89517c739190b3036e638",
+      "6e3e43b9bceab46be63695b80317df773d4e4b1188a89517c739190b3036e638"
+    ],
+    "Data\\raw\\derived\\bialystok-bojary\\heightmap_2049.r16": [
+      "c4e95ae44145e374629f1575b100f1fd40a6dc1b5410476b5427f8f7145fc9de",
+      "c4e95ae44145e374629f1575b100f1fd40a6dc1b5410476b5427f8f7145fc9de"
+    ],
+    "Data\\raw\\derived\\bialystok-bojary\\ortho_0p25m.src": [
+      "de5d111f76cafb8f04d23576d580952ebe2779f298d6bec417e0c950b55cf3a3",
+      "ab6fe826209298dc7189b51b0fe11d9aa6debdf4763d34acb6db70f165e67b70"
+    ],
+    "Data\\raw\\derived\\bialystok-bojary\\ortho_0p25m.tif": [
+      "3189faab2987834dad7abaf94e259cd47a5f52b53ef052df059be51739d811b8",
+      "3189faab2987834dad7abaf94e259cd47a5f52b53ef052df059be51739d811b8"
+    ],
+    "Data\\Regions\\bialystok-bojary\\buildings.geojson": [
+      "eea284b3c3f9039c8b332d34bca9d1180407136441bf144998d67acaec439158",
+      "eea284b3c3f9039c8b332d34bca9d1180407136441bf144998d67acaec439158"
+    ],
+    "Data\\Regions\\bialystok-bojary\\build_manifest.json": [
+      "ed43763f626e8b8fa0b97ea3d7c634a6aa571b04ce1051dce479697620780c55",
+      "33c467e9a5f2e43349a61be04f89e0eb5d143bf02fed24146623fd313c9e376d"
+    ],
+    "Data\\Regions\\bialystok-bojary\\ortho.json": [
+      "03b2824b18356576b53fc86ad0deacab69fea71854b0c832f3ac438c84739ff2",
+      "03b2824b18356576b53fc86ad0deacab69fea71854b0c832f3ac438c84739ff2"
+    ],
+    "Data\\Regions\\bialystok-bojary\\region.yaml": [
+      "58ac4317647bf71783d105e4f1e23d8ae7bb714a95b3823461e31064b47cf411",
+      "3ce0a2596b661a46b6d326cfc4fda17dd02dc2098b086f9ef87f9759d6d09507"
+    ],
+    "Data\\Regions\\bialystok-bojary\\roads.graph.json": [
+      "e76b6b1d92405f2f5d6c6dcbcc7c5dd646070615a2ca01a3438f69b1bfab8c81",
+      "1c5e61b3aa91591ffa7b11cb068c2f978617ea6978813f871c42ca6bc1eabc6b"
+    ],
+    "Data\\Regions\\bialystok-bojary\\terrain.json": [
+      "9b03e59070de9d98666e438c2ac62bf31409d480ee2a6107c349b0cf456faa94",
+      "9b03e59070de9d98666e438c2ac62bf31409d480ee2a6107c349b0cf456faa94"
+    ]
+  }
+}
