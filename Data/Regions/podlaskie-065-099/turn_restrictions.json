@@ -1,0 +1,180 @@
+{
+ "schema": "truck-sim-pl/turn-restrictions/1",
+ "source": "podlaskie-261108.osm.pbf",
+ "source_sha256": "0ff26cd42f175a5711c69b6d3087a9dcd3bb93367eda16809c75a11ce6c3869d",
+ "license": "ODbL 1.0, © OpenStreetMap contributors",
+ "note": "OSM type=restriction relations touching the region's ways. Turns without a relation are NOT verified (UNVERIFIED): absence in OSM does not mean the turn is legal.",
+ "restrictions": [
+  {
+   "id": 9789080,
+   "restriction": "no_right_turn",
+   "hgv_only": false,
+   "from_way": 704074415,
+   "to_way": 704074428,
+   "via_node": 5261797909,
+   "via_is_way": false
+  },
+  {
+   "id": 10529505,
+   "restriction": "no_straight_on",
+   "hgv_only": false,
+   "from_way": 287412807,
+   "to_way": 760399347,
+   "via_node": 2910139113,
+   "via_is_way": false
+  },
+  {
+   "id": 10529506,
+   "restriction": "no_u_turn",
+   "hgv_only": false,
+   "from_way": 287412807,
+   "to_way": 287412807,
+   "via_node": 2910139113,
+   "via_is_way": false
+  },
+  {
+   "id": 10529507,
+   "restriction": "no_u_turn",
+   "hgv_only": false,
+   "from_way": 88342329,
+   "to_way": 88342329,
+   "via_node": 1132324143,
+   "via_is_way": false
+  },
+  {
+   "id": 10529508,
+   "restriction": "no_u_turn",
+   "hgv_only": false,
+   "from_way": 88342329,
+   "to_way": 88342329,
+   "via_node": 1026201153,
+   "via_is_way": false
+  },
+  {
+   "id": 10529509,
+   "restriction": "no_left_turn",
+   "hgv_only": false,
+   "from_way": 341872582,
+   "to_way": 88342329,
+   "via_node": 1026201153,
+   "via_is_way": false
+  },
+  {
+   "id": 10713455,
+   "restriction": "no_left_turn",
+   "hgv_only": false,
+   "from_way": 88342361,
+   "to_way": 772559125,
+   "via_node": 1026201135,
+   "via_is_way": false
+  },
+  {
+   "id": 10713459,
+   "restriction": "no_left_turn",
+   "hgv_only": false,
+   "from_way": 772559127,
+   "to_way": 772559125,
+   "via_node": 1026201135,
+   "via_is_way": false
+  },
+  {
+   "id": 10714338,
+   "restriction": "only_straight_on",
+   "hgv_only": false,
+   "from_way": 772696030,
+   "to_way": 310648552,
+   "via_node": 1017805156,
+   "via_is_way": false
+  },
+  {
+   "id": 10714339,
+   "restriction": "only_straight_on",
+   "hgv_only": false,
+   "from_way": 310791003,
+   "to_way": 310648552,
+   "via_node": 1017805156,
+   "via_is_way": false
+  },
+  {
+   "id": 10714341,
+   "restriction": "only_straight_on",
+   "hgv_only": false,
+   "from_way": 633608403,
+   "to_way": 310791003,
+   "via_node": 1017805156,
+   "via_is_way": false
+  },
+  {
+   "id": 10714342,
+   "restriction": "no_left_turn",
+   "hgv_only": false,
+   "from_way": 353063403,
+   "to_way": 310791003,
+   "via_node": 3161055117,
+   "via_is_way": false
+  },
+  {
+   "id": 13404330,
+   "restriction": "only_right_turn",
+   "hgv_only": false,
+   "from_way": 265206303,
+   "to_way": 999007189,
+   "via_node": 2708681991,
+   "via_is_way": false
+  },
+  {
+   "id": 20110527,
+   "restriction": "no_left_turn",
+   "hgv_only": false,
+   "from_way": 97515986,
+   "to_way": 1468207354,
+   "via_node": 13465905467,
+   "via_is_way": false
+  },
+  {
+   "id": 20110528,
+   "restriction": "no_u_turn",
+   "hgv_only": false,
+   "from_way": 353079602,
+   "to_way": 88192566,
+   "via_node": 1129044709,
+   "via_is_way": false
+  },
+  {
+   "id": 20110623,
+   "restriction": "no_left_turn",
+   "hgv_only": false,
+   "from_way": 772696034,
+   "to_way": 310791003,
+   "via_node": 1017805156,
+   "via_is_way": false
+  },
+  {
+   "id": 20111767,
+   "restriction": "no_u_turn",
+   "hgv_only": false,
+   "from_way": 85515381,
+   "to_way": 85515363,
+   "via_node": 991740378,
+   "via_is_way": false
+  },
+  {
+   "id": 20111768,
+   "restriction": "no_u_turn",
+   "hgv_only": false,
+   "from_way": 353078535,
+   "to_way": 85515375,
+   "via_node": 6611074492,
+   "via_is_way": false
+  },
+  {
+   "id": 20262734,
+   "restriction": "no_left_turn",
+   "hgv_only": true,
+   "from_way": 704074391,
+   "to_way": 704074390,
+   "via_node": 6611061373,
+   "via_is_way": false
+  }
+ ]
+}
