@@ -163,3 +163,155 @@ Dwa odbiory pozostały po błędzie Filename too long w rmwt. Podano rozmiary sp
 - Cache Unity i Pythona usunięte wraz z katalogami. Niescalone worktree pozostawiono w całości. uv cache prune nie znalazł zbędnych wpisów. Brak cli-try*.log powyżej 50 MB w artifacts, więc nie powstały ZIP-y.
 - D:/kamion-wt/codex-g32-b906-s25/artifacts/logs/test-editmode-20261216-190630.log nadal zajęty po dwóch próbach. Zachowano alias. Ponowić po zwolnieniu uchwytu i ponownej kontroli statusu oraz rejestracji.
 - Zachowano wszystkie gałęzie. Kontrola git worktree prune wykonana. Bez zmian projektu, uruchamiania Unity, visual-qa i testów GIS.
+
+## Stan po operacji 2026-12-16T23:51:33
+47 pełnych usunięć przez rmwt, 2 dokończone po wyrejestrowaniu, 3 wcześniejsze pozostałości usunięte w całości, 1 częściowo. Łącznie 55 kopii .meta.
+- C wolne 183139762176 → 229185216512 B, zmiana netto 46.045 GB, usunięto logicznie 269.538 GB
+- D wolne 192476610560 → 223552491520 B, zmiana netto 31.076 GB, usunięto logicznie 30.654 GB
+- E wolne 276227026944 → 265591480320 B, zmiana netto -10.636 GB, usunięto logicznie 5.747 GB
+
+Wartości netto obejmują równoległe zapisy i usunięcia. Rozmiary logiczne pochodzą z pomiaru początkowego, pomniejszone o pozostawiony log. GB liczone dziesiętnie.
+
+## Decyzje lidera
+- Sprawdzić wyniki niescalonych gałęzi względem main. Kod wyjścia nie przesądza o jakości wyniku.
+- W kolejnej rundzie ponownie ocenić G36 i późniejsze serie oraz odbiór G34. Przy pierwszej kontroli były w kolejce, w trakcie pracy lub poza zakresem początkowego pomiaru.
+- Rozważyć archiwizację win-build po akceptacji właściciela. Pomiar 67 416 577 007 B. W tej rundzie katalog chroniony.
+
+## Niescalone gałęzie z końcowym exit — 136
+Stan względem a2b6e13f49467bc6b3377c2e4c9e7575a5738ce0. Dopasowanie po nazwie gałęzi i katalogu artifacts, także poza zarejestrowanymi worktree.
+- codex-b092-s25 exit=0
+- codex-b092fix-s25 exit=0
+- codex-b103-s25 exit=0
+- codex-b106-s25 exit=0
+- codex-b113-s25 exit=0
+- codex-b113fix-s25 exit=0
+- codex-b116-s25 exit=0
+- codex-b116fix-s25 exit=0
+- codex-b131-s25 exit=0
+- codex-b134-s25 exit=0
+- codex-b135-s25 exit=0
+- codex-b135fix-s25 exit=0
+- codex-b136-s25 exit=0
+- codex-b136fix-s25 exit=0
+- codex-b137-s25 exit=0
+- codex-b137fix-s25 exit=0
+- codex-b138-s25 exit=0
+- codex-b139-s25 exit=0
+- codex-b141-s25 exit=0
+- codex-b142-s25 exit=0
+- codex-b144-s25 exit=0
+- codex-b146-s25 exit=0
+- codex-b147-s25 exit=0
+- codex-b152-s25 exit=0
+- codex-b153-s25 exit=0
+- codex-b154-s25 exit=0
+- codex-b155-s25 exit=0
+- codex-b155fix-s25 exit=0
+- codex-b156-s25 exit=0
+- codex-b156fix-s25 exit=0
+- codex-b157-s25 exit=0
+- codex-b157fix-s25 exit=0
+- codex-b158-s25 exit=0
+- codex-b158fix-s25 exit=0
+- codex-b162-s25 exit=0
+- codex-b163-s25 exit=0
+- codex-b165-s25 exit=0
+- codex-b165fix-s25 exit=0
+- codex-b167-s25 exit=0
+- codex-b168-s25 exit=0
+- codex-b169-s25 exit=0
+- codex-b169fix-s25 exit=0
+- codex-b170-s25 exit=0
+- codex-b171-s25 exit=0
+- codex-b171fix-s25 exit=0
+- codex-b172-s25 exit=0
+- codex-b173-s25 exit=0
+- codex-b174-s25 exit=0
+- codex-b175-s25 exit=0
+- codex-b176-s25 exit=0
+- codex-b177-s25 exit=0
+- codex-b181-s25 exit=0
+- codex-b186-s25 exit=0
+- codex-b188-s25 exit=0
+- codex-b189-s25 exit=0
+- codex-b189fix-s25 exit=0
+- codex-b190-s25 exit=0
+- codex-b191-s25 exit=0
+- codex-b192-s25 exit=0
+- codex-b193-s25 exit=0
+- codex-b194-s25 exit=0
+- codex-b195-s25 exit=0
+- codex-b195fix-s25 exit=0
+- codex-b196-s25 exit=0
+- codex-b197-s25 exit=0
+- codex-b198-s25 exit=0
+- codex-b199-s25 exit=0
+- codex-b199fix-s25 exit=0
+- codex-b200-s25 exit=0
+- codex-b201-s25 exit=0
+- codex-b206-s25 exit=0
+- codex-b207-s25 exit=0
+- codex-b208-s25 exit=0
+- codex-b209-s25 exit=0
+- codex-b210-s25 exit=0
+- codex-b211-s25 exit=0
+- codex-b212-s25 exit=0
+- codex-b213-s25 exit=0
+- codex-b229-s25 exit=0
+- codex-b231-s25 exit=0
+- codex-b234-s25 exit=0
+- codex-b239-s25 exit=0
+- codex-b240-s25 exit=0
+- codex-b241-s25 exit=0
+- codex-b243-s25 exit=0
+- codex-b246-s25 exit=0
+- codex-b247-s25 exit=0
+- codex-b249-s25 exit=0
+- codex-b250-s25 exit=0
+- codex-b252-s25 exit=0
+- codex-b254-s25 exit=0
+- codex-b255-s25 exit=0
+- codex-b256-s25 exit=0
+- codex-b257-s25 exit=0
+- codex-b258-s25 exit=0
+- codex-b259-s25 exit=0
+- codex-b260-s25 exit=0
+- codex-b261-s25 exit=0
+- codex-b262-s25 exit=0
+- codex-b263-s25 exit=0
+- codex-b264-s25 exit=0
+- codex-b266-s25 exit=0
+- codex-b267-s25 exit=0
+- codex-b268-s25 exit=0
+- codex-b269-s25 exit=0
+- codex-b270-s25 exit=0
+- codex-b271-s25 exit=0
+- codex-b272-s25 exit=0
+- codex-b455-s25 exit=0
+- codex-b549-s25 exit=0
+- codex-b551-s25 exit=0
+- codex-b556-s25 exit=0
+- codex-g11-polskie-nazwy-s25 exit=0
+- codex-g37-b1301-s25 exit=0
+- codex-g37-b1302-s25 exit=0
+- codex-g37-b1303-s25 exit=0
+- codex-g37-b1304-s25 exit=0
+- codex-g37-b1305-s25 exit=0
+- codex-g37-b1306-s25 exit=0
+- codex-g37-b1307-s25 exit=0
+- codex-g37-b1308-s25 exit=0
+- codex-g37-b1309-s25 exit=0
+- codex-g37-b1310-s25 exit=0
+- codex-g37-b1311-s25 exit=0
+- codex-g37-b1312-s25 exit=0
+- codex-g37-b1313-s25 exit=0
+- codex-g37-b1314-s25 exit=0
+- codex-g37-b1315-s25 exit=0
+- codex-game-triage38-s25 exit=0
+- codex-odbior-g34-s25 exit=0
+- codex-post12-integ-s25 exit=0
+- codex-post12-integ2-s25 exit=0
+- codex-post12-integ3-s25 exit=0
+- codex-post12-integ4-s25 exit=0
+- mistral-review-integration2-s25 exit=0
+- mistral-review-w20-vqa-s25 exit=0
