@@ -8024,3 +8024,6 @@ Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -Cache
 ## tile-podlaskie-112-115-s25 · ADR 0622
 ADR 0622 proponowany. Ponowny staging zatrzymany przez próg 40 GiB. Dowody w WYNIKI.md.
 Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -CacheRoot artifacts/podlaskie-112-115/cache -DetachDerived
+
+Runda 2. Skan 84 worktree, 60 kandydatów po filtrach. Część magazynu nadal fizycznie na C. Dane w artifacts/codex-podlasie-produkty2-s25/scan.txt.
+Następny krok — uv run --no-project python artifacts/codex-podlasie-produkty2-s25/store.py C: D: E: remove
