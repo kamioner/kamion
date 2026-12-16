@@ -8033,3 +8033,6 @@ Następny krok — uv run --no-project python artifacts/codex-podlasie-produkty2
 
 Po pierwszej partii 56 zweryfikowanych i zwolnionych worktree, 11 do analizy.
 Następny krok — Select-String AssertionError artifacts/codex-podlasie-produkty2-s25/batch.log
+
+Po drugiej partii 85 paczek, 75 z 130 GLB, 7 z 128 GLB i 3 bez świata. Lista końcowa w closing.txt.
+Następny krok — uv run --no-project python artifacts/codex-podlasie-produkty2-s25/store.py tile-podlaskie-070-087-s25 tile-podlaskie-070-091-s25 tile-podlaskie-072-087-s25 tile-podlaskie-075-124-s25 tile-podlaskie-080-087-s25 tile-podlaskie-081-084-s25 tile-podlaskie-081-086-s25 tile-podlaskie-091-059-s25 tile-podlaskie-094-060-s25 remove
