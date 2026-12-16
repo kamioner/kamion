@@ -7915,3 +7915,5 @@ B-821: adapter filtruje kierunek, zakazy i limity przed odległością. Portal w
 Dalej: Get-Content game/Assets/_Project/Core/Navigation/RoutePlanner.cs | Select-Object -Skip 311 -First 36
 B-821: makieta 2 łącznic i 2 jezdni, próba zamknięcia oraz granicy wysokości.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-821: GIS 77/77 w 178,76 s.
+Dalej: Test-Path C:/Users/matma/Documents/Claude/kamion/artifacts/locks/PHONE_RUN
