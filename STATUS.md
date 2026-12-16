@@ -8012,3 +8012,5 @@ tile-podlaskie-087-114-s25 — region i NMT 2025 z kotwicą 167,27 m. Następnie
 tile-podlaskie-087-114-s25 — Oś i punkty QA z grafu. Następnie 'pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-087-114-s25'
 
 tile-podlaskie-087-114-s25 — Spójność N-S i S-N. Następnie '& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-087-114 --context --refresh-restrictions'
+
+tile-podlaskie-087-114-s25 — Świat z kontekstem i restrykcjami. Następnie '& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-087-114'
