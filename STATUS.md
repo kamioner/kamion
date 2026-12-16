@@ -7861,3 +7861,6 @@ Po 12 kartach fali 26 wybrano 13 z pozostałych 18 tematów S26. Karty w artifac
 Następny krok — `Get-ChildItem artifacts/codex-game-triage27-s25/zadania/*.md | Select-String '^- ' | Group-Object Line | Where-Object Count -gt 1`
 Zweryfikowano 29 odwołań i 40 rozłącznych ścieżek zapisu. Kolejność oraz 5 pozostałych tematów w WYNIKI.md.
 Następny krok lidera — `Get-Content artifacts/codex-game-triage27-s25/zadania/skret.md`
+
+B-707 | df2f7c875 zawiera da186130a. Brak testu B707. D103 ogranicza próbę do makiety. Gotowe API Outline.Sample i TrafficTick.Step.
+Następny krok — New-Item -ItemType File game/Assets/_Project/Tests/PlayMode/Wave27B707Tests.cs
