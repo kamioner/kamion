@@ -7932,3 +7932,6 @@ Dalej — C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools
 
 ### tile-podlaskie-104-098-s25 — ingest wskazał zatwierdzony indeks offline
 Dalej — C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-104-098 --offline-index
+
+### tile-podlaskie-104-098-s25 — region offline, kotwica NMT 151.53 m
+Dalej — Get-Content Data/Regions/podlaskie-104-098/roads.graph.json
