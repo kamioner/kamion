@@ -1,0 +1,1 @@
+1. OfferMargin WORKING_VALUE 100/20 i 120/50 daje 80 i 70 PLN. Dalej po dodaniu porównania: dotnet run --project artifacts/codex-g37-b1313-s25/proba
