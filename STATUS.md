@@ -8056,3 +8056,5 @@ Następnie lider otwiera indeks poleceniem `Get-Content artifacts/codex-game-tri
 ### B-1019 · baza
 10 wejść WORKING_VALUE, brak API porównania w c2c25c0f3. Log artifacts/g34-b1019-s25/przed.log.
 Dalej po dodaniu modelu: Copy-Item game/Assets/_Project/Core/Navigation/SharedExit.cs artifacts/g34-b1019-s25/proba
+B-1019 · SharedExit.FindLast porównuje pary skierowane. .NET 10/10 PASS.
+Dalej: dotnet run --project artifacts/g34-b1019-s25/proba
