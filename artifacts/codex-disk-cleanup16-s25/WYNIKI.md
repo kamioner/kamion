@@ -121,3 +121,8 @@ Logi cli-try ponad 50 MiB: 0
 - E:\kamion-wt\codex-odbior-g22-g23-s25\game\Library 1216180225
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g25-waluta-s25\game\Library 1152161070
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g27-nazwy-s25\game\Library 1152754716
+## Druga seria rmwt po scaleniu podczas pomiarów, rozmiary po czyszczeniu cache
+- D codex-traffic-12-s25 7204944933 B, kopie meta w saved po SHA-256 (11)
+- E codex-odbior-g22-g23-s25 7448058176 B, kopie meta w saved po SHA-256 (11)
+- C codex-g25-waluta-s25 po odjęciu cache z pomiaru początkowego. Git wyrejestrował katalog, błąd długości ścieżki. Usunięto osieroconą resztę 1922012672 B bez linków, wliczoną w całość. Zabezpieczono 11 meta.
+- C codex-g27-nazwy-s25 7238033883 B, kopie meta w saved po SHA-256 (11)
