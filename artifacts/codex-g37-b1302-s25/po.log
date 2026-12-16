@@ -1,0 +1,19 @@
+WORKING_VALUE cel 10 PLN
+D0 100 -> 110
+D1 110 -> 107
+D2 107 -> 117,01
+D3 117,01 -> 127,00
+D4 127,00 -> 137,00
+PASS zmiany
+PASS pusty zakres bazowy
+D0 wynik 10 cel True brak 0
+D1 wynik -3 cel False brak 13
+D2 wynik 10,01 cel True brak 0
+D3 wynik 9,99 cel False brak 0,01
+D4 wynik 10,00 cel True brak 0
+PASS wyniki PLN
+PASS dni z celem
+PASS braki PLN
+PASS pusty zakres
+PASS kolejność remisów
+PASS brak mutacji
