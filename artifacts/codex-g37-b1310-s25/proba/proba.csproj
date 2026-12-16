@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <LangVersion>9</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Source Include="../../../game/Assets/_Project/Gameplay/DeliveryLedger.cs" />
+    <Source Include="../../../game/Assets/_Project/Gameplay/RouteRepeatDistance.cs" Condition="Exists('../../../game/Assets/_Project/Gameplay/RouteRepeatDistance.cs')" />
+  </ItemGroup>
+  <Target Name="CopyGameplay" BeforeTargets="CoreCompile">
+    <Copy SourceFiles="@(Source)" DestinationFolder="$(IntermediateOutputPath)">
+      <Output TaskParameter="CopiedFiles" ItemName="Compile" />
+    </Copy>
+  </Target>
+</Project>
