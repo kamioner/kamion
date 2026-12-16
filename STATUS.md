@@ -7870,3 +7870,6 @@ Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 
 B-711 budżety GIS 77/77 w 164,23 s. PHONE_RUN wolny przy kontroli.
 Następny krok po kontroli PHONE_RUN — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g27-zwezenie-s25
+
+B-711 PlayMode Win64 6/6, pełny zestaw 564/645 zaliczonych, 36 błędów, 3 nierozstrzygnięte, 42 pominięte. Slot zwolniony. Unity zostawiło 11 obcych .meta poza commitem.
+Następny krok lidera — Select-String -Path artifacts/g27-zwezenie-s25/playmode-20261216-043532.xml -Pattern '<test-case .*result="Failed"'
