@@ -7946,3 +7946,6 @@ Dalej — wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-115-09
 
 tile-podlaskie-115-098-s25 Staging prywatny, 12 SHA zgodnych
 Dalej — wgpy.cmd tools/worldgen/build_region.py --region podlaskie-115-098 --offline-index
+
+tile-podlaskie-115-098-s25 Region offline i NMT 2025
+Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-115-098-s25
