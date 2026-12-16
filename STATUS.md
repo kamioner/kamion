@@ -8081,3 +8081,4 @@ G34 095191d47 = main, 18 kart G34 i traffic-20. Dalej po PHONE_RUN i rezerwacji 
 G34 pierwsza kompilacja 3x CS0118 w TrafficSnapshotTests, alias PassVehicle. Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 EditMode 2609 PASS, 189 pominiętych, FAIL cienie naczepy. Dalej: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -Tier High -BuildTarget Win64 -Lighting clear
 DrivingLab przed: 118 PNG, brak kabiny. Dalej: Unity -executeMethod Game.Editor.Setup.TruckAssetBuilder.BuildBatch
+TruckAssetBuilder zakończony kodem 0. Dalej: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -Tier High -BuildTarget Win64 -Lighting clear
