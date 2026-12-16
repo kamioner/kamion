@@ -7945,3 +7945,5 @@ ADR 0589 podlaskie-078-102 — Indeks offline i region 18 wezlow 19 krawedzi 55 
 ADR 0589 podlaskie-078-102 — DK64 oba kierunki OK i cztery kamery top_road. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-078-102-s25
 
 ADR 0589 podlaskie-078-102 — World eksport GIS i testy 75 OK 2 skip. Dalej: Get-Content Data/Regions/podlaskie-078-102/generated/roads_qa.json
+
+ADR 0589 podlaskie-078-102 — Odbior GIS E i S oraz magazyn 258 plikow. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-078-102-s25
