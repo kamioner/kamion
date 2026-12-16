@@ -7942,3 +7942,7 @@ Dalej z prywatnego stagingu E:\kamion-wt\tile-podlaskie-105-099-s25/artifacts/ti
 ## tile-podlaskie-105-099-s25 • ADR 0550
 ADR 0550, 4 pary szwów OK, 75 testów OK i 2 pominięte. HGV 70 do weryfikacji.
 Dalej z prywatnego stagingu E:\kamion-wt\tile-podlaskie-105-099-s25/artifacts/tile-podlaskie-105-099-s25/w — C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B E:\kamion-wt\tile-podlaskie-105-099-s25/artifacts/tile-podlaskie-105-099-s25/audit.py C:/Users/matma/Documents/Claude/kamion/artifacts/produkty-podlasie
+
+## tile-podlaskie-105-099-s25 • ADR 0550
+Magazyn 258 plików SHA OK, WYNIKI.md. Odbiór playera oczekuje.
+Dalej z prywatnego stagingu E:\kamion-wt\tile-podlaskie-105-099-s25/artifacts/tile-podlaskie-105-099-s25/w — Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-105-099-s25/WYNIKI.md
