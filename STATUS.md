@@ -7870,3 +7870,4 @@ Zweryfikowano 29 odwołań i 40 rozłącznych ścieżek zapisu. Kolejność oraz
 Następny krok lidera — `Get-Content artifacts/codex-game-triage27-s25/zadania/skret.md`
 
 0467 Scalono main fe26a4bc0, zachowano oba dzienniki. Dalej — & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-064-099
+0467 · 128 GLB zgodnych rozmiarem, SHA rastrów OK. Konflikt E 238234228/85522888 pozostaje. Dalej — & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
