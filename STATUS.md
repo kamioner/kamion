@@ -7934,3 +7934,5 @@ tile-podlaskie-108-099-s25 ingest wskazał indeks offline. Dalej wgpy.cmd tools/
 tile-podlaskie-108-099-s25 region offline 140 s. Dalej Get-Content Data/Regions/podlaskie-108-099/roads.graph.json
 
 tile-podlaskie-108-099-s25 DK65 punkty QA i trasa W-E. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-108-099-s25
+
+tile-podlaskie-108-099-s25 kontrola kierunków DK65. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-108-099 --context --refresh-restrictions
