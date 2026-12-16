@@ -51,7 +51,7 @@ namespace Game.Core.Navigation
         public const float EtaPeriodS = 1f;
 
         int m_Seg = -1, m_Version = -1;
-        float m_OffT;
+        float m_OffT, m_LastS;
         RoutePath m_Path;
         float m_EtaT, m_Eta;
         bool m_EtaValid;
@@ -88,7 +88,7 @@ namespace Game.Core.Navigation
             bool preferEnd = ordered && atDestinationVisit;
             float off = Project(p, pos, a, b, out int seg, out float s, preferEnd);
             if (m_Seg >= 1 && off > 40f) { off = Project(p, pos, 1, n - 1, out seg, out s, preferEnd); m_EtaValid = false; }   // re-acquire after a jump / reset
-            m_Seg = seg;
+            m_Seg = seg; m_LastS = s;
             g.Segment = seg; g.RouteS = s; g.OffRouteM = off;
             g.RemainingM = Mathf.Max(0f, p.Length - s);
             m_EtaT += dt;
@@ -132,7 +132,7 @@ namespace Game.Core.Navigation
         /// <summary>Re-arms the off-route timer after a re-plan was issued (avoid planning every frame while still off).</summary>
         public void ClearOffRoute() => m_OffT = 0f;
 
-        static float Project(RoutePath p, Vector2 pos, int a, int b, out int seg, out float s, bool preferEnd = false)
+        float Project(RoutePath p, Vector2 pos, int a, int b, out int seg, out float s, bool preferEnd = false)
         {
             float best = float.MaxValue; seg = a; s = 0f;
             for (int k = a; k <= b + (preferEnd && b < p.Count - 1 ? 1 : 0); k++)
@@ -142,8 +142,12 @@ namespace Game.Core.Navigation
                 float l2 = ab.sqrMagnitude;
                 float t = l2 > 1e-8f ? Mathf.Clamp01(Vector2.Dot(pos - p0, ab) / l2) : 0f;
                 float d2 = (pos - (p0 + ab * t)).sqrMagnitude;
-                if (d2 < best || (preferEnd && i == p.Count - 1 && d2 == best))
-                { best = d2; seg = i; s = p.S[i - 1] + t * (p.S[i] - p.S[i - 1]); }
+                if (d2 > best) continue;
+                float candidate = p.S[i - 1] + t * (p.S[i] - p.S[i - 1]);
+                // Shared geometry: keep the occurrence closest along the plan. A reset has no cursor.
+                if (d2 < best || (d2 == best && ((preferEnd && i == p.Count - 1) ||
+                    (m_Seg >= 1 && Mathf.Abs(candidate - m_LastS) < Mathf.Abs(s - m_LastS)))))
+                { best = d2; seg = i; s = candidate; }
             }
             return Mathf.Sqrt(best);
         }

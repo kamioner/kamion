@@ -7994,3 +7994,5 @@ B-937 GIS 77/77. Powrót 600 m (WORKING_VALUE) poza progiem Far.
 Następnie po blokadach: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter B937Tests
 B-937 przed: 1/2, po powrocie s=720 do 30, Next=0, jeden komunikat. Dowód przed.xml.
 Następnie: git diff -- game/Assets/_Project/Core/Navigation/RouteTracker.cs
+B-937 przy remisie używam ostatniego RouteS, po resecie bez preferencji. API i NavVoice bez zmian.
+Następnie po blokadach: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
