@@ -8040,3 +8040,7 @@ Następnie — Get-Content artifacts/tile-podlaskie-081-084-s25/check.log
 ## tile-podlaskie-081-084-s25 · ADR 0628
 ADR 0628, magazyny BDOT10k, wiadukt do kontroli, pytest 75 OK i 2 skip.
 Następnie — Get-Content artifacts/tile-podlaskie-081-084-s25/times.txt
+
+## tile-podlaskie-081-084-s25 · ADR 0628
+Trasa S–N i N–S po 12 węzłów, check-route OK.
+Następnie — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-081-084-s25
