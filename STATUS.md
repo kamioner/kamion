@@ -7930,3 +7930,6 @@ Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 G24–27 — EditMode po poprawce USS 2421 PASS, 0 FAIL, 161 pominiętych
 Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+G24–27 — PlayMode po poprawce 652 PASS, 0 FAIL, 1 B-008, 41 pominiętych.
+Dalej: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Pc -BuildTarget Win64 -Lighting clear
