@@ -8028,3 +8028,7 @@ Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -Cache
 ### podlaskie-072-087 • ADR 0629
 Staging prywatny, 12 SHA zgodnych, 8 arkuszy odtworzonych z manifestów GUGiK.
 Następnie `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-072-087 --offline-index`
+
+### podlaskie-072-087 • ADR 0629
+Region offline, 282 budynki, oś N–S 2357 m i kamery QA.
+Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-072-087-s25`
