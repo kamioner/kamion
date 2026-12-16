@@ -8024,3 +8024,7 @@ Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -Cache
 ## tile-podlaskie-112-115-s25 · ADR 0622
 ADR 0622 proponowany. Ponowny staging zatrzymany przez próg 40 GiB. Dowody w WYNIKI.md.
 Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -CacheRoot artifacts/podlaskie-112-115/cache -DetachDerived
+
+## codex-game-triage32-s25 · dobór
+Baza 25e300746. S28 ma 42 pozycje, 11 scalonych z fali 31. Wybrano B-903, 906, 911, 913, 914, 931, 933, 939, 940 i 941. B-911 tylko w mapperze i testach.
+Następny krok — sprawdź kontrakty przed zapisaniem kart poleceniem `rg "Slot\(|Pedal" game/Assets/_Project/Input`.
