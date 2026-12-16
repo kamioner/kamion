@@ -7941,3 +7941,7 @@ Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game
 ## podlaskie-097-078 ADR 0591
 Brak cache prep4, wspólne junctiony. Odtwarzam wejścia z manifestów.
 Dalej — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-097-078 -CacheRoot C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-097-078-s25/artifacts/tile-podlaskie-097-078-s25/input -DetachDerived
+
+## podlaskie-097-078 ADR 0591
+WFS 8/8, staging prywatny 12/12 SHA256.
+Dalej — & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-097-078
