@@ -7935,3 +7935,6 @@ Dalej: dotnet run --project artifacts/g30-b835-s25/probe.csproj --no-restore
 
 B-835 | Test A/B offline zielony. Przy 5 m/s opór 1437,79/1437,72 N. Przywracanie parametrów osi w finally.
 Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g30-b835-s25
+
+B-835 | XML Win64 B-835 Passed, ogółem 2430/2621, 189 pominiętych, 2 błędy poza kartą. GIS 77/77. Slot zwolniony.
+Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g30-b835-s25
