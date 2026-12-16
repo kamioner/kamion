@@ -1,0 +1,30 @@
+{
+  "cameras": [
+    {
+      "eye_m": 1.6,
+      "heading_deg": 187,
+      "pitch_deg": -2,
+      "id": "southbound",
+      "pos_en": [
+        -457.692,
+        -75.121
+      ],
+      "note": "310999221",
+      "fov_deg": 65
+    },
+    {
+      "eye_m": 1.6,
+      "heading_deg": 11,
+      "pitch_deg": -2,
+      "id": "northbound",
+      "pos_en": [
+        -465.15,
+        -130.41
+      ],
+      "note": "7613169266",
+      "fov_deg": 65
+    }
+  ],
+  "provenance": "OSM podlaskie-261108 EPSG:2180, ADR 0619. QA WORKING_VALUE.",
+  "schema": "truck-sim-pl/place-cameras/1"
+}
