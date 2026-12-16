@@ -7917,3 +7917,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/FuelLedger.cs -First 55
 
 B-826 | Test EditMode porównuje dwa ID w sześciu fazach, bez zmian Gameplay.
 Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g29-b826-s25
+
+B-826 | Passed, A 2/1 → 3/0, B 0/3 (wypłaty/pozostałe). EditMode 2417 OK, 189 pominiętych, 1 błąd TrailerAxleSyncTests.cs:225. Slot zwolniony.
+Dalej dla lidera: Get-Content game/Assets/_Project/Tests/EditMode/TrailerAxleSyncTests.cs | Select-Object -Skip 218 -First 14
