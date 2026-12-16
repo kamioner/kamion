@@ -8009,3 +8009,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-08
 
 podlaskie-088-114 ADR 0618 — Dodano opisy kamer po KeyError note, budżety 75 OK 2 pominięte
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-088-114-s25
+
+podlaskie-088-114 ADR 0618 — Generacja świata i eksport trasy
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-088-114
