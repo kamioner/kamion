@@ -7935,3 +7935,6 @@ Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd t
 
 podlaskie-109-099 • build_region OK 136,72 s, NMT 2025
 Następnie: Get-Content Data/Regions/podlaskie-109-099/roads.graph.json
+
+podlaskie-109-099 • DK65 W-E i pięć kamer na osiach, orto i graf sprawdzone
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-109-099-s25
