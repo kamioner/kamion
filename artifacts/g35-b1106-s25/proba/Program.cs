@@ -24,6 +24,15 @@ foreach (var route in new[] { loop, mixed })
         bool Match((string Region, string Company, GateWaypoint Point) s) =>
             s.Point.GateId == route[i].Point.GateId;
         string baseline = valid ? $"{route.Take(i+1).Count(Match)}/{route.Count(Match)}" : "-";
-        Console.WriteLine($"{i} baseline={baseline}");
+        var result = GateVisitOrder.At(route, i);
+        string actual = result is { } v ? $"{v.Number}/{v.Total}" : "-";
+        string expected = !valid ? "-" : i == 0 ? "1/2" : i == route.Length-1 ? "2/2" : "1/1";
+        Console.WriteLine($"{i} baseline={baseline} actual={actual} expected={expected}");
+        if (actual != expected) throw new Exception("Wrong visit order");
     }
 }
+if (GateVisitOrder.At(null, 0) != null ||
+    GateVisitOrder.At(new[] { a, default }, 0) != null ||
+    GateVisitOrder.At(new[] { ("r", "", a.Point) }, 0) != null)
+    throw new Exception("Missing context");
+Console.WriteLine("PASS");
