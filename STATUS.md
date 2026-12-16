@@ -7949,3 +7949,5 @@ podlaskie-100-078 ADR 0586 DK66 W-E i punkty QA. Dalej: wgpy.cmd tools/worldgen/
 podlaskie-100-078 ADR 0586 kontrola obu kierunków. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-100-078 --context --refresh-restrictions
 
 podlaskie-100-078 ADR 0586 świat i eksport 1125 punktów. Dalej: wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-100-078
+
+podlaskie-100-078 ADR 0586 QA 75 passed 2 skipped, zero kolizji. Dalej: wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-100-078,podlaskie-101-078,podlaskie-100-077
