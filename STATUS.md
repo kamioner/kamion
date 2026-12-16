@@ -8055,3 +8055,6 @@ Następnie lider otwiera indeks poleceniem `Get-Content artifacts/codex-game-tri
 
 B-1027 — baza zgodna z 8d1d2d65b w czterech plikach próby. Offline 30/30, drugi Resolve zwrócił null.
 Następnie: Copy-Item artifacts/g34-b1027-s25/proba/B1027Tests.cs game/Assets/_Project/Tests/EditMode/
+
+B-1027 — dodano test EditMode i .meta. .NET 30/30 przed i po, budżety 77/77. Raport artifacts/g34-b1027-s25/WYNIKI.md.
+Następnie lider w odbiorze D107 po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode
