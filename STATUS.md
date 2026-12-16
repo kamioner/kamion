@@ -7986,3 +7986,6 @@ Dalej po stagingu: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wg
 
 tile-podlaskie-092-077-s25 • staging prywatny 12/12 SHA OK, wejścia prep4 odtworzone, ingest.log.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-092-077 --offline-index
+
+tile-podlaskie-092-077-s25 • build_region 117,23 s. 44 węzły, 42 krawędzie, 87 budynków, Z 136,02 m, 0 braków NMT.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-077-s25
