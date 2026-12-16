@@ -8077,3 +8077,6 @@ Następny krok: git grep -n D107 -- artifacts/codex-game-triage35-s25/zadania
 
 Fala 35 · sprawdzono 64 unikalne ścieżki, bez kolizji w 856 dokumentach. Raport gotowy.
 Następny krok lidera: Get-Content artifacts/codex-game-triage35-s25/WYNIKI.md -Encoding utf8
+
+### codex-podlasie-odbior3-s25 — main aktualny, 97/100 manifestów, próbka w archive.py w katalogu dowodów. Trwa seams.py (239 + Dojlidy).
+Dalej: cmd /c ..\..\..\scripts\cli-jobs\wgpy.cmd ..\..\..\artifacts\codex-podlasie-odbior3-s25\archive.py
