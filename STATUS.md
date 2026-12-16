@@ -7788,3 +7788,5 @@ Kontrola DK8 W-S/S-W 8/8 węzłów, DK16 17/26 OK. Build przerwany na viaduct_st
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-091-137-s25
 Build świata 2140,85 s, eksport 1060 punktów DK8 W-S, 2119 m. Slot zwolniony. Produkty generated wyłącznie w private.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+QA 77/77 testów, 0 koliderów, 2 braki poza rdzeniem. ADR 0479. Zależność E i player oczekują. Raport w artifacts/tile-podlaskie-091-137-s25/WYNIKI.md.
+Dalej: Get-Content artifacts/tile-podlaskie-091-137-s25/WYNIKI.md
