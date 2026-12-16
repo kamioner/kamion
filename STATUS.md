@@ -8090,3 +8090,5 @@ Dalej: cmd /c ..\..\..\scripts\cli-jobs\wgpy.cmd ..\..\..\artifacts\codex-podlas
 [codex-podlasie-odbior3-s25] 161 import OK, VQA 4/4 po tymczasowym obejściu CS0118. Dalej: pwsh ../../../artifacts/codex-podlasie-odbior3-s25/remaining.ps1
 
 [codex-podlasie-odbior3-s25] 12 importów i 48 VQA OK, przerwa z powodu braku miejsca. Dalej: Get-PSDrive C
+
+[codex-podlasie-odbior3-s25] 77 testów budżetowych PASS, tests.log. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd ../../../artifacts/codex-podlasie-odbior3-s25/stats.py
