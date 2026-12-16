@@ -7888,3 +7888,5 @@ S27 · fala 28 · 40/40 różnych ścieżek, 77 testów GIS PASS w 105,40 s. WYN
 Następny krok lidera — Get-Content artifacts/codex-game-triage28-s25/zadania/b802.md
 B-808 — Wave16CompanyProfileTests i Wave26B706Tests nie łączą kolizji ID kursu z progiem 2→3.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/DeliveryLedger.cs
+B-808 — Store wiąże profil z kursem przy przyjęciu. Próba kontrolna i chroniona używają tej samej księgi.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g28-b808-s25 (po sprawdzeniu PHONE_RUN)

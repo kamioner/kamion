@@ -7,6 +7,19 @@ namespace Game.Gameplay
     {
         public enum Status { UnknownDelivery, Pending, Paid }
 
+        // Capture at acceptance, before a delayed callback can observe a different profile.
+        public readonly struct Acceptance
+        {
+            public Guid ProfileId { get; }
+            public Guid DeliveryId { get; }
+
+            internal Acceptance(Guid profileId, Guid deliveryId)
+            {
+                ProfileId = profileId;
+                DeliveryId = deliveryId;
+            }
+        }
+
         public Guid DeliveryId { get; }
         public Status State { get; }
         public decimal? Payment { get; }
