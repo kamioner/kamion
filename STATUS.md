@@ -7946,3 +7946,6 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-082-101 -CheckOnly
 
 podlaskie-082-101 — 15 SHA zgodnych, prywatny staging
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-082-101
+
+podlaskie-082-101 — build_region 13 węzłów 10 krawędzi 47 budynków
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-082-101 --check-route
