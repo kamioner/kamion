@@ -7953,3 +7953,7 @@ Następnie
 ## podlaskie-098-078 · ADR 0590 · DK66 i cztery punkty QA
 Następnie 
     cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-098-078 --check-route
+
+## podlaskie-098-078 · ADR 0590 · Oba kierunki OK, świat i eksport 1034 punktów
+Następnie 
+    cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-098-078
