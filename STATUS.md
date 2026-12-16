@@ -8036,3 +8036,7 @@ Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-091-061 --offl
 ## podlaskie-091-061 ADR 0643
 Region offline gotowy w 107,32 s
 Dalej: Get-Content Data/Regions/podlaskie-091-061/roads.graph.json
+
+## podlaskie-091-061 ADR 0643
+DW690 N-E i E-N po 4 węzły, 6 kamer QA
+Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-091-061 --context --refresh-restrictions
