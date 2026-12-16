@@ -7941,3 +7941,5 @@ Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game
 ## podlaskie-111-116 · ADR 0575 · karta 189
 Rejestr i indeksy 4+4 obecne. Brak cache prep4 pod przekazaną ścieżką, wspólne junctiony bez zmian. Odtworzenie prywatnego cache z przypiętych źródeł.
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-111-116 -DetachDerived -CacheRoot artifacts/podlaskie-111-116/cache
+WFS 8/8, staging 12/12 SHA. Odpięto derived, prywatne osm i gugik.
+Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-111-116
