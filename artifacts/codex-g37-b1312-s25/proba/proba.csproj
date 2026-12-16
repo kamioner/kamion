@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <UseSharedCompilation>false</UseSharedCompilation>
+  </PropertyGroup>
+  <ItemGroup>
+    <Source Include="../../../game/Assets/_Project/Gameplay/OfferFuelCeiling.cs;../../../game/Assets/_Project/Gameplay/OfferMargin.cs;../../../game/Assets/_Project/Gameplay/FuelQuote.cs;../../../game/Assets/_Project/Gameplay/RefuelVolume.cs" />
+  </ItemGroup>
+  <Target Name="CopyGameplay" BeforeTargets="CoreCompile">
+    <Copy SourceFiles="@(Source)" DestinationFolder="$(IntermediateOutputPath)gameplay" />
+    <ItemGroup>
+      <Compile Include="$(IntermediateOutputPath)gameplay/*.cs" />
+    </ItemGroup>
+  </Target>
+</Project>
