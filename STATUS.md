@@ -7991,3 +7991,6 @@ Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' t
 
 tile-podlaskie-076-101-s25 • Świat i eksport KRTG
 Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-076-101
+
+tile-podlaskie-076-101-s25 • QA GIS, budżety 75 zaliczonych 2 pominięte, 2 próbki bez nawierzchni
+Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-076-101-s25/detail.py'
