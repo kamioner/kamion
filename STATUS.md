@@ -7914,3 +7914,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 B-826 | GIS 77/77, 190,25 s. Ślad artifacts/g29-b826-s25/gis.txt.
 Dalej: Get-Content game/Assets/_Project/Gameplay/FuelLedger.cs -First 55
+
+B-826 | Test EditMode porównuje dwa ID w sześciu fazach, bez zmian Gameplay.
+Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g29-b826-s25
