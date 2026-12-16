@@ -4,3 +4,5 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/RefuelVolume.cs
 Dalej: dotnet run --project artifacts/codex-g38-b1408-s25/proba
 3. Próba .NET przeszła, dodano 7 testów EditMode bez uruchamiania Unity.
 Dalej: git diff --check febbc8e81
+4. Raport gotowy, GUID unikalne, git diff --check czysty. Unity UNVERIFIED.
+Dalej dla lidera przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
