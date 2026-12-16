@@ -7810,3 +7810,6 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool unity -Owner codex-gp
 
 VQA — 91 par manifest + GLB. Import bez budowy sceny zakończył się brakiem sceny na 3 kaflach. Dodano WorldSceneBuilder i WorldSkyBake w kopii QA.
 Następny krok: pwsh artifacts/q/run.ps1
+
+VQA — 62 komplety, 754 PNG, próg pauzy 6413 MiB, slot zwolniony. Dodatkowe produkty dostępne po odświeżeniu.
+Następny krok: pwsh artifacts/q/run.ps1
