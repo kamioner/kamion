@@ -7908,3 +7908,6 @@ Get-Content artifacts/codex-game-triage29-s25/zadania/*.md | Select-String '^- .
 Fala 29 | b8bb236a3, 40/40 unikalnych ścieżek, GIS 77/77 w 90,57 s. Raport w artifacts/codex-game-triage29-s25/WYNIKI.md.
 cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 Następny krok lidera — Get-Content artifacts/codex-game-triage29-s25/WYNIKI.md
+
+B-829 969ecc1d0. S24 i B606 badają granice, B607 koszty. Add-Type WORKING_VALUE 100/102/106/109 km w obu przypadkach 6 pustych i 3 z ładunkiem.
+Następnie: git diff -- game/Assets/_Project/Gameplay
