@@ -7938,3 +7938,6 @@ Dalej — Get-Content Data/Regions/podlaskie-104-098/roads.graph.json
 
 ### tile-podlaskie-104-098-s25 — DK65 po 32 węzły w obu kierunkach, 4 kamery
 Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-098-s25
+
+### tile-podlaskie-104-098-s25 — świat i eksport DK65 1027 punktów
+Dalej — C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
