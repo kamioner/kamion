@@ -7977,3 +7977,4 @@ Następnie → cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wg
 S28 • Raport i 15 kart skopiowane do artifacts lidera, zgodność SHA-256. Testy GIS 77/77. Bez Unity i zmian kodu.
 Następnie → Get-ChildItem artifacts/codex-game-backlog28-s25/zadania/*.md
 S25 podlaskie-124-100 ADR 0604 • staging odrzucony (blocked161-260.csv), derived współdzielony, bez zapisu. Następnie → Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+S25 ADR 0604 • audyt OSM i BDOT zapisany. Następnie → cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
