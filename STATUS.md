@@ -7988,3 +7988,6 @@ Dalej: $rid='podlaskie-102-077'; Get-Content 'C:/Users/matma/Documents/Claude/ka
 
 podlaskie-102-077 • Świat i eksport 539 punktów, 5 uwag poza trasą
 Dalej: $rid='podlaskie-102-077'; Set-Location .stage/input; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-102-077
+
+podlaskie-102-077 • QA W i E 12 dróg bez FAIL, trasa bez przeszkód w GLB
+Dalej: $rid='podlaskie-102-077'; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
