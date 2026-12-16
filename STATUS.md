@@ -8042,3 +8042,6 @@ Następnie: C:\Users\matma\Documents\Claude\kamion\artifacts/../scripts/cli-jobs
 
 091-059 QA szwów 0 FAIL, testy 75 OK 2 pominięte
 Następnie: C:\Users\matma\Documents\Claude\kamion\artifacts/../scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-091-059 --out artifacts/tile-podlaskie-091-059-s25/route_obstacles.json
+
+091-059 ADR 0645 i odbiór warunkowy
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts/tile-podlaskie-091-059-s25/WYNIKI.md
