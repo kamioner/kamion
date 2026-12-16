@@ -1,0 +1,41 @@
+{
+  "provenance": "OSM podlaskie-261108, EPSG:2180. QA framing WORKING_VALUE.",
+  "junctions": [
+    {
+      "id": "south_out",
+      "center_2180": [
+        802304.009,
+        630015.0
+      ],
+      "size_m": 140,
+      "note": "S19 778000228 south_out, seam"
+    },
+    {
+      "id": "east_out",
+      "center_2180": [
+        803595.0,
+        631524.621
+      ],
+      "size_m": 140,
+      "note": "S19 778000228 east_out, seam"
+    },
+    {
+      "id": "east_return",
+      "center_2180": [
+        803595.0,
+        631544.489
+      ],
+      "size_m": 140,
+      "note": "S19 778000250 east_return, seam"
+    },
+    {
+      "id": "south_return",
+      "center_2180": [
+        802289.552,
+        630015.0
+      ],
+      "size_m": 140,
+      "note": "S19 778000250 south_return, seam"
+    }
+  ]
+}
