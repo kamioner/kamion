@@ -9,6 +9,10 @@ namespace Game.Gameplay
         public IReadOnlyList<Guid> DeliveryIds { get; }
         public int Remaining { get; }
 
+        /// <summary>The payment that reached a positive threshold, if any.</summary>
+        public Guid? UnlockingDeliveryId =>
+            Remaining == 0 && DeliveryIds.Count > 0 ? DeliveryIds[DeliveryIds.Count - 1] : (Guid?)null;
+
         public ClientUnlockEvidence(DeliveryLedger.Snapshot snapshot,
             IReadOnlyDictionary<string, string> clientByDefinition, string clientId, int threshold)
         {
