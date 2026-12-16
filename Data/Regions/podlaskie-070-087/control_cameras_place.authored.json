@@ -1,0 +1,66 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "ADR 0632 | OSM 261108 | kadrowanie WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "p087_north",
+      "pos_en": [
+        -221.592,
+        985.858
+      ],
+      "heading_deg": 17.53,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "north"
+    },
+    {
+      "id": "p087_access",
+      "pos_en": [
+        -355.814,
+        550.161
+      ],
+      "heading_deg": 189.93,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "access"
+    },
+    {
+      "id": "p087_bend",
+      "pos_en": [
+        -470.818,
+        109.219
+      ],
+      "heading_deg": 209.44,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "bend"
+    },
+    {
+      "id": "p087_fork",
+      "pos_en": [
+        -955.148,
+        -712.709
+      ],
+      "heading_deg": 209.23,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "fork"
+    },
+    {
+      "id": "p087_west",
+      "pos_en": [
+        -1004.746,
+        -802.365
+      ],
+      "heading_deg": 208.77,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "west"
+    }
+  ]
+}
