@@ -7825,3 +7825,6 @@ Następny krok: Get-Content game/Assets/_Project/Tests/PlayMode/SkinM16.cs | Sel
 
 B-624 przed — 8 PNG Boot High clear/overcast obejrzanych, brak panelu M16. Unity utworzyło dodatkowe meta poza indeksem.
 Następny krok: Get-Content game/Assets/_Project/UI/Skins/Modules/M16/M16Model.cs
+
+B-624 — dodano 3 próby PlayMode, po 2 przebudowy i 1 oczekiwany zapis 123,45 PLN (WORKING_VALUE).
+Następny krok po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g25-wpis-s25
