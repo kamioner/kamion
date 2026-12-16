@@ -8052,3 +8052,7 @@ G34 · Z BACKLOG-S29 wybrano 18 kart offline D107, w tym dwie próby regresji AI
 Następnie sprawdź ścieżki poleceniem `Select-String '^- ' artifacts/codex-game-triage34-s25/zadania/*.md | Group-Object Line | Where-Object Count -gt 1`.
 G34 · 68 unikalnych ścieżek, 0 trafień w 85 kartach, GIS 77/77. Raport i kolejność w WYNIKI.md.
 Następnie lider otwiera indeks poleceniem `Get-Content artifacts/codex-game-triage34-s25/WYNIKI.md -Encoding utf8` i zleca karty zgodnie z D107.
+
+### B-1011 — próba bazowa
+.NET zwrócił A i B, bez informacji o rampie. C pozostała dostępna.
+Następnie po dodaniu modelu: Copy-Item game/Assets/_Project/Gameplay/RampWithdrawal.cs artifacts/g34-b1011-s25/proba/
