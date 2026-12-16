@@ -46,10 +46,11 @@ namespace Game.Tests
             return trip;
         }
 
-        [TestCase("S8", 1)]
-        [TestCase("Tykocin", 2)]
-        [TestCase(null, 0)]
-        public void SameSchedule(string target, int revision)
+        [TestCase("S8", 1, false)]
+        [TestCase("Tykocin", 2, false)]
+        [TestCase("Tykocin", 2, true)]
+        [TestCase(null, 0, false)]
+        public void SameSchedule(string target, int revision, bool replaceDuringPlanning)
         {
             var host = new GameObject("B801");
             var start = new GameObject("Maczka");
@@ -86,10 +87,13 @@ namespace Game.Tests
                     decide.Invoke(ws, null);
                 }
                 var first = target == null ? null : Trip("S8");
-                Tick(first, 0);
+                Tick(first, 0, replaceDuringPlanning);
                 var old = Plan();
+                if (replaceDuringPlanning) Assert.IsNull(old);
+                else if (first != null) Assert.AreEqual("S8", ws.NextVisit);
                 var last = target == "Tykocin" ? Trip(target) : first;
                 Tick(last, 500, last != first);
+                if (last != first) Assert.IsNull(ws.NextVisit);
                 Tick(last, 599);
                 Assert.IsEmpty(reads);
                 Assert.AreEqual(target, ws.NextVisit);
@@ -103,7 +107,7 @@ namespace Game.Tests
                 {
                     CollectionAssert.AreEqual(new[] { target }, reads);
                     Assert.AreEqual(((long)revision, 0, 600d, target), Plan().FirstRequest.Value);
-                    if (last != first) Assert.IsNull(old.FirstRequest);
+                    if (last != first && old != null) Assert.IsNull(old.FirstRequest);
                     Assert.AreNotEqual(TileState.Ready, ws.StateOf(target));
                 }
                 reads.Clear();

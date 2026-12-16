@@ -7895,3 +7895,6 @@ Następny krok: Get-Content game/Assets/_Project/Tests/EditMode/FullMapEtaTests.
 
 B-801 | Makieta EditMode z trzema przebiegami, próg 600 m WORKING_VALUE, odczyt z bliskości przy 950 m.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g28-b801-s25
+
+B-801 | Czwarty wariant zmienia cel w trakcie planowania S8. Sprawdza też brak starego celu w czasie planowania Tykocina.
+Następny krok po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
