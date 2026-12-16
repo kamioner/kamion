@@ -8032,3 +8032,5 @@ Zapisano 10 kart. B-938 zastępuje B-931, bo podgląd pedałów nie obsługuje j
 Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 Kontrola zakończona. 40 różnych ścieżek, 0 trafień w 108 dokumentach, GIS 77/77. Raport w artifacts/codex-game-triage32-s25/WYNIKI.md.
 Następny krok lidera — `git diff --stat 25e300746 codex-game-triage32-s25`.
+`nB-911 — baza 8d4fe8073. Makieta Slot → Update, 4 konflikty i kontrola luzu.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
