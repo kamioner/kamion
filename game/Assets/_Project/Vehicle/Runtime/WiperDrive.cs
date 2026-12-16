@@ -29,6 +29,20 @@ namespace Game.Vehicle.Runtime
         double m_SecondsSincePark = double.PositiveInfinity;
         bool m_Moving;
 
+        /// <summary>In-memory copy of the simulation clocks. All instance fields are value types.</summary>
+        public sealed class Snapshot
+        {
+            readonly WiperDrive state;
+
+            internal Snapshot(WiperDrive source) => state = source.Copy();
+
+            public WiperDrive Restore() => state.Copy();
+        }
+
+        WiperDrive Copy() => (WiperDrive)MemberwiseClone();
+
+        public Snapshot CaptureSnapshot() => new Snapshot(this);
+
         public void CycleMode() => Mode = (WiperMode)(((int)Mode + 1) % 4);
 
         public static float StrokeFraction(float phase) => 0.5f - 0.5f * Mathf.Cos(2f * Mathf.PI * phase);
