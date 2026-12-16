@@ -1,0 +1,8 @@
+WORKING_VALUE (X,Z,yaw,width,length) m/rad
+(0,0,0,4,10) (3,-4,0,2,6) tol=0 Fits=False
+(0,0,0,4,10) (0,0,0,5,6) tol=0 Fits=False
+(0,0,0,4,10) (0,0,1.5707963267948966,2,6) tol=0 Fits=False
+(0,0,0,4,10) (1.25,2.25,0,2,6) tol=0.25 Fits=True
+(0,0,0,4,10) (-2,0,0,4.5,6) tol=0.25 Fits=False
+(0,0,0,4,10) (1,0,0.2,2,6) tol=0 Fits=False
+(100,200,0.7,4,10) (104,205,0.7,2,6) tol=0 Fits=False
