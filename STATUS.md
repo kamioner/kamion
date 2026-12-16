@@ -7991,3 +7991,4 @@ Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
 podlaskie-110-115 ADR 0617. Prywatny staging 12/12 SHA OK. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-110-115
 podlaskie-110-115 build_region offline OK, 142 węzły, 169 krawędzi, 410 budynków. Dalej po ustawieniu trasy i zajęciu heavy: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-110-115 --check-route
 podlaskie-110-115 DW673 N–S, 5 kamer i 3 punkty QA. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-110-115-s25
+podlaskie-110-115 świat OK, oba kierunki 15 węzłów, eksport 2416 m. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-110-115
