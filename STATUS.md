@@ -7940,3 +7940,4 @@ Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game
 
 ADR 0567 • podlaskie-083-100 • staging prywatny, 12 SHA zgodnych. Dalej wgpy.cmd tools/worldgen/ingest.py --region podlaskie-083-100
 podlaskie-083-100 region 22/19, 131 budynków. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-083-100-s25
+podlaskie-083-100 DK64 9 węzłów S–W i W–S, świat i eksport OK. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
