@@ -8003,3 +8003,6 @@ Dalej: git diff --check 14bedd13a HEAD
 
 podlaskie-103-080 • ADR 0623, karta 237. Brak cache prep4 i lokalnego BDOT 2003. Wspólne junctiony bez zapisów.
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-103-080-s25/wfs.py'
+
+podlaskie-103-080 • WFS 8/8, prywatny cache237, CheckOnly 12/12. Staging zablokowany progiem 40 GiB.
+Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-103-080-s25/audit.py'
