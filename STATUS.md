@@ -7951,3 +7951,5 @@ check-route 7/19 węzłów, świat 64+64, eksport 464 punkty, KRTG 2 relacje. Te
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' artifacts/podlaskie-111-116/cache/tools/worldgen/qa/seams.py --tiles podlaskie-111-116,podlaskie-111-115 --md 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-111-116-s25/seams.md'
 GLB przed: po 1 kolizji z krawężnikiem, 3 luki wewnętrzne na powrocie. Próba 15/17 m WORKING_VALUE bez tych błędów. Dodano kontekst i kamery S19.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-111-116-s25
+GLB po: 0 kontaktów S–E i E–S, po dołączeniu 111-115 i 112-116 także 0 braków nawierzchni. 14 dróg, 0 FAIL, 5 przejść. 75 passed, 2 skipped. Odświeżono far_field po eksporcie.
+Następnie: Get-FileHash 'artifacts/podlaskie-111-116/cache/Data/raw/derived/podlaskie-111-116/world/chunk_0_0.glb'
