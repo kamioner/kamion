@@ -8086,3 +8086,6 @@ Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/que
 
 G37 · potwierdzono zapis 16 task.md i wpisów kolejki. Raport WYNIKI.md.
 Dalej: Get-ChildItem 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g37-*/WYNIKI.md'
+
+G37 · usunięto puste końcowe wiersze kart po wysyłce. Treść zleceń bez zmian.
+Dalej: git diff --check a0ccf72ae HEAD
