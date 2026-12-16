@@ -8009,3 +8009,6 @@ Dalej: wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-104-075
 
 ## podlaskie-104-075 • ADR 0614 • Szew N bez FAIL, próbka 0,774 m poza rdzeniem
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts/tile-podlaskie-104-075-s25/seam.md
+
+## podlaskie-104-075 • ADR 0614 • Produkty zweryfikowane, ADR 0614, odbiór playera oczekuje
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts/tile-podlaskie-104-075-s25/WYNIKI.md
