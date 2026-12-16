@@ -7989,3 +7989,4 @@ Następny krok — `git diff --check a2ff3f385 HEAD`
 11 kart, 43 rozłączne ścieżki po ograniczeniu B-904, GIS 77/77. Raport i dowody skopiowane do artifacts/codex-game-triage31-s25.
 Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
 podlaskie-110-115 ADR 0617. Prywatny staging 12/12 SHA OK. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-110-115
+podlaskie-110-115 build_region offline OK, 142 węzły, 169 krawędzi, 410 budynków. Dalej po ustawieniu trasy i zajęciu heavy: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-110-115 --check-route
