@@ -8001,3 +8001,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' arti
 
 podlaskie-103-076 • F: 277 plików, 130 GLB i KRTG potwierdzone. Usunięto pusty wiersz na końcu JSON kamer. Odświeżenie SHA archiwum po formatowaniu.
 Dalej: git diff --check a2ff3f385
+
+podlaskie-103-076 • dostawa 1ef171b57, 659284327 B. Raport WYNIKI.md w artifacts/tile-podlaskie-103-076-s25. Odbiór Win64 oczekuje.
+Dalej dla lidera: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/produkty-podlasie/podlaskie-103-076/manifest.json' -Raw | ConvertFrom-Json | Select-Object tile,commit,glb,total
