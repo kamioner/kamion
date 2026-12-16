@@ -8036,3 +8036,6 @@ Następnie Get-Content Data/Regions/podlaskie-077-126/roads.graph.json
 
 ### podlaskie-077-126 ADR 0636 — DW665 trasa i kamery QA
 Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-077-126-s25
+
+### podlaskie-077-126 ADR 0636 — Orto i graf 14 przecięć granic
+Następnie Get-Content artifacts/tile-podlaskie-077-126-s25/slot.log -Tail 1
