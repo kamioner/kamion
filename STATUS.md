@@ -7995,3 +7995,6 @@ Następny krok — git diff --check po dodaniu TrafficHornTests.
 
 AI-18 — dwa scenariusze TrafficFixture.Bay, ziarno 10318. Testy gotowe do uruchomienia.
 Następny krok po kontroli PHONE_RUN — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-18-s25
+
+AI-18 — TrafficHornTests 2/2, Traffic* 50/50, GIS 77/77. Pełny PlayMode 33 błędy poza Traffic*, 3 nierozstrzygnięte. XML i raport w artifacts/codex-traffic-18-s25. Slot zwolniony.
+Następny krok lidera — git diff --stat 2c7581061^ codex-traffic-18-s25
