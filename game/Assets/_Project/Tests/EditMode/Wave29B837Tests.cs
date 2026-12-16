@@ -7,7 +7,6 @@ using UnityEngine;
 
 namespace Game.Tests
 {
-    [NonParallelizable]
     public sealed class Wave29B837Tests
     {
         // WORKING_VALUE: fixed-speed rig, +X right, +Z forward. Only local rain varies.

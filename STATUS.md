@@ -7912,3 +7912,5 @@ B-837 | RouteGroundTests mierzy hamowanie na jednolitym asfalcie, Wave15RainTran
 Następny krok — Get-Content game/Assets/_Project/Vehicle/Physics/Components/WheelGroup.cs
 B-837 | Dodano 4 warianty na tym samym stanowisku z UnityGroundQuery i WheelGroup. Weryfikacja UNVERIFIED.
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g29-b837-s25
+B-837 | Usunięty niedostępny atrybut NUnit po CS0246. Slot zwolniony, brak XML z pierwszego startu.
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g29-b837-s25
