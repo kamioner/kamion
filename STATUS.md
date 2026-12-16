@@ -7932,3 +7932,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/Traffic/TrafficProfiles.cs
 
 AI-15 — osobne rzuty obu obrysów, limit wyjazdu i hamowanie TrafficBody. Brak zmian sceny.
 Następnie: Get-Content game/Assets/_Project/Tests/PlayMode/TrafficConflictTests.cs
+
+AI-15 — test lokalnej fizyki z ziarnem 115, skręt, postój, ruszenie i cofanie. Wyniki jeszcze UNVERIFIED.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-15-s25
