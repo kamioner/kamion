@@ -1,0 +1,12 @@
+WORKING_VALUE D->B Z,A=[100,120], X locked, z missing, arrival=90 duration=20
+Find=Z,A,z empty=0
+Z Fits wait=10 start=100 end=120
+A Fits wait=10 start=100 end=120
+z MissingWindow wait= start= end=
+WORKING_VALUE D->B Z,A=[100,120], X locked, z missing, arrival=90 duration=21
+Find=Z,A,z empty=0
+Z TooLate wait=10 start=100 end=121
+A TooLate wait=10 start=100 end=121
+z MissingWindow wait= start= end=
+WORKING_VALUE Z [86390,86405] arrival=86395 duration=10 Fits wait=0 start=86395 end=86405
+PASS
