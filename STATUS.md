@@ -8042,3 +8042,6 @@ Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 podlaskie-070-087 — budżety 75 OK, 2 pominięte, audyt PBF 2025B
 Następny krok: Get-Content artifacts/tile-podlaskie-070-087-s25/detail.log
+
+podlaskie-070-087 — ADR 0632 i przekazanie do odbioru Win64
+Następny krok: Test-Path C:/Users/matma/Documents/Claude/kamion/artifacts/locks/PHONE_RUN
