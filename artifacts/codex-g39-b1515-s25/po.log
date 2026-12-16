@@ -1,0 +1,21 @@
+WORKING_VALUE (East, North, Height) m
+before
+r/c/A (10, 20, 7)
+r/c/B (1, 2, 3)
+r/c/C (0, 0, 0)
+after
+r/c/c (0, 0, 0)
+r/c/B (1, 2, 5)
+r/c/A (7, 24, 6)
+PASS common=2 removed=1 added=1
+PASS A east=-3 north=4 horizontal=5 height=-1
+PASS B horizontal=0 height=+2
+PASS C removed, c added
+PASS order preserved
+PASS ordinal region and company
+PASS empty snapshots
+PASS duplicate before
+PASS duplicate after
+PASS missing snapshot
+PASS missing point
+PASS overflow
