@@ -7918,3 +7918,6 @@ Następnie: pwsh artifacts/codex-podlasie-popraw2-s25/render.ps1
 
 High clear i overcast, 32 PNG. Sąsiedzi usuwają urwany most i zaporę. Skorygowano parę north przy płocie oraz rozmiar bufora PlotViewCull po przypisaniu tablicy w edytorze.
 Następnie: pwsh artifacts/codex-podlasie-popraw2-s25/render.ps1
+
+Druga pętla High. 48 wyjątków PlotViewCull → 0. North-return przesunięta o 60 m na południe od naczepy.
+Następnie: pwsh artifacts/codex-podlasie-popraw2-s25/render.ps1
