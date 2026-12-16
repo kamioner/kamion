@@ -7882,3 +7882,6 @@ Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd ar
 
 Po poprawieniu osi maski i niwelety łącznika 1398679 B, 26 fragmentów osi, p95 2,1974 → 2,1362 ms. Slot heavy zwolniony.
 Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Odbiór WIP, migracja zablokowana. 77 testów GIS PASS po korekcie. WYNIKI.md, clear.png i overcast.png w artifacts/codex-ktl-jakosc2-s25 w obu lokalizacjach.
+Dalej po zebraniu pełnej pętli #12 cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/pcperf/ktl_gate.py artifacts/codex-ktl-jakosc2-s25/ab.json
