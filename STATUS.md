@@ -7988,3 +7988,6 @@ Następny krok — `git diff --check a2ff3f385 HEAD`
 ## codex-game-triage31-s25 — odbiór
 11 kart, 43 rozłączne ścieżki po ograniczeniu B-904, GIS 77/77. Raport i dowody skopiowane do artifacts/codex-game-triage31-s25.
 Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
+
+B-923 • 14bedd13a, makieta WORKING_VALUE. Kwit nie ma wizyt ani etykiet, brak filtra. Ślad artifacts/g31-b923-s25/przed.txt.
+Po dodaniu kopii wizyt i porównania uruchom: pwsh artifacts/g31-b923-s25/probe.ps1
