@@ -82,10 +82,10 @@ namespace Game.Tests
                         first ??= (Vector3[])corners.Clone();
                         if (!bg.enabled) continue;
                         string path = Path.Combine(dir, light + "-" + id);
-                        var ink = Save(camera, target, path + ".png");
+                        var ink = Save(camera, target, corners, path + ".png");
                         label.enabled = false;
                         yield return null;
-                        var blank = Save(camera, target, path + "-blank.png");
+                        var blank = Save(camera, target, corners, path + "-blank.png");
                         Assert.IsTrue(ink.Where((pixel, index) => !pixel.Equals(blank[index])).Any(),
                             "Warning glyphs missing from render");
                         label.enabled = true;
@@ -105,7 +105,7 @@ namespace Game.Tests
             }
         }
 
-        static Color[] Save(Camera camera, RenderTexture target, string path)
+        static Color[] Save(Camera camera, RenderTexture target, Vector3[] corners, string path)
         {
             Canvas.ForceUpdateCanvases();
             camera.Render();
@@ -116,7 +116,9 @@ namespace Game.Tests
                 RenderTexture.active = target;
                 image.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
                 File.WriteAllBytes(path, image.EncodeToPNG());
-                return image.GetPixels(891, 108, 138, 39);
+                var size = corners[2] - corners[0];
+                return image.GetPixels(Mathf.RoundToInt(corners[0].x), Mathf.RoundToInt(corners[0].y),
+                    Mathf.RoundToInt(size.x), Mathf.RoundToInt(size.y));
             }
             finally
             {
