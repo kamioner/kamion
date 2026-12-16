@@ -7867,3 +7867,6 @@ Następny krok — New-Item game/Assets/_Project/Tests/PlayMode/Wave27B711Tests.
 
 B-711 dodano 6 przypadków PlayMode, w tym zmianę blokującego i pauzę.
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-711 budżety GIS 77/77 w 164,23 s. PHONE_RUN wolny przy kontroli.
+Następny krok po kontroli PHONE_RUN — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g27-zwezenie-s25
