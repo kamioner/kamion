@@ -8059,3 +8059,6 @@ Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 
 
 ## codex-odbior-g28-g31-s25 — DrivingLab po, 118 PNG z ciągnikiem i kabiną
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## codex-odbior-g28-g31-s25 — Budżety 77 PASS, heavy zwolniony. XML kart 103 PASS i 1 Explicit
+Następny krok: Get-Content artifacts/codex-odbior-g28-g31-s25/tabela.txt
