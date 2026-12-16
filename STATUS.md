@@ -7848,3 +7848,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-722 · Budżety GIS 77/77.
 Następnie po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g26-szablon-s25
+
+B-722 · PlayMode Win64 5/5 B-722, całość 557/637, 35 błędów, 3 nierozstrzygnięte, 42 pominięte. XML i raport w artifacts/codex-g26-szablon-s25. 11 wygenerowanych .meta poza commitem.
+Następnie dla lidera: Get-Content artifacts/codex-g26-szablon-s25/problems.txt
