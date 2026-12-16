@@ -56,6 +56,29 @@ namespace Game.Gameplay
             }
         }
 
+        /// <summary>
+        /// Start with a confirmed opening on the first supplied day. Return one total
+        /// per day until the first break in day order or observed balance continuity.
+        /// </summary>
+        public static IEnumerable<decimal> CumulativeDifferencesPln(IEnumerable<Day> days)
+        {
+            if (days == null) throw new ArgumentNullException(nameof(days));
+
+            Day previous = null;
+            decimal total = 0m;
+            foreach (var day in days)
+            {
+                if (day == null || (previous != null &&
+                    (day.SimulationDay != (long)previous.SimulationDay + 1 ||
+                     day.OpeningPln != previous.ObservedClosingPln)))
+                    yield break;
+
+                total += day.DifferencePln;
+                yield return total;
+                previous = day;
+            }
+        }
+
         // Simulation time is elapsed since day 0 midnight. Each observed close opens
         // the next day, so a missing entry does not propagate to later reports.
         public static IReadOnlyList<Day> Audit(int firstDay, decimal openingPln,
