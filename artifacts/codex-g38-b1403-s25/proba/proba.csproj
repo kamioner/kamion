@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <UseSharedCompilation>false</UseSharedCompilation>
+  </PropertyGroup>
+  <ItemGroup>
+    <SourceCopy Include="../../../game/Assets/_Project/Gameplay/CargoFit.cs;../../../game/Assets/_Project/Gameplay/CargoFallbackFleet.cs" />
+  </ItemGroup>
+  <Target Name="CopyGameplay" BeforeTargets="CoreCompile">
+    <Copy SourceFiles="@(SourceCopy)" DestinationFolder="obj/source" />
+    <ItemGroup>
+      <Compile Include="obj/source/*.cs" />
+    </ItemGroup>
+  </Target>
+</Project>

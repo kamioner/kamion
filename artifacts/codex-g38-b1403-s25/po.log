@@ -1,0 +1,16 @@
+WORKING_VALUE | required=Pallets | failed=awaria
+awaria Pallets available=True => Compatible
+zajeta Pallets available=False => Compatible
+chlodnia Pallets, Refrigeration available=True => Compatible
+zwykla Pallets available=True => Compatible
+brak null available=True => Unknown
+bit 8 available=True => Unknown
+pusta None available=True => Incompatible
+PASS required=Pallets replacement=zwykla unknown=[brak,bit] unchanged
+PASS required=None replacement=pusta unknown=[brak,bit] unchanged
+PASS required=null replacement=- unknown=[chlodnia,zwykla,brak,bit,pusta] unchanged
+PASS required=8 replacement=- unknown=[chlodnia,zwykla,brak,bit,pusta] unchanged
+PASS required=Pallets replacement=first unknown=[] unchanged
+PASS required=None replacement=one unknown=[] unchanged
+PASS required=Pallets replacement=- unknown=[] unchanged
+PASS required=None replacement=- unknown=[] unchanged
