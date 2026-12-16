@@ -4,6 +4,20 @@ namespace Game.World.Streaming
     {
         public enum Decision { Unknown, Stopped, Wait, StartNow }
 
+        // A complete observation may advance the configured start, never delay it.
+        public static Decision Evaluate(double routeMeters, double speedMps,
+            long? loadMs, long? activationMs, long safetyMs, LoadPhaseTrace trace,
+            string direction, string target, string tier)
+        {
+            if (trace != null && trace.TryGetTiming(direction, target, tier, out var timing) &&
+                !(loadMs < 0 || activationMs < 0) &&
+                (!loadMs.HasValue || !activationMs.HasValue ||
+                 timing.load + timing.activation > (double)loadMs.Value + activationMs.Value))
+                return Evaluate(routeMeters, speedMps, timing.load, timing.activation, safetyMs);
+
+            return Evaluate(routeMeters, speedMps, loadMs, activationMs, safetyMs);
+        }
+
         // Remaining distance follows the selected route up to the seam.
         public static Decision Evaluate(double routeMeters, double speedMps,
             long? loadMs, long? activationMs, long safetyMs)

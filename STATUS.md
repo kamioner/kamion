@@ -7908,3 +7908,15 @@ Get-Content artifacts/codex-game-triage29-s25/zadania/*.md | Select-String '^- .
 Fala 29 | b8bb236a3, 40/40 unikalnych ścieżek, GIS 77/77 w 90,57 s. Raport w artifacts/codex-game-triage29-s25/WYNIKI.md.
 cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 Następny krok lidera — Get-Content artifacts/codex-game-triage29-s25/WYNIKI.md
+
+B-816 · S24 i B-802 nie łączą pomiarów z decyzją. Odnoga = Target, kierunek wymaga jawnego wejścia.
+Następny krok → Get-Content game/Assets/_Project/World/Runtime/Streaming/LoadPhaseTrace.cs
+
+B-816 · Ostatnia pełna para Ready dla kierunku, celu i tieru może przyspieszyć start.
+Następny krok → git diff --check
+
+B-816 · Dodano trzy przypadki EditMode z kontrolą granicy w metrach i przerwaniem po I/O.
+Następny krok → pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g29-b816-s25
+
+B-816 · GIS 77/77, B-816 3/3, High 30→60 m, Low 30→30 m. EditMode ma jeden błąd TrailerAxleSyncTests poza kartą.
+Następny krok → Get-Content artifacts/g29-b816-s25/trace.txt
