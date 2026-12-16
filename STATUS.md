@@ -8009,3 +8009,6 @@ Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/wo
 
 0613 Rdzeń i KRTG, luka PRG 18196406 m2 blokuje far field
 Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-114-121
+
+0613 Eksport 904 pkt, kolizje pod wiaduktem w obu kierunkach i blokada importu E
+Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
