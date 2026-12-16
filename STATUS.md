@@ -8003,3 +8003,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\c
 
 tile-podlaskie-108-114-s25 — 75 testów OK, 2 pominięte, 0 przeszkód
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-108-114
+
+tile-podlaskie-108-114-s25 — QA GIS i sześć porównań orto–GLB
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-108-114-s25/measure.log
