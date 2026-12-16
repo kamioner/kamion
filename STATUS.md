@@ -8038,3 +8038,6 @@ Fala 33 — 10 kart D107. B-1009 czyta model z zakresu B-921 bez zapisu do niego
 Następny krok — `git diff --check 58c28bb1b HEAD`.
 Fala 33 — 31 unikalnych ścieżek, 0 trafień w 151 dokumentach, GIS 77/77. Raport WYNIKI.md.
 Następny krok lidera — `git diff --stat 58c28bb1b codex-game-triage33-s25`.
+
+B-1010 · Próba bazowa WORKING_VALUE, S = 0/100/200/300 m, powrót do początku po 200 m. Log artifacts/g33-b1010-s25/przed.log.
+Następnie po dodaniu zakresu i asercji uruchom `dotnet run --project artifacts/g33-b1010-s25/probe`.
