@@ -184,3 +184,4 @@ Rozmiary logiczne w bajtach. Zabezpieczone pliki poza kontrolą wersji w saved, 
 - C codex-g27-luk-s25 • 8029564028 B • kopie .meta 11
 - C codex-g27-os-s25 • 8193702822 B • kopie .meta 11
 - C codex-g27-skret-s25 • 8029488213 B • kopie .meta 11
+- C codex-g27-usb-s25 • 8196044803 B • kopie .meta 11
