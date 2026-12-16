@@ -7897,3 +7897,6 @@ Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 G24–27 — EditMode 2389 PASS, 1 FAIL (brak ContactShadowCaster na prefabie z 17.11), 189 pominiętych.
 Dalej: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Pc -BuildTarget Win64 -Lighting clear
+
+G24–27 — DrivingLab High clear i overcast, przed.png obejrzany, brak ciągnika.
+Dalej: Invoke-UnityBatch -BuildTarget Win64 -LogFile (Join-Path (Get-Location) 'artifacts/codex-odbior-g24-g27-s25/truck.log') -Arguments @('-executeMethod','Game.Editor.Setup.TruckAssetBuilder.BuildBatch')
