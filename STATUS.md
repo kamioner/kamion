@@ -7980,3 +7980,6 @@ Następnie → Get-ChildItem artifacts/codex-game-backlog28-s25/zadania/*.md
 ### podlaskie-104-076 • ADR 0608
 Karta 222, rejestr i indeksy obecne. Cache prep4 niedostępny, SHA powiatu 2003 z magazynu 101-080 i PBF zgodne. Odtwarzanie rastrów.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-104-076 -DetachDerived -CacheRoot "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-104-076-s25/artifacts/tile-podlaskie-104-076-s25/cache"
+
+podlaskie-104-076 • Staging 12/12 SHA, ingest wskazał indeks offline
+Dalej: & C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-104-076 --offline-index
