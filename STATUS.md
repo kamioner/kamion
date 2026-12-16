@@ -8033,3 +8033,6 @@ Następnie wgpy.cmd tools/worldgen/build_region.py --region podlaskie-077-126 --
 
 ### podlaskie-077-126 ADR 0636 — Region offline NMT 2025
 Następnie Get-Content Data/Regions/podlaskie-077-126/roads.graph.json
+
+### podlaskie-077-126 ADR 0636 — DW665 trasa i kamery QA
+Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-077-126-s25
