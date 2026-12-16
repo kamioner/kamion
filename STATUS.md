@@ -7992,3 +7992,5 @@ Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
 ### B-904 · codex-g31-b904-s25
 Baza 14bedd13a. Oddzielne testy cache i łączy. Klucz obserwowalny przez TileOf i Links[i].id.
 Dalej: pwsh artifacts/g31-b904-s25/proba.ps1
+Próba offline na bazie 14bedd13a: 6/6 zgodnych śladów, odczyty wsi 1/1/2 w każdym kierunku. Bez potrzeby zmiany runtime.
+Dalej: Copy-Item artifacts/g31-b904-s25/B904Tests.cs game/Assets/_Project/Tests/EditMode/
