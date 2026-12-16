@@ -7913,3 +7913,5 @@ B-821: NavRoutingTests sprawdza kurs, NavTruckLimitsTests limity, Wave18SideBayT
 Dalej: rg -n 'Snap|StrictCargo' game/Assets/_Project/Core/Navigation/RoutePlanner.cs
 B-821: adapter filtruje kierunek, zakazy i limity przed odległością. Portal wymaga granicy kafla, więc używam węzła bramy i kontroli pierwszego ID.
 Dalej: Get-Content game/Assets/_Project/Core/Navigation/RoutePlanner.cs | Select-Object -Skip 311 -First 36
+B-821: makieta 2 łącznic i 2 jezdni, próba zamknięcia oraz granicy wysokości.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
