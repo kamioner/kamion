@@ -7939,3 +7939,6 @@ Dalej: Get-Content Data/Regions/podlaskie-106-099/roads.graph.json
 
 podlaskie-106-099 — DK65 check-route 0 w obie strony, 3 węzły, 4 kamery
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-106-099-s25
+
+podlaskie-106-099 — świat DK65 i eksport
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-106-099
