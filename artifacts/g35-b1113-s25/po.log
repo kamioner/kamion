@@ -1,0 +1,10 @@
+[0,1] [2,3] same=True opening=100/200 results=3/3 delta=0
+[0,0] [1,1] same=True opening=100/200 results=-2/3 delta=5
+[0,1] [1,2] same=True opening=100/200 results=-2/3 rejected
+[0,1] [4,5] same=True opening=100/200 results=3/-2 delta=-5
+[1,0] [2,3] same=True opening=100/200 results=3/3 rejected
+[0,1] [3,2] same=True opening=100/200 results=3/3 rejected
+[0,1] [2,4] same=True opening=100/200 results=3/3 rejected
+[2,3] [0,1] same=True opening=100/200 results=3/3 rejected
+[0,1] [2,3] same=False opening=100/200 results=3/3 rejected
+PASS null, empty profile, negative day, overflow
