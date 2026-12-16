@@ -7661,3 +7661,7 @@ Następnie: uv run --no-project python artifacts/codex-podlasie-produkty-s25/sto
 ### Magazyn – 150 odbiorów
 Migracja magazynu na F przez junction w czasie kopiowania 101-102, wymagane ponowienie SHA. Lista 21:01.
 Następnie: uv run --no-project python artifacts/codex-podlasie-produkty-s25/store.py (Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts/codex-podlasie-produkty-s25/list2101.txt') remove
+
+### Podlasie – odbiór końcowy
+162 worktree, 155 kafli, 134 światy, 17420 GLB, SHA 127424 plików OK, 77 PASS. Brak dalszych scalonych gałęzi kafli. Raport artifacts/codex-podlasie-produkty-s25/WYNIKI.md.
+Następnie: Get-Content docs/produkty-podlasie-s25.md
