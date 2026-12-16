@@ -8027,3 +8027,5 @@ Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -Cache
 
 ## podlaskie-093-138 · ADR 0639 · preflight
 Brak pięciu rastrów we własnym worktree. Prywatny staging w artifacts/tile-podlaskie-093-138-s25/stage, przypięte URL prep4. Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-093-138 -CacheRoot artifacts/tile-podlaskie-093-138-s25/stage -CheckOnly
+
+podlaskie-093-138 staging 9/9 SHA OK. Następnie w artifacts/tile-podlaskie-093-138-s25/stage — wgpy.cmd tools/worldgen/build_region.py --region podlaskie-093-138 --offline-index
