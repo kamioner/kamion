@@ -21,8 +21,11 @@
   2049,
   2049
  ],
- "sampling": "exact: tile nodes coincide with NMT cell centres (xllcenter at integer metres); no interpolation",
- "sha256_r16": "2fff8f73801273b841eddd6ef3b8172714c1af5441db8dc9b4bc966793296345",
+ "sampling": "exact: tile nodes coincide with NMT cell centres (xllcenter at integer metres); no interpolation; road seam exceptions in Data/Overrides/nmt_seams.authored.json",
+ "seam_profiles": [
+  794910760
+ ],
+ "sha256_r16": "a0bec5da2d22afabcd173b3817b32647057debfdf6059ae4f81e98d45cb77fcc",
  "source_crs": "EPSG:2180",
  "source_manifest": "wave-offline-nmt-podlaskie-103-152",
  "spacing_m": 1.0,

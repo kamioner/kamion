@@ -92,6 +92,23 @@ def extract_from_zip(zpath: Path, member_substr: str, out_dir: Path) -> Path:
 
 
 # ---------------------------------------------------------------------------------------------
+def apply_seam_profile(tile, bbox, z):
+    """Use one measured EPSG:2180 profile for both sides of a road crossing."""
+    path = REPO_ROOT / "Data/Overrides/nmt_seams.authored.json"
+    applied = []
+    for row in json.loads(path.read_bytes()) if path.exists() else []:
+        if tile not in row["tiles"]:
+            continue
+        j = bbox[3] - row["northing"]
+        i = row["easting"] - bbox[0]
+        heights = row["heights_m"]
+        if j not in (0, len(z) - 1) or i < 0 or i + len(heights) > z.shape[1]:
+            raise ValueError(f"{tile}: invalid seam profile {row['way']}")
+        z[int(j), int(i):int(i) + len(heights)] = heights
+        applied.append(row["way"])
+    return applied
+
+
 def build_terrain(region, out_dir: Path, raw_dir: Path, nmt_id: str, margin: int = 0,
                   road_footprints=None, fallback_nmt_id: str | None = None) -> tuple[dict, np.ndarray]:
     sheets = manifest_files(nmt_id)
@@ -116,6 +133,7 @@ def build_terrain(region, out_dir: Path, raw_dir: Path, nmt_id: str, margin: int
     if margin:
         fills = terrain.repair_nmt(z, bounds, {f["godlo"] for f in files}, road_footprints)
     z = core
+    profiles = apply_seam_profile(region.id, region.bbox, z)
     missing = int(np.isnan(z).sum())
     if fallback_nmt_id and missing:
         raise ValueError(f"{region.id}: {missing} missing NMT nodes after applying {fallback_nmt_id}")
@@ -150,6 +168,9 @@ def build_terrain(region, out_dir: Path, raw_dir: Path, nmt_id: str, margin: int
         meta["nmt_gap_fill"] = {"method": "IDW, original 8-connected perimeter", "margin_m": margin,
                                 "samples": sum(f["samples"] for f in fills), "areas": fills}
         meta["sampling"] = "Exact NMT nodes except recorded NMT gap fills (including margin)."
+    if profiles:
+        meta['seam_profiles'] = profiles
+        meta['sampling'] += '; road seam exceptions in Data/Overrides/nmt_seams.authored.json'
     return meta, z
 
 

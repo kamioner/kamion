@@ -8027,3 +8027,6 @@ Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -Cache
 
 ## codex-podlasie-popraw3-s25 — diagnoza
 Dwa fałszywe przypisania do szwu (34 i 46 mm), dwa różne NMT. Węzeł n3057799671 łączy się z w97643078. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-podlasie-popraw3-s25/archive.py
+
+Prywatny staging 12 kafli, profile NMT 121,65 i 137,38 m, przypisanie do granicy wg BBOX_CUT_EPS_M. Trwa archive.py dla 206 manifestów.
+Następnie: Get-Content artifacts/codex-podlasie-popraw3-s25/seams-run.log -Tail 3
