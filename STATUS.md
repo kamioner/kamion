@@ -8054,3 +8054,5 @@ G34 · 68 unikalnych ścieżek, 0 trafień w 85 kartach, GIS 77/77. Raport i kol
 Następnie lider otwiera indeks poleceniem `Get-Content artifacts/codex-game-triage34-s25/WYNIKI.md -Encoding utf8` i zleca karty zgodnie z D107.
 
 B-1024 | Pomiar starego indeksu w .NET, przed.log. Dalej Get-Content game/Assets/_Project/Core/Navigation/RoutePath.cs
+
+B-1024 | Model ExitFocus i asercje .NET obu przebiegów. Dalej Get-Content game/Assets/_Project/Tests/EditMode/B937Tests.cs
