@@ -7639,3 +7639,6 @@ Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-build12-petla
 
 S25 | 40/45 OK. s8-03 zgłosił brak chunk_2_6.low.glb, plik istnieje (868204 B). Przywrócono EditorBuildSettings po Unity.
 Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-build12-petla2-s25/run12-batch.ps1 import
+
+S25 | Import 45/45 Low+High, staging czysty. SHA chunk_2_6.low zgodny.
+Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-build12-petla2-s25/run12-batch.ps1 test
