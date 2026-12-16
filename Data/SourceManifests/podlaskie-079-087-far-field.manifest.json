@@ -1,0 +1,117 @@
+{
+  "adr": "0085-far-field-backdrop",
+  "appearance_policy": {
+    "classification": "declared function; height alone does not imply an energy plant",
+    "closed_roofs_all_tiers": true,
+    "industrial_panel_min_height_m": 12.0,
+    "not_measured": [
+      "wall_colour",
+      "cladding_modules",
+      "glazing_band",
+      "roof_fascia"
+    ],
+    "panel_alpha": 0.25,
+    "panel_ribbon_alpha": 0.65,
+    "schema": "far-field-appearance/2",
+    "source_hall_counts": {
+      "energy": 4,
+      "industrial": 97,
+      "other": 448
+    },
+    "source_panel_hall_count": 0,
+    "status": "WORKING_VALUE",
+    "windowless_roof_fascia_all_tiers": true
+  },
+  "building_height_sources": {
+    "WORKING_VALUE-bdot-storeys-typology": 1334,
+    "WORKING_VALUE-osm-storeys-typology": 823
+  },
+  "feature_counts": {
+    "buildings": 2157,
+    "buildings_by_typology": {
+      "block": 105,
+      "hall": 549,
+      "house": 106,
+      "office": 1397
+    },
+    "chimneys": 4,
+    "forest_polygons": 395,
+    "power_lines": 152,
+    "pylons": 66
+  },
+  "id": "podlaskie-079-087-far-field",
+  "lod1_height_audit": {
+    "buildings": 46810,
+    "conflicting_ids": 0,
+    "duplicate_records": 0,
+    "invalid_or_missing": 0,
+    "members": 291,
+    "usable_ids": 46810
+  },
+  "osm_lonlat_window": [
+    22.3529,
+    52.8508,
+    22.6438,
+    53.0298
+  ],
+  "region": "podlaskie-079-087",
+  "region_inputs_sha256": {
+    "region/buildings.geojson": "5e1945a95a0b1dd5493ceabe2108e27ce74d1f0ffe5e816eeb93b07a0980d271"
+  },
+  "ring_bounds_local_m": {
+    "inner_half_m": 1024.0,
+    "outer_half_m": 4200.0
+  },
+  "ring_powiaty": [
+    "2013"
+  ],
+  "ring_powiaty_missing": [],
+  "schema": "truck-sim-pl/source-manifest/1",
+  "sources": [
+    {
+      "dataset": "BDOT10k powiaty 2013: OT_PTLZ_A, OT_BUBD_A, OT_BUWT_P, OT_SULN_L",
+      "files": {
+        "bdot10k/PL.PZGiK.335.BDOT10k.2013__OT_BUBD_A.gpkg": "8ce1e02c9ffadf50c4d6fe253497d7c0ecccced5e1da3cf1b276e86b73ac8348",
+        "bdot10k/PL.PZGiK.335.BDOT10k.2013__OT_BUWT_P.gpkg": "deace6fd5b73300ceb6f5d48f86dbc4bf2215f2a5c9795969fedbf48b64f530a",
+        "bdot10k/PL.PZGiK.335.BDOT10k.2013__OT_PTLZ_A.gpkg": "a15e9684406752b0994ec81a50eb08b4058a697b7fedc3113e3c07575bca1a5f",
+        "bdot10k/PL.PZGiK.335.BDOT10k.2013__OT_SULN_L.gpkg": "4d3565dd5f8138c2188828912ba04cd19c0062b1ee9024131c6f4d7e5ed037fc"
+      },
+      "id": "gugik-bdot10k-2013",
+      "license": "Open public data — Art. 40a ust. 2 pkt 1 lit. a Prawa geodezyjnego i kartograficznego (Dz.U. 2020 poz. 276)",
+      "provider": "Główny Urząd Geodezji i Kartografii (GUGiK)"
+    },
+    {
+      "dataset": "Modele 3D budynków LoD1 (2024) powiaty 2013",
+      "files": {
+        "lod1/2013_lod1_2024.zip": "bd08d9eb0050629508ee42f62844abcf0841374b6685033180bb08d4995ec49c"
+      },
+      "id": "gugik-lod1-2024-2013",
+      "license": "Open public data — Art. 40a ust. 2 pkt 1 lit. i Prawa geodezyjnego i kartograficznego",
+      "provider": "Główny Urząd Geodezji i Kartografii (GUGiK)"
+    },
+    {
+      "dataset": "podlaskie-261108.osm.pbf (ring outside the tile, lon/lat window osm_lonlat_window)",
+      "files": {
+        "osm/podlaskie-261108.osm.pbf": "0ff26cd42f175a5711c69b6d3087a9dcd3bb93367eda16809c75a11ce6c3869d"
+      },
+      "id": "geofabrik-osm-podlaskie-261108",
+      "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+      "provider": "OpenStreetMap contributors / Geofabrik GmbH"
+    }
+  ],
+  "streaming_building_policy": {
+    "check_source_and_compressed_footprint": true,
+    "excluded_buildings": 1531,
+    "inputs_sha256": {
+      "Data/Regions/podlaskie-079-086/route_start.json": "1c69e5c0c857271b260e3380ebdae2ef63a4ad19c7527721c7e95ce4670cb9d3",
+      "Data/Regions/podlaskie-079-087/route_start.json": "93f4ebc062d5f8cdaf3670c7584e64c268da0a73da7e22c8b02a251bcd27f924",
+      "tools/worldgen/regions.py": "37643796df5497829bf62bd06b33c8c21520f8d1394d291a3e3d12bb084697de"
+    },
+    "reserve_all_registered_tiles": true,
+    "retained_buildings": 626,
+    "route_clearance_m": 400.0,
+    "schema": "far-field-building-ownership/1",
+    "source_buildings": 2157,
+    "status": "WORKING_VALUE"
+  }
+}
