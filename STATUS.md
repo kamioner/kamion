@@ -8032,3 +8032,5 @@ Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-112-115 -Cache
 [podlaskie-094-060 ADR 0644] Ingest wskazał offline index. Następnie wgpy.cmd tools/worldgen/build_region.py --region podlaskie-094-060 --offline-index
 
 [podlaskie-094-060 ADR 0644] Region offline OK. Następnie Get-Content Data/Regions/podlaskie-094-060/roads.graph.json -First 30
+
+[podlaskie-094-060 ADR 0644] DW693 W-N kamery i punkty QA. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-094-060-s25
