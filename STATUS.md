@@ -8009,3 +8009,6 @@ Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-po
 
 tile-podlaskie-108-114-s25 — ADR 0615, kontrola sześciu obrysów i osi
 Następnie: Get-FileHash Data/Regions/podlaskie-108-114/generated/world_manifest.json
+
+tile-podlaskie-108-114-s25 — Magazyn F, 260 plików zweryfikowanych SHA256
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-108-114,dk19-sokolka-20 --json C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-108-114-s25/seam-E.json --md C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-108-114-s25/seam-E.md
