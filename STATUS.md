@@ -7989,3 +7989,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 
 tile-podlaskie-092-077-s25 • build_region 117,23 s. 44 węzły, 42 krawędzie, 87 budynków, Z 136,02 m, 0 braków NMT.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-077-s25
+
+tile-podlaskie-092-077-s25 • orto i SW obejrzane, szew W 4 drogi, 2 przejścia, 0 FAIL. ADR 0609 i szósty punkt QA.
+Dalej pod slotem: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-092-077 --check-route
