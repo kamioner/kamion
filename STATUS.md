@@ -7889,3 +7889,5 @@ AI-12 · Reguły wlotów, STOP i rozpoznawanie zamkniętego cyklu przed rezerwac
 Dalej — `Get-Content game/Assets/_Project/Tests/PlayMode/TrafficFixture.cs` i próby krzyżówki.
 AI-12 · 6 przypadków PlayMode na TrafficFixture.Junction, ziarno 10312.
 Dalej — `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-12-s25` po kontroli PHONE_RUN.
+AI-12 · PlayMode Win64 6/6 PASS (10312), GIS 77/77. Pełna próba 605/683 PASS, 33 FAIL poza Traffic, 3 nierozstrzygnięte, 42 pominięte. Slot zwolniony.
+Dalej — `Get-Content artifacts/codex-traffic-12-s25/WYNIKI.md` i przegląd lidera.
