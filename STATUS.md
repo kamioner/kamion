@@ -7931,3 +7931,4 @@ Następny krok → Get-Content -Encoding UTF8 artifacts/codex-game-triage30-s25/
 114-099 • build_region offline OK, Z 166,34 m, 4 węzły / 3 krawędzie / 0 budynków. Dalej & $wg -B tools/worldgen/roads/build_world.py --region podlaskie-114-099 --check-route
 114-099 • W–E oraz E–W po 3 węzły, 6 kamer. Dalej po Acquire heavy & $wg -B tools/worldgen/roads/build_world.py --region podlaskie-114-099 --context --refresh-restrictions
 114-099 • build_world i export OK, 1150 punktów, generated tylko w stagingu. Dalej & $wg -B tools/worldgen/qa_report.py --region podlaskie-114-099
+114-099 • pytest 77/77, 0 kolizji, brak powierzchni 0,745 m poza W. qa_report dla 0 budynków wymaga height_m=null. Dalej Get-FileHash artifacts/st/Data/raw/derived/podlaskie-114-099/heightmap_2049.r16
