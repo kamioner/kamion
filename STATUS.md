@@ -7870,3 +7870,6 @@ Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 
 B-707 | GIS 77/77. Po zwolnieniu PHONE_RUN i zajęciu slotu heavy uruchomić PlayMode.
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g27-skret-s25
+
+B-707 | PlayMode 4/4. Oba skręty 16/43, start 43/44/45, kontrola 1/2/3. Pełny zestaw 34 błędy poza kartą. Slot zwolniony.
+Następny krok — Get-Content artifacts/g27-skret-s25/WYNIKI.md
