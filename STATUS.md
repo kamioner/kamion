@@ -8008,3 +8008,7 @@ Następnie $rid='podlaskie-112-114'; & 'C:/Users/matma/Documents/Claude/kamion/s
 ### tile-podlaskie-112-114-s25
 Świat i eksport 1172 punktów, spójność dróg OK.
 Następnie $rid='podlaskie-112-114'; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/qa/route_obstacles.py --tiles podlaskie-112-114 --out C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-112-114-s25/route_obstacles.json
+
+### tile-podlaskie-112-114-s25
+ADR 0619, szew W i 256 produktów ze zweryfikowanym SHA. Odbiór Win64 oczekuje.
+Następnie $rid='podlaskie-112-114'; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/qa/edge_closures_check.py podlaskie-112-114
