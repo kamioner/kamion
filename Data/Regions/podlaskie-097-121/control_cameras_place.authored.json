@@ -1,0 +1,71 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0583, OSM podlaskie-261108, DK8. QA framing WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "p097121-south",
+      "pos_en": [
+        508.513,
+        -980.538
+      ],
+      "heading_deg": 194.99,
+      "eye_m": 1.6,
+      "surface": "top_road",
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK8 south"
+    },
+    {
+      "id": "p097121-bend",
+      "pos_en": [
+        597.793,
+        -575.547
+      ],
+      "heading_deg": 8.76,
+      "eye_m": 1.6,
+      "surface": "top_road",
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK8 bend"
+    },
+    {
+      "id": "p097121-link",
+      "pos_en": [
+        682.701,
+        390.558
+      ],
+      "heading_deg": 7.08,
+      "eye_m": 1.6,
+      "surface": "top_road",
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK8 link"
+    },
+    {
+      "id": "p097121-return",
+      "pos_en": [
+        701.036,
+        509.14
+      ],
+      "heading_deg": 189.69,
+      "eye_m": 1.6,
+      "surface": "top_road",
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK8 return"
+    },
+    {
+      "id": "p097121-north",
+      "pos_en": [
+        801.4,
+        980.077
+      ],
+      "heading_deg": 12.51,
+      "eye_m": 1.6,
+      "surface": "top_road",
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK8 north"
+    }
+  ]
+}
