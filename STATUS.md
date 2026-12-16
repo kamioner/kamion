@@ -7941,3 +7941,4 @@ Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game
 ## podlaskie-121-099 ADR 0581 • 16.12.2026
 WFS 6/6, staging prywatny 10 SHA OK. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-121-099
 GIS 4618,133 m, DK65 2132,035 m, 48 BDOT + 21 OSM, 5 punktów QA. Dalej po heavy: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-121-099 --check-route
+GIS 69 budynków, 6 krawędzi. Dalej po heavy: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-121-099 --context --refresh-restrictions
