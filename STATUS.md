@@ -7988,3 +7988,7 @@ Następny krok — `git diff --check a2ff3f385 HEAD`
 ## codex-game-triage31-s25 — odbiór
 11 kart, 43 rozłączne ścieżki po ograniczeniu B-904, GIS 77/77. Raport i dowody skopiowane do artifacts/codex-game-triage31-s25.
 Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
+
+## codex-traffic-18-s25 — AI-18
+Sprawdzono kartę 17 i D103. TrafficHorn odczytuje wejście gracza i odlicza pełne kroki bez zagrożenia osobno dla każdego kierowcy.
+Następny krok — git diff --check po dodaniu TrafficHornTests.
