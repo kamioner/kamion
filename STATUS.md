@@ -7941,3 +7941,5 @@ Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game
 tile-podlaskie-117-098-s25 ADR 0568 — Staging prywatny 12 SHA OK. Dalej wgpy.cmd tools/worldgen/ingest.py --region podlaskie-117-098
 
 tile-podlaskie-117-098-s25 ADR 0568 — Ingest wskazał indeks offline. Dalej wgpy.cmd tools/worldgen/build_region.py --region podlaskie-117-098 --offline-index
+
+tile-podlaskie-117-098-s25 ADR 0568 — Region 288 węzłów 306 krawędzi 928 budynków. Dalej Get-Content Data/Regions/podlaskie-117-098/terrain.json
