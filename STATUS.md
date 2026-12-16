@@ -7961,3 +7961,7 @@ Dalej — `pwsh scripts/unity-slot.ps1 -Status -Pool heavy`
 ### ADR 0571 · podlaskie-118-098
 Oba check-route OK, świat i eksport 1027 punktów. KRTG w dowodach.
 Dalej — `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/edge_closures_check.py podlaskie-118-098`
+
+### ADR 0571 · podlaskie-118-098
+GIS 0 kolizji, próbka poza E potwierdzona na GLB 119-098. Porównano 4 drogi W i E.
+Dalej — `pwsh scripts/unity-slot.ps1 -Status -Pool heavy`
