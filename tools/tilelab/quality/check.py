@@ -21,8 +21,9 @@ for edge in graph["edges"]:
     if flags&3==1:
         assert struct.unpack_from("<H",data,b)[0]<1200
         b+=2
-    lo=6 if flags&4 else 0
-    hi=6 if flags&8 else 0
+    trim=18 if flags&32 else 6
+    lo=trim if flags&4 else 0
+    hi=trim if flags&8 else 0
     size=8+6*struct.unpack_from("<H",data,b+6)[0]
     assert data[b+8:b+size]==base[a+8+lo:a+n-hi]
     a+=n;b+=size
@@ -41,8 +42,6 @@ for _ in range(read16()):
             b+=10
         rings.append(ring)
     assert Polygon(rings[0],rings[1:]).is_valid
-from io import BytesIO
-from PIL import Image
 for _ in range(read16()):
     assert read16()==2
     rings=[]
@@ -55,9 +54,7 @@ for _ in range(read16()):
     assert Polygon(rings[0],rings[1:]).is_valid
 n=struct.unpack_from("<I",data,b)[0]
 b+=4
-im=Image.open(BytesIO(data[b:b+n]))
-assert im.size==(1025,1025)
-im.verify()
+assert n==513**2
 b+=n
 nodes=[]
 for i in range(1024):

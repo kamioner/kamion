@@ -24,10 +24,15 @@ $sky=Get-Content "$render/Shaders/Sky.shader" -Raw
 $sky.Replace(' "RenderPipeline" = "UniversalPipeline"','').Replace('Assets/_Project/Rendering/Shaders/KamionAtmosphere.hlsl','KamionAtmosphere.hlsl').Replace('return half4(c, 1.0);','return half4(LinearToSRGB(saturate(c)), 1.0);') | Set-Content "$l/Assets/Sky.shader"
 $atmosphere=Get-Content "$render/Runtime/Sky/WorldAtmosphere.cs" -Raw
 ('using UnityEngine; namespace Game.Rendering {' + $atmosphere.Substring($atmosphere.IndexOf('    public static class CloudNoise'))) | Set-Content "$l/Assets/CloudNoise.cs"
+Copy-Item art-source/world/megascans/_generated/grass_surface/High/basecolor.png "$l/Assets/Grass.png"
+Copy-Item art-source/world/cc0/_raw/asphalt_04/asphalt_04_diff_2k.jpg "$l/Assets/Asphalt.jpg"
+Copy-Item art-source/world/cc0/_raw/gravel_floor_02/gravel_floor_02_diff_2k.jpg "$l/Assets/Gravel.jpg"
 $src=Get-Content "$r/TileProbe.cs" -Raw
 $code=$src.Substring(0,$src.IndexOf('            var host =')).Replace('using UnityEngine.Rendering.Universal;','')
 $code=$code.Replace('stage = "instances";','if (!detailed) yield break;
             stage = "instances";')
+$code=$code.Replace('white = profiles ?', 'if (detailed) shoulder.mainTexture=gravelMap;
+            white = profiles ?')
 $code+='            visible=set;
             Debug.Log($"KTL instances={matrices.Count} skipped={skipped}");
             yield return Pause();

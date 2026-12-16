@@ -1,3 +1,4 @@
+        public Texture2D asphalt,gravelMap;
         void Update(){if(Time.realtimeSinceStartup>100)Application.Quit(2);}
         Material Mat(Color c){
             var m=new Material(ground);m.color=c;m.SetFloat("_Glossiness",0);return m;
@@ -10,7 +11,13 @@
             var cam=new GameObject("Camera").AddComponent<Camera>();cam.clearFlags=CameraClearFlags.SolidColor;cam.farClipPlane=3500;
             var sun=new GameObject("Sun").AddComponent<Light>();sun.type=LightType.Directional;sun.transform.rotation=Quaternion.Euler(32,135,0);
             var fields=wall; road=Mat(new Color(.29f,.29f,.3f));wall=Mat(new Color(.79f,.75f,.63f));roof=Mat(new Color(.28f,.22f,.2f));ground=fields;
-            if (!baseline) { CheckIsland(); PrepareTrees(); }
+            if (!baseline)
+            {
+                road.mainTexture=asphalt;
+                road.color=Color.white*.59f; // WORKING_VALUE, gamma lab
+                CheckIsland();
+                PrepareTrees();
+            }
             yield return null;
             using var input=new BinaryReader(new MemoryStream(File.ReadAllBytes(Path.Combine(output,baseline?"knyszyn-w.ktl":"detail.ktl"))));
             input.ReadUInt32();total.Start();

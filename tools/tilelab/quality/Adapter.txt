@@ -70,7 +70,7 @@
             float peak=Mathf.Max(.001f,c.maxColorComponent);
             sun.color=(c/peak).gamma;
             // WORKING_VALUE: built-in gamma Lambert response, no URP tonemap.
-            sun.intensity=model.SunLightIntensity*peak*.32f;
+            sun.intensity=model.SunLightIntensity*peak*(clear ? .40f : .32f);
             RenderSettings.ambientMode=AmbientMode.Custom;
             RenderSettings.ambientProbe=model.AmbientProbe(preset.groundAlbedo,24,preset.ambientSkySaturation);
             model.GetShaderParameters(out var y,out var x,out var yc,out var e,out var zen,out var misc);

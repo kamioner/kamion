@@ -109,14 +109,14 @@ namespace TileLab
                 slice.Start();
                 stage = "parcel-mask";
                 int length = input.ReadInt32();
-                if (length<=0 || length>2000000) throw new InvalidDataException("Parcel size");
+                if (length!=513*513) throw new InvalidDataException("Parcel size");
                 var pixels = input.ReadBytes(length);
                 if (pixels.Length!=length) throw new EndOfStreamException();
                 if (ground.HasProperty("_Parcels"))
                 {
-                    parcels = new Texture2D(2,2,TextureFormat.RGBA32,false,true);
-                    if (!parcels.LoadImage(pixels,true) || parcels.width!=1025 || parcels.height!=1025)
-                        throw new InvalidDataException("Parcel texture");
+                    parcels = new Texture2D(513,513,TextureFormat.R8,false,true);
+                    parcels.LoadRawTextureData(pixels);
+                    parcels.Apply(false,true);
                     parcels.wrapMode=TextureWrapMode.Clamp;
                     ground=parcelGround=new Material(ground);
                     ground.SetTexture("_Parcels",parcels);

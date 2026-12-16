@@ -19,6 +19,9 @@ public static class Build
         AssetDatabase.CreateAsset(p.sky,"Assets/Sky.mat");
         p.foliage = new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/Vegetation.shader")) { enableInstancing=true };
         AssetDatabase.CreateAsset(p.foliage,"Assets/Foliage.mat");
+        p.wall.SetTexture("_Grass",AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Grass.png"));
+        p.asphalt=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Asphalt.jpg");
+        p.gravelMap=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Gravel.jpg");
         p.atlases = Directory.GetFiles("Assets","impostor_tree_*.png")
             .OrderBy(x=>x,StringComparer.Ordinal)
             .Select(x=>AssetDatabase.LoadAssetAtPath<Texture2D>(x.Replace('\\','/'))).ToArray();

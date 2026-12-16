@@ -7876,3 +7876,6 @@ Dalej Get-Content artifacts/codex-ktl-jakosc2-s25/editor.log -Tail 10
 
 Po obejrzeniu High zmiana ekspozycji, shader Sky i CloudNoise, wyspa 143,17 m² WORKING_VALUE, maska działek i odrzucanie komórek za kamerą. 1209354 B.
 Dalej pwsh tools/tilelab/quality/quality.ps1
+
+Po zmianie na R8 najdłuższy wycinek przypada na instances (14,567 ms). Ujęcie Above pokazało odwrócenie osi N i zapadnięty łącznik.
+Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-ktl-jakosc2-s25/island.py

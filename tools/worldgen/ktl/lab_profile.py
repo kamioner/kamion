@@ -4,7 +4,6 @@ Keep the camera tail, centre elevations and object records byte-identical.
 Only the visual grid gets the ditch depression. Never use for wheel contact.
 """
 import argparse
-import io
 import json
 from pathlib import Path
 import struct
@@ -66,6 +65,8 @@ def pack_junctions(arms):
     data = bytearray(struct.pack("<H", len(arms)))
     for node, strips in sorted(arms.items()):
         surface = union_all([set_precision(p, 1) for p, _ in strips], grid_size=1)
+        # WORKING_VALUE: soften only re-entrant corners between the approaches.
+        surface = set_precision(set_precision(surface, 0).buffer(320,quad_segs=5).buffer(-320,quad_segs=5).simplify(2),1)
         if surface.geom_type != "Polygon" or not surface.is_valid:
             raise ValueError(f"disconnected junction {node}")
         # Preserve the cut station heights. Interpolate new union vertices on
@@ -120,10 +121,8 @@ def parcel_texture(cover):
     # Sample the cover independently of coarse NMT triangles, preserving
     # common 2 m parcel edges in the distance. Linear data, no colour profile.
     blue = gaussian_filter(np.choose(cover >> 6, [100., 0., 255., 100.]), 1.4)
-    image = Image.fromarray(np.rint(blue).astype(np.uint8))
-    output = io.BytesIO()
-    image.save(output, format="PNG")
-    return output.getvalue()
+    # Raw R8 at 4 m: avoid synchronous PNG decode in the publication frame.
+    return np.rint(blue[::2, ::2]).astype(np.uint8).tobytes()
 
 
 def upgrade(source, graph, sources, detailed=False):
@@ -163,7 +162,10 @@ def upgrade(source, graph, sources, detailed=False):
             lines.append(LineString(xy))
             lo, hi = 0, count
             cm = points.astype(float) * [4, 4, 1]
-            for k, i, j, flag in (("from", 0, 1, 4), ("to", -1, -2, 8)):
+            trim = 3 if count >= 10 else 1
+            if trim == 3:
+                profile |= 32
+            for k, i, j, flag in (("from", 0, trim, 4), ("to", -1, -1-trim, 8)):
                 if degree[edge[k]] < 3 or count < 4:
                     continue
                 a, b = cm[i], cm[j]
@@ -172,15 +174,15 @@ def upgrade(source, graph, sources, detailed=False):
                     continue
                 normal = np.array([dz, -dx])*width/(2*np.hypot(dx, dz))
                 # Match the first remaining segment at the cut, including bends.
-                dx2, dz2 = cm[2*j-i, :2]-b[:2]
+                dx2, dz2 = cm[j+(1 if i==0 else -1), :2]-b[:2]
                 cut = normal if not (dx2 or dz2) else np.array([dz2, -dx2])*width/(2*np.hypot(dx2, dz2))
                 poly = Polygon([a[:2]-normal, b[:2]-cut, b[:2]+cut, a[:2]+normal])
                 arms[edge[k]].append((poly, (a, b)))
                 profile |= flag
                 if i == 0:
-                    lo += 1
+                    lo += trim
                 else:
-                    hi -= 1
+                    hi -= trim
             out.append(profile)
             if rural:
                 # The Knyszyn-w primary chain has consistent directed edges.
