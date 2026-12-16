@@ -7945,3 +7945,5 @@ podlaskie-122-099 ADR 0588 — prywatny staging 8 SHA zgodnych. Dalej «& C:/Use
 podlaskie-122-099 ADR 0588 — build_region offline OK. Dalej «& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-122-099 --check-route»
 
 podlaskie-122-099 ADR 0588 — DK65 oba kierunki OK i punkty QA. Dalej «pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-122-099-s25»
+
+podlaskie-122-099 ADR 0588 — rdzeń i eksport, far field zablokowany poza PRG. Dalej «& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-122-099»
