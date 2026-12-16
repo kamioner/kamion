@@ -8034,3 +8034,4 @@ Kontrola zakończona. 40 różnych ścieżek, 0 trafień w 108 dokumentach, GIS 
 Następny krok lidera — `git diff --stat 25e300746 codex-game-triage32-s25`.
 
 B-941 — makieta v1 i pomiar na bazie. Następnie po PHONE_RUN i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+B-941 — baza przeszła, 0 B na postojach, 41984 B + 24 B po wypłacie. Dodany ślad weryfikacji. Po PHONE_RUN i slocie heavy powtórzyć pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64

@@ -104,7 +104,9 @@ namespace Game.Tests.EditMode
                     Assert.AreEqual(point.tripId, drive.tripId);
                     string restored = Path.Combine(root, "restored.bin");
                     File.WriteAllBytes(restored, Convert.FromBase64String(data));
-                    Assert.AreEqual((Count - 1 + generation) * 10m, new DeliveryLedger(restored).Read().Balance);
+                    var balance = new DeliveryLedger(restored).Read().Balance;
+                    Assert.AreEqual((Count - 1 + generation) * 10m, balance);
+                    TestContext.WriteLine($"B941 generation={generation} integrity={integrity} PLN={balance}");
                 }
                 Verify(0);
                 Verify(1);
@@ -112,6 +114,7 @@ namespace Game.Tests.EditMode
                 Assert.IsFalse(TryRead("A", headers[1], h => copies[h.Generation][(int)h.Member],
                     out var rejected, out var tractor, out var ledger, out var mismatch));
                 Assert.AreEqual(Integrity.Mismatch, mismatch);
+                TestContext.WriteLine($"B941 damaged generation=1 integrity={mismatch}");
                 Assert.IsNull(rejected);
                 Assert.IsNull(tractor);
                 Assert.IsNull(ledger);
