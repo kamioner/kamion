@@ -7945,3 +7945,7 @@ Następnie pwsh C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-
 ## podlaskie-119-098
 12 wejść SHA zgodnych, odłączone junctiony. Prywatny projekt .stage/cache.
 Następnie Set-Location .stage/cache ; cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-119-098
+
+## podlaskie-119-098
+Ingest przyjął indeks offline (SystemExit 1 zgodnie z ingest.py).
+Następnie Set-Location .stage/cache ; cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-119-098 --offline-index
