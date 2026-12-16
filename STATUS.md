@@ -7943,3 +7943,5 @@ podlaskie-113-118 ADR 0592 — WFS 8/8, staging 12 SHA, prywatne katalogi. Dalej
 podlaskie-113-118 ADR 0592 — Region z indeksu offline. Dalej `wgpy.cmd audit.py`
 
 podlaskie-113-118 ADR 0592 — S19 obie jezdnie i punkty QA. Dalej `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-113-118 --context --refresh-restrictions`
+
+podlaskie-113-118 ADR 0592 — Eksport S19 i GIS 75 passed 2 skipped. Dalej `Get-Content artifacts/tile-podlaskie-113-118-s25/route_obstacles.json`
