@@ -7,6 +7,7 @@ namespace Game.Gameplay
         public decimal PaymentPln { get; }
         public decimal? FuelCostPln { get; }
         public decimal? ResultPln => PaymentPln - FuelCostPln;
+        public decimal? FuelShortfallPln => ResultPln is decimal result ? Math.Max(0m, -result) : (decimal?)null;
         public bool HasEstimate => FuelCostPln.HasValue;
 
         OfferMargin(decimal paymentPln, decimal? fuelCostPln)
