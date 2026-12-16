@@ -8065,3 +8065,6 @@ Następnie dla lidera: Get-Content artifacts/g34-b1011-s25/WYNIKI.md
 
 AI-23 — sprawdzono D103 i API. Brak AI-22 i AI-21, AI-20 obecna. Prywatne liczniki manewru i postoju wymagają późniejszego adaptera.
 Następny krok: dotnet new console -o artifacts/ai23 --no-restore
+
+AI-23 — wersjonowana sekcja, walidacja, filtrowanie tras, odbudowa indeksów i TrafficTick. Roslyn na kopii bez błędów przed dodaniem pustej puli awaryjnej.
+Następny krok: dotnet run --project artifacts/ai23
