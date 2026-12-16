@@ -7952,3 +7952,6 @@ Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie
 
 tile-podlaskie-115-098-s25 ADR i porównanie BDOT z ortofoto
 Dalej — Get-Content artifacts/tile-podlaskie-115-098-s25/check.log
+
+tile-podlaskie-115-098-s25 Kontrola obu kierunków DK65
+Dalej — wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-115-098 --context --refresh-restrictions
