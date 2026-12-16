@@ -7996,3 +7996,5 @@ B-905 dodano próbę EditMode dla dwóch profili, ponowienia paragonu i wypłaty
 Następny krok — `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g31-b905-s25`
 B-905 GIS 77/77. Raport przed i po 187 PLN, wymagane rozszerzenie zakresu.
 Następny krok po PHONE_RUN i zajęciu heavy — `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
+B-905 brak pełnego odbioru. Test klienta Passed, EditMode 2443 zaliczone, 189 pominiętych, 1 błąd TrailerAxleSyncTests. Raport dnia pomija 100 PLN.
+Następny krok lidera w worktree — `pwsh -File artifacts/g31-b905-s25/repro.ps1`
