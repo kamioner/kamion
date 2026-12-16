@@ -13,9 +13,9 @@ namespace Game.Gameplay.Traffic
             public readonly long Key;
             // Orientation along the shared road, independent of each tile's edge ordering.
             public readonly bool Forward;
-            public readonly bool Ready;
+            public readonly Func<bool> Ready;
 
-            public Endpoint(RouteGraph tile, TrafficConnector.Port port, long key, bool forward, bool ready)
+            public Endpoint(RouteGraph tile, TrafficConnector.Port port, long key, bool forward, Func<bool> ready)
             {
                 Tile = tile;
                 Port = port;
@@ -56,6 +56,8 @@ namespace Game.Gameplay.Traffic
                 throw new ArgumentOutOfRangeException(nameof(rearOffset));
             if (!(agent.S >= 0) || double.IsInfinity(agent.S))
                 throw new ArgumentOutOfRangeException(nameof(agent));
+            if (start.Tile == null || start.Port.Directed < 0 || start.Port.Directed >= start.Tile.DirectedCount)
+                throw new ArgumentException(nameof(start));
             Current = start;
             Local = agent;
             lastS = agent.S;
@@ -64,7 +66,7 @@ namespace Game.Gameplay.Traffic
 
         // Publish the local position even on ordinary steps. Supply all candidate entries,
         // including unloaded neighbours, so readiness cannot resolve an ambiguous pair.
-        public bool Step(TrafficTick.Agent agent, bool sourceReady, ReadOnlySpan<Endpoint> entries)
+        public bool Step(TrafficTick.Agent agent, ReadOnlySpan<Endpoint> entries)
         {
             if (agent.Id != Local.Id || !(agent.S >= lastS) || double.IsInfinity(agent.S))
                 throw new ArgumentException(nameof(agent));
@@ -73,9 +75,7 @@ namespace Game.Gameplay.Traffic
             double s = agent.S - entry;
             if (s >= rearOffset) Tail = null;
             bool crossed = false;
-            if (!Tail.HasValue && sourceReady && Current.Tile != null &&
-                Current.Port.Directed >= 0 && Current.Port.Directed < Current.Tile.DirectedCount &&
-                s >= Current.Length && TryPair(entries, out var next))
+            if (!Tail.HasValue && s >= Current.Length && Current.Ready?.Invoke() == true && TryPair(entries, out var next))
             {
                 entry += Current.Length;
                 s = agent.S - entry;
@@ -100,7 +100,8 @@ namespace Game.Gameplay.Traffic
                 if (next.Tile != null) return false;
                 next = candidate;
             }
-            return next.Ready;
+            return next.Ready?.Invoke() == true;
         }
     }
 }
+
