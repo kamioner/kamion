@@ -7952,3 +7952,5 @@ tile-podlaskie-082-100-s25 — 3 kamery i kontrole, E–N po DK64. Check wymaga 
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-082-100-s25
 tile-podlaskie-082-100-s25 — obie trasy OK po 3 węzły, world OK, eksport 776 punktów. Prywatne generated w stagingu.
 Następny krok w stagingu: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-082-100 --out C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-082-100-s25/artifacts/tile-podlaskie-082-100-s25/route_obstacles.json
+tile-podlaskie-082-100-s25 — 64+64 GLB, przeszkody 0, trzy próbki poza bbox. E z 181 bez uwag. ADR 0569.
+Następny krok: Get-FileHash artifacts/tile-podlaskie-082-100-s25/cache/Data/Regions/podlaskie-082-100/generated/world_manifest.json
