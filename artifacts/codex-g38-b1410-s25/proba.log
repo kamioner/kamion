@@ -1,0 +1,4 @@
+WORKING_VALUE capacity, before, after, request (l), price (PLN/l) = (60, 30, 50, 20, 5)
+FuelQuote (l, PLN) = (20, 100) -> (10, 50)
+FuelOrderRevision (delta l, delta PLN, changed) = (-10, -50, True)
+PASS: full, tie, fractional PLN, zero price, zero request, missing price, invalid inputs, unchanged input
