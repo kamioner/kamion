@@ -7932,3 +7932,5 @@ tile-podlaskie-112-100-s25 — ADR 0558, prywatny staging 12 SHA OK. Dalej `& 'C
 tile-podlaskie-112-100-s25 — build_region offline OK, NMT 2025. Dalej `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-112-100 --check-route`
 
 tile-podlaskie-112-100-s25 — DK65 oba kierunki po 8 węzłów, 7 kamer. Dalej `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-112-100-s25`
+
+tile-podlaskie-112-100-s25 — świat High Low i eksport 1081 punktów. Dalej `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-112-100`
