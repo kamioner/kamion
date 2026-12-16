@@ -7824,3 +7824,7 @@ Następnie po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner
 
 B-621 · Obejrzano 2 PNG przed zmianą, DrivingLab High clear i overcast. Przywrócono QualitySettings.
 Następnie: git diff --check
+
+B-621 · Test PlayMode porównuje maski 25 punktów na 97 pozycjach, brak oka i pełne zasłonięcie.
+Następnie po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g25-znak-s25
+Po zajęciu: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
