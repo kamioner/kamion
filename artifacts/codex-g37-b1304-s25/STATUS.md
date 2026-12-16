@@ -5,3 +5,7 @@ Następnie po dodaniu CompanyLossRun i asercji uruchom `dotnet run --project art
 ## 2. Obliczenia
 CompanyLossRun i próba .NET przeszły 8 przypadków wraz z kontrolą kolejności i referencji. Wynik główny 2 dni, 6 PLN, Zero.
 Po dodaniu NUnit sprawdź `git diff --cached --check`.
+
+## 3. Odbiór offline
+Dodano 8 testów NUnit, potwierdzono zgodność wejść i unikalność GUID. GIS 77/77 PASS. Raport w WYNIKI.md.
+Następnie lider w zbiorczym odbiorze fali po zajęciu slotu uruchamia `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
