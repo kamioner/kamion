@@ -7891,3 +7891,6 @@ Następnie: Get-Content tools/tilelab/quality/Build.txt
 
 D104 r3. Wszystkie 50 nazw dodatkowych prototypów znalezione w GLB. Adapter diagnostyczny używa LOD1 lub siatki bazowej i barw zastępczych.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/tilelab/quality/check.py artifacts/codex-ktl-jakosc3-s25
+
+D104 r3. Maska BDOT 897² R8 i ścianki wyspy. Kafel 1 940 119 B, zapas 59 881 B.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/tilelab/quality/check.py artifacts/codex-ktl-jakosc3-s25/verify

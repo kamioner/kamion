@@ -36,12 +36,13 @@ namespace TileLab
             return null;
         }
 
-        Material shoulder, white, parcelGround;
+        Material shoulder, white, parcelGround, curb;
         Texture2D parcels;
 
         void OnDestroy()
         {
             if (shoulder != null) Destroy(shoulder);
+            if (curb != null) Destroy(curb);
             if (white != null) Destroy(white);
             if (parcelGround != null) Destroy(parcelGround);
             if (parcels != null) Destroy(parcels);
@@ -102,7 +103,17 @@ namespace TileLab
                     if (Due) { yield return Pause(); slice.Start(); }
                 }
                 int islands = input.ReadUInt16();
-                for (int i=0; i<islands; i++) paint.Junction(input);
+                if (islands>0)
+                {
+                    curb = Detail(new Color(.56f,.54f,.50f)); // WORKING_VALUE
+                    var rim = new Geometry();
+                    for (int i=0; i<islands; i++)
+                    {
+                        rim.Junction(input,true);
+                        if (Due) { yield return Pause(); slice.Start(); }
+                    }
+                    Submit(queue,rim,curb,false);
+                }
                 int dashes = input.ReadUInt16();
                 for (int i=0; i<dashes; i++) paint.Junction(input);
                 Debug.Log($"KTL junctions={junctions} islands={islands} dashParts={dashes}");
@@ -111,12 +122,13 @@ namespace TileLab
                 slice.Start();
                 stage = "parcel-mask";
                 int length = input.ReadInt32();
-                if (length!=513*513) throw new InvalidDataException("Parcel size");
+                int size = length==897*897 ? 897 : 513;
+                if (length!=size*size) throw new InvalidDataException("Parcel size");
                 var pixels = input.ReadBytes(length);
                 if (pixels.Length!=length) throw new EndOfStreamException();
                 if (ground.HasProperty("_Parcels"))
                 {
-                    parcels = new Texture2D(513,513,TextureFormat.R8,false,true);
+                    parcels = new Texture2D(size,size,TextureFormat.R8,false,true);
                     parcels.LoadRawTextureData(pixels);
                     parcels.Apply(false,true);
                     parcels.wrapMode=TextureWrapMode.Clamp;
