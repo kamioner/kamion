@@ -7958,3 +7958,6 @@ Dalej — wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typ
 
 ## tile-podlaskie-097-121-s25 · Budżety 75 zaliczonych, 2 pominięte
 Dalej — Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-121-s25/route_obstacles.json
+
+## tile-podlaskie-097-121-s25 · ADR 0583 i kontrola południowego szwu
+Dalej — Get-FileHash C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-121-s25/inputs.sha256
