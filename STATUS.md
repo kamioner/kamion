@@ -8006,3 +8006,5 @@ Karta 238. Brak cache prep4 pod przekazaną ścieżką, 8 rastrów do odtworzeni
 Następnie `pwsh artifacts/tile-podlaskie-081-085-s25/stage.ps1`
 ADR 0624 • SHA i rozmiary 12/12 zgodne, stage.log, kopia prywatna.
 Dalej w stage: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-081-085 --offline-index
+0624 • build_region offline OK 35,02 s po uzupełnieniu Overrides, NMT 2025.
+Dalej w stage: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd ../audit.py
