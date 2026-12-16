@@ -1,0 +1,17 @@
+WORKING_VALUE | emptyKm=0 price=1 PLN/l consumption=100 l/100km (E=null)
+A km=4 payment=10 fuel=4 result=6 PLN
+B km=4 payment=9 fuel=4 result=5 PLN
+C km=5 payment=13 fuel=5 result=8 PLN
+D km=4 payment=10 fuel=4 result=6 PLN
+E km=4 payment=20 fuel=null result=null PLN
+Unpriced=[E]
+A -> []
+B -> [A,D]
+C -> []
+D -> []
+Unpriced=[]
+X -> [Z,Y]
+Z -> [Y]
+Y -> []
+Unpriced=[]
+PASS
