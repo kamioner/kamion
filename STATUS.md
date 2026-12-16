@@ -8006,3 +8006,6 @@ Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd'
 
 podlaskie-103-080 • WFS 8/8, prywatny cache237, CheckOnly 12/12. Staging zablokowany progiem 40 GiB.
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-103-080-s25/audit.py'
+
+podlaskie-103-080 • DW684 2612,928 m, kandydat W–E, 5 punktów QA i 8 kamer, puste overrides. 77 testów OK. Bez zatwierdzenia grafu.
+Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-103-080 -CacheRoot ./artifacts/cache237 -DetachDerived
