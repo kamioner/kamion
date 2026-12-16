@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <UseSharedCompilation>false</UseSharedCompilation>
+  </PropertyGroup>
+  <ItemGroup>
+    <Source Include="../../../game/Assets/_Project/Gameplay/CashReconciliation.cs;../../../game/Assets/_Project/Gameplay/CompanyDaySeries.cs" />
+  </ItemGroup>
+  <Target Name="CopyGameplay" BeforeTargets="CoreCompile">
+    <Copy SourceFiles="@(Source)" DestinationFolder="$(IntermediateOutputPath)">
+      <Output TaskParameter="CopiedFiles" ItemName="Compile" />
+    </Copy>
+  </Target>
+</Project>
