@@ -7868,3 +7868,5 @@ B-709 · Dodano dwie próby i rejestrację CSV dla gracza oraz trzech aut.
 Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 B-709 · Budżety GIS 77/77. PHONE_RUN wolny przed kolejką.
 Następny krok — `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g27-wjazd-s25` i pod slotem `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64`
+B-709 · PlayMode Win64 2/2 B-709, minimum 2 m, reakcje 0,84 / 2,04 / 3,38 s. Pełny przebieg 33 błędy poza B-709, 3 nierozstrzygnięte. Slot zwolniony.
+Następny krok lidera — `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\g27-wjazd-s25\other-tests.txt`
