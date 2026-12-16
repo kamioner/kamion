@@ -19,4 +19,20 @@ static void Check(double empty, double loaded, double unknown, double? lower, do
     Console.WriteLine($"IN {empty},{loaded},{unknown} | EmptyMileage {m.EmptyKm},{m.LoadedKm},{m.UnresolvedKm}");
     if ((m.EmptyKm, m.LoadedKm, m.UnresolvedKm) != (empty, loaded, unknown))
         throw new Exception("Mileage mismatch");
+    var result = EmptyShareBounds.Calculate(m);
+    if (result?.LowerPercent != lower || result?.UpperPercent != upper)
+        throw new Exception("Bounds mismatch");
+    if ((m.EmptyKm, m.LoadedKm, m.UnresolvedKm) != (empty, loaded, unknown))
+        throw new Exception("Mileage changed");
+    Console.WriteLine(result.HasValue
+        ? $"PASS {result.Value.LowerPercent}%..{result.Value.UpperPercent}%"
+        : "PASS null");
+    if (!result.HasValue)
+    {
+        var rollback = new EmptyMileage();
+        rollback.Record(2, false);
+        rollback.Record(0, true);
+        if (EmptyShareBounds.Calculate(rollback).HasValue) throw new Exception("Rollback");
+        Console.WriteLine("PASS rollback 2 -> 0: null");
+    }
 }
