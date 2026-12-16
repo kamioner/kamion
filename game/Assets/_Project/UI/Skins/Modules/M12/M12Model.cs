@@ -21,9 +21,16 @@ namespace Game.UI.Skins.M12
         static string Money(decimal? value) => value.HasValue
             ? value.Value.ToString("N2", Polish) + " PLN" : "—";
 
+        static string ReceiptResult(decimal? value)
+        {
+            // Long totals can wrap between thousands, keeping the final group with PLN.
+            if (value is > -1000m and < 1000m || !value.HasValue) return Money(value);
+            return value.Value.ToString("N2", Polish).Replace('\u00a0', ' ').Replace('\u202f', ' ') + "\u00a0PLN";
+        }
+
         public static M12Model Receipt(decimal? payment, decimal? cost) => new("kwit")
         {
-            First = Money(payment), Second = Money(cost), Result = Money(payment - cost)
+            First = Money(payment), Second = Money(cost), Result = ReceiptResult(payment - cost)
         };
 
         public static M12Model Feedback(string notes, int? payments) => new("ocena-klienta")

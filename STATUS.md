@@ -7921,3 +7921,6 @@ Dalej: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 G24–27 — EditMode końcowy 2421 PASS, 0 FAIL, 161 pominiętych
 Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+G24–27 — PlayMode 651 PASS, 1 FAIL B627 (98 px w obu skórkach), B-008, 41 pominiętych. M12 zawija długi wynik.
+Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Wave25B627Tests
