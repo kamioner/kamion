@@ -7867,3 +7867,5 @@ D105 i zakres sprawdzone. GIS 77/77.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g27-nazwy-s25
 B-721 · Boot High przed, clear i overcast. Slot zwolniony.
 Dalej: git status --short
+B-721 · Próba dwóch skórek i szerokości, kontrola fokusu, TSV oraz PNG.
+Dalej pod slotem heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
