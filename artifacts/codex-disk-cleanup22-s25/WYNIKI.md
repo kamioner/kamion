@@ -99,3 +99,6 @@ Rozmiary logiczne w bajtach bez dowiązań. Library zawiera się w worktree. Bra
 - 1493598960 C codex-traffic-18-s25
 - 604640495 C codex-g30-b820-s25
 - 580964730 C agent-a1e9a7a0a869fb425
+
+## Usunięte przez rmwt po DryRun i sprawdzeniu is-ancestor main
+Kopie nieśledzonych plików .meta po kontroli SHA256 w podkatalogu meta raportu centralnego.
