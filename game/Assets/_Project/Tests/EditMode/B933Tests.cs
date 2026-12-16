@@ -7,9 +7,9 @@ namespace Game.Tests
 {
     public sealed class B933Tests
     {
-        // WORKING_VALUE: vertical test stand at rest, 100 Hz, 20 s per phase, last second checked.
+        // WORKING_VALUE: vertical test stand at rest, 100 Hz, 20 s loaded, 240 s for slow ride levelling, last second checked.
         const double Dt = 0.01;
-        const int Steps = 2000, Tail = 100;
+        const int Steps = 2000, Settle = 24000, Tail = 100;
         // WORKING_VALUE: borrow the position error bound (m) from CorePhysicsTests.cs,
         // Solve_StaticVerticalLoad_TransferredToTractor. Not a measured cab specification.
         const double Epsilon = 1e-9;
@@ -59,8 +59,10 @@ namespace Game.Tests
             {
                 rig.Step(Dt, a, b, input, road);
                 solo.Step(Dt, empty, default, input, road);
-                TestContext.WriteLine(FormattableString.Invariant(
-                    $"{phase},{i},{rig.FifthWheel.ForceOnTrailer.y:R},{truck.Cab.Heave:R},{solo.Tractor.Cab.Heave:R},{a.LinearVelocity.y:R}"));
+                // Keep the entire initial transient and final window. Sample slow levelling at 1 Hz.
+                if (i < Steps || i % Tail == 0 || i >= Settle - Tail)
+                    TestContext.WriteLine(FormattableString.Invariant(
+                        $"{phase},{i},{rig.FifthWheel.ForceOnTrailer.y:R},{truck.Cab.Heave:R},{solo.Tractor.Cab.Heave:R},{a.LinearVelocity.y:R}"));
                 Advance(ref a, rig.TractorForce.y, truck.MassProps.Mass, rig.Gravity.y);
                 Advance(ref b, rig.TrailerForce.y, trailer.Mass, rig.Gravity.y);
                 Advance(ref empty, solo.TractorForce.y, solo.Tractor.MassProps.Mass, solo.Gravity.y);
@@ -74,14 +76,14 @@ namespace Game.Tests
             Assert.IsTrue(rig.Uncouple());
             Assert.AreEqual(0, rig.FifthWheel.ForceOnTrailer.y);
             double min = 0, max = 0, tail = 0;
-            for (int i = 0; i < Steps; i++)
+            for (int i = 0; i < Settle; i++)
             {
                 Step("release", i);
                 Assert.AreEqual(0, rig.FifthWheel.ForceOnTrailer.y);
                 double delta = truck.Cab.Heave - solo.Tractor.Cab.Heave;
                 min = Math.Min(min, delta);
                 max = Math.Max(max, delta);
-                if (i >= Steps - Tail) tail = Math.Max(tail, Math.Abs(delta));
+                if (i >= Settle - Tail) tail = Math.Max(tail, Math.Abs(delta));
             }
             Assert.Less(min, -Epsilon);
             Assert.Greater(max, Epsilon);

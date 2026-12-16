@@ -8038,3 +8038,6 @@ Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g32-
 
 B-933 | przed.xml: 94 160,66 N do 0, po 20 s rama nadal -1,11 mm/s, blad 3,90e-7 m. Takze TrailerAxleSyncTests.
 Dalej: Import-Csv artifacts/g32-b933-s25/przed.csv | Select-Object -Last 100
+
+B-933 | Okno powrotu 240 s WORKING_VALUE, zachowany prog 1e-9 m i krok 0,01 s.
+Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g32-b933-s25
