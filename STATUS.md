@@ -7949,3 +7949,7 @@ Dalej — & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' t
 ## podlaskie-097-078 ADR 0591
 build_region offline OK, pin NMT 2025.
 Dalej — Get-Content Data/Regions/podlaskie-097-078/roads.graph.json -First 20
+
+## podlaskie-097-078 ADR 0591
+DK66 2072,9 m W-E i E-W, 10 t/os, kamery i QA.
+Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-097-078-s25
