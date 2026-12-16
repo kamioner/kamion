@@ -7978,3 +7978,5 @@ S28 • Raport i 15 kart skopiowane do artifacts lidera, zgodność SHA-256. Tes
 Następnie → Get-ChildItem artifacts/codex-game-backlog28-s25/zadania/*.md
 
 tile-podlaskie-123-100-s25 ADR 0597, prywatny staging 12 SHA OK. Dalej wgpy.cmd tools/worldgen/ingest.py --region podlaskie-123-100
+
+tile-podlaskie-123-100-s25 ingest wskazał offline, build_region OK. Dalej Get-Content Data/Regions/podlaskie-123-100/region.yaml
