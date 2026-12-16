@@ -7878,3 +7878,5 @@ Baza d5ae0a9a7. Sprawdzono P1 Maczki, D102/103/105, zakres UI-01–18 i stan kla
 Następny krok — porównać zakresy poleceniem `rg '^\| B-' docs/owner/BACKLOG-S2[12].md --glob '*.md'` (w PowerShell użyj Get-ChildItem docs/owner/BACKLOG-S2[12].md | Select-String '^\| B-').
 S27 · 46 pozycji B-801–846, porównanie z 253 ID S21 i 45 ID S22. Do fali 18 wybrano pierwsze 15.
 Następny krok — `Get-Content docs/owner/BACKLOG-S27.md | Select-String '^\| B-8' | Select-Object -First 15` i przygotowanie kart.
+S27 · przygotowano 15 kart B-801–815 w formacie fali 13. Następny krok
+`cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
