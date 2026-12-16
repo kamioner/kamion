@@ -7949,3 +7949,6 @@ Dalej — Get-Content Data/Regions/podlaskie-097-121/roads.graph.json
 
 ## tile-podlaskie-097-121-s25 · DK8 w obie strony, pięć kamer i punkty QA
 Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-097-121-s25
+
+## tile-podlaskie-097-121-s25 · Świat z kontekstem i ograniczeniami
+Dalej — wgpy.cmd scripts/export-route.py --region podlaskie-097-121
