@@ -7940,3 +7940,6 @@ Lider: git diff 428a939c4..codex-g30-b812-s25 -- game/Assets/_Project/Audio game
 
 ## podlaskie-120-099 ADR 0578 — staging 12 SHA OK, NMT 2025
 Następnie `wgpy.cmd tools/worldgen/ingest.py --region podlaskie-120-099`
+
+## podlaskie-120-099 ADR 0578 — region offline OK
+Następnie `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-120-099 --check-route`
