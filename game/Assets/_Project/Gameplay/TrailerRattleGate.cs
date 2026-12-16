@@ -52,6 +52,42 @@ namespace Game.Gameplay
             out float gain,
             out float pitch)
         {
+            return StepWithLongitudinalLoad(dt, simTime, coupled, speedKmh, bodyVertAccelMs2,
+                maxWheelCompRateMs, signedPeakCompRateMs, kingpinLoadN, 0f, trailerMassKg,
+                roughSurfaceWeight, sinceCoupled, random, out kind, out gain, out pitch);
+        }
+
+        // WORKING_VALUE: signed tractor reaction along local Z, in newtons.
+        const float LongitudinalThresholdN = 5000f;
+        int m_LoadSide;
+
+        bool ReversedLoad(float loadN)
+        {
+            // Coasting retains the last loaded side. First contact only arms the gate.
+            int side = loadN >= LongitudinalThresholdN ? 1 : loadN <= -LongitudinalThresholdN ? -1 : 0;
+            if (side == 0) return false;
+            bool reversed = m_LoadSide != 0 && side != m_LoadSide;
+            m_LoadSide = side;
+            return reversed;
+        }
+
+        internal bool StepWithLongitudinalLoad(
+            float dt,
+            double simTime,
+            bool coupled,
+            float speedKmh,
+            float bodyVertAccelMs2,
+            float maxWheelCompRateMs,
+            float signedPeakCompRateMs,
+            float kingpinLoadN, float longitudinalLoadN,
+            float trailerMassKg,
+            float roughSurfaceWeight,
+            double sinceCoupled,
+            System.Random random,
+            out TrailerRattleKind kind,
+            out float gain,
+            out float pitch)
+        {
             kind = TrailerRattleKind.ChainA;
             gain = 0f;
             pitch = 1f;
@@ -59,6 +95,7 @@ namespace Game.Gameplay
             {
                 m_Energy = 0f;
                 m_Cooldown = 0f;
+                m_LoadSide = 0;
                 m_HasSim = false;
                 m_LastVerticalExcitation = 0f;
                 return false;
@@ -66,11 +103,13 @@ namespace Game.Gameplay
 
             if (simTime < m_LastSimTime)
             {
+                m_LoadSide = 0;
                 m_HasSim = false;
                 m_LastVerticalExcitation = 0f;
             }
-            if (simTime > m_LastSimTime)
+            if (!m_HasSim || simTime > m_LastSimTime)
             {
+                if (ReversedLoad(longitudinalLoadN)) kind = TrailerRattleKind.Kingpin;
                 float simDt = Mathf.Max((float)(simTime - m_LastSimTime), 1e-4f);
                 if (m_HasSim)
                 {
@@ -100,6 +139,12 @@ namespace Game.Gameplay
 
             m_Energy = LayerMath.ExponentialStep(m_Energy, stimulus, dt, 0.03f, ExcitationDecayTau);
             m_Cooldown = Math.Max(0f, m_Cooldown - dt);
+            // A reversal wins even during a chain/tarp cooldown and consumes no random draw.
+            if (kind == TrailerRattleKind.Kingpin)
+            {
+                gain = 1f;
+                return true;
+            }
             if (m_Energy < 0.08f || m_Cooldown > 0f) return false;
 
             float rate = 2.0f + 11.0f * m_Energy;

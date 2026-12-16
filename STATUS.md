@@ -7991,3 +7991,6 @@ Następny krok lidera — `git diff --stat a2ff3f385 codex-game-triage31-s25`
 
 B-912 baza 14bedd13a, makieta WORKING_VALUE 15 próbek Z, 0 impulsów Kingpin. HornRattleTests nie podaje Z.
 Następny krok po dodaniu histerezy — `pwsh artifacts/g31-b912-s25/probe.ps1`
+
+B-912 odczyt Z i histereza ±5000 N WORKING_VALUE, ślad 0 → 3 Kingpin (5, 12, 14), bez zmian solvera.
+Następny krok — `Get-Content game/Assets/_Project/Tests/EditMode/HornRattleTests.cs` i test regresji.
