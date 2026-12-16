@@ -8055,3 +8055,5 @@ Następnie lider otwiera indeks poleceniem `Get-Content artifacts/codex-game-tri
 
 B-1025 | Baza c2c25c0f3 zgodna z 8d1d2d65b dla trzech źródeł. 6/12 prób Compare zwraca null bez przyczyny.
 Następnie po dodaniu modelu i testów: Copy-Item game/Assets/_Project/Gameplay/QuoteAvailability.cs artifacts/g34-b1025-s25/proba
+B-1025 | QuoteAvailability i NUnit gotowe. 12/12 prób .NET, 6/6 przyczyn braku, 6/6 zgodnych porównań.
+Następnie: git diff --check c2c25c0f3 HEAD
