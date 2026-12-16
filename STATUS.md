@@ -7983,3 +7983,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' arti
 
 podlaskie-103-076 • WFS i SHA 12/12 OK. Odpięto derived, staging w artifacts/tile-podlaskie-103-076-s25/cache, pin 2025.
 Dalej w stagingu: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-103-076
+
+podlaskie-103-076 • ingest wskazał offline-index. Po skopiowaniu Overrides build_region OK, 17 węzłów, 15 krawędzi, 371 budynków. DK66 8 t/oś.
+Dalej: Get-Content Data/Regions/podlaskie-103-076/roads.graph.json
