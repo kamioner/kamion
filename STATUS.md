@@ -8091,3 +8091,4 @@ codex-odbior-g34-g35-s25 po-overcast Win64 exit 0. Dalej: Get-ChildItem artifact
 codex-odbior-g34-g35-s25 EditMode Win64 exit 0. Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 codex-odbior-g34-g35-s25 PlayMode Win64 exit 1. Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 codex-odbior-g34-g35-s25 GIS exit 0. Dalej: Get-ChildItem artifacts/codex-odbior-g34-g35-s25/*.xml
+codex-odbior-g34-g35-s25 34/34 PASS, GIS 77 PASS. PlayMode 694 PASS, 0 FAIL, WorldC UNVERIFIED. Raport artifacts/codex-odbior-g34-g35-s25/WYNIKI.md. Po imporcie i blokadach: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
