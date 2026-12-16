@@ -8035,3 +8035,6 @@ Następny krok lidera — `git diff --stat 25e300746 codex-game-triage32-s25`.
 
 AI-20 | Pula ciał i kontrola widoczności, zależności 06/19 obecne.
 Następnie: Get-Content game/Assets/_Project/Tests/PlayMode/TrafficBodyTests.cs
+
+AI-20 | Test prostej i lustra, seed 120. AABB z macierzy rotacji.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-traffic-20-s25

@@ -72,13 +72,12 @@ namespace Game.Gameplay.Traffic
 
         bool Hidden(Vector3 centre, Quaternion rotation)
         {
-            var box = new Bounds(centre, Vector3.zero);
-            box.Encapsulate(centre + rotation * (size / 2));
-            box.Encapsulate(centre + rotation * new Vector3(-size.x, size.y, size.z) / 2);
-            box.extents = new Vector3(
-                Mathf.Max(box.max.x - centre.x, centre.x - box.min.x),
-                size.y / 2, Mathf.Max(box.max.z - centre.z, centre.z - box.min.z));
-            box.center = centre;
+            var matrix = Matrix4x4.Rotate(rotation);
+            var extent = Vector3.zero;
+            for (int i = 0; i < 3; ++i)
+                for (int j = 0; j < 3; ++j)
+                    extent[i] += Mathf.Abs(matrix[i, j]) * size[j];
+            var box = new Bounds(centre, extent);
             foreach (var view in views)
             {
                 if (!view) return false;
