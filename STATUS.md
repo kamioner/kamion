@@ -8000,3 +8000,6 @@ Dalej: Get-Content Data/Regions/podlaskie-104-075/roads.graph.json -First 20
 
 ## podlaskie-104-075 • ADR 0614 • DK66 od S do N i cztery punkty QA
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-075-s25
+
+## podlaskie-104-075 • ADR 0614 • Dodano prywatnemu generatorowi dostęp do polityki LoD
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-075-s25
