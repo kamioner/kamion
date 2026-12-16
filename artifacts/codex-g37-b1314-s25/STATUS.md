@@ -1,0 +1,2 @@
+B-1314. HEAD a2b6e13f4 zawiera a0ccf72ae. Przeczytano zasady, D102–107 i S32. Pięć prób OfferMargin zapisano w przed.log.
+Następnie po dodaniu rankingu uruchomić `dotnet run --project artifacts/codex-g37-b1314-s25/proba`.
