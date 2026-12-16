@@ -8038,3 +8038,6 @@ Dalej po PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner g32-
 
 B-903 | Baza 5/5, GIS 77/77. Rozszerzony katalog rozróżnia brak Low/r2 przy obecnym Low/r1 i High/r2. Runtime bez zmian.
 Dalej po PHONE_RUN i heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-903 | 5/5 → 5/5, zgodne 28 wpisów liczników. EditMode 2471 PASS, 189 pominiętych, 1 FAIL TrailerAxleSyncTests.cs:225. Dowody artifacts/codex-g32-b903-s25/WYNIKI.md.
+Lider po PHONE_RUN i heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.TrailerAxleSyncTests
