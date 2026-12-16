@@ -7861,3 +7861,7 @@ Po 12 kartach fali 26 wybrano 13 z pozostałych 18 tematów S26. Karty w artifac
 Następny krok — `Get-ChildItem artifacts/codex-game-triage27-s25/zadania/*.md | Select-String '^- ' | Group-Object Line | Where-Object Count -gt 1`
 Zweryfikowano 29 odwołań i 40 rozłącznych ścieżek zapisu. Kolejność oraz 5 pozostałych tematów w WYNIKI.md.
 Następny krok lidera — `Get-Content artifacts/codex-game-triage27-s25/zadania/skret.md`
+
+### B-720 · g27-fokus-s25
+Sprawdzono bazę da186130a, D105 i zakres izolowanego modułu. PHONE_RUN wolny przy kontroli.
+Następnie po uzyskaniu slotu heavy `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -Tier High -BuildTarget Win64 -Cameras cab-driver -Width 960 -Height 540 -Lighting clear -OutputDir artifacts/g27-fokus-s25/przed-clear`
