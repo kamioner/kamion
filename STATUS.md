@@ -8372,3 +8372,6 @@ Dalej: Get-Content artifacts/tile-podlaskie-060-090-s25/reverse.log
 
 tile-podlaskie-060-090-s25 — ADR 0865, zgodne SHA NMT na N i S, odbiór playera otwarty
 Dalej: Get-Content artifacts/tile-podlaskie-060-090-s25/WYNIKI.md
+
+tile-podlaskie-060-090-s25 — Raport WYNIKI i dowody skopiowane, oczekuje na kartę 478 i Win64
+Dalej: Get-Content artifacts/tile-podlaskie-060-090-s25/WYNIKI.md
