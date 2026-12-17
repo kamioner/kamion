@@ -8275,3 +8275,6 @@ Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.c
 
 tile-podlaskie-087-145-s25 — QA GIS 0 kolizji, próbka 1147 poza W o 0,911 m
 Następnie Get-Content artifacts/tile-podlaskie-087-145-s25/locate.log
+
+tile-podlaskie-087-145-s25 — ADR 0734 i raport, odbiór playera oczekuje
+Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-087-145,podlaskie-086-145 --json artifacts/tile-podlaskie-087-145-s25/w.json --md artifacts/tile-podlaskie-087-145-s25/w.md
