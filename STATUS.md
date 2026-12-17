@@ -8157,3 +8157,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/PickupRow.cs
 
 B-2308 · 5 testów NUnit, 15 przypadków. Walidacja miejsc w jednym przebiegu.
 Następny krok: dotnet run --project artifacts/codex-g47-b2308-s25/proba
+
+B-2308 · .NET 15/15 PASS, GIS 77/77. Raport artifacts/codex-g47-b2308-s25/WYNIKI.md. Unity UNVERIFIED (D107).
+Następny krok lidera przed zbiorczym EditMode: git diff --stat codex-g47-b2308-s25~3 codex-g47-b2308-s25
