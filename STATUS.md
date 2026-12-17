@@ -8251,3 +8251,6 @@ B-3307 · Dodano 8 przypadków NUnit EditMode i drugie unikalne GUID. Utworzono 
 Dalej: Copy-Item game/Assets/_Project/Gameplay/{CargoFit,LibrarySealScan}.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g57-b3307-s25/proba (bash: cp)
 B-3307 · .NET 30/30, zamiana plomb 2 niezgodności, budżety 77/77. Raport artifacts/codex-g57-b3307-s25/WYNIKI.md. Unity UNVERIFIED do odbioru fali.
 Odtworzenie próby z kopiowaniem źródeł: pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g57-b3307-s25/check.ps1
+
+### tile-podlaskie-089-147-s25 — 1
+Karta 352 obecna. CheckOnly exit 1, brak cache prep5. OSM SHA zgodne. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
