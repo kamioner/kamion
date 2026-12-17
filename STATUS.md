@@ -8268,3 +8268,5 @@ tile-podlaskie-089-148-s25 · S61 S-W i punkty QA
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-089-148-s25
 tile-podlaskie-089-148-s25 · check-route OK
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-089-148 --context --refresh-restrictions
+tile-podlaskie-089-148-s25 · build_world OK
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-089-148
