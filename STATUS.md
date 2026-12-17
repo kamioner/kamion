@@ -8257,3 +8257,6 @@ Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.c
 
 tile-podlaskie-087-145-s25 — WFS 4+4 godła, OSM SHA zgodny, S61 4588,546 m. Trwa odzyskiwanie wejść.
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+tile-podlaskie-087-145-s25 — 77 passed w 148,57 s. Ponowienie niepełnych transferów.
+Następnie pwsh scripts/stage-podlasie.ps1 -Region podlaskie-087-145 -CacheRoot artifacts/tile-podlaskie-087-145-s25/cache -CheckOnly
