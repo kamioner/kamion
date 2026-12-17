@@ -8286,3 +8286,4 @@ B-3509 | GIS 77/77 PASS, kopie SHA256 zgodne, artifacts/codex-g59-b3509-s25/WYNI
 ### tile-podlaskie-083-081-s25 — kontrola wejść
 Karta 387 i 182c8836bd obecne. CheckOnly prep5 exit 1, brak cache. derived nadal współdzielone, bez zapisów. Następnie pwsh scripts/stage-podlasie.ps1 -Region podlaskie-083-081 -CacheRoot ./artifacts/tile-podlaskie-083-081-s25/cache -CheckOnly
 12/12 SHA zgodne w prywatnym cache (GUGiK i lokalne kopie). CheckOnly i DetachDerived exit 0 z fizycznej ścieżki Git. Prywatne derived, brak generated. Dalej wgpy.cmd tools/worldgen/build_region.py --region podlaskie-083-081 --offline-index
+Ingest wskazał zaakceptowany indeks, build_region offline exit 0. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-083-081 --check-route
