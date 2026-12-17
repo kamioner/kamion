@@ -8255,3 +8255,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tool
 
 podlaskie-086-143 build_region offline 113,28 s, 89 węzłów, 82 krawędzie, 137 budynków.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-086-143-s25
+
+podlaskie-086-143 DK8 S-W check-route 0, 7 węzłów, kamery i punkty QA.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-086-143-s25
