@@ -8317,3 +8317,7 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-06
 ### podlaskie-064-102
 build_world i export OK 1286 punktów, KRTG w dowodach
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/edge_closures_check.py podlaskie-064-102
+
+### podlaskie-064-102
+ADR 0833, QA E 9 dróg bez FAIL, 75 testów OK 2 pominięte
+Dalej: Get-Content artifacts/tile-podlaskie-064-102-s25/WYNIKI.md
