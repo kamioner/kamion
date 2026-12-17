@@ -8255,3 +8255,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 
 podlaskie-087-140 — build_region offline 80 węzłów 87 krawędzi 130 budynków
 Dalej: Get-Content Data/Regions/podlaskie-087-140/region.yaml
+
+podlaskie-087-140 — DK8 E-N check-route exit 0 i trzy punkty QA
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' artifacts/tile-podlaskie-087-140-s25/audit.py
