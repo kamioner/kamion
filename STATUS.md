@@ -8287,3 +8287,6 @@ B-3509 | GIS 77/77 PASS, kopie SHA256 zgodne, artifacts/codex-g59-b3509-s25/WYNI
 ### 399 · podlaskie-073-101 · ADR 0785
 Rejestr obecny. CheckOnly exit 1, brak cache prep5. Junction derived pozostaje współdzielony, bez zapisów.
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+399 · Odtworzono prywatny cache z manifestów WFS i przypiętych kopii. CheckOnly i DetachDerived exit 0, 12/12 SHA. Użyto fizycznej ścieżki tego samego worktree.
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-073-101 --offline-index
