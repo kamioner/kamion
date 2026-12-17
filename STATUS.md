@@ -8283,3 +8283,6 @@ Dalej dla lidera po integracji fali w slocie heavy: pwsh scripts/test.ps1 -Platf
 ## B-3614
 Model liczy sumę w metrach i pierwszy niedobór w kolejności trasy. Przed zmianą brak modelu i testów.
 Następnie przygotować próbę i testy. `dotnet new console -o artifacts/codex-g60-b3614-s25/proba --no-restore`
+
+B-3614 NUnit 22 przypadki. Kopia .NET SDK 10.0.404 przeszła 88 asercji bez ostrzeżeń.
+Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
