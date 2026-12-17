@@ -8301,3 +8301,5 @@ Karta 422 obecna. CheckOnly 1, brak cache prep5, derived nadal współdzielony. 
 0808: --check-route 0 (36), overlay.png i audit.log. Dalej po Acquire: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-107-068 --context --refresh-restrictions
 
 0808: świat i eksport OK, testy 75/2, slot zwolniony. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-107-068,podlaskie-107-069
+
+0808: QA GIS i N zaliczone, ADR, WYNIKI.md. Oczekuje Win64 po uzgodnieniu. Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-107-068-s25\WYNIKI.md'
