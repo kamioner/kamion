@@ -8154,3 +8154,6 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2115-s25/proba
 
 B-2314 — sprawdzono D102–107, S42 i zgodność CargoFit z d3589a9100. SDK 10.0.404.
 Następnie po dodaniu modelu: git diff --check
+
+B-2314 — model rozdziela 3 listy ID, pomija inne postoje i nie sumuje odczytów.
+Następnie: dotnet run --project artifacts/codex-g47-b2314-s25/proba
