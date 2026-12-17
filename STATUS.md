@@ -8166,3 +8166,6 @@ Następnie: dotnet build artifacts/codex-g50-b2613-s25/proba -p:OutputType=Libra
 
 B-2613: Kompilacja bez błędów i ostrzeżeń, 35/35 asercji .NET, 4 testy NUnit przygotowane (Unity UNVERIFIED).
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-2613: 77/77 budżetów, raport i logi w artifacts/codex-g50-b2613-s25. Lider uruchamia B2613Tests zbiorczo zgodnie z D107.
+Powtórzenie offline: dotnet run --project artifacts/codex-g50-b2613-s25/proba
