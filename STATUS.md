@@ -8234,3 +8234,7 @@ Następnie: Get-Content Data/Regions/podlaskie-096-132/roads.graph.json
 ### podlaskie-096-132 — DK8 N-S check-route 0, kamery i punkty QA
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-132-s25
 
+
+### podlaskie-096-132 — Świat i eksport 1128 punktów, reverse 0
+Następnie: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-096-132
+
