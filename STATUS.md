@@ -8213,3 +8213,6 @@ Następny krok — C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 ## podlaskie-066-096 — GIS i przeszkody OK, manifest far field
 Następny krok — C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 tools/worldgen/qa/seams.py --tiles podlaskie-066-096,podlaskie-066-097
+
+## podlaskie-066-096 — ADR 0672, 8 przebiegów bez kolizji, 11 próbek poza bbox
+Następny krok — C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-065-096,podlaskie-066-096,podlaskie-066-097
