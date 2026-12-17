@@ -8142,3 +8142,7 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-2101 — 28/28 asercji SDK, 77/77 pytest. Raport i próba skopiowane. Unity UNVERIFIED do odbioru D107.
 Następnie (lider): dotnet run --project artifacts/codex-g45-b2101-s25/proba
+
+## codex-podlasie-produkty6-s25 — inwentaryzacja
+Brak worktree tile-podlaskie i scalonych gałęzi kafli. Brak cache Unity w zakończonych zadaniach z exit=0. Dowody w artifacts/codex-podlasie-produkty6-s25.
+Następnie: git worktree list --porcelain
