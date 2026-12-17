@@ -8267,3 +8267,6 @@ tile-podlaskie-089-149-s25 – ADR 0740, pomiar OSM S–N i S–E. Dalej: pwsh s
 
 ## tile-podlaskie-088-078-s25 — Karta 379 potwierdzona, CheckOnly prep5 kod 1, brak cache
 Następnie `pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-078 -CacheRoot ./artifacts/tile-podlaskie-088-078-s25/cache -CheckOnly`
+
+## tile-podlaskie-088-078-s25 — Prywatny staging 12/12 SHA po wznowieniu NMT i BDOT
+Następnie `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-088-078 --offline-index`
