@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>9</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <SourceCopy Include="../../../game/Assets/_Project/Gameplay/CargoFit.cs;../../../game/Assets/_Project/Gameplay/ChillLotHistory.cs" />
+  </ItemGroup>
+  <Target Name="CopyGameplay" BeforeTargets="CoreCompile">
+    <Copy SourceFiles="@(SourceCopy)" DestinationFolder="obj/copy" />
+    <ItemGroup><Compile Include="obj/copy/*.cs" /></ItemGroup>
+  </Target>
+</Project>
