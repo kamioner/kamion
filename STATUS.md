@@ -8222,3 +8222,7 @@ ADR 0684: BDOT10k 321 centroidów, 327 obrysów. Oczekuje na cache prep5 od lide
 ### podlaskie-096-132 — Karta 309 obecna, brak cache prep5, CheckOnly 1, derived nadal wspólny
 Następnie: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 
+
+### podlaskie-096-132 — Staging prywatny 12 SHA zgodnych, CheckOnly i DetachDerived 0
+Następnie: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-096-132 --offline-index
+
