@@ -8156,3 +8156,5 @@ B-2309 | Sprawdzono D102–107 i BACKLOG-S42. CargoFit identyczny z d3589a9100, 
 Następnie po dodaniu modelu: git diff --cached --check
 B-2309 | Model sumuje palety po ID ordinal i czas jednego wózka. Wynik błędu bez częściowych sum.
 Następnie: dotnet run --project artifacts/codex-g47-b2309-s25/proba
+B-2309 | Próba .NET przeszła, WORKING_VALUE 3 kursy / 13 min. Dodano 5 testów EditMode (D107, nieuruchomione).
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
