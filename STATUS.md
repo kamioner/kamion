@@ -8301,3 +8301,5 @@ WFS potwierdził 4 NMT i 3 orto. Prywatny cache z URL manifestów + OSM. CheckOn
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-108-064
 Ingest exit 1 wskazał zatwierdzony indeks offline. build_region --offline-index exit 0, 9 węzłów, 7 krawędzi i 2 budynki, pin 2024 zachowany.
 Następnie: Get-Content Data/Regions/podlaskie-108-064/roads.graph.json
+DK66 maxaxleload=8 wg PBF, brak potwierdzenia dla zestawu. Oba --check-route exit 0 po 5 węzłów. Orto i BDOT potwierdzają cerkiew oraz dom letniskowy.
+Następnie pod slotem heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-108-064 --context --refresh-restrictions
