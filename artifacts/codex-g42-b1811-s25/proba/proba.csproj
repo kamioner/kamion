@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <UseAppHost>false</UseAppHost>
+    <UseSharedCompilation>false</UseSharedCompilation>
+  </PropertyGroup>
+  <ItemGroup>
+    <Source Include="../../../game/Assets/_Project/Gameplay/CargoFit.cs" />
+    <Source Include="../../../game/Assets/_Project/Gameplay/BulkRouteCap.cs" Condition="Exists('../../../game/Assets/_Project/Gameplay/BulkRouteCap.cs')" />
+  </ItemGroup>
+  <Target Name="Snapshot" BeforeTargets="CoreCompile">
+    <Copy SourceFiles="@(Source)" DestinationFolder="$(IntermediateOutputPath)copy" />
+    <ItemGroup>
+      <Compile Include="$(IntermediateOutputPath)copy/*.cs" />
+    </ItemGroup>
+  </Target>
+</Project>

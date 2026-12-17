@@ -1,0 +1,27 @@
+WORKING_VALUE kg: tara 10000, ladunek 6000, odcinki ID/limit/zmiana
+(A, 16000, 0)
+(B, 12000, -4000)
+(b, 14000, 3000)
+(C, 16000, 2000)
+null: Unknown
+None: Incompatible
+LooseBulk: Compatible
+PASS Unknown peak=
+PASS Incompatible peak=
+index=2 id=b limit=14000 excess=1000
+PASS Exceeded peak=17000
+PASS WithinLimits peak=16000
+PASS WithinLimits peak=12000
+PASS InvalidInput peak=
+PASS InvalidInput peak=
+PASS InvalidInput peak=
+PASS InvalidInput peak=
+PASS InvalidInput peak=
+PASS InvalidInput peak=
+PASS InvalidInput peak=
+PASS InvalidInput peak=
+PASS InvalidInput peak=
+PASS InvalidInput peak=
+PASS WithinLimits peak=9223372036854775807
+PASS Unknown peak=
+PASS Incompatible peak=
