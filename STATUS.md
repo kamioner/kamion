@@ -8207,3 +8207,4 @@ B-3002 · GIS 77 passed. Raport i logi w artifacts/codex-g54-b3002-s25. Unity UN
 Powtórzenie offline: dotnet run --project artifacts/codex-g54-b3002-s25/proba
 
 tile-podlaskie-105-074-s25 | coverage 293 OK, prep5 CheckOnly exit 1, brak katalogu cache. Junction bez zmian. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+tile-podlaskie-105-074-s25 | 77 passed w 145,44 s. OSM SHA zgodne. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-105-074-s25\szwy.py
