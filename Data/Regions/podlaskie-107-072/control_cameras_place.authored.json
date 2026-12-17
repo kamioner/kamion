@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0675, kamery WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dk66-s",
+      "pos_en": [
+        -493.328,
+        -997.574
+      ],
+      "heading_deg": 151.75,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK66 s"
+    },
+    {
+      "id": "dk66-w",
+      "pos_en": [
+        -1009.64,
+        -35.304
+      ],
+      "heading_deg": 331.4,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK66 w"
+    },
+    {
+      "id": "dk66-junction",
+      "pos_en": [
+        -801.005,
+        -425.005
+      ],
+      "heading_deg": 331.75,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK66 junction"
+    },
+    {
+      "id": "dk66-west-turn",
+      "pos_en": [
+        -951.627,
+        -142.671
+      ],
+      "heading_deg": 332.01,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK66 west-turn"
+    }
+  ]
+}

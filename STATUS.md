@@ -8218,3 +8218,7 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C
 ## tile-podlaskie-107-072-s25
 Region offline exit 0 z prywatnym schematem, pin 2025 zachowany.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-107-072 --check-route
+
+## tile-podlaskie-107-072-s25
+DK66 S-W i W-S check-route OK, maxaxleload 8 t. Obejrzano gis.png.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-107-072-s25
