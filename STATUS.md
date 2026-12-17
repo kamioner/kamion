@@ -8334,3 +8334,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/PotatoLotSample.cs
 
 B-3904: 18 przypadków NUnit EditMode, w tym 3 werdykty CargoFit.
 Następny krok: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g63-b3904-s25\proba
+
+B-3904: .NET 18/18, GIS 77/77, raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g63-b3904-s25\WYNIKI.md. Unity UNVERIFIED (D107).
+Następny krok lidera przy odbiorze fali po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
