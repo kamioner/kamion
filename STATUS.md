@@ -8293,3 +8293,5 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m p
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-096-070
 build_region --offline-index --output-root artifacts/tile-podlaskie-096-070-s25/private exit 0. Graf 19/20, budynki 303, kotwica Z 161,03 m. Ingest exit 1 zgodnie z blokadą indeksu offline.
 Dalej: Get-Content Data/Regions/podlaskie-096-070/roads.graph.json -Raw | ConvertFrom-Json
+Punkty QA i końce DK19 na szwach N/S. Prywatna kopia narzędzi po poprawieniu rozpakowania tar.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-070-s25
