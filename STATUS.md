@@ -8216,3 +8216,5 @@ tile-podlaskie-067-094-s25 — build_region offline exit 0. 38 węzłów, 38 kra
 Dalej: Get-Content Data/Regions/podlaskie-067-094/roads.graph.json
 tile-podlaskie-067-094-s25 — --check-route NS i SN exit 0 po 10 węzłów, zapis SN. Orto 2024 obejrzane.
 Dalej po zajęciu heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-067-094 --context --refresh-restrictions
+tile-podlaskie-067-094-s25 — world 781,83 s i export 0, 1088 punktów. KRTG przeniesiony do dowodów.
+Dalej: Get-Content Data/Regions/podlaskie-067-094/generated/roads_qa.json
