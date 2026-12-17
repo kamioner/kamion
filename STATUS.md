@@ -8184,3 +8184,6 @@ Lider po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps1 -Platform Edit
 
 B-2901 — model wyboru, kontrola CargoFit i remis ordinal. BACKLOG-S48 nie znaleziono.
 Następnie po dodaniu prób uruchom `dotnet run --project artifacts/codex-g53-b2901-s25/proba`.
+
+B-2901 — 4 testy NUnit przygotowane, próba .NET 7/7 PASS.
+Następnie `Get-Content artifacts/codex-g53-b2901-s25/proba.log` i raport.
