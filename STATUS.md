@@ -8354,3 +8354,5 @@ Rejestr prep5 w HEAD, coverage 4+4. CheckOnly exit 1, brak cache prep5. OSM SHA 
 Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-092-154 -CacheRoot $cache -CheckOnly
 OSM 261108: S61 354,729 m, bez łącznic. Lokalna trasa próbna W–E, 6 kamer i 7 kontroli. Testy 77/77. Brak cache nadal blokuje graf.
 Następny krok po udostępnieniu cache: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-092-154 -CacheRoot $cache -CheckOnly
+ADR 0901 i WYNIKI.md gotowe. Brak 12/12 plików GUGiK, lista w inputs.csv. Lider przywraca cache prep5. Odbiór GIS i Win64 oczekuje.
+Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-092-154 -CacheRoot $cache -CheckOnly
