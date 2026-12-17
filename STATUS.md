@@ -8285,3 +8285,6 @@ Dalej: dotnet new console -o artifacts/codex-g60-b3612-s25/proba --no-restore
 
 B-3612 — 6 przypadków NUnit i kopia modelu z CargoFit do próby SDK.
 Dalej: dotnet run --project artifacts/codex-g60-b3612-s25/proba
+
+B-3612 — offline 68/68 asercji, 77/77 GIS. Raport artifacts/codex-g60-b3612-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode
