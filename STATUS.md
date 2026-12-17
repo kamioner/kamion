@@ -8151,3 +8151,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-2115 — 77/77 pytest, 29/29 SDK, raport WYNIKI.md. Unity UNVERIFIED (D107).
 Następnie (lider): dotnet run --project artifacts/codex-g45-b2115-s25/proba
+
+B-2501 — QuarrySource wybiera po sumie dwóch odcinków w long, rozróżnia pięć wyników. BACKLOG-S44.md niedostępny.
+Następny krok po przygotowaniu prób: dotnet run --project artifacts/codex-g49-b2501-s25/proba
