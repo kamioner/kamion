@@ -8248,3 +8248,5 @@ B-3311 | Model z 5 wynikami, kolejność wydań i odbiorów, kontrola zakresu i 
 Dalej po przygotowaniu próby: dotnet run --project artifacts/codex-g57-b3311-s25/proba
 B-3311 | 8 przypadków NUnit, odpowiednik .NET 25/25 PASS. Unity UNVERIFIED.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-3311 | GIS 77/77 PASS, NUnit skompilowany bez błędów i ostrzeżeń. Raport artifacts/codex-g57-b3311-s25/WYNIKI.md.
+Dalej dla lidera przy zbiorczym odbiorze D107: pwsh scripts/test.ps1 -Platform EditMode
