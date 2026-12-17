@@ -6,3 +6,6 @@ Dalej: dotnet run --project artifacts/codex-g44-b2015-s25/proba
 
 3. Cztery wskazane zestawy GIS przez wgpy.cmd, 77 passed.
 Dalej: Get-Content artifacts/codex-g44-b2015-s25/po.log
+
+4. Napisano 7 metod NUnit bez uruchamiania. Próba .NET PASS także dla permutacji i wadliwych danych.
+Dalej: git diff --check b887c95397 HEAD

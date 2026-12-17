@@ -26,9 +26,22 @@ foreach (var c in cases)
         return new Gate.Entry(fields[0], Enum.Parse<Gate.Outcome>(fields[1]), fields[2]);
     }).ToArray();
     var result = Gate.Check(c.declared, plan, rows);
+    if (string.Join(",", plan) != c.plan || rows[0].Id != c.rows.Split('/')[0])
+        throw new Exception("Input changed");
+    Array.Reverse(rows);
+    if (!result.Blockers.SequenceEqual(Gate.Check(c.declared, plan, rows).Blockers))
+        throw new Exception("Order");
     var actual = string.Join(",", result.Blockers.Select(b => $"{b.Id}:{b.Code}"));
     Console.WriteLine($"  {result.Fit} CanSign={result.CanSign} [{actual}]");
     if (result.Fit != c.expected || actual != c.blockers ||
         result.CanSign != (c.expected == Verdict.Compatible && c.blockers == ""))
         throw new Exception($"Expected {c.expected} [{c.blockers}]");
 }
+var malformed = Gate.Check(Feature.Pallets, new[] { " ", "A" }, new[] { default(Gate.Entry) });
+var absent = Gate.Check(Feature.Pallets, null, null);
+if (malformed.CanSign || absent.CanSign ||
+    !malformed.Blockers.Select(b => b.Code).SequenceEqual(new[] { Gate.Issue.InvalidResultId,
+        Gate.Issue.InvalidOutcome, Gate.Issue.InvalidPlanId, Gate.Issue.NoResult }) ||
+    !absent.Blockers.Select(b => b.Code).SequenceEqual(new[] { Gate.Issue.EmptyPlan, Gate.Issue.MissingResults }))
+    throw new Exception("Invalid input");
+Console.WriteLine("PASS: malformed IDs, default entry and null lists");

@@ -12,3 +12,4 @@ Pallets [] [X/Missing/] => Compatible
   Compatible CanSign=False [:EmptyPlan,X:UnexpectedId,X:MissingReason]
 Pallets [a,A,A] [A/Accepted/,A/Accepted/,a/99/,x/Accepted/] => Compatible
   Compatible CanSign=False [A:DuplicatePlanId,A:MultipleResults,a:InvalidOutcome,a:NoResult,x:UnexpectedId]
+PASS: malformed IDs, default entry and null lists
