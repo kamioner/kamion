@@ -8284,3 +8284,4 @@ B-3509 | Model pomiaru i kontrola nakładania. Dalej po dodaniu prób: dotnet ru
 B-3509 | 7 przypadków EditMode, 31/31 asercji offline PASS. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-3509 | GIS 77/77 PASS, kopie SHA256 zgodne, artifacts/codex-g59-b3509-s25/WYNIKI.md. Unity UNVERIFIED. Lider po zajęciu slotu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 tile-podlaskie-081-083-s25 — Rejestr 394 OK, brak cache prep5, CheckOnly exit 1. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-081-083 -CacheRoot $cache -CheckOnly
+tile-podlaskie-081-083-s25 — 8 SHA OK, prywatny staging na fizycznej ścieżce D. Dalej: cmd /c $py tools/worldgen/ingest.py --region podlaskie-081-083
