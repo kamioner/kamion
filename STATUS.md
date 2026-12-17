@@ -8204,3 +8204,5 @@ B-3011 · Model BikeReturnBay z pierwszeństwem serwisu i brakami grup. Dalej: d
 B-3011 · Dodano 12 testów EditMode i próbę offline. Dalej: dotnet run --project artifacts/codex-g54-b3011-s25/proba
 
 B-3011 · .NET PASS 12. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-3011 · GIS 77/77, raport WYNIKI.md gotowy. Lider przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode
