@@ -8206,3 +8206,5 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 [podlaskie-063-099] build_region offline OK. Dalej: $rid='podlaskie-063-099'; Get-Content Data/Regions/podlaskie-063-099/roads.graph.json
 
 [podlaskie-063-099] QA E-S check-route OK 4 wezly. Dalej: $rid='podlaskie-063-099'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-063-099-s25
+
+[podlaskie-063-099] world OK, export -1073740022. Dalej: $rid='podlaskie-063-099'; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-063-099

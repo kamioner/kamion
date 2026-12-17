@@ -1,0 +1,235 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0059",
+   "look_at": [
+    954.113,
+    -837.777,
+    108.729
+   ],
+   "note": "driver eye 2.5 m, control route s = 59 m of 352 m (Poznańska)",
+   "pos": [
+    988.37,
+    -788.492,
+    110.227
+   ],
+   "route_s_m": 58.618,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0176",
+   "look_at": [
+    884.003,
+    -931.737,
+    108.706
+   ],
+   "note": "driver eye 2.5 m, control route s = 176 m of 352 m (Poznańska)",
+   "pos": [
+    918.829,
+    -882.851,
+    109.773
+   ],
+   "route_s_m": 175.853,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0293",
+   "look_at": [
+    813.94,
+    -1024.0,
+    109.483
+   ],
+   "note": "driver eye 2.5 m, control route s = 293 m of 352 m (Poznańska)",
+   "pos": [
+    848.238,
+    -976.44,
+    110.275
+   ],
+   "route_s_m": 293.089,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_01_above",
+   "look_at": [
+    -169.096,
+    -143.704,
+    125.755
+   ],
+   "note": "roundabout from ~40 m: Rondo Kapitana Antoniego Kozłowskiego ps. „Biały”",
+   "pos": [
+    -99.096,
+    -63.704,
+    167.755
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_02_above",
+   "look_at": [
+    8.929,
+    -812.906,
+    117.39
+   ],
+   "note": "roundabout from ~40 m: Rondo Podpułkownika Stanisława Żochowskiego",
+   "pos": [
+    78.929,
+    -732.906,
+    159.39
+   ],
+   "type": "persp"
+  },
+  {
+   "clearance": {
+    "unresolved": "tile"
+   },
+   "fov_deg": 55.0,
+   "id": "roundabout_03_above",
+   "look_at": [
+    -90.949,
+    1008.202,
+    109.181
+   ],
+   "note": "roundabout from ~40 m: Rondo Podpułkownika Wacława Nestorowicza ps. \"Kalina\"",
+   "pos": [
+    -20.949,
+    1088.202,
+    151.181
+   ],
+   "type": "persp"
+  },
+  {
+   "clearance": {
+    "unresolved": "tile"
+   },
+   "fov_deg": 55.0,
+   "id": "roundabout_04_above",
+   "look_at": [
+    1013.996,
+    182.683,
+    106.059
+   ],
+   "note": "roundabout from ~40 m: Rondo Świętego Brunona z Kwerfurtu",
+   "pos": [
+    1083.996,
+    262.683,
+    148.059
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "east_in",
+   "look_at": [
+    954.434,
+    -829.801,
+    105.978
+   ],
+   "note": "place camera: Wjazd E",
+   "pos": [
+    1016.0,
+    -751.0,
+    109.47
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "south_in",
+   "look_at": [
+    881.182,
+    -935.136,
+    106.338
+   ],
+   "note": "place camera: Wjazd S",
+   "pos": [
+    821.0,
+    -1015.0,
+    109.83
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 257.306,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    -389.008,
+    115.153
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -987.47,
+    -378.54,
+    114.881
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    167.913,
+    108.184
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    1011.638,
+    173.216,
+    108.119
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    148.729,
+    -1023.0,
+    115.381
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    122.457,
+    -996.551,
+    115.537
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    -122.072,
+    1023.0,
+    110.496
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -110.637,
+    1015.923,
+    110.821
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-063-099",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
