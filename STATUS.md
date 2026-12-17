@@ -8208,3 +8208,6 @@ Dalej: $ cmd /c $wg -m pytest -q tests/gis/test_budget_0221.py
 
 podlaskie-089-058 — Cztery zestawy testów GIS zielone
 Dalej: $ cmd /c $wg tools/worldgen/qa/route_obstacles.py --tiles podlaskie-089-058
+
+podlaskie-089-058 — Produkty świata, manifest i trasa, Nav w dowodach
+Dalej: $ cmd /c $wg tools/worldgen/qa/edge_closures_check.py podlaskie-089-058
