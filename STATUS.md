@@ -8177,3 +8177,5 @@ Lider po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps1 -Platform Edit
 
 B-2815 — model NurseryInvoice, 6 stanów, jedno zaokrąglenie sumy. Bez księgowania.
 Następny krok po dodaniu prób: dotnet run --project artifacts/codex-g52-b2815-s25/proba
+B-2815 — 14/14 prób .NET OK, dodano 14 testów NUnit do odbioru D107.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
