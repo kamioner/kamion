@@ -8211,3 +8211,6 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-092-134 -CacheRoot
 
 0689 · prywatny staging 12/12 SHA OK, CheckOnly i DetachDerived kod 0 pod ścieżką Git E:/kamion-wt/tile-podlaskie-092-134-s25.
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-092-134 --offline-index
+
+0689 · ingest kod 1 (accepted offline index), build_region offline kod 0 w 68,89 s, 16 węzłów, 12 krawędzi, 76 budynków.
+Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-092-134 --check-route
