@@ -8247,3 +8247,4 @@ tile-podlaskie-061-109-s25 Odtworzono prywatny staging z URL manifestów, CheckO
 tile-podlaskie-061-109-s25 build_region offline OK. Następnie Get-Content Data/Regions/podlaskie-061-109/region.yaml
 tile-podlaskie-061-109-s25 Punkty QA i końce DK63 z grafu. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-061-109-s25
 tile-podlaskie-061-109-s25 Świat i eksport, obie trasy OK. Następnie C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-061-109 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-061-109-s25/route_obstacles.json
+tile-podlaskie-061-109-s25 GIS 75 OK 2 pominięte, 0 kolizji, 1 no-surface. Następnie Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-061-109-s25/route_obstacles.json
