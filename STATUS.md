@@ -8257,3 +8257,6 @@ Dalej `Get-Content Data/Regions/podlaskie-062-108/roads.graph.json`
 
 ## 0716 Trasa kontrolna DK63 S-W i kamery szwów
 Dalej `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-062-108 --context --refresh-restrictions`
+
+## 0716 Świat wygenerowany w izolacji
+Dalej `wgpy.cmd scripts/export-route.py --region podlaskie-062-108`
