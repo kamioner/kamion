@@ -8154,3 +8154,5 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2115-s25/proba
 
 B-2503 • Sprawdzono D102–107 i CargoFit. BACKLOG-S44.md niedostępny.
 Następny krok — `Get-Content game/Assets/_Project/Gameplay/CargoFit.cs` i implementacja decyzji.
+B-2503 • Model z kierunkową tabelą i walidacją powtórzeń. Brak wpisu daje NoDecision.
+Następny krok — `dotnet run --project artifacts/codex-g49-b2503-s25/proba` po przygotowaniu prób.
