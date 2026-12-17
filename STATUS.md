@@ -8199,3 +8199,6 @@ Następnie `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-078-
 
 ## tile-podlaskie-078-086-s25 — DK66 punkty i QA obu kierunków
 Następnie `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-078-086 --context --refresh-restrictions`
+
+## tile-podlaskie-078-086-s25 — build_world i eksport DK66
+Następnie `wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-078-086`
