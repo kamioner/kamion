@@ -8265,3 +8265,4 @@ Następny krok lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifa
 ADR 0744 | podlaskie-096-139 | CheckOnly rc=1, cache prep5 niedostępny, SHA 4/12 OK, brak 298042144 B. Junctiony bez zmian.
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 0744 | 77/77 testów OK w 101,84 s. Następnie: Get-Content Data/SourceManifests/podlaskie-096-139.gugik-availability.json
+0744 | WFS 8/8, staging prywatny 12/12 SHA OK, derived i generated lokalne. Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-096-139 --offline-index
