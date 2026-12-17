@@ -8327,3 +8327,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m p
 
 tile-podlaskie-069-117-s25 • pytest 75 zaliczonych, 2 pominięte
 Dalej: Get-Content Data/Regions/podlaskie-069-117/generated/road_consistency_qa.json
+
+tile-podlaskie-069-117-s25 • ADR 0828, QA obu kierunków bez kolizji, po jednej próbce poza bbox, odbiór oczekuje
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/seams.py --tiles 'podlaskie-069-117,podlaskie-069-116' --json 'artifacts/tile-podlaskie-069-117-s25/seam-S.json' --md 'artifacts/tile-podlaskie-069-117-s25/seam-S.md'
