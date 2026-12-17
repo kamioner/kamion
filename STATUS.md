@@ -8345,3 +8345,6 @@ B-3701 · 8 przypadków NUnit EditMode. Unity UNVERIFIED.
 Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g61-b3701-s25\proba --no-restore
 B-3701 · .NET 39/39, 5 ostrzeżeń CS8625, GIS 77/77. Raport artifacts/codex-g61-b3701-s25/WYNIKI.md. Unity UNVERIFIED.
 Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern "Game.Tests.B3701Tests"
+
+tile-podlaskie-104-150-s25 • coverage 499 OK, prep5 CheckOnly exit 1 (brak cache), derived nadal wspólny. Szukam kopii SHA w archiwum.
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-104-150 -CacheRoot artifacts/tile-podlaskie-104-150-s25/cache -CheckOnly
