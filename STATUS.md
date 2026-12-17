@@ -8187,3 +8187,5 @@ Brak wiersza 262 na cbbb5bf732. W 182c8836bd obecny. derived to junction, stagin
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 Testy budżetowe na bazie bez kafla: 77 passed w 69,22 s. SHA PBF zgodny z manifestem far-field.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-092-135-s25/osm.py
+ADR 0648 — DK8 2246,604 m, 2 wjazdy W i 1 N zgodne XY z sąsiadami. Bez stagingu do integracji 182c8836bd przez lidera.
+Dalej: Select-String 'podlaskie-092-135' Data/Plans/podlasie-s25/coverage.csv
