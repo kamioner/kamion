@@ -8247,3 +8247,5 @@ B-3307 · 63311626a1 — brak modelu i testów. Sprawdzono S52, D102–107, Carg
 Dalej po dodaniu modelu i metadanych: git diff --cached --check
 B-3307 · Model rozróżnia pominięcie kontroli, błędny plan lub skan, wstrzymanie i wydanie. Cztery listy różnic ordinal.
 Dalej: dotnet new console --no-restore -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g57-b3307-s25/proba
+B-3307 · Dodano 8 przypadków NUnit EditMode i drugie unikalne GUID. Utworzono projekt próby poza repo.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/{CargoFit,LibrarySealScan}.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g57-b3307-s25/proba (bash: cp)
