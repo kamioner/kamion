@@ -8208,3 +8208,5 @@ Powtórzenie offline: dotnet run --project artifacts/codex-g54-b3002-s25/proba
 
 tile-podlaskie-067-094-s25 — karta 300 w coverage.csv. -CheckOnly exit 1, brak cache prep5, derived nadal wspólny. Bez zapisów do raw.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+tile-podlaskie-067-094-s25 — 77 testów OK w 115,19 s. Brak 8 rastrów lokalnie.
+Dalej: Get-Content Data/SourceManifests/podlaskie-067-094.gugik-availability.json
