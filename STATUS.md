@@ -8224,3 +8224,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 podlaskie-093-134 QA 64+64, kolizje 0, obie próbki bez nawierzchni poza bbox. Obejrzano PNG i porównania trzech węzłów.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-093-134-s25
+
+podlaskie-093-134 pytest 75 passed, 2 skipped, 161.91 s, slot zwolniony.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-093-134-s25/osm.py
