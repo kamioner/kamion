@@ -8291,3 +8291,5 @@ Prywatny cache z adresów GUGiK i lokalnego PBF. CheckOnly 12/12 OK. Staging exi
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 77 testów OK (192,62 s). Zarejestrowana ścieżka C:/kamion-wt/tile-podlaskie-096-070-s25, ponowienie CheckOnly i DetachDerived OK 12/12. Brak derived i generated, lokalne gugik/osm.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-096-070
+build_region --offline-index --output-root artifacts/tile-podlaskie-096-070-s25/private exit 0. Graf 19/20, budynki 303, kotwica Z 161,03 m. Ingest exit 1 zgodnie z blokadą indeksu offline.
+Dalej: Get-Content Data/Regions/podlaskie-096-070/roads.graph.json -Raw | ConvertFrom-Json
