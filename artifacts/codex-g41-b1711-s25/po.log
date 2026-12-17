@@ -1,0 +1,23 @@
+WORKING_VALUE trip=[10,40) threshold=5 s
+trip=[10,40) limit=5 G=[10,25) S=[25,40) declared=null Unknown gaps= first=
+trip=[10,40) limit=5 G=[10,25) S=[25,40) declared=None Incompatible gaps= first=
+trip=[10,40) limit=5 G=[10,25) S=[25,40) declared=Refrigeration Compatible gaps= first=
+trip=[10,40) limit=5 G=[28,40),[10,15) S=[19,24) declared=null Unknown gaps= first=
+trip=[10,40) limit=5 G=[28,40),[10,15) S=[19,24) declared=None Incompatible gaps= first=
+trip=[10,40) limit=5 G=[28,40),[10,15) S=[19,24) declared=Refrigeration Compatible gaps=[15,19),[24,28) first=
+trip=[10,40) limit=5 G= S= declared=null Unknown gaps= first=
+trip=[10,40) limit=5 G= S= declared=None Incompatible gaps= first=
+trip=[10,40) limit=5 G= S= declared=Refrigeration Compatible gaps=[10,40) first=15
+trip=[10,40) limit=5 G=[0,14),[20,23),[32,50) S=[12,15),[12,15),[21,22),[40,60) declared=null Unknown gaps= first=
+trip=[10,40) limit=5 G=[0,14),[20,23),[32,50) S=[12,15),[12,15),[21,22),[40,60) declared=None Incompatible gaps= first=
+trip=[10,40) limit=5 G=[0,14),[20,23),[32,50) S=[12,15),[12,15),[21,22),[40,60) declared=Refrigeration Compatible gaps=[15,20),[23,32) first=20
+trip=[10,40) limit=5 G= S=[11,30) declared=null Unknown gaps= first=
+trip=[10,40) limit=5 G= S=[11,30) declared=None Incompatible gaps= first=
+trip=[10,40) limit=5 G= S=[11,30) declared=Refrigeration Compatible gaps=[10,11),[30,40) first=35
+trip=[9223372036854775802,9223372036854775807) limit=5 G= S= declared=null Unknown gaps= first=
+trip=[9223372036854775802,9223372036854775807) limit=5 G= S= declared=None Incompatible gaps= first=
+trip=[9223372036854775802,9223372036854775807) limit=5 G= S= declared=Refrigeration Compatible gaps=[9223372036854775802,9223372036854775807) first=9223372036854775807
+trip=[9223372036854775802,9223372036854775807) limit=9223372036854775807 G= S= declared=null Unknown gaps= first=
+trip=[9223372036854775802,9223372036854775807) limit=9223372036854775807 G= S= declared=None Incompatible gaps= first=
+trip=[9223372036854775802,9223372036854775807) limit=9223372036854775807 G= S= declared=Refrigeration Compatible gaps=[9223372036854775802,9223372036854775807) first=
+PASS 8 groups
