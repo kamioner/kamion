@@ -8260,3 +8260,5 @@ tile-podlaskie-089-148-s25 · OSM S61 S–W, DW655 W–N, dwa zakazy zawracania.
 Dalej: Get-Content Data/SourceManifests/podlaskie-089-148.gugik-availability.json
 tile-podlaskie-089-148-s25 · Staging prywatny 11/11 SHA
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-089-148
+tile-podlaskie-089-148-s25 · ingest exit 1 accepted offline index (ingest.py L56)
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-089-148 --offline-index
