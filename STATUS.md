@@ -8179,3 +8179,5 @@ B-2806 — Model sprawdza każdą paletę i zakres long. Przeciążenie oznacza 
 Następnie: Copy-Item game/Assets/_Project/Gameplay/NurseryWaterMass.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g52-b2806-s25/proba
 B-2806 — 14/14 prób .NET OK, równoważny NUnit napisany, Unity UNVERIFIED.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-2806 — 77/77 GIS OK. Raport i logi w artifacts/codex-g52-b2806-s25. D107 — EditMode przy odbiorze fali.
+Następnie: dotnet run --project artifacts/codex-g52-b2806-s25/proba
