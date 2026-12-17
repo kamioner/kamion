@@ -8307,3 +8307,5 @@ Cztery zestawy GIS 77 passed, 130,64 s, exit 0. SHA PBF zgodny. Log w artifacts/
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'artifacts/tile-podlaskie-062-100-s25/osm.py'
 ADR 0846 • szwy OSM, 4 łącznice, wyjątek 616105611. Cache nadal niedostępny.
 Dalej po przywróceniu cache: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-062-100 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
+Raport i dowody zapisane w C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-062-100-s25\WYNIKI.md. Odbiór GIS świata i playera oczekuje.
+Dalej: Get-Item -LiteralPath 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache'; Get-PSDrive C
