@@ -8166,3 +8166,6 @@ Następny krok po dodaniu prób — dotnet run --project artifacts/codex-g50-b26
 
 B-2615 — 15/15 prób .NET zaliczonych, 15 testów NUnit do odbioru D107.
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-2615 — 77/77 pytest, raport i logi w artifacts/codex-g50-b2615-s25. Unity UNVERIFIED.
+Następny krok lidera po zajęciu slotu przy odbiorze fali — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
