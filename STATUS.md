@@ -8221,3 +8221,6 @@ ADR 0684: BDOT10k 321 centroidów, 327 obrysów. Oczekuje na cache prep5 od lide
 
 tile-podlaskie-095-134-s25 — coverage 306 i rejestr obecne. CheckOnly exit 1, brak cache prep5 pod ścieżką z cache-path.txt. Junction derived bez zmian.
 Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+
+Prywatny cache z manifestów, 12 SHA zgodnych, CheckOnly i DetachDerived exit 0 z zarejestrowanej ścieżki D. Brak derived i generated.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-095-134 --offline-index --output-root artifacts/tile-podlaskie-095-134-s25/private
