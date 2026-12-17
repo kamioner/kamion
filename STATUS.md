@@ -8178,3 +8178,5 @@ B-2807 — model po CargoFit, 5 stanów, null rozdziela miejsca.
 Dalej — New-Item -ItemType Directory -Force artifacts/codex-g52-b2807-s25/proba
 B-2807 — .NET 10/10, odpowiedniki NUnit zapisane, Unity UNVERIFIED.
 Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-2807 — GIS 77/77, raport i logi w artifacts/codex-g52-b2807-s25. Unity UNVERIFIED.
+Lider po zajęciu slotu w odbiorze fali — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
