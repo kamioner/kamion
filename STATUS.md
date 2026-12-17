@@ -8231,3 +8231,5 @@ tile-podlaskie-096-131-s25 — ingest exit 1 zgodnie z ochroną indeksu offline.
 tile-podlaskie-096-131-s25 — build_region offline OK. Dalej: Get-Content Data/Regions/podlaskie-096-131/roads.graph.json -First 12
 
 tile-podlaskie-096-131-s25 — DK8 N-E i kamery, odrębny E-S. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-131-s25
+
+tile-podlaskie-096-131-s25 — check-route OK. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/roads/build_world.py --region podlaskie-096-131 --context --refresh-restrictions
