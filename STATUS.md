@@ -8296,3 +8296,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'art
 
 BDOT 148 centroidów, 167 obrysów, powierzchnie 4 ADMS_A zgodne. ADR 0783 wstępny. Brak cache.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-079-085 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
+
+Raport i logi w artifacts/tile-podlaskie-079-085-s25, kopia centralna sprawdzona SHA256. Odbiór GIS i playera oczekuje.
+Po przywróceniu cache: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-079-085 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
