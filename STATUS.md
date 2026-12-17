@@ -8271,3 +8271,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-095-138 -CacheRoot arti
 
 podlaskie-095-138 — prywatny staging 12/12 SHA OK w fizycznej ścieżce D, CheckOnly i DetachDerived exit 0.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-095-138 --offline-index
+
+podlaskie-095-138 — build_region offline OK, 37 węzłów, 38 krawędzi, 80 budynków, Z 131,71 m.
+Dalej: Get-Content Data/Regions/podlaskie-095-138/roads.graph.json
