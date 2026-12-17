@@ -8185,3 +8185,4 @@ Lider po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps1 -Platform Edit
 ## tile-podlaskie-071-087-s25 — ADR 0647
 Baza cbbb5bf732 kończy coverage na 260. CheckOnly exit 1. derived wskazuje poza worktree, staging wstrzymany do integracji prep5.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+ADR 0647 — cztery zestawy GIS na bazie: 77 passed, 81,11 s. Następnie: Select-String 'podlaskie-071-087' Data/Plans/podlasie-s25/coverage.csv
