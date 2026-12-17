@@ -8242,3 +8242,5 @@ B-3301 — 6 przypadków Game.Tests.EditMode.B3301Tests, kopie modelu i CargoFit
 Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g57-b3301-s25/proba -p:CheckForOverflowUnderflow=true
 B-3301 — .NET SDK 10.0.404, 73/73 asercji, A w minucie 9, B w 10.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-3301 — GIS 77/77. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g57-b3301-s25/WYNIKI.md. Unity UNVERIFIED, lider uruchamia Game.Tests.EditMode.B3301Tests w odbiorze fali.
+Powtórka offline: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g57-b3301-s25/proba -p:CheckForOverflowUnderflow=true -p:UseSharedCompilation=false
