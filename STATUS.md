@@ -8363,3 +8363,7 @@ Następny krok — $rid='podlaskie-061-099'; pwsh scripts/unity-slot.ps1 -Acquir
 ## tile-podlaskie-061-099-s25
 Końcowy build 64+64 GLB, 1992,9 m bez przeszkód i luk, 75 passed 2 skipped.
 Następny krok — $rid='podlaskie-061-099'; Get-Content artifacts/tile-podlaskie-061-099-s25/final.json
+
+## tile-podlaskie-061-099-s25
+Raport i dowody QA, odbiór szwów oraz Win64 oczekują.
+Następny krok — $rid='podlaskie-061-099'; Get-Content artifacts/tile-podlaskie-061-099-s25/WYNIKI.md
