@@ -5,8 +5,7 @@
     <LangVersion>9</LangVersion>
   </PropertyGroup>
   <ItemGroup>
-    <Source Include="../../../game/Assets/_Project/Gameplay/CargoFit.cs;../../../game/Assets/_Project/Gameplay/CrateScanAudit.cs" Condition="Exists('../../../game/Assets/_Project/Gameplay/CrateScanAudit.cs')" />
-    <Source Include="../../../game/Assets/_Project/Gameplay/CargoFit.cs" Condition="!Exists('../../../game/Assets/_Project/Gameplay/CrateScanAudit.cs')" />
+    <Source Include="../../../game/Assets/_Project/Gameplay/CargoFit.cs;../../../game/Assets/_Project/Gameplay/CrateScanAudit.cs" />
     <Compile Include="@(Source->'$(BaseIntermediateOutputPath)%(Filename).cs')" />
   </ItemGroup>
   <Target Name="CopySources" BeforeTargets="CoreCompile">
