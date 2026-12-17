@@ -8328,3 +8328,5 @@ B-3901 Dodano 6 przypadków NUnit EditMode. Unity UNVERIFIED.
 Następny krok: dotnet --version
 B-3901 .NET 10.0.404, 0 błędów i ostrzeżeń, 42/42 asercje offline. GUID unikalne.
 Następny krok: Get-Content artifacts/codex-g63-b3901-s25/offline.log
+B-3901 GIS 77/77. Raport i dowody skopiowane. Unity UNVERIFIED do zbiorczego XML D107.
+Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B3901Tests'
