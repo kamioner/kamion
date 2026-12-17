@@ -1,0 +1,42 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0649 WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dk65-s",
+      "pos_en": [
+        -747.989,
+        -979.0
+      ],
+      "heading_deg": 179.94,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "dk65-s"
+    },
+    {
+      "id": "dk65-end",
+      "pos_en": [
+        -811.629,
+        752.353
+      ],
+      "heading_deg": 335.92,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "dk65-end"
+    },
+    {
+      "id": "dk65-mid",
+      "pos_en": [
+        -770.244,
+        -112.865
+      ],
+      "heading_deg": 357.5,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "dk65-mid"
+    }
+  ]
+}
