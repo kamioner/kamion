@@ -8354,3 +8354,6 @@ Dalej: cmd /c $py tools/worldgen/ingest.py --help
 
 tile-podlaskie-060-090-s25 — build_region offline 80,21 s w prywatnym katalogu produktów
 Dalej: cmd /c $py artifacts/tile-podlaskie-060-090-s25/seams.py
+
+tile-podlaskie-060-090-s25 — 11 przecięć, trasa S61 N–S i kamery QA
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-060-090-s25
