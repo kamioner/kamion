@@ -1,0 +1,10 @@
+WORKING_VALUE mm floor 2000x2000, zones [0,1000) 100kg [1000,2000) 250kg; x,y,w,l,kg = 0,750,800,1000,400
+null => Unknown
+None => Incompatible
+Pallets => Compatible
+PASS DeclarationFirst
+Compatible kg=100,300 over=False,True sum=400 heaviestIndex=1
+PASS Crossing
+PASS ThirdsAndContact
+PASS LimitsAndBounds
+PASS InvalidData
