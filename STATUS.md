@@ -8212,3 +8212,4 @@ tile-podlaskie-068-092-s25 | ingest exit 1, accepted offline index. Dalej: & 'C:
 tile-podlaskie-068-092-s25 | build_region OK 18 węzłów 20 krawędzi 0 budynków. Dalej: Get-Content Data/Regions/podlaskie-068-092/roads.graph.json
 tile-podlaskie-068-092-s25 | QA szwów i skrzyżowań, check-route 8 węzłów w obu kierunkach. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-068-092-s25
 tile-podlaskie-068-092-s25 | świat i eksport OK 1059 punktów. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-068-092-s25
+tile-podlaskie-068-092-s25 | pytest 75 OK 2 pominięte, przeszkody 0, jedna próbka bez nawierzchni. Dalej: Get-Content artifacts/tile-podlaskie-068-092-s25/obstacles.json
