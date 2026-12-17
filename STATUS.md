@@ -8147,3 +8147,5 @@ codex-odbior-g39-g41-s25 PlayMode Win64 exit 2. Dowody artifacts/codex-odbior-g3
 Dalej git status --short
 codex-odbior-g39-g41-s25 GIS 77 PASS. Po regeneracji EditMode 3140 PASS, PlayMode 694 PASS, B-008 UNVERIFIED.
 Dalej Get-Content artifacts/codex-odbior-g39-g41-s25/audit.tsv
+codex-odbior-g39-g41-s25 raport i dowody skopiowane, SHA256 zgodne. 36 PASS (209/209), 9 UNVERIFIED. Pierwsze XML i logi w first/, skrypt unity-first.ps1.
+Dalej Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-odbior-g39-g41-s25/WYNIKI.md
