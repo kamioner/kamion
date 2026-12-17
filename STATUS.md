@@ -8210,3 +8210,7 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 ## tile-podlaskie-107-072-s25
 Ingest exit 1 zgodnie z ingest.py:56, istnieją przyjęte manifesty offline NMT i ORTO.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-107-072 --offline-index
+
+## tile-podlaskie-107-072-s25
+build_region exit 1, pusty landuse OSM. Prywatna nakładka dodaje tylko schemat.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-107-072-s25/offline.py tools/worldgen/build_region.py --region podlaskie-107-072 --offline-index
