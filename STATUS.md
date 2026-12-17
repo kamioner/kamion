@@ -8270,3 +8270,6 @@ tile-podlaskie-099-144-s25 — ADR 0752, DK16 S–E, hgv=delivery, decyzja konte
 
 B-3411 — dodano GritDropOrder i meta. Dwie kolejności, suma kg i czasy w long, kompletne rozładunki.
 Następnie: dotnet new console -o artifacts/codex-g58-b3411-s25/proba --no-restore
+
+B-3411 — 8 przypadków NUnit i meta, odpowiedniki offline PASS 114/114. Unity UNVERIFIED.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
