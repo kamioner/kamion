@@ -8204,3 +8204,6 @@ Następny krok — dotnet new console -o artifacts/codex-g54-b3004-s25/proba --n
 
 B-3004 · 13/13 prób .NET PASS, dodane równoważne NUnit (Unity UNVERIFIED).
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-3004 · Budżety 77/77 PASS. Raport i logi w artifacts/codex-g54-b3004-s25. Lider uruchomi B3004Tests zbiorczo (D107).
+Następny krok — Get-Content artifacts/codex-g54-b3004-s25/WYNIKI.md
