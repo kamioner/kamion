@@ -8146,3 +8146,7 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2101-s25/proba
 ### B-2210 · model
 FerryChange sprawdza CargoFit i rozdziela saldo w groszach. BACKLOG-S41.md nieobecny.
 Następnie przygotować testy i próbę poza Assets: `New-Item -ItemType Directory -Force artifacts/codex-g46-b2210-s25/proba`
+
+### B-2210 · próba
+15/15 scenariuszy .NET PASS. Dodano odpowiednik NUnit do odbioru D107.
+Następnie: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
