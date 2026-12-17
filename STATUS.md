@@ -8187,3 +8187,6 @@ Następnie: dotnet new console -o artifacts/codex-g53-b2905-s25/proba --no-resto
 
 B-2905 — 13/13 prób .NET SDK 10.0.404, 13 odpowiedników NUnit do odbioru D107.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-2905 — GIS 77/77, raport artifacts/codex-g53-b2905-s25/WYNIKI.md. Unity UNVERIFIED do odbioru fali.
+Następnie dla lidera: git diff HEAD~3 HEAD --stat
