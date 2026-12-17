@@ -8226,3 +8226,7 @@ Następny krok — $rid='podlaskie-096-129'; pwsh scripts/stage-podlasie.ps1 -Re
 ### tile-podlaskie-096-129-s25
 Prywatny staging i SHA zweryfikowane, 77 testów przeszło. DK8 na szwach N i E.
 Następny krok — $rid='podlaskie-096-129'; cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-096-129 --offline-index
+
+### tile-podlaskie-096-129-s25
+build_region offline: 91 węzłów, 101 krawędzi, 158 budynków, Z 135,4 m.
+Następny krok — $rid='podlaskie-096-129'; Get-Content Data/Regions/podlaskie-096-129/roads.graph.json
