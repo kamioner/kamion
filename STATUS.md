@@ -8293,3 +8293,5 @@ tile-podlaskie-072-088-s25 — Graf 32 węzły 34 krawędzie 77 budynków. Dalej
 tile-podlaskie-072-088-s25 — DK66 W–E i kamery QA. Dalej: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-072-088-s25`
 
 tile-podlaskie-072-088-s25 — Świat i eksport 1134 punkty. Dalej: `wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-072-088`
+
+tile-podlaskie-072-088-s25 — GIS i budżety 75 OK 2 pominięte. Dalej: `Get-Content tools/worldgen/qa/route_obstacles.py`
