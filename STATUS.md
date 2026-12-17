@@ -8211,3 +8211,6 @@ Dalej: $rid='podlaskie-077-086'; cmd /c C:\Users\matma\Documents\Claude\kamion\s
 
 tile-podlaskie-077-086-s25 — GIS i przeszkody OK, pytest 75 pass 2 skip
 Dalej: $rid='podlaskie-077-086'; Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-077-086-s25/time.txt'
+
+tile-podlaskie-077-086-s25 — PBF potwierdza DK66 przez N i E, obejrzano qa.png
+Dalej: $rid='podlaskie-077-086'; Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-077-086-s25/seams.log'
