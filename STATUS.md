@@ -8335,3 +8335,7 @@ Następny krok — $rid='podlaskie-061-099'; Get-Content artifacts/tile-podlaski
 ## tile-podlaskie-061-099-s25
 ADR 0857, przecięcia OSM obu jezdni i łącznic. WFS potwierdził godła.
 Następny krok — $rid='podlaskie-061-099'; Get-Content artifacts/tile-podlaskie-061-099-s25/inputs.log
+
+## tile-podlaskie-061-099-s25
+Staging prywatny z manifestów prep5, 12 zgodnych SHA, oba kody 0.
+Następny krok — $rid='podlaskie-061-099'; & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-061-099 --offline-index
