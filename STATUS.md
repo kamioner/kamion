@@ -8190,3 +8190,7 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 B-2902 | 44 asercje .NET i 77 testów GIS PASS. Raport i logi w artifacts/codex-g53-b2902-s25. Unity UNVERIFIED (D107).
 Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+## tile-podlaskie-097-127-s25 — prep5 SHA 11/11, staging prywatny
+Następnie C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-097-127
+
