@@ -8210,3 +8210,7 @@ Następnie
 ## podlaskie-076-087 — DK66 oba kierunki i punkty QA
 Następnie 
     cmd /c $wg tools/worldgen/roads/build_world.py --region podlaskie-076-087 --context --refresh-restrictions
+
+## podlaskie-076-087 — world i eksport 1065 punktów
+Następnie 
+    cmd /c $wg tools/worldgen/qa/route_obstacles.py --tiles podlaskie-076-087 --out $out/obstacles.json
