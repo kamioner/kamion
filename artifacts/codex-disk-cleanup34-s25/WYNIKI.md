@@ -67,3 +67,8 @@ Rozmiary logiczne w bajtach bez dowiązań i obszarów chronionych. Wszystkie 10
 - 767535632 .\artifacts\codex-g17-osie-s25
 - 730802696 .\artifacts\bialystok-bacieczki-polnoc
 - 718573892 .\artifacts\regen-wave-s24
+## Usunięte przez rmwt.ps1 (bajty)
+- 5822571261 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-game-triage58-s25
+- 5822434481 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-game-triage59-s25
+- 5822435107 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-game-triage60-s25
+- 5822429692 E:\kamion-wt\codex-podlasie-auto-kafle-03-s25
