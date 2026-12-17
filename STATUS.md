@@ -8154,3 +8154,6 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2115-s25/proba
 
 G48 · S43 B-2401–2415, audyt e4b1c5abfc 32/54 kompletne. G42–44 PASS 45/45.
 Następny krok: Get-Content docs/owner/BACKLOG-S43.md
+
+G48 · 15 kart, 60 rozłącznych ścieżek w artifacts/codex-game-triage48-s25.
+Następny krok: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts/codex-game-triage48-s25/kontrola.txt'
