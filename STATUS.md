@@ -8196,3 +8196,6 @@ Następnie `wgpy.cmd tools/worldgen/build_region.py --region podlaskie-078-086 -
 
 ## tile-podlaskie-078-086-s25 — build_region offline 62 węzły 65 krawędzi 399 budynków
 Następnie `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-078-086 --check-route`
+
+## tile-podlaskie-078-086-s25 — DK66 punkty i QA obu kierunków
+Następnie `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-078-086 --context --refresh-restrictions`
