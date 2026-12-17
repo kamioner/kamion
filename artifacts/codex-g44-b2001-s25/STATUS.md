@@ -7,3 +7,5 @@ ReceiptSealTrail i 6 porównań po zmianie PASS. Następnie rozszerzenie prób i
 `dotnet run --project artifacts/codex-g44-b2001-s25/proba`.
 Rozszerzone asercje PASS. NUnit napisane, Unity UNVERIFIED.
 Następnie `git diff --check e2bbd0c2d4 HEAD` i kontrola GUID oraz budżetów.
+77 testów GIS PASS, GUID unikalne, raport gotowy. Unity UNVERIFIED.
+Lider po zajęciu slotu przy odbiorze fali uruchamia `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
