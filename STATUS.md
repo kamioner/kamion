@@ -8254,3 +8254,6 @@ Dalej: Get-Content Data/Regions/podlaskie-060-111/region.yaml
 
 335 | DW647 N do W check-route 9 węzłów OK
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-060-111-s25
+
+335 | Świat i eksport DW647 2897 m, 4 uwagi poza trasą
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-060-111 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-060-111-s25/route_obstacles.json
