@@ -8210,3 +8210,6 @@ Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-
 
 ## podlaskie-066-096 — Świat i eksport 2036 m, testy 75 OK 2 pominięte
 Następny krok — C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-066-096
+
+## podlaskie-066-096 — GIS i przeszkody OK, manifest far field
+Następny krok — C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 tools/worldgen/qa/seams.py --tiles podlaskie-066-096,podlaskie-066-097
