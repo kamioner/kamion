@@ -8345,3 +8345,6 @@ Następnie: dotnet new console -o artifacts/codex-g61-b3705-s25/proba --no-resto
 
 B-3705 — Game.Tests.B3705Tests, 21 przypadków NUnit do odbioru D107. Utworzono projekt próby.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/LinenPalletBuild.cs artifacts/codex-g61-b3705-s25/proba
+
+B-3705 — .NET 10.0.404 PASS 21/21, 52 asercje, GIS 77/77. Unity UNVERIFIED (D107). Dowody artifacts/codex-g61-b3705-s25/WYNIKI.md.
+Następnie (lider po integracji i zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
