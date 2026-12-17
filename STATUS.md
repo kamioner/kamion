@@ -8269,3 +8269,4 @@ tile-podlaskie-102-145-s25 – WFS 8/8, staging prywatny 12/12 SHA. Dalej & 'C:\
 tile-podlaskie-102-145-s25 – build_region 71 węzłów 76 krawędzi 184 budynki. Dalej & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'artifacts/tile-podlaskie-102-145-s25/audit.py'
 tile-podlaskie-102-145-s25 – DK16 W-N oba kierunki 12 węzłów, hgv delivery. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-102-145-s25
 tile-podlaskie-102-145-s25 – świat i eksport 939 punktów. Dalej & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+tile-podlaskie-102-145-s25 – pytest 75 OK 2 pominięte. Dalej & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-102-145 --out artifacts/tile-podlaskie-102-145-s25/obstacles.json
