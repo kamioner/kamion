@@ -8295,3 +8295,5 @@ Korekta: ścieżka z zadania to junction do zarejestrowanego C:\kamion-wt\tile-p
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-070-100 --offline-index
 build_region offline exit 0 przez prywatny run.py (puste landuse wymaga schematu). 15 węzłów, 13 krawędzi, 114 budynków.
 Następnie: Get-Content Data/Regions/podlaskie-070-100/roads.graph.json -Raw | ConvertFrom-Json
+Trasa DK64 W–E, 5 kamer i punktów QA, overrides puste. Check-route exit 0.
+Następnie pod slotem heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-070-100 --context --refresh-restrictions

@@ -1,0 +1,66 @@
+{
+  "cameras": [
+    {
+      "pos_en": [
+        -1003.52,
+        581.4150000000373
+      ],
+      "eye_m": 2.6,
+      "pitch_deg": -5,
+      "heading_deg": 92,
+      "id": "look_west",
+      "note": "QA DK64 i dróg lokalnych",
+      "fov_deg": 62
+    },
+    {
+      "pos_en": [
+        -447.4449999999488,
+        567.2889999999898
+      ],
+      "eye_m": 2.6,
+      "pitch_deg": -5,
+      "heading_deg": 88,
+      "id": "look_forest",
+      "note": "QA DK64 i dróg lokalnych",
+      "fov_deg": 62
+    },
+    {
+      "pos_en": [
+        -13.212000000057742,
+        599.5979999999981
+      ],
+      "eye_m": 2.6,
+      "pitch_deg": -5,
+      "heading_deg": 96,
+      "id": "look_field",
+      "note": "QA DK64 i dróg lokalnych",
+      "fov_deg": 62
+    },
+    {
+      "pos_en": [
+        1003.52,
+        463.1230000000214
+      ],
+      "eye_m": 2.6,
+      "pitch_deg": -5,
+      "heading_deg": 279,
+      "id": "look_east",
+      "note": "QA DK64 i dróg lokalnych",
+      "fov_deg": 62
+    },
+    {
+      "pos_en": [
+        -177.21100000001024,
+        -494.0250000000233
+      ],
+      "eye_m": 2.6,
+      "pitch_deg": -5,
+      "heading_deg": 190,
+      "id": "look_village",
+      "note": "QA DK64 i dróg lokalnych",
+      "fov_deg": 62
+    }
+  ],
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0795 OSM, parametry kamer WORKING_VALUE"
+}
