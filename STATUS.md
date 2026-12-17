@@ -8139,3 +8139,6 @@ Następnie: New-Item -ItemType Directory -Force artifacts/codex-g45-b2114-s25/pr
 
 B-2114 — próba .NET na kopii CargoFit i modelu, 20/20, log artifacts/codex-g45-b2114-s25/dotnet.log.
 Następnie: Get-Content artifacts/codex-g45-b2114-s25/proba/Program.cs # przeniesienie przypadków do NUnit
+
+B-2114 — zapisano B2114Tests, Unity UNVERIFIED (D107).
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
