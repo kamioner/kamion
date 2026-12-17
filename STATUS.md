@@ -8199,3 +8199,6 @@ Dalej — `Get-Content Data/Regions/podlaskie-091-058/roads.graph.json`
 
 ## ADR 0654 — Trasa N–W check-route OK, kamery i skrzyżowania
 Dalej — `& wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-091-058 --context --refresh-restrictions`
+
+## ADR 0654 — Budowa świata i eksport trasy
+Dalej — `& wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-091-058`
