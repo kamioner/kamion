@@ -8270,3 +8270,4 @@ Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 0744 | DK16 S–N, 7 styków i dojazd. Następnie po zajęciu heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-096-139 --check-route
 0744 | DK16 check-route rc=0, lecz hgv=delivery i maxaxleload=8. QA na DW672. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-139-s25
 0744 | world rc=0, eksport DW672 873 pkt, graf 4 składowe. Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-096-139 --out 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-096-139-s25/route_obstacles.json'
+0744 | GIS i 8 porównań orto–GLB. Sweep S–E i E–S bez trafień, trzy próbki poza polem. Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-139-s25
