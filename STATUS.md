@@ -8329,3 +8329,4 @@ Następny krok — dotnet run --project artifacts/codex-g62-b3806-s25/proba
 Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g62-b3806-s25/WYNIKI.md -Encoding utf8
 
 B-3911 — model rezerwacji i walidacja. Dalej po dodaniu testów: dotnet run --project artifacts/codex-g63-b3911-s25/proba
+B-3911 — dodano NUnit EditMode. Dalej: dotnet run --project artifacts/codex-g63-b3911-s25/proba
