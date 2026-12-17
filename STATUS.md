@@ -8327,3 +8327,5 @@ codex-podlasie-produkty14-s25 — 13 kopii SHA OK z products dla 089-147
 Dalej: git worktree list
 codex-podlasie-produkty14-s25 — usunięto podlaskie-060-111 po SHA i merge-base
 Dalej: git worktree list
+codex-podlasie-produkty14-s25 — usunięto podlaskie-089-147 po SHA i merge-base
+Dalej: git worktree list
