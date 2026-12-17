@@ -8199,3 +8199,6 @@ Następnie: Get-Content Data/Regions/podlaskie-089-152/region.yaml
 
 tile-podlaskie-089-152-s25 — S-E Szpitalna Daszyńskiego, 10 punktów i 15 kamer QA
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-089-152 --context --refresh-restrictions
+
+tile-podlaskie-089-152-s25 — build_world i export-route
+Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-089-152
