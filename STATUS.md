@@ -8318,3 +8318,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tool
 
 tile-podlaskie-069-117-s25 • generacja świata z kontekstem
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' scripts/export-route.py --region podlaskie-069-117
+
+tile-podlaskie-069-117-s25 • eksport 1166 punktów, 2331 m
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-069-117-s25
