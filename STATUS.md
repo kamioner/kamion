@@ -8179,3 +8179,5 @@ B-2815 — model NurseryInvoice, 6 stanów, jedno zaokrąglenie sumy. Bez księg
 Następny krok po dodaniu prób: dotnet run --project artifacts/codex-g52-b2815-s25/proba
 B-2815 — 14/14 prób .NET OK, dodano 14 testów NUnit do odbioru D107.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-2815 — budżety 77/77, kopie źródeł zgodne, raport i logi w artifacts/codex-g52-b2815-s25. Unity UNVERIFIED (D107).
+Następny krok lidera po integracji fali i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
