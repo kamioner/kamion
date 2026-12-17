@@ -8197,3 +8197,6 @@ Następnie: Get-Content artifacts/codex-odbior-g48-g50-s25/runs.txt
 
 D107 cztery budżety GIS exit 0 • artifacts/codex-odbior-g48-g50-s25/budget.txt
 Następnie: Get-Content artifacts/codex-odbior-g48-g50-s25/PlayMode.xml -First 2
+
+D107 • obejrzano 4 × 59 PNG DrivingLab High, po generatorze widoczny ciągnik i ciemna kabina. 11 nowych .meta zachowano w meta/.
+Następnie: uv run --no-project python artifacts/codex-odbior-g48-g50-s25/check.py
