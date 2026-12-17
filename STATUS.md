@@ -8238,3 +8238,6 @@ B-3108 — GIS 77/77, raport i logi w artifacts/codex-g55-b3108-s25. Unity UNVER
 
 B-3306 | Model odchyłek w gramach, 5 stanów, pusta partia = NoSolution. Na e320837b86 brak modelu.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/LibraryCrateTare.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g57-b3306-s25\proba
+
+B-3306 | Game.Tests.EditMode.B3306Tests, 11 przypadków do odbioru Unity. Kopie w proba.
+Dalej: dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g57-b3306-s25\proba/proba.csproj -p:OutputType=Library
