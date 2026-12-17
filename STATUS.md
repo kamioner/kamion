@@ -8351,3 +8351,6 @@ Następny krok: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd
 
 tile-podlaskie-062-094-s25 — 75 passed, 2 skipped, 0 kolizji, 1 no-surface
 Następny krok: Get-Content artifacts/tile-podlaskie-062-094-s25/route_obstacles.json
+
+tile-podlaskie-062-094-s25 — ADR 0853, kontrola OSM i orto, brak powierzchni 84 mm poza S, pary oczekują
+Następny krok: Get-Content artifacts/tile-podlaskie-062-094-s25/WYNIKI.md
