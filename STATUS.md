@@ -8291,3 +8291,4 @@ ADR 0787 — 77 testów OK, BDOT 226 centroidów, 232 obrysy. Brak cache prep5. 
 ⁕
 
 433 ADR 0819. Rejestr obecny, CheckOnly rc=1, brak cache prep5. Następnie Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-066-110.json i kontrola SHA prywatnej kopii.
+433. OSM SHA OK, DW648 W-E zgodna ze stykiem 067. Dalej pwsh scripts/stage-podlasie.ps1 -Region podlaskie-066-110 -CacheRoot artifacts/tile-podlaskie-066-110-s25/cache -CheckOnly
