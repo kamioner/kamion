@@ -8242,3 +8242,7 @@ B-3203 | 28/28 asercji offline, 5 testów NUnit do odbioru.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-3203 | GIS 77/77, raport artifacts/codex-g56-b3203-s25/WYNIKI.md. Unity UNVERIFIED do zbiorczego EditMode g54–56 (B3203Tests).
 Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-s25/proba
+
+### podlaskie-086-142 • ADR 0730
+Karta 344 obecna, prep5 CheckOnly exit 1, brak 11/12 plików pod ścieżkami manifestów. Bez zmian junctionów.
+Następnie: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
