@@ -1,0 +1,17 @@
+WORKING_VALUE | declared L g/L grossKg tareKg | CargoFit | BulkPayloadLimit kg reason
+null 3 666 10 8 | Unknown | Unknown - None
+None 3 666 10 8 | Incompatible | Incompatible - None
+LooseBulk 3 666 10 8 | Compatible | Compatible 1 Volume
+LooseBulk 3 666 10 9 | Compatible | Compatible 1 Both
+LooseBulk 3 666 10 11 | Compatible | Compatible 0 TareOverLimit
+LooseBulk 4 750 10 8 | Compatible | Compatible 2 GrossMass
+LooseBulk 4 750 10 10 | Compatible | Compatible 0 GrossMass
+LooseBulk 1 999 10 8 | Compatible | Compatible 0 Volume
+LooseBulk 2147483647 2147483647 2147483647 0 | Compatible | Compatible 2147483647 GrossMass
+LooseBulk -1 1 1 0 | Compatible | Compatible - InvalidInput
+LooseBulk 1 0 1 0 | Compatible | Compatible - InvalidInput
+LooseBulk 1 1 -1 0 | Compatible | Compatible - InvalidInput
+LooseBulk 1 1 1 -1 | Compatible | Compatible - InvalidInput
+8 -1 0 0 0 | Unknown | Unknown - None
+Pallets, LooseBulk 4 750 10 7 | Compatible | Compatible 3 Both
+PASS
