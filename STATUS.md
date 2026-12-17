@@ -8271,3 +8271,5 @@ tile-podlaskie-099-144-s25 — ADR 0752, DK16 S–E, hgv=delivery, decyzja konte
 ### B-3407
 Przeczytano zasady, D102–107 i S53. CargoFit zwraca Unknown dla null i Incompatible dla None. SDK 10.0.404.
 Dalej: `Get-Content artifacts/codex-g58-b3407-s25/proba/CargoFit.cs` i implementacja kwitu.
+B-3407. Model obcina zakres do limitu brutto, zwraca korektę ze znakiem i zachowuje netto dla pustego zakresu.
+Dalej: `Get-Content artifacts/codex-g58-b3407-s25/build.log` i przypadki graniczne NUnit.
