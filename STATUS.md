@@ -8270,3 +8270,5 @@ tile-podlaskie-099-144-s25 — ADR 0752, DK16 S–E, hgv=delivery, decyzja konte
 
 B-3504 — po lekturze zasad i D102–107 dodano GritBucketCount z trzema limitami i kontrolą CargoFit. Baza c7adb10cc0 bez modelu i testów.
 Dalej: Get-Content game/Assets/_Project/Gameplay/GritBucketCount.cs
+B-3504 — dodano 21 przypadków NUnit EditMode WORKING_VALUE, w tym brak jednego litra do trzeciej łyżki.
+Dalej: dotnet run --project artifacts/codex-g59-b3504-s25/proba
