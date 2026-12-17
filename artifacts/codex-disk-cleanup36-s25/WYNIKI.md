@@ -68,3 +68,14 @@ Dla każdego wpisu git merge-base --is-ancestor z main zwrócił 1. Stan main 1a
 - codex-g11-polskie-nazwy-s25 — E — 4949317221 B
 - codex-podlasie-produkty13-s25 — E — 5815764666 B
 - codex-podlasie-produkty15-s25 — E — 5870818067 B
+## Cache i logi
+Brak niepustych game/Library, game/Temp, game/obj i __pycache__ w zmierzonych worktree. Automatyczna kontrola odrzuciła usunięcie D:/kamion-wt/codex-podlasie-produkty16-s25/.pytest_cache (7158 B) także dla samych plików. Komunikat blocked by policy nie podał szczegółów. Przerwano własne uv cache prune podczas oczekiwania na blokadę innego procesu. Brak cli-try*.log powyżej 50 MB w sprawdzonych artifacts.
+## Bilans w GB dziesiętnych
+| Dysk | Przed | Po | Zmiana wolnego miejsca | Odzyskano w zadaniu |
+|---|---:|---:|---:|---:|
+| C | 352.123716 | 349.604741 | -2.518974 | 0 |
+| D | 187.122442 | 175.083274 | -12.039168 | 0 |
+| E | 135.789674 | 150.503313 | 14.713639 | 0 |
+Zmiany wolnego miejsca obejmują równoległą pracę. Nie uruchamiano Unity, visual-qa ani testów GIS. Zmiany dotyczą tylko raportu.
+## Decyzja lidera
+24 worktree zajmują łącznie 136.605129347 GB logicznie. Po odbiorze produktów i scaleniu powtórzyć kwalifikację do rmwt. Najpierw sprawdzić git log --oneline main..codex-disk-cleanup35-s25. Ponowić uv cache prune po zwolnieniu blokady.
