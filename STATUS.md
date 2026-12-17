@@ -8271,3 +8271,6 @@ Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 podlaskie-103-150 — 77 testów budżetowych OK, 135,72 s (przed generacją).
 Następny krok: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+
+podlaskie-103-150 — odzyskano przypięte wejścia z GUGiK i OSM. Prywatne CheckOnly i DetachDerived OK (9 plików). Junction derived odpięty.
+Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/build_region.py --region podlaskie-103-150 --offline-index
