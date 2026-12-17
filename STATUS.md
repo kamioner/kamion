@@ -8258,3 +8258,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-08
 
 podlaskie-086-143 DK8 S-W check-route 0, 7 węzłów, kamery i punkty QA.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-086-143-s25
+
+podlaskie-086-143 build_world i export 0, 2345 m, 3 problemy poza trasą.
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-086-143
