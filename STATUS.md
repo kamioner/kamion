@@ -8274,3 +8274,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/wo
 
 ## tile-podlaskie-102-146-s25 — Graf DK16 i teren offline, hgv delivery i nacisk 8 t
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-102-146 --check-route (po Acquire heavy)
+
+## tile-podlaskie-102-146-s25 — QA szwów i check-route 2 kierunki OK geometrycznie
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-102-146 --context --refresh-restrictions (po Acquire heavy)
