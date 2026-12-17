@@ -8164,3 +8164,5 @@ Dalej (lider, odbiór fali po zajęciu slotu): pwsh scripts/test.ps1 -Platform E
 G51 · Audyt main 6911e85088 i XML g45–47 (32 karty, 212 PASS), propozycja S46 B-2701–2715. Dalej: Get-Content docs/owner/BACKLOG-S46.md
 
 G51 · 15 kart, 60 ścieżek sprawdzonych względem 867 kart i main. Przygotowano odbiór i planistę. Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage51-s25/kolejka.txt
+
+G51 · Potwierdzono dopisanie 17 zleceń. Dalej (lider): Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage51-s25/WYNIKI.md
