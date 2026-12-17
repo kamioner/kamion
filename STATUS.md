@@ -8231,3 +8231,6 @@ Następnie: dotnet run --project artifacts/codex-g55-b3105-s25/proba
 
 B-3105 · 77/77 GIS, raport i logi gotowe. Lider: odbiór EditMode wg D107.
 Następnie: Get-Content artifacts/codex-g55-b3105-s25/WYNIKI.md
+
+B-3111 · Model pierwszej ekspozycji i bramka CargoFit gotowe. Kolejny krok obejmuje próby offline.
+Następnie: dotnet run --project artifacts/codex-g55-b3111-s25/proba
