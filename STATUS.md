@@ -8295,4 +8295,5 @@ Testy GIS 77/77. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cl
 ADR 0812. Audyt OSM zakończony, brak 11 wejść. Po przywróceniu prep5: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-083 -CacheRoot 'C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
 
 ## codex-game-triage61-s25 · S56
-Zarezerwowano B-3701–3715 i opisano modele pralni. Dalej sprawdź komplet pozycji poleceniem g '^## B-' docs/owner/BACKLOG-S56.md.
+Zarezerwowano B-3701–3715 i opisano modele pralni. Dalej sprawdź komplet pozycji poleceniem rg '^## B-' docs/owner/BACKLOG-S56.md.
+Przygotowano karty i task.md. Dalej sprawdź ścieżki przed zleceniem — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-game-triage61-s25/sciezki.txt' | Group-Object | Where-Object Count -gt 1
