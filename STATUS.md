@@ -8196,3 +8196,5 @@ tile-podlaskie-090-058-s25 — Karta 269 obecna, derived współdzielony. Dalej 
 tile-podlaskie-090-058-s25 — SHA 12 wejść OK, staging prywatny E. Dalej wgpy.cmd tools/worldgen/build_region.py --region podlaskie-090-058 --offline-index
 
 tile-podlaskie-090-058-s25 — Offline OK 14/13, 93 budynki. Dalej Get-Content Data/Regions/podlaskie-090-058/roads.graph.json
+
+tile-podlaskie-090-058-s25 — QA i trasa DK62. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-090-058 --context --refresh-restrictions
