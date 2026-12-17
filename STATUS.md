@@ -8194,3 +8194,5 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 ## tile-podlaskie-097-126-s25
 Staging prep5 12 plików, CheckOnly i DetachDerived 0 na ścieżce Git E:, prywatne derived i generated.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-097-126 --offline-index
+Build offline 0, graf 40/39, 102 budynki, Z 133.3 m.
+Dalej: Get-Content Data/Regions/podlaskie-097-126/roads.graph.json
