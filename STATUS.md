@@ -8205,3 +8205,6 @@ Następnie: & $wg tools/worldgen/roads/build_world.py --region podlaskie-097-128
 
 tile-podlaskie-097-128-s25 — Świat i eksport 1969 m 985 punktów
 Następnie: & $wg tools/worldgen/qa_report.py --region podlaskie-097-128
+
+tile-podlaskie-097-128-s25 — QA 75 passed 2 skipped, szew W bez FAIL, kolizja S-W 270-272 m
+Następnie: Get-Content artifacts/tile-podlaskie-097-128-s25/route_obstacles.json
