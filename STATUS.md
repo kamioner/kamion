@@ -8348,3 +8348,6 @@ Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pa
 
 tile-podlaskie-085-142-s25 — Karta 487, pin 2025, CheckOnly prep5 exit 1, brak cache pod wskazaną ścieżką
 Dalej: Test-Path 'C:\Users\matma\Documents\Claude\kamion\artifacts/codex-podlasie-prep5-s25/cache'
+
+tile-podlaskie-085-142-s25 — Staging prywatny WFS i SHA 15 plików
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-085-142 --offline-index
