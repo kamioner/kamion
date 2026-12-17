@@ -8285,3 +8285,6 @@ Następny krok (testy EditMode) — New-Item game/Assets/_Project/Tests/EditMode
 
 B-3601 | Dodano 18 przypadków Game.Tests.EditMode.B3601Tests i drugi unikalny GUID. Unity UNVERIFIED.
 Następny krok — New-Item -ItemType Directory -Force artifacts/codex-g60-b3601-s25/proba
+
+B-3601 | .NET 18/18, 73/73 asercje, budżety 77/77. Raport i logi w artifacts/codex-g60-b3601-s25. Unity UNVERIFIED.
+Następny krok lidera po integracji fali i zajęciu slotu — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
