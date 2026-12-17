@@ -8205,3 +8205,6 @@ Dalej: $rid='podlaskie-077-086'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heav
 
 tile-podlaskie-077-086-s25 — check-route N-E OK 2 węzły
 Dalej: $rid='podlaskie-077-086'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-077-086-s25
+
+tile-podlaskie-077-086-s25 — E-N OK, build_world i eksport 402 pkt
+Dalej: $rid='podlaskie-077-086'; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-077-086
