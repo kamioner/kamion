@@ -1,0 +1,90 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0764, camera parameters WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dk66_w",
+      "heading_deg": 105,
+      "pos_en": [
+        -1024.0,
+        -760.312
+      ],
+      "eye_m": 2.6,
+      "pitch_deg": -5,
+      "fov_deg": 62,
+      "note": "Kontrola osi i dojazdu"
+    },
+    {
+      "id": "dk66_wjazd",
+      "heading_deg": 15,
+      "pos_en": [
+        -116.021,
+        -1004.027
+      ],
+      "eye_m": 2.6,
+      "pitch_deg": -5,
+      "fov_deg": 62,
+      "note": "Kontrola osi i dojazdu"
+    },
+    {
+      "id": "dk66_s",
+      "heading_deg": 290,
+      "pos_en": [
+        -62.87,
+        -1024.0
+      ],
+      "eye_m": 2.6,
+      "pitch_deg": -5,
+      "fov_deg": 62,
+      "note": "Kontrola osi i dojazdu"
+    },
+    {
+      "id": "lokalna_e",
+      "heading_deg": 320,
+      "pos_en": [
+        1024.0,
+        -352.476
+      ],
+      "eye_m": 2.6,
+      "pitch_deg": -5,
+      "fov_deg": 62,
+      "note": "Kontrola osi i dojazdu"
+    },
+    {
+      "id": "lokalna_luk",
+      "heading_deg": 140,
+      "pos_en": [
+        435.933,
+        397.554
+      ],
+      "eye_m": 2.6,
+      "pitch_deg": -5,
+      "fov_deg": 62,
+      "note": "Kontrola osi i dojazdu"
+    },
+    {
+      "id": "lokalna_n",
+      "heading_deg": 140,
+      "pos_en": [
+        -104.341,
+        1024.0
+      ],
+      "eye_m": 2.6,
+      "pitch_deg": -5,
+      "fov_deg": 62,
+      "note": "Kontrola osi i dojazdu"
+    },
+    {
+      "id": "dojazd",
+      "heading_deg": 195,
+      "pos_en": [
+        -78.769,
+        -828.263
+      ],
+      "eye_m": 2.6,
+      "pitch_deg": -5,
+      "fov_deg": 62,
+      "note": "Kontrola osi i dojazdu"
+    }
+  ]
+}
