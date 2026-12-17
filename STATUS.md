@@ -8270,3 +8270,4 @@ podlaskie-098-143 • prywatne 15/15 SHA, odłączono derived. Dalej & 'C:/Users
 podlaskie-098-143 • build_region offline 53,16 s, 40 węzłów, 36 krawędzi i 110 budynków. Dalej Get-Content Data/Regions/podlaskie-098-143/roads.graph.json
 podlaskie-098-143 • DK16 790,735 m, oba kierunki QA 3 węzły, hgv=delivery, maxaxleload=8. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-098-143-s25
 podlaskie-098-143 • build_world 734,68 s i export 396 punktów, slot zwolniony. Dalej & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-098-143
+podlaskie-098-143 • ADR 0750, GIS OK, pytest 75/2 pominięte, edges 1 na S, tranzyt wstrzymany. Dalej Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-098-143-s25/WYNIKI.md'
