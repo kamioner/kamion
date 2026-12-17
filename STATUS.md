@@ -8154,3 +8154,6 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2115-s25/proba
 
 B-2505 — model QuarryBucket, kontrola CargoFit, czasu i zakresów. Kopie SDK w proba.
 Następnie po dodaniu asercji: dotnet run --project artifacts/codex-g49-b2505-s25/proba
+
+B-2505 — B2505Tests gotowe, SDK 18/18, pytest 77/77. Raport artifacts/codex-g49-b2505-s25/WYNIKI.md. Unity UNVERIFIED (D107).
+Następnie lider przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
