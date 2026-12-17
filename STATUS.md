@@ -8205,3 +8205,6 @@ Dalej: $ cmd /c $wg tools/worldgen/roads/build_world.py --region podlaskie-089-0
 
 podlaskie-089-058 — Świat context i eksport DK62 OK
 Dalej: $ cmd /c $wg -m pytest -q tests/gis/test_budget_0221.py
+
+podlaskie-089-058 — Cztery zestawy testów GIS zielone
+Dalej: $ cmd /c $wg tools/worldgen/qa/route_obstacles.py --tiles podlaskie-089-058
