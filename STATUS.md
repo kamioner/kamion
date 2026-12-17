@@ -8236,3 +8236,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-09
 
 Budżety 75 passed, 2 skipped. Build dotarł do far_field, uzupełniono prywatną kopię PRG.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-095-134-s25
+
+Prywatny build_world 490,57 s, 64+64 GLB, export 428 pkt. Brak kolizji, 1 próbka bez nawierzchni.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' artifacts/tile-podlaskie-095-134-s25/verify.py
