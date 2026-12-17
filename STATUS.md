@@ -8163,3 +8163,6 @@ Dalej (lider, odbiór fali po zajęciu slotu): pwsh scripts/test.ps1 -Platform E
 
 B-2602 D107. Model DairySetpoint, bramka CargoFit, granice i remisy ordinal. BACKLOG-S45 niedostępny.
 Następny krok: New-Item -ItemType Directory -Force artifacts/codex-g50-b2602-s25/proba
+
+B-2602. 6 testów NUnit i 15 przypadków w próbie offline, kopie źródeł poza Assets.
+Następny krok: dotnet run --project artifacts/codex-g50-b2602-s25/proba
