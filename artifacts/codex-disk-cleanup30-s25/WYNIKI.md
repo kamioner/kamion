@@ -71,3 +71,14 @@ Rozmiary logiczne w bajtach bez punktów ponownej analizy. Pomiar w trakcie rów
 - 718573892 regen-wave-s24
 Brak D:/kamion-archive
 Brak D:/kamion-backup
+## Własne usunięcia przez rmwt.ps1 (bajty przed pomiarem końcowym)
+- C codex-g43-b1915-s25 5778052599
+- C codex-g43-b1914-s25 5778042548
+- C codex-g43-b1913-s25 5778065987
+- C codex-g43-b1912-s25 5778048660
+- C codex-g43-b1911-s25 5782406499
+- C codex-g43-b1910-s25 5778052889
+- C codex-g43-b1909-s25 5778056485
+- C codex-g43-b1908-s25 5778051829
+- C codex-g43-b1907-s25 5778059958
+- C codex-g43-b1906-s25 5778037469
