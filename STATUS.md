@@ -8323,3 +8323,5 @@ Następny krok lidera: Get-Content artifacts/codex-g55-b3112-s25/WYNIKI.md -Enco
 ## B-3806
 Model rozładunku z bramką CargoFit, rzędy od zera, porządek ordinal. Cele definiuje początkowy ładunek.
 Następny krok — dotnet new console -o artifacts/codex-g62-b3806-s25/proba --no-restore
+Dodano 7 przypadków Game.Tests.B3806Tests i kopie modelu oraz CargoFit do próby SDK.
+Następny krok — dotnet run --project artifacts/codex-g62-b3806-s25/proba
