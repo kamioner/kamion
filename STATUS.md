@@ -8348,3 +8348,6 @@ Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pa
 
 Podlasie 08 — queue.txt 21 → 52 (30 kafli i kontynuacja 09), later-tiles.txt 61 → 31. Zweryfikowano batch-08.txt.
 Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep5-s25\blocked.txt'
+
+509 ADR 0895. Rejestr OK, prep5 niedostępny, staging przez alias odmówiony. Derived nadal współdzielony, bez zapisu.
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-107-153 -CacheRoot C:\kamion-wt\tile-podlaskie-107-153-s25\artifacts/tile-podlaskie-107-153-s25\cache -CheckOnly
