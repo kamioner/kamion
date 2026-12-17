@@ -8261,3 +8261,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' arti
 
 podlaskie-087-140 — OSM 1995,122 m DK8, graf dwukierunkowo po osobnych jezdniach
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-087-140-s25
+
+podlaskie-087-140 — world 967 s, eksport 587 punktów, KRTG w dowodach
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-087-140
