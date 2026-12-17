@@ -8306,3 +8306,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tool
 
 tile-podlaskie-069-117-s25 • build_region offline 79 węzłów, 77 krawędzi i 79 budynków
 Dalej: Get-Content Data/Regions/podlaskie-069-117/roads.graph.json
+
+tile-podlaskie-069-117-s25 • trasa po północnej jezdni S61 między szwami
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-069-117-s25
