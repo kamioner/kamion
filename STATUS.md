@@ -8288,3 +8288,7 @@ B-3509 | GIS 77/77 PASS, kopie SHA256 zgodne, artifacts/codex-g59-b3509-s25/WYNI
 Karta 401 w coverage.csv. Brak cache prep5, E: poniżej progu 40 GiB, derived nadal współdzielony. Kolejno: Import-Csv C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-072-100-s25\inputs.csv | Where-Object exists -eq True | ForEach-Object { Get-FileHash $_.local_path }
 ADR 0787 — SHA OSM i 3 archiwów zgodne. DK64 W ↔ N przez most. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 ADR 0787 — 77 testów OK, BDOT 226 centroidów, 232 obrysy. Brak cache prep5. Raport artifacts/tile-podlaskie-072-100-s25/WYNIKI.md. Dalej po przywróceniu cache: Set-Location E:\kamion-wt\tile-podlaskie-072-100-s25; pwsh scripts/stage-podlasie.ps1 -Region podlaskie-072-100 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
+
+### tile-podlaskie-068-115-s25 — kontrola wejść
+Karta 439 obecna. CheckOnly exit 1, brak cache prep5, derived nadal wspólny. Bez stagingu.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
