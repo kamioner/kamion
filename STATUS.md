@@ -8269,3 +8269,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 podlaskie-086-145 QA GIS, 6 porównań orto, 0 kolizji, 2 próbki poza S.
 Dalej: Get-Content artifacts/tile-podlaskie-086-145-s25/verify.log
+
+podlaskie-086-145 ADR 0733, ciągłość kierunkowa 4/4 wewnątrz pola. Odbiór par i Win64 oczekuje.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-086-145,podlaskie-086-144 --json artifacts/tile-podlaskie-086-145-s25/seam-S.json --md artifacts/tile-podlaskie-086-145-s25/seam-S.md
