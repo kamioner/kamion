@@ -8207,3 +8207,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 tile-podlaskie-107-070-s25 — build_region offline OK 109 s
 Następnie: Get-Content Data/Regions/podlaskie-107-070/roads.graph.json
+
+tile-podlaskie-107-070-s25 — DK66 i 4 punkty QA
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-107-070-s25
