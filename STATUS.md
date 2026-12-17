@@ -8299,3 +8299,5 @@ Karta 448 obecna, 182c8836bd w historii. CheckOnly exit 1, brak cache prep5, der
 Następnie: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 WFS potwierdził 4 NMT i 3 orto. Prywatny cache z URL manifestów + OSM. CheckOnly i DetachDerived exit 0 na ścieżce Git D:, 11 SHA zgodnych, generated nie istnieje, derived prywatny.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-108-064
+Ingest exit 1 wskazał zatwierdzony indeks offline. build_region --offline-index exit 0, 9 węzłów, 7 krawędzi i 2 budynki, pin 2024 zachowany.
+Następnie: Get-Content Data/Regions/podlaskie-108-064/roads.graph.json
