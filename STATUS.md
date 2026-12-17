@@ -8297,3 +8297,4 @@ ADR 0812. Audyt OSM zakończony, brak 11 wejść. Po przywróceniu prep5: pwsh s
 Rejestr obecny, prep5 -CheckOnly exit 1, brak katalogu cache. Nie odłączono derived. Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-070-118-s25/inputs.csv'
 15/15 SHA zgodnych, prywatna kopia z manifestów. Staging exit 0 przez zarejestrowany alias C:/kamion-wt/tile-podlaskie-070-118-s25 (samefile). Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/build_region.py --region podlaskie-070-118 --offline-index
 build_region offline exit 0, graf 142/140, 262 budynki. Dalej: Get-Content Data/Regions/podlaskie-070-118/roads.graph.json -First 30
+22 portale, trasy S61 W-N i N-W, 6 kamer WORKING_VALUE. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-070-118-s25
