@@ -8267,3 +8267,5 @@ tile-podlaskie-096-138-s25 — Staging prywatny 12 SHA zgodnych. Dalej `cmd /c C
 tile-podlaskie-096-138-s25 — Offline NMT 2025 graf 56 węzłów 57 krawędzi 165 budynków. Dalej `Get-Content Data/Regions/podlaskie-096-138/roads.graph.json`
 
 tile-podlaskie-096-138-s25 — QA DK16 tylko diagnostyka hgv delivery. Dalej `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-138-s25`
+
+tile-podlaskie-096-138-s25 — DK16 oba kierunki 10 węzłów testy 75 OK 2 pominięte. Dalej `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-138-s25`
