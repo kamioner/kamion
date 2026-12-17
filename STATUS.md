@@ -8208,3 +8208,6 @@ Powtórzenie offline: dotnet run --project artifacts/codex-g54-b3002-s25/proba
 
 ADR 0689 · podlaskie-092-134 · wpis 303 obecny. CheckOnly prep5 zwrócił 1, brak katalogu cache. Odtworzenie prywatne wg indeksu WFS i SHA.
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-092-134 -CacheRoot artifacts/tile-podlaskie-092-134-s25/cache -CheckOnly
+
+0689 · prywatny staging 12/12 SHA OK, CheckOnly i DetachDerived kod 0 pod ścieżką Git E:/kamion-wt/tile-podlaskie-092-134-s25.
+Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-092-134 --offline-index
