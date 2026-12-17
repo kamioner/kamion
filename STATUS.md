@@ -8348,3 +8348,6 @@ Dalej: Get-Content artifacts/tile-podlaskie-060-090-s25/input.csv
 
 tile-podlaskie-060-090-s25 — WFS potwierdzony, prywatny cache 9/9 SHA, błąd rejestracji przy DetachDerived
 Dalej: git worktree list --porcelain
+
+tile-podlaskie-060-090-s25 — Staging prywatny kod 0, odłączono wspólne junctiony
+Dalej: cmd /c $py tools/worldgen/ingest.py --help
