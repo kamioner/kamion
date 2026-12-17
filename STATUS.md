@@ -8245,3 +8245,5 @@ Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-
 
 B-3307 · 63311626a1 — brak modelu i testów. Sprawdzono S52, D102–107, CargoFit oraz SDK 10.0.404.
 Dalej po dodaniu modelu i metadanych: git diff --cached --check
+B-3307 · Model rozróżnia pominięcie kontroli, błędny plan lub skan, wstrzymanie i wydanie. Cztery listy różnic ordinal.
+Dalej: dotnet new console --no-restore -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g57-b3307-s25/proba
