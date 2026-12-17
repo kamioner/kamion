@@ -8222,3 +8222,6 @@ Następnie: pwsh artifacts/codex-odbior-g51-g53-s25/run-qa.ps1 po-clear
 
 D107 po-clear • Win64 9fae9970e5c5a9fce3daea95d8c06e276b442bb0 exit 0 • artifacts/codex-odbior-g51-g53-s25/po-clear.log
 Następnie: pwsh artifacts/codex-odbior-g51-g53-s25/run-qa.ps1 po-overcast
+
+D107 po-overcast • Win64 ad22eb4724949c5468439f4150462754455e1a04 exit 0 • artifacts/codex-odbior-g51-g53-s25/po-overcast.log
+Następnie: Get-Content artifacts/codex-odbior-g51-g53-s25/runs.txt
