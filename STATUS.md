@@ -8348,3 +8348,6 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 ## tile-podlaskie-060-091-s25 — offline 21 węzłów 15 krawędzi 107 budynków
 Następnie: Get-Content Data/Regions/podlaskie-060-091/roads.graph.json
+
+## tile-podlaskie-060-091-s25 — S61 S-E check-route OK, kamery i skrzyżowania
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-060-091 --context --refresh-restrictions
