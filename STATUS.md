@@ -8145,3 +8145,6 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2101-s25/proba
 
 G47 · Propozycja S42, B-2301–2315. Na d3589a9100 odbiór g42–44 bez XML.
 Następny krok: Get-Content docs/owner/BACKLOG-S42.md
+
+G47 · 15 kart, 60 unikalnych plików, kontrola main i 105 kart.
+Następny krok: Get-Content artifacts/codex-game-triage47-s25/kolejka.txt
