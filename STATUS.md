@@ -8205,3 +8205,6 @@ Następny krok po dodaniu prób: `dotnet run --project artifacts/codex-g54-b3013
 
 B-3013 — 5 metod NUnit do odbioru. Próba .NET 16/16 PASS.
 Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+B-3013 — GIS 77/77 PASS. Raport i logi w artifacts/codex-g54-b3013-s25. Unity UNVERIFIED (D107).
+Lider przed zbiorczym EditMode: `git show 89e163658b -- game/Assets/_Project/Tests/EditMode/B3013Tests.cs`.
