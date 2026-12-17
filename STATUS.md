@@ -8103,3 +8103,15 @@ B-1601–1615, niezależne obliczenia dla ładunków paletowych. Następnie: Get
 
 ## g40 · zlecono
 Potwierdzono zapis 16 nazw w kolejce. Raport w artifacts/codex-game-triage40-s25/WYNIKI.md. Po odbiorze: Get-Content artifacts/codex-odbior-g36-g38-s25/WYNIKI.md
+
+### codex-podlasie-produkty7-s25
+Brak worktree tile-podlaskie. Dwa scalone odbiory z exit=0 mają prywatne Library. Pomijam popraw3 (started).
+Następny krok — Get-Process Unity -ErrorAction SilentlyContinue
+Usunięto 42 090 plików cache w dwóch Library. Pozostało po 13 031 plików .meta. Temp nie było.
+Następny krok — Get-PSDrive C,D,E
+Zweryfikowano SHA-256 C i F dla 15 manifestów i ich plików. Dziewięć światów po 130 GLB, sześć paczek dowodowych.
+Następny krok — Get-ChildItem F:\kamion-archiwum\produkty-podlasie -Directory
+15 junctionów do sprawdzonych paczek na F. Dodatkowe kopie na F w katalogu zadania.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
+Kontrola końcowa 259 junctionów, 77 testów GIS zaliczonych. Raport i CSV w artifacts/codex-podlasie-produkty7-s25.
+Następny krok lidera — git diff main...codex-podlasie-produkty7-s25 -- docs/produkty-podlasie-s25.md STATUS.md
