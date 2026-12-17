@@ -8354,3 +8354,6 @@ Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/
 
 tile-podlaskie-104-150-s25 region offline 64 węzły 61 krawędzi 161 budynków
 Dalej: Get-Content Data/Regions/podlaskie-104-150/roads.graph.json
+
+tile-podlaskie-104-150-s25 DK16 tylko dostawy, oba kierunki 9 węzłów i kamery
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-150-s25
