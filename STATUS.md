@@ -8247,3 +8247,5 @@ tile-podlaskie-089-139-s25 — 338, ADR 0724. CheckOnly exit 1, brak cache prep5
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 Karta 338 — 77 passed w 94,22 s, tests.log. Brak 8 rastrów lokalnie.
 Następny krok: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+tile-podlaskie-089-139-s25 — 12 SHA zgodnych, prywatny staging exit 0
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-089-139 --offline-index
