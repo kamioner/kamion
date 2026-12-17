@@ -8145,3 +8145,6 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2101-s25/proba
 
 B-2301 — CargoFit zgodny z d3589a9100, kopia do próby SDK. Brak BACKLOG-S42 w gałęzi.
 Następnie po dodaniu modelu: Copy-Item game/Assets/_Project/Gameplay/PickupStock.cs artifacts/codex-g47-b2301-s25/proba
+
+B-2301 — PickupStock.Plan z filtrem towaru, kontrolą zakresów i sumy rezerwacji, jeden wynik D105.
+Następnie po dodaniu asercji: dotnet run --project artifacts/codex-g47-b2301-s25/proba
