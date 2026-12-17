@@ -8211,3 +8211,5 @@ podlaskie-066-095 · WFS 8/8, staging prywatny 15/15 SHA256
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-066-095 --offline-index
 podlaskie-066-095 · build_region offline OK, 29 węzłów, 24 krawędzie, 16 budynków
 Dalej: Get-Content Data/Regions/podlaskie-066-095/roads.graph.json
+podlaskie-066-095 · DK63 E do N 1528.012 m, dwa wiadukty, cztery kamery
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-066-095-s25
