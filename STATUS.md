@@ -8244,3 +8244,4 @@ B-3203 | GIS 77/77, raport artifacts/codex-g56-b3203-s25/WYNIKI.md. Unity UNVERI
 Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-s25/proba
 342 / ADR 0728 — coverage OK, CheckOnly 1 (brak cache prep5), derived współdzielony. Dalej po odtworzeniu cache: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-087-141 -CacheRoot $cache -CheckOnly
 342 — prywatny staging z manifestów, 15 SHA OK. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-087-141
+342 — build_region offline OK, 91 węzłów i 223 budynki. Dalej: Get-Content Data/Regions/podlaskie-087-141/terrain.json
