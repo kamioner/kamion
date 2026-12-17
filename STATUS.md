@@ -8273,3 +8273,6 @@ Następnie `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd too
 
 ## tile-podlaskie-088-078-s25 — build_region offline 38 węzłów 42 krawędzie 380 budynków
 Następnie `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-088-078 --check-route`
+
+## tile-podlaskie-088-078-s25 — DK66 W-E check-route OK, 5 punktów QA i 8 kamer
+Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-088-078-s25`
