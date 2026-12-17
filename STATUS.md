@@ -8345,3 +8345,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-060-090 -CacheRoot $cac
 
 tile-podlaskie-060-090-s25 — CheckOnly i DetachDerived kod 1, zgodne SHA 4 z 9
 Dalej: Get-Content artifacts/tile-podlaskie-060-090-s25/input.csv
+
+tile-podlaskie-060-090-s25 — WFS potwierdzony, prywatny cache 9/9 SHA, błąd rejestracji przy DetachDerived
+Dalej: git worktree list --porcelain
