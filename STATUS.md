@@ -8212,3 +8212,5 @@ tile-podlaskie-088-058-s25 — Budżety OK, manifest i graf KRTG pola. Następni
 tile-podlaskie-088-058-s25 — Kontrola przeszkód i krawędzi 0, sześć rzutów. Następnie & $wg tools/worldgen/qa_report.py --region $rid (OUT w dowodach)
 
 tile-podlaskie-088-058-s25 — ADR 0657, kontrola GIS i NMT, odbiór warunkowy. Następnie git diff --stat 716eefc74^ HEAD
+
+tile-podlaskie-088-058-s25 — WYNIKI.md i SHA w artifacts, do decyzji lidera. Następnie Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-088-058-s25/WYNIKI.md
