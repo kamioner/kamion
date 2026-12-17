@@ -8296,3 +8296,6 @@ ADR 0812. Audyt OSM zakończony, brak 11 wejść. Po przywróceniu prep5: pwsh s
 
 G63 · Rezerwacja B-3901–3915 i propozycja S58. CargoFit identyczny na gałęzi i main a7e8a8be90.
 Dalej: Get-Content docs/owner/BACKLOG-S58.md
+
+G63 · Po publikacji g62 zmiana S58 na ziemniaki. 15 kart D107, 60 odrębnych ścieżek gry, brak trafień w main i 64 katalogach kart.
+Dalej: Get-Content artifacts/codex-game-triage63-s25/sciezki.txt
