@@ -8303,3 +8303,5 @@ Usunięto pusty wiersz na końcu S56. Kontrola — git diff --check a7e8a8be90 H
 ## B-3804
 Model ważenia z kontrolą CargoFit, tarami wg ID i ochroną przed przepełnieniem. Przed zmianą brak modelu i testów.
 Następnie: `Get-Content game/Assets/_Project/Gameplay/OrchardPressScale.cs` i przygotowanie prób D107.
+Przygotowano 11 przypadków NUnit Game.Tests.EditMode.B3804Tests. Unity UNVERIFIED.
+Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g62-b3804-s25/proba
