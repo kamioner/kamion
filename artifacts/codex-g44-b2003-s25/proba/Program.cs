@@ -38,6 +38,6 @@ static void Verify(Feature? declared, Verdict expected, I[] input, I plan, strin
         string.Join(" ", items.Select(x => $"[{x.First},{x.Last}]"));
     var missing = Format(result.Missing);
     var outside = Format(result.OutsidePlan);
-    Console.WriteLine($"{declared?.ToString() ?? "null"} plan [{plan.First},{plan.Last}] odbior { (input == null ? "null" : Format(input)) } => {result.Status} braki {missing} poza {outside}");
+    Console.WriteLine($"{declared?.ToString() ?? "null"} plan [{plan.First},{plan.Last}] odbior { (input == null ? "null" : Format(input)) } => {result.Status} braki ({missing}) poza ({outside})");
     if (result.Status != expected || missing != gaps || outside != extra) throw new Exception("Mismatch");
 }
