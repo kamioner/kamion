@@ -1,0 +1,10 @@
+[RFA rFA RfA RFa RFA] start=0 (Found, 3, 2, True, a) PASS
+[RFA RFA] start=1 (EndOfPlan, , , , ) PASS
+[RFA XXX RFa] start=0 (Gap, , , , ) PASS
+[XXX RFA RFA XXX] start=1 (Found, 2, 0, False, A) PASS
+[RFA rFA] start=0 (EndOfPlan, , , , ) PASS
+[XXX] start=0 (Gap, , , , ) PASS
+[RFA] start=-1 (InvalidIndex, , , , ) PASS
+[RFA] start=1 (InvalidIndex, , , , ) PASS
+[] start=0 (InvalidIndex, , , , ) PASS
+[null] start=0 (InvalidPlan, , , , ) PASS

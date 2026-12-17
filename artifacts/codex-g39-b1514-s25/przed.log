@@ -1,0 +1,10 @@
+[RFA rFA RfA RFa RFA] start=0 index=1 between=0 changed=False
+[RFA RFA] start=1 end
+[RFA XXX RFa] start=0 index=2 between=1 changed=True
+[XXX RFA RFA XXX] start=1 index=2 between=0 changed=False
+[RFA rFA] start=0 index=1 between=0 changed=False
+[XXX] start=0 invalid
+[RFA] start=-1 invalid
+[RFA] start=1 invalid
+[] start=0 invalid
+[null] start=0 invalid
