@@ -8332,3 +8332,5 @@ B-3909 | Model parowania dla kursu i pojazdu, walidacja rejestru i CargoFit.
 Następnie: dotnet new console -o artifacts/codex-g63-b3909-s25/proba --no-restore
 B-3909 | 7 przypadków NUnit EditMode. Unity UNVERIFIED wg D107.
 Następnie: dotnet build artifacts/codex-g63-b3909-s25/proba
+B-3909 | fcc2cc6346, .NET 59/59, GIS 77/77, raport artifacts/codex-g63-b3909-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie lider po odbiorze fali: Select-String -Path artifacts/tests/*.xml -Pattern "Game.Tests.EditMode.B3909Tests"
