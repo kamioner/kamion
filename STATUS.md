@@ -8258,3 +8258,4 @@ Karta 352 obecna. CheckOnly exit 1, brak cache prep5. OSM SHA zgodne. Dalej: cmd
 3. Cztery moduły pytest 75 passed, 2 skipped. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-089-147
 4. ingest exit 1 akceptuje indeks offline, build_region --offline-index exit 0. Z 162.65, 36 węzłów i 34 krawędzie. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-089-147-s25
 5. Punkty W–N i kamery S61. Pierwsze check-route przerwane przez brak lod_policy.json w prywatnej kopii, uzupełniono art-source/world. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-089-147-s25
+6. Check-route 9 i 6 węzłów, świat 64+64, eksport 674 punkty. QA 0 kolizji, 1 no-surface do zbadania. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-089-147-s25\route_obstacles.json
