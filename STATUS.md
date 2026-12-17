@@ -8193,3 +8193,6 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 
 ## tile-podlaskie-078-086-s25 — prep5 12 SHA OK, prywatny staging, NMT 2025
 Następnie `wgpy.cmd tools/worldgen/build_region.py --region podlaskie-078-086 --offline-index`
+
+## tile-podlaskie-078-086-s25 — build_region offline 62 węzły 65 krawędzi 399 budynków
+Następnie `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-078-086 --check-route`
