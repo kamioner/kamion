@@ -8280,3 +8280,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/wo
 
 ## tile-podlaskie-102-146-s25 — Świat context i eksport 1003 punktów
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-102-146 --out artifacts/tile-podlaskie-102-146-s25/obstacles.json
+
+## tile-podlaskie-102-146-s25 — Budżety 75 OK 2 pominięte, zero kolizji, trzy próbki bez nawierzchni
+Dalej: Get-Content artifacts/tile-podlaskie-102-146-s25/obstacles.json
