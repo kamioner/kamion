@@ -8337,3 +8337,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/PotatoGradeSplit.cs
 
 B-3912 · Game.Tests.B3912Tests zawiera 19 przypadków, po 2 asercje. Unity UNVERIFIED.
 Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g63-b3912-s25/proba
+
+B-3912 · Kod 3916c29598. .NET 38/38 asercji, GIS 77/77, GUID unikalne. Raport artifacts/codex-g63-b3912-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie lider przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
