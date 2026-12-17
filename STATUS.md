@@ -8245,3 +8245,4 @@ Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-
 tile-podlaskie-061-109-s25 Rejestr 332 OK, CheckOnly 1, brak cache prep5. Następnie pwsh scripts/stage-podlasie.ps1 -Region podlaskie-061-109 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
 tile-podlaskie-061-109-s25 Odtworzono prywatny staging z URL manifestów, CheckOnly 12/12. Następnie C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-061-109 --offline-index
 tile-podlaskie-061-109-s25 build_region offline OK. Następnie Get-Content Data/Regions/podlaskie-061-109/region.yaml
+tile-podlaskie-061-109-s25 Punkty QA i końce DK63 z grafu. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-061-109-s25
