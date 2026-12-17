@@ -8273,3 +8273,6 @@ Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaski
 
 359 · check-route S↔E exit 0 w obu kierunkach, tylko test spójności. Ograniczenia pozostają.
 Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-140-s25
+
+359 · world i export exit 0, 508 punktów. KRTG w dowodach poza game.
+Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-096-140 --out artifacts/tile-podlaskie-096-140-s25/route_obstacles.json
