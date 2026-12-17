@@ -8256,3 +8256,5 @@ tile-podlaskie-089-138-s25 Świat i eksport OK, slot zwolniony. Dalej: cmd /c $w
 tile-podlaskie-089-138-s25 75 testów OK, 2 pominięte. Korekta trasy przez 311415534 zamiast service. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-089-138-s25
 
 tile-podlaskie-089-138-s25 Ponowny build i eksport OK. Dalej: cmd /c $wg tools/worldgen/qa/route_obstacles.py --tiles $rid
+
+tile-podlaskie-089-138-s25 Test obu kierunków 0 kolizji. Styki OSM zgodne, QA PNG obejrzane. Dalej: cmd /c $wg -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
