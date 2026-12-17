@@ -8251,3 +8251,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 335 | build_region offline OK
 Dalej: Get-Content Data/Regions/podlaskie-060-111/region.yaml
+
+335 | DW647 N do W check-route 9 węzłów OK
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-060-111-s25
