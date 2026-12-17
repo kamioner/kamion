@@ -8280,3 +8280,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-09
 
 podlaskie-095-138 — świat 685,64 s, eksport 1268 punktów. Kolizje 0, no-surface 1 do analizy. Nav w dowodach.
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-095-138-s25/route_obstacles.json
+
+podlaskie-095-138 — ADR 0742, raport C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-095-138-s25/WYNIKI.md. Próbka 1,565 m za E, zależność 094-138 i player oczekują. Brak zgody na tranzyt w danych.
+Dalej po integracji sąsiadów: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-095-138,podlaskie-094-138,podlaskie-096-138 --json C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-095-138-s25/seams.json --md C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-095-138-s25/seams.md
