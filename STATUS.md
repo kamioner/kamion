@@ -8204,3 +8204,6 @@ Następny krok — C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 ## podlaskie-066-096 — build_region offline 101.92 s, NMT 2025
 Następny krok — Get-Content Data/Regions/podlaskie-066-096/region.yaml
+
+## podlaskie-066-096 — DW645 N-E i 5 punktów QA
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-066-096-s25
