@@ -8296,3 +8296,5 @@ tile-podlaskie-066-100-s25 — Staging prywatny 12/12 SHA OK, CheckOnly 0, Detac
 tile-podlaskie-066-100-s25 — build_region offline 111 s, 74 węzły 77 krawędzi 276 budynków. Dalej cmd /c wgpy.cmd audit.py
 
 tile-podlaskie-066-100-s25 — DK64 N-E i punkty QA, DW668 osobna składowa. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-066-100-s25
+
+tile-podlaskie-066-100-s25 — Kamery N i E zgodne z kierunkiem trasy, uzupełniono metadane LOD. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-066-100-s25
