@@ -8319,3 +8319,7 @@ Następny krok: Get-Content artifacts/codex-g55-b3112-s25/run.log
 B-3112 Budżety 77/77. Raport lokalny gotowy. Unity UNVERIFIED do odbioru D107.
 Następny krok lidera: Get-Content artifacts/codex-g55-b3112-s25/WYNIKI.md -Encoding UTF8
 >>>>>>> codex-g55-b3112-s25
+
+## B-3814
+- Sprawdzono S57, D102–107 i CargoFit. Brak modelu i testów na wejściu. SDK 10.0.404.
+- Następnie po dodaniu modelu: `git diff --cached --check`
