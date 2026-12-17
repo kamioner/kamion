@@ -8193,3 +8193,6 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 
 tile-podlaskie-077-086-s25 — coverage 278 i CheckOnly 12 plików OK
 Dalej: $rid='podlaskie-077-086'; pwsh scripts/stage-podlasie.ps1 -Region podlaskie-077-086 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -DetachDerived
+
+tile-podlaskie-077-086-s25 — Staging prywatny E OK, odpięty derived, NMT 2025
+Dalej: $rid='podlaskie-077-086'; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-077-086 --offline-index
