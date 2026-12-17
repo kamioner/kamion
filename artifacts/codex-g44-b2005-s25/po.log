@@ -1,0 +1,9 @@
+WORKING_VALUE declared product rule receiptSec expirySec minimumDays baseline actual days
+null A A 123 172923 2 Unknown Unknown -
+None A A 123 172923 2 Incompatible Incompatible -
+Pallets A A 123 123 2 Compatible Expired 0
+Pallets A A 123 172923 2 Compatible MeetsMinimum 2
+Pallets A A 123 172922 2 Compatible TooShort 1
+Pallets A A 123 null 2 Compatible MissingData -
+Pallets a A 123 172923 2 Compatible MissingData -
+PASS 20 WORKING_VALUE
