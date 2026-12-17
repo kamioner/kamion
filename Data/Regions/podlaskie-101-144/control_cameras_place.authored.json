@@ -1,0 +1,8 @@
+{
+ "schema":"truck-sim-pl/place-cameras/1",
+ "provenance":"authored_override ADR 0754, DK16, EPSG:2180 local, eye and FOV WORKING_VALUE",
+ "cameras":[
+  {"id":"dk16_w","pos_en":[-921.78,687.83],"heading_deg":233.2,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"Szew W do karty 367"},
+  {"id":"dk16_n","pos_en":[-539.35,952.59],"heading_deg":68.1,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"Szew N do 101-145"}
+ ]
+}
