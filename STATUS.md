@@ -8313,3 +8313,7 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-06
 ### podlaskie-064-102
 check-route OK 8 węzłów, slot zwolniony
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-064-102-s25
+
+### podlaskie-064-102
+build_world i export OK 1286 punktów, KRTG w dowodach
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/edge_closures_check.py podlaskie-064-102
