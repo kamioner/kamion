@@ -8333,3 +8333,6 @@ Dalej pwsh scripts/stage-podlasie.ps1 -Region podlaskie-090-137 -CacheRoot C:\Us
 
 ## tile-podlaskie-090-137-s25 — Prywatny staging, 12 SHA OK
 Dalej C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-090-137
+
+## tile-podlaskie-090-137-s25 — Ingest exit 1, zaakceptowany indeks offline
+Dalej C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-090-137 --offline-index
