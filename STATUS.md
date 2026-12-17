@@ -8251,3 +8251,6 @@ B-3307 · Dodano 8 przypadków NUnit EditMode i drugie unikalne GUID. Utworzono 
 Dalej: Copy-Item game/Assets/_Project/Gameplay/{CargoFit,LibrarySealScan}.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g57-b3307-s25/proba (bash: cp)
 B-3307 · .NET 30/30, zamiana plomb 2 niezgodności, budżety 77/77. Raport artifacts/codex-g57-b3307-s25/WYNIKI.md. Unity UNVERIFIED do odbioru fali.
 Odtworzenie próby z kopiowaniem źródeł: pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g57-b3307-s25/check.ps1
+
+G60 · Rezerwacja B-3601–3615, propozycja S55, 15 niezależnych modeli. CargoFit w 8dcffbf5ac.
+Dalej: git grep -c '^## B-' -- docs/owner/BACKLOG-S55.md
