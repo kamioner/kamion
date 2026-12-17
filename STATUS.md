@@ -8240,3 +8240,6 @@ pwsh artifacts/codex-podlasie-produkty13-s25/check.ps1
 
 Runda 13. Usunięto 34 worktree, 30 855 108 473 B w paczkach. Dodatkowe kwalifikacje 1. Następny krok
 uv run --no-project python artifacts/codex-podlasie-produkty13-s25/archive.py
+
+Runda 13. 067-107 zweryfikowany, 130 GLB i KRTG. Pozostałe nowe bez potwierdzonego exit=0. Następny krok
+pwsh artifacts/codex-podlasie-produkty13-s25/check.ps1
