@@ -8202,3 +8202,4 @@ tile-podlaskie-063-097-s25 — coverage 282 ADR 0668, CheckOnly 12 plików exit 
 tile-podlaskie-063-097-s25 — staging offline 12 SHA OK, derived odłączony, generated nie istnieje. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-063-097 --offline-index
 tile-podlaskie-063-097-s25 — build_region 62 węzły 57 krawędzi 339 budynków. Dalej: Get-Content Data/Regions/podlaskie-063-097/roads.graph.json
 tile-podlaskie-063-097-s25 — check-route S do W exit 0. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-063-097-s25
+tile-podlaskie-063-097-s25 — oba kierunki OK, świat i eksport 580 m. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-063-097 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-063-097-s25/route.json
