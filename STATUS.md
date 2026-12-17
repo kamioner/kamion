@@ -8288,3 +8288,4 @@ tile-podlaskie-085-080-s25 — build_region 0, graf 15/15, 14 budynków, Z 131,9
 tile-podlaskie-085-080-s25 — DK66 W–E, maxaxleload=10, kamery i punkty QA. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-085-080-s25
 tile-podlaskie-085-080-s25 — --check-route W–E i E–W exit 0 po 5 węzłów. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-085-080-s25
 tile-podlaskie-085-080-s25 — world i export exit 0, 1096 punktów, 1 składowa. Dalej Get-Content Data/Regions/podlaskie-085-080/generated/roads_qa.json
+tile-podlaskie-085-080-s25 — ADR 0770, GLB 0 kolizji, 1 próbka poza W, player oczekuje. Po dostarczeniu grafu 383 i produktów sąsiada dalej & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles 'podlaskie-085-080,podlaskie-086-080' --json 'artifacts/tile-podlaskie-085-080-s25/east.json' --md 'artifacts/tile-podlaskie-085-080-s25/east.md'
