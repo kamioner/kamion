@@ -8103,3 +8103,7 @@ B-1601–1615, niezależne obliczenia dla ładunków paletowych. Następnie: Get
 
 ## g40 · zlecono
 Potwierdzono zapis 16 nazw w kolejce. Raport w artifacts/codex-game-triage40-s25/WYNIKI.md. Po odbiorze: Get-Content artifacts/codex-odbior-g36-g38-s25/WYNIKI.md
+
+### codex-podlasie-produkty7-s25
+Brak worktree tile-podlaskie. Dwa scalone odbiory z exit=0 mają prywatne Library. Pomijam popraw3 (started).
+Następny krok — Get-Process Unity -ErrorAction SilentlyContinue
