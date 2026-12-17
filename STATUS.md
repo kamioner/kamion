@@ -8142,3 +8142,5 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-2101 — 28/28 asercji SDK, 77/77 pytest. Raport i próba skopiowane. Unity UNVERIFIED do odbioru D107.
 Następnie (lider): dotnet run --project artifacts/codex-g45-b2101-s25/proba
+codex-odbior-g42-g44-s25 d3589a910 180/216 ścieżek, g42–44 kompletne, g40 brak 36.
+Dalej pwsh artifacts/codex-odbior-g42-g44-s25/run.ps1
