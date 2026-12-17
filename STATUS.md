@@ -8245,3 +8245,6 @@ Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-
 
 B-3315 — Dodano LibraryTransferProof, stabilną chronologię i indeks pierwszego błędu. Baza 5360009105 bez modelu.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/LibraryTransferProof.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g57-b3315-s25/proba
+
+B-3315 — Dodano 6 przypadków NUnit EditMode. Unity UNVERIFIED (D107).
+Następnie: dotnet run --project artifacts/codex-g57-b3315-s25/proba
