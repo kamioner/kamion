@@ -69,3 +69,9 @@ Przed skanem C, D, E w bajtach — 49853341696 223554101248 288745144320. Rozmia
 - regen-wave-s24 718573892
 ## Library — do 30 największych z 1, bajty
 - codex-odbior-g39-g41-s25 2672213556
+## Usunięte przez rmwt.ps1 po DryRun i sprawdzeniu is-ancestor main — bajty
+- codex-game-triage45-s25 C 5778056286
+- codex-game-triage43-s25 C 5777593831
+- codex-g44-b2012-s25 C 5778468118
+- codex-g44-b2001-s25 C 5777724737
+Gałęzie zachowane. Wykonano git worktree prune. Pominięto znikające katalogi, błędy dowiązań oraz codex-podlasie-popraw3-s25 z nieśledzonymi .meta.
