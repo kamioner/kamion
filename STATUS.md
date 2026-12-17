@@ -8301,3 +8301,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 tile-podlaskie-080-084-s25 • pytest 75 OK, 2 pominięte
 Następnie: Get-Content Data/Regions/podlaskie-080-084/generated/road_consistency_qa.json
+
+tile-podlaskie-080-084-s25 • ADR 0782, 128 SHA GLB zgodnych, 3 ostrzeżenia lokalne, odbiór Win64 oczekuje
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-080-084-s25\WYNIKI.md
