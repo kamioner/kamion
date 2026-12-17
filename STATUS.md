@@ -8286,3 +8286,6 @@ B-3509 | GIS 77/77 PASS, kopie SHA256 zgodne, artifacts/codex-g59-b3509-s25/WYNI
 
 ## tile-podlaskie-082-081-s25 • 1
 391/0777 w coverage, brak katalogu prep5 (check.log, kod 1), derived nadal wspólny. Następnie odtworzenie cache z przypiętych manifestów i indeksu WFS, potem: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-082-081 -CacheRoot artifacts/tile-podlaskie-082-081-s25/cache -CheckOnly
+
+## tile-podlaskie-082-081-s25 • Staging prywatny 12/12 SHA, odłączono derived, brak generated
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-082-081 --offline-index
