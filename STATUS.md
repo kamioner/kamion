@@ -8163,3 +8163,6 @@ Dalej (lider, odbiór fali po zajęciu slotu): pwsh scripts/test.ps1 -Platform E
 
 B-2607 — DairyDoors scala otwarcia obu drzwi i rozróżnia 5 wyników. BACKLOG-S45 niedostępny w worktree.
 Dalej: New-Item -ItemType Directory -Force artifacts/codex-g50-b2607-s25/proba
+
+B-2607 — 3 testy EditMode przygotowane. Próba .NET 45/45, Unity UNVERIFIED.
+Dalej: Get-Content artifacts/codex-g50-b2607-s25/proba.log
