@@ -1,0 +1,15 @@
+WORKING_VALUE receipt=86390 limit=20 F=86399 failed A=86410 B=86411 a=86410 successful
+null t=86400 [B,F,A] Unknown -> Unknown deadline= remaining= first=
+None t=86400 [B,F,A] Incompatible -> Incompatible deadline= remaining= first=
+Pallets t=86400 [B,F,A] Compatible -> Open deadline=86410 remaining=10 first=
+null t=86410 [B,F,A] Unknown -> Unknown deadline= remaining= first=
+None t=86410 [B,F,A] Incompatible -> Incompatible deadline= remaining= first=
+Pallets t=86410 [B,F,A] Compatible -> OnTime deadline=86410 remaining= first=A
+null t=86412 [B,F,A] Unknown -> Unknown deadline= remaining= first=
+None t=86412 [B,F,A] Incompatible -> Incompatible deadline= remaining= first=
+Pallets t=86412 [B,F,A] Compatible -> OnTime deadline=86410 remaining= first=A
+Pallets t=86410 [F] Compatible -> Open deadline=86410 remaining=0 first=
+Pallets t=86412 [F] Compatible -> Overdue deadline=86410 remaining=-2 first=
+Pallets t=86412 [F,B] Compatible -> Late deadline=86410 remaining= first=B
+Pallets t=86412 [a,A] Compatible -> OnTime deadline=86410 remaining= first=A
+PASS including validation, overflow and input order
