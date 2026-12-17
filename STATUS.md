@@ -8248,3 +8248,6 @@ Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-
 
 ### 0714 — 77 testów OK, 80,67 s
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-063-107-s25\seams.py
+
+### 0714 — OSM S/W 0 m przerwy, maxaxleload=10. Brak 11 plików GUGiK. Po udostępnieniu cache:
+pwsh scripts/stage-podlasie.ps1 -Region podlaskie-063-107 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
