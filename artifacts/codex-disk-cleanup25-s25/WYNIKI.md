@@ -68,3 +68,7 @@ codex-g45-b2103-s25 5782819024
 codex-g45-b2102-s25 5782808107
 codex-g45-b2101-s25 5782819580
 ~~~
+
+## Rejestr i osierocone katalogi
+
+Po git worktree prune usunięto martwe dowiązanie codex-g32-b906-s25 na C (brak celu na D, 0 B danych celu). W trakcie kontroli równolegle znikały pliki codex-odbior-g39-g41-s25. Nie przypisuję ich do wyniku.
