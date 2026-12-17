@@ -8291,3 +8291,5 @@ ADR 0787 — 77 testów OK, BDOT 226 centroidów, 232 obrysy. Brak cache prep5. 
 
 ## tile-podlaskie-107-068-s25 — kontrola wejść
 Karta 422 obecna. CheckOnly 1, brak cache prep5, derived nadal współdzielony. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-107-068-s25\osm.py
+
+0808: prywatny cache z URL manifestów + OSM, 12 SHA OK, staging z fizycznej ścieżki Git. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-107-068 --offline-index
