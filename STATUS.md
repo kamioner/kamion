@@ -8296,3 +8296,5 @@ ADR 0812. Audyt OSM zakończony, brak 11 wejść. Po przywróceniu prep5: pwsh s
 
 tile-podlaskie-069-118-s25 — karta 443, ADR 0829. CheckOnly exit 1, brak cache prep5. derived nadal współdzielony, generated brak.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -c 'import osmium, pyproj'
+S61 1728,17 m S↔E, 4 połączenia wyłącznie awaryjne. DetachDerived exit 1, odmowa rozpoznania worktree.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
