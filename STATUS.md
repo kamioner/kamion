@@ -8208,3 +8208,6 @@ Dalej: $rid='podlaskie-077-086'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heav
 
 tile-podlaskie-077-086-s25 — E-N OK, build_world i eksport 402 pkt
 Dalej: $rid='podlaskie-077-086'; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-077-086
+
+tile-podlaskie-077-086-s25 — GIS i przeszkody OK, pytest 75 pass 2 skip
+Dalej: $rid='podlaskie-077-086'; Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-077-086-s25/time.txt'
