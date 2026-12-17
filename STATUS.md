@@ -8342,3 +8342,6 @@ Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pa
 
 B-3706 | Model i bramka CargoFit gotowe. Brak odbiorcy na trasie oznacza niewykonalność.
 Następnie: dotnet build artifacts/codex-g61-b3706-s25/proba
+
+B-3706 | 8 przypadków NUnit, kompilacja kopii SDK 10.0.404 bez błędów i ostrzeżeń. GUID sprawdzone.
+Następnie: dotnet run --project artifacts/codex-g61-b3706-s25/proba
