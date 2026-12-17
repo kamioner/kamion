@@ -8257,3 +8257,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 tile-podlaskie-088-147-s25 — 77 testów zielonych w 165,64 s, SHA OSM zgodne.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-088-147-s25/seams.py
+
+tile-podlaskie-088-147-s25 — ADR 0737, graf OSM i raport. Brak 11 wejść lokalnie, potrzebne przywrócenie prep5.
+Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-147 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
