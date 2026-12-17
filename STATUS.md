@@ -8292,3 +8292,6 @@ Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 412 ADR 0798. Ingest potwierdził indeks offline i zakończył kodem 1
 Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-069-100 --offline-index
+
+412 ADR 0798. build_region offline 17 węzłów 16 krawędzi 54 budynki
+Następny krok: Get-Content Data/Regions/podlaskie-069-100/roads.graph.json
