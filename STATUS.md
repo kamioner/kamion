@@ -8221,3 +8221,6 @@ ADR 0684: BDOT10k 321 centroidów, 327 obrysów. Oczekuje na cache prep5 od lide
 
 ### tile-podlaskie-065-102-s25 — Rejestr 313 OK, brak cache prep5, odtwarzanie po SHA
 Następnie: $rid='podlaskie-065-102'; pwsh scripts/stage-podlasie.ps1 -Region $rid -CacheRoot artifacts/tile-podlaskie-065-102-s25/cache -CheckOnly
+
+### tile-podlaskie-065-102-s25 — Staging prywatny 12 SHA OK, WFS 4+4
+Następnie: $rid='podlaskie-065-102'; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region $rid --offline-index
