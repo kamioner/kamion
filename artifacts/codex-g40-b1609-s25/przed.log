@@ -1,0 +1,7 @@
+WORKING_VALUE bottom up (ID, kg, limit kg, stackable)
+(A, 80, 100, True)
+(B, 60, 50, False)
+(C, 50, 0, False)
+CargoFit null => Unknown
+CargoFit None => Incompatible
+CargoFit Pallets => Compatible
