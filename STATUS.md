@@ -8269,3 +8269,4 @@ tile-podlaskie-089-149-s25 – ADR 0740, pomiar OSM S–N i S–E. Dalej: pwsh s
 Karta 372 potwierdzona. CheckOnly prep5 exit 1, brak cache. Następnie: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
  podlaskie-103-146 — Odtworzono prywatny cache, 12 SHA zgodnych. Dalej: cmd /c wgpy.cmd tools/worldgen/build_region.py --region podlaskie-103-146 --offline-index
  podlaskie-103-146 — Staging i build_region offline OK, 2 węzły, 1 krawędź, 0 budynków. Dalej: Get-Content Data/Regions/podlaskie-103-146/roads.graph.json
+ podlaskie-103-146 — Punkty kontrolne DK16 W-N, ograniczenia dostaw. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-146-s25
