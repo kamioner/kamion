@@ -8246,3 +8246,4 @@ Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-
 B-3310 | Sprawdzono D102–107, S52 i CargoFit. Brak modelu i testów. Dalej: git diff --check po dodaniu LibraryLockerFit.cs.
 B-3310 | Model wybiera po objętości i ID, sprawdza dodatnie mm, zakres Int64 oraz unikalność ID. Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g57-b3310-s25\proba po przygotowaniu prób.
 B-3310 | 19 przypadków NUnit przygotowanych, 19/19 asercji .NET PASS. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-3310 | Budżety 77/77 PASS, GUID unikalne, artifacts/codex-g57-b3310-s25/WYNIKI.md. Unity UNVERIFIED. Lider przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode (po zajęciu slotu).
