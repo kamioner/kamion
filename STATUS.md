@@ -8155,3 +8155,6 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2115-s25/proba
 ### B-2415 · codex-g48-b2415-s25
 Model RailRoadDelta po kontroli CargoFit sumuje dowóz, puste przejazdy i dostawę w checked. BACKLOG-S43.md niedostępny.
 Następnie `dotnet new console -o artifacts/codex-g48-b2415-s25/proba --no-restore`.
+
+B-2415 · .NET PASS dla 14 przypadków, w tym −3000 m. Dodane 2 testy NUnit, Unity UNVERIFIED.
+Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
