@@ -8348,3 +8348,6 @@ Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pa
 
 Podlasie 08 — queue.txt 21 → 52 (30 kafli i kontynuacja 09), later-tiles.txt 61 → 31. Zweryfikowano batch-08.txt.
 Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep5-s25\blocked.txt'
+
+tile-podlaskie-088-152-s25 – karta 508, ADR 0894, 182c8836bd w HEAD. CheckOnly exit 1, brak cache prep5. OSM SHA OK. Bez zapisu przez junctiony.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
