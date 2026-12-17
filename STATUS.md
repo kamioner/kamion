@@ -8207,3 +8207,6 @@ Następny krok — Get-Content Data/Regions/podlaskie-066-096/region.yaml
 
 ## podlaskie-066-096 — DW645 N-E i 5 punktów QA
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-066-096-s25
+
+## podlaskie-066-096 — Świat i eksport 2036 m, testy 75 OK 2 pominięte
+Następny krok — C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-066-096
