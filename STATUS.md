@@ -8271,3 +8271,4 @@ Karta 372 potwierdzona. CheckOnly prep5 exit 1, brak cache. Następnie: Get-File
  podlaskie-103-146 — Staging i build_region offline OK, 2 węzły, 1 krawędź, 0 budynków. Dalej: Get-Content Data/Regions/podlaskie-103-146/roads.graph.json
  podlaskie-103-146 — Punkty kontrolne DK16 W-N, ograniczenia dostaw. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-146-s25
  podlaskie-103-146 — Świat i eksport 179 punktów, KRTG w dowodach. Dalej: cmd /c wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-103-146
+ podlaskie-103-146 — QA DK16 i trzy okna porównawcze, pytest 75 OK 2 skip. Dalej: Get-Content artifacts/tile-podlaskie-103-146-s25/seams.log
