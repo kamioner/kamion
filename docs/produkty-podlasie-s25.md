@@ -37,3 +37,7 @@ Przy odbiorze na SSD zaplanuj miejsce także na odtworzenie cache Unity. W rundz
 Wybierz kafel z removed.csv w artifacts/codex-podlasie-produkty12-s25. Otwórz manifest.json przez junction artifacts/produkty-podlasie/<kafel> i porównaj commit z kolumną sha. Po sprawdzeniu sum plików odtwórz w izolowanej kopii projektu Data/raw/derived/<kafel> i Data/Regions/<kafel>/generated z tych samych ścieżek paczki. Skorzystaj z evidence/<kafel>_route.bytes. Katalogi gugik i osm zawierają wejścia stagingu. Nie kopiuj ich do wspólnego Data/raw. Dla 088-058 kopia trasy pochodzi z zasobów Nav. Przed aktywacją wykonaj kontrole z punktów 4 i 5.
 
 Pomiń 092-135 (tylko raport autora) i 107-070 (teren bez świata i trasy). Dla 107-070 przed wznowieniem przeczytaj ADR 0673 i zweryfikuj ograniczenie nacisku osi na DK66.
+
+## Runda 16
+
+W 15 paczkach z list.csv rundy 16 wybierz wyłącznie 130 GLB z katalogu kończącego się na Data/raw/derived/<kafel>/world. Dla 089-078 wejdź do artifacts/tile-podlaskie-089-078-s25/cache, pomiń 184 pliki z art-source w liczniku glb. Dla 103-150 wejdź do artifacts/tile-podlaskie-103-150-s25/product i pomiń manifest sąsiada 103-151. Wybierz manifest własnego regionu zgodny z sumami plików. Dla 102-146 trasa leży w nav. Przy kilku trasach sprawdź nazwę kafla i SHA z rewizją commit. Pozostałe 10 paczek bez świata służy do wznowienia pracy.

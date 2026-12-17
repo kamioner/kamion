@@ -8291,3 +8291,5 @@ ADR 0787 — 77 testów OK, BDOT 226 centroidów, 232 obrysy. Brak cache prep5. 
 
 ## codex-podlasie-produkty16-s25 — inwentaryzacja
 25 scalonych z exit=0, brak kolizji na F. Następnie: uv run --no-project python artifacts/codex-podlasie-produkty16-s25/archive.py
+
+codex-podlasie-produkty16-s25 — 25 kopii SHA i junctionów, 15 światów, uzupełniono Nav dla 102-146. Następnie: pwsh artifacts\codex-podlasie-produkty16-s25/remove.ps1
