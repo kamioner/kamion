@@ -8233,3 +8233,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-06
 
 podlaskie-066-103 Świat i eksport 123 pkt, przeszkody 0, pytest 75 pass 2 skip.
 Dalej: Get-Content artifacts/tile-podlaskie-066-103-s25/obstacles.json
+
+podlaskie-066-103 ADR 0701, obie jezdnie bez kolizji, 3 próbki poza bbox. Czeka na sąsiadów.
+Dalej: Get-Content artifacts/tile-podlaskie-066-103-s25/both.json
