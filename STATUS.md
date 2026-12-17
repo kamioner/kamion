@@ -8327,3 +8327,6 @@ Dodano 7 przypadków Game.Tests.B3806Tests i kopie modelu oraz CargoFit do prób
 Następny krok — dotnet run --project artifacts/codex-g62-b3806-s25/proba
 .NET 35/35 asercji, 0 błędów i ostrzeżeń. Budżety 77/77. Unity UNVERIFIED do zbiorczego EditMode D107.
 Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g62-b3806-s25/WYNIKI.md -Encoding utf8
+
+B-3910 — model PotatoWashLine, 5 stanów, kg i litry Int64. Przed zmianą brak modelu i testów.
+Następny krok — New-Item game/Assets/_Project/Tests/EditMode/B3910Tests.cs -ItemType File
