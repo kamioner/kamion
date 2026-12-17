@@ -8355,3 +8355,7 @@ Następny krok — $rid='podlaskie-061-099'; & 'C:\Users\matma\Documents\Claude\
 ## tile-podlaskie-061-099-s25
 GIS exit 0. Budżety 75 zaliczonych, 2 pominięte. Kolizje 0, jedna próbka bez nawierzchni.
 Następny krok — $rid='podlaskie-061-099'; Get-Content artifacts/tile-podlaskie-061-099-s25/obstacles.json
+
+## tile-podlaskie-061-099-s25
+Start n5522940227, brak nawierzchni 1 → 0. Dodano trzy kadry kontroli orto.
+Następny krok — $rid='podlaskie-061-099'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-061-099-s25
