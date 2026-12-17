@@ -8267,3 +8267,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m p
 
 podlaskie-086-143 testy 75 OK, 2 pominięte. Obejrzano cztery PNG GIS i dwa porównania orto.
 Dalej: git diff --stat 5360009105 HEAD
+
+podlaskie-086-143 ADR 0731, raport WYNIKI.md. Oczekuje 344, kontrola styków i uzgodnienie Win64.
+Dalej: git diff --stat 5360009105 HEAD
