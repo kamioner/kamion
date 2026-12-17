@@ -8216,3 +8216,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 WIP tile-podlaskie-067-095-s25 — region offline, 57 węzłów, 68 krawędzi, 17 budynków, Z 139.28 m
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-095-s25
+
+WIP tile-podlaskie-067-095-s25 — świat, 7 zakazów i eksport 768 punktów DK63
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-067-095 --out artifacts/tile-podlaskie-067-095-s25/route_obstacles.json
