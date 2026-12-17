@@ -8284,3 +8284,5 @@ B-3605 | Model obrysu, 2 orientacje i kontrola CargoFit. SDK 10.0.404.
 Dalej: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g60-b3605-s25/proba --no-restore
 B-3605 | 12 przypadków NUnit EditMode, kopie źródeł w proba.
 Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g60-b3605-s25/proba
+B-3605 | .NET 60/60, GIS 77/77, Unity UNVERIFIED. Raport artifacts/codex-g60-b3605-s25/WYNIKI.md.
+Dalej dla lidera po integracji w slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
