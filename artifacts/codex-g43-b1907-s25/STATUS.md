@@ -7,3 +7,5 @@ Przed dla każdego zestawu punktów odpowiednio Unknown, Incompatible (brak Pall
 Następnie: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
 Dodano Match i dwa unikalne GUID. Kolejność według metrów i ID, braki według właściciela i typu.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/CrateHubMatch.cs artifacts/codex-g43-b1907-s25/proba
+Napisano 5 testów EditMode (UNVERIFIED), skopiowano obie klasy do próby SDK.
+Następnie: dotnet run --project artifacts/codex-g43-b1907-s25/proba
