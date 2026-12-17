@@ -8224,3 +8224,4 @@ Jedno uruchomienie dispatch.py 2 zakończone kodem 0. queue.txt 44 → 75 (30 ka
 Następny krok dla lidera to podgląd partii poleceniem `Get-Content "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep5-s25\batch-02.txt"`.
 
 ## B-3104 — model gotowy, duplikat minuty oznacza InvalidInput. Następnie `dotnet run --project artifacts/codex-g55-b3104-s25/proba` po dodaniu prób.
+B-3104 — 14 prób .NET i kontrola niezmienności OK. Dodano NUnit bez uruchamiania. Następnie `git diff --check HEAD~2 HEAD` po weryfikacji budżetów.
