@@ -8193,3 +8193,6 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 
 tile-podlaskie-089-152-s25 — prep5 check i staging 15 plików, SHA OK
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-089-152 --offline-index
+
+tile-podlaskie-089-152-s25 — build_region offline 175 węzłów 186 krawędzi 416 budynków
+Następnie: Get-Content Data/Regions/podlaskie-089-152/region.yaml
