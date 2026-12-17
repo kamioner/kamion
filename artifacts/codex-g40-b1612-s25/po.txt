@@ -1,0 +1,11 @@
+WORKING_VALUE mm floor=20x20 A=(0,0,10,10) B=(9,10,10,10)
+A,B stops=(2, 1) declared=null base=Unknown after=Unknown groups=0
+A,B stops=(2, 1) declared=None base=Incompatible after=Incompatible groups=0
+A,B stops=(2, 1) declared=Pallets base=Compatible after=Compatible stop=1 pairs=(A, B) groups=1
+A,B stops=(1, 1) declared=null base=Unknown after=Unknown groups=0
+A,B stops=(1, 1) declared=None base=Incompatible after=Incompatible groups=0
+A,B stops=(1, 1) declared=Pallets base=Compatible after=Compatible groups=0
+A,B stops=(1, 2) declared=null base=Unknown after=Unknown groups=0
+A,B stops=(1, 2) declared=None base=Incompatible after=Incompatible groups=0
+A,B stops=(1, 2) declared=Pallets base=Compatible after=Compatible groups=0
+PASS 36 assertions
