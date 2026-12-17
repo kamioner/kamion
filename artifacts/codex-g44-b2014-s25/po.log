@@ -1,0 +1,7 @@
+WORKING_VALUE now=100 2,A,Accept,10 null => Unknown => Unknown error= pending=
+WORKING_VALUE now=100 2,A,Accept,10 None => Incompatible => Incompatible error= pending=
+WORKING_VALUE now=100 2,A,Accept,10 Pallets => Compatible => InvalidTransition error=2 pending=
+WORKING_VALUE now=100 3,A,Reopen,70;1,A,Open,10;2,A,Dismiss,30 null => Unknown => Unknown error= pending=
+WORKING_VALUE now=100 3,A,Reopen,70;1,A,Open,10;2,A,Dismiss,30 None => Incompatible => Incompatible error= pending=
+WORKING_VALUE now=100 3,A,Reopen,70;1,A,Open,10;2,A,Dismiss,30 Pallets => Compatible => Complete error= pending=(A, 30)
+PASS
