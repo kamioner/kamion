@@ -67,3 +67,20 @@ Rozmiary logiczne w GB z pominięciem punktów ponownej analizy.
 - 5.826323 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g56-b3212-s25
 - 5.825856 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g56-b3213-s25
 - 5.825859 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g57-b3301-s25
+
+## Dalsze usunięcia z D i E
+
+- 5.819857 GB • D:\kamion-wt\codex-g56-b3203-s25
+- 5.81013 GB • E:\kamion-wt\codex-g55-b3101-s25
+- 5.809792 GB • E:\kamion-wt\codex-g55-b3102-s25
+- 5.815695 GB • E:\kamion-wt\codex-g55-b3105-s25
+- 5.815692 GB • E:\kamion-wt\codex-g55-b3106-s25
+- 5.815698 GB • E:\kamion-wt\codex-g55-b3107-s25
+- 5.819834 GB • E:\kamion-wt\codex-g55-b3108-s25
+- 5.819508 GB • E:\kamion-wt\codex-g55-b3109-s25
+- 5.819837 GB • E:\kamion-wt\codex-g55-b3111-s25
+- 5.819842 GB • E:\kamion-wt\codex-g55-b3113-s25
+- 5.819842 GB • E:\kamion-wt\codex-g55-b3115-s25
+- 5.819885 GB • E:\kamion-wt\codex-g56-b3204-s25
+- 5.82151 GB • E:\kamion-wt\codex-g57-b3302-s25
+- 5.82151 GB • E:\kamion-wt\codex-g57-b3303-s25
