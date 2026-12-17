@@ -8308,3 +8308,5 @@ tile-podlaskie-063-101-s25 – check-route WN i NW exit 0 po 13 węzłów. Wybra
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-063-101-s25
 tile-podlaskie-063-101-s25 – world 730.34 s, eksport 2473 m, brak kolizji, obejrzano trzy porównania.
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --help
+tile-podlaskie-063-101-s25 – GIS exit 0, 64+64, jeden przypadek P-7b przy N. Oczekuje graf 449, rastry sąsiada i zgoda na Win64.
+Następnie po udostępnieniu sąsiada: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-063-101,podlaskie-063-102 --json artifacts/tile-podlaskie-063-101-s25/N.json --md artifacts/tile-podlaskie-063-101-s25/N.md
