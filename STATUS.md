@@ -8294,3 +8294,6 @@ Następnie `Get-Content Data/Regions/podlaskie-073-088/roads.graph.json`
 
 tile-podlaskie-073-088-s25 — DK66 check-route w obu kierunkach po 5 węzłów
 Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-073-088-s25`
+
+tile-podlaskie-073-088-s25 — Świat z kontekstem i trasa 771 punktów
+Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-073-088`
