@@ -8142,3 +8142,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-2101 — 28/28 asercji SDK, 77/77 pytest. Raport i próba skopiowane. Unity UNVERIFIED do odbioru D107.
 Następnie (lider): dotnet run --project artifacts/codex-g45-b2101-s25/proba
+
+B-2303 — sprawdzono D102–107, brak BACKLOG-S42, CargoFit zgodny z d3589a9100. SDK 10.0.404.
+Następnie przygotować model i sprawdzić kopie przez dotnet build artifacts/codex-g47-b2303-s25/proba
