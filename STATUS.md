@@ -8275,3 +8275,5 @@ build_world 879,70 s, eksport 1208 punktów, oba exit 0. KRTG odłożony do dowo
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-098-142 --out artifacts/tile-podlaskie-098-142-s25/route_obstacles.json
 QA GIS i obstacles exit 0. 64+64 chunki. Testy 75 OK, 2 pominięte. Styki W/N potwierdzone w PBF. Prywatne raporty generated przeniesione do dowodów.
 Następnie: Get-Content artifacts/tile-podlaskie-098-142-s25/seams.log
+ADR 0749 i WYNIKI.md przekazane. Oczekuje decyzja o kontekście HGV i imporcie.
+Następnie: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-098-142-s25/WYNIKI.md'
