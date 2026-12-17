@@ -8348,3 +8348,6 @@ Dalej C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/wor
 
 ## tile-podlaskie-090-137-s25 — Świat wygenerowany
 Dalej C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-090-137
+
+## tile-podlaskie-090-137-s25 — Eksport 664 punktów, bytes w dowodach
+Dalej C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-090-137
