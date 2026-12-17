@@ -8282,3 +8282,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytes
 
 tile-podlaskie-097-140-s25 — Budżety 75 passed, 2 skipped
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-097-140,podlaskie-096-140 --json C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-140-s25/W.json --md C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-140-s25/W.md
+
+tile-podlaskie-097-140-s25 — ADR 0746, ciągłość OSM W i N, brak par produktów. Odbiór HGV i Win64 oczekuje
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-096-140,podlaskie-097-140,podlaskie-097-141 --json C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-140-s25/pairs.json --md C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-140-s25/pairs.md
