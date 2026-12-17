@@ -8127,3 +8127,5 @@ codex-odbior-g39-g41-s25 e2bbd0c2d 144/180, brak B-1606–1610 i B-1612–1615.
 Dalej pwsh artifacts/codex-odbior-g39-g41-s25/run.ps1
 codex-odbior-g39-g41-s25 Compile Win64 exit 0. Dowody artifacts/codex-odbior-g39-g41-s25/Compile.log.
 Dalej pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+codex-odbior-g39-g41-s25 EditMode Win64 exit 2. Dowody artifacts/codex-odbior-g39-g41-s25/EditMode.log.
+Dalej pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
