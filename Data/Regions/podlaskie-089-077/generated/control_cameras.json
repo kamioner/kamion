@@ -1,0 +1,214 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0148",
+   "look_at": [
+    128.154,
+    942.451,
+    128.575
+   ],
+   "note": "driver eye 2.5 m, control route s = 148 m of 1182 m (unnamed)",
+   "pos": [
+    72.449,
+    964.803,
+    129.422
+   ],
+   "route_s_m": 147.705,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0443",
+   "look_at": [
+    399.893,
+    826.587,
+    128.892
+   ],
+   "note": "driver eye 2.5 m, control route s = 443 m of 1182 m (Armii Krajowej)",
+   "pos": [
+    344.024,
+    848.526,
+    129.888
+   ],
+   "route_s_m": 443.116,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0739",
+   "look_at": [
+    671.568,
+    710.57,
+    130.229
+   ],
+   "note": "driver eye 2.5 m, control route s = 739 m of 1182 m (Armii Krajowej)",
+   "pos": [
+    615.854,
+    732.881,
+    131.233
+   ],
+   "route_s_m": 738.527,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1034",
+   "look_at": [
+    943.294,
+    594.67,
+    129.06
+   ],
+   "note": "driver eye 2.5 m, control route s = 1034 m of 1182 m (Armii Krajowej)",
+   "pos": [
+    887.544,
+    616.892,
+    130.635
+   ],
+   "route_s_m": 1033.938,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 62.0,
+   "id": "dk66_n",
+   "look_at": [
+    -124.05,
+    1050.073,
+    119.641
+   ],
+   "note": "place camera: Szew północny",
+   "pos": [
+    -32.0,
+    1011.0,
+    128.39
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 62.0,
+   "id": "dk66_1310",
+   "look_at": [
+    481.05,
+    791.927,
+    121.441
+   ],
+   "note": "place camera: Wjazd po lewej",
+   "pos": [
+    389.0,
+    831.0,
+    130.19
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 62.0,
+   "id": "dk66_1307",
+   "look_at": [
+    815.95,
+    649.073,
+    121.811
+   ],
+   "note": "place camera: Wjazd po prawej",
+   "pos": [
+    908.0,
+    610.0,
+    130.56
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 62.0,
+   "id": "dk66_e",
+   "look_at": [
+    1084.05,
+    534.927,
+    121.381
+   ],
+   "note": "place camera: Łącznik i szew w kierunku Brańska",
+   "pos": [
+    992.0,
+    574.0,
+    130.13
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 278.087,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    512.0,
+    126.02
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -986.0,
+    512.0,
+    125.84
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    0.0,
+    126.84
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    986.0,
+    0.0,
+    126.96
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    921.6,
+    -1023.0,
+    127.912
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    921.6,
+    -986.0,
+    127.894
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    -62.87,
+    1023.0,
+    127.864
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -27.846,
+    1009.259,
+    128.026
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-089-077",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
