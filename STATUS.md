@@ -8209,3 +8209,6 @@ Powtórzenie offline: dotnet run --project artifacts/codex-g54-b3002-s25/proba
 ### podlaskie-093-134 • ADR 0690
 Karta 304 obecna. CheckOnly exit 1, brak cache prep5. Derived nadal wspólny, bez zapisu. PBF zgodny z SHA.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-093-134-s25/osm.py
+
+podlaskie-093-134 WFS 8/8, prywatny cache z manifestów, SHA 12/12, staging na fizycznej ścieżce E.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-093-134 --offline-index
