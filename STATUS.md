@@ -8171,3 +8171,5 @@ B-2709 — GrainTicket wybiera pierwszą późniejszą tarę, rozróżnia pięć
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/GrainTicket.cs artifacts/codex-g51-b2709-s25/proba
 B-2709 — 12 przypadków NUnit i próba SDK na kopiach.
 Dalej: dotnet run --project artifacts/codex-g51-b2709-s25/proba
+B-2709 — SDK 12/12, GIS 77/77, artifacts/codex-g51-b2709-s25/WYNIKI.md. Unity UNVERIFIED (D107).
+Lider po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
