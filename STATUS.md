@@ -8295,3 +8295,6 @@ Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 412 ADR 0798. build_region offline 17 węzłów 16 krawędzi 54 budynki
 Następny krok: Get-Content Data/Regions/podlaskie-069-100/roads.graph.json
+
+412 ADR 0798. DK64 W-E i punkty QA z grafu
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner podlaskie-069-100-s25
