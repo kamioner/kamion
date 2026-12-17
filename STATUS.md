@@ -8218,3 +8218,7 @@ Następnie
 ## podlaskie-076-087 — QA 0 kolizji 1 no-surface
 Następnie 
     cmd /c $wg -m pytest -q tests/gis/test_budget_0221.py
+
+## podlaskie-076-087 — porównanie GIS i orto
+Następnie 
+    pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-076-087-s25
