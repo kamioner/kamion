@@ -8282,3 +8282,4 @@ Dalej dla lidera po integracji fali w slocie heavy: pwsh scripts/test.ps1 -Platf
 
 B-3613 | Model wyboru i walidacja gotowe. Dalej: Get-Content game/Assets/_Project/Gameplay/CableReelReuseGrade.cs
 B-3613 | 7 przypadków NUnit przygotowanych. Dalej: dotnet run --project artifacts/codex-g60-b3613-s25/proba
+B-3613 | PASS offline 7/7, 32 asercje, budżety 77 PASS. Unity UNVERIFIED D107. Lider po zajęciu slotu w odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode
