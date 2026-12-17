@@ -8248,3 +8248,6 @@ Następnie: Get-Content Data/SourceManifests/podlaskie-060-111.gugik-availabilit
 
 335 | Prywatny staging 12/12 SHA OK, odpięto derived
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-060-111 --offline-index
+
+335 | build_region offline OK
+Dalej: Get-Content Data/Regions/podlaskie-060-111/region.yaml
