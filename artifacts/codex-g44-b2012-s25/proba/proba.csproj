@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>9</LangVersion>
+  </PropertyGroup>
+  <Target Name="CopyGameplay" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <Gameplay Include="../../../game/Assets/_Project/Gameplay/CargoFit.cs" />
+    </ItemGroup>
+    <Copy SourceFiles="@(Gameplay)" DestinationFolder="$(IntermediateOutputPath)" />
+    <ItemGroup>
+      <Compile Include="@(Gameplay->'$(IntermediateOutputPath)%(Filename)%(Extension)')" />
+    </ItemGroup>
+  </Target>
+</Project>
