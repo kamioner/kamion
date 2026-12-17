@@ -8169,3 +8169,6 @@ Lider po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget W
 
 B-2710: GrainSeal porównuje numery i komory, rozróżnia 3 rodzaje rozbieżności. BACKLOG-S46 niedostępny w docs.
 Następnie: Get-Content game/Assets/_Project/Gameplay/GrainSeal.cs
+
+B-2710: 5 testów NUnit do odbioru. Próba .NET PASS 44 asercje.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
