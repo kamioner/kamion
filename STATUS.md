@@ -8269,3 +8269,5 @@ tile-podlaskie-096-138-s25 — Offline NMT 2025 graf 56 węzłów 57 krawędzi 1
 tile-podlaskie-096-138-s25 — QA DK16 tylko diagnostyka hgv delivery. Dalej `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-138-s25`
 
 tile-podlaskie-096-138-s25 — DK16 oba kierunki 10 węzłów testy 75 OK 2 pominięte. Dalej `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-138-s25`
+
+tile-podlaskie-096-138-s25 — Świat i eksport QA 845 m 64 High 64 Low. Dalej `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-096-138-s25/route_obstacles.json`
