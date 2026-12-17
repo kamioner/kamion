@@ -8325,3 +8325,5 @@ Następny krok lidera: Get-Content artifacts/codex-g55-b3112-s25/WYNIKI.md -Enco
 - Następny krok po dodaniu testów: `dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g62-b3808-s25\proba --no-restore`.
 - Dodano 9 przypadków Game.Tests.EditMode.B3808Tests i kopię modelu z CargoFit do próby offline.
 - Następny krok po przygotowaniu asercji: `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g62-b3808-s25\proba`.
+- SDK 10.0.404 Release bez ostrzeżeń i błędów, 48/48 asercji offline, GIS 77/77. Raport artifacts/codex-g62-b3808-s25/WYNIKI.md. Unity UNVERIFIED (D107).
+- Lider przy odbiorze fali po zajęciu slotu: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
