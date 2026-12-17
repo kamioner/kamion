@@ -8156,3 +8156,5 @@ B-2403 | Sprawdzono zasady, D102–107 i CargoFit. BACKLOG-S43.md niedostępny. 
 Następnie po dodaniu modelu: `git diff --cached --check`
 B-2403 | RailLift wybiera z przecięcia 3 zbiorów, porównuje rangi bez odejmowania i rozróżnia 5 wyników.
 Następnie: `dotnet run --project artifacts/codex-g48-b2403-s25/proba` po przygotowaniu prób.
+B-2403 | .NET 16/16 PASS, napisano 16 odpowiedników NUnit bez uruchamiania Unity.
+Następnie: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
