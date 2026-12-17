@@ -8247,3 +8247,4 @@ ADR 0715 | podlaskie-062-107 | coverage 329 obecny, CheckOnly 1 (brak cache prep
 0715 | 77 passed (91,57 s). Dalej po odtworzeniu wejść: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-062-107 -CacheRoot .\artifacts\tile-podlaskie-062-107-s25\cache -CheckOnly
 0715 | prywatna rekonstrukcja wg manifestów prep5, CheckOnly i DetachDerived 0, 9/9 SHA. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-062-107 --offline-index
 0715 | build_region offline 0, graf 28/31, 258 budynków. Dalej po wyborze końców: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-062-107-s25
+0715 | E do N check-route 0, 10 węzłów. Dalej pod slotem: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-062-107 --context --refresh-restrictions
