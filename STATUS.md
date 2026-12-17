@@ -8202,3 +8202,5 @@ tile-podlaskie-088-058-s25 — DK62 E-W, punkty QA i kamery. Następnie pwsh scr
 tile-podlaskie-088-058-s25 — Po błędzie boundary zapisano 6 punktów i 10 kamer, OSM 8 t na oś. Następnie & $wg tools/worldgen/roads/build_world.py --region $rid --check-route
 
 tile-podlaskie-088-058-s25 — Kontrola trasy OK. Następnie & $wg tools/worldgen/roads/build_world.py --region $rid --context --refresh-restrictions
+
+tile-podlaskie-088-058-s25 — build_world OK. Następnie & $wg scripts/export-route.py --region $rid
