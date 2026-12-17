@@ -8264,3 +8264,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-08
 
 podlaskie-087-140 — world 967 s, eksport 587 punktów, KRTG w dowodach
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-087-140
+
+podlaskie-087-140 — QA 0 kolizji, 3 braki przy szwach, 1 para service, brak sąsiadów
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-087-140,podlaskie-088-140,podlaskie-087-141
