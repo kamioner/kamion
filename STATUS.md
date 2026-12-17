@@ -8283,3 +8283,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/wo
 
 ## tile-podlaskie-102-146-s25 — Budżety 75 OK 2 pominięte, zero kolizji, trzy próbki bez nawierzchni
 Dalej: Get-Content artifacts/tile-podlaskie-102-146-s25/obstacles.json
+
+## tile-podlaskie-102-146-s25 — ADR 0757 i QA GIS, tranzyt HGV do decyzji lidera
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-102-145,podlaskie-102-146,podlaskie-103-146 (po udostępnieniu produktów sąsiadów)
