@@ -29,3 +29,5 @@ Otwórz manifest.json przez junction kafla w magazynie na C. W 15 paczkach z rap
 ## Kontrola ścieżki przed importem
 
 W rundzie produkty10 sprawdzono 259 junctionów. Plik junctions.csv w katalogu raportu podaje cel każdego linku w chwili kontroli. Wartość ok oznacza zgodność ścieżki i dostępność katalogu na F. Przed importem ponownie sprawdź cel linku oraz sumy plików z manifestu wybranej rewizji, również gdy ok ma wartość True.
+
+Przy odbiorze na SSD zaplanuj miejsce także na odtworzenie cache Unity. W rundzie produkty11 samo game/Library projektu odbiorowego codex-odbior-g45-g47-s25 zajmowało 2 674 328 860 B plików. To pomiar jednego projektu. Po usunięciu cache ponowny import rozpocznij od sprawdzenia manifestu dostawy przez artifacts/produkty-podlasie/<kafel> i wyboru właściwej rewizji na F.
