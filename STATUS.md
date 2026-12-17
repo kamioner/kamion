@@ -8222,3 +8222,7 @@ ADR 0684: BDOT10k 321 centroidów, 327 obrysów. Oczekuje na cache prep5 od lide
 ### tile-podlaskie-096-129-s25
 Karta 312 obecna, cache prep5 niedostępny (exit 1), derived współdzielony.
 Następny krok — $rid='podlaskie-096-129'; pwsh scripts/stage-podlasie.ps1 -Region podlaskie-096-129 -CacheRoot artifacts/tile-podlaskie-096-129-s25/cache -CheckOnly
+
+### tile-podlaskie-096-129-s25
+Prywatny staging i SHA zweryfikowane, 77 testów przeszło. DK8 na szwach N i E.
+Następny krok — $rid='podlaskie-096-129'; cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-096-129 --offline-index
