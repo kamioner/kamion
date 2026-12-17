@@ -8319,3 +8319,7 @@ Następny krok: Get-Content artifacts/codex-g55-b3112-s25/run.log
 B-3112 Budżety 77/77. Raport lokalny gotowy. Unity UNVERIFIED do odbioru D107.
 Następny krok lidera: Get-Content artifacts/codex-g55-b3112-s25/WYNIKI.md -Encoding UTF8
 >>>>>>> codex-g55-b3112-s25
+
+## B-3810
+Model OrchardPressGrade dzieli partie na 3 grupy po sprawdzeniu palet i kontroluje sumę kg.
+Następny krok: Get-Content game/Assets/_Project/Tests/EditMode/S24CargoFitTests.cs
