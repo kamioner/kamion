@@ -8136,3 +8136,6 @@ Następnie: Get-ChildItem C:/Users/matma/Documents/Claude/kamion/artifacts/codex
 
 B-2111: model i kopie DockTransferDwell oraz CargoFit do próby .NET. BACKLOG-S40 brak w gałęzi.
 Następnie: dotnet build artifacts/codex-g45-b2111-s25/proba -p:OutputType=Library
+
+B-2111: kompilacja bez ostrzeżeń i błędów, 69 asercji .NET OK. 4 testy NUnit przygotowane.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
