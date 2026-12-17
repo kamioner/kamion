@@ -8213,3 +8213,4 @@ tile-podlaskie-069-091-s25 – build_region offline OK. Dalej: Get-Content Data/
 tile-podlaskie-069-091-s25 – QA E–S, DK63 osobno W–S. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-069-091-s25
 tile-podlaskie-069-091-s25 – world i export 1677 m. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-069-091
 tile-podlaskie-069-091-s25 – QA szew E i przeszkody OK. Dalej: Get-Content Data/Regions/podlaskie-069-091/generated/world_manifest.json
+tile-podlaskie-069-091-s25 – ADR 0681 i raport, player oczekuje. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-069-091,podlaskie-069-090,podlaskie-068-091
