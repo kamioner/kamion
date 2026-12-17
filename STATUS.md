@@ -8333,3 +8333,5 @@ Przeczytano zasady, D102–107 i S58. CargoFit rozróżnia brak deklaracji i pus
 Następny krok po dodaniu modelu: `git diff --cached --check`.
 Model liczy pełne worki w Int64, brak odmiany oznacza zapas 0. Dodano 1 GUID.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/PotatoSeedOrder.cs artifacts/codex-g63-b3902-s25/proba
+NUnit Game.Tests.B3902Tests, 12 przypadków. Drugi GUID.
+Następny krok: dotnet run --project artifacts/codex-g63-b3902-s25/proba
