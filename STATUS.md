@@ -8273,3 +8273,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-099-143 -CacheRoot arti
 
 podlaskie-099-143 — Staging prywatny 14/14 SHA OK po odtworzeniu z manifestów
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-099-143 --offline-index
+
+podlaskie-099-143 — build_region offline 108 węzłów 111 krawędzi 238 budynków NMT bez luk
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-099-143 --check-route
