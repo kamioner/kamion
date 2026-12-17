@@ -84,3 +84,24 @@ Rozmiary logiczne w GB z pominięciem punktów ponownej analizy.
 - 5.819885 GB • E:\kamion-wt\codex-g56-b3204-s25
 - 5.82151 GB • E:\kamion-wt\codex-g57-b3302-s25
 - 5.82151 GB • E:\kamion-wt\codex-g57-b3303-s25
+
+## Osierocona pozostałość po rmwt
+
+- 8.927791 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-odbior-g51-g53-s25
+
+Git wyrejestrował worktree, ale zbyt długa ścieżka przerwała kasowanie. Pozostałość zmalała z 1,983399 do 0,487605 GB w trakcie innych prac. Po ponownej kontroli statusu, procesów, kolejek, rejestru, linków i scalenia usunąłem ostatnią część. Brak katalogu potwierdzony.
+
+## Ostatnia partia G57
+
+- 5.82151 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g57-b3306-s25
+- 5.825873 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g57-b3307-s25
+- 5.821591 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g57-b3309-s25
+- 5.824518 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g57-b3311-s25
+- 5.822343 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g57-b3312-s25
+- 5.8228 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g57-b3313-s25
+- 5.822344 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g57-b3314-s25
+- 5.827151 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g57-b3315-s25
+- 5.821509 GB • D:\kamion-wt\codex-g57-b3305-s25
+- 5.825922 GB • D:\kamion-wt\codex-g57-b3308-s25
+- 5.82151 GB • E:\kamion-wt\codex-g57-b3304-s25
+- 5.822343 GB • E:\kamion-wt\codex-g57-b3310-s25
