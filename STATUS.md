@@ -8209,3 +8209,5 @@ Powtórzenie offline: dotnet run --project artifacts/codex-g54-b3002-s25/proba
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-066-095 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
 podlaskie-066-095 · WFS 8/8, staging prywatny 15/15 SHA256
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-066-095 --offline-index
+podlaskie-066-095 · build_region offline OK, 29 węzłów, 24 krawędzie, 16 budynków
+Dalej: Get-Content Data/Regions/podlaskie-066-095/roads.graph.json
