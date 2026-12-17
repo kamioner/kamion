@@ -8297,3 +8297,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 ADR 0809 — Graf 50/50, 139 budynków, trasa W–E i trzy punkty QA.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-100-s25
+
+ADR 0809 — check-route W–E OK, 13 węzłów.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-100-s25
