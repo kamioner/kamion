@@ -8327,3 +8327,5 @@ Dodano 7 przypadków Game.Tests.B3806Tests i kopie modelu oraz CargoFit do prób
 Następny krok — dotnet run --project artifacts/codex-g62-b3806-s25/proba
 .NET 35/35 asercji, 0 błędów i ostrzeżeń. Budżety 77/77. Unity UNVERIFIED do zbiorczego EditMode D107.
 Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g62-b3806-s25/WYNIKI.md -Encoding utf8
+B-3914 — model śledzenia partii i bramka CargoFit, baza ca218b1a53. Unity pominięte wg D107.
+Następny krok — Copy-Item game/Assets/_Project/Gameplay/PotatoRecallTrace.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g63-b3914-s25/proba
