@@ -8294,3 +8294,6 @@ Dalej: curl.exe -I https://opendata.geoportal.gov.pl/NumDaneWys/NMT/82687/82687_
 
 ADR 0809 — Odtworzono prywatny cache, SHA i staging 12/12 OK.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-067-100 --offline-index
+
+ADR 0809 — Graf 50/50, 139 budynków, trasa W–E i trzy punkty QA.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-100-s25
