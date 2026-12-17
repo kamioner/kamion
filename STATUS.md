@@ -8127,3 +8127,6 @@ Następnie uruchom pwsh artifacts/codex-odbior-g36-g38-s25/run.ps1 -from 7
 
 G36–38 Win64 PlayMode exit 2 PASS 694 FAIL 0 inconclusive 1 skipped 42
 Następnie uruchom pwsh artifacts/codex-odbior-g36-g38-s25/run.ps1 -from 8
+
+G36–38 Win64 budget exit 0 77 passed in 113.96s (0:01:53)
+Następnie uruchom Get-Content artifacts/codex-odbior-g36-g38-s25/budget.txt
