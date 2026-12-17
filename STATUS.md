@@ -8235,3 +8235,5 @@ tile-podlaskie-096-131-s25 — DK8 N-E i kamery, odrębny E-S. Dalej: pwsh scrip
 tile-podlaskie-096-131-s25 — check-route OK. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/roads/build_world.py --region podlaskie-096-131 --context --refresh-restrictions
 
 tile-podlaskie-096-131-s25 — build_world OK. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B scripts/export-route.py --region podlaskie-096-131
+
+tile-podlaskie-096-131-s25 — eksport 929 punktów. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/qa/route_obstacles.py --tiles podlaskie-096-131 --out artifacts/tile-podlaskie-096-131-s25/route_obstacles.json
