@@ -55,7 +55,7 @@ MIN_LEN_M = 20.0       # ESTIMATED
 MAX_LEN_M = 80.0       # ESTIMATED
 MIN_STEP_M = 0.005     # practical threshold for axis, marking and non-blendable width differences
 WIDTH_EPS_M = 1e-10   # blendable widths must agree at the cut, to numerical precision
-SEAM_EPS_M = 0.05      # a chain end lies on the seam line within this distance
+SEAM_EPS_M = Nw.BBOX_CUT_EPS_M  # graph coordinates, before lateral placement
 MATCH_M = 0.5          # the two halves of a road cut at the seam: same OSM way, ends within this distance
 MIN_RAMP_HALF_M = 0.5  # an in-chain shoulder step with less room than this on a side stays a step
 
