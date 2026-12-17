@@ -8348,3 +8348,6 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-pod
 
 tile-podlaskie-062-094-s25 — build_world 567,37 s, eksport 2771 m, 4 ostrzeżenia poza trasą
 Następny krok: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-062-094
+
+tile-podlaskie-062-094-s25 — 75 passed, 2 skipped, 0 kolizji, 1 no-surface
+Następny krok: Get-Content artifacts/tile-podlaskie-062-094-s25/route_obstacles.json
