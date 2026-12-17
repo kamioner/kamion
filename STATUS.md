@@ -8285,3 +8285,4 @@ Dalej & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m py
 tile-podlaskie-085-080-s25 — 77 testów zielonych w 135,63 s. Dalej Get-Content tools/worldgen/gugik_index.py
 tile-podlaskie-085-080-s25 — WFS i SHA 12/12, prywatny staging 0, junction derived odpięty. Dalej & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-085-080 --offline-index
 tile-podlaskie-085-080-s25 — build_region 0, graf 15/15, 14 budynków, Z 131,98 m. Dalej Get-Content Data/Regions/podlaskie-085-080/roads.graph.json
+tile-podlaskie-085-080-s25 — DK66 W–E, maxaxleload=10, kamery i punkty QA. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-085-080-s25
