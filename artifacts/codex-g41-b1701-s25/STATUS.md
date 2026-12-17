@@ -1,0 +1,2 @@
+1. Baza 36f0a0379 zawiera 56bd151e3. CargoFit zweryfikowany dla 9 kombinacji WORKING_VALUE w przed.log.
+Następnie po dodaniu modelu i asercji uruchom `dotnet run --project artifacts/codex-g41-b1701-s25/proba`.
