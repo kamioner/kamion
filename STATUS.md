@@ -8196,3 +8196,5 @@ tile-podlaskie-088-058-s25 — Rejestr 271 i ADR 0657 potwierdzone, lokalny raw.
 tile-podlaskie-088-058-s25 — Staging offline 12 plików SHA OK, prywatne katalogi na E. Następnie & $wg tools/worldgen/build_region.py --region $rid --offline-index
 
 tile-podlaskie-088-058-s25 — build_region offline OK. Następnie Get-Content Data/Regions/podlaskie-088-058/region.yaml
+
+tile-podlaskie-088-058-s25 — DK62 E-W, punkty QA i kamery. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-088-058-s25
