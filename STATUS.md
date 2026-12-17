@@ -8270,3 +8270,4 @@ tile-podlaskie-101-145-s25 – build_region 91,25 s, 38/35/108. Dalej Get-Conten
 tile-podlaskie-101-145-s25 – S–E tylko dostawy wg OSM, kamery. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-101-145-s25
 tile-podlaskie-101-145-s25 – check-route S–E i E–S exit 0 po 3 węzły, brak zgody na tranzyt. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-101-145-s25
 tile-podlaskie-101-145-s25 – świat 712,64 s, eksport 750 punktów, Nav w dowodach. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-101-145-s25
+tile-podlaskie-101-145-s25 – 75 passed 2 skipped, 4 no-surface. Dalej Get-Content artifacts/tile-podlaskie-101-145-s25/route_obstacles.json
