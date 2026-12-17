@@ -8325,3 +8325,5 @@ Model porównuje kwit z sumą wypłat w gr, rozróżnia oba braki i odrzuca prze
 Następnie próba offline: `dotnet new console -o artifacts/codex-g62-b3815-s25/proba --no-restore`.
 Dodano 9 przypadków NUnit w Game.Tests.EditMode.B3815Tests. Unity UNVERIFIED (D107).
 Następnie po skopiowaniu źródeł: `dotnet run --project artifacts/codex-g62-b3815-s25/proba`.
+.NET 10.0.404 bez błędów i ostrzeżeń, 49/49 asercji offline, GIS 77/77. Raport w artifacts/codex-g62-b3815-s25/WYNIKI.md.
+Lider po integracji i zajęciu slotu w odbiorze fali D107: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
