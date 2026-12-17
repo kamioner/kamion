@@ -8192,3 +8192,5 @@ B-2902 | 44 asercje .NET i 77 testów GIS PASS. Raport i logi w artifacts/codex-
 Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 tile-podlaskie-074-087-s25 Staging prywatny, 15 SHA OK, pin 2025
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-074-087 --offline-index
+tile-podlaskie-074-087-s25 Offline build_region OK, 247 budynków, 34 krawędzie
+Następnie: Get-Content Data/Regions/podlaskie-074-087/roads.graph.json
