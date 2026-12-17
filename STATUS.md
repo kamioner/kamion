@@ -8327,3 +8327,5 @@ Dodano 6 przypadków NUnit B3810Tests. Unity UNVERIFIED (D107).
 Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g62-b3810-s25/proba --no-restore
 Kopia .NET 10 przeszła 68/68 asercji, kompilacja bez ostrzeżeń i błędów. Oba GUID unikalne.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+GIS 77/77. Raport gotowy. Unity UNVERIFIED do zbiorczego odbioru Game.Tests.EditMode.B3810Tests (D107).
+Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g62-b3810-s25/WYNIKI.md' -Encoding utf8
