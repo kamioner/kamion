@@ -1,0 +1,18 @@
+WORKING_VALUE P/T r=Repair n=Reject
+e t []
+d T []
+c T [r]
+b T [x,r]
+a T [x,r,n]
+null: Unknown, grades=0
+None: Incompatible, grades=0
+Pallets: Compatible, grades=0
+Gate null: Unknown, grades=0
+Gate None: Incompatible, grades=0
+Gate Pallets: Compatible, grades=5
+a Reject Defects (n, Reject),(r, Repair),(x, Unknown)
+b Unknown Defects (r, Repair),(x, Unknown)
+c Repair Defects (r, Repair)
+d Accept NoDefects
+e Unknown MissingTable
+PASS
