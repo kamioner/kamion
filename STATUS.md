@@ -8297,3 +8297,6 @@ ADR 0812. Audyt OSM zakończony, brak 11 wejść. Po przywróceniu prep5: pwsh s
 ## tile-podlaskie-069-117-s25 • preflight
 442 / ADR 0828 w coverage, 182c8836bd w historii. CheckOnly exit 1, brak cache prep5, derived nadal współdzielony. Bez zapisu do raw.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-069-117 -CacheRoot 'C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
+
+tile-podlaskie-069-117-s25 • WFS 5 NMT i 4 orto potwierdzone. OSM 261108 S61 4661,43 m, 2 kierunki, bez połączenia z dojazdami. 3 punkty QA.
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-069-117 -CacheRoot artifacts/tile-podlaskie-069-117-s25/cache -CheckOnly
