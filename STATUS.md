@@ -8329,3 +8329,4 @@ Następny krok — dotnet run --project artifacts/codex-g62-b3806-s25/proba
 Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g62-b3806-s25/WYNIKI.md -Encoding utf8
  tile-podlaskie-061-100-s25 WIP 1 — coverage 470, brak cache prep5 (CheckOnly exit 1), derived nadal współdzielony. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-061-100 -CacheRoot artifacts/tile-podlaskie-061-100-s25/cache -CheckOnly po odtworzeniu z manifestów.
 tile-podlaskie-061-100-s25 WIP 2 — ADR 0856, graf OSM, 77 testów OK. Dalej po stagingu: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-061-100 --offline-index
+tile-podlaskie-061-100-s25 WIP 3 — 12 SHA OK, prywatny staging przez ścieżkę fizyczną. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-061-100 --offline-index
