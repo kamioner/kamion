@@ -8291,3 +8291,4 @@ ADR 0787 — 77 testów OK, BDOT 226 centroidów, 232 obrysy. Brak cache prep5. 
 ADR 0806 | podlaskie-069-090 | coverage 420, CheckOnly kod 1, brak cache prep5. Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 0806 podlaskie-069-090 | Staging prywatny 12/12 SHA OK, oba kody 0 | Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-069-090
 0806 podlaskie-069-090 | Ingest kod 1 przekierował do zaakceptowanego indeksu offline | Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-069-090 --offline-index
+0806 podlaskie-069-090 | Offline 52 węzły 49 krawędzi 138 budynków | Dalej: Get-Content Data/Regions/podlaskie-069-090/terrain.json
