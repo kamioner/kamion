@@ -8232,6 +8232,7 @@ Następnie: dotnet run --project artifacts/codex-g55-b3105-s25/proba
 B-3105 · 77/77 GIS, raport i logi gotowe. Lider: odbiór EditMode wg D107.
 Następnie: Get-Content artifacts/codex-g55-b3105-s25/WYNIKI.md
 
+<<<<<<< HEAD
 B-3108 — Model scala otwarcia po CargoFit. Następnie `dotnet new console -o artifacts/codex-g55-b3108-s25/proba --no-restore`.
 B-3108 — 20/20 asercji .NET, trzy testy EditMode do odbioru. Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 B-3108 — GIS 77/77, raport i logi w artifacts/codex-g55-b3108-s25. Unity UNVERIFIED (D107). Lider przed odbiorem EditMode B3108Tests: `dotnet run --project artifacts/codex-g55-b3108-s25/proba`.
@@ -8308,3 +8309,13 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 B-3711: 77/77 GIS, oba GUID unikalne. Raport w C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g61-b3711-s25/WYNIKI.md.
 Dalej dla lidera po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+=======
+B-3112 Model gotowy. NoSolution podaje postoj i powod przerwania ciaglosci.
+Nastepny krok: dotnet new console -o artifacts/codex-g55-b3112-s25/proba --no-restore
+
+B-3112 Dodano 15 testów NUnit. Próba .NET 15/15, 60 asercji.
+Następny krok: Get-Content artifacts/codex-g55-b3112-s25/run.log
+
+B-3112 Budżety 77/77. Raport lokalny gotowy. Unity UNVERIFIED do odbioru D107.
+Następny krok lidera: Get-Content artifacts/codex-g55-b3112-s25/WYNIKI.md -Encoding UTF8
+>>>>>>> codex-g55-b3112-s25
