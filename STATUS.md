@@ -8286,3 +8286,6 @@ B-3509 | GIS 77/77 PASS, kopie SHA256 zgodne, artifacts/codex-g59-b3509-s25/WYNI
 
 412 / ADR 0798. coverage.csv potwierdzony, raw lokalny, derived junction, generated brak. CheckOnly prep5 exit 1, brak katalogu cache we wskazanym worktree.
 Następny krok: Get-ChildItem 'C:\Users\matma\Documents\Claude\kamion/artifacts/codex-podlasie-prep5-s25'
+
+412 ADR 0798. Odtworzono prywatny staging, 12 SHA zgodnych
+Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-069-100
