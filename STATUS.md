@@ -8290,3 +8290,6 @@ Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion/artifacts/codex-podla
 
 podlaskie-072-101 SHA 12/12, prywatny staging exit 0, odpięto derived
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-072-101 --offline-index
+
+podlaskie-072-101 build_region offline 14 węzłów 12 krawędzi 41 budynków, pusty schemat landuse w prywatnym pickle
+Dalej: Get-Content Data/Regions/podlaskie-072-101/roads.graph.json
