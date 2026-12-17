@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <LangVersion>9</LangVersion>
+    <Source>../../../game/Assets/_Project/Gameplay</Source>
+  </PropertyGroup>
+  <Target Name="CopyGameplay" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <Gameplay Include="$(Source)/CargoFit.cs;$(Source)/CrateReturnWindow.cs" Condition="Exists('$(Source)/CrateReturnWindow.cs')" />
+      <Gameplay Include="$(Source)/CargoFit.cs" Condition="!Exists('$(Source)/CrateReturnWindow.cs')" />
+    </ItemGroup>
+    <Copy SourceFiles="@(Gameplay)" DestinationFolder="$(IntermediateOutputPath)" />
+    <ItemGroup>
+      <Compile Include="@(Gameplay->'$(IntermediateOutputPath)%(Filename).cs')" />
+    </ItemGroup>
+  </Target>
+</Project>

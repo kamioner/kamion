@@ -1,0 +1,8 @@
+WORKING_VALUE: arrival=10 setup=2 count=4 limit=4 seconds/unit=2 grosze=150
+null [15,30),[5,15) breaks [14,20),[12,16) => Unknown start= wait= end= gr=
+null [15,29),[5,15) breaks [14,20),[12,16) => Unknown start= wait= end= gr=
+None [15,30),[5,15) breaks [14,20),[12,16) => Incompatible start= wait= end= gr=
+None [15,29),[5,15) breaks [14,20),[12,16) => Incompatible start= wait= end= gr=
+Pallets [15,30),[5,15) breaks [14,20),[12,16) => Scheduled start=20 wait=10 end=30 gr=150
+Pallets [15,29),[5,15) breaks [14,20),[12,16) => NoSlot start= wait= end= gr=
+PASS: scenarios, limits, overflow, per-second reference (WORKING_VALUE 10000, seed 1908)
