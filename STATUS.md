@@ -8198,3 +8198,5 @@ tile-podlaskie-090-058-s25 — SHA 12 wejść OK, staging prywatny E. Dalej wgpy
 tile-podlaskie-090-058-s25 — Offline OK 14/13, 93 budynki. Dalej Get-Content Data/Regions/podlaskie-090-058/roads.graph.json
 
 tile-podlaskie-090-058-s25 — QA i trasa DK62. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-090-058 --context --refresh-restrictions
+
+tile-podlaskie-090-058-s25 — Świat i eksport 2087 m. Dalej wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-090-058
