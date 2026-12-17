@@ -1,0 +1,18 @@
+WORKING_VALUE floor 1000x800 mm; (x,y,w,l,kg) (0,0,200,100,1) (200,100,400,300,3); mirror x=800,400
+CargoFit null => Unknown; no coordinates
+CargoFit None => Incompatible; no coordinates
+CargoFit Pallets => Compatible; no coordinates
+PASS null Unknown
+PASS None Incompatible
+PASS unknown bits Unknown
+PASS Pallets Calculated (325, 200, -175)
+PASS mirror Calculated (675, 200, 175)
+PASS empty Empty
+PASS null list Invalid
+PASS floor Invalid
+PASS overlap Invalid
+PASS bad item Invalid
+PASS bad item Invalid
+PASS bad item Invalid
+PASS bad item Invalid
+PASS edge and large moments Calculated (2147483646, 2147483646,5, 1073741822,5)
