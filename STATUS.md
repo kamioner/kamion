@@ -8297,3 +8297,5 @@ build_region offline exit 0 przez prywatny run.py (puste landuse wymaga schematu
 Następnie: Get-Content Data/Regions/podlaskie-070-100/roads.graph.json -Raw | ConvertFrom-Json
 Trasa DK64 W–E, 5 kamer i punktów QA, overrides puste. Check-route exit 0.
 Następnie pod slotem heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-070-100 --context --refresh-restrictions
+build_world 758,26 s, 128 chunków, trasa 1031 pkt. Jeden lane_blind_end poza DK64. KRTG przeniesiony do dowodów. Slot zwolniony.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-070-100
