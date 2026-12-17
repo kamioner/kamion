@@ -8304,3 +8304,5 @@ tile-podlaskie-063-101-s25 – prywatny cache z manifestów, CheckOnly i DetachD
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-063-101 --offline-index
 tile-podlaskie-063-101-s25 – build_region offline exit 0, 48 węzłów/49 krawędzi, 240 budynków, Z 102.18.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-063-101-s25
+tile-podlaskie-063-101-s25 – check-route WN i NW exit 0 po 13 węzłów. Wybrano WN.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-063-101-s25
