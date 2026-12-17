@@ -8249,3 +8249,6 @@ Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 
 podlaskie-088-139 — 77 testów budżetowych zaliczonych w 84,46 s. Log tests.log.
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-088-139-s25\osm.py'
+
+podlaskie-088-139 — ADR 0725 i punkty E–N z PBF, potwierdzone SKDR_L. Graf UNVERIFIED. Po przywróceniu prep5:
+pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-139 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
