@@ -1,0 +1,267 @@
+# Porządkowanie dysków 2026-12-17T08:14:21
+## Wolne przed
+- C 218382966784 B
+- D 223554101248 B
+- E 277043785728 B
+## wt — do 30 największych, bajty
+- 203835876722 E:\kamion-wt\build12-s25
+- 67416577007 .\.claude\worktrees\win-build
+- 53001096380 .\.claude\worktrees\codex-podlasie-prep5-s25
+- 12987399139 .\.claude\worktrees\tile-bialystok-dojlidy-gorne-s25
+- 11823904239 .\.claude\worktrees\agent-a492e5af856a32ed3
+- 8924231308 .\.claude\worktrees\codex-odbior-g45-g47-s25
+- 8484099738 .\.claude\worktrees\agent-a1e9a7a0a869fb425
+- 5783726374 .\.claude\worktrees\codex-g50-b2615-s25
+- 5783722789 .\.claude\worktrees\codex-g50-b2609-s25
+- 5783721919 .\.claude\worktrees\codex-g50-b2608-s25
+- 5783718692 .\.claude\worktrees\codex-g50-b2613-s25
+- 5783715657 .\.claude\worktrees\codex-g50-b2612-s25
+- 5783715098 .\.claude\worktrees\codex-g50-b2606-s25
+- 5783713899 .\.claude\worktrees\codex-g50-b2611-s25
+- 5783713390 E:\kamion-wt\codex-g50-b2601-s25
+- 5783711974 .\.claude\worktrees\codex-g50-b2614-s25
+- 5783711458 .\.claude\worktrees\codex-g50-b2602-s25
+- 5783711123 .\.claude\worktrees\codex-g50-b2607-s25
+- 5783710003 .\.claude\worktrees\codex-g50-b2604-s25
+- 5783703455 .\.claude\worktrees\codex-g50-b2605-s25
+- 5783702125 .\.claude\worktrees\codex-g50-b2603-s25
+- 5783697185 .\.claude\worktrees\codex-g50-b2610-s25
+- 5783577321 .\.claude\worktrees\codex-g49-b2506-s25
+- 5783529296 .\.claude\worktrees\codex-g47-b2314-s25
+- 5783515817 .\.claude\worktrees\codex-g48-b2406-s25
+- 5783515180 .\.claude\worktrees\codex-g49-b2504-s25
+- 5783513349 .\.claude\worktrees\codex-g48-b2410-s25
+- 5783513284 .\.claude\worktrees\codex-g48-b2412-s25
+- 5783512908 .\.claude\worktrees\codex-g49-b2505-s25
+- 5783508191 .\.claude\worktrees\codex-g49-b2501-s25
+## art — do 30 największych, bajty
+- 38756125486 .\artifacts\codex-podlasie-odbior2-s25
+- 16637649753 .\artifacts\codex-podlasie-odbior3-s25
+- 10039926117 .\artifacts\codex-podlasie-prep2-s25
+- 4226637645 .\artifacts\codex-gpu-vqa-podlasie-s25
+- 3269479129 .\artifacts\codex-podlasie-prep-s25
+- 2082305155 .\artifacts\codex-disk-cleanup17-s25
+- 1638993631 .\artifacts\budget-w7-s24
+- 1483576783 .\artifacts\fields-s24
+- 1393570120 .\artifacts\s8-north-s24
+- 1248827546 .\artifacts\banks-verges-s24
+- 1196130782 .\artifacts\tile-bialystok-pieczurki-s25
+- 1136364102 .\artifacts\plaza-barn-fix-s24
+- 1005138678 .\artifacts\regen-wave-15-s25
+- 970987956 .\artifacts\vegetation-r3
+- 921073736 .\artifacts\odbior-bialystok-bagnowka-s25
+- 920142038 .\artifacts\codex-disk-cleanup19-s25
+- 919332808 .\artifacts\impostor-rebake-s24
+- 904681767 .\artifacts\klattow-s24
+- 891055711 .\artifacts\odbior-bialystok-zawady-zachod-s25
+- 870736887 .\artifacts\full-build-3-s24
+- 852185885 .\artifacts\road-surface-s24
+- 816253066 .\artifacts\full-build-4-s24
+- 813216793 .\artifacts\odbior-bialystok-dojlidy-stoczni-s25
+- 804663286 .\artifacts\hv-wires-s24
+- 799120117 .\artifacts\dk8-s8-s24
+- 772779929 .\artifacts\codex-g25-anulowanie-s25
+- 772616176 .\artifacts\g25-anulowanie-s25
+- 767535632 .\artifacts\codex-g17-osie-s25
+- 730802696 .\artifacts\bialystok-bacieczki-polnoc
+- 718573892 .\artifacts\regen-wave-s24
+## arch — do 30 największych, bajty
+## orphan — do 30 największych, bajty
+- 1939594182 .\.claude\worktrees\codex-odbior-g39-g41-s25
+## library — do 30 największych, bajty
+- 48942055242 E:\kamion-wt\build12-s25
+- 18830890837 .\.claude\worktrees\win-build
+- 2878327423 .\.claude\worktrees\agent-a492e5af856a32ed3
+- 2674328860 .\.claude\worktrees\codex-odbior-g45-g47-s25
+- 1495201635 .\.claude\worktrees\codex-odbior-g42-g44-s25
+- 580964730 .\.claude\worktrees\agent-a1e9a7a0a869fb425
+## Usunięte przez rmwt.ps1, rozmiary logiczne przed
+- C: codex-g48-b2410-s25 5783513349 B
+- C: codex-g49-b2501-s25 5783508191 B
+- C: codex-g49-b2503-s25 5783506844 B
+- C: codex-g49-b2504-s25 5783515180 B
+- C: codex-g49-b2506-s25 5783577321 B
+- C: codex-g50-b2602-s25 5783711458 B
+- C: codex-g50-b2603-s25 5783702125 B
+- C: codex-g50-b2604-s25 5783710003 B
+- C: codex-g50-b2606-s25 5783715098 B
+- C: codex-g50-b2608-s25 5783721919 B
+- C: codex-g50-b2610-s25 5783697185 B
+- C: codex-g50-b2611-s25 5783713899 B
+- C: codex-g50-b2612-s25 5783715657 B
+- C: codex-g50-b2613-s25 5783718692 B
+- C: codex-game-triage49-s25 5778762520 B
+- C: codex-odbior-g45-g47-s25 8924231308 B
+- E: codex-g50-b2601-s25 5783713390 B
+- E: codex-game-triage50-s25 5778911604 B
+Pliki pyc usunięte z cache: 2450 (151915505 B).
+Cache pytest: 36 katalogów (257688 B).
+## Bilans 2026-12-17T08:31:24
+Rozmiary logiczne w bajtach bez punktów ponownej analizy. Kropka oznacza główne repo. wt = worktree, art = artefakty poza wyłączeniami, orphan = poza rejestrem. D:\kamion-archive i D:\kamion-backup nie istnieją. Skan trwał podczas innych operacji. codex-podlasie-produkty10-s25 zniknął w trakcie, pomiar pominięty.
+Wolne po i zmiana netto w GB dziesiętnych. Równolegle powstawały nowe worktree. Rozmiary usuniętych drzew obejmują wliczone już Library.
+- C przed 218382966784 B, po 195666198528 B, zmiana -22.717 GB. Worktree 16, 95674020749 B.
+- D przed 223554101248 B, po 223554101248 B, zmiana 0 GB. Worktree 0, 0 B.
+- E przed 277043785728 B, po 288745144320 B, zmiana 11.701 GB. Worktree 2, 11562624994 B.
+Gałęzie zachowano. Wykonano git worktree prune. uv cache prune bez zbędnych wpisów. Brak cli-try*.log powyżej 50 MB w skanowanych artefaktach. Puste katalogi __pycache__ mogą pozostać. Bez Unity, visual-qa i testów GIS, brak zmian gry.
+Automatyczna kontrola zablokowała usunięcie osieroconych codex-odbior-g39-g41-s25 i codex-odbior-g42-g44-s25 oraz ich Library (blocked by policy). Drugi wypadł z rejestru podczas skanu. Lider powinien sprawdzić pozostałości oraz zdecydować o archiwizacji dwóch największych katalogów art po odbiorze.
+## Gałęzie lokalne poza main bf74a0823ec3a253fb2feb0ca6efe059f0e38d7d z końcowym exit (159)
+Lider może rozpocząć przegląd od git branch --no-merged main. Kod wyjścia wymaga oceny przed scaleniem. Lista obejmuje również gałęzie bez worktree.
+- codex-b092-s25 exit=0
+- codex-b092fix-s25 exit=0
+- codex-b103-s25 exit=0
+- codex-b106-s25 exit=0
+- codex-b113-s25 exit=0
+- codex-b113fix-s25 exit=0
+- codex-b116-s25 exit=0
+- codex-b116fix-s25 exit=0
+- codex-b131-s25 exit=0
+- codex-b134-s25 exit=0
+- codex-b135-s25 exit=0
+- codex-b135fix-s25 exit=0
+- codex-b136-s25 exit=0
+- codex-b136fix-s25 exit=0
+- codex-b137-s25 exit=0
+- codex-b137fix-s25 exit=0
+- codex-b138-s25 exit=0
+- codex-b139-s25 exit=0
+- codex-b141-s25 exit=0
+- codex-b142-s25 exit=0
+- codex-b144-s25 exit=0
+- codex-b146-s25 exit=0
+- codex-b147-s25 exit=0
+- codex-b152-s25 exit=0
+- codex-b153-s25 exit=0
+- codex-b154-s25 exit=0
+- codex-b155-s25 exit=0
+- codex-b155fix-s25 exit=0
+- codex-b156-s25 exit=0
+- codex-b156fix-s25 exit=0
+- codex-b157-s25 exit=0
+- codex-b157fix-s25 exit=0
+- codex-b158-s25 exit=0
+- codex-b158fix-s25 exit=0
+- codex-b162-s25 exit=0
+- codex-b163-s25 exit=0
+- codex-b165-s25 exit=0
+- codex-b165fix-s25 exit=0
+- codex-b167-s25 exit=0
+- codex-b168-s25 exit=0
+- codex-b169-s25 exit=0
+- codex-b169fix-s25 exit=0
+- codex-b170-s25 exit=0
+- codex-b171-s25 exit=0
+- codex-b171fix-s25 exit=0
+- codex-b172-s25 exit=0
+- codex-b173-s25 exit=0
+- codex-b174-s25 exit=0
+- codex-b175-s25 exit=0
+- codex-b176-s25 exit=0
+- codex-b177-s25 exit=0
+- codex-b181-s25 exit=0
+- codex-b186-s25 exit=0
+- codex-b188-s25 exit=0
+- codex-b189-s25 exit=0
+- codex-b189fix-s25 exit=0
+- codex-b190-s25 exit=0
+- codex-b191-s25 exit=0
+- codex-b192-s25 exit=0
+- codex-b193-s25 exit=0
+- codex-b194-s25 exit=0
+- codex-b195-s25 exit=0
+- codex-b195fix-s25 exit=0
+- codex-b196-s25 exit=0
+- codex-b197-s25 exit=0
+- codex-b198-s25 exit=0
+- codex-b199-s25 exit=0
+- codex-b199fix-s25 exit=0
+- codex-b200-s25 exit=0
+- codex-b201-s25 exit=0
+- codex-b206-s25 exit=0
+- codex-b207-s25 exit=0
+- codex-b208-s25 exit=0
+- codex-b209-s25 exit=0
+- codex-b210-s25 exit=0
+- codex-b211-s25 exit=0
+- codex-b212-s25 exit=0
+- codex-b213-s25 exit=0
+- codex-b229-s25 exit=0
+- codex-b231-s25 exit=0
+- codex-b234-s25 exit=0
+- codex-b239-s25 exit=0
+- codex-b240-s25 exit=0
+- codex-b241-s25 exit=0
+- codex-b243-s25 exit=0
+- codex-b246-s25 exit=0
+- codex-b247-s25 exit=0
+- codex-b249-s25 exit=0
+- codex-b250-s25 exit=0
+- codex-b252-s25 exit=0
+- codex-b254-s25 exit=0
+- codex-b255-s25 exit=0
+- codex-b256-s25 exit=0
+- codex-b257-s25 exit=0
+- codex-b258-s25 exit=0
+- codex-b259-s25 exit=0
+- codex-b260-s25 exit=0
+- codex-b261-s25 exit=0
+- codex-b262-s25 exit=0
+- codex-b263-s25 exit=0
+- codex-b264-s25 exit=0
+- codex-b266-s25 exit=0
+- codex-b267-s25 exit=0
+- codex-b268-s25 exit=0
+- codex-b269-s25 exit=0
+- codex-b270-s25 exit=0
+- codex-b271-s25 exit=0
+- codex-b272-s25 exit=0
+- codex-b455-s25 exit=0
+- codex-b549-s25 exit=0
+- codex-b551-s25 exit=0
+- codex-b556-s25 exit=0
+- codex-g11-polskie-nazwy-s25 exit=0
+- codex-g45-b2114-s25 exit=0
+- codex-g46-b2202-s25 exit=0
+- codex-g46-b2208-s25 exit=0
+- codex-g46-b2211-s25 exit=0
+- codex-g46-b2213-s25 exit=0
+- codex-g46-b2215-s25 exit=0
+- codex-g47-b2314-s25 exit=0
+- codex-g48-b2405-s25 exit=0
+- codex-g48-b2406-s25 exit=0
+- codex-g48-b2412-s25 exit=0
+- codex-g49-b2502-s25 exit=0
+- codex-g49-b2505-s25 exit=0
+- codex-g49-b2507-s25 exit=0
+- codex-g49-b2508-s25 exit=0
+- codex-g49-b2509-s25 exit=0
+- codex-g49-b2510-s25 exit=0
+- codex-g49-b2511-s25 exit=0
+- codex-g49-b2512-s25 exit=0
+- codex-g49-b2513-s25 exit=0
+- codex-g49-b2514-s25 exit=0
+- codex-g49-b2515-s25 exit=0
+- codex-g50-b2605-s25 exit=0
+- codex-g50-b2607-s25 exit=0
+- codex-g50-b2609-s25 exit=0
+- codex-g50-b2614-s25 exit=0
+- codex-g50-b2615-s25 exit=0
+- codex-g51-b2701-s25 exit=0
+- codex-g51-b2702-s25 exit=0
+- codex-g51-b2703-s25 exit=0
+- codex-g51-b2704-s25 exit=0
+- codex-g51-b2705-s25 exit=0
+- codex-g51-b2706-s25 exit=0
+- codex-g51-b2707-s25 exit=0
+- codex-game-triage51-s25 exit=0
+- codex-podlasie-produkty11-s25 exit=0
+- codex-podlasie-produkty4-s25 exit=0
+- codex-podlasie-produkty5-s25 exit=0
+- codex-podlasie-produkty6-s25 exit=0
+- codex-podlasie-produkty8-s25 exit=0
+- codex-podlasie-produkty9-s25 exit=0
+- codex-post12-integ-s25 exit=0
+- codex-post12-integ2-s25 exit=0
+- codex-post12-integ3-s25 exit=0
+- codex-post12-integ4-s25 exit=0
+- mistral-review-integration2-s25 exit=0
+- mistral-review-w20-vqa-s25 exit=0
