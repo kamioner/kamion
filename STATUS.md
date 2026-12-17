@@ -8151,3 +8151,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-2115 — 77/77 pytest, 29/29 SDK, raport WYNIKI.md. Unity UNVERIFIED (D107).
 Następnie (lider): dotnet run --project artifacts/codex-g45-b2115-s25/proba
+
+B-2411 · Model RailSideJob z CargoFit, 5 stanów, różnica w long. BACKLOG-S43.md niedostępny w worktree.
+Następnie przygotuj próbę i testy — New-Item -ItemType Directory -Force artifacts/codex-g48-b2411-s25/proba
