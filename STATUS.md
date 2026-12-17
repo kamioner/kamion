@@ -8162,3 +8162,5 @@ codex-odbior-g42-g44-s25 PlayMode Win64 exit 2. Dowody artifacts/codex-odbior-g4
 Dalej git status --short
 codex-odbior-g42-g44-s25 GIS exit 0. 11 nowych .meta zachowano w dowodach. PlayMode 0 FAIL, 1 Inconclusive.
 Dalej Get-ChildItem artifacts/codex-odbior-g42-g44-s25/*/*.png
+codex-odbior-g42-g44-s25 PASS 45/54, 309/309, 9 g40 UNVERIFIED. PNG High clear i overcast sprawdzone. Raport i XML w artifacts/codex-odbior-g42-g44-s25.
+Dalej Get-Content artifacts/codex-odbior-g42-g44-s25/WYNIKI.md
