@@ -8215,3 +8215,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 podlaskie-093-134 build_region exit 0, Z 132.8, 19 węzłów, 16 krawędzi, 168 budynków.
 Następnie: Get-Content Data/Regions/podlaskie-093-134/roads.graph.json
+
+podlaskie-093-134 DK8 WE i EW check-route exit 0 po 4 węzły. Punkty QA i trasa WE.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-093-134-s25
