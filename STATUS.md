@@ -8249,3 +8249,5 @@ Karta 338 — 77 passed w 94,22 s, tests.log. Brak 8 rastrów lokalnie.
 Następny krok: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 tile-podlaskie-089-139-s25 — 12 SHA zgodnych, prywatny staging exit 0
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-089-139 --offline-index
+tile-podlaskie-089-139-s25 — build_region offline exit 0
+Następny krok: Get-Content Data/Regions/podlaskie-089-139/region.yaml
