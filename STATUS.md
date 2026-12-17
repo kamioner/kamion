@@ -8252,3 +8252,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-086-143 -CacheRoot arti
 
 podlaskie-086-143 Prywatny cache z manifestów, CheckOnly 0, staging fizyczną ścieżką Git (D:). Zob. stage-d.log.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-086-143 --offline-index
+
+podlaskie-086-143 build_region offline 113,28 s, 89 węzłów, 82 krawędzie, 137 budynków.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-086-143-s25
