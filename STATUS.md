@@ -8295,3 +8295,5 @@ Rejestr obecny. CheckOnly exit 1, brak cache prep5, derived nadal współdzielon
 0807 WIP: 77 testów OK, brak 8 rastrów lokalnie. Następnie: Get-Content Data/SourceManifests/podlaskie-071-085.gugik-availability.json
 
 0807 WIP: WFS i SHA 12/12, prywatny staging przez ścieżkę Git na D. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-071-085
+
+0807 ingest exit 1, accepted offline index. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-071-085 --offline-index
