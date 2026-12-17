@@ -8226,3 +8226,7 @@ Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 tile-podlaskie-106-072-s25
 64+64 chunki, 0 kolizji, 3 próbki bez nawierzchni.
 Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' artifacts/tile-podlaskie-106-072-s25/checkqa.py --region podlaskie-106-072
+ 
+tile-podlaskie-106-072-s25
+GIS OK wewnątrz pola, 3 próbki poza E/N do odbioru z sąsiadami.
+Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
