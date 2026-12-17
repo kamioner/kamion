@@ -8226,3 +8226,4 @@ tile-podlaskie-066-104-s25 punkty QA i przejazd S61. Dalej: pwsh scripts/unity-s
 tile-podlaskie-066-104-s25 check-route OK. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-066-104 --context --refresh-restrictions
 tile-podlaskie-066-104-s25 świat i eksport OK, testy 75 OK 2 pominięte. Dalej: wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-066-104
 tile-podlaskie-066-104-s25 QA GLB i orto, brak próbki 0.952 m za szwem S. Dalej: wgpy.cmd artifacts/tile-podlaskie-066-104-s25/corridor.py
+tile-podlaskie-066-104-s25 ADR i raport, odbiór pary 315 oczekuje. Dalej: wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-066-104,podlaskie-066-103 --json artifacts/tile-podlaskie-066-104-s25/seam-S.json --md artifacts/tile-podlaskie-066-104-s25/seam-S.md
