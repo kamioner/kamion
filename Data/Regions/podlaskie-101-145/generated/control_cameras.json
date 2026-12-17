@@ -1,0 +1,215 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0150",
+   "look_at": [
+    -171.216,
+    -945.682,
+    134.409
+   ],
+   "note": "driver eye 2.5 m, control route s = 150 m of 1498 m (unnamed)",
+   "pos": [
+    -226.273,
+    -969.585,
+    135.934
+   ],
+   "route_s_m": 149.823,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0449",
+   "look_at": [
+    106.698,
+    -833.65,
+    131.93
+   ],
+   "note": "driver eye 2.5 m, control route s = 449 m of 1498 m (unnamed)",
+   "pos": [
+    51.659,
+    -857.593,
+    133.479
+   ],
+   "route_s_m": 449.469,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0749",
+   "look_at": [
+    384.607,
+    -721.603,
+    131.305
+   ],
+   "note": "driver eye 2.5 m, control route s = 749 m of 1498 m (unnamed)",
+   "pos": [
+    329.567,
+    -745.546,
+    132.386
+   ],
+   "route_s_m": 749.115,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1049",
+   "look_at": [
+    662.566,
+    -609.681,
+    131.996
+   ],
+   "note": "driver eye 2.5 m, control route s = 1049 m of 1498 m (unnamed)",
+   "pos": [
+    607.505,
+    -633.575,
+    134.07
+   ],
+   "route_s_m": 1048.762,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1348",
+   "look_at": [
+    940.629,
+    -498.015,
+    128.266
+   ],
+   "note": "driver eye 2.5 m, control route s = 1348 m of 1498 m (unnamed)",
+   "pos": [
+    885.543,
+    -521.852,
+    129.259
+   ],
+   "route_s_m": 1348.408,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "fracki_south",
+   "look_at": [
+    -240.634,
+    -973.605,
+    134.18
+   ],
+   "note": "place camera: DK16, kontrola osi i widoczności. Parametry kamery WORKING_VALUE wg ADR 0203.",
+   "pos": [
+    -333.405,
+    -1010.936,
+    134.18
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "fracki_junction",
+   "look_at": [
+    861.546,
+    -529.656,
+    129.972
+   ],
+   "note": "place camera: DK16, kontrola osi i widoczności. Parametry kamery WORKING_VALUE wg ADR 0203.",
+   "pos": [
+    768.769,
+    -566.971,
+    129.972
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "fracki_east",
+   "look_at": [
+    898.698,
+    -514.831,
+    129.863
+   ],
+   "note": "place camera: DK16, kontrola osi i widoczności. Parametry kamery WORKING_VALUE wg ADR 0203.",
+   "pos": [
+    991.514,
+    -477.613,
+    129.863
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 279.919,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    -512.0,
+    154.3
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -986.0,
+    -512.0,
+    160.09
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    -464.588,
+    129.307
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    988.729,
+    -478.73,
+    129.505
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -365.875,
+    -1023.0,
+    133.358
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    -330.621,
+    -1009.816,
+    133.845
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    -68.262,
+    1023.0,
+    131.453
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -49.901,
+    990.73,
+    131.425
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-101-145",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
