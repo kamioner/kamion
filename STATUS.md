@@ -8248,3 +8248,6 @@ Następnie: Copy-Item game/Assets/_Project/Gameplay/LibraryTransferProof.cs,game
 
 B-3315 — Dodano 6 przypadków NUnit EditMode. Unity UNVERIFIED (D107).
 Następnie: dotnet run --project artifacts/codex-g57-b3315-s25/proba
+
+B-3315 — .NET 29/29, GIS 77/77. Raport artifacts/codex-g57-b3315-s25/WYNIKI.md. Unity UNVERIFIED do odbioru fali.
+Następnie lider w odbiorze zbiorczym po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
