@@ -8291,3 +8291,6 @@ Dalej: Get-Content Data/Regions/podlaskie-084-081/roads.graph.json
 
 ## tile-podlaskie-084-081-s25 — DK66 W-S i S-W, punkty QA
 Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-084-081 --context --refresh-restrictions
+
+## tile-podlaskie-084-081-s25 — Świat context i eksport DK66
+Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-084-081 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-084-081-s25/route_obstacles.json
