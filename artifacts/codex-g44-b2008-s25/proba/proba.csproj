@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <SourceFile Include="../../../game/Assets/_Project/Gameplay/CargoFit.cs" />
+    <SourceFile Include="../../../game/Assets/_Project/Gameplay/ReceiptRecountVote.cs" />
+  </ItemGroup>
+  <Target Name="Snapshot" BeforeTargets="CoreCompile">
+    <Copy SourceFiles="@(SourceFile)" DestinationFolder="$(IntermediateOutputPath)" />
+    <ItemGroup>
+      <Compile Include="@(SourceFile->'$(IntermediateOutputPath)%(Filename)%(Extension)')" />
+    </ItemGroup>
+  </Target>
+</Project>
