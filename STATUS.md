@@ -8285,3 +8285,6 @@ Dalej: dotnet new console -o artifacts/codex-g59-b3514-s25/proba --no-restore
 
 B-3514: 5 przypadków NUnit EditMode, Unity UNVERIFIED.
 Dalej: dotnet run --project artifacts/codex-g59-b3514-s25/proba
+
+B-3514: .NET 1948/1948, GIS 77/77, raport artifacts/codex-g59-b3514-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider przy odbiorze fali po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
