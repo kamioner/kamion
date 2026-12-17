@@ -8150,3 +8150,7 @@ Następnie przygotować testy i próbę poza Assets: `New-Item -ItemType Directo
 ### B-2210 · próba
 15/15 scenariuszy .NET PASS. Dodano odpowiednik NUnit do odbioru D107.
 Następnie: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+### B-2210 · odbiór
+GIS 77/77 PASS. WYNIKI.md, logi i próba w artifacts/codex-g46-b2210-s25 lokalnie i w katalogu odbioru.
+Następnie lider w zbiorczym odbiorze D107 po zajęciu slotu: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
