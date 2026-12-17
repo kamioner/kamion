@@ -8258,3 +8258,5 @@ tile-podlaskie-089-148-s25 · 77/77 w 122,10 s, SHA OSM zgodny.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-089-148-s25/roads.py
 tile-podlaskie-089-148-s25 · OSM S61 S–W, DW655 W–N, dwa zakazy zawracania. Dowód roads.log.
 Dalej: Get-Content Data/SourceManifests/podlaskie-089-148.gugik-availability.json
+tile-podlaskie-089-148-s25 · Staging prywatny 11/11 SHA
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-089-148
