@@ -8345,3 +8345,4 @@ Karta 474 w coverage, 182c8836bd w historii. CheckOnly i DetachDerived kod 1, br
 Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 ADR 0860 • 77/77 testów w 116,47 s. Dalej: Get-FileHash Data/raw/gugik/*2007*/*.zip
 ADR 0860 • Prywatny staging 12/12 SHA zgodnych, CheckOnly i DetachDerived OK. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-061-093
+ADR 0860 • Ingest rozpoznał gotowy indeks offline (exit 1). Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-061-093 --offline-index
