@@ -8226,3 +8226,7 @@ Następnie: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 ### podlaskie-096-132 — Staging prywatny 12 SHA zgodnych, CheckOnly i DetachDerived 0
 Następnie: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-096-132 --offline-index
 
+
+### podlaskie-096-132 — Graf 30 węzłów i 35 krawędzi, 97 budynków, NMT 2025
+Następnie: Get-Content Data/Regions/podlaskie-096-132/roads.graph.json
+
