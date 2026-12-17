@@ -22,3 +22,24 @@ foreach (Feature? declaration in new Feature?[] { null, Feature.None, Feature.Re
         throw new Exception("Rozbieżność z modelem");
     Console.WriteLine($"Raport {actual.Status} [{string.Join(",", actual.DailySeconds)}] suma {actual.TotalSeconds?.ToString() ?? "brak"}");
 }
+
+const Feature cold = Feature.Refrigeration;
+if (runs[0] != (300L, 330L)) throw new Exception("Zmieniono kolejność");
+long[] edges = { 0, 1, long.MaxValue };
+var max = ChillDailyMinutes.Calculate(cold, edges, new[] { (0L, 1L), (1L, long.MaxValue) });
+var idle = ChillDailyMinutes.Calculate(cold, edges, Array.Empty<(long, long)>());
+if (max.TotalSeconds != long.MaxValue || !max.DailySeconds.SequenceEqual(new[] { 1L, long.MaxValue - 1 }) ||
+    idle.TotalSeconds != 0 || !idle.DailySeconds.SequenceEqual(new long[] { 0, 0 }))
+    throw new Exception("Granice long lub pusty raport");
+void Reject(long[] days, (long, long)[] periods)
+{
+    try { ChillDailyMinutes.Calculate(cold, days, periods); }
+    catch (ArgumentException) { return; }
+    throw new Exception("Przyjęto wadliwe dane");
+}
+Reject(bounds, null);
+Reject(new long[] { 1, 1 }, runs);
+Reject(bounds, new[] { (311L, 314L), (312L, 315L) });
+Reject(bounds, new[] { (2L, 2L) });
+Reject(bounds, new[] { (long.MinValue, long.MaxValue) });
+Console.WriteLine("PASS: model, kolejność, styk, long.MaxValue, brak pracy, walidacja");
