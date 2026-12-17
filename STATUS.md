@@ -8265,3 +8265,6 @@ Następny krok lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifa
 ### tile-podlaskie-095-138-s25 — kontrola wejść
 Karta 356, ADR 0742, coverage 4+4. Cache prep5 niedostępny, CheckOnly exit 1. Derived nadal współdzielony, bez zapisu.
 Dalej: Get-Content Data/SourceManifests/podlaskie-095-138.gugik-availability.json
+
+podlaskie-095-138 — 77 testów GIS OK w 102,04 s. Prywatne odtworzenie cache z manifestów w toku.
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-095-138 -CacheRoot artifacts/tile-podlaskie-095-138-s25/cache -CheckOnly
