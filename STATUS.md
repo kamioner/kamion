@@ -8282,3 +8282,5 @@ Dalej dla lidera po integracji fali w slocie heavy: pwsh scripts/test.ps1 -Platf
 
 B-3602 · Sprawdzono D102–107, S55 i CargoFit. Trzy werdykty, obliczenia tylko dla Compatible.
 Dalej: git diff --check
+B-3602 · Model w metrach, walidacja całej listy, zatrzymanie bez pobrania brakującego odcinka.
+Dalej: dotnet new console --no-restore -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g60-b3602-s25\proba
