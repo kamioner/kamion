@@ -8300,3 +8300,4 @@ tile-podlaskie-068-116-s25 — Prywatny staging 14 plików. Następnie wgpy.cmd 
 tile-podlaskie-068-116-s25 — build_region offline 30 węzłów 24 krawędzie 36 budynków. Następnie Get-Content Data/Regions/podlaskie-068-116/region.yaml
 tile-podlaskie-068-116-s25 — Obie jezdnie check-route exit 0, wybrano S do E. Następnie wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-068-116 --context --refresh-restrictions
 tile-podlaskie-068-116-s25 — Świat i eksport 755 punktów, 0 kolizji, 4 próbki bez nawierzchni. Następnie Get-Content Data/Regions/podlaskie-068-116/generated/road_consistency_qa.json
+tile-podlaskie-068-116-s25 — ADR i audyt orto, 64+64 GLB, odbiór szwów oczekuje. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-068-116-s25 (po integracji sąsiadów i uzgodnieniu importu)
