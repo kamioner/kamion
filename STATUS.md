@@ -8173,3 +8173,6 @@ Następnie: pwsh artifacts/codex-odbior-g48-g50-s25/run-qa.ps1
 
 D107 Compile • Win64 78d988e8a7297fa6a530cf90a91ed17735d84c95 exit 0 • artifacts/codex-odbior-g48-g50-s25/Compile.log
 Następnie: pwsh artifacts/codex-odbior-g48-g50-s25/run-qa.ps1 przed-clear
+
+D107 przed-clear • Win64 165b43cca3239d0aa25d3a242e2be6a2e597a607 exit 0 • artifacts/codex-odbior-g48-g50-s25/przed-clear.log
+Następnie: pwsh artifacts/codex-odbior-g48-g50-s25/run-qa.ps1 przed-overcast
