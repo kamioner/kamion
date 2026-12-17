@@ -8158,3 +8158,5 @@ B-2503 • Model z kierunkową tabelą i walidacją powtórzeń. Brak wpisu daje
 Następny krok — `dotnet run --project artifacts/codex-g49-b2503-s25/proba` po przygotowaniu prób.
 B-2503 • .NET PASS 14/14, dodano równoważne testy NUnit (Unity UNVERIFIED).
 Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+B-2503 • pytest 77/77, raport i logi w artifacts/codex-g49-b2503-s25. D107 — Unity UNVERIFIED.
+Następny krok lidera przy odbiorze fali — `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` po zajęciu slotu.
