@@ -8238,3 +8238,5 @@ B-3108 — GIS 77/77, raport i logi w artifacts/codex-g55-b3108-s25. Unity UNVER
 
 B-3301 — Model FIFO dla jednego tytułu, kontrola palet i okien. W bazie e320837b86 brak modelu i testów.
 Następnie: dotnet new console --no-restore -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g57-b3301-s25/proba
+B-3301 — 6 przypadków Game.Tests.EditMode.B3301Tests, kopie modelu i CargoFit w proba.
+Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g57-b3301-s25/proba -p:CheckForOverflowUnderflow=true
