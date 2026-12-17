@@ -8271,3 +8271,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-102-146 -CacheRoot arti
 
 ## tile-podlaskie-102-146-s25 — Staging prywatny 12/12 SHA, CheckOnly i DetachDerived OK, pin 2025
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-102-146 --offline-index
+
+## tile-podlaskie-102-146-s25 — Graf DK16 i teren offline, hgv delivery i nacisk 8 t
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-102-146 --check-route (po Acquire heavy)
