@@ -8293,3 +8293,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 
 podlaskie-072-101 build_region offline 14 węzłów 12 krawędzi 41 budynków, pusty schemat landuse w prywatnym pickle
 Dalej: Get-Content Data/Regions/podlaskie-072-101/roads.graph.json
+
+podlaskie-072-101 DK64 E-S check-route OK 3 węzły, 12 kamer i 5 skrzyżowań
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-072-101-s25
