@@ -8107,3 +8107,5 @@ Potwierdzono zapis 16 nazw w kolejce. Raport w artifacts/codex-game-triage40-s25
 ### codex-podlasie-produkty7-s25
 Brak worktree tile-podlaskie. Dwa scalone odbiory z exit=0 mają prywatne Library. Pomijam popraw3 (started).
 Następny krok — Get-Process Unity -ErrorAction SilentlyContinue
+Usunięto 42 090 plików cache w dwóch Library. Pozostało po 13 031 plików .meta. Temp nie było.
+Następny krok — Get-PSDrive C,D,E
