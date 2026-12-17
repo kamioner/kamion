@@ -8285,3 +8285,5 @@ B-3509 | 7 przypadków EditMode, 31/31 asercji offline PASS. Dalej: cmd /c C:\Us
 B-3509 | GIS 77/77 PASS, kopie SHA256 zgodne, artifacts/codex-g59-b3509-s25/WYNIKI.md. Unity UNVERIFIED. Lider po zajęciu slotu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 tile-podlaskie-072-088-s25 — Rejestr potwierdzony, brak cache prep5. Dalej: `pwsh scripts/stage-podlasie.ps1 -Region podlaskie-072-088 -CacheRoot $private -CheckOnly`
+
+tile-podlaskie-072-088-s25 — Staging prywatny 12 SHA OK. Dalej: `wgpy.cmd tools/worldgen/build_region.py --region podlaskie-072-088 --offline-index`
