@@ -8286,3 +8286,6 @@ B-3509 | GIS 77/77 PASS, kopie SHA256 zgodne, artifacts/codex-g59-b3509-s25/WYNI
  
 tile-podlaskie-080-084-s25 • 396 / ADR 0782. Rejestr 182c8836bd obecny. CheckOnly=1, brak podanej ścieżki prep5, derived współdzielony. Brak generated.
 Następnie po odtworzeniu cache: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-080-084 -CacheRoot .\artifacts\tile-podlaskie-080-084-s25\cache -CheckOnly
+
+tile-podlaskie-080-084-s25 • Staging prywatny 12/12 SHA, CheckOnly i DetachDerived OK
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-080-084 --offline-index
