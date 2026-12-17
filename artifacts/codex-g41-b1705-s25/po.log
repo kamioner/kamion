@@ -1,0 +1,23 @@
+WORKING_VALUE ml: capacity/start/reserve (use,fill)
+1 null 1000/600/200 (400,0) => Unknown stop=- deficit=0
+2 null 1000/600/200 (400,0)(1,801) => Unknown stop=- deficit=0
+3 null 1000/600/200 (400,801) => Unknown stop=- deficit=0
+4 None 1000/600/200 (400,0) => Incompatible stop=- deficit=0
+5 None 1000/600/200 (400,0)(1,801) => Incompatible stop=- deficit=0
+6 None 1000/600/200 (400,801) => Incompatible stop=- deficit=0
+7 Refrigeration 1000/600/200 (400,0) => WithinReserveLimit stop=- deficit=0
+8 Refrigeration 1000/600/200 (400,0)(1,801) => BelowReserve stop=2 deficit=1
+9 Refrigeration 1000/600/200 (400,801) => InvalidInput stop=- deficit=0
+10 Pallets, Refrigeration 1000/600/200 (401,801)(999,0) => BelowReserve stop=1 deficit=1
+11 Refrigeration 1000/600/200 (400,800)(800,0) => WithinReserveLimit stop=- deficit=0
+12 8 1000/600/200 null => Unknown stop=- deficit=0
+13 Refrigeration 1000/600/200 null => InvalidInput stop=- deficit=0
+14 Refrigeration 1000/600/200  => WithinReserveLimit stop=- deficit=0
+15 Refrigeration 1000/1001/200 (401,801)(999,0) => InvalidInput stop=- deficit=0
+16 Refrigeration 1000/600/-1 (401,801)(999,0) => InvalidInput stop=- deficit=0
+17 Refrigeration 0/0/0 (401,801)(999,0) => InvalidInput stop=- deficit=0
+18 Refrigeration 1000/600/200 (-1,0) => InvalidInput stop=- deficit=0
+19 Refrigeration 1000/600/200 (401,0)(0,-1) => InvalidInput stop=- deficit=0
+20 Refrigeration 2147483647/0/2147483647 (2147483647,0) => BelowReserve stop=1 deficit=4294967294
+21 Refrigeration 2147483647/2147483647/200 (0,1) => InvalidInput stop=- deficit=0
+PASS 21
