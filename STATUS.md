@@ -8267,3 +8267,6 @@ tile-podlaskie-089-149-s25 – ADR 0740, pomiar OSM S–N i S–E. Dalej: pwsh s
 
 tile-podlaskie-100-144-s25 • 367 / ADR 0753. Rejestr 182c8836bd obecny. CheckOnly exit 1, brak cache prep5. Bez zapisu do junctionów.
 Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+
+podlaskie-100-144 • prywatny cache z manifestów prep5, 15/15 SHA, CheckOnly i DetachDerived exit 0. Odpięto derived.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-100-144 --offline-index
