@@ -1,0 +1,4 @@
+WORKING_VALUE band=[20,40] tenths C, required=10s, check=10s
+null 0:20 5:40 10:30 ttl=5 => Unknown
+None 0:20 5:40 10:30 ttl=5 => Incompatible
+Refrigeration 0:20 5:40 10:30 ttl=5 => Compatible
