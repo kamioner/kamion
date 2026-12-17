@@ -8357,3 +8357,6 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 ## tile-podlaskie-060-091-s25 — 75 passed 2 skipped, 3 próbki poza bbox
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-060-091,podlaskie-061-091
+
+## tile-podlaskie-060-091-s25 — ADR 0864, 12 przecięć OSM, oczekuje na sąsiadów
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-060-091,podlaskie-061-091,podlaskie-060-090
