@@ -8218,3 +8218,6 @@ Następnie: Get-Content Data/Regions/podlaskie-093-134/roads.graph.json
 
 podlaskie-093-134 DK8 WE i EW check-route exit 0 po 4 węzły. Punkty QA i trasa WE.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-093-134-s25
+
+podlaskie-093-134 build_world 849.98 s, eksport 1191 pkt 2382 m. KRTG prywatnie w dowodach.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-093-134 --out artifacts/tile-podlaskie-093-134-s25/obstacles.json
