@@ -8266,3 +8266,6 @@ Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.c
 
 tile-podlaskie-087-145-s25 — Graf 142 węzły, 166 krawędzi, 218 budynków
 Następnie Get-Content Data/Regions/podlaskie-087-145/roads.graph.json -Raw
+
+tile-podlaskie-087-145-s25 — S61 E-W check-route OK 11 węzłów i punkty QA
+Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-087-145-s25
