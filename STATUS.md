@@ -8205,3 +8205,6 @@ Następnie `wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-078-
 
 ## tile-podlaskie-078-086-s25 — QA GIS 75 passed 2 skipped, E OK, W oczekuje
 Następnie `git show --stat HEAD`
+
+## tile-podlaskie-078-086-s25 — ADR 0665 i WYNIKI.md, oczekuje na 077 i Win64
+Następnie `wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-077-086,podlaskie-078-086,podlaskie-079-086`
