@@ -1,0 +1,14 @@
+PASS Chain Compatible -> Complete C -
+PASS ForeignSender Compatible -> Broken B 1
+PASS TimeRegression Compatible -> Broken B 1
+PASS Empty Compatible -> Complete A -
+PASS MissingDeclaration Unknown -> Unknown - -
+PASS NoFeatures Incompatible -> Incompatible - -
+PASS Ordinal Compatible -> Broken A 0
+PASS SameMinute Compatible -> Complete A -
+PASS Negative Compatible -> Broken A 0
+PASS Maximum Compatible -> Complete C -
+PASS Self Compatible -> Broken A 0
+PASS Blank Compatible -> Broken A 0
+PASS MissingEvents Compatible -> InvalidInput - -
+PASS MissingCustodian Compatible -> InvalidInput - -
