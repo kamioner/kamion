@@ -8319,3 +8319,7 @@ Następny krok: Get-Content artifacts/codex-g55-b3112-s25/run.log
 B-3112 Budżety 77/77. Raport lokalny gotowy. Unity UNVERIFIED do odbioru D107.
 Następny krok lidera: Get-Content artifacts/codex-g55-b3112-s25/WYNIKI.md -Encoding UTF8
 >>>>>>> codex-g55-b3112-s25
+
+## B-3809 · codex-g62-b3809-s25
+Przeczytano zasady, D102–107, S57 i CargoFit. Baza b5faa8e109, SDK 10.0.404. ID oznacza źródło zdarzenia, może się powtarzać.
+Następny krok po napisaniu modelu: `git diff --cached --check`
