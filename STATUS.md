@@ -8292,3 +8292,4 @@ ADR 0787 — 77 testów OK, BDOT 226 centroidów, 232 obrysy. Brak cache prep5. 
 ## tile-podlaskie-107-066-s25 — ADR 0816
 Karta 430 obecna. CheckOnly exit 1, brak cache prep5, derived współdzielony, staging wstrzymany. Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 12/12 SHA OK, prywatna kopia GUGiK i OSM. Staging na ścieżce Git D. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-107-066
+Ingest exit 1 (accepted offline index), build_region offline exit 0. Pin 2025 zachowany. Dalej: Get-Content Data/Regions/podlaskie-107-066/roads.graph.json
