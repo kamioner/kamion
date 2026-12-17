@@ -8222,3 +8222,12 @@ ADR 0684: BDOT10k 321 centroidów, 327 obrysów. Oczekuje na cache prep5 od lide
 ## Podlasie, partia 02
 Jedno uruchomienie dispatch.py 2 zakończone kodem 0. queue.txt 44 → 75 (30 kafli i kontynuacja 03), later-tiles.txt 241 → 211. W blocked.txt jest 12 blokad.
 Następny krok dla lidera to podgląd partii poleceniem `Get-Content "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep5-s25\batch-02.txt"`.
+
+B-3105 · Model z walidacją i wyborem rampy po CargoFit. D107, bez Unity.
+Następnie: Get-Content game/Assets/_Project/Gameplay/IceCreamDockSlot.cs
+
+B-3105 · 5 metod NUnit do odbioru, 26/26 asercji offline. Unity UNVERIFIED.
+Następnie: dotnet run --project artifacts/codex-g55-b3105-s25/proba
+
+B-3105 · 77/77 GIS, raport i logi gotowe. Lider: odbiór EditMode wg D107.
+Następnie: Get-Content artifacts/codex-g55-b3105-s25/WYNIKI.md
