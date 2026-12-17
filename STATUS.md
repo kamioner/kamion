@@ -8255,3 +8255,5 @@ Odtworzenie próby z kopiowaniem źródeł: pwsh -File C:/Users/matma/Documents/
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 349 | 77/77 testów budżetowych w 145,01 s, exit 0.
 Następnie: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+349 | S61 916,142 m W–N, dwa kierunki. Brak prep5, 4/15 zgodnych wejść zastępczych. Raport artifacts/tile-podlaskie-088-145-s25/WYNIKI.md.
+Po przywróceniu cache: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-145 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
