@@ -8169,3 +8169,6 @@ Lider po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget W
 
 G52 · bf74a0823e · S47, 15 wolnych numerów B-2801–2815, sadzonki. D107.
 Następnie: Get-Content docs/owner/BACKLOG-S47.md | Select-String '^B-'
+
+G52 · 60/60 ścieżek unikalnych, zero trafień na main i w 882 kartach. Audyt g40–51 w audit.tsv.
+Następnie: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage52-s25/integracja.txt'
