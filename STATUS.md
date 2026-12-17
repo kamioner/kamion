@@ -8277,3 +8277,6 @@ Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 podlaskie-103-150 — build_region --offline-index exit 0, 58,60 s. 30 węzłów, 30 krawędzi i 127 obrysów. Produkty prywatne w artifacts/tile-podlaskie-103-150-s25/product.
 Następny krok: Get-Content Data/Regions/podlaskie-103-150/roads.graph.json -Raw | ConvertFrom-Json
+
+podlaskie-103-150 — --check-route DW663 6/6 węzłów, N–S 8, S–N 9. DK16 hgv=delivery, maxaxleload=8. Kontrola bez DK16.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-150-s25
