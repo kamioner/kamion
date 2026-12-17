@@ -8366,3 +8366,6 @@ Dalej: cmd /c $py tools/worldgen/qa/route_obstacles.py --tiles $rid --out $a/obs
 
 tile-podlaskie-060-090-s25 — QA 0 kolizji, próbka 0 poza N, 281 centroidów BDOT, 3 składowe
 Dalej: Get-Content artifacts/tile-podlaskie-060-090-s25/locate.log
+
+tile-podlaskie-060-090-s25 — Kontrola kierunku S–N i przywrócenie trasy N–S
+Dalej: Get-Content artifacts/tile-podlaskie-060-090-s25/reverse.log
