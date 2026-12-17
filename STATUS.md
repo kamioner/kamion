@@ -8145,3 +8145,5 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2101-s25/proba
 
 B-2208 D107: sprawdzono decyzje i CargoFit z d3589a9100. BACKLOG-S41 brak.
 Następnie po implementacji: Copy-Item game/Assets/_Project/Gameplay/FerryStandby.cs artifacts/codex-g46-b2208-s25/proba/
+B-2208: model FIFO w mm, okno półotwarte, kontrola danych i odejmowanie checked.
+Następnie po dopisaniu prób: dotnet run --project artifacts/codex-g46-b2208-s25/proba
