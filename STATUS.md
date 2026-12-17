@@ -8227,3 +8227,6 @@ Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd'
 
 tile-podlaskie-096-133-s25 — build_region offline 83,50 s, 2 węzły, 1 krawędź DK8, 0 budynków.
 Następnie: Get-Content Data/Regions/podlaskie-096-133/roads.graph.json
+
+tile-podlaskie-096-133-s25 — W↔S check-route 2× OK. 75 passed, 2 skipped. Orto sprawdzone.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-133-s25
