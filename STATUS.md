@@ -8263,3 +8263,6 @@ Dalej `wgpy.cmd scripts/export-route.py --region podlaskie-062-108`
 
 ## 0716 Eksport DK63 1180 punktów
 Dalej `wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-062-108`
+
+## 0716 GIS 64+64, DK63 bez przeszkód, poza trasą lane_blind_end 1328098772
+Dalej `Get-Content Data/Regions/podlaskie-062-108/generated/road_consistency_qa.json`
