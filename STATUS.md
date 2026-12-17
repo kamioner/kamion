@@ -8201,3 +8201,6 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 
 produkty12: 14 scalonych kafli z exit=0 (9 D, 5 E). Brak cache SSD poza wykluczeniami.
 Dalej: Get-Content artifacts/codex-podlasie-produkty12-s25/list.txt
+
+produkty12: 13 kopii SHA OK. Ponowna kwalifikacja dodała 6 dostaw. 089-152 ma 10 JSON poza Git.
+Dalej: pwsh artifacts/codex-podlasie-produkty12-s25/store.ps1
