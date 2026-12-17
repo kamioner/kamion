@@ -8282,3 +8282,6 @@ Dalej dla lidera po integracji fali w slocie heavy: pwsh scripts/test.ps1 -Platf
 
 B-3601 | b8718d23d2 bez modelu i testów. Dodano wybór jednego bębna, walidację całej listy i bramkę CargoFit.
 Następny krok (testy EditMode) — New-Item game/Assets/_Project/Tests/EditMode/B3601Tests.cs
+
+B-3601 | Dodano 18 przypadków Game.Tests.EditMode.B3601Tests i drugi unikalny GUID. Unity UNVERIFIED.
+Następny krok — New-Item -ItemType Directory -Force artifacts/codex-g60-b3601-s25/proba
