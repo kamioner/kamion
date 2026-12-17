@@ -1,0 +1,17 @@
+WORKING_VALUE A>B=true B>A=false | declared from to unload check wash | CargoFit | BulkWashGate
+null 'A' 'B' 10 20 - | Unknown | Unknown
+None 'A' 'B' 10 20 - | Incompatible | Incompatible
+LooseBulk 'A' 'B' 10 20 - | Compatible | Required
+LooseBulk 'B' 'A' 10 20 - | Compatible | NotRequired
+LooseBulk 'A' 'C' 10 20 - | Compatible | MissingRule
+LooseBulk 'a' 'B' 10 20 - | Compatible | MissingRule
+LooseBulk 'A' 'B' 10 20 9 | Compatible | Required
+LooseBulk 'A' 'B' 10 20 10 | Compatible | Required
+LooseBulk 'A' 'B' 10 20 11 | Compatible | Washed
+LooseBulk 'A' 'B' 10 20 20 | Compatible | Required
+LooseBulk 'A' 'B' 10 20 21 | Compatible | Required
+LooseBulk 'A' 'B' 10 20 -1 | Compatible | InvalidInput
+LooseBulk 'A' 'B' 10 9223372036854775807 9223372036854775806 | Compatible | Washed
+LooseBulk 'A' 'B' 21 20 - | Compatible | InvalidInput
+LooseBulk ' ' 'B' 10 20 - | Compatible | InvalidInput
+PASS including mixed history, unchanged input, duplicate rule and declaration precedence
