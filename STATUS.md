@@ -8196,3 +8196,6 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-097-128 -CacheRoot
 
 tile-podlaskie-097-128-s25 — Prywatny staging E, 15 SHA256 OK
 Następnie: & $wg tools/worldgen/build_region.py --region podlaskie-097-128 --offline-index
+
+tile-podlaskie-097-128-s25 — Offline 53 węzły 54 krawędzie 118 budynków
+Następnie: Get-Content Data/Regions/podlaskie-097-128/roads.graph.json -First 40
