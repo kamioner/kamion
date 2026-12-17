@@ -8208,3 +8208,4 @@ Powtórzenie offline: dotnet run --project artifacts/codex-g54-b3002-s25/proba
 
 tile-podlaskie-105-074-s25 | coverage 293 OK, prep5 CheckOnly exit 1, brak katalogu cache. Junction bez zmian. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 tile-podlaskie-105-074-s25 | 77 passed w 145,44 s. OSM SHA zgodne. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-105-074-s25\szwy.py
+tile-podlaskie-105-074-s25 | ADR 0679, DK66 S–W 2762,173 m. Brak 11 wejść GUGiK. Po przywróceniu prep5 uruchomić pwsh scripts/stage-podlasie.ps1 -Region podlaskie-105-074 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
