@@ -8210,3 +8210,5 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 [tile-podlaskie-063-098-s25] Cztery kadry QA, graf N-E i E-N połączony. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -X utf8 'E:\kamion-wt\tile-podlaskie-063-098-s25\artifacts\tile-podlaskie-063-098-s25/audit.py'
 
 [tile-podlaskie-063-098-s25] check-route OK 22 węzły, uzupełniono prywatną kopię BDOT po błędzie. Dalej: Set-Location 'E:\kamion-wt\tile-podlaskie-063-098-s25\artifacts\tile-podlaskie-063-098-s25'
+
+[tile-podlaskie-063-098-s25] ADR 0667, 13 przecięć potwierdzonych w PBF. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'E:\kamion-wt\tile-podlaskie-063-098-s25\artifacts\tile-podlaskie-063-098-s25/cross.py'
