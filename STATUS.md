@@ -8194,3 +8194,6 @@ Następnie: pwsh artifacts/codex-odbior-g48-g50-s25/run-qa.ps1 po-overcast
 
 D107 po-overcast • Win64 fefeb8758bb6d39f3ef83c49caeeeb32103ce033 exit 0 • artifacts/codex-odbior-g48-g50-s25/po-overcast.log
 Następnie: Get-Content artifacts/codex-odbior-g48-g50-s25/runs.txt
+
+D107 cztery budżety GIS exit 0 • artifacts/codex-odbior-g48-g50-s25/budget.txt
+Następnie: Get-Content artifacts/codex-odbior-g48-g50-s25/PlayMode.xml -First 2
