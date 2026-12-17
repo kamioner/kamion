@@ -147,3 +147,5 @@ uv cache prune nie znalazł zbędnych wpisów.
 - D:\kamion-wt\codex-g32-b906-s25 usunięto 1416224 B
 - rmwt usunął rejestrację codex-odbior-g36-g38-s25 (przed 6240189078 B), błąd przy kasowaniu. Pozostałość poniżej wliczona w rozmiar pierwotny.
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-odbior-g36-g38-s25 usunięto 494313107 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-odbior3-s25\game\Library usunięto 6882529 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-popraw3-s25\game\Library usunięto 2982083895 B
