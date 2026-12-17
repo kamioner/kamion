@@ -8257,3 +8257,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 podlaskie-086-145 Staging 12/12 w fizycznej ścieżce E, exit 0.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-086-145 --offline-index
+
+podlaskie-086-145 build_region offline 88,46 s, 50 węzłów, 49 krawędzi, 110 budynków.
+Dalej: Get-Content Data/Regions/podlaskie-086-145/roads.graph.json
