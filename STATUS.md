@@ -8303,3 +8303,5 @@ Rejestr obecny. CheckOnly exit 1, brak cache prep5, derived nadal współdzielon
 0807 oba kierunki OK (7 węzłów), kamery i wloty. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-071-085-s25
 
 0807 build_world OK. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-071-085
+
+0807 export OK, 1029 punktów. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-071-085-s25/route_obstacles.json
