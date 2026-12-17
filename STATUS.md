@@ -8221,3 +8221,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 podlaskie-093-134 build_world 849.98 s, eksport 1191 pkt 2382 m. KRTG prywatnie w dowodach.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-093-134 --out artifacts/tile-podlaskie-093-134-s25/obstacles.json
+
+podlaskie-093-134 QA 64+64, kolizje 0, obie próbki bez nawierzchni poza bbox. Obejrzano PNG i porównania trzech węzłów.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-093-134-s25
