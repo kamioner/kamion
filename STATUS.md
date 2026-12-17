@@ -8194,3 +8194,5 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 ADR 0661 • podlaskie-075-087 • Rejestr i CheckOnly OK (12). Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-075-087 -CacheRoot $cache -DetachDerived
 
 ADR 0661 • podlaskie-075-087 • Prywatny staging prep5. Dalej: & $wg tools/worldgen/build_region.py --region podlaskie-075-087 --offline-index
+
+ADR 0661 • podlaskie-075-087 • Ingest offline 80 węzłów 90 krawędzi 387 budynków. Dalej: Get-Content Data/Regions/podlaskie-075-087/roads.graph.json
