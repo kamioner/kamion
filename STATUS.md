@@ -8151,3 +8151,7 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-2115 — 77/77 pytest, 29/29 SDK, raport WYNIKI.md. Unity UNVERIFIED (D107).
 Następnie (lider): dotnet run --project artifacts/codex-g45-b2115-s25/proba
+
+### B-2401 · codex-g48-b2401-s25
+D102–107 i CargoFit sprawdzone. RailPair wybiera kierunkową parę, sumuje w long i rozróżnia pięć wyników.
+Następny krok: dotnet new console -o artifacts/codex-g48-b2401-s25/proba --no-restore
