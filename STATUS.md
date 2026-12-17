@@ -8290,3 +8290,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 Budżety GIS 77/77 w 108,96 s, exit 0. Log artifacts/tile-podlaskie-079-085-s25/pytest.log.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'artifacts/tile-podlaskie-079-085-s25/seams.py'
+
+OSM 261108: DK66 189,117 m, 3 włączenia drogowe, E/N 27 trafień grafów. Wyjątki w seams.log i turns.log.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'artifacts/tile-podlaskie-079-085-s25/bdot.py'
