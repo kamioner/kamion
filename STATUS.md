@@ -8266,3 +8266,4 @@ Następny krok lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifa
 Karta 362 w coverage, brak katalogu cache prep5 (check.log, exit 1). OSM SHA zgodne. Po odtworzeniu prywatnej kopii z manifestów następnie `pwsh scripts/stage-podlasie.ps1 -Region podlaskie-097-142 -CacheRoot ./artifacts/recovery -CheckOnly`
 - 0748 Staging prywatny 12 plików SHA OK. Dalej `wgpy.cmd tools/worldgen/ingest.py --region podlaskie-097-142`
 - 0748 Region offline NMT 2025. Dalej `Get-Content Data/Regions/podlaskie-097-142/roads.graph.json`
+- 0748 Szwy S E i kamery QA DK16. Dalej `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-097-142-s25`
