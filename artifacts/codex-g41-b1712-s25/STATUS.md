@@ -4,3 +4,5 @@ Dalej: dotnet run --project artifacts/codex-g41-b1712-s25/proba po dodaniu zegar
 Dalej: git diff --cached --check po dodaniu NUnit i raportu.
 3. Budżety GIS 77/77 PASS przez wgpy.cmd.
 Dalej: git diff --cached --check po zapisaniu testów.
+4. NUnit i raport gotowe. Unity UNVERIFIED (D107), odbiór przez lidera.
+Powtórka: dotnet run --project artifacts/codex-g41-b1712-s25/proba
