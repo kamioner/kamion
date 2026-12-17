@@ -8213,3 +8213,6 @@ Testy budżetowe 77/77, 131,11 s. Następny krok — Get-Content Data/SourceMani
 
 podlaskie-067-093 — 16 zgodnych SHA, prywatny staging
 Następny krok — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-067-093
+
+podlaskie-067-093 — ingest exit 1, indeks offline zaakceptowany
+Następny krok — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-067-093 --offline-index
