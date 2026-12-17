@@ -8249,3 +8249,6 @@ Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 
 podlaskie-086-143 WFS 4+4, PBF SHA zgodny, przecięcia w seams.log. Braki transferu GUGiK.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-086-143 -CacheRoot artifacts/tile-podlaskie-086-143-s25/cache -CheckOnly
+
+podlaskie-086-143 Prywatny cache z manifestów, CheckOnly 0, staging fizyczną ścieżką Git (D:). Zob. stage-d.log.
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-086-143 --offline-index
