@@ -5,3 +5,5 @@ Następnie po dodaniu modelu i asercji wykonaj `dotnet run --project artifacts/c
 Następnie po dopisaniu NUnit sprawdź GUID i zakres przez `git diff --cached --check`.
 3. Dodano 5 testów NUnit bez uruchamiania. Oba GUID unikalne, git diff --cached --check czysty, pytest 77 PASS.
 Następnie sprawdź komplet zmian poleceniem `git diff --check e2bbd0c2d`.
+4. Raport i logi w katalogu zadania, zakres zgodny z kartą. Unity UNVERIFIED.
+Lider przy odbiorze fali po zajęciu slotu wykonuje `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
