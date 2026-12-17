@@ -8216,3 +8216,6 @@ Następnie: pwsh artifacts/codex-odbior-g51-g53-s25/run-qa.ps1 EditMode
 
 D107 EditMode • Win64 326474e5e617daeb2fe2c72e77e4b23e88daa0ac exit 0 • artifacts/codex-odbior-g51-g53-s25/EditMode.log
 Następnie: pwsh artifacts/codex-odbior-g51-g53-s25/run-qa.ps1 PlayMode
+
+D107 PlayMode • Win64 175561c8ac32a21b0d0c1b8a4a23d7e027015216 exit 2 • artifacts/codex-odbior-g51-g53-s25/PlayMode.log
+Następnie: pwsh artifacts/codex-odbior-g51-g53-s25/run-qa.ps1 po-clear
