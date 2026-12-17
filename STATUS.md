@@ -8184,3 +8184,6 @@ Lider po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps1 -Platform Edit
 
 B-2904 — model ExhibitLift, 2 limity, walidacja całej kolejki. BACKLOG-S48 niedostępny w worktree.
 Następnie przygotować próbę i wykonać `dotnet run --project artifacts/codex-g53-b2904-s25/proba`.
+
+B-2904 — 12 prób .NET, 50 asercji PASS. Dodano 12 testów NUnit do odbioru D107.
+Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
