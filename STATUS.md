@@ -8253,3 +8253,5 @@ B-3307 · .NET 30/30, zamiana plomb 2 niezgodności, budżety 77/77. Raport arti
 Odtworzenie próby z kopiowaniem źródeł: pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g57-b3307-s25/check.ps1
 349 ADR 0735 | Rejestr potwierdzony. CheckOnly exit 1, brak cache prep5. Nie odłączono derived.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+349 | 77/77 testów budżetowych w 145,01 s, exit 0.
+Następnie: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
