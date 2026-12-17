@@ -1,0 +1,5 @@
+WORKING_VALUE: handover=100s gap<=5s tolerance=3 tenths; A=(second,exclusive expiry,tenths); B=(95,101,-20)
+null A=[(101,110,50),(100,101,-17)] => Unknown
+None A=[(101,110,50),(100,101,-17)] => Incompatible
+Refrigeration A=[(101,110,50),(100,101,-17)] => Compatible
+Refrigeration A=[(101,110,50),(99,100,-17)] => Compatible
