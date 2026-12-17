@@ -8202,3 +8202,7 @@ Następnie C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tool
 ## tile-podlaskie-097-127-s25 — build_region offline OK
 Następnie C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-097-127 --check-route
 
+
+## tile-podlaskie-097-127-s25 — DK8 S-N i kamery
+Następnie C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-097-127 --context --refresh-restrictions
+

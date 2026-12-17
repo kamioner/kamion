@@ -1,0 +1,42 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0652, WORKING_VALUE camera settings",
+  "cameras": [
+    {
+      "id": "dk8_south",
+      "pos_en": [
+        309.95,
+        -974.02
+      ],
+      "heading_deg": 181.44,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK8 south"
+    },
+    {
+      "id": "dk8_horodnianka",
+      "pos_en": [
+        777.34,
+        226.32
+      ],
+      "heading_deg": 335.09,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK8 horodnianka"
+    },
+    {
+      "id": "dk8_north",
+      "pos_en": [
+        417.91,
+        978.95
+      ],
+      "heading_deg": 334.22,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK8 north"
+    }
+  ]
+}
