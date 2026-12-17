@@ -8339,3 +8339,6 @@ Offline 35/35, kompilacja bez ostrzeżeń.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 GIS 77/77. Raport artifacts/codex-g63-b3902-s25/WYNIKI.md. Unity UNVERIFIED do zbiorczego XML.
 Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.B3902Tests'
+
+tile-podlaskie-086-137-s25 | 473 ADR 0859. CheckOnly exit 1, brak cache prep5, 4/12 SHA zgodne w raw, derived nadal współdzielony. 
+Dalej: Get-Content Data/SourceManifests/podlaskie-086-137.gugik-availability.json
