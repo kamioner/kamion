@@ -8241,3 +8241,6 @@ Następnie sprawdź format testów poleceniem `Get-ChildItem game/Assets/_Projec
 
 B-3305. Dodano 8 przypadków NUnit EditMode, w tym dokładne wypełnienie i granicę Int32.
 Następnie po przygotowaniu kopii offline uruchom dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g57-b3305-s25/proba
+
+B-3305. .NET 37/37 asercji, pytest 77/77. Raport artifacts/codex-g57-b3305-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider podczas odbioru fali sprawdza Game.Tests.EditMode.B3305Tests (8 przypadków) poleceniem pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 po zajęciu slotu.
