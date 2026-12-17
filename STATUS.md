@@ -8345,3 +8345,6 @@ Dalej: Get-Content Data/SourceManifests/podlaskie-086-137.gugik-availability.jso
 
 tile-podlaskie-086-137-s25 | WFS 8/8, staging prywatny 12/12 SHA, CheckOnly i DetachDerived exit 0
 Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B tools/worldgen/build_region.py --region podlaskie-086-137 --offline-index
+
+tile-podlaskie-086-137-s25 | build_region offline 132 węzły, 130 krawędzi, 259 budynków, Z 151 m
+Dalej: Get-Content Data/Regions/podlaskie-086-137/roads.graph.json
