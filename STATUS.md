@@ -8214,3 +8214,5 @@ tile-podlaskie-067-094-s25 — 15/15 SHA OK, prywatny staging na E, kopia z inde
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-067-094
 tile-podlaskie-067-094-s25 — build_region offline exit 0. 38 węzłów, 38 krawędzi, 98 budynków, Z 148,36 m.
 Dalej: Get-Content Data/Regions/podlaskie-067-094/roads.graph.json
+tile-podlaskie-067-094-s25 — --check-route NS i SN exit 0 po 10 węzłów, zapis SN. Orto 2024 obejrzane.
+Dalej po zajęciu heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-067-094 --context --refresh-restrictions
