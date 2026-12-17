@@ -8244,3 +8244,5 @@ B-3203 | GIS 77/77, raport artifacts/codex-g56-b3203-s25/WYNIKI.md. Unity UNVERI
 Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-s25/proba
 
 tile-podlaskie-089-138-s25 Rejestr 337 potwierdzony. CheckOnly exit 1, brak ASC w prep5. Dalej: Test-Path $cache
+
+tile-podlaskie-089-138-s25 Odtworzono prywatny cache z manifestów. CheckOnly 12/12. Dalej: cmd /c $wg tools/worldgen/ingest.py --help
