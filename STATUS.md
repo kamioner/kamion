@@ -8230,3 +8230,7 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tool
 ### tile-podlaskie-067-105-s25 — build_region offline
 96,65 s, 22 węzły, 16 krawędzi i 18 budynków.
 Dalej: Get-Content Data/Regions/podlaskie-067-105/roads.graph.json
+
+### tile-podlaskie-067-105-s25 — trasy
+Oba --check-route kod 0, po 2 węzły. W→N do eksportu, N→W w dowodach. 6 kamer.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-105-s25
