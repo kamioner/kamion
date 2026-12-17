@@ -4,3 +4,5 @@ Następnie po dodaniu modelu i asercji uruchom `dotnet run --project artifacts/c
 Następnie po zapisaniu testów sprawdź GUID komendą `rg "^guid:" game/Assets/_Project/Tests/EditMode/B1701Tests.cs.meta`.
 3. Dodano NUnit EditMode (6 przypadków, Unity UNVERIFIED), oba GUID unikalne w Assets. GIS 77/77 PASS.
 Następnie sprawdź zakres przez `git diff --stat 36f0a0379 HEAD`.
+4. Zakres zgodny z kartą, git diff --check czysty, raport WYNIKI.md gotowy.
+Lider po zajęciu slotu przy odbiorze fali uruchamia `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
