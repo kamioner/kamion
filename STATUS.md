@@ -8288,3 +8288,4 @@ Karta 387 i 182c8836bd obecne. CheckOnly prep5 exit 1, brak cache. derived nadal
 12/12 SHA zgodne w prywatnym cache (GUGiK i lokalne kopie). CheckOnly i DetachDerived exit 0 z fizycznej ścieżki Git. Prywatne derived, brak generated. Dalej wgpy.cmd tools/worldgen/build_region.py --region podlaskie-083-081 --offline-index
 Ingest wskazał zaakceptowany indeks, build_region offline exit 0. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-083-081 --check-route
 Trasa DK66 W–E i E–W exit 0, po 5 węzłów. 13 punktów QA. Dalej po Acquire heavy wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-083-081 --context --refresh-restrictions
+Świat i eksport exit 0, po 64 GLB, 75 passed 2 skipped, 1 próbka bez nawierzchni. Dalej wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-083-081 --out C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-083-081-s25/route_obstacles.json
