@@ -8347,3 +8347,7 @@ Następny krok — $rid='podlaskie-061-099'; Get-Content Data/Regions/$rid/terra
 ## tile-podlaskie-061-099-s25
 Oba check-route exit 0, N-S 11 węzłów i E-N 9. QA szwów i skrzyżowań.
 Następny krok — $rid='podlaskie-061-099'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-061-099-s25
+
+## tile-podlaskie-061-099-s25
+Świat i eksport E-N 2040 m, jeden lane_blind_end poza trasą.
+Następny krok — $rid='podlaskie-061-099'; & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-061-099
