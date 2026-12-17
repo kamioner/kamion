@@ -8193,3 +8193,6 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 
 podlaskie-089-058 — coverage 270 ADR 0656, CheckOnly OK
 Dalej: $ pwsh scripts/stage-podlasie.ps1 -Region podlaskie-089-058 -CacheRoot $cache -DetachDerived
+
+podlaskie-089-058 — Staging 12 plików w zarejestrowanej ścieżce D
+Dalej: $ cmd /c $wg tools/worldgen/build_region.py --region podlaskie-089-058 --offline-index
