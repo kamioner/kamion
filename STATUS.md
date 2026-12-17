@@ -8261,3 +8261,7 @@ Następny krok: Get-Content artifacts/codex-game-triage58-s25/jobs.txt
 
 G58 · 15/15 task.md zgodnych z kartami, odczyt kolejki potwierdził 15 wpisów. Realizacja UNVERIFIED.
 Następny krok lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage58-s25/WYNIKI.md -Encoding utf8
+
+### tile-podlaskie-095-138-s25 — kontrola wejść
+Karta 356, ADR 0742, coverage 4+4. Cache prep5 niedostępny, CheckOnly exit 1. Derived nadal współdzielony, bez zapisu.
+Dalej: Get-Content Data/SourceManifests/podlaskie-095-138.gugik-availability.json
