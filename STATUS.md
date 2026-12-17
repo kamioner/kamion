@@ -8331,3 +8331,5 @@ Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/art
 ## B-3906 codex-g63-b3906-s25
 Model tary w kg, walidacja, 3 werdykty CargoFit i ochrona zakresu long.
 Następny krok — Get-Content game/Assets/_Project/Gameplay/PotatoBinTare.cs
+Dodano Game.Tests.B3906Tests, 6 przypadków NUnit EditMode.
+Następny krok — New-Item -ItemType Directory 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g63-b3906-s25/proba'
