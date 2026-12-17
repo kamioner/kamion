@@ -8268,3 +8268,4 @@ tile-podlaskie-099-144-s25 — coverage 366, CheckOnly exit 1, brak cache prep5.
 tile-podlaskie-099-144-s25 — 77 testów OK w 115,30 s. Dalej & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/tile-podlaskie-099-144-s25/audit.py
 tile-podlaskie-099-144-s25 — ADR 0752, DK16 S–E, hgv=delivery, decyzja kontekstowa oczekuje. Dalej pwsh scripts/stage-podlasie.ps1 -Region podlaskie-099-144 -CacheRoot 'C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
 B-3408 | Sprawdzono D102–107, S53 i CargoFit. Brak modelu i testów na c7adb10cc0. Projekt próby gotowy. Dalej git diff --check
+B-3408 | Model i CargoFit skompilowane po poprawieniu System.Console w szablonie. Dalej dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g58-b3408-s25\proba
