@@ -8130,3 +8130,6 @@ Następnie uruchom pwsh artifacts/codex-odbior-g36-g38-s25/run.ps1 -from 8
 
 G36–38 Win64 budget exit 0 77 passed in 113.96s (0:01:53)
 Następnie uruchom Get-Content artifacts/codex-odbior-g36-g38-s25/budget.txt
+
+G36–38 45/45 PASS, 225/225 EditMode kart. PlayMode otwarty B-008. Obejrzano 236 PNG na zestawieniach. Raport i dowody skopiowane, SHA256 zgodne.
+Następnie uruchom Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g36-g38-s25/WYNIKI.md'
