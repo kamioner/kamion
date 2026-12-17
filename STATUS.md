@@ -7654,3 +7654,6 @@ Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-build12-petla
 
 S25 | S8 przekroczył Maczka, postój Porosły leg 5/12 (-857.1,629.0).
 Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-build12-petla2-s25/odbior.ps1 tykocin overcast 5200
+
+S25 | Tykocin arrived 2908,1 s. Maczka 625 ms. Dalej zestawienie logów.
+Dalej: Select-String 'origin rebase' C:\Users\matma\Documents\Claude\kamion\artifacts\codex-build12-petla2-s25/*-run/player.log
