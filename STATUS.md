@@ -8351,3 +8351,5 @@ codex-podlasie-produkty14-s25 — usunięto podlaskie-096-138 po SHA i merge-bas
 Dalej: git worktree list
 codex-podlasie-produkty14-s25 — usunięto podlaskie-096-140 po SHA i merge-base
 Dalej: git worktree list
+codex-podlasie-produkty14-s25 — 39 dostaw i usunięć, 77 testów OK, raport i odbiór
+Dalej: Get-Content artifacts/codex-podlasie-produkty14-s25/WYNIKI.md
