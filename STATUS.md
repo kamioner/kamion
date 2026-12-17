@@ -8336,3 +8336,6 @@ Dalej C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/wor
 
 ## tile-podlaskie-090-137-s25 — Ingest exit 1, zaakceptowany indeks offline
 Dalej C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-090-137 --offline-index
+
+## tile-podlaskie-090-137-s25 — Region offline OK
+Dalej Get-Content Data/Regions/podlaskie-090-137/region.yaml
