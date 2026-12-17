@@ -8351,3 +8351,6 @@ Dalej: Test-Path 'C:\Users\matma\Documents\Claude\kamion\artifacts/codex-podlasi
 
 tile-podlaskie-085-142-s25 — Staging prywatny WFS i SHA 15 plików
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-085-142 --offline-index
+
+tile-podlaskie-085-142-s25 — build_region exit 0, graf 94/92, 137 budynków
+Dalej: Get-Content Data/Regions/podlaskie-085-142/generated/roads.graph.json -First 30
