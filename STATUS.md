@@ -8225,3 +8225,4 @@ Następny krok dla lidera to podgląd partii poleceniem `Get-Content "C:\Users\m
 
 ## B-3104 — model gotowy, duplikat minuty oznacza InvalidInput. Następnie `dotnet run --project artifacts/codex-g55-b3104-s25/proba` po dodaniu prób.
 B-3104 — 14 prób .NET i kontrola niezmienności OK. Dodano NUnit bez uruchamiania. Następnie `git diff --check HEAD~2 HEAD` po weryfikacji budżetów.
+B-3104 — 77 testów budżetowych OK, Unity UNVERIFIED (D107). Lider przed odbiorem EditMode: `Get-Content -Encoding utf8 artifacts/codex-g55-b3104-s25/WYNIKI.md`.
