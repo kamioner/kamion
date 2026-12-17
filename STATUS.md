@@ -8204,3 +8204,6 @@ Następny krok: New-Item -ItemType Directory -Force artifacts/codex-g54-b3008-s2
 
 B-3008 · 5 testów NUnit i 13 przypadków WORKING_VALUE w próbie SDK na kopiach poza Assets.
 Następny krok: dotnet run --project artifacts/codex-g54-b3008-s25/proba
+
+B-3008 · .NET 13/13, pytest 77/77. Raport i logi w artifacts/codex-g54-b3008-s25. Unity UNVERIFIED (D107).
+Następny krok lidera przy odbiorze fali po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
