@@ -8267,3 +8267,4 @@ tile-podlaskie-089-149-s25 – ADR 0740, pomiar OSM S–N i S–E. Dalej: pwsh s
 tile-podlaskie-102-145-s25 – coverage 370 OK, brak cache prep5 (CheckOnly exit 1). Dalej & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'artifacts/tile-podlaskie-102-145-s25/audit.py'
 tile-podlaskie-102-145-s25 – WFS 8/8, staging prywatny 12/12 SHA. Dalej & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-102-145 --offline-index
 tile-podlaskie-102-145-s25 – build_region 71 węzłów 76 krawędzi 184 budynki. Dalej & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'artifacts/tile-podlaskie-102-145-s25/audit.py'
+tile-podlaskie-102-145-s25 – DK16 W-N oba kierunki 12 węzłów, hgv delivery. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-102-145-s25
