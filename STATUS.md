@@ -8099,3 +8099,5 @@ G41 · S36 B-1701–1715, chłodnia na CargoFit. Odbiór g36–38 bez raportu.
 Dalej: git diff HEAD~1 -- docs/owner/BACKLOG-S36.md
 G41 · 15 kart, 60 unikalnych ścieżek, 16 task.md sprawdzonych. Porównano z 717 kartami.
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-game-triage41-s25/kolejka.txt'
+G41 · potwierdzono 16 wpisów kolejki, WYNIKI.md w C:\Users\matma\Documents\Claude\kamion\artifacts\codex-game-triage41-s25. G38 UNVERIFIED przekazane g42.
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts/codex-odbior-g36-g38-s25/WYNIKI.md' -Encoding utf8
