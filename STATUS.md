@@ -8151,3 +8151,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-2115 — 77/77 pytest, 29/29 SDK, raport WYNIKI.md. Unity UNVERIFIED (D107).
 Następnie (lider): dotnet run --project artifacts/codex-g45-b2115-s25/proba
+
+B-2308 · PickupRow.Plan i meta. CargoFit identyczny z d3589a9100. Indeksy od zera, brak sumowania pojemności.
+Następny krok: Get-Content game/Assets/_Project/Gameplay/PickupRow.cs
