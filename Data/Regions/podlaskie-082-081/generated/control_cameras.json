@@ -1,0 +1,213 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0129",
+   "look_at": [
+    592.594,
+    857.227,
+    138.061
+   ],
+   "note": "driver eye 2.5 m, control route s = 129 m of 772 m (unnamed)",
+   "pos": [
+    563.105,
+    909.505,
+    139.934
+   ],
+   "route_s_m": 128.669,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0386",
+   "look_at": [
+    743.349,
+    653.121,
+    136.718
+   ],
+   "note": "driver eye 2.5 m, control route s = 386 m of 772 m (unnamed)",
+   "pos": [
+    695.659,
+    689.611,
+    138.351
+   ],
+   "route_s_m": 386.006,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0643",
+   "look_at": [
+    964.794,
+    522.034,
+    136.33
+   ],
+   "note": "driver eye 2.5 m, control route s = 643 m of 772 m (unnamed)",
+   "pos": [
+    912.24,
+    551.028,
+    137.597
+   ],
+   "route_s_m": 643.343,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dk66_e_0777",
+   "look_at": [
+    588.546,
+    864.892,
+    140.525
+   ],
+   "note": "place camera: DK66 ku wschodniej granicy",
+   "pos": [
+    541.784,
+    953.285,
+    140.525
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dk66_n_0777",
+   "look_at": [
+    867.074,
+    579.457,
+    137.77
+   ],
+   "note": "place camera: DK66 ku północnej granicy",
+   "pos": [
+    953.29,
+    528.793,
+    137.77
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "local_w_0777",
+   "look_at": [
+    -1013.298,
+    363.471,
+    140.991
+   ],
+   "note": "place camera: Skrzyżowanie przy zachodnim szwie",
+   "pos": [
+    -995.624,
+    461.897,
+    140.991
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "local_e_0777",
+   "look_at": [
+    654.84,
+    -274.921,
+    138.217
+   ],
+   "note": "place camera: Dojazd od wschodu do zabudowy",
+   "pos": [
+    754.805,
+    -272.286,
+    138.217
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "local_s_0777",
+   "look_at": [
+    687.949,
+    -268.287,
+    139.435
+   ],
+   "note": "place camera: Dojazd od południa",
+   "pos": [
+    589.39,
+    -285.205,
+    139.435
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 285.882,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    326.764,
+    138.539
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -1014.885,
+    363.622,
+    138.845
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    487.248,
+    137.023
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    991.237,
+    506.498,
+    137.171
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    43.118,
+    -1023.0,
+    143.674
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    45.142,
+    -986.054,
+    143.619
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    504.375,
+    1023.0,
+    141.111
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    522.144,
+    990.41,
+    140.678
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-082-081",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
