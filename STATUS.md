@@ -8227,3 +8227,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 podlaskie-093-134 pytest 75 passed, 2 skipped, 161.91 s, slot zwolniony.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-093-134-s25/osm.py
+
+podlaskie-093-134 ADR 0690, raport i dowody przekazane. Brak grafów sąsiadów i uzgodnienia Win64.
+Po karcie 303: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-092-134,podlaskie-093-134 --json artifacts/tile-podlaskie-093-134-s25/seam-W.json --md artifacts/tile-podlaskie-093-134-s25/seam-W.md
