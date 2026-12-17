@@ -8213,3 +8213,6 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-067-095 -CacheRoot
 
 WIP tile-podlaskie-067-095-s25 — 15 plików SHA zgodnych, staging prywatny, 4 kamery i 77 testów OK
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-067-095 --offline-index
+
+WIP tile-podlaskie-067-095-s25 — region offline, 57 węzłów, 68 krawędzi, 17 budynków, Z 139.28 m
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-095-s25
