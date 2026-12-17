@@ -8202,3 +8202,4 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 B-3005 WIP — model z bramką CargoFit i pierwszą kolizją na poziom. Dalej `dotnet new console -o artifacts/codex-g54-b3005-s25/proba --no-restore`.
 B-3005 WIP — przy wspólnym uchwycie stykające się przedziały zachowują kolejność geometryczną. Dalej `dotnet run --project artifacts/codex-g54-b3005-s25/proba` po dodaniu prób.
 B-3005 WIP — 33 asercje .NET PASS, 6 prób NUnit do odbioru. Dalej `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+B-3005 WIP — GIS 77 PASS, raport i logi artifacts/codex-g54-b3005-s25/WYNIKI.md. Lider w odbiorze fali D107 uruchamia `pwsh scripts/test.ps1 -Platform EditMode` (B3005Tests).
