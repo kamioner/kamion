@@ -154,3 +154,21 @@ uv cache prune nie znalazł zbędnych wpisów.
 - C codex-podlasie-odbior3-s25 16901544603 B, zachowane pliki lokalne 11
 - C codex-podlasie-produkty3-s25 5777183659 B, zachowane pliki lokalne 0
 - C codex-podlasie-produkty7-s25 5777357951 B, zachowane pliki lokalne 0
+- C codex-build12-petla2-s25 5748841810 B, zachowane pliki lokalne 0
+## Zakończone niescalone w rejestrze poza wyłączeniami (6)
+- codex-g42-b1802-s25 exit=0 2026-12-17T03:42:58
+- codex-g42-b1803-s25 exit=0 2026-12-17T03:44:13
+- codex-g42-b1804-s25 exit=0 2026-12-17T03:44:51
+- codex-post12-integ3-s25 exit=0 2026-12-04T03:30:48
+- codex-post12-integ4-s25 exit=0 2026-12-04T05:34:49
+- codex-g11-polskie-nazwy-s25 exit=0 2026-12-12T14:57:09
+## Wynik
+Usunięto 79 worktree z inwentaryzacji, 468254307227 B logicznie. Gałęzie zachowano. Lokalne pliki STATUS.md i nieśledzone .meta skopiowano do zachowane/ w katalogu dowodów i sprawdzono SHA256. Wykonano git worktree prune.
+Brak cli-try*.log ponad 50 MB w sprawdzonych katalogach artifacts. Nie było D:/kamion-archive, D:/kamion-backup ani wcześniejszego raportu w miejscu docelowym. Zbiorcze usuwanie dodatkowych cache Pythona zablokowane przez kontrolę poleceń, pozostawiono m.in. staging. Unity, visual-qa i testy GIS pominięte przy pracach dyskowych.
+Nowe zlecenia poza pomiarem początkowym pozostawiono. Do kolejnej rundy po weryfikacji kolejki i statusów (scalone w chwili kontroli) codex-g41-b1701-s25, codex-g41-b1702-s25, codex-g41-b1703-s25, codex-g41-b1704-s25, codex-g41-b1705-s25, codex-g41-b1706-s25, codex-g41-b1707-s25, codex-g41-b1708-s25, codex-g41-b1709-s25, codex-g41-b1710-s25, codex-g41-b1711-s25, codex-g41-b1712-s25, codex-g41-b1713-s25, codex-g41-b1714-s25, codex-g41-b1715-s25, codex-g42-b1801-s25, codex-game-triage42-s25, codex-podlasie-popraw3-s25. Bez cli.status pozostawiono codex-g40-b1614-s25. Lider może zdecydować o archiwizacji największych artifacts po odbiorze i scaleniu wyników.
+## Wolne miejsce (GB dziesiętne, zmiana netto obejmuje równoległe prace)
+| Dysk | Przed | Po | Zmiana |
+|---|---:|---:|---:|
+| C | 3,138597 | 341,706670 | 338,568073 |
+| D | 223,552516 | 223,554101 | 0,001585 |
+| E | 288,745275 | 288,745144 | -0,000131 |
