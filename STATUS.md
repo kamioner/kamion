@@ -8239,3 +8239,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 podlaskie-065-103 — Świat i eksport 2459 m, 1230 punktów, 9 uwag poza trasą
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-065-103
+
+podlaskie-065-103 — ADR 0700, 7 kadrów GIS, 4 próbki poza bbox. Oczekuje 313 i Win64.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-065-103,podlaskie-065-102 --json artifacts/tile-podlaskie-065-103-s25/seam.json --md artifacts/tile-podlaskie-065-103-s25/seam.md
