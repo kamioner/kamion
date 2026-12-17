@@ -8279,3 +8279,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 B-3402 | 77/77 GIS PASS, kopie SHA256 zgodne, WYNIKI.md i logi w artifacts/codex-g58-b3402-s25. Unity UNVERIFIED.
 Dalej dla lidera po integracji fali w slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+tile-podlaskie-086-079-s25 | Karta 382, CheckOnly exit 1, brak cache prep5 i 11 wejść lokalnych
+Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
