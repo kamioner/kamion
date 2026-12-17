@@ -8240,3 +8240,5 @@ B-3204 — Model sprawdza CargoFit, wymiary i dwie orientacje.
 Następnie `dotnet new console -o artifacts/codex-g56-b3204-s25/proba --no-restore`.
 B-3204 — 21/21 asercji offline, 4 testy NUnit do odbioru.
 Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+B-3204 — GIS 77/77. Raport i logi w artifacts/codex-g56-b3204-s25. Unity UNVERIFIED do odbioru g54–56.
+Lider przed EditMode B3204Tests może powtórzyć `dotnet run --project artifacts/codex-g56-b3204-s25/proba`.
