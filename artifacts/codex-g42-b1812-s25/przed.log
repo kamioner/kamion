@@ -1,0 +1,6 @@
+WORKING_VALUE capacity=100 kg, truck=60 kg, arrival=10 s
+tie declared=LooseBulk initial=80 moves=(10, 2, 40), (11, 1, 100), (10, 1, -30) baseline=Compatible
+empty declared=LooseBulk initial=0 moves= baseline=Compatible
+peak declared=LooseBulk initial=80 moves=(10, 2, -30), (10, 1, 40) baseline=Compatible
+unknown declared=null initial=0 moves= baseline=Unknown
+none declared=None initial=0 moves= baseline=Incompatible
