@@ -8246,3 +8246,4 @@ Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-
 ## tile-podlaskie-086-144-s25 • preflight
 5360009105 zawiera rejestr 346 i pin 2025. CheckOnly exit 1, brak cache prep5. Derived nadal wspólny, generated nie istnieje. SHA PBF zgodny.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-086-144-s25/szwy.py'
+Staging w fizycznej ścieżce D: tego samego worktree. Prywatne pobranie wg indeksu WFS, 12 SHA OK, CheckOnly i DetachDerived exit 0. Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/build_region.py --region podlaskie-086-144 --offline-index
