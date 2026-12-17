@@ -8273,3 +8273,5 @@ Przeczytano zasady, D102–107 i S53. CargoFit zwraca Unknown dla null i Incompa
 Dalej: `Get-Content artifacts/codex-g58-b3407-s25/proba/CargoFit.cs` i implementacja kwitu.
 B-3407. Model obcina zakres do limitu brutto, zwraca korektę ze znakiem i zachowuje netto dla pustego zakresu.
 Dalej: `Get-Content artifacts/codex-g58-b3407-s25/build.log` i przypadki graniczne NUnit.
+B-3407. Build SDK bez błędów i ostrzeżeń. Dodano 21 przypadków Game.Tests.EditMode.B3407Tests.
+Dalej: `dotnet run --project artifacts/codex-g58-b3407-s25/proba` po przygotowaniu konsolowych asercji.
