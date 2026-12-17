@@ -8296,3 +8296,5 @@ ADR 0812. Audyt OSM zakończony, brak 11 wejść. Po przywróceniu prep5: pwsh s
 
 tile-podlaskie-063-101-s25 – rejestr 450 i pin 2025 obecne. CheckOnly exit 1, brak cache prep5, derived nadal wspólny. Bez stagingu.
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+tile-podlaskie-063-101-s25 – 77 passed, 156.91 s, exit 0.
+Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' artifacts/tile-podlaskie-063-101-s25/osm.py
