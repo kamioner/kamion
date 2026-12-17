@@ -8147,3 +8147,5 @@ B-2201 | CargoFit zgodny z d3589a9100. Dodano FerrySailing z porównaniem minut 
 Dalej: New-Item -ItemType Directory -Force artifacts/codex-g46-b2201-s25/proba
 B-2201 | 16 przypadków NUnit i odpowiedniki konsolowe WORKING_VALUE.
 Dalej: dotnet run --project artifacts/codex-g46-b2201-s25/proba
+B-2201 | .NET 16/16, GIS 77/77 PASS. Raport i logi w artifacts/codex-g46-b2201-s25. Unity UNVERIFIED.
+Dalej dla lidera po zajęciu slotu w odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode
