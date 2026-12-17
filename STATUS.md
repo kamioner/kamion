@@ -8334,3 +8334,5 @@ B-3913 — model, 5 stanów, dokładna suma kg i iloczyny BigInteger, wynik wg I
 Następny krok — New-Item game/Assets/_Project/Tests/EditMode/B3913Tests.cs -ItemType File
 B-3913 — Game.Tests.B3913Tests, 20 przypadków do odbioru Unity. Kopie do próby gotowe.
 Następny krok — dotnet new console -o artifacts/codex-g63-b3913-s25/proba --no-restore
+B-3913 — .NET Release 20/20, 88/88 asercji, 0 błędów i ostrzeżeń. Oba GUID unikalne.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -p no:cacheprovider -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
