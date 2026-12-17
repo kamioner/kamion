@@ -8210,3 +8210,5 @@ tile-podlaskie-065-096-s25 — DK63 i cztery punkty QA
 Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-065-096-s25
 tile-podlaskie-065-096-s25 — Kontrola trasy DK63 w obu kierunkach
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-065-096 --context --refresh-restrictions
+tile-podlaskie-065-096-s25 — Build exit 1 NaN, pozycje kamer poprawione interpolacją po osi
+Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-065-096-s25
