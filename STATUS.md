@@ -8325,3 +8325,5 @@ Następny krok lidera: Get-Content artifacts/codex-g55-b3112-s25/WYNIKI.md -Enco
 - Następnie utworzyć testy i skopiować źródła do próby: `Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/OrchardPressJuice.cs artifacts/codex-g62-b3812-s25/proba`
 - Dodano Game.Tests.B3812Tests, 22 przypadki NUnit i .meta. Kopie modelu i CargoFit w proba.
 - Następnie przygotować i wykonać próbę offline: `dotnet run --project artifacts/codex-g62-b3812-s25/proba`
+- .NET 10.0.404 Release bez ostrzeżeń i błędów, 77/77 asercji, GIS 77/77. Raport w artifacts/codex-g62-b3812-s25/WYNIKI.md.
+- Unity UNVERIFIED. Lider po integracji fali i zajęciu slotu: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
