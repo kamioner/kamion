@@ -2,3 +2,5 @@
 Następnie po dodaniu modelu i asercji wykonaj `dotnet run --project artifacts/codex-g41-b1709-s25/proba`.
 2. Model i próba .NET 10.0.404 gotowe. 22/22 PASS, zimno 30 i ciepło 35 (WORKING_VALUE).
 Następnie po zapisaniu NUnit wykonaj `git diff --cached --check`.
+3. Dodano 22 testy NUnit bez uruchamiania. Oba GUID występują po jednym razie w Assets. Kontrola diff czysta.
+Następnie wykonaj `dotnet run --project artifacts/codex-g41-b1709-s25/proba` i porównaj z po.log.
