@@ -8296,3 +8296,5 @@ tile-podlaskie-094-068-s25 — WFS 8/8, prywatne SHA 12/12, 77 testów OK, szwy 
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-068 -CacheRoot artifacts/tile-podlaskie-094-068-s25/cache -CheckOnly
 tile-podlaskie-094-068-s25 — Staging E rc=1 (<40 GiB), NMT Z=165,74 m, DK19 oba kierunki OSM, 7 punktów QA. Następnie po odzyskaniu miejsca:
 pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-068 -CacheRoot artifacts/tile-podlaskie-094-068-s25/cache -DetachDerived
+tile-podlaskie-094-068-s25 — ADR 0805 i WYNIKI.md, staging wstrzymany przez próg 40 GiB na E. Po zapewnieniu miejsca w fizycznym worktree:
+pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-068 -CacheRoot artifacts/tile-podlaskie-094-068-s25/cache -DetachDerived
