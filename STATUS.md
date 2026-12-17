@@ -8244,3 +8244,5 @@ B-3203 | GIS 77/77, raport artifacts/codex-g56-b3203-s25/WYNIKI.md. Unity UNVERI
 Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-s25/proba
 B-3311 | D102–107 i CargoFit sprawdzone. Na 5360009105 brak modelu i testów. SDK 10.0.404.
 Dalej po dodaniu modelu: git diff --cached --check
+B-3311 | Model z 5 wynikami, kolejność wydań i odbiorów, kontrola zakresu i unikalności ID na aucie.
+Dalej po przygotowaniu próby: dotnet run --project artifacts/codex-g57-b3311-s25/proba
