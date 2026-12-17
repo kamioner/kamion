@@ -8238,3 +8238,6 @@ B-3108 — GIS 77/77, raport i logi w artifacts/codex-g55-b3108-s25. Unity UNVER
 
 B-3305. Przed zmianą brak modelu i testów. Dodano LibraryCrateRows.Plan, 5 stanów, przedziały [od, do).
 Następnie sprawdź format testów poleceniem `Get-ChildItem game/Assets/_Project/Tests/EditMode/*CargoFit*.cs`
+
+B-3305. Dodano 8 przypadków NUnit EditMode, w tym dokładne wypełnienie i granicę Int32.
+Następnie po przygotowaniu kopii offline uruchom dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g57-b3305-s25/proba
