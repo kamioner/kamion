@@ -8258,3 +8258,5 @@ OSM DK8 1018,982 m E–N, zapisano końce i punkty QA.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-086-142-s25
 --check-route 2/2 exit 0, po dwa węzły. Zwolniono heavy.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-086-142-s25
+build_world 869,23 s, eksport 510 punktów. Nav .bytes przeniesiony do dowodów. 3 przypadki poza DK8.
+Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-086-142 --out artifacts/tile-podlaskie-086-142-s25/route_obstacles.json
