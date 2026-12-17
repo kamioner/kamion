@@ -8306,3 +8306,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 ADR 0809 — Budżety 75 zaliczonych, 2 pominięte.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-067-100
+
+ADR 0809 — QA GIS, 14 przecięć, brak kolizji W–E, dwie próbki poza polem.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-067-100,podlaskie-068-100
