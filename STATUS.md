@@ -8271,3 +8271,4 @@ tile-podlaskie-101-145-s25 – S–E tylko dostawy wg OSM, kamery. Dalej pwsh sc
 tile-podlaskie-101-145-s25 – check-route S–E i E–S exit 0 po 3 węzły, brak zgody na tranzyt. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-101-145-s25
 tile-podlaskie-101-145-s25 – świat 712,64 s, eksport 750 punktów, Nav w dowodach. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-101-145-s25
 tile-podlaskie-101-145-s25 – 75 passed 2 skipped, 4 no-surface. Dalej Get-Content artifacts/tile-podlaskie-101-145-s25/route_obstacles.json
+tile-podlaskie-101-145-s25 – ADR 0755, orto/GLB i szwy OSM. Po dołączeniu sąsiadów & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles 'podlaskie-101-145,podlaskie-101-144,podlaskie-102-145' --json 'artifacts/tile-podlaskie-101-145-s25/seams.json' --md 'artifacts/tile-podlaskie-101-145-s25/seams.md'
