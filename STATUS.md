@@ -8170,3 +8170,5 @@ Lider po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget W
 ## B-2804 — codex-g52-b2804-s25
 Przeczytano zasady, D102–107 i CargoFit. BACKLOG-S47 niedostępny w worktree. SDK 10.0.404.
 Następnie: `dotnet new console -o artifacts/codex-g52-b2804-s25/proba --no-restore`
+B-2804 — model dzieli partie na wydane, zablokowane i bez kontroli. Minuty porównuje bez dodawania.
+Następnie: `dotnet build artifacts/codex-g52-b2804-s25/proba`
