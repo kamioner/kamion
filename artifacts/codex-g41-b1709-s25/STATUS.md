@@ -1,2 +1,4 @@
 1. Sprawdzono zasady i D102–107. HEAD 36f0a0379 zawiera bazę 56bd151e3, CargoFit bez różnic. Próba bazowa zwróciła trzy werdykty bez sum.
 Następnie po dodaniu modelu i asercji wykonaj `dotnet run --project artifacts/codex-g41-b1709-s25/proba`.
+2. Model i próba .NET 10.0.404 gotowe. 22/22 PASS, zimno 30 i ciepło 35 (WORKING_VALUE).
+Następnie po zapisaniu NUnit wykonaj `git diff --cached --check`.
