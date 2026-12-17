@@ -8206,3 +8206,5 @@ tile-podlaskie-065-096-s25 — Ingest exit 1 zgodnie z ochroną zaakceptowanego 
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-065-096 --offline-index
 tile-podlaskie-065-096-s25 — build_region offline exit 0, NMT 2025
 Następnie Get-Content Data/Regions/podlaskie-065-096/roads.graph.json
+tile-podlaskie-065-096-s25 — DK63 i cztery punkty QA
+Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-065-096-s25
