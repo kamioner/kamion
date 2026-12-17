@@ -8275,3 +8275,5 @@ Dodano GritReturnLoad i sprawdzono GUID. Jedna oferta na ID, walidacja całej li
 Następnie testy i próba przez `dotnet run --project artifacts/codex-g58-b3413-s25/proba`.
 Dodano 9 metod NUnit Game.Tests.EditMode.B3413Tests i sprawdzono drugi GUID. Unity UNVERIFIED.
 Następnie `dotnet new console -o artifacts/codex-g58-b3413-s25/proba --no-restore`.
+.NET SDK 10.0.404 bez ostrzeżeń i błędów, 104/104 asercji, GIS 77/77. Raport w artifacts/codex-g58-b3413-s25/WYNIKI.md.
+Lider po integracji w zbiorczym odbiorze D107 uruchamia `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
