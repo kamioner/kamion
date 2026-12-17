@@ -8290,3 +8290,4 @@ tile-podlaskie-081-083-s25 — DK66 W-E, pięć punktów QA, pin 2025 bez luk. D
 tile-podlaskie-081-083-s25 — check-route w obu kierunkach OK. Dalej: cmd /c $py tools/worldgen/roads/build_world.py --region podlaskie-081-083 --context --refresh-restrictions
 tile-podlaskie-081-083-s25 — Świat i eksport 1369 punktów, 8 uwag poza trasą. Dalej: cmd /c $py tools/worldgen/qa/edge_closures_check.py podlaskie-081-083
 tile-podlaskie-081-083-s25 — QA GIS i testy 75 OK 2 skip, uwaga W. Dalej: Get-Content $out/edges.log
+tile-podlaskie-081-083-s25 — ADR 0780, audyt OSM i orto, odbiór playera oczekuje. Dalej: cmd /c $py tools/worldgen/qa/seams.py --tiles podlaskie-081-083,podlaskie-082-083 --json $out/east.json --md $out/east.md
