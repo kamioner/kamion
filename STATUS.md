@@ -8248,3 +8248,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-086-145 -CacheRoot 'C:\
 
 podlaskie-086-145 OSM SHA zgodne, DW655 2804,34 m i S61 2366,97 m. Przecięcia w artifacts/tile-podlaskie-086-145-s25/roads.log. Trwa odtwarzanie wejść z indeksów WFS.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+podlaskie-086-145 testy budżetowe 77 passed in 136.02s, exit 0. Brak odbioru świata.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-086-145-s25/osm.py
