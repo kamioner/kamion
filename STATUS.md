@@ -8310,3 +8310,7 @@ Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 ### tile-podlaskie-062-099-s25 — OSM
 S61/63 S→W 40,98 m, brak jezdni powrotnej w polu. SHA OSM i 3 archiwów zgodne. Brak 8 rastrów.
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' artifacts/tile-podlaskie-062-099-s25/nodes.py
+
+### tile-podlaskie-062-099-s25 — ADR 0847
+Kandydat E–N i 5 kadrów QA. Odtworzyć cache prep5 przed stagingiem.
+Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-062-099 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly

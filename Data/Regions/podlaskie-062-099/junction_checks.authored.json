@@ -1,0 +1,11 @@
+{
+  "schema": "truck-sim-pl/junction-checks/1",
+  "provenance": "authored_override (ADR 0847), OSM Geofabrik 261108, EPSG:2180. size_m WORKING_VALUE, orto UNVERIFIED.",
+  "junctions": [
+    {"id":"j1_sw","center_2180":[699156.373,593151],"size_m":240,"note":"S61/63 tylko S → W. Wykluczyć połączenie na skróty z 760."},
+    {"id":"j2_w","center_2180":[699267.930,593278.414],"size_m":360,"note":"Sprawdzić kierunki obu łącznic i dostęp do 760."},
+    {"id":"j3_e","center_2180":[700960.759,593718.596],"size_m":240,"note":"Ostrołęcka i Armii Krajowej. Sprawdzić pas do skrętu, promień i oznakowanie."},
+    {"id":"j4_local","center_2180":[700942.624,594391.603],"size_m":240,"note":"Gruntowa Pogodna, przejście na kostkę, bramy i dojazdy."},
+    {"id":"j5_n","center_2180":[700916.701,595199],"size_m":240,"note":"Armii Krajowej, ciągłość nawierzchni i dojazdów przy karcie 460."}
+  ]
+}
