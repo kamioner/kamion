@@ -8276,3 +8276,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-10
 
 podlaskie-100-144 • check-route 2 węzły exit 0 tylko geometria, pytest 75 OK 2 skip. Tranzyt HGV zablokowany do decyzji lidera.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-100-144-s25
+
+podlaskie-100-144 • build_world 465.68 s, eksport 1281 pkt. 0 kolizji, 1 no-surface. qa_report exit 1 przy 0 budynków.
+Dalej: Get-Content artifacts/tile-podlaskie-100-144-s25/route_obstacles.json
