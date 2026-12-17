@@ -8303,3 +8303,5 @@ B-3713: model Replay, pierwszy nadmiarowy zwrot i stan przed nim, kontrola danyc
 Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g61-b3713-s25\proba --no-restore
 B-3713: Game.Tests.EditMode.B3713Tests, 7 przypadków. Kopia .NET 10 przeszła 45 asercji, 0 błędów i ostrzeżeń. Unity UNVERIFIED.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-3713: GIS 77/77, GUID unikalne, raport gotowy. Lider sprawdza Game.Tests.EditMode.B3713Tests zbiorczo w Unity.
+Następny krok: Get-Content -Encoding utf8 C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g61-b3713-s25\WYNIKI.md
