@@ -8312,3 +8312,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-06
 
 tile-podlaskie-069-117-s25 • orto i BDOT10k, 5 punktów QA, lokalne składowe 69 i 2 węzły
 Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
+
+tile-podlaskie-069-117-s25 • kontrola trasy S61
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-069-117 --context --refresh-restrictions
