@@ -8185,3 +8185,5 @@ Lider po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps1 -Platform Edit
 ### tile-podlaskie-092-135-s25 · ADR 0648
 Brak wiersza 262 na cbbb5bf732. W 182c8836bd obecny. derived to junction, staging czeka na integrację.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Testy budżetowe na bazie bez kafla: 77 passed w 69,22 s. SHA PBF zgodny z manifestem far-field.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-092-135-s25/osm.py
