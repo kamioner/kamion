@@ -1,0 +1,10 @@
+WORKING_VALUE kg,bp; target=2 g
+null 2x(1,10000) Unknown
+null 2x(1,9994) Unknown
+null 2x(1,10001) Unknown
+None 2x(1,10000) Incompatible
+None 2x(1,9994) Incompatible
+None 2x(1,10001) Incompatible
+LooseBulk 2x(1,10000) Compatible
+LooseBulk 2x(1,9994) Compatible
+LooseBulk 2x(1,10001) Compatible
