@@ -8299,3 +8299,5 @@ Trasa DK64 W–E, 5 kamer i punktów QA, overrides puste. Check-route exit 0.
 Następnie pod slotem heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-070-100 --context --refresh-restrictions
 build_world 758,26 s, 128 chunków, trasa 1031 pkt. Jeden lane_blind_end poza DK64. KRTG przeniesiony do dowodów. Slot zwolniony.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-070-100
+GIS i testy 77/77. 0 kolizji, 1 próbka poza W, krawężnik poza trasą. ADR 0795 i WYNIKI.md. Odbiór par i Win64 oczekuje.
+Następnie po udostępnieniu karty 404: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-070-100,podlaskie-071-100
