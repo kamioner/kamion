@@ -8169,3 +8169,5 @@ Lider po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget W
 
 B-2705 • GrainWash sprawdza CargoFit, kierunek przejścia i obie granice czasu zakończenia mycia.
 Następny krok po dodaniu prób: dotnet run --project artifacts/codex-g51-b2705-s25/proba
+B-2705 • .NET SDK 10.0.404, 18/18 prób OK. Dodano 18 testów NUnit do odbioru D107.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
