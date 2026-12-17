@@ -9,7 +9,7 @@ foreach (var d in new Feature?[] { null, Feature.None, Feature.Pallets })
 int count = 0;
 void Check(Result result, Status expected, string id = null, long? start = null, long? end = null)
 {
-    Console.WriteLine($"{++count} {result.State} {result.BayId} {result.Slot?.Start} {result.Slot?.End}");
+    Console.WriteLine($"{++count} {result.State} {result.BayId} {result.Slot?.Start} {result.Slot?.End}".TrimEnd());
     if (expected != result.State || id != result.BayId || start != result.Slot?.Start ||
         end != result.Slot?.End) throw new Exception("Mismatch");
 }
