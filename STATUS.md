@@ -8309,3 +8309,7 @@ Dalej: Get-Content Data/Regions/podlaskie-064-102/roads.graph.json -First 30
 ### podlaskie-064-102
 8 połączeń w grafie, 12 kamer i punktów QA, trasa S61 W-E
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-064-102-s25
+
+### podlaskie-064-102
+check-route OK 8 węzłów, slot zwolniony
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-064-102-s25
