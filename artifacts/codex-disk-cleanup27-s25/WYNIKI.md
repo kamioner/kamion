@@ -149,3 +149,8 @@ uv cache prune nie znalazł zbędnych wpisów.
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-odbior-g36-g38-s25 usunięto 494313107 B
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-odbior3-s25\game\Library usunięto 6882529 B
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-popraw3-s25\game\Library usunięto 2982083895 B
+## Dalsze usunięcia (rozmiar z pomiaru przed, obejmuje cache)
+- C codex-game-triage41-s25 4912690735 B, zachowane pliki lokalne 0
+- C codex-podlasie-odbior3-s25 16901544603 B, zachowane pliki lokalne 11
+- C codex-podlasie-produkty3-s25 5777183659 B, zachowane pliki lokalne 0
+- C codex-podlasie-produkty7-s25 5777357951 B, zachowane pliki lokalne 0
