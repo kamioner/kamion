@@ -8136,3 +8136,6 @@ Następnie: Get-ChildItem C:/Users/matma/Documents/Claude/kamion/artifacts/codex
 
 B-2110 — Dodano DockTransferFallback z pięcioma wynikami i wyborem w jednym przebiegu. BACKLOG-S40 nieobecny.
 Następnie przygotować próby i testy. Komenda: dotnet run --project artifacts/codex-g45-b2110-s25/proba
+
+B-2110 — Próba .NET 13/13, dodano 13 testów EditMode bez uruchamiania Unity (D107).
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
