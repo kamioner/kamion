@@ -8303,3 +8303,5 @@ Usunięto pusty wiersz na końcu S56. Kontrola — git diff --check a7e8a8be90 H
 ## B-3801
 Model OrchardPressBins i .meta. Lokalna nadwyżka zostaje w sadzie. Niedobór oznacza brak pełnego pokrycia.
 Następny krok: `Get-Content game/Assets/_Project/Gameplay/OrchardPressBins.cs` przed testami granic.
+Testy Game.Tests.EditMode.B3801Tests (5 przypadków) i .meta. Kopia .NET 10 przeszła 35 asercji, 0 błędów i ostrzeżeń.
+Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
