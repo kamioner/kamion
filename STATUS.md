@@ -8124,3 +8124,4 @@ Następny krok — `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts
 Dopisano i odczytano 17 zleceń. Raport w artifacts/codex-game-triage42-s25/WYNIKI.md. Odbiór ma ponownie sprawdzić 24 brakujące karty.
 Następny krok po odbiorze — `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-odbior-g39-g41-s25/WYNIKI.md`
 G44 · Zaproponowano S39 B-2001–2015. Dalej sprawdź ścieżki przez git ls-tree -r --name-only main -- game/Assets/_Project
+G44 · 15 kart, 60 nowych ścieżek. W main e2bbd0c2d4 komplet plików 36/45 kart g39–41. Dalej sprawdź kolejkę przez Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt
