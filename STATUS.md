@@ -8354,3 +8354,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-08
 
 tile-podlaskie-086-137-s25 | Świat i eksport 979 punktów, KRTG w dowodach
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-086-137-s25
+
+tile-podlaskie-086-137-s25 | 75 passed 2 skipped, 0 kolizji, 4 próbki bez nawierzchni, closures exit 1
+Dalej: Get-Content artifacts/tile-podlaskie-086-137-s25/closures.log
