@@ -8214,3 +8214,6 @@ Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd'
 
 0689 · ingest kod 1 (accepted offline index), build_region offline kod 0 w 68,89 s, 16 węzłów, 12 krawędzi, 76 budynków.
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-092-134 --check-route
+
+0689 · DK8 N→E 1470,325 m, --check-route 0, cztery kamery i cztery punkty QA.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-134-s25
