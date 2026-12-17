@@ -8348,3 +8348,6 @@ Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pa
 
 Podlasie 08 — queue.txt 21 → 52 (30 kafli i kontynuacja 09), later-tiles.txt 61 → 31. Zweryfikowano batch-08.txt.
 Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep5-s25\blocked.txt'
+
+tile-podlaskie-091-154-s25 — karta 514, ADR 0900. CheckOnly exit 1, brak katalogu prep5. Bez odpinania junctionów.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-091-154-s25/osm.py
