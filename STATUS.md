@@ -8194,3 +8194,5 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 tile-podlaskie-088-058-s25 — Rejestr 271 i ADR 0657 potwierdzone, lokalny raw. Następnie pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-058 -CacheRoot $cache -CheckOnly
 
 tile-podlaskie-088-058-s25 — Staging offline 12 plików SHA OK, prywatne katalogi na E. Następnie & $wg tools/worldgen/build_region.py --region $rid --offline-index
+
+tile-podlaskie-088-058-s25 — build_region offline OK. Następnie Get-Content Data/Regions/podlaskie-088-058/region.yaml
