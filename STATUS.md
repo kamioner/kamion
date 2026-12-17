@@ -8254,3 +8254,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd a
 
 podlaskie-086-145 Odtworzono prywatny cache 12 plików zgodnych z SHA, sprawdzono węzły OSM.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-086-145 --offline-index
+
+podlaskie-086-145 Staging 12/12 w fizycznej ścieżce E, exit 0.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-086-145 --offline-index
