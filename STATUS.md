@@ -8269,3 +8269,4 @@ tile-podlaskie-103-149-s25 – 77 testów OK, 137,38 s. Dalej: & 'C:\Users\matma
 tile-podlaskie-103-149-s25 – WFS i staging 12 plików SHA OK, prywatny derived. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-103-149 --offline-index
 tile-podlaskie-103-149-s25 – build_region 18 węzłów 18 krawędzi 46 budynków. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-103-149-s25/audit.py'
 tile-podlaskie-103-149-s25 – DK16 szwy i punkty QA dostaw. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-149-s25
+tile-podlaskie-103-149-s25 – check-route OK 6 węzłów, orto 4 kadry. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-149-s25
