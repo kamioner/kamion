@@ -8217,3 +8217,6 @@ Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd'
 
 0689 · DK8 N→E 1470,325 m, --check-route 0, cztery kamery i cztery punkty QA.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-134-s25
+
+0689 · build_world kod 0 w 586,96 s, export 735 punktów, KRTG w dowodach poza Git, heavy zwolniony.
+Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-092-134 --out 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-092-134-s25/route_obstacles.json'
