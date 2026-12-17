@@ -8351,3 +8351,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 
 Region 26 węzłów, 18 krawędzi, 140 budynków. Z 114.71. Orto i NMT bez dziur. QA S61 E→S.
 Dalej po zajęciu heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-059-089 --check-route
+
+check-route exit 0, 5 węzłów.
+Dalej pod heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-059-089 --context --refresh-restrictions
