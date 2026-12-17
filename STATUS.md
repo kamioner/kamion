@@ -8282,3 +8282,6 @@ Dalej dla lidera po integracji fali w slocie heavy: pwsh scripts/test.ps1 -Platf
 
 B-3607 | Model wymiany sprawdza cały postój przed zmianą ładunku.
 Dalej: dotnet new console -o artifacts/codex-g60-b3607-s25/proba --no-restore
+
+B-3607 | Dodano 8 przypadków NUnit EditMode. Unity odłożone zgodnie z D107.
+Dalej: dotnet run --project artifacts/codex-g60-b3607-s25/proba
