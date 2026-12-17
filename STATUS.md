@@ -8339,3 +8339,6 @@ Następny krok: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd
 
 tile-podlaskie-062-094-s25 — build_region 90,62 s, 17 węzłów, 11 krawędzi, 160 budynków
 Następny krok: Get-Content Data/Regions/podlaskie-062-094/roads.graph.json
+
+tile-podlaskie-062-094-s25 — trasa lokalna S–N i 8 punktów QA
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-062-094-s25
