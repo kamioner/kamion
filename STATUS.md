@@ -8246,3 +8246,4 @@ Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-
 ## 343 / podlaskie-087-142
 Rejestr 0729 obecny. CheckOnly exit 1, brak katalogu cache prep5. OSM SHA zgodne. Derived nadal junction, bez zapisu.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+DK8 S-W 1245,981 m przez most, analiza PBF w seams.log. Brak cache, ponawiam pobranie z manifestów. Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-087-142 -CacheRoot artifacts/prep5-recovery -CheckOnly
