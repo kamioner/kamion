@@ -8214,3 +8214,5 @@ tile-podlaskie-065-096-s25 — Build exit 1 NaN, pozycje kamer poprawione interp
 Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-065-096-s25
 tile-podlaskie-065-096-s25 — Ponowna generacja świata i eksport DK63
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-065-096
+tile-podlaskie-065-096-s25 — QA 0 przeszkód, pytest 75 passed 2 skipped
+Następnie Get-Content Data/Regions/podlaskie-065-096/generated/streetscape_qa.json
