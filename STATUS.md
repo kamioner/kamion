@@ -8283,3 +8283,6 @@ Dalej dla lidera po integracji fali w slocie heavy: pwsh scripts/test.ps1 -Platf
 B-3509 | Model pomiaru i kontrola nakładania. Dalej po dodaniu prób: dotnet run --project artifacts/codex-g59-b3509-s25/proba
 B-3509 | 7 przypadków EditMode, 31/31 asercji offline PASS. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-3509 | GIS 77/77 PASS, kopie SHA256 zgodne, artifacts/codex-g59-b3509-s25/WYNIKI.md. Unity UNVERIFIED. Lider po zajęciu slotu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+### tile-podlaskie-072-100-s25 — ADR 0787
+Karta 401 w coverage.csv. Brak cache prep5, E: poniżej progu 40 GiB, derived nadal współdzielony. Kolejno: Import-Csv C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-072-100-s25\inputs.csv | Where-Object exists -eq True | ForEach-Object { Get-FileHash $_.local_path }
