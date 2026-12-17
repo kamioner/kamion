@@ -8284,3 +8284,4 @@ ADR 0769 / karta 383. CheckOnly exit 1, brak cache prep5, derived nadal junction
 0769 build_region 19 węzłów 16 krawędzi 51 budynków Z 124,16. Dalej: Get-Content Data/Regions/podlaskie-086-080/roads.graph.json
 0769 DK66 check-route W-S i S-W exit 0, pomiar orto i kamery. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-086-080 --context --refresh-restrictions (slot heavy)
 0769 Świat i eksport 557 punktów, 0 kolizji, 2 próbki bez nawierzchni. Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+0769 QA GIS i 64+64 GLB, pytest 75 OK 2 skipped, braki powierzchni poza bbox. Dalej: git diff --check b8718d23d2 HEAD
