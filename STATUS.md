@@ -8298,3 +8298,4 @@ ADR 0812. Audyt OSM zakończony, brak 11 wejść. Po przywróceniu prep5: pwsh s
 Sprawdzono main a7e8a8be90 i rejestr. Zarezerwowano B-3801–3815 dla S57. Następnie git diff --check po przygotowaniu backlogu.
 S57 zawiera 15 modeli i kryteria odbioru. Następnie git ls-tree -r --name-only main do kontroli ścieżek przed zleceniem.
 Karty w artifacts/codex-game-triage62-s25/zadania. Sprawdzono 60 ścieżek na a7e8a8be90 oraz 1032 innych kart. Następnie Get-Content ../artifacts/lead-s25/queue.txt -Tail 15 (z katalogu obok artifacts po dopisaniu zleceń).
+Zlecono 15 kart B-3801–3815, potwierdzono treść task.md i wpisy kolejki. Raport i następna komenda dla lidera — Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage62-s25/WYNIKI.md'
