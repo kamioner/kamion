@@ -8346,3 +8346,4 @@ Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 ADR 0860 • 77/77 testów w 116,47 s. Dalej: Get-FileHash Data/raw/gugik/*2007*/*.zip
 ADR 0860 • Prywatny staging 12/12 SHA zgodnych, CheckOnly i DetachDerived OK. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-061-093
 ADR 0860 • Ingest rozpoznał gotowy indeks offline (exit 1). Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-061-093 --offline-index
+ADR 0860 • build_region offline OK, pin NMT 2025. Dalej: Get-Content Data/Regions/podlaskie-061-093/roads.graph.json -First 30
