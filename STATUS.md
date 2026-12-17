@@ -8193,3 +8193,6 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 
 podlaskie-073-087 — prep5 12 plików SHA OK, prywatny staging
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-073-087 --offline-index
+
+podlaskie-073-087 — build_region offline OK 90,30 s
+Dalej: Get-Content Data/Regions/podlaskie-073-087/roads.graph.json -First 30
