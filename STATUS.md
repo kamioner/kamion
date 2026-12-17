@@ -8289,3 +8289,6 @@ Następny krok: Get-ChildItem 'C:\Users\matma\Documents\Claude\kamion/artifacts/
 
 412 ADR 0798. Odtworzono prywatny staging, 12 SHA zgodnych
 Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-069-100
+
+412 ADR 0798. Ingest potwierdził indeks offline i zakończył kodem 1
+Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-069-100 --offline-index
