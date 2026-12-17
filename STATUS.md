@@ -8271,3 +8271,5 @@ Staging prywatny z manifestów po WFS, 12/12 SHA (473290198 B), CheckOnly i Deta
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-089-077 --offline-index
 build_region offline=0, 80 s, 11 węzłów, 10 krawędzi, 25 budynków, NMT 121.21–135.73 m.
 Dalej: Get-Content Data/Regions/podlaskie-089-077/roads.graph.json
+Trasa N→E 6 węzłów, check=0. Dwa identyczne styki XYZ z 090-077. Cztery punkty QA.
+Dalej po Acquire heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-089-077 --context --refresh-restrictions
