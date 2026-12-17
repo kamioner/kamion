@@ -3,3 +3,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs,artifacts/codex-g44
 
 2. Dodano bramkę i sprawdzono 7/7 scenariuszy WORKING_VALUE, podpis dozwolony w 1.
 Dalej: dotnet run --project artifacts/codex-g44-b2015-s25/proba
+
+3. Cztery wskazane zestawy GIS przez wgpy.cmd, 77 passed.
+Dalej: Get-Content artifacts/codex-g44-b2015-s25/po.log
