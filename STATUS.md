@@ -8198,3 +8198,7 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 263 check-route oba kierunki w route.log i reverse.log. Dalej w slocie: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-076-127 --context --refresh-restrictions
 263 world/export OK 912 pkt. Dalej: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-076-127,podlaskie-076-126 --json C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-076-127-s25/S.json --md C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-076-127-s25/S.md
 263 QA GIS 0 FAIL na szwach, 75 passed 2 skipped. DK65 urwana przed N, decyzja lidera. Dalej po dostarczeniu szerszego PBF i aktualizacji pinów: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-076-127 --offline-index
+
+## codex-game-triage57-s25 · S52
+Zarezerwowano B-3301–3315, opisano 15 niezależnych zleceń. CargoFit identyczny na HEAD i main f1345bf47d.
+Następny krok — kontrola nazw: git grep -n LibraryHoldQueue -- game
