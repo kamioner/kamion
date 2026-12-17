@@ -8242,3 +8242,6 @@ B-3203 | 28/28 asercji offline, 5 testów NUnit do odbioru.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-3203 | GIS 77/77, raport artifacts/codex-g56-b3203-s25/WYNIKI.md. Unity UNVERIFIED do zbiorczego EditMode g54–56 (B3203Tests).
 Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-s25/proba
+
+B-3313 • Model z priorytetami, 3 wynikami CargoFit i opcjonalnym limitem grupy. Brak sumowania ilości, limit sprawdzany przed dodaniem ID.
+Następnie: dotnet new console -o artifacts/codex-g57-b3313-s25/proba --no-restore
