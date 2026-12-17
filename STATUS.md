@@ -8330,3 +8330,5 @@ Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/art
 
 B-3909 | Model parowania dla kursu i pojazdu, walidacja rejestru i CargoFit.
 Następnie: dotnet new console -o artifacts/codex-g63-b3909-s25/proba --no-restore
+B-3909 | 7 przypadków NUnit EditMode. Unity UNVERIFIED wg D107.
+Następnie: dotnet build artifacts/codex-g63-b3909-s25/proba
