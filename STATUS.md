@@ -8121,3 +8121,5 @@ B-1801–1815 wolne. Zaproponowano 15 modeli LooseBulk. G38 potwierdzone 82/82, 
 Następny krok — `Get-Content docs/owner/BACKLOG-S37.md | Select-String '^\|B-'`
 Przygotowano 15 kart, 60 unikalnych ścieżek bez trafień w innych zadaniach i 17 plików task.md.
 Następny krok — `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage42-s25/zlecenia.txt`
+Dopisano i odczytano 17 zleceń. Raport w artifacts/codex-game-triage42-s25/WYNIKI.md. Odbiór ma ponownie sprawdzić 24 brakujące karty.
+Następny krok po odbiorze — `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-odbior-g39-g41-s25/WYNIKI.md`
