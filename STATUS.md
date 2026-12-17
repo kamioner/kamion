@@ -8267,3 +8267,6 @@ tile-podlaskie-089-149-s25 – ADR 0740, pomiar OSM S–N i S–E. Dalej: pwsh s
 tile-podlaskie-099-144-s25 — coverage 366, CheckOnly exit 1, brak cache prep5. Dalej & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 tile-podlaskie-099-144-s25 — 77 testów OK w 115,30 s. Dalej & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/tile-podlaskie-099-144-s25/audit.py
 tile-podlaskie-099-144-s25 — ADR 0752, DK16 S–E, hgv=delivery, decyzja kontekstowa oczekuje. Dalej pwsh scripts/stage-podlasie.ps1 -Region podlaskie-099-144 -CacheRoot 'C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
+
+B-3503 | Model po lekturze zasad i D102–107. 6 stanów, masy Int64, CargoFit przed walidacją.
+Dalej: dotnet new console -o artifacts/codex-g59-b3503-s25/proba --no-restore
