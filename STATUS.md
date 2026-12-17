@@ -8295,3 +8295,5 @@ ADR 0787 — 77 testów OK, BDOT 226 centroidów, 232 obrysy. Brak cache prep5. 
 codex-podlasie-produkty16-s25 — 25 kopii SHA i junctionów, 15 światów, uzupełniono Nav dla 102-146. Następnie: pwsh artifacts\codex-podlasie-produkty16-s25/remove.ps1
 
 codex-podlasie-produkty16-s25 — rmwt usunął 23 worktree i gałęzie, 2 katalogi usunięte równolegle. Następnie: git worktree prune -n
+
+codex-podlasie-produkty16-s25 — 25/25 manifestów, 0 pozostałych gałęzi z listy, prune OK, 77 testów GIS OK. Odbiór: Get-Content artifacts/codex-podlasie-produkty16-s25/WYNIKI.md
