@@ -8241,3 +8241,6 @@ Następny krok po dodaniu prób: dotnet run --project artifacts/codex-g56-b3205-
 
 B-3205 — 5 testów NUnit przygotowanych. Próba .NET 25/25, Unity UNVERIFIED.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-3205 — GIS 77/77. Raport i próba w artifacts/codex-g56-b3205-s25. Odbiór Unity g54–56 po stronie lidera.
+Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
