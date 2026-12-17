@@ -8331,3 +8331,6 @@ Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/art
 ### codex-g63-b3912-s25 · B-3912
 Sprawdzono D102–107, S58 i CargoFit. Brak modelu i testów na ca218b1a53.
 Następnie: git diff --check
+
+B-3912 · Model przyjmuje pięć wartości w gramach i deklarację kursu. Sprawdza oba dodawania i domknięty przedział.
+Następnie: Get-Content game/Assets/_Project/Gameplay/PotatoGradeSplit.cs
