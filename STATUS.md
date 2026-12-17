@@ -8347,3 +8347,4 @@ Rejestr 472 OK, brak cache prep5, CheckOnly exit 1. Odtworzenie prywatne wg inde
 0858 • DW760 W-N, S61 izolowana. Dalej po Acquire heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-061-098 --check-route
 0858 • check-route 9, build_world exit 0, heavy zwolniony. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' scripts/export-route.py --region podlaskie-061-098
 0858 • eksport 1915 m, przeszkody 0, pytest 75 OK 2 skip. Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-061-098-s25/seam.log'
+0858 • ADR, 64+64, brak importu. Dalej dla lidera: git show HEAD:docs/adr/0858-podlaskie-061-098.md oraz uzgodnienie Win64 po odbiorze E/N.
