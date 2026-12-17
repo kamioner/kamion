@@ -8359,3 +8359,7 @@ Następny krok — $rid='podlaskie-061-099'; Get-Content artifacts/tile-podlaski
 ## tile-podlaskie-061-099-s25
 Start n5522940227, brak nawierzchni 1 → 0. Dodano trzy kadry kontroli orto.
 Następny krok — $rid='podlaskie-061-099'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-061-099-s25
+
+## tile-podlaskie-061-099-s25
+Końcowy build 64+64 GLB, 1992,9 m bez przeszkód i luk, 75 passed 2 skipped.
+Następny krok — $rid='podlaskie-061-099'; Get-Content artifacts/tile-podlaskie-061-099-s25/final.json
