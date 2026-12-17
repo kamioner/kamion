@@ -8136,3 +8136,6 @@ Następnie: Get-ChildItem C:/Users/matma/Documents/Claude/kamion/artifacts/codex
 
 B-2112 | DockTransferLane oblicza prefiks FIFO, odstawienia i braki po CargoFit. D107 offline.
 Następnie: dotnet new console -o artifacts/codex-g45-b2112-s25/proba --no-restore
+
+B-2112 | Dodano 7 przypadków FIFO, bramkę i walidację NUnit. Kopie źródeł poza Assets.
+Następnie: dotnet run --project artifacts/codex-g45-b2112-s25/proba
