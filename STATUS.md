@@ -8292,3 +8292,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/wo
 
 ## tile-podlaskie-082-081-s25 • Graf 9/6, 67 budynków, NMT bez luk
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-082-081 --check-route
+
+## tile-podlaskie-082-081-s25 • DK66 oba kierunki OK, pięć kamer
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-082-081-s25
