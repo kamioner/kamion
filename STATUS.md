@@ -8172,3 +8172,6 @@ Następnie: Get-Content docs/owner/BACKLOG-S47.md | Select-String '^B-'
 
 G52 · 60/60 ścieżek unikalnych, zero trafień na main i w 882 kartach. Audyt g40–51 w audit.tsv.
 Następnie: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage52-s25/integracja.txt'
+
+G52 · 15 kart i triage53 wpisane do kolejki. 46/82 kompletów na main, bez nowych PASS.
+Następnie: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage52-s25/WYNIKI.md'
