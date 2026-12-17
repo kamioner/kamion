@@ -8297,3 +8297,5 @@ Punkty QA i końce DK19 na szwach N/S. Prywatna kopia narzędzi po poprawieniu r
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-070-s25
 Oba kierunki DK19 --check-route OK po 8 węzłów. 1 składowa 19/20. Pierwszy world przerwany na PRG, skopiowano Data/Admin.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-070-s25
+Build world i export exit 0. 1317 punktów. Przeszkody 0/0, 1 no-surface do zbadania.
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/junction_topview.py --region podlaskie-096-070 --out 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-096-070-s25/junctions'
