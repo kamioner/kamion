@@ -1,0 +1,42 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0726, OSM 261108, roads.graph.json",
+  "cameras": [
+    {
+      "id": "dk8_s",
+      "pos_en": [
+        -29.67,
+        -995.56
+      ],
+      "heading_deg": 137.55,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": -2,
+      "note": "QA dk8_s WORKING_VALUE"
+    },
+    {
+      "id": "dk8_w",
+      "pos_en": [
+        -995.8,
+        65.86
+      ],
+      "heading_deg": 317.51,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": -2,
+      "note": "QA dk8_w WORKING_VALUE"
+    },
+    {
+      "id": "janowka",
+      "pos_en": [
+        53.02,
+        -72.68
+      ],
+      "heading_deg": 225.46,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": -2,
+      "note": "QA janowka WORKING_VALUE"
+    }
+  ]
+}
