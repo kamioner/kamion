@@ -8246,3 +8246,6 @@ Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-
 ## tile-podlaskie-086-143-s25 — kontrola wejść
 Karta 345 obecna. CheckOnly exit 1, brak katalogu prep5. Nie odłączono junctionów.
 Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+
+podlaskie-086-143 WFS 4+4, PBF SHA zgodny, przecięcia w seams.log. Braki transferu GUGiK.
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-086-143 -CacheRoot artifacts/tile-podlaskie-086-143-s25/cache -CheckOnly
