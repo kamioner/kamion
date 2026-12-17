@@ -8305,3 +8305,6 @@ Następnie: dotnet new console -o artifacts/codex-g61-b3712-s25/proba --no-resto
 
 B-3712: 8 przypadków NUnit i meta. Projekt konsolowy utworzony.
 Następnie po skopiowaniu źródeł: dotnet run --project artifacts/codex-g61-b3712-s25/proba
+
+B-3712: SDK 46/46, GIS 77/77. Raport artifacts/codex-g61-b3712-s25/WYNIKI.md. Unity UNVERIFIED D107, filtr Game.Tests.EditMode.B3712Tests.
+Powtórka offline: dotnet run --project artifacts/codex-g61-b3712-s25/proba -c Release
