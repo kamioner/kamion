@@ -8237,3 +8237,6 @@ Nastepny krok: dotnet new console -o artifacts/codex-g55-b3112-s25/proba --no-re
 
 B-3112 Dodano 15 testów NUnit. Próba .NET 15/15, 60 asercji.
 Następny krok: Get-Content artifacts/codex-g55-b3112-s25/run.log
+
+B-3112 Budżety 77/77. Raport lokalny gotowy. Unity UNVERIFIED do odbioru D107.
+Następny krok lidera: Get-Content artifacts/codex-g55-b3112-s25/WYNIKI.md -Encoding UTF8
