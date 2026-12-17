@@ -8285,3 +8285,6 @@ Dalej: git diff --check po dodaniu B3511Tests.
 
 B-3511 — 15 przypadków NUnit EditMode, w tym romb i cykl rozłączny.
 Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g59-b3511-s25\proba
+
+B-3511 — .NET 31/31, GIS 77/77. Raport artifacts/codex-g59-b3511-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider przy zbiorczym odbiorze D107: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
