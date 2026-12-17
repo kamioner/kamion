@@ -8282,3 +8282,6 @@ Dalej dla lidera po integracji fali w slocie heavy: pwsh scripts/test.ps1 -Platf
 
 B-3611 | Model z przedziałami dopuszczalnych startów i wyborem ordinal.
 Dalej: dotnet new console -o artifacts/codex-g60-b3611-s25/proba --no-restore
+
+B-3611 | Dodano 9 przypadków NUnit EditMode. Unity UNVERIFIED (D107).
+Dalej: dotnet run --project artifacts/codex-g60-b3611-s25/proba -c Release
