@@ -8222,3 +8222,7 @@ Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 tile-podlaskie-106-072-s25
 Eksport po ponowieniu OK, 587 punktów.
 Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-106-072 --out artifacts/tile-podlaskie-106-072-s25/obstacles.json
+ 
+tile-podlaskie-106-072-s25
+64+64 chunki, 0 kolizji, 3 próbki bez nawierzchni.
+Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' artifacts/tile-podlaskie-106-072-s25/checkqa.py --region podlaskie-106-072
