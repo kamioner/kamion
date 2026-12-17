@@ -8294,3 +8294,6 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-084 -CacheRoot
 
 tile-podlaskie-071-084-s25 | 15 SHA zgodnych, staging exit 0 na fizycznej ścieżce D, prywatny derived
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-071-084
+
+tile-podlaskie-071-084-s25 | build_region offline OK, 17 węzłów i 17 krawędzi, 289 budynków, Z 132.67
+Następnie: Get-Content Data/Regions/podlaskie-071-084/roads.graph.json
