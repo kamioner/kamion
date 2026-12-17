@@ -8218,3 +8218,7 @@ ADR 0684: cztery zestawy GIS, 77 passed w 130,66 s, exit 0. Następnie:
 
 ADR 0684: BDOT10k 321 centroidów, 327 obrysów. Oczekuje na cache prep5 od lidera. Następnie:
     pwsh scripts/stage-podlasie.ps1 -Region podlaskie-068-093 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
+ 
+### 305 podlaskie-094-134 • ADR 0691
+Rejestr 182c8836bd obecny. CheckOnly=1, brak cache prep5, derived nadal wspólny. Bez stagingu.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
