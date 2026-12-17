@@ -8180,3 +8180,6 @@ Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Pro
 
 B-2809 | .NET 14/14 PASS, 14 testów NUnit do odbioru D107.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-2809 | 77/77 pytest PASS, WYNIKI.md i dowody skopiowane. Unity UNVERIFIED.
+Następnie (lider, odbiór fali po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode
