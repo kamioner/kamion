@@ -8295,3 +8295,4 @@ Testy GIS 77/77. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cl
 ADR 0812. Audyt OSM zakończony, brak 11 wejść. Po przywróceniu prep5: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-083 -CacheRoot 'C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
 ### tile-podlaskie-070-118-s25 — kontrola karty 444 (0830)
 Rejestr obecny, prep5 -CheckOnly exit 1, brak katalogu cache. Nie odłączono derived. Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-070-118-s25/inputs.csv'
+15/15 SHA zgodnych, prywatna kopia z manifestów. Staging exit 0 przez zarejestrowany alias C:/kamion-wt/tile-podlaskie-070-118-s25 (samefile). Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/build_region.py --region podlaskie-070-118 --offline-index
