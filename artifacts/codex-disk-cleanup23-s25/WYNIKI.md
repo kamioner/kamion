@@ -90,3 +90,9 @@ Rozmiary logiczne w bajtach bez punktów ponownej analizy. Skan 85 katalogów ro
 - Usunięto codex-g44-b2008-s25 na C, 5778479788 B
 - Usunięto codex-g44-b2009-s25 na C, 5778468702 B
 - Usunięto codex-g44-b2010-s25 na C, 5778477559 B
+- Usunięto codex-g44-b2007-s25 na C, 5778399039 B
+- Usunięto codex-g44-b2006-s25 na C, 5778239613 B
+- Usunięto codex-g44-b2005-s25 na C, 5778101263 B
+- Usunięto codex-g44-b2004-s25 na C, 5778037265 B
+- Usunięto codex-g44-b2003-s25 na C, 5778046363 B
+- Usunięto codex-g44-b2002-s25 na C, 5778056689 B
