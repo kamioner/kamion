@@ -8169,3 +8169,4 @@ Lider po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget W
 
 codex-podlasie-produkty11-s25 – brak gałęzi kafli Podlasia. Kontrola cache po exit=0. Następnie git merge-base --is-ancestor codex-odbior-g45-g47-s25 main
 codex-podlasie-produkty11-s25 – usunięto Library codex-odbior-g45-g47-s25 (2674328860 B). Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+codex-podlasie-produkty11-s25 – 77/77 GIS, 259/259 junctionów, raport artifacts/codex-podlasie-produkty11-s25/WYNIKI.md. Dalej git branch --merged main --list 'tile-podlaskie-*-s25'
