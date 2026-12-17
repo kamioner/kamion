@@ -8201,3 +8201,6 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 
 tile-podlaskie-064-096-s25 — ADR 0670, CheckOnly 15 wejść, exit 0
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-064-096 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -DetachDerived
+
+tile-podlaskie-064-096-s25 — Staging 15 SHA exit 0 po przejściu na fizyczną ścieżkę E, prywatne derived/gugik/osm
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-064-096 --offline-index
