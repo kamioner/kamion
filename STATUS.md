@@ -8291,3 +8291,5 @@ B-3509 | GIS 77/77 PASS, kopie SHA256 zgodne, artifacts/codex-g59-b3509-s25/WYNI
 [tile-podlaskie-097-071-s25] Region offline 10 węzłów 7 krawędzi 28 budynków. Dalej — Get-Content Data/Regions/podlaskie-097-071/roads.graph.json
 
 [tile-podlaskie-097-071-s25] Oś DK19 N-W i osiem punktów QA. Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-097-071-s25
+
+[tile-podlaskie-097-071-s25] check-route N-W OK 5 węzłów. Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-097-071-s25
