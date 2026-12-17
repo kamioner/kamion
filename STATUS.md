@@ -8151,3 +8151,12 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-2115 — 77/77 pytest, 29/29 SDK, raport WYNIKI.md. Unity UNVERIFIED (D107).
 Następnie (lider): dotnet run --project artifacts/codex-g45-b2115-s25/proba
+
+B-2305 | D102–107 przeczytane, S42 brak. CargoFit identyczny z d3589a9100, SDK 10.0.404.
+Dalej: New-Item -ItemType Directory -Force artifacts/codex-g47-b2305-s25/proba
+B-2305 | PickupSlots sortuje kopię po minucie i ID ordinal, zwraca salda i pierwszy niedobór. Kontrola zakresów i sumy Int64.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/{CargoFit,PickupSlots}.cs artifacts/codex-g47-b2305-s25/proba/ (bash)
+B-2305 | .NET 34/34, pięć testów NUnit przygotowanych do odbioru D107.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-2305 | Budżety 77/77, raport i logi w artifacts/codex-g47-b2305-s25 oraz kopii centralnej. Unity UNVERIFIED D107.
+Dalej (lider, odbiór fali po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
