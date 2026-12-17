@@ -8305,3 +8305,6 @@ Dalej po dodaniu prób: dotnet run --project C:/Users/matma/Documents/Claude/kam
 
 B-3711: 7 przypadków Game.Tests.B3711Tests, 34/34 asercje offline. Unity UNVERIFIED.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-3711: 77/77 GIS, oba GUID unikalne. Raport w C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g61-b3711-s25/WYNIKI.md.
+Dalej dla lidera po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
