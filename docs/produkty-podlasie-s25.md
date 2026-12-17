@@ -25,3 +25,7 @@ Dla nowych dostaw sprawdź, czy Target z `Get-Item artifacts/produkty-podlasie/<
 ## Odbiór paczek przeniesionych 17 grudnia
 
 Otwórz manifest.json przez junction kafla w magazynie na C. W 15 paczkach z raportu codex-podlasie-produkty7-s25 pole glb liczy pliki świata w katalogu derived/<kafel>/world. Dla 089-150 i 089-151 w paczce jest po 291 GLB, z czego po 130 należy do świata. Sprawdź SHA-256 wszystkich plików, także modeli pomocniczych. Do importu świata wybierz wyłącznie pliki wskazane w world_manifest.json. Sześć paczek z samymi dowodami pomiń. Dodatkowe kopie w F:\kamion-archiwum\codex-podlasie-produkty7-s25 służą do odzyskiwania danych. Import korzysta z F:\kamion-archiwum\produkty-podlasie.
+
+## Kontrola ścieżki przed importem
+
+W rundzie produkty10 sprawdzono 259 junctionów. Plik junctions.csv w katalogu raportu podaje cel każdego linku w chwili kontroli. Wartość ok oznacza zgodność ścieżki i dostępność katalogu na F. Przed importem ponownie sprawdź cel linku oraz sumy plików z manifestu wybranej rewizji, również gdy ok ma wartość True.

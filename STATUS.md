@@ -8144,3 +8144,6 @@ B-2101 — 28/28 asercji SDK, 77/77 pytest. Raport i próba skopiowane. Unity UN
 Następnie (lider): dotnet run --project artifacts/codex-g45-b2101-s25/proba
 
 produkty10-s25 — brak gałęzi i worktree tile-podlaskie-*-s25. Odbiór G42–G44 w toku, cache pozostawiony. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+produkty10-s25 — 259/259 celów junction dostępnych, 77/77 testów, 0 GB zwolnionych. WYNIKI i dowody skopiowane. Następnie dla lidera po odbiorze G42–G44 z katalogu głównego repozytorium
+Get-Content artifacts/codex-odbior-g42-g44-s25/cli.status -Tail 1
