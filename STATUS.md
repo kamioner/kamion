@@ -8253,3 +8253,4 @@ Karta 323 w coverage.csv, NMT 2025, orto 2024. Brak cache prep5, CheckOnly rc=1 
 0709 • świat rc=0. Dalej: wgpy.cmd scripts/export-route.py --region podlaskie-065-104
 0709 • eksport OK. Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 0709 • 75 passed, 2 skipped. Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-065-104 --out C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-065-104-s25/route_obstacles.json
+0709 • 2 szwy S/E, 6 dróg, FAIL 0. Przeszkody 0. Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-065-104-s25/seams.md i ocena PNG/JPG
