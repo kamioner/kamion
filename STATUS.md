@@ -8145,3 +8145,5 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2101-s25/proba
 
 B-2206 · FerryBooking porównuje trzy ID po Compatible. CargoFit identyczny z d3589a9100, brak BACKLOG-S41.
 Dalej: `git add game/Assets/_Project/Tests/EditMode/B2206Tests.cs*` po napisaniu testów.
+B-2206 · Dodano osiem przypadków NUnit, uruchomienie przez odbiór fali D107.
+Dalej: `dotnet run --project artifacts/codex-g46-b2206-s25/proba` po przygotowaniu kopii.
