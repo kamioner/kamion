@@ -26,7 +26,7 @@ namespace Game.Gameplay
         // Delivery is due by deadline, including any service at the destination.
         public static (Status Outcome, long? Departure) Calculate(
             CargoFit.Feature? declared, IReadOnlyList<Stop> route,
-            long? finalDrive, long? deadline, long? deliveryService = 0)
+            long? finalDrive, long? deadline, long? deliveryService)
         {
             var fit = CargoFit.Check(CargoFit.Feature.Pallets, declared);
             if (fit.Status == CargoFit.Verdict.Unknown) return (Status.Unknown, null);
