@@ -8345,3 +8345,6 @@ B-3701 · 8 przypadków NUnit EditMode. Unity UNVERIFIED.
 Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g61-b3701-s25\proba --no-restore
 B-3701 · .NET 39/39, 5 ostrzeżeń CS8625, GIS 77/77. Raport artifacts/codex-g61-b3701-s25/WYNIKI.md. Unity UNVERIFIED.
 Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern "Game.Tests.B3701Tests"
+
+Podlasie 08 — queue.txt 21 → 52 (30 kafli i kontynuacja 09), later-tiles.txt 61 → 31. Zweryfikowano batch-08.txt.
+Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep5-s25\blocked.txt'
