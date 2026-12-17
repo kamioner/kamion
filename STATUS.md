@@ -8306,3 +8306,5 @@ tile-podlaskie-063-101-s25 – build_region offline exit 0, 48 węzłów/49 kraw
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-063-101-s25
 tile-podlaskie-063-101-s25 – check-route WN i NW exit 0 po 13 węzłów. Wybrano WN.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-063-101-s25
+tile-podlaskie-063-101-s25 – world 730.34 s, eksport 2473 m, brak kolizji, obejrzano trzy porównania.
+Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --help
