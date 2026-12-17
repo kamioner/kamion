@@ -8268,3 +8268,4 @@ tile-podlaskie-089-149-s25 – ADR 0740, pomiar OSM S–N i S–E. Dalej: pwsh s
 ## tile-podlaskie-103-148-s25 — kontrola wejść
 Karta 374, ADR 0760. CheckOnly exit 1, brak cache prep5. Data/raw lokalny, derived nadal junction, generated brak. Bez zapisu do danych. Następna komenda
 `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+Testy bazowe 77/77 w 136,46 s. OSM SHA zgodny. Następnie po odtworzeniu przypiętych plików: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-103-148 -CacheRoot C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-103-148-s25\artifacts\tile-podlaskie-103-148-s25\cache -CheckOnly
