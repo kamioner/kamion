@@ -8230,3 +8230,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' arti
 
 DK8 855,231 m w obu kierunkach, 8 przecięć grafu. Obejrzano tile.png i qa.png. Dodano 5 kamer i 5 punktów.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-095-134-s25
+
+check-route OK 5 węzłów. Pierwszy build przerwany przez brak tekstury w izolowanej kopii, uzupełniono art-source/world.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-095-134-s25
