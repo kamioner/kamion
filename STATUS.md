@@ -8201,3 +8201,5 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 
 B-3012 — model wyboru punktu, filtr CargoFit i suma long. Dane czasu od wywołującego.
 Dalej: Get-Content game/Assets/_Project/Gameplay/BikeRescueStop.cs
+B-3012 — 5 testów NUnit do odbioru D107, bez uruchamiania Unity.
+Dalej: New-Item -ItemType Directory -Force artifacts/codex-g54-b3012-s25/proba
