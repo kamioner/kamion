@@ -1,0 +1,19 @@
+null -> Unknown
+None -> Incompatible
+Pallets -> Compatible
+1 Unknown
+2 Incompatible
+3 Available A 5 15
+4 Available B 15 25
+5 NoSlot
+6 Available A 16 28
+7 Available Z 0 12
+8 Available Z 0 12
+9 InvalidInput
+10 InvalidInput
+11 InvalidInput
+12 InvalidInput
+13 InvalidInput
+14 NoSlot
+15 Available X 9223372036854775806 9223372036854775807
+PASS 10000 schedules + 15 fixed cases + 2 input order checks
