@@ -1,0 +1,7 @@
+null [] [X/Missing/] => Unknown
+None [] [X/Missing/] => Incompatible
+Pallets [A,B] [A/Accepted/,A/Refused/damage] => Compatible
+Pallets [A,B] [B/Missing/ ,A/Refused/] => Compatible
+Pallets [A,B,C] [C/Missing/lost,B/Refused/damage,A/Accepted/] => Compatible
+Pallets [] [X/Missing/] => Compatible
+Pallets [a,A,A] [A/Accepted/,A/Accepted/,a/99/,x/Accepted/] => Compatible
