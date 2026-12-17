@@ -8231,3 +8231,5 @@ Następnie: dotnet run --project artifacts/codex-g55-b3105-s25/proba
 
 B-3105 · 77/77 GIS, raport i logi gotowe. Lider: odbiór EditMode wg D107.
 Następnie: Get-Content artifacts/codex-g55-b3105-s25/WYNIKI.md
+
+B-3108 — Model scala otwarcia po CargoFit. Następnie `dotnet new console -o artifacts/codex-g55-b3108-s25/proba --no-restore`.
