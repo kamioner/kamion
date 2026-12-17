@@ -8321,3 +8321,5 @@ codex-podlasie-produkty14-s25 — usunięto podlaskie-087-142 po SHA i merge-bas
 Dalej: git worktree list
 codex-podlasie-produkty14-s25 — usunięto podlaskie-089-149 po SHA i merge-base
 Dalej: git worktree list
+codex-podlasie-produkty14-s25 — 26 manifestów zgodnych po usunięciu, lista 13 późniejszych scaleń
+Dalej: uv run --no-project python artifacts/codex-podlasie-produkty14-s25/third.py
