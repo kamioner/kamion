@@ -8234,3 +8234,6 @@ Następnie: Get-Content artifacts/codex-g55-b3105-s25/WYNIKI.md
 
 B-3109 · Model Wh i walidacja planu, kopie poza Assets.
 Następnie: dotnet build artifacts/codex-g55-b3109-s25/proba
+
+B-3109 · 17 prób .NET OK, odpowiedniki NUnit przygotowane. Unity UNVERIFIED.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
