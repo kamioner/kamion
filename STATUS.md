@@ -8319,3 +8319,7 @@ Następny krok: Get-Content artifacts/codex-g55-b3112-s25/run.log
 B-3112 Budżety 77/77. Raport lokalny gotowy. Unity UNVERIFIED do odbioru D107.
 Następny krok lidera: Get-Content artifacts/codex-g55-b3112-s25/WYNIKI.md -Encoding UTF8
 >>>>>>> codex-g55-b3112-s25
+
+## B-3813 · Powrót z wytłokami
+Model porównuje kwoty po odjęciu objazdu i wymaga zgodności Pallets. Przed zmianą brak modelu i testów.
+Następny krok — dotnet new console -o artifacts/codex-g62-b3813-s25/proba --no-restore
