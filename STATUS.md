@@ -8287,3 +8287,7 @@ B-3509 | GIS 77/77 PASS, kopie SHA256 zgodne, artifacts/codex-g59-b3509-s25/WYNI
 ## tile-podlaskie-097-129-s25
 Karta 406 potwierdzona, CheckOnly 1 – brak cache prep5.
 Następnie: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+
+## tile-podlaskie-097-129-s25
+WFS i 12 SHA zgodne, prywatny staging.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-097-129
