@@ -8300,3 +8300,5 @@ Trasa DK66 N-S, kontrola OSM 8 t/oś, orto i kamery.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-107-067-s25
 Świat 790 s, eksport 1030 punktów, testy 75 OK / 2 skip, heavy zwolniony.
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-107-067 --out artifacts/tile-podlaskie-107-067-s25/route_obstacles.json
+ADR 0813 i artifacts/tile-podlaskie-107-067-s25/WYNIKI.md. Oczekuje odbiór z kartą 422, S i Win64. Brak 6 zjazdów, próbka 0,173 m poza S.
+Po integracji: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-107-067,podlaskie-107-068 --json artifacts/tile-podlaskie-107-067-s25/n.json --md artifacts/tile-podlaskie-107-067-s25/n.md
