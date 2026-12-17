@@ -8348,3 +8348,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-059-089 -CacheRoot 'C:\
 
 Prywatny staging 15/15 SHA OK po odtworzeniu z manifestów. Fizyczna ścieżka Git C:/kamion-wt/tile-podlaskie-059-089-s25.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-059-089 --offline-index
+
+Region 26 węzłów, 18 krawędzi, 140 budynków. Z 114.71. Orto i NMT bez dziur. QA S61 E→S.
+Dalej po zajęciu heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-059-089 --check-route
