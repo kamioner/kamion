@@ -8241,3 +8241,6 @@ Następnie: Copy-Item game/Assets/_Project/Gameplay/LibraryBranchLoan.cs,game/As
 
 B-3302: Game.Tests.B3302Tests, 13 przypadków. Kopie źródeł w proba.
 Następnie: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g57-b3302-s25/proba --no-restore
+
+B-3302: .NET 10 Release 0 błędów i ostrzeżeń, 43/43 asercje, GIS 77/77. Unity UNVERIFIED (D107).
+Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
