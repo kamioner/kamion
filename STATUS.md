@@ -8269,3 +8269,7 @@ Następnie
 ## tile-podlaskie-094-138-s25 — Staging prywatny 12 SHA zgodnych
 Następnie 
     cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-094-138
+
+## tile-podlaskie-094-138-s25 — Teren offline i graf, ingest 1 accepted offline index, region 0
+Następnie 
+    cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-094-138 --check-route
