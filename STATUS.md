@@ -8279,3 +8279,6 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-pod
 
 tile-podlaskie-089-078-s25 — build_world exit 0 w 266 s. Eksport trasy w prywatnym stagingu.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-089-078
+
+tile-podlaskie-089-078-s25 — QA GIS 0 kolizji, 4 próbki poza bbox. High i Low po 64 GLB. Pytest 75 OK, 2 pominięte.
+Następny krok: Get-Content artifacts/tile-podlaskie-089-078-s25/surface.log
