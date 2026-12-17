@@ -8166,3 +8166,6 @@ B-2506 — 14/14 prób .NET, równoważny NUnit przygotowany, Unity UNVERIFIED.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-2506 — pytest 77/77, raport i logi w artifacts/codex-g49-b2506-s25/WYNIKI.md.
 Lider po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-2703 — GrainGrade sprawdza CargoFit, trzy progi w pb i zwraca przyczyny odrzuceń. BACKLOG-S46 nie znaleziono w docs.
+Następny krok: dotnet new console -o artifacts/codex-g51-b2703-s25/proba --no-restore
