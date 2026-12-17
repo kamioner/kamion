@@ -8238,3 +8238,6 @@ B-3108 — GIS 77/77, raport i logi w artifacts/codex-g55-b3108-s25. Unity UNVER
 
 B-3302: model planu dla jednego tytułu, pięć wyników, obliczenia bez sumowania zapasów. Baza e320837b86 bez modelu.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/LibraryBranchLoan.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g57-b3302-s25/proba
+
+B-3302: Game.Tests.B3302Tests, 13 przypadków. Kopie źródeł w proba.
+Następnie: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g57-b3302-s25/proba --no-restore
