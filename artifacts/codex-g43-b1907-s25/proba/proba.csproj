@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>9</LangVersion>
+  </PropertyGroup>
+  <Target Name="CopyGameplay" BeforeTargets="PrepareForBuild">
+    <Copy SourceFiles="../../../game/Assets/_Project/Gameplay/CargoFit.cs;../../../game/Assets/_Project/Gameplay/CrateHubMatch.cs" DestinationFolder="." />
+  </Target>
+</Project>
