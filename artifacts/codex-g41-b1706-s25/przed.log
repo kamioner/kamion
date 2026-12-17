@@ -1,0 +1,13 @@
+WORKING_VALUE | jedna komora, t=10 s | tolerancja=5 | 0.1 C
+null | A=-2 | CargoFit=Unknown
+null | A=-2 A=3 | CargoFit=Unknown
+null | B=3 A=-2 | CargoFit=Unknown
+null | z=4 b=-2 A=-2 Z=4 | CargoFit=Unknown
+None | A=-2 | CargoFit=Incompatible
+None | A=-2 A=3 | CargoFit=Incompatible
+None | B=3 A=-2 | CargoFit=Incompatible
+None | z=4 b=-2 A=-2 Z=4 | CargoFit=Incompatible
+Refrigeration | A=-2 | CargoFit=Compatible
+Refrigeration | A=-2 A=3 | CargoFit=Compatible
+Refrigeration | B=3 A=-2 | CargoFit=Compatible
+Refrigeration | z=4 b=-2 A=-2 Z=4 | CargoFit=Compatible

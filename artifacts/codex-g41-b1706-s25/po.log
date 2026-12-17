@@ -1,0 +1,14 @@
+WORKING_VALUE | jedna komora, t=10 s | tolerancja=5 | 0.1 C
+null | A=-2 | CargoFit=Unknown | Unknown
+null | A=-2 A=3 | CargoFit=Unknown | Unknown
+null | B=3 A=-2 | CargoFit=Unknown | Unknown
+null | z=4 b=-2 A=-2 Z=4 | CargoFit=Unknown | Unknown
+None | A=-2 | CargoFit=Incompatible | Incompatible
+None | A=-2 A=3 | CargoFit=Incompatible | Incompatible
+None | B=3 A=-2 | CargoFit=Incompatible | Incompatible
+None | z=4 b=-2 A=-2 Z=4 | CargoFit=Incompatible | Incompatible
+Refrigeration | A=-2 | CargoFit=Compatible | InsufficientSensors
+Refrigeration | A=-2 A=3 | CargoFit=Compatible | InvalidInput
+Refrigeration | B=3 A=-2 | CargoFit=Compatible | Measured | A/B spread=5 excess=0
+Refrigeration | z=4 b=-2 A=-2 Z=4 | CargoFit=Compatible | Measured | A/Z spread=6 excess=1
+PASS | wide=4294967295/2147483648 | equal | validation | order | immutable input
