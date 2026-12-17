@@ -8266,3 +8266,4 @@ Następny krok lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifa
 Karta 361, ADR 0747, 182c8836bd w HEAD. CheckOnly exit 1, brak cache prep5. Derived nadal junction, generated brak. Bez zapisu do obu.
 Dalej wykonaj Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 DetachDerived exit 1 przed zmianami. OSM SHA zgodny, DK16 S–N 2363,982 m, hgv=delivery w obie strony. ADR 0747 proponuje kontekst. Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+77 passed in 105.29s, SHA BDOT i obu LoD zgodne. Brak 10 rastrów. Następnie Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-097-141.json
