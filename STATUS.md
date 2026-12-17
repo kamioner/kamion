@@ -8268,3 +8268,6 @@ tile-podlaskie-089-149-s25 – ADR 0740, pomiar OSM S–N i S–E. Dalej: pwsh s
 ## tile-podlaskie-102-146-s25 — kontrola wejść
 Karta 371 zintegrowana. Cache prep5 niedostępny (CheckOnly 1), OSM SHA zgodne. Odtwarzam prywatną kopię z manifestów.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-102-146 -CacheRoot artifacts/tile-podlaskie-102-146-s25/cache -CheckOnly
+
+## tile-podlaskie-102-146-s25 — Staging prywatny 12/12 SHA, CheckOnly i DetachDerived OK, pin 2025
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-102-146 --offline-index
