@@ -8202,3 +8202,6 @@ Następnie `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-078-
 
 ## tile-podlaskie-078-086-s25 — build_world i eksport DK66
 Następnie `wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-078-086`
+
+## tile-podlaskie-078-086-s25 — QA GIS 75 passed 2 skipped, E OK, W oczekuje
+Następnie `git show --stat HEAD`
