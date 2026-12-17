@@ -8305,3 +8305,7 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 ### podlaskie-064-102
 build_region offline 56 węzłów 54 krawędzie 278 budynków
 Dalej: Get-Content Data/Regions/podlaskie-064-102/roads.graph.json -First 30
+
+### podlaskie-064-102
+8 połączeń w grafie, 12 kamer i punktów QA, trasa S61 W-E
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-064-102-s25
