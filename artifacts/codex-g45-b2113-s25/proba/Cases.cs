@@ -11,7 +11,7 @@ namespace Game.Tests.EditMode
     public sealed class B2113Tests
     {
         // WORKING_VALUE: midnight at minute 1440.
-        
+
         public void MidnightAndOrdinalOrder()
         {
             var ops = new[] {
@@ -40,7 +40,7 @@ namespace Game.Tests.EditMode
             }
         }
 
-        
+
         public void CargoGateAndIdleCrew()
         {
             var ops = new[] { new Op("x", "A", 0, 1, 1) };
@@ -53,7 +53,7 @@ namespace Game.Tests.EditMode
             Probe.Equal(S.Ready, Shift.Evaluate(F.Pallets, 0, Array.Empty<Op>()).State);
         }
 
-        
+
         public void RejectsInvalidAndOverflowWithoutPartialTotals()
         {
             var x = new Op("x", "A", 0, 1, long.MaxValue);
@@ -73,4 +73,3 @@ namespace Game.Tests.EditMode
         }
     }
 }
-

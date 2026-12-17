@@ -8142,3 +8142,5 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 B-2113: budżety 77 PASS, raport w artifacts/codex-g45-b2113-s25/WYNIKI.md. Unity UNVERIFIED.
 Dalej (lider przy odbiorze fali po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+B-2113: porządki w Cases.cs, ponownie 44 PASS.
+Kontrola: git diff --check HEAD~4 HEAD
