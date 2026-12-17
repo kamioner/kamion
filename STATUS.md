@@ -8133,3 +8133,6 @@ Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s2
 
 G43 · zweryfikowano task.md i dopisano 15 kart oraz triage44 do kolejki. Odbiór g39–41 UNVERIFIED, bez powtórnego zlecenia.
 Następnie: Get-ChildItem C:/Users/matma/Documents/Claude/kamion/artifacts/codex-odbior-g39-g41-s25
+
+G45 · S40 B-2101–2115. Audyt main b887c95397 i XML g39–41 potwierdza 36 kart. G42 i g43 kompletne, g44 brak.
+Następny krok: Get-Content docs/owner/BACKLOG-S40.md
