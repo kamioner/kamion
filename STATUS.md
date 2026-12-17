@@ -8221,3 +8221,6 @@ ADR 0684: BDOT10k 321 centroidów, 327 obrysów. Oczekuje na cache prep5 od lide
 
 podlaskie-066-103 Karta 315 obecna, CheckOnly exit 1, brak ASC w podanej lokalizacji.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-066-103 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
+
+podlaskie-066-103 Prywatny staging 12/12 SHA OK, S61 461,298 m.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-066-103 --offline-index
