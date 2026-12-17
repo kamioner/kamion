@@ -8146,3 +8146,7 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2101-s25/proba
 ## codex-game-triage46-s25 · S41
 Sprawdzono 75 kart na d3589a9100 i zaproponowano B-2201–2215. Odbiór g42–44 w toku.
 Dalej: git grep -n Ferry -- game/Assets/_Project
+
+## codex-game-triage46-s25 · kolejka
+Zlecono 15 kart S41 i triage47, sprawdzono 60 ścieżek. Raport w artifacts/codex-game-triage46-s25/WYNIKI.md.
+Dalej po odbiorze: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-odbior-g42-g44-s25/WYNIKI.md
