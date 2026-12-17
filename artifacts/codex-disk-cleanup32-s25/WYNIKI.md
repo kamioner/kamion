@@ -86,3 +86,40 @@
 - 2675239364 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-odbior-g48-g50-s25
 - 1495201635 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-odbior-g42-g44-s25
 - 1456386083 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-odbior-g39-g41-s25
+## Kolejne usunięte worktree
+- D:\kamion-wt\codex-g52-b2814-s25 — 5783956957 B
+- D:\kamion-wt\codex-g53-b2902-s25 — 5784031757 B
+- D:\kamion-wt\codex-g53-b2904-s25 — 5784036066 B
+- D:\kamion-wt\codex-g53-b2906-s25 — 5784026387 B
+- D:\kamion-wt\codex-g53-b2910-s25 — 5784038067 B
+- D:\kamion-wt\codex-g53-b2912-s25 — 5784032321 B
+- D:\kamion-wt\codex-g53-b2908-s25 — 5784022518 B
+- D:\kamion-wt\codex-game-triage53-s25 — 5779164293 B
+- D:\kamion-wt\codex-game-triage54-s25 — 5779231991 B
+- D:\kamion-wt\codex-g53-b2914-s25 — 5783704340 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-game-triage51-s25 — 5778911749 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-game-triage52-s25 — 5779074033 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25 — 55935847423 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g52-b2801-s25 — 5783805308 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-produkty11-s25 — 5779044681 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g51-b2713-s25 — 5783796603 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g51-b2714-s25 — 5783797419 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g51-b2711-s25 — 5783816701 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g51-b2712-s25 — 5783808903 B
+- E:\kamion-wt\codex-g52-b2812-s25 — 5783961829 B
+- E:\kamion-wt\codex-g53-b2909-s25 — 5784031477 B
+- E:\kamion-wt\codex-g53-b2907-s25 — 5784044510 B
+- E:\kamion-wt\codex-g53-b2905-s25 — 5784025361 B
+- E:\kamion-wt\codex-g53-b2903-s25 — 5784031522 B
+- E:\kamion-wt\codex-g52-b2815-s25 — 5783955589 B
+- E:\kamion-wt\codex-g52-b2813-s25 — 5783956371 B
+- E:\kamion-wt\codex-g52-b2811-s25 — 5783959316 B
+- E:\kamion-wt\codex-g52-b2805-s25 — 5783895591 B
+- E:\kamion-wt\codex-g52-b2809-s25 — 5783961031 B
+- E:\kamion-wt\codex-g52-b2808-s25 — 5783953920 B
+- E:\kamion-wt\codex-g52-b2807-s25 — 5783624339 B
+- E:\kamion-wt\codex-g52-b2806-s25 — 5783948460 B
+- E:\kamion-wt\codex-g52-b2804-s25 — 5783838789 B
+- E:\kamion-wt\codex-g53-b2913-s25 — 5784043213 B
+- E:\kamion-wt\codex-g52-b2810-s25 — 5783950813 B
+- E:\kamion-wt\codex-g53-b2915-s25 — 5784032920 B
