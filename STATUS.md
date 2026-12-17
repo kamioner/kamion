@@ -8221,3 +8221,6 @@ ADR 0684: BDOT10k 321 centroidów, 327 obrysów. Oczekuje na cache prep5 od lide
 
 podlaskie-065-103 — Karta 314 w rejestrze, CheckOnly 1, brak cache prep5. Odtworzenie z manifestów w artifacts.
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-065-103 -CacheRoot artifacts/tile-podlaskie-065-103-s25/cache -CheckOnly
+
+podlaskie-065-103 — OSM SHA zgodny, S61 S i E po 2 przecięcia, DK63 N 1, W 0 dla obu ref.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-065-103-s25/cross.py
