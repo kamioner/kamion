@@ -8222,3 +8222,7 @@ ADR 0684: BDOT10k 321 centroidów, 327 obrysów. Oczekuje na cache prep5 od lide
 ### tile-podlaskie-096-130-s25 — kontrola wejść
 Karta 311 obecna, HEAD 2810040842 zawiera prep5. CheckOnly exit 1, brak cache prep5. OSM SHA zgodne. Derived nadal junction, brak generated.
 Dalej po odtworzeniu kopii wg SHA: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-096-130 -CacheRoot artifacts/tile-podlaskie-096-130-s25/cache -CheckOnly
+
+### tile-podlaskie-096-130-s25 — staging i OSM
+Prywatny cache z URL indeksu i lokalnych kopii. CheckOnly i DetachDerived exit 0 po użyciu fizycznej ścieżki D, 12 SHA zgodnych. DK8 2125,833 m N–S.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-096-130 --offline-index --output-root artifacts/tile-podlaskie-096-130-s25/private
