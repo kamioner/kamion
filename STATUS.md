@@ -8237,3 +8237,5 @@ B-3108 — 20/20 asercji .NET, trzy testy EditMode do odbioru. Następnie `cmd /
 B-3108 — GIS 77/77, raport i logi w artifacts/codex-g55-b3108-s25. Unity UNVERIFIED (D107). Lider przed odbiorem EditMode B3108Tests: `dotnet run --project artifacts/codex-g55-b3108-s25/proba`.
 
 B-3303 | Sprawdzono D102–107, S52 i CargoFit. Następnie utworzyć model w pliku z polecenia New-Item game/Assets/_Project/Gameplay/LibrarySeriesKit.cs
+B-3303 | Model gotowy. Ilości long, brak tomu daje 0, reszty ordinal.
+Dalej New-Item game/Assets/_Project/Tests/EditMode/B3303Tests.cs
