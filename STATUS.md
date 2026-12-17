@@ -8219,3 +8219,6 @@ Następny krok — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wg
 
 podlaskie-067-093 — build_region 72 węzły, 81 krawędzi, 296 budynków
 Następny krok — Get-Content Data/Regions/podlaskie-067-093/roads.graph.json
+
+podlaskie-067-093 — DK63 E do N, trzy kamery i punkty QA
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-093-s25
