@@ -1,0 +1,30 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM 39035558, QA WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dk16_s",
+      "pos_en": [
+        534.285,
+        -1017.387
+      ],
+      "heading_deg": 34.23,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK16 s"
+    },
+    {
+      "id": "dk16_e",
+      "pos_en": [
+        1017.599,
+        -422.799
+      ],
+      "heading_deg": 233.14,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK16 e"
+    }
+  ]
+}
