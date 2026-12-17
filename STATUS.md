@@ -8205,3 +8205,5 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 Testy budżetowe 77/77 w 172,79 s, exit 0. Brak lokalnych 7 plików GUGiK.
 Następnie: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+ADR 0677. OSM SHA zgodne, DK66 2587,745 m S–W, nacisk 8 t/oś wg OSM, odbiór oczekuje na cache prep5 i graf.
+Po przywróceniu danych: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-106-073 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
