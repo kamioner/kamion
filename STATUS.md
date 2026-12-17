@@ -8287,3 +8287,7 @@ B-3509 | GIS 77/77 PASS, kopie SHA256 zgodne, artifacts/codex-g59-b3509-s25/WYNI
 ## tile-podlaskie-097-131-s25
 Rejestr 414 ADR 0800, CheckOnly rc=1, derived junction.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-097-131 -CacheRoot C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache -DetachDerived
+
+## tile-podlaskie-097-131-s25
+SHA zgodne dla OSM, BDOT i obu LoD. Brak cache prep5 i 8 rastrów lokalnych.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-131-s25/audit.py
