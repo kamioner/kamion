@@ -8264,3 +8264,6 @@ Następny krok lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifa
 tile-podlaskie-089-149-s25 – wpis 354 potwierdzony, brak cache prep5, CheckOnly exit 1. SHA OSM OK. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 tile-podlaskie-089-149-s25 – 77 testów OK, 137,49 s. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-089-149-s25/audit.py'
 tile-podlaskie-089-149-s25 – ADR 0740, pomiar OSM S–N i S–E. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-089-149 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
+
+B-3401 | 3d0dd2d57f — sprawdzono D102–107, S53 i CargoFit. Brak modelu i testów.
+Dalej po dodaniu modelu `git diff --cached --check`.
