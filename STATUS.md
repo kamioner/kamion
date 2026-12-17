@@ -8094,3 +8094,5 @@ Dalej: cmd /c ..\..\..\scripts\cli-jobs\wgpy.cmd ..\..\..\artifacts\codex-podlas
 [codex-podlasie-odbior3-s25] 77 testów budżetowych PASS, tests.log. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd ../../../artifacts/codex-podlasie-odbior3-s25/stats.py
 
 [codex-podlasie-odbior3-s25] 169 VQA OK, 231 FAIL ResolveClosures 0,40 m, 6135 punktów BDOT. Dalej: pwsh ../../../artifacts/codex-podlasie-odbior3-s25/resume.ps1
+
+[codex-podlasie-odbior3-s25] DO POPRAWY. 11 PASS, 9 otwartych. 4 FAIL na 211 szwach, 77 testów PASS, 384 PNG. 231 konflikt zamknięć, na 193 zabrakło miejsca. Raport ../../../artifacts/codex-podlasie-odbior3-s25/WYNIKI.md. Po zwolnieniu miejsca: pwsh ../../../artifacts/codex-podlasie-odbior3-s25/resume.ps1
