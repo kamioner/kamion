@@ -8260,3 +8260,6 @@ Trasa E–N i punkty QA. Następnie pod slotem heavy: cmd /c C:\Users\matma\Docu
 
 ### 0720 WIP 6
 Check-route, world i export exit 0. 699 punktów. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-060-110
+
+### 0720 WIP 7
+Audyt PBF E/N i GLB, 0 kolizji, 3 próbki za szwami. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
