@@ -8222,3 +8222,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 tile-podlaskie-063-096-s25 Eksport 2199 m po dodaniu description, 0 kolizji, alarm S 0.39 m
 Następnie: Get-Content artifacts/tile-podlaskie-063-096-s25/edges.log
+
+tile-podlaskie-063-096-s25 QA GIS exit 0, obie jezdnie ciągłe w polu, 64+64 GLB
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-063-096-s25/metrics.py
