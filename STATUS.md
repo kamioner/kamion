@@ -8239,3 +8239,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-09
 
 Prywatny build_world 490,57 s, 64+64 GLB, export 428 pkt. Brak kolizji, 1 próbka bez nawierzchni.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' artifacts/tile-podlaskie-095-134-s25/verify.py
+
+ADR 0692. SHA 192/192, brak podłoża próbki 0 poza W, DK8 wchodzi na 097-131 i 097-129. Odbiór 305 i Win64 otwarty.
+Dalej: Get-Content artifacts/tile-podlaskie-095-134-s25/WYNIKI.md
