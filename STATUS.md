@@ -8261,3 +8261,7 @@ Następny krok: Get-Content artifacts/codex-game-triage58-s25/jobs.txt
 
 G58 · 15/15 task.md zgodnych z kartami, odczyt kolejki potwierdził 15 wpisów. Realizacja UNVERIFIED.
 Następny krok lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage58-s25/WYNIKI.md -Encoding utf8
+
+### tile-podlaskie-098-142-s25
+Karta 363 obecna, prep5 CheckOnly exit 1, brak katalogu cache. Nie odłączono derived.
+Następnie: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
