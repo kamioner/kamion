@@ -8248,3 +8248,4 @@ ADR 0726 | karta 340, prep5 CheckOnly exit 1. SHA zgodne 4/11. Następnie pwsh s
 0726 | build_region exit 0, 62 węzły, 64 krawędzie, 342 budynki. Następnie Get-Content Data/Regions/podlaskie-088-140/roads.graph.json
 0726 | Trasa S-W i W-S exit 0. Kamery i punkty kontrolne. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-088-140-s25
 0726 | build_world 619,23 s i export 758 punktów, exit 0. Następnie cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-088-140 --out C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-088-140-s25/route_obstacles.json
+0726 | GIS 75 pass, 2 skip. DK8 bez kolizji, W jedna para podejrzana. Następnie cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q -rs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
