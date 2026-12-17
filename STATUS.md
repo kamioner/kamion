@@ -8201,3 +8201,6 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 
 D107 codex-odbior-g51-g53-s25 • d1fe9f5840 • 180/288 ścieżek, 45/72 komplety, main d5b9d5e7ae również 45.
 Następnie pwsh artifacts/codex-odbior-g51-g53-s25/run-qa.ps1
+
+D107 Compile • Win64 4d054cbe36114cd7e68a7678a3cab2dd259c6b8c exit 0 • artifacts/codex-odbior-g51-g53-s25/Compile.log
+Następnie: pwsh artifacts/codex-odbior-g51-g53-s25/run-qa.ps1 przed-clear
