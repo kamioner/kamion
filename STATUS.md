@@ -8299,3 +8299,7 @@ Zarezerwowano B-3701–3715 i opisano modele pralni. Dalej sprawdź komplet pozy
 Przygotowano karty i task.md. Dalej sprawdź ścieżki przed zleceniem — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-game-triage61-s25/sciezki.txt' | Group-Object | Where-Object Count -gt 1
 Zlecono 15 kart, potwierdzono pojedyncze wpisy i 60 rozłącznych ścieżek. Lider po wykonaniu sprawdzi wyniki — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts/codex-g61-b37*-s25/cli.status'
 Usunięto pusty wiersz na końcu S56. Kontrola — git diff --check a7e8a8be90 HEAD
+
+### podlaskie-062-100 • ADR 0846
+Karta 460 obecna. CheckOnly exit 1, brak cache z cache-path.txt. derived nadal wskazuje wspólne dane, generated brak. Bez zapisu.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
