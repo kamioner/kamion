@@ -8323,3 +8323,4 @@ Następny krok lidera: Get-Content artifacts/codex-g55-b3112-s25/WYNIKI.md -Enco
 ## B-3814
 - Sprawdzono S57, D102–107 i CargoFit. Brak modelu i testów na wejściu. SDK 10.0.404.
 - Następnie po dodaniu modelu: `git diff --cached --check`
+- Model klasyfikuje pary ordinal, zachowuje wszystkie powtórki. Następnie: `Get-Content game/Assets/_Project/Gameplay/OrchardPressReturns.cs` i przygotowanie testów.
