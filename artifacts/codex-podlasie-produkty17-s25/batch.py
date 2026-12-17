@@ -70,7 +70,7 @@ def process(w,k,sha):
  print(row,flush=True)
  with open(d/'removed.csv','a',newline='') as h:csv.writer(h).writerow(row)
  shutil.copyfile(d/'removed.csv',out/'removed.csv')
-rows=[r[:3] for r in csv.reader(open(d/'scan.csv')) if r[3]=='ready']
+rows=[r[:3] for r in csv.reader(open(d/sys.argv[2])) if r[3]=='ready']
 for r in rows[int(sys.argv[1]):int(sys.argv[1])+10]:
  try:process(*r)
  except Exception as e:
@@ -79,5 +79,6 @@ for r in rows[int(sys.argv[1]):int(sys.argv[1])+10]:
   with open(d/'errors.log','a') as h:h.write(str(r)+repr(e)+'\n')
 print(space())
 with open(d/'space.csv','a',newline='') as h:csv.writer(h).writerow([sys.argv[1],*space()])
+
 
 

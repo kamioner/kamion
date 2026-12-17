@@ -8315,3 +8315,5 @@ produkty17 partia 5 – po SHA usunięto łącznie 45 worktree. Stan C,D,E w baj
 produkty17 partia 6 – po SHA usunięto łącznie 45 worktree. Stan C,D,E w bajtach 0,321937584128,167488782336,190539091968. Dalej: uv run --no-project python artifacts/codex-podlasie-produkty17-s25/check.py
 
 produkty17 partia 7 – po SHA usunięto łącznie 55 worktree. Stan C,D,E w bajtach 0,374936227840,166420123648,177482264576. Dalej: uv run --no-project python artifacts/codex-podlasie-produkty17-s25/check.py
+
+produkty17 partia 8 – po SHA usunięto łącznie 57 worktree. Stan C,D,E w bajtach 0,388446613504,168222547968,173737373696. Dalej: uv run --no-project python artifacts/codex-podlasie-produkty17-s25/check.py
