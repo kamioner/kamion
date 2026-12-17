@@ -8212,3 +8212,5 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 [podlaskie-063-099] export OK 352 m. Dalej: $rid='podlaskie-063-099'; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 
 [podlaskie-063-099] 75 passed 2 skipped, przeszkody 0. Dalej: $rid='podlaskie-063-099'; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-063-099
+
+[podlaskie-063-099] OSM i orto sprawdzone, N jedna para ResolveClosures. Dalej: $rid='podlaskie-063-099'; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-063-099,podlaskie-064-099,podlaskie-065-099
