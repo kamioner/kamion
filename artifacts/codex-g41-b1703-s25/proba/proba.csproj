@@ -7,7 +7,7 @@
     <SourceDir>../../../game/Assets/_Project/Gameplay</SourceDir>
   </PropertyGroup>
   <ItemGroup>
-    <Actual Include="$(SourceDir)/CargoFit.cs" />
+    <Actual Include="$(SourceDir)/CargoFit.cs" /><Actual Include="$(SourceDir)/ChillCompartmentMatch.cs" />
   </ItemGroup>
   <Target Name="CopyActual" BeforeTargets="CoreCompile">
     <Copy SourceFiles="@(Actual)" DestinationFolder="$(IntermediateOutputPath)" />

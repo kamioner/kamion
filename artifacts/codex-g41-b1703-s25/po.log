@@ -1,0 +1,18 @@
+WORKING_VALUE A=(20,5kg) B=(60,5kg) lots=(5kg,[20,60]),(5kg,[20,20])
+null => Unknown
+None => Incompatible
+Refrigeration => Compatible
+Unknown nodes=0 []
+Incompatible nodes=0 []
+Matched nodes=4 [B,A]
+LimitReached nodes=3 []
+LimitReached nodes=0 []
+NoSolution nodes=2 []
+InvalidInput nodes=0 []
+InvalidInput nodes=0 []
+InvalidInput nodes=0 []
+InvalidInput nodes=0 []
+NoSolution nodes=1 []
+Matched nodes=3 [A,B]
+NoSolution nodes=5 []
+PASS
