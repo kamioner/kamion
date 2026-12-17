@@ -8285,3 +8285,6 @@ B-3509 | 7 przypadków EditMode, 31/31 asercji offline PASS. Dalej: cmd /c C:\Us
 B-3509 | GIS 77/77 PASS, kopie SHA256 zgodne, artifacts/codex-g59-b3509-s25/WYNIKI.md. Unity UNVERIFIED. Lider po zajęciu slotu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
  tile-podlaskie-073-088-s25 — coverage 408, CheckOnly exit 1, brak cache prep5, derived nadal współdzielony. Nastepny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
 tile-podlaskie-073-088-s25 — 77 passed w 190,49 s, tests.log. Następnie Get-Content tools/worldgen/gugik_index.py
+
+tile-podlaskie-073-088-s25 — WFS i 12 SHA zgodne, staging prywatny exit 0
+Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-073-088 --offline-index`
