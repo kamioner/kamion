@@ -8264,3 +8264,6 @@ Następny krok lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifa
 
 359 · coverage 0745, SHA OSM OK. Brak katalogu prep5, CheckOnly exit 1. Odtworzenie prywatnej kopii z przypiętych plików indeksu GUGiK.
 Następnie pwsh scripts/stage-podlasie.ps1 -Region podlaskie-096-140 -CacheRoot C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-096-140-s25/artifacts/tile-podlaskie-096-140-s25/cache -CheckOnly
+
+359 · 13/13 SHA OK, CheckOnly i DetachDerived exit 0 w rzeczywistej ścieżce E: tej gałęzi.
+Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-096-140 --offline-index
