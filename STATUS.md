@@ -8272,3 +8272,6 @@ Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaski
 
 tile-podlaskie-087-145-s25 — Świat i eksport S61 2294 m, 1148 punktów
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-087-145
+
+tile-podlaskie-087-145-s25 — QA GIS 0 kolizji, próbka 1147 poza W o 0,911 m
+Następnie Get-Content artifacts/tile-podlaskie-087-145-s25/locate.log
