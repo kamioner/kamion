@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>9</LangVersion>
+    <UseSharedCompilation>false</UseSharedCompilation>
+  </PropertyGroup>
+  <ItemGroup>
+    <SourceFile Include="../../../game/Assets/_Project/Gameplay/CargoFit.cs" />
+    <SourceFile Include="../../../game/Assets/_Project/Gameplay/BulkLoaderQueue.cs" />
+  </ItemGroup>
+  <Target Name="CopySources" BeforeTargets="CoreCompile">
+    <Copy SourceFiles="@(SourceFile)" DestinationFolder="$(IntermediateOutputPath)">
+      <Output TaskParameter="CopiedFiles" ItemName="Compile" />
+    </Copy>
+  </Target>
+</Project>
