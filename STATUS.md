@@ -8185,3 +8185,5 @@ Lider po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps1 -Platform Edit
 ## B-2903
 Sprawdzono D102–107 i CargoFit. BACKLOG-S48 niedostępny w worktree. SDK 10.0.404.
 Dalej: git diff --check
+Model ExhibitDoor dodany. Obliczenia w long, dwa ustawienia, kolejność ordinal.
+Dalej: dotnet run --project artifacts/codex-g53-b2903-s25/proba
