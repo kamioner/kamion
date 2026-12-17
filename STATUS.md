@@ -8282,3 +8282,6 @@ Dalej dla lidera po integracji fali w slocie heavy: pwsh scripts/test.ps1 -Platf
 
 B-3608 | Model kontroli bębnów, kroki od 1, różnica Int64, remis ordinal. Unity UNVERIFIED.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/CableReelMeterAudit.cs artifacts/codex-g60-b3608-s25/proba
+
+B-3608 | 8 przypadków NUnit EditMode, kopie źródeł w proba. Unity UNVERIFIED.
+Dalej: dotnet run --project artifacts/codex-g60-b3608-s25/proba
