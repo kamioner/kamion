@@ -8267,3 +8267,15 @@ tile-podlaskie-089-149-s25 – ADR 0740, pomiar OSM S–N i S–E. Dalej: pwsh s
 tile-podlaskie-099-144-s25 — coverage 366, CheckOnly exit 1, brak cache prep5. Dalej & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 tile-podlaskie-099-144-s25 — 77 testów OK w 115,30 s. Dalej & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/tile-podlaskie-099-144-s25/audit.py
 tile-podlaskie-099-144-s25 — ADR 0752, DK16 S–E, hgv=delivery, decyzja kontekstowa oczekuje. Dalej pwsh scripts/stage-podlasie.ps1 -Region podlaskie-099-144 -CacheRoot 'C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
+
+B-3402 | c7adb10cc0: brak modelu i testów. Sprawdzono D102–107, S53 i CargoFit. SDK 10.0.404.
+Dalej: dotnet new console -o artifacts/codex-g58-b3402-s25/proba --no-restore
+
+B-3402 | GritCoverage + meta. Kopia z CargoFit w SDK Release: 0 błędów, 0 ostrzeżeń.
+Dalej: dotnet run --project artifacts/codex-g58-b3402-s25/proba -c Release
+
+B-3402 | 19 przypadków, 78 asercji offline PASS. NUnit przygotowany, Unity UNVERIFIED. Oba GUID unikalne.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-3402 | 77/77 GIS PASS, kopie SHA256 zgodne, WYNIKI.md i logi w artifacts/codex-g58-b3402-s25. Unity UNVERIFIED.
+Dalej dla lidera po integracji fali w slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
