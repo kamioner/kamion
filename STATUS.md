@@ -8348,3 +8348,4 @@ Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pa
 
 Podlasie 08 — queue.txt 21 → 52 (30 kafli i kontynuacja 09), later-tiles.txt 61 → 31. Zweryfikowano batch-08.txt.
 Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep5-s25\blocked.txt'
+0888 podlaskie-105-151 — coverage 502, brak cache prep5. Dalej: Get-Content Data/SourceManifests/wave-*podlaskie-105-151*.json
