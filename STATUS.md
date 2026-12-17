@@ -8151,3 +8151,7 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-2115 — 77/77 pytest, 29/29 SDK, raport WYNIKI.md. Unity UNVERIFIED (D107).
 Następnie (lider): dotnet run --project artifacts/codex-g45-b2115-s25/proba
+
+### B-2405
+RailGate liczy termin i margines dla jednej naczepy. Brak terminu od epoki daje NoSolution.
+Następny krok: Get-Content game/Assets/_Project/Gameplay/RailGate.cs
