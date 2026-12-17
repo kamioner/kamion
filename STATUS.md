@@ -8214,3 +8214,7 @@ Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 ## podlaskie-077-087 / ADR 0663
 Budżety 75 passed 2 skipped
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-077-087 --out 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-077-087-s25/detail.json'
+
+## podlaskie-077-087 / ADR 0663
+Orto i szwy OSM zweryfikowane, player oczekuje
+Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-077-087,podlaskie-076-087 --json 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-077-087-s25/seam-W.json' --md 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-077-087-s25/seam-W.md'
