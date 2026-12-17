@@ -8226,3 +8226,5 @@ Następny krok dla lidera to podgląd partii poleceniem `Get-Content "C:\Users\m
 ## B-3103
 Model i CargoFit skompilowane offline, 0 błędów i ostrzeżeń.
 Następnie po dodaniu prób: dotnet run --project artifacts/codex-g55-b3103-s25/proba
+B-3103 — 20 prób .NET i kontrola niemutowania przeszły. Dodano NUnit bez uruchomienia.
+Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
