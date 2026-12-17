@@ -8170,3 +8170,5 @@ B-2511 — model QuarryIntake, grupowanie dostaw i kontrola pojemności. BACKLOG
 Następnie: Get-Content game/Assets/_Project/Gameplay/QuarryIntake.cs
 B-2511 — 6 testów NUnit EditMode, wykonanie odłożone zgodnie z D107.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/QuarryIntake.cs (New-Item -ItemType Directory artifacts/codex-g49-b2511-s25/proba -Force)
+B-2511 — .NET SDK 10.0.404, 26/26 asercji, 55 kg wolne.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
