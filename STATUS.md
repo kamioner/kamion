@@ -8291,3 +8291,6 @@ ADR 0787 — 77 testów OK, BDOT 226 centroidów, 232 obrysy. Brak cache prep5. 
 
 tile-podlaskie-071-084-s25 | Karta 424, ADR 0810 wolny, pin 2025, PRG 2014 i 1416. CheckOnly exit 1, brak ścieżki prep5, derived junction. Odtworzenie prywatnej kopii z manifestów.
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-084 -CacheRoot artifacts/tile-podlaskie-071-084-s25/cache -CheckOnly
+
+tile-podlaskie-071-084-s25 | 15 SHA zgodnych, staging exit 0 na fizycznej ścieżce D, prywatny derived
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-071-084
