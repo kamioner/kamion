@@ -8261,3 +8261,6 @@ Następny krok: Get-Content artifacts/codex-game-triage58-s25/jobs.txt
 
 G58 · 15/15 task.md zgodnych z kartami, odczyt kolejki potwierdził 15 wpisów. Realizacja UNVERIFIED.
 Następny krok lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage58-s25/WYNIKI.md -Encoding utf8
+
+359 · coverage 0745, SHA OSM OK. Brak katalogu prep5, CheckOnly exit 1. Odtworzenie prywatnej kopii z przypiętych plików indeksu GUGiK.
+Następnie pwsh scripts/stage-podlasie.ps1 -Region podlaskie-096-140 -CacheRoot C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-096-140-s25/artifacts/tile-podlaskie-096-140-s25/cache -CheckOnly
