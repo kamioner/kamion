@@ -8254,3 +8254,6 @@ WFS 8/8, prywatny cache z manifestów 12/12 SHA. CheckOnly i DetachDerived exit 
 
 ### 0720 WIP 4
 Offline build_region exit 0, 9 węzłów, 7 krawędzi, 11 budynków, NMT bez luk. Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-060-110-s25
+
+### 0720 WIP 5
+Trasa E–N i punkty QA. Następnie pod slotem heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-060-110 --check-route
