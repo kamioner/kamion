@@ -8282,3 +8282,6 @@ Dalej dla lidera po integracji fali w slocie heavy: pwsh scripts/test.ps1 -Platf
 
 ## tile-podlaskie-084-081-s25 — Karta 386, brak cache prep5 (CheckOnly exit 1), derived nadal wspólny
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-084-081 -CacheRoot artifacts/tile-podlaskie-084-081-s25/cache -CheckOnly
+
+## tile-podlaskie-084-081-s25 — Prywatny staging z manifestów, 13 SHA zgodnych
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-084-081 --offline-index
