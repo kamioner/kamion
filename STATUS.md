@@ -8242,3 +8242,7 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m p
 ### tile-podlaskie-067-105-s25 — testy budżetowe
 75 passed, 2 skipped. Heavy zwolniony. Dwa zgłoszenia poza trasą.
 Dalej: Get-Content Data/Regions/podlaskie-067-105/generated/road_consistency_qa.json
+
+### tile-podlaskie-067-105-s25 — ADR 0704 i dowody
+4 zgodne przecięcia OSM, obejrzane 3 PNG GIS. Odbiór szwów 3D i playera oczekuje. Po integracji 317 przez lidera:
+& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/seams.py --tiles 'podlaskie-067-105,podlaskie-066-105' --json 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-067-105-s25/seam-W.json' --md 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-067-105-s25/seam-W.md'
