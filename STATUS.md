@@ -8188,3 +8188,6 @@ Następnie: pwsh artifacts/codex-odbior-g48-g50-s25/run-qa.ps1 PlayMode
 
 D107 PlayMode • Win64 303532630afdccc271a0d2f499512ed7155a14d7 exit 2 • artifacts/codex-odbior-g48-g50-s25/PlayMode.log
 Następnie: pwsh artifacts/codex-odbior-g48-g50-s25/run-qa.ps1 po-clear
+
+D107 po-clear • Win64 1a8077c4bb151115e95ef24e3fda42b1a0afedbb exit 0 • artifacts/codex-odbior-g48-g50-s25/po-clear.log
+Następnie: pwsh artifacts/codex-odbior-g48-g50-s25/run-qa.ps1 po-overcast
