@@ -8201,3 +8201,4 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 292 ADR 0678. Rejestr OK, prep5 CheckOnly exit 1, brak cache. OSM SHA OK. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-105-073 -CacheRoot <odtworzony-cache> -CheckOnly
 292 ADR 0678 Prywatny staging 12 SHA OK z manifestów. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-105-073
 292 ADR 0678 Ingest exit 1 accepted offline index. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-105-073 --offline-index
+292 ADR 0678 build_region OK. Dalej: Get-Content Data/Regions/podlaskie-105-073/roads.graph.json
