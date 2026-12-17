@@ -8344,3 +8344,4 @@ Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pa
 Karta 480, prep5 CheckOnly exit 1, brak cache. derived pozostaje wspólny, brak zapisu. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
 Testy 0866: 77 passed w 147,30 s, tests.log. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-060-089 -CacheRoot artifacts/tile-podlaskie-060-089-s25/cache -CheckOnly
 0866: prywatny cache z manifestów, 16 SHA, staging exit 0 w zarejestrowanym katalogu. Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-060-089 --offline-index
+0866: build_region exit 0, graf 51/51, 80 budynków, Z 112,22. Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-060-089-s25/audit.py
