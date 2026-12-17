@@ -8051,3 +8051,6 @@ Następnie: pwsh artifacts/codex-podlasie-popraw3-s25/camera.ps1 -Low
 
 Po ponownym imporcie s0074 cofnięta po pasie o 32,01 m, High clear i overcast obejrzane. 098-115 zgodne SHA, brak wschodniego sąsiada. Slot zwolniony.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-podlasie-popraw3-s25/archive.py
+
+Po regeneracji 178 szwów, 928 dróg, 0 FAIL, 1 UWAGA. 24/24 komplety, 1356 PNG, 79/79 testów. Produkty F:/kamion-archiwum/produkty-podlasie/codex-podlasie-popraw3-s25. Brak testu jazdy i sąsiada 099-115.
+Następnie lider: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-popraw3-s25/WYNIKI.md'
