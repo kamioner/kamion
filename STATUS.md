@@ -8291,3 +8291,7 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-097-131 -CacheRoot C:\U
 ## tile-podlaskie-097-131-s25
 SHA zgodne dla OSM, BDOT i obu LoD. Brak cache prep5 i 8 rastrów lokalnych.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-131-s25/audit.py
+
+## tile-podlaskie-097-131-s25
+OSM 261108 DK8 344.49 m, service 415.76 m, unclassified 142.27 m. Dowód osm.log.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-131-s25/osm.log -Head 1
