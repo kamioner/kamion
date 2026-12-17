@@ -8299,3 +8299,5 @@ tile-podlaskie-094-069-s25 — 7 przecięć, 12 punktów QA, 7 kamer. OSM 4329,0
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-094-069-s25 (w kolejce)
 tile-podlaskie-094-069-s25 — --check-route W–E oraz E–W exit 0, po 7 węzłów.
 Następnie po zajęciu heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-094-069 --context --refresh-restrictions
+tile-podlaskie-094-069-s25 — build_world i eksport 0, po 64 GLB High/Low. Testy 75 OK, 2 pominięte. Próbka poza E, lane_blind_end poza trasą.
+Następnie: Get-FileHash Data/Regions/podlaskie-094-069/generated/world_manifest.json
