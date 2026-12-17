@@ -8154,3 +8154,5 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2115-s25/proba
 
 B-2312 — D102–107 i S42 sprawdzone. CargoFit identyczny z d3589a9100. SDK 10.0.404.
 Następnie po dodaniu modelu: git add game/Assets/_Project/Gameplay/PickupDelay.cs game/Assets/_Project/Gameplay/PickupDelay.cs.meta
+B-2312 — model liczy dwa przejazdy, odróżnia brak danych, niezgodność, błędy zakresu i przepełnienie.
+Następnie po przygotowaniu prób: dotnet run --project artifacts/codex-g47-b2312-s25/proba
