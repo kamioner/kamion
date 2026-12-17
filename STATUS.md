@@ -8335,3 +8335,7 @@ Następny krok: Import-Csv 'C:\Users\matma\Documents\Claude\kamion\artifacts\til
 ### tile-podlaskie-062-093-s25 — budżety
 77 passed w 133,10 s. SHA zgodne dla 4/12 plików, brak 8 rastrów.
 Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-062-093-s25/osm.py' 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-062-093-s25/osm.json'
+
+### tile-podlaskie-062-093-s25 — ADR 0855 i raport
+OSM S61 W↔N, DW677 E↔S. Odbiór czeka na cache prep5. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-062-093-s25/WYNIKI.md
+Następny krok po przywróceniu cache: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-062-093 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
