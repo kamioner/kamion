@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <Target Name="CopyGameplay" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <Gameplay Include="../../../game/Assets/_Project/Gameplay/TruckBayFit.cs" />
+      <Gameplay Include="../../../game/Assets/_Project/Gameplay/BayClosureImpact.cs" Condition="Exists('../../../game/Assets/_Project/Gameplay/BayClosureImpact.cs')" />
+    </ItemGroup>
+    <Copy SourceFiles="@(Gameplay)" DestinationFolder="$(IntermediateOutputPath)">
+      <Output TaskParameter="CopiedFiles" ItemName="Compile" />
+    </Copy>
+  </Target>
+</Project>
