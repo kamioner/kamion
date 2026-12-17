@@ -8300,3 +8300,5 @@ pwsh scripts/stage-podlasie.ps1 -Region podlaskie-063-102 -CacheRoot 'C:\Users\m
 pwsh scripts/stage-podlasie.ps1 -Region podlaskie-063-102 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-063-102-s25/artifacts/tile-podlaskie-063-102-s25/cache' -DetachDerived
 449 | 77 passed 133.07 s, staging exit 1 (<40 GiB). Dalej:
 Get-PSDrive C
+449 | ADR 0835, szwy i rastry źródłowe OK, brak włączenia S61. Staging czeka na miejsce. Dalej z katalogu Git:
+pwsh scripts/stage-podlasie.ps1 -Region podlaskie-063-102 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-063-102-s25/artifacts/tile-podlaskie-063-102-s25/cache' -DetachDerived
