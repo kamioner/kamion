@@ -8272,3 +8272,5 @@ B-3414 | c7adb10cc0 bez modelu. Dodano porównanie po ID, walidację i 3 rodzaje
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/GritReceiptMatch.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g58-b3414-s25/proba
 B-3414 | Dodano 8 przypadków NUnit i skopiowano model z CargoFit do próby.
 Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g58-b3414-s25/proba
+B-3414 | .NET 33/33 asercje, 8 przypadków, GIS 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g58-b3414-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
