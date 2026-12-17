@@ -4,3 +4,5 @@ Następnie po dodaniu modelu i asercji wykonaj `dotnet run --project artifacts/c
 Następnie po zapisaniu NUnit wykonaj `git diff --cached --check`.
 3. Dodano 22 testy NUnit bez uruchamiania. Oba GUID występują po jednym razie w Assets. Kontrola diff czysta.
 Następnie wykonaj `dotnet run --project artifacts/codex-g41-b1709-s25/proba` i porównaj z po.log.
+4. Powtórzenie .NET zgodne z logiem, 77 testów GIS PASS. Zapisano WYNIKI.md. Unity UNVERIFIED.
+Lider po zajęciu slotu w odbiorze fali wykonuje `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
