@@ -8279,3 +8279,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 B-3402 | 77/77 GIS PASS, kopie SHA256 zgodne, WYNIKI.md i logi w artifacts/codex-g58-b3402-s25. Unity UNVERIFIED.
 Dalej dla lidera po integracji fali w slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-3513 · Dodano model pokrycia partii z filtrem czasu i frakcji oraz bramką CargoFit.
+Następny krok: dotnet new console -o artifacts/codex-g59-b3513-s25/proba --no-restore
