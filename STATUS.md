@@ -8252,3 +8252,6 @@ Dalej: Get-Content artifacts/tile-podlaskie-087-140-s25/files.csv
 
 podlaskie-087-140 — 11 SHA zgodnych, staging prywatny exit 0, derived lokalny
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-087-140 --offline-index
+
+podlaskie-087-140 — build_region offline 80 węzłów 87 krawędzi 130 budynków
+Dalej: Get-Content Data/Regions/podlaskie-087-140/region.yaml
