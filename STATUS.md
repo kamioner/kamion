@@ -8271,3 +8271,5 @@ B-3406 — sprawdzono D102–107, S53 i CargoFit na c7adb10cc0. Brak GritLoaderS
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g58-b3406-s25/proba/
 B-3406 — model z walidacją i scalaniem blokad, kopia z CargoFit skompilowana w .NET.
 Dalej: Get-Content artifacts/codex-g58-b3406-s25/build.log
+B-3406 — 9 przypadków NUnit w Game.Tests.EditMode.B3406Tests. Unity UNVERIFIED (D107).
+Dalej: Get-Content game/Assets/_Project/Tests/EditMode/B3406Tests.cs
