@@ -8153,3 +8153,5 @@ B-2115 — 77/77 pytest, 29/29 SDK, raport WYNIKI.md. Unity UNVERIFIED (D107).
 Następnie (lider): dotnet run --project artifacts/codex-g45-b2115-s25/proba
 D107 e4b1c5abfc audyt 216 ścieżek, 32/54 komplety, 22 bez plików.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-odbior-g45-g47-s25
+D107 Win64 Compile exit 0, dowody artifacts/codex-odbior-g45-g47-s25/Compile.log
+Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-odbior-g45-g47-s25/artifacts/codex-odbior-g45-g47-s25/przed-clear.log -Tail 10
