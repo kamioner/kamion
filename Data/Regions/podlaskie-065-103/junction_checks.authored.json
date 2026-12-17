@@ -1,0 +1,69 @@
+{
+  "schema": "truck-sim-pl/junction-checks/1",
+  "provenance": "authored_override ADR 0700, EPSG:2180 roads.graph.json, camera and crop settings WORKING_VALUE",
+  "junctions": [
+    {
+      "id": "check_0",
+      "center_2180": [
+        705758,
+        601343
+      ],
+      "size_m": 400,
+      "note": "S S61"
+    },
+    {
+      "id": "check_1",
+      "center_2180": [
+        707339,
+        603175
+      ],
+      "size_m": 400,
+      "note": "E S61"
+    },
+    {
+      "id": "check_2",
+      "center_2180": [
+        706690,
+        603391
+      ],
+      "size_m": 400,
+      "note": "N DK63"
+    },
+    {
+      "id": "check_3",
+      "center_2180": [
+        706658,
+        602171
+      ],
+      "size_m": 400,
+      "note": "Wezel"
+    },
+    {
+      "id": "check_4",
+      "center_2180": [
+        706931,
+        602507
+      ],
+      "size_m": 400,
+      "note": "Dojazd"
+    },
+    {
+      "center_2180": [
+        705915,
+        602968
+      ],
+      "id": "check_5",
+      "note": "Zabudowa NW",
+      "size_m": 340
+    },
+    {
+      "center_2180": [
+        706930,
+        602936
+      ],
+      "id": "check_6",
+      "note": "DK63",
+      "size_m": 560
+    }
+  ]
+}
