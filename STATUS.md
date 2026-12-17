@@ -8136,3 +8136,6 @@ Następnie: Get-ChildItem C:/Users/matma/Documents/Claude/kamion/artifacts/codex
 
 B-2113: DockTransferShift, trzy grupy ID i sumy ekip. D107 offline.
 Dalej: dotnet run --project artifacts/codex-g45-b2113-s25/proba po dodaniu próby.
+
+B-2113: NUnit przygotowany, próba .NET PASS 44.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
