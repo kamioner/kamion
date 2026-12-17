@@ -8346,3 +8346,4 @@ WIP 2. 77 testów OK, 129.33 s. Następnie Get-Content Data/SourceManifests/wave
 WIP 3. WFS, 12 SHA OK, prywatny staging exit 0. Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-061-091 --offline-index
 WIP 4. Indeks offline, 56 krawędzi i 96 obiektów. Następnie Get-Content Data/Regions/podlaskie-061-091/roads.graph.json
 WIP 5. Cztery trasy OK. Po zajęciu heavy cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-061-091 --context --refresh-restrictions
+WIP 6. Build i eksport OK. Następnie Get-Content Data/Regions/podlaskie-061-091/generated/road_consistency_qa.json
