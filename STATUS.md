@@ -8285,3 +8285,6 @@ Dalej: Copy-Item game/Assets/_Project/Gameplay/QuarryHopperFlush.cs,game/Assets/
 
 B-3510 | 8 przypadków NUnit, kopie modelu i CargoFit w proba.
 Dalej: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g59-b3510-s25/proba --no-restore
+
+B-3510 | .NET 10 C# 9 PASS 39/39, 8 prób, 0 ostrzeżeń.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
