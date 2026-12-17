@@ -8290,3 +8290,6 @@ Karta 389 obecna. CheckOnly exit 1, brak cache prep5. Junctiony pozostawione bez
 
 ## tile-podlaskie-074-101-s25 — Staging prywatny 12 SHA zgodnych, DK64 S-E 1148,16 m
     cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-074-101 --offline-index
+
+## tile-podlaskie-074-101-s25 — Region offline 23 węzły 19 krawędzi 72 budynki Z 136,74
+    cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-074-101-s25\qa.py
