@@ -8270,3 +8270,6 @@ tile-podlaskie-099-144-s25 — ADR 0752, DK16 S–E, hgv=delivery, decyzja konte
 
 B-3503 | Model po lekturze zasad i D102–107. 6 stanów, masy Int64, CargoFit przed walidacją.
 Dalej: dotnet new console -o artifacts/codex-g59-b3503-s25/proba --no-restore
+
+B-3503 | 16 przypadków NUnit i kopia modelu z CargoFit do próby SDK.
+Dalej: dotnet run --project artifacts/codex-g59-b3503-s25/proba -c Release
