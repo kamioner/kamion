@@ -8202,3 +8202,6 @@ Następnie: Get-Content Data/Regions/podlaskie-097-128/roads.graph.json -First 4
 
 tile-podlaskie-097-128-s25 — Trasa S-W 18 węzłów i cztery punkty QA
 Następnie: & $wg tools/worldgen/roads/build_world.py --region podlaskie-097-128 --context --refresh-restrictions
+
+tile-podlaskie-097-128-s25 — Świat i eksport 1969 m 985 punktów
+Następnie: & $wg tools/worldgen/qa_report.py --region podlaskie-097-128
