@@ -8199,3 +8199,6 @@ Dalej: $ cmd /c $wg tools/worldgen/build_region.py --region podlaskie-089-058 --
 
 podlaskie-089-058 — build_region offline OK 90 s
 Dalej: $ cmd /c $wg tools/worldgen/roads/build_world.py --region podlaskie-089-058 --check-route
+
+podlaskie-089-058 — DK62 E-W, 3 punkty QA i 4 kamery
+Dalej: $ cmd /c $wg tools/worldgen/roads/build_world.py --region podlaskie-089-058 --context --refresh-restrictions
