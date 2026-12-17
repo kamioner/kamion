@@ -8200,3 +8200,6 @@ Następnie: Get-Content artifacts/codex-odbior-g48-g50-s25/PlayMode.xml -First 2
 
 D107 • obejrzano 4 × 59 PNG DrivingLab High, po generatorze widoczny ciągnik i ciemna kabina. 11 nowych .meta zachowano w meta/.
 Następnie: uv run --no-project python artifacts/codex-odbior-g48-g50-s25/check.py
+
+D107 • 40 PASS (279/279), 27 UNVERIFIED, 0 FAIL. PlayMode exit 2 WorldC jak wcześniej. Kopia dowodów sprawdzona SHA256.
+Następnie dla lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g48-g50-s25/WYNIKI.md'
