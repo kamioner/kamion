@@ -8211,3 +8211,6 @@ Dalej: $ cmd /c $wg tools/worldgen/qa/route_obstacles.py --tiles podlaskie-089-0
 
 podlaskie-089-058 — Produkty świata, manifest i trasa, Nav w dowodach
 Dalej: $ cmd /c $wg tools/worldgen/qa/edge_closures_check.py podlaskie-089-058
+
+podlaskie-089-058 — ADR 0656, QA obu kierunków, brak próbki poza W, czeka na sąsiadów
+Dalej: $ cmd /c $wg tools/worldgen/qa/seams.py --tiles podlaskie-089-058,podlaskie-090-058
