@@ -8214,3 +8214,6 @@ Dalej: $rid='podlaskie-077-086'; Get-Content 'C:\Users\matma\Documents\Claude\ka
 
 tile-podlaskie-077-086-s25 — PBF potwierdza DK66 przez N i E, obejrzano qa.png
 Dalej: $rid='podlaskie-077-086'; Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-077-086-s25/seams.log'
+
+tile-podlaskie-077-086-s25 — ADR 0664, odbiór Win64 oczekuje na lidera
+Dalej: $rid='podlaskie-077-086'; Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-077-086-s25/WYNIKI.md'
