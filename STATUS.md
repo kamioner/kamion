@@ -8251,3 +8251,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 podlaskie-086-145 testy budżetowe 77 passed in 136.02s, exit 0. Brak odbioru świata.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-086-145-s25/osm.py
+
+podlaskie-086-145 Odtworzono prywatny cache 12 plików zgodnych z SHA, sprawdzono węzły OSM.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-086-145 --offline-index
