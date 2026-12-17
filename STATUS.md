@@ -8322,3 +8322,5 @@ Następny krok lidera: Get-Content artifacts/codex-g55-b3112-s25/WYNIKI.md -Enco
 
 B-3901 D102–107 i S58 przeczytane. CargoFit zwraca trzy werdykty.
 Następny krok: git status --short -- game/Assets/_Project/Gameplay/PotatoHarvestPickup.cs
+B-3901 Model gotowy, odejmowanie ograniczone do dostępnej masy.
+Następny krok: Get-Content game/Assets/_Project/Gameplay/PotatoHarvestPickup.cs
