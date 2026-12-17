@@ -8275,3 +8275,5 @@ Trasa N→E 6 węzłów, check=0. Dwa identyczne styki XYZ z 090-077. Cztery pun
 Dalej po Acquire heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-089-077 --context --refresh-restrictions
 build_world=0 (415 s), export=0 (591 pkt), slot zwolniony. Produkt Nav poza zakresem przeniesiony do dowodów.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-089-077
+GIS i testy=0 (75 zaliczonych, 2 pominięte). Szew E bez FAIL, 2 lane_blind_end wymagają odbioru od E. Obejrzano orto i 4 zestawienia.
+Dalej: Get-Content Data/Regions/podlaskie-089-077/generated/road_consistency_qa.json
