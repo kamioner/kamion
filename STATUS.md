@@ -8306,3 +8306,7 @@ Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 
 ### tile-podlaskie-062-099-s25 — testy
 77 passed w 136,46 s. Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' artifacts/tile-podlaskie-062-099-s25/audit.py
+
+### tile-podlaskie-062-099-s25 — OSM
+S61/63 S→W 40,98 m, brak jezdni powrotnej w polu. SHA OSM i 3 archiwów zgodne. Brak 8 rastrów.
+Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' artifacts/tile-podlaskie-062-099-s25/nodes.py
