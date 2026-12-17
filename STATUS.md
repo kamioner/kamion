@@ -8172,3 +8172,6 @@ Dalej: dotnet run --project artifacts/codex-g49-b2510-s25/proba (po dodaniu pró
 
 B-2510 — 14 prób .NET OK, odpowiedniki NUnit gotowe.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-2510 — pytest 77/77, raport artifacts/codex-g49-b2510-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
