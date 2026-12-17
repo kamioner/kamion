@@ -8225,3 +8225,5 @@ Karta 310 obecna, -CheckOnly exit 1, brak katalogu prep5. OSM SHA zgodne. Nastę
 tile-podlaskie-096-131-s25 — 77 passed (86,95 s). Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-096-131 -CacheRoot ./artifacts/tile-podlaskie-096-131-s25/cache -CheckOnly po odtworzeniu wejść.
 
 tile-podlaskie-096-131-s25 — 12 SHA OK, prywatny staging z WFS i manifestów, exit 0. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/ingest.py --region podlaskie-096-131
+
+tile-podlaskie-096-131-s25 — ingest exit 1 zgodnie z ochroną indeksu offline. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/build_region.py --region podlaskie-096-131 --offline-index
