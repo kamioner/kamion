@@ -8171,3 +8171,5 @@ B-2703 — GrainGrade sprawdza CargoFit, trzy progi w pb i zwraca przyczyny odrz
 Następny krok: dotnet new console -o artifacts/codex-g51-b2703-s25/proba --no-restore
 B-2703 — 23/23 asercje .NET, 4 testy NUnit przygotowane. Unity UNVERIFIED.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-2703 — GIS 77/77, raport w artifacts/codex-g51-b2703-s25/WYNIKI.md. Odbiór fali obejmuje B2703Tests.
+Następny krok: Get-Content artifacts/codex-g51-b2703-s25/WYNIKI.md
