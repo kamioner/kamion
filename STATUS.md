@@ -8255,3 +8255,6 @@ Odtworzenie próby z kopiowaniem źródeł: pwsh -File C:/Users/matma/Documents/
 ## codex-game-triage58-s25 · S53
 Zarezerwowano B-3401–3415 i opisano 15 modeli dla baz drogowych. CargoFit obecny na 8dcffbf5ac.
 Następny krok: git grep -n LooseBulk -- game/Assets/_Project/Gameplay/CargoFit.cs
+
+G58 · 15 kart, 60 unikalnych ścieżek, brak kolizji nazw w 1023 dokumentach i kodzie HEAD/main.
+Następny krok: Get-Content artifacts/codex-game-triage58-s25/jobs.txt
