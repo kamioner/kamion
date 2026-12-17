@@ -8221,3 +8221,6 @@ ADR 0684: BDOT10k 321 centroidów, 327 obrysów. Oczekuje na cache prep5 od lide
 
 B-3102 · Model kartonów z kontrolą CargoFit i resztami ordinal.
 Dalej po dodaniu prób: dotnet run --project artifacts/codex-g55-b3102-s25/proba
+
+B-3102 · .NET PASS 59 asercji, 5 testów EditMode napisanych, Unity UNVERIFIED.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
