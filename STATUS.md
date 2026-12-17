@@ -8305,3 +8305,5 @@ Dodano wycenę według rodzaju i unikalnych postojów, bez księgowania. CargoFi
 Dalej — Get-Content game/Assets/_Project/Gameplay/LinenServiceQuote.cs
 B-3715 · 7 przypadków NUnit EditMode, wykonanie Unity czeka na odbiór.
 Dalej — dotnet new console -o artifacts/codex-g61-b3715-s25/proba --no-restore
+B-3715 · .NET 7/7, 76 asercji, GIS 77/77. Unity UNVERIFIED do odbioru D107 (Game.Tests.EditMode.B3715Tests).
+Dalej — Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g61-b3715-s25/WYNIKI.md
