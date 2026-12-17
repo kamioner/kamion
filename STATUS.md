@@ -8296,3 +8296,7 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 ### 0822 • budżety
 Cztery zestawy GIS, 77 passed w 445,87 s, exit 0. Log w artifacts/tile-podlaskie-066-111-s25/tests.log.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-066-111-s25/audit.py
+
+### 0822 • OSM i blokada stagingu
+DW647 2387,50 m, S61 2360,25 m. Rondo przecięte na E. Raport artifacts/tile-podlaskie-066-111-s25/WYNIKI.md. Lider musi przywrócić cache prep5.
+Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-066-111 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
