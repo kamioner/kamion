@@ -8202,3 +8202,4 @@ Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 
 tile-podlaskie-089-152-s25 — build_world i export-route
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-089-152
+tile-podlaskie-089-152-s25 — 75 passed, 2 skipped. Produkty generated lokalne. Następnie: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-089-152-s25/seam089-151.md'

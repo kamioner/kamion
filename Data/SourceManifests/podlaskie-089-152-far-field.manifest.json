@@ -1,4 +1,5 @@
 {
+  "adr": "0085-far-field-backdrop",
   "appearance_policy": {
     "classification": "declared function; height alone does not imply an energy plant",
     "closed_roofs_all_tiers": true,
@@ -21,12 +22,6 @@
     "status": "WORKING_VALUE",
     "windowless_roof_fascia_all_tiers": true
   },
-  "boundary_exclusions": {
-    "bdot_rectangle": 2,
-    "bdot_source": 403,
-    "osm_rectangle": 1,
-    "osm_source": 8
-  },
   "building_height_sources": {
     "WORKING_VALUE-bdot-storeys-typology": 65,
     "WORKING_VALUE-osm-storeys-typology": 1171,
@@ -46,12 +41,7 @@
     "power_lines": 245,
     "pylons": 195
   },
-  "forest_chm_ring": {
-    "chm_share": 0.0,
-    "chm_tiles": [],
-    "chm_vertices": 0,
-    "total_curtain_vertices": 10981
-  },
+  "id": "podlaskie-089-152-far-field",
   "lod1_height_audit": {
     "buildings": 40297,
     "conflicting_ids": 0,
@@ -60,32 +50,63 @@
     "members": 333,
     "usable_ids": 40297
   },
-  "power_plan": {
-    "dropped_towers_off_hv_lines": {
-      "power_tower": 1,
-      "słup energetyczny": 20
-    },
-    "lines": 245,
-    "lines_hv_bdot": 22,
-    "lines_hv_osm": 2,
-    "lines_not_hv": 210,
-    "masts": 16,
-    "mv_lines_near": 25,
-    "mv_poles": 148,
-    "mv_seam_supports": 12,
-    "mv_spans": 143,
-    "osm_hv_duplicates_of_bdot": 11,
-    "osm_untagged_dropped": 0,
-    "pylons": 179,
-    "pylons_dropped_unwired": 3,
-    "pylons_mapped": 120,
-    "pylons_rule": 59,
-    "seam_supports": 5,
-    "spans": 168,
-    "unwired_power_pylons": 0
-  },
+  "osm_lonlat_window": [
+    22.7635,
+    54.0354,
+    23.0589,
+    54.2149
+  ],
   "region": "podlaskie-089-152",
-  "schema": "truck-sim-pl/far-field-qa/1",
+  "region_inputs_sha256": {
+    "region/buildings.geojson": "7a9eb58dd5eb917c823126bf88c88fd3a413da7b40bedc2b267e2f1f98d11fe2"
+  },
+  "ring_bounds_local_m": {
+    "inner_half_m": 1024.0,
+    "outer_half_m": 4200.0
+  },
+  "ring_powiaty": [
+    "2063",
+    "2012"
+  ],
+  "ring_powiaty_missing": [],
+  "schema": "truck-sim-pl/source-manifest/1",
+  "sources": [
+    {
+      "dataset": "BDOT10k powiaty 2063, 2012: OT_PTLZ_A, OT_BUBD_A, OT_BUWT_P, OT_SULN_L",
+      "files": {
+        "bdot10k/PL.PZGiK.335.BDOT10k.2012__OT_BUBD_A.gpkg": "303998cb226e453e532b41cee9f0663bb9dfaf940dee5654e113de87bb260def",
+        "bdot10k/PL.PZGiK.335.BDOT10k.2012__OT_BUWT_P.gpkg": "33fa07afd8a5dde2dfff921773e51cb8eb2e69c03403872e76e149c5da67720e",
+        "bdot10k/PL.PZGiK.335.BDOT10k.2012__OT_PTLZ_A.gpkg": "1066a1e547ff2d320024f176ec86b20d626a9e55b50ea4ae8d9a85183d8060be",
+        "bdot10k/PL.PZGiK.335.BDOT10k.2012__OT_SULN_L.gpkg": "792ea2ca1aecc5fe985b1d497d5d70c12634bf786c604c09a53ae8ee818bbe60",
+        "bdot10k/PL.PZGiK.335.BDOT10k.2063__OT_BUBD_A.gpkg": "c889762599044d35444524c12f3746ea3cfdf7198bffdc0c703c467a6aecacb7",
+        "bdot10k/PL.PZGiK.335.BDOT10k.2063__OT_BUWT_P.gpkg": "57b7ead71d3627cc182cb8989317cf00793b5eddb4d97d25cbe32c50ea8382e6",
+        "bdot10k/PL.PZGiK.335.BDOT10k.2063__OT_PTLZ_A.gpkg": "954ea55de7e030441d9c214659bd99d557a9ef1248593205459b8d79804246ca",
+        "bdot10k/PL.PZGiK.335.BDOT10k.2063__OT_SULN_L.gpkg": "dc27366cb4112b846ce98a9b013efd18c9e31ecdc3a3c941e5a2c5c2dac0b946"
+      },
+      "id": "gugik-bdot10k-2063+2012",
+      "license": "Open public data — Art. 40a ust. 2 pkt 1 lit. a Prawa geodezyjnego i kartograficznego (Dz.U. 2020 poz. 276)",
+      "provider": "Główny Urząd Geodezji i Kartografii (GUGiK)"
+    },
+    {
+      "dataset": "Modele 3D budynków LoD1 (2024) powiaty 2063, 2012",
+      "files": {
+        "lod1/2012_lod1_2024.zip": "51da7641ac45876893286b8cb5ed11d8e1f7451d731225fbc6547e626526190f",
+        "lod1/2063_lod1_2024.zip": "c9bf8c46b28c4d3a912c305ff06ba116ba9e9e3c84a379178c8e50b1c6379ec3"
+      },
+      "id": "gugik-lod1-2024-2063+2012",
+      "license": "Open public data — Art. 40a ust. 2 pkt 1 lit. i Prawa geodezyjnego i kartograficznego",
+      "provider": "Główny Urząd Geodezji i Kartografii (GUGiK)"
+    },
+    {
+      "dataset": "podlaskie-261108.osm.pbf (ring outside the tile, lon/lat window osm_lonlat_window)",
+      "files": {
+        "osm/podlaskie-261108.osm.pbf": "0ff26cd42f175a5711c69b6d3087a9dcd3bb93367eda16809c75a11ce6c3869d"
+      },
+      "id": "geofabrik-osm-podlaskie-261108",
+      "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+      "provider": "OpenStreetMap contributors / Geofabrik GmbH"
+    }
+  ],
   "streaming_building_policy": {
     "check_source_and_compressed_footprint": true,
     "excluded_buildings": 3217,
@@ -447,123 +468,5 @@
     "schema": "far-field-building-ownership/1",
     "source_buildings": 3319,
     "status": "WORKING_VALUE"
-  },
-  "tiers": {
-    "High": {
-      "bytes": 4808480,
-      "file": "Data/raw/derived/podlaskie-089-152/world/far_field.glb",
-      "power_lod": {
-        "pylons": 68,
-        "spans": 61,
-        "unwired_power_pylons": 0
-      },
-      "sectors": {
-        "far_east": {
-          "by_material": {
-            "far_field_buildings": 1262,
-            "forest_edge_mixed_far_atlas": 7202
-          },
-          "submeshes": 2,
-          "triangles": 8464,
-          "vertices": 12834
-        },
-        "far_north": {
-          "by_material": {
-            "far_field_buildings": 5865,
-            "forest_edge_mixed_far_atlas": 14866
-          },
-          "submeshes": 2,
-          "triangles": 20731,
-          "vertices": 33473
-        },
-        "far_south": {
-          "by_material": {
-            "far_field_buildings": 1415,
-            "forest_edge_mixed_far_atlas": 10384
-          },
-          "submeshes": 2,
-          "triangles": 11799,
-          "vertices": 19057
-        },
-        "far_west": {
-          "by_material": {
-            "far_field_buildings": 7676,
-            "forest_edge_mixed_far_atlas": 15158
-          },
-          "submeshes": 2,
-          "triangles": 22834,
-          "vertices": 38162
-        }
-      },
-      "sha256": "e5cff1838400513124ec0c68f62257498d70437b763cde2e2c9fcdddafbe388a",
-      "skyline": {
-        "landmark_stack_proxies": [],
-        "min_building_h_m": 24.0,
-        "min_chimney_h_m": 40.0,
-        "node": "far_skyline",
-        "submeshes": 1,
-        "triangles": 120
-      },
-      "total_triangles": 63948,
-      "total_vertices": 103766
-    },
-    "Low": {
-      "bytes": 409416,
-      "file": "Data/raw/derived/podlaskie-089-152/world/far_field.low.glb",
-      "power_lod": {
-        "pylons": 54,
-        "spans": 49,
-        "unwired_power_pylons": 0
-      },
-      "sectors": {
-        "far_east": {
-          "by_material": {
-            "far_field_buildings": 190,
-            "forest_edge_mixed_far_atlas": 714
-          },
-          "submeshes": 2,
-          "triangles": 904,
-          "vertices": 1288
-        },
-        "far_north": {
-          "by_material": {
-            "far_field_buildings": 958,
-            "forest_edge_mixed_far_atlas": 1448
-          },
-          "submeshes": 2,
-          "triangles": 2406,
-          "vertices": 3798
-        },
-        "far_south": {
-          "by_material": {
-            "far_field_buildings": 151,
-            "forest_edge_mixed_far_atlas": 934
-          },
-          "submeshes": 2,
-          "triangles": 1085,
-          "vertices": 1575
-        },
-        "far_west": {
-          "by_material": {
-            "far_field_buildings": 1026,
-            "forest_edge_mixed_far_atlas": 1310
-          },
-          "submeshes": 2,
-          "triangles": 2336,
-          "vertices": 3728
-        }
-      },
-      "sha256": "9ededa0c0b826b8d25af00fdf7d3777ccc47e7f3562caf6c3c70c383fb6c6de7",
-      "skyline": {
-        "landmark_stack_proxies": [],
-        "min_building_h_m": 24.0,
-        "min_chimney_h_m": 40.0,
-        "node": "far_skyline",
-        "submeshes": 1,
-        "triangles": 80
-      },
-      "total_triangles": 6811,
-      "total_vertices": 10549
-    }
   }
 }
