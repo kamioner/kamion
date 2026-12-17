@@ -8198,3 +8198,5 @@ Build offline 0, graf 40/39, 102 budynki, Z 133.3 m.
 Dalej: Get-Content Data/Regions/podlaskie-097-126/roads.graph.json
 DK8 2055.118 m, 6 kamer, check-route 0 (8 węzłów).
 Dalej po zajęciu heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-097-126 --context --refresh-restrictions
+World 737.983 s, export 1028 punktów. KRTG przeniesiony do prywatnych dowodów.
+Dalej po zajęciu heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
