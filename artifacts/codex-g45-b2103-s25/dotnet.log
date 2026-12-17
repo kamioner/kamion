@@ -1,0 +1,12 @@
+PASS null Unknown S->T Unknown
+PASS None Incompatible S->T Incompatible
+PASS Pallets Compatible S->T Found 6 S/P/Z/B/T
+PASS Pallets Compatible S->T Found 6 S/P/Z/B/T
+PASS Pallets Compatible T->S NoPath
+PASS Pallets Compatible S->S Found 0 S
+PASS Pallets Compatible S->T InvalidInput
+PASS Pallets Compatible S->T InvalidInput
+PASS Pallets Compatible S->T InvalidInput
+PASS Pallets Compatible S->T Overflow
+PASS Pallets Compatible S->X Found 9223372036854775807 S/X
+PASS Pallets Compatible S->T Found 3 S/T
