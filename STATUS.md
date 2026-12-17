@@ -8136,3 +8136,6 @@ Następnie: Get-ChildItem C:/Users/matma/Documents/Claude/kamion/artifacts/codex
 
 B-2106 | DockTransferJoin i kopia do kompilacji offline. Pięć stanów, minuty long bez dodawania.
 Następny krok po dodaniu prób: dotnet run --project artifacts/codex-g45-b2106-s25/proba
+
+B-2106 | PASS 62 asercje .NET, 5 testów NUnit do odbioru D107.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
