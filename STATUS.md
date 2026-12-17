@@ -8224,3 +8224,5 @@ Rejestr i 182c8836bd obecne. CheckOnly exit 1, brak katalogu prep5 z cache-path.
 Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 Prywatny cache z manifestów WFS i GUGiK, 14/14 SHA. CheckOnly i DetachDerived exit 0. Lokalny derived utworzony po odpięciu.
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/build_region.py --region podlaskie-066-105 --offline-index
+build_region exit 0, 65 węzłów, 64 krawędzie, 120 budynków.
+Dalej: Get-Content Data/Regions/podlaskie-066-105/roads.graph.json
