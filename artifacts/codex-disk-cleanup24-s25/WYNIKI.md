@@ -1,0 +1,218 @@
+# codex-disk-cleanup24-s25 — 17.12.2026
+Przed skanem C, D, E w bajtach — 49853341696 223554101248 288745144320. Rozmiary logiczne, bez punktów ponownej analizy i katalogów chronionych. Skan w trakcie równoległych operacji. D:\kamion-archive i D:\kamion-backup nie znaleziono.
+## C — do 30 największych z 75, bajty
+- codex-podlasie-prep5-s25 39181887805
+- codex-podlasie-popraw3-s25 15184842954
+- codex-odbior-g39-g41-s25 8928267070
+- codex-g45-b2105-s25 5782828744
+- codex-g45-b2113-s25 5782826880
+- codex-g45-b2109-s25 5782826672
+- codex-g45-b2111-s25 5782825411
+- codex-g45-b2114-s25 5782824437
+- codex-g45-b2104-s25 5782823333
+- codex-g45-b2101-s25 5782819580
+- codex-g45-b2103-s25 5782819024
+- codex-g45-b2106-s25 5782818412
+- codex-g45-b2110-s25 5782817385
+- codex-g45-b2107-s25 5782817314
+- codex-g45-b2112-s25 5782816858
+- codex-g45-b2108-s25 5782812122
+- codex-g45-b2102-s25 5782808107
+- codex-g43-b1911-s25 5782406499
+- codex-g44-b2015-s25 5778480161
+- codex-g44-b2008-s25 5778479788
+- codex-g44-b2010-s25 5778477559
+- codex-g44-b2013-s25 5778476331
+- codex-g44-b2014-s25 5778475044
+- codex-g44-b2011-s25 5778474054
+- codex-g44-b2009-s25 5778468702
+- codex-g44-b2012-s25 5778468118
+- codex-disk-cleanup24-s25 5778436041
+- codex-disk-cleanup23-s25 5778435939
+- codex-disk-cleanup25-s25 5778435865
+- codex-g44-b2007-s25 5778399039
+## D — do 30 największych z 2, bajty
+- codex-post12-integ4-s25 4754037599
+- codex-post12-integ3-s25 4746410713
+## E — do 30 największych z 1, bajty
+- codex-g11-polskie-nazwy-s25 4949317221
+## art — do 30 największych z 3196, bajty
+- codex-podlasie-odbior2-s25 38756125486
+- codex-podlasie-odbior3-s25 16637649753
+- codex-podlasie-prep2-s25 10039926117
+- codex-gpu-vqa-podlasie-s25 4226637645
+- codex-podlasie-prep-s25 3269479129
+- codex-disk-cleanup17-s25 2082305155
+- budget-w7-s24 1638993631
+- fields-s24 1483576783
+- s8-north-s24 1393570120
+- banks-verges-s24 1248827546
+- tile-bialystok-pieczurki-s25 1196130782
+- plaza-barn-fix-s24 1136364102
+- regen-wave-15-s25 1005138678
+- vegetation-r3 970987956
+- odbior-bialystok-bagnowka-s25 921073736
+- codex-disk-cleanup19-s25 920142038
+- impostor-rebake-s24 919332808
+- klattow-s24 904681767
+- odbior-bialystok-zawady-zachod-s25 891055711
+- full-build-3-s24 870736887
+- road-surface-s24 852185885
+- full-build-4-s24 816253066
+- odbior-bialystok-dojlidy-stoczni-s25 813216793
+- hv-wires-s24 804663286
+- dk8-s8-s24 799120117
+- codex-g25-anulowanie-s25 772779929
+- g25-anulowanie-s25 772616176
+- codex-g17-osie-s25 767535632
+- bialystok-bacieczki-polnoc 730802696
+- regen-wave-s24 718573892
+## Library — do 30 największych z 1, bajty
+- codex-odbior-g39-g41-s25 2672213556
+## Usunięte przez rmwt.ps1 po DryRun i sprawdzeniu is-ancestor main — bajty
+- codex-game-triage45-s25 C 5778056286
+- codex-game-triage43-s25 C 5777593831
+- codex-g44-b2012-s25 C 5778468118
+- codex-g44-b2001-s25 C 5777724737
+Gałęzie zachowane. Wykonano git worktree prune. Pominięto znikające katalogi, błędy dowiązań oraz codex-podlasie-popraw3-s25 z nieśledzonymi .meta.
+## Pozostałości i cache
+Cztery pełne usunięcia obejmowały 23 111 842 972 B. Osobno codex-odbior-g39-g41-s25 miał 8 928 267 070 B. Git przerwał usuwanie z powodu długości ścieżki i wyrejestrował katalog. Automatyczna kontrola odrzuciła Remove-Item -Recurse (blocked by policy). Przy powtórnym skanie pozostawało 1 939 594 182 B. Brak innych osieroconych katalogów w zakresie skanu.
+W sprawdzonych zakończonych rejestracjach poza wyłączeniami nie znaleziono pozostałych game/Library, game/Temp, game/obj, __pycache__ ani .pytest_cache. uv cache prune nie znalazł zbędnych wpisów. Brak cli-try*.log powyżej 50 MB w skanie, bez ZIP.
+## Wolne miejsce przed i po — GB dziesiętne, 2026-12-17T06:39:54
+|Dysk|Przed|Po|Zmiana netto|
+|---|---:|---:|---:|
+|C|49,853|362,960|313,107|
+|D|223,554|223,554|0,000|
+|E|288,745|288,745|0,000|
+Zmiana netto obejmuje równoległe zlecenia. Lider może ograniczyć liczbę równoczesnych sprzątań do jednego, sprawdzić pozostałość po błędzie Git oraz rozstrzygnąć odbiór .meta w codex-podlasie-popraw3-s25. Brak zmian gry, bez Unity, visual-qa i testów GIS.
+## Niescalone z końcowym exit poza wyłączeniami — 129 względem d3589a9100
+Lista obejmuje też gałęzie bez worktree. Przed scaleniem sprawdzić wynik i różnice.
+- codex-b092-s25 exit=0
+- codex-b092fix-s25 exit=0
+- codex-b103-s25 exit=0
+- codex-b106-s25 exit=0
+- codex-b113-s25 exit=0
+- codex-b113fix-s25 exit=0
+- codex-b116-s25 exit=0
+- codex-b116fix-s25 exit=0
+- codex-b131-s25 exit=0
+- codex-b134-s25 exit=0
+- codex-b135-s25 exit=0
+- codex-b135fix-s25 exit=0
+- codex-b136-s25 exit=0
+- codex-b136fix-s25 exit=0
+- codex-b137-s25 exit=0
+- codex-b137fix-s25 exit=0
+- codex-b138-s25 exit=0
+- codex-b139-s25 exit=0
+- codex-b141-s25 exit=0
+- codex-b142-s25 exit=0
+- codex-b144-s25 exit=0
+- codex-b146-s25 exit=0
+- codex-b147-s25 exit=0
+- codex-b152-s25 exit=0
+- codex-b153-s25 exit=0
+- codex-b154-s25 exit=0
+- codex-b155-s25 exit=0
+- codex-b155fix-s25 exit=0
+- codex-b156-s25 exit=0
+- codex-b156fix-s25 exit=0
+- codex-b157-s25 exit=0
+- codex-b157fix-s25 exit=0
+- codex-b158-s25 exit=0
+- codex-b158fix-s25 exit=0
+- codex-b162-s25 exit=0
+- codex-b163-s25 exit=0
+- codex-b165-s25 exit=0
+- codex-b165fix-s25 exit=0
+- codex-b167-s25 exit=0
+- codex-b168-s25 exit=0
+- codex-b169-s25 exit=0
+- codex-b169fix-s25 exit=0
+- codex-b170-s25 exit=0
+- codex-b171-s25 exit=0
+- codex-b171fix-s25 exit=0
+- codex-b172-s25 exit=0
+- codex-b173-s25 exit=0
+- codex-b174-s25 exit=0
+- codex-b175-s25 exit=0
+- codex-b176-s25 exit=0
+- codex-b177-s25 exit=0
+- codex-b181-s25 exit=0
+- codex-b186-s25 exit=0
+- codex-b188-s25 exit=0
+- codex-b189-s25 exit=0
+- codex-b189fix-s25 exit=0
+- codex-b190-s25 exit=0
+- codex-b191-s25 exit=0
+- codex-b192-s25 exit=0
+- codex-b193-s25 exit=0
+- codex-b194-s25 exit=0
+- codex-b195-s25 exit=0
+- codex-b195fix-s25 exit=0
+- codex-b196-s25 exit=0
+- codex-b197-s25 exit=0
+- codex-b198-s25 exit=0
+- codex-b199-s25 exit=0
+- codex-b199fix-s25 exit=0
+- codex-b200-s25 exit=0
+- codex-b201-s25 exit=0
+- codex-b206-s25 exit=0
+- codex-b207-s25 exit=0
+- codex-b208-s25 exit=0
+- codex-b209-s25 exit=0
+- codex-b210-s25 exit=0
+- codex-b211-s25 exit=0
+- codex-b212-s25 exit=0
+- codex-b213-s25 exit=0
+- codex-b229-s25 exit=0
+- codex-b231-s25 exit=0
+- codex-b234-s25 exit=0
+- codex-b239-s25 exit=0
+- codex-b240-s25 exit=0
+- codex-b241-s25 exit=0
+- codex-b243-s25 exit=0
+- codex-b246-s25 exit=0
+- codex-b247-s25 exit=0
+- codex-b249-s25 exit=0
+- codex-b250-s25 exit=0
+- codex-b252-s25 exit=0
+- codex-b254-s25 exit=0
+- codex-b255-s25 exit=0
+- codex-b256-s25 exit=0
+- codex-b257-s25 exit=0
+- codex-b258-s25 exit=0
+- codex-b259-s25 exit=0
+- codex-b260-s25 exit=0
+- codex-b261-s25 exit=0
+- codex-b262-s25 exit=0
+- codex-b263-s25 exit=0
+- codex-b264-s25 exit=0
+- codex-b266-s25 exit=0
+- codex-b267-s25 exit=0
+- codex-b268-s25 exit=0
+- codex-b269-s25 exit=0
+- codex-b270-s25 exit=0
+- codex-b271-s25 exit=0
+- codex-b272-s25 exit=0
+- codex-b455-s25 exit=0
+- codex-b549-s25 exit=0
+- codex-b551-s25 exit=0
+- codex-b556-s25 exit=0
+- codex-disk-cleanup25-s25 exit=0
+- codex-disk-cleanup26-s25 exit=0
+- codex-g11-polskie-nazwy-s25 exit=0
+- codex-g40-b1606-s25 exit=0
+- codex-g40-b1607-s25 exit=0
+- codex-g40-b1608-s25 exit=0
+- codex-g40-b1609-s25 exit=0
+- codex-g40-b1610-s25 exit=0
+- codex-g40-b1612-s25 exit=0
+- codex-g40-b1613-s25 exit=0
+- codex-g45-b2114-s25 exit=0
+- codex-post12-integ-s25 exit=0
+- codex-post12-integ2-s25 exit=0
+- codex-post12-integ3-s25 exit=0
+- codex-post12-integ4-s25 exit=0
+- mistral-review-integration2-s25 exit=0
+- mistral-review-w20-vqa-s25 exit=0
