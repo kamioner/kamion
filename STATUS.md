@@ -8222,3 +8222,7 @@ ADR 0684: BDOT10k 321 centroidów, 327 obrysów. Oczekuje na cache prep5 od lide
 ### tile-podlaskie-067-105-s25 — kontrola wejść
 318/0704 w coverage, 182c8836bd w HEAD. CheckOnly=1, brak cache z cache-path.txt. Bez odłączania derived.
 Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+
+### tile-podlaskie-067-105-s25 — staging
+Prywatny cache z manifestów, 8/8 SHA, oba kody 0 pod fizyczną ścieżką D. S61 W–N 587,13 m, N–W 554,06 m.
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-067-105 --offline-index
