@@ -8285,3 +8285,5 @@ B-3509 | 7 przypadków EditMode, 31/31 asercji offline PASS. Dalej: cmd /c C:\Us
 B-3509 | GIS 77/77 PASS, kopie SHA256 zgodne, artifacts/codex-g59-b3509-s25/WYNIKI.md. Unity UNVERIFIED. Lider po zajęciu slotu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 [tile-podlaskie-097-071-s25] Karta 405 OK, brak cache prep5, CheckOnly exit 1. Dalej — Get-Content artifacts/codex-podlasie-prep5-s25/cache-path.txt
+
+[tile-podlaskie-097-071-s25] Odtworzono prywatny cache i staging 12 SHA OK. Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-097-071
