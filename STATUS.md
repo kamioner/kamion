@@ -8279,3 +8279,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-10
 
 podlaskie-100-144 • build_world 465.68 s, eksport 1281 pkt. 0 kolizji, 1 no-surface. qa_report exit 1 przy 0 budynków.
 Dalej: Get-Content artifacts/tile-podlaskie-100-144-s25/route_obstacles.json
+
+podlaskie-100-144 • ADR 0753, 64+64 GLB, oba pasy bez kolizji, końce poza polem. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-100-144-s25/WYNIKI.md. Oczekuje decyzja o kontekście i Win64.
+Dalej po integracji sąsiada: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-099-144,podlaskie-100-144 --json artifacts/tile-podlaskie-100-144-s25/w.json --md artifacts/tile-podlaskie-100-144-s25/w.md
