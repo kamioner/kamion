@@ -8202,3 +8202,6 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 ## codex-game-triage56-s25 — rezerwacja
 B-3201–3215 w backlog-reserved.txt. S51, trasa teatru objazdowego. Odbiór g51–53 już w kolejce.
 Dalej: git show main:game/Assets/_Project/Gameplay/CargoFit.cs
+
+G56 — S51 opisuje 15 decyzji i prób granicznych. CargoFit.Check dostępne na main.
+Dalej: Get-Content docs/owner/BACKLOG-S51.md
