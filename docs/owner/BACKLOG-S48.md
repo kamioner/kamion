@@ -1,0 +1,21 @@
+# S48 · Wystawa objazdowa po Podlasiu · fala 53
+
+Propozycja dla kierowcy przewożącego skrzynie na paletach między domami kultury. Gracz wybiera zestaw, planuje rozładunek i rozlicza zwroty. Każdy model korzysta bezpośrednio z danych scenariusza oraz CargoFit.Check z wymaganiem Pallets. Parametry prób to WORKING_VALUE. D102–107, bez podłączenia ekranów i zmian zapisu.
+
+Karta | Model | Decyzja | Reguła | Próba graniczna
+---|---|---|---|---
+B-2901|ExhibitEdition|Wybór wersji wystawy|Z listy wariantów wybierz najbogatszy liczbą unikalnych eksponatów, dla którego dostępne są wszystkie wymagane skrzynie. Zwróć ID i listę skrzyń.|Brak jednej wspólnej skrzyni wyklucza oba warianty.
+B-2902|ExhibitPairs|Kompletowanie dyptyków|Pogrupuj elementy według dzieła i wydania. Wydaj pary lewy i prawy, wypisz osierocone części. Powtórzenie strony w grupie to błąd.|Nie łącz stron z różnych wydań.
+B-2903|ExhibitDoor|Sprawdzenie przejścia|Dla każdej bramy sprawdź szerokość i wysokość skrzyni z paletą w mm z wymaganym luzem po bokach i od góry. Dopuść obrót w poziomie tylko za zgodą. Zwróć dostępne bramy i orientacje.|Obrót zamienia głębokość z szerokością. Dokładny styk po doliczeniu luzu jest dozwolony.
+B-2904|ExhibitLift|Kursy windy towarowej|Podziel kolejkę palet bez zmiany kolejności na maksymalne kolejne grupy mieszczące się w limitach kg i miejsc na kurs. Podaj grupy i ich masy.|Pojedyncza za ciężka paleta blokuje cały plan.
+B-2905|ExhibitWall|Przydział ściany|Znajdź najkrótszy wolny odcinek mieszczący serię ram w mm z odstępem tylko między ramami. Podaj odcinek i zapas.|Jedna rama zajmuje pełny odcinek bez odstępu.
+B-2906|ExhibitStack|Dostęp do skrzyń|Dla stosów podanych od góry policz obce skrzynie wymagające tymczasowego zdjęcia przy wydaniu wszystkich skrzyń danego przystanku. Podaj ich ID w kolejności zdejmowania według kolejności stosów.|Przeszkodę nad dwiema skrzyniami celu licz raz.
+B-2907|ExhibitEscort|Okno wspólnego odbioru|Znajdź pierwszy ciągły czas na rozładunek we wspólnej dostępności kuriera i opiekuna po przyjeździe. Scal stykające się dyżury każdej strony. Zwróć start i koniec.|Przerwa jednej minuty rozdziela okna.
+B-2908|ExhibitOpening|Zdążenie przed otwarciem|Od otwarcia odejmij czas montażu najdłuższej z równoległych sekcji i poprzedzający je wspólny rozładunek. Podaj najpóźniejszy przyjazd i spóźnienie prognozy w minutach.|Montaż kończący się w chwili otwarcia nie powoduje spóźnienia.
+B-2909|ExhibitSeal|Porównanie plomb|Porównaj manifest unikalnych plomb na skrzyniach z odczytem. Rozdziel zgodne, brak odczytu, zamianę na plombę innej skrzyni, nieznaną plombę i nadmiarowe skrzynie.|Zamiana dwóch plomb daje dwie niezgodności mimo zgodnej puli.
+B-2910|ExhibitHandover|Ostatni opiekun|Odtwórz opiekuna każdej skrzyni z początkowego przydziału i chronologii podpisanych przekazań do zadanej minuty włącznie. Zgłoś pierwszą przerwę w ciągłości nadawców.|Odrzuć dwa przekazania tej samej skrzyni w jednej minucie.
+B-2911|ExhibitLabels|Dobór tabliczek|Dla każdej pary eksponat i wymagany język wybierz najwyższą dostępną zatwierdzoną rewizję tabliczki. Wypisz braki.|Nowszy szkic nie zastępuje zatwierdzonej wersji.
+B-2912|ExhibitCradles|Zwrot wkładów ochronnych|Dopasuj do każdego dzieła jeden wolny wkład tej samej serii o najmniejszej wystarczającej długości w mm. Obsłuż najdłuższe dzieła najpierw. Podaj pary i braki.|Nie użyj ponownie wkładu przy dwóch identycznych żądaniach.
+B-2913|ExhibitLoan|Termin zwrotu wypożyczeń|Dla każdego wypożyczenia uwzględnij najpóźniejszy zatwierdzony termin z przedłużeń i umowy. Zwróć zaległe ID z liczbą minut do faktycznego zwrotu lub chwili oceny dla otwartych.|Zwrot dokładnie w przedłużonym terminie jest punktualny.
+B-2914|ExhibitFrames|Rozliczenie ram transportowych|Rozlicz wydania i zwroty ram według punktu i typu w kolejności wpisów. Podaj pozostałe salda i indeks pierwszego zwrotu ponad wydania.|Nadwyżka w jednym punkcie nie pokrywa braku w drugim.
+B-2915|ExhibitCircuit|Gotowość do zamknięcia trasy|Porównaj listę wymaganych par punkt i skrzynia z pokwitowaniami. Podaj nieodwiedzone i częściowo obsłużone punkty oraz brakujące pary. Zamknij trasę tylko przy pełnym pokryciu.|Powtórne pokwitowanie tej samej pary nie zastępuje innego punktu.
