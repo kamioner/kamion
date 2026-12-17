@@ -27,3 +27,7 @@ Po kontroli Git i wykluczeniu linków oraz .meta usunięto poniższe katalogi (b
 - E:\kamion-wt\codex-g60-b3601-s25 — 5856269821 B
 - E:\kamion-wt\codex-g60-b3610-s25 — 5854194307 B
 
+- E:\kamion-wt\codex-g56-b3202-s25 — 5815491945 B
+- E:\kamion-wt\codex-g55-b3104-s25 — 5811339863 B
+- E:\kamion-wt\codex-g55-b3103-s25 — 5811346201 B
+- E:\kamion-wt\codex-g53-b2911-s25 — 5779687945 B
