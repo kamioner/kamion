@@ -8351,3 +8351,6 @@ Następnie: $rid='podlaskie-061-092'; cmd /c C:\Users\matma\Documents\Claude\kam
 
 ## tile-podlaskie-061-092-s25 — build_region offline OK
 Następnie: $rid='podlaskie-061-092'; Get-Content Data/Regions/podlaskie-061-092/roads.graph.json -TotalCount 1
+
+## tile-podlaskie-061-092-s25 — S61 S-N check-route OK, 9 kamer szwów
+Następnie: $rid='podlaskie-061-092'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-061-092-s25
