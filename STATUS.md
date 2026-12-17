@@ -8204,3 +8204,5 @@ tile-podlaskie-065-096-s25 — Staging D exit 0, 15 SHA, prywatny derived, brak 
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-065-096
 tile-podlaskie-065-096-s25 — Ingest exit 1 zgodnie z ochroną zaakceptowanego indeksu offline
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-065-096 --offline-index
+tile-podlaskie-065-096-s25 — build_region offline exit 0, NMT 2025
+Następnie Get-Content Data/Regions/podlaskie-065-096/roads.graph.json
