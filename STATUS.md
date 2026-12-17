@@ -8200,3 +8200,5 @@ tile-podlaskie-074-087-s25 Świat i eksport OK, 1056 punktów
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-074-087 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-074-087-s25/route_obstacles.json
 tile-podlaskie-074-087-s25 75 passed 2 skipped, 0 kolizji, 1 próbka bez nawierzchni
 Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-074-087-s25/route_obstacles.json
+tile-podlaskie-074-087-s25 ADR 0660 i QA orto, 128 SHA OK, odbiór szwu W oczekuje na 273
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-074-087,podlaskie-073-087 --json C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-074-087-s25/seam-W.json --md C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-074-087-s25/seam-W.md
