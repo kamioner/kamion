@@ -1,0 +1,14 @@
+WORKING_VALUE gr | wspolny 900
+a:3*200/600 A:4*250/500 | null | Unknown | brak wyceny
+a:3*200/600 A:4*250/500 | None | Incompatible | brak wyceny
+a:3*200/600 A:4*250/500 | Pallets | Compatible | (1600, 1100, 900)
+A:0*250/500 | null | Unknown | brak wyceny
+A:0*250/500 | None | Incompatible | brak wyceny
+A:0*250/500 | Pallets | Compatible | (0, 0, 0)
+A:2*9223372036854775807/500 | null | Unknown | brak wyceny
+A:2*9223372036854775807/500 | None | Incompatible | brak wyceny
+A:2*9223372036854775807/500 | Pallets | OverflowException
+A:1*9223372036854775807/500 a:1*1/1 | null | Unknown | brak wyceny
+A:1*9223372036854775807/500 a:1*1/1 | None | Incompatible | brak wyceny
+A:1*9223372036854775807/500 a:1*1/1 | Pallets | OverflowException
+PASS

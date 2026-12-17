@@ -7,7 +7,7 @@
   </PropertyGroup>
   <ItemGroup>
     <SourceFile Include="../../../game/Assets/_Project/Gameplay/CargoFit.cs" />
-
+    <SourceFile Include="../../../game/Assets/_Project/Gameplay/ReceiptClaimEstimate.cs" />
   </ItemGroup>
   <Target Name="CopyGameplay" BeforeTargets="CoreCompile">
     <Copy SourceFiles="@(SourceFile)" DestinationFolder="obj/copy" />
