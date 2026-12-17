@@ -8173,3 +8173,6 @@ Następnie sprawdź kontrakt przed próbami: Get-Content game/Assets/_Project/Ga
 
 B-2714 · 15/15 prób .NET OK. Przygotowano NUnit EditMode, Unity UNVERIFIED.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-2714 · 77/77 pytest OK. Raport i logi skopiowane. Lider: zbiorczy EditMode B2714Tests wg D107.
+Następnie: Get-Content artifacts/codex-g51-b2714-s25/WYNIKI.md
