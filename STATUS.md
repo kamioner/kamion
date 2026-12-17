@@ -8277,3 +8277,6 @@ Dalej: Get-Content Data/Regions/podlaskie-095-138/roads.graph.json
 
 podlaskie-095-138 — oba kierunki 6 węzłów, hgv=delivery i 8 t/oś. Wyłącznie QA, tranzyt do decyzji lidera.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-095-138-s25
+
+podlaskie-095-138 — świat 685,64 s, eksport 1268 punktów. Kolizje 0, no-surface 1 do analizy. Nav w dowodach.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-095-138-s25/route_obstacles.json
