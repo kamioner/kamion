@@ -8288,3 +8288,6 @@ tile-podlaskie-073-088-s25 — 77 passed w 190,49 s, tests.log. Następnie Get-C
 
 tile-podlaskie-073-088-s25 — WFS i 12 SHA zgodne, staging prywatny exit 0
 Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-073-088 --offline-index`
+
+tile-podlaskie-073-088-s25 — Offline 15 węzłów, 14 krawędzi, 50 budynków
+Następnie `Get-Content Data/Regions/podlaskie-073-088/roads.graph.json`
