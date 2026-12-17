@@ -8270,3 +8270,5 @@ tile-podlaskie-089-148-s25 · check-route OK
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-089-148 --context --refresh-restrictions
 tile-podlaskie-089-148-s25 · build_world OK
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-089-148
+tile-podlaskie-089-148-s25 · Export 741 punktów
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-089-148
