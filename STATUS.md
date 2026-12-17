@@ -8282,3 +8282,6 @@ Dalej dla lidera po integracji fali w slocie heavy: pwsh scripts/test.ps1 -Platf
 
 B-3513 · Dodano model pokrycia partii z filtrem czasu i frakcji oraz bramką CargoFit.
 Następny krok: dotnet new console -o artifacts/codex-g59-b3513-s25/proba --no-restore
+
+B-3513 · Dodano 10 przypadków NUnit EditMode, w tym sąsiedztwo i granicę long.MaxValue.
+Następny krok: dotnet run --project artifacts/codex-g59-b3513-s25/proba -c Release
