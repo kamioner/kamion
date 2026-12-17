@@ -8354,3 +8354,6 @@ Dalej po zajęciu heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-j
 
 check-route exit 0, 5 węzłów.
 Dalej pod heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-059-089 --context --refresh-restrictions
+
+World exit 0, 615 s, export 404 pkt 807 m. Nav poza zakresem przeniesiony do dowodów. 26 uwag poza trasą.
+Dalej pod heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-059-089
