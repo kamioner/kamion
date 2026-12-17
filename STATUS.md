@@ -8334,3 +8334,5 @@ OSM 31529252 — 2108,6 m, 12 włączeń węzłowych. ADR 0851, kamery i kontrol
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-087-136 --offline-index
 Staging prywatny po WFS i SHA 12/12. CheckOnly i DetachDerived exit 0 w fizycznej ścieżce worktree. Pin 2025.
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-087-136 --offline-index
+build_region exit 0, 108/107, 232 budynki, Z 150,84, NMT bez luk. DK16 W–E.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-087-136-s25
