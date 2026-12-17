@@ -8251,3 +8251,4 @@ Budżety 77 passed (65,04 s). Następny krok: cmd /c C:\Users\matma\Documents\Cl
 Staging prywatny D: 15/15 SHA po odtworzeniu z manifestów. Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-087-142
 Ingest exit 1 wskazuje accepted offline index. Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-087-142 --offline-index
 build_region offline 67,15 s, 34 węzły, 28 krawędzi, 146 budynków, Z 156,54. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-087-142-s25
+Trasa S-W i W-S check-route OK. Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-087-142 --context --refresh-restrictions
