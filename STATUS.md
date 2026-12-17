@@ -8331,3 +8331,7 @@ Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/art
 ## tile-podlaskie-061-099-s25
 Karta 471 obecna. CheckOnly exit 1, brak cache prep5, derived nadal współdzielony.
 Następny krok — $rid='podlaskie-061-099'; Get-Content artifacts/tile-podlaskie-061-099-s25/check.log
+
+## tile-podlaskie-061-099-s25
+ADR 0857, przecięcia OSM obu jezdni i łącznic. WFS potwierdził godła.
+Następny krok — $rid='podlaskie-061-099'; Get-Content artifacts/tile-podlaskie-061-099-s25/inputs.log
