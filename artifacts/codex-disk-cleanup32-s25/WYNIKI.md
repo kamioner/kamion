@@ -129,3 +129,6 @@ Pełne usunięcia przez rmwt przed obsługą pozostałości: 52 (korekta opisu W
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-odbior-g39-g41-s25 — 1939594182 B
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-odbior-g42-g44-s25 — 1982755903 B
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-odbior-g48-g50-s25 — 8917224748 B
+## Cache i logi
+
+Usunięto 179 ignorowanych katalogów cache (21726105 B) w zakończonych worktree z inwentaryzacji. uv cache prune nie znalazł zbędnych wpisów. W skanowanych artefaktach brak cli-try*.log powyżej 50 MB. D:/kamion-archive i D:/kamion-backup nie istnieją pod wskazanymi ścieżkami.
