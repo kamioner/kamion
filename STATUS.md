@@ -8267,3 +8267,4 @@ tile-podlaskie-089-149-s25 – ADR 0740, pomiar OSM S–N i S–E. Dalej: pwsh s
  tile-podlaskie-101-144-s25 — karta 368, CheckOnly=1, brak cache prep5. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 tile-podlaskie-101-144-s25 — 77 passed, 98.17 s. Dalej: Get-Content artifacts/tile-podlaskie-101-144-s25/nmt.xml
 tile-podlaskie-101-144-s25 — WFS 8/8, staging prywatny 12/12 SHA, oba kody 0. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-101-144 --offline-index
+tile-podlaskie-101-144-s25 — build_region 90,53 s, DK16 hgv=delivery. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-101-144-s25
