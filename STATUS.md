@@ -8323,3 +8323,5 @@ Następny krok lidera: Get-Content artifacts/codex-g55-b3112-s25/WYNIKI.md -Enco
 ## B-3815
 Model porównuje kwit z sumą wypłat w gr, rozróżnia oba braki i odrzuca przepełnienia. Przed zmianą na b5faa8e109 brak modelu i testów.
 Następnie próba offline: `dotnet new console -o artifacts/codex-g62-b3815-s25/proba --no-restore`.
+Dodano 9 przypadków NUnit w Game.Tests.EditMode.B3815Tests. Unity UNVERIFIED (D107).
+Następnie po skopiowaniu źródeł: `dotnet run --project artifacts/codex-g62-b3815-s25/proba`.
