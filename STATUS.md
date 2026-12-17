@@ -8168,4 +8168,6 @@ B-2506 — pytest 77/77, raport i logi w artifacts/codex-g49-b2506-s25/WYNIKI.md
 Lider po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-2709 — GrainTicket wybiera pierwszą późniejszą tarę, rozróżnia pięć wyników.
-Dalej: Copy-Item game/Assets/_Project/Gameplay/*.cs artifacts/codex-g51-b2709-s25/proba
+Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/GrainTicket.cs artifacts/codex-g51-b2709-s25/proba
+B-2709 — 12 przypadków NUnit i próba SDK na kopiach.
+Dalej: dotnet run --project artifacts/codex-g51-b2709-s25/proba
