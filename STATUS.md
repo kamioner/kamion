@@ -8302,3 +8302,5 @@ tile-podlaskie-070-119-s25 — 77 testów OK w 168,02 s. Następnie: Get-FileHas
 tile-podlaskie-070-119-s25 — Prywatny staging 12 SHA OK, WFS i manifesty offline. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-070-119 --offline-index
 
 tile-podlaskie-070-119-s25 — build_region 97 węzłów 104 krawędzie 116 budynków. Następnie: Get-Content Data/Regions/podlaskie-070-119/roads.graph.json
+
+tile-podlaskie-070-119-s25 — S61 check-route S 9 i N 10 węzłów, kamery QA. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-070-119 --context --refresh-restrictions
