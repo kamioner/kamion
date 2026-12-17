@@ -8305,3 +8305,5 @@ Model OrchardPressGate wybiera najwcześniejszy wyjazd i sprawdza wszystkie defi
 Następny krok przed napisaniem testów: `Get-Content game/Assets/_Project/Gameplay/OrchardPressGate.cs`
 Testy Game.Tests.EditMode.B3802Tests (8 przypadków) skompilowane z NUnit. Próba C# PASS 101 asercji, 0 ostrzeżeń. Unity UNVERIFIED (D107).
 Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+Budżety GIS 77/77 PASS (445,29 s), oba GUID unikalne. Dowody w artifacts/codex-g62-b3802-s25/WYNIKI.md.
+Następny krok lidera po zajęciu slotu w odbiorze fali D107: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
