@@ -8323,3 +8323,5 @@ Następny krok lidera: Get-Content artifacts/codex-g55-b3112-s25/WYNIKI.md -Enco
 ## B-3811
 Model OrchardPressBatch waliduje definicje i masę, zachowuje kolejność dostaw i rozdziela właścicieli.
 Następny krok — przygotowanie próby: New-Item -ItemType Directory -Force artifacts/codex-g62-b3811-s25/proba
+Dodano 6 przypadków NUnit w Game.Tests.EditMode.B3811Tests. Unity UNVERIFIED (D107).
+Następny krok — kopia do kompilacji: Copy-Item game/Assets/_Project/Gameplay/OrchardPressBatch.cs artifacts/codex-g62-b3811-s25/proba/
