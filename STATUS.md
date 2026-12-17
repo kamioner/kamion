@@ -8137,3 +8137,5 @@ codex-odbior-g39-g41-s25 przed-overcast Win64 exit 0. Dowody artifacts/codex-odb
 Dalej Get-ChildItem artifacts/codex-odbior-g39-g41-s25
 codex-odbior-g39-g41-s25 truck Win64 exit 0. Dowody artifacts/codex-odbior-g39-g41-s25/truck*.
 Dalej pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+codex-odbior-g39-g41-s25 po-clear Win64 exit 0. Dowody artifacts/codex-odbior-g39-g41-s25/po-clear*.
+Dalej Get-ChildItem artifacts/codex-odbior-g39-g41-s25
