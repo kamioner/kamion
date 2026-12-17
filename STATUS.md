@@ -8327,3 +8327,4 @@ Dodano 7 przypadków Game.Tests.B3806Tests i kopie modelu oraz CargoFit do prób
 Następny krok — dotnet run --project artifacts/codex-g62-b3806-s25/proba
 .NET 35/35 asercji, 0 błędów i ostrzeżeń. Budżety 77/77. Unity UNVERIFIED do zbiorczego EditMode D107.
 Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g62-b3806-s25/WYNIKI.md -Encoding utf8
+tile-podlaskie-062-098-s25 | Karta 462, pin 2025. CheckOnly exit 1, brak cache prep5, derived nadal wspólny. Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
