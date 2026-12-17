@@ -8302,3 +8302,6 @@ Usunięto pusty wiersz na końcu S56. Kontrola — git diff --check a7e8a8be90 H
 
 B-3712: model i meta, CargoFit przed walidacją, masy long, porządek ordinal.
 Następnie: dotnet new console -o artifacts/codex-g61-b3712-s25/proba --no-restore
+
+B-3712: 8 przypadków NUnit i meta. Projekt konsolowy utworzony.
+Następnie po skopiowaniu źródeł: dotnet run --project artifacts/codex-g61-b3712-s25/proba
