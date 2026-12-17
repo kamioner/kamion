@@ -8202,3 +8202,7 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 ## tile-podlaskie-107-072-s25
 Karta 289, ADR 0675, CheckOnly 15 plików exit 0. derived jest junctionem.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-107-072 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -DetachDerived
+
+## tile-podlaskie-107-072-s25
+Staging 15 plików SHA256 exit 0, odpięto derived.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-107-072
