@@ -8330,3 +8330,5 @@ Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/art
 
 B-3913 codex-g63-b3913-s25 — D102–107 i CargoFit sprawdzone. Brak modelu i testów na ca218b1a53.
 Następny krok — New-Item game/Assets/_Project/Gameplay/PotatoSupplierShare.cs -ItemType File
+B-3913 — model, 5 stanów, dokładna suma kg i iloczyny BigInteger, wynik wg ID ordinal.
+Następny krok — New-Item game/Assets/_Project/Tests/EditMode/B3913Tests.cs -ItemType File
