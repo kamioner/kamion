@@ -8339,3 +8339,9 @@ Offline 35/35, kompilacja bez ostrzeżeń.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 GIS 77/77. Raport artifacts/codex-g63-b3902-s25/WYNIKI.md. Unity UNVERIFIED do zbiorczego XML.
 Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.B3902Tests'
+B-3701 · Model LinenRoomSets, unikalny stan według rodzaju, kontrola iloczynu i bramka CargoFit.
+Następny krok: Get-Content game/Assets/_Project/Gameplay/LinenRoomSets.cs
+B-3701 · 8 przypadków NUnit EditMode. Unity UNVERIFIED.
+Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g61-b3701-s25\proba --no-restore
+B-3701 · .NET 39/39, 5 ostrzeżeń CS8625, GIS 77/77. Raport artifacts/codex-g61-b3701-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern "Game.Tests.B3701Tests"
