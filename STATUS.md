@@ -8274,3 +8274,5 @@ tile-podlaskie-089-148-s25 · Export 741 punktów
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-089-148
 tile-podlaskie-089-148-s25 · QA GIS 0 kolizji 1 no-surface 1 para ResolveClosures
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-089-148-s25/route_obstacles.json
+tile-podlaskie-089-148-s25 · ADR 0739 odbiór częściowy, ostatnia próbka W bez powierzchni
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-089-148,podlaskie-089-147,podlaskie-088-148 --json C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-089-148-s25/retest.json --md C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-089-148-s25/retest.md
