@@ -8236,3 +8236,6 @@ Następnie: Get-Content Data/Regions/podlaskie-065-103/region.yaml
 
 podlaskie-065-103 — Trasa S61 S-E i punkty QA z grafu
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-065-103-s25
+
+podlaskie-065-103 — Świat i eksport 2459 m, 1230 punktów, 9 uwag poza trasą
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-065-103
