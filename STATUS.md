@@ -8301,3 +8301,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytes
 
 ## tile-podlaskie-082-081-s25 • 75 testów OK, 2 pominięte, 0 przeszkód, brak pary 387
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-082-081-s25/audit.py
+
+## tile-podlaskie-082-081-s25 • ADR 0777, 7 przecięć OSM, E zgodne z 387, player oczekuje
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-082-081,podlaskie-083-081 --json C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-082-081-s25/seams.json --md C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-082-081-s25/seams.md
