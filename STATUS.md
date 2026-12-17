@@ -8305,3 +8305,5 @@ Rejestr obecny. CheckOnly exit 1, brak cache prep5, derived nadal współdzielon
 0807 build_world OK. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-071-085
 
 0807 export OK, 1029 punktów. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-071-085-s25/route_obstacles.json
+
+0807 offline OK, 0 par szwów, Win64 oczekuje. Dowody C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-071-085-s25/WYNIKI.md. Po integracji karty 418: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-071-085,podlaskie-071-086
