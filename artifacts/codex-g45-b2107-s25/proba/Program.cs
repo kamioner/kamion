@@ -47,7 +47,7 @@ namespace Game.Tests.EditMode
             }
         }
 
-        
+
         public void OnlyCompatibleCanPlan()
         {
             var queue = new[] { new P("A", 4) };
@@ -57,7 +57,7 @@ namespace Game.Tests.EditMode
             Check((F)128, V.Unknown, null, 0, 0, S.Unknown);
         }
 
-        
+
         public void MaximalTripsKeepQueueOrder()
         {
             var queue = new[] { new P("Z", 4), new P("a", 6), new P("A", 1), new P("B", 2) };
@@ -68,14 +68,14 @@ namespace Game.Tests.EditMode
             Check(F.Pallets, V.Compatible, Array.Empty<P>(), 1, 1, S.Complete);
         }
 
-        
+
         public void MaximumMassDoesNotWrap()
         {
             Check(F.Pallets, V.Compatible, new[] { new P("X", long.MaxValue), new P("Y", 1) },
                 int.MaxValue, long.MaxValue, S.Complete, "X=9223372036854775807/Y=1");
         }
 
-        
+
         public void InvalidInputDiscardsPartialResults()
         {
             var p = new P("A", 1);
@@ -88,4 +88,3 @@ namespace Game.Tests.EditMode
         }
     }
 }
-

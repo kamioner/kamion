@@ -8139,3 +8139,5 @@ B-2107 — Model DockTransferLift i kontrola CargoFit gotowe. Dalej: Get-Content
 B-2107 — Dodano B2107Tests i odpowiednik konsolowy. Dalej: dotnet run --project artifacts/codex-g45-b2107-s25/proba
 
 B-2107 — PASS 144 asercje SDK i 77 testów GIS. Unity UNVERIFIED (D107). Dalej dla lidera przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode
+
+B-2107 — Usunięto końcowe spacje próby, ponownie PASS. Dalej: git diff --check HEAD~4 HEAD
