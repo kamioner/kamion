@@ -1,0 +1,54 @@
+{
+  "cameras": [
+    {
+      "fov_deg": 62,
+      "id": "look_dk63_west",
+      "note": "DK63 WORKING_VALUE",
+      "eye_m": 2.5,
+      "pitch_deg": -5,
+      "pos_en": [
+        -999.668,
+        -381.086
+      ],
+      "heading_deg": 256.73
+    },
+    {
+      "fov_deg": 62,
+      "id": "look_dk63_bridge",
+      "note": "DK63 WORKING_VALUE",
+      "eye_m": 2.5,
+      "pitch_deg": -5,
+      "pos_en": [
+        -556.046,
+        -276.094
+      ],
+      "heading_deg": 76.65
+    },
+    {
+      "fov_deg": 62,
+      "id": "look_dk63_east",
+      "note": "DK63 WORKING_VALUE",
+      "eye_m": 2.5,
+      "pitch_deg": -5,
+      "pos_en": [
+        1003.235,
+        -443.309
+      ],
+      "heading_deg": 123.84
+    },
+    {
+      "fov_deg": 62,
+      "id": "look_dk63_bridge_back",
+      "note": "DK63 WORKING_VALUE",
+      "eye_m": 2.5,
+      "pitch_deg": -5,
+      "pos_en": [
+        -452.232,
+        -251.346
+      ],
+      "heading_deg": 256.52
+    }
+  ],
+  "provenance": "authored_override ADR 0671, DK63 graph, WORKING_VALUE",
+  "schema": "truck-sim-pl/place-cameras/1"
+}
