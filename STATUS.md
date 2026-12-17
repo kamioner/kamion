@@ -8293,3 +8293,4 @@ ADR 0804 — DK63 2381,992 m, szwy S i N, 3 włączenia, punkty QA. Dalej: pwsh 
 ADR 0804 — staging prywatny D: 12/12 SHA OK, odpięto derived. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-071-086 --offline-index
 ADR 0804 — build_region 100 s, 22 węzły, 22 krawędzie, 155 budynków. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-071-086-s25
 ADR 0804 — world i eksport OK 1192 pkt, 2383 m. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-071-086 --out artifacts/tile-podlaskie-071-086-s25/route_obstacles.json
+ADR 0804 — 75 passed, 2 skipped, 0 kolizji, brak nawierzchni tylko poza bbox. Raport artifacts/tile-podlaskie-071-086-s25/WYNIKI.md. Po uzgodnieniu importu i kontroli PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-071-086-s25
