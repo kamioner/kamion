@@ -8263,3 +8263,6 @@ Check-route, world i export exit 0. 699 punktów. Następnie: cmd /c C:\Users\ma
 
 ### 0720 WIP 7
 Audyt PBF E/N i GLB, 0 kolizji, 3 próbki za szwami. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+### 0720 WIP 8
+ADR i artifacts/tile-podlaskie-060-110-s25/WYNIKI.md. Prywatne JSON-y generated pozostają lokalne. Po integracji grafu 333 następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-060-110,podlaskie-061-110 --json artifacts/tile-podlaskie-060-110-s25/seam-podlaskie-061-110.json
