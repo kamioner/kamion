@@ -8094,3 +8094,6 @@ Następny krok: git log main -50 --oneline
 
 W kolejce zweryfikowano 17 wpisów g39, odbioru g36–38 i triage40. G38 bez scaleń w febbc8e81.
 Następny krok: git log main --oneline --grep='merge: codex-g38-'
+
+G41 · S36 B-1701–1715, chłodnia na CargoFit. Odbiór g36–38 bez raportu.
+Dalej: git diff HEAD~1 -- docs/owner/BACKLOG-S36.md
