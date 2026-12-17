@@ -8327,3 +8327,6 @@ Dodano 7 przypadków Game.Tests.B3806Tests i kopie modelu oraz CargoFit do prób
 Następny krok — dotnet run --project artifacts/codex-g62-b3806-s25/proba
 .NET 35/35 asercji, 0 błędów i ostrzeżeń. Budżety 77/77. Unity UNVERIFIED do zbiorczego EditMode D107.
 Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g62-b3806-s25/WYNIKI.md -Encoding utf8
+ 
+## 0854 podlaskie-086-136 — preflight
+coverage 468 OK, cache prep5 niedostępny (CheckOnly 1), derived nadal wspólny. 77 testów OK. Dalej: Get-Content Data/SourceManifests/wave-offline-*-podlaskie-086-136.json
