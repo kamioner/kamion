@@ -8258,3 +8258,6 @@ Dalej: Get-Content Data/Regions/podlaskie-087-140/region.yaml
 
 podlaskie-087-140 — DK8 E-N check-route exit 0 i trzy punkty QA
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' artifacts/tile-podlaskie-087-140-s25/audit.py
+
+podlaskie-087-140 — OSM 1995,122 m DK8, graf dwukierunkowo po osobnych jezdniach
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-087-140-s25
