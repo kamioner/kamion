@@ -8202,3 +8202,5 @@ tile-podlaskie-090-058-s25 — QA i trasa DK62. Dalej wgpy.cmd tools/worldgen/ro
 tile-podlaskie-090-058-s25 — Świat i eksport 2087 m. Dalej wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-090-058
 
 tile-podlaskie-090-058-s25 — 75 passed 2 skipped, dwa no-surface. Dalej Get-Content tools/worldgen/qa/route_obstacles.py
+
+tile-podlaskie-090-058-s25 — ADR 0655, końce poza bbox. Po integracji wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-090-058,podlaskie-091-058
