@@ -8303,3 +8303,5 @@ tile-podlaskie-067-111-s25 — Check-route W–N OK, 4 węzły. Dalej: pwsh scri
 tile-podlaskie-067-111-s25 — Świat i eksport S61, 1078 m. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-067-111 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-067-111-s25/route_obstacles.json
 
 tile-podlaskie-067-111-s25 — Zapora łącznicy 434861126 bez konfliktu, 75 testów OK i 2 pominięte. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-067-111,podlaskie-067-110
+
+tile-podlaskie-067-111-s25 — ADR i audyt szwów, GIS UTF-8 OK. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-067-111-s25/WYNIKI.md
