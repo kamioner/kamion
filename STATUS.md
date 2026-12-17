@@ -8342,3 +8342,6 @@ Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pa
 
 B-3705 — model kolejnego układania, 3 werdykty CargoFit, walidacja przed pakowaniem.
 Następnie: dotnet new console -o artifacts/codex-g61-b3705-s25/proba --no-restore
+
+B-3705 — Game.Tests.B3705Tests, 21 przypadków NUnit do odbioru D107. Utworzono projekt próby.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/LinenPalletBuild.cs artifacts/codex-g61-b3705-s25/proba
