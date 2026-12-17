@@ -8267,3 +8267,6 @@ tile-podlaskie-089-149-s25 – ADR 0740, pomiar OSM S–N i S–E. Dalej: pwsh s
 
 tile-podlaskie-089-078-s25 — Rejestr 378 potwierdzony. CheckOnly exit 1, brak ASC 1713759. Junction derived bez zmian.
 Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-089-078 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
+
+tile-podlaskie-089-078-s25 — Staging prywatny 12/12 SHA, CheckOnly i DetachDerived exit 0. NMT 2025.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-089-078
