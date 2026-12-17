@@ -8208,3 +8208,4 @@ Powtórzenie offline: dotnet run --project artifacts/codex-g54-b3002-s25/proba
 296 ADR 0682. coverage OK, CheckOnly kod 1, brak cache prep5. Następnie pwsh scripts/stage-podlasie.ps1 -Region podlaskie-068-091 -CacheRoot $cache -CheckOnly po odtworzeniu SHA.
 0682 12 SHA OK, prywatny staging. Dalej wgpy.cmd tools/worldgen/ingest.py --region podlaskie-068-091
 0682 Region offline OK. Dalej Get-Content Data/Regions/podlaskie-068-091/roads.graph.json
+0682 DK63 QA oba kierunki. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-068-091-s25
