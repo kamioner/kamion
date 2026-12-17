@@ -8301,3 +8301,5 @@ tile-podlaskie-094-069-s25 — --check-route W–E oraz E–W exit 0, po 7 węz�
 Następnie po zajęciu heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-094-069 --context --refresh-restrictions
 tile-podlaskie-094-069-s25 — build_world i eksport 0, po 64 GLB High/Low. Testy 75 OK, 2 pominięte. Próbka poza E, lane_blind_end poza trasą.
 Następnie: Get-FileHash Data/Regions/podlaskie-094-069/generated/world_manifest.json
+tile-podlaskie-094-069-s25 — ADR 0802, raport i dowody offline gotowe. Player i szwy oczekują.
+Następnie po integracji 415: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-094-069,podlaskie-095-069
