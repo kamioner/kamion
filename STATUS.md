@@ -8262,3 +8262,5 @@ tile-podlaskie-089-148-s25 · Staging prywatny 11/11 SHA
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-089-148
 tile-podlaskie-089-148-s25 · ingest exit 1 accepted offline index (ingest.py L56)
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-089-148 --offline-index
+tile-podlaskie-089-148-s25 · Region 247 węzłów 287 krawędzi 283 budynki Z 173.17
+Dalej: Get-Content Data/Regions/podlaskie-089-148/roads.graph.json
