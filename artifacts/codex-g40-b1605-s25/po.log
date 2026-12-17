@@ -1,0 +1,17 @@
+WORKING_VALUE mm: floor 3000x2000, item 1200x1000
+Occupied (x,y,w,h): (0,0,3000,500) (0,500,500,1500) (1500,500,500,1500)
+null: Unknown, free=3000000, areaEnough=True
+  -> Unknown (,)
+None: Incompatible, free=3000000, areaEnough=True
+  -> Incompatible (,)
+Pallets: Compatible, free=3000000, areaEnough=True
+  -> NoSpace (,)
+Occupied (x,y,w,h): (0,0,3000,500) (0,500,500,1500)
+null: Unknown, free=3750000, areaEnough=True
+  -> Unknown (,)
+None: Incompatible, free=3750000, areaEnough=True
+  -> Incompatible (,)
+Pallets: Compatible, free=3750000, areaEnough=True
+  -> Found (500,500)
+PASS declarations, invalid plans, int boundaries
+PASS exhaustive 3x3 WORKING_VALUE: 8192 comparisons incl. input integrity
