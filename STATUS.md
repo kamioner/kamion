@@ -8351,3 +8351,6 @@ Dalej C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/e
 
 ## tile-podlaskie-090-137-s25 — Eksport 664 punktów, bytes w dowodach
 Dalej C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-090-137
+
+## tile-podlaskie-090-137-s25 — QA 75 passed, 2 skipped, szew S do oceny
+Dalej C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-090-137,podlaskie-091-137
