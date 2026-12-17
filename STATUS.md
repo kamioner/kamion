@@ -8218,3 +8218,7 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-pod
 tile-podlaskie-106-072-s25
 Świat wygenerowany, eksport przerwany kodem -1073740022.
 Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' scripts/export-route.py --region podlaskie-106-072
+ 
+tile-podlaskie-106-072-s25
+Eksport po ponowieniu OK, 587 punktów.
+Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-106-072 --out artifacts/tile-podlaskie-106-072-s25/obstacles.json
