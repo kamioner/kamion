@@ -8332,3 +8332,5 @@ B-3913 codex-g63-b3913-s25 — D102–107 i CargoFit sprawdzone. Brak modelu i t
 Następny krok — New-Item game/Assets/_Project/Gameplay/PotatoSupplierShare.cs -ItemType File
 B-3913 — model, 5 stanów, dokładna suma kg i iloczyny BigInteger, wynik wg ID ordinal.
 Następny krok — New-Item game/Assets/_Project/Tests/EditMode/B3913Tests.cs -ItemType File
+B-3913 — Game.Tests.B3913Tests, 20 przypadków do odbioru Unity. Kopie do próby gotowe.
+Następny krok — dotnet new console -o artifacts/codex-g63-b3913-s25/proba --no-restore
