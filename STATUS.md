@@ -8281,3 +8281,4 @@ B-3402 | 77/77 GIS PASS, kopie SHA256 zgodne, WYNIKI.md i logi w artifacts/codex
 Dalej dla lidera po integracji fali w slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-3509 | Model pomiaru i kontrola nakładania. Dalej po dodaniu prób: dotnet run --project artifacts/codex-g59-b3509-s25/proba
+B-3509 | 7 przypadków EditMode, 31/31 asercji offline PASS. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
