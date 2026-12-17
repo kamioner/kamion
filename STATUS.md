@@ -8223,3 +8223,4 @@ ADR 0693 • 307. CheckOnly exit 1, brak cache prep5. Bez zapisu do derived. Nas
 0693 WFS 8/8, staging prywatny E: 12/12 SHA. Następnie & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-095-133 --offline-index
 0693 build_region exit 0, 9 węzłów, 8 budynków. Następnie & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-095-133 --check-route
 0693 DK8 N-E i E-N check-route exit 0. Po zajęciu heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-095-133 --context --refresh-restrictions
+0693 world i export exit 0. Następnie & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-095-133 --out artifacts/tile-podlaskie-095-133-s25/obstacles.json
