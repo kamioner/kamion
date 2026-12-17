@@ -8206,3 +8206,7 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-107-072 -CacheRoot 'C:\
 ## tile-podlaskie-107-072-s25
 Staging 15 plików SHA256 exit 0, odpięto derived.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-107-072
+
+## tile-podlaskie-107-072-s25
+Ingest exit 1 zgodnie z ingest.py:56, istnieją przyjęte manifesty offline NMT i ORTO.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-107-072 --offline-index
