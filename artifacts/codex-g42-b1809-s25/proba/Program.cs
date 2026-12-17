@@ -1,4 +1,7 @@
 using System;
+using System.Linq;
+using static Game.Gameplay.BulkScalePair;
+using S = Game.Gameplay.BulkScalePair.Status;
 using Game.Gameplay;
 using F = Game.Gameplay.CargoFit.Feature;
 
@@ -15,5 +18,26 @@ foreach (var c in new (string Name, F? Feature, string Tares)[] {
 })
 {
     Console.Write($"{c.Name} {c.Feature?.ToString() ?? "null"} {c.Tares} => ");
-    Console.WriteLine(CargoFit.Check(F.LooseBulk, c.Feature).Status);
+    var tares = c.Tares.Split(',').Select(s => {
+        var fields = s.Split('/', '@', '=');
+        return new Ticket(fields[0], fields[1], long.Parse(fields[2]), long.Parse(fields[3]));
+    }).ToArray();
+    (S, long?, long?, long?) expected = c.Name switch {
+        "selection" => (S.Matched, 95, 8000, 12000),
+        "boundary" => (S.Matched, 90, 8500, 11500),
+        "foreign" or "expired" => (S.NoTare, null, null, null),
+        "tie" => (S.Ambiguous, null, null, null),
+        "negative" => (S.NegativeNet, 99, 20001, null),
+        "unknown" => (S.Unknown, null, null, null),
+        "none" => (S.Incompatible, null, null, null),
+        _ => throw new Exception()
+    };
+    foreach (var input in new[] { tares, tares.Reverse().ToArray() })
+    {
+        var copy = input.ToArray();
+        var r = Match(c.Feature, new Ticket("Z","K",100,20000), input, 10);
+        if ((r.State, r.Tare?.Seconds, r.Tare?.Kg, r.NetKg) != expected || !input.SequenceEqual(copy))
+            throw new Exception(c.Name);
+    }
+    Console.WriteLine($"PASS (state, time, tare kg, net kg) {expected} both orders");
 }
