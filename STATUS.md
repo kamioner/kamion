@@ -8301,3 +8301,7 @@ Dalej: Get-Content Data/SourceManifests/wave-offline-*-podlaskie-064-102.json
 ### podlaskie-064-102
 WFS 8/8, staging prywatny 12/12 SHA256, CheckOnly i DetachDerived exit 0
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-064-102 --offline-index
+
+### podlaskie-064-102
+build_region offline 56 węzłów 54 krawędzie 278 budynków
+Dalej: Get-Content Data/Regions/podlaskie-064-102/roads.graph.json -First 30
