@@ -8307,3 +8307,7 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 ## tile-podlaskie-097-129-s25
 75 testów OK, 2 pominięte. Raporty W i S.
 Następnie: Get-Content artifacts/tile-podlaskie-097-129-s25/seam*.md
+
+## tile-podlaskie-097-129-s25
+ADR 0792, audyt SHA i OSM, raport. Win64 oczekuje.
+Następnie: Get-Content artifacts/tile-podlaskie-097-129-s25/WYNIKI.md
