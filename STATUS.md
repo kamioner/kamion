@@ -8270,3 +8270,5 @@ tile-podlaskie-099-144-s25 — ADR 0752, DK16 S–E, hgv=delivery, decyzja konte
 
 B-3414 | c7adb10cc0 bez modelu. Dodano porównanie po ID, walidację i 3 rodzaje zgłoszeń.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/GritReceiptMatch.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g58-b3414-s25/proba
+B-3414 | Dodano 8 przypadków NUnit i skopiowano model z CargoFit do próby.
+Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g58-b3414-s25/proba
