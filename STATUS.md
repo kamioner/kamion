@@ -8273,3 +8273,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 podlaskie-100-144 • build_region offline exit 0, Z 132.28 m, brak luk, 1 krawędź DK16 hgv=delivery, maxaxleload=8, 0 budynków.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-100-144-s25
+
+podlaskie-100-144 • check-route 2 węzły exit 0 tylko geometria, pytest 75 OK 2 skip. Tranzyt HGV zablokowany do decyzji lidera.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-100-144-s25
