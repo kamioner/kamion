@@ -8282,3 +8282,6 @@ Dalej dla lidera po integracji fali w slocie heavy: pwsh scripts/test.ps1 -Platf
 
 B-3511 — model śledzi wysyłki, sprawdza cały graf i zachowuje CargoFit.
 Dalej: git diff --check po dodaniu B3511Tests.
+
+B-3511 — 15 przypadków NUnit EditMode, w tym romb i cykl rozłączny.
+Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g59-b3511-s25\proba
