@@ -8301,3 +8301,5 @@ Rejestr obecny. CheckOnly exit 1, brak cache prep5, derived nadal współdzielon
 0807 build_region OK, 11 krawędzi i 130 budynków. Dalej: Get-Content Data/Regions/podlaskie-071-085/roads.graph.json
 
 0807 oba kierunki OK (7 węzłów), kamery i wloty. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-071-085-s25
+
+0807 build_world OK. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-071-085
