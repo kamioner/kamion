@@ -72,3 +72,5 @@ Rozmiary logiczne w bajtach bez dowiązań i obszarów chronionych. Wszystkie 10
 - 5822434481 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-game-triage59-s25
 - 5822435107 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-game-triage60-s25
 - 5822429692 E:\kamion-wt\codex-podlasie-auto-kafle-03-s25
+## Kontrola po usunięciu
+Osierocone katalogi fizyczne — 0. Gałęzie zachowano. Prune z granicą 1970-01-02 ze względu na chronione wpisy. D:\kamion-archive i D:\kamion-backup nie istnieją pod wskazanymi ścieżkami.
