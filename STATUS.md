@@ -8286,3 +8286,4 @@ B-3509 | GIS 77/77 PASS, kopie SHA256 zgodne, artifacts/codex-g59-b3509-s25/WYNI
 
 ## podlaskie-082-082 — preflight
 Karta 392, 182c8836bd w HEAD. CheckOnly exit 1, brak cache prep5. derived nadal junction. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-082-082 -CacheRoot artifacts/private/cache -CheckOnly
+WFS 4+4, prywatny cache z URL manifestów i kopii wejść, SHA 12/12. CheckOnly i DetachDerived exit 0 po użyciu fizycznej ścieżki worktree. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-082-082 --offline-index
