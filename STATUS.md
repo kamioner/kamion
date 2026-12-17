@@ -8226,3 +8226,5 @@ Prywatny cache z manifestów WFS i GUGiK, 14/14 SHA. CheckOnly i DetachDerived e
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/build_region.py --region podlaskie-066-105 --offline-index
 build_region exit 0, 65 węzłów, 64 krawędzie, 120 budynków.
 Dalej: Get-Content Data/Regions/podlaskie-066-105/roads.graph.json
+S61 S–E 1720,876 m, E–S 1752,531 m. Po błędzie bez końców dodano trasę, kamery i kontrole.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-066-105-s25
