@@ -8207,3 +8207,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 tile-podlaskie-063-096-s25 Ingest OSM z cache, exit 1 przy zaakceptowanym indeksie offline
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-063-096 --offline-index
+
+tile-podlaskie-063-096-s25 Region offline 107 węzłów 113 krawędzi 418 budynków
+Następnie: Get-Content Data/Regions/podlaskie-063-096/region.yaml
