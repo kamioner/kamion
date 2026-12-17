@@ -8194,3 +8194,5 @@ tile-podlaskie-074-087-s25 Staging prywatny, 15 SHA OK, pin 2025
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-074-087 --offline-index
 tile-podlaskie-074-087-s25 Offline build_region OK, 247 budynków, 34 krawędzie
 Następnie: Get-Content Data/Regions/podlaskie-074-087/roads.graph.json
+tile-podlaskie-074-087-s25 DK66 check-route 5 węzłów w obu kierunkach, punkty QA w qa.csv
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-074-087-s25
