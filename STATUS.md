@@ -8287,3 +8287,5 @@ tile-podlaskie-097-072-s25 | Karta 403, brak cache prep5, staging wstrzymany. In
 tile-podlaskie-097-072-s25 | Dalej & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 tile-podlaskie-097-072-s25 | pytest exit 0, tests.log. Dalej po przygotowaniu analizy
 tile-podlaskie-097-072-s25 | & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-072-s25/osm.py'
+tile-podlaskie-097-072-s25 | ADR 0789, DK19 E–S 894,353 m, końce QA UNVERIFIED. Dalej po odtworzeniu cache
+tile-podlaskie-097-072-s25 | pwsh scripts/stage-podlasie.ps1 -Region podlaskie-097-072 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
