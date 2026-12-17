@@ -123,3 +123,9 @@
 - E:\kamion-wt\codex-g53-b2913-s25 — 5784043213 B
 - E:\kamion-wt\codex-g52-b2810-s25 — 5783950813 B
 - E:\kamion-wt\codex-g53-b2915-s25 — 5784032920 B
+## Korekta i pozostałości
+
+Pełne usunięcia przez rmwt przed obsługą pozostałości: 52 (korekta opisu WIP 53). Git przerwał usuwanie g48-g50 przez długość ścieżki po wyrejestrowaniu. Poniżej katalogi bez rejestracji, rozmiar z pomiaru początkowego.
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-odbior-g39-g41-s25 — 1939594182 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-odbior-g42-g44-s25 — 1982755903 B
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-odbior-g48-g50-s25 — 8917224748 B
