@@ -1,0 +1,10 @@
+WORKING_VALUE declared base first step height cap | CargoFit
+null 100 200 50 400 9 | Unknown
+None 100 200 50 400 9 | Incompatible
+Pallets 100 200 50 400 9 | Compatible
+Pallets 100 200 50 400 2 | Compatible
+Pallets 100 200 50 100 9 | Compatible
+Pallets 100 200 50 99 9 | Compatible
+Pallets 100 200 50 299 9 | Compatible
+Pallets 100 200 50 300 9 | Compatible
+Pallets 100 200 50 400 0 | Compatible

@@ -1,0 +1,2 @@
+B-1904, baza e2bbd0c2d4. Przeczytano zasady i D102–107. S38 brak, zakres z karty. Zapisano 9 wyników CargoFit w przed.log.
+Dalej po dodaniu kalkulatora i asercji: dotnet run --project artifacts/codex-g43-b1904-s25/proba
