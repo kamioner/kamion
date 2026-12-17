@@ -8146,3 +8146,5 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2101-s25/proba
 ### codex-podlasie-produkty4-s25 — 17.12
 Brak gałęzi tile-podlaskie-* i dostępnych cache do usunięcia. Inwentaryzacja w worktrees.csv.
 Dalej uruchom Get-ChildItem F:\kamion-archiwum\produkty-podlasie -Directory
+Kontrola 259/259 junctionów i manifestów, 77 testów GIS zielonych. Brak kwalifikujących się katalogów do usunięcia. Raport w artifacts/codex-podlasie-produkty4-s25/WYNIKI.md.
+Dalej w repo głównym uruchom Get-Content artifacts/codex-odbior-g42-g44-s25/cli.status -Tail 1
