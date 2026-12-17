@@ -8331,3 +8331,6 @@ Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/art
 ## codex-g63-b3904-s25 B-3904
 Model gotowy, 6 decyzji, kontrola Pallets przed oceną.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/PotatoLotSample.cs
+
+B-3904: 18 przypadków NUnit EditMode, w tym 3 werdykty CargoFit.
+Następny krok: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g63-b3904-s25\proba
