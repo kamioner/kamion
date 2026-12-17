@@ -8237,3 +8237,6 @@ Następnie po dodaniu prób: dotnet run --project artifacts/codex-g55-b3113-s25/
 
 B-3113 — 20/20 kontroli .NET PASS, w tym pełna odmowa long.MaxValue. Log artifacts/codex-g55-b3113-s25/run.log.
 Następnie: Get-Content game/Assets/_Project/Gameplay/IceCreamReceipt.cs
+
+B-3113 — 5 testów EditMode do odbioru D107.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
