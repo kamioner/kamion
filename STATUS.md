@@ -8170,3 +8170,5 @@ B-2706 — GrainHatches.Split, 6 stanów, bez sumowania limitów.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/GrainHatches.cs -Destination artifacts/codex-g51-b2706-s25/proba
 B-2706 — 6 testów NUnit przygotowanych, .NET 10/10 PASS.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-2706 — budżety 77/77 PASS, raport artifacts/codex-g51-b2706-s25/WYNIKI.md. Unity UNVERIFIED (D107).
+Lider po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
