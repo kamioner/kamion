@@ -8154,3 +8154,6 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2115-s25/proba
 
 B-2308 · PickupRow.Plan i meta. CargoFit identyczny z d3589a9100. Indeksy od zera, brak sumowania pojemności.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/PickupRow.cs
+
+B-2308 · 5 testów NUnit, 15 przypadków. Walidacja miejsc w jednym przebiegu.
+Następny krok: dotnet run --project artifacts/codex-g47-b2308-s25/proba

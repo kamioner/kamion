@@ -53,16 +53,13 @@ namespace Game.Gameplay
                 if (row.Places == null) return new Result(Status.Unknown);
 
                 int start = 0;
-                foreach (var place in row.Places)
-                {
-                    if (place != Place.Free && place != Place.Occupied && place != Place.Disabled)
-                        return new Result(Status.Invalid);
-                }
-
                 while (start < row.Places.Length)
                 {
-                    if (row.Places[start] != Place.Free)
+                    var place = row.Places[start];
+                    if (place != Place.Free)
                     {
+                        if (place != Place.Occupied && place != Place.Disabled)
+                            return new Result(Status.Invalid);
                         start++;
                         continue;
                     }
