@@ -8202,3 +8202,4 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
  tile-podlaskie-107-071-s25 — staging prywatny OK, NMT 2025. Następnie wgpy.cmd tools/worldgen/build_region.py --region podlaskie-107-071 --offline-index
  tile-podlaskie-107-071-s25 — pusta warstwa landuse, jawny schemat tylko w prywatnym pickle. Następnie wgpy.cmd tools/worldgen/build_region.py --region podlaskie-107-071 --offline-index
  tile-podlaskie-107-071-s25 — graf 25 krawędzi, 465 budynków, Z 176.71. Następnie Get-Content Data/Regions/podlaskie-107-071/roads.graph.json
+ tile-podlaskie-107-071-s25 — DK66 kontrola SN i NS po 9 węzłów, limit osi 8 t. Następnie wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-107-071 --context --refresh-restrictions
