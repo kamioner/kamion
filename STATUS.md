@@ -8319,3 +8319,7 @@ Następny krok: Get-Content artifacts/codex-g55-b3112-s25/run.log
 B-3112 Budżety 77/77. Raport lokalny gotowy. Unity UNVERIFIED do odbioru D107.
 Następny krok lidera: Get-Content artifacts/codex-g55-b3112-s25/WYNIKI.md -Encoding UTF8
 >>>>>>> codex-g55-b3112-s25
+
+## B-3806
+Model rozładunku z bramką CargoFit, rzędy od zera, porządek ordinal. Cele definiuje początkowy ładunek.
+Następny krok — dotnet new console -o artifacts/codex-g62-b3806-s25/proba --no-restore
