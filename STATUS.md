@@ -8280,3 +8280,6 @@ Następny krok: Get-Content Data/Regions/podlaskie-103-150/roads.graph.json -Raw
 
 podlaskie-103-150 — --check-route DW663 6/6 węzłów, N–S 8, S–N 9. DK16 hgv=delivery, maxaxleload=8. Kontrola bez DK16.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-150-s25
+
+podlaskie-103-150 — build_world exit 0 w 389,38 s, 1 zakaz OSM, 1 lane_blind_end poza kontrolą. Slot zwolniony.
+Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B artifacts/tile-podlaskie-103-150-s25/product/scripts/export-route.py --region podlaskie-103-150
