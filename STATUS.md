@@ -8227,3 +8227,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' tool
 
 Offline build_region 108,21 s, 287 budynków, 0 braków NMT. Produkty binarne tylko pod artifacts/tile-podlaskie-095-134-s25/private.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' artifacts/tile-podlaskie-095-134-s25/audit.py
+
+DK8 855,231 m w obu kierunkach, 8 przecięć grafu. Obejrzano tile.png i qa.png. Dodano 5 kamer i 5 punktów.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-095-134-s25
