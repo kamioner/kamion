@@ -8282,3 +8282,5 @@ Dalej dla lidera po integracji fali w slocie heavy: pwsh scripts/test.ps1 -Platf
 
 B-3609 | Sprawdzono D102–107, S55 i CargoFit zgodny z 8dcffbf5ac. SDK 10.0.404.
 Dalej: New-Item -ItemType Directory -Force artifacts/codex-g60-b3609-s25/proba
+B-3609 | Replay dla jednego bębna, historia wszystkich plomb ordinal, indeks od 0, kopia w proba.
+Dalej: dotnet build artifacts/codex-g60-b3609-s25/proba
