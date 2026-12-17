@@ -8342,3 +8342,6 @@ Następny krok: Get-Content Data/Regions/podlaskie-062-094/roads.graph.json
 
 tile-podlaskie-062-094-s25 — trasa lokalna S–N i 8 punktów QA
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-062-094-s25
+
+tile-podlaskie-062-094-s25 — check-route exit 0, cztery węzły
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-062-094-s25
