@@ -8289,3 +8289,6 @@ B-3509 | GIS 77/77 PASS, kopie SHA256 zgodne, artifacts/codex-g59-b3509-s25/WYNI
 
 ## tile-podlaskie-082-081-s25 • Staging prywatny 12/12 SHA, odłączono derived, brak generated
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-082-081 --offline-index
+
+## tile-podlaskie-082-081-s25 • Graf 9/6, 67 budynków, NMT bez luk
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-082-081 --check-route
