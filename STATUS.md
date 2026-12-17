@@ -8285,3 +8285,6 @@ Następny krok: dotnet new console -o artifacts/codex-g59-b3513-s25/proba --no-r
 
 B-3513 · Dodano 10 przypadków NUnit EditMode, w tym sąsiedztwo i granicę long.MaxValue.
 Następny krok: dotnet run --project artifacts/codex-g59-b3513-s25/proba -c Release
+
+B-3513 · .NET 10/10 przypadków, 48/48 asercji, GIS 77/77. Unity UNVERIFIED do odbioru fali.
+Następny krok lidera przy odbiorze: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
