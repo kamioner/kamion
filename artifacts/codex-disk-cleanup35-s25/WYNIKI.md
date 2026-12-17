@@ -16,3 +16,7 @@ Po kontroli Git i wykluczeniu linków oraz .meta usunięto poniższe katalogi (b
 - 1100203 D:\kamion-wt\codex-podlasie-produkty14-s25\tools\worldgen\roads\__pycache__
 - 2691290 D:\kamion-wt\codex-podlasie-produkty14-s25\tools\worldgen\streetscape\__pycache__
 - 67324 D:\kamion-wt\codex-podlasie-produkty14-s25\tools\worldgen\terrain_mesh\__pycache__
+## Kolejne potwierdzone usunięcia
+- D:\kamion-wt\codex-podlasie-auto-kafle-05-s25 — 5858131750 B
+- D:\kamion-wt\codex-podlasie-produkty14-s25 — 5825488469 B
+- E:\kamion-wt\codex-g60-b3611-s25 — 5854657283 B
