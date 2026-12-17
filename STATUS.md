@@ -8172,3 +8172,5 @@ Po lekturze D102–107 i CargoFit dodano filtr par, kontrolę ID i sumy Int64. B
 Następny krok po przygotowaniu prób — `dotnet run --project artifacts/codex-g52-b2801-s25/proba`.
 B-2801 — 10/10 prób .NET przeszło, napisano 5 testów NUnit bez uruchamiania Unity.
 Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+B-2801 — budżety 77/77, raport i próba w artifacts/codex-g52-b2801-s25. Unity UNVERIFIED (D107).
+Następny krok lidera przy odbiorze fali — `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` po zajęciu slotu heavy.
