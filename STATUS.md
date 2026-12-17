@@ -8109,3 +8109,5 @@ Brak worktree tile-podlaskie. Dwa scalone odbiory z exit=0 mają prywatne Librar
 Następny krok — Get-Process Unity -ErrorAction SilentlyContinue
 Usunięto 42 090 plików cache w dwóch Library. Pozostało po 13 031 plików .meta. Temp nie było.
 Następny krok — Get-PSDrive C,D,E
+Zweryfikowano SHA-256 C i F dla 15 manifestów i ich plików. Dziewięć światów po 130 GLB, sześć paczek dowodowych.
+Następny krok — Get-ChildItem F:\kamion-archiwum\produkty-podlasie -Directory
