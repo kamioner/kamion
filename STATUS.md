@@ -8218,3 +8218,7 @@ ADR 0684: cztery zestawy GIS, 77 passed w 130,66 s, exit 0. Następnie:
 
 ADR 0684: BDOT10k 321 centroidów, 327 obrysów. Oczekuje na cache prep5 od lidera. Następnie:
     pwsh scripts/stage-podlasie.ps1 -Region podlaskie-068-093 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
+
+## Podlasie, partia 02
+Jedno uruchomienie dispatch.py 2 zakończone kodem 0. queue.txt 44 → 75 (30 kafli i kontynuacja 03), later-tiles.txt 241 → 211. W blocked.txt jest 12 blokad.
+Następny krok dla lidera to podgląd partii poleceniem `Get-Content "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep5-s25\batch-02.txt"`.
