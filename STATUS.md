@@ -8288,3 +8288,4 @@ tile-podlaskie-096-071-s25 | osm.log 14 ways, DK19 S-E 273,91 m, maxaxleload 11,
 tile-podlaskie-096-071-s25 | 12 SHA zgodnych, staging prywatny. Dalej wgpy.cmd tools/worldgen/ingest.py --region podlaskie-096-071
 tile-podlaskie-096-071-s25 | build_region offline 8/7/79. Dalej Get-Content Data/Regions/podlaskie-096-071/roads.graph.json
 tile-podlaskie-096-071-s25 | Punkty QA i trasa W-E. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-096-071 --check-route
+tile-podlaskie-096-071-s25 | GIS 3229,966 m, 5 przecięć, graf dwukierunkowy, orto PNG w artifacts. Dalej po slocie heavy wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-096-071 --check-route
