@@ -8291,3 +8291,4 @@ ADR 0787 — 77 testów OK, BDOT 226 centroidów, 232 obrysy. Brak cache prep5. 
 
 ADR 0803 — podlaskie-068-100, CheckOnly 1, brak cache prep5. OSM SHA zgodne. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-068-100-s25/audit.py
 ADR 0803 — pomiar DK64 W ↔ E 2060,16 m, BDOT 34. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+ADR 0803 — 77 testów OK, brak 8 rastrów. Raport artifacts/tile-podlaskie-068-100-s25/WYNIKI.md. Po przywróceniu prep5: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-068-100 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
