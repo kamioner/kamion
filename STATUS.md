@@ -8303,3 +8303,5 @@ Usunięto pusty wiersz na końcu S56. Kontrola — git diff --check a7e8a8be90 H
 ### podlaskie-062-100 • ADR 0846
 Karta 460 obecna. CheckOnly exit 1, brak cache z cache-path.txt. derived nadal wskazuje wspólne dane, generated brak. Bez zapisu.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Cztery zestawy GIS 77 passed, 130,64 s, exit 0. SHA PBF zgodny. Log w artifacts/tile-podlaskie-062-100-s25/tests.log.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'artifacts/tile-podlaskie-062-100-s25/osm.py'
