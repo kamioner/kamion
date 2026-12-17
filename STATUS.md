@@ -8309,3 +8309,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 ADR 0809 — QA GIS, 14 przecięć, brak kolizji W–E, dwie próbki poza polem.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-067-100,podlaskie-068-100
+
+ADR 0809 — Doprecyzowano tag driveway 1150007347. Odbiór playera oczekuje.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-067-100,podlaskie-068-100
