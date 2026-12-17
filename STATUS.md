@@ -8254,3 +8254,5 @@ Odtworzenie próby z kopiowaniem źródeł: pwsh -File C:/Users/matma/Documents/
 
 tile-podlaskie-089-148-s25 · karta 353 obecna, brak cache prep5, CheckOnly 1. derived nadal współdzielony, generacja wstrzymana.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+tile-podlaskie-089-148-s25 · 77/77 w 122,10 s, SHA OSM zgodny.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-089-148-s25/roads.py
