@@ -8343,3 +8343,4 @@ Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pa
 ## B-3709 codex-g61-b3709-s25
 Model liczy od końca, odróżnia spóźnienie partii od sprzecznych okien. D107 offline.
 Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g61-b3709-s25\proba --no-restore
+Dodano 8 przypadków Game.Tests.B3709Tests, przygotowano projekt SDK. Następny krok po skopiowaniu prób: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g61-b3709-s25\proba
