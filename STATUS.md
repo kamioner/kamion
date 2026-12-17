@@ -8282,3 +8282,6 @@ Dalej dla lidera po integracji fali w slocie heavy: pwsh scripts/test.ps1 -Platf
 
 B-3514: model DP, walidacja i CargoFit. ID unikalne w obu kolejkach łącznie.
 Dalej: dotnet new console -o artifacts/codex-g59-b3514-s25/proba --no-restore
+
+B-3514: 5 przypadków NUnit EditMode, Unity UNVERIFIED.
+Dalej: dotnet run --project artifacts/codex-g59-b3514-s25/proba
