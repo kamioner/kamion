@@ -8177,3 +8177,6 @@ Lider po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps1 -Platform Edit
 
 B-2811: NurseryCrew, 5 wyników, scalanie zmian według ID i czasu po CargoFit.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/NurseryCrew.cs
+
+B-2811: 6 testów EditMode (UNVERIFIED), 17 asercji .NET PASS. Log artifacts/codex-g52-b2811-s25/dotnet.log.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
