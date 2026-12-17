@@ -8270,3 +8270,6 @@ tile-podlaskie-099-144-s25 — ADR 0752, DK16 S–E, hgv=delivery, decyzja konte
 
 B-3402 | c7adb10cc0: brak modelu i testów. Sprawdzono D102–107, S53 i CargoFit. SDK 10.0.404.
 Dalej: dotnet new console -o artifacts/codex-g58-b3402-s25/proba --no-restore
+
+B-3402 | GritCoverage + meta. Kopia z CargoFit w SDK Release: 0 błędów, 0 ostrzeżeń.
+Dalej: dotnet run --project artifacts/codex-g58-b3402-s25/proba -c Release
