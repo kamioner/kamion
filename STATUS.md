@@ -8327,3 +8327,5 @@ Model gotowy. Wolne kg sprawdzane przed dodawaniem, niedobór w Int64, ślad po 
 Następnie: `dotnet new console --no-restore -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g62-b3809-s25\proba`
 Dodano 9 przypadków NUnit Game.Tests.EditMode.B3809Tests i projekt konsolowy w katalogu dowodów.
 Następnie: `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g62-b3809-s25\proba`
+Offline 54/54 asercji, GIS 77/77, model i NUnit skompilowane bez ostrzeżeń. Raport w artifacts/codex-g62-b3809-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera po zajęciu slotu w odbiorze fali: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
