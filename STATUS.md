@@ -8204,3 +8204,6 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-107-070 -CacheRoot
 
 tile-podlaskie-107-070-s25 — Staging prywatny OK
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-107-070 --offline-index
+
+tile-podlaskie-107-070-s25 — build_region offline OK 109 s
+Następnie: Get-Content Data/Regions/podlaskie-107-070/roads.graph.json
