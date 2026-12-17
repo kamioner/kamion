@@ -8210,3 +8210,4 @@ tile-podlaskie-068-092-s25 | 23c4ddb246 | coverage 297 OK, prep5 CheckOnly exit 
 tile-podlaskie-068-092-s25 | WFS 8/8, prywatny cache, CheckOnly i DetachDerived OK 15/15. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-068-092
 tile-podlaskie-068-092-s25 | ingest exit 1, accepted offline index. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-068-092 --offline-index
 tile-podlaskie-068-092-s25 | build_region OK 18 węzłów 20 krawędzi 0 budynków. Dalej: Get-Content Data/Regions/podlaskie-068-092/roads.graph.json
+tile-podlaskie-068-092-s25 | QA szwów i skrzyżowań, check-route 8 węzłów w obu kierunkach. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-068-092-s25
