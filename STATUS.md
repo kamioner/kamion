@@ -8133,3 +8133,6 @@ Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s2
 
 G43 · zweryfikowano task.md i dopisano 15 kart oraz triage44 do kolejki. Odbiór g39–41 UNVERIFIED, bez powtórnego zlecenia.
 Następnie: Get-ChildItem C:/Users/matma/Documents/Claude/kamion/artifacts/codex-odbior-g39-g41-s25
+
+B-2111: model i kopie DockTransferDwell oraz CargoFit do próby .NET. BACKLOG-S40 brak w gałęzi.
+Następnie: dotnet build artifacts/codex-g45-b2111-s25/proba -p:OutputType=Library
