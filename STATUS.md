@@ -8303,3 +8303,5 @@ Usunięto pusty wiersz na końcu S56. Kontrola — git diff --check a7e8a8be90 H
 ### B-3715 · model
 Dodano wycenę według rodzaju i unikalnych postojów, bez księgowania. CargoFit przed walidacją.
 Dalej — Get-Content game/Assets/_Project/Gameplay/LinenServiceQuote.cs
+B-3715 · 7 przypadków NUnit EditMode, wykonanie Unity czeka na odbiór.
+Dalej — dotnet new console -o artifacts/codex-g61-b3715-s25/proba --no-restore
