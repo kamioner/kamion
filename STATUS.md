@@ -8206,3 +8206,5 @@ tile-podlaskie-088-058-s25 — Kontrola trasy OK. Następnie & $wg tools/worldge
 tile-podlaskie-088-058-s25 — build_world OK. Następnie & $wg scripts/export-route.py --region $rid
 
 tile-podlaskie-088-058-s25 — Eksport 1052 punkty. Następnie & $wg tools/worldgen/qa/route_obstacles.py --tiles $rid
+
+tile-podlaskie-088-058-s25 — Budżety OK, manifest i graf KRTG pola. Następnie & $wg tools/worldgen/qa/edge_closures_check.py $rid
