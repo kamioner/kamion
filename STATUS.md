@@ -8297,3 +8297,4 @@ tile-podlaskie-068-116-s25 — Karta 440 w coverage, CheckOnly exit 1, brak ASC 
 tile-podlaskie-068-116-s25 — 77 testów GIS OK w 160,02 s. Następnie Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 tile-podlaskie-068-116-s25 — WFS i 14 SHA OK, prywatny cache, staging odrzucił rejestrację. Następnie git worktree list
 tile-podlaskie-068-116-s25 — Prywatny staging 14 plików. Następnie wgpy.cmd tools/worldgen/build_region.py --region podlaskie-068-116 --offline-index
+tile-podlaskie-068-116-s25 — build_region offline 30 węzłów 24 krawędzie 36 budynków. Następnie Get-Content Data/Regions/podlaskie-068-116/region.yaml
