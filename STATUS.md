@@ -8201,3 +8201,6 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 
 B-3009 — Model po lekturze zasad i D102–107. Scalenie okien i kontrola przepełnienia.
 Następnie: dotnet new console -o artifacts/codex-g54-b3009-s25/proba --no-restore
+
+B-3009 — 6 metod NUnit do odbioru, 16/16 prób .NET PASS. Unity UNVERIFIED.
+Następnie: Get-Content artifacts/codex-g54-b3009-s25/run.log
