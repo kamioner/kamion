@@ -105,3 +105,7 @@ Git wyrejestrował worktree, ale zbyt długa ścieżka przerwała kasowanie. Poz
 - 5.825922 GB • D:\kamion-wt\codex-g57-b3308-s25
 - 5.82151 GB • E:\kamion-wt\codex-g57-b3304-s25
 - 5.822343 GB • E:\kamion-wt\codex-g57-b3310-s25
+
+## Cache Pythona
+
+Usunięto 740 plików (43461490 B) z ignorowanych cache w katalogu głównym i pod tests, scripts, tools lub src. Sprawdzono brak śledzonych plików i linków. Zlecenia objęte czyszczeniem • codex-g54-b3001-s25 codex-g55-b3103-s25 codex-g55-b3104-s25 codex-g55-b3112-s25 codex-g56-b3201-s25 codex-g56-b3207-s25 codex-g56-b3210-s25 codex-g56-b3214-s25 codex-g56-b3215-s25 codex-podlasie-produkty13-s25.
