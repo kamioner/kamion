@@ -58,6 +58,10 @@ namespace Game.Gameplay
             if (pieces == 0) return new Result(fit, Outcome.Exact);
             types.Sort((x, y) => string.CompareOrdinal(x.Id, y.Id));
 
+            foreach (var b in types)
+                if (b.Pieces == pieces)
+                    return new Result(fit, Outcome.Exact, 1, new[] { (b.Id, 1) });
+
             int n = types.Count;
             var capacity = new int[n + 1];
             var largest = new int[n + 1];
@@ -76,6 +80,8 @@ namespace Game.Gameplay
             remaining[0] = pieces;
             long best = long.MaxValue;
             int[] winner = null;
+            // At the same depth and remainder all future choices are identical.
+            var prefixes = new Dictionary<(int Depth, int Left), int>();
             int depth = 0;
             bool entering = true;
             while (depth >= 0)
@@ -86,6 +92,16 @@ namespace Game.Gameplay
                     best = used[depth];
                     winner = new int[depth];
                     Array.Copy(quantity, winner, depth);
+                }
+                if (entering && left > 0 && left <= capacity[depth])
+                {
+                    if (prefixes.TryGetValue((depth, left), out int previous) && previous <= used[depth])
+                    {
+                        --depth;
+                        entering = false;
+                        continue;
+                    }
+                    prefixes[(depth, left)] = used[depth];
                 }
                 if (left > 0 && left <= capacity[depth])
                 {
@@ -98,12 +114,12 @@ namespace Game.Gameplay
                         // Products and counts are bounded by the positive order size.
                         int rest = left - take * b.Pieces;
                         int count = used[depth] + take;
-                        int max = largest[depth + 1];
+                        int max = Math.Max(1, largest[depth + 1]);
                         // If the current type is largest, taking fewer cannot lower
                         // this bound. Otherwise use the bound for the entire suffix.
                         long bound = max > b.Pieces
                             ? used[depth] + (left + (long)max - 1) / max
-                            : count + (rest + (long)Math.Max(1, max) - 1) / Math.Max(1, max);
+                            : count + (rest + (long)max - 1) / max;
                         if (rest <= capacity[depth + 1] && bound < best)
                         {
                             remaining[depth + 1] = rest;

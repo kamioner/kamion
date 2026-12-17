@@ -95,8 +95,10 @@ namespace Game.Tests.EditMode
             var r = Solve(P, M, new[] { new Bundle("A", 1, M) });
             Assert.AreEqual(M, r.Count);
             Assert.AreEqual(("A", M), r.Picks[0]);
-            var big = Solve(P, M, new[] { new Bundle("B", M, M), new Bundle("C", M, M) });
+            var big = Solve(P, M, new[] { new Bundle("A", 1, M), new Bundle("B", M, M), new Bundle("C", M, M) });
             Assert.AreEqual(("B", 1), big.Picks[0]);
+            var wide = Solve(P, M, new[] { new Bundle("A", M - 1, M), new Bundle("B", 1, M) });
+            Assert.AreEqual(2, wide.Count);
         }
     }
 }
