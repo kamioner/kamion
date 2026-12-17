@@ -8342,3 +8342,6 @@ Dalej Get-Content Data/Regions/podlaskie-090-137/region.yaml
 
 ## tile-podlaskie-090-137-s25 — DK8 E–N, kamery obu osi i punkty szwów
 Dalej C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-090-137 --check-route
+
+## tile-podlaskie-090-137-s25 — Kontrola trasy OK
+Dalej C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-090-137 --context --refresh-restrictions
