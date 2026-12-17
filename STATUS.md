@@ -8173,3 +8173,5 @@ D107 Win64 PlayMode exit 2, dowody artifacts/codex-odbior-g45-g47-s25/PlayMode.l
 Następny krok: git status --short
 GIS 77 PASS, exit 0. PlayMode po powtórce 694 PASS, 0 FAIL, 42 skip, 1 inconclusive.
 Następny krok: Get-Content artifacts/codex-odbior-g45-g47-s25/EditMode.xml -First 2
+D107 32/54 PASS 212/212, 22 UNVERIFIED. Obejrzano 4×59 PNG. Raport i dowody skopiowane, SHA256 zgodne.
+Następny krok: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-odbior-g45-g47-s25/WYNIKI.md
