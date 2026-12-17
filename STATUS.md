@@ -8172,3 +8172,6 @@ Następny krok: dotnet new console -o artifacts/codex-g52-b2803-s25/proba --no-r
 
 B-2803 | Próba .NET 16/16, dodano 16 testów NUnit do odbioru D107.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-2803 | Budżety 77/77. Raport i logi w artifacts/codex-g52-b2803-s25. Unity UNVERIFIED.
+Następny krok lidera przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode
