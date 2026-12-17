@@ -30,3 +30,29 @@ Rozmiary logiczne w GB z pominięciem punktów ponownej analizy.
 - 5.819837 GB • D:\kamion-wt\codex-g55-b3110-s25
 - 5.819836 GB • D:\kamion-wt\codex-g55-b3114-s25
 - 5.805318 GB • D:\kamion-wt\codex-podlasie-auto-kafle-02-s25
+
+## Usunięte z D i C
+
+- 5.805318 GB • D:\kamion-wt\codex-podlasie-auto-kafle-02-s25
+- 5.819836 GB • D:\kamion-wt\codex-g55-b3114-s25
+- 5.819837 GB • D:\kamion-wt\codex-g55-b3110-s25
+- 5.799104 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-produkty12-s25
+- 5.784854 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-auto-kafle-s25
+- 5.784859 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-game-triage57-s25
+- 5.784898 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-game-triage56-s25
+- 5.784906 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-game-triage55-s25
+- 5.793672 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g54-b3015-s25
+- 5.797996 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g54-b3014-s25
+- 5.797987 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g54-b3013-s25
+- 5.797667 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g54-b3012-s25
+- 5.797988 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g54-b3011-s25
+- 5.797993 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g54-b3010-s25
+- 5.797993 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g54-b3009-s25
+- 5.797981 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g54-b3008-s25
+- 5.797984 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g54-b3007-s25
+- 5.797993 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g54-b3006-s25
+- 5.798001 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g54-b3005-s25
+- 5.797978 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g54-b3004-s25
+- 5.797987 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g54-b3003-s25
+- 5.797996 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g54-b3002-s25
+- 5.589906 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g40-b1614-s25
