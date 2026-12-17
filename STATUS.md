@@ -8149,3 +8149,5 @@ B-2303 — PickupWindow.Find, niezależne okna, wspólne przerwy. Kopie modelu i
 Następnie dodać asercje i wykonać dotnet run --project artifacts/codex-g47-b2303-s25/proba
 B-2303 — 5 testów NUnit do D107, próba konsolowa 73/73 asercji.
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-2303 — GIS 77/77. WYNIKI.md, logi i próba w artifacts/codex-g47-b2303-s25. Unity UNVERIFIED do odbioru D107.
+Następnie lider w worktree przed odbiorem fali: dotnet run --project artifacts/codex-g47-b2303-s25/proba
