@@ -8345,3 +8345,5 @@ Na ae4b67fa3e brak modelu i testów. Sprawdzono D102–107, S56 i CargoFit. ID d
 Następnie po dodaniu modelu uruchom `git diff --cached --check`.
 Model waliduje katalog obiektów i trasę przed symulacją. Zapisuje tylko pełne wymiany, sprawdza miejsce przed dodaniem.
 Następnie sprawdź kompilację kopii przez `dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g61-b3707-s25\proba`.
+.NET 10 skompilował kopię modelu z CargoFit bez ostrzeżeń i błędów. Dodano 8 przypadków NUnit, Unity UNVERIFIED.
+Następnie uruchom próbę konsolową `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g61-b3707-s25\proba`.
