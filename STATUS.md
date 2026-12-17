@@ -8198,3 +8198,5 @@ tile-podlaskie-074-087-s25 DK66 check-route 5 węzłów w obu kierunkach, punkty
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-074-087-s25
 tile-podlaskie-074-087-s25 Świat i eksport OK, 1056 punktów
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-074-087 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-074-087-s25/route_obstacles.json
+tile-podlaskie-074-087-s25 75 passed 2 skipped, 0 kolizji, 1 próbka bez nawierzchni
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-074-087-s25/route_obstacles.json
