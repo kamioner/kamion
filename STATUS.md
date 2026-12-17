@@ -8354,3 +8354,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-08
 
 tile-podlaskie-085-137-s25 — world 659,92 s, export 1094 punktów. 1 lane_blind_end poza trasą, 11 węzłów poza główną składową.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-085-137 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-085-137-s25/route_obstacles.json
+
+tile-podlaskie-085-137-s25 — 75 passed, 2 skipped. QA 0 kolizji, 1 próbka bez nawierzchni. 64+64 GLB.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-085-137-s25/route_obstacles.json
