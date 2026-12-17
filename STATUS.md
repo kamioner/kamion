@@ -8151,3 +8151,7 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-2115 — 77/77 pytest, 29/29 SDK, raport WYNIKI.md. Unity UNVERIFIED (D107).
 Następnie (lider): dotnet run --project artifacts/codex-g45-b2115-s25/proba
+
+### B-2407 · codex-g48-b2407-s25
+Model RailShunt dla jednego ciągnika, 5 wyników, kontrola CargoFit i zakresów minut. BACKLOG-S43.md niedostępny.
+Następnie przygotować próby offline — `dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g48-b2407-s25/proba --no-restore`
