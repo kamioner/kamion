@@ -1,0 +1,6 @@
+WORKING_VALUE null A=1 B=4 (1, A, 2) (2, A, -1) (2, B, -4) => Unknown balance unavailable
+WORKING_VALUE null A=1 B=4 (1, A, -3) (2, A, 2) => Unknown balance unavailable
+WORKING_VALUE None A=1 B=4 (1, A, 2) (2, A, -1) (2, B, -4) => Incompatible balance unavailable
+WORKING_VALUE None A=1 B=4 (1, A, -3) (2, A, 2) => Incompatible balance unavailable
+WORKING_VALUE Pallets A=1 B=4 (1, A, 2) (2, A, -1) (2, B, -4) => Compatible balance unavailable
+WORKING_VALUE Pallets A=1 B=4 (1, A, -3) (2, A, 2) => Compatible balance unavailable
