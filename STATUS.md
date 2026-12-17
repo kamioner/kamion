@@ -8299,3 +8299,4 @@ tile-podlaskie-068-116-s25 — WFS i 14 SHA OK, prywatny cache, staging odrzuci�
 tile-podlaskie-068-116-s25 — Prywatny staging 14 plików. Następnie wgpy.cmd tools/worldgen/build_region.py --region podlaskie-068-116 --offline-index
 tile-podlaskie-068-116-s25 — build_region offline 30 węzłów 24 krawędzie 36 budynków. Następnie Get-Content Data/Regions/podlaskie-068-116/region.yaml
 tile-podlaskie-068-116-s25 — Obie jezdnie check-route exit 0, wybrano S do E. Następnie wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-068-116 --context --refresh-restrictions
+tile-podlaskie-068-116-s25 — Świat i eksport 755 punktów, 0 kolizji, 4 próbki bez nawierzchni. Następnie Get-Content Data/Regions/podlaskie-068-116/generated/road_consistency_qa.json
