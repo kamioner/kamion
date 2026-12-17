@@ -8166,3 +8166,11 @@ B-2506 — 14/14 prób .NET, równoważny NUnit przygotowany, Unity UNVERIFIED.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-2506 — pytest 77/77, raport i logi w artifacts/codex-g49-b2506-s25/WYNIKI.md.
 Lider po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+B-2511 — model QuarryIntake, grupowanie dostaw i kontrola pojemności. BACKLOG-S44 niedostępny.
+Następnie: Get-Content game/Assets/_Project/Gameplay/QuarryIntake.cs
+B-2511 — 6 testów NUnit EditMode, wykonanie odłożone zgodnie z D107.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/QuarryIntake.cs (New-Item -ItemType Directory artifacts/codex-g49-b2511-s25/proba -Force)
+B-2511 — .NET SDK 10.0.404, 26/26 asercji, 55 kg wolne.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-2511 — 77/77 pytest, raport i próba w artifacts/codex-g49-b2511-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
