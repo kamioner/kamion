@@ -8306,3 +8306,5 @@ tile-podlaskie-066-100-s25 — Ograniczenia OSM i chunki gotowe, uzupełniono PR
 tile-podlaskie-066-100-s25 — build_world i export 0, 479 punktów. Dalej cmd /c wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 
 tile-podlaskie-066-100-s25 — QA GIS 0 przeszkód, testy 75 passed 2 skipped. Dalej git diff --stat 5310af1aed HEAD
+
+tile-podlaskie-066-100-s25 — ADR 0814 i dowody QA. Po uzgodnieniu importu z liderem i kontroli PHONE_RUN dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-066-100-s25
