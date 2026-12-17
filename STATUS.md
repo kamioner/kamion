@@ -8270,3 +8270,4 @@ tile-podlaskie-099-144-s25 — ADR 0752, DK16 S–E, hgv=delivery, decyzja konte
 B-3408 | Sprawdzono D102–107, S53 i CargoFit. Brak modelu i testów na c7adb10cc0. Projekt próby gotowy. Dalej git diff --check
 B-3408 | Model i CargoFit skompilowane po poprawieniu System.Console w szablonie. Dalej dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g58-b3408-s25\proba
 B-3408 | 8 przypadków EditMode napisanych, kopia offline PASS. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-3408 | 36/36 asercji offline, GIS 77/77, raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g58-b3408-s25\WYNIKI.md. Dalej odbiór fali D107 w Unity (UNVERIFIED), lider: pwsh scripts/test.ps1 -Platform EditMode
