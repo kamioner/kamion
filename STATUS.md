@@ -8285,3 +8285,6 @@ Dalej: dotnet new console -o artifacts/codex-g60-b3611-s25/proba --no-restore
 
 B-3611 | Dodano 9 przypadków NUnit EditMode. Unity UNVERIFIED (D107).
 Dalej: dotnet run --project artifacts/codex-g60-b3611-s25/proba -c Release
+
+B-3611 | .NET 89/89 asercji, GIS 77/77, kopie SHA256 zgodne. Raport artifacts/codex-g60-b3611-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej dla lidera przy odbiorze fali w slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
