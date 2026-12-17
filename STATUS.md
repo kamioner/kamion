@@ -8222,3 +8222,7 @@ Następnie
 ## podlaskie-076-087 — porównanie GIS i orto
 Następnie 
     pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-076-087-s25
+
+## podlaskie-076-087 — testy budżetowe OK
+Następnie 
+    git diff --stat HEAD~5 HEAD
