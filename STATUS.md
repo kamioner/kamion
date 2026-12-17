@@ -8271,3 +8271,6 @@ tile-podlaskie-099-144-s25 — ADR 0752, DK16 S–E, hgv=delivery, decyzja konte
 ### B-3415
 Model rozlicza okno zmiany i pierwszy niedobór po sprawdzeniu CargoFit.
 Następnie `Get-Content game/Assets/_Project/Gameplay/GritShiftStock.cs` i testy D107.
+
+B-3415 — dodano 6 przypadków Game.Tests.B3415Tests. Unity UNVERIFIED (D107).
+Następnie `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g58-b3415-s25\proba` po przygotowaniu kopii.
