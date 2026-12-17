@@ -8169,3 +8169,6 @@ Lider po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget W
 
 B-2802 — model wyboru pełnych wiązek, remis po ID ordinal, CargoFit przed walidacją.
 Następny krok: dotnet new console -o artifacts/codex-g52-b2802-s25/proba --no-restore
+
+B-2802 — dodano 10 testów EditMode. Próba .NET 10/10, jawne nullable dla ID i zapasu.
+Następny krok: Get-Content artifacts/codex-g52-b2802-s25/run.log

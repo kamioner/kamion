@@ -1,3 +1,4 @@
+#nullable enable
 using System;
 using System.Collections.Generic;
 
@@ -8,9 +9,9 @@ namespace Game.Gameplay
         public enum Outcome { Unknown, Incompatible, InvalidInput, NoSolution, Success }
 
         // Target and tolerance count seedlings. Each ID identifies one stock entry.
-        public static (Outcome Status, string Id, long Bundles, long Surplus) Select(
+        public static (Outcome Status, string? Id, long Bundles, long Surplus) Select(
             CargoFit.Feature? declared, long target, long tolerance,
-            IReadOnlyList<(string Id, long Size, long Available)> stock)
+            IReadOnlyList<(string Id, long Size, long Available)>? stock)
         {
             var fit = CargoFit.Check(CargoFit.Feature.Pallets, declared);
             if (fit.Status == CargoFit.Verdict.Unknown)
@@ -22,7 +23,7 @@ namespace Game.Gameplay
                 return (Outcome.InvalidInput, null, 0, 0);
 
             var ids = new HashSet<string>(StringComparer.Ordinal);
-            (Outcome Status, string Id, long Bundles, long Surplus) best =
+            (Outcome Status, string? Id, long Bundles, long Surplus) best =
                 (Outcome.NoSolution, null, 0, 0);
             foreach (var (id, size, available) in stock)
             {
