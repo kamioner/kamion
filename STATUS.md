@@ -8315,3 +8315,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
 
 tile-podlaskie-069-117-s25 • kontrola trasy S61
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-069-117 --context --refresh-restrictions
+
+tile-podlaskie-069-117-s25 • generacja świata z kontekstem
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' scripts/export-route.py --region podlaskie-069-117
