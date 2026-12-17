@@ -8230,3 +8230,6 @@ Następnie: $rid='podlaskie-065-102'; pwsh scripts/unity-slot.ps1 -Acquire -Pool
 
 ### tile-podlaskie-065-102-s25 — Świat i eksport DK64 1951 m, 3 uwagi poza trasą
 Następnie: $rid='podlaskie-065-102'; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+### tile-podlaskie-065-102-s25 — QA GIS S OK, W ostatnia próbka bez nawierzchni, 75 passed 2 skipped
+Następnie: $rid='podlaskie-065-102'; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-065-102,podlaskie-064-102
