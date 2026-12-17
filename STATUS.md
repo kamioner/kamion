@@ -8254,3 +8254,6 @@ Odtworzenie próby z kopiowaniem źródeł: pwsh -File C:/Users/matma/Documents/
 
 G60 · Rezerwacja B-3601–3615, propozycja S55, 15 niezależnych modeli. CargoFit w 8dcffbf5ac.
 Dalej: git grep -c '^## B-' -- docs/owner/BACKLOG-S55.md
+
+G60 · 15 kart i 15 task.md, 60 rozłącznych ścieżek, 15 unikalnych wpisów w kolejce. Odbiór D107 po integracji.
+Dalej: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage60-s25/WYNIKI.md'
