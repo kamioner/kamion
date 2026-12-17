@@ -8299,3 +8299,6 @@ Następnie pod heavy: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\
 
 399 · świat i eksport OK, 648 punktów, 1294 m. Testy 75 passed, 2 skipped. Produkt nawigacji przeniesiony do dowodów.
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-073-101
+
+399 · QA offline 0 kolizji, punkt 0 poza W o 0.142 m. Brak grafów sąsiadów, odbiór playera oczekuje. Dowody artifacts/tile-podlaskie-073-101-s25/WYNIKI.md w katalogu lidera.
+Następnie po integracji: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-073-101,podlaskie-072-101,podlaskie-074-101,podlaskie-073-100,podlaskie-073-102
