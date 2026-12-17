@@ -8288,3 +8288,4 @@ B-3509 | GIS 77/77 PASS, kopie SHA256 zgodne, artifacts/codex-g59-b3509-s25/WYNI
 404 potwierdzony. CheckOnly prep5 exit 1, brak katalogu. Odtwarzam prywatną kopię z indeksu WFS i manifestów. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-100 -CacheRoot ./artifacts/tile-podlaskie-071-100-s25/cache -CheckOnly
 Staging 12/12 SHA OK, prywatny derived, generated brak. Indeks offline prep5. Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-071-100 --offline-index
 Build offline OK po adapterze pustego landuse (dowody empty_layer.py). 14/12/38. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-071-100 --check-route (slot heavy)
+DK64 W-E OK (4 węzły), 15 kamer i 3 włączenia. Dalej po slocie: wgpy.cmd artifacts/tile-podlaskie-071-100-s25/empty_layer.py tools/worldgen/roads/build_world.py --region podlaskie-071-100 --context --refresh-restrictions
