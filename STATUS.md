@@ -8297,3 +8297,5 @@ tile-podlaskie-067-111-s25 — Prywatny staging 12 plików po SHA, NMT 2025. Dal
 tile-podlaskie-067-111-s25 — Region offline z manifestem. Dalej: Get-Content Data/Regions/podlaskie-067-111/roads.graph.json -First 20
 
 tile-podlaskie-067-111-s25 — Szwy i kamery S61 oraz kontrola ronda DW647. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-111-s25
+
+tile-podlaskie-067-111-s25 — Check-route W–N OK, 4 węzły. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-111-s25
