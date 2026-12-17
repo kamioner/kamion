@@ -8146,3 +8146,5 @@ codex-odbior-g42-g44-s25 d3589a910 180/216 ścieżek, g42–44 kompletne, g40 br
 Dalej pwsh artifacts/codex-odbior-g42-g44-s25/run.ps1
 codex-odbior-g42-g44-s25 Compile Win64 exit 0. Dowody artifacts/codex-odbior-g42-g44-s25/Compile*.
 Dalej Get-ChildItem artifacts/codex-odbior-g42-g44-s25
+codex-odbior-g42-g44-s25 przed-clear Win64 exit 0. Dowody artifacts/codex-odbior-g42-g44-s25/przed-clear*.
+Dalej Get-ChildItem artifacts/codex-odbior-g42-g44-s25
