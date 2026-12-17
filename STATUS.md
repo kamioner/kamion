@@ -8201,3 +8201,6 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 
 B-3008 · Model sprawdza CargoFit, zapasy początkowe, pojemności i oba porządki. Bilans w Int64.
 Następny krok: New-Item -ItemType Directory -Force artifacts/codex-g54-b3008-s25/proba
+
+B-3008 · 5 testów NUnit i 13 przypadków WORKING_VALUE w próbie SDK na kopiach poza Assets.
+Następny krok: dotnet run --project artifacts/codex-g54-b3008-s25/proba
