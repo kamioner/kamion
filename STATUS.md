@@ -8245,3 +8245,6 @@ Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-
 
 B-3309 | dccf61d682 bez modelu i testów. Dodano LibraryReadingSlot.Find i .meta. Walidacja po CargoFit, scalanie kopii okien, różnice minut bez przepełnień.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/LibraryReadingSlot.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g57-b3309-s25\proba
+
+B-3309 | Dodano 6 przypadków NUnit B3309Tests i .meta. Kopie modelu i CargoFit w proba.
+Następny krok po przygotowaniu konsoli: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g57-b3309-s25\proba
