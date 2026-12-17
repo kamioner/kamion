@@ -1,0 +1,21 @@
+100 115 5 5 5 Pallets | Compatible | Calculated 0 None
+100 114 5 5 5 Pallets | Compatible | Calculated -1 Load
+1435 1455 5 5 5 Pallets | Compatible | Calculated 5 None
+100 110 5 5 5 Pallets | Compatible | Calculated -5 Load
+100 105 5 5 5 Pallets | Compatible | Calculated -10 Transfer
+100 104 5 5 5 Pallets | Compatible | Calculated -11 Unload
+100 99 5 5 5 Pallets | Compatible | Calculated -16 Unload
+100 100 0 0 0 Pallets | Compatible | Calculated 0 None
+100 115 5 5 5 null | Unknown | Unknown - None
+100 115 5 5 5 None | Incompatible | Incompatible - None
+100 115 5 5 5 8 | Unknown | Unknown - None
+-1 115 5 5 5 Pallets | Compatible | InvalidInput - None
+100 -1 5 5 5 Pallets | Compatible | InvalidInput - None
+100 115 -1 5 5 Pallets | Compatible | InvalidInput - None
+100 115 5 -1 5 Pallets | Compatible | InvalidInput - None
+100 115 5 5 -1 Pallets | Compatible | InvalidInput - None
+9223372036854775807 0 1 0 0 Pallets | Compatible | Overflow - None
+9223372036854775807 0 0 1 0 Pallets | Compatible | Overflow - None
+9223372036854775807 0 0 0 1 Pallets | Compatible | Overflow - None
+9223372036854775807 0 0 0 0 Pallets | Compatible | Calculated -9223372036854775807 Unload
+PASS
