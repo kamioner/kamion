@@ -17,4 +17,8 @@ foreach (Feature? declaration in new Feature?[] { null, Feature.None, Feature.Re
         : Array.Empty<long>();
     long? total = status == Verdict.Compatible ? expected.Sum() : (long?)null;
     Console.WriteLine($"Model {declaration?.ToString() ?? "null"} {status} [{string.Join(",", expected)}] suma {total?.ToString() ?? "brak"}");
+    var actual = ChillDailyMinutes.Calculate(declaration, bounds, runs);
+    if (actual.Status != status || !actual.DailySeconds.SequenceEqual(expected) || actual.TotalSeconds != total)
+        throw new Exception("Rozbieżność z modelem");
+    Console.WriteLine($"Raport {actual.Status} [{string.Join(",", actual.DailySeconds)}] suma {actual.TotalSeconds?.ToString() ?? "brak"}");
 }
