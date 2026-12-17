@@ -8226,3 +8226,7 @@ Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 ### tile-podlaskie-067-105-s25 — staging
 Prywatny cache z manifestów, 8/8 SHA, oba kody 0 pod fizyczną ścieżką D. S61 W–N 587,13 m, N–W 554,06 m.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-067-105 --offline-index
+
+### tile-podlaskie-067-105-s25 — build_region offline
+96,65 s, 22 węzły, 16 krawędzi i 18 budynków.
+Dalej: Get-Content Data/Regions/podlaskie-067-105/roads.graph.json
