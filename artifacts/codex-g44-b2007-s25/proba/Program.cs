@@ -82,4 +82,3 @@ void RejectsInvalidRowsAndHolds()
     Throws<ArgumentException>(() => Resolve(Feature.Pallets, rows, new[] { new Hold(Target.Lot, "L", " ") }));
     Throws<ArgumentOutOfRangeException>(() => Resolve(Feature.Pallets, rows, new[] { new Hold((Target)int.MaxValue, "L", "x") }));
 }
-
