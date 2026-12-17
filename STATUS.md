@@ -8245,3 +8245,4 @@ Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-
 
 ADR 0726 | karta 340, prep5 CheckOnly exit 1. SHA zgodne 4/11. Następnie pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-140 -CacheRoot artifacts/tile-podlaskie-088-140-s25/cache -CheckOnly po odtworzeniu z indeksu WFS.
 0726 | Prywatny staging 11/11 SHA, oba wyjścia 0. Następnie cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-088-140 --offline-index
+0726 | build_region exit 0, 62 węzły, 64 krawędzie, 342 budynki. Następnie Get-Content Data/Regions/podlaskie-088-140/roads.graph.json
