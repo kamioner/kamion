@@ -8345,3 +8345,6 @@ Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 
 tile-podlaskie-085-137-s25 — prywatna kopia 15/15 SHA, CheckOnly i DetachDerived exit 0 z kanonicznej ścieżki Git.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-085-137 --help
+
+tile-podlaskie-085-137-s25 — build_region 94 s, 69 węzłów / 66 krawędzi / 117 budynków. Indeks offline zamiast ponownego ingest.
+Dalej: Get-Content Data/Regions/podlaskie-085-137/roads.graph.json
