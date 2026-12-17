@@ -8303,3 +8303,7 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 ## tile-podlaskie-097-129-s25
 Świat i eksport 289 punktów, 3 uwagi poza trasą.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## tile-podlaskie-097-129-s25
+75 testów OK, 2 pominięte. Raporty W i S.
+Następnie: Get-Content artifacts/tile-podlaskie-097-129-s25/seam*.md
