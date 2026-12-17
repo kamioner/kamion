@@ -8302,3 +8302,5 @@ tile-podlaskie-066-100-s25 — Kamery N i E zgodne z kierunkiem trasy, uzupełni
 tile-podlaskie-066-100-s25 — check-route OK, powtórka eksportu po odtworzeniu art-source/world. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-066-100-s25
 
 tile-podlaskie-066-100-s25 — Ograniczenia OSM i chunki gotowe, uzupełniono PRG do far_field. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-066-100-s25
+
+tile-podlaskie-066-100-s25 — build_world i export 0, 479 punktów. Dalej cmd /c wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
