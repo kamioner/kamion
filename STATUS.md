@@ -8147,3 +8147,5 @@ B-2206 · FerryBooking porównuje trzy ID po Compatible. CargoFit identyczny z d
 Dalej: `git add game/Assets/_Project/Tests/EditMode/B2206Tests.cs*` po napisaniu testów.
 B-2206 · Dodano osiem przypadków NUnit, uruchomienie przez odbiór fali D107.
 Dalej: `dotnet run --project artifacts/codex-g46-b2206-s25/proba` po przygotowaniu kopii.
+B-2206 · .NET 8/8 PASS, GIS 77/77 PASS. Dowody w artifacts/codex-g46-b2206-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider przy odbiorze D107: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` po zajęciu slotu.
