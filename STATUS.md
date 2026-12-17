@@ -8154,3 +8154,5 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2115-s25/proba
 
 B-2403 | Sprawdzono zasady, D102–107 i CargoFit. BACKLOG-S43.md niedostępny. SDK 10.0.404.
 Następnie po dodaniu modelu: `git diff --cached --check`
+B-2403 | RailLift wybiera z przecięcia 3 zbiorów, porównuje rangi bez odejmowania i rozróżnia 5 wyników.
+Następnie: `dotnet run --project artifacts/codex-g48-b2403-s25/proba` po przygotowaniu prób.
