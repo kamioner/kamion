@@ -8273,3 +8273,7 @@ Następnie
 ## tile-podlaskie-094-138-s25 — Teren offline i graf, ingest 1 accepted offline index, region 0
 Następnie 
     cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-094-138 --check-route
+
+## tile-podlaskie-094-138-s25 — QA szwów, DK16 tylko kontrola geometrii dostaw
+Następnie 
+    pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-094-138-s25
