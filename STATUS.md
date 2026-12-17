@@ -8342,3 +8342,6 @@ Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pa
 
 B-3704 · D102–107 i S56 przeczytane. Brak modelu, CargoFit ma trzy werdykty.
 Następnie: git diff --check -- game/Assets/_Project/Gameplay/LinenBundleMix.cs
+
+B-3704 · Model z walidacją, ograniczeniami zapasu i rozstrzyganiem remisów ordinal.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/LinenBundleMix.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g61-b3704-s25\proba
