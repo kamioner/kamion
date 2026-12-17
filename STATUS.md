@@ -8123,3 +8123,13 @@ Przygotowano 15 kart, 60 unikalnych ścieżek bez trafień w innych zadaniach i 
 Następny krok — `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage42-s25/zlecenia.txt`
 Dopisano i odczytano 17 zleceń. Raport w artifacts/codex-game-triage42-s25/WYNIKI.md. Odbiór ma ponownie sprawdzić 24 brakujące karty.
 Następny krok po odbiorze — `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-odbior-g39-g41-s25/WYNIKI.md`
+
+## codex-game-triage43-s25 · S38
+Na e2bbd0c2d4 sprawdzono CargoFit i dodano 15 propozycji B-1901–1915. Odbiór g39–41 w toku.
+Następnie: Get-Content docs/owner/BACKLOG-S38.md
+
+G43 · 15 kart w artifacts/codex-game-triage43-s25/zadania. 60 rozłącznych nowych ścieżek. W main g39–41 komplet 36/45, g42 1/15.
+Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt
+
+G43 · zweryfikowano task.md i dopisano 15 kart oraz triage44 do kolejki. Odbiór g39–41 UNVERIFIED, bez powtórnego zlecenia.
+Następnie: Get-ChildItem C:/Users/matma/Documents/Claude/kamion/artifacts/codex-odbior-g39-g41-s25
