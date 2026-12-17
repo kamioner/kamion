@@ -8363,3 +8363,6 @@ Dalej: git ls-files art-source/world
 
 tile-podlaskie-060-090-s25 — Świat i eksport OK, testy 75 OK 2 pominięte
 Dalej: cmd /c $py tools/worldgen/qa/route_obstacles.py --tiles $rid --out $a/obstacles.json
+
+tile-podlaskie-060-090-s25 — QA 0 kolizji, próbka 0 poza N, 281 centroidów BDOT, 3 składowe
+Dalej: Get-Content artifacts/tile-podlaskie-060-090-s25/locate.log
