@@ -8291,3 +8291,6 @@ ADR 0787 — 77 testów OK, BDOT 226 centroidów, 232 obrysy. Brak cache prep5. 
 
 ADR 0809 — Karta 423 obecna, brak cache prep5, CheckOnly 1.
 Dalej: curl.exe -I https://opendata.geoportal.gov.pl/NumDaneWys/NMT/82687/82687_1711786_N-34-105-A-d-3-1.asc
+
+ADR 0809 — Odtworzono prywatny cache, SHA i staging 12/12 OK.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-067-100 --offline-index
