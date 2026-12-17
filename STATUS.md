@@ -8282,3 +8282,6 @@ Dalej dla lidera po integracji fali w slocie heavy: pwsh scripts/test.ps1 -Platf
 
 B-3612 — model kolejki z kontrolą CargoFit, ID i czasu. D107 offline.
 Dalej: dotnet new console -o artifacts/codex-g60-b3612-s25/proba --no-restore
+
+B-3612 — 6 przypadków NUnit i kopia modelu z CargoFit do próby SDK.
+Dalej: dotnet run --project artifacts/codex-g60-b3612-s25/proba
