@@ -102,3 +102,9 @@ Po ponownej kontroli wybranych zleceń G44 (exit=0, czysty status, poza kolejkam
 - codex-g44-b2014-s25 5778475044 B
 - codex-g44-b2015-s25 5778480161 B
 - codex-g44-b2011-s25 5778474054 B
+
+## Cache i logi
+
+Usunięto 22 katalogi cache (53 545 785 B na C, szczegóły w cache.txt obok raportu), po kontroli ścieżek i .meta. uv cache prune nie znalazł zbędnych wpisów. Brak cli-try*.log powyżej 50 000 000 B w drzewie artifacts bez junctionów. Nie utworzono ZIP.
+
+Osierocony codex-odbior-g39-g41-s25 miał 1 982 453 487 B przed czyszczeniem cache. Pozostawiono resztę ze względu na 12 827 plików .meta i game/ProjectSettings. rmwt obsługuje tylko zarejestrowane worktree.
