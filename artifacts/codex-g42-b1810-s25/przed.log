@@ -1,0 +1,13 @@
+WORKING_VALUE | declared | kg +/- kg | kg +/- kg | CargoFit
+null | -1 +/- 0 | 0 +/- 0 | Unknown
+None | 0 +/- -1 | 0 +/- 0 | Incompatible
+8 | 1 +/- 0 | 1 +/- 0 | Unknown
+LooseBulk | 100 +/- 2 | 105 +/- 3 | Compatible
+LooseBulk | 100 +/- 8 | 101 +/- 2 | Compatible
+LooseBulk | 100 +/- 2 | 106 +/- 3 | Compatible
+Pallets, LooseBulk | 1 +/- 3 | 2 +/- 4 | Compatible
+LooseBulk | 0 +/- 0 | 0 +/- 0 | Compatible
+LooseBulk | 2147483647 +/- 2147483647 | 2147483647 +/- 1 | Compatible
+LooseBulk | -1 +/- 0 | 1 +/- 0 | Compatible
+LooseBulk | 1 +/- -1 | 1 +/- 0 | Compatible
+PASS
