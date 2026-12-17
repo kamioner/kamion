@@ -8148,3 +8148,5 @@ B-2215. Dodano FerryDaySplit, walidację i podział dnia 1440 min. Kopia w proba
 Dalej: New-Item artifacts/codex-g46-b2215-s25/proba/Program.cs -ItemType File
 B-2215. 18/18 prób .NET, dodano 18 testów EditMode bez uruchamiania.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-2215. Budżety 77/77. Raport i logi w artifacts/codex-g46-b2215-s25. Unity UNVERIFIED do odbioru fali.
+Dalej (lider, zbiorczy odbiór): pwsh scripts/test.ps1 -Platform EditMode
