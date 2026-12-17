@@ -8325,3 +8325,4 @@ Następny krok lidera: Get-Content artifacts/codex-g55-b3112-s25/WYNIKI.md -Enco
 - Następnie po dodaniu modelu: `git diff --cached --check`
 - Model klasyfikuje pary ordinal, zachowuje wszystkie powtórki. Następnie: `Get-Content game/Assets/_Project/Gameplay/OrchardPressReturns.cs` i przygotowanie testów.
 - Dodano 7 przypadków Game.Tests.B3814Tests. Następnie: `dotnet run --project artifacts/codex-g62-b3814-s25/proba` po przygotowaniu kopii offline.
+- Offline 29/29 asercji, GIS 77/77, raport artifacts/codex-g62-b3814-s25/WYNIKI.md. Unity UNVERIFIED. Lider po integracji i zajęciu slotu: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
