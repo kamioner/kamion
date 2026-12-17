@@ -8148,3 +8148,5 @@ codex-odbior-g42-g44-s25 Compile Win64 exit 0. Dowody artifacts/codex-odbior-g42
 Dalej Get-ChildItem artifacts/codex-odbior-g42-g44-s25
 codex-odbior-g42-g44-s25 przed-clear Win64 exit 0. Dowody artifacts/codex-odbior-g42-g44-s25/przed-clear*.
 Dalej Get-ChildItem artifacts/codex-odbior-g42-g44-s25
+codex-odbior-g42-g44-s25 przed-overcast Win64 exit 0. Dowody artifacts/codex-odbior-g42-g44-s25/przed-overcast*.
+Dalej Get-ChildItem artifacts/codex-odbior-g42-g44-s25
