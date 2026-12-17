@@ -8157,3 +8157,6 @@ Następny krok: Get-Content docs/owner/BACKLOG-S43.md
 
 G48 · 15 kart, 60 rozłącznych ścieżek w artifacts/codex-game-triage48-s25.
 Następny krok: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts/codex-game-triage48-s25/kontrola.txt'
+
+G48 · Zweryfikowano 17 task.md i wpisów kolejki, w tym odbiór g45–47 i triage49. Raport w artifacts/codex-game-triage48-s25/WYNIKI.md.
+Następny krok: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts/codex-odbior-g45-g47-s25/WYNIKI.md'
