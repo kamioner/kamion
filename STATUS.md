@@ -8323,3 +8323,5 @@ Następny krok lidera: Get-Content artifacts/codex-g55-b3112-s25/WYNIKI.md -Enco
 ## B-3812
 - Dodano OrchardPressJuice i .meta. Jedna definicja wyklucza duplikaty. CargoFit przed walidacją i dzieleniem.
 - Następnie utworzyć testy i skopiować źródła do próby: `Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/OrchardPressJuice.cs artifacts/codex-g62-b3812-s25/proba`
+- Dodano Game.Tests.B3812Tests, 22 przypadki NUnit i .meta. Kopie modelu i CargoFit w proba.
+- Następnie przygotować i wykonać próbę offline: `dotnet run --project artifacts/codex-g62-b3812-s25/proba`
