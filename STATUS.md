@@ -8219,3 +8219,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 WIP tile-podlaskie-067-095-s25 — świat, 7 zakazów i eksport 768 punktów DK63
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-067-095 --out artifacts/tile-podlaskie-067-095-s25/route_obstacles.json
+
+WIP tile-podlaskie-067-095-s25 — QA obu kierunków DK63 bez kolizji, 2 próbki poza kaflem, ADR 0687
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-067-095,podlaskie-067-094 --json artifacts/tile-podlaskie-067-095-s25/seam-S.json --md artifacts/tile-podlaskie-067-095-s25/seam-S.md
