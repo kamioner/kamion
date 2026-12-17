@@ -8194,3 +8194,7 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 ## podlaskie-076-087 — coverage 276 i CheckOnly OK, derived jest junctionem
 Następnie 
     pwsh scripts/stage-podlasie.ps1 -Region podlaskie-076-087 -CacheRoot $cache -DetachDerived
+
+## podlaskie-076-087 — staging prywatny SHA OK
+Następnie 
+    cmd /c $wg tools/worldgen/ingest.py --region podlaskie-076-087
