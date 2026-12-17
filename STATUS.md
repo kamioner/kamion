@@ -8261,3 +8261,5 @@ Następny krok: Get-Content artifacts/codex-game-triage58-s25/jobs.txt
 
 G58 · 15/15 task.md zgodnych z kartami, odczyt kolejki potwierdził 15 wpisów. Realizacja UNVERIFIED.
 Następny krok lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage58-s25/WYNIKI.md -Encoding utf8
+
+tile-podlaskie-096-138-s25 — Staging prywatny 12 SHA zgodnych. Dalej `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-096-138 --offline-index`
