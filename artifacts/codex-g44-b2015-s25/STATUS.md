@@ -9,3 +9,6 @@ Dalej: Get-Content artifacts/codex-g44-b2015-s25/po.log
 
 4. Napisano 7 metod NUnit bez uruchamiania. Próba .NET PASS także dla permutacji i wadliwych danych.
 Dalej: git diff --check b887c95397 HEAD
+
+5. Zapisano WYNIKI.md. Unity UNVERIFIED do zbiorczego odbioru przez lidera.
+Dalej (lider przy odbiorze fali): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
