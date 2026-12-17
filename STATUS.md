@@ -8297,3 +8297,7 @@ ADR 0812. Audyt OSM zakończony, brak 11 wejść. Po przywróceniu prep5: pwsh s
 ### tile-podlaskie-064-102-s25
 Karta 447 w coverage, CheckOnly exit 1 (cache prep5 niedostępny). SHA zgodne dla OSM i 3 ZIP powiatu 2007. Derived nadal wspólny, bez zapisu.
 Dalej: Get-Content Data/SourceManifests/wave-offline-*-podlaskie-064-102.json
+
+### podlaskie-064-102
+WFS 8/8, staging prywatny 12/12 SHA256, CheckOnly i DetachDerived exit 0
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-064-102 --offline-index
