@@ -8234,3 +8234,7 @@ Dalej: Get-Content Data/Regions/podlaskie-067-105/roads.graph.json
 ### tile-podlaskie-067-105-s25 — trasy
 Oba --check-route kod 0, po 2 węzły. W→N do eksportu, N→W w dowodach. 6 kamer.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-105-s25
+
+### tile-podlaskie-067-105-s25 — świat
+world rc=0 seconds=672.3853169 export rc=0 seconds=7.4710147
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
