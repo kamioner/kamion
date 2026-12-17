@@ -8254,3 +8254,6 @@ Odtworzenie próby z kopiowaniem źródeł: pwsh -File C:/Users/matma/Documents/
 
 tile-podlaskie-087-145-s25 — karta 348, CheckOnly kod 1, brak cache prep5. Nie odłączono derived.
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-087-145-s25/seams.py
+
+tile-podlaskie-087-145-s25 — WFS 4+4 godła, OSM SHA zgodny, S61 4588,546 m. Trwa odzyskiwanie wejść.
+Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
