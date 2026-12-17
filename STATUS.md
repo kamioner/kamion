@@ -8204,3 +8204,6 @@ Dalej: dotnet build artifacts/codex-g54-b3003-s25/proba -p:OutputType=Library
 
 B-3003 .NET 15/15, NUnit 15 do odbioru D107.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-3003 budzety 77/77, raport artifacts/codex-g54-b3003-s25/WYNIKI.md. Unity UNVERIFIED (D107).
+Dalej dla lidera przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
