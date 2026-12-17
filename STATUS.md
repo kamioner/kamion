@@ -8221,3 +8221,4 @@ ADR 0684: BDOT10k 321 centroidów, 327 obrysów. Oczekuje na cache prep5 od lide
 tile-podlaskie-066-104-s25 WIP 1. Karta 316 obecna, CheckOnly 1 (brak cache prep5), derived nadal współdzielony. Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 tile-podlaskie-066-104-s25 WIP 2. Prywatny cache z manifestów, 15/15 SHA, staging z fizycznej ścieżki D. Dalej: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-066-104
 tile-podlaskie-066-104-s25 ingest 1, zaakceptowany indeks offline. Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-066-104 --offline-index
+tile-podlaskie-066-104-s25 region offline 99 krawędzi 165 budynków. Dalej: Get-Content Data/Regions/podlaskie-066-104/region.yaml
