@@ -8214,3 +8214,7 @@ Następnie
 ## podlaskie-076-087 — world i eksport 1065 punktów
 Następnie 
     cmd /c $wg tools/worldgen/qa/route_obstacles.py --tiles podlaskie-076-087 --out $out/obstacles.json
+
+## podlaskie-076-087 — QA 0 kolizji 1 no-surface
+Następnie 
+    cmd /c $wg -m pytest -q tests/gis/test_budget_0221.py
