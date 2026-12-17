@@ -8252,3 +8252,6 @@ Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 
 ### tile-podlaskie-063-106-s25 — build_region offline OK, Z 143.91 m
 Następnie: Get-Content Data/Regions/podlaskie-063-106/terrain.json
+
+### tile-podlaskie-063-106-s25 — DK63 S do N 10 węzłów, 8 kamer, 4 punkty QA
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-063-106-s25
