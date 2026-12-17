@@ -8244,3 +8244,4 @@ B-3203 | GIS 77/77, raport artifacts/codex-g56-b3203-s25/WYNIKI.md. Unity UNVERI
 Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-s25/proba
 Karta 333 ADR 0719. CheckOnly exit 1, brak cache prep5. OSM SHA OK. Dalej: Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-061-110.json (odtworzenie prywatnego cache z pinów).
 0719 Prywatny staging 12/12 SHA OK, WFS OK, oba exit 0. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-061-110 --offline-index
+0719 build_region exit 0, graf 24/21, 128 budynków. Dalej: Get-Content Data/Regions/podlaskie-061-110/roads.graph.json
