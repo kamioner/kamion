@@ -8196,3 +8196,6 @@ Dalej: $rid='podlaskie-077-086'; pwsh scripts/stage-podlasie.ps1 -Region podlask
 
 tile-podlaskie-077-086-s25 — Staging prywatny E OK, odpięty derived, NMT 2025
 Dalej: $rid='podlaskie-077-086'; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-077-086 --offline-index
+
+tile-podlaskie-077-086-s25 — build_region 21 węzłów 17 krawędzi 85 budynków
+Dalej: $rid='podlaskie-077-086'; Get-Content Data/Regions/podlaskie-077-086/roads.graph.json
