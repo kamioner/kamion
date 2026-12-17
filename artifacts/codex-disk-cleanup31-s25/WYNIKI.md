@@ -1,0 +1,77 @@
+# Porządkowanie dysków 2026-12-17T08:14:21
+## Wolne przed
+- C 218382966784 B
+- D 223554101248 B
+- E 277043785728 B
+## wt — do 30 największych, bajty
+- 203835876722 E:\kamion-wt\build12-s25
+- 67416577007 .\.claude\worktrees\win-build
+- 53001096380 .\.claude\worktrees\codex-podlasie-prep5-s25
+- 12987399139 .\.claude\worktrees\tile-bialystok-dojlidy-gorne-s25
+- 11823904239 .\.claude\worktrees\agent-a492e5af856a32ed3
+- 8924231308 .\.claude\worktrees\codex-odbior-g45-g47-s25
+- 8484099738 .\.claude\worktrees\agent-a1e9a7a0a869fb425
+- 5783726374 .\.claude\worktrees\codex-g50-b2615-s25
+- 5783722789 .\.claude\worktrees\codex-g50-b2609-s25
+- 5783721919 .\.claude\worktrees\codex-g50-b2608-s25
+- 5783718692 .\.claude\worktrees\codex-g50-b2613-s25
+- 5783715657 .\.claude\worktrees\codex-g50-b2612-s25
+- 5783715098 .\.claude\worktrees\codex-g50-b2606-s25
+- 5783713899 .\.claude\worktrees\codex-g50-b2611-s25
+- 5783713390 E:\kamion-wt\codex-g50-b2601-s25
+- 5783711974 .\.claude\worktrees\codex-g50-b2614-s25
+- 5783711458 .\.claude\worktrees\codex-g50-b2602-s25
+- 5783711123 .\.claude\worktrees\codex-g50-b2607-s25
+- 5783710003 .\.claude\worktrees\codex-g50-b2604-s25
+- 5783703455 .\.claude\worktrees\codex-g50-b2605-s25
+- 5783702125 .\.claude\worktrees\codex-g50-b2603-s25
+- 5783697185 .\.claude\worktrees\codex-g50-b2610-s25
+- 5783577321 .\.claude\worktrees\codex-g49-b2506-s25
+- 5783529296 .\.claude\worktrees\codex-g47-b2314-s25
+- 5783515817 .\.claude\worktrees\codex-g48-b2406-s25
+- 5783515180 .\.claude\worktrees\codex-g49-b2504-s25
+- 5783513349 .\.claude\worktrees\codex-g48-b2410-s25
+- 5783513284 .\.claude\worktrees\codex-g48-b2412-s25
+- 5783512908 .\.claude\worktrees\codex-g49-b2505-s25
+- 5783508191 .\.claude\worktrees\codex-g49-b2501-s25
+## art — do 30 największych, bajty
+- 38756125486 .\artifacts\codex-podlasie-odbior2-s25
+- 16637649753 .\artifacts\codex-podlasie-odbior3-s25
+- 10039926117 .\artifacts\codex-podlasie-prep2-s25
+- 4226637645 .\artifacts\codex-gpu-vqa-podlasie-s25
+- 3269479129 .\artifacts\codex-podlasie-prep-s25
+- 2082305155 .\artifacts\codex-disk-cleanup17-s25
+- 1638993631 .\artifacts\budget-w7-s24
+- 1483576783 .\artifacts\fields-s24
+- 1393570120 .\artifacts\s8-north-s24
+- 1248827546 .\artifacts\banks-verges-s24
+- 1196130782 .\artifacts\tile-bialystok-pieczurki-s25
+- 1136364102 .\artifacts\plaza-barn-fix-s24
+- 1005138678 .\artifacts\regen-wave-15-s25
+- 970987956 .\artifacts\vegetation-r3
+- 921073736 .\artifacts\odbior-bialystok-bagnowka-s25
+- 920142038 .\artifacts\codex-disk-cleanup19-s25
+- 919332808 .\artifacts\impostor-rebake-s24
+- 904681767 .\artifacts\klattow-s24
+- 891055711 .\artifacts\odbior-bialystok-zawady-zachod-s25
+- 870736887 .\artifacts\full-build-3-s24
+- 852185885 .\artifacts\road-surface-s24
+- 816253066 .\artifacts\full-build-4-s24
+- 813216793 .\artifacts\odbior-bialystok-dojlidy-stoczni-s25
+- 804663286 .\artifacts\hv-wires-s24
+- 799120117 .\artifacts\dk8-s8-s24
+- 772779929 .\artifacts\codex-g25-anulowanie-s25
+- 772616176 .\artifacts\g25-anulowanie-s25
+- 767535632 .\artifacts\codex-g17-osie-s25
+- 730802696 .\artifacts\bialystok-bacieczki-polnoc
+- 718573892 .\artifacts\regen-wave-s24
+## arch — do 30 największych, bajty
+## orphan — do 30 największych, bajty
+- 1939594182 .\.claude\worktrees\codex-odbior-g39-g41-s25
+## library — do 30 największych, bajty
+- 48942055242 E:\kamion-wt\build12-s25
+- 18830890837 .\.claude\worktrees\win-build
+- 2878327423 .\.claude\worktrees\agent-a492e5af856a32ed3
+- 2674328860 .\.claude\worktrees\codex-odbior-g45-g47-s25
+- 1495201635 .\.claude\worktrees\codex-odbior-g42-g44-s25
+- 580964730 .\.claude\worktrees\agent-a1e9a7a0a869fb425
