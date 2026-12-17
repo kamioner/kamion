@@ -8274,3 +8274,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 podlaskie-095-138 — build_region offline OK, 37 węzłów, 38 krawędzi, 80 budynków, Z 131,71 m.
 Dalej: Get-Content Data/Regions/podlaskie-095-138/roads.graph.json
+
+podlaskie-095-138 — oba kierunki 6 węzłów, hgv=delivery i 8 t/oś. Wyłącznie QA, tranzyt do decyzji lidera.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-095-138-s25
