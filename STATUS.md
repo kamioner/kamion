@@ -8145,3 +8145,6 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2101-s25/proba
 
 B-2214: D102–107 i CargoFit d3589a9100 sprawdzone. BACKLOG-S41 brak. D107 offline.
 Dalej: git show d3589a9100:game/Assets/_Project/Gameplay/CargoFit.cs
+
+B-2214: FerryPower, suma przedziałów i osobne stany, kopia poza Assets.
+Dalej: dotnet run --project artifacts/codex-g46-b2214-s25/proba
