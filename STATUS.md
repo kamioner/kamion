@@ -8270,3 +8270,6 @@ Następnie `pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-078 -CacheRoot
 
 ## tile-podlaskie-088-078-s25 — Prywatny staging 12/12 SHA po wznowieniu NMT i BDOT
 Następnie `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-088-078 --offline-index`
+
+## tile-podlaskie-088-078-s25 — build_region offline 38 węzłów 42 krawędzie 380 budynków
+Następnie `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-088-078 --check-route`
