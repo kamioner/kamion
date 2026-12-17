@@ -8245,3 +8245,4 @@ Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-
 
 331 / ADR 0717 — coverage i SHA OSM zgodne, brak cache prep5, CheckOnly 1. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 331 / ADR 0717 — 77/77 w 80,10 s. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-061-108-s25/osm.py'
+331 / ADR 0717 — DK63 E–N i DW648 E–S zgodne na osiach OSM, graf UNVERIFIED. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-061-108 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
