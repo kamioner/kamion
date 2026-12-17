@@ -8344,3 +8344,5 @@ B-3703. Dodano LinenRelease i meta. Wcześniej brak modelu i testów. Wydanie wy
 Następny krok: dotnet new console -o artifacts/codex-g61-b3703-s25/proba --no-restore
 B-3703. Dodano 8 przypadków NUnit EditMode i meta. Unity UNVERIFIED.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/LinenRelease.cs artifacts/codex-g61-b3703-s25/proba
+B-3703. .NET 46/46, GIS 77/77, GUID unikalne. Raport artifacts/codex-g61-b3703-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera po odbiorze fali: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.B3703Tests'
