@@ -8154,3 +8154,6 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2115-s25/proba
 
 B-2501 — QuarrySource wybiera po sumie dwóch odcinków w long, rozróżnia pięć wyników. BACKLOG-S44.md niedostępny.
 Następny krok po przygotowaniu prób: dotnet run --project artifacts/codex-g49-b2501-s25/proba
+
+B-2501 — 13/13 prób .NET przeszło, NUnit zapisany do odbioru D107.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
