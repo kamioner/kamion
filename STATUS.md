@@ -8133,3 +8133,6 @@ Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s2
 
 G43 · zweryfikowano task.md i dopisano 15 kart oraz triage44 do kolejki. Odbiór g39–41 UNVERIFIED, bez powtórnego zlecenia.
 Następnie: Get-ChildItem C:/Users/matma/Documents/Claude/kamion/artifacts/codex-odbior-g39-g41-s25
+
+B-2113: DockTransferShift, trzy grupy ID i sumy ekip. D107 offline.
+Dalej: dotnet run --project artifacts/codex-g45-b2113-s25/proba po dodaniu próby.
