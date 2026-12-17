@@ -8327,3 +8327,15 @@ Dodano 7 przypadków Game.Tests.B3806Tests i kopie modelu oraz CargoFit do prób
 Następny krok — dotnet run --project artifacts/codex-g62-b3806-s25/proba
 .NET 35/35 asercji, 0 błędów i ostrzeżeń. Budżety 77/77. Unity UNVERIFIED do zbiorczego EditMode D107.
 Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g62-b3806-s25/WYNIKI.md -Encoding utf8
+
+## B-3902 · codex-g63-b3902-s25
+Przeczytano zasady, D102–107 i S58. CargoFit rozróżnia brak deklaracji i pusty zestaw.
+Następny krok po dodaniu modelu: `git diff --cached --check`.
+Model liczy pełne worki w Int64, brak odmiany oznacza zapas 0. Dodano 1 GUID.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/PotatoSeedOrder.cs artifacts/codex-g63-b3902-s25/proba
+NUnit Game.Tests.B3902Tests, 12 przypadków. Drugi GUID.
+Następny krok: dotnet run --project artifacts/codex-g63-b3902-s25/proba
+Offline 35/35, kompilacja bez ostrzeżeń.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+GIS 77/77. Raport artifacts/codex-g63-b3902-s25/WYNIKI.md. Unity UNVERIFIED do zbiorczego XML.
+Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.B3902Tests'
