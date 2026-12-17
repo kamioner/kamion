@@ -8136,3 +8136,6 @@ Następnie: Get-ChildItem C:/Users/matma/Documents/Claude/kamion/artifacts/codex
 
 G45 · S40 B-2101–2115. Audyt main b887c95397 i XML g39–41 potwierdza 36 kart. G42 i g43 kompletne, g44 brak.
 Następny krok: Get-Content docs/owner/BACKLOG-S40.md
+
+G45 · 15 kart w artifacts/codex-game-triage45-s25/zadania, 60 rozłącznych ścieżek. W kolejce 17 zleceń z odbiorem g42–44 i triage46.
+Następny krok: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-odbior-g42-g44-s25/WYNIKI.md
