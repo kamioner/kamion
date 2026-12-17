@@ -8293,3 +8293,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'art
 
 OSM 261108: DK66 189,117 m, 3 włączenia drogowe, E/N 27 trafień grafów. Wyjątki w seams.log i turns.log.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'artifacts/tile-podlaskie-079-085-s25/bdot.py'
+
+BDOT 148 centroidów, 167 obrysów, powierzchnie 4 ADMS_A zgodne. ADR 0783 wstępny. Brak cache.
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-079-085 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
