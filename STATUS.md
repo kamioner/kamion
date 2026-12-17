@@ -8283,3 +8283,6 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-pod
 
 podlaskie-103-150 — build_world exit 0 w 389,38 s, 1 zakaz OSM, 1 lane_blind_end poza kontrolą. Slot zwolniony.
 Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B artifacts/tile-podlaskie-103-150-s25/product/scripts/export-route.py --region podlaskie-103-150
+
+podlaskie-103-150 — export 1067 pkt, 2133 m. Kolizje 0. Szew N 3/3, E jedna para przed ResolveClosures. OSM 8326,921 m.
+Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
