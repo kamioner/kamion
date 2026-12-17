@@ -8319,3 +8319,7 @@ Następny krok: Get-Content artifacts/codex-g55-b3112-s25/run.log
 B-3112 Budżety 77/77. Raport lokalny gotowy. Unity UNVERIFIED do odbioru D107.
 Następny krok lidera: Get-Content artifacts/codex-g55-b3112-s25/WYNIKI.md -Encoding UTF8
 >>>>>>> codex-g55-b3112-s25
+
+## B-3808
+- Dodano OrchardPressIntake z bramką CargoFit, walidacją i kolejką według minuty oraz ID ordinal.
+- Następny krok po dodaniu testów: `dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g62-b3808-s25\proba --no-restore`.
