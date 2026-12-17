@@ -8304,3 +8304,6 @@ Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 412 ADR 0798. QA 75 passed 2 skipped, jedna próbka no-surface
 Następny krok: Get-Content artifacts/tile-podlaskie-069-100-s25/audit.log
+
+412 ADR 0798. ADR 0798 i raport GIS, oczekuje sąsiad 409 oraz Win64
+Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-069-100,podlaskie-070-100 --json artifacts/tile-podlaskie-069-100-s25/seam-E.json --md artifacts/tile-podlaskie-069-100-s25/seam-E.md
