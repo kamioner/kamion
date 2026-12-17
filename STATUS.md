@@ -8196,3 +8196,6 @@ Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 
 tile-podlaskie-089-152-s25 — build_region offline 175 węzłów 186 krawędzi 416 budynków
 Następnie: Get-Content Data/Regions/podlaskie-089-152/region.yaml
+
+tile-podlaskie-089-152-s25 — S-E Szpitalna Daszyńskiego, 10 punktów i 15 kamer QA
+Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-089-152 --context --refresh-restrictions
