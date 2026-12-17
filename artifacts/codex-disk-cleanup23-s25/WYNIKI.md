@@ -85,3 +85,8 @@ Rozmiary logiczne w bajtach bez punktów ponownej analizy. Skan 85 katalogów ro
 - 2878327423  agent-a492e5af856a32ed3
 - 2672213556  codex-odbior-g39-g41-s25
 - 580964730  agent-a1e9a7a0a869fb425
+
+## Usunięcia przez rmwt.ps1 po DryRun, exit=0, czystym statusie i is-ancestor main
+- Usunięto codex-g44-b2008-s25 na C, 5778479788 B
+- Usunięto codex-g44-b2009-s25 na C, 5778468702 B
+- Usunięto codex-g44-b2010-s25 na C, 5778477559 B
