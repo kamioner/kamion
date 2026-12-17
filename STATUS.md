@@ -8226,3 +8226,7 @@ Dalej po odtworzeniu kopii wg SHA: pwsh scripts/stage-podlasie.ps1 -Region podla
 ### tile-podlaskie-096-130-s25 — staging i OSM
 Prywatny cache z URL indeksu i lokalnych kopii. CheckOnly i DetachDerived exit 0 po użyciu fizycznej ścieżki D, 12 SHA zgodnych. DK8 2125,833 m N–S.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-096-130 --offline-index --output-root artifacts/tile-podlaskie-096-130-s25/private
+
+### tile-podlaskie-096-130-s25 — build_region
+Indeks offline przyjęty przez ingest (exit 1 zgodnie z kodem), build_region exit 0 w prywatnej kopii, 42 węzły, 46 krawędzi, 170 budynków, braki NMT i orto 0.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-130-s25
