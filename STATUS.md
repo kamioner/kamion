@@ -8294,3 +8294,4 @@ ADR 0806 | podlaskie-069-090 | coverage 420, CheckOnly kod 1, brak cache prep5. 
 0806 podlaskie-069-090 | Offline 52 węzły 49 krawędzi 138 budynków | Dalej: Get-Content Data/Regions/podlaskie-069-090/terrain.json
 0806 podlaskie-069-090 | Trasa DK63 N do DK66 S i punkty QA | Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-069-090-s25
 0806 podlaskie-069-090 | check-route OK 17 węzłów | Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-069-090-s25
+0806 podlaskie-069-090 | Poprawione opisy i położenie kamer na jezdniach po KeyError note | Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-069-090-s25
