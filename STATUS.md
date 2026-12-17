@@ -8160,3 +8160,7 @@ B-2305 | .NET 34/34, pięć testów NUnit przygotowanych do odbioru D107.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-2305 | Budżety 77/77, raport i logi w artifacts/codex-g47-b2305-s25 oraz kopii centralnej. Unity UNVERIFIED D107.
 Dalej (lider, odbiór fali po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+### B-2612 — model
+DairyRecall.Trace sprawdza CargoFit, unikalność i wydania dla całego manifestu. Wynik ordinal, osobny BatchNotFound.
+Następnie przygotować próbę i testy, uruchomić `dotnet run --project artifacts/codex-g50-b2612-s25/proba`.
