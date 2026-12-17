@@ -8198,3 +8198,5 @@ tile-podlaskie-087-058-s25 — Staging prywatny D, NMT 2025, orto 2024. Dalej: C
 tile-podlaskie-087-058-s25 — Ingest rc1 accepted offline index, build_region offline OK. Dalej: Get-Content Data/Regions/podlaskie-087-058/roads.graph.json
 
 tile-podlaskie-087-058-s25 — DK62 E-W i 4 punkty kontroli. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-087-058 --check-route
+
+tile-podlaskie-087-058-s25 — check-route E-W OK 7 węzłów. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-087-058-s25
