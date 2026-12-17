@@ -8293,3 +8293,5 @@ WFS potwierdził 5 URL, prywatny cache odtworzony wg manifestów. 9 SHA OK, Chec
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-082-083 --offline-index
 build_region offline exit 0, 14 węzłów, 9 krawędzi, 112 budynków, Z 143,69 m. Lokalny derived.
 Następny krok: Get-Content Data/Regions/podlaskie-082-083/roads.graph.json
+OSM 3477,451 m, DK66 W–S 19,923 m osobno. Trasa 97644235 E–S check-route exit 0, 3 węzły. QA ORTO w qa.png.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-082-083-s25
