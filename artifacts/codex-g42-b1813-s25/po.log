@@ -1,0 +1,13 @@
+null kg=1 b=1 A=1: Unknown [] surplus=-
+null kg=7 b=0 A=0: Unknown [] surplus=-
+null kg=5 b=4 A=3: Unknown [] surplus=-
+null kg=9 b=4 A=3: Unknown [] surplus=-
+None kg=1 b=1 A=1: Incompatible [] surplus=-
+None kg=7 b=0 A=0: Incompatible [] surplus=-
+None kg=5 b=4 A=3: Incompatible [] surplus=-
+None kg=9 b=4 A=3: Incompatible [] surplus=-
+LooseBulk kg=1 b=1 A=1: Compatible [(A, 1), (b, 0)] surplus=0
+LooseBulk kg=7 b=0 A=0: Compatible [(A, 0), (b, 0)] surplus=7
+LooseBulk kg=5 b=4 A=3: Compatible [(A, 2), (b, 3)] surplus=0
+LooseBulk kg=9 b=4 A=3: Compatible [(A, 3), (b, 4)] surplus=2
+PASS including 18954 mass balances
