@@ -94,3 +94,4 @@
 - C: codex-odbior-g45-g47-s25 8924231308 B
 - E: codex-g50-b2601-s25 5783713390 B
 - E: codex-game-triage50-s25 5778911604 B
+Pliki pyc usunięte z cache: 2450 (151915505 B).
