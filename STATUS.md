@@ -8268,3 +8268,4 @@ tile-podlaskie-089-149-s25 – ADR 0740, pomiar OSM S–N i S–E. Dalej: pwsh s
 podlaskie-098-143 ADR 0750 • karta 364, brak cache prep5, CheckOnly 1. Dalej sprawdzenie przypiętego BDOT • Get-Content Data/SourceManifests/gugik-bdot10k-2009.json
 podlaskie-098-143 • prywatne 15/15 SHA, odłączono derived. Dalej & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-098-143 --offline-index
 podlaskie-098-143 • build_region offline 53,16 s, 40 węzłów, 36 krawędzi i 110 budynków. Dalej Get-Content Data/Regions/podlaskie-098-143/roads.graph.json
+podlaskie-098-143 • DK16 790,735 m, oba kierunki QA 3 węzły, hgv=delivery, maxaxleload=8. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-098-143-s25
