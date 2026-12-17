@@ -8206,3 +8206,4 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
  tile-podlaskie-107-071-s25 — generacja świata i próba eksportu. Następnie wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-107-071
  tile-podlaskie-107-071-s25 — manifest far-field, KRTG w dowodach. Następnie wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
  tile-podlaskie-107-071-s25 — 75 passed 2 skipped, 0 kolizji, 1 no-surface. Następnie wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-107-071 --out $out/junctions
+ tile-podlaskie-107-071-s25 — 6 porównań orto i GLB. Następnie wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-107-071
