@@ -8247,3 +8247,4 @@ Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-
 CheckOnly exit 1, brak katalogu prep5. SHA OSM zgodne. Dalej pomiar szwów przez cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-064-104-s25/seams.py
 0710 — prywatny cache z manifestów, SHA 15/15, CheckOnly i DetachDerived exit 0. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-064-104 --offline-index
 0710 — build_region offline OK, kotwica 139,84 m, kamery i trasa E→N z limitem osi 10 t. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-064-104-s25
+0710 — check-route E→N OK, w prywatnym katalogu uzupełniono PRG po błędzie. Powtórzenie po zajęciu slotu heavy z artifacts/tile-podlaskie-064-104-s25 przez wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-064-104 --context --refresh-restrictions
