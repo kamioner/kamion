@@ -8151,3 +8151,6 @@ Następnie po dodaniu asercji: dotnet run --project artifacts/codex-g47-b2301-s2
 
 B-2301 — 28/28 asercji .NET, równoważne testy NUnit do odbioru D107.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-2301 — 77/77 pytest, 28/28 .NET. Raport i dowody skopiowane. Unity UNVERIFIED do odbioru D107.
+Następnie (lider): dotnet run --project artifacts/codex-g47-b2301-s25/proba
