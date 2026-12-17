@@ -96,3 +96,9 @@ Rozmiary logiczne w bajtach bez punktów ponownej analizy. Skan 85 katalogów ro
 - Usunięto codex-g44-b2004-s25 na C, 5778037265 B
 - Usunięto codex-g44-b2003-s25 na C, 5778046363 B
 - Usunięto codex-g44-b2002-s25 na C, 5778056689 B
+
+## Kontrola rejestru i cache
+
+Wykonano git worktree prune po pustej próbie -n -v. Jedyny zaobserwowany osierocony katalog na C, codex-odbior-g39-g41-s25, miał 1 939 598 542 B i 12 827 plików .meta podczas ponownego pomiaru. Pozostawiony ze względu na zakaz usuwania .meta i równoległe operacje. Na D i E bez sierot.
+
+Usunięto 3 nieśledzone pliki .pyc (7745 B) i pusty __pycache__ w artifacts/codex-podlasie-popraw3-s25 tego zakończonego worktree. Samo worktree ma nieśledzone .meta. Nie usuwano niescalonych worktree ani ich cache. Pozostałe duże Library z pomiaru są chronione lub objęte równoległym sprzątaniem. Brak cli-try*.log powyżej 50 MB w skanie. Pominięto uv cache prune, bo uv cache dir wskazuje katalog użytkownika poza repo.
