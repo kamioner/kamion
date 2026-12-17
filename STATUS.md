@@ -8330,3 +8330,5 @@ Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/art
 
 tile-podlaskie-087-136-s25 — rejestr 465 i pin 2025 obecne, brak ADR 0851 na dysku. CheckOnly exit 1, brak cache prep5. derived nadal wspólny, bez zapisu.
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-087-136 -CacheRoot artifacts/tile-podlaskie-087-136-s25/cache -CheckOnly
+OSM 31529252 — 2108,6 m, 12 włączeń węzłowych. ADR 0851, kamery i kontrole. WFS 8/8 URL.
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-087-136 --offline-index
