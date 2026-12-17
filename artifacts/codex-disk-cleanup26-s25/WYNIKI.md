@@ -92,4 +92,13 @@ Brak katalogu
 
 W chwili pierwszego porównania brak osieroconych katalogów fizycznych. Podczas ponownej kontroli poza rejestrem pojawił się codex-odbior-g39-g41-s25. Przedtem miał nieśledzone .gemini/ i error.log. W codex-podlasie-popraw3-s25 wykryto nieśledzone .meta.
 
-Nie potwierdzono żadnego usunięcia przez tę instancję. Przerwano pętlę po kolizjach odczytu rmwt z innymi zadaniami przy codex-game-triage44-s25 i codex-game-triage45-s25. Prune w trybie kontrolnym wykrył trwające usuwanie. Gałęzie pozostawiono.
+W pierwszej pętli brak potwierdzonych usunięć. Przerwano pętlę po kolizjach odczytu rmwt z innymi zadaniami przy codex-game-triage44-s25 i codex-game-triage45-s25. Prune w trybie kontrolnym wykrył trwające usuwanie. Gałęzie pozostawiono.
+
+## Usunięte przez to zadanie na C
+
+Po ponownej kontroli wybranych zleceń G44 (exit=0, czysty status, poza kolejkami, merge-base --is-ancestor względem main, rmwt -DryRun i rmwt). Suma logiczna 23113905590 B.
+
+- codex-g44-b2013-s25 5778476331 B
+- codex-g44-b2014-s25 5778475044 B
+- codex-g44-b2015-s25 5778480161 B
+- codex-g44-b2011-s25 5778474054 B
