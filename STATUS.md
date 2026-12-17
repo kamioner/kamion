@@ -8282,3 +8282,6 @@ Dalej dla lidera po integracji fali w slocie heavy: pwsh scripts/test.ps1 -Platf
 
 B-3510 | Model z 5 stanami, podział kolejnych porcji bez sumowania. Unity UNVERIFIED.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/QuarryHopperFlush.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g59-b3510-s25/proba
+
+B-3510 | 8 przypadków NUnit, kopie modelu i CargoFit w proba.
+Dalej: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g59-b3510-s25/proba --no-restore
