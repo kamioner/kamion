@@ -8119,3 +8119,5 @@ Następny krok lidera — git diff main...codex-podlasie-produkty7-s25 -- docs/p
 ## codex-game-triage42-s25 · S37
 B-1801–1815 wolne. Zaproponowano 15 modeli LooseBulk. G38 potwierdzone 82/82, g39–41 obecne 84/180 plików na 36f0a0379.
 Następny krok — `Get-Content docs/owner/BACKLOG-S37.md | Select-String '^\|B-'`
+Przygotowano 15 kart, 60 unikalnych ścieżek bez trafień w innych zadaniach i 17 plików task.md.
+Następny krok — `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage42-s25/zlecenia.txt`
