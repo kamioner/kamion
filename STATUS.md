@@ -8285,3 +8285,6 @@ Dalej: dotnet new console -o artifacts/codex-g60-b3607-s25/proba --no-restore
 
 B-3607 | Dodano 8 przypadków NUnit EditMode. Unity odłożone zgodnie z D107.
 Dalej: dotnet run --project artifacts/codex-g60-b3607-s25/proba
+
+B-3607 | .NET 8 przypadków, 33/33 asercje, GIS 77/77. Raport artifacts/codex-g60-b3607-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej dla lidera przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
