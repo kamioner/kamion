@@ -8297,3 +8297,6 @@ Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 tile-podlaskie-073-088-s25 — Świat z kontekstem i trasa 771 punktów
 Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-073-088`
+
+tile-podlaskie-073-088-s25 — ADR 0794 i QA szwu S, odbiór Win64 oczekuje
+Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-073-088,podlaskie-072-088 --json C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-073-088-s25/west.json --md C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-073-088-s25/west.md`
