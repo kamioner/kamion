@@ -8213,3 +8213,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 
 tile-podlaskie-064-096-s25 — Budowa świata i eksport DK63, logi world i export
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-064-096
+
+tile-podlaskie-064-096-s25 — GIS i testy 75 OK 2 skip, 0 kolizji, 2 braki nawierzchni do lokalizacji
+Dalej: Get-Content artifacts/tile-podlaskie-064-096-s25/route_obstacles.json
