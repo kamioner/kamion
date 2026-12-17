@@ -8303,3 +8303,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 tile-podlaskie-071-084-s25 | build_world i export OK, 75 passed 2 skipped, 1 no-surface
 Następnie: Get-Content artifacts/tile-podlaskie-071-084-s25/route_obstacles.json
+
+tile-podlaskie-071-084-s25 | ADR 0810, audyt NMT S i próbki N, QA GIS bez importu
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-071-084,podlaskie-071-085 --json artifacts/tile-podlaskie-071-084-s25/seam-N.json --md artifacts/tile-podlaskie-071-084-s25/seam-N.md
