@@ -8216,3 +8216,5 @@ tile-podlaskie-065-096-s25 — Ponowna generacja świata i eksport DK63
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-065-096
 tile-podlaskie-065-096-s25 — QA 0 przeszkód, pytest 75 passed 2 skipped
 Następnie Get-Content Data/Regions/podlaskie-065-096/generated/streetscape_qa.json
+tile-podlaskie-065-096-s25 — OSM potwierdza styki DK63, brak połączenia do DW645 wewnątrz 066-096
+Następnie Get-Content artifacts/tile-podlaskie-065-096-s25/boundary2.log
