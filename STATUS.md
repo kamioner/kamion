@@ -8273,3 +8273,6 @@ Dalej: dotnet new console -o artifacts/codex-g58-b3402-s25/proba --no-restore
 
 B-3402 | GritCoverage + meta. Kopia z CargoFit w SDK Release: 0 błędów, 0 ostrzeżeń.
 Dalej: dotnet run --project artifacts/codex-g58-b3402-s25/proba -c Release
+
+B-3402 | 19 przypadków, 78 asercji offline PASS. NUnit przygotowany, Unity UNVERIFIED. Oba GUID unikalne.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
