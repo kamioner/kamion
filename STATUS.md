@@ -8302,3 +8302,5 @@ Usunięto pusty wiersz na końcu S56. Kontrola — git diff --check a7e8a8be90 H
 
 B-3714 · Model sortowania, walidacja i CargoFit. Baza 443cf8e6c6 bez modelu i testów.
 Następny krok po dodaniu prób: dotnet run --project artifacts/codex-g61-b3714-s25/proba
+B-3714 · 7 przypadków NUnit EditMode, oba GUID sprawdzone.
+Następny krok: dotnet run --project artifacts/codex-g61-b3714-s25/proba -c Release
