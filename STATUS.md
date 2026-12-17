@@ -8270,3 +8270,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m p
 
 podlaskie-099-143 — 77 testów OK w 136,19 s, log artifacts/tile-podlaskie-099-143-s25/tests.log.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-099-143 -CacheRoot artifacts/tile-podlaskie-099-143-s25/cache -CheckOnly
+
+podlaskie-099-143 — Staging prywatny 14/14 SHA OK po odtworzeniu z manifestów
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-099-143 --offline-index
