@@ -8297,3 +8297,5 @@ OSM 3477,451 m, DK66 W–S 19,923 m osobno. Trasa 97644235 E–S check-route exi
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-082-083-s25
 build_world 2224,71 s, eksport 618 punktów, 1236 m. Trasa wstecz OK. Kontrole przeszkód i zamknięć 0. Slot zwolniony.
 Następny krok: Get-Content artifacts/tile-podlaskie-082-083-s25/gis.log
+ADR 0779 i raport C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-082-083-s25/WYNIKI.md. High/Low po 64 GLB. Brak grafu 392 i odbioru playera.
+Następny krok lidera po integracji 392: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-082-083,podlaskie-082-082 --json C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-082-083-s25/seam-S.json --md C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-082-083-s25/seam-S.md
