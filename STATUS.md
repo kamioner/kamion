@@ -8279,3 +8279,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 B-3402 | 77/77 GIS PASS, kopie SHA256 zgodne, WYNIKI.md i logi w artifacts/codex-g58-b3402-s25. Unity UNVERIFIED.
 Dalej dla lidera po integracji fali w slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-3510 | Model z 5 stanami, podział kolejnych porcji bez sumowania. Unity UNVERIFIED.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/QuarryHopperFlush.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g59-b3510-s25/proba
