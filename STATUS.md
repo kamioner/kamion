@@ -8142,3 +8142,7 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-2101 — 28/28 asercji SDK, 77/77 pytest. Raport i próba skopiowane. Unity UNVERIFIED do odbioru D107.
 Następnie (lider): dotnet run --project artifacts/codex-g45-b2101-s25/proba
+
+### codex-podlasie-produkty4-s25 — 17.12
+Brak gałęzi tile-podlaskie-* i dostępnych cache do usunięcia. Inwentaryzacja w worktrees.csv.
+Dalej uruchom Get-ChildItem F:\kamion-archiwum\produkty-podlasie -Directory
