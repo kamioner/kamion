@@ -8199,3 +8199,6 @@ Dalej: $rid='podlaskie-077-086'; cmd /c C:\Users\matma\Documents\Claude\kamion\s
 
 tile-podlaskie-077-086-s25 — build_region 21 węzłów 17 krawędzi 85 budynków
 Dalej: $rid='podlaskie-077-086'; Get-Content Data/Regions/podlaskie-077-086/roads.graph.json
+
+tile-podlaskie-077-086-s25 — DK66 N do E 802.933 m, QA 3 punkty
+Dalej: $rid='podlaskie-077-086'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-077-086-s25
