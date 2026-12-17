@@ -8333,3 +8333,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/PotatoPressDiversion.cs
 
 B-3905 · 9 przypadków NUnit do odbioru D107.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/PotatoPressDiversion.cs artifacts/codex-g63-b3905-s25/proba
+
+B-3905 · Offline 33/33, GIS 77/77. Raport w artifacts/codex-g63-b3905-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po odbiorze fali: Select-String -Path artifacts/tests/*.xml -Pattern "Game.Tests.B3905Tests"
