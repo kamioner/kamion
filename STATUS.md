@@ -8170,3 +8170,6 @@ Lider po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget W
 ## codex-odbior-g48-g50-s25 D107
 bf74a0823ec3a253fb2feb0ca6efe059f0e38d7d • 160/268 ścieżek, 40/67 kompletów, g45 sprawdzone z triage45.
 Następnie: pwsh artifacts/codex-odbior-g48-g50-s25/run-qa.ps1
+
+D107 Compile • Win64 78d988e8a7297fa6a530cf90a91ed17735d84c95 exit 0 • artifacts/codex-odbior-g48-g50-s25/Compile.log
+Następnie: pwsh artifacts/codex-odbior-g48-g50-s25/run-qa.ps1 przed-clear
