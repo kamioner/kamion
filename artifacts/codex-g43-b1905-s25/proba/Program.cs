@@ -34,3 +34,31 @@ CheckResult(result.Groups.Select(g => (g.OwnerId,g.TypeId,g.Units,g.Slots,g.Free
 CheckResult(result.Groups.SequenceEqual(Calculate(Feature.Pallets, available, batches.Reverse(), limits).Groups));
 
 void CheckResult(bool ok) { if (!ok) throw new Exception("Błąd asercji"); }
+foreach (var (feature, expected) in new[] { ((Feature?)null, Verdict.Unknown), (Feature.None, Verdict.Incompatible), ((Feature)8, Verdict.Unknown) })
+{
+    var blocked = Calculate(feature, -1, null, null);
+    CheckResult(blocked.Status == expected && blocked.Groups.Count == 0 &&
+        blocked.RequiredSlots == null && blocked.FreeUnits == null && blocked.MissingSlots == null);
+}
+var empty = Calculate(Feature.Pallets, 0, Array.Empty<(string,string,long)>(), limits);
+CheckResult(empty.RequiredSlots == 0 && empty.FreeUnits == 0 && empty.MissingSlots == 0);
+var large = Calculate(Feature.Pallets, long.MaxValue, new[] { ("A","X",long.MaxValue) }, limits);
+CheckResult(large.RequiredSlots == long.MaxValue / 10 + 1 && large.FreeUnits == 3 && large.MissingSlots == 0);
+Expect<ArgumentException>(() => Calculate(Feature.Pallets, 0, new[] { ("A","x",1L) }, new Dictionary<string,long>(StringComparer.OrdinalIgnoreCase) { ["X"]=1 }));
+Expect<ArgumentException>(() => Calculate(Feature.Pallets, 0, batches, new Dictionary<string,long> { ["X"]=0 }));
+Expect<ArgumentException>(() => Calculate(Feature.Pallets, 0, new[] { (" ","X",1L) }, limits));
+Expect<ArgumentException>(() => Calculate(Feature.Pallets, 0, new[] { ("A","X",-1L) }, limits));
+Expect<ArgumentOutOfRangeException>(() => Calculate(Feature.Pallets, -1, batches, limits));
+Expect<ArgumentNullException>(() => Calculate(Feature.Pallets, 0, null, limits));
+Expect<ArgumentNullException>(() => Calculate(Feature.Pallets, 0, batches, null));
+Expect<OverflowException>(() => Calculate(Feature.Pallets, 0, new[] { ("A","X",long.MaxValue), ("A","X",1L) }, limits));
+Expect<OverflowException>(() => Calculate(Feature.Pallets, 0, new[] { ("A","X",long.MaxValue), ("B","X",1L) }, new Dictionary<string,long> { ["X"]=1 }));
+Expect<OverflowException>(() => Calculate(Feature.Pallets, 0, new[] { ("A","X",1L), ("B","X",1L) }, new Dictionary<string,long> { ["X"]=long.MaxValue }));
+Console.WriteLine("PASS: grupy, kolejność, wejścia, deklaracje, walidacja i granice long");
+
+void Expect<T>(Action action) where T : Exception
+{
+    try { action(); }
+    catch (T) { return; }
+    throw new Exception(typeof(T).Name);
+}
