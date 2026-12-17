@@ -8342,3 +8342,6 @@ Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pa
 
 tile-podlaskie-086-137-s25 | 473 ADR 0859. CheckOnly exit 1, brak cache prep5, 4/12 SHA zgodne w raw, derived nadal współdzielony. 
 Dalej: Get-Content Data/SourceManifests/podlaskie-086-137.gugik-availability.json
+
+tile-podlaskie-086-137-s25 | WFS 8/8, staging prywatny 12/12 SHA, CheckOnly i DetachDerived exit 0
+Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B tools/worldgen/build_region.py --region podlaskie-086-137 --offline-index
