@@ -1,0 +1,19 @@
+null A[-10,20] B[20,40] Unknown band= lower= upper=
+null A[-10,20] B[21,40] Unknown band= lower= upper=
+null A[-10,20] B[40,21] Unknown band= lower= upper=
+None A[-10,20] B[20,40] Incompatible band= lower= upper=
+None A[-10,20] B[21,40] Incompatible band= lower= upper=
+None A[-10,20] B[40,21] Incompatible band= lower= upper=
+Refrigeration A[-10,20] B[20,40] Compatible band=(20, 20) lower= upper=
+Refrigeration A[-10,20] B[21,40] Conflict band= lower=B upper=A
+Refrigeration A[-10,20] B[40,21] InvalidInput band= lower= upper=
+Refrigeration z[21,30] d[0,10] A[21,40] C[-5,10] x[0,30] Conflict band= lower=A,z upper=C,d
+Refrigeration x[0,30] C[-5,10] A[21,40] d[0,10] z[21,30] Conflict band= lower=A,z upper=C,d
+Pallets, Refrigeration a[-2147483648,2147483647] b[-50,-1] Compatible band=(-50, -1) lower= upper=
+Refrigeration a[-2147483648,-2147483648] b[2147483647,2147483647] Conflict band= lower=b upper=a
+Refrigeration null InvalidInput band= lower= upper=
+Refrigeration  InvalidInput band= lower= upper=
+Refrigeration  [0,1] InvalidInput band= lower= upper=
+Refrigeration a[0,1] a[2,3] InvalidInput band= lower= upper=
+128 null Unknown band= lower= upper=
+PASS
