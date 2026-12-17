@@ -8363,3 +8363,6 @@ Dalej pod heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy
 
 Po zmianie 484 m, 243 punkty, sweep 0/0/0, 75 passed 2 skipped. QA pasów 8 alertów przy wiadukcie.
 Dalej: Get-Content Data/Regions/podlaskie-059-089/generated/road_consistency_qa.json
+
+Raport i dowody skopiowane. Odbiór E i Win64 oczekują.
+Dalej: Get-Content artifacts/tile-podlaskie-059-089-s25/WYNIKI.md
