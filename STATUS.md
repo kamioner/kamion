@@ -8255,3 +8255,6 @@ Następnie: Get-Content Data/Regions/podlaskie-063-106/terrain.json
 
 ### tile-podlaskie-063-106-s25 — DK63 S do N 10 węzłów, 8 kamer, 4 punkty QA
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-063-106-s25
+
+### tile-podlaskie-063-106-s25 — build_world i export OK, 75 testów OK, 2 pominięte
+Następnie: Get-Content artifacts/tile-podlaskie-063-106-s25/route_obstacles.json
