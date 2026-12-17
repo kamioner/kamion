@@ -8298,3 +8298,5 @@ tile-podlaskie-066-100-s25 — build_region offline 111 s, 74 węzły 77 krawęd
 tile-podlaskie-066-100-s25 — DK64 N-E i punkty QA, DW668 osobna składowa. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-066-100-s25
 
 tile-podlaskie-066-100-s25 — Kamery N i E zgodne z kierunkiem trasy, uzupełniono metadane LOD. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-066-100-s25
+
+tile-podlaskie-066-100-s25 — check-route OK, powtórka eksportu po odtworzeniu art-source/world. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-066-100-s25
