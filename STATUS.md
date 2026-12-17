@@ -8222,3 +8222,5 @@ ADR 0684: BDOT10k 321 centroidów, 327 obrysów. Oczekuje na cache prep5 od lide
 ### Karta 317 · izolacja
 Rejestr i 182c8836bd obecne. CheckOnly exit 1, brak katalogu prep5 z cache-path.txt. Derived nadal współdzielony, bez zapisu.
 Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+Prywatny cache z manifestów WFS i GUGiK, 14/14 SHA. CheckOnly i DetachDerived exit 0. Lokalny derived utworzony po odpięciu.
+Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/build_region.py --region podlaskie-066-105 --offline-index
