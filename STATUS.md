@@ -8224,3 +8224,6 @@ Następnie: $rid='podlaskie-065-102'; pwsh scripts/stage-podlasie.ps1 -Region $r
 
 ### tile-podlaskie-065-102-s25 — Staging prywatny 12 SHA OK, WFS 4+4
 Następnie: $rid='podlaskie-065-102'; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region $rid --offline-index
+
+### tile-podlaskie-065-102-s25 — Graf 14 krawędzi i 40 budynków, DK64 S-W
+Następnie: $rid='podlaskie-065-102'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-065-102-s25
