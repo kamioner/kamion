@@ -8206,3 +8206,7 @@ Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-106-072 -Cache
 tile-podlaskie-106-072-s25
 Staging 15/15, prywatne derived i generated.
 Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-106-072 --offline-index
+ 
+tile-podlaskie-106-072-s25
+Offline OK, Z 175.51 m, 57 budynków, 7 krawędzi.
+Następny krok: Get-Content Data/Regions/podlaskie-106-072/roads.graph.json
