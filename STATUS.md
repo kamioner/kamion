@@ -8206,3 +8206,7 @@ Następnie
 ## podlaskie-076-087 — build_region offline OK NMT 2025
 Następnie 
     cmd /c $wg tools/worldgen/wave_inputs.py --help
+
+## podlaskie-076-087 — DK66 oba kierunki i punkty QA
+Następnie 
+    cmd /c $wg tools/worldgen/roads/build_world.py --region podlaskie-076-087 --context --refresh-restrictions
