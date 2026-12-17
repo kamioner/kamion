@@ -8187,3 +8187,6 @@ Następnie po dodaniu prób uruchom `dotnet run --project artifacts/codex-g53-b2
 
 B-2901 — 4 testy NUnit przygotowane, próba .NET 7/7 PASS.
 Następnie `Get-Content artifacts/codex-g53-b2901-s25/proba.log` i raport.
+
+B-2901 — GIS 77/77 PASS, raport artifacts/codex-g53-b2901-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider przy odbiorze fali D107 — `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` po zajęciu slotu.
