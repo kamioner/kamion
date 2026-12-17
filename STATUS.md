@@ -8121,3 +8121,6 @@ Następnie uruchom compact /C /S:game\Library /I /Q
 
 G36–38 Win32 112 w logu pierwszej próby. Lokalny cache po kompresji 1719490684 z 2844575805 B.
 Następnie uruchom pwsh artifacts/codex-odbior-g36-g38-s25/run.ps1 -from 6
+
+G36–38 Win64 EditMode exit 0 PASS 2942 FAIL 0 inconclusive 0 skipped 161
+Następnie uruchom pwsh artifacts/codex-odbior-g36-g38-s25/run.ps1 -from 7
