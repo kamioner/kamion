@@ -8280,3 +8280,4 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 B-3402 | 77/77 GIS PASS, kopie SHA256 zgodne, WYNIKI.md i logi w artifacts/codex-g58-b3402-s25. Unity UNVERIFIED.
 Dalej dla lidera po integracji fali w slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 ADR 0769 / karta 383. CheckOnly exit 1, brak cache prep5, derived nadal junction. Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+0769 Staging prywatny 15/15 SHA, WFS 8/8, oba exit 0. Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-086-080 --offline-index
