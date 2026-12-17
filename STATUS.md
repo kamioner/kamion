@@ -8324,3 +8324,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-06
 
 tile-podlaskie-069-117-s25 • manifest dalekiego planu, KRTG do dowodów poza game
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+tile-podlaskie-069-117-s25 • pytest 75 zaliczonych, 2 pominięte
+Dalej: Get-Content Data/Regions/podlaskie-069-117/generated/road_consistency_qa.json
