@@ -8198,3 +8198,5 @@ tile-podlaskie-088-058-s25 — Staging offline 12 plików SHA OK, prywatne katal
 tile-podlaskie-088-058-s25 — build_region offline OK. Następnie Get-Content Data/Regions/podlaskie-088-058/region.yaml
 
 tile-podlaskie-088-058-s25 — DK62 E-W, punkty QA i kamery. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-088-058-s25
+
+tile-podlaskie-088-058-s25 — Po błędzie boundary zapisano 6 punktów i 10 kamer, OSM 8 t na oś. Następnie & $wg tools/worldgen/roads/build_world.py --region $rid --check-route
