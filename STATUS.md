@@ -8199,3 +8199,6 @@ Dalej: Get-Content Data/Regions/podlaskie-073-087/roads.graph.json -First 30
 
 podlaskie-073-087 — DK66 N-E check-route OK, 4 punkty QA
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-073-087-s25
+
+podlaskie-073-087 — build_world i export OK 269 punktów
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-073-087 --out 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-073-087-s25/route_obstacles.json'
