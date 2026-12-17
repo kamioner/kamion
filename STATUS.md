@@ -8242,3 +8242,6 @@ Następnie: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-096-
 ### podlaskie-096-132 — QA GIS 0 kolizji, próbka 0.889 m za S, 75 passed 2 skipped
 Następnie: wgpy.cmd artifacts/tile-podlaskie-096-132-s25/audit.py
 
+
+### podlaskie-096-132 — ADR 0695 i raport, odbiór szwów i playera oczekuje
+Następnie: wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-096-132,podlaskie-096-133
