@@ -8148,3 +8148,6 @@ Następnie po dodaniu modelu uruchom `git diff --cached --check`.
 
 B-2209 — FerryFare.Quote sprawdza flagi, całą taryfę, progi w mm i arytmetykę groszy.
 Następnie po przygotowaniu próby `dotnet run --project artifacts/codex-g46-b2209-s25/proba`.
+
+B-2209 — 19/19 prób .NET, dodano 19 testów EditMode bez uruchamiania.
+Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
