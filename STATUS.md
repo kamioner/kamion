@@ -8256,3 +8256,5 @@ build_region exit 0, 91 węzłów, 82 krawędzie, 147 budynków, Z 163,02 m.
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' artifacts/tile-podlaskie-086-142-s25/osm.py
 OSM DK8 1018,982 m E–N, zapisano końce i punkty QA.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-086-142-s25
+--check-route 2/2 exit 0, po dwa węzły. Zwolniono heavy.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-086-142-s25
