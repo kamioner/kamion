@@ -8194,3 +8194,7 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 ## tile-podlaskie-097-127-s25 — prep5 SHA 11/11, staging prywatny
 Następnie C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-097-127
 
+
+## tile-podlaskie-097-127-s25 — ingest exit 1 accepted offline index, NMT 2025
+Następnie C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-097-127 --offline-index
+
