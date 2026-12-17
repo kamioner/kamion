@@ -8269,3 +8269,5 @@ tile-podlaskie-099-144-s25 — 77 testów OK w 115,30 s. Dalej & 'C:/Users/matma
 tile-podlaskie-099-144-s25 — ADR 0752, DK16 S–E, hgv=delivery, decyzja kontekstowa oczekuje. Dalej pwsh scripts/stage-podlasie.ps1 -Region podlaskie-099-144 -CacheRoot 'C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
 B-3508 — model i meta, kontrola poboru przed zwrotem, ograniczenie sum pojemnością.
 Dalej po dodaniu prób: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g59-b3508-s25/proba
+B-3508 — 17 prób, 36 asercji offline OK, NUnit gotowe, GUID unikalne.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
