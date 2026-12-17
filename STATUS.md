@@ -8269,3 +8269,5 @@ tile-podlaskie-089-149-s25 – ADR 0740, pomiar OSM S–N i S–E. Dalej: pwsh s
 Dalej: Get-Content Data/SourceManifests/wave-offline-*-podlaskie-089-077.json
 Staging prywatny z manifestów po WFS, 12/12 SHA (473290198 B), CheckOnly i DetachDerived=0. Lokalne derived i generated.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-089-077 --offline-index
+build_region offline=0, 80 s, 11 węzłów, 10 krawędzi, 25 budynków, NMT 121.21–135.73 m.
+Dalej: Get-Content Data/Regions/podlaskie-089-077/roads.graph.json
