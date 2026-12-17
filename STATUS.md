@@ -8333,3 +8333,5 @@ Model liczy unię okresów po kontroli CargoFit. W bazie ca218b1a53 brak modelu 
 Następny krok — Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/PotatoDryingWindow.cs artifacts/codex-g63-b3908-s25/proba/
 Dodano 7 przypadków Game.Tests.EditMode.B3908Tests. Unity UNVERIFIED (D107).
 Następny krok — dotnet run --project artifacts/codex-g63-b3908-s25/proba
+Offline 58/58, budżety 77/77, raport i logi skopiowane. Lider sprawdza 7 przypadków w XML EditMode D107.
+Następny krok — Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g63-b3908-s25/WYNIKI.md -Encoding utf8
