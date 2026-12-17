@@ -8345,3 +8345,6 @@ Następnie: dotnet build artifacts/codex-g61-b3706-s25/proba
 
 B-3706 | 8 przypadków NUnit, kompilacja kopii SDK 10.0.404 bez błędów i ostrzeżeń. GUID sprawdzone.
 Następnie: dotnet run --project artifacts/codex-g61-b3706-s25/proba
+
+B-3706 | PASS 78750 asercji .NET, 77 testów GIS. WYNIKI.md i próba w artifacts/codex-g61-b3706-s25. Unity UNVERIFIED do odbioru fali.
+Następnie lider: Get-Content artifacts/codex-g61-b3706-s25/WYNIKI.md -Encoding utf8
