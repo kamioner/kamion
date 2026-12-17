@@ -8325,3 +8325,5 @@ codex-podlasie-produkty14-s25 — 26 manifestów zgodnych po usunięciu, lista 1
 Dalej: uv run --no-project python artifacts/codex-podlasie-produkty14-s25/third.py
 codex-podlasie-produkty14-s25 — 13 kopii SHA OK z products dla 089-147
 Dalej: git worktree list
+codex-podlasie-produkty14-s25 — usunięto podlaskie-060-111 po SHA i merge-base
+Dalej: git worktree list
