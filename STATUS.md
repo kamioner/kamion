@@ -8302,3 +8302,4 @@ Usunięto pusty wiersz na końcu S56. Kontrola — git diff --check a7e8a8be90 H
 
 ## B-3805
 Model doboru całych palet z kontrolą CargoFit i remisami ordinal. Dalej przygotuj testy po sprawdzeniu API — Get-Content game/Assets/_Project/Gameplay/OrchardPressLoad.cs
+Dodano 8 przypadków NUnit i obie metadane. Dalej — dotnet run --project artifacts/codex-g62-b3805-s25/proba
