@@ -8142,3 +8142,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-2101 — 28/28 asercji SDK, 77/77 pytest. Raport i próba skopiowane. Unity UNVERIFIED do odbioru D107.
 Następnie (lider): dotnet run --project artifacts/codex-g45-b2101-s25/proba
+
+codex-podlasie-produkty5-s25 — brak gałęzi tile-podlaskie-*-s25. Jedyny niewykluczony projekt z cache ma started i nie jest scalony.
+Następnie sprawdź junctiony poleceniem Get-ChildItem C:/Users/matma/Documents/Claude/kamion/artifacts/produkty-podlasie -Directory | Group-Object LinkType
