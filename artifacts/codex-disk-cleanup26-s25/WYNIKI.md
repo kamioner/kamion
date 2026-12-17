@@ -59,7 +59,7 @@ Top 30 z 3461 katalogów. Ostatnia kolumna to game/Library wliczone w rozmiar (0
 - codex-gpu-vqa-podlasie-s25  4226637645  0
 - codex-podlasie-prep-s25  3269479129  0
 - codex-disk-cleanup17-s25  2082305155  0
-- build12-s25  1643733354  48942055242
+- build12-s25  1643733354  0
 - budget-w7-s24  1638993631  0
 - fields-s24  1483576783  0
 - s8-north-s24  1393570120  0
@@ -88,4 +88,8 @@ Brak katalogu
 ## D:\kamion-backup
 Brak katalogu
 
+## Kontrola worktree
 
+W chwili pierwszego porównania brak osieroconych katalogów fizycznych. Podczas ponownej kontroli poza rejestrem pojawił się codex-odbior-g39-g41-s25. Przedtem miał nieśledzone .gemini/ i error.log. W codex-podlasie-popraw3-s25 wykryto nieśledzone .meta.
+
+Nie potwierdzono żadnego usunięcia przez tę instancję. Przerwano pętlę po kolizjach odczytu rmwt z innymi zadaniami przy codex-game-triage44-s25 i codex-game-triage45-s25. Prune w trybie kontrolnym wykrył trwające usuwanie. Gałęzie pozostawiono.
