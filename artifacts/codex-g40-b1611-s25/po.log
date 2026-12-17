@@ -1,0 +1,20 @@
+WORKING_VALUE 150x120 mm, cel, (ID,x,y,w,d) (cel, 50, 80, 50, 20) (za, 50, 100, 50, 20) (blisko, 99, 60, 30, 20) (bok, 0, 0, 50, 20) (drzwi, 50, 0, 20, 20)
+null -> Unknown, missing=[]
+None -> Incompatible, missing=[Pallets]
+Pallets -> Compatible, missing=[]
+null -> Unknown, ID=[]
+None -> Incompatible, ID=[]
+Pallets -> Compatible, ID=[drzwi,blisko]
+PASS order unchanged
+PASS clear
+PASS gate
+PASS tie
+PASS invalid (cel,0,0,1,1)
+PASS invalid ( ,0,0,1,1)
+PASS invalid (x,50,79,1,2)
+PASS invalid (x,-1,0,1,1)
+PASS invalid (x,0,0,0,1)
+PASS invalid (x,0,0,1,-1)
+PASS invalid (x,2147483647,0,1,1)
+PASS invalid (x,0,2147483647,1,1)
+PASS missing or outside
