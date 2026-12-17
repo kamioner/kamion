@@ -8271,3 +8271,5 @@ tile-podlaskie-099-144-s25 — ADR 0752, DK16 S–E, hgv=delivery, decyzja konte
 ## B-3413
 Sprawdzono S53, D102–107 i CargoFit. Na c7adb10cc0 brak modelu i testów.
 Następnie dodanie modelu i kontrola GUID przez `git grep -h "^guid:" -- "*.meta" | Group-Object | Where-Object Count -gt 1`.
+Dodano GritReturnLoad i sprawdzono GUID. Jedna oferta na ID, walidacja całej listy, różnica ze znakiem.
+Następnie testy i próba przez `dotnet run --project artifacts/codex-g58-b3413-s25/proba`.
