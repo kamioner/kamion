@@ -8245,3 +8245,4 @@ Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-
 Karta 333 ADR 0719. CheckOnly exit 1, brak cache prep5. OSM SHA OK. Dalej: Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-061-110.json (odtworzenie prywatnego cache z pinów).
 0719 Prywatny staging 12/12 SHA OK, WFS OK, oba exit 0. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-061-110 --offline-index
 0719 build_region exit 0, graf 24/21, 128 budynków. Dalej: Get-Content Data/Regions/podlaskie-061-110/roads.graph.json
+0719 Trasa S-W 6 węzłów i punkty QA. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-061-110-s25
