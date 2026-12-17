@@ -1,0 +1,15 @@
+WORKING_VALUE | declared band current grid | CargoFit
+null [-20,-10] -15 [-10,-20,-20,0] | Unknown
+None [-20,-10] -15 [-10,-20,-20,0] | Incompatible
+Refrigeration [-20,-10] -15 [-10,-20,-20,0] | Compatible
+Refrigeration [-20,-10] -11 [-20,-10] | Compatible
+Refrigeration [-20,-10] -15 [-21,-9] | Compatible
+Refrigeration [0,0] 0 [0] | Compatible
+Refrigeration [0,1] 1 [] | Compatible
+Refrigeration [1,0] 0 [0] | Compatible
+Refrigeration [0,1] 0 null | Compatible
+null [1,0] 0 null | Unknown
+None [1,0] 0 null | Incompatible
+10 [0,0] 0 [0] | Unknown
+Pallets, Refrigeration [-2147483648,2147483647] -2147483648 [2147483647] | Compatible
+Refrigeration [-2147483648,2147483647] 2147483647 [-2147483648] | Compatible
