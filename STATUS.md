@@ -8048,3 +8048,6 @@ Następnie: pwsh artifacts/codex-podlasie-popraw3-s25/unity.ps1 -Low -Retry
 
 13 importów OK i 24 rendery exit 0. Po oględzinach s0074 koryguję pozycję cofania według WorldRoute.
 Następnie: pwsh artifacts/codex-podlasie-popraw3-s25/camera.ps1 -Low
+
+Po ponownym imporcie s0074 cofnięta po pasie o 32,01 m, High clear i overcast obejrzane. 098-115 zgodne SHA, brak wschodniego sąsiada. Slot zwolniony.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-podlasie-popraw3-s25/archive.py
