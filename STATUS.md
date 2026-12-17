@@ -8225,3 +8225,4 @@ tile-podlaskie-066-104-s25 region offline 99 krawędzi 165 budynków. Dalej: Get
 tile-podlaskie-066-104-s25 punkty QA i przejazd S61. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-066-104-s25
 tile-podlaskie-066-104-s25 check-route OK. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-066-104 --context --refresh-restrictions
 tile-podlaskie-066-104-s25 świat i eksport OK, testy 75 OK 2 pominięte. Dalej: wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-066-104
+tile-podlaskie-066-104-s25 QA GLB i orto, brak próbki 0.952 m za szwem S. Dalej: wgpy.cmd artifacts/tile-podlaskie-066-104-s25/corridor.py
