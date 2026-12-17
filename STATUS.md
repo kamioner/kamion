@@ -8299,3 +8299,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-07
 
 podlaskie-072-101 S-E OK, world i export exit 0, 450 pkt 899 m
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+podlaskie-072-101 QA 75 passed 2 skipped, 0 kolizji, E brak 1 próbki poza bbox, S lane_blind_end
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-072-101,podlaskie-073-101 --json seam-E.json --md seam-E.md
