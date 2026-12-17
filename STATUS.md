@@ -8285,3 +8285,6 @@ Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/
 
 B-3608 | 8 przypadków NUnit EditMode, kopie źródeł w proba. Unity UNVERIFIED.
 Dalej: dotnet run --project artifacts/codex-g60-b3608-s25/proba
+
+B-3608 | .NET 8/8 metod, 108/108 asercji, GIS 77/77 PASS. Raport i logi w artifacts/codex-g60-b3608-s25. Unity UNVERIFIED.
+Lider po integracji w slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
