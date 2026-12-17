@@ -8045,3 +8045,6 @@ Następnie: pwsh artifacts/codex-podlasie-popraw3-s25/unity.ps1 -Low
 
 12 importów OK, 098-115 przerwany przez brak miejsca C:. 4360 plików prywatnych przeniesionych z weryfikacją SHA do F:/kamion-archiwum/produkty-podlasie/codex-podlasie-popraw3-s25. PNG przez junction do F:.
 Następnie: pwsh artifacts/codex-podlasie-popraw3-s25/unity.ps1 -Low -Retry
+
+13 importów OK i 24 rendery exit 0. Po oględzinach s0074 koryguję pozycję cofania według WorldRoute.
+Następnie: pwsh artifacts/codex-podlasie-popraw3-s25/camera.ps1 -Low

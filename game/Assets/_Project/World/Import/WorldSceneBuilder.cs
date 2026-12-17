@@ -205,7 +205,7 @@ namespace Game.World.Import
                 // The exported tile does not contain the starter combination or the Unity closures.
                 if (id.StartsWith("route-s", System.StringComparison.Ordinal) &&
                     note.StartsWith("driver eye", System.StringComparison.Ordinal))
-                    pos = ClearRouteCamera(id, pos, look, rootGo.transform,
+                    pos = ClearRouteCamera(id, pos, look, route, (float)Num(c.Get("route_s_m")), rootGo.transform,
                         truck.transform, tractorBounds, trailerGo.transform, trailerBounds);
                 Qa(qa, id, pos, look, (float)Num(c.Get("fov_deg")), note);
             }
@@ -546,7 +546,7 @@ namespace Game.World.Import
             return true;
         }
 
-        static Vector3 ClearRouteCamera(string id, Vector3 pos, Vector3 look, Transform world,
+        static Vector3 ClearRouteCamera(string id, Vector3 pos, Vector3 look, WorldRoute route, float station, Transform world,
             Transform truck, Bounds tractor, Transform trailer, Bounds cargo)
         {
             Vector3 direction = look - pos;
@@ -566,7 +566,10 @@ namespace Game.World.Import
                 // Try the approach too, keeping the target and the same clearance tests.
                 foreach (float advance in new[] { 0f, 4f, 8f, 12f, 16f, 24f, 32f, -8f, -16f, -24f, -32f })
                 {
-                    Vector3 candidate = pos + direction * advance + Vector3.up * lift;
+                    if (advance < 0f && (route.points.Length < 2 || station + advance < 0f)) continue;
+                    Vector3 candidate = advance < 0f
+                        ? route.PointAt(station + advance) + Vector3.up * (2.5f + lift)
+                        : pos + direction * advance + Vector3.up * lift;
                     if (Vector3.Dot(look - candidate, direction) < 4f) continue;
                     float ground = RouteHeight(candidate.x, candidate.z, pos.y - 2.5f);
                     if (float.IsNaN(ground)) continue;
