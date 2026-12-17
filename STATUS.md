@@ -8243,3 +8243,6 @@ uv run --no-project python artifacts/codex-podlasie-produkty13-s25/archive.py
 
 Runda 13. 067-107 zweryfikowany, 130 GLB i KRTG. Pozostałe nowe bez potwierdzonego exit=0. Następny krok
 pwsh artifacts/codex-podlasie-produkty13-s25/check.ps1
+
+Runda 13. Usunięto 35 worktree i gałęzi po kontroli. Następny krok
+Get-Item ../codex-odbior-g51-g53-s25/game/Library
