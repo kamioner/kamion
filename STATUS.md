@@ -8261,3 +8261,5 @@ Następny krok: Get-Content artifacts/codex-game-triage58-s25/jobs.txt
 
 G58 · 15/15 task.md zgodnych z kartami, odczyt kolejki potwierdził 15 wpisów. Realizacja UNVERIFIED.
 Następny krok lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage58-s25/WYNIKI.md -Encoding utf8
+‘codex-podlasie-produkty14-s25’ — 9 scalonych z exit=0, czyste statusy. 096-138 started pominięty. Cache tylko w chronionych projektach.
+Dalej: Get-Content artifacts/codex-podlasie-produkty14-s25/list.csv
