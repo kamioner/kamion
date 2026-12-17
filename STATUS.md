@@ -8196,3 +8196,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 
 podlaskie-073-087 — build_region offline OK 90,30 s
 Dalej: Get-Content Data/Regions/podlaskie-073-087/roads.graph.json -First 30
+
+podlaskie-073-087 — DK66 N-E check-route OK, 4 punkty QA
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-073-087-s25
