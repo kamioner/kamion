@@ -1,0 +1,30 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0709, OSM, framing WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "south",
+      "pos_en": [
+        374.715,
+        -1024.0
+      ],
+      "heading_deg": 344.29,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK63"
+    },
+    {
+      "id": "west",
+      "pos_en": [
+        -1024.0,
+        920.056
+      ],
+      "heading_deg": 134.59,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK63"
+    }
+  ]
+}
