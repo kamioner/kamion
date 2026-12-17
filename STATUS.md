@@ -8163,3 +8163,6 @@ Dalej (lider, odbiór fali po zajęciu slotu): pwsh scripts/test.ps1 -Platform E
 
 B-2613: Model uzgadnia ilości i powody po ID. Kopie źródeł do próby .NET gotowe. BACKLOG-S45 nie znaleziono w repo.
 Następnie: dotnet build artifacts/codex-g50-b2613-s25/proba -p:OutputType=Library
+
+B-2613: Kompilacja bez błędów i ostrzeżeń, 35/35 asercji .NET, 4 testy NUnit przygotowane (Unity UNVERIFIED).
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
