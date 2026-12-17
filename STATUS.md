@@ -8216,3 +8216,6 @@ Następnie: Get-Content artifacts/tile-podlaskie-107-070-s25/audit.log
 
 tile-podlaskie-107-070-s25 — Filtr nacisku wyklucza oba kierunki, bez korekt
 Następnie: Get-Content artifacts/tile-podlaskie-107-070-s25/time.txt
+
+tile-podlaskie-107-070-s25 — ADR 0673, check-route 2/2, odbiór wstrzymany
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-107-070-s25/WYNIKI.md
