@@ -2,7 +2,7 @@ from pathlib import Path as P
 import csv,hashlib,struct,shutil,json,os,subprocess
 a=P(r'C:\Users\matma\Documents\Claude\kamion\artifacts')
 d=P(__file__).parent
-for w,k,sha in list(csv.reader(open(d/'list.csv')))[1:]:
+for w,k,sha in list(csv.reader(open(d/'list2.csv')))[1:]:
  w=P(w); b='tile-'+k+'-s25'; f=P('F:/kamion-archiwum/produkty-podlasie')/k; j=a/'produkty-podlasie'/k
  assert (a/b/'cli.status').read_text().startswith('exit=0 ') and not os.path.lexists(j)
  assert subprocess.call(['git','merge-base','--is-ancestor',b,'main'])==0
@@ -40,4 +40,5 @@ for w,k,sha in list(csv.reader(open(d/'list.csv')))[1:]:
  assert j.resolve()==f.resolve() and json.loads((j/'manifest.json').read_bytes())==m
  shutil.copyfile(f/'manifest.json',a/d.name/(k+'.json'))
  print(k,total,len(files),len(worlds),routes,manifests,flush=True)
+
 
