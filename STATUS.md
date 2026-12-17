@@ -8219,3 +8219,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 tile-podlaskie-063-096-s25 Świat 1541 s, testy 75 OK 2 skip, eksport exit -1073740022
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X faulthandler scripts/export-route.py --region podlaskie-063-096
+
+tile-podlaskie-063-096-s25 Eksport 2199 m po dodaniu description, 0 kolizji, alarm S 0.39 m
+Następnie: Get-Content artifacts/tile-podlaskie-063-096-s25/edges.log
