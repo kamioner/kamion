@@ -1,0 +1,7 @@
+WORKING_VALUE: arrival=10 setup=2 count=4 limit=4 seconds/unit=2 grosze=150
+null [15,30),[5,15) breaks [14,20),[12,16) => Unknown
+null [15,29),[5,15) breaks [14,20),[12,16) => Unknown
+None [15,30),[5,15) breaks [14,20),[12,16) => Incompatible
+None [15,29),[5,15) breaks [14,20),[12,16) => Incompatible
+Pallets [15,30),[5,15) breaks [14,20),[12,16) => Compatible
+Pallets [15,29),[5,15) breaks [14,20),[12,16) => Compatible
