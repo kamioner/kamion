@@ -8295,3 +8295,7 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C
 ## tile-podlaskie-097-131-s25
 OSM 261108 DK8 344.49 m, service 415.76 m, unclassified 142.27 m. Dowód osm.log.
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-131-s25/osm.log -Head 1
+
+## tile-podlaskie-097-131-s25
+WFS i 12 SHA OK, staging po ścieżce Git E rc=1.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-097-131 --offline-index
