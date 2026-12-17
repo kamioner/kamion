@@ -8247,3 +8247,4 @@ Karta 333 ADR 0719. CheckOnly exit 1, brak cache prep5. OSM SHA OK. Dalej: Get-C
 0719 build_region exit 0, graf 24/21, 128 budynków. Dalej: Get-Content Data/Regions/podlaskie-061-110/roads.graph.json
 0719 Trasa S-W 6 węzłów i punkty QA. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-061-110-s25
 0719 Świat i eksport OK, W-S OK, KRTG w artifacts. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-061-110 --out artifacts/tile-podlaskie-061-110-s25/route_obstacles.json
+0719 GIS 75 passed 2 skipped, dowody artifacts/tile-podlaskie-061-110-s25/WYNIKI.md, player oczekuje. Po integracji 332: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-061-110,podlaskie-061-109 --json artifacts/tile-podlaskie-061-110-s25/seam-S.json --md artifacts/tile-podlaskie-061-110-s25/seam-S.md
