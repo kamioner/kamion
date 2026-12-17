@@ -8293,3 +8293,6 @@ Karta 389 obecna. CheckOnly exit 1, brak cache prep5. Junctiony pozostawione bez
 
 ## tile-podlaskie-074-101-s25 — Region offline 23 węzły 19 krawędzi 72 budynki Z 136,74
     cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-074-101-s25\qa.py
+
+## tile-podlaskie-074-101-s25 — DK64 S-E i kamery obu kierunków
+    pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-074-101-s25
