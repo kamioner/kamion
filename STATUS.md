@@ -8296,3 +8296,4 @@ ADR 0812. Audyt OSM zakończony, brak 11 wejść. Po przywróceniu prep5: pwsh s
 tile-podlaskie-068-116-s25 — Karta 440 w coverage, CheckOnly exit 1, brak ASC w prep5. Następnie pwsh scripts/stage-podlasie.ps1 -Region podlaskie-068-116 -CacheRoot $cache -CheckOnly
 tile-podlaskie-068-116-s25 — 77 testów GIS OK w 160,02 s. Następnie Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 tile-podlaskie-068-116-s25 — WFS i 14 SHA OK, prywatny cache, staging odrzucił rejestrację. Następnie git worktree list
+tile-podlaskie-068-116-s25 — Prywatny staging 14 plików. Następnie wgpy.cmd tools/worldgen/build_region.py --region podlaskie-068-116 --offline-index
