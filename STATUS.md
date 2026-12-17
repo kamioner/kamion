@@ -8147,3 +8147,5 @@ codex-podlasie-produkty5-s25 — brak gałęzi tile-podlaskie-*-s25. Jedyny niew
 Następnie sprawdź junctiony poleceniem Get-ChildItem C:/Users/matma/Documents/Claude/kamion/artifacts/produkty-podlasie -Directory | Group-Object LinkType
 produkty5 — 259/259 celów junctionów i ścieżek manifest.json OK. Dodano instrukcję odbioru.
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+produkty5 — 77/77 GIS, 0 B zwolnionych, raport i dowody skopiowane, SHA kopii dowodów zgodne.
+Następnie lider sprawdzi Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts/codex-odbior-g42-g44-s25/cli.status
