@@ -8287,3 +8287,6 @@ B-3509 | GIS 77/77 PASS, kopie SHA256 zgodne, artifacts/codex-g59-b3509-s25/WYNI
 ## tile-podlaskie-074-101-s25 — kontrola wejść
 Karta 389 obecna. CheckOnly exit 1, brak cache prep5. Junctiony pozostawione bez zmian. Następnie po przygotowaniu skryptu 
     cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd "C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-074-101-s25\osm.py"
+
+## tile-podlaskie-074-101-s25 — Staging prywatny 12 SHA zgodnych, DK64 S-E 1148,16 m
+    cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-074-101 --offline-index
