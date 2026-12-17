@@ -8208,3 +8208,6 @@ Następnie: & $wg tools/worldgen/qa_report.py --region podlaskie-097-128
 
 tile-podlaskie-097-128-s25 — QA 75 passed 2 skipped, szew W bez FAIL, kolizja S-W 270-272 m
 Następnie: Get-Content artifacts/tile-podlaskie-097-128-s25/route_obstacles.json
+
+tile-podlaskie-097-128-s25 — ADR 0653, potwierdzone osie PBF 125–128, odbiór wstrzymany
+Następnie: & $wg tools/worldgen/qa/route_obstacles.py --tiles podlaskie-097-128
