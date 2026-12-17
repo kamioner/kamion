@@ -8363,3 +8363,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 tile-podlaskie-085-142-s25 — 75 passed 2 skipped, szew E 4 drogi bez uwag
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --help
+
+tile-podlaskie-085-142-s25 — ADR 0873, obie trasy bez trafień, otwarte szwy i odbiór Win64
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-085-142-s25/WYNIKI.md'
