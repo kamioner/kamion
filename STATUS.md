@@ -8234,3 +8234,7 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-09
 ### tile-podlaskie-096-130-s25 — trasa i kadry
 Obejrzano ortho.png z osiami grafu. Wyspy boczne, zatoki i oba szwy w 4 kontrolach. Bez zmian geometrii.
 Dalej po zajęciu heavy w prywatnej kopii: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-096-130 --check-route
+
+### tile-podlaskie-096-130-s25 — eksport
+Trasa w obu kierunkach 9 węzłów. Pierwszy świat 891,31 s, 1064 punkty, 0 uwag spójności na trasie, 43 poza. Ponowić ze skanami CC0.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-130-s25
