@@ -8146,3 +8146,7 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2101-s25/proba
 ## codex-podlasie-produkty6-s25 — inwentaryzacja
 Brak worktree tile-podlaskie i scalonych gałęzi kafli. Brak cache Unity w zakończonych zadaniach z exit=0. Dowody w artifacts/codex-podlasie-produkty6-s25.
 Następnie: git worktree list --porcelain
+
+## codex-podlasie-produkty6-s25 — wynik
+259/259 junctionów ma oczekiwany cel i manifest. Bez nowych dostaw i usuwania cache.
+Następnie (lider): Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty6-s25\WYNIKI.md
