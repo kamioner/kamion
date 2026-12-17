@@ -142,3 +142,8 @@ Wolne przed (B) C 3138596864, D 223552516096, E 288745275392. Rozmiary logiczne 
 - C codex-game-triage40-s25 5777239283 B, zachowane pliki lokalne 0
 - C codex-odbior-g34-g35-s25 6371859120 B, zachowane pliki lokalne 11
 - C codex-odbior-g34-s25 6341477497 B, zachowane pliki lokalne 11
+## Cache i osierocone katalogi
+uv cache prune nie znalazł zbędnych wpisów.
+- D:\kamion-wt\codex-g32-b906-s25 usunięto 1416224 B
+- rmwt usunął rejestrację codex-odbior-g36-g38-s25 (przed 6240189078 B), błąd przy kasowaniu. Pozostałość poniżej wliczona w rozmiar pierwotny.
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-odbior-g36-g38-s25 usunięto 494313107 B
