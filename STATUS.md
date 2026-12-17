@@ -8343,3 +8343,7 @@ Następny krok — $rid='podlaskie-061-099'; & 'C:\Users\matma\Documents\Claude\
 ## tile-podlaskie-061-099-s25
 build_region offline 92 s, 52 węzły, 49 krawędzi, 101 budynków.
 Następny krok — $rid='podlaskie-061-099'; Get-Content Data/Regions/$rid/terrain.json
+
+## tile-podlaskie-061-099-s25
+Oba check-route exit 0, N-S 11 węzłów i E-N 9. QA szwów i skrzyżowań.
+Następny krok — $rid='podlaskie-061-099'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-061-099-s25
