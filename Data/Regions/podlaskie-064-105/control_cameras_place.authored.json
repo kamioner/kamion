@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0711, WORKING_VALUE camera settings",
+  "cameras": [
+    {
+      "id": "dk63_south",
+      "pos_en": [
+        882.94,
+        -988.9
+      ],
+      "heading_deg": 134.59,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK63 south"
+    },
+    {
+      "id": "dk63_bridge",
+      "pos_en": [
+        479.37,
+        -607.39
+      ],
+      "heading_deg": 301.83,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK63 bridge"
+    },
+    {
+      "id": "dk63_west",
+      "pos_en": [
+        -988.2,
+        536.93
+      ],
+      "heading_deg": 314.28,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK63 west"
+    },
+    {
+      "id": "dk63_junction",
+      "pos_en": [
+        -230.27,
+        -190.58
+      ],
+      "heading_deg": 133.61,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK63 junction"
+    }
+  ]
+}
