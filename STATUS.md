@@ -8210,3 +8210,6 @@ Następnie: pwsh artifacts/codex-odbior-g51-g53-s25/run-qa.ps1 przed-overcast
 
 D107 przed-overcast • Win64 d95916358c338118262222235c88c247e4032d76 exit 0 • artifacts/codex-odbior-g51-g53-s25/przed-overcast.log
 Następnie: pwsh artifacts/codex-odbior-g51-g53-s25/run-qa.ps1 truck
+
+D107 truck • Win64 b83fd03f44c9ad37594e4d3a6d9a6a940ec18d43 exit 0 • artifacts/codex-odbior-g51-g53-s25/truck.log
+Następnie: pwsh artifacts/codex-odbior-g51-g53-s25/run-qa.ps1 EditMode
