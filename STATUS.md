@@ -8154,3 +8154,5 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2115-s25/proba
 
 B-2309 | Sprawdzono D102–107 i BACKLOG-S42. CargoFit identyczny z d3589a9100, SDK 10.0.404.
 Następnie po dodaniu modelu: git diff --cached --check
+B-2309 | Model sumuje palety po ID ordinal i czas jednego wózka. Wynik błędu bez częściowych sum.
+Następnie: dotnet run --project artifacts/codex-g47-b2309-s25/proba
