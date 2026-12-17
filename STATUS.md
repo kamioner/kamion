@@ -8137,3 +8137,5 @@ Następnie: Get-ChildItem C:/Users/matma/Documents/Claude/kamion/artifacts/codex
 B-2107 — Model DockTransferLift i kontrola CargoFit gotowe. Dalej: Get-Content game/Assets/_Project/Gameplay/DockTransferLift.cs (próby graniczne).
 
 B-2107 — Dodano B2107Tests i odpowiednik konsolowy. Dalej: dotnet run --project artifacts/codex-g45-b2107-s25/proba
+
+B-2107 — PASS 144 asercje SDK i 77 testów GIS. Unity UNVERIFIED (D107). Dalej dla lidera przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode
