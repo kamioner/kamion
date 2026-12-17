@@ -8275,3 +8275,5 @@ B-3407. Model obcina zakres do limitu brutto, zwraca korektę ze znakiem i zacho
 Dalej: `Get-Content artifacts/codex-g58-b3407-s25/build.log` i przypadki graniczne NUnit.
 B-3407. Build SDK bez błędów i ostrzeżeń. Dodano 21 przypadków Game.Tests.EditMode.B3407Tests.
 Dalej: `dotnet run --project artifacts/codex-g58-b3407-s25/proba` po przygotowaniu konsolowych asercji.
+B-3407. PASS offline 105/105 asercji, GIS 77/77. Raport i próba w artifacts/codex-g58-b3407-s25. Unity UNVERIFIED D107.
+Dalej dla lidera przy odbiorze fali po zajęciu slotu: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
