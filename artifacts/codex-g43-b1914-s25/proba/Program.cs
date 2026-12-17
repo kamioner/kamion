@@ -16,3 +16,23 @@ foreach (long refund in new long[] { 102, 101, 100 })
         throw new Exception("Quote mismatch");
     Console.WriteLine($"{declared?.ToString() ?? "null"} {refund} 100 1 500 {r.Status} {r.FuelCostGr?.ToString() ?? "-"} {r.MinimumRefundGr?.ToString() ?? "-"} {r.NetGr?.ToString() ?? "-"}");
 }
+
+void Throws<T>(Action action) where T : Exception
+{
+    try { action(); }
+    catch (T) { return; }
+    throw new Exception(typeof(T).Name);
+}
+if (Evaluate(F.Pallets | F.Refrigeration, 0, 0, 1, 499).NetGr != 0 ||
+    Evaluate(F.Pallets, 0, 0, 3, 500).NetGr != -2 ||
+    Evaluate(F.Pallets, 0, 0, long.MaxValue, 1000).NetGr != -long.MaxValue ||
+    Evaluate((F)9, -1, 0, 0, 0).Status != V.Unknown)
+    throw new Exception("Boundary");
+Throws<ArgumentOutOfRangeException>(() => Evaluate(F.Pallets, -1, 0, 0, 0));
+Throws<ArgumentOutOfRangeException>(() => Evaluate(F.Pallets, 0, -1, 0, 0));
+Throws<ArgumentOutOfRangeException>(() => Evaluate(F.Pallets, 0, 0, -1, 0));
+Throws<ArgumentOutOfRangeException>(() => Evaluate(F.Pallets, 0, 0, 0, -1));
+Throws<OverflowException>(() => Evaluate(F.Pallets, 0, long.MaxValue, 1, 500));
+Throws<OverflowException>(() => Evaluate(F.Pallets, 0, 0, long.MaxValue, 1001));
+Throws<OverflowException>(() => Evaluate(F.Pallets, 0, 0, long.MaxValue, long.MaxValue));
+Console.WriteLine("PASS 9 quotes + 4 boundaries + 4 invalid inputs + 3 overflows");
