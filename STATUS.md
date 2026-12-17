@@ -8245,3 +8245,6 @@ Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-
 
 335 Kolno | 182c8836bd i coverage OK, CheckOnly 1 (brak cache prep5), SHA OSM zgodne. Bez zapisu przez junction.
 Następnie: Get-Content Data/SourceManifests/podlaskie-060-111.gugik-availability.json
+
+335 | Prywatny staging 12/12 SHA OK, odpięto derived
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-060-111 --offline-index
