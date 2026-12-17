@@ -25,3 +25,7 @@ Dla nowych dostaw sprawdź, czy Target z `Get-Item artifacts/produkty-podlasie/<
 ## Odbiór paczek przeniesionych 17 grudnia
 
 Otwórz manifest.json przez junction kafla w magazynie na C. W 15 paczkach z raportu codex-podlasie-produkty7-s25 pole glb liczy pliki świata w katalogu derived/<kafel>/world. Dla 089-150 i 089-151 w paczce jest po 291 GLB, z czego po 130 należy do świata. Sprawdź SHA-256 wszystkich plików, także modeli pomocniczych. Do importu świata wybierz wyłącznie pliki wskazane w world_manifest.json. Sześć paczek z samymi dowodami pomiń. Dodatkowe kopie w F:\kamion-archiwum\codex-podlasie-produkty7-s25 służą do odzyskiwania danych. Import korzysta z F:\kamion-archiwum\produkty-podlasie.
+
+## Odbiór po usunięciu worktree
+
+Jeśli gałąź kafla została już usunięta, sprawdź obecność rewizji z manifestu przez `git merge-base --is-ancestor <commit> main`. Wynik 0 potwierdza scalenie. Pobierz pliki regionu z tej rewizji w izolowanej kopii, a binaria z odpowiadającej jej paczki na F zgodnie z krokami 1–5. Przy braku rewizji lub błędzie Git wstrzymaj odbiór i sprawdź historię z liderem.
