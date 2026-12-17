@@ -8354,3 +8354,4 @@ Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\ar
 0887 DK16 hgv=delivery i maxweight=7.5. 14 przecięć OSM. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/0887/bdot.py
 0887 BDOT 171 obrysów, 169 centroidów. Orto C-2-2 obejrzane na wlocie S. Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-104-151-s25/osm.log'
 0887 ADR i QA bez aktywacji. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-104-151 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
+0887 WYNIKI.md i archiwum dowodów zweryfikowane (144001 B, glb=0). Dalej po odtworzeniu prep5: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-104-151 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
