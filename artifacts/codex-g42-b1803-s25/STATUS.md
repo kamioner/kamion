@@ -3,3 +3,5 @@
 Następnie po dodaniu logiki: dotnet run --project artifacts/codex-g42-b1803-s25/proba
 2. Próba .NET PASS. B+C 10 kg, remis Z+b, przerwanie A 6 kg, oba wykluczenia bez węzłów.
 Następnie rozszerzyć testy i wykonać dotnet run --project artifacts/codex-g42-b1803-s25/proba
+3. PASS 500 porównań, walidacja i long.MaxValue. Dodano NUnit, potwierdzono unikalność GUID.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
