@@ -8210,3 +8210,6 @@ Następnie: Get-Content Data/Regions/podlaskie-107-070/roads.graph.json
 
 tile-podlaskie-107-070-s25 — DK66 i 4 punkty QA
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-107-070-s25
+
+tile-podlaskie-107-070-s25 — GIS S delta XYZ 0, limit osi 8 t, pytest 75 OK 2 skip
+Następnie: Get-Content artifacts/tile-podlaskie-107-070-s25/audit.log
