@@ -8133,3 +8133,6 @@ Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s2
 
 G43 · zweryfikowano task.md i dopisano 15 kart oraz triage44 do kolejki. Odbiór g39–41 UNVERIFIED, bez powtórnego zlecenia.
 Następnie: Get-ChildItem C:/Users/matma/Documents/Claude/kamion/artifacts/codex-odbior-g39-g41-s25
+
+B-2103: DockTransferWalk, 6 stanów, odwrotny algorytm Dijkstry. Brak BACKLOG-S40.
+Następnie: dotnet new console -o artifacts/codex-g45-b2103-s25/proba --no-restore
