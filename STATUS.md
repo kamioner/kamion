@@ -8298,3 +8298,5 @@ ADR 0812. Audyt OSM zakończony, brak 11 wejść. Po przywróceniu prep5: pwsh s
 Karta 445, ADR 0831 w coverage.csv. CheckOnly exit 1, brak cache prep5. Nie odpięto współdzielonego derived. Następnie: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 
 tile-podlaskie-070-119-s25 — 77 testów OK w 168,02 s. Następnie: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+
+tile-podlaskie-070-119-s25 — Prywatny staging 12 SHA OK, WFS i manifesty offline. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-070-119 --offline-index
