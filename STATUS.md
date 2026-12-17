@@ -8202,3 +8202,7 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 ## codex-game-triage57-s25 · S52
 Zarezerwowano B-3301–3315, opisano 15 niezależnych zleceń. CargoFit identyczny na HEAD i main f1345bf47d.
 Następny krok — kontrola nazw: git grep -n LibraryHoldQueue -- game
+
+## codex-game-triage57-s25 · przekazanie
+15 kart i task.md, 60 rozłącznych ścieżek po korekcie, odczyt kolejki 15/15. Raport w artifacts/codex-game-triage57-s25/WYNIKI.md.
+Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g57-b33*-s25/cli.status
