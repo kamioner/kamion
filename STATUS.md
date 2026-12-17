@@ -8263,3 +8263,5 @@ G58 · 15/15 task.md zgodnych z kartami, odczyt kolejki potwierdził 15 wpisów.
 Następny krok lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage58-s25/WYNIKI.md -Encoding utf8
 ‘codex-podlasie-produkty14-s25’ — 9 scalonych z exit=0, czyste statusy. 096-138 started pominięty. Cache tylko w chronionych projektach.
 Dalej: Get-Content artifacts/codex-podlasie-produkty14-s25/list.csv
+codex-podlasie-produkty14-s25 — 9 kopii SHA OK, 390 GLB świata i 4 pliki KRTG
+Dalej: Get-Content artifacts/codex-podlasie-produkty14-s25/list.csv
