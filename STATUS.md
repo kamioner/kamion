@@ -8303,3 +8303,5 @@ Ingest exit 1 wskazał zatwierdzony indeks offline. build_region --offline-index
 Następnie: Get-Content Data/Regions/podlaskie-108-064/roads.graph.json
 DK66 maxaxleload=8 wg PBF, brak potwierdzenia dla zestawu. Oba --check-route exit 0 po 5 węzłów. Orto i BDOT potwierdzają cerkiew oraz dom letniskowy.
 Następnie pod slotem heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-108-064 --context --refresh-restrictions
+build_world exit 1 w far_field, luka PRG/BDOT 12932021 m². Produkty rdzenia częściowe, automatyczny plik Nav przeniesiony do dowodów. Testy 75 passed, 2 skipped.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-108-064
