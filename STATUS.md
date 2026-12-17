@@ -8296,3 +8296,6 @@ Następnie po zajęciu heavy: & C:\Users\matma\Documents\Claude\kamion\scripts\c
 
 399 · --check-route exit 0, cztery węzły DK64.
 Następnie pod heavy: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-073-101 --context --refresh-restrictions
+
+399 · świat i eksport OK, 648 punktów, 1294 m. Testy 75 passed, 2 skipped. Produkt nawigacji przeniesiony do dowodów.
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-073-101
