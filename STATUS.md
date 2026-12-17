@@ -8300,3 +8300,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 77 passed w 128,16 s. SHA PBF zgodny. Następnie:
 cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-088-136-s25/osm.py
+
+ADR 0844, końce DK16, 6 pól QA, 10 kamer. Brak 4 ASC i 4 TIFF. Po przywróceniu prep5:
+pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-136 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
