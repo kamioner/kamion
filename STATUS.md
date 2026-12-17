@@ -8222,3 +8222,4 @@ tile-podlaskie-066-104-s25 WIP 1. Karta 316 obecna, CheckOnly 1 (brak cache prep
 tile-podlaskie-066-104-s25 WIP 2. Prywatny cache z manifestów, 15/15 SHA, staging z fizycznej ścieżki D. Dalej: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-066-104
 tile-podlaskie-066-104-s25 ingest 1, zaakceptowany indeks offline. Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-066-104 --offline-index
 tile-podlaskie-066-104-s25 region offline 99 krawędzi 165 budynków. Dalej: Get-Content Data/Regions/podlaskie-066-104/region.yaml
+tile-podlaskie-066-104-s25 punkty QA i przejazd S61. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-066-104-s25
