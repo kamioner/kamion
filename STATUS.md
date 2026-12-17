@@ -8331,3 +8331,5 @@ Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/art
 ## B-3902 · codex-g63-b3902-s25
 Przeczytano zasady, D102–107 i S58. CargoFit rozróżnia brak deklaracji i pusty zestaw.
 Następny krok po dodaniu modelu: `git diff --cached --check`.
+Model liczy pełne worki w Int64, brak odmiany oznacza zapas 0. Dodano 1 GUID.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/PotatoSeedOrder.cs artifacts/codex-g63-b3902-s25/proba
