@@ -8331,3 +8331,5 @@ B-3914 — model śledzenia partii i bramka CargoFit, baza ca218b1a53. Unity pom
 Następny krok — Copy-Item game/Assets/_Project/Gameplay/PotatoRecallTrace.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g63-b3914-s25/proba
 B-3914 — 8 przypadków NUnit EditMode w Game.Tests.EditMode.B3914Tests.
 Następny krok — dotnet run --project artifacts/codex-g63-b3914-s25/proba
+B-3914 — .NET 8/8, 59/59 asercji, 0 błędów i ostrzeżeń, GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107.
+Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g63-b3914-s25/WYNIKI.md -Encoding utf8
