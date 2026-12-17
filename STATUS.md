@@ -8289,3 +8289,5 @@ codex-podlasie-produkty14-s25 — 17 kopii na F zweryfikowanych z uzupełnieniem
 Dalej: git worktree list
 codex-podlasie-produkty14-s25 — usunięto podlaskie-061-110 po SHA i merge-base
 Dalej: git worktree list
+codex-podlasie-produkty14-s25 — usunięto podlaskie-062-107 po SHA i merge-base
+Dalej: git worktree list
