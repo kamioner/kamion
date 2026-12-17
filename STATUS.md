@@ -8200,3 +8200,4 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 263 QA GIS 0 FAIL na szwach, 75 passed 2 skipped. DK65 urwana przed N, decyzja lidera. Dalej po dostarczeniu szerszego PBF i aktualizacji pinów: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-076-127 --offline-index
  tile-podlaskie-107-071-s25 — coverage 288 i CheckOnly 12 plików OK. Następnie pwsh scripts/stage-podlasie.ps1 -Region podlaskie-107-071 -CacheRoot $cache -DetachDerived
  tile-podlaskie-107-071-s25 — staging prywatny OK, NMT 2025. Następnie wgpy.cmd tools/worldgen/build_region.py --region podlaskie-107-071 --offline-index
+ tile-podlaskie-107-071-s25 — pusta warstwa landuse, jawny schemat tylko w prywatnym pickle. Następnie wgpy.cmd tools/worldgen/build_region.py --region podlaskie-107-071 --offline-index
