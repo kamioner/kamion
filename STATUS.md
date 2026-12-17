@@ -8286,3 +8286,6 @@ Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 podlaskie-103-150 — export 1067 pkt, 2133 m. Kolizje 0. Szew N 3/3, E jedna para przed ResolveClosures. OSM 8326,921 m.
 Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+podlaskie-103-150 — ADR 0762. Przed stagingiem 77 passed, po izolacji 75 passed, 2 skipped. QA GIS zakończone z wyjątkiem E. Oczekuje decyzja o tranzycie i Win64.
+Następny krok: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-103-150-s25/WYNIKI.md'
