@@ -8366,3 +8366,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 tile-podlaskie-085-142-s25 — ADR 0873, obie trasy bez trafień, otwarte szwy i odbiór Win64
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-085-142-s25/WYNIKI.md'
+
+tile-podlaskie-085-142-s25 — Archiwum 331 plików SHA OK, junction i porządki zakończone
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\produkty-podlasie\podlaskie-085-142/manifest.json' -First 8
