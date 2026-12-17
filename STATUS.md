@@ -8360,3 +8360,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-06
 
 tile-podlaskie-060-090-s25 — check-route wymaga lod_policy.json w prywatnym katalogu
 Dalej: git ls-files art-source/world
+
+tile-podlaskie-060-090-s25 — Świat i eksport OK, testy 75 OK 2 pominięte
+Dalej: cmd /c $py tools/worldgen/qa/route_obstacles.py --tiles $rid --out $a/obstacles.json
