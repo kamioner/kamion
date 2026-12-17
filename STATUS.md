@@ -8267,3 +8267,5 @@ tile-podlaskie-089-149-s25 – ADR 0740, pomiar OSM S–N i S–E. Dalej: pwsh s
 
 B-3401 | 3d0dd2d57f — sprawdzono D102–107, S53 i CargoFit. Brak modelu i testów.
 Dalej po dodaniu modelu `git diff --cached --check`.
+B-3401 | Dodano GritRunout, wyniki dla każdej bazy, kontrolę zakresu i remis ordinal.
+Dalej po dodaniu prób `dotnet build artifacts/codex-g58-b3401-s25/proba`.
