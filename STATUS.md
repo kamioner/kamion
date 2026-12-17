@@ -8202,3 +8202,5 @@ tile-podlaskie-087-058-s25 — DK62 E-W i 4 punkty kontroli. Dalej: C:\Users\mat
 tile-podlaskie-087-058-s25 — check-route E-W OK 7 węzłów. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-087-058-s25
 
 tile-podlaskie-087-058-s25 — W-E OK, świat i eksport E-W. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-087-058 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-087-058-s25/junctions
+
+tile-podlaskie-087-058-s25 — 75 passed 2 skipped, 1 no-surface, W raport zapisany, konsola cp1250. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-087-058,podlaskie-086-058
