@@ -8298,3 +8298,5 @@ ADR 0812. Audyt OSM zakończony, brak 11 wejść. Po przywróceniu prep5: pwsh s
 pwsh scripts/stage-podlasie.ps1 -Region podlaskie-063-102 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
 449 | WFS NMT i ORTO 4+4, prywatny cache SHA 15/15. Dalej po kontroli miejsca:
 pwsh scripts/stage-podlasie.ps1 -Region podlaskie-063-102 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-063-102-s25/artifacts/tile-podlaskie-063-102-s25/cache' -DetachDerived
+449 | 77 passed 133.07 s, staging exit 1 (<40 GiB). Dalej:
+Get-PSDrive C
