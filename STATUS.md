@@ -8245,3 +8245,6 @@ Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-
 
 ## tile-podlaskie-062-108-s25 • kontrola wejść
 Karta 330, ADR 0716. CheckOnly i DetachDerived zwróciły 1 (brak cache prep5). Junction derived do main bez zmian, generated nie istnieje. SHA PBF zgodny. Dalej wykonać kontrolę szwów OSM i testy przez wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## 0716 Prywatny staging 12 plików z manifestów, WFS 4+4, SHA zgodne, derived lokalny
+Dalej `wgpy.cmd tools/worldgen/ingest.py --region podlaskie-062-108`
