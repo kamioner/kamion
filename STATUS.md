@@ -8354,3 +8354,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-3704 · GIS 77/77. Skrót dla jednej paczki i pomijanie gorszych prefiksów. Po zmianie 44 951/44 951 asercji .NET.
 Następnie: git diff --check ae4b67fa3e HEAD
+
+B-3704 · Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g61-b3704-s25\WYNIKI.md. Kopie SHA256 zgodne, GUID unikalne, diff czysty. Unity UNVERIFIED.
+Następnie (lider po integracji i zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode
