@@ -8289,3 +8289,5 @@ Karta 415 w coverage.csv. CheckOnly exit 1, brakuje cache prep5, derived jest ju
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 tile-podlaskie-095-069-s25 — ADR 0801, OSM SHA zgodny, DK19 2682,31 m i 8 wspólnych węzłów. Trwa odzyskiwanie wejść.
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-095-069 -CacheRoot artifacts/tile-podlaskie-095-069-s25/cache -CheckOnly
+tile-podlaskie-095-069-s25 — 12/12 SHA, 77 testów OK, NMT Z 171,90 m, 72 obrysy BDOT. DetachDerived exit 1, próg 40 GiB. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-095-069-s25/WYNIKI.md.
+Po zapewnieniu miejsca: Set-Location 'E:\kamion-wt\tile-podlaskie-095-069-s25'; pwsh scripts/stage-podlasie.ps1 -Region podlaskie-095-069 -CacheRoot 'E:\kamion-wt\tile-podlaskie-095-069-s25/artifacts/tile-podlaskie-095-069-s25/cache' -DetachDerived
