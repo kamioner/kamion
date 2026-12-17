@@ -8179,3 +8179,5 @@ B-2814 — model NurseryRedirect po CargoFit, granica zamknięcia i remis ordina
 Następny krok (po przygotowaniu prób): dotnet run --project artifacts/codex-g52-b2814-s25/proba
 B-2814 — 9/9 prób .NET, dodano 9 testów EditMode (Unity UNVERIFIED).
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-2814 — 77/77 pytest. Raport i logi w artifacts/codex-g52-b2814-s25/WYNIKI.md oraz kopia w katalogu dowodów lidera.
+Następny krok lidera po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
