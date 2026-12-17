@@ -8196,3 +8196,6 @@ Dalej — `& wgpy.cmd tools/worldgen/build_region.py --region podlaskie-091-058 
 
 ## ADR 0654 — Offline index NMT 2025, 9 węzłów, 8 krawędzi i 277 budynków
 Dalej — `Get-Content Data/Regions/podlaskie-091-058/roads.graph.json`
+
+## ADR 0654 — Trasa N–W check-route OK, kamery i skrzyżowania
+Dalej — `& wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-091-058 --context --refresh-restrictions`
