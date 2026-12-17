@@ -8300,3 +8300,4 @@ build_region offline exit 0, graf 142/140, 262 budynki. Dalej: Get-Content Data/
 22 portale, trasy S61 W-N i N-W, 6 kamer WORKING_VALUE. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-070-118-s25
 Oba check-route OK. World exit 0, export 813 punktów. 19 ostrzeżeń poza trasą. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/qa/junction_topview.py --region podlaskie-070-118 --out 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-070-118-s25/junctions'
 75 passed, 2 skipped. QA przejazdu 0 kolizji, 1 brak powierzchni. Konflikt zapór S 0,43 m. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/qa/edge_closures_check.py podlaskie-070-118
+ADR 0830 zapora 367418624, test 1 → 0. KRTG przekazany w dowodach poza game. Dalej: git diff --stat f4783aa110 HEAD
