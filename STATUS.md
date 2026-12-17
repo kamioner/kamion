@@ -8190,3 +8190,7 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 B-2902 | 44 asercje .NET i 77 testów GIS PASS. Raport i logi w artifacts/codex-g53-b2902-s25. Unity UNVERIFIED (D107).
 Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+## podlaskie-077-087 / ADR 0663
+Rejestr 277 i CheckOnly 12 plików OK
+Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-077-087 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -DetachDerived
