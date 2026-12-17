@@ -8221,3 +8221,5 @@ ADR 0684: BDOT10k 321 centroidów, 327 obrysów. Oczekuje na cache prep5 od lide
 
 ## tile-podlaskie-096-131-s25 — preflight
 Karta 310 obecna, -CheckOnly exit 1, brak katalogu prep5. OSM SHA zgodne. Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+tile-podlaskie-096-131-s25 — 77 passed (86,95 s). Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-096-131 -CacheRoot ./artifacts/tile-podlaskie-096-131-s25/cache -CheckOnly po odtworzeniu wejść.
