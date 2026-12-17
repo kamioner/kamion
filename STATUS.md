@@ -8290,3 +8290,4 @@ tile-podlaskie-096-071-s25 | build_region offline 8/7/79. Dalej Get-Content Data
 tile-podlaskie-096-071-s25 | Punkty QA i trasa W-E. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-096-071 --check-route
 tile-podlaskie-096-071-s25 | GIS 3229,966 m, 5 przecięć, graf dwukierunkowy, orto PNG w artifacts. Dalej po slocie heavy wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-096-071 --check-route
 tile-podlaskie-096-071-s25 | World i eksport OK, 0 kolizji, 3 próbki bez nawierzchni. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+tile-podlaskie-096-071-s25 | 75 PASS 2 SKIP, braki tylko poza bbox, raport i ADR. Lider: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-096-071-s25/WYNIKI.md'
