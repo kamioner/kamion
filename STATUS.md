@@ -8145,3 +8145,6 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2101-s25/proba
 
 B-2302 | PickupReady: bramka CargoFit, maksimum i remis ordinal, walidacja zakresu bez arytmetyki czasu.
 Nastepny krok: Get-Content game/Assets/_Project/Gameplay/PickupReady.cs (przygotowanie testow B2302Tests).
+
+B-2302 | 13 testow EditMode i odpowiedniki offline WORKING_VALUE. Unity UNVERIFIED (D107).
+Nastepny krok: dotnet run --project artifacts/codex-g47-b2302-s25/proba
