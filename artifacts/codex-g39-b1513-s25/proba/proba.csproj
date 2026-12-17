@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <UseSharedCompilation>false</UseSharedCompilation>
+  </PropertyGroup>
+  <ItemGroup>
+    <SourceFile Include="../../../game/Assets/_Project/Gameplay/CompanyDirectory.cs;../../../game/Assets/_Project/Gameplay/GateWaypoint.cs;../../../game/Assets/_Project/Gameplay/DeliveryReceipt.cs;../../../game/Assets/_Project/Gameplay/DeliveryLedger.cs;../../../game/Assets/_Project/Gameplay/GateStopRuns.cs" />
+  </ItemGroup>
+  <Target Name="CopyGameplay" BeforeTargets="CoreCompile">
+    <Copy SourceFiles="@(SourceFile)" DestinationFolder="$(IntermediateOutputPath)Gameplay" />
+    <ItemGroup>
+      <Compile Include="$(IntermediateOutputPath)Gameplay/*.cs" />
+    </ItemGroup>
+  </Target>
+</Project>
