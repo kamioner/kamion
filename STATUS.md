@@ -8203,3 +8203,4 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 292 ADR 0678 Ingest exit 1 accepted offline index. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-105-073 --offline-index
 292 ADR 0678 build_region OK. Dalej: Get-Content Data/Regions/podlaskie-105-073/roads.graph.json
 292 ADR 0678 DK66 E-N punkty QA i próby obu kierunków. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-105-073-s25/EN.log
+292 ADR 0678 World i eksport OK 23 punkty. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-105-073 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-105-073-s25/obstacles.json
