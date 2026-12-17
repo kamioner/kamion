@@ -8295,3 +8295,6 @@ Następnie: Get-Content Data/Regions/podlaskie-080-084/roads.graph.json
 
 tile-podlaskie-080-084-s25 • DK66 S-N 2192.771 m, szwy i 6 punktów QA
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-080-084-s25
+
+tile-podlaskie-080-084-s25 • check-route i context OK, eksport 1096 punktów, Nav w dowodach
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
