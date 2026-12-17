@@ -8342,3 +8342,6 @@ Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pa
 
 B-3702 · Model LinenShortage, bramka CargoFit, pełne rundy i końcówka. Baza 5c75fc74a0 bez modelu.
 Następnie: Get-Content game/Assets/_Project/Gameplay/LinenShortage.cs
+
+B-3702 · 18 przypadków NUnit do odbioru D107, kopie w proba.
+Następnie po dopisaniu Program.cs: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g61-b3702-s25\proba -c Release
