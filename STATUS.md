@@ -8276,3 +8276,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-09
 
 tile-podlaskie-097-140-s25 — QA W–N i N–W exit 0, bez potwierdzenia tranzytu HGV
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-097-140-s25
+
+tile-podlaskie-097-140-s25 — Świat i eksport OK, 676 punktów, 0 przeszkód. qa_report max bez budynków exit 1
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
