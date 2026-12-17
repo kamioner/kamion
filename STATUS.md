@@ -8217,3 +8217,5 @@ podlaskie-066-095 · build_world i export OK, 765 punktów, 2 uwagi poza trasą
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-066-095 --out artifacts/tile-podlaskie-066-095-s25/route_obstacles.json
 podlaskie-066-095 · GIS 75 OK 2 skip, 0 kolizji, 3 no-surface, 0 par szwów
 Dalej: Get-Content artifacts/tile-podlaskie-066-095-s25/route_obstacles.json
+podlaskie-066-095 · ADR 0688, przeciwny pas 765 próbek bez przeszkód i luk
+Dalej: Get-Content artifacts/tile-podlaskie-066-095-s25/reverse.log
