@@ -8295,3 +8295,5 @@ tile-podlaskie-072-088-s25 — DK66 W–E i kamery QA. Dalej: `pwsh scripts/unit
 tile-podlaskie-072-088-s25 — Świat i eksport 1134 punkty. Dalej: `wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-072-088`
 
 tile-podlaskie-072-088-s25 — GIS i budżety 75 OK 2 pominięte. Dalej: `Get-Content tools/worldgen/qa/route_obstacles.py`
+
+tile-podlaskie-072-088-s25 — Odbiór offline, E i player oczekują. Dalej: `wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-072-088,podlaskie-073-088`
