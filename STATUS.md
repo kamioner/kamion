@@ -8203,3 +8203,5 @@ B-3014 Model Replay, walidacja i stan przed konfliktem. D107 offline.
 Dalej: New-Item -ItemType Directory -Force artifacts/codex-g54-b3014-s25/proba
 B-3014 NUnit przygotowany, .NET 22 PASS.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-3014 GIS 77 PASS, raport i logi skopiowane. Unity UNVERIFIED, odbiór fali D107.
+Dalej (lider): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
