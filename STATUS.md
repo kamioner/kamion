@@ -8248,3 +8248,4 @@ Karta 323 w coverage.csv, NMT 2025, orto 2024. Brak cache prep5, CheckOnly rc=1 
 0709 • 2. Prywatny cache z URL indeksu i kopii zgodnych SHA. CheckOnly i DetachDerived rc=0, 15 plików. derived i generated nie istnieją. Dalej: & wgpy.cmd tools/worldgen/ingest.py --region podlaskie-065-104
 0709 • ingest rc=1 accepted offline index, wskazuje: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-065-104 --offline-index
 0709 • build_region offline rc=0. Dalej: Get-Content Data/Regions/podlaskie-065-104/region.yaml i analiza roads.graph.json
+0709 • DK63 S–W, graf obu kierunków w graph.log. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-065-104 --check-route (slot heavy)
