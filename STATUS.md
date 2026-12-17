@@ -8198,3 +8198,5 @@ ADR 0661 • podlaskie-075-087 • Prywatny staging prep5. Dalej: & $wg tools/wo
 ADR 0661 • podlaskie-075-087 • Ingest offline 80 węzłów 90 krawędzi 387 budynków. Dalej: Get-Content Data/Regions/podlaskie-075-087/roads.graph.json
 
 ADR 0661 • podlaskie-075-087 • Punkty QA i DK66 check-route exit 0. Dalej: & $wg tools/worldgen/roads/build_world.py --region podlaskie-075-087 --context --refresh-restrictions
+
+ADR 0661 • podlaskie-075-087 • Świat i eksport 1083 punkty, oba kierunki OK. Dalej: & $wg -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
