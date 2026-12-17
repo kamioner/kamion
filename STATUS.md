@@ -8325,3 +8325,5 @@ Model porównuje kwoty po odjęciu objazdu i wymaga zgodności Pallets. Przed zm
 Następny krok — dotnet new console -o artifacts/codex-g62-b3813-s25/proba --no-restore
 B-3813 · Dodano 22 przypadki NUnit EditMode i kopię źródeł do próby D107.
 Następny krok — dotnet run --project artifacts/codex-g62-b3813-s25/proba
+B-3813 · .NET 48/48 asercji, budżety 77/77. Raport i logi skopiowane. Unity UNVERIFIED (D107), 22 przypadki Game.Tests.EditMode.B3813Tests.
+Następny krok lidera przy odbiorze fali po zajęciu slotu — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
