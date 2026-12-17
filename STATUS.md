@@ -8273,3 +8273,6 @@ Dalej: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/co
 
 B-3409 · Dodano 7 przypadków NUnit EditMode. Unity UNVERIFIED wg D107.
 Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g58-b3409-s25/proba
+
+B-3409 · .NET 0 błędów i ostrzeżeń, 33/33 asercje, GIS 77/77. Unity UNVERIFIED (D107). Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g58-b3409-s25/WYNIKI.md.
+Dalej (lider, przed zbiorczym odbiorem Game.Tests.EditMode.B3409Tests): pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-g58-b3409-s25
