@@ -8168,3 +8168,5 @@ B-2506 — pytest 77/77, raport i logi w artifacts/codex-g49-b2506-s25/WYNIKI.md
 Lider po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 B-2511 — model QuarryIntake, grupowanie dostaw i kontrola pojemności. BACKLOG-S44 niedostępny.
 Następnie: Get-Content game/Assets/_Project/Gameplay/QuarryIntake.cs
+B-2511 — 6 testów NUnit EditMode, wykonanie odłożone zgodnie z D107.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/QuarryIntake.cs (New-Item -ItemType Directory artifacts/codex-g49-b2511-s25/proba -Force)
