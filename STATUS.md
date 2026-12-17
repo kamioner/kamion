@@ -8172,3 +8172,6 @@ Następny krok: dotnet new console -o artifacts/codex-g52-b2802-s25/proba --no-r
 
 B-2802 — dodano 10 testów EditMode. Próba .NET 10/10, jawne nullable dla ID i zapasu.
 Następny krok: Get-Content artifacts/codex-g52-b2802-s25/run.log
+
+B-2802 — budżety GIS 77/77, raport i logi w artifacts/codex-g52-b2802-s25. Unity UNVERIFIED do odbioru fali.
+Następny krok lidera przy odbiorze: pwsh scripts/test.ps1 -Platform EditMode
