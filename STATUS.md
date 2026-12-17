@@ -8270,3 +8270,6 @@ tile-podlaskie-099-144-s25 — ADR 0752, DK16 S–E, hgv=delivery, decyzja konte
 
 B-3409 · Model kolejki, kontrola CargoFit, okien i przepełnień. Baza c7adb10cc0 bez modelu.
 Dalej: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g58-b3409-s25/proba --no-restore
+
+B-3409 · Dodano 7 przypadków NUnit EditMode. Unity UNVERIFIED wg D107.
+Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g58-b3409-s25/proba
