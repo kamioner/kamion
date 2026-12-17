@@ -8297,3 +8297,6 @@ ADR 0812. Audyt OSM zakończony, brak 11 wejść. Po przywróceniu prep5: pwsh s
 ### tile-podlaskie-088-136-s25
 Karta 458, ADR 0844. CheckOnly exit 1, brak cache prep5. Nie odłączono wspólnego derived.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+77 passed w 128,16 s. SHA PBF zgodny. Następnie:
+cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-088-136-s25/osm.py
