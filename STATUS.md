@@ -8265,3 +8265,5 @@ Następny krok lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifa
 Dalej: Get-Content artifacts/codex-podlasie-produkty14-s25/list.csv
 codex-podlasie-produkty14-s25 — 9 kopii SHA OK, 390 GLB świata i 4 pliki KRTG
 Dalej: Get-Content artifacts/codex-podlasie-produkty14-s25/list.csv
+codex-podlasie-produkty14-s25 — usunięto podlaskie-061-108 po SHA i merge-base
+Dalej: git worktree list
