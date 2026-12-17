@@ -8241,3 +8241,5 @@ B-3303 | Model gotowy. Ilości long, brak tomu daje 0, reszty ordinal.
 Dalej New-Item game/Assets/_Project/Tests/EditMode/B3303Tests.cs
 B-3303 | Dodano 5 przypadków NUnit.
 Dalej dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g57-b3303-s25\proba --no-restore
+B-3303 | .NET 10 PASS 33/33, budżety 77/77. Raport artifacts/codex-g57-b3303-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider przy odbiorze fali po zajęciu slotu heavy — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
