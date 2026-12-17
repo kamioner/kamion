@@ -8199,3 +8199,6 @@ Następnie: & $wg tools/worldgen/build_region.py --region podlaskie-097-128 --of
 
 tile-podlaskie-097-128-s25 — Offline 53 węzły 54 krawędzie 118 budynków
 Następnie: Get-Content Data/Regions/podlaskie-097-128/roads.graph.json -First 40
+
+tile-podlaskie-097-128-s25 — Trasa S-W 18 węzłów i cztery punkty QA
+Następnie: & $wg tools/worldgen/roads/build_world.py --region podlaskie-097-128 --context --refresh-restrictions
