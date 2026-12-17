@@ -8282,3 +8282,6 @@ Dalej dla lidera po integracji fali w slocie heavy: pwsh scripts/test.ps1 -Platf
 
 B-3515 • Model GritShiftCapacity, 5 wyników, pełne kursy i jeden powrót.
 Następny krok — dotnet new console -o artifacts/codex-g59-b3515-s25/proba --no-restore
+
+B-3515 • 23 przypadki NUnit, próba .NET 69/69, oba GUID unikalne.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
