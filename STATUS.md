@@ -8158,3 +8158,6 @@ Następny krok — New-Item game/Assets/_Project/Gameplay/PickupBalance.cs -Item
 
 B-2315 — model sumuje wpisy według par i oddziela oba salda. Brak wyniku zachowuje puste sumy.
 Następny krok — Copy-Item game/Assets/_Project/Gameplay/PickupBalance.cs artifacts/codex-g47-b2315-s25/proba
+
+B-2315 — 4 testy NUnit EditMode i odpowiedniki bez NUnit w proba.
+Następny krok — dotnet run --project artifacts/codex-g47-b2315-s25/proba
