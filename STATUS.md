@@ -8331,3 +8331,5 @@ Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/art
 ## codex-g63-b3908-s25 · B-3908
 Model liczy unię okresów po kontroli CargoFit. W bazie ca218b1a53 brak modelu i testów B3908.
 Następny krok — Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/PotatoDryingWindow.cs artifacts/codex-g63-b3908-s25/proba/
+Dodano 7 przypadków Game.Tests.EditMode.B3908Tests. Unity UNVERIFIED (D107).
+Następny krok — dotnet run --project artifacts/codex-g63-b3908-s25/proba
