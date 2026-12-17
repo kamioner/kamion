@@ -8295,3 +8295,5 @@ Rejestr 431 obecny. CheckOnly exit 1, brak cache prep5. OSM SHA zgodne. Dalej po
 tile-podlaskie-067-111-s25 — Prywatny staging 12 plików po SHA, NMT 2025. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-067-111 --offline-index
 
 tile-podlaskie-067-111-s25 — Region offline z manifestem. Dalej: Get-Content Data/Regions/podlaskie-067-111/roads.graph.json -First 20
+
+tile-podlaskie-067-111-s25 — Szwy i kamery S61 oraz kontrola ronda DW647. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-111-s25
