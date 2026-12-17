@@ -8279,3 +8279,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 B-3402 | 77/77 GIS PASS, kopie SHA256 zgodne, WYNIKI.md i logi w artifacts/codex-g58-b3402-s25. Unity UNVERIFIED.
 Dalej dla lidera po integracji fali w slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-3601 | b8718d23d2 bez modelu i testów. Dodano wybór jednego bębna, walidację całej listy i bramkę CargoFit.
+Następny krok (testy EditMode) — New-Item game/Assets/_Project/Tests/EditMode/B3601Tests.cs
