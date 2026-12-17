@@ -8201,3 +8201,6 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 
 tile-podlaskie-107-070-s25 — 287, ADR 0673, coverage i CheckOnly OK
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-107-070 -CacheRoot C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache -DetachDerived
+
+tile-podlaskie-107-070-s25 — Staging prywatny OK
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-107-070 --offline-index
