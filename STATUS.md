@@ -8258,3 +8258,5 @@ tile-podlaskie-089-138-s25 75 testów OK, 2 pominięte. Korekta trasy przez 3114
 tile-podlaskie-089-138-s25 Ponowny build i eksport OK. Dalej: cmd /c $wg tools/worldgen/qa/route_obstacles.py --tiles $rid
 
 tile-podlaskie-089-138-s25 Test obu kierunków 0 kolizji. Styki OSM zgodne, QA PNG obejrzane. Dalej: cmd /c $wg -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+tile-podlaskie-089-138-s25 Daleki plan odświeżony po eksporcie. Dalej: git status --short
