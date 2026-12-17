@@ -8260,3 +8260,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 335 | 75 testów OK, 2 pominięte, szwy W i N bez FAIL, 0 przeszkód trasy
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-060-111
+
+335 | ADR 0721 i raport GIS gotowe, odbiór Win64 oczekuje
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-060-111-s25/WYNIKI.md'
