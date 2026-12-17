@@ -8198,3 +8198,7 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-077-087 -CacheRoot
 ## podlaskie-077-087 / ADR 0663
 Staging prywatny D, 12 SHA OK, NMT 2025
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-077-087 --offline-index
+
+## podlaskie-077-087 / ADR 0663
+Offline region OK, 126 budynków, Z 148.21
+Następnie: Get-Content Data/Regions/podlaskie-077-087/roads.graph.json
