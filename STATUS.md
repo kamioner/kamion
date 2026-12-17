@@ -8347,3 +8347,5 @@ Model waliduje katalog obiektów i trasę przed symulacją. Zapisuje tylko pełn
 Następnie sprawdź kompilację kopii przez `dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g61-b3707-s25\proba`.
 .NET 10 skompilował kopię modelu z CargoFit bez ostrzeżeń i błędów. Dodano 8 przypadków NUnit, Unity UNVERIFIED.
 Następnie uruchom próbę konsolową `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g61-b3707-s25\proba`.
+B-3707 zakończone offline. 86/86 asercji, 77/77 GIS. Raport w artifacts/codex-g61-b3707-s25/WYNIKI.md.
+Następnie lider przy odbiorze fali po zajęciu slotu uruchamia `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
