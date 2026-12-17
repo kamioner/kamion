@@ -8261,3 +8261,6 @@ Następnie: Get-Content artifacts/tile-podlaskie-063-106-s25/route_obstacles.jso
 
 ### tile-podlaskie-063-106-s25 — ADR 0713, próbka 0.734 m poza N, brak kolizji
 Następnie: Get-Content artifacts/tile-podlaskie-063-106-s25/audit.log
+
+### tile-podlaskie-063-106-s25 — Raport WYNIKI.md i dowody przekazane, oczekuje odbiór szwów
+Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-063-105,podlaskie-063-106,podlaskie-063-107
