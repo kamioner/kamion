@@ -8214,3 +8214,7 @@ Następnie C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tool
 ## tile-podlaskie-097-127-s25 — 75 passed 2 skipped, 0 kolizji, 1 no-surface
 Następnie C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-097-127,podlaskie-097-126
 
+
+## tile-podlaskie-097-127-s25 — ADR 0652, OSM oba kierunki, odbiór 3D oczekuje
+Następnie C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-097-126,podlaskie-097-127,podlaskie-097-128
+
