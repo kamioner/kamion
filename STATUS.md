@@ -8202,3 +8202,5 @@ World 737.983 s, export 1028 punktów. KRTG przeniesiony do prywatnych dowodów.
 Dalej po zajęciu heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 Testy 75 OK, 2 pominięte.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-097-126 --out 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-126-s25/obstacles.json'
+Szew S 3 drogi bez błędów, kontrola GIS i ADR 0651. Odbiór Win64 oczekuje na lidera.
+Dalej po zbudowaniu 097-127: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-097-126,podlaskie-097-127 --json 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-126-s25/north.json' --md 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-126-s25/north.md'
