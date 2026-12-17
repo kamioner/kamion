@@ -8245,3 +8245,6 @@ Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-
 
 B-3313 • Model z priorytetami, 3 wynikami CargoFit i opcjonalnym limitem grupy. Brak sumowania ilości, limit sprawdzany przed dodaniem ID.
 Następnie: dotnet new console -o artifacts/codex-g57-b3313-s25/proba --no-restore
+
+B-3313 • 5 przypadków B3313Tests, 20/20 asercji offline w .NET (lokalny zamiennik Assert). Unity UNVERIFIED.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
