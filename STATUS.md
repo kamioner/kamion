@@ -8300,3 +8300,6 @@ Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pyt
 
 ## tile-podlaskie-084-081-s25 — Budżety 75 passed, 2 skipped, High i Low po 64 GLB
 Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-084-081-s25/check.py C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-084-081-s25 --region podlaskie-084-081
+
+## tile-podlaskie-084-081-s25 — ADR 0772 i prywatne metadane świata, szwy otwarte
+Dalej: git diff --stat eca219a4b5 HEAD -- Data/Regions/podlaskie-084-081 docs/adr/0772-podlaskie-084-081.md
