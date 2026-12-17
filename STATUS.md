@@ -8218,3 +8218,5 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 [tile-podlaskie-063-098-s25] Odświeżono restrykcje, 128 GLB, do wznowienia far_field z PRG. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-063-098-s25
 
 [tile-podlaskie-063-098-s25] Far field, eksport 1174 m, przeszkody 0, SHA GLB 128/128 OK. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -X utf8 'E:\kamion-wt\tile-podlaskie-063-098-s25\artifacts\tile-podlaskie-063-098-s25/verify.py'
+
+[tile-podlaskie-063-098-s25] Raport WYNIKI.md, oczekuje na sąsiadów i Win64. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles 'podlaskie-063-098,podlaskie-064-098' --json 'E:\kamion-wt\tile-podlaskie-063-098-s25\artifacts\tile-podlaskie-063-098-s25/seam-E.json' --md 'E:\kamion-wt\tile-podlaskie-063-098-s25\artifacts\tile-podlaskie-063-098-s25/seam-E.md'
