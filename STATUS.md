@@ -8155,3 +8155,6 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2115-s25/proba
 ## B-2413 RailRelease
 Model z kontrolą CargoFit i zużyciem po walidacji całej listy. D107 offline.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/RailRelease.cs artifacts/codex-g48-b2413-s25/proba/
+
+B-2413: 5 testów NUnit przygotowanych, odpowiednik .NET 96/96 asercji, 23 próby. Unity UNVERIFIED.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
