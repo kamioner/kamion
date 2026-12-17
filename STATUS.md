@@ -8148,3 +8148,6 @@ Następnie po dodaniu modelu: Copy-Item game/Assets/_Project/Gameplay/PickupStoc
 
 B-2301 — PickupStock.Plan z filtrem towaru, kontrolą zakresów i sumy rezerwacji, jeden wynik D105.
 Następnie po dodaniu asercji: dotnet run --project artifacts/codex-g47-b2301-s25/proba
+
+B-2301 — 28/28 asercji .NET, równoważne testy NUnit do odbioru D107.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
