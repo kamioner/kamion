@@ -8331,3 +8331,7 @@ Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/art
 ### tile-podlaskie-062-093-s25 — kontrola wejść
 Karta 469 i 182c8836bd obecne. CheckOnly exit 1, brak cache prep5. Nie odłączono derived.
 Następny krok: Import-Csv 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-062-093-s25/inputs.csv' | Format-Table path,ok
+
+### tile-podlaskie-062-093-s25 — budżety
+77 passed w 133,10 s. SHA zgodne dla 4/12 plików, brak 8 rastrów.
+Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-062-093-s25/osm.py' 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-062-093-s25/osm.json'
