@@ -8230,3 +8230,7 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 ### tile-podlaskie-096-130-s25 — build_region
 Indeks offline przyjęty przez ingest (exit 1 zgodnie z kodem), build_region exit 0 w prywatnej kopii, 42 węzły, 46 krawędzi, 170 budynków, braki NMT i orto 0.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-130-s25
+
+### tile-podlaskie-096-130-s25 — trasa i kadry
+Obejrzano ortho.png z osiami grafu. Wyspy boczne, zatoki i oba szwy w 4 kontrolach. Bez zmian geometrii.
+Dalej po zajęciu heavy w prywatnej kopii: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-096-130 --check-route

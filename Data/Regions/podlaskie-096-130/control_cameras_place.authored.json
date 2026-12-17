@@ -1,0 +1,10 @@
+{
+ "schema":"truck-sim-pl/place-cameras/1",
+ "provenance":"authored_override (ADR 0697), kierunki osi grafu, przesunięcie na prawy pas i parametry kamer WORKING_VALUE.",
+ "cameras":[
+  {"id":"dk8_n","pos_en":[1006.8,972.5],"heading_deg":15.4,"eye_m":2.5,"pitch_deg":0,"fov_deg":60,"note":"Widok na szew N i narożnik."},
+  {"id":"dk8_cross","pos_en":[761.5,105],"heading_deg":195.5,"eye_m":2.5,"pitch_deg":0,"fov_deg":60,"note":"Oba wloty i wyspy od północy."},
+  {"id":"dk8_bays","pos_en":[623,-393],"heading_deg":195.5,"eye_m":2.5,"pitch_deg":0,"fov_deg":60,"note":"Zatoki oraz dojazdy po wschodniej stronie."},
+  {"id":"dk8_s","pos_en":[458.4,-984.6],"heading_deg":195.6,"eye_m":2.5,"pitch_deg":0,"fov_deg":60,"note":"Szew południowy za zmianą way."}
+ ]
+}
