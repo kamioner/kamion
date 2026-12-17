@@ -8218,3 +8218,4 @@ ADR 0684: cztery zestawy GIS, 77 passed w 130,66 s, exit 0. Następnie:
 
 ADR 0684: BDOT10k 321 centroidów, 327 obrysów. Oczekuje na cache prep5 od lidera. Następnie:
     pwsh scripts/stage-podlasie.ps1 -Region podlaskie-068-093 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
+tile-podlaskie-066-104-s25 WIP 1. Karta 316 obecna, CheckOnly 1 (brak cache prep5), derived nadal współdzielony. Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
