@@ -8145,3 +8145,6 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2101-s25/proba
 
 B-2115 — DockTransferGate i meta, 5 stanów, kolejność dziennika skanów.
 Następnie: Get-Content game/Assets/_Project/Gameplay/DockTransferGate.cs
+
+B-2115 — 7 testów EditMode do odbioru, 29 asercji offline PASS.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
