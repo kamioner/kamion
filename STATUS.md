@@ -8294,3 +8294,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m p
 
 [podlaskie-107-065] 77 testów GIS OK w 540,07 s, SHA OSM zgodne.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' artifacts/tile-podlaskie-107-065-s25/osm.py
+
+[podlaskie-107-065] ADR 0821, DK66 N–E 315,903 m, maxaxleload=8. Raport artifacts/tile-podlaskie-107-065-s25/WYNIKI.md. Po przywróceniu prep5:
+pwsh scripts/stage-podlasie.ps1 -Region podlaskie-107-065 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
