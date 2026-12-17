@@ -8270,3 +8270,4 @@ tile-podlaskie-101-144-s25 — WFS 8/8, staging prywatny 12/12 SHA, oba kody 0. 
 tile-podlaskie-101-144-s25 — build_region 90,53 s, DK16 hgv=delivery. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-101-144-s25
 tile-podlaskie-101-144-s25 — check-route N-W i W-N 0, tylko QA dostaw. Dalej po zajęciu slotu: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-101-144 --context --refresh-restrictions
 tile-podlaskie-101-144-s25 — świat i eksport 0, 392 pkt. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-101-144 --out artifacts/tile-podlaskie-101-144-s25/route_obstacles.json
+tile-podlaskie-101-144-s25 — QA offline, szwy OSM W/N, brak siatek sąsiadów. Dalej: Get-Content artifacts/tile-podlaskie-101-144-s25/way.log
