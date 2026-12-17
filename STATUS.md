@@ -8196,3 +8196,6 @@ Dalej: $ pwsh scripts/stage-podlasie.ps1 -Region podlaskie-089-058 -CacheRoot $c
 
 podlaskie-089-058 — Staging 12 plików w zarejestrowanej ścieżce D
 Dalej: $ cmd /c $wg tools/worldgen/build_region.py --region podlaskie-089-058 --offline-index
+
+podlaskie-089-058 — build_region offline OK 90 s
+Dalej: $ cmd /c $wg tools/worldgen/roads/build_world.py --region podlaskie-089-058 --check-route
