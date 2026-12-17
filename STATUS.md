@@ -8177,3 +8177,6 @@ Lider po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps1 -Platform Edit
 
 B-2809 | NurseryMist: CargoFit, wybór wg przyjazdu, okna i kontrola przepełnień.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/NurseryMist.cs artifacts/codex-g52-b2809-s25/proba/
+
+B-2809 | .NET 14/14 PASS, 14 testów NUnit do odbioru D107.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
