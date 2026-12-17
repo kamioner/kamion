@@ -8276,3 +8276,6 @@ Następnie `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd too
 
 ## tile-podlaskie-088-078-s25 — DK66 W-E check-route OK, 5 punktów QA i 8 kamer
 Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-088-078-s25`
+
+## tile-podlaskie-088-078-s25 — Świat i eksport OK, trasa E-W OK, 1 próbka bez nawierzchni
+Następnie `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-088-078`
