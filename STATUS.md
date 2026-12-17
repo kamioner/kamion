@@ -8246,3 +8246,6 @@ Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-
 ## tile-podlaskie-087-140-s25 — kontrola wejść
 Karta 341 ADR 0727 obecna. CheckOnly exit 1, brak cache prep5. derived nadal współdzielony, brak generated.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py
+
+podlaskie-087-140 — 77 testów OK w 72,89 s. 4 zgodne SHA, brak 7 rastrów.
+Dalej: Get-Content artifacts/tile-podlaskie-087-140-s25/files.csv
