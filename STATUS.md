@@ -8246,3 +8246,4 @@ Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-
 ## tile-podlaskie-065-104-s25 • 1
 Karta 323 w coverage.csv, NMT 2025, orto 2024. Brak cache prep5, CheckOnly rc=1 (check.log), derived nadal współdzielony. OSM SHA zgodne. Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf oraz weryfikacja prywatnej kopii wejść.
 0709 • 2. Prywatny cache z URL indeksu i kopii zgodnych SHA. CheckOnly i DetachDerived rc=0, 15 plików. derived i generated nie istnieją. Dalej: & wgpy.cmd tools/worldgen/ingest.py --region podlaskie-065-104
+0709 • ingest rc=1 accepted offline index, wskazuje: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-065-104 --offline-index
