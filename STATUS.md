@@ -8142,3 +8142,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-2101 — 28/28 asercji SDK, 77/77 pytest. Raport i próba skopiowane. Unity UNVERIFIED do odbioru D107.
 Następnie (lider): dotnet run --project artifacts/codex-g45-b2101-s25/proba
+
+G47 · Propozycja S42, B-2301–2315. Na d3589a9100 odbiór g42–44 bez XML.
+Następny krok: Get-Content docs/owner/BACKLOG-S42.md
