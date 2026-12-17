@@ -8270,3 +8270,6 @@ tile-podlaskie-099-144-s25 — ADR 0752, DK16 S–E, hgv=delivery, decyzja konte
 
 B-3405 | Model FIFO, 3 werdykty CargoFit, walidacja okna i kg. Kopia SDK w C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g58-b3405-s25\proba.
 Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g58-b3405-s25\proba
+
+B-3405 | 7 przypadków NUnit. Offline: PASS 57 assertions. Unity UNVERIFIED.
+Dalej: git diff --check HEAD~2 HEAD
