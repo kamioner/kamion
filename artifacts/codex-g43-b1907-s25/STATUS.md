@@ -9,3 +9,5 @@ Dodano Match i dwa unikalne GUID. Kolejność według metrów i ID, braki wedłu
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/CrateHubMatch.cs artifacts/codex-g43-b1907-s25/proba
 Napisano 5 testów EditMode (UNVERIFIED), skopiowano obie klasy do próby SDK.
 Następnie: dotnet run --project artifacts/codex-g43-b1907-s25/proba
+Próba .NET PASS, GIS 77/77. Raport i logi zapisane. Unity UNVERIFIED.
+Następnie lider przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
