@@ -8277,3 +8277,5 @@ build_world=0 (415 s), export=0 (591 pkt), slot zwolniony. Produkt Nav poza zakr
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-089-077
 GIS i testy=0 (75 zaliczonych, 2 pominięte). Szew E bez FAIL, 2 lane_blind_end wymagają odbioru od E. Obejrzano orto i 4 zestawienia.
 Dalej: Get-Content Data/Regions/podlaskie-089-077/generated/road_consistency_qa.json
+Audyt obu kierunków 1181,643 m, maxaxleload=10 wg OSM, rzeczywiste ograniczenia UNVERIFIED. ADR 0763, raport w artifacts/tile-podlaskie-089-077-s25. Win64 oczekuje na lidera.
+Dalej po uzgodnieniu importu: Test-Path C:\Users\matma\Documents\Claude\kamion\artifacts\locks\PHONE_RUN
