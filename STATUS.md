@@ -8333,3 +8333,4 @@ coverage 468 OK, cache prep5 niedostępny (CheckOnly 1), derived nadal wspólny.
 0854 staging prywatny OK 12/12. Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-086-136
 0854 build_region OK, ingest 1 (accepted offline index), 71/65/123. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-086-136-s25
 0854 world + export OK, E↔N OK. Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-086-136
+0854 GIS i raport gotowe, odbiór E/N i player oczekują. Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-086-136-s25/WYNIKI.md
