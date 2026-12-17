@@ -7648,3 +7648,6 @@ Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-build12-petla
 
 S25 | Obejrzano po imporcie route-s0147 clear i overcast, RMSE 0 w obu.
 Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-build12-petla2-s25/run12-batch.ps1 build
+
+S25 | Win64 9b2880c4f815 81 regionów, 0 błędów 6 ostrzeżeń. PNG na E: podlinkowane z dowodów.
+Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-build12-petla2-s25/odbior.ps1 s8 clear 4200
