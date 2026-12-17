@@ -8151,3 +8151,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-2115 — 77/77 pytest, 29/29 SDK, raport WYNIKI.md. Unity UNVERIFIED (D107).
 Następnie (lider): dotnet run --project artifacts/codex-g45-b2115-s25/proba
+
+B-2311 — PickupLatest z kontrolą CargoFit i okien, bez Unity (D107).
+Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/PickupLatest.cs artifacts/codex-g47-b2311-s25/proba
