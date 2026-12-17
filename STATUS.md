@@ -8210,3 +8210,4 @@ Powtórzenie offline: dotnet run --project artifacts/codex-g54-b3002-s25/proba
 0682 Region offline OK. Dalej Get-Content Data/Regions/podlaskie-068-091/roads.graph.json
 0682 DK63 QA oba kierunki. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-068-091-s25
 0682 World + eksport 1142 pkt. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+0682 75 passed 2 skipped. Dalej wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-068-091
