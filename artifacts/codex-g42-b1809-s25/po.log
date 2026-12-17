@@ -1,0 +1,10 @@
+WORKING_VALUE gross Z/K@100=20000 kg, limit 10 s
+selection LooseBulk Z/K@95=8000,Z/k@99=9000,z/K@98=9000,Z/K@92=8100,Z/K@100=9000,Z/K@101=9000 => PASS (state, time, tare kg, net kg) (Matched, 95, 8000, 12000) both orders
+foreign LooseBulk Z/X@99=9000 => PASS (state, time, tare kg, net kg) (NoTare, , , ) both orders
+boundary LooseBulk Z/K@90=8500 => PASS (state, time, tare kg, net kg) (Matched, 90, 8500, 11500) both orders
+expired LooseBulk Z/K@89=8500 => PASS (state, time, tare kg, net kg) (NoTare, , , ) both orders
+tie LooseBulk Z/K@99=8000,Z/K@99=8100 => PASS (state, time, tare kg, net kg) (Ambiguous, , , ) both orders
+negative LooseBulk Z/K@98=8000,Z/K@99=20001 => PASS (state, time, tare kg, net kg) (NegativeNet, 99, 20001, ) both orders
+unknown null Z/K@95=8000 => PASS (state, time, tare kg, net kg) (Unknown, , , ) both orders
+none None Z/K@95=8000 => PASS (state, time, tare kg, net kg) (Incompatible, , , ) both orders
+PASS limits, older tie, zero net, invalid input and declaration precedence
