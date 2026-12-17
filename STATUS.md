@@ -8301,3 +8301,6 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner podlaski
 
 412 ADR 0798. Świat context i eksport DK64 po sprawdzeniu obu kierunków
 Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-069-100
+
+412 ADR 0798. QA 75 passed 2 skipped, jedna próbka no-surface
+Następny krok: Get-Content artifacts/tile-podlaskie-069-100-s25/audit.log
