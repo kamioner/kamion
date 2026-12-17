@@ -8202,3 +8202,5 @@ tile-podlaskie-065-096-s25 — coverage 285/0671, CheckOnly 15 plików exit 0. A
 Następnie pwsh scripts/stage-podlasie.ps1 -Region podlaskie-065-096 -CacheRoot $cache -DetachDerived
 tile-podlaskie-065-096-s25 — Staging D exit 0, 15 SHA, prywatny derived, brak generated
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-065-096
+tile-podlaskie-065-096-s25 — Ingest exit 1 zgodnie z ochroną zaakceptowanego indeksu offline
+Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-065-096 --offline-index
