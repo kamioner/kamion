@@ -8273,3 +8273,6 @@ Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 
 B-3405 | 7 przypadków NUnit. Offline: PASS 57 assertions. Unity UNVERIFIED.
 Dalej: git diff --check HEAD~2 HEAD
+
+B-3405 | GIS 77/77, diff --check OK, raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g58-b3405-s25\WYNIKI.md. Lider w odbiorze fali sprawdza Game.Tests.EditMode.B3405Tests.
+Dalej dla lidera po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
