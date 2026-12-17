@@ -1,0 +1,42 @@
+{
+  "schema": "truck-sim-pl/junction-checks/1",
+  "provenance": "authored_override ADR 0726, OSM 261108, roads.graph.json",
+  "junctions": [
+    {
+      "id": "dk8_s",
+      "center_2180": [
+        753417.505,
+        677119.0
+      ],
+      "size_m": 120,
+      "note": "DK8 S"
+    },
+    {
+      "id": "dk8_w",
+      "center_2180": [
+        752395.0,
+        678237.274
+      ],
+      "size_m": 120,
+      "note": "DK8 W"
+    },
+    {
+      "id": "janowka",
+      "center_2180": [
+        753444.24,
+        678041.54
+      ],
+      "size_m": 120,
+      "note": "Janówka n1983375085"
+    },
+    {
+      "id": "cross",
+      "center_2180": [
+        752940,
+        677640
+      ],
+      "size_m": 120,
+      "note": "Droga lokalna przy DK8"
+    }
+  ]
+}
