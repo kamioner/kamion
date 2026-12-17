@@ -8194,3 +8194,5 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 tile-podlaskie-090-058-s25 — Karta 269 obecna, derived współdzielony. Dalej pwsh scripts/stage-podlasie.ps1 -Region podlaskie-090-058 -CacheRoot $cache -CheckOnly
 
 tile-podlaskie-090-058-s25 — SHA 12 wejść OK, staging prywatny E. Dalej wgpy.cmd tools/worldgen/build_region.py --region podlaskie-090-058 --offline-index
+
+tile-podlaskie-090-058-s25 — Offline OK 14/13, 93 budynki. Dalej Get-Content Data/Regions/podlaskie-090-058/roads.graph.json
