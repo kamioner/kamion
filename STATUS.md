@@ -8279,3 +8279,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tool
 
 podlaskie-099-143 — DK16 W–N 2402,731 m obie trasy po 8 węzłów, ograniczenia dostaw
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-099-143-s25
+
+podlaskie-099-143 — Świat i eksport 1202 punktów, brak przeszkód i luk
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-099-143 --out artifacts/tile-podlaskie-099-143-s25/route_obstacles.json
