@@ -8187,3 +8187,6 @@ Następnie: dotnet run --project artifacts/codex-g53-b2915-s25/proba
 
 B-2915: 4 testy EditMode napisane, 19 asercji offline PASS.
 Następnie: Get-Content artifacts/codex-g53-b2915-s25/run.log
+
+B-2915: 77 testów budżetowych PASS. Raport i logi skopiowane. Unity UNVERIFIED do odbioru fali.
+Następnie: Get-Content artifacts/codex-g53-b2915-s25/WYNIKI.md -Encoding utf8
