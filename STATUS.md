@@ -8351,3 +8351,6 @@ Dalej: git worktree list --porcelain
 
 tile-podlaskie-060-090-s25 — Staging prywatny kod 0, odłączono wspólne junctiony
 Dalej: cmd /c $py tools/worldgen/ingest.py --help
+
+tile-podlaskie-060-090-s25 — build_region offline 80,21 s w prywatnym katalogu produktów
+Dalej: cmd /c $py artifacts/tile-podlaskie-060-090-s25/seams.py
