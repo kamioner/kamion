@@ -8202,3 +8202,7 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 tile-podlaskie-106-072-s25
 Karta 290, ADR 0676, CheckOnly OK dla 15 plików.
 Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-106-072 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -DetachDerived
+ 
+tile-podlaskie-106-072-s25
+Staging 15/15, prywatne derived i generated.
+Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-106-072 --offline-index
