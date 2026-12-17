@@ -1,0 +1,54 @@
+{
+  "provenance": "authored_override ADR 0661 graph DK66, camera settings WORKING_VALUE",
+  "cameras": [
+    {
+      "pitch_deg": -5,
+      "heading_deg": 109,
+      "pos_en": [
+        -1000,
+        401.2
+      ],
+      "eye_m": 2.6,
+      "note": "DK66 QA",
+      "id": "look_dk66_west",
+      "fov_deg": 62
+    },
+    {
+      "pitch_deg": -5,
+      "heading_deg": 289,
+      "pos_en": [
+        1000,
+        -282.4
+      ],
+      "eye_m": 2.6,
+      "note": "DK66 QA",
+      "id": "look_dk66_east",
+      "fov_deg": 62
+    },
+    {
+      "pitch_deg": -5,
+      "heading_deg": 109,
+      "pos_en": [
+        -936,
+        379
+      ],
+      "eye_m": 2.6,
+      "note": "DK66 QA",
+      "id": "look_dk66_turn",
+      "fov_deg": 62
+    },
+    {
+      "pitch_deg": -5,
+      "heading_deg": 109,
+      "pos_en": [
+        158,
+        6
+      ],
+      "eye_m": 2.6,
+      "note": "DK66 QA",
+      "id": "look_dk66_access",
+      "fov_deg": 62
+    }
+  ],
+  "schema": "truck-sim-pl/place-cameras/1"
+}
