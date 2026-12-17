@@ -8281,3 +8281,4 @@ B-3402 | 77/77 GIS PASS, kopie SHA256 zgodne, WYNIKI.md i logi w artifacts/codex
 Dalej dla lidera po integracji fali w slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
  tile-podlaskie-087-079-s25 WIP 1 — 381 w coverage, brak cache prep5 (CheckOnly exit 1), derived nadal junction. SHA OSM zgodne. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-087-079-s25/audit.py
 tile-podlaskie-087-079-s25 WIP 2 — OSM DK66 973,54 m W–S, dwa włączenia. Dalej: pwsh artifacts/tile-podlaskie-087-079-s25/recover.ps1
+tile-podlaskie-087-079-s25 WIP 3 — 77 testów OK, 4 SHA NMT zgodne. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-087-079 -CacheRoot artifacts/tile-podlaskie-087-079-s25/cache -CheckOnly
