@@ -8162,3 +8162,4 @@ B-2305 | Budżety 77/77, raport i logi w artifacts/codex-g47-b2305-s25 oraz kopi
 Dalej (lider, odbiór fali po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 G50 — przygotowano S45. Dalej: Get-Content docs/owner/BACKLOG-S45.md
 G50 — 15 kart, 60 rozłącznych ścieżek, 16 zleceń przygotowanych. Dalej: Get-Content ../../../artifacts/codex-game-triage50-s25/kolejka.txt
+G50 — kolejka potwierdzona 16/16. Dalej: Get-Content ../../../artifacts/codex-game-triage50-s25/WYNIKI.md
