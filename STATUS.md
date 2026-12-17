@@ -8151,3 +8151,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-2115 — 77/77 pytest, 29/29 SDK, raport WYNIKI.md. Unity UNVERIFIED (D107).
 Następnie (lider): dotnet run --project artifacts/codex-g45-b2115-s25/proba
+
+G49 · main e4b1c5abfc, wolne B-2501–2515. Propozycja S44, 15 modeli transportu kruszywa. Odbiór g45–47 w toku.
+Następnie sprawdź zakres poleceniem Get-Content docs/owner/BACKLOG-S44.md
