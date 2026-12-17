@@ -1,0 +1,7 @@
+WORKING_VALUE: declared bucketKg minKg maxKg freeKg | CargoFit
+null 100 150 400 300 | Unknown
+None 100 150 400 300 | Incompatible
+LooseBulk 100 150 400 300 | Compatible
+LooseBulk 100 201 299 400 | Compatible
+LooseBulk 0 150 400 300 | Compatible
+LooseBulk 100 300 300 300 | Compatible
