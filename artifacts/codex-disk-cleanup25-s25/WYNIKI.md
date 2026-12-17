@@ -48,3 +48,23 @@ Rozmiary logiczne bez punktów ponownej analizy. Skan podczas równoległych pra
 .claude\worktrees\win-build\game\Library|18830890837
 E:\kamion-wt\build12-s25\game\Library|48942055242
 ~~~
+
+## Usunięte przez to zlecenie z C
+
+rmwt.ps1, exit=0, czysty status Git i merge-base --is-ancestor względem main. Zachowano gałęzie. Razem 13 katalogów, 75176659842 B logicznie.
+
+~~~
+codex-g45-b2113-s25 5782826880
+codex-g45-b2112-s25 5782816858
+codex-g45-b2111-s25 5782825411
+codex-g45-b2110-s25 5782817385
+codex-g45-b2109-s25 5782826672
+codex-g45-b2108-s25 5782812122
+codex-g45-b2107-s25 5782817314
+codex-g45-b2106-s25 5782818412
+codex-g45-b2105-s25 5782828744
+codex-g45-b2104-s25 5782823333
+codex-g45-b2103-s25 5782819024
+codex-g45-b2102-s25 5782808107
+codex-g45-b2101-s25 5782819580
+~~~
