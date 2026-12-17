@@ -8192,3 +8192,5 @@ B-2902 | 44 asercje .NET i 77 testów GIS PASS. Raport i logi w artifacts/codex-
 Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 tile-podlaskie-090-058-s25 — Karta 269 obecna, derived współdzielony. Dalej pwsh scripts/stage-podlasie.ps1 -Region podlaskie-090-058 -CacheRoot $cache -CheckOnly
+
+tile-podlaskie-090-058-s25 — SHA 12 wejść OK, staging prywatny E. Dalej wgpy.cmd tools/worldgen/build_region.py --region podlaskie-090-058 --offline-index
