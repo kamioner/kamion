@@ -79,7 +79,7 @@ namespace Game.Gameplay
                     previous.Add(bike.Level, level = new List<Bike>());
 
                 // Until the first hit, nonempty intervals are disjoint and ordered
-                // by mount, so their ends are increasing. Find the first end > start.
+                // by start, so their ends are increasing. Find the first end > start.
                 int low = 0, high = level.Count;
                 while (low < high)
                 {
@@ -95,7 +95,8 @@ namespace Game.Gameplay
                     collisions.Add(new Collision(first, bike, length));
                     resolved.Add(bike.Level);
                 }
-                else level.Add(bike);
+                // At a shared mount the left-only bar may follow the right-only bar by ID.
+                else level.Insert(low, bike);
             }
 
             return (collisions.Count == 0 ? Outcome.NoOverlap : Outcome.Overlap, collisions);
