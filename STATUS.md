@@ -8342,3 +8342,6 @@ Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pa
 
 B-3708 · Model LinenDockSlot, kontrola CargoFit, walidacja i wybór rampy. Przed zmianą brak modelu i testów.
 Następny krok po dodaniu przypadków: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g61-b3708-s25\proba
+
+B-3708 · Game.Tests.B3708Tests, 10 przypadków EditMode dla odbioru fali.
+Następny krok: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g61-b3708-s25\proba
