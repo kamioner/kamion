@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0696, kamery WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dk8-north",
+      "pos_en": [
+        268.966,
+        992.211
+      ],
+      "heading_deg": 335.27,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK8 north"
+    },
+    {
+      "id": "dk8-east",
+      "pos_en": [
+        1012.913,
+        -633.268
+      ],
+      "heading_deg": 161.53,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK8 east"
+    },
+    {
+      "id": "dk8-junction",
+      "pos_en": [
+        422.904,
+        661.848
+      ],
+      "heading_deg": 155.23,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK8 junction"
+    },
+    {
+      "id": "dk8-south",
+      "pos_en": [
+        1022.547,
+        -1011.693
+      ],
+      "heading_deg": 195.4,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK8 south"
+    }
+  ]
+}

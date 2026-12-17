@@ -8229,3 +8229,5 @@ tile-podlaskie-096-131-s25 — 12 SHA OK, prywatny staging z WFS i manifestów, 
 tile-podlaskie-096-131-s25 — ingest exit 1 zgodnie z ochroną indeksu offline. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/build_region.py --region podlaskie-096-131 --offline-index
 
 tile-podlaskie-096-131-s25 — build_region offline OK. Dalej: Get-Content Data/Regions/podlaskie-096-131/roads.graph.json -First 12
+
+tile-podlaskie-096-131-s25 — DK8 N-E i kamery, odrębny E-S. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-131-s25
