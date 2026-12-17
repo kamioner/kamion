@@ -8166,3 +8166,6 @@ Dalej: New-Item -ItemType Directory -Force artifacts/codex-g50-b2607-s25/proba
 
 B-2607 — 3 testy EditMode przygotowane. Próba .NET 45/45, Unity UNVERIFIED.
 Dalej: Get-Content artifacts/codex-g50-b2607-s25/proba.log
+
+B-2607 — GIS 77/77, raport artifacts/codex-g50-b2607-s25/WYNIKI.md. Odbiór Unity wg D107.
+Powtórzenie offline: dotnet run --project artifacts/codex-g50-b2607-s25/proba
