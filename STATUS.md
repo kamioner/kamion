@@ -8345,3 +8345,6 @@ Następny krok po dodaniu przypadków: dotnet run --project C:\Users\matma\Docum
 
 B-3708 · Game.Tests.B3708Tests, 10 przypadków EditMode dla odbioru fali.
 Następny krok: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g61-b3708-s25\proba
+
+B-3708 · Offline 48/48, GIS 77/77. Dowody artifacts/codex-g61-b3708-s25/WYNIKI.md. Unity UNVERIFIED (D107).
+Następny krok lidera po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.B3708Tests'
