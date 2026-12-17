@@ -8168,3 +8168,7 @@ Następnie przygotować próbę i testy, uruchomić `dotnet run --project artifa
 ### B-2612 — próba
 .NET SDK 10.0.404, 18 PASS. Przygotowano 4 testy EditMode, Unity UNVERIFIED (D107).
 Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+### B-2612 — odbiór offline
+77/77 GIS, 18/18 .NET, raport i logi w artifacts/codex-g50-b2612-s25. Kopie źródeł zgodne SHA-256.
+Lider po integracji i zajęciu slotu heavy (D107) — `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
