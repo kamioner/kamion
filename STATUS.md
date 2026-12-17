@@ -8333,3 +8333,6 @@ Następny krok: Get-Content artifacts/tile-podlaskie-062-094-s25/files.log
 
 tile-podlaskie-062-094-s25 — 12 SHA zgodnych, staging prywatny z odtworzonego cache WFS
 Następny krok: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-062-094
+
+tile-podlaskie-062-094-s25 — ingest exit 1, accepted offline index, pin NMT 2025 zachowany
+Następny krok: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-062-094 --offline-index
