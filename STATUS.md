@@ -8336,3 +8336,6 @@ Następny krok: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd
 
 tile-podlaskie-062-094-s25 — ingest exit 1, accepted offline index, pin NMT 2025 zachowany
 Następny krok: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-062-094 --offline-index
+
+tile-podlaskie-062-094-s25 — build_region 90,62 s, 17 węzłów, 11 krawędzi, 160 budynków
+Następny krok: Get-Content Data/Regions/podlaskie-062-094/roads.graph.json
