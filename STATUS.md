@@ -8288,3 +8288,4 @@ tile-podlaskie-073-100-s25 | 12 SHA OK, prywatny staging. Dalej cmd /c C:\Users\
 tile-podlaskie-073-100-s25 | ingest exit 1 zgodnie z ingest.py L56, indeks offline. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-073-100 --offline-index
 tile-podlaskie-073-100-s25 | build_region offline OK. Dalej Get-Content Data/Regions/podlaskie-073-100/roads.graph.json
 tile-podlaskie-073-100-s25 | DK64 N-E i E-N oraz QA. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-073-100-s25
+tile-podlaskie-073-100-s25 | build_world i export 379 punktów. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-073-100
