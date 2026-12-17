@@ -1,0 +1,9 @@
+WORKING_VALUE gross Z/K@100=20000 kg, limit 10 s
+selection LooseBulk Z/K@95=8000,Z/k@99=9000,z/K@98=9000,Z/K@92=8100,Z/K@100=9000,Z/K@101=9000 => Compatible
+foreign LooseBulk Z/X@99=9000 => Compatible
+boundary LooseBulk Z/K@90=8500 => Compatible
+expired LooseBulk Z/K@89=8500 => Compatible
+tie LooseBulk Z/K@99=8000,Z/K@99=8100 => Compatible
+negative LooseBulk Z/K@98=8000,Z/K@99=20001 => Compatible
+unknown null Z/K@95=8000 => Unknown
+none None Z/K@95=8000 => Incompatible
