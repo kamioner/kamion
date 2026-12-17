@@ -8334,3 +8334,6 @@ Następnie: git diff --check
 
 B-3912 · Model przyjmuje pięć wartości w gramach i deklarację kursu. Sprawdza oba dodawania i domknięty przedział.
 Następnie: Get-Content game/Assets/_Project/Gameplay/PotatoGradeSplit.cs
+
+B-3912 · Game.Tests.B3912Tests zawiera 19 przypadków, po 2 asercje. Unity UNVERIFIED.
+Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g63-b3912-s25/proba
