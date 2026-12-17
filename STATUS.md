@@ -8241,3 +8241,5 @@ Brak modelu i testów. CargoFit zwraca trzy werdykty, bramka Pallets przed walid
 Następnie: git diff --check
 Model Select wybiera po indeksie i ordinal ID, waliduje całą kolekcję. Dostępność z danych bieżących.
 Następnie: Get-Content game/Assets/_Project/Gameplay/LibraryEditionSwap.cs.meta
+Dodano 11 przypadków NUnit B3304Tests i sprawdzono GUID.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/LibraryEditionSwap.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g57-b3304-s25/proba
