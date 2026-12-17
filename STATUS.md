@@ -8336,3 +8336,4 @@ tile-podlaskie-062-098-s25 | Karta 462, pin 2025. CheckOnly exit 1, brak cache p
 0848 | QA S61 s 1638–1648 kolizje, s61.json. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-062-098-s25 dla kontroli W→S i drogi lokalnej N→S.
 0848 | S61 W→S też kolizje, lokalna N→S 2488 m czysta. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-062-098-s25 dla regeneracji z trasą lokalną.
 0848 | Regeneracja 853,30 s, 64+64 GLB, QA lokalna 0, 75 passed 2 skipped. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-062-098-s25 dla pytest -rs i audytu PBF.
+0848 | ADR i audyt OSM, lokalna OK, S61 zablokowana. Po udostępnieniu produktów przez lidera cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-062-098,podlaskie-063-098 --json seam-E.json --md seam-E.md
