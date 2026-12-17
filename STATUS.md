@@ -8206,3 +8206,7 @@ Następnie C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tool
 ## tile-podlaskie-097-127-s25 — DK8 S-N i kamery
 Następnie C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-097-127 --context --refresh-restrictions
 
+
+## tile-podlaskie-097-127-s25 — world i eksport DK8
+Następnie C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-097-127
+
