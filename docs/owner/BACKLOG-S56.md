@@ -63,4 +63,3 @@ Z terminów odbioru, czasu powrotu do bazy i rozładunku wyznacz pierwszą dost�
 ## B-3715 · Rozliczenie usługi (LinenServiceQuote)
 
 Wyceń przyjęte sztuki według cennika rodzaju w groszach, dodając opłatę za postój raz na obsłużony postój z dodatnim przyjęciem. Pokaż rozbicie i sumę bez księgowania. Wstrzymane sztuki pomiń, brak stawki dla przyjętych blokuje wycenę.
-

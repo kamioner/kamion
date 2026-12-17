@@ -8298,3 +8298,4 @@ ADR 0812. Audyt OSM zakończony, brak 11 wejść. Po przywróceniu prep5: pwsh s
 Zarezerwowano B-3701–3715 i opisano modele pralni. Dalej sprawdź komplet pozycji poleceniem rg '^## B-' docs/owner/BACKLOG-S56.md.
 Przygotowano karty i task.md. Dalej sprawdź ścieżki przed zleceniem — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-game-triage61-s25/sciezki.txt' | Group-Object | Where-Object Count -gt 1
 Zlecono 15 kart, potwierdzono pojedyncze wpisy i 60 rozłącznych ścieżek. Lider po wykonaniu sprawdzi wyniki — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts/codex-g61-b37*-s25/cli.status'
+Usunięto pusty wiersz na końcu S56. Kontrola — git diff --check a7e8a8be90 HEAD
