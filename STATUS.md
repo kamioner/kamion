@@ -8274,3 +8274,6 @@ Następnie `Get-Content game/Assets/_Project/Gameplay/GritShiftStock.cs` i testy
 
 B-3415 — dodano 6 przypadków Game.Tests.B3415Tests. Unity UNVERIFIED (D107).
 Następnie `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g58-b3415-s25\proba` po przygotowaniu kopii.
+
+B-3415 — .NET 32/32, GIS 77/77. Raport artifacts/codex-g58-b3415-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie lider w odbiorze D107 po zajęciu slotu: `pwsh scripts/test.ps1 -Platform EditMode`.
