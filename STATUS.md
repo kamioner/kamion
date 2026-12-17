@@ -8228,3 +8228,6 @@ pwsh artifacts/codex-podlasie-produkty13-s25/archive.ps1
 
 Runda 13. Na F zweryfikowano 19 paczek i junctionów, 1950 GLB świata, 15 tras. Następny krok
 pwsh artifacts/codex-podlasie-produkty13-s25/check.ps1
+
+Runda 13. Uzupełniono wejścia cache/Data i zweryfikowano manifesty. Następny krok
+pwsh artifacts/codex-podlasie-produkty13-s25/check.ps1
