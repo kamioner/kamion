@@ -8161,3 +8161,5 @@ D107 Win64 przed-overcast exit 0, dowody artifacts/codex-odbior-g45-g47-s25/prze
 Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-odbior-g45-g47-s25/artifacts/codex-odbior-g45-g47-s25/truck.log -Tail 10
 D107 Win64 truck exit 0, dowody artifacts/codex-odbior-g45-g47-s25/truck.log
 Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-odbior-g45-g47-s25/artifacts/codex-odbior-g45-g47-s25/EditMode.log -Tail 10
+D107 Win64 EditMode exit 0, dowody artifacts/codex-odbior-g45-g47-s25/EditMode.log
+Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-odbior-g45-g47-s25/artifacts/codex-odbior-g45-g47-s25/PlayMode.log -Tail 10
