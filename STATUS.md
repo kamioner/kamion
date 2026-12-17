@@ -8213,3 +8213,6 @@ Następnie: Get-Content Data/Regions/podlaskie-063-096/region.yaml
 
 tile-podlaskie-063-096-s25 Punkty kontrolne S61 N do S na węzłach brzegowych
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-063-096-s25
+
+tile-podlaskie-063-096-s25 check-route OK 9 węzłów N-S
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-063-096-s25
