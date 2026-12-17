@@ -8164,3 +8164,7 @@ Dalej (lider, odbiór fali po zajęciu slotu): pwsh scripts/test.ps1 -Platform E
 ### B-2612 — model
 DairyRecall.Trace sprawdza CargoFit, unikalność i wydania dla całego manifestu. Wynik ordinal, osobny BatchNotFound.
 Następnie przygotować próbę i testy, uruchomić `dotnet run --project artifacts/codex-g50-b2612-s25/proba`.
+
+### B-2612 — próba
+.NET SDK 10.0.404, 18 PASS. Przygotowano 4 testy EditMode, Unity UNVERIFIED (D107).
+Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
