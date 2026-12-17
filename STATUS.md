@@ -8345,3 +8345,6 @@ Następnie: git diff --check -- game/Assets/_Project/Gameplay/LinenBundleMix.cs
 
 B-3704 · Model z walidacją, ograniczeniami zapasu i rozstrzyganiem remisów ordinal.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/LinenBundleMix.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g61-b3704-s25\proba
+
+B-3704 · 8 przypadków NUnit przygotowanych do odbioru Unity. Kopie modelu i CargoFit w proba.
+Następnie: dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g61-b3704-s25\proba/proba.csproj
