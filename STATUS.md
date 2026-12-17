@@ -8284,3 +8284,5 @@ B-3602 · Sprawdzono D102–107, S55 i CargoFit. Trzy werdykty, obliczenia tylko
 Dalej: git diff --check
 B-3602 · Model w metrach, walidacja całej listy, zatrzymanie bez pobrania brakującego odcinka.
 Dalej: dotnet new console --no-restore -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g60-b3602-s25\proba
+B-3602 · 9 metod EditMode, 62 asercje offline OK (.NET 10), Unity UNVERIFIED.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
