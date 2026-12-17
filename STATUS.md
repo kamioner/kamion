@@ -8246,3 +8246,6 @@ Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-
 ### tile-podlaskie-063-106-s25 — kontrola wejść
 Karta 327, ADR 0713. CheckOnly exit 1, brak wskazanego cache prep5. Nie odpięto derived, generated nie istnieje.
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+### tile-podlaskie-063-106-s25 — WFS 4 NMT i 3 ORTO, staging 11/11 SHA, prywatne derived
+Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-063-106 --offline-index
