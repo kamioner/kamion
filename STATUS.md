@@ -8333,3 +8333,6 @@ Następny krok — Get-Content game/Assets/_Project/Gameplay/PotatoReturnSweep.c
 
 B-3915. Dodano 6 przypadków NUnit EditMode i drugie meta.
 Następny krok — dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g63-b3915-s25/proba
+
+B-3915. Offline 29/29 asercji, 77/77 GIS, GUID unikalne. Unity UNVERIFIED do zbiorczego XML D107.
+Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g63-b3915-s25/WYNIKI.md -Encoding utf8
