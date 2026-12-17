@@ -8254,3 +8254,5 @@ ingest exit 1, zaakceptowany indeks offline, OSM cached. Junction derived odłą
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-086-142 --offline-index
 build_region exit 0, 91 węzłów, 82 krawędzie, 147 budynków, Z 163,02 m.
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' artifacts/tile-podlaskie-086-142-s25/osm.py
+OSM DK8 1018,982 m E–N, zapisano końce i punkty QA.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-086-142-s25
