@@ -8291,3 +8291,4 @@ ADR 0787 — 77 testów OK, BDOT 226 centroidów, 232 obrysy. Brak cache prep5. 
 17.12 produkty15 — 25 scalonych kafli exit=0 zarezerwowanych przez produkty16. Cache SSD tylko chronione. Następnie uv run --no-project python artifacts/codex-podlasie-produkty15-s25/audit.py
 17.12 produkty15 — kopie mine.csv na F zweryfikowane, 6 światów, 071-083 bez świata. Następnie pwsh scripts/cli-jobs/rmwt.ps1 -Names tile-podlaskie-071-100-s25 -DryRun
 17.12 produkty15 — usunięto 7 worktree, 77 testów OK. Następnie uv run --no-project python artifacts/codex-podlasie-produkty15-s25/copy.py second.csv
+17.12 produkty15 — 13 worktree usuniętych, SHA OK, 087-079 trasa odtworzona. Następnie uv run --no-project python artifacts/codex-podlasie-produkty15-s25/audit.py

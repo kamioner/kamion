@@ -37,3 +37,9 @@ Przy odbiorze na SSD zaplanuj miejsce także na odtworzenie cache Unity. W rundz
 Wybierz kafel z removed.csv w artifacts/codex-podlasie-produkty12-s25. Otwórz manifest.json przez junction artifacts/produkty-podlasie/<kafel> i porównaj commit z kolumną sha. Po sprawdzeniu sum plików odtwórz w izolowanej kopii projektu Data/raw/derived/<kafel> i Data/Regions/<kafel>/generated z tych samych ścieżek paczki. Skorzystaj z evidence/<kafel>_route.bytes. Katalogi gugik i osm zawierają wejścia stagingu. Nie kopiuj ich do wspólnego Data/raw. Dla 088-058 kopia trasy pochodzi z zasobów Nav. Przed aktywacją wykonaj kontrole z punktów 4 i 5.
 
 Pomiń 092-135 (tylko raport autora) i 107-070 (teren bez świata i trasy). Dla 107-070 przed wznowieniem przeczytaj ADR 0673 i zweryfikuj ograniczenie nacisku osi na DK66.
+ 
+## Odbiór produktów z rundy produkty15
+
+Po wskazaniu rewizji z mine.csv lub second.csv uruchom z worktree `uv run --no-project python artifacts/codex-podlasie-produkty15-s25/audit.py`. W audit.csv wymagaj OK dla wybranego kafla. Kontrola odczytuje manifest przez junction na C i sprawdza pliki na F. W dziesięciu paczkach z 130 GLB świata dodatkowy model leży poza katalogiem world. Do izolowanego projektu odbiorowego przenieś Data/raw/derived/<id> i Data/Regions/<id>/generated według world_manifest.json. Nie importuj cache.
+
+Z routes wybierz dokładnie <id>_route.bytes. Dla 082-082 pomiń final.bytes, dla 086-080 użyj trasy z derived. Dla 087-079 przed aktywacją sprawdź odtworzony KRTG w playerze i szwy DK66. Dwa eksporty z bbf3b2b58b dały ten sam skrót, zgodność z oryginałem UNVERIFIED. Pomiń 071-083, 094-067 i 096-069 do czasu uzupełnienia wejść i budowy świata.

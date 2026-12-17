@@ -43,7 +43,7 @@ def check(tile, sha):
 with (here / 'audit.csv').open('w', newline='') as out:
     writer = csv.writer(out)
     writer.writerow(['tile','bytes','glb','routes','sha256'])
-    for row in csv.DictReader((here / 'list.csv').read_text().splitlines()):
+    for row in [r for part in ('mine.csv', 'second.csv') for r in csv.DictReader((here / part).read_text().splitlines())]:
         tile = row['k']
         try:
             result = check(tile, row['sha'])
@@ -52,3 +52,4 @@ with (here / 'audit.csv').open('w', newline='') as out:
         writer.writerow([tile,*result])
         out.flush()
         print(tile,*result,flush=True)
+
