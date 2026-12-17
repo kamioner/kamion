@@ -8213,3 +8213,6 @@ Następnie: pwsh artifacts/codex-odbior-g51-g53-s25/run-qa.ps1 truck
 
 D107 truck • Win64 b83fd03f44c9ad37594e4d3a6d9a6a940ec18d43 exit 0 • artifacts/codex-odbior-g51-g53-s25/truck.log
 Następnie: pwsh artifacts/codex-odbior-g51-g53-s25/run-qa.ps1 EditMode
+
+D107 EditMode • Win64 326474e5e617daeb2fe2c72e77e4b23e88daa0ac exit 0 • artifacts/codex-odbior-g51-g53-s25/EditMode.log
+Następnie: pwsh artifacts/codex-odbior-g51-g53-s25/run-qa.ps1 PlayMode
