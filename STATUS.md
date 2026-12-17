@@ -8267,3 +8267,5 @@ Karta 363 obecna, prep5 CheckOnly exit 1, brak katalogu cache. Nie odłączono d
 Następnie: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 12/12 SHA zgodnych, CheckOnly i DetachDerived exit 0 z fizycznego E:, prywatne wejścia, derived i generated nie istnieją po odłączeniu.
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-098-142 --offline-index
+build_region offline exit 0 w 82,02 s. Graf 47/45, budynki 198.
+Następnie: Get-Content Data/Regions/podlaskie-098-142/roads.graph.json | ConvertFrom-Json
