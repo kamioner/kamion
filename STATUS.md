@@ -8260,3 +8260,6 @@ Dalej `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-062-108 -
 
 ## 0716 Świat wygenerowany w izolacji
 Dalej `wgpy.cmd scripts/export-route.py --region podlaskie-062-108`
+
+## 0716 Eksport DK63 1180 punktów
+Dalej `wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-062-108`
