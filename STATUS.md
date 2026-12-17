@@ -8294,3 +8294,5 @@ Karta 427, ADR 0813, rejestr obecny. CheckOnly exit 1, brak cache prep5. Junctio
 Następnie: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 WFS 8/8, prywatny cache z manifestów 12/12 SHA. Staging na D: po przeniesieniu worktree.
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-107-067 --offline-index
+build_region offline 126 s, 3 węzły, 2 krawędzie, 0 budynków, Z 180.52.
+Następnie: Get-Content Data/Regions/podlaskie-107-067/roads.graph.json
