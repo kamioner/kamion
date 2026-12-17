@@ -8297,3 +8297,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 tile-podlaskie-071-084-s25 | build_region offline OK, 17 węzłów i 17 krawędzi, 289 budynków, Z 132.67
 Następnie: Get-Content Data/Regions/podlaskie-071-084/roads.graph.json
+
+tile-podlaskie-071-084-s25 | DK63 obie trasy OK, 11 punktów QA, 17 kamer
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-071-084-s25
