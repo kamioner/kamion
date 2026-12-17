@@ -8306,3 +8306,5 @@ tile-podlaskie-070-119-s25 — build_region 97 węzłów 104 krawędzie 116 budy
 tile-podlaskie-070-119-s25 — S61 check-route S 9 i N 10 węzłów, kamery QA. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-070-119 --context --refresh-restrictions
 
 tile-podlaskie-070-119-s25 — Świat i eksport S61 N, KRTG w dowodach. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-070-119 --out C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-070-119-s25/route_obstacles.json
+
+tile-podlaskie-070-119-s25 — ADR 0831, kontrola grafu, orto i kolizji, odbiór łączony oczekuje. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-070-119,podlaskie-070-120 --json C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-070-119-s25/N.json --md C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-070-119-s25/N.md
