@@ -8220,3 +8220,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 0689 · build_world kod 0 w 586,96 s, export 735 punktów, KRTG w dowodach poza Git, heavy zwolniony.
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-092-134 --out 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-092-134-s25/route_obstacles.json'
+
+0689 · testy 75 OK, 2 pominięte. Oba kierunki grafu OK, N→E bez kolizji. Odbiór playera i sąsiadów oczekuje.
+Po integracji grafów: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/seams.py --tiles 'podlaskie-092-135,podlaskie-092-134,podlaskie-093-134' --json 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-092-134-s25/seams.json' --md 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-092-134-s25/seams.md'
