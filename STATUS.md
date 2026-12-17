@@ -8330,3 +8330,6 @@ Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/art
 
 B-3915. Model odbioru w kolejności trasy, walidacja i bramka CargoFit.
 Następny krok — Get-Content game/Assets/_Project/Gameplay/PotatoReturnSweep.cs
+
+B-3915. Dodano 6 przypadków NUnit EditMode i drugie meta.
+Następny krok — dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g63-b3915-s25/proba
