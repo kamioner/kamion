@@ -8097,3 +8097,5 @@ Następny krok: git log main --oneline --grep='merge: codex-g38-'
 
 G41 · S36 B-1701–1715, chłodnia na CargoFit. Odbiór g36–38 bez raportu.
 Dalej: git diff HEAD~1 -- docs/owner/BACKLOG-S36.md
+G41 · 15 kart, 60 unikalnych ścieżek, 16 task.md sprawdzonych. Porównano z 717 kartami.
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-game-triage41-s25/kolejka.txt'
