@@ -8338,3 +8338,5 @@ build_region exit 0, 108/107, 232 budynki, Z 150,84, NMT bez luk. DK16 W–E.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-087-136-s25
 Build świata 807 s. Kontrola E–W i W–E 14 węzłów, eksport 2110 m. KRTG w dowodach poza game.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-087-136-s25
+QA 75 passed, 2 skipped. Zero kolizji, brak podłoża w pierwszej próbce W. Prywatne generated w artifacts/tile-podlaskie-087-136-s25, bez importu. Odbiór po integracji sąsiada.
+Następnie po udostępnieniu grafów: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-087-136,podlaskie-088-136 --json artifacts/tile-podlaskie-087-136-s25/east.json --md artifacts/tile-podlaskie-087-136-s25/east.md
