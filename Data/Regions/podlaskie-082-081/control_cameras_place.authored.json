@@ -1,0 +1,66 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0777, roads.graph.json, camera settings WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dk66_e_0777",
+      "pos_en": [
+        541.784,
+        953.285
+      ],
+      "heading_deg": 152.12,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK66 ku wschodniej granicy"
+    },
+    {
+      "id": "dk66_n_0777",
+      "pos_en": [
+        953.29,
+        528.793
+      ],
+      "heading_deg": 300.44,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK66 ku p\u00f3\u0142nocnej granicy"
+    },
+    {
+      "id": "local_w_0777",
+      "pos_en": [
+        -995.624,
+        461.897
+      ],
+      "heading_deg": 190.18,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Skrzy\u017cowanie przy zachodnim szwie"
+    },
+    {
+      "id": "local_e_0777",
+      "pos_en": [
+        754.805,
+        -272.286
+      ],
+      "heading_deg": 268.49,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Dojazd od wschodu do zabudowy"
+    },
+    {
+      "id": "local_s_0777",
+      "pos_en": [
+        589.39,
+        -285.205
+      ],
+      "heading_deg": 80.26,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Dojazd od po\u0142udnia"
+    }
+  ]
+}
