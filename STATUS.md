@@ -8151,3 +8151,7 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-2115 — 77/77 pytest, 29/29 SDK, raport WYNIKI.md. Unity UNVERIFIED (D107).
 Następnie (lider): dotnet run --project artifacts/codex-g45-b2115-s25/proba
+
+### B-2415 · codex-g48-b2415-s25
+Model RailRoadDelta po kontroli CargoFit sumuje dowóz, puste przejazdy i dostawę w checked. BACKLOG-S43.md niedostępny.
+Następnie `dotnet new console -o artifacts/codex-g48-b2415-s25/proba --no-restore`.
