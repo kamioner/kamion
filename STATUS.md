@@ -8295,3 +8295,7 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 ## tile-podlaskie-097-129-s25
 Offline region 38 węzłów, 32 krawędzie, 290 budynków.
 Następnie: Get-Content Data/Regions/podlaskie-097-129/roads.graph.json
+
+## tile-podlaskie-097-129-s25
+DK8 S-W check-route OK, 14 punktów szwów.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-097-129-s25
