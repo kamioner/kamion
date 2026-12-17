@@ -8290,3 +8290,4 @@ Staging 12/12 SHA OK, prywatny derived, generated brak. Indeks offline prep5. Da
 Build offline OK po adapterze pustego landuse (dowody empty_layer.py). 14/12/38. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-071-100 --check-route (slot heavy)
 DK64 W-E OK (4 węzły), 15 kamer i 3 włączenia. Dalej po slocie: wgpy.cmd artifacts/tile-podlaskie-071-100-s25/empty_layer.py tools/worldgen/roads/build_world.py --region podlaskie-071-100 --context --refresh-restrictions
 E-W OK. World exit 0, export 1052 pkt. Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Testy 75 OK, 2 pominięte. ADR 0790 i GIS gotowe. Dalej po uzgodnieniu importu i kontroli PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-071-100-s25
