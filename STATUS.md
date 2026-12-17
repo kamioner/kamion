@@ -8210,3 +8210,6 @@ Powtórzenie offline: dotnet run --project artifacts/codex-g54-b3002-s25/proba
 Karta 299, ADR 0685. CheckOnly exit 1, brak cache prep5. Derived nadal współdzielony, bez zapisu. SHA-256 OSM zgodne.
 Następny krok — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 Testy budżetowe 77/77, 131,11 s. Następny krok — Get-Content Data/SourceManifests/podlaskie-067-093.gugik-availability.json
+
+podlaskie-067-093 — 16 zgodnych SHA, prywatny staging
+Następny krok — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-067-093
