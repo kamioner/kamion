@@ -8133,3 +8133,12 @@ Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s2
 
 G43 · zweryfikowano task.md i dopisano 15 kart oraz triage44 do kolejki. Odbiór g39–41 UNVERIFIED, bez powtórnego zlecenia.
 Następnie: Get-ChildItem C:/Users/matma/Documents/Claude/kamion/artifacts/codex-odbior-g39-g41-s25
+
+B-2101 — DockTransferLink, 3 stany przydziału, bramka CargoFit. BACKLOG-S40 brak w gałęzi.
+Następnie: Get-Content game/Assets/_Project/Gameplay/DockTransferLink.cs
+
+B-2101 — 3 przypadki EditMode i próba SDK poza Assets. Log w artifacts/codex-g45-b2101-s25/dotnet.log.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-2101 — 28/28 asercji SDK, 77/77 pytest. Raport i próba skopiowane. Unity UNVERIFIED do odbioru D107.
+Następnie (lider): dotnet run --project artifacts/codex-g45-b2101-s25/proba
