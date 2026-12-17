@@ -8330,3 +8330,6 @@ Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/art
 
 ## tile-podlaskie-090-137-s25 — Rejestr OK, brak cache prep5. Odtworzenie z manifestów.
 Dalej pwsh scripts/stage-podlasie.ps1 -Region podlaskie-090-137 -CacheRoot C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-090-137-s25/artifacts/tile-podlaskie-090-137-s25/cache -CheckOnly
+
+## tile-podlaskie-090-137-s25 — Prywatny staging, 12 SHA OK
+Dalej C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-090-137
