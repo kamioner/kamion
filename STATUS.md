@@ -8145,3 +8145,6 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2101-s25/proba
 
 B-2209 — D102–107 sprawdzone, CargoFit zgodny z d3589a9100. BACKLOG-S41 brak na gałęzi.
 Następnie po dodaniu modelu uruchom `git diff --cached --check`.
+
+B-2209 — FerryFare.Quote sprawdza flagi, całą taryfę, progi w mm i arytmetykę groszy.
+Następnie po przygotowaniu próby `dotnet run --project artifacts/codex-g46-b2209-s25/proba`.
