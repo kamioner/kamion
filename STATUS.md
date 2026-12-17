@@ -8139,3 +8139,6 @@ Następnie: dotnet build artifacts/codex-g45-b2111-s25/proba -p:OutputType=Libra
 
 B-2111: kompilacja bez ostrzeżeń i błędów, 69 asercji .NET OK. 4 testy NUnit przygotowane.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-2111: GIS 77/77, kopie zgodne SHA-256, raport WYNIKI.md. Unity UNVERIFIED (D107).
+Lider po zajęciu slotu w odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
