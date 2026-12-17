@@ -8228,3 +8228,6 @@ Następnie: Get-Content artifacts/codex-odbior-g51-g53-s25/runs.txt
 
 D107 cztery budżety GIS exit 0 • artifacts/codex-odbior-g51-g53-s25/budget.txt
 Następnie Get-Content artifacts/codex-odbior-g51-g53-s25/runs.txt
+
+D107 codex-odbior-g51-g53-s25 • 45 PASS, 423/423, 27 UNVERIFIED. PlayMode exit 2 jak g48–50. Obejrzano 236 PNG.
+Następnie Get-Content artifacts/codex-odbior-g51-g53-s25/WYNIKI.md
