@@ -8270,3 +8270,6 @@ Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 
 podlaskie-100-144 • prywatny cache z manifestów prep5, 15/15 SHA, CheckOnly i DetachDerived exit 0. Odpięto derived.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-100-144 --offline-index
+
+podlaskie-100-144 • build_region offline exit 0, Z 132.28 m, brak luk, 1 krawędź DK16 hgv=delivery, maxaxleload=8, 0 budynków.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-100-144-s25
