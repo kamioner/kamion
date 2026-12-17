@@ -8273,3 +8273,6 @@ Następnie: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifac
 
 B-3412 | Model podziału kg, 6 stanów, bez sumowania pojemności. Kompilacja w build.log.
 Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g58-b3412-s25\proba
+
+B-3412 | 10 przypadków EditMode, odpowiednik offline 32/32, GUID unikalne.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
