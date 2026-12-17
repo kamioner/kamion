@@ -1,0 +1,17 @@
+WORKING_VALUE lane|request|declared|CargoFit|status|prefix|aside|missing
+ABCD|AD|Pallets|Compatible|Compatible|ABCD|BC|
+ABCD|A|Pallets|Compatible|Compatible|A||
+ABCD|D|Pallets|Compatible|Compatible|ABCD|ABC|
+ABCD|ZY|Pallets|Compatible|Compatible|||YZ
+ABCD||Pallets|Compatible|Compatible|||
+|A|Pallets|Compatible|Compatible|||A
+aABC|ZBBAx|Pallets|Compatible|Compatible|aAB|a|Zx
+AB|BZ|null|Unknown|Unknown|||
+AB|BZ|None|Incompatible|Incompatible|||
+AB|BZ|8|Unknown|Unknown|||
+ArgumentNullException lane
+ArgumentNullException requested
+ArgumentException lane
+ArgumentException lane
+ArgumentException requested
+PASS 55

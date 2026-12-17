@@ -8139,3 +8139,6 @@ Następnie: dotnet new console -o artifacts/codex-g45-b2112-s25/proba --no-resto
 
 B-2112 | Dodano 7 przypadków FIFO, bramkę i walidację NUnit. Kopie źródeł poza Assets.
 Następnie: dotnet run --project artifacts/codex-g45-b2112-s25/proba
+
+B-2112 | .NET 55/55, pytest 77/77. Raport artifacts/codex-g45-b2112-s25/WYNIKI.md. Unity UNVERIFIED D107.
+Następnie lider przy odbiorze: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
