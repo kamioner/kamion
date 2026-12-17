@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Gameplay>../../../game/Assets/_Project/Gameplay</Gameplay>
+  </PropertyGroup>
+  <Target Name="CopySources" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <Source Include="$(Gameplay)/CargoFit.cs;$(Gameplay)/ReceiptDecisionTrail.cs" Condition="Exists('$(Gameplay)/ReceiptDecisionTrail.cs')" />
+      <Source Include="$(Gameplay)/CargoFit.cs" Condition="!Exists('$(Gameplay)/ReceiptDecisionTrail.cs')" />
+    </ItemGroup>
+    <Copy SourceFiles="@(Source)" DestinationFolder="$(IntermediateOutputPath)" />
+    <ItemGroup>
+      <Compile Include="@(Source->'$(IntermediateOutputPath)%(Filename)%(Extension)')" />
+    </ItemGroup>
+  </Target>
+</Project>
