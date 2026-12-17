@@ -8113,3 +8113,5 @@ Zweryfikowano SHA-256 C i F dla 15 manifestów i ich plików. Dziewięć świat�
 Następny krok — Get-ChildItem F:\kamion-archiwum\produkty-podlasie -Directory
 15 junctionów do sprawdzonych paczek na F. Dodatkowe kopie na F w katalogu zadania.
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
+Kontrola końcowa 259 junctionów, 77 testów GIS zaliczonych. Raport i CSV w artifacts/codex-podlasie-produkty7-s25.
+Następny krok lidera — git diff main...codex-podlasie-produkty7-s25 -- docs/produkty-podlasie-s25.md STATUS.md
