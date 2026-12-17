@@ -8145,3 +8145,6 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2101-s25/proba
 
 B-2203: sprawdzono D102–107 i CargoFit z d3589a9100. Dodano FerryLane i metadane.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/FerryLane.cs artifacts/codex-g46-b2203-s25/proba/
+
+B-2203: 20/20 prób .NET PASS, dodano 4 testy NUnit bez uruchamiania Unity.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
