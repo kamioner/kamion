@@ -8222,3 +8222,7 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 ## tile-podlaskie-107-072-s25
 DK66 S-W i W-S check-route OK, maxaxleload 8 t. Obejrzano gis.png.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-107-072-s25
+
+## tile-podlaskie-107-072-s25
+World i export exit 0. 577 punktów, 1152 m. Slot zwolniony.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-107-072
