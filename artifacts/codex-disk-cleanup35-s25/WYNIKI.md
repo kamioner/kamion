@@ -7,3 +7,12 @@ Pierwszy odczyt obejmował 147 katalogów fizycznych, w tym 38 kandydatów po fi
 - C:\kamion-wt\codex-g60-b3612-s25 — 5854661839 Junction B
 - C:\kamion-wt\codex-g60-b3613-s25 — 5854661282 Junction B
 - C:\kamion-wt\codex-g60-b3614-s25 — 5854676277 Junction B
+## Cache i logi
+Po kontroli Git i wykluczeniu linków oraz .meta usunięto poniższe katalogi (bajty). W dozwolonych artifacts brak cli-try*.log > 50 MB. Cache uv jest poza repo w AppData, więc zostaje.
+- 7158 D:\kamion-wt\codex-podlasie-produkty14-s25\.pytest_cache
+- 432801 D:\kamion-wt\codex-podlasie-produkty14-s25\tests\gis\__pycache__
+- 28486 D:\kamion-wt\codex-podlasie-produkty14-s25\tools\worldgen\__pycache__
+- 18087 D:\kamion-wt\codex-podlasie-produkty14-s25\tools\worldgen\qa\__pycache__
+- 1100203 D:\kamion-wt\codex-podlasie-produkty14-s25\tools\worldgen\roads\__pycache__
+- 2691290 D:\kamion-wt\codex-podlasie-produkty14-s25\tools\worldgen\streetscape\__pycache__
+- 67324 D:\kamion-wt\codex-podlasie-produkty14-s25\tools\worldgen\terrain_mesh\__pycache__
