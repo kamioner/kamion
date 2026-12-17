@@ -8303,3 +8303,7 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 ## tile-podlaskie-097-131-s25
 Testy GIS rc=0, staging blokuje rezerwa 40 GiB na E.
 Dalej: Get-PSDrive E
+
+## tile-podlaskie-097-131-s25
+ADR 0800, kontrola rastrów, OSM i 8 obrysów. Staging zablokowany przed odpięciem junctionów. Po zapewnieniu miejsca:
+Set-Location E:/kamion-wt/tile-podlaskie-097-131-s25; pwsh scripts/stage-podlasie.ps1 -Region podlaskie-097-131 -CacheRoot E:/kamion-wt/tile-podlaskie-097-131-s25/artifacts/tile-podlaskie-097-131-s25/cache -DetachDerived
