@@ -8210,3 +8210,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 tile-podlaskie-063-096-s25 Region offline 107 węzłów 113 krawędzi 418 budynków
 Następnie: Get-Content Data/Regions/podlaskie-063-096/region.yaml
+
+tile-podlaskie-063-096-s25 Punkty kontrolne S61 N do S na węzłach brzegowych
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-063-096-s25
