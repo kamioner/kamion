@@ -8145,3 +8145,6 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2101-s25/proba
 
 B-2213. Sprawdzono D102–107 i CargoFit zgodny z d3589a9100. BACKLOG-S41 brak.
 Dalej po napisaniu modelu: git diff --cached --check
+
+B-2213. Model sprawdza okna portu i magazynu, przepełnienie i braki tras. Partial wskazuje najlepszy znany wariant.
+Dalej: dotnet run --project artifacts/codex-g46-b2213-s25/proba
