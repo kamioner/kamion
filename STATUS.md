@@ -8193,3 +8193,6 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 
 tile-podlaskie-097-128-s25 — Karta 267, prep5 CheckOnly OK, 15 plików
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-097-128 -CacheRoot $cache -DetachDerived
+
+tile-podlaskie-097-128-s25 — Prywatny staging E, 15 SHA256 OK
+Następnie: & $wg tools/worldgen/build_region.py --region podlaskie-097-128 --offline-index
