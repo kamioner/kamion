@@ -8157,3 +8157,6 @@ Następny krok po przygotowaniu prób: dotnet run --project artifacts/codex-g49-
 
 B-2501 — 13/13 prób .NET przeszło, NUnit zapisany do odbioru D107.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-2501 — 77/77 GIS, raport i logi w artifacts/codex-g49-b2501-s25. Unity UNVERIFIED do odbioru fali.
+Następny krok lidera przed odbiorem EditMode: git show 2e5bd8ff6 -- game/Assets/_Project/Tests/EditMode/B2501Tests.cs
