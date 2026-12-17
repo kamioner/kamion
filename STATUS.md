@@ -8212,3 +8212,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 podlaskie-093-134 WFS 8/8, prywatny cache z manifestów, SHA 12/12, staging na fizycznej ścieżce E.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-093-134 --offline-index
+
+podlaskie-093-134 build_region exit 0, Z 132.8, 19 węzłów, 16 krawędzi, 168 budynków.
+Następnie: Get-Content Data/Regions/podlaskie-093-134/roads.graph.json
