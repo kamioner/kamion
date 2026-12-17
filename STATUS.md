@@ -8248,3 +8248,6 @@ Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/
 
 B-3309 | Dodano 6 przypadków NUnit B3309Tests i .meta. Kopie modelu i CargoFit w proba.
 Następny krok po przygotowaniu konsoli: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g57-b3309-s25\proba
+
+B-3309 | Offline .NET 24/24, GIS 77/77. Raport artifacts/codex-g57-b3309-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera po zajęciu slotu w zbiorczym odbiorze: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
