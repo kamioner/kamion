@@ -8148,3 +8148,6 @@ Nastepny krok: Get-Content game/Assets/_Project/Gameplay/PickupReady.cs (przygot
 
 B-2302 | 13 testow EditMode i odpowiedniki offline WORKING_VALUE. Unity UNVERIFIED (D107).
 Nastepny krok: dotnet run --project artifacts/codex-g47-b2302-s25/proba
+
+B-2302 | .NET 13/13, pytest 77/77. Raport i logi w artifacts/codex-g47-b2302-s25. Unity UNVERIFIED (D107), lider: EditMode Game.Tests.EditMode.B2302Tests.
+Nastepny krok odbioru: Get-Content artifacts/codex-g47-b2302-s25/WYNIKI.md -Encoding utf8
