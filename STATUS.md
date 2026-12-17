@@ -8271,3 +8271,5 @@ B-3401 | Dodano GritRunout, wyniki dla każdej bazy, kontrolę zakresu i remis o
 Dalej po dodaniu prób `dotnet build artifacts/codex-g58-b3401-s25/proba`.
 B-3401 | 8 przypadków NUnit skompilowanych, 37/37 asercji konsolowych PASS. Unity UNVERIFIED.
 Dalej `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+B-3401 | GIS 77/77 PASS, GUID-y unikalne. WYNIKI.md i próba w artifacts/codex-g58-b3401-s25.
+Dalej dla lidera w odbiorze D107 `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
