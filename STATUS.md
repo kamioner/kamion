@@ -8202,3 +8202,5 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 [tile-podlaskie-063-098-s25] coverage 281, CheckOnly 11 plików OK. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-063-098 -CacheRoot C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache -DetachDerived
 
 [tile-podlaskie-063-098-s25] Staging prep5 OK, junction derived odłączony. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-063-098 --offline-index --output-root 'E:\kamion-wt\tile-podlaskie-063-098-s25\artifacts\tile-podlaskie-063-098-s25'
+
+[tile-podlaskie-063-098-s25] build_region offline 189/225, 553 budynki. Dalej: Get-Content Data/Regions/podlaskie-063-098/terrain.json
