@@ -8157,3 +8157,6 @@ Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/
 
 B-2313: 3 testy EditMode przygotowane. Próba .NET 30/30, zapas +10 i -10 min.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-2313: budżety 77/77, raport i logi w artifacts/codex-g47-b2313-s25. Unity UNVERIFIED do odbioru fali.
+Powtórka: dotnet run --project artifacts/codex-g47-b2313-s25/proba
