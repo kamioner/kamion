@@ -8145,3 +8145,5 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2101-s25/proba
 
 B-2303 — sprawdzono D102–107, brak BACKLOG-S42, CargoFit zgodny z d3589a9100. SDK 10.0.404.
 Następnie przygotować model i sprawdzić kopie przez dotnet build artifacts/codex-g47-b2303-s25/proba
+B-2303 — PickupWindow.Find, niezależne okna, wspólne przerwy. Kopie modelu i CargoFit w SDK C# 9, 0 błędów i ostrzeżeń.
+Następnie dodać asercje i wykonać dotnet run --project artifacts/codex-g47-b2303-s25/proba
