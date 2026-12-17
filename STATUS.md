@@ -8288,3 +8288,4 @@ tile-podlaskie-081-083-s25 — 8 SHA OK, prywatny staging na fizycznej ścieżce
 tile-podlaskie-081-083-s25 — build_region offline OK, ingest skierował do indeksu. Dalej: Get-Content Data/Regions/podlaskie-081-083/terrain.json
 tile-podlaskie-081-083-s25 — DK66 W-E, pięć punktów QA, pin 2025 bez luk. Dalej: cmd /c $py tools/worldgen/roads/build_world.py --region podlaskie-081-083 --check-route
 tile-podlaskie-081-083-s25 — check-route w obu kierunkach OK. Dalej: cmd /c $py tools/worldgen/roads/build_world.py --region podlaskie-081-083 --context --refresh-restrictions
+tile-podlaskie-081-083-s25 — Świat i eksport 1369 punktów, 8 uwag poza trasą. Dalej: cmd /c $py tools/worldgen/qa/edge_closures_check.py podlaskie-081-083
