@@ -8291,3 +8291,7 @@ Następnie: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 ## tile-podlaskie-097-129-s25
 WFS i 12 SHA zgodne, prywatny staging.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-097-129
+
+## tile-podlaskie-097-129-s25
+Offline region 38 węzłów, 32 krawędzie, 290 budynków.
+Następnie: Get-Content Data/Regions/podlaskie-097-129/roads.graph.json
