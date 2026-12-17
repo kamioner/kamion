@@ -8342,3 +8342,6 @@ Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pa
 
 ## tile-podlaskie-060-091-s25 — coverage 478, CheckOnly exit 1 brak ASC 1711733
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-060-091 -CacheRoot C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache -CheckOnly
+
+## tile-podlaskie-060-091-s25 — 15 SHA OK, staging prywatny
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-060-091 --offline-index
