@@ -8270,3 +8270,6 @@ tile-podlaskie-099-144-s25 — ADR 0752, DK16 S–E, hgv=delivery, decyzja konte
 
 B-3412 | Sprawdzono D102–107, S53 i CargoFit. Brak modelu i testów. SDK 10.0.404.
 Następnie: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g58-b3412-s25\proba --no-restore
+
+B-3412 | Model podziału kg, 6 stanów, bez sumowania pojemności. Kompilacja w build.log.
+Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g58-b3412-s25\proba
