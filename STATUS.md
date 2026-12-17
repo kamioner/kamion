@@ -8360,3 +8360,6 @@ Dalej pod heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy
 
 75 passed 2 skipped. QA E-S 1 brak nawierzchni na starcie, dowód before. Start przesunięty na 5522401168.
 Dalej pod heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-059-089 --check-route
+
+Po zmianie 484 m, 243 punkty, sweep 0/0/0, 75 passed 2 skipped. QA pasów 8 alertów przy wiadukcie.
+Dalej: Get-Content Data/Regions/podlaskie-059-089/generated/road_consistency_qa.json

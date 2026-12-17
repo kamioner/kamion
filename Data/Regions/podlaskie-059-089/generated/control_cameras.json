@@ -2,53 +2,53 @@
  "cameras": [
   {
    "fov_deg": 60.0,
-   "id": "route_s0134",
+   "id": "route_s0081",
    "look_at": [
-    992.14,
-    -417.502,
-    120.019
+    955.266,
+    -683.969,
+    128.672
    ],
-   "note": "driver eye 2.5 m, control route s = 134 m of 807 m (Via Baltica)",
+   "note": "driver eye 2.5 m, control route s = 81 m of 484 m (Via Baltica)",
    "pos": [
-    999.123,
-    -357.853,
-    119.632
+    961.404,
+    -624.25,
+    128.22
    ],
-   "route_s_m": 134.487,
+   "route_s_m": 80.686,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0242",
+   "look_at": [
+    932.976,
+    -843.793,
+    129.508
+   ],
+   "note": "driver eye 2.5 m, control route s = 242 m of 484 m (Via Baltica)",
+   "pos": [
+    939.144,
+    -784.081,
+    131.108
+   ],
+   "route_s_m": 242.058,
    "type": "persp"
   },
   {
    "fov_deg": 60.0,
    "id": "route_s0403",
    "look_at": [
-    955.271,
-    -683.937,
-    128.672
+    909.979,
+    -1003.517,
+    128.066
    ],
-   "note": "driver eye 2.5 m, control route s = 403 m of 807 m (Via Baltica)",
+   "note": "driver eye 2.5 m, control route s = 403 m of 484 m (Via Baltica)",
    "pos": [
-    961.408,
-    -624.218,
-    128.219
+    916.179,
+    -943.791,
+    129.783
    ],
-   "route_s_m": 403.462,
-   "type": "persp"
-  },
-  {
-   "fov_deg": 60.0,
-   "id": "route_s0672",
-   "look_at": [
-    917.646,
-    -950.265,
-    128.511
-   ],
-   "note": "driver eye 2.5 m, control route s = 672 m of 807 m (Via Baltica)",
-   "pos": [
-    923.846,
-    -890.539,
-    130.111
-   ],
-   "route_s_m": 672.437,
+   "route_s_m": 403.43,
    "type": "persp"
   },
   {
@@ -158,7 +158,7 @@
     0.0,
     0.0
    ],
-   "height": 275.759,
+   "height": 278.656,
    "id": "ortho_tile",
    "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
    "size_m": 2048.0,

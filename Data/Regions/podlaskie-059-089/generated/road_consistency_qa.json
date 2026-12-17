@@ -5,21 +5,6 @@
  },
  "cases": [
   {
-   "chain": "c:w575529203:10676472938-5522401196",
-   "e": 1023.97,
-   "junction": null,
-   "kind": "marking_off_carriageway",
-   "lat": 52.9860871,
-   "lon": 21.9067016,
-   "n": -782.0,
-   "on_route": false,
-   "osm_ways": [
-    575529203
-   ],
-   "surface": "none",
-   "what": "P-7b"
-  },
-  {
    "chain": "c:w575529175:5522401138-5522401198",
    "e": 936.35,
    "junction": null,
@@ -28,7 +13,7 @@
    "lat": 52.9863559,
    "lon": 21.9054136,
    "n": -755.62,
-   "on_route": false,
+   "on_route": true,
    "osm_ways": [
     575529175
    ],
@@ -44,7 +29,7 @@
    "lat": 52.9863619,
    "lon": 21.9054416,
    "n": -754.87,
-   "on_route": false,
+   "on_route": true,
    "osm_ways": [
     575529175
    ],
@@ -60,7 +45,7 @@
    "lat": 52.986368,
    "lon": 21.9054697,
    "n": -754.13,
-   "on_route": false,
+   "on_route": true,
    "osm_ways": [
     575529175
    ],
@@ -76,7 +61,7 @@
    "lat": 52.9864584,
    "lon": 21.9058906,
    "n": -742.93,
-   "on_route": false,
+   "on_route": true,
    "osm_ways": [
     575529175
    ],
@@ -92,7 +77,7 @@
    "lat": 52.9864644,
    "lon": 21.9059187,
    "n": -742.19,
-   "on_route": false,
+   "on_route": true,
    "osm_ways": [
     575529175
    ],
@@ -108,7 +93,7 @@
    "lat": 52.9864704,
    "lon": 21.9059468,
    "n": -741.44,
-   "on_route": false,
+   "on_route": true,
    "osm_ways": [
     575529175
    ],
@@ -124,7 +109,7 @@
    "lat": 52.9864765,
    "lon": 21.9059748,
    "n": -740.69,
-   "on_route": false,
+   "on_route": true,
    "osm_ways": [
     575529175
    ],
@@ -140,12 +125,27 @@
    "lat": 52.9864825,
    "lon": 21.9060029,
    "n": -739.95,
-   "on_route": false,
+   "on_route": true,
    "osm_ways": [
     575529175
    ],
    "s": 50.5,
    "what": "bridge_kerb"
+  },
+  {
+   "chain": "c:w575529203:10676472938-5522401196",
+   "e": 1023.97,
+   "junction": null,
+   "kind": "marking_off_carriageway",
+   "lat": 52.9860871,
+   "lon": 21.9067016,
+   "n": -782.0,
+   "on_route": false,
+   "osm_ways": [
+    575529203
+   ],
+   "surface": "none",
+   "what": "P-7b"
   },
   {
    "chain": "c:w575529175:5522401138-5522401198",
@@ -422,7 +422,9 @@
  ],
  "count": 26,
  "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
- "on_route": {},
+ "on_route": {
+  "obstacle_in_lane": 8
+ },
  "params": {
   "dz_m": 0.8,
   "kerb_ring_m": 0.3,
@@ -435,7 +437,12 @@
  },
  "region": "podlaskie-059-089",
  "route_band_m": 30.0,
- "route_segments_s_m": null,
+ "route_segments_s_m": [
+  [
+   0.0,
+   806.0
+  ]
+ ],
  "schema": "truck-sim-pl/road-consistency-qa/1",
  "stats": {
   "approach_lanes": 5,
