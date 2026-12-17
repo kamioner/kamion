@@ -8166,3 +8166,6 @@ Następny krok: New-Item -ItemType Directory -Force artifacts/codex-g50-b2602-s2
 
 B-2602. 6 testów NUnit i 15 przypadków w próbie offline, kopie źródeł poza Assets.
 Następny krok: dotnet run --project artifacts/codex-g50-b2602-s25/proba
+
+B-2602. .NET 15/15, pytest 77/77. Raport i logi w artifacts/codex-g50-b2602-s25. Unity UNVERIFIED (D107).
+Następny krok lidera po zajęciu slotu w odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
