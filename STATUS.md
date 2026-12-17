@@ -8258,3 +8258,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 ### tile-podlaskie-063-106-s25 — build_world i export OK, 75 testów OK, 2 pominięte
 Następnie: Get-Content artifacts/tile-podlaskie-063-106-s25/route_obstacles.json
+
+### tile-podlaskie-063-106-s25 — ADR 0713, próbka 0.734 m poza N, brak kolizji
+Następnie: Get-Content artifacts/tile-podlaskie-063-106-s25/audit.log
