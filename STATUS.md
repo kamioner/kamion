@@ -8253,3 +8253,4 @@ B-3307 · .NET 30/30, zamiana plomb 2 niezgodności, budżety 77/77. Raport arti
 Odtworzenie próby z kopiowaniem źródeł: pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g57-b3307-s25/check.ps1
 
 G59 · Zarezerwowano B-3501–3515 i opisano S54. Dalej `Get-Content docs/owner/BACKLOG-S54.md` i generowanie kart.
+G59 · S54 po kontroli z G58. Zlecono B-3501–3515, 60 rozłącznych ścieżek. Raport w artifacts/codex-game-triage59-s25/WYNIKI.md. Dalej po scaleniu implementacji `git ls-files "game/Assets/_Project/Tests/EditMode/B35*Tests.cs"`.
