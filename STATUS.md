@@ -8257,3 +8257,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-06
 
 335 | Świat i eksport DW647 2897 m, 4 uwagi poza trasą
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-060-111 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-060-111-s25/route_obstacles.json
+
+335 | 75 testów OK, 2 pominięte, szwy W i N bez FAIL, 0 przeszkód trasy
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-060-111
