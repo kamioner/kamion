@@ -1,0 +1,9 @@
+{
+  "schema": "truck-sim-pl/junction-checks/1",
+  "provenance": "authored_override ADR 0690, EPSG:2180, węzły grafu, zakresy WORKING_VALUE",
+  "junctions": [
+    {"id":"zachod","center_2180":[763401.702,665181.648],"size_m":180,"note":"DK8 i droga lokalna 226751911"},
+    {"id":"wschod","center_2180":[764472.492,665070.375],"size_m":180,"note":"DK8 przed szwem E"},
+    {"id":"dojazdy","center_2180":[764225.283,666119.489],"size_m":240,"note":"Dojazdy od szwu N"}
+  ]
+}
