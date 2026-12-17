@@ -8145,3 +8145,5 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2101-s25/proba
 
 B-2201 | CargoFit zgodny z d3589a9100. Dodano FerrySailing z porównaniem minut bez dodawania.
 Dalej: New-Item -ItemType Directory -Force artifacts/codex-g46-b2201-s25/proba
+B-2201 | 16 przypadków NUnit i odpowiedniki konsolowe WORKING_VALUE.
+Dalej: dotnet run --project artifacts/codex-g46-b2201-s25/proba
