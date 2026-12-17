@@ -1,0 +1,10 @@
+(20, 25), (5, 30) baza=25 saldo=0
+open=20 remaining=5 excess=0
+(20, 35), (10, 20) baza=25 saldo=0
+open=25 remaining=0 excess=0
+(0, 50), (15, 20) baza=35 saldo=-10
+open=30 remaining=0 excess=5
+null => Unknown, no time
+None => Incompatible, no time
+8 => Unknown, no time
+PASS long.MaxValue, validation, 2025 ordered pairs (WORKING_VALUE)
