@@ -8201,3 +8201,6 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 
 B-3003 Model wyboru bazy i kopie do proby .NET. 5 stanow wyniku.
 Dalej: dotnet build artifacts/codex-g54-b3003-s25/proba -p:OutputType=Library
+
+B-3003 .NET 15/15, NUnit 15 do odbioru D107.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
