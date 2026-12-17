@@ -8345,3 +8345,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/LinenShortage.cs
 
 B-3702 · 18 przypadków NUnit do odbioru D107, kopie w proba.
 Następnie po dopisaniu Program.cs: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g61-b3702-s25\proba -c Release
+
+B-3702 · .NET 5654 asercje OK, GIS 77/77. Unity UNVERIFIED do odbioru D107 (Game.Tests.EditMode.B3702Tests, 18 przypadków).
+Następnie lider po integracji i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
