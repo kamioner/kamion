@@ -8157,3 +8157,6 @@ Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/
 
 B-2311 — 16/16 prób SDK, 13 testów NUnit do odbioru. Czas obsługi dostawy jawny.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-2311 — 77/77 pytest, raport artifacts/codex-g47-b2311-s25/WYNIKI.md. Unity UNVERIFIED do odbioru fali.
+Dalej (lider): dotnet run --project artifacts/codex-g47-b2311-s25/proba
