@@ -5,3 +5,5 @@ Wejścia WORKING_VALUE dla null, None i Pallets. Zestaw A/X × 2, B/Y × 3. Punk
 - Tylko C (suma ponad limit), osobno lista pusta.
 Przed dla każdego zestawu punktów odpowiednio Unknown, Incompatible (brak Pallets), Compatible. Wskazanych punktów 0 według kontraktu.
 Następnie: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
+Dodano Match i dwa unikalne GUID. Kolejność według metrów i ID, braki według właściciela i typu.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/CrateHubMatch.cs artifacts/codex-g43-b1907-s25/proba
