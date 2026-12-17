@@ -8249,3 +8249,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m p
 
 podlaskie-087-140 — 77 testów OK w 72,89 s. 4 zgodne SHA, brak 7 rastrów.
 Dalej: Get-Content artifacts/tile-podlaskie-087-140-s25/files.csv
+
+podlaskie-087-140 — 11 SHA zgodnych, staging prywatny exit 0, derived lokalny
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-087-140 --offline-index
