@@ -8301,3 +8301,5 @@ Zlecono 15 kart, potwierdzono pojedyncze wpisy i 60 rozłącznych ścieżek. Lid
 Usunięto pusty wiersz na końcu S56. Kontrola — git diff --check a7e8a8be90 HEAD
 
 codex-podlasie-produkty17-s25 – inwentaryzacja 86 worktree, 45 poza listą rundy 16 spełnia oba warunki. Dalej: uv run --no-project python artifacts/codex-podlasie-produkty17-s25/batch.py
+
+produkty17 partia 1 – po SHA usunięto łącznie 10 worktree. Stan C,D,E w bajtach 0,89827098624,48545869824,51378143232. Dalej: uv run --no-project python artifacts/codex-podlasie-produkty17-s25/batch.py 10
