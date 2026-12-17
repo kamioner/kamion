@@ -8339,3 +8339,7 @@ Następny krok — $rid='podlaskie-061-099'; Get-Content artifacts/tile-podlaski
 ## tile-podlaskie-061-099-s25
 Staging prywatny z manifestów prep5, 12 zgodnych SHA, oba kody 0.
 Następny krok — $rid='podlaskie-061-099'; & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-061-099 --offline-index
+
+## tile-podlaskie-061-099-s25
+build_region offline 92 s, 52 węzły, 49 krawędzi, 101 budynków.
+Następny krok — $rid='podlaskie-061-099'; Get-Content Data/Regions/$rid/terrain.json
