@@ -8147,3 +8147,5 @@ B-2208 D107: sprawdzono decyzje i CargoFit z d3589a9100. BACKLOG-S41 brak.
 Następnie po implementacji: Copy-Item game/Assets/_Project/Gameplay/FerryStandby.cs artifacts/codex-g46-b2208-s25/proba/
 B-2208: model FIFO w mm, okno półotwarte, kontrola danych i odejmowanie checked.
 Następnie po dopisaniu prób: dotnet run --project artifacts/codex-g46-b2208-s25/proba
+B-2208: 14/14 prób .NET, 14 testów NUnit do odbioru.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
