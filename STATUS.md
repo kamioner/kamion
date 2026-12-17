@@ -8299,3 +8299,5 @@ B-3509 | GIS 77/77 PASS, kopie SHA256 zgodne, artifacts/codex-g59-b3509-s25/WYNI
 [tile-podlaskie-097-071-s25] Testy 75 OK 2 pominięte, szew E OK, 3 próbki no-surface. Dalej — Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-071-s25/obstacles.json
 
 [tile-podlaskie-097-071-s25] ADR 0791 i kontrola orto, braki nawierzchni wyłącznie poza bbox. Dalej — Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-071-s25/WYNIKI.md
+
+[tile-podlaskie-097-071-s25] Raport WYNIKI.md gotowy, Win64 oczekuje. Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-097-071,podlaskie-097-072 --json C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-071-s25/n.json --md C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-071-s25/n.md
