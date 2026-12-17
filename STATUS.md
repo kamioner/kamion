@@ -8144,3 +8144,5 @@ B-2101 — 28/28 asercji SDK, 77/77 pytest. Raport i próba skopiowane. Unity UN
 Następnie (lider): dotnet run --project artifacts/codex-g45-b2101-s25/proba
 codex-odbior-g42-g44-s25 d3589a910 180/216 ścieżek, g42–44 kompletne, g40 brak 36.
 Dalej pwsh artifacts/codex-odbior-g42-g44-s25/run.ps1
+codex-odbior-g42-g44-s25 Compile Win64 exit 0. Dowody artifacts/codex-odbior-g42-g44-s25/Compile*.
+Dalej Get-ChildItem artifacts/codex-odbior-g42-g44-s25
