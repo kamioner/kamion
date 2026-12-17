@@ -2,3 +2,5 @@
 Następnie po dodaniu modelu i asercji: dotnet run --project artifacts/codex-g41-b1703-s25/proba
 2. Iteracyjny DFS i 13 przypadków .NET PASS. Limit 3 zatrzymał wyszukiwanie, 4 dał B,A.
 Następnie po dopisaniu NUnit: dotnet run --project artifacts/codex-g41-b1703-s25/proba
+3. Dodano 5 testów NUnit (Unity UNVERIFIED). .NET PASS dla 15 wywołań i kontroli kolejności, GIS 77/77.
+Następnie: git diff --check 36f0a0379

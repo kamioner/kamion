@@ -33,4 +33,7 @@ var huge = new Compartment(0,int.MaxValue);
 var max = new Lot(int.MaxValue,int.MinValue,int.MaxValue);
 Check(Match(cold,huge,huge,new[]{max,max},long.MaxValue), Status.Matched,3,"A,B");
 Check(Match(cold,huge,huge,new[]{max,max,max},5), Status.NoSolution,5);
+Check(Match((F)8,a,b,null,-1), Status.Unknown,0);
+Check(Match(cold,new Compartment(20,-1),b,lots,4), Status.InvalidInput,0);
+if (lots[0].MaxTenthsC != 60 || lots[1].MaxTenthsC != 20) throw new Exception("Manifest changed");
 Console.WriteLine("PASS");
