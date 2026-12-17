@@ -8294,3 +8294,4 @@ Karta 426 obecna, brak cache prep5 (CheckOnly exit 1), derived nadal współdzie
 Testy GIS 77/77. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-071-083-s25/audit.py
 ADR 0812. Audyt OSM zakończony, brak 11 wejść. Po przywróceniu prep5: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-083 -CacheRoot 'C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
 tile-podlaskie-068-116-s25 — Karta 440 w coverage, CheckOnly exit 1, brak ASC w prep5. Następnie pwsh scripts/stage-podlasie.ps1 -Region podlaskie-068-116 -CacheRoot $cache -CheckOnly
+tile-podlaskie-068-116-s25 — 77 testów GIS OK w 160,02 s. Następnie Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
