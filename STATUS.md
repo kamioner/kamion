@@ -8241,3 +8241,6 @@ Następnie sprawdź różnice przed próbami: `git diff HEAD~1 HEAD --check`.
 
 B-3215 — 5 przypadków NUnit przygotowanych, odpowiedniki .NET przeszły. Unity UNVERIFIED.
 Następnie: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+B-3215 — 29/29 asercji .NET, 77 testów GIS przeszło. Raport i logi w artifacts/codex-g56-b3215-s25/. Unity UNVERIFIED.
+Następnie lider w zbiorczym odbiorze g54–56 po zajęciu slotu: `pwsh scripts/test.ps1 -Platform EditMode`.
