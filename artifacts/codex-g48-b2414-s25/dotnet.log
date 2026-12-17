@@ -1,0 +1,14 @@
+PASS Pallets 100 130 30 15 125 | Compatible -> Quoted 0 0
+PASS Pallets 100 131 30 15 125 | Compatible -> Quoted 1 125
+PASS Pallets 100 145 30 15 125 | Compatible -> Quoted 1 125
+PASS Pallets 100 146 30 15 125 | Compatible -> Quoted 2 250
+PASS Pallets 100 100 30 15 125 | Compatible -> Quoted 0 0
+PASS null 100 146 30 15 125 | Unknown -> Unknown
+PASS None 100 146 30 15 125 | Incompatible -> Incompatible
+PASS Pallets 100  30 15 125 | Compatible -> NoSolution
+PASS Pallets 100 99 30 15 125 | Compatible -> InvalidInput
+PASS Pallets 0 1 0 0 125 | Compatible -> InvalidInput
+PASS Pallets 0 1 0 1 -1 | Compatible -> InvalidInput
+PASS Pallets 0 2 0 1 9223372036854775807 | Compatible -> Overflow
+PASS Pallets 0 9223372036854775807 0 1 1 | Compatible -> Quoted 9223372036854775807 9223372036854775807
+PASS Pallets 1 9223372036854775807 9223372036854775807 2 125 | Compatible -> Quoted 0 0
