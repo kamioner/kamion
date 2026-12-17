@@ -8319,3 +8319,7 @@ Następny krok: Get-Content artifacts/codex-g55-b3112-s25/run.log
 B-3112 Budżety 77/77. Raport lokalny gotowy. Unity UNVERIFIED do odbioru D107.
 Następny krok lidera: Get-Content artifacts/codex-g55-b3112-s25/WYNIKI.md -Encoding UTF8
 >>>>>>> codex-g55-b3112-s25
+
+## B-3811
+Model OrchardPressBatch waliduje definicje i masę, zachowuje kolejność dostaw i rozdziela właścicieli.
+Następny krok — przygotowanie próby: New-Item -ItemType Directory -Force artifacts/codex-g62-b3811-s25/proba
