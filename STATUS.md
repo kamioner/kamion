@@ -8294,3 +8294,6 @@ Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/
 
 ## tile-podlaskie-084-081-s25 — Świat context i eksport DK66
 Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-084-081 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-084-081-s25/route_obstacles.json
+
+## tile-podlaskie-084-081-s25 — QA 0 przeszkód, 2 próbki bez nawierzchni
+Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
