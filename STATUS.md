@@ -8225,3 +8225,6 @@ Następnie: pwsh artifacts/codex-odbior-g51-g53-s25/run-qa.ps1 po-overcast
 
 D107 po-overcast • Win64 ad22eb4724949c5468439f4150462754455e1a04 exit 0 • artifacts/codex-odbior-g51-g53-s25/po-overcast.log
 Następnie: Get-Content artifacts/codex-odbior-g51-g53-s25/runs.txt
+
+D107 cztery budżety GIS exit 0 • artifacts/codex-odbior-g51-g53-s25/budget.txt
+Następnie Get-Content artifacts/codex-odbior-g51-g53-s25/runs.txt
