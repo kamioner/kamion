@@ -8287,3 +8287,6 @@ B-3509 | GIS 77/77 PASS, kopie SHA256 zgodne, artifacts/codex-g59-b3509-s25/WYNI
 ## podlaskie-072-101 ADR 0788
 402 w coverage.csv. CheckOnly exit 1, brak katalogu prep5. derived nadal junction, brak generated.
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion/artifacts/codex-podlasie-prep5-s25/cache-path.txt'
+
+podlaskie-072-101 SHA 12/12, prywatny staging exit 0, odpięto derived
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-072-101 --offline-index
