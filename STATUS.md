@@ -8291,3 +8291,6 @@ ADR 0787 — 77 testów OK, BDOT 226 centroidów, 232 obrysy. Brak cache prep5. 
 
 tile-podlaskie-094-068-s25 — 419, ADR 0805, CheckOnly rc=1, brak cache prep5, derived współdzielony
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
+
+tile-podlaskie-094-068-s25 — WFS 8/8, prywatne SHA 12/12, 77 testów OK, szwy OSM w osm.log
+Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-068 -CacheRoot artifacts/tile-podlaskie-094-068-s25/cache -CheckOnly
