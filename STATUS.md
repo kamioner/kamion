@@ -8218,3 +8218,5 @@ tile-podlaskie-065-096-s25 — QA 0 przeszkód, pytest 75 passed 2 skipped
 Następnie Get-Content Data/Regions/podlaskie-065-096/generated/streetscape_qa.json
 tile-podlaskie-065-096-s25 — OSM potwierdza styki DK63, brak połączenia do DW645 wewnątrz 066-096
 Następnie Get-Content artifacts/tile-podlaskie-065-096-s25/boundary2.log
+tile-podlaskie-065-096-s25 — ADR 0671, odbiór lokalny GIS, korytarz i Win64 otwarte
+Następnie Get-Content artifacts/tile-podlaskie-065-096-s25/WYNIKI.md
