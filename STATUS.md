@@ -8171,3 +8171,5 @@ B-2713 — przeczytano zasady i D102–107, brak BACKLOG-S46 w docs. Dodano Grai
 Dalej przygotować próby i wykonać `dotnet run --project artifacts/codex-g51-b2713-s25/proba`.
 B-2713 — 15/15 prób .NET zaliczonych, dodano 15 odpowiedników NUnit do odbioru D107.
 Dalej `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+B-2713 — 77/77 GIS, raport i logi w artifacts/codex-g51-b2713-s25. Unity UNVERIFIED do odbioru fali.
+Lider po integracji w ramach D107 ze slotem heavy — `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
