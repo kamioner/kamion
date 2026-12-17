@@ -8222,3 +8222,6 @@ Następny krok — Get-Content Data/Regions/podlaskie-067-093/roads.graph.json
 
 podlaskie-067-093 — DK63 E do N, trzy kamery i punkty QA
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-093-s25
+
+podlaskie-067-093 — Korekta 76e56184c po błędzie kodowania — zapisano punkty i kamery
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-093-s25
