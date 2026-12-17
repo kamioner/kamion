@@ -8244,3 +8244,4 @@ B-3203 | GIS 77/77, raport artifacts/codex-g56-b3203-s25/WYNIKI.md. Unity UNVERI
 Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-s25/proba
 B-3314 | Model sald i pierwszego zwrotu ponad stan. Dalej: New-Item -ItemType Directory -Force C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g57-b3314-s25\proba
 B-3314 | 7 przypadków Game.Tests.B3314Tests. Dalej: Copy-Item game/Assets/_Project/Gameplay/LibraryCrateBalance.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g57-b3314-s25\proba
+B-3314 | .NET 40/40, GIS 77/77. C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g57-b3314-s25\WYNIKI.md. Unity UNVERIFIED do odbioru fali (Game.Tests.B3314Tests). Powtórka: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g57-b3314-s25\proba
