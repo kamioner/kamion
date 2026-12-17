@@ -8291,3 +8291,5 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 Następnie: Select-String -Path tools/worldgen/*.py -Pattern 'Skorowidze|typeNames'
 WFS 8/8, prywatny cache 12/12 SHA OK. DetachDerived exit 1, Git wskazuje inny katalog NTFS. Nie odłączono derived.
 Następnie: git worktree list --porcelain | Select-String 'tile-podlaskie-070-100-s25'
+Korekta: ścieżka z zadania to junction do zarejestrowanego C:\kamion-wt\tile-podlaskie-070-100-s25. Staging z celu exit 0, prywatne 12 plików. DK64 2060,66 m, 2 włączenia, NMT Z 140,02.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-070-100 --offline-index
