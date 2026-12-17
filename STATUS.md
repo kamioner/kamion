@@ -8271,3 +8271,4 @@ tile-podlaskie-103-149-s25 – build_region 18 węzłów 18 krawędzi 46 budynk�
 tile-podlaskie-103-149-s25 – DK16 szwy i punkty QA dostaw. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-149-s25
 tile-podlaskie-103-149-s25 – check-route OK 6 węzłów, orto 4 kadry. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-149-s25
 tile-podlaskie-103-149-s25 – świat context i eksport 1033 punktów. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-103-149
+tile-podlaskie-103-149-s25 – QA GIS i GLB, zero kolizji, 64+64 chunki. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
