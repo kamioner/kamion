@@ -8245,3 +8245,6 @@ Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-
 
 ## podlaskie-060-110 ADR 0720 — WIP 1
 Karta 334 obecna. CheckOnly exit 1, brak cache prep5. derived nadal Junction. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+### 0720 WIP 2
+77 testów OK, SHA PBF zgodny. Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-060-110 -CacheRoot artifacts/tile-podlaskie-060-110-s25/cache -CheckOnly (po odtworzeniu wejść).
