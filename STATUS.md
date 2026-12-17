@@ -8350,3 +8350,5 @@ Podlasie 08 — queue.txt 21 → 52 (30 kafli i kontynuacja 09), later-tiles.txt
 Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep5-s25\blocked.txt'
 
 tile-podlaskie-088-150-s25 — 503, brak prep5 (exit 1), odtwarzanie z manifestów. Dalej `pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-150 -CacheRoot $cache -CheckOnly`
+
+tile-podlaskie-088-150-s25 — Prywatny staging 15 SHA OK. Dalej `wgpy.cmd tools/worldgen/ingest.py --region podlaskie-088-150`
