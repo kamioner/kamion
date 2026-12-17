@@ -8163,3 +8163,6 @@ Dalej (lider, odbiór fali po zajęciu slotu): pwsh scripts/test.ps1 -Platform E
 
 B-2610. Model DairyReserve, 5 stanów, wejścia int i obliczenia long. BACKLOG-S45 niedostępny.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/DairyReserve.cs -Destination (New-Item -ItemType Directory -Force artifacts/codex-g50-b2610-s25/proba)
+
+B-2610. .NET 10 PASS 15/15, NUnit przygotowany, Unity UNVERIFIED.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
