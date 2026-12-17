@@ -8168,3 +8168,5 @@ Próba .NET 10 na kopiach C# 9: 13/13 PASS, win w minucie 115.
 Następny krok: Get-Content artifacts/codex-g50-b2614-s25/proba/Program.cs # przeniesienie przypadków do NUnit
 B-2614: 6 testów NUnit do odbioru D107. Budżety GIS 77/77 PASS.
 Następny krok: Get-Content artifacts/codex-g50-b2614-s25/log.txt # raport
+B-2614: raport i próba w artifacts/codex-g50-b2614-s25, kopia centralna. Unity UNVERIFIED.
+Lider po zajęciu slotu w odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
