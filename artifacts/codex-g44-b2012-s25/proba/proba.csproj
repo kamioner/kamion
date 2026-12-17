@@ -6,6 +6,7 @@
   </PropertyGroup>
   <Target Name="CopyGameplay" BeforeTargets="CoreCompile">
     <ItemGroup>
+      <Gameplay Include="../../../game/Assets/_Project/Gameplay/ReceiptReturnLoad.cs" />
       <Gameplay Include="../../../game/Assets/_Project/Gameplay/CargoFit.cs" />
     </ItemGroup>
     <Copy SourceFiles="@(Gameplay)" DestinationFolder="$(IntermediateOutputPath)" />
@@ -14,3 +15,4 @@
     </ItemGroup>
   </Target>
 </Project>
+

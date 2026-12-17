@@ -1,0 +1,19 @@
+WORKING_VALUE kg/miejsca 950/4, limit 1000/8, odmowa A 60/1 + a 40/1, null => Unknown
+  => Unknown, kg=-, miejsca=-
+WORKING_VALUE kg/miejsca 950/4, limit 1000/8, odmowa A 60/1 + a 40/1, None => Incompatible
+  => Incompatible, kg=-, miejsca=-
+WORKING_VALUE kg/miejsca 950/4, limit 1000/8, odmowa A 60/1 + a 40/1, Pallets => Compatible
+  => ExceedsLimits, kg=-50, miejsca=2
+WORKING_VALUE kg/miejsca 900/6, limit 1000/8, odmowa A 60/1 + a 40/1, null => Unknown
+  => Unknown, kg=-, miejsca=-
+WORKING_VALUE kg/miejsca 900/6, limit 1000/8, odmowa A 60/1 + a 40/1, None => Incompatible
+  => Incompatible, kg=-, miejsca=-
+WORKING_VALUE kg/miejsca 900/6, limit 1000/8, odmowa A 60/1 + a 40/1, Pallets => Compatible
+  => Fits, kg=0, miejsca=0
+WORKING_VALUE kg/miejsca 800/7, limit 1000/8, odmowa A 60/1 + a 40/1, null => Unknown
+  => Unknown, kg=-, miejsca=-
+WORKING_VALUE kg/miejsca 800/7, limit 1000/8, odmowa A 60/1 + a 40/1, None => Incompatible
+  => Incompatible, kg=-, miejsca=-
+WORKING_VALUE kg/miejsca 800/7, limit 1000/8, odmowa A 60/1 + a 40/1, Pallets => Compatible
+  => ExceedsLimits, kg=100, miejsca=-1
+PASS
