@@ -8157,3 +8157,6 @@ Następnie po dodaniu modelu: git diff --check
 
 B-2314 — model rozdziela 3 listy ID, pomija inne postoje i nie sumuje odczytów.
 Następnie: dotnet run --project artifacts/codex-g47-b2314-s25/proba
+
+B-2314 — 12/12 prób SDK, przygotowano 12 testów EditMode (UNVERIFIED).
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
