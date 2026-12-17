@@ -8130,3 +8130,6 @@ Następnie: Get-Content docs/owner/BACKLOG-S38.md
 
 G43 · 15 kart w artifacts/codex-game-triage43-s25/zadania. 60 rozłącznych nowych ścieżek. W main g39–41 komplet 36/45, g42 1/15.
 Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt
+
+G43 · zweryfikowano task.md i dopisano 15 kart oraz triage44 do kolejki. Odbiór g39–41 UNVERIFIED, bez powtórnego zlecenia.
+Następnie: Get-ChildItem C:/Users/matma/Documents/Claude/kamion/artifacts/codex-odbior-g39-g41-s25
