@@ -8295,3 +8295,5 @@ build_region offline exit 0, 14 węzłów, 9 krawędzi, 112 budynków, Z 143,69 
 Następny krok: Get-Content Data/Regions/podlaskie-082-083/roads.graph.json
 OSM 3477,451 m, DK66 W–S 19,923 m osobno. Trasa 97644235 E–S check-route exit 0, 3 węzły. QA ORTO w qa.png.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-082-083-s25
+build_world 2224,71 s, eksport 618 punktów, 1236 m. Trasa wstecz OK. Kontrole przeszkód i zamknięć 0. Slot zwolniony.
+Następny krok: Get-Content artifacts/tile-podlaskie-082-083-s25/gis.log
