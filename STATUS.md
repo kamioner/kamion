@@ -8233,3 +8233,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-09
 
 check-route OK 5 węzłów. Pierwszy build przerwany przez brak tekstury w izolowanej kopii, uzupełniono art-source/world.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-095-134-s25
+
+Budżety 75 passed, 2 skipped. Build dotarł do far_field, uzupełniono prywatną kopię PRG.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-095-134-s25
