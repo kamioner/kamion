@@ -8261,3 +8261,6 @@ Następny krok: Get-Content artifacts/codex-game-triage58-s25/jobs.txt
 
 G58 · 15/15 task.md zgodnych z kartami, odczyt kolejki potwierdził 15 wpisów. Realizacja UNVERIFIED.
 Następny krok lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage58-s25/WYNIKI.md -Encoding utf8
+
+### tile-podlaskie-097-142-s25 • preflight
+Karta 362 w coverage, brak katalogu cache prep5 (check.log, exit 1). OSM SHA zgodne. Po odtworzeniu prywatnej kopii z manifestów następnie `pwsh scripts/stage-podlasie.ps1 -Region podlaskie-097-142 -CacheRoot ./artifacts/recovery -CheckOnly`
