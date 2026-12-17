@@ -8291,3 +8291,5 @@ ADR 0787 — 77 testów OK, BDOT 226 centroidów, 232 obrysy. Brak cache prep5. 
 
 ## tile-podlaskie-067-111-s25 — 0817
 Rejestr 431 obecny. CheckOnly exit 1, brak cache prep5. OSM SHA zgodne. Dalej po odtworzeniu wejść z manifestów: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-067-111 -CacheRoot artifacts/input431 -CheckOnly
+
+tile-podlaskie-067-111-s25 — Prywatny staging 12 plików po SHA, NMT 2025. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-067-111 --offline-index
