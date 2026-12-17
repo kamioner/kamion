@@ -20,3 +20,69 @@
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g49-b2509-s25 — 5779365195 B
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g49-b2507-s25 — 5779354633 B
 - C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-disk-cleanup31-s25 — 5779248740 B
+## Do 30 największych (wt), bajty bez dowiązań i lokalizacji chronionych
+- 55935847423 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25
+- 8917224748 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-odbior-g48-g50-s25
+- 5784857232 E:\kamion-wt\codex-disk-cleanup32-s25
+- 5784044510 E:\kamion-wt\codex-g53-b2907-s25
+- 5784043213 E:\kamion-wt\codex-g53-b2913-s25
+- 5784038067 D:\kamion-wt\codex-g53-b2910-s25
+- 5784036066 D:\kamion-wt\codex-g53-b2904-s25
+- 5784032920 E:\kamion-wt\codex-g53-b2915-s25
+- 5784032594 E:\kamion-wt\codex-g53-b2911-s25
+- 5784032321 D:\kamion-wt\codex-g53-b2912-s25
+- 5784031757 D:\kamion-wt\codex-g53-b2902-s25
+- 5784031522 E:\kamion-wt\codex-g53-b2903-s25
+- 5784031477 E:\kamion-wt\codex-g53-b2909-s25
+- 5784026387 D:\kamion-wt\codex-g53-b2906-s25
+- 5784025361 E:\kamion-wt\codex-g53-b2905-s25
+- 5784022518 D:\kamion-wt\codex-g53-b2908-s25
+- 5784021089 E:\kamion-wt\codex-g53-b2901-s25
+- 5783961829 E:\kamion-wt\codex-g52-b2812-s25
+- 5783961031 E:\kamion-wt\codex-g52-b2809-s25
+- 5783959316 E:\kamion-wt\codex-g52-b2811-s25
+- 5783956957 D:\kamion-wt\codex-g52-b2814-s25
+- 5783956371 E:\kamion-wt\codex-g52-b2813-s25
+- 5783955589 E:\kamion-wt\codex-g52-b2815-s25
+- 5783953920 E:\kamion-wt\codex-g52-b2808-s25
+- 5783950813 E:\kamion-wt\codex-g52-b2810-s25
+- 5783948460 E:\kamion-wt\codex-g52-b2806-s25
+- 5783895591 E:\kamion-wt\codex-g52-b2805-s25
+- 5783838789 E:\kamion-wt\codex-g52-b2804-s25
+- 5783818070 E:\kamion-wt\codex-g52-b2803-s25
+- 5783817817 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g51-b2709-s25
+## Do 30 największych (art), bajty bez dowiązań i lokalizacji chronionych
+- 38756125486 C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-odbior2-s25
+- 16637649753 C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-odbior3-s25
+- 10039926117 C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep2-s25
+- 4226637645 C:\Users\matma\Documents\Claude\kamion\artifacts\codex-gpu-vqa-podlasie-s25
+- 3269479129 C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep-s25
+- 2082305155 C:\Users\matma\Documents\Claude\kamion\artifacts\codex-disk-cleanup17-s25
+- 1638993631 C:\Users\matma\Documents\Claude\kamion\artifacts\budget-w7-s24
+- 1483576783 C:\Users\matma\Documents\Claude\kamion\artifacts\fields-s24
+- 1393570120 C:\Users\matma\Documents\Claude\kamion\artifacts\s8-north-s24
+- 1248827546 C:\Users\matma\Documents\Claude\kamion\artifacts\banks-verges-s24
+- 1196130782 C:\Users\matma\Documents\Claude\kamion\artifacts\tile-bialystok-pieczurki-s25
+- 1136364102 C:\Users\matma\Documents\Claude\kamion\artifacts\plaza-barn-fix-s24
+- 1005138678 C:\Users\matma\Documents\Claude\kamion\artifacts\regen-wave-15-s25
+- 970987956 C:\Users\matma\Documents\Claude\kamion\artifacts\vegetation-r3
+- 921073736 C:\Users\matma\Documents\Claude\kamion\artifacts\odbior-bialystok-bagnowka-s25
+- 920142038 C:\Users\matma\Documents\Claude\kamion\artifacts\codex-disk-cleanup19-s25
+- 919332808 C:\Users\matma\Documents\Claude\kamion\artifacts\impostor-rebake-s24
+- 904681767 C:\Users\matma\Documents\Claude\kamion\artifacts\klattow-s24
+- 891055711 C:\Users\matma\Documents\Claude\kamion\artifacts\odbior-bialystok-zawady-zachod-s25
+- 870736887 C:\Users\matma\Documents\Claude\kamion\artifacts\full-build-3-s24
+- 852185885 C:\Users\matma\Documents\Claude\kamion\artifacts\road-surface-s24
+- 816253066 C:\Users\matma\Documents\Claude\kamion\artifacts\full-build-4-s24
+- 813216793 C:\Users\matma\Documents\Claude\kamion\artifacts\odbior-bialystok-dojlidy-stoczni-s25
+- 804663286 C:\Users\matma\Documents\Claude\kamion\artifacts\hv-wires-s24
+- 799120117 C:\Users\matma\Documents\Claude\kamion\artifacts\dk8-s8-s24
+- 772779929 C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g25-anulowanie-s25
+- 772616176 C:\Users\matma\Documents\Claude\kamion\artifacts\g25-anulowanie-s25
+- 767535632 C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g17-osie-s25
+- 730802696 C:\Users\matma\Documents\Claude\kamion\artifacts\bialystok-bacieczki-polnoc
+- 718573892 C:\Users\matma\Documents\Claude\kamion\artifacts\regen-wave-s24
+## Do 30 największych (Library), bajty bez dowiązań i lokalizacji chronionych
+- 2675239364 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-odbior-g48-g50-s25
+- 1495201635 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-odbior-g42-g44-s25
+- 1456386083 C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-odbior-g39-g41-s25
