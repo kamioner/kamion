@@ -8275,3 +8275,5 @@ B-3406 — 9 przypadków NUnit w Game.Tests.EditMode.B3406Tests. Unity UNVERIFIE
 Dalej: Get-Content game/Assets/_Project/Tests/EditMode/B3406Tests.cs
 B-3406 — .NET 10.0.404 PASS 71/71 asercji, 9/9 przypadków. Oba GUID unikalne.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -p no:cacheprovider -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-3406 — GIS 77/77 w 117,71 s. Raport i próba w artifacts/codex-g58-b3406-s25. Unity UNVERIFIED.
+Dalej dla lidera przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
