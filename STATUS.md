@@ -8135,3 +8135,5 @@ G43 · zweryfikowano task.md i dopisano 15 kart oraz triage44 do kolejki. Odbió
 Następnie: Get-ChildItem C:/Users/matma/Documents/Claude/kamion/artifacts/codex-odbior-g39-g41-s25
 
 B-2107 — Model DockTransferLift i kontrola CargoFit gotowe. Dalej: Get-Content game/Assets/_Project/Gameplay/DockTransferLift.cs (próby graniczne).
+
+B-2107 — Dodano B2107Tests i odpowiednik konsolowy. Dalej: dotnet run --project artifacts/codex-g45-b2107-s25/proba
