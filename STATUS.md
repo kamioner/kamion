@@ -8163,3 +8163,6 @@ Dalej (lider, odbiór fali po zajęciu slotu): pwsh scripts/test.ps1 -Platform E
 
 B-2507 | QuarryTrim, 5 stanów, masy w kg, kontrola zakresu long i pełnych porcji.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/QuarryTrim.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g49-b2507-s25/proba
+
+B-2507 | .NET 11/11, równoważne próby NUnit zapisane, Unity UNVERIFIED.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
