@@ -8253,3 +8253,5 @@ tile-podlaskie-089-139-s25 — build_region offline exit 0
 Następny krok: Get-Content Data/Regions/podlaskie-089-139/region.yaml
 tile-podlaskie-089-139-s25 — DK8 W-S 856,563 m, check-route 2 kierunki OK, kamery QA
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-089-139-s25
+tile-podlaskie-089-139-s25 — world 572 s, eksport 429 punktów, 3 próbki bez powierzchni
+Następny krok: Get-Content ../../../artifacts/tile-podlaskie-089-139-s25/route_obstacles.json
