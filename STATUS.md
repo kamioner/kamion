@@ -8276,3 +8276,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tool
 
 podlaskie-099-143 — build_region offline 108 węzłów 111 krawędzi 238 budynków NMT bez luk
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-099-143 --check-route
+
+podlaskie-099-143 — DK16 W–N 2402,731 m obie trasy po 8 węzłów, ograniczenia dostaw
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-099-143-s25
