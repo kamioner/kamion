@@ -8305,3 +8305,5 @@ DK66 maxaxleload=8 wg PBF, brak potwierdzenia dla zestawu. Oba --check-route exi
 Następnie pod slotem heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-108-064 --context --refresh-restrictions
 build_world exit 1 w far_field, luka PRG/BDOT 12932021 m². Produkty rdzenia częściowe, automatyczny plik Nav przeniesiony do dowodów. Testy 75 passed, 2 skipped.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-108-064
+Eksport 1159 punktów. GIS i 8 porównań z orto obejrzane. Przeszkody 0/0, brak powierzchni 0,769 m za N. Styk NMT maks. 0,4301 m na 1 m.
+Następnie: Get-Content artifacts/tile-podlaskie-108-064-s25/ways.log
