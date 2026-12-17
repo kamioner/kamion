@@ -8234,3 +8234,7 @@ Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 tile-podlaskie-106-072-s25
 Budżety 75 passed, 2 skipped. KRTG zachowany w dowodach.
 Następny krok: Get-Content artifacts/tile-podlaskie-106-072-s25/pytest.log
+ 
+tile-podlaskie-106-072-s25
+ADR 0676. OSM 98 węzłów w obie strony. Po integracji E i N sprawdzić szwy.
+Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles 'podlaskie-107-072,podlaskie-106-072,podlaskie-106-073' --json 'artifacts/tile-podlaskie-106-072-s25/seams.json' --md 'artifacts/tile-podlaskie-106-072-s25/seams.md'
