@@ -8184,3 +8184,4 @@ Lider po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps1 -Platform Edit
 
 B-2907: ExhibitEscort.Find scala dyżury i szuka wspólnego okna po CargoFit. Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/ExhibitEscort.cs artifacts/codex-g53-b2907-s25/proba
 B-2907: 14 prób .NET PASS, dodano 14 testów EditMode (D107 UNVERIFIED). Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-2907: GIS 77/77 PASS. Raport i próba w artifacts/codex-g53-b2907-s25/WYNIKI.md i artifacts/codex-g53-b2907-s25/proba. Lider po zajęciu slotu heavy przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
