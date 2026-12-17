@@ -8266,3 +8266,6 @@ Dalej `wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-062-108`
 
 ## 0716 GIS 64+64, DK63 bez przeszkód, poza trasą lane_blind_end 1328098772
 Dalej `Get-Content Data/Regions/podlaskie-062-108/generated/road_consistency_qa.json`
+
+## 0716 ADR, oba kierunki DK63 i DW648, 60 dojazdów, NMT bez luk. Oczekuje odbiór 329 i Win64
+Dalej `git status --short --branch`
