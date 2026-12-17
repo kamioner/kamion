@@ -8325,3 +8325,5 @@ Przeczytano zasady, D102–107, S57 i CargoFit. Baza b5faa8e109, SDK 10.0.404. I
 Następny krok po napisaniu modelu: `git diff --cached --check`
 Model gotowy. Wolne kg sprawdzane przed dodawaniem, niedobór w Int64, ślad po każdym zdarzeniu.
 Następnie: `dotnet new console --no-restore -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g62-b3809-s25\proba`
+Dodano 9 przypadków NUnit Game.Tests.EditMode.B3809Tests i projekt konsolowy w katalogu dowodów.
+Następnie: `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g62-b3809-s25\proba`
