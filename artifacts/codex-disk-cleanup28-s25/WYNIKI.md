@@ -81,3 +81,5 @@ Wolne przed skanem w bajtach — C 59780136960, D 223554101248, E 288745144320. 
 - codex-game-triage42-s25 — 5777425373 B
 ## Katalogi osierocone
 Na początku brak. Po równoległych operacjach pozostał codex-odbior-g39-g41-s25 (1 939 594 182 B, exit=0, scalony, bez .git i junctionów). Automatyczna kontrola odrzuciła Remove-Item -Recurse jako blocked by policy. Nie przypisuję sobie usunięcia. W trakcie pracy inne katalogi znikały podczas skanowania rmwt, nie zaliczam niepotwierdzonych prób. Wykonano git worktree prune. Gałęzie zachowane.
+## Cache i logi
+uv cache prune nie znalazł zbędnych wpisów. Brak cli-try*.log powyżej 50 MB w skanowanym zakresie. Bez osobnych usunięć Library, Temp, obj ani cache Pythona poza usuniętymi drzewami. Pominięto m.in. popraw3 z nieśledzonymi .meta. Bez zmian gry, Unity, visual-qa i testów GIS.
