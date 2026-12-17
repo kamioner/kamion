@@ -8284,3 +8284,5 @@ B-3606 | Model Plan, bramka CargoFit, walidacja ID i kolejność pasów. Każdy 
 Dalej: dotnet new console -o "C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g60-b3606-s25/proba" --no-restore
 B-3606 | Dodano 9 przypadków NUnit i próbę konsolową z odpowiednikami asercji.
 Dalej: dotnet run --project "C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g60-b3606-s25/proba" -c Release
+B-3606 | .NET 9/9, 51 asercji PASS, GIS 77/77, GUID unikalne. WYNIKI.md w artifacts/codex-g60-b3606-s25. Unity UNVERIFIED.
+Lider po integracji fali i zajęciu slotu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
