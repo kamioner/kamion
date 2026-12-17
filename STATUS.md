@@ -8287,3 +8287,5 @@ codex-podlasie-produkty14-s25 — 77 testów OK, druga lista po nowych scaleniac
 Dalej: uv run --no-project python artifacts/codex-podlasie-produkty14-s25/archive.py
 codex-podlasie-produkty14-s25 — 17 kopii na F zweryfikowanych z uzupełnieniem Nav i stage
 Dalej: git worktree list
+codex-podlasie-produkty14-s25 — usunięto podlaskie-061-110 po SHA i merge-base
+Dalej: git worktree list
