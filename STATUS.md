@@ -8194,3 +8194,5 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 tile-podlaskie-087-058-s25 — coverage 272 ADR 0658, CheckOnly 15 plików OK. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-087-058 -CacheRoot C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache -DetachDerived
 
 tile-podlaskie-087-058-s25 — Staging prywatny D, NMT 2025, orto 2024. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-087-058
+
+tile-podlaskie-087-058-s25 — Ingest rc1 accepted offline index, build_region offline OK. Dalej: Get-Content Data/Regions/podlaskie-087-058/roads.graph.json
