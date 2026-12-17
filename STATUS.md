@@ -8354,3 +8354,6 @@ Dalej C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/wor
 
 ## tile-podlaskie-090-137-s25 — QA 75 passed, 2 skipped, szew S do oceny
 Dalej C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-090-137,podlaskie-091-137
+
+## tile-podlaskie-090-137-s25 — ADR 0852 i odbiór GIS, player oczekuje
+Dalej Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-090-137-s25/WYNIKI.md
