@@ -8298,3 +8298,4 @@ Rejestr obecny, prep5 -CheckOnly exit 1, brak katalogu cache. Nie odłączono de
 15/15 SHA zgodnych, prywatna kopia z manifestów. Staging exit 0 przez zarejestrowany alias C:/kamion-wt/tile-podlaskie-070-118-s25 (samefile). Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/build_region.py --region podlaskie-070-118 --offline-index
 build_region offline exit 0, graf 142/140, 262 budynki. Dalej: Get-Content Data/Regions/podlaskie-070-118/roads.graph.json -First 30
 22 portale, trasy S61 W-N i N-W, 6 kamer WORKING_VALUE. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-070-118-s25
+Oba check-route OK. World exit 0, export 813 punktów. 19 ostrzeżeń poza trasą. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/qa/junction_topview.py --region podlaskie-070-118 --out 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-070-118-s25/junctions'
