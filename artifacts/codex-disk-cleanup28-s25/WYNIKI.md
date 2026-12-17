@@ -76,3 +76,6 @@ Wolne przed skanem w bajtach — C 59780136960, D 223554101248, E 288745144320. 
 - agent-a492e5af856a32ed3 — 2878327423
 - codex-odbior-g39-g41-s25 — 2672213556
 - agent-a1e9a7a0a869fb425 — 580964730
+## Usunięcia potwierdzone przez rmwt.ps1 na C (po sprawdzeniu exit=0, kolejek, czystości i is-ancestor main)
+- codex-game-triage44-s25 — 5777593607 B
+- codex-game-triage42-s25 — 5777425373 B
