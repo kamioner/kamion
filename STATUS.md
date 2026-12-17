@@ -8354,3 +8354,5 @@ tile-podlaskie-088-150-s25 — 503, brak prep5 (exit 1), odtwarzanie z manifest�
 tile-podlaskie-088-150-s25 — Prywatny staging 15 SHA OK. Dalej `wgpy.cmd tools/worldgen/ingest.py --region podlaskie-088-150`
 
 tile-podlaskie-088-150-s25 — Teren i graf offline. Dalej `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-088-150 --check-route`
+
+tile-podlaskie-088-150-s25 — DW653 i punkty QA. Dalej `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-088-150 --context --refresh-restrictions`
