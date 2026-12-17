@@ -8283,3 +8283,5 @@ Dalej dla lidera po integracji fali w slocie heavy: pwsh scripts/test.ps1 -Platf
 ### tile-podlaskie-084-080-s25
 Karta 385, ADR 0771. CheckOnly exit 1, brak cache z cache-path.txt. Nie odłączono derived. OSM dostępny.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Testy GIS 77/77, 378,59 s, log artifacts/tile-podlaskie-084-080-s25/tests.log.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' artifacts/tile-podlaskie-084-080-s25/audit.py
