@@ -8158,3 +8158,5 @@ B-2312 — model liczy dwa przejazdy, odróżnia brak danych, niezgodność, bł
 Następnie po przygotowaniu prób: dotnet run --project artifacts/codex-g47-b2312-s25/proba
 B-2312 — 15/15 prób modelu i 3/3 CargoFit w SDK. Dwa testy NUnit przygotowane, Unity UNVERIFIED.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-2312 — 77/77 pytest. Raport i logi w artifacts/codex-g47-b2312-s25. Lider odbiera B2312Tests w fali D107.
+Następnie (powtórzenie SDK): dotnet run --project artifacts/codex-g47-b2312-s25/proba
