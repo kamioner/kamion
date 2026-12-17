@@ -8231,3 +8231,6 @@ Następnie: dotnet run --project artifacts/codex-g55-b3105-s25/proba
 
 B-3105 · 77/77 GIS, raport i logi gotowe. Lider: odbiór EditMode wg D107.
 Następnie: Get-Content artifacts/codex-g55-b3105-s25/WYNIKI.md
+
+B-3115 — Model kolejki myjni i kopie offline. Remis po uwzględnieniu powrotu rozstrzyga ID.
+Następnie po dopisaniu prób: dotnet run --project artifacts/codex-g55-b3115-s25/proba
