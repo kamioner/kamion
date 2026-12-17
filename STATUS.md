@@ -8228,3 +8228,6 @@ Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-
 
 podlaskie-067-093 — check-route E-N 11 i N-E 9 węzłów
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-093-s25
+
+podlaskie-067-093 — Świat zbudowany, trzy relacje OSM
+Następny krok — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' scripts/export-route.py --region podlaskie-067-093
