@@ -8285,3 +8285,5 @@ Model po lekturze zasad i D102–107. Przed zmianą brak modelu i testów na b87
 Następny krok po napisaniu prób: dotnet run --project artifacts/codex-g60-b3603-s25/proba
 B-3603 – dodano 8 przypadków NUnit Game.Tests.EditMode.B3603Tests, bez uruchamiania Unity.
 Następny krok: dotnet run --project artifacts/codex-g60-b3603-s25/proba
+B-3603 – .NET 20 012/20 012 asercji, 77/77 pytest. Raport artifacts/codex-g60-b3603-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok dla lidera przy odbiorze fali (Game.Tests.EditMode.B3603Tests, 8 przypadków): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
