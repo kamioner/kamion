@@ -8282,3 +8282,4 @@ Dalej dla lidera po integracji fali w slocie heavy: pwsh scripts/test.ps1 -Platf
 ADR 0769 / karta 383. CheckOnly exit 1, brak cache prep5, derived nadal junction. Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 0769 Staging prywatny 15/15 SHA, WFS 8/8, oba exit 0. Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-086-080 --offline-index
 0769 build_region 19 węzłów 16 krawędzi 51 budynków Z 124,16. Dalej: Get-Content Data/Regions/podlaskie-086-080/roads.graph.json
+0769 DK66 check-route W-S i S-W exit 0, pomiar orto i kamery. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-086-080 --context --refresh-restrictions (slot heavy)
