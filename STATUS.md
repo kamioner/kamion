@@ -8214,3 +8214,5 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 [podlaskie-063-099] 75 passed 2 skipped, przeszkody 0. Dalej: $rid='podlaskie-063-099'; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-063-099
 
 [podlaskie-063-099] OSM i orto sprawdzone, N jedna para ResolveClosures. Dalej: $rid='podlaskie-063-099'; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-063-099,podlaskie-064-099,podlaskie-065-099
+
+[podlaskie-063-099] ADR 0666 i raport, szwy UTF8 OK, odbior oczekuje. Dalej: $rid='podlaskie-063-099'; Get-Content artifacts/tile-podlaskie-063-099-s25/WYNIKI.md
