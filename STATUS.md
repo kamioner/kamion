@@ -8333,3 +8333,4 @@ tile-podlaskie-062-098-s25 | Karta 462, pin 2025. CheckOnly exit 1, brak cache p
 0848 | build_region offline OK, 72 węzły, 73 krawędzie, 381 budynków, 0 braków NMT. Następnie Get-Content Data/Regions/podlaskie-062-098/roads.graph.json | ConvertFrom-Json
 0848 | --check-route 0, 9 węzłów S→N. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-062-098-s25 przed build_world --context --refresh-restrictions
 0848 | build_world exit 0, 1131,69 s, export 0, KRTG odłożony do dowodów. Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-062-098
+0848 | QA S61 s 1638–1648 kolizje, s61.json. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-062-098-s25 dla kontroli W→S i drogi lokalnej N→S.
