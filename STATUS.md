@@ -8136,3 +8136,4 @@ Następnie: Get-ChildItem C:/Users/matma/Documents/Claude/kamion/artifacts/codex
 
 B-2109 • Model DockTransferBay z walidacją i wyborem terminu. Dalej: New-Item -ItemType Directory artifacts/codex-g45-b2109-s25/proba
 B-2109 • Testy NUnit i kopie do próby. Dalej: dotnet run --project artifacts/codex-g45-b2109-s25/proba
+B-2109 • PASS .NET 15 + 10000, GIS 77. Unity UNVERIFIED (D107). Lider przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
