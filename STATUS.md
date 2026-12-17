@@ -8267,3 +8267,4 @@ Karta 362 w coverage, brak katalogu cache prep5 (check.log, exit 1). OSM SHA zgo
 - 0748 Staging prywatny 12 plików SHA OK. Dalej `wgpy.cmd tools/worldgen/ingest.py --region podlaskie-097-142`
 - 0748 Region offline NMT 2025. Dalej `Get-Content Data/Regions/podlaskie-097-142/roads.graph.json`
 - 0748 Szwy S E i kamery QA DK16. Dalej `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-097-142-s25`
+- 0748 Kontrola obu kierunków 2 węzły, tranzyt HGV zablokowany. Dalej `wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
