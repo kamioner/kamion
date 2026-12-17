@@ -8205,3 +8205,6 @@ Dalej: git show main:game/Assets/_Project/Gameplay/CargoFit.cs
 
 G56 — S51 opisuje 15 decyzji i prób granicznych. CargoFit.Check dostępne na main.
 Dalej: Get-Content docs/owner/BACKLOG-S51.md
+
+G56 — 15 kart S51 i task.md zweryfikowanych i dopisanych do queue.txt. 60 ścieżek bez kolizji z main d1fe9f5840 i 1539 kartami Markdown. D107.
+Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage56-s25/sciezki.txt | ForEach-Object { git cat-file -e main: }
