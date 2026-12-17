@@ -8202,3 +8202,7 @@ Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 ## podlaskie-077-087 / ADR 0663
 Offline region OK, 126 budynków, Z 148.21
 Następnie: Get-Content Data/Regions/podlaskie-077-087/roads.graph.json
+
+## podlaskie-077-087 / ADR 0663
+DK66 W-S i S-W check-route OK, limit osi 10 t
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-077-087-s25
