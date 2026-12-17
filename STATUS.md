@@ -8239,3 +8239,5 @@ B-3108 — GIS 77/77, raport i logi w artifacts/codex-g55-b3108-s25. Unity UNVER
 ## B-3304 · analiza
 Brak modelu i testów. CargoFit zwraca trzy werdykty, bramka Pallets przed walidacją.
 Następnie: git diff --check
+Model Select wybiera po indeksie i ordinal ID, waliduje całą kolekcję. Dostępność z danych bieżących.
+Następnie: Get-Content game/Assets/_Project/Gameplay/LibraryEditionSwap.cs.meta
