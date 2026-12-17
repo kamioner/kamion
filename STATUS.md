@@ -8300,3 +8300,6 @@ Następnie: Get-Content Data/Regions/podlaskie-071-084/roads.graph.json
 
 tile-podlaskie-071-084-s25 | DK63 obie trasy OK, 11 punktów QA, 17 kamer
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-071-084-s25
+
+tile-podlaskie-071-084-s25 | build_world i export OK, 75 passed 2 skipped, 1 no-surface
+Następnie: Get-Content artifacts/tile-podlaskie-071-084-s25/route_obstacles.json
