@@ -8042,3 +8042,6 @@ Następnie: & artifacts/codex-podlasie-popraw3-s25/build.ps1 -Tiles (Get-Content
 
 12/12 build_world done, --no-route-graph. Prywatne manifesty far-field w artifacts/codex-podlasie-popraw3-s25/manifests. Krawędziowe ostrzeżenia do porównania z sąsiadem.
 Następnie: pwsh artifacts/codex-podlasie-popraw3-s25/unity.ps1 -Low
+
+12 importów OK, 098-115 przerwany przez brak miejsca C:. 4360 plików prywatnych przeniesionych z weryfikacją SHA do F:/kamion-archiwum/produkty-podlasie/codex-podlasie-popraw3-s25. PNG przez junction do F:.
+Następnie: pwsh artifacts/codex-podlasie-popraw3-s25/unity.ps1 -Low -Retry
