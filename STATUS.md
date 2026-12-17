@@ -8342,3 +8342,6 @@ Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pa
 
 tile-podlaskie-085-137-s25 — coverage 476 / ADR 0862 obecne. CheckOnly exit 1, brak cache prep5, derived nadal współdzielone. Nie uruchomiono generatora.
 Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+
+tile-podlaskie-085-137-s25 — prywatna kopia 15/15 SHA, CheckOnly i DetachDerived exit 0 z kanonicznej ścieżki Git.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-085-137 --help
