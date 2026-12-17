@@ -8166,3 +8166,6 @@ Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/
 
 B-2605 — próba .NET 15/15, NUnit przygotowany bez uruchamiania.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-2605 — budżety 77/77, raport artifacts/codex-g50-b2605-s25/WYNIKI.md. Unity UNVERIFIED (D107).
+Następny krok lidera przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
