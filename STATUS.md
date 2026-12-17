@@ -8222,3 +8222,6 @@ ADR 0684: BDOT10k 321 centroidów, 327 obrysów. Oczekuje na cache prep5 od lide
 ## Podlasie, partia 02
 Jedno uruchomienie dispatch.py 2 zakończone kodem 0. queue.txt 44 → 75 (30 kafli i kontynuacja 03), later-tiles.txt 241 → 211. W blocked.txt jest 12 blokad.
 Następny krok dla lidera to podgląd partii poleceniem `Get-Content "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep5-s25\batch-02.txt"`.
+
+B-3107 — Model AB/BA z CargoFit, walidacją i kontrolą przepełnień. Kopie w artifacts/codex-g55-b3107-s25/proba.
+Następny krok po dodaniu prób — dotnet run --project artifacts/codex-g55-b3107-s25/proba
