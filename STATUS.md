@@ -8205,3 +8205,6 @@ Dalej — `& wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-091-058
 
 ## ADR 0654 — 75 passed, 2 skipped, trasa 868 m bez przeszkód, para zapór E do sprawdzenia
 Dalej — `& wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-091-058`
+
+## ADR 0654 — Szew N zgodny, ADR i QA GIS, oczekuje Win64
+Dalej — `pwsh scripts/unity-slot.ps1 -Status`
