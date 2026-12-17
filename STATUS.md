@@ -8184,3 +8184,6 @@ Lider po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps1 -Platform Edit
 
 B-2912 | Model, 5 wyników, długości long bez sumowania. BACKLOG-S48 niedostępny w docs.
 Następny krok: dotnet new console -o artifacts/codex-g53-b2912-s25/proba --no-restore
+
+B-2912 | 5 testów NUnit do odbioru, 28/28 asercji .NET OK.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
