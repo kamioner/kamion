@@ -8266,3 +8266,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-08
 
 podlaskie-086-145 Świat i eksport exit 0, DW655 1403 punkty, produkt Nav przeniesiony do dowodów.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-086-145 --out artifacts/tile-podlaskie-086-145-s25/route_obstacles.json
+
+podlaskie-086-145 QA GIS, 6 porównań orto, 0 kolizji, 2 próbki poza S.
+Dalej: Get-Content artifacts/tile-podlaskie-086-145-s25/verify.log
