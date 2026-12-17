@@ -8260,3 +8260,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 podlaskie-086-145 build_region offline 88,46 s, 50 węzłów, 49 krawędzi, 110 budynków.
 Dalej: Get-Content Data/Regions/podlaskie-086-145/roads.graph.json
+
+podlaskie-086-145 DW655 check-route exit 0, 8 węzłów i 16 punktów QA.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-086-145-s25
