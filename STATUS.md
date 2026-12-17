@@ -8225,3 +8225,6 @@ Następny krok dla lidera to podgląd partii poleceniem `Get-Content "C:\Users\m
 
 B-3105 · Model z walidacją i wyborem rampy po CargoFit. D107, bez Unity.
 Następnie: Get-Content game/Assets/_Project/Gameplay/IceCreamDockSlot.cs
+
+B-3105 · 5 metod NUnit do odbioru, 26/26 asercji offline. Unity UNVERIFIED.
+Następnie: dotnet run --project artifacts/codex-g55-b3105-s25/proba
