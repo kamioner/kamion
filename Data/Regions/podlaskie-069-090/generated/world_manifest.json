@@ -4891,6 +4891,124 @@
    }
   }
  ],
+ "far_field": {
+  "High": {
+   "bytes": 3741948,
+   "file": "Data/raw/derived/podlaskie-069-090/world/far_field.glb",
+   "power_lod": {
+    "pylons": 25,
+    "spans": 25,
+    "unwired_power_pylons": 0
+   },
+   "sectors": {
+    "far_east": {
+     "by_material": {
+      "far_field_buildings": 778,
+      "forest_edge_mixed_far_atlas": 8288
+     },
+     "submeshes": 2,
+     "triangles": 9066,
+     "vertices": 14080
+    },
+    "far_north": {
+     "by_material": {
+      "far_field_buildings": 856,
+      "forest_edge_mixed_far_atlas": 19114
+     },
+     "submeshes": 2,
+     "triangles": 19970,
+     "vertices": 28228
+    },
+    "far_south": {
+     "by_material": {
+      "far_field_buildings": 3622,
+      "forest_edge_mixed_far_atlas": 6512
+     },
+     "submeshes": 2,
+     "triangles": 10134,
+     "vertices": 16506
+    },
+    "far_west": {
+     "by_material": {
+      "far_field_buildings": 3661,
+      "forest_edge_mixed_far_atlas": 10706
+     },
+     "submeshes": 2,
+     "triangles": 14367,
+     "vertices": 22617
+    }
+   },
+   "sha256": "605f04ee004e6caa4cfbabd51de0c9736f5370787b152e3867b3aaa1d0c36db4",
+   "skyline": {
+    "landmark_stack_proxies": [],
+    "min_building_h_m": 24.0,
+    "min_chimney_h_m": 40.0,
+    "node": "far_skyline",
+    "submeshes": 1,
+    "triangles": 60
+   },
+   "total_triangles": 53597,
+   "total_vertices": 81551
+  },
+  "Low": {
+   "bytes": 319264,
+   "file": "Data/raw/derived/podlaskie-069-090/world/far_field.low.glb",
+   "power_lod": {
+    "pylons": 20,
+    "spans": 20,
+    "unwired_power_pylons": 0
+   },
+   "sectors": {
+    "far_east": {
+     "by_material": {
+      "far_field_buildings": 140,
+      "forest_edge_mixed_far_atlas": 760
+     },
+     "submeshes": 2,
+     "triangles": 900,
+     "vertices": 1300
+    },
+    "far_north": {
+     "by_material": {
+      "far_field_buildings": 226,
+      "forest_edge_mixed_far_atlas": 2056
+     },
+     "submeshes": 2,
+     "triangles": 2282,
+     "vertices": 3006
+    },
+    "far_south": {
+     "by_material": {
+      "far_field_buildings": 380,
+      "forest_edge_mixed_far_atlas": 668
+     },
+     "submeshes": 2,
+     "triangles": 1048,
+     "vertices": 1624
+    },
+    "far_west": {
+     "by_material": {
+      "far_field_buildings": 412,
+      "forest_edge_mixed_far_atlas": 1098
+     },
+     "submeshes": 2,
+     "triangles": 1510,
+     "vertices": 2198
+    }
+   },
+   "sha256": "48ad2a87c505514685dc22de5813927cd675128007ad4e8592161ed24d031df5",
+   "skyline": {
+    "landmark_stack_proxies": [],
+    "min_building_h_m": 24.0,
+    "min_chimney_h_m": 40.0,
+    "node": "far_skyline",
+    "submeshes": 1,
+    "triangles": 40
+   },
+   "total_triangles": 5780,
+   "total_vertices": 8208
+  }
+ },
  "field_crops": {
   "baulk_sward": {
    "cross_cards": 6609,
