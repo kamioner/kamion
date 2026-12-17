@@ -8263,3 +8263,5 @@ G58 · 15/15 task.md zgodnych z kartami, odczyt kolejki potwierdził 15 wpisów.
 Następny krok lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage58-s25/WYNIKI.md -Encoding utf8
 
 tile-podlaskie-096-138-s25 — Staging prywatny 12 SHA zgodnych. Dalej `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-096-138 --offline-index`
+
+tile-podlaskie-096-138-s25 — Offline NMT 2025 graf 56 węzłów 57 krawędzi 165 budynków. Dalej `Get-Content Data/Regions/podlaskie-096-138/roads.graph.json`
