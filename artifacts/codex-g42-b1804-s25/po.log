@@ -1,0 +1,8 @@
+WORKING_VALUE kg: Z/w/70/20 A/W/90/0 B/w/5/10 a/w/80/20 (id/grade/stock/reserve)
+null w 75: Unknown [] shortage=null
+null w 125: Unknown [] shortage=null
+None w 75: Incompatible [] shortage=null
+None w 125: Incompatible [] shortage=null
+LooseBulk w 75: Compatible [(Z, 50), (a, 25)] shortage=0
+LooseBulk w 125: Compatible [(Z, 50), (a, 60)] shortage=15
+PASS
