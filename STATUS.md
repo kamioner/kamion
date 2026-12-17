@@ -8202,3 +8202,6 @@ Dalej: $ cmd /c $wg tools/worldgen/roads/build_world.py --region podlaskie-089-0
 
 podlaskie-089-058 — DK62 E-W, 3 punkty QA i 4 kamery
 Dalej: $ cmd /c $wg tools/worldgen/roads/build_world.py --region podlaskie-089-058 --context --refresh-restrictions
+
+podlaskie-089-058 — Świat context i eksport DK62 OK
+Dalej: $ cmd /c $wg -m pytest -q tests/gis/test_budget_0221.py
