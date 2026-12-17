@@ -8273,3 +8273,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 tile-podlaskie-089-078-s25 — build_region --offline-index exit 0 w prywatnej kopii. Ingest skierował do indeksu offline.
 Następny krok: Get-Content Data/Regions/podlaskie-089-078/roads.graph.json
+
+tile-podlaskie-089-078-s25 — DK66 W-S i S-W check-route exit 0, po 3 węzły. 7 punktów QA. OSM maxaxleload=10.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-089-078-s25
