@@ -8294,3 +8294,5 @@ podlaskie-066-101 — 77 passed, WFS 4+4 godła. Prywatne odtworzenie cache z ma
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-066-101 -CacheRoot artifacts/tile-podlaskie-066-101-s25/cache -CheckOnly
 podlaskie-066-101 SHA 12/12 OK, prywatny staging przez ścieżkę Git D:.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-066-101 --offline-index
+podlaskie-066-101 build_region exit 0, 69 węzłów i 69 krawędzi, 112 budynków, Z 122,86 m. derived lokalny.
+Następnie: Get-Content Data/Regions/podlaskie-066-101/roads.graph.json
