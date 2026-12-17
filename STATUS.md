@@ -8161,3 +8161,6 @@ Następny krok — Copy-Item game/Assets/_Project/Gameplay/PickupBalance.cs arti
 
 B-2315 — 4 testy NUnit EditMode i odpowiedniki bez NUnit w proba.
 Następny krok — dotnet run --project artifacts/codex-g47-b2315-s25/proba
+
+B-2315 — PASS 80/80 asercji .NET, 77/77 pytest. Dowody w artifacts/codex-g47-b2315-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera przy odbiorze fali — pwsh scripts/test.ps1 -Platform EditMode
