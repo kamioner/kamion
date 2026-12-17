@@ -1,0 +1,14 @@
+WORKING_VALUE [10,40) s, validity 5 s, temperature -15 x 0.1 C
+null [30,8,12,17,12,40] => Unknown gaps=
+null [] => Unknown gaps=
+null [10,15,20,25,30,35] => Unknown gaps=
+null [5,39] => Unknown gaps=
+None [30,8,12,17,12,40] => Incompatible gaps=
+None [] => Incompatible gaps=
+None [10,15,20,25,30,35] => Incompatible gaps=
+None [5,39] => Incompatible gaps=
+Refrigeration [30,8,12,17,12,40] => Compatible gaps=[22,30) [35,40)
+Refrigeration [] => Compatible gaps=[10,40)
+Refrigeration [10,15,20,25,30,35] => Compatible gaps=
+Refrigeration [5,39] => Compatible gaps=[10,39)
+PASS: scenarios, input order, gate, overflow, validation

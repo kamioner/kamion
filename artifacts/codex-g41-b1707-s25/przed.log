@@ -1,0 +1,13 @@
+WORKING_VALUE [10,40) s, validity 5 s, temperature -15 x 0.1 C
+null [30,8,12,17,12,40] => Unknown
+null [] => Unknown
+null [10,15,20,25,30,35] => Unknown
+null [5,39] => Unknown
+None [30,8,12,17,12,40] => Incompatible
+None [] => Incompatible
+None [10,15,20,25,30,35] => Incompatible
+None [5,39] => Incompatible
+Refrigeration [30,8,12,17,12,40] => Compatible
+Refrigeration [] => Compatible
+Refrigeration [10,15,20,25,30,35] => Compatible
+Refrigeration [5,39] => Compatible
