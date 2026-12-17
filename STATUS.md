@@ -8136,3 +8136,6 @@ Następnie: Get-ChildItem C:/Users/matma/Documents/Claude/kamion/artifacts/codex
 
 B-2114 — DockTransferRepack grupuje uszkodzone nośniki, liczy pełne palety i resztę. BACKLOG-S40 nieobecny.
 Następnie: New-Item -ItemType Directory -Force artifacts/codex-g45-b2114-s25/proba
+
+B-2114 — próba .NET na kopii CargoFit i modelu, 20/20, log artifacts/codex-g45-b2114-s25/dotnet.log.
+Następnie: Get-Content artifacts/codex-g45-b2114-s25/proba/Program.cs # przeniesienie przypadków do NUnit
