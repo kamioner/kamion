@@ -8151,3 +8151,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-2115 — 77/77 pytest, 29/29 SDK, raport WYNIKI.md. Unity UNVERIFIED (D107).
 Następnie (lider): dotnet run --project artifacts/codex-g45-b2115-s25/proba
+
+B-2305 | D102–107 przeczytane, S42 brak. CargoFit identyczny z d3589a9100, SDK 10.0.404.
+Dalej: New-Item -ItemType Directory -Force artifacts/codex-g47-b2305-s25/proba
