@@ -8224,3 +8224,6 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-065-103 -CacheRoot
 
 podlaskie-065-103 — OSM SHA zgodny, S61 S i E po 2 przecięcia, DK63 N 1, W 0 dla obu ref.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-065-103-s25/cross.py
+
+podlaskie-065-103 — Graf OSM 4 kierunki połączone, maxaxleload 11.5. Testy 77/77 w 113,66 s.
+Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-065-103 -CacheRoot artifacts/tile-podlaskie-065-103-s25/cache -CheckOnly
