@@ -8251,3 +8251,6 @@ Karta 334 obecna. CheckOnly exit 1, brak cache prep5. derived nadal Junction. Na
 
 ### 0720 WIP 3
 WFS 8/8, prywatny cache z manifestów 12/12 SHA. CheckOnly i DetachDerived exit 0. Produkty w artifacts/tile-podlaskie-060-110-s25. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-060-110 --offline-index
+
+### 0720 WIP 4
+Offline build_region exit 0, 9 węzłów, 7 krawędzi, 11 budynków, NMT bez luk. Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-060-110-s25
