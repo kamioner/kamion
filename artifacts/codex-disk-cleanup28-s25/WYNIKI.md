@@ -79,3 +79,5 @@ Wolne przed skanem w bajtach — C 59780136960, D 223554101248, E 288745144320. 
 ## Usunięcia potwierdzone przez rmwt.ps1 na C (po sprawdzeniu exit=0, kolejek, czystości i is-ancestor main)
 - codex-game-triage44-s25 — 5777593607 B
 - codex-game-triage42-s25 — 5777425373 B
+## Katalogi osierocone
+Na początku brak. Po równoległych operacjach pozostał codex-odbior-g39-g41-s25 (1 939 594 182 B, exit=0, scalony, bez .git i junctionów). Automatyczna kontrola odrzuciła Remove-Item -Recurse jako blocked by policy. Nie przypisuję sobie usunięcia. W trakcie pracy inne katalogi znikały podczas skanowania rmwt, nie zaliczam niepotwierdzonych prób. Wykonano git worktree prune. Gałęzie zachowane.
