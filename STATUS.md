@@ -8342,3 +8342,6 @@ Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pa
 
 B-3710 · Model Compare i meta. Trzy werdykty CargoFit, trzy uporządkowane listy i liczba zgodnych.
 Następnie sprawdź kontrakt przed testami: Get-Content game/Assets/_Project/Gameplay/LinenScanMatch.cs
+
+B-3710 · Game.Tests.B3710Tests, 6 przypadków NUnit i meta. Unity UNVERIFIED.
+Następnie przygotuj próbę: dotnet new console -o artifacts/codex-g61-b3710-s25/proba --no-restore
