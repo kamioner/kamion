@@ -8276,3 +8276,6 @@ Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaski
 
 359 · world i export exit 0, 508 punktów. KRTG w dowodach poza game.
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-096-140 --out artifacts/tile-podlaskie-096-140-s25/route_obstacles.json
+
+359 · 75 passed, 2 skipped. QA grafu OK, trzy próbki poza bbox. Brak dojazdu leśnego, qa_report max([]), tranzyt i player oczekują.
+Po integracji cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-096-140,podlaskie-096-139 --json artifacts/tile-podlaskie-096-140-s25/seam-S.json --md artifacts/tile-podlaskie-096-140-s25/seam-S.md
