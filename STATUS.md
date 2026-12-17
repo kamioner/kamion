@@ -8234,3 +8234,6 @@ Następnie: Get-Content artifacts/codex-g55-b3105-s25/WYNIKI.md
 
 B-3113 — model i bramka CargoFit, kompilacja kopii C# 9 bez błędów i ostrzeżeń.
 Następnie po dodaniu prób: dotnet run --project artifacts/codex-g55-b3113-s25/proba
+
+B-3113 — 20/20 kontroli .NET PASS, w tym pełna odmowa long.MaxValue. Log artifacts/codex-g55-b3113-s25/run.log.
+Następnie: Get-Content game/Assets/_Project/Gameplay/IceCreamReceipt.cs
