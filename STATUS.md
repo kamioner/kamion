@@ -8342,3 +8342,5 @@ Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pa
 
 B-3703. Dodano LinenRelease i meta. Wcześniej brak modelu i testów. Wydanie wyłącznie w całości.
 Następny krok: dotnet new console -o artifacts/codex-g61-b3703-s25/proba --no-restore
+B-3703. Dodano 8 przypadków NUnit EditMode i meta. Unity UNVERIFIED.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/LinenRelease.cs artifacts/codex-g61-b3703-s25/proba
