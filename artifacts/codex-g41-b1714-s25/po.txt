@@ -1,0 +1,6 @@
+WORKING_VALUE: handover=100s gap<=5s tolerance=3 tenths; B=(95,101,-20)
+null A=[(101,110,50),(100,101,-17)] Unknown => Unknown gap= delta=
+None A=[(101,110,50),(100,101,-17)] Incompatible => Incompatible gap= delta=
+Refrigeration A=[(101,110,50),(100,101,-17)] Compatible => Match gap=5 delta=3
+Refrigeration A=[(101,110,50),(99,100,-17)] Compatible => MissingPair gap= delta=
+PASS 28 assertions
