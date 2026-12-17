@@ -8127,3 +8127,6 @@ Następny krok po odbiorze — `Get-Content C:/Users/matma/Documents/Claude/kami
 ## codex-game-triage43-s25 · S38
 Na e2bbd0c2d4 sprawdzono CargoFit i dodano 15 propozycji B-1901–1915. Odbiór g39–41 w toku.
 Następnie: Get-Content docs/owner/BACKLOG-S38.md
+
+G43 · 15 kart w artifacts/codex-game-triage43-s25/zadania. 60 rozłącznych nowych ścieżek. W main g39–41 komplet 36/45, g42 1/15.
+Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt
