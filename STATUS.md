@@ -8230,3 +8230,6 @@ Następnie: Get-Content Data/Regions/podlaskie-096-133/roads.graph.json
 
 tile-podlaskie-096-133-s25 — W↔S check-route 2× OK. 75 passed, 2 skipped. Orto sprawdzone.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-133-s25
+
+tile-podlaskie-096-133-s25 — build_world 606,08 s, eksport 403 pkt, 0 kolizji, 4 próbki bez nawierzchni. GIS max na pustym zbiorze.
+Następnie: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-096-133-s25/route_obstacles.json'
