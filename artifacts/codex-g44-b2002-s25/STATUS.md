@@ -4,3 +4,5 @@ Dodano porównanie partii i kontrolę sum Int64. Kopia kodu w obj.
 Dalej: dotnet run --project artifacts/codex-g44-b2002-s25/proba
 Próba PASS, WORKING_VALUE brak A 6 i nadwyżka B 6. GIS 77 passed.
 Dalej: New-Item game/Assets/_Project/Tests/EditMode/B2002Tests.cs
+Dodano 4 testy NUnit EditMode, Unity UNVERIFIED.
+Dalej: git diff --check e2bbd0c2d4 HEAD
