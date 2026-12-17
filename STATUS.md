@@ -8248,3 +8248,4 @@ Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-
 342 — DK8 check-route OK w obu kierunkach. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-087-141-s25
 342 — build_world i eksport OK, trzy uwagi poza trasą, KRTG w dowodach. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 342 — 75 passed, 2 skipped, manifest far field. Dalej: Get-Content Data/Regions/podlaskie-087-141/generated/road_consistency_qa.json
+342 — ADR i audyt obu pasów, odbiór po dołączeniu sąsiadów. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-087-140,podlaskie-087-141,podlaskie-087-142
