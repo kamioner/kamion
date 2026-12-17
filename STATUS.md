@@ -8216,3 +8216,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 
 tile-podlaskie-064-096-s25 — GIS i testy 75 OK 2 skip, 0 kolizji, 2 braki nawierzchni do lokalizacji
 Dalej: Get-Content artifacts/tile-podlaskie-064-096-s25/route_obstacles.json
+
+tile-podlaskie-064-096-s25 — ADR 0670, 14 przecięć OSM, braki podparcia poza bbox, 64+64 GLB
+Dalej: Get-Content artifacts/tile-podlaskie-064-096-s25/WYNIKI.md
