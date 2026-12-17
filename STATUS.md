@@ -8133,3 +8133,5 @@ Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s2
 
 G43 · zweryfikowano task.md i dopisano 15 kart oraz triage44 do kolejki. Odbiór g39–41 UNVERIFIED, bez powtórnego zlecenia.
 Następnie: Get-ChildItem C:/Users/matma/Documents/Claude/kamion/artifacts/codex-odbior-g39-g41-s25
+
+B-2109 • Model DockTransferBay z walidacją i wyborem terminu. Dalej: Copy-Item game/Assets/_Project/Gameplay/{CargoFit,DockTransferBay}.cs artifacts/codex-g45-b2109-s25/proba/
