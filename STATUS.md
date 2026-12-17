@@ -8268,3 +8268,6 @@ tile-podlaskie-089-149-s25 – ADR 0740, pomiar OSM S–N i S–E. Dalej: pwsh s
 ### podlaskie-103-150 — ADR 0762
 Rejestr 376 obecny. CheckOnly exit 1, brak cache prep5. derived nadal współdzielony, bez zapisu.
 Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+podlaskie-103-150 — 77 testów budżetowych OK, 135,72 s (przed generacją).
+Następny krok: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
