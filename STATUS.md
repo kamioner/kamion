@@ -8351,3 +8351,6 @@ Następnie: Get-Content Data/Regions/podlaskie-060-091/roads.graph.json
 
 ## tile-podlaskie-060-091-s25 — S61 S-E check-route OK, kamery i skrzyżowania
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-060-091 --context --refresh-restrictions
+
+## tile-podlaskie-060-091-s25 — build_world i export
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-060-091
