@@ -8345,3 +8345,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -c '
 
 PBF SHA OK. Dwa mosty S61, węzły 5522401168/9, bramy 10676450791 i 13700933533. 4 NMT SHA OK.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-059-089 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-059-089-s25/artifacts/tile-podlaskie-059-089-s25/cache' -CheckOnly
+
+Prywatny staging 15/15 SHA OK po odtworzeniu z manifestów. Fizyczna ścieżka Git C:/kamion-wt/tile-podlaskie-059-089-s25.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-059-089 --offline-index
