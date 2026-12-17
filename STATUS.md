@@ -8287,3 +8287,4 @@ tile-podlaskie-085-080-s25 — WFS i SHA 12/12, prywatny staging 0, junction der
 tile-podlaskie-085-080-s25 — build_region 0, graf 15/15, 14 budynków, Z 131,98 m. Dalej Get-Content Data/Regions/podlaskie-085-080/roads.graph.json
 tile-podlaskie-085-080-s25 — DK66 W–E, maxaxleload=10, kamery i punkty QA. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-085-080-s25
 tile-podlaskie-085-080-s25 — --check-route W–E i E–W exit 0 po 5 węzłów. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-085-080-s25
+tile-podlaskie-085-080-s25 — world i export exit 0, 1096 punktów, 1 składowa. Dalej Get-Content Data/Regions/podlaskie-085-080/generated/roads_qa.json
