@@ -8172,3 +8172,6 @@ Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/
 
 B-2711 | .NET 9/9 prób PASS, przygotowane 9 testów EditMode (UNVERIFIED).
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-2711 | Budżety 77/77 PASS. Raport i logi w artifacts/codex-g51-b2711-s25 oraz katalogu dowodów lidera.
+Następny krok lidera po integracji i zajęciu slotu fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
