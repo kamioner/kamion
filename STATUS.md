@@ -8327,3 +8327,6 @@ Dodano 7 przypadków Game.Tests.B3806Tests i kopie modelu oraz CargoFit do prób
 Następny krok — dotnet run --project artifacts/codex-g62-b3806-s25/proba
 .NET 35/35 asercji, 0 błędów i ostrzeżeń. Budżety 77/77. Unity UNVERIFIED do zbiorczego EditMode D107.
 Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g62-b3806-s25/WYNIKI.md -Encoding utf8
+
+tile-podlaskie-087-136-s25 — rejestr 465 i pin 2025 obecne, brak ADR 0851 na dysku. CheckOnly exit 1, brak cache prep5. derived nadal wspólny, bez zapisu.
+Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-087-136 -CacheRoot artifacts/tile-podlaskie-087-136-s25/cache -CheckOnly
