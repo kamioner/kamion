@@ -8242,3 +8242,6 @@ B-3203 | 28/28 asercji offline, 5 testów NUnit do odbioru.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-3203 | GIS 77/77, raport artifacts/codex-g56-b3203-s25/WYNIKI.md. Unity UNVERIFIED do zbiorczego EditMode g54–56 (B3203Tests).
 Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-s25/proba
+
+## tile-podlaskie-065-104-s25 • 1
+Karta 323 w coverage.csv, NMT 2025, orto 2024. Brak cache prep5, CheckOnly rc=1 (check.log), derived nadal współdzielony. OSM SHA zgodne. Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf oraz weryfikacja prywatnej kopii wejść.
