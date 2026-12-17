@@ -8281,3 +8281,4 @@ B-3402 | 77/77 GIS PASS, kopie SHA256 zgodne, WYNIKI.md i logi w artifacts/codex
 Dalej dla lidera po integracji fali w slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-3613 | Model wyboru i walidacja gotowe. Dalej: Get-Content game/Assets/_Project/Gameplay/CableReelReuseGrade.cs
+B-3613 | 7 przypadków NUnit przygotowanych. Dalej: dotnet run --project artifacts/codex-g60-b3613-s25/proba
