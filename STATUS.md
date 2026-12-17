@@ -8267,3 +8267,5 @@ tile-podlaskie-089-149-s25 – ADR 0740, pomiar OSM S–N i S–E. Dalej: pwsh s
 ### tile-podlaskie-089-077-s25 • preflight
 377/0763 w coverage, PBF SHA zgodny. CheckOnly=1, brak cache prep5. Derived nadal wspólny, bez zapisu.
 Dalej: Get-Content Data/SourceManifests/wave-offline-*-podlaskie-089-077.json
+Staging prywatny z manifestów po WFS, 12/12 SHA (473290198 B), CheckOnly i DetachDerived=0. Lokalne derived i generated.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-089-077 --offline-index
