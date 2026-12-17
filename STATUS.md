@@ -8298,3 +8298,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-08
 
 ## tile-podlaskie-082-081-s25 • Świat i eksport N-E, 387 punktów
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## tile-podlaskie-082-081-s25 • 75 testów OK, 2 pominięte, 0 przeszkód, brak pary 387
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-082-081-s25/audit.py
