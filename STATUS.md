@@ -8250,3 +8250,5 @@ Testy budżetowe 77/77 w 73,90 s. SHA256 OSM zgodne.
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' artifacts/tile-podlaskie-086-142-s25/osm.py
 WFS 8/8. Prywatny cache z URL manifestów, SHA 12/12, staging z fizycznej ścieżki D:.
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-086-142
+ingest exit 1, zaakceptowany indeks offline, OSM cached. Junction derived odłączony.
+Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-086-142 --offline-index
