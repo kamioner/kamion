@@ -8248,3 +8248,6 @@ Karta 330, ADR 0716. CheckOnly i DetachDerived zwróciły 1 (brak cache prep5). 
 
 ## 0716 Prywatny staging 12 plików z manifestów, WFS 4+4, SHA zgodne, derived lokalny
 Dalej `wgpy.cmd tools/worldgen/ingest.py --region podlaskie-062-108`
+
+## 0716 build_region offline OK po odmowie ponownego ingestu przez indeks prep5
+Dalej `wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
