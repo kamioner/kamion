@@ -8201,3 +8201,6 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 
 tile-podlaskie-063-096-s25 coverage 283 ADR 0669, CheckOnly 12/12 exit 0
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-063-096 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -DetachDerived
+
+tile-podlaskie-063-096-s25 Staging prywatny D exit 0, NMT 2025
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-063-096
