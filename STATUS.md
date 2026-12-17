@@ -8222,3 +8222,6 @@ ADR 0684: BDOT10k 321 centroidów, 327 obrysów. Oczekuje na cache prep5 od lide
 ## Podlasie, partia 02
 Jedno uruchomienie dispatch.py 2 zakończone kodem 0. queue.txt 44 → 75 (30 kafli i kontynuacja 03), later-tiles.txt 241 → 211. W blocked.txt jest 12 blokad.
 Następny krok dla lidera to podgląd partii poleceniem `Get-Content "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep5-s25\batch-02.txt"`.
+
+Runda 13. Potwierdzono 19 scalonych kafli z exit=0, brak kolizji na F. Następny krok
+pwsh artifacts/codex-podlasie-produkty13-s25/archive.ps1
