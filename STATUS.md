@@ -8115,3 +8115,11 @@ Następny krok — Get-ChildItem F:\kamion-archiwum\produkty-podlasie -Directory
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
 Kontrola końcowa 259 junctionów, 77 testów GIS zaliczonych. Raport i CSV w artifacts/codex-podlasie-produkty7-s25.
 Następny krok lidera — git diff main...codex-podlasie-produkty7-s25 -- docs/produkty-podlasie-s25.md STATUS.md
+
+## codex-game-triage42-s25 · S37
+B-1801–1815 wolne. Zaproponowano 15 modeli LooseBulk. G38 potwierdzone 82/82, g39–41 obecne 84/180 plików na 36f0a0379.
+Następny krok — `Get-Content docs/owner/BACKLOG-S37.md | Select-String '^\|B-'`
+Przygotowano 15 kart, 60 unikalnych ścieżek bez trafień w innych zadaniach i 17 plików task.md.
+Następny krok — `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage42-s25/zlecenia.txt`
+Dopisano i odczytano 17 zleceń. Raport w artifacts/codex-game-triage42-s25/WYNIKI.md. Odbiór ma ponownie sprawdzić 24 brakujące karty.
+Następny krok po odbiorze — `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-odbior-g39-g41-s25/WYNIKI.md`
