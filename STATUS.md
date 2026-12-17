@@ -8260,3 +8260,5 @@ tile-podlaskie-089-138-s25 Ponowny build i eksport OK. Dalej: cmd /c $wg tools/w
 tile-podlaskie-089-138-s25 Test obu kierunków 0 kolizji. Styki OSM zgodne, QA PNG obejrzane. Dalej: cmd /c $wg -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 
 tile-podlaskie-089-138-s25 Daleki plan odświeżony po eksporcie. Dalej: git status --short
+
+tile-podlaskie-089-138-s25 ADR 0723 i raport GIS. Po uzgodnieniu importu: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-089-138-s25
