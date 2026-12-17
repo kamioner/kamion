@@ -8147,3 +8147,5 @@ B-2204 — sprawdzono D102–107 i zgodność CargoFit z d3589a9100. BACKLOG-S41
 Następnie: New-Item -ItemType Directory -Force artifacts/codex-g46-b2204-s25/proba
 B-2204 — FerryDeck porównuje 3 pola, zachowuje braki, sortuje ID ordinal.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/FerryDeck.cs artifacts/codex-g46-b2204-s25/proba
+B-2204 — napisano 4 testy NUnit EditMode, wykonanie odłożone zgodnie z D107.
+Następnie: Get-Content game/Assets/_Project/Tests/EditMode/B2204Tests.cs
