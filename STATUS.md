@@ -8294,3 +8294,5 @@ tile-podlaskie-066-100-s25 — 428, ADR 0814. CheckOnly exit 1, brak cache prep5
 tile-podlaskie-066-100-s25 — Staging prywatny 12/12 SHA OK, CheckOnly 0, DetachDerived 0 na ścieżce Git. Dalej cmd /c wgpy.cmd tools/worldgen/build_region.py --region podlaskie-066-100 --offline-index
 
 tile-podlaskie-066-100-s25 — build_region offline 111 s, 74 węzły 77 krawędzi 276 budynków. Dalej cmd /c wgpy.cmd audit.py
+
+tile-podlaskie-066-100-s25 — DK64 N-E i punkty QA, DW668 osobna składowa. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-066-100-s25
