@@ -8327,3 +8327,7 @@ Dodano 7 przypadków Game.Tests.B3806Tests i kopie modelu oraz CargoFit do prób
 Następny krok — dotnet run --project artifacts/codex-g62-b3806-s25/proba
 .NET 35/35 asercji, 0 błędów i ostrzeżeń. Budżety 77/77. Unity UNVERIFIED do zbiorczego EditMode D107.
 Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g62-b3806-s25/WYNIKI.md -Encoding utf8
+
+## tile-podlaskie-061-099-s25
+Karta 471 obecna. CheckOnly exit 1, brak cache prep5, derived nadal współdzielony.
+Następny krok — $rid='podlaskie-061-099'; Get-Content artifacts/tile-podlaskie-061-099-s25/check.log
