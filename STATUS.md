@@ -8212,3 +8212,4 @@ tile-podlaskie-069-091-s25 – 12 SHA OK, prywatny staging. Dalej: C:\Users\matm
 tile-podlaskie-069-091-s25 – build_region offline OK. Dalej: Get-Content Data/Regions/podlaskie-069-091/roads.graph.json
 tile-podlaskie-069-091-s25 – QA E–S, DK63 osobno W–S. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-069-091-s25
 tile-podlaskie-069-091-s25 – world i export 1677 m. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-069-091
+tile-podlaskie-069-091-s25 – QA szew E i przeszkody OK. Dalej: Get-Content Data/Regions/podlaskie-069-091/generated/world_manifest.json
