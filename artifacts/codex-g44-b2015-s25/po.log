@@ -1,0 +1,14 @@
+null [] [X/Missing/] => Unknown
+  Unknown CanSign=False []
+None [] [X/Missing/] => Incompatible
+  Incompatible CanSign=False []
+Pallets [A,B] [A/Accepted/,A/Refused/damage] => Compatible
+  Compatible CanSign=False [A:MultipleResults,B:NoResult]
+Pallets [A,B] [B/Missing/ ,A/Refused/] => Compatible
+  Compatible CanSign=False [A:MissingReason,B:MissingReason]
+Pallets [A,B,C] [C/Missing/lost,B/Refused/damage,A/Accepted/] => Compatible
+  Compatible CanSign=True []
+Pallets [] [X/Missing/] => Compatible
+  Compatible CanSign=False [:EmptyPlan,X:UnexpectedId,X:MissingReason]
+Pallets [a,A,A] [A/Accepted/,A/Accepted/,a/99/,x/Accepted/] => Compatible
+  Compatible CanSign=False [A:DuplicatePlanId,A:MultipleResults,a:InvalidOutcome,a:NoResult,x:UnexpectedId]

@@ -5,7 +5,7 @@
     <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
   </PropertyGroup>
   <ItemGroup>
-    <SourceCopy Include="../../../game/Assets/_Project/Gameplay/CargoFit.cs" />
+    <SourceCopy Include="../../../game/Assets/_Project/Gameplay/CargoFit.cs;../../../game/Assets/_Project/Gameplay/ReceiptHandoverGate.cs" />
   </ItemGroup>
   <Target Name="CopyGameplay" BeforeTargets="CoreCompile">
     <Copy SourceFiles="@(SourceCopy)" DestinationFolder="$(IntermediateOutputPath)" />
