@@ -8332,3 +8332,5 @@ B-3910 — model PotatoWashLine, 5 stanów, kg i litry Int64. Przed zmianą brak
 Następny krok — New-Item game/Assets/_Project/Tests/EditMode/B3910Tests.cs -ItemType File
 B-3910 — Game.Tests.B3910Tests, 20 przypadków EditMode, 5 asercji każdy. Unity UNVERIFIED.
 Następny krok — dotnet new console --no-restore -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g63-b3910-s25/proba
+B-3910 — .NET 100/100 asercji, 0 błędów i ostrzeżeń, budżety 77/77. Unity UNVERIFIED do zbiorczego XML D107.
+Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g63-b3910-s25/WYNIKI.md -Encoding utf8
