@@ -8226,3 +8226,7 @@ Następnie
 ## podlaskie-076-087 — testy budżetowe OK
 Następnie 
     git diff --stat HEAD~5 HEAD
+
+## podlaskie-076-087 — ADR 0662 szwy źródłowe i raport
+Następnie 
+    git diff --stat 6357b710d2 HEAD
