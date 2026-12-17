@@ -1,0 +1,13 @@
+Pallets start=A A->B authorized@10s read=B before=Mismatch expected=Match
+after=Match seal=B index=
+Pallets start=A A->B authorized@10s read=X before=Mismatch expected=Mismatch
+after=Mismatch seal=B index=
+Pallets start=A A->B authorized@10s read=null before=MissingReading expected=MissingReading
+after=MissingReading seal=B index=
+Pallets start=A X->B authorized@10s read=A before=Match expected=BrokenTrail
+after=BrokenTrail seal=A index=0
+null start=A A->B authorized@10s read=B before=Unknown expected=Unknown
+after=Unknown seal= index=
+None start=A A->B authorized@10s read=B before=Incompatible expected=Incompatible
+after=Incompatible seal= index=
+PASS WORKING_VALUE: baseline, trail, order, time extremes, immutable input, gate, invalid data, ordinal
