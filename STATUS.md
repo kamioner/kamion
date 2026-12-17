@@ -8206,3 +8206,5 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 [tile-podlaskie-063-098-s25] build_region offline 189/225, 553 budynki. Dalej: Get-Content Data/Regions/podlaskie-063-098/terrain.json
 
 [tile-podlaskie-063-098-s25] Trasa kontrolna N-E po secondary. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-063-098 --check-route
+
+[tile-podlaskie-063-098-s25] Cztery kadry QA, graf N-E i E-N połączony. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -X utf8 'E:\kamion-wt\tile-podlaskie-063-098-s25\artifacts\tile-podlaskie-063-098-s25/audit.py'
