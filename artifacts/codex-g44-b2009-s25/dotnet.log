@@ -1,0 +1,18 @@
+WORKING_VALUE
+Pallets limit=3 [B->A,A->P,D->A draft] base=P result=(Compatible, None, B)
+Pallets limit=2 [A->P,D->A draft,B->A] base=P result=(Compatible, None, B)
+Pallets limit=0 [D->A draft] base=P result=(Compatible, None, P)
+Pallets limit=3 [B->P,A->P] base=P result=(Compatible, Fork, )
+Pallets limit=3 [A->B,B->A] base=P result=(Compatible, Cycle, )
+Pallets limit=3 [A->X] base=P result=(Compatible, Orphan, )
+Pallets limit=3 [A->P,C->C,X->D,D->A draft] base=P result=(Compatible, Cycle, Orphan, )
+Pallets limit=2147483647 [A->P,a->A] base=P result=(Compatible, None, a)
+Pallets limit=3 [A->P,A->P] base=P result=(Compatible, InvalidInput, )
+Pallets limit=0 [A->P] base=P result=(Compatible, InvalidInput, )
+Pallets limit=3 [P->A] base=P result=(Compatible, InvalidInput, )
+Pallets limit=3 [ ->P] base=P result=(Compatible, InvalidInput, )
+null limit=3 [A->P] base=Unknown result=(Unknown, None, )
+None limit=3 [A->P] base=Incompatible result=(Incompatible, None, )
+null limit=3 [null] base=Unknown result=(Unknown, None, )
+Pallets limit=3 [null] base=P result=(Compatible, InvalidInput, )
+PASS
