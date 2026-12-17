@@ -8196,3 +8196,5 @@ Staging prep5 12 plików, CheckOnly i DetachDerived 0 na ścieżce Git E:, prywa
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-097-126 --offline-index
 Build offline 0, graf 40/39, 102 budynki, Z 133.3 m.
 Dalej: Get-Content Data/Regions/podlaskie-097-126/roads.graph.json
+DK8 2055.118 m, 6 kamer, check-route 0 (8 węzłów).
+Dalej po zajęciu heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-097-126 --context --refresh-restrictions
