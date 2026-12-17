@@ -4,3 +4,5 @@ Dalej po dodaniu logiki i asercji: dotnet run --project artifacts/codex-g43-b190
 Dalej po dodaniu przypadków brzegowych: dotnet run --project artifacts/codex-g43-b1901-s25/proba
 Asercje .NET PASS. Dodano 5 testów NUnit do odbioru fali, GUID bez kolizji.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -p no:cacheprovider -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+GIS 77/77 PASS. Raport i logi w katalogu zadania. Unity UNVERIFIED.
+Dalej dla lidera przy odbiorze fali po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64

@@ -13,4 +13,3 @@
     <Copy SourceFiles="@(SourceCopy)" DestinationFolder="$(IntermediateOutputPath)" />
   </Target>
 </Project>
-
