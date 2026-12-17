@@ -8304,3 +8304,5 @@ B-3714 · Model sortowania, walidacja i CargoFit. Baza 443cf8e6c6 bez modelu i t
 Następny krok po dodaniu prób: dotnet run --project artifacts/codex-g61-b3714-s25/proba
 B-3714 · 7 przypadków NUnit EditMode, oba GUID sprawdzone.
 Następny krok: dotnet run --project artifacts/codex-g61-b3714-s25/proba -c Release
+B-3714 · .NET 53/53 asercje, pytest 77/77. Dowody artifacts/codex-g61-b3714-s25/WYNIKI.md. Unity UNVERIFIED D107.
+Lider po integracji i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode
