@@ -10,3 +10,4 @@ null start=A A->B authorized@10s read=B before=Unknown expected=Unknown
 after=Unknown seal= index=
 None start=A A->B authorized@10s read=B before=Incompatible expected=Incompatible
 after=Incompatible seal= index=
+PASS WORKING_VALUE: baseline, trail, order, time extremes, immutable input, gate, invalid data, ordinal

@@ -30,3 +30,31 @@ static void Check<T>(T expected, T actual)
 {
     if (!object.Equals(expected, actual)) throw new Exception($"Expected {expected}, got {actual}");
 }
+
+var changes = new[] { new Trail.Change(long.MaxValue, "C", "D", true),
+    new Trail.Change(0, "A", "B", true), new Trail.Change(0, "B", "C", true) };
+var copy = (Trail.Change[])changes.Clone();
+Check(Trail.Status.Match, Trail.Check(F.Pallets, "A", changes, "D", 3).Outcome);
+for (int i = 0; i < changes.Length; i++) Check(copy[i], changes[i]);
+foreach (var bad in new[] { new Trail.Change(0, "b", "C", true), new Trail.Change(0, "B", "C", false) })
+{
+    changes[2] = bad;
+    var broken = Trail.Check(F.Pallets, "A", changes, "B", 3);
+    Check(Trail.Status.BrokenTrail, broken.Outcome);
+    Check<int?>(2, broken.EventIndex);
+    Check("B", broken.ExpectedId);
+}
+Check(Trail.Status.Unknown, Trail.Check(null, null, null, null, -1).Outcome);
+Check(Trail.Status.Unknown, Trail.Check((F)128, null, null, null, -1).Outcome);
+Check(Trail.Status.Incompatible, Trail.Check(F.None, null, null, null, -1).Outcome);
+Check(Trail.Status.InvalidInput, Trail.Check(F.Pallets, "A", changes, "B", 2).Outcome);
+Check(Trail.Status.InvalidInput, Trail.Check(F.Pallets, "A", changes, "B", -1).Outcome);
+Check(Trail.Status.InvalidInput, Trail.Check(F.Pallets, " ", changes, "B", 3).Outcome);
+Check(Trail.Status.InvalidInput, Trail.Check(F.Pallets, "A", null, "B", 1).Outcome);
+foreach (var bad in new[] { new Trail.Change(-1, "A", "B", true), new Trail.Change(0, "A", null, true),
+                            new Trail.Change(0, "A", "A", true), default(Trail.Change) })
+    Check(Trail.Status.InvalidInput, Trail.Check(F.Pallets, "A", new[] { bad }, "B", 1).Outcome);
+Check(Trail.Status.Match, Trail.Check(F.Pallets, "A", Array.Empty<Trail.Change>(), "A", 0).Outcome);
+Check(Trail.Status.Mismatch, Trail.Check(F.Pallets, "A", Array.Empty<Trail.Change>(), "a", 0).Outcome);
+Check(Trail.Status.MissingReading, Trail.Check(F.Pallets, "A", Array.Empty<Trail.Change>(), " ", 0).Outcome);
+Console.WriteLine("PASS WORKING_VALUE: baseline, trail, order, time extremes, immutable input, gate, invalid data, ordinal");

@@ -5,3 +5,5 @@ Model bazowy i 6 przypadków WORKING_VALUE sprawdzone w .NET. Następnie po doda
 `dotnet run --project artifacts/codex-g44-b2001-s25/proba`.
 ReceiptSealTrail i 6 porównań po zmianie PASS. Następnie rozszerzenie prób i NUnit,
 `dotnet run --project artifacts/codex-g44-b2001-s25/proba`.
+Rozszerzone asercje PASS. NUnit napisane, Unity UNVERIFIED.
+Następnie `git diff --check e2bbd0c2d4 HEAD` i kontrola GUID oraz budżetów.
