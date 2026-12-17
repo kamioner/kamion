@@ -8204,3 +8204,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-064-096 -CacheRoot 'C:\
 
 tile-podlaskie-064-096-s25 — Staging 15 SHA exit 0 po przejściu na fizyczną ścieżkę E, prywatne derived/gugik/osm
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-064-096 --offline-index
+
+tile-podlaskie-064-096-s25 — Offline 40 węzłów, 33 krawędzie, 172 budynki, Z 128.33 m
+Dalej: Get-Content Data/Regions/podlaskie-064-096/roads.graph.json
