@@ -1,0 +1,78 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0901, osie OSM 261108, kadry WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "s61-n",
+      "pos_en": [
+        -1008.416,
+        1004.077
+      ],
+      "heading_deg": 5.02,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "S61 w stronę N"
+    },
+    {
+      "id": "s61-w",
+      "pos_en": [
+        -1022.023,
+        990.56
+      ],
+      "heading_deg": 185.67,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "S61 w stronę W"
+    },
+    {
+      "id": "local-w",
+      "pos_en": [
+        -1004.149,
+        -4.511
+      ],
+      "heading_deg": 263.0,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Lokalny asfalt do W"
+    },
+    {
+      "id": "local-e",
+      "pos_en": [
+        1004.641,
+        540.767
+      ],
+      "heading_deg": 75.45,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Lokalny asfalt do E"
+    },
+    {
+      "id": "gate-w",
+      "pos_en": [
+        -1004.625,
+        258.439
+      ],
+      "heading_deg": 285.16,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Brama, tylko dojazd awaryjny"
+    },
+    {
+      "id": "bridge-w",
+      "pos_en": [
+        -1014.296,
+        688.091
+      ],
+      "heading_deg": 272.8,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Wiadukt, sprawdzić poziom na W"
+    }
+  ]
+}
