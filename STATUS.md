@@ -8214,3 +8214,4 @@ tile-podlaskie-068-092-s25 | QA szwów i skrzyżowań, check-route 8 węzłów w
 tile-podlaskie-068-092-s25 | świat i eksport OK 1059 punktów. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-068-092-s25
 tile-podlaskie-068-092-s25 | pytest 75 OK 2 pominięte, przeszkody 0, jedna próbka bez nawierzchni. Dalej: Get-Content artifacts/tile-podlaskie-068-092-s25/obstacles.json
 tile-podlaskie-068-092-s25 | porównanie trzech wlotów z orto, ostatnia próbka 0,566 m poza N. Dalej: Get-Content artifacts/tile-podlaskie-068-092-s25/audit.log
+tile-podlaskie-068-092-s25 | ADR 0683, kontrola NMT 0 NoData. Dalej: Get-Content artifacts/tile-podlaskie-068-092-s25/WYNIKI.md
