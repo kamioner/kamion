@@ -8294,3 +8294,5 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 tile-podlaskie-094-068-s25 — WFS 8/8, prywatne SHA 12/12, 77 testów OK, szwy OSM w osm.log
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-068 -CacheRoot artifacts/tile-podlaskie-094-068-s25/cache -CheckOnly
+tile-podlaskie-094-068-s25 — Staging E rc=1 (<40 GiB), NMT Z=165,74 m, DK19 oba kierunki OSM, 7 punktów QA. Następnie po odzyskaniu miejsca:
+pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-068 -CacheRoot artifacts/tile-podlaskie-094-068-s25/cache -DetachDerived
