@@ -8204,3 +8204,6 @@ Dalej: Get-Content artifacts/codex-podlasie-produkty12-s25/list.txt
 
 produkty12: 13 kopii SHA OK. Ponowna kwalifikacja dodała 6 dostaw. 089-152 ma 10 JSON poza Git.
 Dalej: pwsh artifacts/codex-podlasie-produkty12-s25/store.ps1
+
+produkty12: 20 manifestów na F i junctionów, 18 światów, 107-070 teren i 092-135 dowody.
+Dalej: pwsh scripts/cli-jobs/rmwt.ps1 -Names tile-podlaskie-107-070-s25 -DryRun
