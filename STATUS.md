@@ -8230,3 +8230,5 @@ S61 S–E 1720,876 m, E–S 1752,531 m. Po błędzie bez końców dodano trasę,
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-066-105-s25
 World 729 s, 75 passed 2 skipped. QA kolizja przy wschodnim wiadukcie 1618–1620 m, odbiór zablokowany.
 Dalej: Get-Content Data/Regions/podlaskie-066-105/generated/roads_qa.json
+ADR 0703, raport i SHA w artifacts/tile-podlaskie-066-105-s25. Odbiór wstrzymany przez kolizję E. Brak sąsiadów i importu.
+Dalej po korekcie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/qa/route_obstacles.py --tiles podlaskie-066-105
