@@ -8255,19 +8255,3 @@ Odtworzenie próby z kopiowaniem źródeł: pwsh -File C:/Users/matma/Documents/
 ### Podlasie · partia 3
 dispatch.py 3 zakończony kodem 0. Kolejka 2 → 33, pozostało 181 kart. Partia 4 w kolejce.
 Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep5-s25\batch-03.txt'
-"@
-git add -- STATUS.md
-git commit -m "wip(podlasie): odnotuj zapis partii 3 kolejki"
-=git rev-parse --short HEAD
-='artifacts\codex-podlasie-auto-kafle-03-s25'
-New-Item -ItemType Directory -Force  | Out-Null
-@"
-# Podlasie — partia 3
-Gałąź codex-podlasie-auto-kafle-03-s25, commit  (tylko STATUS.md).
-Jedno uruchomienie dispatch.py 3 na pierwszym planie, kod 0, wynik 3 31 181.
-lead-s25/queue.txt 2 → 33 wpisy. Potwierdzono zachowanie poprzednich wpisów i dopisanie dokładnie batch-03.txt (30 kafli i kontynuacja).
-lead-s25/later-tiles.txt 211 → 181, zgodny z nowym codex-podlasie-prep5-s25/pending-04.txt.
-Utworzono codex-podlasie-prep5-s25/batch-03.txt i codex-podlasie-auto-kafle-04-s25/task.md.
-Z 12 wpisów blocked.txt żaden nie trafił do partii.
-Bez uruchamiania kafli, Unity, build_world, testów GIS ani visual QA. Źródła bez zmian.
-Lider może pozostawić partię 4 w kolejce. Kontrola listy przez Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep5-s25\batch-03.txt'
