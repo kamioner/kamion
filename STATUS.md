@@ -8210,3 +8210,7 @@ Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 tile-podlaskie-106-072-s25
 Offline OK, Z 175.51 m, 57 budynków, 7 krawędzi.
 Następny krok: Get-Content Data/Regions/podlaskie-106-072/roads.graph.json
+ 
+tile-podlaskie-106-072-s25
+DK66 E–N i N–E, limit osi 8 t, trzy kamery QA.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-106-072-s25
