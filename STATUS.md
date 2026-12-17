@@ -8326,3 +8326,5 @@ B-3901 Model gotowy, odejmowanie ograniczone do dostępnej masy.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/PotatoHarvestPickup.cs
 B-3901 Dodano 6 przypadków NUnit EditMode. Unity UNVERIFIED.
 Następny krok: dotnet --version
+B-3901 .NET 10.0.404, 0 błędów i ostrzeżeń, 42/42 asercje offline. GUID unikalne.
+Następny krok: Get-Content artifacts/codex-g63-b3901-s25/offline.log
