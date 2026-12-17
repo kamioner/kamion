@@ -7657,3 +7657,6 @@ Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\codex-build12-petla
 
 S25 | Tykocin arrived 2908,1 s. Maczka 625 ms. Dalej zestawienie logów.
 Dalej: Select-String 'origin rebase' C:\Users\matma\Documents\Claude\kamion\artifacts\codex-build12-petla2-s25/*-run/player.log
+
+S25 | FAIL pętli. Maczka i Tykocin PASS, P0 Porosły. 31 przejść z PNG, 19 pozycji planu bez próby. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-build12-petla2-s25/WYNIKI.md.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-build12-petla2-s25/WYNIKI.md
