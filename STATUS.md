@@ -8299,3 +8299,6 @@ Dalej: Get-Content docs/owner/BACKLOG-S58.md
 
 G63 · Po publikacji g62 zmiana S58 na ziemniaki. 15 kart D107, 60 odrębnych ścieżek gry, brak trafień w main i 64 katalogach kart.
 Dalej: Get-Content artifacts/codex-game-triage63-s25/sciezki.txt
+
+G63 · 15 zleceń potwierdzonych w kolejce, GIS 77 passed. D107 po integracji.
+Dalej: Get-Content artifacts/codex-game-triage63-s25/WYNIKI.md

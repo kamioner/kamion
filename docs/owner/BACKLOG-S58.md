@@ -61,4 +61,3 @@ Z relacji partia–skrzynia oraz skrzynia–odbiorca dla jednego kursu zwróć u
 ## B-3915 · Powrót po puste skrzynie (PotatoReturnSweep)
 
 W kolejności punktów powrotu zabieraj całe puste skrzynie do limitu miejsc i masy. Zwróć odbiór i pozostałość na punkt. Każdy punkt ma jeden typ skrzyń. Sprawdź dalszy odbiór lżejszych po pominięciu cięższej.
-
