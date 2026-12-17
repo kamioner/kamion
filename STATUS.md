@@ -8296,3 +8296,4 @@ ADR 0806 | podlaskie-069-090 | coverage 420, CheckOnly kod 1, brak cache prep5. 
 0806 podlaskie-069-090 | check-route OK 17 węzłów | Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-069-090-s25
 0806 podlaskie-069-090 | Poprawione opisy i położenie kamer na jezdniach po KeyError note | Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-069-090-s25
 0806 podlaskie-069-090 | Świat i eksport trasy | Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
+0806 podlaskie-069-090 | Budżety 75 OK 2 pominięte | Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-069-090 --out C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-069-090-s25/obstacles.json
