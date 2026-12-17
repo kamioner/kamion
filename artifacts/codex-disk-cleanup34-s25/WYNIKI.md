@@ -74,3 +74,5 @@ Rozmiary logiczne w bajtach bez dowiązań i obszarów chronionych. Wszystkie 10
 - 5822429692 E:\kamion-wt\codex-podlasie-auto-kafle-03-s25
 ## Kontrola po usunięciu
 Osierocone katalogi fizyczne — 0. Gałęzie zachowano. Prune z granicą 1970-01-02 ze względu na chronione wpisy. D:\kamion-archive i D:\kamion-backup nie istnieją pod wskazanymi ścieżkami.
+## Cache i logi
+uv cache prune — brak nieużywanych wpisów. Brak __pycache__ i .pytest_cache w sprawdzonych zakończonych worktree poza Data, Packages, ProjectSettings, .git i .venv. Brak cli-try*.log powyżej 50 MB w mierzonych artefaktach. Bez ZIP.
