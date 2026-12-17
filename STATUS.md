@@ -8204,3 +8204,6 @@ Następnie: dotnet new console -o artifacts/codex-g54-b3009-s25/proba --no-resto
 
 B-3009 — 6 metod NUnit do odbioru, 16/16 prób .NET PASS. Unity UNVERIFIED.
 Następnie: Get-Content artifacts/codex-g54-b3009-s25/run.log
+
+B-3009 — GIS 77/77 PASS. Raport i dowody w artifacts/codex-g54-b3009-s25/WYNIKI.md. Lider w odbiorze fali D107.
+Następnie: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
