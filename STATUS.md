@@ -8344,3 +8344,4 @@ Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pa
 Rejestr 472 OK, brak cache prep5, CheckOnly exit 1. Odtworzenie prywatne wg indeksów WFS i SHA. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-061-098 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-061-098-s25/artifacts/tile-podlaskie-061-098-s25/cache' -CheckOnly
 0858 • 11/11 SHA OK, staging prywatny po ścieżce Git. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-061-098 --offline-index
 0858 • build_region offline exit 0, graf 19/20, 158 budynków. Dalej: Get-Content Data/Regions/podlaskie-061-098/roads.graph.json
+0858 • DW760 W-N, S61 izolowana. Dalej po Acquire heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-061-098 --check-route
