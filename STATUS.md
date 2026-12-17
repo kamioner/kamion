@@ -8143,3 +8143,5 @@ codex-odbior-g39-g41-s25 po-overcast Win64 exit 0. Dowody artifacts/codex-odbior
 Dalej Get-ChildItem artifacts/codex-odbior-g39-g41-s25
 codex-odbior-g39-g41-s25 EditMode Win64 exit 0. Dowody artifacts/codex-odbior-g39-g41-s25/EditMode*.
 Dalej pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+codex-odbior-g39-g41-s25 PlayMode Win64 exit 2. Dowody artifacts/codex-odbior-g39-g41-s25/PlayMode*.
+Dalej git status --short
