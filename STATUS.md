@@ -8154,3 +8154,5 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2115-s25/proba
 
 B-2411 · Model RailSideJob z CargoFit, 5 stanów, różnica w long. BACKLOG-S43.md niedostępny w worktree.
 Następnie przygotuj próbę i testy — New-Item -ItemType Directory -Force artifacts/codex-g48-b2411-s25/proba
+B-2411 · 13 prób .NET przeszło, napisano 13 testów NUnit (Unity UNVERIFIED).
+Następnie — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
