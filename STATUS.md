@@ -8351,3 +8351,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-104-150 -CacheRoot arti
 
 tile-podlaskie-104-150-s25 9 SHA OK, prywatny staging
 Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-104-150 --offline-index
+
+tile-podlaskie-104-150-s25 region offline 64 węzły 61 krawędzi 161 budynków
+Dalej: Get-Content Data/Regions/podlaskie-104-150/roads.graph.json
