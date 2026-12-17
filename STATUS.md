@@ -8204,3 +8204,5 @@ ADR 0661 • podlaskie-075-087 • Świat i eksport 1083 punkty, oba kierunki OK
 ADR 0661 • podlaskie-075-087 • Regresja GIS i budżety. Dalej: & $wg tools/worldgen/qa/edge_closures_check.py podlaskie-075-087
 
 ADR 0661 • podlaskie-075-087 • QA GIS i szwy, próbka 0.611 m na zachód poza bbox. Dalej: Get-Content $out/seams.log
+
+ADR 0661 • podlaskie-075-087 • ADR i raport, odbiór Win64 oczekuje na integrację. Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-075-087-s25/WYNIKI.md
