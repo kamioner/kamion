@@ -8165,3 +8165,5 @@ B-2608 — model DairyRecorder, 6 stanów, kontrola obu granic po CargoFit. BACK
 Następny krok: dotnet new console -o artifacts/codex-g50-b2608-s25/proba --no-restore
 B-2608 — 17/17 prób .NET, dodano 17 testów NUnit EditMode (Unity UNVERIFIED, D107).
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-2608 — GIS 77/77, raport WYNIKI.md i dowody skopiowane. Odbiór Unity po stronie lidera (D107).
+Następny krok dla lidera: git diff 275d8b295^ codex-g50-b2608-s25 -- game/Assets/_Project
