@@ -8325,3 +8325,5 @@ Model OrchardPressBatch waliduje definicje i masę, zachowuje kolejność dostaw
 Następny krok — przygotowanie próby: New-Item -ItemType Directory -Force artifacts/codex-g62-b3811-s25/proba
 Dodano 6 przypadków NUnit w Game.Tests.EditMode.B3811Tests. Unity UNVERIFIED (D107).
 Następny krok — kopia do kompilacji: Copy-Item game/Assets/_Project/Gameplay/OrchardPressBatch.cs artifacts/codex-g62-b3811-s25/proba/
+Offline PASS — 5871 asercji, 77 testów GIS, obie kompilacje bez ostrzeżeń i błędów. Raport w artifacts/codex-g62-b3811-s25/WYNIKI.md.
+Następny krok lidera przy zbiorczym odbiorze D107 — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
