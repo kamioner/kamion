@@ -75,3 +75,6 @@ Przed skanem C, D, E w bajtach — 49853341696 223554101248 288745144320. Rozmia
 - codex-g44-b2012-s25 C 5778468118
 - codex-g44-b2001-s25 C 5777724737
 Gałęzie zachowane. Wykonano git worktree prune. Pominięto znikające katalogi, błędy dowiązań oraz codex-podlasie-popraw3-s25 z nieśledzonymi .meta.
+## Pozostałości i cache
+Cztery pełne usunięcia obejmowały 23 111 842 972 B. Osobno codex-odbior-g39-g41-s25 miał 8 928 267 070 B. Git przerwał usuwanie z powodu długości ścieżki i wyrejestrował katalog. Automatyczna kontrola odrzuciła Remove-Item -Recurse (blocked by policy). Przy powtórnym skanie pozostawało 1 939 594 182 B. Brak innych osieroconych katalogów w zakresie skanu.
+W sprawdzonych zakończonych rejestracjach poza wyłączeniami nie znaleziono pozostałych game/Library, game/Temp, game/obj, __pycache__ ani .pytest_cache. uv cache prune nie znalazł zbędnych wpisów. Brak cli-try*.log powyżej 50 MB w skanie, bez ZIP.
