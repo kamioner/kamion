@@ -8216,3 +8216,6 @@ Następny krok — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wg
 
 podlaskie-067-093 — ingest exit 1, indeks offline zaakceptowany
 Następny krok — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-067-093 --offline-index
+
+podlaskie-067-093 — build_region 72 węzły, 81 krawędzi, 296 budynków
+Następny krok — Get-Content Data/Regions/podlaskie-067-093/roads.graph.json
