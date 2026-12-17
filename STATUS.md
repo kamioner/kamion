@@ -8238,3 +8238,7 @@ Dalej po zajęciu heavy w prywatnej kopii: & 'C:\Users\matma\Documents\Claude\ka
 ### tile-podlaskie-096-130-s25 — eksport
 Trasa w obu kierunkach 9 węzłów. Pierwszy świat 891,31 s, 1064 punkty, 0 uwag spójności na trasie, 43 poza. Ponowić ze skanami CC0.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-130-s25
+
+### tile-podlaskie-096-130-s25 — ADR 0697 i QA
+Świat CC0 482,72 s, 64+64 GLB, 75 passed i 2 skipped. Po eksporcie 42 flagi na trasie, 0 trafień, pierwszy punkt 0,465 m poza N. PNG GIS obejrzane, player oczekuje.
+Dalej po integracji sąsiadów przez lidera: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles 'podlaskie-096-130,podlaskie-096-131,podlaskie-096-129' --json 'artifacts/tile-podlaskie-096-130-s25/combined.json' --md 'artifacts/tile-podlaskie-096-130-s25/combined.md'
