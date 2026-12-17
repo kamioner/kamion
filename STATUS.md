@@ -8330,3 +8330,4 @@ Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/art
 
 B-3911 — model rezerwacji i walidacja. Dalej po dodaniu testów: dotnet run --project artifacts/codex-g63-b3911-s25/proba
 B-3911 — dodano NUnit EditMode. Dalej: dotnet run --project artifacts/codex-g63-b3911-s25/proba
+B-3911 — offline 25/25, 56 asercji, budżety 77/77. Raport artifacts/codex-g63-b3911-s25/WYNIKI.md. Lider przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode (sprawdzić Game.Tests.EditMode.B3911Tests w XML).
