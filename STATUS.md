@@ -8193,3 +8193,6 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 
 ## ADR 0654 — Staging prep5, 12 plików, CheckOnly i DetachDerived exit 0
 Dalej — `& wgpy.cmd tools/worldgen/build_region.py --region podlaskie-091-058 --offline-index`
+
+## ADR 0654 — Offline index NMT 2025, 9 węzłów, 8 krawędzi i 277 budynków
+Dalej — `Get-Content Data/Regions/podlaskie-091-058/roads.graph.json`
