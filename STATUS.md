@@ -8148,3 +8148,6 @@ Następny krok: Get-Content docs/owner/BACKLOG-S42.md
 
 G47 · 15 kart, 60 unikalnych plików, kontrola main i 105 kart.
 Następny krok: Get-Content artifacts/codex-game-triage47-s25/kolejka.txt
+
+G47 · Potwierdzono zapis 16 task.md i wpisów kolejki. Odbiór g42–44 bez raportu i XML.
+Następny krok: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-game-triage47-s25/WYNIKI.md' -Encoding utf8
