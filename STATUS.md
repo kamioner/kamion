@@ -8357,3 +8357,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 tile-podlaskie-085-137-s25 — 75 passed, 2 skipped. QA 0 kolizji, 1 próbka bez nawierzchni. 64+64 GLB.
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-085-137-s25/route_obstacles.json
+
+tile-podlaskie-085-137-s25 — ADR 0862, graf W–E i E–W, PNG orto. Próbka X 746250,868 poza W. Odbiór gracza i szwu E oczekuje na 473 i import.
+Dalej po integracji 473: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-085-137,podlaskie-086-137 --json C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-085-137-s25/seam-E.json --md C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-085-137-s25/seam-E.md
