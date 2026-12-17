@@ -8282,3 +8282,6 @@ Następnie `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd too
 
 ## tile-podlaskie-088-078-s25 — QA GIS i ADR 0765, testy 75 OK 2 pominięte, szwy oczekują
 Następnie `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-088-078,podlaskie-089-078 --json C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-088-078-s25/seam-E.json --md C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-088-078-s25/seam-E.md`
+
+## tile-podlaskie-088-078-s25 — seams.py 0 par, brak produktów sąsiadów
+Następnie `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-088-078,podlaskie-089-078 --json C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-088-078-s25/seam-E.json --md C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-088-078-s25/seam-E.md`
