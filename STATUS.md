@@ -8354,3 +8354,6 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 ## tile-podlaskie-060-091-s25 — build_world i export
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-060-091
+
+## tile-podlaskie-060-091-s25 — 75 passed 2 skipped, 3 próbki poza bbox
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-060-091,podlaskie-061-091
