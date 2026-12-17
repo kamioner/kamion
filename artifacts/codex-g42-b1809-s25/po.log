@@ -7,3 +7,4 @@ tie LooseBulk Z/K@99=8000,Z/K@99=8100 => PASS (state, time, tare kg, net kg) (Am
 negative LooseBulk Z/K@98=8000,Z/K@99=20001 => PASS (state, time, tare kg, net kg) (NegativeNet, 99, 20001, ) both orders
 unknown null Z/K@95=8000 => PASS (state, time, tare kg, net kg) (Unknown, , , ) both orders
 none None Z/K@95=8000 => PASS (state, time, tare kg, net kg) (Incompatible, , , ) both orders
+PASS limits, older tie, zero net, invalid input and declaration precedence

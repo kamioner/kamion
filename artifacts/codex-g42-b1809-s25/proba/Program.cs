@@ -41,3 +41,23 @@ foreach (var c in new (string Name, F? Feature, string Tares)[] {
     }
     Console.WriteLine($"PASS (state, time, tare kg, net kg) {expected} both orders");
 }
+
+var gross = new Ticket("Z","K",100,20000);
+var old = new Ticket("Z","K",91,8000);
+var equal = new Ticket("Z","K",99,20000);
+var max = new Ticket("Z","K",long.MaxValue,long.MaxValue);
+var first = new Ticket("Z","K",0,1);
+if (Match(F.LooseBulk, gross, new[]{old,old,equal},10).NetKg != 0 ||
+    Match(F.LooseBulk, max, new[]{first},long.MaxValue).NetKg != long.MaxValue-1 ||
+    Match(F.LooseBulk, gross, new[]{old},0).State != S.NoTare ||
+    Match(F.LooseBulk, gross, new[]{old},-1).State != S.InvalidInput ||
+    Match(F.LooseBulk, gross, null,10).State != S.InvalidInput ||
+    Match(F.LooseBulk, default, new[]{old},10).State != S.InvalidInput ||
+    Match(null, default, null,-1).State != S.Unknown ||
+    Match(F.None, default, null,-1).State != S.Incompatible)
+    throw new Exception("limits or validation");
+foreach (var bad in new[]{new Ticket(" ","K",91,1),new Ticket("Z",null,91,1),
+                          new Ticket("Z","K",-1,1),new Ticket("Z","K",91,0)})
+    if (Match(F.LooseBulk, gross, new[]{old,bad},10).State != S.InvalidInput)
+        throw new Exception("bad ticket");
+Console.WriteLine("PASS limits, older tie, zero net, invalid input and declaration precedence");
