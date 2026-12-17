@@ -8210,3 +8210,5 @@ tile-podlaskie-088-058-s25 — Eksport 1052 punkty. Następnie & $wg tools/world
 tile-podlaskie-088-058-s25 — Budżety OK, manifest i graf KRTG pola. Następnie & $wg tools/worldgen/qa/edge_closures_check.py $rid
 
 tile-podlaskie-088-058-s25 — Kontrola przeszkód i krawędzi 0, sześć rzutów. Następnie & $wg tools/worldgen/qa_report.py --region $rid (OUT w dowodach)
+
+tile-podlaskie-088-058-s25 — ADR 0657, kontrola GIS i NMT, odbiór warunkowy. Następnie git diff --stat 716eefc74^ HEAD
