@@ -8271,3 +8271,5 @@ tile-podlaskie-099-144-s25 — ADR 0752, DK16 S–E, hgv=delivery, decyzja konte
 B-3506 | Model gotowy. Dalej: dotnet new console --no-restore -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g59-b3506-s25\proba
 
 B-3506 | 11 przypadków NUnit. Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g59-b3506-s25\proba
+
+B-3506 | .NET 47/47, budżety 77/77. Unity UNVERIFIED. Lider przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode
