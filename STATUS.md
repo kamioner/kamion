@@ -8272,3 +8272,5 @@ B-3504 — po lekturze zasad i D102–107 dodano GritBucketCount z trzema limita
 Dalej: Get-Content game/Assets/_Project/Gameplay/GritBucketCount.cs
 B-3504 — dodano 21 przypadków NUnit EditMode WORKING_VALUE, w tym brak jednego litra do trzeciej łyżki.
 Dalej: dotnet run --project artifacts/codex-g59-b3504-s25/proba
+B-3504 — .NET 105/105, GIS 77/77, GUID unikalne. Raport artifacts/codex-g59-b3504-s25/WYNIKI.md. Unity UNVERIFIED (D107).
+Dalej dla lidera przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
