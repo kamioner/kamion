@@ -8230,3 +8230,6 @@ Dalej: Get-Content Data/Regions/podlaskie-066-103/roads.graph.json
 
 podlaskie-066-103 QA W-N check-route exit 0, dwa węzły.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-066-103-s25
+
+podlaskie-066-103 Świat i eksport 123 pkt, przeszkody 0, pytest 75 pass 2 skip.
+Dalej: Get-Content artifacts/tile-podlaskie-066-103-s25/obstacles.json
