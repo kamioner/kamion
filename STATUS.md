@@ -8291,3 +8291,5 @@ ADR 0787 — 77 testów OK, BDOT 226 centroidów, 232 obrysy. Brak cache prep5. 
  
 tile-podlaskie-094-069-s25 — karta 416 obecna, brak cache prep5, CheckOnly exit 1. derived nadal współdzielony, bez zapisu.
 Następnie: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+tile-podlaskie-094-069-s25 — odtworzono prywatny cache z URL manifestów i PBF. SHA 14/14, staging 0 przez fizyczną ścieżkę worktree D:, derived lokalny.
+Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-094-069 --offline-index
