@@ -8284,3 +8284,4 @@ tile-podlaskie-085-080-s25 — karta 384, ADR 0770, brak cache prep5, CheckOnly 
 Dalej & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 tile-podlaskie-085-080-s25 — 77 testów zielonych w 135,63 s. Dalej Get-Content tools/worldgen/gugik_index.py
 tile-podlaskie-085-080-s25 — WFS i SHA 12/12, prywatny staging 0, junction derived odpięty. Dalej & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-085-080 --offline-index
+tile-podlaskie-085-080-s25 — build_region 0, graf 15/15, 14 budynków, Z 131,98 m. Dalej Get-Content Data/Regions/podlaskie-085-080/roads.graph.json
