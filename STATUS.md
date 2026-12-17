@@ -8254,3 +8254,6 @@ Dalej `wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typolo
 
 ## 0716 Budżety 75 zaliczonych, 2 pominięte
 Dalej `Get-Content Data/Regions/podlaskie-062-108/roads.graph.json`
+
+## 0716 Trasa kontrolna DK63 S-W i kamery szwów
+Dalej `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-062-108 --context --refresh-restrictions`
