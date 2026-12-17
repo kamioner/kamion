@@ -8160,3 +8160,5 @@ codex-odbior-g42-g44-s25 EditMode Win64 exit 0. Dowody artifacts/codex-odbior-g4
 Dalej pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 codex-odbior-g42-g44-s25 PlayMode Win64 exit 2. Dowody artifacts/codex-odbior-g42-g44-s25/PlayMode*.
 Dalej git status --short
+codex-odbior-g42-g44-s25 GIS exit 0. 11 nowych .meta zachowano w dowodach. PlayMode 0 FAIL, 1 Inconclusive.
+Dalej Get-ChildItem artifacts/codex-odbior-g42-g44-s25/*/*.png
