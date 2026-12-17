@@ -8267,3 +8267,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 
 podlaskie-087-140 — QA 0 kolizji, 3 braki przy szwach, 1 para service, brak sąsiadów
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-087-140,podlaskie-088-140,podlaskie-087-141
+
+podlaskie-087-140 — Raport WYNIKI.md i dowody skopiowane, odbiór oczekuje
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-087-140,podlaskie-088-140,podlaskie-087-141
