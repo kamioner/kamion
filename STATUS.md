@@ -8184,3 +8184,5 @@ Lider po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps1 -Platform Edit
 
 G54 · Audyt cbbb5bf732, 31/72 kompletów, weryfikacja 491 wcześniejszych przypadków XML. Rezerwacja B-3001–3015.
 Następny krok — git grep -n 'B-30[01][0-9]' main -- docs/owner
+G54 · S49, 15 niezależnych modeli dla wypożyczalni. Odbiór g51–53 dopisany po istniejących planistach.
+Następny krok — git diff HEAD~1 -- docs/owner/BACKLOG-S49.md
