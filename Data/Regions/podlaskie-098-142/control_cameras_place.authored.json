@@ -1,0 +1,66 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0749, WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dk16-west",
+      "pos_en": [
+        -1008.88,
+        -692.77
+      ],
+      "heading_deg": 210.28,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK16 / west"
+    },
+    {
+      "id": "dk16-fork1",
+      "pos_en": [
+        -215.32,
+        604.96
+      ],
+      "heading_deg": 61.84,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK16 / fork1"
+    },
+    {
+      "id": "dk16-fork2",
+      "pos_en": [
+        -88.14,
+        671.11
+      ],
+      "heading_deg": 62.45,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK16 / fork2"
+    },
+    {
+      "id": "dk16-fork3",
+      "pos_en": [
+        464.46,
+        960.99
+      ],
+      "heading_deg": 59.62,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK16 / fork3"
+    },
+    {
+      "id": "dk16-north",
+      "pos_en": [
+        512.6,
+        999.42
+      ],
+      "heading_deg": 34.95,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK16 / north"
+    }
+  ]
+}
