@@ -8210,3 +8210,6 @@ Następnie: Test-Path 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\
 
 WIP tile-podlaskie-067-095-s25 — OSM 261108, sześć połączeń kierunkowych S/W/N bez zakazanych zawróceń, kontrola DK63 S–W
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-067-095 -CacheRoot artifacts/tile-podlaskie-067-095-s25/cache -CheckOnly
+
+WIP tile-podlaskie-067-095-s25 — 15 plików SHA zgodnych, staging prywatny, 4 kamery i 77 testów OK
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-067-095 --offline-index
