@@ -8136,3 +8136,6 @@ Następnie: Get-ChildItem C:/Users/matma/Documents/Claude/kamion/artifacts/codex
 
 B-2101 — DockTransferLink, 3 stany przydziału, bramka CargoFit. BACKLOG-S40 brak w gałęzi.
 Następnie: Get-Content game/Assets/_Project/Gameplay/DockTransferLink.cs
+
+B-2101 — 3 przypadki EditMode i próba SDK poza Assets. Log w artifacts/codex-g45-b2101-s25/dotnet.log.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
