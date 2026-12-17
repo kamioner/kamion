@@ -8345,3 +8345,6 @@ Następnie sprawdź kontrakt przed testami: Get-Content game/Assets/_Project/Gam
 
 B-3710 · Game.Tests.B3710Tests, 6 przypadków NUnit i meta. Unity UNVERIFIED.
 Następnie przygotuj próbę: dotnet new console -o artifacts/codex-g61-b3710-s25/proba --no-restore
+
+B-3710 · .NET SDK 10.0.404, kompilacja bez błędów i ostrzeżeń, 29/29 asercji offline. Oba GUID unikalne.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -p no:cacheprovider -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
