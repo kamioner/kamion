@@ -8287,3 +8287,6 @@ B-3509 | GIS 77/77 PASS, kopie SHA256 zgodne, artifacts/codex-g59-b3509-s25/WYNI
 ### podlaskie-079-085 • ADR 0783
 Karta 397 potwierdzona. CheckOnly exit 1, brak cache prep5 i 8 rastrów lokalnie. PBF i 3 ZIP powiatu zgodne z SHA. Junction derived pozostaje współdzielony, bez zapisu.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Budżety GIS 77/77 w 108,96 s, exit 0. Log artifacts/tile-podlaskie-079-085-s25/pytest.log.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'artifacts/tile-podlaskie-079-085-s25/seams.py'
