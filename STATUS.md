@@ -8246,3 +8246,4 @@ tile-podlaskie-061-109-s25 Rejestr 332 OK, CheckOnly 1, brak cache prep5. Nastę
 tile-podlaskie-061-109-s25 Odtworzono prywatny staging z URL manifestów, CheckOnly 12/12. Następnie C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-061-109 --offline-index
 tile-podlaskie-061-109-s25 build_region offline OK. Następnie Get-Content Data/Regions/podlaskie-061-109/region.yaml
 tile-podlaskie-061-109-s25 Punkty QA i końce DK63 z grafu. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-061-109-s25
+tile-podlaskie-061-109-s25 Świat i eksport, obie trasy OK. Następnie C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-061-109 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-061-109-s25/route_obstacles.json
