@@ -8156,3 +8156,5 @@ B-2503 • Sprawdzono D102–107 i CargoFit. BACKLOG-S44.md niedostępny.
 Następny krok — `Get-Content game/Assets/_Project/Gameplay/CargoFit.cs` i implementacja decyzji.
 B-2503 • Model z kierunkową tabelą i walidacją powtórzeń. Brak wpisu daje NoDecision.
 Następny krok — `dotnet run --project artifacts/codex-g49-b2503-s25/proba` po przygotowaniu prób.
+B-2503 • .NET PASS 14/14, dodano równoważne testy NUnit (Unity UNVERIFIED).
+Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
