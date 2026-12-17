@@ -8234,3 +8234,6 @@ pwsh artifacts/codex-podlasie-produkty13-s25/check.ps1
 
 Runda 13. Usunięto 19 worktree i gałęzi. Dodatkowo zakwalifikowano 15 dostaw. Następny krok
 uv run --no-project python artifacts/codex-podlasie-produkty13-s25/archive.py
+
+Runda 13. Zweryfikowano 15 dodatkowych dostaw, także private/Data i partial. Następny krok
+pwsh artifacts/codex-podlasie-produkty13-s25/check.ps1
