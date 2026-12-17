@@ -8136,3 +8136,6 @@ Następnie: Get-ChildItem C:/Users/matma/Documents/Claude/kamion/artifacts/codex
 
 B-2108 | Model DockTransferHandover sprawdza CargoFit i pierwszy błąd w kolejności wejścia. BACKLOG-S40 brak w gałęzi.
 Następnie: dotnet run --project artifacts/codex-g45-b2108-s25/proba po dodaniu prób i NUnit.
+
+B-2108 | 14/14 prób .NET OK. Dodano 14 testów EditMode (Unity UNVERIFIED).
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
