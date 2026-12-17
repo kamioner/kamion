@@ -1,0 +1,69 @@
+{
+  "provider": "Główny Urząd Geodezji i Kartografii",
+  "license": "GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)",
+  "license_status": "LEGAL_REVIEW_REQUIRED (statutory basis cited from secondary sources, not from ISAP text)",
+  "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)",
+  "crs": "EPSG:2180 (PL-1992)",
+  "id": "wave-offline-orto-podlaskie-082-081",
+  "region": "podlaskie-082-081",
+  "product": "ORTO",
+  "index_service": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WFS/Skorowidze",
+  "files": [
+    {
+      "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81433/81433_1405573_N-34-118-A-c-4-3.tif",
+      "godlo": "N-34-118-A-c-4-3",
+      "akt_data": "2024-05-27",
+      "akt_rok": "2024",
+      "piksel": "0.25",
+      "kolor": "RGB",
+      "uklad_xy": "PL-1992",
+      "dt_pzgik": "2025-04-09",
+      "local_path": "Data/raw/gugik/podlasie-s25/81433_1405573_N-34-118-A-c-4-3.tif",
+      "sha256": "169b8ed064c668464a6ccd4d42cb835d5cac743f1bce30aabab877a241cd7a0e",
+      "size_bytes": 35149356,
+      "downloaded_utc": "2026-12-17T02:23:16+00:00"
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81433/81433_1405574_N-34-118-A-c-4-4.tif",
+      "godlo": "N-34-118-A-c-4-4",
+      "akt_data": "2024-05-27",
+      "akt_rok": "2024",
+      "piksel": "0.25",
+      "kolor": "RGB",
+      "uklad_xy": "PL-1992",
+      "dt_pzgik": "2025-04-09",
+      "local_path": "Data/raw/gugik/podlasie-s25/81433_1405574_N-34-118-A-c-4-4.tif",
+      "sha256": "f61b734dde69300d512493f43290662546ec6cb08fb470444757caff89ad8b7b",
+      "size_bytes": 36492932,
+      "downloaded_utc": "2026-12-17T02:17:14+00:00"
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81433/81433_1405638_N-34-118-C-a-2-1.tif",
+      "godlo": "N-34-118-C-a-2-1",
+      "akt_data": "2024-05-27",
+      "akt_rok": "2024",
+      "piksel": "0.25",
+      "kolor": "RGB",
+      "uklad_xy": "PL-1992",
+      "dt_pzgik": "2025-04-09",
+      "local_path": "Data/raw/gugik/podlasie-s25/81433_1405638_N-34-118-C-a-2-1.tif",
+      "sha256": "073ba9f9596961626bf9155c185cbba296c7882ef0a12f296d3f6e7fa1ed547c",
+      "size_bytes": 36513132,
+      "downloaded_utc": "2026-12-17T02:23:51+00:00"
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81433/81433_1405639_N-34-118-C-a-2-2.tif",
+      "godlo": "N-34-118-C-a-2-2",
+      "akt_data": "2024-05-27",
+      "akt_rok": "2024",
+      "piksel": "0.25",
+      "kolor": "RGB",
+      "uklad_xy": "PL-1992",
+      "dt_pzgik": "2025-04-09",
+      "local_path": "Data/raw/gugik/podlasie-s25/81433_1405639_N-34-118-C-a-2-2.tif",
+      "sha256": "3feb5036a98abf25ad0da70d71fdf732f42f2524dc5ae046aaebca81f1b47fc0",
+      "size_bytes": 35556264,
+      "downloaded_utc": "2026-12-17T02:17:29+00:00"
+    }
+  ]
+}

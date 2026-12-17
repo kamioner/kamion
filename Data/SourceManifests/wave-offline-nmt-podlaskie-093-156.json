@@ -1,0 +1,113 @@
+{
+  "provider": "Główny Urząd Geodezji i Kartografii",
+  "license": "GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)",
+  "license_status": "LEGAL_REVIEW_REQUIRED (statutory basis cited from secondary sources, not from ISAP text)",
+  "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)",
+  "crs": "EPSG:2180 (PL-1992)",
+  "id": "wave-offline-nmt-podlaskie-093-156",
+  "region": "podlaskie-093-156",
+  "product": "NMT",
+  "index_service": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NumerycznyModelTerenuEVRF2007/WFS/Skorowidze",
+  "files": [
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838883_N-34-71-A-c-3-1.xyz.zip",
+      "godlo": "N-34-71-A-c-3-1",
+      "akt_data": "2018-05-08",
+      "akt_rok": "2018",
+      "char_przestrz": "1.00 m",
+      "uklad_xy": "PL-1992",
+      "uklad_h": "PL-EVRF2007-NH",
+      "blad_sr_wys": "0.90",
+      "blad_sr_syt": "0.75",
+      "format": "ARC/INFO ASCII GRID",
+      "dt_pzgik": "2019-01-23",
+      "local_path": "Data/raw/gugik/podlasie-s25/70503_838883_N-34-71-A-c-3-1.asc",
+      "sha256": "6cdc73dab32691cad7dfefb4a3c6ae02bc0356242cf280ff97355f4b925de833",
+      "size_bytes": 59084086,
+      "downloaded_utc": "2026-12-17T05:55:45+00:00",
+      "source": {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838883_N-34-71-A-c-3-1.xyz.zip",
+        "local_path": "Data/raw/gugik/podlasie-s25/70503_838883_N-34-71-A-c-3-1.xyz.zip",
+        "sha256": "23d4611e6d3126f9f4a973c8aa7245b23c14a68fcdf8136623edd073d04c478d",
+        "size_bytes": 15739440,
+        "downloaded_utc": "2026-12-17T05:55:45+00:00"
+      },
+      "conversion": "XYZ integer nodes to ASC without interpolation"
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838884_N-34-71-A-c-3-2.xyz.zip",
+      "godlo": "N-34-71-A-c-3-2",
+      "akt_data": "2018-05-08",
+      "akt_rok": "2018",
+      "char_przestrz": "1.00 m",
+      "uklad_xy": "PL-1992",
+      "uklad_h": "PL-EVRF2007-NH",
+      "blad_sr_wys": "0.90",
+      "blad_sr_syt": "0.75",
+      "format": "ARC/INFO ASCII GRID",
+      "dt_pzgik": "2019-01-23",
+      "local_path": "Data/raw/gugik/podlasie-s25/70503_838884_N-34-71-A-c-3-2.asc",
+      "sha256": "00c3988de31e4ddee8dd735f3ab4807e8e0aa1d8e452069b3f930366c8e32f9f",
+      "size_bytes": 59143654,
+      "downloaded_utc": "2026-12-17T05:56:23+00:00",
+      "source": {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838884_N-34-71-A-c-3-2.xyz.zip",
+        "local_path": "Data/raw/gugik/podlasie-s25/70503_838884_N-34-71-A-c-3-2.xyz.zip",
+        "sha256": "b7a06d0f914de9bca9c33770d1f1f026b97c9d5d509b0772f9cda29957f9176d",
+        "size_bytes": 15777380,
+        "downloaded_utc": "2026-12-17T05:56:23+00:00"
+      },
+      "conversion": "XYZ integer nodes to ASC without interpolation"
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838885_N-34-71-A-c-3-3.xyz.zip",
+      "godlo": "N-34-71-A-c-3-3",
+      "akt_data": "2018-05-08",
+      "akt_rok": "2018",
+      "char_przestrz": "1.00 m",
+      "uklad_xy": "PL-1992",
+      "uklad_h": "PL-EVRF2007-NH",
+      "blad_sr_wys": "0.90",
+      "blad_sr_syt": "0.75",
+      "format": "ARC/INFO ASCII GRID",
+      "dt_pzgik": "2019-01-23",
+      "local_path": "Data/raw/gugik/podlasie-s25/70503_838885_N-34-71-A-c-3-3.asc",
+      "sha256": "4fae5a3a025f5ee57406f682183d2b30dd6c6ee05c0d8bc9d92726b6cabe8f07",
+      "size_bytes": 59082786,
+      "downloaded_utc": "2026-12-17T05:55:08+00:00",
+      "source": {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838885_N-34-71-A-c-3-3.xyz.zip",
+        "local_path": "Data/raw/gugik/podlasie-s25/70503_838885_N-34-71-A-c-3-3.xyz.zip",
+        "sha256": "b4ff83b5622a566ef505a392ae9e3c5a9b46eaf1c49c267dfe70f67d021c4112",
+        "size_bytes": 15567533,
+        "downloaded_utc": "2026-12-17T05:55:08+00:00"
+      },
+      "conversion": "XYZ integer nodes to ASC without interpolation"
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838886_N-34-71-A-c-3-4.xyz.zip",
+      "godlo": "N-34-71-A-c-3-4",
+      "akt_data": "2018-05-08",
+      "akt_rok": "2018",
+      "char_przestrz": "1.00 m",
+      "uklad_xy": "PL-1992",
+      "uklad_h": "PL-EVRF2007-NH",
+      "blad_sr_wys": "0.90",
+      "blad_sr_syt": "0.75",
+      "format": "ARC/INFO ASCII GRID",
+      "dt_pzgik": "2019-01-23",
+      "local_path": "Data/raw/gugik/podlasie-s25/70503_838886_N-34-71-A-c-3-4.asc",
+      "sha256": "114af24f532ab96f333c66b07199ca44d69a56f4776258f0d10730087b4fa837",
+      "size_bytes": 59142248,
+      "downloaded_utc": "2026-12-17T05:56:21+00:00",
+      "source": {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/70503/70503_838886_N-34-71-A-c-3-4.xyz.zip",
+        "local_path": "Data/raw/gugik/podlasie-s25/70503_838886_N-34-71-A-c-3-4.xyz.zip",
+        "sha256": "e8556c8d174f59695a0fcba102a86d17a518fa2268da5bfb061ab86f800cede1",
+        "size_bytes": 15604348,
+        "downloaded_utc": "2026-12-17T05:56:21+00:00"
+      },
+      "conversion": "XYZ integer nodes to ASC without interpolation"
+    }
+  ]
+}
