@@ -1,0 +1,9 @@
+WORKING_VALUE plan=[B,A,a,C,D] scans=[A,X,X,A,X]
+base null: Unknown, count deficit=-
+base None: Incompatible, count deficit=-
+base Pallets: Compatible, count deficit=0
+after null: Unknown missing=[] foreign=[] repeats=
+after None: Incompatible missing=[] foreign=[] repeats=
+after Pallets: Compatible missing=[B,a,C,D] foreign=[X] repeats=[X, 2],[A, 1]
+after 8: Unknown missing=[] foreign=[] repeats=
+PASS
