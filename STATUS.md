@@ -8202,3 +8202,5 @@ ADR 0661 • podlaskie-075-087 • Punkty QA i DK66 check-route exit 0. Dalej: &
 ADR 0661 • podlaskie-075-087 • Świat i eksport 1083 punkty, oba kierunki OK. Dalej: & $wg -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 
 ADR 0661 • podlaskie-075-087 • Regresja GIS i budżety. Dalej: & $wg tools/worldgen/qa/edge_closures_check.py podlaskie-075-087
+
+ADR 0661 • podlaskie-075-087 • QA GIS i szwy, próbka 0.611 m na zachód poza bbox. Dalej: Get-Content $out/seams.log
