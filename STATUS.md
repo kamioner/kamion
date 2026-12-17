@@ -8296,3 +8296,4 @@ ADR 0812. Audyt OSM zakończony, brak 11 wejść. Po przywróceniu prep5: pwsh s
 
 ## Fala 62 — rezerwacja
 Sprawdzono main a7e8a8be90 i rejestr. Zarezerwowano B-3801–3815 dla S57. Następnie git diff --check po przygotowaniu backlogu.
+S57 zawiera 15 modeli i kryteria odbioru. Następnie git ls-tree -r --name-only main do kontroli ścieżek przed zleceniem.
