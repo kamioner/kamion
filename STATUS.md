@@ -8261,3 +8261,6 @@ Następny krok: Get-Content artifacts/codex-game-triage58-s25/jobs.txt
 
 G58 · 15/15 task.md zgodnych z kartami, odczyt kolejki potwierdził 15 wpisów. Realizacja UNVERIFIED.
 Następny krok lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage58-s25/WYNIKI.md -Encoding utf8
+
+tile-podlaskie-097-140-s25 — Karta 360 potwierdzona, CheckOnly prep5 exit 1, brak cache. Odtwarzam z indeksu WFS.
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-097-140 -CacheRoot artifacts/tile-podlaskie-097-140-s25/cache -CheckOnly
