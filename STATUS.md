@@ -8272,3 +8272,5 @@ B-3403 · Sprawdzono S53 i D102–107. Brak GritSource, CargoFit udostępnia trz
 Dalej po dodaniu modelu: git diff --cached --check
 B-3403 · Dodano wybór składu, walidację, checked i remis ordinal. Kolejka od późniejszej z chwil przyjazdu i otwarcia.
 Dalej: dotnet new console --no-restore -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g58-b3403-s25/proba
+B-3403 · Dodano 9 przypadków NUnit EditMode, oba GUID sprawdzone w Assets. Utworzono projekt próby.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/{CargoFit,GritSource}.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g58-b3403-s25/proba (w bash)
