@@ -8272,3 +8272,5 @@ B-3501 — model przesiewu [dolne, górne), walidacja łącznej masy i pięć wy
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/QuarrySieveYield.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g59-b3501-s25/proba
 B-3501 — .NET SDK 10.0.404, 17/17 asercji OK, 17 testów EditMode do odbioru.
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -p no:cacheprovider -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-3501 — GIS 77/77, GUID unikalne, raport artifacts/codex-g59-b3501-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej (lider przy odbiorze D107): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
