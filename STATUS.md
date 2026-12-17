@@ -8305,3 +8305,5 @@ Model ważenia z kontrolą CargoFit, tarami wg ID i ochroną przed przepełnieni
 Następnie: `Get-Content game/Assets/_Project/Gameplay/OrchardPressScale.cs` i przygotowanie prób D107.
 Przygotowano 11 przypadków NUnit Game.Tests.EditMode.B3804Tests. Unity UNVERIFIED.
 Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g62-b3804-s25/proba
+Offline .NET 84/84 asercje, 0 błędów i ostrzeżeń. GIS 77/77. Raport artifacts/codex-g62-b3804-s25/WYNIKI.md.
+Następnie lider w odbiorze fali 62 (D107): Unity.exe -batchmode -projectPath game -runTests -testPlatform EditMode -testResults wyniki-fala62.xml
