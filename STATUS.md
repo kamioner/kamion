@@ -8282,3 +8282,6 @@ Dalej dla lidera po integracji fali w slocie heavy: pwsh scripts/test.ps1 -Platf
 
 B-3615 · Model porównuje plan ze skanami, zwraca 4 rozłączne grupy po sprawdzeniu Pallets.
 Następny krok: dotnet new console -o "C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g60-b3615-s25/proba" --no-restore
+
+B-3615 · 7 metod EditMode, próba .NET PASS 104 asercje. Unity UNVERIFIED.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
