@@ -8298,3 +8298,5 @@ podlaskie-066-101 build_region exit 0, 69 węzłów i 69 krawędzi, 112 budynkó
 Następnie: Get-Content Data/Regions/podlaskie-066-101/roads.graph.json
 podlaskie-066-101 check-route 0, DK64 W-S 12 węzłów, 18 przecięć, 8 kamer QA.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-066-101-s25
+podlaskie-066-101 build_world 715,45 s, export 1185 pkt. QA 0 kolizji, 2 próbki bez nawierzchni. Obejrzano 4 mapy i 8 porównań.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-066-101,podlaskie-065-101 --json artifacts/tile-podlaskie-066-101-s25/w.json --md artifacts/tile-podlaskie-066-101-s25/w.md
