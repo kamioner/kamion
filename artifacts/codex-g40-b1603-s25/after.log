@@ -1,0 +1,17 @@
+WORKING_VALUE mm floor=100x200 (id,x,y,w,d)
+(A, -3, -7, 40, 60)
+(B, 60, 140, 40, 60)
+(C, 60, 140, 60, 40)
+(D, 80, 190, 40, 60)
+null before=Unknown
+None before=Incompatible
+Pallets before=Compatible
+after=Unknown count=0 (left,right,rear,front)
+after=Incompatible count=0 (left,right,rear,front)
+after=Compatible count=4 (left,right,rear,front)
+A (3, 0, 7, 0)
+B (0, 0, 0, 0)
+C (0, 20, 0, 0)
+D (0, 20, 0, 50)
+X (2147483648, 0, 0, 4294967293)
+PASS geometry, gate, unchanged input, extremes, invalid data
