@@ -8,6 +8,7 @@
   <Target Name="CopyGameplay" BeforeTargets="CoreCompile">
     <ItemGroup>
       <Source Include="$(Gameplay)/CargoFit.cs" />
+      <Source Include="$(Gameplay)/CrateDetourValue.cs" />
     </ItemGroup>
     <Copy SourceFiles="@(Source)" DestinationFolder="$(IntermediateOutputPath)">
       <Output TaskParameter="CopiedFiles" ItemName="Compile" />
