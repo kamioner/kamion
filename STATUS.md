@@ -8233,3 +8233,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 tile-podlaskie-096-133-s25 — build_world 606,08 s, eksport 403 pkt, 0 kolizji, 4 próbki bez nawierzchni. GIS max na pustym zbiorze.
 Następnie: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-096-133-s25/route_obstacles.json'
+
+tile-podlaskie-096-133-s25 — ADR 0694, dowody GIS i WYNIKI. Odbiór playera po integracji W i S. Zachować prywatne derived.
+Następnie: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-096-133-s25/WYNIKI.md'
