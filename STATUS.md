@@ -8270,3 +8270,6 @@ tile-podlaskie-099-144-s25 — ADR 0752, DK16 S–E, hgv=delivery, decyzja konte
 
 B-3410 | c7adb10cc0 bez modelu. Dodano GritSiloRoom z kontrolą każdego ruchu w (teraz, ETA] i CargoFit.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/GritSiloRoom.cs artifacts/codex-g58-b3410-s25/proba
+
+B-3410 | Dodano 6 przypadków NUnit. Kopia .NET SDK 10.0.404, 28/28 asercji, 0 błędów i ostrzeżeń.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
