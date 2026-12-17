@@ -8129,3 +8129,5 @@ codex-odbior-g39-g41-s25 Compile Win64 exit 0. Dowody artifacts/codex-odbior-g39
 Dalej pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 codex-odbior-g39-g41-s25 EditMode Win64 exit 2. Dowody artifacts/codex-odbior-g39-g41-s25/EditMode.log.
 Dalej pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+codex-odbior-g39-g41-s25 PlayMode Win64 exit 2. Dowody artifacts/codex-odbior-g39-g41-s25/PlayMode.log.
+Dalej git status --short
