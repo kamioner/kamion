@@ -8203,3 +8203,5 @@ B-3012 — model wyboru punktu, filtr CargoFit i suma long. Dane czasu od wywoł
 Dalej: Get-Content game/Assets/_Project/Gameplay/BikeRescueStop.cs
 B-3012 — 5 testów NUnit do odbioru D107, bez uruchamiania Unity.
 Dalej: New-Item -ItemType Directory -Force artifacts/codex-g54-b3012-s25/proba
+B-3012 — .NET 10/10 PASS, GIS 77 passed. Raport artifacts/codex-g54-b3012-s25/WYNIKI.md. Unity UNVERIFIED, odbiór fali D107.
+Powtórka offline: dotnet run --project artifacts/codex-g54-b3012-s25/proba
