@@ -8186,3 +8186,5 @@ B-2909 — model porównuje po ID skrzyni w pięciu kategoriach. BACKLOG-S48 nie
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/ExhibitSeal.cs artifacts/codex-g53-b2909-s25/proba/
 B-2909 — 5 testów EditMode napisanych, odpowiednik .NET 30/30. Unity UNVERIFIED.
 Dalej: Get-Content artifacts/codex-g53-b2909-s25/run.log
+B-2909 — budżety 77/77, raport artifacts/codex-g53-b2909-s25/WYNIKI.md.
+Lider po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
