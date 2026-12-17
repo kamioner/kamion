@@ -8202,3 +8202,6 @@ Dalej: $rid='podlaskie-077-086'; Get-Content Data/Regions/podlaskie-077-086/road
 
 tile-podlaskie-077-086-s25 — DK66 N do E 802.933 m, QA 3 punkty
 Dalej: $rid='podlaskie-077-086'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-077-086-s25
+
+tile-podlaskie-077-086-s25 — check-route N-E OK 2 węzły
+Dalej: $rid='podlaskie-077-086'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-077-086-s25
