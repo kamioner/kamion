@@ -8207,3 +8207,5 @@ B-3002 · GIS 77 passed. Raport i logi w artifacts/codex-g54-b3002-s25. Unity UN
 Powtórzenie offline: dotnet run --project artifacts/codex-g54-b3002-s25/proba
 302 podlaskie-066-095 · wpis 0688 obecny. CheckOnly prep5 exit 1, brak katalogu cache. Bez odpinania junctionów. Próba weryfikacji kopii wejść po SHA w files.csv.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-066-095 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
+podlaskie-066-095 · WFS 8/8, staging prywatny 15/15 SHA256
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-066-095 --offline-index
