@@ -8209,3 +8209,4 @@ Powtórzenie offline: dotnet run --project artifacts/codex-g54-b3002-s25/proba
 tile-podlaskie-068-092-s25 | 23c4ddb246 | coverage 297 OK, prep5 CheckOnly exit 1, brak cache. SHA 7/15 zgodnych przez junctiony tylko do odczytu. Dalej: Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-068-092.json
 tile-podlaskie-068-092-s25 | WFS 8/8, prywatny cache, CheckOnly i DetachDerived OK 15/15. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-068-092
 tile-podlaskie-068-092-s25 | ingest exit 1, accepted offline index. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-068-092 --offline-index
+tile-podlaskie-068-092-s25 | build_region OK 18 węzłów 20 krawędzi 0 budynków. Dalej: Get-Content Data/Regions/podlaskie-068-092/roads.graph.json
