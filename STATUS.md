@@ -8348,3 +8348,6 @@ Następnie: $rid='podlaskie-061-092'; cmd /c C:\Users\matma\Documents\Claude\kam
 
 ## tile-podlaskie-061-092-s25 — Ingest 1, zaakceptowany indeks offline
 Następnie: $rid='podlaskie-061-092'; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-061-092 --offline-index
+
+## tile-podlaskie-061-092-s25 — build_region offline OK
+Następnie: $rid='podlaskie-061-092'; Get-Content Data/Regions/podlaskie-061-092/roads.graph.json -TotalCount 1
