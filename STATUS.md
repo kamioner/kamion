@@ -8252,3 +8252,5 @@ tile-podlaskie-089-138-s25 build_region offline exit 0. Dalej: Get-Content Data/
 tile-podlaskie-089-138-s25 DK8 E-N i N-E po grafie, punkty QA i orto. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-089-138-s25
 
 tile-podlaskie-089-138-s25 Świat i eksport OK, slot zwolniony. Dalej: cmd /c $wg tools/worldgen/qa/edge_closures_check.py $rid
+
+tile-podlaskie-089-138-s25 75 testów OK, 2 pominięte. Korekta trasy przez 311415534 zamiast service. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-089-138-s25
