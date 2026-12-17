@@ -8279,3 +8279,6 @@ Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 ## tile-podlaskie-088-078-s25 — Świat i eksport OK, trasa E-W OK, 1 próbka bez nawierzchni
 Następnie `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-088-078`
+
+## tile-podlaskie-088-078-s25 — QA GIS i ADR 0765, testy 75 OK 2 pominięte, szwy oczekują
+Następnie `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-088-078,podlaskie-089-078 --json C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-088-078-s25/seam-E.json --md C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-088-078-s25/seam-E.md`
