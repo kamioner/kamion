@@ -2,3 +2,5 @@
 Następnie `Get-Content game/Assets/_Project/Gameplay/CargoFit.cs` i implementacja wyceny.
 2. Kalkulator i kopia .NET, pominięto obj w indeksie. Następnie dopisać asercje i wykonać 
 `dotnet run --project artifacts/codex-g43-b1913-s25/proba`.
+3. Próba .NET PASS 5, testy NUnit gotowe do odbioru. WORKING_VALUE 500 gr potrąceń i 300 gr zwrotu.
+Następnie `git diff --check e2bbd0c2d4` i raport.
