@@ -8157,3 +8157,6 @@ Następny krok: dotnet new console -o artifacts/codex-g48-b2412-s25/proba --no-r
 
 B-2412 — 12 prób .NET, 48 asercji PASS. NUnit przygotowany, Unity UNVERIFIED.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-2412 — GIS 77 PASS, raport artifacts/codex-g48-b2412-s25/WYNIKI.md. Lider: zbiorczy EditMode wg D107.
+Następny krok: Get-Content artifacts/codex-g48-b2412-s25/WYNIKI.md
