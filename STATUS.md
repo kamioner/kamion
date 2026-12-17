@@ -8201,3 +8201,6 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 
 ## podlaskie-066-096 — Staging prep5 12 SHA OK, prywatny derived na E
 Następny krok — C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-066-096 --offline-index
+
+## podlaskie-066-096 — build_region offline 101.92 s, NMT 2025
+Następny krok — Get-Content Data/Regions/podlaskie-066-096/region.yaml
