@@ -8273,3 +8273,5 @@ B-3406 — model z walidacją i scalaniem blokad, kopia z CargoFit skompilowana 
 Dalej: Get-Content artifacts/codex-g58-b3406-s25/build.log
 B-3406 — 9 przypadków NUnit w Game.Tests.EditMode.B3406Tests. Unity UNVERIFIED (D107).
 Dalej: Get-Content game/Assets/_Project/Tests/EditMode/B3406Tests.cs
+B-3406 — .NET 10.0.404 PASS 71/71 asercji, 9/9 przypadków. Oba GUID unikalne.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -p no:cacheprovider -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
