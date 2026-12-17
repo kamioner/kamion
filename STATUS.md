@@ -8238,3 +8238,5 @@ B-3108 — GIS 77/77, raport i logi w artifacts/codex-g55-b3108-s25. Unity UNVER
 
 B-3212 — model kursu, kontrola CargoFit i 5 stanów wyniku.
 Następnie `Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/StageTourExpress.cs artifacts/codex-g56-b3212-s25/proba` (kopie do próby .NET).
+B-3212 — 6 testów NUnit do odbioru, 31/31 asercji offline, powrót w minucie 142.
+Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
