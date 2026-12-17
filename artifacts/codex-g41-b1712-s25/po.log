@@ -1,0 +1,14 @@
+WORKING_VALUE [10,20) s, [-20,0] x 0.1 C, 5 s
+(8, 15, -20) null => Unknown -
+(8, 15, -20) None => Incompatible -
+(8, 15, -20) Refrigeration => Confirmed 5
+(15, 20, 0) (10, 14, -10) (14, 15, 1) null => Unknown -
+(15, 20, 0) (10, 14, -10) (14, 15, 1) None => Incompatible -
+(15, 20, 0) (10, 14, -10) (14, 15, 1) Refrigeration => Confirmed 10
+(10, 13, 0) (14, 18, -20) null => Unknown -
+(10, 13, 0) (14, 18, -20) None => Incompatible -
+(10, 13, 0) (14, 18, -20) Refrigeration => NotConfirmed -
+(19, 25, 0) (15, 19, -20) null => Unknown -
+(19, 25, 0) (15, 19, -20) None => Incompatible -
+(19, 25, 0) (15, 19, -20) Refrigeration => Confirmed 10
+PASS
