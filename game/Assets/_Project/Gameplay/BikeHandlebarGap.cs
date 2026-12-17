@@ -91,6 +91,14 @@ namespace Game.Gameplay
                 if (low < level.Count && level[low].Start < bike.End)
                 {
                     var first = level[low];
+                    // At most two disjoint nonempty bars can share a mount.
+                    if (low + 1 < level.Count)
+                    {
+                        var next = level[low + 1];
+                        if (next.PositionMm == first.PositionMm && next.Start < bike.End &&
+                            string.CompareOrdinal(next.Id, first.Id) < 0)
+                            first = next;
+                    }
                     long length = Math.Min(first.End, bike.End) - Math.Max(first.Start, bike.Start);
                     collisions.Add(new Collision(first, bike, length));
                     resolved.Add(bike.Level);
