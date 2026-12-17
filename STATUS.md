@@ -8242,3 +8242,7 @@ Następny krok — $rid='podlaskie-096-129'; pwsh scripts/unity-slot.ps1 -Acquir
 ### tile-podlaskie-096-129-s25
 Eksport 1108 punktów, 3 zakazy zawracania. Build przerwany QH6013 w tunnels.py.
 Następny krok — $rid='podlaskie-096-129'; Get-Content C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-096-129-s25/world.log -Tail 36
+
+### tile-podlaskie-096-129-s25
+ADR 0698, zgodny szew pasa S, zero przecięć osi pasa z 158 obrysami. Odbiór zablokowany.
+Następny krok — $rid='podlaskie-096-129'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-129-s25
