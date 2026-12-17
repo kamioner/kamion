@@ -8276,3 +8276,6 @@ Dalej: dotnet run --project artifacts/codex-g59-b3503-s25/proba -c Release
 
 B-3503 | Ujednolicono typy parametrów NUnit z próbą SDK. PASS 12048 asercji.
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-3503 | GIS 77/77 PASS. Raport i logi w artifacts/codex-g59-b3503-s25/WYNIKI.md. Unity UNVERIFIED (D107).
+Dalej dla lidera przy odbiorze fali po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
