@@ -5,6 +5,7 @@
   </PropertyGroup>
   <ItemGroup>
     <SourceFile Include="../../../game/Assets/_Project/Gameplay/CargoFit.cs" />
+    <SourceFile Include="../../../game/Assets/_Project/Gameplay/ReceiptRecountVote.cs" />
   </ItemGroup>
   <Target Name="Snapshot" BeforeTargets="CoreCompile">
     <Copy SourceFiles="@(SourceFile)" DestinationFolder="$(IntermediateOutputPath)" />

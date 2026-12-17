@@ -1,0 +1,8 @@
+null AB [7,7] base=Unknown expected=Unknown actual=Unknown
+None AB [7,7] base=Incompatible expected=Incompatible actual=Incompatible
+Pallets AB [7,7] base=Compatible expected=Agreement/7 actual=Agreement/7
+Pallets AB [7,9] base=Compatible expected=NeedThird/ actual=NeedThird/
+Pallets ABC [7,9,7] base=Compatible expected=Majority/7 actual=Majority/7
+Pallets ABC [7,9,9] base=Compatible expected=Majority/9 actual=Majority/9
+Pallets ABC [7,9,8] base=Compatible expected=Disputed/ actual=Disputed/
+Pallets AA [7,7] base=Compatible expected=DuplicateController/ actual=DuplicateController/

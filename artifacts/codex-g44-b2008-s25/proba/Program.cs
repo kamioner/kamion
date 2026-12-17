@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using static Game.Gameplay.ReceiptRecountVote;
 using System;
 using Game.Gameplay;
 using F = Game.Gameplay.CargoFit.Feature;
@@ -16,5 +18,12 @@ foreach (var c in cases)
 {
     var fit = CargoFit.Check(F.Pallets, c.declared).Status;
     Console.Write($"{c.declared?.ToString() ?? "null"} {c.ids} [{string.Join(",", c.counts)}] base={fit} expected={c.expected}");
-    Console.WriteLine();
+    var votes = new Vote[c.counts.Length];
+    for (int i = 0; i < votes.Length; i++) votes[i] = new Vote(c.ids[i].ToString(), c.counts[i]);
+    var result = Evaluate(c.declared, 10, new (string, IReadOnlyList<Vote>)[]{("P", votes)});
+    string actual = result.Items.Count == 0 ? result.Fit.ToString()
+        : $"{result.Items[0].Status}/{result.Items[0].AcceptedCount}";
+    Console.WriteLine($" actual={actual}");
+    if (result.Fit != fit || actual != c.expected || result.Items.Count != (fit == CargoFit.Verdict.Compatible ? 1 : 0))
+        throw new Exception(actual);
 }
