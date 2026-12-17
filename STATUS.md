@@ -8273,3 +8273,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/wo
 
 tile-podlaskie-097-140-s25 — build_region exit 0, 2 węzły, 1 krawędź DK16 z hgv=delivery i maxaxleload=8, 0 budynków
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-097-140-s25
+
+tile-podlaskie-097-140-s25 — QA W–N i N–W exit 0, bez potwierdzenia tranzytu HGV
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-097-140-s25
