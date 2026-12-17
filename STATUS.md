@@ -8286,3 +8286,4 @@ B-3509 | GIS 77/77 PASS, kopie SHA256 zgodne, artifacts/codex-g59-b3509-s25/WYNI
 tile-podlaskie-081-083-s25 — Rejestr 394 OK, brak cache prep5, CheckOnly exit 1. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-081-083 -CacheRoot $cache -CheckOnly
 tile-podlaskie-081-083-s25 — 8 SHA OK, prywatny staging na fizycznej ścieżce D. Dalej: cmd /c $py tools/worldgen/ingest.py --region podlaskie-081-083
 tile-podlaskie-081-083-s25 — build_region offline OK, ingest skierował do indeksu. Dalej: Get-Content Data/Regions/podlaskie-081-083/terrain.json
+tile-podlaskie-081-083-s25 — DK66 W-E, pięć punktów QA, pin 2025 bez luk. Dalej: cmd /c $py tools/worldgen/roads/build_world.py --region podlaskie-081-083 --check-route
