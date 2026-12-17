@@ -8282,3 +8282,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-09
 
 podlaskie-099-143 — Świat i eksport 1202 punktów, brak przeszkód i luk
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-099-143 --out artifacts/tile-podlaskie-099-143-s25/route_obstacles.json
+
+podlaskie-099-143 — ADR 0751 kontekst, zgodne przecięcia OSM W i N, odbiór playera oczekuje
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-099-143,podlaskie-098-143 --json artifacts/tile-podlaskie-099-143-s25/W.json --md artifacts/tile-podlaskie-099-143-s25/W.md
