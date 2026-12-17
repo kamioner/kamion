@@ -8235,3 +8235,6 @@ Następnie: Get-Content artifacts/codex-g55-b3105-s25/WYNIKI.md
 B-3108 — Model scala otwarcia po CargoFit. Następnie `dotnet new console -o artifacts/codex-g55-b3108-s25/proba --no-restore`.
 B-3108 — 20/20 asercji .NET, trzy testy EditMode do odbioru. Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 B-3108 — GIS 77/77, raport i logi w artifacts/codex-g55-b3108-s25. Unity UNVERIFIED (D107). Lider przed odbiorem EditMode B3108Tests: `dotnet run --project artifacts/codex-g55-b3108-s25/proba`.
+
+B-3208 · Model StageTourBay, 5 stanów wyniku, CargoFit bez zmian.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/StageTourBay.cs artifacts/codex-g56-b3208-s25/proba/
