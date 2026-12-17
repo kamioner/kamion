@@ -8360,3 +8360,6 @@ Dalej: Get-Content artifacts/tile-podlaskie-086-137-s25/closures.log
 
 tile-podlaskie-086-137-s25 | ADR 0859, 14 portali, 4 braki wyłącznie poza bbox, 124/130 krawędzi połączonych z DK16
 Dalej: Get-Content artifacts/tile-podlaskie-086-137-s25/audit.log
+
+tile-podlaskie-086-137-s25 | WYNIKI.md i dowody skopiowane. Odbiór pary S i Win64 oczekuje.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-086-137-s25/WYNIKI.md
