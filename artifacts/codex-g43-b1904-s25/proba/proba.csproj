@@ -6,6 +6,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Source Include="../../../game/Assets/_Project/Gameplay/CargoFit.cs" />
+    <Source Include="../../../game/Assets/_Project/Gameplay/CrateNestHeight.cs" />
   </ItemGroup>
   <Target Name="CopySources" BeforeTargets="CoreCompile">
     <Copy SourceFiles="@(Source)" DestinationFolder="$(IntermediateOutputPath)" />

@@ -1,0 +1,23 @@
+WORKING_VALUE declared base first step height cap | CargoFit | state count clearanceMm
+null 100 200 50 400 9 | Unknown | Unknown 0 -
+None 100 200 50 400 9 | Incompatible | Incompatible 0 -
+Pallets 100 200 50 400 9 | Compatible | Fits 3 0
+Pallets 100 200 50 400 2 | Compatible | Fits 2 50
+Pallets 100 200 50 100 9 | Compatible | Fits 0 0
+Pallets 100 200 50 99 9 | Compatible | NoRoomForBase 0 -
+Pallets 100 200 50 299 9 | Compatible | Fits 0 199
+Pallets 100 200 50 300 9 | Compatible | Fits 1 0
+Pallets 100 200 50 400 0 | Compatible | Fits 0 300
+Pallets, Refrigeration 100 200 50 399 9 | Compatible | Fits 2 49
+9 0 1 1 10 1 | Unknown | Unknown 0 -
+None 0 0 0 0 0 | Incompatible | Incompatible 0 -
+Pallets -1 1 1 1 1 | Compatible | InvalidInput 0 -
+Pallets 0 0 1 1 1 | Compatible | InvalidInput 0 -
+Pallets 0 1 0 1 1 | Compatible | InvalidInput 0 -
+Pallets 0 1 -1 1 1 | Compatible | InvalidInput 0 -
+Pallets 0 1 1 -1 1 | Compatible | InvalidInput 0 -
+Pallets 0 1 1 1 -1 | Compatible | InvalidInput 0 -
+Pallets 0 1 1 2147483647 2147483647 | Compatible | Fits 2147483647 0
+Pallets 2147483647 2147483647 1 2147483647 1 | Compatible | Fits 0 0
+Pallets 0 1 2147483647 2147483647 2147483647 | Compatible | Fits 1 2147483646
+PASS 21
