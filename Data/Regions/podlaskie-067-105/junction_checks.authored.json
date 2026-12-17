@@ -1,0 +1,42 @@
+{
+  "schema": "truck-sim-pl/junction-checks/1",
+  "provenance": "authored_override ADR 0704, OSM 261108, parametry QA WORKING_VALUE",
+  "junctions": [
+    {
+      "id": "dojazd-s-start",
+      "center_2180": [
+        710275.344,
+        605439.0
+      ],
+      "size_m": 140,
+      "note": "Kontrola szwu lub dojazdu dojazd-s"
+    },
+    {
+      "id": "dojazd-s-end",
+      "center_2180": [
+        710285.078,
+        605544.601
+      ],
+      "size_m": 140,
+      "note": "Kontrola szwu lub dojazdu dojazd-s"
+    },
+    {
+      "id": "s61-wn-start",
+      "center_2180": [
+        709387.0,
+        606951.889
+      ],
+      "size_m": 140,
+      "note": "Kontrola szwu lub dojazdu s61-wn"
+    },
+    {
+      "id": "s61-wn-end",
+      "center_2180": [
+        709625.691,
+        607487.0
+      ],
+      "size_m": 140,
+      "note": "Kontrola szwu lub dojazdu s61-wn"
+    }
+  ]
+}
