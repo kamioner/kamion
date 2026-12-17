@@ -8360,3 +8360,6 @@ Następnie: $rid='podlaskie-061-092'; cmd /c C:\Users\matma\Documents\Claude\kam
 
 ## tile-podlaskie-061-092-s25 — Testy 75 OK 2 pominięte
 Następnie: $rid='podlaskie-061-092'; Get-Content Data/Regions/podlaskie-061-092/generated/road_consistency_qa.json
+
+## tile-podlaskie-061-092-s25 — ADR 0861, QA GIS, oczekuje 474 i Win64
+Następnie: $rid='podlaskie-061-092'; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-061-092,podlaskie-061-093 --json C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-061-092-s25/seam-N.json
