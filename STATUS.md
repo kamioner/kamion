@@ -8330,3 +8330,4 @@ Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/art
  
 ## 0854 podlaskie-086-136 — preflight
 coverage 468 OK, cache prep5 niedostępny (CheckOnly 1), derived nadal wspólny. 77 testów OK. Dalej: Get-Content Data/SourceManifests/wave-offline-*-podlaskie-086-136.json
+0854 staging prywatny OK 12/12. Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-086-136
