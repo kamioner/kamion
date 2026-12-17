@@ -8245,3 +8245,6 @@ Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-
 
 tile-podlaskie-086-145-s25 — karta 347, ADR 0733, wpis i pin 2025 obecne. CheckOnly exit 1, brak podanej ścieżki prep5. derived nadal współdzielone.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-086-145 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
+
+podlaskie-086-145 OSM SHA zgodne, DW655 2804,34 m i S61 2366,97 m. Przecięcia w artifacts/tile-podlaskie-086-145-s25/roads.log. Trwa odtwarzanie wejść z indeksów WFS.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
