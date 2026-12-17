@@ -8282,3 +8282,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 tile-podlaskie-089-078-s25 — QA GIS 0 kolizji, 4 próbki poza bbox. High i Low po 64 GLB. Pytest 75 OK, 2 pominięte.
 Następny krok: Get-Content artifacts/tile-podlaskie-089-078-s25/surface.log
+
+tile-podlaskie-089-078-s25 — ADR 0764 i WYNIKI.md gotowe. Odbiór playera i szwów oczekuje.
+Następny krok: Get-Content artifacts/tile-podlaskie-089-078-s25/WYNIKI.md
