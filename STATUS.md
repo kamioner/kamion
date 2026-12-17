@@ -8267,3 +8267,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-097-140 -CacheRoot arti
 
 tile-podlaskie-097-140-s25 — Staging prywatny 13 plików SHA256, CheckOnly i DetachDerived exit 0 na ścieżce Git
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-097-140
+
+tile-podlaskie-097-140-s25 — Ingest exit 1, zaakceptowany indeks offline i lokalny PBF
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-097-140 --offline-index
