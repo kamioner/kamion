@@ -8230,3 +8230,6 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-065-103 -CacheRoot
 
 podlaskie-065-103 — Prywatne 15/15 SHA, staging OK na ścieżce fizycznej D.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-065-103 --offline-index
+
+podlaskie-065-103 — build_region offline 104,48 s, 293 budynki, graf 147/155.
+Następnie: Get-Content Data/Regions/podlaskie-065-103/region.yaml
