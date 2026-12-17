@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <ItemGroup>
+    <SourceFile Include="../../../game/Assets/_Project/Gameplay/CargoFit.cs" />
+    <SourceFile Include="../../../game/Assets/_Project/Gameplay/ChillRecoveryClock.cs" Condition="Exists('../../../game/Assets/_Project/Gameplay/ChillRecoveryClock.cs')" />
+    <Compile Include="@(SourceFile->'obj/%(Filename)%(Extension)')" />
+  </ItemGroup>
+  <Target Name="CopySources" BeforeTargets="CoreCompile">
+    <Copy SourceFiles="@(SourceFile)" DestinationFolder="obj" />
+  </Target>
+</Project>
