@@ -8267,3 +8267,6 @@ Następnie pwsh scripts/stage-podlasie.ps1 -Region podlaskie-096-140 -CacheRoot 
 
 359 · 13/13 SHA OK, CheckOnly i DetachDerived exit 0 w rzeczywistej ścieżce E: tej gałęzi.
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-096-140 --offline-index
+
+359 · build_region offline OK. DK16 1014,82 m, hgv=delivery, maxaxleload=8, brak budynków.
+Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-140-s25
