@@ -75,3 +75,22 @@
 - 2674328860 .\.claude\worktrees\codex-odbior-g45-g47-s25
 - 1495201635 .\.claude\worktrees\codex-odbior-g42-g44-s25
 - 580964730 .\.claude\worktrees\agent-a1e9a7a0a869fb425
+## Usunięte przez rmwt.ps1, rozmiary logiczne przed
+- C: codex-g48-b2410-s25 5783513349 B
+- C: codex-g49-b2501-s25 5783508191 B
+- C: codex-g49-b2503-s25 5783506844 B
+- C: codex-g49-b2504-s25 5783515180 B
+- C: codex-g49-b2506-s25 5783577321 B
+- C: codex-g50-b2602-s25 5783711458 B
+- C: codex-g50-b2603-s25 5783702125 B
+- C: codex-g50-b2604-s25 5783710003 B
+- C: codex-g50-b2606-s25 5783715098 B
+- C: codex-g50-b2608-s25 5783721919 B
+- C: codex-g50-b2610-s25 5783697185 B
+- C: codex-g50-b2611-s25 5783713899 B
+- C: codex-g50-b2612-s25 5783715657 B
+- C: codex-g50-b2613-s25 5783718692 B
+- C: codex-game-triage49-s25 5778762520 B
+- C: codex-odbior-g45-g47-s25 8924231308 B
+- E: codex-g50-b2601-s25 5783713390 B
+- E: codex-game-triage50-s25 5778911604 B
