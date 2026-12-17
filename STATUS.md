@@ -8184,3 +8184,6 @@ Lider po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps1 -Platform Edit
 
 B-2915: ExhibitCircuit porównuje unikalne pary po CargoFit, zwraca braki ordinal. D107 offline.
 Następnie: dotnet run --project artifacts/codex-g53-b2915-s25/proba
+
+B-2915: 4 testy EditMode napisane, 19 asercji offline PASS.
+Następnie: Get-Content artifacts/codex-g53-b2915-s25/run.log
