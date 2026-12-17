@@ -8145,3 +8145,5 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2101-s25/proba
 
 B-2204 — sprawdzono D102–107 i zgodność CargoFit z d3589a9100. BACKLOG-S41 brak w worktree.
 Następnie: New-Item -ItemType Directory -Force artifacts/codex-g46-b2204-s25/proba
+B-2204 — FerryDeck porównuje 3 pola, zachowuje braki, sortuje ID ordinal.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/FerryDeck.cs artifacts/codex-g46-b2204-s25/proba
