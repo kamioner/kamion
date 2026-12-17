@@ -8234,3 +8234,6 @@ Następny krok — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wg
 
 podlaskie-067-093 — Eksport 574 punkty, 1147 m
 Następny krok — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-067-093 --out artifacts/tile-podlaskie-067-093-s25/obstacles.json
+
+podlaskie-067-093 — ADR 0685 i audyt OSM, cztery braki próbkowania wewnątrz przy N
+Następny krok — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-067-093,podlaskie-068-093 --json artifacts/tile-podlaskie-067-093-s25/east.json --md artifacts/tile-podlaskie-067-093-s25/east.md
