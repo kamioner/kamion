@@ -44,6 +44,14 @@ $files = @(
         }
         $manifest.files
     }
+    if ([int]$row.card -ge 261) {
+        $sources = Get-Content -LiteralPath "$root/Data/Regions/$Region/sources.authored.json" -Raw | ConvertFrom-Json
+        if ($sources.PSObject.Properties['nmt_fallback_manifest']) {
+            $fallback = "wave-offline-nmt-fallback-$Region"
+            if ($sources.nmt_fallback_manifest -cne $fallback) { throw "Invalid fallback for $Region" }
+            (Read-PodlasieManifest $fallback).files
+        }
+    }
     foreach ($county in $row.counties.Split(' ')) {
         if ($county -notin '1410','1415','1416','1426','1429','2001','2002','2003','2004','2005','2006','2007','2008','2009','2010','2011','2012','2013','2014','2062','2063','2805','2816') { throw "Invalid county: $county" }
         foreach ($type in 'bdot10k','lod1-2024','lod2-2017') {

@@ -1,0 +1,30 @@
+{
+  "provider": "Główny Urząd Geodezji i Kartografii",
+  "license": "GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)",
+  "license_status": "LEGAL_REVIEW_REQUIRED (statutory basis cited from secondary sources, not from ISAP text)",
+  "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)",
+  "crs": "EPSG:2180 (PL-1992)",
+  "id": "wave-offline-nmt-fallback-podlaskie-074-076",
+  "region": "podlaskie-074-076",
+  "product": "NMT",
+  "index_service": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NumerycznyModelTerenuEVRF2007/WFS/Skorowidze",
+  "files": [
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/82674/82674_1708600_N-34-117-D-c-2-1.asc",
+      "godlo": "N-34-117-D-c-2-1",
+      "akt_data": "2025-04-29",
+      "akt_rok": "2025",
+      "char_przestrz": "1.00 m",
+      "uklad_xy": "PL-1992",
+      "uklad_h": "PL-EVRF2007-NH",
+      "blad_sr_wys": "0.12",
+      "blad_sr_syt": "0.15",
+      "format": "ARC/INFO ASCII GRID",
+      "dt_pzgik": "2025-09-24",
+      "local_path": "Data/raw/gugik/podlasie-s25/82674_1708600_N-34-117-D-c-2-1.asc",
+      "sha256": "5094186fa23090f2709dcd01c28f403c9f58e19ce1a22cad05bf422be4996676",
+      "size_bytes": 36991649,
+      "downloaded_utc": "2026-12-17T06:26:00+00:00"
+    }
+  ]
+}
