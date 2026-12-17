@@ -8260,3 +8260,6 @@ Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.c
 
 tile-podlaskie-087-145-s25 — 77 passed w 148,57 s. Ponowienie niepełnych transferów.
 Następnie pwsh scripts/stage-podlasie.ps1 -Region podlaskie-087-145 -CacheRoot artifacts/tile-podlaskie-087-145-s25/cache -CheckOnly
+
+tile-podlaskie-087-145-s25 — Staging prywatny 12/12 SHA, derived lokalny
+Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-087-145 --offline-index
