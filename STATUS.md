@@ -8244,3 +8244,4 @@ B-3203 | GIS 77/77, raport artifacts/codex-g56-b3203-s25/WYNIKI.md. Unity UNVERI
 Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-s25/proba
 
 B-3310 | Sprawdzono D102–107, S52 i CargoFit. Brak modelu i testów. Dalej: git diff --check po dodaniu LibraryLockerFit.cs.
+B-3310 | Model wybiera po objętości i ID, sprawdza dodatnie mm, zakres Int64 oraz unikalność ID. Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g57-b3310-s25\proba po przygotowaniu prób.
