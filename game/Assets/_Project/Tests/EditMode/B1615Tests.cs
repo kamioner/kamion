@@ -44,6 +44,7 @@ namespace Game.Tests.EditMode
                 new[] { (1, "A", -3), (2, "A", 2) }
             };
             const Feature p = Feature.Pallets;
+            Result Move(params (int, string, int)[] moves) => Calculate(p, initial, moves);
             Assert.IsTrue(Calculate(null, null, null).State == Status.Unknown);
             Assert.IsTrue(Calculate(Feature.None, null, null).State == Status.Incompatible);
             Assert.IsTrue(Calculate((Feature)8, null, null).State == Status.Unknown);
@@ -62,10 +63,6 @@ namespace Game.Tests.EditMode
         {
             // WORKING_VALUE
             var initial = new Dictionary<string, int> { ["A"] = 1, ["B"] = 4 };
-            var routes = new[] {
-                new[] { (1, "A", 2), (2, "A", -1), (2, "B", -4) },
-                new[] { (1, "A", -3), (2, "A", 2) }
-            };
             const Feature p = Feature.Pallets;
             Result Move(params (int, string, int)[] moves) => Calculate(p, initial, moves);
             Assert.IsTrue(Move((1, "A", int.MaxValue)).State == Status.Overflow);
