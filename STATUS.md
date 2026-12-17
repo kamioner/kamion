@@ -8230,3 +8230,7 @@ Następnie: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-096-132 -
 ### podlaskie-096-132 — Graf 30 węzłów i 35 krawędzi, 97 budynków, NMT 2025
 Następnie: Get-Content Data/Regions/podlaskie-096-132/roads.graph.json
 
+
+### podlaskie-096-132 — DK8 N-S check-route 0, kamery i punkty QA
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-132-s25
+
