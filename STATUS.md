@@ -8287,3 +8287,5 @@ B-3509 | GIS 77/77 PASS, kopie SHA256 zgodne, artifacts/codex-g59-b3509-s25/WYNI
 tile-podlaskie-072-088-s25 — Rejestr potwierdzony, brak cache prep5. Dalej: `pwsh scripts/stage-podlasie.ps1 -Region podlaskie-072-088 -CacheRoot $private -CheckOnly`
 
 tile-podlaskie-072-088-s25 — Staging prywatny 12 SHA OK. Dalej: `wgpy.cmd tools/worldgen/build_region.py --region podlaskie-072-088 --offline-index`
+
+tile-podlaskie-072-088-s25 — Graf 32 węzły 34 krawędzie 77 budynków. Dalej: `Get-Content Data/Regions/podlaskie-072-088/roads.graph.json`
