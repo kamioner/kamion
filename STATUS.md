@@ -8342,3 +8342,6 @@ Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pa
 
 ## tile-podlaskie-061-092-s25 — Rejestr OK, brak cache prep5, CheckOnly 1
 Następnie: $rid='podlaskie-061-092'; pwsh scripts/stage-podlasie.ps1 -Region podlaskie-061-092 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-061-092-s25\artifacts\tile-podlaskie-061-092-s25\cache' -CheckOnly
+
+## tile-podlaskie-061-092-s25 — Staging prywatny, 12 SHA OK
+Następnie: $rid='podlaskie-061-092'; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-061-092
