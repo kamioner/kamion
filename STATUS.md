@@ -8249,3 +8249,4 @@ Karta 323 w coverage.csv, NMT 2025, orto 2024. Brak cache prep5, CheckOnly rc=1 
 0709 • ingest rc=1 accepted offline index, wskazuje: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-065-104 --offline-index
 0709 • build_region offline rc=0. Dalej: Get-Content Data/Regions/podlaskie-065-104/region.yaml i analiza roads.graph.json
 0709 • DK63 S–W, graf obu kierunków w graph.log. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-065-104 --check-route (slot heavy)
+0709 • check-route OK 11 węzłów. Dalej po zajęciu heavy: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-065-104 --context --refresh-restrictions
