@@ -8342,3 +8342,6 @@ Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pa
 
 481 ADR 0867. Rejestr OK, prep5 CheckOnly exit 1, brak cache. Junction derived bez zmian.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -c 'import osmium, pyproj, shapely'
+
+PBF SHA OK. Dwa mosty S61, węzły 5522401168/9, bramy 10676450791 i 13700933533. 4 NMT SHA OK.
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-059-089 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-059-089-s25/artifacts/tile-podlaskie-059-089-s25/cache' -CheckOnly
