@@ -8323,3 +8323,5 @@ Następny krok lidera: Get-Content artifacts/codex-g55-b3112-s25/WYNIKI.md -Enco
 ## B-3810
 Model OrchardPressGrade dzieli partie na 3 grupy po sprawdzeniu palet i kontroluje sumę kg.
 Następny krok: Get-Content game/Assets/_Project/Tests/EditMode/S24CargoFitTests.cs
+Dodano 6 przypadków NUnit B3810Tests. Unity UNVERIFIED (D107).
+Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g62-b3810-s25/proba --no-restore
