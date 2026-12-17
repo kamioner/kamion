@@ -8336,3 +8336,5 @@ Staging prywatny po WFS i SHA 12/12. CheckOnly i DetachDerived exit 0 w fizyczne
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-087-136 --offline-index
 build_region exit 0, 108/107, 232 budynki, Z 150,84, NMT bez luk. DK16 W–E.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-087-136-s25
+Build świata 807 s. Kontrola E–W i W–E 14 węzłów, eksport 2110 m. KRTG w dowodach poza game.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-087-136-s25
