@@ -8210,3 +8210,7 @@ Następnie C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tool
 ## tile-podlaskie-097-127-s25 — world i eksport DK8
 Następnie C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-097-127
 
+
+## tile-podlaskie-097-127-s25 — 75 passed 2 skipped, 0 kolizji, 1 no-surface
+Następnie C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-097-127,podlaskie-097-126
+
