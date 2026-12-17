@@ -1,0 +1,18 @@
+PASS ExactLimits Compatible -> Found B 800
+PASS ClosedAndOverloaded Compatible -> Found B 800
+PASS OrdinalTie Compatible -> Found B 800
+PASS ReverseTie Compatible -> Found B 800
+PASS NoEligible Compatible -> NoMatch
+PASS Empty Compatible -> NoMatch
+PASS MissingDeclaration Unknown -> Unknown
+PASS ExplicitNone Incompatible -> Incompatible
+PASS UnknownFlag Unknown -> Unknown
+PASS MissingList Compatible -> InvalidInput
+PASS BadLength Compatible -> InvalidInput
+PASS BadMass Compatible -> InvalidInput
+PASS BadDistance Compatible -> InvalidInput
+PASS BlankId Compatible -> InvalidInput
+PASS BadDeck Compatible -> InvalidInput
+PASS BadCapacity Compatible -> InvalidInput
+PASS Maximum Compatible -> Found M 9223372036854775807
+PASS ZeroDistance Compatible -> Found H 0
