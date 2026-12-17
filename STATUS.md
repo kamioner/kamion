@@ -8272,3 +8272,4 @@ Karta 372 potwierdzona. CheckOnly prep5 exit 1, brak cache. Następnie: Get-File
  podlaskie-103-146 — Punkty kontrolne DK16 W-N, ograniczenia dostaw. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-146-s25
  podlaskie-103-146 — Świat i eksport 179 punktów, KRTG w dowodach. Dalej: cmd /c wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-103-146
  podlaskie-103-146 — QA DK16 i trzy okna porównawcze, pytest 75 OK 2 skip. Dalej: Get-Content artifacts/tile-podlaskie-103-146-s25/seams.log
+ podlaskie-103-146 — ADR 0758, tranzyt HGV wyłączony z rekomendacji. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-102-146,podlaskie-103-146,podlaskie-103-147
