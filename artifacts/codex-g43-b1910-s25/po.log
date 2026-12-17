@@ -1,0 +1,23 @@
+WORKING_VALUE: issued A=1+1+1, returned A=1,a=1, empty/full A=1/2 or missing
+CargoFit null => Unknown
+CargoFit None => Incompatible
+CargoFit Pallets => Compatible
+PASS gate  => Unknown
+PASS gate None => Incompatible
+PASS gate 16 => Unknown
+PASS Mismatch
+PASS A required 2 returned 1 short 1
+PASS a required 0 returned 1 surplus 1
+PASS input order
+PASS MissingRatio
+PASS Complete
+PASS InvalidInput
+PASS InvalidInput
+PASS InvalidInput
+PASS InvalidInput
+PASS InvalidInput
+PASS InvalidInput
+PASS Complete
+PASS Overflow
+PASS Overflow
+PASS Overflow
