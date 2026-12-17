@@ -8224,3 +8224,6 @@ Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 
 Prywatny cache z manifestów, 12 SHA zgodnych, CheckOnly i DetachDerived exit 0 z zarejestrowanej ścieżki D. Brak derived i generated.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-095-134 --offline-index --output-root artifacts/tile-podlaskie-095-134-s25/private
+
+Offline build_region 108,21 s, 287 budynków, 0 braków NMT. Produkty binarne tylko pod artifacts/tile-podlaskie-095-134-s25/private.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' artifacts/tile-podlaskie-095-134-s25/audit.py
