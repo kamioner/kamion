@@ -1,0 +1,42 @@
+{
+  "provenance": "authored_override (ADR 0689), roads.graph.json, parametry kamer i kadry WORKING_VALUE",
+  "schema": "truck-sim-pl/junction-checks/1",
+  "junctions": [
+    {
+      "id": "dk8_n",
+      "center_2180": [
+        761641.563,
+        666823.977
+      ],
+      "size_m": 180,
+      "note": "Szew N i wlot 226751923"
+    },
+    {
+      "id": "dk8_e",
+      "center_2180": [
+        762635.0,
+        665917.818
+      ],
+      "size_m": 180,
+      "note": "Szew E do 093-134"
+    },
+    {
+      "id": "local_n",
+      "center_2180": [
+        761258.746,
+        666738.968
+      ],
+      "size_m": 180,
+      "note": "Skrzyżowanie z drogą do szwu W"
+    },
+    {
+      "id": "access_s",
+      "center_2180": [
+        762431.613,
+        664851.789
+      ],
+      "size_m": 180,
+      "note": "Dojazd 269895746 przy szwie S"
+    }
+  ]
+}

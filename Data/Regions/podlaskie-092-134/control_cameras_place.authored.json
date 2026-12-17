@@ -1,0 +1,54 @@
+{
+  "provenance": "authored_override (ADR 0689), roads.graph.json, parametry kamer i kadry WORKING_VALUE",
+  "schema": "truck-sim-pl/place-cameras/1",
+  "cameras": [
+    {
+      "id": "dk8_n",
+      "pos_en": [
+        -42.514,
+        1005.944
+      ],
+      "heading_deg": 296.83,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK8, kontrola oznakowania i ciągłości jezdni"
+    },
+    {
+      "id": "dk8_j",
+      "pos_en": [
+        -29.129,
+        999.173
+      ],
+      "heading_deg": 116.83,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK8, kontrola oznakowania i ciągłości jezdni"
+    },
+    {
+      "id": "dk8_j_rev",
+      "pos_en": [
+        95.036,
+        934.545
+      ],
+      "heading_deg": 300.08,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK8, kontrola oznakowania i ciągłości jezdni"
+    },
+    {
+      "id": "dk8_e",
+      "pos_en": [
+        980.913,
+        104.573
+      ],
+      "heading_deg": 134.16,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK8, kontrola oznakowania i ciągłości jezdni"
+    }
+  ]
+}
