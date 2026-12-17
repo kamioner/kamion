@@ -8305,3 +8305,5 @@ Karta 460 obecna. CheckOnly exit 1, brak cache z cache-path.txt. derived nadal w
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 Cztery zestawy GIS 77 passed, 130,64 s, exit 0. SHA PBF zgodny. Log w artifacts/tile-podlaskie-062-100-s25/tests.log.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'artifacts/tile-podlaskie-062-100-s25/osm.py'
+ADR 0846 • szwy OSM, 4 łącznice, wyjątek 616105611. Cache nadal niedostępny.
+Dalej po przywróceniu cache: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-062-100 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
