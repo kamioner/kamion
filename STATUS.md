@@ -8294,3 +8294,4 @@ ADR 0787 — 77 testów OK, BDOT 226 centroidów, 232 obrysy. Brak cache prep5. 
 433. OSM SHA OK, DW648 W-E zgodna ze stykiem 067. Dalej pwsh scripts/stage-podlasie.ps1 -Region podlaskie-066-110 -CacheRoot artifacts/tile-podlaskie-066-110-s25/cache -CheckOnly
 433. Staging prywatny D, 12 SHA OK. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-066-110 --offline-index
 433. Region 32/29, 18 budynków, Z 139.11. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-066-110-s25
+433. ADR 0819, inspekcja orto, 75 passed 2 skipped. Dalej po slocie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-066-110 --check-route
