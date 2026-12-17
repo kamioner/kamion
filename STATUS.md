@@ -8284,3 +8284,4 @@ tile-podlaskie-087-079-s25 WIP 2 — OSM DK66 973,54 m W–S, dwa włączenia. D
 tile-podlaskie-087-079-s25 WIP 3 — 77 testów OK, 4 SHA NMT zgodne. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-087-079 -CacheRoot artifacts/tile-podlaskie-087-079-s25/cache -CheckOnly
 tile-podlaskie-087-079-s25 WIP 4 — staging 12/12 z prywatnej kopii, CheckOnly i DetachDerived 0. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-087-079 --offline-index
 tile-podlaskie-087-079-s25 WIP 5 — build_region 0, graf 10/8, kotwica 140,36. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-087-079-s25
+tile-podlaskie-087-079-s25 WIP 6 — DK66, dwie kamery, check-route w obie strony. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-087-079 --context --refresh-restrictions (slot heavy)
