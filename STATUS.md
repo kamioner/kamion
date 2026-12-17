@@ -8286,3 +8286,4 @@ B-3509 | GIS 77/77 PASS, kopie SHA256 zgodne, artifacts/codex-g59-b3509-s25/WYNI
 tile-podlaskie-073-100-s25 | 398 ADR 0784, brak cache prep5 (check.log exit 1). Odtworzenie prywatne z indeksu. Dalej pwsh scripts/stage-podlasie.ps1 -Region podlaskie-073-100 -CacheRoot artifacts/tile-podlaskie-073-100-s25/cache -CheckOnly
 tile-podlaskie-073-100-s25 | 12 SHA OK, prywatny staging. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-073-100
 tile-podlaskie-073-100-s25 | ingest exit 1 zgodnie z ingest.py L56, indeks offline. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-073-100 --offline-index
+tile-podlaskie-073-100-s25 | build_region offline OK. Dalej Get-Content Data/Regions/podlaskie-073-100/roads.graph.json
