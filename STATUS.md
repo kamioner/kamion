@@ -8186,3 +8186,5 @@ Lider po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps1 -Platform Edit
 Baza cbbb5bf732 kończy coverage na 260. CheckOnly exit 1. derived wskazuje poza worktree, staging wstrzymany do integracji prep5.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 ADR 0647 — cztery zestawy GIS na bazie: 77 passed, 81,11 s. Następnie: Select-String 'podlaskie-071-087' Data/Plans/podlasie-s25/coverage.csv
+ADR 0647 — SHA i rozmiary 9/9 zgodne z 182c8836bd. DK63 S–N 2049,7565 m, maxaxleload=10. Brak coverage 261, oczekuje integracji lidera.
+Po integracji: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-087 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
