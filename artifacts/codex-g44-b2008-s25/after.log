@@ -6,3 +6,5 @@ Pallets ABC [7,9,7] base=Compatible expected=Majority/7 actual=Majority/7
 Pallets ABC [7,9,9] base=Compatible expected=Majority/9 actual=Majority/9
 Pallets ABC [7,9,8] base=Compatible expected=Disputed/ actual=Disputed/
 Pallets AA [7,7] base=Compatible expected=DuplicateController/ actual=DuplicateController/
+PASS ordinal, unchanged input order, 0, Int64.MaxValue, repeated third, single, gate
+PASS empty, missing ID, negative, above limit, null, repeated item, fourth vote

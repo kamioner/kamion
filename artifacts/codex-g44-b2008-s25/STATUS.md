@@ -2,3 +2,5 @@
 Następnie po dodaniu modelu i asercji uruchom dotnet run --project artifacts/codex-g44-b2008-s25/proba
 2. ReceiptRecountVote i kopie obu źródeł w obj. Wszystkie 8 przypadków zgodne z oczekiwaniami.
 Następnie dodaj NUnit i sprawdź granice przez dotnet run --project artifacts/codex-g44-b2008-s25/proba
+3. Próba granic i błędów PASS. B2008Tests zapisane, Unity UNVERIFIED.
+Następnie sprawdź git diff --check b887c95397 i testy GIS przez wgpy.cmd.
