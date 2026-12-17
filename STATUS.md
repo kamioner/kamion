@@ -8255,3 +8255,5 @@ tile-podlaskie-089-139-s25 — DK8 W-S 856,563 m, check-route 2 kierunki OK, kam
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-089-139-s25
 tile-podlaskie-089-139-s25 — world 572 s, eksport 429 punktów, 3 próbki bez powierzchni
 Następny krok: Get-Content ../../../artifacts/tile-podlaskie-089-139-s25/route_obstacles.json
+tile-podlaskie-089-139-s25 — QA GIS i ADR, odbiór szwów oraz Win64 oczekuje
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-089-139,podlaskie-089-138 --json ../../../artifacts/tile-podlaskie-089-139-s25/south.json --md ../../../artifacts/tile-podlaskie-089-139-s25/south.md
