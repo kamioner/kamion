@@ -2,3 +2,5 @@
 Następnie po dodaniu ReceiptExpiryMargin uruchomić dotnet run --project artifacts/codex-g44-b2005-s25/proba
 2. ReceiptExpiryMargin i kopie .NET, PASS 20 WORKING_VALUE, po.log.
 Następnie po dopisaniu NUnit sprawdzić git diff --cached --check
+3. NUnit 21 przypadków przygotowanych, GUID unikalne, GIS 77 passed, raport gotowy. Unity UNVERIFIED.
+Lider przy odbiorze fali po zajęciu slotu heavy — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
