@@ -82,3 +82,5 @@ Brak D:/kamion-backup
 - C codex-g43-b1908-s25 5778051829
 - C codex-g43-b1907-s25 5778059958
 - C codex-g43-b1906-s25 5778037469
+## Rejestr i cache
+Po kontroli wykonano git worktree prune. Nie usuwano gałęzi. uv cache prune nie znalazł zbędnych wpisów. Skan artifacts poza wyłączeniami nie wykazał cli-try*.log powyżej 50 MB. Nie tworzono ZIP.
