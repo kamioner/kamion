@@ -8157,3 +8157,5 @@ D102–107 i CargoFit sprawdzone. RailPair wybiera kierunkową parę, sumuje w l
 Następny krok: dotnet new console -o artifacts/codex-g48-b2401-s25/proba --no-restore
 B-2401 · Próba .NET 11/11, dodano 11 testów EditMode (Unity UNVERIFIED).
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-2401 · GIS 77/77. Raport i logi w artifacts/codex-g48-b2401-s25. Lider uruchamia B2401Tests zbiorczo (D107).
+Ponowienie offline: dotnet run --project artifacts/codex-g48-b2401-s25/proba
