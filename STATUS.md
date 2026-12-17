@@ -8331,3 +8331,4 @@ tile-podlaskie-062-098-s25 | Karta 462, pin 2025. CheckOnly exit 1, brak cache p
 0848 | 77 passed w 144,71 s. Następnie Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf i rekonstrukcja prywatnego cache z manifestów.
 0848 | WFS i prywatny cache artifacts/tile-podlaskie-062-098-s25/cache, 8 SHA OK, staging 0 w git rev-parse --show-toplevel. Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-062-098 --offline-index
 0848 | build_region offline OK, 72 węzły, 73 krawędzie, 381 budynków, 0 braków NMT. Następnie Get-Content Data/Regions/podlaskie-062-098/roads.graph.json | ConvertFrom-Json
+0848 | --check-route 0, 9 węzłów S→N. Następnie pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-062-098-s25 przed build_world --context --refresh-restrictions
