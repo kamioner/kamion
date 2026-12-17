@@ -14,7 +14,7 @@ namespace Game.Tests.EditMode
         readonly Dictionary<string, long> fees = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase)
             { ["p"] = 200, ["r"] = 250 };
 
-        
+
         public void DeclarationGatesPricing()
         {
             foreach (var (feature, expected) in new (F?, V)[] {
@@ -25,7 +25,7 @@ namespace Game.Tests.EditMode
             }
         }
 
-        
+
         public void PricesDistinctDamagePerCrate()
         {
             var crates = new[] {
@@ -41,7 +41,7 @@ namespace Game.Tests.EditMode
             Assert.IsTrue(crates[0].Id == "C" && crates[2].Codes.Count == 2);
         }
 
-        
+
         public void UnknownAfterCapAndOrdinalOrdering()
         {
             var result = CrateDamageCredit.Calculate(F.Pallets | F.LooseBulk, new[] {
@@ -53,7 +53,7 @@ namespace Game.Tests.EditMode
             Assert.IsTrue(result.DeductedGr == 0 && result.RefundGr == 5);
         }
 
-        
+
         public void RejectsInvalidInput()
         {
             var item = new Crate("A", 1, new[]{"p"});
@@ -65,7 +65,7 @@ namespace Game.Tests.EditMode
                 new Dictionary<string,long>{{"p",-1}}));
         }
 
-        
+
         public void CapsBeforeSummingAndChecksBothTotals()
         {
             var large = new Dictionary<string,long>{{"p",long.MaxValue},{"r",long.MaxValue}};
