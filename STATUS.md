@@ -8273,3 +8273,5 @@ DK16 W–N i N–W po 5 węzłów, check-route exit 0. Tylko QA, OSM hgv=deliver
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-098-142-s25
 build_world 879,70 s, eksport 1208 punktów, oba exit 0. KRTG odłożony do dowodów, generated prywatne.
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-098-142 --out artifacts/tile-podlaskie-098-142-s25/route_obstacles.json
+QA GIS i obstacles exit 0. 64+64 chunki. Testy 75 OK, 2 pominięte. Styki W/N potwierdzone w PBF. Prywatne raporty generated przeniesione do dowodów.
+Następnie: Get-Content artifacts/tile-podlaskie-098-142-s25/seams.log
