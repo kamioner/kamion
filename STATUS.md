@@ -8169,3 +8169,5 @@ Lider po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget W
 
 B-2707 — GrainAuger liczy czas i niedobór po sprawdzeniu CargoFit, scala postoje w kolejności startu.
 Następnie po dodaniu prób: dotnet run --project artifacts/codex-g51-b2707-s25/proba
+B-2707 — 17/17 prób .NET, dodano równoważne testy NUnit do odbioru D107.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
