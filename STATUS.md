@@ -8214,3 +8214,7 @@ Następny krok: Get-Content Data/Regions/podlaskie-106-072/roads.graph.json
 tile-podlaskie-106-072-s25
 DK66 E–N i N–E, limit osi 8 t, trzy kamery QA.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-106-072-s25
+ 
+tile-podlaskie-106-072-s25
+Świat wygenerowany, eksport przerwany kodem -1073740022.
+Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' scripts/export-route.py --region podlaskie-106-072
