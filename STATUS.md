@@ -8288,3 +8288,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 ## tile-podlaskie-084-081-s25 — Offline region 140 budynków, 16 węzłów i 14 krawędzi
 Dalej: Get-Content Data/Regions/podlaskie-084-081/roads.graph.json
+
+## tile-podlaskie-084-081-s25 — DK66 W-S i S-W, punkty QA
+Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-084-081 --context --refresh-restrictions
