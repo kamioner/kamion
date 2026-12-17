@@ -8268,3 +8268,4 @@ Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 0744 | WFS 8/8, staging prywatny 12/12 SHA OK, derived i generated lokalne. Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-096-139 --offline-index
 0744 | build_region rc=0, Z 134,45 m, 10 węzłów, 6 krawędzi, 12 obrysów. Następnie: Get-Content Data/Regions/podlaskie-096-139/roads.graph.json
 0744 | DK16 S–N, 7 styków i dojazd. Następnie po zajęciu heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-096-139 --check-route
+0744 | DK16 check-route rc=0, lecz hgv=delivery i maxaxleload=8. QA na DW672. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-139-s25
