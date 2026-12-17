@@ -8245,3 +8245,4 @@ Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-
 
 tile-podlaskie-063-105-s25 | ADR 0712, karta 326 obecna. CheckOnly exit 1, brak cache prep5. OSM SHA zgodny. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
 tile-podlaskie-063-105-s25 | 77 passed w 85,74 s (baza). Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-063-105 -CacheRoot artifacts/tile-podlaskie-063-105-s25/cache -CheckOnly
+tile-podlaskie-063-105-s25 | 12/12 SHA, prywatny cache z manifestów, CheckOnly i DetachDerived exit 0. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-063-105 --offline-index
