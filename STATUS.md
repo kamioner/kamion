@@ -8330,3 +8330,6 @@ Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/art
 
 tile-podlaskie-062-094-s25 — rejestr 467 / ADR 0853 obecny. CheckOnly exit 1, brak cache prep5, derived nadal junction. Bez zapisu do cache.
 Następny krok: Get-Content artifacts/tile-podlaskie-062-094-s25/files.log
+
+tile-podlaskie-062-094-s25 — 12 SHA zgodnych, staging prywatny z odtworzonego cache WFS
+Następny krok: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-062-094
