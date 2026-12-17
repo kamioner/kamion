@@ -8224,3 +8224,6 @@ Następnie: Get-FileHash Data/raw/osm/podlaskie*.pbf
 
 tile-podlaskie-096-133-s25 — cache prywatny z manifestów, 12/12 SHA. CheckOnly i DetachDerived exit 0 w fizycznym worktree D:, katalogi lokalne.
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-096-133 --offline-index
+
+tile-podlaskie-096-133-s25 — build_region offline 83,50 s, 2 węzły, 1 krawędź DK8, 0 budynków.
+Następnie: Get-Content Data/Regions/podlaskie-096-133/roads.graph.json
