@@ -8345,3 +8345,6 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-pod
 
 tile-podlaskie-062-094-s25 — check-route exit 0, cztery węzły
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-062-094-s25
+
+tile-podlaskie-062-094-s25 — build_world 567,37 s, eksport 2771 m, 4 ostrzeżenia poza trasą
+Następny krok: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-062-094
