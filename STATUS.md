@@ -8249,3 +8249,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m p
 
 tile-podlaskie-067-109-s25 — pytest exit 0, 77 passed w 107,90 s (przed generacją).
 Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+
+tile-podlaskie-067-109-s25 — ADR 0708, S61 4214,628 m, zgodne XY północy. Raport artifacts/tile-podlaskie-067-109-s25/WYNIKI.md. Brak cache.
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-067-109 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
