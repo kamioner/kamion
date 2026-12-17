@@ -8323,3 +8323,5 @@ Następny krok lidera: Get-Content artifacts/codex-g55-b3112-s25/WYNIKI.md -Enco
 ## B-3809 · codex-g62-b3809-s25
 Przeczytano zasady, D102–107, S57 i CargoFit. Baza b5faa8e109, SDK 10.0.404. ID oznacza źródło zdarzenia, może się powtarzać.
 Następny krok po napisaniu modelu: `git diff --cached --check`
+Model gotowy. Wolne kg sprawdzane przed dodawaniem, niedobór w Int64, ślad po każdym zdarzeniu.
+Następnie: `dotnet new console --no-restore -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g62-b3809-s25\proba`
