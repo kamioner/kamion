@@ -8269,3 +8269,5 @@ tile-podlaskie-099-144-s25 — 77 testów OK w 115,30 s. Dalej & 'C:/Users/matma
 tile-podlaskie-099-144-s25 — ADR 0752, DK16 S–E, hgv=delivery, decyzja kontekstowa oczekuje. Dalej pwsh scripts/stage-podlasie.ps1 -Region podlaskie-099-144 -CacheRoot 'C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
 
 B-3506 | Model gotowy. Dalej: dotnet new console --no-restore -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g59-b3506-s25\proba
+
+B-3506 | 11 przypadków NUnit. Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g59-b3506-s25\proba
