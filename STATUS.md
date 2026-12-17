@@ -8248,3 +8248,5 @@ tile-podlaskie-089-138-s25 Rejestr 337 potwierdzony. CheckOnly exit 1, brak ASC 
 tile-podlaskie-089-138-s25 Odtworzono prywatny cache z manifestów. CheckOnly 12/12. Dalej: cmd /c $wg tools/worldgen/ingest.py --help
 
 tile-podlaskie-089-138-s25 build_region offline exit 0. Dalej: Get-Content Data/Regions/podlaskie-089-138/roads.graph.json -First 30
+
+tile-podlaskie-089-138-s25 DK8 E-N i N-E po grafie, punkty QA i orto. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-089-138-s25
