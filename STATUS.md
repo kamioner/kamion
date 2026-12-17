@@ -8213,3 +8213,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 tile-podlaskie-107-070-s25 — GIS S delta XYZ 0, limit osi 8 t, pytest 75 OK 2 skip
 Następnie: Get-Content artifacts/tile-podlaskie-107-070-s25/audit.log
+
+tile-podlaskie-107-070-s25 — Filtr nacisku wyklucza oba kierunki, bez korekt
+Następnie: Get-Content artifacts/tile-podlaskie-107-070-s25/time.txt
