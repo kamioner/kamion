@@ -8348,3 +8348,6 @@ Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pa
 
 tile-podlaskie-104-150-s25 • coverage 499 OK, prep5 CheckOnly exit 1 (brak cache), derived nadal wspólny. Szukam kopii SHA w archiwum.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-104-150 -CacheRoot artifacts/tile-podlaskie-104-150-s25/cache -CheckOnly
+
+tile-podlaskie-104-150-s25 9 SHA OK, prywatny staging
+Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-104-150 --offline-index
