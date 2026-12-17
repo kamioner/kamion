@@ -8285,3 +8285,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-084-081 -CacheRoot arti
 
 ## tile-podlaskie-084-081-s25 — Prywatny staging z manifestów, 13 SHA zgodnych
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-084-081 --offline-index
+
+## tile-podlaskie-084-081-s25 — Offline region 140 budynków, 16 węzłów i 14 krawędzi
+Dalej: Get-Content Data/Regions/podlaskie-084-081/roads.graph.json
