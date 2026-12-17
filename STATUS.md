@@ -8290,3 +8290,5 @@ ADR 0787 — SHA OSM i 3 archiwów zgodne. DK64 W ↔ N przez most. Dalej: cmd /
 ADR 0787 — 77 testów OK, BDOT 226 centroidów, 232 obrysy. Brak cache prep5. Raport artifacts/tile-podlaskie-072-100-s25/WYNIKI.md. Dalej po przywróceniu cache: Set-Location E:\kamion-wt\tile-podlaskie-072-100-s25; pwsh scripts/stage-podlasie.ps1 -Region podlaskie-072-100 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
 
 tile-podlaskie-066-100-s25 — 428, ADR 0814. CheckOnly exit 1, brak cache prep5, derived junction pozostawiony bez zapisu. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-066-100-s25\osm.py
+
+tile-podlaskie-066-100-s25 — Staging prywatny 12/12 SHA OK, CheckOnly 0, DetachDerived 0 na ścieżce Git. Dalej cmd /c wgpy.cmd tools/worldgen/build_region.py --region podlaskie-066-100 --offline-index
