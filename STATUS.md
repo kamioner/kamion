@@ -8285,3 +8285,5 @@ codex-podlasie-produkty14-s25 — usunięto podlaskie-088-146 po SHA i merge-bas
 Dalej: git worktree list
 codex-podlasie-produkty14-s25 — 77 testów OK, druga lista po nowych scaleniach
 Dalej: uv run --no-project python artifacts/codex-podlasie-produkty14-s25/archive.py
+codex-podlasie-produkty14-s25 — 17 kopii na F zweryfikowanych z uzupełnieniem Nav i stage
+Dalej: git worktree list
