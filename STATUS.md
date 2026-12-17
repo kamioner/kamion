@@ -8342,3 +8342,6 @@ Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pa
 
 tile-podlaskie-060-090-s25 — Karta 479 obecna, ADR 0865 przydzielony, brak wskazanego cache prep5
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-060-090 -CacheRoot $cache -CheckOnly
+
+tile-podlaskie-060-090-s25 — CheckOnly i DetachDerived kod 1, zgodne SHA 4 z 9
+Dalej: Get-Content artifacts/tile-podlaskie-060-090-s25/input.csv
