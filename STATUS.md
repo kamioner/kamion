@@ -8225,3 +8225,6 @@ Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-
 
 podlaskie-067-093 — Korekta 76e56184c po błędzie kodowania — zapisano punkty i kamery
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-093-s25
+
+podlaskie-067-093 — check-route E-N 11 i N-E 9 węzłów
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-093-s25
