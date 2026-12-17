@@ -8150,3 +8150,5 @@ Model FerryHold obsługuje limit, kolejność ordinal, anulowanie i błędy zakr
 Dalej: `dotnet build artifacts/codex-g46-b2207-s25/proba -p:OutputType=Library`.
 .NET 10, C# 9, 14/14 prób PASS. Dodano 14 testów NUnit bez uruchamiania.
 Dalej: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+GIS 77/77 PASS. Raport i dowody w artifacts/codex-g46-b2207-s25. Unity UNVERIFIED.
+Lider po integracji fali: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
