@@ -8348,3 +8348,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 tile-podlaskie-085-137-s25 — build_region 94 s, 69 węzłów / 66 krawędzi / 117 budynków. Indeks offline zamiast ponownego ingest.
 Dalej: Get-Content Data/Regions/podlaskie-085-137/roads.graph.json
+
+tile-podlaskie-085-137-s25 — DK16 W–E 2187,41 m, check-route exit 0, 8 węzłów, kamery i kontrole.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-085-137-s25
