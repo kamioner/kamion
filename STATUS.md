@@ -8323,3 +8323,5 @@ Następny krok lidera: Get-Content artifacts/codex-g55-b3112-s25/WYNIKI.md -Enco
 ## B-3813 · Powrót z wytłokami
 Model porównuje kwoty po odjęciu objazdu i wymaga zgodności Pallets. Przed zmianą brak modelu i testów.
 Następny krok — dotnet new console -o artifacts/codex-g62-b3813-s25/proba --no-restore
+B-3813 · Dodano 22 przypadki NUnit EditMode i kopię źródeł do próby D107.
+Następny krok — dotnet run --project artifacts/codex-g62-b3813-s25/proba
