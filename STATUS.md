@@ -8290,3 +8290,6 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 399 · Odtworzono prywatny cache z manifestów WFS i przypiętych kopii. CheckOnly i DetachDerived exit 0, 12/12 SHA. Użyto fizycznej ścieżki tego samego worktree.
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-073-101 --offline-index
+
+399 · build_region offline OK, 23 węzły, 21 krawędzi, 231 budynków. DK64 W–S i kamery QA.
+Następnie po zajęciu heavy: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-073-101 --check-route
