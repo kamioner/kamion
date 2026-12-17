@@ -56,3 +56,14 @@ Rozmiary logiczne w GB z pominięciem punktów ponownej analizy.
 - 5.797987 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g54-b3003-s25
 - 5.797996 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g54-b3002-s25
 - 5.589906 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g40-b1614-s25
+
+## Usunięte z E oraz uzupełnienia C i D
+
+- 5.825987 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g56-b3205-s25
+- 5.826313 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g56-b3206-s25
+- 5.826312 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g56-b3208-s25
+- 5.826313 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g56-b3209-s25
+- 5.826319 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g56-b3211-s25
+- 5.826323 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g56-b3212-s25
+- 5.825856 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g56-b3213-s25
+- 5.825859 GB • C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g57-b3301-s25
