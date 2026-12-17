@@ -8268,3 +8268,6 @@ Dalej: Get-Content Data/SourceManifests/podlaskie-095-138.gugik-availability.jso
 
 podlaskie-095-138 — 77 testów GIS OK w 102,04 s. Prywatne odtworzenie cache z manifestów w toku.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-095-138 -CacheRoot artifacts/tile-podlaskie-095-138-s25/cache -CheckOnly
+
+podlaskie-095-138 — prywatny staging 12/12 SHA OK w fizycznej ścieżce D, CheckOnly i DetachDerived exit 0.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-095-138 --offline-index
