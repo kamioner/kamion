@@ -8274,3 +8274,6 @@ Następny krok: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 
 podlaskie-103-150 — odzyskano przypięte wejścia z GUGiK i OSM. Prywatne CheckOnly i DetachDerived OK (9 plików). Junction derived odpięty.
 Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/build_region.py --region podlaskie-103-150 --offline-index
+
+podlaskie-103-150 — build_region --offline-index exit 0, 58,60 s. 30 węzłów, 30 krawędzi i 127 obrysów. Produkty prywatne w artifacts/tile-podlaskie-103-150-s25/product.
+Następny krok: Get-Content Data/Regions/podlaskie-103-150/roads.graph.json -Raw | ConvertFrom-Json
