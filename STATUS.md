@@ -8268,3 +8268,4 @@ tile-podlaskie-101-145-s25 – karta 369, CheckOnly 1, brak cache prep5, OSM SHA
 tile-podlaskie-101-145-s25 – prywatny cache z WFS i manifestów, 12 SHA OK, staging 0. Dalej & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-101-145 --offline-index
 tile-podlaskie-101-145-s25 – build_region 91,25 s, 38/35/108. Dalej Get-Content Data/Regions/podlaskie-101-145/roads.graph.json -Raw | ConvertFrom-Json
 tile-podlaskie-101-145-s25 – S–E tylko dostawy wg OSM, kamery. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-101-145-s25
+tile-podlaskie-101-145-s25 – check-route S–E i E–S exit 0 po 3 węzły, brak zgody na tranzyt. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-101-145-s25
