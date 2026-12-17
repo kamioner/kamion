@@ -1,0 +1,13 @@
+WORKING_VALUE | declared | kg +/- kg | kg +/- kg | CargoFit | (Outcome, MinKg, MaxKg, GapKg)
+null | -1 +/- 0 | 0 +/- 0 | Unknown | (Unknown, , , )
+None | 0 +/- -1 | 0 +/- 0 | Incompatible | (Incompatible, , , )
+8 | 1 +/- 0 | 1 +/- 0 | Unknown | (Unknown, , , )
+LooseBulk | 100 +/- 2 | 105 +/- 3 | Compatible | (Overlap, 102, 102, )
+LooseBulk | 100 +/- 8 | 101 +/- 2 | Compatible | (Overlap, 99, 103, )
+LooseBulk | 100 +/- 2 | 106 +/- 3 | Compatible | (Reweigh, , , 1)
+Pallets, LooseBulk | 1 +/- 3 | 2 +/- 4 | Compatible | (Overlap, 0, 4, )
+LooseBulk | 0 +/- 0 | 0 +/- 0 | Compatible | (Overlap, 0, 0, )
+LooseBulk | 2147483647 +/- 2147483647 | 2147483647 +/- 1 | Compatible | (Overlap, 2147483646, 2147483648, )
+LooseBulk | -1 +/- 0 | 1 +/- 0 | Compatible | (InvalidInput, , , )
+LooseBulk | 1 +/- -1 | 1 +/- 0 | Compatible | (InvalidInput, , , )
+PASS
