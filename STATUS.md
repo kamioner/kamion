@@ -8269,3 +8269,5 @@ codex-podlasie-produkty14-s25 — usunięto podlaskie-061-108 po SHA i merge-bas
 Dalej: git worktree list
 codex-podlasie-produkty14-s25 — usunięto podlaskie-061-109 po SHA i merge-base
 Dalej: git worktree list
+codex-podlasie-produkty14-s25 — usunięto podlaskie-062-108 po SHA i merge-base
+Dalej: git worktree list
