@@ -8265,3 +8265,7 @@ Następny krok lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifa
 ## tile-podlaskie-094-138-s25 — Rejestr 355 potwierdzony, brak cache prep5, CheckOnly 1
 Następnie 
     pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-138 -CacheRoot artifacts/tile-podlaskie-094-138-s25/cache -CheckOnly
+
+## tile-podlaskie-094-138-s25 — Staging prywatny 12 SHA zgodnych
+Następnie 
+    cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-094-138
