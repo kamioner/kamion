@@ -8266,3 +8266,4 @@ tile-podlaskie-089-149-s25 – 77 testów OK, 137,49 s. Dalej: & 'C:\Users\matma
 tile-podlaskie-089-149-s25 – ADR 0740, pomiar OSM S–N i S–E. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-089-149 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
 
 podlaskie-098-143 ADR 0750 • karta 364, brak cache prep5, CheckOnly 1. Dalej sprawdzenie przypiętego BDOT • Get-Content Data/SourceManifests/gugik-bdot10k-2009.json
+podlaskie-098-143 • prywatne 15/15 SHA, odłączono derived. Dalej & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-098-143 --offline-index
