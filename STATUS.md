@@ -8234,3 +8234,7 @@ Następny krok — $rid='podlaskie-096-129'; Get-Content Data/Regions/podlaskie-
 ### tile-podlaskie-096-129-s25
 Trasa N–S i 4 punkty QA, GIS potwierdza 4 kierunki, orto 2024 pokazuje budowę ronda.
 Następny krok — $rid='podlaskie-096-129'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-129-s25
+
+### tile-podlaskie-096-129-s25
+Kontrola --check-route OK, 21 węzłów.
+Następny krok — $rid='podlaskie-096-129'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-096-129-s25
