@@ -8249,3 +8249,6 @@ Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 
 ### tile-podlaskie-063-106-s25 — WFS 4 NMT i 3 ORTO, staging 11/11 SHA, prywatne derived
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-063-106 --offline-index
+
+### tile-podlaskie-063-106-s25 — build_region offline OK, Z 143.91 m
+Następnie: Get-Content Data/Regions/podlaskie-063-106/terrain.json
