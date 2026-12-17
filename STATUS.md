@@ -8187,3 +8187,6 @@ Następnie przygotować próbę i wykonać `dotnet run --project artifacts/codex
 
 B-2904 — 12 prób .NET, 50 asercji PASS. Dodano 12 testów NUnit do odbioru D107.
 Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+B-2904 — budżety 77 PASS. Raport i dowody w artifacts/codex-g53-b2904-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zajęciu slotu przy odbiorze fali D107 wykonuje `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
