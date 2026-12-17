@@ -8292,3 +8292,5 @@ ADR 0787 — 77 testów OK, BDOT 226 centroidów, 232 obrysy. Brak cache prep5. 
 ## tile-podlaskie-107-067-s25
 Karta 427, ADR 0813, rejestr obecny. CheckOnly exit 1, brak cache prep5. Junctiony bez zmian.
 Następnie: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+WFS 8/8, prywatny cache z manifestów 12/12 SHA. Staging na D: po przeniesieniu worktree.
+Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-107-067 --offline-index
