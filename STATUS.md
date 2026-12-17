@@ -8155,3 +8155,6 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2115-s25/proba
 ## B-2315 · codex-g47-b2315-s25
 Sprawdzono S42, D102–107 i CargoFit zgodny z d3589a9100. SDK 10.0.404.
 Następny krok — New-Item game/Assets/_Project/Gameplay/PickupBalance.cs -ItemType File
+
+B-2315 — model sumuje wpisy według par i oddziela oba salda. Brak wyniku zachowuje puste sumy.
+Następny krok — Copy-Item game/Assets/_Project/Gameplay/PickupBalance.cs artifacts/codex-g47-b2315-s25/proba
