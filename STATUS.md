@@ -8202,3 +8202,7 @@ Następnie
 ## podlaskie-076-087 — ingest exit 1 accepted offline index
 Następnie 
     cmd /c $wg tools/worldgen/build_region.py --region podlaskie-076-087 --offline-index
+
+## podlaskie-076-087 — build_region offline OK NMT 2025
+Następnie 
+    cmd /c $wg tools/worldgen/wave_inputs.py --help
