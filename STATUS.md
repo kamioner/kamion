@@ -8145,3 +8145,5 @@ codex-odbior-g39-g41-s25 EditMode Win64 exit 0. Dowody artifacts/codex-odbior-g3
 Dalej pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 codex-odbior-g39-g41-s25 PlayMode Win64 exit 2. Dowody artifacts/codex-odbior-g39-g41-s25/PlayMode*.
 Dalej git status --short
+codex-odbior-g39-g41-s25 GIS 77 PASS. Po regeneracji EditMode 3140 PASS, PlayMode 694 PASS, B-008 UNVERIFIED.
+Dalej Get-Content artifacts/codex-odbior-g39-g41-s25/audit.tsv
