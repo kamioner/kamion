@@ -6,9 +6,9 @@
   </PropertyGroup>
   <ItemGroup>
     <SourceFile Include="../../../game/Assets/_Project/Gameplay/CargoFit.cs;../../../game/Assets/_Project/Gameplay/CrateReceiptReplay.cs" />
-    <Compile Include="$(IntermediateOutputPath)CargoFit.cs;$(IntermediateOutputPath)CrateReceiptReplay.cs" />
+    <Compile Include="obj/copied/CargoFit.cs;obj/copied/CrateReceiptReplay.cs" />
   </ItemGroup>
   <Target Name="CopySources" BeforeTargets="CoreCompile">
-    <Copy SourceFiles="@(SourceFile)" DestinationFolder="$(IntermediateOutputPath)" />
+    <Copy SourceFiles="@(SourceFile)" DestinationFolder="obj/copied/" />
   </Target>
 </Project>
