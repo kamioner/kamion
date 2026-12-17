@@ -8212,3 +8212,5 @@ tile-podlaskie-067-094-s25 — 77 testów OK w 115,19 s. Brak 8 rastrów lokalni
 Dalej: Get-Content Data/SourceManifests/podlaskie-067-094.gugik-availability.json
 tile-podlaskie-067-094-s25 — 15/15 SHA OK, prywatny staging na E, kopia z indeksów GUGiK i 7 plików lokalnych.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-067-094
+tile-podlaskie-067-094-s25 — build_region offline exit 0. 38 węzłów, 38 krawędzi, 98 budynków, Z 148,36 m.
+Dalej: Get-Content Data/Regions/podlaskie-067-094/roads.graph.json
