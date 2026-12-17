@@ -8244,3 +8244,4 @@ B-3203 | GIS 77/77, raport artifacts/codex-g56-b3203-s25/WYNIKI.md. Unity UNVERI
 Lider może powtórzyć próbę: dotnet run --project artifacts/codex-g56-b3203-s25/proba
 
 ADR 0715 | podlaskie-062-107 | coverage 329 obecny, CheckOnly 1 (brak cache prep5), PBF zgodny SHA256. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+0715 | 77 passed (91,57 s). Dalej po odtworzeniu wejść: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-062-107 -CacheRoot .\artifacts\tile-podlaskie-062-107-s25\cache -CheckOnly
