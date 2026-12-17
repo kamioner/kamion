@@ -8169,3 +8169,5 @@ D107 Win64 po-clear exit 0, dowody artifacts/codex-odbior-g45-g47-s25/po-clear.l
 Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-odbior-g45-g47-s25/artifacts/codex-odbior-g45-g47-s25/po-overcast.log -Tail 10
 D107 Win64 po-overcast exit 0, dowody artifacts/codex-odbior-g45-g47-s25/po-overcast.log
 Następny krok: git status --short
+D107 Win64 PlayMode exit 2, dowody artifacts/codex-odbior-g45-g47-s25/PlayMode.log
+Następny krok: git status --short
