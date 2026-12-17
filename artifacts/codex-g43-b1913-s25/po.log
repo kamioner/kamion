@@ -1,0 +1,13 @@
+WORKING_VALUE gr: p=200 r=250
+C 800 X,p
+B 300 p,r
+A 500 p,p
+CargoFit null: Unknown, brak wyceny
+CargoFit None: Incompatible, brak wyceny
+CargoFit Pallets: Compatible, brak wyceny
+B1913 Unknown: potrącono=- zwrot=- wyjaśnić=
+B1913 Incompatible: potrącono=- zwrot=- wyjaśnić=
+B1913 Compatible: potrącono=500 zwrot=300 wyjaśnić=C
+(A, 200, 300)
+(B, 300, 0)
+PASS 5
