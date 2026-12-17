@@ -5,3 +5,6 @@ Dalej po dodaniu logiki i próby uruchom `dotnet run --project artifacts/codex-g
 ## Logika i próba .NET
 PASS, 1 karton, obie przyczyny po 1. Unknown i Incompatible bez danych.
 Dalej sprawdź wzór NUnit poleceniem `Get-Content game/Assets/_Project/Tests/EditMode/B1403Tests.cs -TotalCount 15`.
+## Odbiór
+Dodano B2006Tests i raport, GUID unikalne w Assets. Unity UNVERIFIED.
+Lider przy odbiorze fali po zajęciu slotu uruchamia `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
