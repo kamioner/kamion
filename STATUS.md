@@ -8357,3 +8357,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-08
 
 tile-podlaskie-086-137-s25 | 75 passed 2 skipped, 0 kolizji, 4 próbki bez nawierzchni, closures exit 1
 Dalej: Get-Content artifacts/tile-podlaskie-086-137-s25/closures.log
+
+tile-podlaskie-086-137-s25 | ADR 0859, 14 portali, 4 braki wyłącznie poza bbox, 124/130 krawędzi połączonych z DK16
+Dalej: Get-Content artifacts/tile-podlaskie-086-137-s25/audit.log
