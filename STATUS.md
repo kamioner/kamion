@@ -8166,3 +8166,7 @@ B-2506 — 14/14 prób .NET, równoważny NUnit przygotowany, Unity UNVERIFIED.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 B-2506 — pytest 77/77, raport i logi w artifacts/codex-g49-b2506-s25/WYNIKI.md.
 Lider po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+## B-2804 — codex-g52-b2804-s25
+Przeczytano zasady, D102–107 i CargoFit. BACKLOG-S47 niedostępny w worktree. SDK 10.0.404.
+Następnie: `dotnet new console -o artifacts/codex-g52-b2804-s25/proba --no-restore`
