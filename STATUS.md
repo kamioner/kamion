@@ -8146,3 +8146,5 @@ Następnie (lider): dotnet run --project artifacts/codex-g45-b2101-s25/proba
 ### codex-podlasie-produkty8-s25 — 17.12
 0 gałęzi i worktree kafli Podlasia. W 24 zakończonych zadaniach brak Library i Temp.
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Kontrola końcowa — 25 zakończonych zadań bez Library i Temp, 0 B usuniętych. 77 testów OK. Uzupełniono instrukcję odbioru.
+Następny krok lidera — git diff main...codex-podlasie-produkty8-s25 -- docs/produkty-podlasie-s25.md STATUS.md
