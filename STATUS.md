@@ -8285,3 +8285,6 @@ Następny krok: dotnet new console -o "C:/Users/matma/Documents/Claude/kamion/ar
 
 B-3615 · 7 metod EditMode, próba .NET PASS 104 asercje. Unity UNVERIFIED.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-3615 · Budżety 77/77, raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g60-b3615-s25/WYNIKI.md. Odbiór Unity po stronie lidera (D107).
+Następny krok dla lidera: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g60-b3615-s25/proba -c Release
