@@ -8303,3 +8303,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-069-117 -CacheRoot arti
 
 tile-podlaskie-069-117-s25 • 16 SHA zgodnych, CheckOnly i DetachDerived 0 z prywatnej kopii, izolacja potwierdzona
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-069-117 --offline-index
+
+tile-podlaskie-069-117-s25 • build_region offline 79 węzłów, 77 krawędzi i 79 budynków
+Dalej: Get-Content Data/Regions/podlaskie-069-117/roads.graph.json
