@@ -8273,3 +8273,5 @@ build_region offline=0, 80 s, 11 węzłów, 10 krawędzi, 25 budynków, NMT 121.
 Dalej: Get-Content Data/Regions/podlaskie-089-077/roads.graph.json
 Trasa N→E 6 węzłów, check=0. Dwa identyczne styki XYZ z 090-077. Cztery punkty QA.
 Dalej po Acquire heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-089-077 --context --refresh-restrictions
+build_world=0 (415 s), export=0 (591 pkt), slot zwolniony. Produkt Nav poza zakresem przeniesiony do dowodów.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-089-077
