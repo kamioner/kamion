@@ -8157,3 +8157,6 @@ Następnie sprawdź zakres poleceniem Get-Content docs/owner/BACKLOG-S44.md
 
 G49 · 15 kart, 60 różnych ścieżek bez kolizji z main i 690 kartami. Kompletne 32/54 poprzednich i 0/15 g48, bez zaliczenia Unity.
 Następnie sprawdź kolejkę poleceniem Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt -Tail 16
+
+G49 · zweryfikowano 16 task.md i wpisów kolejki, B-2501–2515 oraz triage50. Bez drugiego odbioru.
+Następnie sprawdź raport poleceniem Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-odbior-g45-g47-s25/WYNIKI.md -ErrorAction SilentlyContinue
