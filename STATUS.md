@@ -8196,3 +8196,4 @@ Następny krok lidera po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platf
 263 build_region OK 60/55, 257 budynków. Dalej: Get-Content Data/Regions/podlaskie-076-127/roads.graph.json
 263 PBF urwany na n1855114242, QA i końce DK65. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-076-127-s25
 263 check-route oba kierunki w route.log i reverse.log. Dalej w slocie: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-076-127 --context --refresh-restrictions
+263 world/export OK 912 pkt. Dalej: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-076-127,podlaskie-076-126 --json C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-076-127-s25/S.json --md C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-076-127-s25/S.md
