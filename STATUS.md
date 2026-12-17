@@ -8304,3 +8304,5 @@ tile-podlaskie-070-119-s25 — Prywatny staging 12 SHA OK, WFS i manifesty offli
 tile-podlaskie-070-119-s25 — build_region 97 węzłów 104 krawędzie 116 budynków. Następnie: Get-Content Data/Regions/podlaskie-070-119/roads.graph.json
 
 tile-podlaskie-070-119-s25 — S61 check-route S 9 i N 10 węzłów, kamery QA. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-070-119 --context --refresh-restrictions
+
+tile-podlaskie-070-119-s25 — Świat i eksport S61 N, KRTG w dowodach. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-070-119 --out C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-070-119-s25/route_obstacles.json
