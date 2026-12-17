@@ -1,0 +1,16 @@
+WORKING_VALUE mm: interior=2100 clearance=100 spacer=20 A=2000 B=1000+990
+CargoFit null: Unknown, no stack measurements
+CargoFit None: Incompatible, no stack measurements
+CargoFit Pallets: Compatible, no stack measurements
+PASS Unknown stacks=0
+PASS Incompatible stacks=0
+PASS Compatible stacks=2
+B height=2010 free=-10 tooHigh=True
+A height=2000 free=0 tooHigh=False
+PASS single
+PASS spacer
+PASS without spacer
+PASS unchanged
+PASS wide sum and ordinal IDs
+PASS gate first
+PASS 6 invalid inputs rejected
