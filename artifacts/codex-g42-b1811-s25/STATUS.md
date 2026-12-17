@@ -4,3 +4,5 @@ BulkRouteCap i 18 prób PASS. Pierwsze przekroczenie b o 1000 kg, maksimum 17000
 Dalej po napisaniu NUnit: git diff --cached --check
 Budżety GIS 77/77 PASS przez wgpy.cmd, log gis.log.
 Dalej: git status --short
+4 testy NUnit napisane, GUID unikalne w Assets. Raport WYNIKI.md. Unity UNVERIFIED.
+Dalej dla lidera przy odbiorze fali po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
