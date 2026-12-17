@@ -8269,3 +8269,5 @@ tile-podlaskie-099-144-s25 — 77 testów OK w 115,30 s. Dalej & 'C:/Users/matma
 tile-podlaskie-099-144-s25 — ADR 0752, DK16 S–E, hgv=delivery, decyzja kontekstowa oczekuje. Dalej pwsh scripts/stage-podlasie.ps1 -Region podlaskie-099-144 -CacheRoot 'C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
 B-3406 — sprawdzono D102–107, S53 i CargoFit na c7adb10cc0. Brak GritLoaderSlot.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g58-b3406-s25/proba/
+B-3406 — model z walidacją i scalaniem blokad, kopia z CargoFit skompilowana w .NET.
+Dalej: Get-Content artifacts/codex-g58-b3406-s25/build.log
