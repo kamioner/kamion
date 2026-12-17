@@ -8293,3 +8293,6 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 399 · build_region offline OK, 23 węzły, 21 krawędzi, 231 budynków. DK64 W–S i kamery QA.
 Następnie po zajęciu heavy: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-073-101 --check-route
+
+399 · --check-route exit 0, cztery węzły DK64.
+Następnie pod heavy: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-073-101 --context --refresh-restrictions
