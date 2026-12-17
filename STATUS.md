@@ -8323,3 +8323,5 @@ Następny krok lidera: Get-Content artifacts/codex-g55-b3112-s25/WYNIKI.md -Enco
 ## B-3808
 - Dodano OrchardPressIntake z bramką CargoFit, walidacją i kolejką według minuty oraz ID ordinal.
 - Następny krok po dodaniu testów: `dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g62-b3808-s25\proba --no-restore`.
+- Dodano 9 przypadków Game.Tests.EditMode.B3808Tests i kopię modelu z CargoFit do próby offline.
+- Następny krok po przygotowaniu asercji: `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g62-b3808-s25\proba`.
