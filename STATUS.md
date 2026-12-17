@@ -8231,3 +8231,6 @@ Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-
 
 podlaskie-067-093 — Świat zbudowany, trzy relacje OSM
 Następny krok — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' scripts/export-route.py --region podlaskie-067-093
+
+podlaskie-067-093 — Eksport 574 punkty, 1147 m
+Następny krok — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-067-093 --out artifacts/tile-podlaskie-067-093-s25/obstacles.json
