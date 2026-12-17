@@ -8291,3 +8291,4 @@ ADR 0787 — 77 testów OK, BDOT 226 centroidów, 232 obrysy. Brak cache prep5. 
 ADR 0804 — coverage 418 OK, prep5 CheckOnly exit 1, brak cache. Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 ADR 0804 — DK63 2381,992 m, szwy S i N, 3 włączenia, punkty QA. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-086 -CacheRoot artifacts/tile-podlaskie-071-086-s25/cache -CheckOnly
 ADR 0804 — staging prywatny D: 12/12 SHA OK, odpięto derived. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-071-086 --offline-index
+ADR 0804 — build_region 100 s, 22 węzły, 22 krawędzie, 155 budynków. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-071-086-s25
