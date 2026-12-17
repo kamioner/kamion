@@ -8294,3 +8294,6 @@ Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 
 432 / OSM 261108 SHA zgodne. S61 4208,69 m, trzy łączniki access=no. Końce S–N i 4 kadry QA z PBF, graf UNVERIFIED.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+432 / 77 testów PASS w 121,79 s. ADR 0818 i raport. Brak 11 plików, lider odtwarza cache. Odbiór GIS i Win64 oczekuje.
+Dalej po odtworzeniu: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-067-112 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
