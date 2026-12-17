@@ -8207,3 +8207,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 
 tile-podlaskie-064-096-s25 — Offline 40 węzłów, 33 krawędzie, 172 budynki, Z 128.33 m
 Dalej: Get-Content Data/Regions/podlaskie-064-096/roads.graph.json
+
+tile-podlaskie-064-096-s25 — 4 trasy OK, 9 kamer, eksport DK63 W-E
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-064-096 --context --refresh-restrictions (slot heavy)
