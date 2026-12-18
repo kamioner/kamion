@@ -8389,3 +8389,6 @@ Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd t
 
 tile-podlaskie-058-114-s25 — ADR 0871, 130 GLB zgodnych, 75 testów OK, 2 pominięte, szwy otwarte
 Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-058-114-s25/WYNIKI.md
+
+tile-podlaskie-058-114-s25 — Archiwum 340 plików SHA OK, 130 GLB świata oraz street_props, staging usunięty
+Następnie: Get-FileHash C:/Users/matma/Documents/Claude/kamion/artifacts/produkty-podlasie/podlaskie-058-114/manifest.json
