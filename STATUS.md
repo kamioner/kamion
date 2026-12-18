@@ -8480,3 +8480,5 @@ tile-podlaskie-074-100-s25 — ponowna kontrola 390, CheckOnly 1, brak katalogu 
 Dalej: Get-Content Data/SourceManifests/wave-offline-*-podlaskie-074-100.json
 tile-podlaskie-074-100-s25 — WFS 8/8, staging prywatny 12/12 SHA, oba kody 0
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-074-100 --offline-index
+tile-podlaskie-074-100-s25 — build_region offline 92,10 s, Z 113,73
+Dalej: Get-Content Data/Regions/podlaskie-074-100/roads.graph.json
