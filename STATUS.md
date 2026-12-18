@@ -8438,3 +8438,4 @@ Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/arti
 ## podlaskie-107-155 — 18.12.2026
 Karta 516, ADR 0902 wg blocked261-573.csv. -CheckOnly odrzucony, brak 2209001 próbek i 7620901 pikseli. Wspólny derived pozostawiony bez zapisu. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 77 testów zaliczonych (119,50 s). Karty6 potwierdza blokadę PRG/NMT/orto. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-107-155-s25/osm.py'
+OSM 632429673 blokuje HGV w obu kierunkach na S. WYNIKI.md w artifacts/tile-podlaskie-107-155-s25. Po decyzji PRG i pokryciu: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-107-155 -CheckOnly -CacheRoot <zatwierdzony_cache>
