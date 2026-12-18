@@ -8406,3 +8406,6 @@ Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\art
 
 B-4202 codex-g66-b4202-s25 · .NET 4028/4028, GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107.
 Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g66-b4202-s25\WYNIKI.md'
+
+B-4004 | Model NewsprintQuota, CargoFit, agregacja i dokładne reszty. Baza 80a037bf56 bez modelu.
+Następny krok: git diff --no-index -- /dev/null game/Assets/_Project/Tests/EditMode/B4004Tests.cs
