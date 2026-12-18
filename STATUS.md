@@ -8351,3 +8351,5 @@ tile-podlaskie-085-058-s25 — Staging prywatny 15/15 SHA, powiaty 2010 i 1426. 
 tile-podlaskie-085-058-s25 — build_region offline NMT 2025 z 139.62 m. Następnie `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-085-058 --check-route`
 
 tile-podlaskie-085-058-s25 — DK62 oba kierunki 14 węzłów i 5 kamer QA. Następnie `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-085-058 --context --refresh-restrictions`
+
+tile-podlaskie-085-058-s25 — Świat i eksport 1071 punktów. Następnie `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-085-058 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-085-058-s25/obs.json`
