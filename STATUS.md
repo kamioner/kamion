@@ -8558,3 +8558,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-5901 | Model 1 pomieszczenia, CargoFit, zapas 0–10 000 pb, 2 GUID.
 Dalej: Get-Content game/Assets/_Project/Gameplay/GlazeRoomDemand.cs
+
+B-5901 | 15 przypadków NUnit EditMode. Unity czeka na odbiór fali.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/GlazeRoomDemand.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B5901Tests.cs artifacts/codex-g83-b5901-s25/proba
