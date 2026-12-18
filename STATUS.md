@@ -8424,3 +8424,6 @@ Następny krok · New-Item game/Assets/_Project/Tests/EditMode/B4115Tests.cs -It
 
 B-4115 · Dodano 12 przypadków NUnit EditMode, w tym 3 werdykty CargoFit.
 Następny krok · dotnet run --project artifacts/codex-g65-b4115-s25/proba
+
+B-4115 · Kompilacja 0 błędów i ostrzeżeń, offline 28/28, GIS 77/77. Unity UNVERIFIED, D107 wymaga 12 przypadków Game.Tests.EditMode.B4115Tests w XML.
+Następny krok lidera · Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g65-b4115-s25/WYNIKI.md' -Encoding utf8
