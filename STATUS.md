@@ -8524,3 +8524,6 @@ Dalej: Select-String '^## B-' docs/owner/BACKLOG-S72.md
 
 Fala 77 · 15 kart i task.md, 60 rozłącznych ścieżek. Sprawdzono 1342 plików odniesienia.
 Dalej: Select-String 'codex-g77-' 'C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt'
+
+Fala 77 · 0 → 15 zleceń w kolejce, każde raz. Raport i dowody w artifacts/codex-game-triage77-s25/.
+Dalej: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage77-s25/WYNIKI.md' -Encoding utf8
