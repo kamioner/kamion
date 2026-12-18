@@ -8570,3 +8570,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-06
 
 tile-podlaskie-061-108-r2-s25 — Graf 20 węzłów, 19 krawędzi, 280 budynków
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-061-108-r2-s25
+
+tile-podlaskie-061-108-r2-s25 — check-route exit 0
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-061-108 --context --refresh-restrictions
