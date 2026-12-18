@@ -8440,3 +8440,6 @@ Dalej: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/co
 
 B-4610 — 7 przypadków NUnit EditMode.
 Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g70-b4610-s25/proba
+
+B-4610 — .NET 70/70, GIS 77/77, Unity UNVERIFIED (D107). Raport w artifacts/codex-g70-b4610-s25.
+Lider po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B4610Tests'
