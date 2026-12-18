@@ -8519,3 +8519,5 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 ## codex-game-triage80-s25
 Zarezerwowano B-5601–5615 dla S75. D107, wyłącznie dokumentacja.
 Dalej: git show main:game/Assets/_Project/Gameplay/CargoFit.cs
+S75 obejmuje 15 modeli obsługi trybun. CargoFit.Check potwierdzony na 3108ea6e2b.
+Dalej: Get-Content docs/owner/BACKLOG-S75.md
