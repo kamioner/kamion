@@ -1,0 +1,41 @@
+{
+  "provenance": "authored_override ADR 0752 | OSM 261108 + GUGiK 2024 | QA only, hgv=delivery, maxaxleload=8",
+  "junctions": [
+    {
+      "id": "south",
+      "center_2180": [
+        776844.911,
+        685311.0
+      ],
+      "size_m": 100,
+      "note": "DK16 / 099-143"
+    },
+    {
+      "id": "east",
+      "center_2180": [
+        776971.0,
+        685406.008
+      ],
+      "size_m": 100,
+      "note": "DK16 / 100-144"
+    },
+    {
+      "id": "drive",
+      "center_2180": [
+        776892.208,
+        685346.822
+      ],
+      "size_m": 100,
+      "note": "551168761 / DK16"
+    },
+    {
+      "id": "access",
+      "center_2180": [
+        776920.224,
+        685311.0
+      ],
+      "size_m": 100,
+      "note": "551168761 / 099-143"
+    }
+  ]
+}
