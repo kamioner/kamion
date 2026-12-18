@@ -8509,3 +8509,5 @@ Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform E
 
 B-5114 · FencingRescue.Select, kompletność jednego magazynu, termin, dystans i ID. Przed zmianą brak modelu i testów.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/{CargoFit,FencingRescue}.cs artifacts/codex-g75-b5114-s25/check/
+B-5114 · B5114Tests, 11 przypadków NUnit do odbioru D107. Kopie modelu i CargoFit przygotowane.
+Dalej: dotnet build artifacts/codex-g75-b5114-s25/check
