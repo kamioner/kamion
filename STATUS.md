@@ -8451,3 +8451,6 @@ Następnie: dotnet new console -o artifacts/codex-g71-b4702-s25/proba --no-resto
 
 B-4702 · Dodano 6 przypadków NUnit EditMode, oba nowe pliki .meta.
 Następnie: dotnet run --project artifacts/codex-g71-b4702-s25/proba -c Release
+
+B-4702 · Offline 35/35 + 5832/5832, GIS 77 passed. Unity UNVERIFIED, lider sprawdza 6 przypadków w XML fali 71.
+Następnie po odbiorze: Get-ChildItem artifacts -Recurse -Filter *.xml | Select-String 'Game.Tests.EditMode.B4702Tests'
