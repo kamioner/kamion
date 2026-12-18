@@ -8419,3 +8419,5 @@ ADR 0936 | check-route exit 0, cztery węzły na asfalcie, kamery i kontrole pla
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-061-111-s25
 ADR 0936 | world 1176 s, eksport 177 punktów, 1 uskok terenu
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-061-111,podlaskie-060-111 --json artifacts/w.json --md artifacts/w.md
+ADR 0936 | W i S exit 0, 64+64, Win64 oczekuje. Raport w artifacts/tile-podlaskie-061-111-s25.
+Następnie: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-061-111-s25/WYNIKI.md'
