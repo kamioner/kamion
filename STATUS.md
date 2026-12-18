@@ -8543,3 +8543,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/FoldCrateRejects.cs
 
 B-6311 · Dodano 5 przypadków NUnit i przygotowano odpowiednik offline.
 Następnie: dotnet run --project artifacts/codex-g87-b6311-s25/proba -c Release
+
+B-6311 · .NET 36/36, GIS 77/77, GUID unikalne. Raport artifacts/codex-g87-b6311-s25/WYNIKI.md.
+D107 · Unity UNVERIFIED. Lider zbiorczo: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
