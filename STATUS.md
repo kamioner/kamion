@@ -8569,3 +8569,4 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 [tile-podlaskie-089-153-r2-s25] QA GIS szew S 4 drogi bez FAIL. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 
 [tile-podlaskie-089-153-r2-s25] Budżety 75 OK 2 pominięte i szew E bez FAIL. Dalej: Get-Content artifacts/tile-podlaskie-089-153-r2-s25/locate.log
+[tile-podlaskie-089-153-r2-s25] ADR 0896 i artifacts/tile-podlaskie-089-153-r2-s25/WYNIKI.md. Odbiór playera oczekuje. Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy -Owner tile-podlaskie-089-153-r2-s25
