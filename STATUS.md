@@ -8569,3 +8569,5 @@ tile-podlaskie-088-136-r2-s25 92 wezly 84 krawedzie 191 budynkow. Dalej pwsh scr
 tile-podlaskie-088-136-r2-s25 check-route rc=0. Dalej C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-088-136 --context --refresh-restrictions
 
 tile-podlaskie-088-136-r2-s25 world rc=0. Dalej C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-088-136
+
+tile-podlaskie-088-136-r2-s25 export rc=0. Dalej C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-088-136,podlaskie-089-136
