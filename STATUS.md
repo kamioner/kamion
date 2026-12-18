@@ -8401,3 +8401,6 @@ Następnie: Get-Content artifacts/tile-podlaskie-114-078-s25/turn.log
 
 podlaskie-114-078-s25 — ADR 0951, E 7/7 delta Z 0, manewr i start W do odbioru
 Następnie: Get-Content artifacts/tile-podlaskie-114-078-s25/WYNIKI.md
+
+podlaskie-114-078-s25 — Raport i dowody GIS, oczekuje uzgodnienie Win64 i kontrola szwów
+Następnie: Get-Content 'C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-114-078-s25/WYNIKI.md'
