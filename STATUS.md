@@ -8564,3 +8564,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6508 • Model CinemaRamp, 4 wyniki, bramka CargoFit, walidacja. Brak BACKLOG-S84 w bazie fc8c2f65.
 Następnie: Get-Content game/Assets/_Project/Gameplay/CinemaRamp.cs (przygotowanie prób granicznych).
+
+B-6508 • 7 przypadków NUnit EditMode, oba GUID sprawdzone w Assets.
+Następnie: dotnet new console -o artifacts/codex-g89-b6508-s25/proba --no-restore
