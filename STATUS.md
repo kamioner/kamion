@@ -8482,3 +8482,5 @@ podlaskie-102-079 • build_region 76,87 s, 630 węzłów, 745 krawędzi, 3241 b
 podlaskie-102-079 • check-route N→E 43, E→N 42. Pod heavy w private: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/roads/build_world.py --region podlaskie-102-079 --context --refresh-restrictions
 
 podlaskie-102-079 • build_world 6243,27 s, eksport 1350 punktów. W/N 29/29 XY, trzy różnice szerokości. Następnie w private: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/qa/route_obstacles.py --help
+
+podlaskie-102-079 • odrzucono 2699,18 m przez Zamkową. Via n1870225139, 55/51 węzłów. Ponowić pod heavy w private: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/roads/build_world.py --region podlaskie-102-079 --context --refresh-restrictions
