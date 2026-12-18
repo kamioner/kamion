@@ -8389,3 +8389,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 
 tile-podlaskie-104-152-s25 — QA 75 passed, 2 skipped, W zero FAIL, jeden punkt no-surface
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-104-152-s25/obstacles.json'
+
+tile-podlaskie-104-152-s25 — Ograniczenie 7,5 t, plac bez poszerzenia, propozycja kontekstu ADR 0944
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-104-152-s25/audit.log'
