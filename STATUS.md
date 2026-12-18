@@ -8522,3 +8522,6 @@ Dalej: git diff --check -- game/Assets/_Project/Tests/EditMode/B5214Tests.cs
 
 B-5214 — przygotowano 23 przypadki NUnit i kopie do próby D107.
 Dalej: dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g76-b5214-s25/proba/proba.csproj -c Release
+
+B-5214 — .NET 23/23 (54 asercje), GIS 77/77. Raport artifacts/codex-g76-b5214-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej dla lidera przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
