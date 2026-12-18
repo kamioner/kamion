@@ -8558,3 +8558,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-5910 · Model porównuje 3 protokoły, waliduje zbiory po CargoFit. Baza 5084f5f bez modelu i testów.
 Dalej: Get-Content game/Assets/_Project/Gameplay/GlazeBreakageTrace.cs
+B-5910 · Przygotowano 11 przypadków NUnit EditMode. Unity UNVERIFIED.
+Dalej: dotnet --list-sdks
