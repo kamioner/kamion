@@ -8570,3 +8570,6 @@ Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifa
 
 401 r2 build_region offline OK, pin 2025, graf 934c820764d8ffbb
 Dalej: Get-Content Data/Regions/podlaskie-072-100/region.yaml
+
+401 r2 DK64 W do N, 5 kamer i 5 punktów
+Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/tile-podlaskie-072-100-r2-s25/empty.py tools/worldgen/roads/build_world.py --region podlaskie-072-100 --check-route (slot heavy)

@@ -1,0 +1,51 @@
+{
+  "schema": "truck-sim-pl/junction-checks/1",
+  "provenance": "authored_override ADR 0787, roads.graph.json, parametry QA WORKING_VALUE",
+  "junctions": [
+    {
+      "id": "dk64-w",
+      "center_2180": [
+        719632.11,
+        596614.29
+      ],
+      "size_m": 160,
+      "note": "DK64 szew W"
+    },
+    {
+      "id": "dk64-n",
+      "center_2180": [
+        720798.92,
+        597247
+      ],
+      "size_m": 160,
+      "note": "DK64 szew N"
+    },
+    {
+      "id": "dk64-1964b",
+      "center_2180": [
+        719919.33,
+        596844.53
+      ],
+      "size_m": 160,
+      "note": "Skrzyżowanie z 1964B"
+    },
+    {
+      "id": "wjazd",
+      "center_2180": [
+        720125.77,
+        596967.37
+      ],
+      "size_m": 160,
+      "note": "Wjazd 154430523"
+    },
+    {
+      "id": "lokalna",
+      "center_2180": [
+        720496.74,
+        595558.84
+      ],
+      "size_m": 160,
+      "note": "Dojazd do zabudowy 1964B"
+    }
+  ]
+}

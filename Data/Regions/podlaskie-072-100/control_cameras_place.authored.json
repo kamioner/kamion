@@ -1,0 +1,66 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0787, roads.graph.json, parametry QA WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dk64-w",
+      "pos_en": [
+        -1018.89,
+        391.29
+      ],
+      "heading_deg": 231,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK64 szew W"
+    },
+    {
+      "id": "dk64-n",
+      "pos_en": [
+        147.92,
+        1024
+      ],
+      "heading_deg": 68,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK64 szew N"
+    },
+    {
+      "id": "dk64-1964b",
+      "pos_en": [
+        -731.67,
+        621.53
+      ],
+      "heading_deg": 53,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Skrzyżowanie z 1964B"
+    },
+    {
+      "id": "wjazd",
+      "pos_en": [
+        -525.23,
+        744.37
+      ],
+      "heading_deg": 245,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Wjazd 154430523"
+    },
+    {
+      "id": "lokalna",
+      "pos_en": [
+        -154.26,
+        -664.16
+      ],
+      "heading_deg": 155,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Dojazd do zabudowy 1964B"
+    }
+  ]
+}
