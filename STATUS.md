@@ -8460,3 +8460,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/CandleConsign.cs # przypad
 
 B-4813: 6 przypadków NUnit, Unity UNVERIFIED wg D107.
 Następnie: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g72-b4813-s25\proba --no-restore
+
+B-4813: offline 34/34, GIS 77/77. Unity UNVERIFIED, lider sprawdza 6 przypadków po odbiorze fali.
+Następnie w katalogu wyników: Select-String -Path *.xml -Pattern "Game.Tests.EditMode.B4813Tests"
