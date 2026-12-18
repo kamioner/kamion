@@ -8317,3 +8317,7 @@ Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 ## podlaskie-063-095 ADR 0838
 Szew N 5/5, GIS OK, FAIL collider pod w961654696 na 230–238 m.
 Następny krok — Get-Content artifacts/tile-podlaskie-063-095-s25/route_obstacles.json
+
+## podlaskie-063-095 ADR 0838
+ADR 0838 i raport. Brama access=no, odbiór wstrzymany do naprawy skrajni.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-063-095 --out artifacts/tile-podlaskie-063-095-s25/retest.json
