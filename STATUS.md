@@ -8474,3 +8474,4 @@ Lider po odbiorze fali 73: Select-String -Path artifacts/tests/*.xml -Pattern 'G
 
 Karta 99 ADR 0484, wznowienie 18.12. Brak cache prep3, miejsce dostępne. Dalej po odtworzeniu wejść z manifestów: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-103-078 -DetachDerived -CacheRoot artifacts/cache99
 0484: staging prywatny 12/12 SHA. Dalej: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-103-078
+0484 build_region offline 210/241, 1132 budynki. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-103-078 --check-route
