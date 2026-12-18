@@ -8411,3 +8411,5 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-067-121-s25/obstacles.json
 Korekta kierunku eksportu W-E. Kontrole EW i WE powtórzone, próbka 0 poza W o 0,913 m.
 Dalej: git diff --stat d17d11918e HEAD
+ADR 0924, odbiór GIS warunkowy. Oczekuje decyzji o kontekście i imporcie.
+Dalej: git diff --stat d17d11918e HEAD
