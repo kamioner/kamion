@@ -8558,3 +8558,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 tile-podlaskie-069-118-r2-s25 Karta 443, prep6 CheckOnly 15 plików, exit 0.
 Dalej pwsh scripts/stage-podlasie.ps1 -Region podlaskie-069-118 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-069-118 -DetachDerived
+
+tile-podlaskie-069-118-r2-s25 Staging prywatny D, 15/15 SHA, exit 0. NMT 2025.
+Dalej & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-069-118 --offline-index
