@@ -8541,3 +8541,5 @@ B-6301 | Model rozlicza każdą parę filia/typ osobno, 2 pola wyniku, bramka Ca
 Dalej: Get-Content game/Assets/_Project/Gameplay/FoldCrateDemand.cs
 B-6301 | 7 przypadków NUnit EditMode, w tym oba przepełnienia i kolejność ordinal.
 Dalej: dotnet run --project artifacts/codex-g87-b6301-s25/proba -c Release
+B-6301 | .NET 41/41, GIS 77/77. Raport artifacts/codex-g87-b6301-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej (lider, odbiór fali w slocie heavy): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
