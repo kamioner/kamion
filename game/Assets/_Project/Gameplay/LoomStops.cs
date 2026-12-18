@@ -34,6 +34,31 @@ namespace Game.Gameplay
             }
         }
 
+        // Fenwick tree of earlier positions by stop rank, reset between rows.
+        private static bool PairCountFits(IReadOnlyList<Pallet[]> rows, Dictionary<string, int> order)
+        {
+            var tree = new int[order.Count];
+            long count = 0;
+            foreach (var row in rows)
+            {
+                for (int i = 0; i < row.Length; i++)
+                {
+                    int rank = order[row[i].StopId];
+                    int later = i;
+                    for (int k = rank; k >= 0; k = (k & (k + 1)) - 1)
+                        later -= tree[k];
+                    count += later;
+                    if (count > int.MaxValue) return false;
+                    for (int k = rank; k < tree.Length; k |= k + 1)
+                        tree[k]++;
+                }
+                foreach (var pallet in row)
+                    for (int k = order[pallet.StopId]; k < tree.Length; k |= k + 1)
+                        tree[k] = 0;
+            }
+            return true;
+        }
+
         // Rows start at the doors. A blocked plan requires moving cargo out of order.
         public static Result Check(CargoFit.Feature? declared, IReadOnlyList<string> stops,
             IReadOnlyList<Pallet[]> rows)
@@ -59,6 +84,10 @@ namespace Game.Gameplay
                         string.IsNullOrWhiteSpace(pallet.StopId) || !order.ContainsKey(pallet.StopId))
                         return invalid;
             }
+
+            // Avoid materializing billions of pairs before discovering a Count overflow.
+            if ((long)ids.Count * (ids.Count - 1) / 2 > int.MaxValue &&
+                !PairCountFits(rows, order)) return invalid;
 
             var pairs = new List<(string Blocker, string Blocked)>();
             foreach (var row in rows)
