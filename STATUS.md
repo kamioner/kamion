@@ -8521,3 +8521,6 @@ Dalej: dotnet new console -o artifacts/codex-g78-b5404-s25/proba --no-restore
 
 B-5404 · 8 przypadków NUnit EditMode do odbioru D107.
 Dalej: dotnet run --project artifacts/codex-g78-b5404-s25/proba
+
+B-5404 · .NET 43/43, budżety 77/77, raport artifacts/codex-g78-b5404-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej dla lidera po zajęciu slotu D107: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
