@@ -8465,3 +8465,6 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 
 B-4907 — model ParquetShelter, walidacja i wybór rampy na kopii opadów.
 Dalej: Get-Content game/Assets/_Project/Gameplay/ParquetShelter.cs
+
+B-4907 — 9 przypadków NUnit EditMode. Unity UNVERIFIED (D107).
+Dalej: dotnet run --project artifacts/codex-g73-b4907-s25/proba
