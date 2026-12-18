@@ -8536,3 +8536,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/GlassArtEdges.cs (przygotować 
 
 B-5511: 7 przypadków NUnit EditMode, bez uruchamiania Unity.
 Dalej: pwsh -File artifacts/codex-g79-b5511-s25/proba.ps1 (przygotować i wykonać próbę offline).
+
+B-5511: 1553 asercje offline PASS, GIS 77/77, raport artifacts/codex-g79-b5511-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji w slocie heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B5511Tests).
