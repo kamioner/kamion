@@ -8482,3 +8482,4 @@ tile-podlaskie-117-079-s25 — 8/8 XY W zgodnych z ways.csv 116-079. ADR 0957, b
 tile-podlaskie-088-146-s25 — CheckOnly 1, brak prep5 i 11 plików GUGiK. SHA OSM zgodne. Dalej: Get-Content Data/SourceManifests/podlaskie-088-146.gugik-availability.json
 tile-podlaskie-088-146-s25 — Prywatny staging 12/12 z SHA. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-088-146 --offline-index
 tile-podlaskie-088-146-s25 — build_region offline OK. Dalej: Get-Content Data/Regions/podlaskie-088-146/region.yaml
+tile-podlaskie-088-146-s25 — Trasa S61 14 węzłów, kamery i szwy. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-088-146-s25
