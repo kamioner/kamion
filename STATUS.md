@@ -8565,3 +8565,5 @@ tile-podlaskie-088-136-r2-s25 staging po sciezce Git rc=0. Dalej C:/Users/matma/
 tile-podlaskie-088-136-r2-s25 build_region offline rc=0. Dalej C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-088-136 --check-route
 
 tile-podlaskie-088-136-r2-s25 92 wezly 84 krawedzie 191 budynkow. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-088-136-r2-s25
+
+tile-podlaskie-088-136-r2-s25 check-route rc=0. Dalej C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-088-136 --context --refresh-restrictions
