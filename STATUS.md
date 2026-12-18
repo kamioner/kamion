@@ -8450,3 +8450,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/KayakShuttle.cs (przygotow
 
 B-4709 | Dodano 6 przypadków NUnit w Game.Tests.EditMode.B4709Tests.
 Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g71-b4709-s25/proba
+
+B-4709 | .NET 35/35 asercji, GIS 77/77, raport artifacts/codex-g71-b4709-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML, 6 przypadków).
