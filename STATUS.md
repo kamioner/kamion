@@ -8471,3 +8471,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/wo
 
 tile-podlaskie-067-108-s25 – Graf, teren i orto z zaakceptowanego indeksu offline
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-108-s25
+
+tile-podlaskie-067-108-s25 – Świat i trasa N, 1031 punktów, slot zwolniony
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-067-108
