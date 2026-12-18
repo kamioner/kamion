@@ -1,0 +1,181 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0149",
+   "look_at": [
+    892.067,
+    -494.611,
+    142.362
+   ],
+   "note": "driver eye 2.5 m, control route s = 149 m of 894 m (Wojska Polskiego)",
+   "pos": [
+    928.576,
+    -446.966,
+    143.759
+   ],
+   "route_s_m": 149.059,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0447",
+   "look_at": [
+    702.748,
+    -724.899,
+    141.814
+   ],
+   "note": "driver eye 2.5 m, control route s = 447 m of 894 m (unnamed)",
+   "pos": [
+    739.507,
+    -677.446,
+    143.221
+   ],
+   "route_s_m": 447.176,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0745",
+   "look_at": [
+    513.439,
+    -955.195,
+    141.709
+   ],
+   "note": "driver eye 2.5 m, control route s = 745 m of 894 m (unnamed)",
+   "pos": [
+    550.185,
+    -907.732,
+    143.079
+   ],
+   "route_s_m": 745.294,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "szew_e",
+   "look_at": [
+    1067.932,
+    -278.285,
+    138.859
+   ],
+   "note": "place camera: E",
+   "pos": [
+    1005.0,
+    -356.0,
+    144.1
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "szew_s",
+   "look_at": [
+    413.068,
+    -1077.715,
+    137.839
+   ],
+   "note": "place camera: S",
+   "pos": [
+    476.0,
+    -1000.0,
+    143.08
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "wjazdy",
+   "look_at": [
+    876.068,
+    -514.715,
+    138.619
+   ],
+   "note": "place camera: Droga gruntowa i service",
+   "pos": [
+    939.0,
+    -437.0,
+    143.86
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 290.756,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    0.0,
+    140.63
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -986.0,
+    0.0,
+    140.38
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    -332.441,
+    143.805
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    1000.026,
+    -361.924,
+    143.758
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    456.894,
+    -1023.0,
+    142.646
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    481.021,
+    -994.642,
+    142.69
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    -657.364,
+    1023.0,
+    144.289
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -622.986,
+    1007.808,
+    144.395
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-097-072",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
