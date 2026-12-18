@@ -8392,3 +8392,6 @@ Dalej: Get-Content artifacts/tile-podlaskie-058-113-s25/route_obstacles.json
 
 podlaskie-058-113 — ADR 0870, szew N bez FAIL, potwierdzona nawierzchnia sąsiada
 Dalej: Get-Content docs/adr/0870-podlaskie-058-113.md
+
+podlaskie-058-113 — Kopia F zweryfikowana SHA 313 plików 1261494092 B, junction gotowy, prywatny staging i derived usunięte
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\produkty-podlasie\podlaskie-058-113\manifest.json -First 12
