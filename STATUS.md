@@ -8567,3 +8567,6 @@ Dalej Get-Content Data/Regions/podlaskie-069-118/roads.graph.json
 
 tile-podlaskie-069-118-r2-s25 Trasa S61 S-E i trzy punkty QA.
 Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-069-118-r2-s25
+
+tile-podlaskie-069-118-r2-s25 check-route exit 0, pięć węzłów.
+Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-069-118-r2-s25
