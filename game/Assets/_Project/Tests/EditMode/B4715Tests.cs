@@ -92,7 +92,7 @@ namespace Game.Tests.EditMode
             var small = new Movement("small", "A", "K", 1, Kind.Issue, 2);
             var back = new Movement("back", "A", "K", 2, Kind.ReadyReturn, int.MaxValue);
             Assert.Throws<OverflowException>(() => Calculate(Pallets, 0, 3, new[] { A }, new[] { large, small }));
-            Assert.Throws<OverflowException>(() => Calculate(Pallets, 0, 3, new[] { A }, new[] { large, back }));
+            Assert.Throws<OverflowException>(() => Calculate(Pallets, 0, 3, new[] { A }, new[] { small, back, new Movement("extra", "A", "K", 2, Kind.ReadyReturn, 1) }));
         }
     }
 }

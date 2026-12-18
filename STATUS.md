@@ -8461,3 +8461,7 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/KayakNextDay.cs (próby gr
 ### codex-g71-b4715-s25 · testy
 6 przypadków Game.Tests.EditMode.B4715Tests. D107, bez Unity.
 Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g71-b4715-s25\proba
+
+### codex-g71-b4715-s25 · próba .NET
+Skorygowano dane próby przepełnienia szczytu (graniczne MaxValue jest dopuszczalne). Logi w artifacts/codex-g71-b4715-s25.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
