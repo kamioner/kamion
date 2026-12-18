@@ -8421,3 +8421,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4308 — model StageFreightSetup, walidacja grafu, termin i zapas w minutach.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/StageFreightSetup.cs
+
+B-4308 — 9 przypadków NUnit, czas etapu w węźle zamiast drugiego słownika.
+Następny krok: dotnet run --project artifacts/codex-g67-b4308-s25/proba

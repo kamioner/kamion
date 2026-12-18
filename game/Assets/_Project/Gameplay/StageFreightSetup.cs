@@ -38,6 +38,7 @@ namespace Game.Gameplay
         private sealed class Node
         {
             public readonly List<string> Successors = new List<string>();
+            public long Minutes;
             public int Remaining;
             public long EarliestStart;
         }
@@ -56,14 +57,12 @@ namespace Game.Gameplay
 
             var nodes = new Dictionary<string, Node>(StringComparer.Ordinal);
             var ready = new SortedSet<string>(StringComparer.Ordinal);
-            var definitions = new Dictionary<string, Stage>(StringComparer.Ordinal);
             foreach (var stage in stages)
             {
                 if (stage == null || string.IsNullOrWhiteSpace(stage.Id) || stage.Minutes < 0 ||
                     stage.Predecessors == null || nodes.ContainsKey(stage.Id))
                     return invalid;
-                nodes.Add(stage.Id, new Node { Remaining = stage.Predecessors.Count });
-                definitions.Add(stage.Id, stage);
+                nodes.Add(stage.Id, new Node { Minutes = stage.Minutes, Remaining = stage.Predecessors.Count });
                 if (stage.Predecessors.Count == 0) ready.Add(stage.Id);
             }
 
@@ -87,7 +86,7 @@ namespace Game.Gameplay
                 visited++;
                 var node = nodes[id];
                 long start = Math.Max(unloadMinutes, node.EarliestStart);
-                long minutes = definitions[id].Minutes;
+                long minutes = node.Minutes;
                 if (minutes > long.MaxValue - start) return invalid;
                 long end = start + minutes;
                 duration = Math.Max(duration, end);
