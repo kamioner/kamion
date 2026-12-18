@@ -8534,3 +8534,6 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 ## B-5307 codex-g77-b5307-s25
 Model LoomStack z CargoFit, walidacją i sumą w gramach.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/LoomStack.cs
+
+B-5307: 7 przypadków NUnit EditMode, oba GUID wygenerowane.
+Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g77-b5307-s25/proba --no-restore
