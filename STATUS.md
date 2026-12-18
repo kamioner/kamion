@@ -8431,3 +8431,7 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 ## codex-g69-b4510-s25 B-4510
 Model gotowy, trzy werdykty CargoFit, maksimum na sekcję. Następnie testy i próba offline.
 Następna komenda: dotnet new console --no-restore -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g69-b4510-s25/proba
+
+### B-4510 — testy
+Game.Tests.EditMode.B4510Tests, 11 przypadków. .NET 10 offline 31/31, Unity UNVERIFIED. Trwa GIS.
+Następna komenda: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g69-b4510-s25/gis.log -Tail 8
