@@ -8563,3 +8563,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 [tile-podlaskie-089-153-r2-s25] Graf i teren offline NMT 2025. Dalej: Get-Content Data/Regions/podlaskie-089-153/roads.graph.json -First 30
 
 [tile-podlaskie-089-153-r2-s25] Punkty QA i weryfikacja obu jezdni. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-089-153 --context --refresh-restrictions
+
+[tile-podlaskie-089-153-r2-s25] Świat i eksport S61 1118 m. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-089-153 --out artifacts/tile-podlaskie-089-153-r2-s25/route_obstacles.json

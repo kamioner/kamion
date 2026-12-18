@@ -1,0 +1,214 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0140",
+   "look_at": [
+    824.307,
+    -1006.275,
+    188.108
+   ],
+   "note": "driver eye 2.5 m, control route s = 140 m of 1118 m (Via Baltica)",
+   "pos": [
+    884.266,
+    -1003.104,
+    189.181
+   ],
+   "route_s_m": 139.724,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0419",
+   "look_at": [
+    544.898,
+    -1010.899,
+    188.932
+   ],
+   "note": "driver eye 2.5 m, control route s = 419 m of 1118 m (Via Baltica)",
+   "pos": [
+    604.849,
+    -1007.583,
+    190.014
+   ],
+   "route_s_m": 419.171,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0699",
+   "look_at": [
+    265.493,
+    -1015.737,
+    189.768
+   ],
+   "note": "driver eye 2.5 m, control route s = 699 m of 1118 m (Via Baltica)",
+   "pos": [
+    325.449,
+    -1012.539,
+    190.85
+   ],
+   "route_s_m": 698.619,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0978",
+   "look_at": [
+    -13.892,
+    -1021.517,
+    191.261
+   ],
+   "note": "driver eye 2.5 m, control route s = 978 m of 1118 m (Via Baltica)",
+   "pos": [
+    46.032,
+    -1017.755,
+    191.818
+   ],
+   "route_s_m": 978.067,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "s61_e",
+   "look_at": [
+    874.49,
+    -1018.03,
+    185.207
+   ],
+   "note": "place camera: Kontrola dojazdu do szwu",
+   "pos": [
+    774.505,
+    -1019.775,
+    188.699
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "s61_w",
+   "look_at": [
+    587.279,
+    -1010.113,
+    185.415
+   ],
+   "note": "place camera: Kontrola dojazdu do szwu",
+   "pos": [
+    687.264,
+    -1008.368,
+    188.907
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "local_s",
+   "look_at": [
+    -441.779,
+    -1092.565,
+    189.842
+   ],
+   "note": "place camera: Kontrola dojazdu do szwu",
+   "pos": [
+    -465.971,
+    -995.535,
+    193.334
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "s61_sw",
+   "look_at": [
+    6.411,
+    -1022.255,
+    189.434
+   ],
+   "note": "place camera: Kontrola dojazdu do szwu",
+   "pos": [
+    -93.574,
+    -1024.0,
+    192.926
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 337.968,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    542.422,
+    201.044
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -989.256,
+    557.463,
+    199.707
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    -1002.772,
+    188.477
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    986.008,
+    -1003.537,
+    188.576
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -93.574,
+    -1023.0,
+    193.646
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    -55.603,
+    -1022.569,
+    192.902
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    -591.221,
+    1023.0,
+    193.455
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -601.704,
+    987.49,
+    192.497
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-089-153",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
