@@ -92,3 +92,18 @@ if sys.argv[1:] == ['fetch']:
     dst.parent.mkdir(parents=True,exist_ok=True)
     os.link(src,dst)
 
+if sys.argv[1:] in (['fetch'],['audit']):
+ checked=set()
+ with (d/'sha.csv').open('w',newline='') as h:
+  out=csv.writer(h)
+  out.writerow(['id','path','bytes','sha256'])
+  for t,files in tiles.items():
+   for f in files:
+    p=b/t/f['local_path']
+    key=(p.stat().st_ino,f['sha256'],f['size_bytes'])
+    if key not in checked:
+     assert valid(p,f),p
+     checked.add(key)
+    out.writerow([t,f['local_path'],f['size_bytes'],f['sha256']])
+ print('SHA OK',len(checked))
+ (d/'cache-path.txt').write_text(str(b)+'\n')

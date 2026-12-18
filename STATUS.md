@@ -8538,3 +8538,5 @@ prep6 | Rejestr i indeksy SHA 36/36, 303 różne pliki, 16 kart w blocked*.csv.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-podlasie-prep6-s25/cache.py fetch
 prep6 | 76 plików na F przed wznowieniem transferu, poprawka limitu curl i odczyt archiwum prep2.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-podlasie-prep6-s25/cache.py fetch
+prep6 | F: 435 ścieżek, 303 pliki SHA OK, 11 224 406 111 B.
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-057-111 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-057-111 -CheckOnly
