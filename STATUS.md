@@ -8539,3 +8539,4 @@ B-5701 | 7 przypadków NUnit. Dalej: dotnet run --project C:\Users\matma\Documen
 B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-6403 | D102–D107 i S83 sprawdzone. Brak modelu i testów. Dalej: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
+B-6403 | ReamMass sumuje mikrogramy i zwraca podpisany margines. Dalej: git diff HEAD~1 --check
