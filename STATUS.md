@@ -8390,3 +8390,6 @@ Dalej: Get-Content Data/Regions/podlaskie-073-080/roads.graph.json
 
 tile-podlaskie-073-080-s25 — --check-route 0 w obu kierunkach, 4 węzły. Cztery punkty QA.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-073-080-s25
+
+tile-podlaskie-073-080-s25 — build_world 376,2 s i export 848 punktów, slot zwolniony.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-073-080 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-073-080-s25 --px 440
