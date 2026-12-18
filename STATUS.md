@@ -8421,3 +8421,5 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 tile-podlaskie-093-156-s25 — karta 519, ADR 0905, baza 16b6ca7604. CheckOnly exit 1, brak cache prep5, derived współdzielony. Wstrzymany staging.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -c "import osmium, pyproj, shapely"
+podlaskie-093-156 — WFS 8/8 godeł, SHA PBF i pierwszego ASC zgodne. Odtwarzanie prywatnych wejść.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' artifacts/tile-podlaskie-093-156-s25/asc.py
