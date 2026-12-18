@@ -8498,3 +8498,7 @@ Dalej po przywróceniu: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-08
 ## tile-podlaskie-094-067-s25 — ponowna kontrola 18.12
 coverage 425 OK, prep5 CheckOnly exit 1, derived współdzielony. Sprawdzam dostępność źródeł.
 Dalej: curl.exe -I https://opendata.geoportal.gov.pl/bdot10k/schemat2021/GPKG/20/2010_GPKG.zip
+
+## tile-podlaskie-094-067-s25
+Odtworzono prywatny cache z WFS i manifestów, staging 12/12 SHA OK
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-094-067 --offline-index
