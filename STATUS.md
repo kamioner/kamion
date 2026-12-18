@@ -8577,3 +8577,5 @@ tile-podlaskie-088-136-r2-s25 seam rc=1. Dalej C:/Users/matma/Documents/Claude/k
 tile-podlaskie-088-136-r2-s25 seams UTF8 rc=0. Dalej C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
 
 tile-podlaskie-088-136-r2-s25 pytest rc=0. Dalej Get-Content Data/Regions/podlaskie-088-136/generated/roads_qa.json
+
+tile-podlaskie-088-136-r2-s25 orto dk.png, kontrola GIS rc=0. Dalej Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-088-136-r2-s25/verify.log
