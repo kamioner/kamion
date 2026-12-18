@@ -8422,3 +8422,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 ## codex-game-triage68-s25
 Zarezerwowano B-4401–4415 i opisano 15 pozycji S63. CargoFit obecny na main 16b6ca7604.
 Następny krok po przygotowaniu kart: `Get-ChildItem artifacts/codex-game-triage68-s25/zadania | Measure-Object`
+
+G68 · Zlecono B-4401–4415, sprawdzono 15 task.md, 60 rozłącznych ścieżek i po jednym wpisie w kolejce. Raport w artifacts/codex-game-triage68-s25/WYNIKI.md.
+Następny krok lidera po wykonaniu kart: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g68-b44*-s25/cli.status`
