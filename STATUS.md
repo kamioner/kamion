@@ -8533,3 +8533,5 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 
 B-5309 | LoomDock: dwa kalendarze, walidacja i najwcześniejszy wspólny termin po CargoFit.
 Następnie: Get-Content game/Assets/_Project/Gameplay/LoomDock.cs
+B-5309 | 7 przypadków NUnit Game.Tests.B5309Tests, w tym granice long i kolejność CargoFit.
+Następnie: dotnet new console -o artifacts/codex-g77-b5309-s25/proba --no-restore
