@@ -8558,3 +8558,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 523 R2 · ADR 0909 · SHA 12/12, NMT braki 55 797 w rdzeniu, 348 na E. BLOCKED do decyzji lidera o PRG i NMT.
 Po zatwierdzeniu pokrycia: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-159 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-094-159 -CheckOnly
+
+523 R2 · regresja GIS 77/77, raport artifacts/tile-podlaskie-094-159-r2-s25/WYNIKI.md. Odbiór playera oczekuje.
+Dalej lider po uzupełnieniu NMT i kontroli PRG: Select-String -Path Data/Plans/podlasie-s25/coverage.csv -SimpleMatch podlaskie-094-159
