@@ -8437,3 +8437,5 @@ Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/arti
 
 tile-podlaskie-108-065-s25 — karta 446, 182c8836bd w HEAD. CheckOnly exit 1, brak cache prep5, derived nadal wspólny. Bez generacji.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+0832 — pytest 77 passed, 93,99 s, exit 0. PBF zgodny z SHA.
+Dalej: Get-Content Data/SourceManifests/podlaskie-108-065.gugik-availability.json
