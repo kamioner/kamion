@@ -8399,3 +8399,5 @@ G64 · 15 kart w kolejce, 60 rozłącznych ścieżek, GIS 77 passed. Dowody w ar
 Następny krok lidera: git diff main...codex-game-triage64-s25 -- docs/owner/BACKLOG-S59.md STATUS.md
 B-4208 · Model przelewania, dwie grupy zbiorników, masy long w gramach.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/ApiaryDecant.cs
+B-4208 · 6 przypadków NUnit EditMode. Unity UNVERIFIED (D107).
+Następny krok: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g66-b4208-s25\proba
