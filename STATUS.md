@@ -8420,3 +8420,4 @@ B-4001 · GIS 77/77. Unity UNVERIFIED do zbiorczego odbioru D107, w XML sprawdzi
 Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g64-b4001-s25\WYNIKI.md'
 
 tile-podlaskie-068-121-s25 • 536/0922, rejestr OK, CheckOnly=1 (brak cache prep5), SHA PBF OK. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
+tile-podlaskie-068-121-s25 • 15 SHA OK, prywatny staging. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-068-121 --offline-index
