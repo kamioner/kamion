@@ -8545,3 +8545,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytes
 
 tile-podlaskie-106-073-s25 — Budżety 75 passed, 2 skipped
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-106-073-s25/tests.log
+
+tile-podlaskie-106-073-s25 — Rzuty skrzyżowań i SHA 128 GLB OK, brak powiatu 2005 w tle
+Dalej: Get-Content Data/SourceManifests/gugik-bdot10k-2005.json
