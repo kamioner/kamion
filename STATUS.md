@@ -8465,3 +8465,6 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 
 B-4908: model ParquetLift, walidacja i minimalny podział. Baza 7a15536 bez modelu i testów.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/ParquetLift.cs artifacts/codex-g73-b4908-s25/proba/
+
+B-4908: 9 przypadków NUnit, kopie źródeł w proba.
+Następnie: dotnet run --project artifacts/codex-g73-b4908-s25/proba
