@@ -8303,3 +8303,5 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 Dalej: Get-Content Data/Regions/podlaskie-089-136/region.yaml
 0841 DK16 W-E i punkty QA na podstawie grafu
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-089-136-s25
+0841 Świat i eksport 1141 punktów, KRTG 1 SCC
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-089-136 --out 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-089-136-s25/obstacles.json'
