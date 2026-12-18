@@ -8353,3 +8353,4 @@ Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\ar
 0888 region 43/45, 135 budynków, DK16 NW/WN check 0, ograniczenia HGV. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-105-151-s25
 0888 świat i eksport 0, 567 m. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-105-151 --out 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-105-151-s25/obstacles.json'
 0888 QA 75 passed 2 skipped, przeszkody 0, decyzja kontekstowa oczekuje. Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-105-151-s25/WYNIKI.md'
+0888 archiwum rewizji 4145a5a1dd, 332 pliki zweryfikowane, usunięto prywatne kopie. Lider: Get-FileHash 'C:\Users\matma\Documents\Claude\kamion/artifacts/produkty-podlasie/podlaskie-105-151/manifest.json'
