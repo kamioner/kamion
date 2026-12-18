@@ -1,0 +1,90 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "cameras": [
+    {
+      "fov_deg": 60,
+      "id": "dk64-west",
+      "pos_en": [
+        -999.1,
+        511.88
+      ],
+      "pitch_deg": 0,
+      "heading_deg": 265,
+      "eye_m": 2.5,
+      "note": "DK64 / dk64-west, kontrola ciągłości i widoczności"
+    },
+    {
+      "fov_deg": 60,
+      "id": "dk64-local",
+      "pos_en": [
+        -912.63,
+        519.25
+      ],
+      "pitch_deg": 0,
+      "heading_deg": 85,
+      "eye_m": 2.5,
+      "note": "DK64 / dk64-local, kontrola ciągłości i widoczności"
+    },
+    {
+      "fov_deg": 60,
+      "id": "dk64-access",
+      "pos_en": [
+        -755.33,
+        532.59
+      ],
+      "pitch_deg": 0,
+      "heading_deg": 85,
+      "eye_m": 2.5,
+      "note": "DK64 / dk64-access, kontrola ciągłości i widoczności"
+    },
+    {
+      "fov_deg": 60,
+      "id": "dk64-track",
+      "pos_en": [
+        -533.75,
+        552.57
+      ],
+      "pitch_deg": 0,
+      "heading_deg": 85,
+      "eye_m": 2.5,
+      "note": "DK64 / dk64-track, kontrola ciągłości i widoczności"
+    },
+    {
+      "fov_deg": 60,
+      "id": "dk64-1917b",
+      "pos_en": [
+        -72.54,
+        606.69
+      ],
+      "pitch_deg": 0,
+      "heading_deg": 81,
+      "eye_m": 2.5,
+      "note": "DK64 / dk64-1917b, kontrola ciągłości i widoczności"
+    },
+    {
+      "fov_deg": 60,
+      "id": "dk64-farm",
+      "pos_en": [
+        878.09,
+        713.47
+      ],
+      "pitch_deg": 0,
+      "heading_deg": 274,
+      "eye_m": 2.5,
+      "note": "DK64 / dk64-farm, kontrola ciągłości i widoczności"
+    },
+    {
+      "fov_deg": 60,
+      "id": "dk64-east",
+      "pos_en": [
+        999.06,
+        704.51
+      ],
+      "pitch_deg": 0,
+      "heading_deg": 94,
+      "eye_m": 2.5,
+      "note": "DK64 / dk64-east, kontrola ciągłości i widoczności"
+    }
+  ],
+  "provenance": "authored_override ADR 0803, kamery WORKING_VALUE"
+}
