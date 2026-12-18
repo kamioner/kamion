@@ -8459,3 +8459,5 @@ Model Replay z historią i otwartymi kaucjami, 3 werdykty CargoFit. Baza 8b093e2
 Następny krok: dotnet new console -o artifacts/codex-g72-b4814-s25/proba --no-restore
 B-4814: 7 przypadków NUnit Game.Tests.EditMode.B4814Tests, kopie w proba.
 Następny krok: dotnet build artifacts/codex-g72-b4814-s25/proba
+B-4814: SDK 10.0.404 bez błędów i ostrzeżeń, 47/47 asercji offline, 77/77 GIS. Unity UNVERIFIED (D107).
+Następny krok lidera po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (po zajęciu slotu heavy), sprawdzić XML.
