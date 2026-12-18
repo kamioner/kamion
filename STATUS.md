@@ -8524,3 +8524,4 @@ Karta 305 • 77 testów OK w 129,45 s. Ponowny CheckOnly=1. Brak 12/12 wejść.
 Po udostępnieniu cache przez lidera wykonaj: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-134 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
 0691 WIP po wznowieniu • scalono main 3108ea6e2b, coverage 305 obecne.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-134 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
+0691 • prep5 CheckOnly=1, 4 zgodne SHA lokalnie, brak 8 rastrów. Po odtworzeniu z indeksu WFS: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-134 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-094-134-s25\artifacts\tile-podlaskie-094-134-s25\cache' -CheckOnly
