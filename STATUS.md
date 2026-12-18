@@ -8412,3 +8412,5 @@ Model z bramką CargoFit, deduplikacją miejsc i sumą long. Brak zmian D102.
 Następnie sprawdź kontrakt do testów poleceniem `Get-Content game/Assets/_Project/Gameplay/ApiaryBreakage.cs`.
 B4211Tests zawiera 11 przypadków. Kopie w katalogu proba.
 Następnie uruchom próbę offline przez dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g66-b4211-s25\proba
+Offline 34/34, budżety 77/77. Raport artifacts/codex-g66-b4211-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zbiorczym odbiorze sprawdza XML poleceniem `Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B4211Tests'`.
