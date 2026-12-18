@@ -1,0 +1,92 @@
+{
+ "terrain": {
+  "max": 201.83,
+  "mean": 179.974,
+  "min": 168.83,
+  "missing_samples": 0,
+  "slope_deg_p50": 2.88,
+  "slope_deg_p99": 33.62,
+  "route_ground_min_max_m": [
+   177.49,
+   191.45
+  ]
+ },
+ "buildings": {
+  "count": 79,
+  "height_source": {
+   "gugik_lod1_2024": 63,
+   "gugik_lod2_2017": 1,
+   "bdot10k_storeys": 6,
+   "default": 9
+  },
+  "footprint_source": {
+   "bdot10k": 71,
+   "osm": 8
+  },
+  "roof_only": 0,
+  "lod1_minus_lod2_m": {
+   "n": 37,
+   "p10": -2.41,
+   "p50": -1.57,
+   "p90": -1.02
+  },
+  "height_m": {
+   "p50": 5.58,
+   "max": 10.36
+  }
+ }
+}
+[
+ {
+  "edge": "w654355264:2135347649-1714832305",
+  "name": "Filipowska",
+  "highway": "secondary",
+  "samples": 118,
+  "offset_median_m": -5.88,
+  "offset_iqr_m": 2.84,
+  "pavement_width_median_m": 12.1,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.5,
+  "bdot10k_width_m": 5.0,
+  "mid": [
+   754092.9,
+   700412.0
+  ]
+ },
+ {
+  "edge": "w234244880:3240470218-7041413158",
+  "name": null,
+  "highway": "tertiary",
+  "samples": 17,
+  "offset_median_m": 3.38,
+  "offset_iqr_m": 3.12,
+  "pavement_width_median_m": 11.2,
+  "osm_lanes": 2,
+  "lanes_src": "default",
+  "bdot10k_dist_m": 0.08,
+  "bdot10k_width_m": 4.0,
+  "mid": [
+   752439.6,
+   701468.3
+  ]
+ },
+ {
+  "edge": "w305462333:3786122953-1900059688",
+  "name": null,
+  "highway": "secondary",
+  "samples": 15,
+  "offset_median_m": -6.0,
+  "offset_iqr_m": 1.56,
+  "pavement_width_median_m": 8.8,
+  "osm_lanes": 2,
+  "lanes_src": "osm",
+  "bdot10k_dist_m": 0.02,
+  "bdot10k_width_m": 5.9,
+  "mid": [
+   752708.8,
+   701440.4
+  ]
+ }
+]
+{'podlaskie-088-151_hillshade_roads.png': 356279, 'podlaskie-088-151_buildings_height_source.png': 119469, 'podlaskie-088-151_roads_confidence.png': 140571, 'podlaskie-088-151_ortho_alignment.png': 123009}
