@@ -8555,3 +8555,6 @@ Dalej: dotnet run --project artifacts/codex-g82-b5801-s25/proba
 
 B-5801 · SDK 14/14, 45 asercji, GIS 77/77. Raport artifacts/codex-g82-b5801-s25/WYNIKI.md. Unity UNVERIFIED.
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5801Tests'
+
+B-5910 · Model porównuje 3 protokoły, waliduje zbiory po CargoFit. Baza 5084f5f bez modelu i testów.
+Dalej: Get-Content game/Assets/_Project/Gameplay/GlazeBreakageTrace.cs
