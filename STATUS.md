@@ -8539,3 +8539,5 @@ B-5701 | 7 przypadków NUnit. Dalej: dotnet run --project C:\Users\matma\Documen
 B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 B-6302 | Model po lekturze S82 i D102–107. Awaria ma pierwszeństwo, remis wygrywa najmniejsze ID ordinal.
 Dalej po dodaniu testów: git diff --check -- game/Assets/_Project/Tests/EditMode/B6302Tests.cs
+B-6302 | 7 przypadków NUnit w Game.Tests.EditMode.B6302Tests.
+Dalej po przygotowaniu kopii: dotnet run --project artifacts/codex-g87-b6302-s25/proba -c Release
