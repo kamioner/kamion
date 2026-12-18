@@ -8424,3 +8424,6 @@ Dalej: $ Get-Content artifacts/codex-podlasie-prep5-s25/cache-path.txt
 
 ## tile-podlaskie-082-059-s25 — Przecięcia DK62 S–E z PBF, trasa robocza 395 m, maxaxleload=8
 Dalej: $ pwsh scripts/stage-podlasie.ps1 -Region podlaskie-082-059 -CacheRoot artifacts/tile-podlaskie-082-059-s25/stage -CheckOnly
+
+## tile-podlaskie-082-059-s25 — Prywatny staging 14/14 SHA, odłączono derived
+Dalej: $ cmd /c wgpy.cmd tools/worldgen/build_region.py --region podlaskie-082-059 --offline-index
