@@ -8483,3 +8483,4 @@ tile-podlaskie-088-146-s25 — CheckOnly 1, brak prep5 i 11 plików GUGiK. SHA O
 tile-podlaskie-088-146-s25 — Prywatny staging 12/12 z SHA. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-088-146 --offline-index
 tile-podlaskie-088-146-s25 — build_region offline OK. Dalej: Get-Content Data/Regions/podlaskie-088-146/region.yaml
 tile-podlaskie-088-146-s25 — Trasa S61 14 węzłów, kamery i szwy. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-088-146-s25
+tile-podlaskie-088-146-s25 — Świat i eksport 1232 punktów. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/edge_closures_check.py podlaskie-088-146
