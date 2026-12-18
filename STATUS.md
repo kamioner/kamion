@@ -8537,3 +8537,5 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 
 G81 | Rezerwacja B-5701–5715 i propozycja S76 na bazie b39f56a2f4. D107, 15 kart równoległych.
 Dalej: git diff --check HEAD~1 HEAD
+G81 | 15 kart i task.md zweryfikowanych, 60 ścieżek bez kolizji z main i 1317 kartami. 15 pojedynczych wpisów queue.txt.
+Dalej: git diff --check b39f56a2f4 HEAD
