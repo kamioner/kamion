@@ -8444,3 +8444,7 @@ Następny krok: dotnet build artifacts/codex-g70-b4601-s25/proba (następnie kon
 
 B-4601 offline 30/30 asercji, budżety 77/77. Unity UNVERIFIED do XML fali. Raport i logi gotowe.
 Następny krok: Get-Content artifacts/codex-g70-b4601-s25/WYNIKI.md
+
+### codex-g71-b4702-s25 · B-4702
+Model przydziału wioseł, walidacja i bramka CargoFit. Przed zmianą 0 plików karty.
+Następnie: dotnet new console -o artifacts/codex-g71-b4702-s25/proba --no-restore
