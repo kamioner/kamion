@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0703, parametry kamer WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "s61-616126217-in",
+      "pos_en": [
+        213.61,
+        -1006.47
+      ],
+      "heading_deg": 28.78,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "S61 in zgodnie z kierunkiem jezdni"
+    },
+    {
+      "id": "s61-616126217-out",
+      "pos_en": [
+        1006.74,
+        455.04
+      ],
+      "heading_deg": 26.7,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "S61 out zgodnie z kierunkiem jezdni"
+    },
+    {
+      "id": "s61-856439658-in",
+      "pos_en": [
+        1014.38,
+        500.14
+      ],
+      "heading_deg": 208.75,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "S61 in zgodnie z kierunkiem jezdni"
+    },
+    {
+      "id": "s61-856439658-out",
+      "pos_en": [
+        208.94,
+        -990.72
+      ],
+      "heading_deg": 208.87,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "S61 out zgodnie z kierunkiem jezdni"
+    }
+  ]
+}

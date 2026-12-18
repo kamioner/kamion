@@ -1,0 +1,55 @@
+{
+  "provider": "Główny Urząd Geodezji i Kartografii",
+  "license": "GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)",
+  "license_status": "LEGAL_REVIEW_REQUIRED (statutory basis cited from secondary sources, not from ISAP text)",
+  "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)",
+  "crs": "EPSG:2180 (PL-1992)",
+  "id": "wave-offline-orto-podlaskie-069-121",
+  "region": "podlaskie-069-121",
+  "product": "ORTO",
+  "index_service": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WFS/Skorowidze",
+  "files": [
+    {
+      "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81437/81437_1438824_N-34-93-A-b-4-4.tif",
+      "godlo": "N-34-93-A-b-4-4",
+      "akt_data": "2024-07-09",
+      "akt_rok": "2024",
+      "piksel": "0.25",
+      "kolor": "RGB",
+      "uklad_xy": "PL-1992",
+      "dt_pzgik": "2025-04-24",
+      "local_path": "Data/raw/gugik/podlasie-s25/81437_1438824_N-34-93-A-b-4-4.tif",
+      "sha256": "2a848ffe05cbef71a8f53b90ae0fbc039d6df8d225d8a7f29aa39980d016f8cb",
+      "size_bytes": 42084794,
+      "downloaded_utc": "2026-12-17T06:09:57+00:00"
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81437/81437_1438844_N-34-93-A-d-2-2.tif",
+      "godlo": "N-34-93-A-d-2-2",
+      "akt_data": "2024-07-09",
+      "akt_rok": "2024",
+      "piksel": "0.25",
+      "kolor": "RGB",
+      "uklad_xy": "PL-1992",
+      "dt_pzgik": "2025-04-24",
+      "local_path": "Data/raw/gugik/podlasie-s25/81437_1438844_N-34-93-A-d-2-2.tif",
+      "sha256": "9b9f2c36c3f2ba196263b67fd00b5ea0f39eed517d899857137b01e1ee8a2f47",
+      "size_bytes": 41378766,
+      "downloaded_utc": "2026-12-17T06:10:57+00:00"
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81433/81433_1406368_N-34-93-B-c-1-1.tif",
+      "godlo": "N-34-93-B-c-1-1",
+      "akt_data": "2024-07-09",
+      "akt_rok": "2024",
+      "piksel": "0.25",
+      "kolor": "RGB",
+      "uklad_xy": "PL-1992",
+      "dt_pzgik": "2025-04-09",
+      "local_path": "Data/raw/gugik/podlasie-s25/81433_1406368_N-34-93-B-c-1-1.tif",
+      "sha256": "3df25f6c6ad3df05ae11076dad502bcb27e72268657ac63f8153630da1be5f4e",
+      "size_bytes": 42643970,
+      "downloaded_utc": "2026-12-17T06:04:42+00:00"
+    }
+  ]
+}

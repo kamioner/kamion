@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override (ADR 0688), DK63 OSM 261108 (WORKING_VALUE)",
+  "cameras": [
+    {
+      "id": "dk63_east",
+      "pos_en": [
+        975.15,
+        175.96
+      ],
+      "heading_deg": 125.49,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Szew E"
+    },
+    {
+      "id": "dk63_south_cross",
+      "pos_en": [
+        836.57,
+        274.43
+      ],
+      "heading_deg": 305.33,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Droga serwisowa i DK63"
+    },
+    {
+      "id": "dk63_north_cross",
+      "pos_en": [
+        68.96,
+        816.94
+      ],
+      "heading_deg": 305.1,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Przejazd przy drodze serwisowej"
+    },
+    {
+      "id": "dk63_north",
+      "pos_en": [
+        -174.22,
+        989.19
+      ],
+      "heading_deg": 305.46,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Szew N"
+    }
+  ]
+}

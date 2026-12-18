@@ -1,0 +1,66 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0883, parametry kamer WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dk16-ws",
+      "pos_en": [
+        -1024,
+        61.662
+      ],
+      "heading_deg": 25,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "dk16-ws"
+    },
+    {
+      "id": "dk16-wn",
+      "pos_en": [
+        -1024,
+        229.748
+      ],
+      "heading_deg": 163,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "dk16-wn"
+    },
+    {
+      "id": "zjazd",
+      "pos_en": [
+        -1003.601,
+        112.784
+      ],
+      "heading_deg": 132,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "zjazd"
+    },
+    {
+      "id": "dojazd",
+      "pos_en": [
+        -968.876,
+        81.974
+      ],
+      "heading_deg": 145,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "dojazd"
+    },
+    {
+      "id": "lokalna-e",
+      "pos_en": [
+        1024,
+        -918.252
+      ],
+      "heading_deg": 295,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "lokalna-e"
+    }
+  ]
+}

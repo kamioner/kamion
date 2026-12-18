@@ -1,0 +1,29 @@
+{
+  "provenance": "ADR 0748 WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "south",
+      "pos_en": [
+        846.078,
+        -1024.0
+      ],
+      "heading_deg": 30,
+      "eye_m": 1.6,
+      "pitch_deg": -2,
+      "fov_deg": 65,
+      "note": "DK16 south"
+    },
+    {
+      "id": "east",
+      "pos_en": [
+        1024.0,
+        -718.683
+      ],
+      "heading_deg": 210,
+      "eye_m": 1.6,
+      "pitch_deg": -2,
+      "fov_deg": 65,
+      "note": "DK16 east"
+    }
+  ]
+}

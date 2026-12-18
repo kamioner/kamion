@@ -1,0 +1,106 @@
+{
+  "region": "podlaskie-102-151",
+  "datasets": {
+    "ORTO": "wave-offline-orto-podlaskie-102-151",
+    "NMT": "wave-offline-nmt-podlaskie-102-151"
+  },
+  "products": {
+    "ORTO": [
+      {
+        "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81421/81421_1365650_N-34-71-D-a-3-4.tif",
+        "godlo": "N-34-71-D-a-3-4",
+        "akt_data": "2024-05-26",
+        "akt_rok": "2024",
+        "piksel": "0.25",
+        "kolor": "RGB",
+        "uklad_xy": "PL-1992",
+        "dt_pzgik": "2025-04-09",
+        "local_path": "Data/raw/gugik/podlasie-s25/81421_1365650_N-34-71-D-a-3-4.tif",
+        "sha256": "b2a3575348db9e5b030e73967a69938d029ff1cc49bc1942a57dd1e1743f5529",
+        "size_bytes": 35111716,
+        "downloaded_utc": "2026-12-17T06:53:07+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81421/81421_1365653_N-34-71-D-a-4-3.tif",
+        "godlo": "N-34-71-D-a-4-3",
+        "akt_data": "2024-05-26",
+        "akt_rok": "2024",
+        "piksel": "0.25",
+        "kolor": "RGB",
+        "uklad_xy": "PL-1992",
+        "dt_pzgik": "2025-04-09",
+        "local_path": "Data/raw/gugik/podlasie-s25/81421_1365653_N-34-71-D-a-4-3.tif",
+        "sha256": "3e18805d63c9163c60be98ef2f6e9946ec5da467acf6198a6d9d9ac601ea42ad",
+        "size_bytes": 35744688,
+        "downloaded_utc": "2026-12-17T06:53:55+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81421/81421_1365673_N-34-71-D-c-2-1.tif",
+        "godlo": "N-34-71-D-c-2-1",
+        "akt_data": "2024-05-26",
+        "akt_rok": "2024",
+        "piksel": "0.25",
+        "kolor": "RGB",
+        "uklad_xy": "PL-1992",
+        "dt_pzgik": "2025-04-09",
+        "local_path": "Data/raw/gugik/podlasie-s25/81421_1365673_N-34-71-D-c-2-1.tif",
+        "sha256": "9e6ac720034ab00bee1f967dc021c42886ca070c44d4e32ee372ba817e4ff93e",
+        "size_bytes": 35339534,
+        "downloaded_utc": "2026-12-17T02:06:19+00:00"
+      }
+    ],
+    "NMT": [
+      {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/81446/81446_1652198_N-34-71-D-c-2-1.asc",
+        "godlo": "N-34-71-D-c-2-1",
+        "akt_data": "2024-05-26",
+        "akt_rok": "2024",
+        "char_przestrz": "1.00 m",
+        "uklad_xy": "PL-1992",
+        "uklad_h": "PL-EVRF2007-NH",
+        "blad_sr_wys": "0.50",
+        "blad_sr_syt": "0.50",
+        "format": "ARC/INFO ASCII GRID",
+        "dt_pzgik": "2025-04-09",
+        "local_path": "Data/raw/gugik/podlasie-s25/81446_1652198_N-34-71-D-c-2-1.asc",
+        "sha256": "de79d6281aef64c0c16eeb8ddebd17dc89bac0fbb467b7156981bfff3f3ecff5",
+        "size_bytes": 36737423,
+        "downloaded_utc": "2026-12-17T06:56:31+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/81446/81446_1652179_N-34-71-D-a-4-3.asc",
+        "godlo": "N-34-71-D-a-4-3",
+        "akt_data": "2024-05-26",
+        "akt_rok": "2024",
+        "char_przestrz": "1.00 m",
+        "uklad_xy": "PL-1992",
+        "uklad_h": "PL-EVRF2007-NH",
+        "blad_sr_wys": "0.50",
+        "blad_sr_syt": "0.50",
+        "format": "ARC/INFO ASCII GRID",
+        "dt_pzgik": "2025-04-09",
+        "local_path": "Data/raw/gugik/podlasie-s25/81446_1652179_N-34-71-D-a-4-3.asc",
+        "sha256": "2a0845152435683995755dab057dea2d1f0520e9127b77ebed0fc9b6f71433a0",
+        "size_bytes": 36733087,
+        "downloaded_utc": "2026-12-17T06:56:37+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/81446/81446_1652176_N-34-71-D-a-3-4.asc",
+        "godlo": "N-34-71-D-a-3-4",
+        "akt_data": "2024-05-26",
+        "akt_rok": "2024",
+        "char_przestrz": "1.00 m",
+        "uklad_xy": "PL-1992",
+        "uklad_h": "PL-EVRF2007-NH",
+        "blad_sr_wys": "0.50",
+        "blad_sr_syt": "0.50",
+        "format": "ARC/INFO ASCII GRID",
+        "dt_pzgik": "2025-04-09",
+        "local_path": "Data/raw/gugik/podlasie-s25/81446_1652176_N-34-71-D-a-3-4.asc",
+        "sha256": "af2d08d038e9751e5ffcd2258018808b05fc4b9e9e0a67e9afedaa5356887701",
+        "size_bytes": 36677470,
+        "downloaded_utc": "2026-12-17T06:54:22+00:00"
+      }
+    ]
+  }
+}

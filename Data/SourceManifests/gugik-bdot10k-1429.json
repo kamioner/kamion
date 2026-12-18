@@ -1,0 +1,28 @@
+{
+  "id": "gugik-bdot10k-1429",
+  "name": "GUGiK BDOT10k powiat 1429 (schemat 2021, GPKG)",
+  "provider": "Główny Urząd Geodezji i Kartografii",
+  "product": "BDOT10k",
+  "region": "powiat 1429",
+  "index_service": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/BDOT/WMS/PobieranieBDOT10k (GetFeatureInfo, layer Powiaty)",
+  "format": "GeoPackage in ZIP",
+  "crs": "EPSG:2180 (PL-1992)",
+  "scale": "1:10 000",
+  "license": "GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)",
+  "license_status": "LEGAL_REVIEW_REQUIRED (statutory basis cited from secondary sources, not from ISAP text)",
+  "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)",
+  "used_by": [
+    "podlaskie-082-059",
+    "podlaskie-082-058"
+  ],
+  "in_git": false,
+  "files": [
+    {
+      "url": "https://opendata.geoportal.gov.pl/bdot10k/schemat2021/GPKG/14/1429_GPKG.zip",
+      "local_path": "Data/raw/gugik/bdot10k-1429/1429_GPKG.zip",
+      "sha256": "5d45073b17fcdbf26a5c5b089db2d92bf5ffcfda9d6277204727da577b63aa19",
+      "size_bytes": 28822992,
+      "downloaded_utc": "2026-12-16T21:44:15+00:00"
+    }
+  ]
+}

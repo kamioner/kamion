@@ -1,0 +1,10 @@
+{
+ "schema": "truck-sim-pl/junction-checks/1",
+ "provenance": "authored_override ADR 0687, EPSG:2180. Środki z ortofoto 2024 i raportu spójności dróg. Rozmiary okien WORKING_VALUE.",
+ "junctions": [
+  {"id":"rondo_dk63","center_2180":[710001,585484],"size_m":180,"note":"Wloty DK63 i łącznik DW645"},
+  {"id":"rondo_dw645","center_2180":[710105,585580],"size_m":150,"note":"Wschodni wlot i wyspy"},
+  {"id":"szew_w","center_2180":[709427,586120],"size_m":80,"note":"DK63 przy zachodniej granicy"},
+  {"id":"wjazdy","center_2180":[709535,586887],"size_m":200,"note":"DW645 i drogi do zabudowy"}
+ ]
+}

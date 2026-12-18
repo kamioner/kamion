@@ -3,13 +3,13 @@
   "name": "GUGiK PRG — granice powiatów (WFS AdministrativeBoundaries, A02_Granice_powiatow)",
   "provider": "Główny Urząd Geodezji i Kartografii",
   "product": "PRG",
-  "request": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ms%3AA02_Granice_powiatow&SRSNAME=EPSG%3A2180&BBOX=501911.0%2C687779.0%2C706919.0%2C831347.0%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A2180",
+  "request": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ms%3AA02_Granice_powiatow&SRSNAME=EPSG%3A2180&BBOX=501911.0%2C685731.0%2C727399.0%2C831347.0%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A2180",
   "crs": "EPSG:2180 (PL-1992); GML axis order northing, easting -> stored as x = E, y = N",
   "aoi_epsg2180": [
-    687779.0,
+    685731.0,
     501911.0,
     831347.0,
-    706919.0
+    727399.0
   ],
   "processing": "clip to AOI, simplify 2.0 m (preserve topology), precision 0.1 m",
   "license": "GUGiK open data (PRG): free of charge, Pgik art. 40a ust. 2 pkt 1 — LEGAL_REVIEW_REQUIRED",
@@ -18,12 +18,12 @@
     "tools/worldgen/powiaty.py (far_field, lod2_extract, water — ADR 0219)"
   ],
   "in_git": true,
-  "response_sha256": "7106c71500e2db82ba46b19ebbeaadfa504499e877282fa3be0548c4a27dc318",
+  "response_sha256": "37b20093cd0fa2e9609fe7f599189f77afacb1987a7e25b7d4825617860f7459",
   "files": [
     {
       "local_path": "Data/Admin/powiaty_prg_podlasie.geojson",
-      "sha256": "84859fcbcec2486c0af362af2088fa6caa538ff05de3097492354814a3c7f1c6",
-      "downloaded_utc": "2026-12-16T05:55:29Z"
+      "sha256": "419da933793464706a70fa578d91b30f7f55fe9b4a2e2a76956deefe9fef51d6",
+      "downloaded_utc": "2026-12-16T21:39:18Z"
     }
   ],
   "powiaty": {
@@ -34,6 +34,8 @@
     "1426": "powiat siedlecki",
     "1429": "powiat sokołowski",
     "1433": "powiat węgrowski",
+    "1434": "powiat wołomiński",
+    "1435": "powiat wyszkowski",
     "2001": "powiat augustowski",
     "2002": "powiat białostocki",
     "2003": "powiat bielski",

@@ -20,7 +20,7 @@ if ($rows.Count -ne 1 -or $rows[0].missing_nmt -ne '0' -or $rows[0].missing_orto
 }
 $row = $rows[0]
 if (!$CacheRoot) {
-    $job = if ([int]$row.card -le 20) { 'codex-podlasie-prep-s25' } elseif ([int]$row.card -le 80) { 'codex-podlasie-prep2-s25' } elseif ([int]$row.card -le 160) { 'codex-podlasie-prep3-s25' } else { 'codex-podlasie-prep4-s25' }
+    $job = if ([int]$row.card -le 20) { 'codex-podlasie-prep-s25' } elseif ([int]$row.card -le 80) { 'codex-podlasie-prep2-s25' } elseif ([int]$row.card -le 160) { 'codex-podlasie-prep3-s25' } elseif ([int]$row.card -le 260) { 'codex-podlasie-prep4-s25' } else { 'codex-podlasie-prep5-s25' }
     $CacheRoot = Join-Path $root "artifacts/$job/cache"
 }
 function Read-PodlasieManifest([string]$Id) {
@@ -44,8 +44,16 @@ $files = @(
         }
         $manifest.files
     }
+    if ([int]$row.card -ge 261) {
+        $sources = Get-Content -LiteralPath "$root/Data/Regions/$Region/sources.authored.json" -Raw | ConvertFrom-Json
+        if ($sources.PSObject.Properties['nmt_fallback_manifest']) {
+            $fallback = "wave-offline-nmt-fallback-$Region"
+            if ($sources.nmt_fallback_manifest -cne $fallback) { throw "Invalid fallback for $Region" }
+            (Read-PodlasieManifest $fallback).files
+        }
+    }
     foreach ($county in $row.counties.Split(' ')) {
-        if ($county -notin '1410','1416','1426','2001','2002','2003','2004','2005','2006','2007','2008','2009','2010','2011','2013','2014','2062','2063','2805') { throw "Invalid county: $county" }
+        if ($county -notin '1410','1415','1416','1426','1429','2001','2002','2003','2004','2005','2006','2007','2008','2009','2010','2011','2012','2013','2014','2062','2063','2805','2816') { throw "Invalid county: $county" }
         foreach ($type in 'bdot10k','lod1-2024','lod2-2017') {
             (Read-PodlasieManifest "gugik-$type-$county").files
         }

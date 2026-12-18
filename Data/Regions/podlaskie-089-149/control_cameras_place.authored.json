@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0740 WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "papiernia-s",
+      "pos_en": [
+        -204,
+        -1004
+      ],
+      "heading_deg": 24,
+      "eye_m": 2.5,
+      "pitch_deg": 0,
+      "fov_deg": 60,
+      "note": "Wjazd DW655"
+    },
+    {
+      "id": "papiernia-n",
+      "pos_en": [
+        707,
+        1004
+      ],
+      "heading_deg": 204,
+      "eye_m": 2.5,
+      "pitch_deg": 0,
+      "fov_deg": 60,
+      "note": "Powrót Raczkowską"
+    },
+    {
+      "id": "papiernia-e",
+      "pos_en": [
+        1003,
+        504
+      ],
+      "heading_deg": 76,
+      "eye_m": 2.5,
+      "pitch_deg": 0,
+      "fov_deg": 60,
+      "note": "Wylot DW655"
+    },
+    {
+      "id": "papiernia-rondo",
+      "pos_en": [
+        548,
+        657
+      ],
+      "heading_deg": 193,
+      "eye_m": 2.5,
+      "pitch_deg": 0,
+      "fov_deg": 60,
+      "note": "Wlot północny ronda"
+    }
+  ]
+}

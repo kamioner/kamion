@@ -1,0 +1,78 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0704, OSM 261108, parametry QA WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dojazd-s-start",
+      "pos_en": [
+        -134.73,
+        -1009.03
+      ],
+      "heading_deg": 5.55,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM 1323934788 start"
+    },
+    {
+      "id": "dojazd-s-end",
+      "pos_en": [
+        -129.31,
+        -953.23
+      ],
+      "heading_deg": 5.55,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM 1323934788 end"
+    },
+    {
+      "id": "s61-wn-start",
+      "pos_en": [
+        -1017.03,
+        502.17
+      ],
+      "heading_deg": 27.68,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM 616119843 start"
+    },
+    {
+      "id": "s61-wn-end",
+      "pos_en": [
+        -795.8,
+        990.61
+      ],
+      "heading_deg": 17.44,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM 616119843 end"
+    },
+    {
+      "id": "s61-nw-start",
+      "pos_en": [
+        -806.47,
+        1009.7
+      ],
+      "heading_deg": 197.59,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM 856439658 start"
+    },
+    {
+      "id": "s61-nw-end",
+      "pos_en": [
+        -1007.16,
+        548.35
+      ],
+      "heading_deg": 208.75,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM 856439658 end"
+    }
+  ]
+}
