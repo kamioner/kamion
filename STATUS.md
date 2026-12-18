@@ -8442,3 +8442,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 podlaskie-062-100 world 1513,69 s, trasa 1281 pkt, 6 uwag poza trasą. Eksport GPS przeniesiony do dowodów.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-062-100-s25
+
+podlaskie-062-100 QA 75 passed, 2 skipped. W 6 dróg 0 FAIL. Start po przesunięciu na pas 0,758 m poza polem. Przeniesiono na n5952406392.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-062-100-s25
