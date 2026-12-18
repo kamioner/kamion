@@ -8433,3 +8433,6 @@ Model i bramka CargoFit gotowe. Dalej testy granic. Komenda: Get-Content game/As
 
 ## codex-g69-b4507-s25 B-4507 (2)
 9 przypadkow NUnit gotowych. Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g69-b4507-s25/proba
+
+## codex-g69-b4507-s25 B-4507 (3)
+.NET 25/25, pytest 77/77. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g69-b4507-s25/WYNIKI.md. Unity UNVERIFIED. Po odbiorze fali: Select-String -Path $xml -Pattern 'Game.Tests.EditMode.B4507Tests'
