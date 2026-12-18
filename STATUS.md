@@ -8424,3 +8424,6 @@ Copy-Item game/Assets/_Project/Gameplay/HoneyTare.cs,game/Assets/_Project/Gamepl
 
 B-4103 · 21 przypadków Game.Tests.B4103Tests, kopie modelu i CargoFit w proba. Następna komenda po przygotowaniu próby
 dotnet run --project 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g65-b4103-s25\proba'
+
+B-4103 · .NET 106/106 asercji, GIS 77/77. Unity UNVERIFIED, lider sprawdza 21 przypadków Game.Tests.B4103Tests w XML D107.
+Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g65-b4103-s25/WYNIKI.md' -Encoding utf8
