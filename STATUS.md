@@ -8535,3 +8535,5 @@ B-5513 | Sprawdzono zasady, D102–D107 i CargoFit. W bazie 955a93a brak modelu 
 Następnie po implementacji: git diff --check
 B-5513 | Model grupuje uszkodzenia po wzorze, wydziela brak oględzin i odrzuca błędne dane.
 Następnie po dodaniu przypadków: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g79-b5513-s25\proba
+B-5513 | Dodano 8 przypadków NUnit EditMode. Unity odroczone według D107.
+Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g79-b5513-s25\proba
