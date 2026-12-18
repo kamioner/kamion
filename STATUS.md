@@ -8499,3 +8499,5 @@ Fala 74 · 15 kart i task.md zweryfikowanych, 60 rozłącznych ścieżek. Po wys
 Fala 74 · 15 zleceń w kolejce, raport i manifest w artifacts/codex-game-triage74-s25. Lider po integracji sprawdza komplet plików z katalogu głównego repo przez Get-Content artifacts/codex-game-triage74-s25/sciezki.txt | ForEach-Object { git cat-file -e "HEAD:$_" }
 B-5002 · Dodano RinkBoards, walidację i minimalizację dla dwóch długości. Baza cd03230 bez modelu i testów.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/RinkBoards.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g74-b5002-s25/proba/
+B-5002 · Dodano 6 przypadków NUnit EditMode oraz kopie do próby SDK.
+Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g74-b5002-s25/proba -c Release
