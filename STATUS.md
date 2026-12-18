@@ -8512,3 +8512,6 @@ Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g75-b
 
 B-5112 · Allocate przydziela pełne zestawy po kolei, sumuje braki w long i zwraca resztę. Kopia CargoFit gotowa.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/FencingLighting.cs artifacts/codex-g75-b5112-s25/
+
+B-5112 · 17 przypadków NUnit przygotowanych do odbioru D107. Model skopiowany obok CargoFit.
+Dalej: dotnet run --project artifacts/codex-g75-b5112-s25 -c Release
