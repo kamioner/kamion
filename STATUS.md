@@ -8412,3 +8412,5 @@ Następnie: Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-065-098.
 Następnie: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-065-098 --offline-index
 549 Graf 308/368, 642 budynki, Z 143 m
 Następnie: Get-Content Data/Regions/podlaskie-065-098/roads.graph.json
+549 DW645 E–N check-route OK, 11 węzłów, 6 kamer
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-065-098-s25
