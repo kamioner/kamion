@@ -43,3 +43,11 @@ Pomiń 092-135 (tylko raport autora) i 107-070 (teren bez świata i trasy). Dla 
 Sprawdź commit z removed.csv i sumy z manifest.json przez junction kafla. Do odbioru wybierz 29 paczek z glb 130. Pozostałe 10 pomiń przy imporcie, w tym 097-142 bez dopuszczalnej trasy. Odtwórz w izolowanym projekcie Data/raw/derived/<kafel> i Data/Regions/<kafel>/generated. Dla 064-104 i 089-147 oba katalogi leżą pod stage/Data. Na 089-147 wybierz world_manifest.json z generated. Dla 064-104 przed odbiorem rozstrzygnij limit osi DK63 z ADR 0710.
 
 Trasy są w evidence. Na 094-138 użyj route.bytes, na 089-138 final_route.bytes po korekcie (obie kopie mają ten sam SHA-256), na pozostałych wybierz <kafel>_route.bytes. Na 086-144 sprawdź zgłoszenia edge_closures_check z raportu autora. Przed aktywacją wykonaj punkty 4 i 5.
+
+## Runda 20 z 18 grudnia
+
+Listę rewizji znajdziesz w artifacts/codex-podlasie-produkty20-s25/removed.csv. Otwórz artifacts/produkty-podlasie/<kafel>/manifest.json przez junction na F. Porównaj commit z SHA w tabeli. Dla 058-114, 085-144 i 105-152 różnica obejmuje wyłącznie STATUS.md. Sprawdź długość i SHA-256 każdego pliku według dwóch pierwszych elementów wpisu files.
+
+W izolowanym projekcie odbiorowym odtwórz Data/raw/derived/<kafel> i Data/Regions/<kafel>/generated. Dla 058-114 źródłami są derived/<kafel> i generated, a trasa leży w routes. Dla pozostałych odczytaj trasę z evidence według pola routes. Na 070-121 wybierz wariant zgodny z kierunkiem próby, drugi zapis znajduje się w evidence/W-E. Na 085-144 i 105-152 dodatkowe wejścia BDOT są w supplement20/Data/raw/gugik. Klucze supplement20/manifest.json to stare ścieżki źródłowe, użyj części od Data, wartości zawierają bajty i SHA-256.
+
+Pomiń 072-122, 091-150 i 116-078 przy imporcie, zachowano jedynie dowody braków wejściowych. Na 095-161 partial-generated dokumentuje przerwane far_field. Na 107-153 trasa służy wyłącznie kontroli geometrii. Wstrzymaj też odbiór 105-152 do decyzji o trybie kontekstowym. Przed aktywacją przeczytaj raport autora kafla i wykonaj kontrole z punktów 4 i 5.
