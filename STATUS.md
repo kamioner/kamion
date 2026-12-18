@@ -8533,3 +8533,5 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 
 B-5514 — model stanów, terminy i odrzucenia z indeksem zdarzenia.
 Dalej: Get-Content game/Assets/_Project/Gameplay/GlassArtReturn.cs # przygotować B5514Tests
+B-5514 — 7 przypadków NUnit EditMode, oba GUID utworzone.
+Dalej: dotnet run --project artifacts/codex-g79-b5514-s25/proba
