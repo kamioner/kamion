@@ -8536,3 +8536,5 @@ B-5310: model z trzema stanami, kontrolą CargoFit i przepełnienia.
 Następnie: `dotnet new console --no-restore -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g77-b5310-s25\proba`
 Dodano 18 przypadków NUnit i kopie do próby .NET.
 Następnie: `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g77-b5310-s25\proba`
+.NET 18/18, 91 asercji, GIS 77/77. Raport w artifacts/codex-g77-b5310-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zajęciu slotu w odbiorze fali: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola Game.Tests.EditMode.B5310Tests w XML.
