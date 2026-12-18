@@ -8521,3 +8521,6 @@ Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 
 tile-podlaskie-106-073-s25 — Prywatny staging z URL manifestów, CheckOnly i DetachDerived OK, SHA 8/8
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-106-073
+
+tile-podlaskie-106-073-s25 — Ingest exit 1 kieruje do zaakceptowanego indeksu offline
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-106-073 --offline-index
