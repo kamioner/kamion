@@ -8466,3 +8466,5 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 298. WFS i prywatna kopia prep5, 17/17 SHA, CheckOnly i DetachDerived exit 0 w ścieżce Git.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-068-093 --offline-index
+298. build_region offline exit 0. Z 130,53 m, 50 węzłów, 48 krawędzi, 367 budynków, brak luk NMT.
+Dalej: Get-Content Data/Regions/podlaskie-068-093/roads.graph.json
