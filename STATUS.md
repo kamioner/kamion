@@ -8474,3 +8474,6 @@ Dalej: Get-Content Data/Regions/podlaskie-063-102/roads.graph.json
 
 449 trasa S61 S do E na styku z 447
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-063-102-s25
+
+449 check-route OK 2 węzły
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-063-102-s25
