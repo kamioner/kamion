@@ -8418,3 +8418,6 @@ Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs
 
 B-4001 · GIS 77/77. Unity UNVERIFIED do zbiorczego odbioru D107, w XML sprawdzić 14 przypadków Game.Tests.B4001Tests.
 Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g64-b4001-s25\WYNIKI.md'
+
+B-4108 · Model HoneyLabels z kontrolą CargoFit, walidacją i pobraniami. Przed zmianą brak modelu i testów.
+Następny krok: New-Item -ItemType File game/Assets/_Project/Tests/EditMode/B4108Tests.cs
