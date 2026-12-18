@@ -8485,3 +8485,5 @@ tile-podlaskie-093-136-s25 — Odtworzono staging, 12 SHA zgodnych, 8 arkuszy WF
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-093-136
 tile-podlaskie-093-136-s25 — ingest 1, accepted offline index
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-093-136 --offline-index
+tile-podlaskie-093-136-s25 — GIS 64 węzły, 66 krawędzi, 334 budynki, NMT i orto bez luk
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-093-136-s25
