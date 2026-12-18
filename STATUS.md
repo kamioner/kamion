@@ -8503,3 +8503,5 @@ Przeczytano zasady, D102–107, S69 i CargoFit. Na cd032300 brak modelu i testó
 Następny krok po napisaniu modelu i testów: `git diff --cached --check`.
 Model oblicza pełny bilans i pamięta pierwsze naruszenie. CargoFit poprzedza walidację.
 Następny krok: `Get-Content game/Assets/_Project/Gameplay/RinkBuffer.cs` i przygotowanie B5011Tests.
+Dodano 9 przypadków NUnit B5011Tests. Próba będzie korzystać z kopii źródeł.
+Następny krok: `dotnet --list-sdks` i kompilacja w artifacts/codex-g74-b5011-s25/proba.
