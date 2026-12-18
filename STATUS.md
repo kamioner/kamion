@@ -8381,3 +8381,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' arti
 
 ADR 0954 | DW653 E–N i DW655 W–N dwukierunkowe w OSM. 3 kamery i trasa robocza, brak potwierdzonego zawracania.
 Po odtworzeniu cache: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-091-150 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
+
+ADR 0954 | Raport i dowody skopiowane do C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-091-150-s25. Blokada 14/15 plików, gracz oczekuje.
+Dalej po przywróceniu prep5: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-091-150 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
