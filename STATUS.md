@@ -8439,3 +8439,5 @@ Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/arti
 Następny krok · & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-103-147-s25/seams373.py'
 373 · OSM 146/147/148 zgodne na S i N, 0 m. Ograniczenia w obu kierunkach. ADR 0759 uzupełniony.
 Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+373 · Powtórka GIS 77/77 w 119,49 s. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-103-147-s25/WYNIKI.md. Oczekuje na cache i decyzję o kontekście.
+Następny krok · pwsh scripts/stage-podlasie.ps1 -Region podlaskie-103-147 -CacheRoot 'C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
