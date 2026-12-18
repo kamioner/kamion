@@ -8468,3 +8468,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/ParquetSeal.cs
 
 B-4911 • 7 przypadków NUnit, kopie w proba. Unity UNVERIFIED (D107).
 Następnie: dotnet build C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g73-b4911-s25/proba
+
+B-4911 • SHA 1020b20dc2, .NET 68/68 asercji, GIS 77/77. Unity UNVERIFIED, lider po odbiorze fali sprawdza 7 przypadków.
+Następnie: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B4911Tests'
