@@ -8530,3 +8530,7 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-5212 | GIS 77/77. Raport i próba w artifacts/codex-g76-b5212-s25. Unity UNVERIFIED do zbiorczego XML.
 Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+## B-5612 model
+Rozliczenie atomowe per dokument, 4 decyzje. SDK 10.0.404, 0 błędów i ostrzeżeń.
+Następnie: dotnet run --project artifacts/codex-g80-b5612-s25/proba
