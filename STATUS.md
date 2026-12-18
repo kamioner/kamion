@@ -8465,3 +8465,6 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 
 podlaskie-067-108-s25 – wpis 321 i ADR 0707 obecne. CheckOnly exit 1, brak cache prep5. OSM SHA zgodne.
 Dalej po odtworzeniu wejść: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-067-108 -CacheRoot C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-067-108-s25\artifacts\podlaskie-067-108-s25\cache -CheckOnly
+
+tile-podlaskie-067-108-s25 – WFS 4+4, prywatny staging 12/12 SHA OK, CheckOnly i DetachDerived exit 0
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-067-108 --offline-index
