@@ -8484,3 +8484,5 @@ podlaskie-102-079 • check-route N→E 43, E→N 42. Pod heavy w private: & 'C:
 podlaskie-102-079 • build_world 6243,27 s, eksport 1350 punktów. W/N 29/29 XY, trzy różnice szerokości. Następnie w private: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/qa/route_obstacles.py --help
 
 podlaskie-102-079 • odrzucono 2699,18 m przez Zamkową. Via n1870225139, 55/51 węzłów. Ponowić pod heavy w private: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/roads/build_world.py --region podlaskie-102-079 --context --refresh-restrictions
+
+podlaskie-102-079 • GIS warunkowo. 64+64, szwy W/N 0 FAIL, testy 75 passed 2 skipped. Powrót 4 próbki bez nawierzchni w rdzeniu. Następnie w artifacts/tile-podlaskie-102-079-s25/private po poprawkach generatora: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/qa/route_obstacles.py --tiles podlaskie-102-079 --out ../recheck.json (powrót z ../back.json jako prywatny route_start.json). Win64 po uzgodnieniu.
