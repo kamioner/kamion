@@ -8524,3 +8524,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 0799 • build_region offline 0 w 53,93 s, wygenerowano graf i teren.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-096-069 --check-route
+
+0799 • Oba kierunki OK, świat i eksport 0, 171 pkt/341 m. Plik Nav w dowodach.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-096-069 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-096-069-s25/obstacles.json
