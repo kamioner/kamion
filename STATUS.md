@@ -8439,3 +8439,7 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 ### 568 — build_region
 Offline 82,01 s, 78 węzłów, 81 krawędzi i 132 budynki.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-091-150-s25
+
+### 568 — świat i eksport
+check-route 0, build_world 0, export 0. 614 punktów DW653. Slot zwolniony. Produkt Nav tylko tego ID.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

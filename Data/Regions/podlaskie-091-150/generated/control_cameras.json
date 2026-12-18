@@ -1,0 +1,198 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0153",
+   "look_at": [
+    835.151,
+    550.562,
+    164.43
+   ],
+   "note": "driver eye 2.5 m, control route s = 153 m of 1228 m (unnamed)",
+   "pos": [
+    888.984,
+    524.016,
+    165.932
+   ],
+   "route_s_m": 153.446,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0460",
+   "look_at": [
+    563.733,
+    693.794,
+    163.105
+   ],
+   "note": "driver eye 2.5 m, control route s = 460 m of 1228 m (unnamed)",
+   "pos": [
+    617.609,
+    667.324,
+    164.701
+   ],
+   "route_s_m": 460.339,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0767",
+   "look_at": [
+    292.361,
+    837.112,
+    161.483
+   ],
+   "note": "driver eye 2.5 m, control route s = 767 m of 1228 m (Sejneńska)",
+   "pos": [
+    346.233,
+    810.638,
+    163.074
+   ],
+   "route_s_m": 767.232,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1074",
+   "look_at": [
+    20.867,
+    980.189,
+    164.165
+   ],
+   "note": "driver eye 2.5 m, control route s = 1074 m of 1228 m (Sejneńska)",
+   "pos": [
+    75.618,
+    955.345,
+    165.09
+   ],
+   "route_s_m": 1074.125,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dw653_przystanki",
+   "look_at": [
+    555.705,
+    698.347,
+    164.818
+   ],
+   "note": "place camera: OSM 32700904, w stronę przystanku 1390943156.",
+   "pos": [
+    644.0,
+    651.4,
+    164.818
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dw653_sejnenska",
+   "look_at": [
+    6.705,
+    988.047,
+    164.802
+   ],
+   "note": "place camera: OSM 1985711343, pas środkowy i przystanek przed szwem N.",
+   "pos": [
+    95.0,
+    941.1,
+    164.802
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dw655_sianozec",
+   "look_at": [
+    -990.937,
+    558.221,
+    167.576
+   ],
+   "note": "place camera: OSM 5095417866, przystanek 9532954799 i wlot przy zachodnim szwie.",
+   "pos": [
+    -947.1,
+    648.1,
+    167.576
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 311.412,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    509.901,
+    168.003
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -1001.402,
+    540.445,
+    167.823
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    451.086,
+    164.861
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    990.349,
+    468.738,
+    165.128
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -369.789,
+    -1023.0,
+    168.666
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    -401.748,
+    -1003.443,
+    168.769
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    -61.663,
+    1023.0,
+    164.736
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -40.669,
+    1012.372,
+    164.745
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-091-150",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
