@@ -8543,3 +8543,5 @@ Model PaperOrder z walidacją i CargoFit. Na bazie e578c46 brak modelu i testów
 Następnie: Get-Content game/Assets/_Project/Gameplay/PaperOrder.cs
 Przygotowano 8 przypadków NUnit EditMode, oba GUID sprawdzone w Git.
 Następnie: dotnet new console -o artifacts/codex-g88-b6401-s25/proba --no-restore
+Offline 8 przypadków, 61 asercji PASS, GIS 77 PASS. Raport i logi skopiowane. Unity UNVERIFIED do odbioru fali z XML.
+Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g88-b6401-s25/WYNIKI.md
