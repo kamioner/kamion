@@ -8439,3 +8439,6 @@ Następny krok · C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.c
 
 tile-podlaskie-083-059-s25 · 75 passed 2 skipped, przeszkody 0
 Następny krok · C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-083-059
+
+tile-podlaskie-083-059-s25 · Szwy E i W OK, wyjątek dojazdu 839896220
+Następny krok · Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-083-059-s25/seams.md
