@@ -8424,3 +8424,5 @@ Staging prywatny 12/12 SHA OK, CheckOnly i DetachDerived exit 0. Dane W i cztery
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-104-148 --offline-index
 build_region --offline-index exit 0. Graf 37/30, 143 budynki, kotwica Z 122,11 m.
 Dalej: Get-Content Data/Regions/podlaskie-104-148/roads.graph.json
+DK16 W–W oraz W–E przez dojazd lokalny w obu kierunkach exit 0 (5/6 węzłów). Tylko QA, hgv=delivery i maxaxleload=8.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-148-s25
