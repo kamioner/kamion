@@ -8506,3 +8506,12 @@ Dalej: git ls-files "*test_budget_0221.py" "*test_typology_0238.py" "*test_world
 
 B-5001 · Budżety 77/77, GUID unikalne, artifacts/codex-g74-b5001-s25/WYNIKI.md. Unity UNVERIFIED.
 Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-5107 · Po lekturze zasad i D102–107 dodano FencingForks.Select, 2 kieszenie, kontrola CargoFit i ID.
+Dalej: Get-Content game/Assets/_Project/Gameplay/FencingForks.cs | Select-String "Status"
+
+B-5107 · B5107Tests, 16 przypadków NUnit do odbioru XML.
+Dalej: dotnet new console -o artifacts/codex-g75-b5107-s25/check --no-restore
+
+B-5107 · .NET 12/12, 0 błędów i ostrzeżeń, budżety 77/77, oba GUID unikalne. Unity UNVERIFIED. Raport artifacts/codex-g75-b5107-s25/WYNIKI.md.
+Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
