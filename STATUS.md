@@ -8467,3 +8467,5 @@ B-4903: model FIFO dla partii, walidacja i CargoFit. Bez sumowania stanów.
 Następnie: Get-Content game/Assets/_Project/Gameplay/ParquetPairs.cs
 B-4903: 7 przypadków NUnit EditMode. Unity UNVERIFIED.
 Następnie: dotnet new console -o artifacts/codex-g73-b4903-s25/proba --no-restore
+B-4903: 63/63 offline, 77/77 GIS. Raport artifacts/codex-g73-b4903-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po odbiorze: Select-String -Path artifacts/tests/*.xml -SimpleMatch "Game.Tests.EditMode.B4903Tests"
