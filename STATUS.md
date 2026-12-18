@@ -8501,3 +8501,5 @@ B-5106 | FencingStacks.Check po kontroli CargoFit sprawdza cały stos w jednym p
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/FencingStacks.cs artifacts/codex-g75-b5106-s25/offline
 B-5106 | 14 przypadków NUnit EditMode i konsola na kopii źródeł.
 Następny krok: dotnet build artifacts/codex-g75-b5106-s25/offline/Check.csproj
+B-5106 | .NET 16/16, budżety 77/77, dwa unikalne GUID. Unity UNVERIFIED (D107).
+Następny krok lidera po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
