@@ -8478,3 +8478,5 @@ tile-podlaskie-097-072-s25 — zgodne XY DK19 na E i S, brama na 210042889. Po p
 
 tile-podlaskie-079-085-s25 — ponowny CheckOnly exit 1, brak cache prep5, coverage 397 obecne. Bez odpinania derived.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+tile-podlaskie-079-085-s25 — SHA 4/12 OK, 8 rastrów brak. GIS 77/77 w 104,92 s.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-079-085-s25/access.py
