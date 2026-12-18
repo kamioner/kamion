@@ -1,0 +1,42 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0813, graph EPSG:2180, camera settings WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dk66_north",
+      "pos_en": [
+        307.136,
+        984
+      ],
+      "heading_deg": 354,
+      "eye_m": 2.6,
+      "fov_deg": 62,
+      "pitch_deg": -5,
+      "note": "DK66 north"
+    },
+    {
+      "id": "dk66_join",
+      "pos_en": [
+        435.364,
+        -253.538
+      ],
+      "heading_deg": 174,
+      "eye_m": 2.6,
+      "fov_deg": 62,
+      "pitch_deg": -5,
+      "note": "DK66 join"
+    },
+    {
+      "id": "dk66_south",
+      "pos_en": [
+        511.885,
+        -984
+      ],
+      "heading_deg": 174,
+      "eye_m": 2.6,
+      "fov_deg": 62,
+      "pitch_deg": -5,
+      "note": "DK66 south"
+    }
+  ]
+}
