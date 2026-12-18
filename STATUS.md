@@ -8436,4 +8436,6 @@ B-4412 · Offline 8/8, 62 asercje, GIS 77/77. Unity UNVERIFIED do zbiorczego XML
 Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g68-b4412-s25/WYNIKI.md
 ### Karta 388, ADR 0774 wg blocked261-573.csv
 CheckOnly odrzucony. derived to junction, generated brak. Bez zapisu do cache.
-Dalej: Get-FileHash (Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-115-121.json -Raw | ConvertFrom-Json).files.ForEach({ 'C:\Users\matma\Documents\Claude\kamion/artifacts/codex-podlasie-prep5-s25/cache/' + \.local_path })
+Polecenie kontroli: Get-Content Data/Plans/podlasie-s25/blocked261-573.csv
+12/12 SHA. Ingest rozpoznał indeks offline. Audyt potwierdził 1734879 braków rdzenia. Bez budowy na niepełnym terenie.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
