@@ -8447,3 +8447,6 @@ Następny krok: Get-Content artifacts/codex-g70-b4601-s25/WYNIKI.md
 
 B-4701. KayakSeats.Choose dla dodatniej grupy i dwóch stanów magazynowych, bramka Pallets, niedobór w miejscach. EX brak plików B4701 w bazie.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/KayakSeats.cs
+
+B-4701. Dodano 17 przypadków NUnit EditMode, w tym int.MaxValue i trzy werdykty.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/KayakSeats.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g71-b4701-s25/proba
