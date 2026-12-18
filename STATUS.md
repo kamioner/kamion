@@ -8509,3 +8509,6 @@ Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform E
 
 B-5202 · ChessSets liczy komplety, resztę i braki według pary kolor/rodzaj po CargoFit.
 Dalej: Get-Content game/Assets/_Project/Gameplay/ChessSets.cs
+
+B-5202 · 14 przypadków NUnit w Game.Tests.EditMode.B5202Tests.
+Dalej: dotnet test artifacts/codex-g76-b5202-s25/proba
