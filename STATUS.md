@@ -8444,3 +8444,6 @@ Następnie: uv run --no-project python artifacts/codex-podlasie-produkty23-s25/b
 
 Odebrano drugą listę, 25/25, razem 54. Zachowano obie wersje raportu 104-148.
 Następnie: Get-Content artifacts/codex-podlasie-produkty23-s25/cache.txt
+
+Odebrano sześć ostatnich kafli, 107-065 tylko do wznowienia. SSD bez dodatkowych cache exit=0.
+Następnie: uv run --no-project python artifacts/codex-podlasie-produkty23-s25/report.py
