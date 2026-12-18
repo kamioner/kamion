@@ -8441,3 +8441,6 @@ Następnie: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 
 podlaskie-094-159 • OSM 31635,112 m, 22 przecięcia, 2 nakazy. Kierunki S61 i DW drożne w modelu OSM. Bez odbioru Z.
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+podlaskie-094-159 • ADR 0909, 77 testów GIS OK w 113,64 s. Wstrzymano do uzupełnienia NMT i odtworzenia cache prep5.
+Po poprawce lidera: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-159 -CheckOnly -CacheRoot (Get-Content 'C:\Users\matma\Documents\Claude\kamion/artifacts/codex-podlasie-prep5-s25/cache-path.txt')
