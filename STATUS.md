@@ -8480,3 +8480,6 @@ Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-068-
 
 438 world 0, export 0, 524 punkty. Dwa alerty na 537259342 poza trasą. Nav bytes w dowodach.
 Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-068-114-s25/heavy.ps1 tests
+
+438 testy GIS z prywatną kopią instancji C. 77 passed in 117.77s (0:01:57)
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-068-114-s25/verify.py
