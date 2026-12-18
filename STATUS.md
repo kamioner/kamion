@@ -8368,3 +8368,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.
 
 tile-podlaskie-072-123-s25 — build_region offline 0, 86 węzłów, 85 krawędzi, 165 budynków
 Następnie: Get-Content Data/Regions/podlaskie-072-123/roads.graph.json
+
+tile-podlaskie-072-123-s25 — S61 oba kierunki check-route 0 po 5 węzłów, trasa S-W
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-072-123-s25
