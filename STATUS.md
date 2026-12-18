@@ -8468,3 +8468,4 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 441 OSM identyczne SHA logu, WFS potwierdza 10 URL. Dalej po odtworzeniu kopii: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-069-116 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-069-116-s25\artifacts\tile-podlaskie-069-116-s25\cache' -CheckOnly
 441 Staging prywatny 17/17 SHA, izolacja OK. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-069-116
 441 Ingest 1 accepted offline index, utworzono pusty prywatny derived. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-069-116 --offline-index
+441 Region offline OK. Dalej: Get-Content Data/Regions/podlaskie-069-116/terrain.json
