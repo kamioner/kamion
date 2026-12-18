@@ -8380,3 +8380,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 podlaskie-114-078-s25 — DetachDerived 0 przez fizyczną ścieżkę Git, lokalny staging
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-114-078 --offline-index
+
+podlaskie-114-078-s25 — build_region offline 61,74 s, graf 42/43, 243 budynki
+Następnie: Get-Content Data/Regions/podlaskie-114-078/roads.graph.json
