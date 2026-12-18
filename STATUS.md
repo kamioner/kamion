@@ -8555,3 +8555,6 @@ Dalej: dotnet run --project artifacts/codex-g82-b5801-s25/proba
 
 B-5801 · SDK 14/14, 45 asercji, GIS 77/77. Raport artifacts/codex-g82-b5801-s25/WYNIKI.md. Unity UNVERIFIED.
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5801Tests'
+
+B-5911 · Model, 1 stan na serię, bilans bez mnożenia liczby kartonów.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/GlazeLooseRepair.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g83-b5911-s25/proba
