@@ -8436,3 +8436,5 @@ B-4412 · Offline 8/8, 62 asercje, GIS 77/77. Unity UNVERIFIED do zbiorczego XML
 Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g68-b4412-s25/WYNIKI.md
 506 ADR 0892 · 182c8836bd w bazie, coverage 4+4. CheckOnly exit 1, brak cache prep5. Sprawdzam odzyskanie identycznych plików GUGiK w prywatnym katalogu.
 Następny krok · Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-105-153.json
+506 · Prywatne odtworzenie z indeksów WFS i manifestów, SHA 12/12. CheckOnly i DetachDerived 0 przez zarejestrowaną ścieżkę.
+Następny krok · & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-105-153 --offline-index
