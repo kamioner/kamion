@@ -8534,3 +8534,5 @@ B-5605 | Model parowania po wersji i wysokości. Dwie listy ID ordinal na grupę
 Następnie: Get-Content game/Assets/_Project/Gameplay/StandStairPairs.cs
 B-5605 | 7 przypadków NUnit EditMode. Sprawdzenie GUID w śledzonych .meta.
 Następnie: New-Item -ItemType Directory -Force artifacts/codex-g80-b5605-s25/proba
+B-5605 | .NET 7/7, 30 asercji, GIS 77/77. Kopie źródeł zgodne SHA-256. Raport artifacts/codex-g80-b5605-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie (lider, zbiorczy XML): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
