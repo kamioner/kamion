@@ -8421,3 +8421,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4103 · HoneyTare z kontrolą CargoFit i odejmowaniem ograniczonym do pozostałej masy. Następnie testy i próba offline.
 Copy-Item game/Assets/_Project/Gameplay/HoneyTare.cs,game/Assets/_Project/Gameplay/CargoFit.cs 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g65-b4103-s25\proba'
+
+B-4103 · 21 przypadków Game.Tests.B4103Tests, kopie modelu i CargoFit w proba. Następna komenda po przygotowaniu próby
+dotnet run --project 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g65-b4103-s25\proba'
