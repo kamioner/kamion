@@ -8518,3 +8518,5 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 
 B-5406 | Model FIFO z kontrolą CargoFit, masy obsługi i miejsc. Baza 3108ea6e bez modelu i testów.
 Następnie: Get-Content game/Assets/_Project/Gameplay/PipeLiftTrips.cs
+B-5406 | 8 przypadków NUnit EditMode, oba pliki .meta. Następnie kompilacja kopii offline.
+Komenda: dotnet run --project artifacts/codex-g78-b5406-s25/proba
