@@ -8500,3 +8500,4 @@ Fala 74 · 15 zleceń w kolejce, raport i manifest w artifacts/codex-game-triage
 B-5010 · Sprawdzono D102–107, S69 i CargoFit. Brak modelu i testów na wejściu.
 Następny krok po napisaniu modelu: git diff --cached --check
 B-5010 · Model liczy osoby na granicach zmian, waliduje zakresy i ID. Następnie sprawdź testy po dodaniu do indeksu: git diff --cached --check
+B-5010 · Dodano 12 przypadków NUnit. Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/RinkCrew.cs,game/Assets/_Project/Tests/EditMode/B5010Tests.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g74-b5010-s25/proba
