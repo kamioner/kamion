@@ -8512,3 +8512,5 @@ Sprawdzono S70, D102–107 i CargoFit. W bazie 48782512 brak modelu i testów.
 Następny krok: `git diff --check -- game/Assets/_Project/Gameplay/FencingBays.cs`
 Model Find waliduje wszystkie ID i zwraca pierwszy zakres w jednym rzędzie.
 Następny krok: `git diff --cached --check -- game/Assets/_Project/Tests/EditMode/B5109Tests.cs`
+13 przypadków B5109Tests do odbioru XML.
+Następny krok: dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g75-b5109-s25\Offline.csproj -c Release
