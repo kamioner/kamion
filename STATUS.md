@@ -8475,3 +8475,5 @@ Lider po odbiorze fali 73: Select-String -Path artifacts/tests/*.xml -Pattern 'G
 tile-podlaskie-097-072-s25 — karta 403, ADR 0789. CheckOnly exit 1, brak cache prep5, derived nadal junction. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 tile-podlaskie-097-072-s25 — 77 testów OK, 119,94 s. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-072-s25/audit.py
 tile-podlaskie-097-072-s25 — zgodne XY DK19 na E i S, brama na 210042889. Po przywróceniu cache przez lidera: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-097-072 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
+
+tile-podlaskie-103-079-s25 — Staging prep3 12/12 SHA, prywatne wejścia. Dalej w prywatnym stage: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-103-079 --offline-index
