@@ -8582,3 +8582,6 @@ Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd script
 
 401 r2 eksport 673 pkt, zero przeszkód, pięć porównań orto
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-072-100
+
+401 r2 GIS i szwy W N zgodne, S brak, E 0/0, ADR 0787
+Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/tile-podlaskie-072-100-r2-s25/audit.py
