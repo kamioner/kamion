@@ -8453,3 +8453,5 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' scri
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-108-065 --out artifacts/tile-podlaskie-108-065-s25/obstacles.json
 0832 — szew S 2/2 OK, 0 przeszkód, 3 próbki bez nawierzchni, 2 porównania orto
 Dalej: Get-Content artifacts/tile-podlaskie-108-065-s25/obstacles.json
+0832 — ADR i raport, 3 próbki poza bbox, odbiór czeka na far_field oraz szew W
+Dalej: Get-Content artifacts/tile-podlaskie-108-065-s25/world.log -Tail 30
