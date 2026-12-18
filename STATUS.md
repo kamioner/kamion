@@ -8380,3 +8380,6 @@ Dalej — pwsh scripts/cli-jobs/rmwt.ps1 -Names tile-podlaskie-071-121-s25
 
 produkty19 — usunięto 6 worktree i 6 gałęzi po ponownej kontroli scalenia i statusu.
 Dalej — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty19-s25/removed.csv'
+
+produkty19 — 6 795 101 197 B sprawdzone, 34 worktree SSD bez cache Unity, 77 testów zielonych. Instrukcja odbioru w docs/produkty-podlasie-s25.md.
+Dalej — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty19-s25/WYNIKI.md'
