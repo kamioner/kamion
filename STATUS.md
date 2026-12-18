@@ -8430,3 +8430,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 ## codex-g69-b4507-s25 B-4507 (1)
 Model i bramka CargoFit gotowe. Dalej testy granic. Komenda: Get-Content game/Assets/_Project/Gameplay/OrchestraDock.cs
+
+## codex-g69-b4507-s25 B-4507 (2)
+9 przypadkow NUnit gotowych. Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g69-b4507-s25/proba
