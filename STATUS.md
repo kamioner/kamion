@@ -8444,3 +8444,5 @@ Następny krok: dotnet build artifacts/codex-g70-b4601-s25/proba (następnie kon
 
 B-4601 offline 30/30 asercji, budżety 77/77. Unity UNVERIFIED do XML fali. Raport i logi gotowe.
 Następny krok: Get-Content artifacts/codex-g70-b4601-s25/WYNIKI.md
+B-4706: model, bramka CargoFit, szczyt i limit placu. Baza 6c09cfe.
+Następnie: dotnet --list-sdks
