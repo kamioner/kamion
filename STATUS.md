@@ -8363,3 +8363,4 @@ tile-podlaskie-093-158-s25 Karta 521 potwierdzona, CheckOnly exit 1. Dalej Get-C
 tile-podlaskie-093-158-s25 DetachDerived exit 1, brak cache prep5. Dalej cmd /c wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
 tile-podlaskie-093-158-s25 77 testów OK. Dalej cmd /c wgpy.cmd artifacts/tile-podlaskie-093-158-s25/osm.py
 tile-podlaskie-093-158-s25 ADR 0907, szwy OSM. Dalej Get-Content artifacts/tile-podlaskie-093-158-s25/osm.log
+tile-podlaskie-093-158-s25 Raport WYNIKI.md, blokada prep5. Po przywróceniu cache z katalogu Git: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-093-158 -CacheRoot $cache -CheckOnly
