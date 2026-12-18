@@ -8466,3 +8466,5 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 ## B-4913 · codex-g73-b4913-s25
 Sprawdzono D102–107, S68 i CargoFit. SDK 10.0.404.
 Następnie: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g73-b4913-s25/proba --no-restore
+Model i metadane gotowe. Kopie w proba.
+Następnie: dotnet build C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g73-b4913-s25/proba
