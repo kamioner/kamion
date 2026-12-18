@@ -8465,3 +8465,6 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 
 tile-podlaskie-067-112-s25 — Rejestr 432 OK, prep5 CheckOnly exit 1, odzyskanie z manifestów
 pwsh scripts/stage-podlasie.ps1 -Region podlaskie-067-112 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-067-112-s25/artifacts/tile-podlaskie-067-112-s25/cache' -CheckOnly
+
+tile-podlaskie-067-112-s25 — WFS 8/8, staging prywatny 12 SHA OK
+cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-067-112
