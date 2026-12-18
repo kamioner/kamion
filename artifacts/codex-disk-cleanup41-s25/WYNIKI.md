@@ -72,3 +72,6 @@ Bajty logiczne, do 30 pozycji na zestaw. Pomiar kroczący bez dowiązań i bez b
 - 18830890837  C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\win-build\game\Library
 - 2878327423  C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\game\Library
 - 580964730  C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a1e9a7a0a869fb425\game\Library
+## Weryfikacja worktree
+Zarejestrowane poza main 70, w tym started 13. Sprawdzono git merge-base --is-ancestor względem main, końcówki cli.status, queue.txt i research-pending.txt. Plików /tmp/p i /tmp/p2 nie było. Po wykluczeniach 0 zakończonych i scalonych do rmwt. Usunięto 0 worktree i 0 gałęzi. git worktree prune -n -v bez wpisów.
+Jedyny niezarejestrowany katalog tile-bialystok-dojlidy-gorne-s25 jest chroniony. Usunięto 0 osieroconych katalogów.
