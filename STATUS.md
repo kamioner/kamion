@@ -8388,3 +8388,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-072-121 -CacheRoot C:\U
 
 tile-podlaskie-072-121-s25 — Prywatny staging 12 wejść SHA256
 Dalej: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-072-121 --offline-index
+
+tile-podlaskie-072-121-s25 — Offline 81 węzłów 75 krawędzi 225 budynków
+Dalej: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd artifacts/tile-podlaskie-072-121-s25/audit.py
