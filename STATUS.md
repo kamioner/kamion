@@ -8497,3 +8497,6 @@ Dalej po przywróceniu: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-08
 
 ## tile-podlaskie-104-148-s25 — Ponowna kontrola 497, prep5 niedostępny, 12/12 SHA z archiwum
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-104-148 --offline-index
+
+## tile-podlaskie-104-148-s25 — Staging prywatny po ścieżce z git worktree, exit 0
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-104-148 --offline-index
