@@ -8383,3 +8383,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.
 
 572 — NMT 2022 bez luk, 4 węzły, 2 krawędzie, 1 obrys OSM
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd artifacts/tile-podlaskie-118-077-s25/qa.py
+
+572 — DW689 oba kierunki i 3 kamery, dojazd access=no wyłączony
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-118-077 --context --refresh-restrictions (slot heavy)
