@@ -8552,3 +8552,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/SeedlingRackPick.cs
 
 B-5806 · Przygotowano 14 przypadków NUnit EditMode. Unity UNVERIFIED.
 Następnie: dotnet run --project artifacts/codex-g82-b5806-s25/proba -c Release
+
+B-5806 · .NET PASS 261226 asercji, 17414 scenariuszy z niezależnym porównaniem.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
