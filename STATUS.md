@@ -8564,3 +8564,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 
 tile-podlaskie-061-108-r2-s25 — Staging w zarejestrowanej ścieżce exit 0
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-061-108 --offline-index
+
+tile-podlaskie-061-108-r2-s25 — Prywatne derived i generated, build_region offline exit 0
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-061-108-r2-s25
