@@ -8436,3 +8436,5 @@ B-4412 · Offline 8/8, 62 asercje, GIS 77/77. Unity UNVERIFIED do zbiorczego XML
 Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g68-b4412-s25/WYNIKI.md
 Karta 522. Rejestr obecny, CheckOnly 1, brak prep5. Odtworzenie prywatne z pinów po weryfikacji WFS.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-158 -CacheRoot artifacts/tile-podlaskie-094-158-s25/cache -CheckOnly
+522. Odtworzono prywatnie 15 wejść, WFS i SHA zgodne. Staging 0.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-094-158 --offline-index
