@@ -8559,3 +8559,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 [tile-podlaskie-089-153-r2-s25] SHA prep6 15 plików OK. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-089-153 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-089-153 -DetachDerived
 
 [tile-podlaskie-089-153-r2-s25] Staging prywatny prep6. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-089-153 --offline-index
+
+[tile-podlaskie-089-153-r2-s25] Graf i teren offline NMT 2025. Dalej: Get-Content Data/Regions/podlaskie-089-153/roads.graph.json -First 30
