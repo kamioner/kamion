@@ -8564,3 +8564,6 @@ Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/
 
 401 r2 ingest exit 1, indeks offline zaakceptowany, OSM cached
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-072-100 --offline-index
+
+401 r2 OSM 382 dróg, 0 landuse, prywatny adapter pustego schematu
+Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/tile-podlaskie-072-100-r2-s25/empty.py tools/worldgen/build_region.py --region podlaskie-072-100 --offline-index
