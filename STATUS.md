@@ -8500,3 +8500,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 
 tile-podlaskie-092-135-s25 — QA 75 passed 2 skipped, szwy 0 FAIL, konflikt W i 2 no-surface
 Dalej: Get-Content artifacts/tile-podlaskie-092-135-s25/obstacles.json
+
+tile-podlaskie-092-135-s25 — Raport i ADR, odbiór playera oczekuje na lidera
+Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy -Owner tile-podlaskie-092-135-s25
