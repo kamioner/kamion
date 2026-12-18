@@ -8536,3 +8536,6 @@ Następnie: Copy-Item game/Assets/_Project/Gameplay/LoomDeposit.cs,game/Assets/_
 
 B-5314 | Kompilacja .NET 0 błędów, 0 ostrzeżeń. Dodano 8 przypadków NUnit EditMode.
 Następnie: dotnet run --project 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g77-b5314-s25\proba' -p:Nullable=disable
+
+B-5314 | Offline 111/111 asercji, GIS 77/77, GUID unikalne. C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g77-b5314-s25\WYNIKI.md. Unity UNVERIFIED, lider sprawdza 8 przypadków Game.Tests.EditMode.B5314Tests w XML.
+Następnie (lider, zbiorczo po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
