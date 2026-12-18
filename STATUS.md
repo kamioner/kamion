@@ -8533,3 +8533,6 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 
 B-5610 | Model z bramką CargoFit, pierwszym skanem i listą braków. Minuty long bez arytmetyki.
 Następnie: Get-Content game/Assets/_Project/Gameplay/StandSectionReady.cs
+
+B-5610 | Przygotowano 9 przypadków NUnit i kopie do próby offline.
+Następnie: dotnet test C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g80-b5610-s25/proba -- NUnit.TestOutputXml=C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g80-b5610-s25
