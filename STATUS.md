@@ -8425,3 +8425,5 @@ podlaskie-093-156 — WFS 8/8 godeł, SHA PBF i pierwszego ASC zgodne. Odtwarzan
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' artifacts/tile-podlaskie-093-156-s25/asc.py
 podlaskie-093-156 — 12/12 SHA, CheckOnly i DetachDerived 0 na prywatnym cache.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-093-156 --offline-index
+podlaskie-093-156 — build_region 0, graf 112/110, 109 budynków, Z 209,22.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' artifacts/tile-podlaskie-093-156-s25/audit.py
