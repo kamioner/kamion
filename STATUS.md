@@ -8364,3 +8364,5 @@ tile-podlaskie-069-121-s25 — coverage 534 ADR 0920 OK. CheckOnly prep5 exit 1,
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-069-121 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-069-121-s25/artifacts/tile-podlaskie-069-121-s25/cache' -CheckOnly po odtworzeniu wejść z manifestów.
 Prywatny staging 10 SHA OK, CheckOnly i DetachDerived exit 0 z fizycznej ścieżki Git. Pin NMT 2025.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-069-121 --offline-index
+build_region OK 57/57, 113 budynków, Z 145.13, trzy punkty QA. derived lokalny.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-069-121 --check-route (slot heavy)
