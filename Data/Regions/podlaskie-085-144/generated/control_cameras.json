@@ -1,0 +1,234 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0180",
+   "look_at": [
+    -800.833,
+    869.525,
+    165.669
+   ],
+   "note": "driver eye 2.5 m, control route s = 180 m of 2885 m (unnamed)",
+   "pos": [
+    -855.86,
+    845.522,
+    165.904
+   ],
+   "route_s_m": 180.292,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0541",
+   "look_at": [
+    -455.773,
+    878.48,
+    170.11
+   ],
+   "note": "driver eye 2.5 m, control route s = 541 m of 2885 m (unnamed)",
+   "pos": [
+    -512.519,
+    895.718,
+    171.676
+   ],
+   "route_s_m": 540.875,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0901",
+   "look_at": [
+    -178.438,
+    667.375,
+    168.406
+   ],
+   "note": "driver eye 2.5 m, control route s = 901 m of 2885 m (unnamed)",
+   "pos": [
+    -215.124,
+    714.666,
+    169.892
+   ],
+   "route_s_m": 901.458,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1262",
+   "look_at": [
+    -58.8,
+    328.126,
+    165.196
+   ],
+   "note": "driver eye 2.5 m, control route s = 1262 m of 2885 m (unnamed)",
+   "pos": [
+    -78.22,
+    384.927,
+    166.667
+   ],
+   "route_s_m": 1262.042,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1623",
+   "look_at": [
+    100.65,
+    8.409,
+    164.368
+   ],
+   "note": "driver eye 2.5 m, control route s = 1623 m of 2885 m (unnamed)",
+   "pos": [
+    62.742,
+    54.985,
+    166.212
+   ],
+   "route_s_m": 1622.625,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1983",
+   "look_at": [
+    302.687,
+    -289.568,
+    158.954
+   ],
+   "note": "driver eye 2.5 m, control route s = 1983 m of 2885 m (unnamed)",
+   "pos": [
+    272.554,
+    -237.731,
+    161.445
+   ],
+   "route_s_m": 1983.209,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s2344",
+   "look_at": [
+    459.664,
+    -614.169,
+    155.914
+   ],
+   "note": "driver eye 2.5 m, control route s = 2344 m of 2885 m (unnamed)",
+   "pos": [
+    431.626,
+    -561.075,
+    157.069
+   ],
+   "route_s_m": 2343.792,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s2704",
+   "look_at": [
+    636.504,
+    -928.055,
+    158.132
+   ],
+   "note": "driver eye 2.5 m, control route s = 2704 m of 2885 m (unnamed)",
+   "pos": [
+    603.695,
+    -877.83,
+    159.028
+   ],
+   "route_s_m": 2704.375,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_01_above",
+   "look_at": [
+    -542.489,
+    916.176,
+    169.411
+   ],
+   "note": "roundabout from ~40 m: Rondo imienia Antoniego Paciorko",
+   "pos": [
+    -472.489,
+    996.176,
+    211.411
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 314.377,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    780.438,
+    162.581
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -988.73,
+    794.582,
+    163.506
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    -988.932,
+    164.741
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    996.437,
+    -1014.856,
+    165.075
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    735.595,
+    -1023.0,
+    159.551
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    706.966,
+    -999.322,
+    159.401
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    17.201,
+    1023.0,
+    163.728
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -20.529,
+    1019.478,
+    163.793
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-085-144",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
