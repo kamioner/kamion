@@ -8431,3 +8431,5 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 ## codex-game-triage71-s25
 Zarezerwowano B-4701–4715. S66 obejmuje 15 niezależnych modeli obsługi spływów. Fala 70 zajęła okna.
 Następny krok — kontrola nazw: git ls-files '*Kayak*' '*B47*Tests*'
+Fala 71 — 15 kart i 15 task.md, 60 rozłącznych ścieżek, potwierdzono 15 wpisów queue.txt. Raport w artifacts/codex-game-triage71-s25/WYNIKI.md.
+Następny krok lidera po integracji — git ls-files --error-unmatch -- @(Get-Content artifacts/codex-game-triage71-s25/sciezki.txt)
