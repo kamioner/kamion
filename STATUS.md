@@ -8480,3 +8480,4 @@ tile-podlaskie-117-079-s25 — OSM SHA zgodne, wariant W–W przez 1900545130 i 
 tile-podlaskie-117-079-s25 — 77/77 w 112,43 s. Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-117-079-s25/west.csv'
 tile-podlaskie-117-079-s25 — 8/8 XY W zgodnych z ways.csv 116-079. ADR 0957, brak zatwierdzonego pokrycia. Po uzupełnieniu przez lidera: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-117-079 -CheckOnly
 tile-podlaskie-088-146-s25 — CheckOnly 1, brak prep5 i 11 plików GUGiK. SHA OSM zgodne. Dalej: Get-Content Data/SourceManifests/podlaskie-088-146.gugik-availability.json
+tile-podlaskie-088-146-s25 — Prywatny staging 12/12 z SHA. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-088-146 --offline-index
