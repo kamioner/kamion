@@ -8501,3 +8501,6 @@ Fala 74 · 15 zleceń w kolejce, raport i manifest w artifacts/codex-game-triage
 ## B-5015 · codex-g74-b5015-s25
 Sprawdzono D102–107, S69 i CargoFit. Na cd032300 brak modelu i testów. SDK 10.0.404.
 Dalej: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
+
+B-5015 · Model porównuje koszty pełnych tras, pilnuje limitów i remisu ordinal.
+Dalej: dotnet build artifacts/codex-g74-b5015-s25/proba
