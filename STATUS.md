@@ -8355,3 +8355,4 @@ check-route OK. Dalej w slocie: wgpy.cmd tools/worldgen/roads/build_world.py --r
 75 passed, 2 skipped. Topview OK, brak kolizji, 3 no-surface. Dalej: wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-085-143,podlaskie-086-143
 ADR 0880, oba styki XYZ zgodne. Dalej: Get-Content docs/produkty-podlasie-s25.md; archiwizacja F i kontrola SHA.
 Sprawdzono from/to w262880593 (S→E). Dalej: wgpy.cmd artifacts/tile-podlaskie-085-143-s25/archive.py
+Archiwum 302 pliki OK, junction i porządki 1879727741 B. Lider: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-085-143-s25/WYNIKI.md
