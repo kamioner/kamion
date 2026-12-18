@@ -8536,3 +8536,5 @@ B-5306 | NUnit, 8 przypadków. Dalej: dotnet run --project C:/Users/matma/Docume
 B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 Produkty28 S25. 8 scalonych kafli exit=0 (6 C, 2 E). Dalej: uv run --no-project python C:\Users\matma\Documents\Claude\kamion\artifacts/codex-podlasie-produkty28-s25/batch.py initial.csv
+
+Produkty28. 6 rewizji C na F, SHA OK. Dalej po E: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts/codex-podlasie-produkty28-s25/check.ps1
