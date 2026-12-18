@@ -8540,3 +8540,6 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6315 — model bilansu, kontrola stanu i sumy pary po każdym ruchu.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/FoldCrateMidnight.cs
+
+B-6315 — 5 przypadków NUnit EditMode, w tym obie granice doby i limit long.
+Następny krok: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g87-b6315-s25/proba --no-restore
