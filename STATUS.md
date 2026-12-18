@@ -8537,3 +8537,6 @@ Następnie przygotować testy i próbę SDK. Komenda: dotnet --list-sdks
 
 B-5611: 20 przypadków NUnit, kompilacja SDK bez ostrzeżeń i błędów. GUID-y unikalne.
 Następnie uruchomić próbę offline: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g80-b5611-s25\proba/Probe.csproj
+
+B-5611: właściwa komenda próby to dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g80-b5611-s25\proba/check/Probe.csproj. PASS 20046 asercji, 77 testów GIS. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g80-b5611-s25/WYNIKI.md.
+Następnie lider w zbiorczym odbiorze D107 (Unity UNVERIFIED): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
