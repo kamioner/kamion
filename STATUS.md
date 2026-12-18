@@ -8402,3 +8402,5 @@ B-4203 · Model kontroli plomb i bramka CargoFit gotowe. 5 list rozbieżności.
 Następnie: Get-Content game/Assets/_Project/Gameplay/ApiarySeal.cs
 B-4203 · NUnit Game.Tests.EditMode.B4203Tests, 7 przypadków. Próba D107 offline.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/ApiarySeal.cs,game/Assets/_Project/Gameplay/CargoFit.cs 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g66-b4203-s25\proba'
+B-4203 · SHA 51aab503eb, .NET 31/31, GIS 77/77. Unity UNVERIFIED do odbioru D107 (7 przypadków w XML).
+Następny krok lidera po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B4203Tests'
