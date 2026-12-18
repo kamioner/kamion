@@ -8400,3 +8400,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/wo
 
 tile-podlaskie-072-121-s25 — GIS i testy 75 PASS 2 SKIP, bez kolizji W-N
 Dalej: git diff --stat 6d2ae4ff5e
+
+tile-podlaskie-072-121-s25 — ADR 0916 i ocena orto, odbiór warunkowy
+Dalej: git diff --stat 6d2ae4ff5e HEAD
