@@ -8537,3 +8537,6 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 
 B-6015 Model rozliczeń i dwa GUID. Brak BACKLOG-S79.
 Następny krok: $ Get-Content game/Assets/_Project/Gameplay/BilliardCaseDeposit.cs
+
+B-6015 4 przypadki NUnit przygotowane do odbioru D107.
+Następny krok: $ dotnet new console -o artifacts/codex-g84-b6015-s25/proba --no-restore
