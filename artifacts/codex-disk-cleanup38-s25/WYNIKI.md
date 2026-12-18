@@ -76,3 +76,12 @@ Rozmiary logiczne z pomiaru przed usunięciem. Sprawdzono czystość Git, juncti
 - C:\kamion-wt\codex-g65-b4103-s25 — 5955054282 B
 - D:\kamion-wt\codex-g64-b4010-s25 — 5951659329 B
 - E:\kamion-wt\codex-g64-b4011-s25 — 5953750952 B
+- E:\kamion-wt\codex-g64-b4012-s25 — 5952117892 B (Git zakończył usuwanie, katalog i wpis zniknęły, pozostał pusty junction na C:)
+## Kolizja i cache
+Inny proces czyścił b4013 i b4015. Skan b4013 zgłosił brak katalogu, przy b4015 zatrzymałem swoją zdublowaną serię. Nie zaliczam tych katalogów. Prune odłożone, bo próbny przebieg wskazał trwające usunięcia. Automatyczna kontrola odrzuciła odpięcie martwego junction b4012 i zbiorcze kasowanie cache (blocked by policy). Usunąłem tylko poniższe nieśledzone pliki nodeids. Pozostały pliki opisowe i cache pominięte ze względu na równoległe sprzątanie. Nie znaleziono __pycache__ w skanowanej grupie. uv cache prune nie znalazł zbędnych wpisów. Brak cli-try*.log powyżej 50 MB w pomiarze bez junctionów i nazw chronionych.
+- C:\kamion-wt\codex-podlasie-produkty19-s25\.pytest_cache\v\cache\nodeids — 6628 B
+- C:\kamion-wt\codex-podlasie-produkty21-s25\.pytest_cache\v\cache\nodeids — 6628 B
+- D:\kamion-wt\codex-podlasie-produkty16-s25\.pytest_cache\v\cache\nodeids — 6628 B
+- D:\kamion-wt\codex-podlasie-produkty18-s25\.pytest_cache\v\cache\nodeids — 6628 B
+- D:\kamion-wt\codex-podlasie-produkty20-s25\.pytest_cache\v\cache\nodeids — 6628 B
+- E:\kamion-wt\codex-podlasie-produkty17-s25\.pytest_cache\v\cache\nodeids — 6628 B
