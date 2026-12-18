@@ -8543,3 +8543,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/FoldCrateNesting.cs
 
 B-6303 — 20 przypadków NUnit i kopie offline.
 Następnie: dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g87-b6303-s25/proba/proba.csproj
+
+B-6303 — offline 20/20 (57 asercji), GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107.
+Następnie: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g87-b6303-s25/WYNIKI.md'
