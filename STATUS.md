@@ -8489,3 +8489,4 @@ ADR 0647 — scalono main, coverage 261 obecny. Dalej: pwsh scripts/stage-podlas
 0647 — DK63 S-N i punkty QA. Dalej po zajęciu heavy cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-071-087 --check-route
 0647 — Check-route OK. Dalej w heavy cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-071-087 --context --refresh-restrictions
 0647 — Świat wygenerowany. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-071-087
+0647 — Eksport 1025 punktów. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-071-087 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-071-087-s25/obstacles.json
