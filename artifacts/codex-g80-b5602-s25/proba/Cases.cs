@@ -14,7 +14,6 @@ namespace Game.Tests.EditMode
         static Package P(string id, int first, int last) => new Package(id, "R", first, last);
         static Report Scan(params Package[] packages) => Check(Feature.Pallets, Rows, packages).Rows[0];
 
-        
         public void AdjacentPackagesCoverRow()
         {
             var result = Check(Feature.Pallets | Feature.LooseBulk, Rows, new[] { P("b", 4, 8), P("a", 1, 3) });
@@ -23,7 +22,6 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(0, row.Missing.Count + row.Overlaps.Count + row.Outside.Count);
         }
 
-        
         public void SharedEndAndSeparateGaps()
         {
             var row = Scan(P("a", 2, 4), P("b", 4, 5), P("c", 7, 7));
@@ -31,7 +29,6 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(new[] { new Segment(1, 1), new Segment(6, 6), new Segment(8, 8) }, row.Missing);
         }
 
-        
         public void MergeAcrossMultiplicityChanges()
         {
             var row = Scan(P("a", -4, 12), P("b", -2, 3), P("c", 2, 2), P("d", 4, 10), P("e", 13, 14));
@@ -40,7 +37,6 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(0, row.Missing.Count);
         }
 
-        
         public void FullIntegerDomain()
         {
             var row = Check(Feature.Pallets, new[] { new Row("R", int.MaxValue) },
@@ -50,7 +46,6 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(0, row.Missing.Count);
         }
 
-        
         public void RepeatPreservesInputAndIndependentRows()
         {
             var rows = new[] { new Row("r", 2), Rows[0] };
@@ -69,7 +64,6 @@ namespace Game.Tests.EditMode
             }
         }
 
-        
         public void CargoGatePrecedesValidation()
         {
             foreach (Feature? declaration in new Feature?[] { null, (Feature)9, Feature.None, Feature.Refrigeration })
@@ -80,7 +74,6 @@ namespace Game.Tests.EditMode
             }
         }
 
-        
         public void RejectBadRows()
         {
             Assert.Throws<ArgumentNullException>(() => Check(Feature.Pallets, null, null));
@@ -90,7 +83,6 @@ namespace Game.Tests.EditMode
                 Assert.Throws<ArgumentException>(() => Check(Feature.Pallets, rows, Array.Empty<Package>()));
         }
 
-        
         public void RejectBadPackages()
         {
             foreach (var bad in new[] { P(null, 1, 2), P(" ", 1, 2), P("a", 3, 4), P("b", 4, 3),
@@ -99,4 +91,3 @@ namespace Game.Tests.EditMode
         }
     }
 }
-
