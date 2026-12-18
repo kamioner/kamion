@@ -8357,3 +8357,6 @@ Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' t
 
 tile-podlaskie-090-153-s25 — ingest rozpoznał zaakceptowany indeks offline (exit 1)
 Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-090-153 --offline-index
+
+tile-podlaskie-090-153-s25 — region offline, 150 węzłów, 147 krawędzi, 181 budynków
+Dalej — Get-Content Data/Regions/podlaskie-090-153/region.yaml
