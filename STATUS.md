@@ -8442,3 +8442,4 @@ Rejestr 547 potwierdzony. CheckOnly prep5 exit 1, brak katalogu cache. Nie odpin
 0933 build_region offline OK. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-074-076 --check-route (slot heavy)
 0933 check-route OK 4 węzły. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-074-076 --context --refresh-restrictions (slot heavy)
 0933 Świat i trasa 418 punktów, KRTG w dowodach. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-074-076
+0933 GIS 64+64, route_obstacles 0, pytest 75 passed 2 skipped. Dalej Get-Content artifacts/tile-podlaskie-074-076-s25/verify.log
