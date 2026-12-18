@@ -8468,3 +8468,5 @@ Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-068-093 --offline-index
 298. build_region offline exit 0. Z 130,53 m, 50 węzłów, 48 krawędzi, 367 budynków, brak luk NMT.
 Dalej: Get-Content Data/Regions/podlaskie-068-093/roads.graph.json
+298. --check-route S–W i W–S exit 0 po 4 węzły. Punkty QA w route_endpoints.json.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-068-093-s25
