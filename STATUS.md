@@ -8360,3 +8360,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/wo
 
 509. build_region offline OK 88,95 s, pin 2025
 Dalej: Get-Content Data/Regions/podlaskie-107-153/roads.graph.json -Head 10
+
+509. DK16 W-N 155,542 m, QA 13 szwów i 3 wlotów, check-route OK
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-107-153-s25
