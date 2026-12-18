@@ -43,3 +43,11 @@ Pomiń 092-135 (tylko raport autora) i 107-070 (teren bez świata i trasy). Dla 
 Sprawdź commit z removed.csv i sumy z manifest.json przez junction kafla. Do odbioru wybierz 29 paczek z glb 130. Pozostałe 10 pomiń przy imporcie, w tym 097-142 bez dopuszczalnej trasy. Odtwórz w izolowanym projekcie Data/raw/derived/<kafel> i Data/Regions/<kafel>/generated. Dla 064-104 i 089-147 oba katalogi leżą pod stage/Data. Na 089-147 wybierz world_manifest.json z generated. Dla 064-104 przed odbiorem rozstrzygnij limit osi DK63 z ADR 0710.
 
 Trasy są w evidence. Na 094-138 użyj route.bytes, na 089-138 final_route.bytes po korekcie (obie kopie mają ten sam SHA-256), na pozostałych wybierz <kafel>_route.bytes. Na 086-144 sprawdź zgłoszenia edge_closures_check z raportu autora. Przed aktywacją wykonaj punkty 4 i 5.
+
+## Odbiór z rundy produkty26
+
+W tabeli w `artifacts/codex-podlasie-produkty26-s25/WYNIKI.md` odszukaj ścieżkę manifestu względem junctionu kafla. Tylko dla 071-087 i 088-145 jest to plik w korzeniu. Dla pozostałych wybierz `revisions/<pełny SHA>/manifest.json`. Porównaj commit z removed.csv i sprawdź rozmiar i SHA-256 każdego pliku z files względem katalogu manifestu.
+
+W izolowanym projekcie odtwórz `Data/raw/derived/<kafel>` i `Data/Regions/<kafel>/generated`. Na 103-079 weź oba z `local/stage` i trasę z Nav tego samego stage. Na 092-135 trasa jest w local, na 074-100 w evidence/qa-0776, na 088-145 w evidence/products, na pozostałych światach do odbioru w evidence. Wybierz `<kafel>_route.bytes` i wykonaj kontrole z punktów 4 i 5.
+
+Pomiń 071-083 i 124-100 z brakami wejść. Świat 093-156 w `artifacts/tile-podlaskie-093-156-s25/offline` zachowaj do diagnostyki wiaduktu S61. Wstrzymaj odbiór przejazdu do poprawy kolizji zgodnie z ADR 0905.

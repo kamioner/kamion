@@ -8502,3 +8502,5 @@ Zabezpieczono 9 dostaw na F, zwolniono 8 worktree C i 1 E. Dowody w removed.csv.
 Następnie: pwsh -File artifacts/codex-podlasie-produkty26-s25/check.ps1
 Druga partia 3 dostaw zweryfikowana i usunięta, łącznie 12. Spis cache w cache.txt.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+77 testów GIS OK. Raport i manifesty w artifacts/codex-podlasie-produkty26-s25, instrukcja w docs/produkty-podlasie-s25.md. Brak cache do usunięcia.
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion/artifacts/codex-podlasie-produkty26-s25/WYNIKI.md
