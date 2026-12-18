@@ -85,3 +85,9 @@ Brak D:/kamion-archive i D:/kamion-backup.
 
 22 wstępnych kandydatów z exit=0 i scaloną gałęzią zniknęło z listy przed operacją. W ponownej kontroli 0 do usunięcia. Nie uruchamiałem rmwt. git worktree prune -nv nie wskazał wpisów. Jedyny katalog poza rejestrem to chroniony tile-bialystok-dojlidy-gorne-s25. Nie usunąłem worktree, gałęzi ani osieroconych katalogów.
 
+## Cache i logi
+
+Automatyczna kontrola odrzuciła rekurencyjne usuwanie .pytest_cache w zakończonych worktree. Pozostawiono cache. Wśród zmierzonych katalogów głównych zakończonych worktree poza ochroną i kolejkami nadal istnieje 28 cache (186108 B podczas pomiaru). Library i Temp w chronionych katalogach pozostawiono. Cache uv poza repozytorium. W skanowanych artefaktach 0 cli-try*.log powyżej 50 MB. Bez kompresji.
+
+Cztery pliki testów budżetowych GIS przez wgpy.cmd — 77/77 w 167,71 s. Bez zmian gry, bez Unity i visual-qa.
+
