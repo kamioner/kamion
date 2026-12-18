@@ -8519,3 +8519,6 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-po
 
 codex-podlasie-produkty27-s25 — 093-137: 255 plików derived i 10 generated zgodnych z sha18.csv na F, 130 GLB. Slot zwolniony. Kolejne 7 kwalifikacji.
 Następny krok: uv run --no-project python C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty27-s25\batch.py final.csv
+
+codex-podlasie-produkty27-s25 — druga partia 7, łącznie 23 usunięte. Skan SSD bez cache do usunięcia. Prune wskazuje obce wpisy.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
