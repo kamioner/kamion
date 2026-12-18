@@ -8441,3 +8441,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 podlaskie-103-153 • 77 passed w 129,06 s. Spis wejść w artifacts/tile-podlaskie-103-153-s25/inputs.log.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-103-153-s25/osm.py
+
+podlaskie-103-153 • audyt PBF, 13 przecięć, dodano QA zachodu. Dalej sprawdzenie WFS i prywatne odtworzenie cache z przypiętych URL.
+Dalej: pwsh artifacts/tile-podlaskie-103-153-s25/recover.ps1
