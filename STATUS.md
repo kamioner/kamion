@@ -8542,3 +8542,5 @@ B-6406 | Sprawdzono S83, D102–107 i CargoFit. Brak modelu i testów na e578c46
 Następny krok po napisaniu modelu: git diff --cached --check
 B-6406 | Plan z kontrolą manifestu, kolejką dostępnych palet i przeszkodami do ostatniej palety odbiorcy.
 Następny krok: dotnet new console -o artifacts/codex-g88-b6406-s25/proba --no-restore
+B-6406 | 6 przypadków NUnit EditMode. Przygotowano projekt SDK.
+Następny krok po skopiowaniu źródeł: dotnet run --project artifacts/codex-g88-b6406-s25/proba
