@@ -8543,3 +8543,6 @@ Następnie sprawdź nazwy testów poleceniem git grep B6310Tests -- game/Assets/
 
 B-6310 WIP 2. Dodano 6 przypadków NUnit EditMode. Następna komenda przygotowuje próbę offline.
 Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/FoldCrateBatchTrace.cs -Destination C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g87-b6310-s25\proba
+
+B-6310 WIP 3. Offline 48/48 asercji, GIS 77/77. Raport artifacts/codex-g87-b6310-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zajęciu slotu przy odbiorze fali uruchamia pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 i sprawdza 6 przypadków Game.Tests.EditMode.B6310Tests w XML.
