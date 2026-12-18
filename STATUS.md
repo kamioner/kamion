@@ -8558,3 +8558,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 401 r2 coverage 401, CheckOnly 12 plików exit 0
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-072-100 -CacheRoot F:/kamion-archiwum/cache-prep/podlaskie-072-100 -DetachDerived
+
+401 r2 prep6 12 SHA OK, odpięty junction, lokalne katalogi na D
+Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-072-100
