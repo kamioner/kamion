@@ -8421,3 +8421,5 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4404 — Model rezerwy i dwa niezależne niedobory. Następnie skopiować źródła do próby.
 Copy-Item game/Assets/_Project/Gameplay/CeramicReserve.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g68-b4404-s25/proba
+B-4404 — 6 przypadków NUnit. Następnie próba offline.
+dotnet run --project artifacts/codex-g68-b4404-s25/proba
