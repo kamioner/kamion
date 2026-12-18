@@ -8433,3 +8433,6 @@ Dalej: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\co
 
 B-4413 | 5 przypadków NUnit EditMode, WORKING_VALUE. Dalej próba offline na kopiach.
 Copy-Item game/Assets/_Project/Gameplay/CeramicReturns.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g68-b4413-s25/proba
+
+B-4413 | eabefb5ed2, .NET 35/35, budżety 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g68-b4413-s25/WYNIKI.md. Unity UNVERIFIED (D107).
+Lider po odbiorze: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B4413Tests'
