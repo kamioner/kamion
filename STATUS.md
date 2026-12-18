@@ -8501,3 +8501,5 @@ Fala 74 · 15 zleceń w kolejce, raport i manifest w artifacts/codex-game-triage
 ## codex-g75-b5104-s25 — B-5104
 Sprawdzono D102–107 i CargoFit. Na cd032300 brak modelu i testów.
 Dalej po implementacji: git diff --cached --check
+Model FencingCovers liczy pasy i rolki w O(1), zwraca reszty po indeksie. Dodano meta.
+Dalej: dotnet new console --no-restore -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g75-b5104-s25/offline
