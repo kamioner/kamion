@@ -8559,3 +8559,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 ### tile-podlaskie-095-162-r2-s25 | ADR 0913 | kontrola wejść
 Karta 527 w blocked261-573.csv, brak zgody w coverage.csv, derived → main. Bez stagingu. SHA 8 plików w artifacts/tile-podlaskie-095-162-r2-s25/input.csv.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+tile-podlaskie-095-162-r2-s25 — 8/8 SHA prep6, 1031 braków tylko w buforze, 77 testów OK. Bez świata, oczekuje na NMT i PRG.
+Następny krok lidera po korekcie wejść: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-095-162-r2-s25/check.py F:\kamion-archiwum\cache-prep\podlaskie-095-162
