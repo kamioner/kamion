@@ -8501,3 +8501,5 @@ Fala 74 · 15 zleceń w kolejce, raport i manifest w artifacts/codex-game-triage
 ## B-5102 · codex-g75-b5102-s25
 Przeczytano zasady, D102–107 i S70. Start cd032300, brak modelu i testów, SDK 10.0.404.
 Dalej: `dotnet new console --no-restore -o artifacts/codex-g75-b5102-s25/check`
+B-5102 · Model i meta gotowe. Kopia z CargoFit kompiluje się, 0 błędów i ostrzeżeń.
+Dalej: `dotnet run --no-restore --project artifacts/codex-g75-b5102-s25/check -p:Nullable=disable` po dodaniu prób.
