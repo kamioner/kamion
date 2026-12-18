@@ -8400,3 +8400,6 @@ Następny krok lidera: git diff main...codex-game-triage64-s25 -- docs/owner/BAC
 
 B-4205: model rozlewu, 3 listy konfliktów, bramka CargoFit.
 Dalej: Get-Content game/Assets/_Project/Gameplay/ApiaryBatchLock.cs (przygotowanie NUnit).
+
+B-4205: Game.Tests.B4205Tests, 9 przypadków NUnit.
+Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g66-b4205-s25/proba
