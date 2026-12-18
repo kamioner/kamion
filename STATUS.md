@@ -8436,3 +8436,6 @@ Następny krok | cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\
 
 tile-podlaskie-061-114-s25 · build_region offline 39 węzłów, 38 krawędzi, 125 budynków
 Następny krok | Get-Content Data/Regions/podlaskie-061-114/roads.graph.json -Raw | ConvertFrom-Json
+
+tile-podlaskie-061-114-s25 · Kontrola 1869B S-E i E-S
+Następny krok | cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-061-114 --context --refresh-restrictions
