@@ -8512,3 +8512,5 @@ Przeczytano zasady, D102–107, S71 i CargoFit. W bazie f0c9e31c brak modelu i t
 Następnie po implementacji: `git diff --cached --check`
 B-5203 · Model z walidacją i przydziałem od startu stanowiska do wspólnego końca sesji. Braki zachowują wiersz.
 Dalej: `dotnet new console -o artifacts/codex-g76-b5203-s25/proba --no-restore`
+B-5203 · 7 przypadków NUnit przygotowanych do D107. Projekt konsolowy utworzony.
+Dalej po przygotowaniu asercji: `dotnet run --project artifacts/codex-g76-b5203-s25/proba`
