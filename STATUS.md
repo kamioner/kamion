@@ -8487,3 +8487,5 @@ tile-podlaskie-124-100-s25 • 18.12 ponowny CheckOnly odrzucony. Karta 218 w bl
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 tile-podlaskie-124-100-s25 • cztery zestawy pytest, exit 0. 77 passed in 99.87s (0:01:39)
 Dalej: Select-String '826123' C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-123-100-s25/edge.log
+tile-podlaskie-124-100-s25 • ADR 0604, 5/5 osi z seam.log 211 zgodnych XY, dodatkowy track 168384574. NMT nadal zablokowany.
+Po zatwierdzeniu pokrycia przez lidera: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-124-100 -CheckOnly
