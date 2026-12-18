@@ -8540,3 +8540,6 @@ Dalej: git diff --check -- docs/owner/BACKLOG-S81.md
 
 G86 • S81 zawiera 15 modeli dostaw chłodnią.
 Dalej: Get-Content docs/owner/BACKLOG-S81.md
+
+G86 • Zlecono B-6201–6215, 15 kart i 60 rozłącznych ścieżek. Raport w artifacts/codex-game-triage86-s25.
+Dalej: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage86-s25/WYNIKI.md' -Encoding UTF8
