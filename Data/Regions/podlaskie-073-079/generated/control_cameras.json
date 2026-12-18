@@ -1,0 +1,200 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0143",
+   "look_at": [
+    32.343,
+    860.555,
+    129.816
+   ],
+   "note": "driver eye 2.5 m, control route s = 143 m of 1718 m (unnamed)",
+   "pos": [
+    -4.397,
+    908.011,
+    131.258
+   ],
+   "route_s_m": 143.151,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0429",
+   "look_at": [
+    202.914,
+    630.624,
+    127.642
+   ],
+   "note": "driver eye 2.5 m, control route s = 429 m of 1718 m (unnamed)",
+   "pos": [
+    165.636,
+    677.669,
+    129.376
+   ],
+   "route_s_m": 429.452,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0716",
+   "look_at": [
+    359.824,
+    392.621,
+    123.542
+   ],
+   "note": "driver eye 2.5 m, control route s = 716 m of 1718 m (Zambrowska)",
+   "pos": [
+    334.02,
+    446.655,
+    125.732
+   ],
+   "route_s_m": 715.754,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1002",
+   "look_at": [
+    469.809,
+    128.289,
+    122.643
+   ],
+   "note": "driver eye 2.5 m, control route s = 1002 m of 1718 m (Zambrowska)",
+   "pos": [
+    445.421,
+    183.127,
+    123.633
+   ],
+   "route_s_m": 1002.055,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1288",
+   "look_at": [
+    697.743,
+    125.163,
+    123.616
+   ],
+   "note": "driver eye 2.5 m, control route s = 1288 m of 1718 m (Kościelna)",
+   "pos": [
+    641.916,
+    103.135,
+    124.384
+   ],
+   "route_s_m": 1288.357,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1575",
+   "look_at": [
+    967.641,
+    220.044,
+    126.102
+   ],
+   "note": "driver eye 2.5 m, control route s = 1575 m of 1718 m (Kościelna)",
+   "pos": [
+    910.573,
+    202.091,
+    126.736
+   ],
+   "route_s_m": 1574.658,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_01_above",
+   "look_at": [
+    528.545,
+    -80.327,
+    123.103
+   ],
+   "note": "roundabout from ~40 m: Rondo Jana Pawła II",
+   "pos": [
+    598.545,
+    -0.327,
+    165.103
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 270.961,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    322.965,
+    123.651
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -986.014,
+    321.946,
+    123.359
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    -828.872,
+    130.485
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    1001.383,
+    -798.336,
+    129.556
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -643.408,
+    -1023.0,
+    123.358
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    -613.782,
+    -1000.203,
+    123.279
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    -88.305,
+    1023.0,
+    131.967
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -65.738,
+    993.427,
+    131.423
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-073-079",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

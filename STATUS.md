@@ -8387,3 +8387,6 @@ Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cm
 
 tile-podlaskie-073-079-s25 — Trasa DK63 N do DW690 E, check-route 19 węzłów
 Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-073-079 --context --refresh-restrictions (slot heavy)
+
+tile-podlaskie-073-079-s25 — Świat i eksport 1718 m, 6 relacji OSM
+Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-073-079 --out artifacts/tile-podlaskie-073-079-s25/route_obstacles.json
