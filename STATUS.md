@@ -8423,3 +8423,5 @@ B-4107 · HoneyJarPlan dla jednego formatu, bramka Pallets, cztery równoczesne 
 Następny krok · Get-Content game/Assets/_Project/Gameplay/HoneyJarPlan.cs
 B-4107 · 26 przypadków NUnit do odbioru D107.
 Następny krok · dotnet run --project "C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g65-b4107-s25/proba"
+B-4107 · .NET 88/88, GIS 77/77. Unity UNVERIFIED, lider sprawdzi Game.Tests.B4107Tests (26) w XML D107.
+Następny krok · Get-Content "C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g65-b4107-s25/WYNIKI.md"
