@@ -8428,3 +8428,4 @@ Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs
 B-4101 · GIS 77/77, GUID unikalne, Unity UNVERIFIED do odbioru D107 (15 przypadków Game.Tests.B4101Tests).
 Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g65-b4101-s25/WYNIKI.md'
 0901 · Karta 515 w coverage. CheckOnly exit 1, brak cache prep5, derived nadal junction. Bez zapisu do raw. Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+0901 · 77 testów GIS OK w 99,25 s. Następnie Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
