@@ -8424,3 +8424,5 @@ Model dla wybranego ID, kontrola palet, dokładna reszta i przepełnienie. BACKL
 Następnie: dotnet new console -o "C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g68-b4401-s25/proba" --no-restore
 B-4401 · Dodane 17 przypadków NUnit EditMode. Kopie źródeł w proba.
 Następnie: dotnet build "C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g68-b4401-s25/proba" -c Release
+B-4401 · 8dfac995ac · .NET 41/41, GIS 77/77, GUID unikalne. artifacts/codex-g68-b4401-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.B4401Tests, 17 przypadków).
