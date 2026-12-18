@@ -8543,3 +8543,6 @@ Następnie: git add game/Assets/_Project/Tests/EditMode/B6206Tests.cs* STATUS.md
 
 B-6206 krok 2. Dodano 6 przypadków NUnit EditMode w Game.Tests.EditMode.B6206Tests.
 Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g86-b6206-s25\proba
+
+B-6206 krok 3. Offline 6/6, 79 asercji, budżety 77/77. Unity UNVERIFIED do zbiorczego XML. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g86-b6206-s25\WYNIKI.md
+Następnie lider po odbiorze: Select-String -Path .\artifacts\*.xml -Pattern 'Game.Tests.EditMode.B6206Tests'
