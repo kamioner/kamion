@@ -8515,3 +8515,18 @@ Dalej: dotnet new console -o artifacts/codex-g75-b5107-s25/check --no-restore
 
 B-5107 · .NET 12/12, 0 błędów i ostrzeżeń, budżety 77/77, oba GUID unikalne. Unity UNVERIFIED. Raport artifacts/codex-g75-b5107-s25/WYNIKI.md.
 Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-5212 | Sprawdzono D102–107, S71 i CargoFit. Brak modelu i testów na 3108ea6e.
+Następnie: git add game/Assets/_Project/Gameplay/ChessLabels.cs game/Assets/_Project/Gameplay/ChessLabels.cs.meta STATUS.md
+
+B-5212 | ChessLabels.Compare liczy trzy listy przedziałów po granicach long.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/ChessLabels.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g76-b5212-s25/proba
+
+B-5212 | Przygotowano 7 przypadków NUnit i kopie modelu oraz CargoFit.
+Następnie: dotnet run --project artifacts/codex-g76-b5212-s25/proba
+
+B-5212 | .NET 10 Release 0 błędów i ostrzeżeń, 32/32 asercje, GUID unikalne.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-5212 | GIS 77/77. Raport i próba w artifacts/codex-g76-b5212-s25. Unity UNVERIFIED do zbiorczego XML.
+Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
