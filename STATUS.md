@@ -8541,3 +8541,5 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 ## B-6401
 Model PaperOrder z walidacją i CargoFit. Na bazie e578c46 brak modelu i testów karty.
 Następnie: Get-Content game/Assets/_Project/Gameplay/PaperOrder.cs
+Przygotowano 8 przypadków NUnit EditMode, oba GUID sprawdzone w Git.
+Następnie: dotnet new console -o artifacts/codex-g88-b6401-s25/proba --no-restore
