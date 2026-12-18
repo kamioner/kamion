@@ -8550,3 +8550,6 @@ Dalej dla lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern
 ### codex-g82-b5810-s25 · B-5810
 Model przycina osłony i mierzy luki na kopii. Błędne dane zgłasza wyjątkiem.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/SeedlingShade.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g82-b5810-s25/proba
+
+B-5810 · Przygotowano 14 przypadków NUnit EditMode do odbioru D107.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/SeedlingShade.cs,game/Assets/_Project/Tests/EditMode/B5810Tests.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g82-b5810-s25/proba
