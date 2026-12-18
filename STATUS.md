@@ -8447,3 +8447,6 @@ Następny krok: Get-Content artifacts/codex-g70-b4601-s25/WYNIKI.md
 
 B-4711 | KayakDiversion, przecięcie 3 okien i bramka CargoFit. Nowy model, wcześniej brak.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/KayakDiversion.cs
+
+B-4711 | 6 przypadków NUnit EditMode, bez uruchamiania Unity.
+Następny krok: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g71-b4711-s25/proba
