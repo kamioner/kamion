@@ -8480,3 +8480,4 @@ tile-podlaskie-117-079-s25 — OSM SHA zgodne, wariant W–W przez 1900545130 i 
 tile-podlaskie-117-079-s25 — 77/77 w 112,43 s. Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-117-079-s25/west.csv'
 tile-podlaskie-117-079-s25 — 8/8 XY W zgodnych z ways.csv 116-079. ADR 0957, brak zatwierdzonego pokrycia. Po uzupełnieniu przez lidera: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-117-079 -CheckOnly
 18.12 | ADR 0478 | Prywatny staging 12/12 SHA, WFS prep3, pin 2025. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-093-137
+0478 ingest18.log accepted offline index. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-093-137 --offline-index --output-root artifacts/private
