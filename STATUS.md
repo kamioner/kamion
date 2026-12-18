@@ -8376,3 +8376,4 @@ Produkty20 — cztery manifesty i junctiony, 388 GLB świata. Dalej: uv run --no
 Produkty20 — SHA, 391 GLB, 3 KRTG, brak różnic, plany rmwt sprawdzone. Dalej: pwsh scripts/cli-jobs/rmwt.ps1 -Names tile-podlaskie-072-122-s25
 Produkty20 — usunięto 4 worktree, przyrost netto 29,604 GB podczas usuwania. Dalej: Import-Csv artifacts/codex-podlasie-produkty20-s25/remaining.csv
 Produkty20 — druga partia 8 zweryfikowana wraz z 41 dodatkowymi GPKG. Dalej: pwsh scripts/cli-jobs/rmwt.ps1 -Names tile-podlaskie-069-121-s25
+Produkty20 — usunięto łącznie 12 scalonych worktree. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
