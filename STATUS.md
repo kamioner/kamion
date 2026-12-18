@@ -8441,3 +8441,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-113-087 -CacheRoot arti
 
 tile-podlaskie-113-087-s25 — 10 SHA zgodnych, staging prywatny
 Dalej — C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-113-087
+
+tile-podlaskie-113-087-s25 — build_region offline OK, pin NMT 2025
+Dalej — Get-Content Data/Regions/podlaskie-113-087/region.yaml
