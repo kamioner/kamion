@@ -8543,3 +8543,6 @@ Następnie: git diff --check -- game/Assets/_Project/Tests/EditMode/B6204Tests.c
 
 B-6204 · Dodano B6204Tests i drugi GUID. Testy obejmują reset, deklaracje, walidację, powtarzalność i granicę long.
 Następnie: dotnet run --project artifacts/codex-g86-b6204-s25/proba -c Release
+
+B-6204 · .NET 99/99, GIS 77/77. Raport i dowody skopiowane, SHA-256 zgodne. Unity UNVERIFIED.
+Następnie lider w zbiorczym odbiorze po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
