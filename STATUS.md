@@ -8403,3 +8403,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-073-076 -CacheRoot $cac
 
 tile-podlaskie-073-076-s25 — WFS 4+4, prywatny staging 15/15 SHA, odpięte derived
 Dalej: & $wg tools/worldgen/build_region.py --region podlaskie-073-076 --offline-index
+
+tile-podlaskie-073-076-s25 — Offline GIS 13 węzłów, 11 krawędzi, 171 budynków
+Dalej: & $wg tools/worldgen/roads/build_world.py --region podlaskie-073-076 --check-route
