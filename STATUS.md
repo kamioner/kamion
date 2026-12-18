@@ -8429,3 +8429,5 @@ podlaskie-093-156 — build_region 0, graf 112/110, 109 budynków, Z 209,22.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' artifacts/tile-podlaskie-093-156-s25/audit.py
 podlaskie-093-156 — S61 W-N 838,53 m, N-W 814,68 m. Osobne składowe, check-route 0.
 Dalej po zajęciu heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-093-156 --context --refresh-restrictions
+podlaskie-093-156 — world 0 (962,1 s), export 420 pkt, 839 m. 13 uwag poza trasą.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-093-156 --out artifacts/tile-podlaskie-093-156-s25/route_obstacles.json
