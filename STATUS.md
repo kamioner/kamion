@@ -8535,3 +8535,5 @@ B-5502 | Model ramy z CargoFit i luzami Int64 na obu osiach.
 Następnie: Get-Content game/Assets/_Project/Gameplay/GlassArtBorder.cs
 B-5502 | NUnit Game.Tests.B5502Tests, 20 przypadków do odbioru.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/GlassArtBorder.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B5502Tests.cs artifacts/codex-g79-b5502-s25/proba
+B-5502 | .NET 53/53, GIS 77/77. artifacts/codex-g79-b5502-s25/WYNIKI.md. Unity UNVERIFIED do XML.
+Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
