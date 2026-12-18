@@ -8567,3 +8567,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 
 tile-podlaskie-061-108-r2-s25 — Prywatne derived i generated, build_region offline exit 0
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-061-108-r2-s25
+
+tile-podlaskie-061-108-r2-s25 — Graf 20 węzłów, 19 krawędzi, 280 budynków
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-061-108-r2-s25
