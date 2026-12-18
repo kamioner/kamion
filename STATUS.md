@@ -8394,3 +8394,6 @@ Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cm
 
 tile-podlaskie-095-160-s25 Region offline 113 węzłów, 115 krawędzi, 118 budynków
 Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-095-160 --check-route
+
+tile-podlaskie-095-160-s25 S61 N do W, check-route OK, 8 kamer, 3 punkty QA
+Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-095-160-s25
