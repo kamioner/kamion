@@ -8374,3 +8374,6 @@ Po przywróceniu cache — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094
 
 tile-podlaskie-058-114-s25 — Karta 485 potwierdzona, brak cache prep5 (CheckOnly 1)
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-058-114 -CacheRoot artifacts/tile-podlaskie-058-114-s25/stage -CheckOnly
+
+tile-podlaskie-058-114-s25 — Staging prywatny 15/15 SHA, oba kody 0
+Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-058-114 --offline-index
