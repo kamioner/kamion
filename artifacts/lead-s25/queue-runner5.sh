@@ -3,7 +3,7 @@
 cd /c/Users/matma/Documents/Claude/kamion
 MAX=${MAX:-45}; PAR=${PAR:-6}; MODEL=${MODEL:-gpt-6.3-astra}; Q=artifacts/lead-s25/queue.txt; LOG=artifacts/lead-s25/queue-runner.log
 running() { n=0; for f in $(find artifacts -maxdepth 2 -name cli.status -newermt "-2 days" 2>/dev/null); do case "$(tail -n 1 "$f")" in started*) n=$((n+1));; esac; done; echo $n; }
-pickdrive() { pwsh -NoProfile -c '$d=@("C","D","E") | Where-Object { (Get-PSDrive $_).Free -ge 40GB }; if(-not $d){ "WAIT" } else { $d | Get-Random }'; }
+pickdrive() { pwsh -NoProfile -c '$d=@("C","D") | Where-Object { (Get-PSDrive $_).Free -ge 40GB }; if(-not $d){ "WAIT" } else { $d | Get-Random }'; }
 launch() { x=$1
   dr=$(pickdrive); if [ "$dr" = WAIT ]; then echo $x >> $Q; echo "$(date +%T) r5: dyski < 40 GB, czekam" >> $LOG; sleep 300; return; fi
   if ! git worktree list | grep -q "\[$x\]"; then
