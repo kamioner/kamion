@@ -1,0 +1,66 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0818, roads.graph.json, parametry kamer WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "s_in",
+      "pos_en": [
+        -588.018,
+        -989.952
+      ],
+      "heading_deg": 13.39,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "S61 od 431"
+    },
+    {
+      "id": "s_out",
+      "pos_en": [
+        -601.159,
+        -989.928
+      ],
+      "heading_deg": 193.22,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "S61 ku 431"
+    },
+    {
+      "id": "n_out",
+      "pos_en": [
+        -120.501,
+        989.88
+      ],
+      "heading_deg": 12.88,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "S61 ku 113"
+    },
+    {
+      "id": "n_in",
+      "pos_en": [
+        -133.41,
+        989.945
+      ],
+      "heading_deg": 193.34,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "S61 od 113"
+    },
+    {
+      "id": "local",
+      "pos_en": [
+        -540.673,
+        -990.716
+      ],
+      "heading_deg": 18.02,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Dawna DK61 przy szwie S"
+    }
+  ]
+}

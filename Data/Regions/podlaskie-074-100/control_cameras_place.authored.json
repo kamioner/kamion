@@ -1,0 +1,78 @@
+{
+  "provenance": "authored_override ADR 0776, parametry QA WORKING_VALUE",
+  "schema": "truck-sim-pl/place-cameras/1",
+  "cameras": [
+    {
+      "id": "dk64-west",
+      "pos_en": [
+        -1000.02,
+        1003.67
+      ],
+      "heading_deg": 272.31,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Szew W"
+    },
+    {
+      "id": "dk64-srebrzysta",
+      "pos_en": [
+        -990.11,
+        1003.27
+      ],
+      "heading_deg": 92.31,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Srebrzysta"
+    },
+    {
+      "id": "dk64-ryki",
+      "pos_en": [
+        -899.149,
+        999.272
+      ],
+      "heading_deg": 92.59,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Ryki"
+    },
+    {
+      "id": "dk64-track",
+      "pos_en": [
+        -90.751,
+        969.296
+      ],
+      "heading_deg": 92.8,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Droga polna OSM 97515150"
+    },
+    {
+      "id": "dk64-lomzynska",
+      "pos_en": [
+        104.336,
+        972.877
+      ],
+      "heading_deg": 77.49,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Łomżyńska"
+    },
+    {
+      "id": "dk64-north",
+      "pos_en": [
+        205.115,
+        1011.196
+      ],
+      "heading_deg": 57.73,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Szew N do karty 389"
+    }
+  ]
+}

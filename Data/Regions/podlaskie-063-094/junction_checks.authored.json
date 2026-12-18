@@ -1,0 +1,58 @@
+{
+  "junctions": [
+    {
+      "id": "dw677-east",
+      "center_2180": [
+        702116.099,
+        583847.378
+      ],
+      "size_m": 160,
+      "note": "Wlot od wschodu"
+    },
+    {
+      "id": "s61-emergency",
+      "center_2180": [
+        701690,
+        583580
+      ],
+      "size_m": 160,
+      "note": "Przejazd awaryjny access=no, kontrola krawężnika na jezdni ku W"
+    },
+    {
+      "id": "south-fields",
+      "center_2180": [
+        701583.618,
+        583148.323
+      ],
+      "size_m": 160,
+      "note": "Dojazd od południa"
+    },
+    {
+      "center_2180": [
+        703060,
+        584133
+      ],
+      "note": "Fronty zabudowy przy drodze od DW677",
+      "id": "east-houses",
+      "size_m": 180
+    },
+    {
+      "center_2180": [
+        701325,
+        584710
+      ],
+      "note": "Dojazdy przy północno-zachodniej zabudowie",
+      "id": "north-west",
+      "size_m": 220
+    },
+    {
+      "center_2180": [
+        701795,
+        582930
+      ],
+      "note": "Dwa wyjazdy na południe, ResolveClosures",
+      "id": "south-seam",
+      "size_m": 120
+    }
+  ]
+}

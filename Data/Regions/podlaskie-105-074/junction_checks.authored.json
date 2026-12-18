@@ -1,0 +1,9 @@
+{
+ "schema": "truck-sim-pl/junction-checks/1",
+ "provenance": "authored_override (ADR 0679), roads.graph.json, EPSG:2180. QA windows WORKING_VALUE.",
+ "junctions": [
+  {"id":"dk66_s","center_2180":[789192.71,541976.67],"size_m":150,"note":"DK66, n2086436689, szew S"},
+  {"id":"dk66_w","center_2180":[787253.60,543777.60],"size_m":180,"note":"DK66, n1841108208, szew W"},
+  {"id":"lokalna_n","center_2180":[788547.60,543422.80],"size_m":160,"note":"Droga lokalna, n1955284059, dojazdy"}
+ ]
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0903, OSM 261108, kadry WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "s61-sn-most",
+      "pos_en": [
+        -791.275,
+        -173.803
+      ],
+      "heading_deg": 23.07,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Most S61"
+    },
+    {
+      "id": "s61-sn-zjazd",
+      "pos_en": [
+        -603.028,
+        244.522
+      ],
+      "heading_deg": 24.04,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Łącznica access=no"
+    },
+    {
+      "id": "s61-ns-most",
+      "pos_en": [
+        -767.831,
+        -89.941
+      ],
+      "heading_deg": 202.63,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Most S61"
+    },
+    {
+      "id": "s61-ns-wjazd",
+      "pos_en": [
+        -555.043,
+        377.568
+      ],
+      "heading_deg": 204.36,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Włączenie access=no"
+    },
+    {
+      "id": "dw662-nw-lokalna",
+      "pos_en": [
+        -912.466,
+        -65.829
+      ],
+      "heading_deg": 216.53,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Dojazd 547629022"
+    },
+    {
+      "id": "dw662-nw-wjazd",
+      "pos_en": [
+        -665.465,
+        519.722
+      ],
+      "heading_deg": 200.24,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Wlot 273829748"
+    }
+  ]
+}

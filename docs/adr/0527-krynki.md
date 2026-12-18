@@ -23,3 +23,9 @@ Na c1e04cd0b karta 142 pozostaje w blocked81-160.csv. CheckOnly zwraca „No app
 Plan DW676 1615,2 m zgadza się z sumą siedmiu odcinków secondary i residential po zaokrągleniu do 0,1 m. Wszystkie ref=676 dają 2264,62 m. Różnicę wyjaśniają dwa track (121121308 – 430,90 m i 509622982 – 218,49 m, audit.log). Długość z planu nie potwierdza dostępności tranzytu na północ.
 
 W blocked81-160.csv wpisano 4/4 arkusze obu warstw, 0 braków na 4 464 769 węzłów NMT i 67 108 864 piksele orto. Są to pomiary prep3. Kontrola CheckOnly wciąż odrzuca ID przed weryfikacją lokalnych plików. sources.authored.json zachowuje blokadę PRG. Nie zmieniono zasięgu OSM.
+
+## Wznowienie 18.12.2026 po 215d071ef3
+
+Z audit.log wyodrębniono 34 punkty przecięcia 32 dróg OSM z obwodem pola (seams-215d.csv, EPSG:2180). W ma 20 punktów, S 3, E 5 i N 6. Way 168385549 przecina S i E, a 499917568 N i E. To liczby przecięć geometrycznych. Nie potwierdzają przejezdności ani zgodności grafów sąsiadów. Wlot W–S nadal do decyzji lidera.
+
+Karta 142 pozostaje w blocked81-160.csv. CheckOnly odrzuca ją w scripts/stage-podlasie.ps1 w wierszu 19. W ośmiu ścieżkach manifestów brak plików (inputs-215d.log zawiera oczekiwane SHA). Raport prep3 wskazuje cache w innym worktree, poza zakresem zlecenia. Potrzebne zatwierdzenie maski granicy i zakresu OSM przez lidera, obsługa wyjątku w walidatorze, wpis coverage.csv i prywatna kopia wejść.

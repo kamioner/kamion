@@ -1,0 +1,42 @@
+{
+  "schema": "truck-sim-pl/junction-checks/1",
+  "provenance": "authored_override ADR 0538, OSM podlaskie-261108, kadry WORKING_VALUE",
+  "junctions": [
+    {
+      "id": "s61_s",
+      "center_2180": [
+        716186,
+        636159
+      ],
+      "size_m": 200,
+      "note": "Szew S"
+    },
+    {
+      "id": "s61_n",
+      "center_2180": [
+        716005,
+        638207
+      ],
+      "size_m": 200,
+      "note": "Szew N, dodatkowe pasy"
+    },
+    {
+      "id": "bridge1",
+      "center_2180": [
+        715949,
+        637285
+      ],
+      "size_m": 200,
+      "note": "Obie jezdnie S61"
+    },
+    {
+      "id": "bridge2",
+      "center_2180": [
+        715944,
+        637974
+      ],
+      "size_m": 200,
+      "note": "Obie jezdnie S61"
+    }
+  ]
+}

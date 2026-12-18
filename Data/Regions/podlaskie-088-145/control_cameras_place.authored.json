@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0735, graph EPSG:2180, camera settings WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "s61_nw_0",
+      "pos_en": [
+        -654.749,
+        1013.807
+      ],
+      "heading_deg": 239.36,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "ADR 0735 way 305579974, s=20.0 m"
+    },
+    {
+      "id": "s61_nw_1",
+      "pos_en": [
+        -979.297,
+        843.928
+      ],
+      "heading_deg": 243.39,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "ADR 0735 way 305579974, s=386.4 m"
+    },
+    {
+      "id": "s61_wn_0",
+      "pos_en": [
+        -1006.104,
+        808.996
+      ],
+      "heading_deg": 63.48,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "ADR 0735 way 305579982, s=20.0 m"
+    },
+    {
+      "id": "s61_wn_1",
+      "pos_en": [
+        -642.841,
+        998.181
+      ],
+      "heading_deg": 59.25,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "ADR 0735 way 305579982, s=429.7 m"
+    }
+  ]
+}

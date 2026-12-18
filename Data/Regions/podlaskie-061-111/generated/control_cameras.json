@@ -1,0 +1,197 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0059",
+   "look_at": [
+    -917.212,
+    -652.942,
+    139.913
+   ],
+   "note": "driver eye 2.5 m, control route s = 59 m of 352 m (Kolno - Kolonia Wścieklice)",
+   "pos": [
+    -970.586,
+    -680.385,
+    142.84
+   ],
+   "route_s_m": 58.71,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0176",
+   "look_at": [
+    -811.585,
+    -601.656,
+    143.341
+   ],
+   "note": "driver eye 2.5 m, control route s = 176 m of 352 m (Kolno - Kolonia Wścieklice)",
+   "pos": [
+    -864.958,
+    -629.1,
+    141.86
+   ],
+   "route_s_m": 176.13,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0294",
+   "look_at": [
+    -707.119,
+    -550.931,
+    145.14
+   ],
+   "note": "driver eye 2.5 m, control route s = 294 m of 352 m (Kolno - Kolonia Wścieklice)",
+   "pos": [
+    -759.225,
+    -578.033,
+    147.16
+   ],
+   "route_s_m": 293.549,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "kolno-w",
+   "look_at": [
+    -1093.879,
+    -738.937,
+    144.507
+   ],
+   "note": "place camera: Szew zachodni do Kolna.",
+   "pos": [
+    -1004.0,
+    -695.1,
+    144.507
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "plac-w",
+   "look_at": [
+    -768.721,
+    -535.396,
+    143.55
+   ],
+   "note": "place camera: Widoczność pierwszego wjazdu.",
+   "pos": [
+    -833.0,
+    -612.0,
+    143.55
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "plac-e",
+   "look_at": [
+    -848.437,
+    -549.505,
+    147.26
+   ],
+   "note": "place camera: Drugi wjazd od wschodu.",
+   "pos": [
+    -751.0,
+    -572.0,
+    147.26
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "droga-n",
+   "look_at": [
+    640.49,
+    1087.939,
+    133.37
+   ],
+   "note": "place camera: Odizolowany odcinek gruntowy.",
+   "pos": [
+    637.0,
+    988.0,
+    133.37
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 289.388,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    -704.791,
+    145.059
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -989.816,
+    -688.194,
+    143.456
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    0.0,
+    134.16
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    986.0,
+    0.0,
+    134.19
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    0.0,
+    -1023.0,
+    142.82
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    0.0,
+    -986.0,
+    143.97
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    638.198,
+    1023.0,
+    132.868
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    636.765,
+    986.028,
+    132.997
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-061-111",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

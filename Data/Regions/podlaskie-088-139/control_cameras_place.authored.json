@@ -1,0 +1,42 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0725, roads.graph.json",
+  "cameras": [
+    {
+      "id": "dk8_n",
+      "pos_en": [
+        18.75,
+        1001.86
+      ],
+      "heading_deg": 317.55,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": -2,
+      "note": "WORKING_VALUE, 30 m przed punktem QA"
+    },
+    {
+      "id": "dk8_e",
+      "pos_en": [
+        1007.98,
+        -252.89
+      ],
+      "heading_deg": 147.72,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": -2,
+      "note": "WORKING_VALUE, 30 m przed punktem QA"
+    },
+    {
+      "id": "zagrody",
+      "pos_en": [
+        -266.17,
+        -511.37
+      ],
+      "heading_deg": 137.68,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": -2,
+      "note": "WORKING_VALUE, 30 m przed punktem QA"
+    }
+  ]
+}
