@@ -8522,3 +8522,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/PipeCradleSlots.cs
 
 B-5403 · 6 przypadków NUnit Game.Tests.B5403Tests gotowych do odbioru D107.
 Następnie: dotnet new console -o artifacts/codex-g78-b5403-s25/proba --no-restore
+
+B-5403 · offline 38/38, GIS 77/77, raport i kopia dowodów gotowe. Unity UNVERIFIED do odbioru fali.
+Następnie po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.B5403Tests'
