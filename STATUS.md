@@ -8424,3 +8424,6 @@ Następnie: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifac
 
 B-4311 | NUnit Game.Tests.EditMode.B4311Tests, 5 przypadków. Projekt próby utworzony.
 Następnie po skopiowaniu źródeł: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g67-b4311-s25/proba
+
+B-4311 | Offline 33/33, budżety 77/77, GUID unikalne. artifacts/codex-g67-b4311-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider na odbiorze D107 po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
