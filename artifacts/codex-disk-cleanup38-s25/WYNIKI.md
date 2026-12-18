@@ -66,3 +66,5 @@ Rozmiar logiczny bez punktów ponownej analizy. Pominięto nazwy chronione. W tr
 -  odbior-bialystok-dojlidy-izabelin-s25 — 0.1701 GB
 -  codex-b073-tyre-s25 — 0.1683 GB
 -  codex-low-trees-s25 — 0.1663 GB
+## Worktree
+Siedem scalonych z exit=0 (codex-g66-b4209-s25 do b4215) zniknęło z rejestru podczas pomiaru. Przy ponownej kontroli brak kandydatów. Nie usunąłem worktree ani gałęzi. Próbne prune wcześniej obejmowało chroniony wpis, później lista była pusta. Jedyny niezarejestrowany katalog to chroniony tile-bialystok-dojlidy-gorne-s25. D:/kamion-archive i D:/kamion-backup nie znaleziono.
