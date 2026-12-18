@@ -8399,3 +8399,5 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-105-153 -CacheRoot
 [tile-podlaskie-074-079-s25] Offline 161 węzłów 194 krawędzie 808 budynków. Następnie: Get-Content Data/Regions/podlaskie-074-079/terrain.json
 
 [tile-podlaskie-074-079-s25] DW690 W-S i kamery QA. Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-074-079 --check-route
+
+[tile-podlaskie-074-079-s25] check-route OK 29 węzłów. Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-074-079 --context --refresh-restrictions
