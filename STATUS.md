@@ -8424,3 +8424,6 @@ Następny krok · Get-Content game/Assets/_Project/Gameplay/HoneySample.cs
 
 B-4106 · 8 przypadków Game.Tests.B4106Tests, w tym konflikt historyczny i granice long.
 Następny krok · dotnet new console -o artifacts/codex-g65-b4106-s25/proba --no-restore
+
+B-4106 · .NET 10 offline 8/8, 33 asercje, GIS 77/77. Unity UNVERIFIED do odbioru D107.
+Następny krok lidera · pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (zbiorczo po zajęciu slotu)
