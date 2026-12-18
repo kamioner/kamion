@@ -8559,3 +8559,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 tile-podlaskie-088-136-r2-s25 coverage 458, CheckOnly rc=0. Dalej pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-136 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-088-136 -DetachDerived
 
 tile-podlaskie-088-136-r2-s25 prep6 staging rc=1. Dalej C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-088-136 --offline-index
+
+tile-podlaskie-088-136-r2-s25 staging po sciezce Git rc=0. Dalej C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-088-136
