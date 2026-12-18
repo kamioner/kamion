@@ -8407,3 +8407,5 @@ Check-route OK E-W i W-E, po 2 węzły.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-121-s25
 Świat i eksport OK, 1095 punktów. Kopia Nav przeniesiona do dowodów.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-067-121
+75 passed, 2 skipped. QA bez kolizji, jeden brak nawierzchni. Raport GIS wymaga ścieżki modułów.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-067-121-s25/obstacles.json
