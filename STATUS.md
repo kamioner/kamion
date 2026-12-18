@@ -8456,3 +8456,4 @@ Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 
 ## codex-g72-b4803-s25 B-4803
 Model CandleGrid gotowy. Dalej: Copy-Item game/Assets/_Project/Gameplay/CandleGrid.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g72-b4803-s25/proba
+B-4803: 6 przypadków NUnit. Dalej: dotnet run --project artifacts/codex-g72-b4803-s25/proba
