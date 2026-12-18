@@ -8457,3 +8457,5 @@ Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 ## codex-g72-b4814-s25 B-4814
 Model Replay z historią i otwartymi kaucjami, 3 werdykty CargoFit. Baza 8b093e2ea0.
 Następny krok: dotnet new console -o artifacts/codex-g72-b4814-s25/proba --no-restore
+B-4814: 7 przypadków NUnit Game.Tests.EditMode.B4814Tests, kopie w proba.
+Następny krok: dotnet build artifacts/codex-g72-b4814-s25/proba
