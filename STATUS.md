@@ -8409,3 +8409,6 @@ Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artif
 
 B-4003 — model i bramka CargoFit, 2 rodzaje reszt.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/NewsprintInsert.cs
+
+B-4003 — 7 przypadków NUnit EditMode.
+Następny krok: dotnet new console -o artifacts/codex-g64-b4003-s25/proba --no-restore
