@@ -8364,3 +8364,5 @@ tile-podlaskie-088-150-s25 — QA W–E kolizja 850–860 m, testy 75 OK 2 skip.
 tile-podlaskie-088-150-s25 — Wybór S61 S–N po kontroli czterech kierunków. Dalej `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-088-150 --context --refresh-restrictions`
 
 tile-podlaskie-088-150-s25 — Świat S61, dwie flagi lane_blind_end. Dalej `wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-088-150`
+
+tile-podlaskie-088-150-s25 — ADR 0889 i końcowy audyt GIS. Dalej `Get-FileHash F:\kamion-archiwum\produkty-podlasie\podlaskie-088-150\manifest.json`
