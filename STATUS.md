@@ -8537,3 +8537,6 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 
 B-6014: model sumuje odbiory, raportuje pierwszy nadmiar i dalsze postoje. Brak BACKLOG-S79 w gałęzi.
 Następnie: Get-Content game/Assets/_Project/Gameplay/BilliardRackBackhaul.cs
+
+B-6014: 6 przypadków NUnit EditMode, kopie źródeł do próby D107.
+Następnie: dotnet run --project artifacts/codex-g84-b6014-s25/proba
