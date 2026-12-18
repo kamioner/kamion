@@ -8563,3 +8563,7 @@ Dalej: `pwsh scripts/stage-podlasie.ps1 -Region podlaskie-057-111 -CacheRoot F:\
 ### tile-podlaskie-057-111-r2-s25
 Staging prep6 na ścieżce Git E po odrzuceniu aliasu C, 12 SHA, exit 0.
 Dalej: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-057-111 --offline-index`
+
+### tile-podlaskie-057-111-r2-s25
+build_region offline 99,44 s, exit 0. Pin 2025.
+Dalej: `Get-Content Data/Regions/podlaskie-057-111/generated/roads.graph.json -First 10`
