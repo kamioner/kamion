@@ -8491,3 +8491,5 @@ tile-podlaskie-093-136-s25 — DW664 W-E i E-W po 14 węzłów, pin 122,77 m
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-093-136-s25
 tile-podlaskie-093-136-s25 — Zbudowano świat z kontekstem i odświeżono ograniczenia
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-093-136
+tile-podlaskie-093-136-s25 — Eksport trasy kontrolnej DW664
+Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-093-136
