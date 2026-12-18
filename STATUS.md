@@ -8441,3 +8441,5 @@ tile-podlaskie-072-122-s25 · Świat i kontekst, 2 relacje OSM, 6 ostrzeżeń po
 Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-072-122
 tile-podlaskie-072-122-s25 · Eksport 1094 punktów i 2188 m, KRTG w dowodach
 Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+tile-podlaskie-072-122-s25 · GIS 75 passed, 2 skipped, exit 0
+Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-072-122 --out artifacts/tile-podlaskie-072-122-s25/junctions
