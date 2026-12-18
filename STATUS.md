@@ -8483,3 +8483,6 @@ cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/
 
 tile-podlaskie-067-112-s25 — Eksport 2104 m, KRTG w dowodach
 cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-067-112 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-067-112-s25/route_obstacles.json
+
+tile-podlaskie-067-112-s25 — QA 75 PASS 2 SKIP, szwy SN bez FAIL, 1 próbka bez nawierzchni
+Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-067-112-s25/route_obstacles.json
