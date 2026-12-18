@@ -8576,3 +8576,6 @@ Następnie  Get-Content artifacts/tile-podlaskie-059-113-r2-s25/route_obstacles.
 
 ## tile-podlaskie-059-113-r2-s25 — Raport r2, szwy W E S zgodne, odbiór wstrzymany
 Następnie  Get-Content artifacts/tile-podlaskie-059-113-r2-s25/WYNIKI.md
+
+## tile-podlaskie-059-113-r2-s25 — WYNIKI.md w repo, dowody lokalne
+Następnie  Get-Content artifacts/tile-podlaskie-059-113-r2-s25/WYNIKI.md
