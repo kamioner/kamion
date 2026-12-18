@@ -8470,3 +8470,4 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 441 Ingest 1 accepted offline index, utworzono pusty prywatny derived. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-069-116 --offline-index
 441 Region offline OK. Dalej: Get-Content Data/Regions/podlaskie-069-116/terrain.json
 441 Trasa S61 i QA. Dalej po Acquire: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-069-116 --context --refresh-restrictions
+441 World OK 702,74 s. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-069-116
