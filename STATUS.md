@@ -8482,3 +8482,6 @@ tile-podlaskie-117-079-s25 — 8/8 XY W zgodnych z ways.csv 116-079. ADR 0957, b
 
 tile-podlaskie-092-135-s25 — coverage 262 OK. CheckOnly exit 1, brak cache prep5. derived nadal wspólny, generated nie istnieje.
 Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+
+tile-podlaskie-092-135-s25 — Staging prywatny 12/12 SHA OK, odłączono derived
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-092-135 --offline-index
