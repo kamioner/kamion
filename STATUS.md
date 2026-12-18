@@ -8565,3 +8565,7 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 ## B-6502 — model
 CinemaThrow.Calculate obsługuje CargoFit i domknięty zakres w mm. BACKLOG-S84 brak na gałęzi.
 Następnie: Get-Content game/Assets/_Project/Gameplay/CinemaThrow.cs
+
+## B-6502 — testy
+21 przypadków NUnit, w tym skrajne iloczyny i wszystkie werdykty.
+Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g89-b6502-s25\proba
