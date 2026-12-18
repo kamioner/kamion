@@ -8422,3 +8422,7 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 ## codex-g65-b4104-s25 · B-4104
 Sprawdzono D102–107, S60 i CargoFit. Brak modelu i testów w bazie.
 Dalej — Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
+
+## codex-g65-b4104-s25 · B-4104
+Dodano HoneySeal z bramką Pallets i czterema rodzajami rozbieżności.
+Dalej — Get-Content game/Assets/_Project/Gameplay/HoneySeal.cs
