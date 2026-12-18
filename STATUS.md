@@ -8471,3 +8471,6 @@ Następny krok: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.c
 
 tile-podlaskie-067-109-s25 — Offline 82 węzły, 86 krawędzi, 44 budynki, Z 150.88 m, 0 braków NMT
 Następny krok: Get-Content Data/Regions/podlaskie-067-109/terrain.json
+
+tile-podlaskie-067-109-s25 — S61 check-route S-N 7 węzłów i N-S 6, 6 kamer QA
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-109-s25
