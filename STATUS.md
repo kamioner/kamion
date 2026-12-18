@@ -8537,3 +8537,6 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 
 B-6012: model odbioru, bramka CargoFit, rozłączne braki i reklamacje. BACKLOG-S79 brak w bazie.
 Następnie: git diff --check && dotnet --version (próba D107 po dodaniu testów).
+
+B-6012: 5 przypadków NUnit EditMode, 33 asercje. Unity UNVERIFIED.
+Następnie: dotnet new console -o artifacts/codex-g84-b6012-s25/proba --no-restore
