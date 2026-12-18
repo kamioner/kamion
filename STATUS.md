@@ -8401,3 +8401,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd s
 
 ## tile-podlaskie-106-153-s25 • Eksport trasy lokalnej
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-106-153 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-106-153-s25/route_obstacles.json
+
+## tile-podlaskie-106-153-s25 • QA 75 passed 2 skipped, 1807 m bez kolizji, do dodania punkty skrzyżowań
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-106-153 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-106-153-s25/junctions
