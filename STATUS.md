@@ -8538,3 +8538,5 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 Produkty28 S25. 8 scalonych kafli exit=0 (6 C, 2 E). Dalej: uv run --no-project python C:\Users\matma\Documents\Claude\kamion\artifacts/codex-podlasie-produkty28-s25/batch.py initial.csv
 
 Produkty28. 6 rewizji C na F, SHA OK. Dalej po E: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts/codex-podlasie-produkty28-s25/check.ps1
+
+Produkty28. 8 paczek na F, 8 worktree usuniętych, pytest 77 OK. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts/codex-podlasie-produkty28-s25/removed.csv
