@@ -8537,3 +8537,6 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 
 B-6105: model, 3 wyniki, walidacja przed rozładunkiem. Brak BACKLOG-S80.md.
 Następnie: git diff --check; dotnet --version
+
+B-6105: 11 przypadków NUnit, w tym blokada po zdjęciu A.
+Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g85-b6105-s25/proba
