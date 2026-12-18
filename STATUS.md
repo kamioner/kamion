@@ -8354,3 +8354,4 @@ check-route OK. Dalej w slocie: wgpy.cmd tools/worldgen/roads/build_world.py --r
 Świat i eksport OK 2303,41 m. Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-085-143 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-085-143-s25/obstacles.json
 75 passed, 2 skipped. Topview OK, brak kolizji, 3 no-surface. Dalej: wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-085-143,podlaskie-086-143
 ADR 0880, oba styki XYZ zgodne. Dalej: Get-Content docs/produkty-podlasie-s25.md; archiwizacja F i kontrola SHA.
+Sprawdzono from/to w262880593 (S→E). Dalej: wgpy.cmd artifacts/tile-podlaskie-085-143-s25/archive.py
