@@ -8424,3 +8424,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/StageFreightSetup.cs
 
 B-4308 — 9 przypadków NUnit, czas etapu w węźle zamiast drugiego słownika.
 Następny krok: dotnet run --project artifacts/codex-g67-b4308-s25/proba
+
+B-4308 — offline 74/74 asercje, 77 testów GIS OK, GUID unikalne. Unity UNVERIFIED do XML fali.
+Następny krok: Get-Content artifacts/codex-g67-b4308-s25/WYNIKI.md
