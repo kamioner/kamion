@@ -8358,3 +8358,5 @@ tile-podlaskie-088-150-s25 — Teren i graf offline. Dalej `wgpy.cmd tools/world
 tile-podlaskie-088-150-s25 — DW653 i punkty QA. Dalej `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-088-150 --context --refresh-restrictions`
 
 tile-podlaskie-088-150-s25 — Świat i eksport DW653. Dalej `wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-088-150`
+
+tile-podlaskie-088-150-s25 — QA W–E kolizja 850–860 m, testy 75 OK 2 skip. Dalej `wgpy.cmd tools/worldgen/qa/route_obstacles.py --help`
