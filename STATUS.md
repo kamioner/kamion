@@ -8457,3 +8457,7 @@ Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 ### B-4806 codex-g72-b4806-s25 WIP 1
 CandleQuota: bramka palet, walidacja i podzial kartonow wedlug reszt. Baza b6e97849.
 Nastepnie: Get-Content game/Assets/_Project/Gameplay/CandleQuota.cs
+
+### B-4806 WIP 2
+Game.Tests.EditMode.B4806Tests: 16 przypadkow. Kopie przygotowane do proby offline.
+Nastepnie po dodaniu Program.cs: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g72-b4806-s25/proba -c Release
