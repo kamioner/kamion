@@ -8518,3 +8518,6 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 
 B-5413 — Model PipeLabelSwap, bramka CargoFit, walidacja bijekcji i cykle ordinal.
 Następnie: Get-Content game/Assets/_Project/Gameplay/PipeLabelSwap.cs (przygotowanie prób D107).
+
+B-5413 — 16 przypadków NUnit EditMode, kopie źródeł do kontroli offline.
+Następnie: dotnet run --project artifacts/codex-g78-b5413-s25/proba
