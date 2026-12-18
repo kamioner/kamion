@@ -8459,3 +8459,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/CandleCart.cs (przygotować B48
 
 B-4808 | Dodano 9 przypadków NUnit EditMode. Unity UNVERIFIED (D107).
 Dalej: dotnet new console -o artifacts/codex-g72-b4808-s25/proba --no-restore
+
+B-4808 | .NET 75/75 asercji, GIS 77/77. Raport artifacts/codex-g72-b4808-s25/WYNIKI.md.
+Dalej po zbiorczym odbiorze Unity (lider): Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B4808Tests'
