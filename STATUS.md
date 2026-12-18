@@ -8381,3 +8381,5 @@ Ingest exit 1 z komunikatem accepted offline index, OSM z cache.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-072-081 --offline-index
 Region 34 węzły, 37 krawędzi, 283 budynki, Z 130.5 m.
 Następnie: Get-Content Data/Regions/podlaskie-072-081/terrain.json
+DK63 S–N i N–S po 11 węzłów, check-route exit 0. Kamery i punkty QA.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-072-081-s25
