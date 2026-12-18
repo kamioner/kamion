@@ -8424,3 +8424,5 @@ Karta 559 obecna. CheckOnly exit 1, brak cache prep5. Nie odpinano wspólnego de
 Dalej: Get-Content Data/Regions/podlaskie-102-152/roads.graph.json -First 12
 DW651 W–S 1637,515 m. Punkty QA i końce z PBF, styk S zgodny. Dalszy przebieg ku DW653 wymaga sprawdzenia na wschód od 102-152.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+ADR 0945 · 77 passed, 101,86 s. Dojazd do DW653 przez 103-152 w obu kierunkach w grafie. Odbiór zestawu i playera oczekuje na cache prep5 oraz uzgodnienie importu.
+Dalej po przywróceniu cache: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-102-153 -CacheRoot C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache -CheckOnly
