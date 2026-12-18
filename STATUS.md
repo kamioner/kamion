@@ -8429,3 +8429,4 @@ B-4101 · GIS 77/77, GUID unikalne, Unity UNVERIFIED do odbioru D107 (15 przypad
 Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g65-b4101-s25/WYNIKI.md'
 
 464 · 7863056014, coverage OK, prep5 CheckOnly exit 1, brak cache. derived współdzielony, bez zapisu. Następnie & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-062-097-s25/recover.py'
+464 · WFS i SHA prywatnej kopii 12/12 OK, CheckOnly i DetachDerived exit 0. Dalej & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-062-097 --offline-index
