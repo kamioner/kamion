@@ -8561,3 +8561,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/SeedlingReturn.cs
 
 B-5814 · Przygotowano 17 przypadków NUnit i drugi GUID.
 Dalej: dotnet test artifacts/codex-g82-b5814-s25/proba
+
+B-5814 · .NET 17/17, 68 asercji, GIS 77/77. Raport artifacts/codex-g82-b5814-s25/WYNIKI.md. Unity UNVERIFIED.
+Po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5814Tests'
