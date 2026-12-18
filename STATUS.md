@@ -8561,3 +8561,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-151 -CacheRoot F:\k
 
 0891 r2 · Staging prep6 exit 0, prywatne derived, brak generated
 Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-088-151 --offline-index
+
+0891 r2 · Offline 86 węzłów, 89 krawędzi, 79 budynków, Z 181.17 m
+Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-088-151 --check-route
