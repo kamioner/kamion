@@ -8449,3 +8449,6 @@ Następny krok · pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-p
 
 tile-podlaskie-095-069-s25 · DK19 W–E oraz E–W po 9 węzłów, check-route exit 0.
 Następny krok · pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-095-069-s25
+
+tile-podlaskie-095-069-s25 · Świat i eksport OK. 72 BDOT + 16 OSM, 1342 punkty trasy.
+Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-095-069 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-095-069-s25/obstacles18.json
