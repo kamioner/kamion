@@ -8527,3 +8527,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/wo
 
 tile-podlaskie-106-073-s25 — Region offline 21 węzłów, 23 krawędzie, 366 budynków
 Dalej: Get-Content Data/Regions/podlaskie-106-073/roads.graph.json
+
+tile-podlaskie-106-073-s25 — Kontrola DK66 S-W i W-S oraz cztery punkty QA
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-106-073 --check-route
