@@ -8506,3 +8506,7 @@ Dalej: git ls-files "*test_budget_0221.py" "*test_typology_0238.py" "*test_world
 
 B-5001 · Budżety 77/77, GUID unikalne, artifacts/codex-g74-b5001-s25/WYNIKI.md. Unity UNVERIFIED.
 Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+## B-5203 · codex-g76-b5203-s25
+Przeczytano zasady, D102–107, S71 i CargoFit. W bazie f0c9e31c brak modelu i testów B5203.
+Następnie po implementacji: `git diff --cached --check`
