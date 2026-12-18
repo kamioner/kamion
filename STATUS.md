@@ -8499,3 +8499,8 @@ Dalej po przywróceniu: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-08
 Zarezerwowano B-5201–5215 i opisano modele wystawy. Dalej sprawdź zakres przed eksportem kart.
 
     Select-String '^## B-' docs/owner/BACKLOG-S71.md
+
+## codex-game-triage76-s25 · eksport
+Po wykryciu kolizji Exhibit zmieniono S71 na logistykę turniejów szachowych. 15 kart i zleceń gotowych. Dalej kontrola kolejki przed dopisaniem.
+
+    Select-String 'codex-g76-b' 'C:\Users\matma\Documents\Claude\kamion\artifacts\lead-s25/queue.txt'

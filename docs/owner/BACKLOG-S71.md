@@ -1,6 +1,6 @@
-# S71 · Fala 76 · Wystawa objazdowa na Podlasiu
+# S71 · Fala 76 · Turnieje szachowe na Podlasiu
 
-Propozycja scenariusza od pakowania zbiorów po zwrot do bazy. Wszystkie modele można rozwijać równolegle. Podłączenie do gry wymaga osobnego zadania.
+Propozycja scenariusza od pakowania szachownic po zwrot do bazy. Wszystkie modele można rozwijać równolegle. Podłączenie do gry wymaga osobnego zadania.
 
 Model Game.Gameplay z typami zagnieżdżonymi. Dla kursu paletowego najpierw sprawdź CargoFit.Check(CargoFit.Feature.Pallets, declared). Przy Unknown lub Incompatible zwróć werdykt bez wyniku operacji. To jedyna zależność z gry. Każda karta otrzymuje własne dane wejściowe.
 
@@ -8,63 +8,62 @@ Wszystkie parametry z danych. Przykłady oznacz WORKING_VALUE. Używaj całkowit
 
 D102 obowiązuje bez zmian. PLN, stała cena paliwa z danych, nowe oferty klienta po 3 opłaconych dostawach, jedna firma na profil, raport o północy symulacji. Bez zapisu salda, integracji UI, AI, świata, KTL, kierownic i migracji. D107 wymaga kompilacji i testów offline oraz przygotowania testów EditMode do zbiorczego odbioru.
 
-## B-5201 · Pakowanie eksponatów · ExhibitCases
+## B-5201 · Obsada sal · ChessBoards
 
-Przydziel każdemu eksponatowi najmniejszą wolną skrzynię według objętości wewnętrznej. Zachowaj orientację i kolejność manifestu. Dodaj grubość wyściółki z obu stron każdej osi. Pokaż braki. Sprawdź dokładne dopasowanie i brak jednego mm.
+Z liczby graczy w każdej niełączonej grupie wyznacz liczbę par i pauzujących. Dodaj wskazaną rezerwę stanowisk raz na salę. Wykaż różnicę względem liczby dostarczonych plansz. Dwie grupy nieparzyste nie tworzą dodatkowej pary.
 
-## B-5202 · Ściany ekspozycyjne · ExhibitPanels
+## B-5202 · Palety figur · ChessSets
 
-Dla każdej prostej ściany odejmij sumę długości połączonych przedziałów otworów. Policz pełne moduły osobno na każdym wolnym odcinku. Zwróć liczbę do przewozu i niewykorzystane długości. Dwie krótkie przerwy nie mieszczą wspólnie modułu.
+Według receptury kompletu osobno dla każdego koloru i rodzaju figur wyznacz liczbę pełnych zestawów, resztę i braki do zamówienia. Sprawdź brak jednego pionka i nadmiar figur drugiego koloru.
 
-## B-5203 · Skrzynie z kompletem części · ExhibitPairs
+## B-5203 · Zegary do rund · ChessClocks
 
-Z manifestu i skanów ustal, które gabloty można zmontować. Każda wymaga własnego zestawu identyfikatorów części. Powtórny skan ma być neutralny. Wypisz braki i obce części. Odrzuć przypisanie jednej części do dwóch gablot.
+Przydziel zegary w kolejności stanowisk według wymaganego trybu i czasu pracy do końca sesji. Wybierz najmniejszy wystarczający zapas minut, nie używaj zegara dwukrotnie. Sprawdź dokładny czas i nieobsługiwany tryb.
 
-## B-5204 · Wjazd przez drzwi sali · ExhibitDoor
+## B-5204 · Druki do zapisu partii · ChessSheets
 
-Sprawdź każdą skrzynię na ciągu prostych przejść o podanej szerokości i wysokości. Dopuść obrót podstawy o ćwierć obrotu tylko przed pierwszym przejściem. Preferuj ustawienie pierwotne. Zwróć pierwszą przeszkodę dla każdego odrzuconego wariantu. Sprawdź luz po obu bokach.
+Z liczby aktywnych graczy w kolejnych rundach policz druki jednorazowe według języka. Odejmij stany sali i zaokrąglij niedobór do pełnych ryz dopiero po sumowaniu rund. Nie kompensuj braków innym językiem.
 
-## B-5205 · Kursy windy towarowej · ExhibitLift
+## B-5205 · Składane stoły · ChessTables
 
-Podziel kolejkę skrzyń bez wyprzedzania na maksymalne kolejne partie według masy i miejsc. Wlicz masę operatora w każdy kurs. Podaj skład i czas z powrotami poza ostatnim kursem. Pojedyncza zbyt ciężka skrzynia blokuje plan.
+Policz ile plansz o zadanym rozmiarze i odstępach mieści się w jednym rzędzie na każdym stole z uwzględnieniem głębokości i marginesów. Wybierz najmniej stołów do przewozu według malejącej pojemności. Sprawdź brak odstępu po ostatniej planszy.
 
-## B-5206 · Nacisk na dolne skrzynie · ExhibitStacks
+## B-5206 · Stanowiska transmisji · ChessBroadcast
 
-Dla każdej kolumny od dołu do góry policz masę ponad każdą skrzynią i margines do jej indywidualnego limitu. Wskaż wszystkie przeciążenia. Sprawdź zero na szczycie i przekroczenie wyłącznie przez łączną masę kilku warstw.
+Wyznacz najkrótszy dostępny przewód dla każdego stanowiska według sumy odcinków koryta i zapasu na obu końcach. Obsłuż najdłuższe trasy najpierw, bez łączenia przewodów. Pokaż braki przy dwóch krótszych przewodach.
 
-## B-5207 · Obecność opiekuna zbiorów · ExhibitEscort
+## B-5207 · Skrzynie sekcji · ChessCrates
 
-Znajdź najwcześniejszy pełny termin przekazania po przyjeździe w godzinach pracy sali z jednym opiekunem przez cały czas. Scal stykające się dyżury tej samej osoby. Zmiana osoby w połowie nie wystarcza. Podaj oczekiwanie i ID.
+Pakuj zestawy w kolejności listy do bieżącej skrzyni do limitu masy z tarą lub przegród. Zmiana sekcji wymusza zamknięcie skrzyni. Podaj manifest i wolne przegrody. Sprawdź pojedynczy zbyt ciężki zestaw.
 
-## B-5208 · Kontrola plomb na trasie · ExhibitSeal
+## B-5208 · Sprzęt między rundami · ChessRounds
 
-Śledź plombę każdej skrzyni od wydania przez kontrole i autoryzowane wymiany po odbiór. Wymiana wymaga zgodności starego numeru i niewykorzystanego nowego. Zachowaj pierwszy incydent nawet po poprawnym późniejszym odczycie. Brak odbioru oznacz jako otwarty.
+Dla jednej puli plansz policz szczyt równoczesnych rezerwacji i pierwszy niedobór z uwzględnieniem czasu pakowania po rundzie. Zwolnienia obsłuż przed wydaniami w tej samej minucie. Sprawdź styk po pakowaniu.
 
-## B-5209 · Czas poza klimatyzowanym magazynem · ExhibitClimate
+## B-5209 · Dowóz z poprzedniej sali · ChessRelay
 
-Z par wydań i przyjęć sumuj minuty ekspozycji każdej skrzyni do chwili kontroli. Otwarte wydanie licz do kontroli. Podaj pozostały limit i pierwszą minutę przekroczenia. Sprawdź równość z limitem i podwójne wydanie.
+Dla każdej oferty przewozu policz czas od końca rundy przez składanie, załadunek, jazdę i montaż. Spośród ofert gotowych przed startem lub dokładnie na start wybierz najtańszą w groszach. Pokaż spóźnienia pozostałych.
 
-## B-5210 · Kolejność odwiedzin sal · ExhibitCircuit
+## B-5210 · Zmiana sali po losowaniu · ChessDraw
 
-Porównaj podane warianty trasy z bazy do bazy. Każda sala musi wystąpić raz. Użyj skierowanych czasów przejazdu, okien obsługi i oczekiwania. Wybierz najwcześniejszy powrót, wypisz powód odrzucenia pozostałych niewykonalnych tras. Sprawdź brak odcinka powrotnego.
+Porównaj przydziały numerowanych stanowisk do sal przed i po losowaniu. Wypisz tylko przenosiny, nowe wydania i zwroty, grupując po źródle i celu. Sprawdź zamianę dwóch stanowisk mimo zerowego bilansu sal.
 
-## B-5211 · Zwrot pustych stojaków · ExhibitTrays
+## B-5211 · Pilna wymiana zegara · ChessSpares
 
-Po każdym rozładunku odejmij miejsca wydanych palet i doładuj wszystkie oczekujące stojaki. Stojaki tego samego typu można zagnieżdżać do limitu na miejsce także między postojami. Podaj zajętość i pierwszy postój bez miejsca. Sprawdź dopełnienie rozpoczętej grupy.
+Symuluj zgłoszenia i zwroty sprawnych zegarów zastępczych. Przy braku zapasu kolejkuj według czasu zgłoszenia i ID. Zwrot kieruj do pierwszego oczekującego. Podaj czas czekania i otwarte zgłoszenia. Odrzuć drugi zwrot bez wydania.
 
-## B-5212 · Wypożyczone gabloty · ExhibitLoan
+## B-5212 · Numeracja pakietów · ChessLabels
 
-Rozlicz wydania i częściowe zwroty według sali i typu gabloty. Oblicz zaległe sztuki i sztukominuty po terminie do chwili rozliczenia dla każdej partii FIFO według wydania. Sprawdź zwrot dokładnie w terminie i zwrot przekraczający stan.
+Porównaj wymagane domknięte zakresy numerów plansz według sekcji z etykietami skrzyń. Wypisz luki, nakładki i numery poza zakresem jako przedziały bez rozwijania każdego numeru. Sprawdź wspólny koniec i sąsiadujące zakresy.
 
-## B-5213 · Awaryjna wymiana reflektorów · ExhibitSwap
+## B-5213 · Puchary dla kategorii · ChessTrophies
 
-Przydziel zgłoszeniom w kolejności wejścia zgodne zapasowe reflektory według złącza i przedziału mocy w watach. Wybierz najmniejszą bezwzględną różnicę od mocy docelowej. Zużyj zapas tylko raz. Sprawdź remis i brak zgodnego złącza.
+Według listy miejsc i kategorii skompletuj paczki nagród ze skanów. Rozdziel braki, niewłaściwe kategorie i nadmiarowe sztuki. Ponowny skan tego samego ID nie zwiększa stanu. Sprawdź identyczne miejsce w różnych kategoriach.
 
-## B-5214 · Koszt postoju przy sali · ExhibitDelay
+## B-5214 · Najem szachownic elektronicznych · ChessRent
 
-Scal nakładające się okresy oczekiwania w obrębie wizyty. Odejmij darmowe minuty raz na wizytę, nalicz rozpoczęte bloki według taryfy i zastosuj limit kwotowy wizyty. Zwróć specyfikację i sumę. Sprawdź dokładnie pełny blok i minutę ponad.
+Dla każdego numeru seryjnego zsumuj minuty najmu w rozłącznych sesjach, odejmij darmową pulę raz i nalicz rozpoczęte bloki do limitu kwoty na urządzenie. Zwróć rozbicie w groszach. Sprawdź granicę bloku i nakładające się sesje.
 
-## B-5215 · Powrót wystawy do bazy · ExhibitCloseout
+## B-5215 · Rozliczenie skrzyń klubowych · ChessReturns
 
-Porównaj oryginalny spis skrzyń z protokołami końcowymi sal i bazy. Rozdziel zwrócone, pozostawione, bez odczytu i sprzeczne lokalizacje. Obce numery raportuj osobno. Powtórzenie w jednej lokalizacji nie tworzy konfliktu. Zamknięcie tylko przy pełnym zgodnym zwrocie bez obcych.
-
+Porównaj manifesty klubów z końcowymi skanami w bazie. Wypisz zestawy zwrócone właścicielowi, obce w skrzyni, brakujące i widziane w wielu skrzyniach. Powtórzenie w jednej skrzyni jest neutralne. Sprawdź wzajemną podmianę klubów.
