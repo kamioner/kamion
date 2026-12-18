@@ -8444,3 +8444,6 @@ Następny krok: dotnet build artifacts/codex-g70-b4601-s25/proba (następnie kon
 
 B-4601 offline 30/30 asercji, budżety 77/77. Unity UNVERIFIED do XML fali. Raport i logi gotowe.
 Następny krok: Get-Content artifacts/codex-g70-b4601-s25/WYNIKI.md
+
+B-4708 · Stan początkowy 6c09cfea, brak modelu i testów. D107, SDK 10.0.404.
+Następny krok: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
