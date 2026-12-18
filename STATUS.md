@@ -8540,3 +8540,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/BilliardRackBackhaul.cs
 
 B-6014: 6 przypadków NUnit EditMode, kopie źródeł do próby D107.
 Następnie: dotnet run --project artifacts/codex-g84-b6014-s25/proba
+
+B-6014: .NET 39/39, GIS 77/77. Raport i próba skopiowane i zweryfikowane SHA-256. Unity UNVERIFIED do odbioru D107 (6 przypadków XML).
+Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g84-b6014-s25/WYNIKI.md -Encoding utf8
