@@ -8559,3 +8559,5 @@ B-5813 · Model z walidacją i wspólnym limitem, brak planu przy odmowie CargoF
 Dalej: Copy-Item game/Assets/_Project/Gameplay/SeedlingReplant.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g82-b5813-s25/proba
 B-5813 · 15 przypadków NUnit przygotowanych do odbioru D107. Kopie w proba.
 Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g82-b5813-s25/proba
+B-5813 · SDK 41/41 asercji, GIS 77/77. Raport artifacts/codex-g82-b5813-s25/WYNIKI.md. Unity UNVERIFIED, 15 przypadków.
+Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5813Tests'
