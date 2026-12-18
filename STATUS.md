@@ -8401,3 +8401,6 @@ Następny krok: New-Item -ItemType Directory artifacts/codex-game-triage66-s25/z
 
 15 kart i task.md gotowych. 60 unikalnych ścieżek, brak kolizji z main i w 135 dokumentach.
 Następny krok: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt' -Tail 15
+
+G66 zlecona, 15 nazw po jednym wpisie. Raport skopiowany do wspólnych artefaktów.
+Następny krok lidera po integracji: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage66-s25/sciezki.txt' | ForEach-Object { git cat-file -e "HEAD:$_" }
