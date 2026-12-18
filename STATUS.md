@@ -8403,3 +8403,6 @@ Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cm
 
 tile-podlaskie-095-160-s25 GIS 75 passed 2 skipped, 0 kolizji, 2 braki nawierzchni, para E do kontroli
 Dalej — Get-Content artifacts/tile-podlaskie-095-160-s25/route_obstacles.json
+
+tile-podlaskie-095-160-s25 PRG WFS dla pierścienia 8400 m, tylko 2012 i 2009, prywatny wyciąg ADR 0911
+Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-095-160-s25
