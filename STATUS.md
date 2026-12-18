@@ -8512,3 +8512,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/ChessCrates.cs
 
 B-5207 · Przygotowano Game.Tests.EditMode.B5207Tests (16 przypadków) i kopie do próby offline.
 Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g76-b5207-s25\proba -c Release
+
+B-5207 · .NET 89/89 asercji, budżety 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g76-b5207-s25\WYNIKI.md. Unity UNVERIFIED.
+Dalej (lider po zajęciu slotu heavy, 16 przypadków w XML): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
