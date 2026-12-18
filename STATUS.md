@@ -8536,3 +8536,4 @@ B-5306 | NUnit, 8 przypadków. Dalej: dotnet run --project C:/Users/matma/Docume
 B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 B-5705 | Model Pack, walidacja i odmowy. Dalej: Get-Content game/Assets/_Project/Gameplay/LaneCrateSlots.cs
 B-5705 | 7 przypadków NUnit i kopie do próby. Dalej: dotnet run --project artifacts/codex-g81-b5705-s25/proba -c Release
+B-5705 | Offline 52/52, GUID unikalne. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
