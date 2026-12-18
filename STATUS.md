@@ -8418,3 +8418,5 @@ Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs
 
 B-4001 · GIS 77/77. Unity UNVERIFIED do zbiorczego odbioru D107, w XML sprawdzić 14 przypadków Game.Tests.B4001Tests.
 Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g64-b4001-s25\WYNIKI.md'
+
+0876 podlaskie-084-059 · wpis 490 potwierdzony. Brak cache prep5, odtwarzanie z manifestów. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-084-059 -CacheRoot C:\kamion-wt\tile-podlaskie-084-059-s25/artifacts/tile-podlaskie-084-059-s25/cache -CheckOnly
