@@ -8447,3 +8447,6 @@ Następnie: Get-Content artifacts/codex-podlasie-produkty23-s25/cache.txt
 
 Odebrano sześć ostatnich kafli, 107-065 tylko do wznowienia. SSD bez dodatkowych cache exit=0.
 Następnie: uv run --no-project python artifacts/codex-podlasie-produkty23-s25/report.py
+
+Runda 23 zamknięta. 60 paczek, 28 071 plików i 71 015 524 363 B. Instrukcja odbioru w docs/produkty-podlasie-s25.md.
+Następnie: Get-Content artifacts/codex-podlasie-produkty23-s25/WYNIKI.md
