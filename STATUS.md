@@ -8533,3 +8533,6 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 
 B-5504: Model liczy pełną głębokość i zapamiętuje pierwsze przekroczenie. Weryfikacja palet przed walidacją.
 Dalej: Get-Content game/Assets/_Project/Gameplay/GlassArtSlots.cs (przygotowanie NUnit)
+
+B-5504: Game.Tests.B5504Tests, 6 przypadków NUnit do odbioru fali.
+Dalej: pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g79-b5504-s25/proba.ps1
