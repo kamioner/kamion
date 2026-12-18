@@ -8375,7 +8375,7 @@ Po przywróceniu cache — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094
 ## Podlasie – partia 10
 Dopisano tile-podlaskie-061-114-s25 raz. Kolejka 40 → 41, pozostało 0 gotowych, 12 blokad.
 Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep5-s25\blocked.txt'
- 
+
 ## tile-podlaskie-090-148-s25 · 1
 Karta 555, ADR 0941. CheckOnly prep5 zwrócił 1 (brak cache). derived nadal wspólny, generated nie istnieje. Po odnalezieniu kopii wykonaj `pwsh scripts/stage-podlasie.ps1 -Region podlaskie-090-148 -CacheRoot $cache -CheckOnly`.
 0941 · 2. WFS 4+4, odtworzony prywatnie cache 15/15 SHA, staging OK. Ingest wskazuje zaakceptowany indeks. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-090-148 --offline-index
@@ -8383,3 +8383,4 @@ Karta 555, ADR 0941. CheckOnly prep5 zwrócił 1 (brak cache). derived nadal wsp
 0941 · 4. Kontrola SN/NS/ZS/SZ OK, kamery i rondo. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-090-148-s25
 0941 · 5. Świat i eksport OK 2562 m. KRTG w dowodach. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-090-148-s25
 0941 · 6. QA 75 passed, 2 skipped. W bez FAIL. Zawracanie zablokowane (22 próbki bez powierzchni). Dalej Get-Content docs/adr/0941-podlaskie-090-148.md
+0941 · 7. Raport i dowody gotowe. Dalej Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-090-148-s25\WYNIKI.md
