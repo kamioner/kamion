@@ -8424,3 +8424,6 @@ Następny krok · Get-Content game/Assets/_Project/Gameplay/CeramicShade.cs
 
 B-4402 · 11 przypadków NUnit Game.Tests.B4402Tests, WORKING_VALUE.
 Następny krok · dotnet new console --no-restore -o artifacts/codex-g68-b4402-s25/proba
+
+B-4402 · .NET 40/40 asercji, GIS 77/77, Unity UNVERIFIED (D107). Lider sprawdza 11 przypadków Game.Tests.B4402Tests w XML fali.
+Następny krok · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g68-b4402-s25\WYNIKI.md' -Encoding UTF8
