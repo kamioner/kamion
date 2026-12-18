@@ -8506,3 +8506,6 @@ Następnie → pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podl
 
 podlaskie-112-115 · Kontrola trasy W–E zakończona
 Następnie → & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-112-115 --context --refresh-restrictions
+
+podlaskie-112-115 · Świat wygenerowany, 6 lane_blind_end poza trasą
+Następnie → & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-112-115
