@@ -8512,3 +8512,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/ChessSets.cs
 
 B-5202 · 14 przypadków NUnit w Game.Tests.EditMode.B5202Tests.
 Dalej: dotnet test artifacts/codex-g76-b5202-s25/proba
+
+B-5202 · Offline 14/14, 72 asercje, GIS 77/77. Raport artifacts/codex-g76-b5202-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej (lider po integracji i zajęciu slotu heavy): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
