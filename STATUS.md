@@ -8363,3 +8363,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-07
 
 tile-podlaskie-071-121-s25 — World i eksport 2287 m, 75 passed 2 skipped, dwa ostrzezenia granic
 Dalej: wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-071-121
+
+tile-podlaskie-071-121-s25 — ADR 0915 i audyt OSM, oczekuje na szwy i player
+Dalej: wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-071-121,podlaskie-070-121
