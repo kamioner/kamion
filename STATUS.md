@@ -8438,4 +8438,6 @@ Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/arti
 B-4609 · Model kolejki, 3 werdykty CargoFit, walidacja przed planowaniem. Parter = 0.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/WindowRackFloors.cs
 B-4609 · Game.Tests.B4609Tests, 17 przypadków EditMode do odbioru D107.
-Następny krok: dotnet new console -o C:UsersmatmaDocumentsClaudekamionartifactscodex-g70-b4609-s25/proba --no-restore
+Następny krok: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g70-b4609-s25/proba --no-restore
+B-4609 · Offline 17 scenariuszy, 56 asercji PASS. GIS 77 PASS. Unity UNVERIFIED do zbiorczego XML.
+Następny krok: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g70-b4609-s25/WYNIKI.md
