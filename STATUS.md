@@ -8549,3 +8549,6 @@ Następnie: dotnet run --project artifacts/codex-g86-b6208-s25/proba
 
 B-6208 | .NET Release 0 błędów, 0 ostrzeżeń. PASS 23 + 46656 asercji.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-6208 | GIS 77/77. Raport i 7 plików dowodowych skopiowane, SHA-256 zgodne. Unity UNVERIFIED.
+Następnie lider po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch Game.Tests.EditMode.B6208Tests
