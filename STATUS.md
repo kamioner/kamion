@@ -8510,3 +8510,5 @@ Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform E
 B-5204 · Model ChessSheets po analizie D102–107 i S71. Dalej po dodaniu B5204Tests i skopiowaniu źródeł: dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g76-b5204-s25/proba
 
 B-5204 · Dodano NUnit i kopie do próby D107. Dalej: dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g76-b5204-s25/proba --logger detailed
+
+B-5204 · dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g76-b5204-s25/proba --logger "console;verbosity=detailed" 14/14, GIS 77/77. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g76-b5204-s25/WYNIKI.md. Unity UNVERIFIED. Dalej lider po zajęciu slotu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (sprawdzić XML Game.Tests.EditMode.B5204Tests).
