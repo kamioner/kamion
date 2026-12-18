@@ -8500,3 +8500,6 @@ Następnie → & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cm
 
 podlaskie-112-115 · Ingest wskazał indeks offline
 Następnie → & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-112-115 --offline-index
+
+podlaskie-112-115 · Region 61 węzłów, 72 krawędzie, 110 budynków, Z 175.27 m
+Następnie → pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-112-115-s25
