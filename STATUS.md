@@ -8351,3 +8351,5 @@ tile-podlaskie-092-058-s25 • DK62 oba kierunki check-route exit 0, pięć punk
 tile-podlaskie-092-058-s25 • Świat i eksport 2126 m, KRTG w dowodach. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-092-058 --out artifacts/tile-podlaskie-092-058-s25/obstacles.json
 
 tile-podlaskie-092-058-s25 • Korekta opisu eksportu E-W, ponowna kontrola odrębnych par. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-092-058
+
+tile-podlaskie-092-058-s25 • GIS szwy W E N bez FAIL, lokalna 5 t, przegląd dostępu OSM. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
