@@ -8437,3 +8437,5 @@ Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/arti
 
 B-4604 | Sprawdzono D102–107, S65 i CargoFit. W bazie 683e903e brak modelu i testów.
 Następny krok po dodaniu modelu | git add game/Assets/_Project/Gameplay/WindowRackBalance.cs*
+B-4604 | Find sprawdza palety, waliduje ID i masy, bada cięcia od zera w dwóch przebiegach.
+Następny krok | Get-Content game/Assets/_Project/Gameplay/WindowRackBalance.cs
