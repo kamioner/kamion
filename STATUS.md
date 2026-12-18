@@ -8533,3 +8533,4 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 
 B-5509 · Model i walidacja plomb gotowe. Dalej: Get-Content game/Assets/_Project/Gameplay/GlassArtSeal.cs przed testami NUnit.
 B-5509 · Dodano 8 przypadków NUnit. Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g79-b5509-s25/proba
+B-5509 · Offline 70/70, GIS 77/77. Unity UNVERIFIED. Lider po odbiorze D107: Select-String -Path $xml -Pattern "Game.Tests.EditMode.B5509Tests"
