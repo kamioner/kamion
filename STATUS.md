@@ -8522,3 +8522,5 @@ G79 · Korekta po sprawdzeniu S72. S74 obejmuje witraże, 15 niezależnych model
 Dalej: Select-String '^B-55' docs/owner/BACKLOG-S74.md | Measure-Object
 G79 · 15 kart i task.md, 60 rozłącznych ścieżek. Kopie w artifacts/codex-game-triage79-s25/.
 Dalej: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/backlog-reserved.txt' | Select-String 'codex-game-triage79-s25' | Measure-Object
+G79 · Zweryfikowano 15 rezerwacji i 15 task.md. Dopisano i odczytano 15 nazw w queue.txt. Raport w artifacts/codex-game-triage79-s25/WYNIKI.md.
+Dalej po integracji: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage79-s25/sciezki.txt' | ForEach-Object { git cat-file -e "main:$_" }
