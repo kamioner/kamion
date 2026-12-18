@@ -8558,3 +8558,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 tile-podlaskie-061-108-r2-s25 — coverage 331, prep6 CheckOnly exit 0, derived przed stagingiem to junction
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-061-108 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-061-108 -DetachDerived
+
+tile-podlaskie-061-108-r2-s25 — Staging prep6 exit 1
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-061-108 --offline-index
