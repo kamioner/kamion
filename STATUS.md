@@ -8389,3 +8389,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 podlaskie-114-078-s25 — Sprawdzone kierunki DW689 przez check-route
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-114-078 --context --refresh-restrictions
+
+podlaskie-114-078-s25 — build_world i export-route zakończone
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-114-078 --out artifacts/tile-podlaskie-114-078-s25/route_obstacles.json
