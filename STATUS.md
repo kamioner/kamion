@@ -8546,3 +8546,6 @@ Dalej: dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g85-b6
 
 B-6107 · Offline 22/22, 63 asercje, GIS 77/77. Unity UNVERIFIED do odbioru fali.
 Dalej dla lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B6107Tests'
+
+B-6415 | Sprawdzono D102–107, S83 i CargoFit. Brak modelu i testów. Utworzono próbę SDK 10.0.404.
+Dalej po napisaniu modelu: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/PrintFreight.cs artifacts/codex-g88-b6415-s25/proba
