@@ -8393,3 +8393,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-11
 
 ### tile-podlaskie-116-080-s25 — build_world i eksport 2338 m, KRTG w dowodach
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-116-080 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-116-080-s25/route_obstacles.json
+
+### tile-podlaskie-116-080-s25 — 75 passed 2 skipped, 0 kolizji, 2 próbki bez nawierzchni, para N do QA
+Dalej: Get-Content tools/worldgen/qa/junction_topview.py
