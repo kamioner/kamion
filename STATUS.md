@@ -8480,3 +8480,6 @@ Dalej: $rid='podlaskie-068-121'; & C:\Users\matma\Documents\Claude\kamion\script
 
 [tile-podlaskie-068-121-s25] Testy GIS 75 passed, 2 skipped
 Dalej: $rid='podlaskie-068-121'; & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-067-121,podlaskie-068-121,podlaskie-069-121
+
+[tile-podlaskie-068-121-s25] Szwy E i W bez uwag, najbliższy alert 3,304 m od trasy, Win64 oczekuje
+Dalej: $rid='podlaskie-068-121'; Test-Path C:\Users\matma\Documents\Claude\kamion\artifacts\locks\PHONE_RUN
