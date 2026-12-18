@@ -8537,3 +8537,7 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 B-5701 | LanePinSets, pełne wydania według kolejności torów, niedobór bez pobrania. Dalej: git diff --check -- game/Assets/_Project/Tests/EditMode/B5701Tests.cs
 B-5701 | 7 przypadków NUnit. Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g81-b5701-s25/proba -c Release
 B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+### B-6110 · codex-g85-b6110-s25
+Sprawdzono D102–107, S80 i CargoFit. W c88bd927 brak modelu i testów. SDK 10.0.404.
+Następnie po zapisaniu modelu: `git diff --cached --check`.
