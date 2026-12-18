@@ -8377,3 +8377,6 @@ Dalej — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-072-082 -CacheRoot '
 
 tile-podlaskie-072-082-s25 — WFS 8/8, prywatny cache 7/15 SHA po timeoutach GUGiK.
 Dalej — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-072-082 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-072-082-s25/artifacts/tile-podlaskie-072-082-s25/cache' -CheckOnly
+
+tile-podlaskie-072-082-s25 — Staging prywatny 15/15 SHA, oba kody 0 na ścieżce fizycznej po kontroli aliasu.
+Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-072-082 --offline-index
