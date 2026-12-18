@@ -8471,3 +8471,6 @@ Dalej: $rid='podlaskie-068-121'; & C:\Users\matma\Documents\Claude\kamion\script
 
 [tile-podlaskie-068-121-s25] build_region offline 99,59 s, bez różnic w Git, lokalny derived
 Dalej: $rid='podlaskie-068-121'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-068-121-s25
+
+[tile-podlaskie-068-121-s25] Kontrola DK58 w obu kierunkach kod 0
+Dalej: $rid='podlaskie-068-121'; & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region $rid --context --refresh-restrictions
