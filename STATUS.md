@@ -8486,3 +8486,6 @@ cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/wo
 
 tile-podlaskie-067-112-s25 — QA 75 PASS 2 SKIP, szwy SN bez FAIL, 1 próbka bez nawierzchni
 Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-067-112-s25/route_obstacles.json
+
+tile-podlaskie-067-112-s25 — Zapory N 1 do 0 par konfliktowych
+cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-067-112-s25/audit.py
