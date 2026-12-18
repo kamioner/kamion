@@ -8558,3 +8558,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 0891 r2 · Karta 505 obecna, prep6 CheckOnly 15 plików, exit 0
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-151 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-088-151 -DetachDerived
+
+0891 r2 · Staging prep6 exit 0, prywatne derived, brak generated
+Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-088-151 --offline-index
