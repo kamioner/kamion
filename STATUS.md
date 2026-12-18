@@ -8558,3 +8558,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-5914 · Model z dziennikiem wydań, zwrotów i odmów oraz sumami odbiorców. Dane błędne zgłaszają wyjątek.
 Dalej: New-Item -ItemType Directory -Force artifacts/codex-g83-b5914-s25/proba
+
+B-5914 · 6 przypadków NUnit EditMode, kopie źródeł i projekt SDK gotowe.
+Dalej: dotnet run --project artifacts/codex-g83-b5914-s25/proba -c Release
