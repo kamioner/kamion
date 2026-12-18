@@ -8503,3 +8503,5 @@ Sprawdzono D102–107 i CargoFit. Na cd032300 brak modelu i testów.
 Dalej po implementacji: git diff --cached --check
 Model FencingCovers liczy pasy i rolki w O(1), zwraca reszty po indeksie. Dodano meta.
 Dalej: dotnet new console --no-restore -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g75-b5104-s25/offline
+Dodano 16 przypadków NUnit i meta. Przygotowano kopię źródeł .NET.
+Dalej po zapisaniu programu: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g75-b5104-s25/offline
