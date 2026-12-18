@@ -8514,3 +8514,5 @@ B-5203 · Model z walidacją i przydziałem od startu stanowiska do wspólnego k
 Dalej: `dotnet new console -o artifacts/codex-g76-b5203-s25/proba --no-restore`
 B-5203 · 7 przypadków NUnit przygotowanych do D107. Projekt konsolowy utworzony.
 Dalej po przygotowaniu asercji: `dotnet run --project artifacts/codex-g76-b5203-s25/proba`
+B-5203 · .NET 10, C# 9, 0 błędów i ostrzeżeń, 44/44 asercje offline, dwa unikalne GUID.
+Dalej: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
