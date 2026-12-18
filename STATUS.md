@@ -8442,3 +8442,5 @@ Następny krok · & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgp
 Następny krok · Get-Content Data/Regions/podlaskie-105-153/roads.graph.json
 506 · check-route W–N i N–W po 4 węzły, 4 punkty kontroli i 3 kamery.
 Następny krok · pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-105-153-s25
+506 · build_world exit 1 po 384,79 s, far_field PRG/BDOT 292813 m² poza pokryciem. KRTG przeniesiony do dowodów, manifest częściowy poza commitem.
+Następny krok · & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' scripts/export-route.py --region podlaskie-105-153
