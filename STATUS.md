@@ -8506,3 +8506,6 @@ Dalej: git ls-files "*test_budget_0221.py" "*test_typology_0238.py" "*test_world
 
 B-5001 · Budżety 77/77, GUID unikalne, artifacts/codex-g74-b5001-s25/WYNIKI.md. Unity UNVERIFIED.
 Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-5209 · ChessRelay liczy cztery etapy i wybiera terminowy kurs. Brak planu przy blokadzie CargoFit, brak wyboru przy niewykonalności.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/ChessRelay.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g76-b5209-s25/proba/
