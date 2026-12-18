@@ -8534,3 +8534,5 @@ B-5615 | Model północy, walidacja całej historii i CargoFit. Baza 955a93a1.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/StandRentalDays.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g80-b5615-s25/proba
 B-5615 | Przygotowano 7 przypadków NUnit EditMode. GUID testów 641c1c6c4e844ddf89be57773ad4a2ce.
 Następnie: dotnet run --project artifacts/codex-g80-b5615-s25/proba
+B-5615 | .NET 10.0.404, 0 błędów i ostrzeżeń, 36/36 asercji offline.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
