@@ -8503,3 +8503,6 @@ Dalej po odtworzeniu wejść: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-
 
 tile-podlaskie-088-139-s25 — Prywatny staging 12/12 SHA OK, CheckOnly i DetachDerived exit 0
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-088-139 --offline-index
+
+tile-podlaskie-088-139-s25 — Offline GIS 49 węzłów, 47 krawędzi, 262 budynki, Z 140.4
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-088-139-s25
