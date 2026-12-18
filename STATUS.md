@@ -8429,3 +8429,4 @@ B-4101 · GIS 77/77, GUID unikalne, Unity UNVERIFIED do odbioru D107 (15 przypad
 Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g65-b4101-s25/WYNIKI.md'
 tile-podlaskie-088-136-s25 · 7863056014, wpis 458 obecny. CheckOnly exit 1, brak cache prep5, derived junction. Następnie: Get-Content Data/SourceManifests/wave-offline-*-podlaskie-088-136.json
 tile-podlaskie-088-136-s25 · SHA 4/12 zgodne, 8 rastrów brak. BDOT 182 centroidy, 15 dojazdów sprawdzonych. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+tile-podlaskie-088-136-s25 · GIS 77/77, exit 0, 112,44 s. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-088-136-s25/audit.py
