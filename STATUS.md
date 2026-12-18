@@ -8449,3 +8449,4 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 [podlaskie-063-099] Wznowienie po merge 7863056014, coverage 280 i izolacja OK. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 [podlaskie-063-099] Po merge 75 PASS, 2 SKIP w 137,24 s. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-063-099,podlaskie-064-099,podlaskie-065-099,podlaskie-065-098
 [podlaskie-063-099] Trzy szwy bez FAIL i UWAGA, 296 SHA zgodnych. Dalej: Get-Content artifacts/tile-podlaskie-063-099-s25/resume-links.log
+[podlaskie-063-099] Raport i dowody przekazane. Brak 066-098, odbiór Win64 oczekuje. Dalej: Test-Path Data/Regions/podlaskie-066-098/roads.graph.json
