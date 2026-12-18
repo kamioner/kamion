@@ -1,0 +1,81 @@
+# Porządki 18.12.2026
+
+Wolne przed pomiarem C, D, E w bajtach — [243226853376, 186710237184, 190855991296]. Pomiar kroczący, bez dowiązań i chronionych artefaktów. Aliasy C liczone pod ścieżkami fizycznymi. Równolegle znikały katalogi.
+
+## 30 największych worktree (bajty)
+
+- 203835876722 — `E:\kamion-wt\build12-s25`
+- 67416577007 — `C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\win-build`
+- 11823904239 — `C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3`
+- 8518407701 — `E:\kamion-wt\codex-podlasie-produkty27-s25`
+- 8484099738 — `C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a1e9a7a0a869fb425`
+- 8025496209 — `C:\kamion-wt\tile-podlaskie-062-099-s25`
+- 7965309538 — `C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-090-138-s25`
+- 7896502484 — `E:\kamion-wt\tile-podlaskie-089-153-s25`
+- 7753422125 — `C:\kamion-wt\tile-podlaskie-088-151-s25`
+- 7744861082 — `E:\kamion-wt\tile-podlaskie-091-136-s25`
+- 7538237194 — `C:\kamion-wt\tile-podlaskie-068-116-s25`
+- 6228897907 — `C:\kamion-wt\codex-podlasie-prep6-s25`
+- 6061688311 — `E:\kamion-wt\codex-g85-b6110-s25`
+- 6061157938 — `C:\kamion-wt\codex-g84-b6013-s25`
+- 6061141727 — `C:\kamion-wt\codex-g85-b6102-s25`
+- 6060568288 — `E:\kamion-wt\codex-g85-b6111-s25`
+- 6060564695 — `C:\kamion-wt\codex-g86-b6204-s25`
+- 6060075722 — `C:\kamion-wt\codex-g85-b6101-s25`
+- 6060062748 — `C:\kamion-wt\codex-g86-b6209-s25`
+- 6060061166 — `D:\kamion-wt\codex-g86-b6202-s25`
+- 6060060940 — `C:\kamion-wt\codex-g86-b6210-s25`
+- 6060058222 — `C:\kamion-wt\codex-g86-b6203-s25`
+- 6060056848 — `C:\kamion-wt\codex-g86-b6207-s25`
+- 6060056466 — `C:\kamion-wt\codex-g86-b6201-s25`
+- 6060052469 — `C:\kamion-wt\codex-g86-b6208-s25`
+- 6060046124 — `C:\kamion-wt\codex-g84-b6014-s25`
+- 6060038405 — `C:\kamion-wt\codex-g84-b6011-s25`
+- 6059728770 — `C:\kamion-wt\codex-g86-b6205-s25`
+- 6059603774 — `C:\kamion-wt\codex-g86-b6212-s25`
+- 6059600057 — `C:\kamion-wt\codex-g85-b6113-s25`
+
+## 30 największych katalogów artifacts (bajty)
+
+- 347926066 — `C:\Users\matma\Documents\Claude\kamion\artifacts\lead-s25`
+- 208673016 — `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-truck-merge-s25`
+- 206379960 — `C:\Users\matma\Documents\Claude\kamion\artifacts\neon-paving-s24-out`
+- 206299015 — `C:\Users\matma\Documents\Claude\kamion\artifacts\fields2-s24`
+- 202977956 — `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g39-g41-s25`
+- 198531550 — `C:\Users\matma\Documents\Claude\kamion\artifacts\neon-farfield-s24`
+- 197774293 — `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-b268-s25`
+- 195728315 — `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g45-g47-s25`
+- 192484708 — `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-b975-s25`
+- 188812201 — `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g42-g44-s25`
+- 187588295 — `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g48-g50-s25`
+- 186736383 — `C:\Users\matma\Documents\Claude\kamion\artifacts\monument2-s24`
+- 186196232 — `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-pc-low-ab-s25`
+- 185509156 — `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g51-g53-s25`
+- 180890447 — `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g36-g38-s25`
+- 179462662 — `C:\Users\matma\Documents\Claude\kamion\artifacts\rut-far-s24`
+- 178892185 — `C:\Users\matma\Documents\Claude\kamion\artifacts\tykocin-plaza-s24`
+- 178779649 — `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-b978-s25`
+- 175055351 — `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g21-s25`
+- 174603901 — `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-backlog-r305-s25`
+- 173781149 — `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-dash-items-s24`
+- 172929424 — `C:\Users\matma\Documents\Claude\kamion\artifacts\forest-height-s24`
+- 172330530 — `C:\Users\matma\Documents\Claude\kamion\artifacts\night-polish-s24`
+- 171589777 — `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g5-opor-s25`
+- 171577099 — `C:\Users\matma\Documents\Claude\kamion\artifacts\neon-tykocin-facades-s24`
+- 170834746 — `C:\Users\matma\Documents\Claude\kamion\artifacts\forest2-s24`
+- 170500730 — `C:\Users\matma\Documents\Claude\kamion\artifacts\neon-bales-s24`
+- 170070757 — `C:\Users\matma\Documents\Claude\kamion\artifacts\odbior-bialystok-dojlidy-izabelin-s25`
+- 168275273 — `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-b073-tyre-s25`
+- 166264145 — `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-low-trees-s25`
+
+## Library w worktree, do 30 pozycji (bajty)
+
+- 48942055242 — `E:\kamion-wt\build12-s25\game\Library`
+- 18830890837 — `C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\win-build\game\Library`
+- 2878327423 — `C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\game\Library`
+- 580964730 — `C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a1e9a7a0a869fb425\game\Library`
+
+## Tylko pomiar D (bajty)
+
+
+
