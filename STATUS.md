@@ -8543,3 +8543,6 @@ Dalej: Copy-Item game/Assets/_Project/Gameplay/BilliardRailPairs.cs,game/Assets/
 
 B-6002 | 5 przypadków NUnit EditMode, kopie źródeł do próby D107.
 Dalej: dotnet run --project artifacts/codex-g84-b6002-s25/proba -c Release
+
+B-6002 | SDK 10.0.404 Release, 0 błędów i ostrzeżeń, 61/61 asercji offline.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
