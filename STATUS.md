@@ -8522,3 +8522,6 @@ Następnie dopisać testy i sprawdzić przez git diff --check
 
 B-5303 · 8 przypadków Game.Tests.B5303Tests, oba GUID sprawdzone.
 Następnie przygotować kopie i wykonać dotnet run --project artifacts/codex-g77-b5303-s25/proba
+
+B-5303 · .NET 27/27 asercji, GIS 77/77. Raport artifacts/codex-g77-b5303-s25/WYNIKI.md. Unity UNVERIFIED do D107.
+Po odbiorze fali sprawdzić XML poleceniem rg 'Game.Tests.B5303Tests' artifacts -g '*.xml'
