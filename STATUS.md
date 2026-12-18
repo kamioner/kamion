@@ -8494,3 +8494,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 
 tile-podlaskie-092-135-s25 — check-route OK 8 węzłów
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-135-s25
+
+tile-podlaskie-092-135-s25 — Świat i eksport 821 punktów 1642 m
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-092-135
