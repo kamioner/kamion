@@ -8542,3 +8542,5 @@ B-6308 | D102–D107 i S82 przeczytane. Brak modelu i testów w bazie, SDK 10.0.
 Następnie po implementacji: git diff --check
 B-6308 | Model skrytki, walidacja i kolejność zdarzeń.
 Następnie: dotnet new console -o artifacts/codex-g87-b6308-s25/proba --no-restore
+B-6308 | 9 przypadków NUnit do odbioru fali.
+Następnie: dotnet run --project artifacts/codex-g87-b6308-s25/proba -c Release
