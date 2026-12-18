@@ -8523,3 +8523,5 @@ B-5402: NUnit Game.Tests.EditMode.B5402Tests, 10 przypadków. Unity UNVERIFIED.
 Następnie: dotnet run --project artifacts/codex-g78-b5402-s25/proba
 B-5402: mniejsza skrzynia A odpada po wkładkach. Próba .NET PASS 33/33, 10/10 przypadków.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-5402: GIS 77 PASS, raport artifacts/codex-g78-b5402-s25/WYNIKI.md. Unity UNVERIFIED, odbiór fali w XML.
+Następnie lider po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
