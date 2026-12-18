@@ -8421,3 +8421,5 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4406: model CeramicForks, bramka CargoFit, progi mm i g, remis ordinal.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/C*Fit.cs,game/Assets/_Project/Gameplay/CeramicForks.cs artifacts/codex-g68-b4406-s25/proba
+B-4406: dodano 17 przypadków NUnit EditMode i skopiowano modele.
+Następnie: dotnet run --project artifacts/codex-g68-b4406-s25/proba
