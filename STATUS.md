@@ -8442,3 +8442,5 @@ Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/arti
 - 2026-12-18 ADR 0530 Lipsk. DW673 check-route N-W i W-N OK. Następnie: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-106-132 --context --refresh-restrictions
 
 - 2026-12-18 ADR 0530 Lipsk. Świat i ograniczenia, 6 lane_blind_end poza trasą. Następnie: wgpy.cmd scripts/export-route.py --region podlaskie-106-132
+
+- 2026-12-18 ADR 0530 Lipsk. Eksport 1215 punktów, KRTG w dowodach. Następnie: wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-106-132
