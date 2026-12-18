@@ -8535,3 +8535,4 @@ B-5306 | Model LoomCrates, stan po poprawnym prefiksie. Dalej: git diff --check 
 B-5306 | NUnit, 8 przypadków. Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g77-b5306-s25/proba -c Release
 B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 B-5711 | Model odbioru z bramką CargoFit i pięcioma listami. Dalej: git diff --cached --check
+B-5711 | 6 przypadków NUnit. Dalej: dotnet run --project artifacts/codex-g81-b5711-s25/proba -c Release
