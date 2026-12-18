@@ -8400,3 +8400,6 @@ Rdzeń wygenerowany, far_field exit 1 luka PRG 803661 m2. Następnie: wgpy.cmd s
 
 ### tile-podlaskie-094-160-s25 2026-12-18T05:01:09
 Export 1257.9 m, 75 testów OK, 2 pominięte, konflikt zamknięć N. Następnie: wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-094-160
+
+### tile-podlaskie-094-160-s25 2026-12-18T05:06:41
+ADR 0910 i audyt orto, oba kierunki DW662 OK, blokada pierścienia. Następnie: wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-094-160
