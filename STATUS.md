@@ -8366,3 +8366,5 @@ Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie
 
 tile-podlaskie-090-153-s25 — check-route OK, 16 węzłów
 Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-090-153-s25
+tile-podlaskie-090-153-s25 — build_world i export OK, 1025 pkt. Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-090-153
+tile-podlaskie-090-153-s25 — 75 OK, 2 pominięte, 0 kolizji, 2 próbki bez nawierzchni. Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-090-153,podlaskie-090-152
