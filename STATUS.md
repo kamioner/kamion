@@ -8549,3 +8549,6 @@ Dalej dla lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern
 
 B-6414: Model dla jednej pary, kolejność zgłoszeń i kontrola salda bez sumowania.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/BookReturns.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g88-b6414-s25/proba
+
+B-6414: 14 przypadków NUnit przygotowanych do odbioru. Kopie w proba.
+Następnie: dotnet new console -o artifacts/codex-g88-b6414-s25/proba --no-restore
