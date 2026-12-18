@@ -8559,3 +8559,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 0680 r2 | main aktualny, CheckOnly prep6 9 plików exit 0. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-104-074 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-104-074 -DetachDerived
 
 0680 r2 | Staging prep6 przez potwierdzony alias Git, exit 0. Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-104-074 --offline-index
+
+0680 r2 | Offline GIS 504 budynki, 19 węzłów, 16 krawędzi. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-104-074 --check-route
