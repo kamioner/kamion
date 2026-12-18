@@ -8537,3 +8537,4 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 
 ## Fala 82 · rezerwacja
 Zarezerwowano B-5801–5815 dla S77. Następnie sprawdź zależność poleceniem git show main:game/Assets/_Project/Gameplay/CargoFit.cs
+S77 obejmuje 15 modeli transportu sadzonek. Następnie git diff --check HEAD~1 HEAD
