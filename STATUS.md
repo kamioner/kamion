@@ -8486,3 +8486,6 @@ Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie
 
 0538 · Przebudowa z sąsiadami 726,99 s, 2 zgłoszenia w pasie QA
 Dalej — Set-Location C:\kamion-wt\tile-podlaskie-070-120-s25/artifacts/tile-podlaskie-070-120-s25/private; cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-070-120
+
+0538 · QA obu torów bez kolizji, 2 próbki poza rdzeniem, odbiór Win64 oczekuje
+Dalej — git diff --stat 7a1553630c...tile-podlaskie-070-120-s25

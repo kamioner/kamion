@@ -31,3 +31,13 @@ Obie geometrie to LineString z jednym punktem (FID 352 i 356, invalid.log).
 GEOS odrzuca warstwę przy deserializacji WKB. Brak podstaw do dopisania drugiego punktu.
 Archiwum i graf bez zmian. Przy regeneracji od zera potrzebny filtr z dowodów
 (authored_overrides.py) lub poprawka wspólnego czytnika przez lidera.
+
+## Wynik GIS 18.12.2026
+
+Wlot roboczy od końca trasy 070-119. S61 4170,717 m, dwie rozdzielone jezdnie.
+Kontrola grafu S→N i N→S przeszła (7 i 8 węzłów). Relacja 4050106 dotyczy innych dróg.
+KRTG wykazuje 13 krawędzi S61 poza główną składową lokalną. Nie ma połączenia
+z ulicami miasta wewnątrz kafla. Sprawdzić routing między kaflami przed udostępnieniem.
+W prywatnym świecie są 4 przejścia ADR 0275 z sąsiadami N i S.
+Kontrola obu torów nie wykazała przeszkód. Dwa końce N→S wypadają poza rdzeniem.
+Przy N pozostają P-7b i kontrola pasa way 253844104. Odbiór Win64 oczekuje.
