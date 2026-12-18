@@ -8530,3 +8530,7 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-5212 | GIS 77/77. Raport i próba w artifacts/codex-g76-b5212-s25. Unity UNVERIFIED do zbiorczego XML.
 Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-5306 | Model LoomCrates, stan po poprawnym prefiksie. Dalej: git diff --check -- game/Assets/_Project/Tests/EditMode/B5306Tests.cs
+B-5306 | NUnit, 8 przypadków. Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g77-b5306-s25/proba -c Release
+B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
