@@ -8543,3 +8543,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/FoldCrateDryRelease.cs
 
 B-6312: 7 przypadków NUnit EditMode. Unity UNVERIFIED.
 Następnie: New-Item -ItemType Directory -Force C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g87-b6312-s25/proba
+
+B-6312: .NET 35/35, GIS 77/77. Unity UNVERIFIED do zbiorczego XML.
+Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g87-b6312-s25/WYNIKI.md
