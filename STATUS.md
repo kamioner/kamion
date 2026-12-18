@@ -8421,3 +8421,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4307 · Model przepustek i walidacja par, minuty long bez arytmetyki. Następnie testy offline.
 Następny krok · dotnet build 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g67-b4307-s25\proba/proba.csproj'
+
+B-4307 · Game.Tests.B4307Tests, 20 przypadków NUnit. Unity UNVERIFIED.
+Następny krok · dotnet run --project 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g67-b4307-s25\proba/proba.csproj' --no-restore
