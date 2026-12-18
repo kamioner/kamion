@@ -8555,3 +8555,6 @@ Dalej: dotnet run --project artifacts/codex-g82-b5801-s25/proba
 
 B-5801 · SDK 14/14, 45 asercji, GIS 77/77. Raport artifacts/codex-g82-b5801-s25/WYNIKI.md. Unity UNVERIFIED.
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5801Tests'
+
+457 podlaskie-108-063 r2 • ADR 0843 • BLOCKED PRG i coverage.csv mimo braków 0/0. SHA i rozmiary 8/8 rastrów zgodne. derived i gugik to wspólne junctions. Bez stagingu.
+Dalej audyt tylko do odczytu — Select-String -Path docs/adr/0834* -Pattern '521471'
