@@ -8421,3 +8421,5 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4407 · Model CeramicAisle, stabilne usuwanie i suma long. BACKLOG-S63 nieobecny.
 Następny krok · Get-Content game/Assets/_Project/Gameplay/CeramicAisle.cs
+B-4407 · Dodano 7 przypadków Game.Tests.B4407Tests i unikalne GUID.
+Następny krok · Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/CeramicAisle.cs,game/Assets/_Project/Tests/EditMode/B4407Tests.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g68-b4407-s25/proba
