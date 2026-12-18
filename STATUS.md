@@ -8443,3 +8443,5 @@ Następnie: Get-Content tools/worldgen/build_region.py
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-115-077-s25
 0487 • --check-route W→E 27 węzłów i E→W 28, slot zwolniony.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-115-077-s25
+0487 • build_world 1389,16 s i eksport 2840 m. Osiem produktów w regionie, generated i derived tylko w prywatnym stagingu.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
