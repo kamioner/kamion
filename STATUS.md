@@ -8443,3 +8443,5 @@ Następny krok · & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgp
 Następny krok · pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-102-153-s25
 0945 · check-route, world i export exit 0. 819 punktów, 1636 m, slot zwolniony. Nav bytes odłożony do dowodów.
 Następny krok · & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-102-153 --out artifacts/tile-podlaskie-102-153-s25/obstacles.json
+0945 · QA W–S i S–W OK, szew S 3 drogi bez FAIL, 75 passed 2 skipped. Dwie próbki poza bbox. Player oczekuje.
+Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-102-153-s25/WYNIKI.md'
