@@ -8424,3 +8424,6 @@ Następny krok · Copy-Item game/Assets/_Project/Gameplay/StageFreightCircuit.cs
 
 B-4315 · 7 przypadków NUnit Game.Tests.B4315Tests, kopie do próby offline.
 Następny krok · dotnet new console --no-restore -o artifacts/codex-g67-b4315-s25/proba
+
+B-4315 · .NET 49/49, GIS 77/77. Unity UNVERIFIED, lider sprawdza 7 przypadków Game.Tests.B4315Tests w XML D107.
+Następny krok · Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g67-b4315-s25\WYNIKI.md
