@@ -8526,3 +8526,7 @@ Dalej: git status --short
 ## tile-podlaskie-099-144-s25 — szwy i GLB
 S, E bez FAIL. 0 kolizji, 3 próbki poza bbox. 64+64 GLB. Eksport Nav przeniesiony do dowodów.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## tile-podlaskie-099-144-s25 — testy i decyzja ADR 0752
+75 passed, 2 skipped, exit 0. Rekomendacja kontekstu. Odbiór Win64 oczekuje uzgodnienia.
+Dalej: Get-Content artifacts/tile-podlaskie-099-144-s25/WYNIKI.md
