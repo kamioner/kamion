@@ -8349,3 +8349,4 @@ Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pa
 Podlasie 08 — queue.txt 21 → 52 (30 kafli i kontynuacja 09), later-tiles.txt 61 → 31. Zweryfikowano batch-08.txt.
 Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep5-s25\blocked.txt'
 tile-podlaskie-105-152-s25 — karta 504, prep5 CheckOnly exit 1, brak cache. Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+tile-podlaskie-105-152-s25 — 12/12 SHA OK, prywatny staging z URL WFS i manifestów. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-105-152 --offline-index
