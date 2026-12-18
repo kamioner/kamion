@@ -8583,3 +8583,7 @@ Dalej: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd 
 ### tile-podlaskie-057-111-r2-s25
 Budżety 75 passed, 2 skipped, exit 0.
 Dalej: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-057-111,podlaskie-058-111`
+
+### tile-podlaskie-057-111-r2-s25
+Szew E bez rozbieżności, brak kolizji, ostatnia próbka poza siatką 0,049 mm. Pętla niezatwierdzona.
+Dalej: `Get-Content artifacts/tile-podlaskie-057-111-r2-s25/verify.log`
