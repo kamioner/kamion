@@ -8409,3 +8409,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-07
 
 537 • world 424,72 s, eksport 2861 m, 1431 pkt, 4 SCC, slot zwolniony. KRTG w dowodach.
 Dalej: Get-Content Data/Regions/podlaskie-070-124/generated/road_consistency_qa.json
+
+537 • ADR 0923, QA orto–GLB. Brakuje ronda i obu par szwów. Start 1,153 m poza bbox. Odbiór wstrzymany.
+Po uzupełnieniu sąsiada: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-070-124,podlaskie-071-124 --json 'artifacts/tile-podlaskie-070-124-s25/e.json' --md 'artifacts/tile-podlaskie-070-124-s25/e.md'
