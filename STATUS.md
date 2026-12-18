@@ -8432,3 +8432,4 @@ tile-podlaskie-087-078-s25 · 380, ADR 0766, baza 7863056014. CheckOnly exit 1, 
 Następny krok · Get-Content Data/SourceManifests/podlaskie-087-078.gugik-availability.json
 tile-podlaskie-087-078-s25 · WFS 8/8, staging prywatny z manifestów 12/12 SHA, CheckOnly i DetachDerived exit 0 po wejściu przez ścieżkę Git. Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-087-078 --offline-index
 tile-podlaskie-087-078-s25 · build_region offline exit 0, graf 7/5, 1 budynek. Następny krok · pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-087-078-s25
+tile-podlaskie-087-078-s25 · --check-route N-E oraz E-N exit 0 po 3 węzły, 6 punktów QA. Następny krok po zajęciu heavy · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-087-078 --context --refresh-restrictions
