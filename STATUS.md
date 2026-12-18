@@ -8425,3 +8425,6 @@ Następny krok — New-Item docs/owner/BACKLOG-S64.md -ItemType File
 
 S64 · 15 propozycji obsługi trasy orkiestry. D107, bez Unity.
 Następny krok — Get-Content docs/owner/BACKLOG-S64.md | Select-String 'B-45'
+
+15 kart S64, 60 rozłącznych ścieżek, brak kolizji z main 16b6ca7604 i przeszukanymi kartami.
+Następny krok — Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt -Tail 15
