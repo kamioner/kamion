@@ -8497,3 +8497,6 @@ Dalej po przywróceniu: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-08
 
 ## codex-game-triage75-s25 · S70
 Zarezerwowano B-5101–5115, przygotowano backlog. Dalej sprawdź zależność przed zleceniem kart poleceniem git show main:game/Assets/_Project/Gameplay/CargoFit.cs
+
+## Fala 75 · zlecenia
+15 kart i task.md zweryfikowanych, 60 rozłącznych ścieżek, 15 wpisów kolejki. D107. Następnie sprawdź raporty poleceniem Get-ChildItem 'C:\Users\matma\Documents\Claude\kamion\artifacts/codex-g75-*/WYNIKI.md'
