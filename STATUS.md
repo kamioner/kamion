@@ -8534,3 +8534,6 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 ## B-5506 codex-g79-b5506-s25
 Model i walidacja gotowe. Dalej testy i próba offline: 
 dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g79-b5506-s25\proba --no-restore
+
+B-5506: 5 przypadków NUnit, kopie w proba. Następnie próba offline:
+dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g79-b5506-s25\proba --disable-build-servers
