@@ -1,0 +1,11 @@
+PASS GatePrecedesValidation
+PASS ExactClearanceAndMass
+PASS OneUnitShortOnEachAxisOrOverweight
+PASS CannotTipOrSplitBundle
+PASS MinimumVolumeWinsEvenWhenRotationRequired
+PASS BothOrientationsPreferStraight
+PASS OrdinalTieIsRepeatableAndLeavesOrderIntact
+PASS InvalidCatalogEvenAfterMatch
+PASS InvalidBundleOrClearance
+PASS CheckedSpansAndVolume
+PASS cases=10 assertions=97
