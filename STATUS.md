@@ -8520,3 +8520,5 @@ B-5406 | Model FIFO z kontrolą CargoFit, masy obsługi i miejsc. Baza 3108ea6e 
 Następnie: Get-Content game/Assets/_Project/Gameplay/PipeLiftTrips.cs
 B-5406 | 8 przypadków NUnit EditMode, oba pliki .meta. Następnie kompilacja kopii offline.
 Komenda: dotnet run --project artifacts/codex-g78-b5406-s25/proba
+B-5406 | .NET 10: 8/8, 39 asercji, 0 błędów i ostrzeżeń. GUID unikalne.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
