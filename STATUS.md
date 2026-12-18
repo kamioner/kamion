@@ -8430,3 +8430,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4413 | Model zwrotów z kontrolą CargoFit i terminu od wydania. D107 bez Unity.
 Dalej: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g68-b4413-s25/proba --no-restore
+
+B-4413 | 5 przypadków NUnit EditMode, WORKING_VALUE. Dalej próba offline na kopiach.
+Copy-Item game/Assets/_Project/Gameplay/CeramicReturns.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g68-b4413-s25/proba
