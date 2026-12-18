@@ -8400,3 +8400,6 @@ Następny krok lidera: git diff main...codex-game-triage64-s25 -- docs/owner/BAC
 
 B-4206: model ApiarySample, ostatnia minuta, konflikty i licznik korekt na beczkę.
 Następnie: Get-Content game/Assets/_Project/Gameplay/ApiarySample.cs (przygotowanie NUnit).
+
+B-4206: 5 przypadków NUnit i kopie do próby D107.
+Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g66-b4206-s25/proba (po dodaniu projektu offline).
