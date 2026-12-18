@@ -8521,3 +8521,6 @@ Następna komenda: dotnet new console -o artifacts/codex-g76-b5213-s25/proba --n
 
 B-5213 · SDK 10.0.404, 7/7 przypadków offline, 34 asercje. Unity UNVERIFIED.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-5213 · GIS 77/77, GUID unikalne, raport artifacts/codex-g76-b5213-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zajęciu slotu D107 sprawdza 7 przypadków w XML: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
