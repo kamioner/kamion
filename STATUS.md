@@ -8533,3 +8533,6 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 
 B-5602 | Model i walidacja, granice int liczone w long.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/StandSeatRanges.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g80-b5602-s25/proba/
+
+B-5602 | 8 przypadków NUnit przygotowanych, kopie źródeł w proba.
+Dalej: dotnet run --project artifacts/codex-g80-b5602-s25/proba
