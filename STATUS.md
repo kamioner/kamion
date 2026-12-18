@@ -8552,3 +8552,6 @@ Dalej: Copy-Item game/Assets/_Project/Gameplay/*Order.cs artifacts/codex-g82-b58
 
 B-5801 · Przygotowano 14 przypadków NUnit i kopie do próby SDK.
 Dalej: dotnet run --project artifacts/codex-g82-b5801-s25/proba
+
+B-5801 · SDK 14/14, 45 asercji, GIS 77/77. Raport artifacts/codex-g82-b5801-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5801Tests'
