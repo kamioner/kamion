@@ -8433,3 +8433,6 @@ Następny krok | cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\
 
 tile-podlaskie-061-114-s25 · WFS 10/10, prywatny staging 14/14 SHA
 Następny krok | cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-061-114 --offline-index
+
+tile-podlaskie-061-114-s25 · build_region offline 39 węzłów, 38 krawędzi, 125 budynków
+Następny krok | Get-Content Data/Regions/podlaskie-061-114/roads.graph.json -Raw | ConvertFrom-Json
