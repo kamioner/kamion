@@ -8506,3 +8506,6 @@ Dalej: dotnet new console -o artifacts/codex-g74-b5012-s25/proba --no-restore
 
 B-5012 · SDK 10.0.404, 0 błędów i ostrzeżeń, 63/63 asercje offline.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-5012 · 77/77 pytest. WYNIKI.md, logi i proba w artifacts/codex-g74-b5012-s25 oraz w katalogu dowodów lidera. Unity UNVERIFIED do XML fali 74.
+Dalej (lider): git diff cd032300 17e8ad31 -- game/Assets/_Project
