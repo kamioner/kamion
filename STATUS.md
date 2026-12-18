@@ -8515,3 +8515,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m p
 
 ## tile-podlaskie-104-148-s25 — QA 75 passed, 2 skipped, 130 GLB identycznych, ADR zaktualizowany
 Dalej: Get-FileHash 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-104-148-s25/replay/verify.log'
+
+## tile-podlaskie-104-148-s25 — Archiwum 8e619eff01 zweryfikowane przez junction, 324 pliki, usunięto prywatne kopie
+Dalej: Get-FileHash 'C:\Users\matma\Documents\Claude\kamion/artifacts/produkty-podlasie/podlaskie-104-148/revisions/8e619eff0187d8abe8a9827735e17935f4d691fb/manifest.json'
