@@ -8563,3 +8563,4 @@ B-5813 · SDK 41/41 asercji, GIS 77/77. Raport artifacts/codex-g82-b5813-s25/WYN
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5813Tests'
 
 G90 rezerwacja B-6601–6615. Dalej: git diff --check -- docs/owner/BACKLOG-S85.md
+G90 S85 propozycja 15 etapów planetarium. Dalej: git ls-tree -r --name-only main game/Assets/_Project
