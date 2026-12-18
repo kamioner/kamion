@@ -8542,3 +8542,5 @@ B-6203 | Przeczytano zasady, D102–107 i S81. Brak modelu i testów na e578c46a
 Następnie po implementacji: git diff --check
 B-6203 | GelatoStacks.Pack liczy pojemność z dwóch limitów, sprawdza ID i przydziela palety ordinal.
 Następnie: Get-Content game/Assets/_Project/Gameplay/GelatoStacks.cs
+B-6203 | Dodano Game.Tests.EditMode.B6203Tests, 15 przypadków, drugi unikalny GUID.
+Następnie: dotnet run --project artifacts/codex-g86-b6203-s25/proba
