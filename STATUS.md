@@ -8422,3 +8422,5 @@ Karta 497. Rejestr i indeksy obecne, brak cache prep5 pod ścieżką z cache-pat
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-104-148 -CacheRoot stage -CheckOnly
 Staging prywatny 12/12 SHA OK, CheckOnly i DetachDerived exit 0. Dane W i cztery arkusze GUGiK wg indeksu WFS. NMT 2025.
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-104-148 --offline-index
+build_region --offline-index exit 0. Graf 37/30, 143 budynki, kotwica Z 122,11 m.
+Dalej: Get-Content Data/Regions/podlaskie-104-148/roads.graph.json
