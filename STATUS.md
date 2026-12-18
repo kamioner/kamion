@@ -8389,3 +8389,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 podlaskie-058-113 — 75 testów OK, 2 pominięte, 0 kolizji, 1 próbka bez nawierzchni
 Dalej: Get-Content artifacts/tile-podlaskie-058-113-s25/route_obstacles.json
+
+podlaskie-058-113 — ADR 0870, szew N bez FAIL, potwierdzona nawierzchnia sąsiada
+Dalej: Get-Content docs/adr/0870-podlaskie-058-113.md
