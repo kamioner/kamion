@@ -8431,3 +8431,4 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 ### tile-podlaskie-080-083-s25
 Karta 395 i ADR 0781 obecne. CheckOnly exit 1, brak katalogu prep5. Derived nadal junction, bez zapisu.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Testy GIS 77/77 (107,94 s). Spis SHA w artifacts/tile-podlaskie-080-083-s25/files.csv. Następnie: Get-Content artifacts/tile-podlaskie-080-083-s25/files.csv
