@@ -8539,3 +8539,4 @@ B-5701 | 7 przypadków NUnit. Dalej: dotnet run --project C:\Users\matma\Documen
 B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 B-6115 | FossilTourFees, rozliczenie etapow i kontrola danych. Dalej: Get-Content game/Assets/_Project/Gameplay/FossilTourFees.cs
 B-6115 | 7 przypadkow NUnit. Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g85-b6115-s25/proba -c Release
+B-6115 | Offline 43/43, GIS 77/77, NUnit kompilacja OK. artifacts/codex-g85-b6115-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajeciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
