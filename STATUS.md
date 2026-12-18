@@ -8394,3 +8394,6 @@ build_region offline exit 0, graf 127/129, 110 budynków. Następnie: Get-Conten
 
 ### tile-podlaskie-094-160-s25 2026-12-18T04:47:18
 Trasa kontrolna S61 S-E i punkty QA. Następnie: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-094-160 --context --refresh-restrictions
+
+### tile-podlaskie-094-160-s25 2026-12-18T04:58:31
+Rdzeń wygenerowany, far_field exit 1 luka PRG 803661 m2. Następnie: wgpy.cmd scripts/export-route.py --region podlaskie-094-160
