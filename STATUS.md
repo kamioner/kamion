@@ -8543,3 +8543,6 @@ Następnie: git grep -n B6201Tests -- game
 
 B-6201 · Dodano 6 przypadków NUnit EditMode. Próba offline w przygotowaniu.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/GelatoOrders.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g86-b6201-s25/proba
+
+B-6201 · .NET 75/75, GIS 77/77. Unity UNVERIFIED do zbiorczego odbioru D107.
+Następnie lider po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B6201Tests'
