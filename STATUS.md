@@ -8540,3 +8540,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/BilliardSlateRun.cs
 
 B-6001: 7 przypadków NUnit EditMode, w tym korekta dubla.
 Następnie: dotnet run --project artifacts/codex-g84-b6001-s25/proba
+
+B-6001: offline 42/42, GIS 77/77, raport artifacts/codex-g84-b6001-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
