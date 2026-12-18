@@ -8502,3 +8502,7 @@ Dalej: Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-099-144.json
 ## tile-podlaskie-099-144-s25 — staging
 Prywatna kopia 15/15 SHA zgodnych, CheckOnly i DetachDerived exit 0 z fizycznej ścieżki Git. Lokalny derived, brak generated.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-099-144 --offline-index
+
+## tile-podlaskie-099-144-s25 — build_region
+Ingest wskazał indeks offline (exit 1), build_region exit 0. 4 węzły, 3 krawędzie, 0 budynków.
+Dalej: Get-Content Data/Regions/podlaskie-099-144/roads.graph.json
