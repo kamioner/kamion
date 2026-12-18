@@ -8540,3 +8540,6 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6408 | Sprawdzono S83, D102–107 i CargoFit. Na e578c46 brak modelu i testów karty.
 Dalej: git status --short -- game/Assets/_Project/Gameplay/PressBuffer.cs
+
+B-6408 | PressBuffer liczy pełne porcje między dostawami, pilnuje ID i zakresu long. Bramka CargoFit przed symulacją.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/*[rt].cs artifacts/codex-g88-b6408-s25/proba/
