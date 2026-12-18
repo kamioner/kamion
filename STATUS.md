@@ -8380,3 +8380,5 @@ tile-podlaskie-061-114-s25 — coverage 573, ADR 0959. CheckOnly exit 1, brak ca
 Następny krok: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 Budżety 77/77 w 225,80 s. Raport prep5 wskazuje cache-path.txt.
 Następny krok: Get-Content 'C:\Users\matma\Documents\Claude\kamion/artifacts/codex-podlasie-prep5-s25/cache-path.txt'
+OSM 261108 SHA zgodne, 9 przecięć, 6668,60 m bez track. ADR 0959 i 4 punkty QA. Brak 13 wejść GUGiK.
+Po przywróceniu cache: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-061-114 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
