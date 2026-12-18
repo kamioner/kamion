@@ -8450,3 +8450,6 @@ Następny krok — Get-Content game/Assets/_Project/Gameplay/KayakOverhang.cs
 
 B-4705 — NUnit Game.Tests.EditMode.B4705Tests, 15 przypadków. Unity UNVERIFIED (D107).
 Następny krok — dotnet new console -o artifacts/codex-g71-b4705-s25/proba --no-restore
+
+B-4705 — SDK 10.0.404, 28 557/28 557 asercji offline, 77/77 GIS. Unity UNVERIFIED do XML fali (15 przypadków).
+Następny krok lidera po integracji — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
