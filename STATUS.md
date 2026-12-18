@@ -8542,3 +8542,5 @@ B-6111. Model i wykrywanie wzajemnych zamian gotowe. W bazie brak obu plików C#
 Następnie: Get-Content game/Assets/_Project/Gameplay/FossilTourLabels.cs
 B-6111. Przygotowano 7 przypadków NUnit i kopie do próby offline.
 Następnie: dotnet run --project artifacts/codex-g85-b6111-s25/proba
+B-6111. Offline 7/7, 29 asercji, GIS 77/77. Raport skopiowany. Unity UNVERIFIED do odbioru D107.
+Następnie po odbiorze: Select-String -Path '*.xml' -Pattern 'Game.Tests.EditMode.B6111Tests'
