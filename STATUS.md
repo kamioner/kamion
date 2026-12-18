@@ -8386,3 +8386,6 @@ Po przywróceniu prep5 — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-057
 ## tile-podlaskie-106-153-s25 • 1
 Baza 470d98e177, coverage 507/0893 obecne. CheckOnly exit 1, brak cache prep5. Nie odłączono derived.
 Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+
+## tile-podlaskie-106-153-s25 • WFS i 12 SHA zgodnych, staging prywatny exit 0
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-106-153 --offline-index
