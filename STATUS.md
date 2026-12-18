@@ -8523,3 +8523,7 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-084-080 -CacheRoot arti
 ### tile-podlaskie-084-080-s25
 Prywatny staging 12/12 SHA, WFS 2024 i 2025
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-084-080
+
+### tile-podlaskie-084-080-s25
+build_region offline OK 96,45 s, ingest wskazał indeks offline
+Dalej: Get-Content Data/Regions/podlaskie-084-080/roads.graph.json -Head 10
