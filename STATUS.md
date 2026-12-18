@@ -8412,3 +8412,6 @@ Następny krok po dodaniu testów: dotnet run --project artifacts/codex-g64-b400
 
 B-4005 · Game.Tests.B4005Tests, 14 przypadków EditMode do odbioru D107.
 Następny krok: dotnet run --project artifacts/codex-g64-b4005-s25/proba
+
+B-4005 · kod 3474f16c3a, .NET 90040/90040, GIS 77/77. Unity UNVERIFIED do XML D107.
+Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g64-b4005-s25\WYNIKI.md'
