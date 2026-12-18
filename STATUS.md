@@ -8425,3 +8425,4 @@ tile-podlaskie-068-121-s25 • region offline 40 węzłów 39 krawędzi 64 budyn
 tile-podlaskie-068-121-s25 • DK58 E-W i 6 punktów QA. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-068-121-s25
 tile-podlaskie-068-121-s25 • check-route E-W OK, 15 węzłów, OSM maxaxleload 8 t. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-068-121-s25
 tile-podlaskie-068-121-s25 • W-E OK, świat i eksport 1078 punktów. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+tile-podlaskie-068-121-s25 • 75 passed 2 skipped, E i W bez uwag, brak N i S. Dalej: Get-Content artifacts/tile-podlaskie-068-121-s25/seams.md
