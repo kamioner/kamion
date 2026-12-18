@@ -1,0 +1,521 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0158",
+   "look_at": [
+    -217.69,
+    808.343,
+    126.672
+   ],
+   "note": "driver eye 2.5 m, control route s = 158 m of 2218 m (unnamed)",
+   "pos": [
+    -228.778,
+    867.331,
+    127.922
+   ],
+   "route_s_m": 158.403,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0475",
+   "look_at": [
+    -167.254,
+    495.577,
+    126.647
+   ],
+   "note": "driver eye 2.5 m, control route s = 475 m of 2218 m (unnamed)",
+   "pos": [
+    -178.515,
+    554.536,
+    127.988
+   ],
+   "route_s_m": 475.209,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0792",
+   "look_at": [
+    -114.428,
+    183.317,
+    127.218
+   ],
+   "note": "driver eye 2.5 m, control route s = 792 m of 2218 m (unnamed)",
+   "pos": [
+    -128.248,
+    241.75,
+    128.507
+   ],
+   "route_s_m": 792.014,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1109",
+   "look_at": [
+    112.754,
+    -23.095,
+    126.463
+   ],
+   "note": "driver eye 2.5 m, control route s = 1109 m of 2218 m (unnamed)",
+   "pos": [
+    59.802,
+    5.171,
+    127.901
+   ],
+   "route_s_m": 1108.82,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1426",
+   "look_at": [
+    387.937,
+    -180.069,
+    129.868
+   ],
+   "note": "driver eye 2.5 m, control route s = 1426 m of 2218 m (unnamed)",
+   "pos": [
+    334.986,
+    -151.801,
+    130.21
+   ],
+   "route_s_m": 1425.626,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1742",
+   "look_at": [
+    663.178,
+    -336.938,
+    132.959
+   ],
+   "note": "driver eye 2.5 m, control route s = 1742 m of 2218 m (unnamed)",
+   "pos": [
+    610.197,
+    -308.727,
+    133.184
+   ],
+   "route_s_m": 1742.431,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s2059",
+   "look_at": [
+    938.486,
+    -493.691,
+    138.732
+   ],
+   "note": "driver eye 2.5 m, control route s = 2059 m of 2218 m (unnamed)",
+   "pos": [
+    885.503,
+    -465.482,
+    139.273
+   ],
+   "route_s_m": 2059.237,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "szew-e-99432486",
+   "look_at": [
+    1081.731,
+    -290.936,
+    137.142
+   ],
+   "note": "place camera: Szew E, OSM 99432486",
+   "pos": [
+    1009.567,
+    -360.163,
+    137.142
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "szew-s-205193914",
+   "look_at": [
+    379.122,
+    -1091.242,
+    136.284
+   ],
+   "note": "place camera: Szew S, OSM 205193914",
+   "pos": [
+    443.187,
+    -1014.458,
+    136.284
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "szew-s-205220762",
+   "look_at": [
+    349.837,
+    -1103.992,
+    134.333
+   ],
+   "note": "place camera: Szew S, OSM 205220762",
+   "pos": [
+    351.251,
+    -1004.002,
+    134.333
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "szew-e-205225327",
+   "look_at": [
+    1102.886,
+    407.706,
+    135.16
+   ],
+   "note": "place camera: Szew E, OSM 205225327",
+   "pos": [
+    1004.278,
+    424.331,
+    135.16
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "szew-s-223321376",
+   "look_at": [
+    671.637,
+    -1043.22,
+    139.372
+   ],
+   "note": "place camera: Szew S, OSM 223321376",
+   "pos": [
+    768.709,
+    -1019.197,
+    139.372
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "szew-n-223321379",
+   "look_at": [
+    689.76,
+    1099.591,
+    129.821
+   ],
+   "note": "place camera: Szew N, OSM 223321379",
+   "pos": [
+    657.022,
+    1005.102,
+    129.821
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "szew-e-223321391",
+   "look_at": [
+    1101.675,
+    -937.074,
+    138.914
+   ],
+   "note": "place camera: Szew E, OSM 223321391",
+   "pos": [
+    1004.582,
+    -961.012,
+    138.914
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "szew-s-223321409",
+   "look_at": [
+    -689.81,
+    -1101.136,
+    130.685
+   ],
+   "note": "place camera: Szew S, OSM 223321409 tylko leśnictwo",
+   "pos": [
+    -716.332,
+    -1004.717,
+    130.685
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "szew-w-223321409",
+   "look_at": [
+    -1045.221,
+    183.926,
+    131.099
+   ],
+   "note": "place camera: Szew W, OSM 223321409 tylko leśnictwo",
+   "pos": [
+    -1018.497,
+    87.563,
+    131.099
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "szew-n-223321783",
+   "look_at": [
+    -264.849,
+    1102.995,
+    127.803
+   ],
+   "note": "place camera: Szew N, OSM 223321783",
+   "pos": [
+    -249.05,
+    1004.251,
+    127.803
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "szew-e-223445447",
+   "look_at": [
+    1097.089,
+    -284.016,
+    134.726
+   ],
+   "note": "place camera: Szew E, OSM 223445447",
+   "pos": [
+    1005.727,
+    -243.358,
+    134.726
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "szew-e-388087071",
+   "look_at": [
+    1093.525,
+    -581.952,
+    140.86
+   ],
+   "note": "place camera: Szew E, OSM 388087071",
+   "pos": [
+    1006.619,
+    -532.482,
+    140.86
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "szew-w-1537947786",
+   "look_at": [
+    -1103.024,
+    572.516,
+    131.485
+   ],
+   "note": "place camera: Szew W, OSM 1537947786",
+   "pos": [
+    -1004.244,
+    588.09,
+    131.485
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dk66-2151935730-0",
+   "look_at": [
+    295.906,
+    -127.491,
+    131.117
+   ],
+   "note": "place camera: DK66 i dojazd do Pruszyńskiej",
+   "pos": [
+    382.735,
+    -177.097,
+    131.117
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dk66-2151935730-2",
+   "look_at": [
+    417.497,
+    -196.887,
+    130.163
+   ],
+   "note": "place camera: DK66 i dojazd do Pruszyńskiej",
+   "pos": [
+    330.625,
+    -147.356,
+    130.163
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dk66-1150078676-0",
+   "look_at": [
+    836.865,
+    -435.844,
+    139.919
+   ],
+   "note": "place camera: DK66 i droga do Jana Pawła II",
+   "pos": [
+    923.771,
+    -485.314,
+    139.919
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dk66-1150078676-2",
+   "look_at": [
+    958.528,
+    -505.112,
+    139.105
+   ],
+   "note": "place camera: DK66 i droga do Jana Pawła II",
+   "pos": [
+    871.63,
+    -455.627,
+    139.105
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "most-n",
+   "look_at": [
+    -191.119,
+    642.298,
+    128.956
+   ],
+   "note": "place camera: Most od północy",
+   "pos": [
+    -206.918,
+    741.042,
+    128.956
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "most-s",
+   "look_at": [
+    -208.671,
+    751.569,
+    129.064
+   ],
+   "note": "place camera: Most od południa",
+   "pos": [
+    -192.7,
+    652.853,
+    129.064
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "mien-brama",
+   "look_at": [
+    351.264,
+    -894.003,
+    134.06
+   ],
+   "note": "place camera: Brama OSM 4643236092 po lewej, szerokość UNVERIFIED",
+   "pos": [
+    351.334,
+    -994.003,
+    134.06
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 275.435,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    -120.0,
+    125.71
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -986.0,
+    -120.0,
+    126.06
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    -542.378,
+    140.605
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    990.977,
+    -523.577,
+    140.295
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    435.227,
+    -1023.0,
+    135.795
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    450.601,
+    -1005.571,
+    136.046
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    -252.211,
+    1023.0,
+    127.467
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -246.205,
+    986.478,
+    127.473
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-086-079",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

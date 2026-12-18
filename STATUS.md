@@ -8523,3 +8523,5 @@ tile-podlaskie-086-079-s25 • 15 źródeł SHA OK, prywatny staging. Dalej — 
 tile-podlaskie-086-079-s25 • region offline. Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-086-079-s25
 
 tile-podlaskie-086-079-s25 • DK66 oba kierunki grafu. Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-086-079 --context --refresh-restrictions
+
+tile-podlaskie-086-079-s25 • świat i eksport 1110 punktów. Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-086-079 --out artifacts/tile-podlaskie-086-079-s25/obstacles.json
