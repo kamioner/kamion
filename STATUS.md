@@ -8429,3 +8429,4 @@ B-4101 · GIS 77/77, GUID unikalne, Unity UNVERIFIED do odbioru D107 (15 przypad
 Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g65-b4101-s25/WYNIKI.md'
 
 B-4502 · Model przydziału futerałów z bramką CargoFit i ścieżkami powiększającymi. Dalej: Copy-Item game/Assets/_Project/Gameplay/OrchestraCases.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g69-b4502-s25/proba
+B-4502 · Dodano NUnit EditMode. Dalej: dotnet run --project artifacts/codex-g69-b4502-s25/proba
