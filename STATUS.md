@@ -8440,3 +8440,6 @@ Następny krok · pwsh scripts/stage-podlasie.ps1 -Region podlaskie-095-069 -Cac
 
 tile-podlaskie-095-069-s25 · Prywatny staging 12/12 SHA, CheckOnly i DetachDerived exit 0.
 Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-095-069 --offline-index
+
+tile-podlaskie-095-069-s25 · build_region offline OK, Z 171,90 m.
+Następny krok · Get-Content Data/Regions/podlaskie-095-069/route_endpoints.json
