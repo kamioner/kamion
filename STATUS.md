@@ -8437,3 +8437,5 @@ tile-podlaskie-072-122-s25 · S61 od 530 do 532, zgodne XYZ 12 styków, 6 punkt�
 Następny krok · pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-072-122-s25
 tile-podlaskie-072-122-s25 · check-route exit 0, 13 węzłów
 Następny krok · pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-072-122-s25
+tile-podlaskie-072-122-s25 · Świat i kontekst, 2 relacje OSM, 6 ostrzeżeń poza trasą
+Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-072-122
