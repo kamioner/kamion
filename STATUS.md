@@ -8537,3 +8537,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/LoomStack.cs
 
 B-5307: 7 przypadków NUnit EditMode, oba GUID wygenerowane.
 Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g77-b5307-s25/proba --no-restore
+
+B-5307: .NET 32/32, GIS 77/77. Unity UNVERIFIED do zbiorczego odbioru fali 77 z XML.
+Następny krok lidera po integracji i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
