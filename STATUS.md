@@ -8378,3 +8378,6 @@ Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\ar
 
 tile-podlaskie-059-113-s25 | Karta 552, ADR 0938. CheckOnly exit 1, brak cache prep5. derived współdzielony, generated nie istnieje. Bez stagingu.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+tile-podlaskie-059-113-s25 | pytest 77 passed w 312,77 s, exit 0. Lokalny PBF zgodny z SHA-256.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-059-113-s25/audit.py'
