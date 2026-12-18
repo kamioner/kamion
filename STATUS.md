@@ -8384,3 +8384,6 @@ Dalej: Get-Content Data/SourceManifests/wave-offline-*-podlaskie-073-080.json
 
 tile-podlaskie-073-080-s25 — WFS 8/8, staging 12 SHA na D, lokalny cache zamiast brakującego prep5.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-073-080 --dry-run
+
+tile-podlaskie-073-080-s25 — ingest kod 1 odsyła do offline-index. build_region kod 0, 93 budynki, 19/18 węzłów/krawędzi.
+Dalej: Get-Content Data/Regions/podlaskie-073-080/roads.graph.json
