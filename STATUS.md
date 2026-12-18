@@ -8374,3 +8374,6 @@ Po przywróceniu cache — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094
 
 tile-podlaskie-104-152-s25 — coverage 558/0944 OK. CheckOnly exit 1, brak cache prep5 pod ścieżką lidera. SHA PBF zgodny. derived nadal Junction, bez zapisu.
 Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+
+tile-podlaskie-104-152-s25 — Prywatny staging 12/12 SHA OK, WFS 2024, CheckOnly i DetachDerived exit 0
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-104-152 --offline-index
