@@ -8357,3 +8357,6 @@ Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-058-112 -
 
 tile-podlaskie-058-112-s25 — Świat i eksport 859 punktów, 12 lane_blind_end poza trasą
 Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-058-112
+
+tile-podlaskie-058-112-s25 — Szew E 3 drogi bez FAIL, 75 testów OK, 2 pominięte
+Dalej: wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-058-112 --out $ev/junctions
