@@ -8503,3 +8503,5 @@ Model i metadane gotowe. Wspólna szerokość, kolejność zamówienia, remis or
 Następne polecenie po dodaniu testów: dotnet build C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g74-b5004-s25/proba
 Dodano 6 przypadków NUnit B5004Tests. Unity UNVERIFIED wg D107.
 Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g74-b5004-s25/proba
+B-5004 offline 43/43, GIS 77/77. Raport i logi w artifacts/codex-g74-b5004-s25. Unity UNVERIFIED do odbioru fali.
+Następnie po uzyskaniu XML fali: Select-Xml -Path $xmlFali -XPath "//test-case[@classname='Game.Tests.EditMode.B5004Tests']" | ForEach-Object { $_.Node.result }
