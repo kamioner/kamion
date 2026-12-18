@@ -8406,3 +8406,6 @@ Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\art
 
 B-4202 codex-g66-b4202-s25 · .NET 4028/4028, GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107.
 Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g66-b4202-s25\WYNIKI.md'
+
+B-4001 codex-g64-b4001-s25 · Model zamknięcia nakładu, walidacja historii i CargoFit. Baza 80a037bf bez modelu i testów.
+Następny krok · Get-Content game/Assets/_Project/Gameplay/NewsprintCutoff.cs
