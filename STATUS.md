@@ -8431,3 +8431,5 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 ## podlaskie-092-155 — karta 517, ADR 0903 zarezerwowany w prep5
 CheckOnly odrzuca staging. blocked261-573.csv wskazuje 9 braków NMT. OSM SHA zgodne, derived wspólny bez zapisu.
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/artifacts/../scripts/cli-jobs/wgpy.cmd' artifacts/tile-podlaskie-092-155-s25/osm.py
+S61 S–N 2206,29 m i N–S 2205,55 m, 8 zgodnych przecięć S w XY, 6 kamer i 6 kontroli. Łącznice access=no.
+Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
