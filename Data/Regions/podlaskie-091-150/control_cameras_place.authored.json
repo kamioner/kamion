@@ -1,0 +1,9 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override (ADR 0954). Osie OSM względem 759563, 698623. Kierunek, oko i FOV WORKING_VALUE wg ADR 0203. Pozycje do korekty na pas po kontroli orto.",
+  "cameras": [
+    {"id":"dw653_przystanki","pos_en":[644.0,651.4],"heading_deg":298,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"OSM 32700904, w stronę przystanku 1390943156."},
+    {"id":"dw653_sejnenska","pos_en":[95.0,941.1],"heading_deg":298,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"OSM 1985711343, pas środkowy i przystanek przed szwem N."},
+    {"id":"dw655_sianozec","pos_en":[-947.1,648.1],"heading_deg":206,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"OSM 5095417866, przystanek 9532954799 i wlot przy zachodnim szwie."}
+  ]
+}

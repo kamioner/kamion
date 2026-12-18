@@ -1,0 +1,54 @@
+{
+  "provenance": "authored_override ADR 0939, OSM 261108, QA settings WORKING_VALUE",
+  "schema": "truck-sim-pl/place-cameras/1",
+  "cameras": [
+    {
+      "id": "west",
+      "pos_en": [
+        -1000.9,
+        -919.53
+      ],
+      "heading_deg": 66.74,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DW647 seam or junction, check visibility"
+    },
+    {
+      "id": "east",
+      "pos_en": [
+        1000.88,
+        -62.58
+      ],
+      "heading_deg": 247.63,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DW647 seam or junction, check visibility"
+    },
+    {
+      "id": "north_turn",
+      "pos_en": [
+        -555.12,
+        -728.47
+      ],
+      "heading_deg": 66.69,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DW647 seam or junction, check visibility"
+    },
+    {
+      "id": "south_turn",
+      "pos_en": [
+        -4.65,
+        -489.75
+      ],
+      "heading_deg": 66.52,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DW647 seam or junction, check visibility"
+    }
+  ]
+}

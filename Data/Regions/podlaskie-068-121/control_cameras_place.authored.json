@@ -1,0 +1,78 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM 261108, framing WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "qa_east",
+      "pos_en": [
+        998.403,
+        -523.58
+      ],
+      "heading_deg": 121.28,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK58 E"
+    },
+    {
+      "id": "qa_west",
+      "pos_en": [
+        -994.437,
+        -2.857
+      ],
+      "heading_deg": 279.79,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK58 W"
+    },
+    {
+      "id": "qa_south",
+      "pos_en": [
+        505.978,
+        -996.229
+      ],
+      "heading_deg": 202.23,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Dojazd od S"
+    },
+    {
+      "id": "qa_local",
+      "pos_en": [
+        -997.221,
+        586.746
+      ],
+      "heading_deg": 296.74,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Droga lokalna W"
+    },
+    {
+      "id": "qa_entry",
+      "pos_en": [
+        -764.616,
+        -53.273
+      ],
+      "heading_deg": 291.25,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Wjazd NW"
+    },
+    {
+      "id": "qa_junction",
+      "pos_en": [
+        639.162,
+        -364.496
+      ],
+      "heading_deg": 190.82,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Zjazdy przy DK58"
+    }
+  ]
+}

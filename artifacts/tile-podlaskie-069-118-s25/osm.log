@@ -1,0 +1,64 @@
+177806267 unclassified 1476 [223050933, 1075344162, 1191574893, 1468889003] POINT (715531 633845.4999441778) 
+223050933 unclassified 1966 [177806267, 223050967, 309375833, 1075344162, 1191574893] POINT (713580.7568679873 632063) 
+223050967 track 471 [223050933] MULTIPOINT ((713777.0418305686 632063), (713960.1780167613 632063), (714252.0179954323 632063)) 
+309375833 unclassified 462 [223050933, 1299342048, 1299342049, 1299342050, 1299342051] POINT (713483 633096.325156953) 
+387427829 service 122 [1191574893, 1299342040, 1299342041]  
+537259322 service 348 [961656985, 961656986, 1217362673]  
+537259381 service 248 [1265911783] POINT (714960.5311863349 632063) 
+537259382 unclassified 187 [1265911783, 1311763725] POINT (715531 632271.3408406001) 
+656401102 track 326 [1191574893] POINT (713536.5959500171 634111) 
+856444005 tertiary 1578 [856444007, 958839242, 961656986, 995483740, 1311763721, 1311763723] POINT (715531 633497.5868411992) 
+856444006 unclassified 29 [856444007, 1265911783]  
+856444007 unclassified 141 [856444005, 856444006, 965041675, 995483740, 1217362671]  
+958839232 motorway 851 [1217362672, 1219031012, 1219031013] MULTIPOINT ((714920.348972814 632063), (715531 632655.867991145)) {'highway': 'motorway', 'highway:category:pl': '1', 'highway:class:pl': 'S', 'int_ref': 'E 67', 'lanes': '2', 'maxaxleload': '11.5', 'maxheight': 'default', 'maxheight:signed': 'no', 'maxspeed': '120', 'maxspeed:bus': '80', 'maxspeed:hgv': '80', 'maxspeed:trailer': '80', 'name': 'Via Baltica', 'oneway': 'yes', 'ref': 'S61', 'source': 'GDDKiA', 'source:maxaxleload': 'Dz.U. 2011 nr 222 poz. 1321 Art. 2 pkt. 11', 'source:maxspeed': 'PL:expressway', 'start_date': '2021-07-20', 'surface': 'concrete', 'toll:bus': 'yes', 'toll:hgv': 'yes'}
+958839233 motorway 877 [1217362673, 1219031012, 1219031013] MULTIPOINT ((715531 632675.7038841232), (714903.7589264829 632063)) {'highway': 'motorway', 'highway:category:pl': '1', 'highway:class:pl': 'S', 'int_ref': 'E 67', 'lanes': '2', 'maxaxleload': '11.5', 'maxheight': 'default', 'maxheight:signed': 'no', 'maxspeed': '120', 'maxspeed:bus': '80', 'maxspeed:hgv': '80', 'maxspeed:trailer': '80', 'name': 'Via Baltica', 'oneway': 'yes', 'ref': 'S61', 'source': 'GDDKiA', 'source:maxaxleload': 'Dz.U. 2011 nr 222 poz. 1321 Art. 2 pkt. 11', 'source:maxspeed': 'PL:expressway', 'start_date': '2021-07-20', 'surface': 'concrete', 'toll:bus': 'yes', 'toll:hgv': 'yes'}
+958839242 tertiary 19 [856444005] POINT (714828.7639830365 632063) 
+961656985 unclassified 10 [537259322, 961656986] POINT (715531 632821.7530027034) 
+961656986 unclassified 338 [537259322, 856444005, 961656985]  
+965041675 service 265 [856444007, 1217362671] POINT (714882.9803628279 632063) {'access': 'no', 'highway': 'service', 'service': 'driveway', 'surface': 'unpaved'}
+995483739 service 192 [995483740]  
+995483740 residential 193 [856444005, 856444007, 995483739, 1065452086, 1311763721]  
+1065452086 residential 46 [995483740, 1311763720, 1311763721, 1311763722, 1311763723]  
+1075344162 unclassified 191 [177806267, 223050933, 1191574893] POINT (714212.515476649 634111) 
+1191574893 residential 464 [177806267, 223050933, 387427829, 656401102, 1075344162, 1299342036, 1299342037, 1299342038, 1299342039, 1299342042, 1299342043, 1299342044, 1299342045, 1299342046, 1299342047]  
+1217362668 service 212 [] POINT (714941.3934536435 632063) {'access': 'no', 'highway': 'service', 'service': 'driveway', 'surface': 'unpaved'}
+1217362669 service 29 [1217362670, 1265911783]  {'access': 'no', 'highway': 'service', 'service': 'driveway', 'surface': 'unpaved'}
+1217362670 service 251 [1217362669]  {'access': 'no', 'highway': 'service', 'service': 'driveway', 'surface': 'unpaved'}
+1217362671 service 360 [856444007, 965041675]  {'access': 'no', 'highway': 'service', 'service': 'driveway', 'surface': 'unpaved'}
+1217362672 service 65 [958839232, 1217362690, 1217362691, 1219031012, 1219031013]  {'access': 'no', 'emergency': 'yes', 'highway': 'service', 'surface': 'asphalt'}
+1217362673 service 36 [537259322, 958839233, 1217362702]  {'access': 'no', 'emergency': 'yes', 'highway': 'service', 'surface': 'asphalt'}
+1217362690 service 209 [1217362672, 1217362698] POINT (715531 632640.0886754356) {'access': 'no', 'highway': 'service', 'service': 'driveway', 'surface': 'unpaved'}
+1217362691 service 135 [1217362672, 1219031038] POINT (715531 632564.16540199) 
+1217362698 service 29 [1217362690]  {'access': 'no', 'highway': 'service', 'service': 'driveway', 'surface': 'unpaved'}
+1217362702 service 257 [1217362673] POINT (715531 632694.5157298107) {'access': 'no', 'highway': 'service', 'service': 'driveway', 'surface': 'unpaved'}
+1219031012 service 92 [958839232, 958839233, 1217362672, 1219031013]  {'access': 'no', 'emergency': 'yes', 'highway': 'service', 'surface': 'concrete'}
+1219031013 service 92 [958839232, 958839233, 1217362672, 1219031012]  {'access': 'no', 'emergency': 'yes', 'highway': 'service', 'surface': 'concrete'}
+1219031038 service 14 [1217362691]  
+1265911783 unclassified 273 [537259381, 537259382, 856444006, 1217362669]  
+1299341963 service 14 [1299342036]  
+1299342036 service 85 [1191574893, 1299341963]  
+1299342037 service 45 [1191574893]  
+1299342038 service 24 [1191574893]  
+1299342039 service 20 [1191574893]  
+1299342040 service 40 [387427829]  
+1299342041 service 62 [387427829]  
+1299342042 service 90 [1191574893]  
+1299342043 service 57 [1191574893]  
+1299342044 service 98 [1191574893]  {'access': 'destination', 'highway': 'service', 'service': 'driveway', 'source': 'Geoportal', 'surface': 'unpaved'}
+1299342045 service 41 [1191574893]  
+1299342046 service 30 [1191574893]  
+1299342047 service 32 [1191574893]  
+1299342048 service 47 [309375833]  
+1299342049 service 50 [309375833, 1299342050]  {'access': 'destination', 'highway': 'service', 'service': 'driveway', 'source': 'Geoportal', 'surface': 'unpaved'}
+1299342050 service 85 [309375833, 1299342049]  {'access': 'destination', 'highway': 'service', 'service': 'driveway', 'source': 'Geoportal', 'surface': 'unpaved'}
+1299342051 service 49 [309375833]  
+1311763720 track 440 [1065452086, 1311763722]  
+1311763721 residential 131 [856444005, 995483740, 1065452086]  
+1311763722 service 41 [1065452086, 1311763720]  
+1311763723 track 463 [856444005, 1065452086, 1311763724]  
+1311763724 track 289 [1311763723]  
+1311763725 service 127 [537259382, 1311763726]  
+1311763726 service 80 [1311763725]  
+1394931953 service 33 [] POINT (715531 633991.7151124362) 
+1468889003 track 525 [177806267] POINT (714814.8481723618 634111) 
+{2408542990: {'highway': 'bus_stop'}, 2408542991: {'highway': 'bus_stop'}, 3274808591: {'distance': '195', 'fixme': 'km refer to old DK61; have they been kept for the local roads?', 'highway': 'milestone', 'source': 'GPS'}, 3274808592: {'distance': '196', 'fixme': 'km refer to old DK61; have they been kept for the local roads?', 'highway': 'milestone', 'source': 'GPS'}, 5203070810: {'highway': 'turning_circle'}, 5203071780: {'highway': 'turning_circle'}, 8977690527: {'distance': '90', 'highway': 'milestone', 'ref': 'S61', 'source': 'survey'}, 11279737530: {'highway': 'turning_circle'}, 11279737533: {'highway': 'turning_circle'}, 11279737537: {'highway': 'turning_circle'}, 11279737547: {'highway': 'turning_circle'}, 11279737565: {'highway': 'turning_circle'}, 11279737735: {'highway': 'turning_circle'}, 11279737798: {'highway': 'turning_circle'}, 11279737799: {'highway': 'turning_circle'}, 11295771358: {'barrier': 'gate'}, 11295771359: {'barrier': 'gate'}, 11295771360: {'barrier': 'gate'}, 11295777787: {'barrier': 'gate'}, 11295777976: {'barrier': 'gate'}, 11295777993: {'highway': 'turning_circle'}} [] 130 15850.12680129885

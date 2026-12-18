@@ -1,0 +1,9 @@
+{
+ "schema":"truck-sim-pl/place-cameras/1",
+ "provenance":"authored_override ADR 0892, pozycje z grafu, parametry kamer WORKING_VALUE",
+ "cameras":[
+  {"id":"west","pos_en":[-1001.272,-61.732],"heading_deg":252,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"Szew W."},
+  {"id":"fork","pos_en":[-917.849,-0.285],"heading_deg":37,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"Odgałęzienie przy n4488942899."},
+  {"id":"north","pos_en":[-164.432,1015.903],"heading_deg":1,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"Szew N."}
+ ]
+}

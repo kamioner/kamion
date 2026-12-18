@@ -1,0 +1,66 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0899 WORKING_VALUE camera settings",
+  "cameras": [
+    {
+      "id": "south",
+      "pos_en": [
+        -886.098,
+        -1002.753
+      ],
+      "heading_deg": 224.845,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK16 south QA, hgv=no"
+    },
+    {
+      "id": "local",
+      "pos_en": [
+        -751.381,
+        -543.278
+      ],
+      "heading_deg": 4.387,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK16 local QA, hgv=no"
+    },
+    {
+      "id": "drive",
+      "pos_en": [
+        -698.376,
+        121.596
+      ],
+      "heading_deg": 5.307,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK16 drive QA, hgv=no"
+    },
+    {
+      "id": "bus",
+      "pos_en": [
+        -659.758,
+        369.902
+      ],
+      "heading_deg": 190.148,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK16 bus QA, hgv=no"
+    },
+    {
+      "id": "north",
+      "pos_en": [
+        -547.62,
+        994.489
+      ],
+      "heading_deg": 10.361,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK16 north QA, hgv=no"
+    }
+  ]
+}

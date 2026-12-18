@@ -1,0 +1,197 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0110",
+   "look_at": [
+    968.558,
+    560.645,
+    180.895
+   ],
+   "note": "driver eye 2.5 m, control route s = 110 m of 661 m (Via Baltica)",
+   "pos": [
+    989.887,
+    504.543,
+    183.304
+   ],
+   "route_s_m": 110.178,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0331",
+   "look_at": [
+    896.095,
+    768.739,
+    174.863
+   ],
+   "note": "driver eye 2.5 m, control route s = 331 m of 661 m (Via Baltica)",
+   "pos": [
+    918.167,
+    712.901,
+    177.913
+   ],
+   "route_s_m": 330.533,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0551",
+   "look_at": [
+    823.078,
+    976.645,
+    171.694
+   ],
+   "note": "driver eye 2.5 m, control route s = 551 m of 661 m (Via Baltica)",
+   "pos": [
+    845.04,
+    920.763,
+    173.185
+   ],
+   "route_s_m": 550.888,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "s61-e",
+   "look_at": [
+    984.443,
+    513.552,
+    184.6
+   ],
+   "note": "place camera: Wjazd od E na PA 13",
+   "pos": [
+    1017.0,
+    419.0,
+    184.6
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "s61-n",
+   "look_at": [
+    833.557,
+    908.448,
+    172.91
+   ],
+   "note": "place camera: Powrót od N",
+   "pos": [
+    801.0,
+    1003.0,
+    172.91
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dw655",
+   "look_at": [
+    893.865,
+    -618.2,
+    167.37
+   ],
+   "note": "place camera: Zatoka i skrzyżowanie",
+   "pos": [
+    967.0,
+    -550.0,
+    167.37
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "lokalna",
+   "look_at": [
+    737.606,
+    -573.471,
+    169.15
+   ],
+   "note": "place camera: Dojazdy do zagród",
+   "pos": [
+    672.0,
+    -498.0,
+    169.15
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 325.458,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    83.856,
+    181.721
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -999.392,
+    112.812,
+    181.737
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    343.552,
+    184.963
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    1011.815,
+    379.545,
+    184.575
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    442.504,
+    -1023.0,
+    176.826
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    470.535,
+    -998.349,
+    176.18
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    793.964,
+    1023.0,
+    172.518
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    806.466,
+    988.115,
+    172.618
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-088-148",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
