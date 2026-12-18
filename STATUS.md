@@ -8533,3 +8533,5 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 
 B-5505 | Model GlassArtPayload, margines auta i przekroczenia palet w gramach.
 Następnie: Get-Content game/Assets/_Project/Gameplay/GlassArtPayload.cs
+B-5505 | Dodano 7 przypadków NUnit EditMode.
+Następnie: dotnet run --project artifacts/codex-g79-b5505-s25/proba
