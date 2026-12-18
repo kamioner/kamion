@@ -8431,3 +8431,4 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 B-4502 · Model przydziału futerałów z bramką CargoFit i ścieżkami powiększającymi. Dalej: Copy-Item game/Assets/_Project/Gameplay/OrchestraCases.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g69-b4502-s25/proba
 B-4502 · Dodano NUnit EditMode. Dalej: dotnet run --project artifacts/codex-g69-b4502-s25/proba
 B-4502 · Offline 2080/2080, w tym 512 grafów, oba GUID unikalne. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-4502 · GIS 77/77. Unity UNVERIFIED, odbiór fali sprawdzi 11 przypadków Game.Tests.B4502Tests w XML. Dalej: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g69-b4502-s25/WYNIKI.md'
