@@ -8428,3 +8428,4 @@ Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs
 B-4101 · GIS 77/77, GUID unikalne, Unity UNVERIFIED do odbioru D107 (15 przypadków Game.Tests.B4101Tests).
 Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g65-b4101-s25/WYNIKI.md'
 WIP produkty22 S25. Plan rmwt sprawdzony dla 11 scalonych z exit=0. Dalej uv run --no-project python artifacts/codex-podlasie-produkty22-s25/batch.py
+WIP produkty22. SHA, nagłówki i junctiony 11 paczek OK. Dalej pwsh artifacts/codex-podlasie-produkty22-s25/clean.ps1
