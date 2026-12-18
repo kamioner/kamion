@@ -8471,3 +8471,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 449 build_region offline 9 węzłów 5 krawędzi 2 budynki
 Dalej: Get-Content Data/Regions/podlaskie-063-102/roads.graph.json
+
+449 trasa S61 S do E na styku z 447
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-063-102-s25
