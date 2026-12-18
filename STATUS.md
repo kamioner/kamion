@@ -8497,3 +8497,6 @@ Dalej po przywróceniu: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-08
 
 podlaskie-112-115 · Staging prywatny, SHA 12/12, WFS 8/8
 Następnie → & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-112-115
+
+podlaskie-112-115 · Ingest wskazał indeks offline
+Następnie → & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-112-115 --offline-index
