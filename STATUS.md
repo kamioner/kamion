@@ -8377,3 +8377,6 @@ Dalej: Get-Content artifacts/tile-podlaskie-058-113-s25/check.log
 
 podlaskie-058-113 — Prywatny staging SHA 13/13, CheckOnly i DetachDerived 0
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-058-113 --dry-run
+
+podlaskie-058-113 — build_region 58,25 s, 122 węzły, 125 krawędzi, 307 budynków
+Dalej: Get-Content Data/Regions/podlaskie-058-113/region.yaml
