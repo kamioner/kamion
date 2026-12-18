@@ -8381,3 +8381,4 @@ Karta 555, ADR 0941. CheckOnly prep5 zwrócił 1 (brak cache). derived nadal wsp
 0941 · 2. WFS 4+4, odtworzony prywatnie cache 15/15 SHA, staging OK. Ingest wskazuje zaakceptowany indeks. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-090-148 --offline-index
 0941 · 3. Region 132 węzły / 149 krawędzi / 221 budynków, brak luk NMT i orto. Dalej Get-Content Data/Regions/podlaskie-090-148/roads.graph.json
 0941 · 4. Kontrola SN/NS/ZS/SZ OK, kamery i rondo. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-090-148-s25
+0941 · 5. Świat i eksport OK 2562 m. KRTG w dowodach. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-090-148-s25
