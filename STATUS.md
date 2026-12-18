@@ -8380,3 +8380,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 podlaskie-058-113 — build_region 58,25 s, 122 węzły, 125 krawędzi, 307 budynków
 Dalej: Get-Content Data/Regions/podlaskie-058-113/region.yaml
+
+podlaskie-058-113 — DK63 2124,578 m w obie strony, 13 włączeń i 4 kamery
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-058-113-s25
