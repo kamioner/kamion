@@ -8543,3 +8543,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/FossilTourEscort.cs
 
 B-6107 · Dodano NUnit i kopie do próby D107.
 Dalej: dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g85-b6107-s25/proba/proba.csproj -- NUnit.TestOutputXml=C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g85-b6107-s25/proba
+
+B-6107 · Offline 22/22, 63 asercje, GIS 77/77. Unity UNVERIFIED do odbioru fali.
+Dalej dla lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B6107Tests'
