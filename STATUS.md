@@ -8518,3 +8518,4 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 
 463 podlaskie-109-063 ADR 0849. Preflight BLOCKED PRG/NMT/ORTO, stage.log. Dalej kontrola OSM z worktree przez wgpy.cmd, po uzupełnieniu pwsh scripts/stage-podlasie.ps1 -Region podlaskie-109-063 -DetachDerived
 463 ADR 0849. OSM 261108 potwierdza access=no na 1715,657 m DK66. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+463 BLOCKED. GIS 77/77 w 116,99 s. Lider po uzupełnieniu PRG i rastrów oraz aktualizacji coverage.csv: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-109-063 -DetachDerived
