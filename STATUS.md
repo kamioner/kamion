@@ -8530,3 +8530,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-5212 | GIS 77/77. Raport i próba w artifacts/codex-g76-b5212-s25. Unity UNVERIFIED do zbiorczego XML.
 Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-5609: model po CargoFit, bilans minutowy i kontrola przepełnienia.
+Następnie: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g80-b5609-s25/proba --no-restore
