@@ -8548,3 +8548,6 @@ Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlask
 
 tile-podlaskie-106-073-s25 — Rzuty skrzyżowań i SHA 128 GLB OK, brak powiatu 2005 w tle
 Dalej: Get-Content Data/SourceManifests/gugik-bdot10k-2005.json
+
+tile-podlaskie-106-073-s25 — Dodatkowe BDOT i LoD1 powiatu 2005 zgodne z SHA
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-106-073 --context --refresh-restrictions
