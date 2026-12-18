@@ -8508,3 +8508,4 @@ B-5001 · Budżety 77/77, GUID unikalne, artifacts/codex-g74-b5001-s25/WYNIKI.md
 Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-5208 | Model puli i pakowania gotowy. Dalej: Get-Content game/Assets/_Project/Gameplay/ChessRounds.cs i przygotowanie B5208Tests.
+B-5208 | Dodano 6 testów NUnit. Dalej: dotnet run --project artifacts/codex-g76-b5208-s25/proba
