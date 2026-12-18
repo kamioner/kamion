@@ -8477,3 +8477,6 @@ Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-068-
 
 438 check-route 0, trzy węzły.
 Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-068-114-s25/heavy.ps1 world,export
+
+438 world 0, export 0, 524 punkty. Dwa alerty na 537259342 poza trasą. Nav bytes w dowodach.
+Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-068-114-s25/heavy.ps1 tests
