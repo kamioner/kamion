@@ -8398,3 +8398,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-10
 
 ## tile-podlaskie-106-153-s25 • Build częściowy, far_field PRG poza pokryciem 7495741 m2
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-106-153
+
+## tile-podlaskie-106-153-s25 • Eksport trasy lokalnej
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-106-153 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-106-153-s25/route_obstacles.json
