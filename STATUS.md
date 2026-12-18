@@ -8493,3 +8493,5 @@ tile-podlaskie-093-136-s25 — Zbudowano świat z kontekstem i odświeżono ogra
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-093-136
 tile-podlaskie-093-136-s25 — Eksport trasy kontrolnej DW664
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-093-136
+tile-podlaskie-093-136-s25 — Budżety 75 passed, 2 skipped
+Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-093-136
