@@ -8438,3 +8438,6 @@ Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/arti
 ### tile-podlaskie-105-074-s25 · ADR 0679
 Karta 293 obecna. CheckOnly prep5 exit 1, brak cache. PBF zgodny z SHA, derived nadal współdzielony. Odtworzenie prywatne z manifestów.
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-105-074 -CacheRoot artifacts/tile-podlaskie-105-074-s25/cache -CheckOnly
+
+0679 · WFS 8/8, staging prywatny 12/12 SHA256
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-105-074 --offline-index
