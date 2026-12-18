@@ -8464,3 +8464,5 @@ B-4712: offline 9/9, 27 asercji, GIS 77/77. artifacts/codex-g71-b4712-s25/WYNIKI
 Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern "Game.Tests.EditMode.B4712Tests"
 B-4915: ParquetSweep, maksymalizacja i zaległości, do dwóch grup stosów na typ i postój.
 Następnie: dotnet run --project artifacts/codex-g73-b4915-s25/proba
+B-4915: 8 przypadków Game.Tests.EditMode.B4915Tests, w tym long.MaxValue i rozłączne wizyty.
+Następnie: pwsh -File artifacts/codex-g73-b4915-s25/check.ps1
