@@ -8386,3 +8386,6 @@ Dalej — Get-Content Data/Regions/podlaskie-102-151/roads.graph.json -First 20
 
 0943 podlaskie-102-151 — Trasa W-E, 6 szwów i 4 skrzyżowania QA
 Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-102-151-s25
+
+0943 podlaskie-102-151 — check-route W-E OK 5 węzłów
+Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-102-151-s25
