@@ -8372,3 +8372,5 @@ tile-podlaskie-071-123-s25 • build_region offline OK. Dalej: Get-Content Data/
 tile-podlaskie-071-123-s25 • Trasa S61 i kamery. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-071-123-s25
 
 tile-podlaskie-071-123-s25 • Świat i eksport S61. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/qa/edge_closures_check.py podlaskie-071-123
+
+tile-podlaskie-071-123-s25 • QA GIS i ADR 0919, oczekuje na pary szwów. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/qa/seams.py --tiles podlaskie-071-123,podlaskie-072-123 --json seam.json --md seam.md
