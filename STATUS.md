@@ -8561,3 +8561,5 @@ tile-podlaskie-088-136-r2-s25 coverage 458, CheckOnly rc=0. Dalej pwsh scripts/s
 tile-podlaskie-088-136-r2-s25 prep6 staging rc=1. Dalej C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-088-136 --offline-index
 
 tile-podlaskie-088-136-r2-s25 staging po sciezce Git rc=0. Dalej C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-088-136
+
+tile-podlaskie-088-136-r2-s25 build_region offline rc=0. Dalej C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-088-136 --check-route
