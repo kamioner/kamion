@@ -8540,3 +8540,6 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6404: ReamLayers, bramka CargoFit, dwie siatki, limity wysokości i warstw, checked.
 Następnie: dotnet new console -o artifacts/codex-g88-b6404-s25/proba --no-restore
+
+B-6404: 9 przypadków NUnit EditMode i szablon próby offline.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/ReamLayers.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g88-b6404-s25/proba
