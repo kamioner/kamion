@@ -43,3 +43,8 @@ Pomiń 092-135 (tylko raport autora) i 107-070 (teren bez świata i trasy). Dla 
 Sprawdź commit z removed.csv i sumy z manifest.json przez junction kafla. Do odbioru wybierz 29 paczek z glb 130. Pozostałe 10 pomiń przy imporcie, w tym 097-142 bez dopuszczalnej trasy. Odtwórz w izolowanym projekcie Data/raw/derived/<kafel> i Data/Regions/<kafel>/generated. Dla 064-104 i 089-147 oba katalogi leżą pod stage/Data. Na 089-147 wybierz world_manifest.json z generated. Dla 064-104 przed odbiorem rozstrzygnij limit osi DK63 z ADR 0710.
 
 Trasy są w evidence. Na 094-138 użyj route.bytes, na 089-138 final_route.bytes po korekcie (obie kopie mają ten sam SHA-256), na pozostałych wybierz <kafel>_route.bytes. Na 086-144 sprawdź zgłoszenia edge_closures_check z raportu autora. Przed aktywacją wykonaj punkty 4 i 5.
+## Odbiór z rundy produkty22
+
+Użyj list.csv i second.csv z artifacts/codex-podlasie-produkty22-s25. Dla 074-077 wybierz prefiks artifacts/tile-podlaskie-074-077-s25/run, dla 074-078 analogicznie cache, dla 092-151 stage. W tych trzech paczkach z 314 plików w worlds wybierz 130 z Data/raw/derived/<kafel>/world. Pomiń 184 z art-source. Trasę pobierz z game pod tym samym prefiksem. Na 095-160 wszystkie kopie trasy mają identyczną sumę.
+
+Dla 082-059, 084-058 i 084-059 porównano Data i game między commitami manifestu i gałęzi bez różnic. Dla 082-059 osobno zweryfikuj dodatkowy manifest w revisions/345eabcbb47452cdc8ae533efd7a1ac041c12e08. Uzupełnienie nie zastępuje paczki bazowej. Dla 094-160 i 106-153 wstrzymaj odbiór do uzupełnienia far_field. 093-157, 102-153 i 103-153 mają wyłącznie dowody. Przed aktywacją pozostałych sprawdź warunki z WYNIKI autorów i wykonaj kroki 4–5.
