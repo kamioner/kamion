@@ -1,0 +1,66 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM 261108, kadry WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "east",
+      "pos_en": [
+        1024.0,
+        -544.153
+      ],
+      "heading_deg": 299,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK8 east"
+    },
+    {
+      "id": "tunnel",
+      "pos_en": [
+        850.769,
+        -448.587
+      ],
+      "heading_deg": 302,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK8 tunnel"
+    },
+    {
+      "id": "split",
+      "pos_en": [
+        702.443,
+        -357.219
+      ],
+      "heading_deg": 304,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK8 split"
+    },
+    {
+      "id": "merge",
+      "pos_en": [
+        -441.981,
+        764.254
+      ],
+      "heading_deg": 327,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK8 merge"
+    },
+    {
+      "id": "north",
+      "pos_en": [
+        -602.825,
+        1024.0
+      ],
+      "heading_deg": 329,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK8 north"
+    }
+  ]
+}

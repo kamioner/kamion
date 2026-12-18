@@ -1,0 +1,9 @@
+{
+  "schema":"truck-sim-pl/place-cameras/1",
+  "provenance":"authored_override ADR 0831, osie OSM, parametry kamery WORKING_VALUE",
+  "cameras":[
+    {"id":"s61_n","pos_en":[-415.385,40.551],"heading_deg":18,"eye_m":2.5,"fov_deg":55,"pitch_deg":-3,"note":"S61 na północ"},
+    {"id":"s61_s","pos_en":[-402.915,134.03],"heading_deg":197,"eye_m":2.5,"fov_deg":55,"pitch_deg":-3,"note":"S61 na południe"},
+    {"id":"lokalna","pos_en":[-478.413,-685.061],"heading_deg":244,"eye_m":2.5,"fov_deg":55,"pitch_deg":-3,"note":"Droga lokalna ku przecięciu S61"}
+  ]
+}

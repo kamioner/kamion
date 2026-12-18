@@ -1,0 +1,102 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM 261108, EPSG:2180. Kadry i rozmiary QA WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "szew_s_sw",
+      "pos_en": [
+        628.705,
+        -989.338
+      ],
+      "heading_deg": 187.97,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW685 szew_s"
+    },
+    {
+      "id": "wlot_sw_ne",
+      "pos_en": [
+        652.296,
+        -822.217
+      ],
+      "heading_deg": 8.19,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW685 wlot_sw"
+    },
+    {
+      "id": "wlot_sw_sw",
+      "pos_en": [
+        662.389,
+        -752.948
+      ],
+      "heading_deg": 188.24,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW685 wlot_sw"
+    },
+    {
+      "id": "wlot_e_ne",
+      "pos_en": [
+        760.376,
+        35.149
+      ],
+      "heading_deg": 13.3,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW685 wlot_e"
+    },
+    {
+      "id": "wlot_e_sw",
+      "pos_en": [
+        778.346,
+        102.793
+      ],
+      "heading_deg": 195.39,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW685 wlot_e"
+    },
+    {
+      "id": "wlot_nw_ne",
+      "pos_en": [
+        875.951,
+        386.524
+      ],
+      "heading_deg": 25.72,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW685 wlot_nw"
+    },
+    {
+      "id": "wlot_nw_sw",
+      "pos_en": [
+        896.16,
+        453.147
+      ],
+      "heading_deg": 189.65,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW685 wlot_nw"
+    },
+    {
+      "id": "szew_e_ne",
+      "pos_en": [
+        1006.654,
+        868.929
+      ],
+      "heading_deg": 29.53,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW685 szew_e"
+    }
+  ]
+}

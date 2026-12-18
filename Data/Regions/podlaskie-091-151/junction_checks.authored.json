@@ -1,0 +1,9 @@
+{
+ "schema": "truck-sim-pl/junction-checks/1",
+ "provenance": "authored_override (ADR 0955), EPSG:2180, roads.graph.json, kadry WORKING_VALUE",
+ "junctions": [
+  {"id":"polnoc","center_2180":[758704,700621],"size_m":180,"note":"DW655, ronda i dojazdy od zachodu"},
+  {"id":"sejnenska","center_2180":[758879,699886],"size_m":200,"note":"DW653 i DW655, relacja do centrum i zawracanie"},
+  {"id":"szew_s","center_2180":[758789,699719],"size_m":144,"note":"DW655, przejście do pola 091-150"}
+ ]
+}

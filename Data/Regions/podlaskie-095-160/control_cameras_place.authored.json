@@ -1,0 +1,102 @@
+{
+  "provenance": "authored_override ADR 0911, OSM 261108 / roads.graph.json",
+  "schema": "truck-sim-pl/place-cameras/1",
+  "cameras": [
+    {
+      "id": "s61_start",
+      "pos_en": [
+        -329.3,
+        1006.5
+      ],
+      "heading_deg": 193.55,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM 265225400 start, WORKING_VALUE"
+    },
+    {
+      "id": "s61_koniec",
+      "pos_en": [
+        -999.0,
+        37.98
+      ],
+      "heading_deg": 225.58,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM 265225400 koniec, WORKING_VALUE"
+    },
+    {
+      "id": "s61_zjazd",
+      "pos_en": [
+        -371.42,
+        855.34
+      ],
+      "heading_deg": 197.23,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM 265225400 zjazd, WORKING_VALUE"
+    },
+    {
+      "id": "s61_wjazd",
+      "pos_en": [
+        -768.51,
+        258.1
+      ],
+      "heading_deg": 226.03,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM 265225400 wjazd, WORKING_VALUE"
+    },
+    {
+      "id": "powrot_start",
+      "pos_en": [
+        -1010.94,
+        8.18
+      ],
+      "heading_deg": 46.51,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM 192146588 start, WORKING_VALUE"
+    },
+    {
+      "id": "powrot_koniec",
+      "pos_en": [
+        -317.2,
+        990.0
+      ],
+      "heading_deg": 13.75,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM 192146588 koniec, WORKING_VALUE"
+    },
+    {
+      "id": "dw662_start",
+      "pos_en": [
+        -753.89,
+        1008.03
+      ],
+      "heading_deg": 207.47,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM 68268441 start, WORKING_VALUE"
+    },
+    {
+      "id": "dw662_koniec",
+      "pos_en": [
+        -1003.88,
+        707.76
+      ],
+      "heading_deg": 215.1,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM 68268441 koniec, WORKING_VALUE"
+    }
+  ]
+}
