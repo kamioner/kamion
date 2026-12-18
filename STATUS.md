@@ -8481,3 +8481,5 @@ tile-podlaskie-117-079-s25 — 77/77 w 112,43 s. Dalej: Get-Content 'C:\Users\ma
 tile-podlaskie-117-079-s25 — 8/8 XY W zgodnych z ways.csv 116-079. ADR 0957, brak zatwierdzonego pokrycia. Po uzupełnieniu przez lidera: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-117-079 -CheckOnly
 tile-podlaskie-093-136-s25 — Brak cache prep3, dostępne przypięte rekordy WFS i serwer GUGiK
 Dalej: Get-Content Data/SourceManifests/podlaskie-093-136.gugik-availability.json
+tile-podlaskie-093-136-s25 — Odtworzono staging, 12 SHA zgodnych, 8 arkuszy WFS
+Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-093-136
