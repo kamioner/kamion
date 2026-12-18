@@ -8433,3 +8433,6 @@ Dalej: Get-Content Data/SourceManifests/*podlaskie-067-113*.json
 
 434. WFS 8/8 URL, SHA 12/12. Prywatny CheckOnly i DetachDerived 0, po odpięciu utworzono pusty derived.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-067-113
+
+434. Ingest 1 kieruje na indeks offline, build_region 0. Graf 106/125, 176 budynków.
+Dalej: Get-Content Data/Regions/podlaskie-067-113/roads.graph.json
