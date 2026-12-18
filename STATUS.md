@@ -8537,3 +8537,5 @@ B-5513 | Model grupuje uszkodzenia po wzorze, wydziela brak oględzin i odrzuca 
 Następnie po dodaniu przypadków: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g79-b5513-s25\proba
 B-5513 | Dodano 8 przypadków NUnit EditMode. Unity odroczone według D107.
 Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g79-b5513-s25\proba
+B-5513 | Offline 8/8, 45 asercji, GIS 77/77. Raport artifacts/codex-g79-b5513-s25/WYNIKI.md. Unity UNVERIFIED do XML.
+Następnie (lider, zbiorczo D107): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
