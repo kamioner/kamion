@@ -8424,3 +8424,4 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 0876 podlaskie-084-059 · build_region offline rc 0. Dalej: Get-Content Data/Regions/podlaskie-084-059/region.yaml
 0876 podlaskie-084-059 · DK62 oba kierunki rc 0, kamery i punkty QA. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-084-059 --context --refresh-restrictions
 0876 podlaskie-084-059 · Świat i eksport 445 punktów DK62. Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-084-059 --out C:/Users/matma/Documents/Claude/kamion\artifacts\tile-podlaskie-084-059-s25/route_obstacles.json
+0876 podlaskie-084-059 · QA GIS 75 zaliczonych, 2 pominięte, 130 GLB zgodnych z manifestem. Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion\artifacts\tile-podlaskie-084-059-s25/route_obstacles.json
