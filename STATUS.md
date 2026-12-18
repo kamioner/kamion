@@ -8510,3 +8510,5 @@ Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform E
 ## B-5203 · codex-g76-b5203-s25
 Przeczytano zasady, D102–107, S71 i CargoFit. W bazie f0c9e31c brak modelu i testów B5203.
 Następnie po implementacji: `git diff --cached --check`
+B-5203 · Model z walidacją i przydziałem od startu stanowiska do wspólnego końca sesji. Braki zachowują wiersz.
+Dalej: `dotnet new console -o artifacts/codex-g76-b5203-s25/proba --no-restore`
