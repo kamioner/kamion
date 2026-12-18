@@ -8449,3 +8449,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C
 
 tile-podlaskie-062-093-s25 — W 5 i N 4 drogi bez FAIL. Trasa 0 kolizji, 75 passed, 2 skipped.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-062-093-s25/audit.py
+
+tile-podlaskie-062-093-s25 — oba kierunki S61 bez trafień w kolizje. Cztery próbki poza bbox. ADR 0855 opisuje ryzyko skrótu przez bramy. Import czeka na lidera.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-062-093-s25/WYNIKI.md
