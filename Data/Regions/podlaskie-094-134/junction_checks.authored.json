@@ -1,0 +1,9 @@
+{
+  "schema": "truck-sim-pl/junction-checks/1",
+  "provenance": "authored_override ADR 0691, EPSG:2180, węzły grafu DK8 i dojazdów, rozmiary kadrów WORKING_VALUE",
+  "junctions": [
+    {"id":"zachod","center_2180":[764732.446,665136.82],"size_m":180,"note":"Drogi równoległe przy zachodnim wlocie DK8"},
+    {"id":"wschod","center_2180":[766675.551,665163.205],"size_m":180,"note":"Wyspy i pasy skrętne przy szwie z 095-134"},
+    {"id":"dojazdy","center_2180":[766693.609,665685.73],"size_m":180,"note":"Dojazdy do zabudowy przy wschodniej granicy"}
+  ]
+}
