@@ -8542,3 +8542,5 @@ B-6402 | Sprawdzono D102–107, S83 i CargoFit. Brak modelu i testów.
 Dalej: git diff --check -- game/Assets/_Project/Gameplay/MillLots.cs
 B-6402 | MillLots wybiera jedną partię w jednym przejściu, bez sumowania stanów.
 Dalej: git diff --cached --check -- game/Assets/_Project/Tests/EditMode/B6402Tests.cs
+B-6402 | 8 przypadków NUnit EditMode przygotowanych do odbioru.
+Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g88-b6402-s25/proba -c Release
