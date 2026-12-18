@@ -8430,3 +8430,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 ## codex-g69-b4506-s25 B-4506
 Model wyjazdu, 4 stany wyniku i kontrola CargoFit. Następny krok: Copy-Item game/Assets/_Project/Gameplay/OrchestraDeparture.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g69-b4506-s25/proba
+
+B-4506: 7 przypadków Game.Tests.EditMode.B4506Tests, w tym 3 werdykty CargoFit.
+Następny krok: dotnet run --project artifacts/codex-g69-b4506-s25/proba
