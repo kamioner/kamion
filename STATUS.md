@@ -8533,3 +8533,6 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 
 B-5613 | Model stosów, walidacja i CargoFit. Następnie testy granic.
 Komenda: dotnet new console -o artifacts/codex-g80-b5613-s25/proba --no-restore
+
+B-5613 | 17 przypadków NUnit przygotowanych, kopie w proba.
+Następnie: dotnet run --project artifacts/codex-g80-b5613-s25/proba -c Release
