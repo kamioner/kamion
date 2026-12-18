@@ -8523,3 +8523,4 @@ ADR 0804 — world i eksport OK 1192 pkt, 2383 m. Dalej: cmd /c C:\Users\matma\D
 ADR 0804 — 75 passed, 2 skipped, 0 kolizji, brak nawierzchni tylko poza bbox. Raport artifacts/tile-podlaskie-071-086-s25/WYNIKI.md. Po uzgodnieniu importu i kontroli PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-071-086-s25
 ADR 0804 — wznowienie po integracji 3108ea6e2b. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -rs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 ADR 0804 — pytest exit 0, 75 PASS i 2 SKIP w 105,39 s. Dalej: Get-Content artifacts/tile-podlaskie-071-086-s25/audit.py
+ADR 0804 — 249/249 SHA produktów, szwy DK63 S i N OK. Raport artifacts/tile-podlaskie-071-086-s25/WYNIKI.md. Po uzgodnieniu Win64 i sprawdzeniu PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-071-086-s25
