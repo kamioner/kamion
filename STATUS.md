@@ -8522,3 +8522,6 @@ Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Pro
 
 Dodano 7 przypadków NUnit i skopiowano źródła do próby offline.
 Następnie: dotnet new console --no-restore -o artifacts/codex-g78-b5410-s25/proba
+
+B-5410 offline 57/57, budżety 77/77. Raport artifacts/codex-g78-b5410-s25/WYNIKI.md. Unity UNVERIFIED (D107).
+Lider po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5410Tests'
