@@ -8398,3 +8398,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 podlaskie-114-078-s25 — GIS i test manewru, 0 kolizji DW689, 1 próbka poza W, pętla niezaliczona
 Następnie: Get-Content artifacts/tile-podlaskie-114-078-s25/turn.log
+
+podlaskie-114-078-s25 — ADR 0951, E 7/7 delta Z 0, manewr i start W do odbioru
+Następnie: Get-Content artifacts/tile-podlaskie-114-078-s25/WYNIKI.md
