@@ -8473,3 +8473,4 @@ B-4901 Offline 10/10, 71 asercji, GIS 77/77. Raport artifacts/codex-g73-b4901-s2
 Lider po odbiorze fali 73: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B4901Tests'
 ADR 0482 wznowienie 18.12. Prywatne wejścia 12/12 SHA, odłączono junctions. Dalej w stagingu: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-102-078
 0482 GIS 420/489, 2759 budynków, W–S 14, S–W 16. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-102-078-s25
+0482 world18 przerwany na viaduct_steel.png. Uzupełniono art-source w stagingu. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-102-078-s25
