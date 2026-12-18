@@ -8505,3 +8505,5 @@ B-5105 · 16 przypadków NUnit EditMode i meta, w tym odmowy, limity, niezmienno
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/FencingCrates.cs artifacts/codex-g75-b5105-s25/offline
 B-5105 · GUID-y unikalne, .NET 10 bez ostrzeżeń i błędów, konsola 26474/26474, przykład 3/6/1.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-5105 · Po zmianach GIS 77/77, git diff --check czysty. Dowody w artifacts/codex-g75-b5105-s25/WYNIKI.md.
+Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
