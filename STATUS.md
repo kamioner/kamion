@@ -8579,3 +8579,6 @@ Dalej: Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-103-148.json
 
 373 r2 — QA 5 punktów, NMT N 2049 próbek, obejrzano 2 PNG
 Dalej: Get-Content Data/Regions/podlaskie-103-147/qa_points.json
+
+373 r2 — PBF potwierdza szwy, ADR 0759 do decyzji o kontekście
+Dalej: Get-Content docs/adr/0759-podlaskie-103-147.md
