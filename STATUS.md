@@ -8537,3 +8537,5 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 
 B-5702 — model LaneBallMix, jedna rezerwacja na osobę, brak kuli = null.
 Następnie: dotnet new console -o artifacts/codex-g81-b5702-s25/proba --no-restore
+B-5702 — 7 przypadków, 31 asercji PASS offline .NET SDK.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
