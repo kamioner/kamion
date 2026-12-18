@@ -8421,3 +8421,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 ## tile-podlaskie-082-059-s25 — Rejestr 492 potwierdzony, CheckOnly 1, brak cache prep5 pod wskazaną ścieżką
 Dalej: $ Get-Content artifacts/codex-podlasie-prep5-s25/cache-path.txt
+
+## tile-podlaskie-082-059-s25 — Przecięcia DK62 S–E z PBF, trasa robocza 395 m, maxaxleload=8
+Dalej: $ pwsh scripts/stage-podlasie.ps1 -Region podlaskie-082-059 -CacheRoot artifacts/tile-podlaskie-082-059-s25/stage -CheckOnly
