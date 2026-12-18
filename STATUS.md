@@ -8409,3 +8409,6 @@ Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artif
 
 B-4007 · Model od drzwi, walidacja całej linii, 5 decyzji.
 Dalej: Get-Content game/Assets/_Project/Gameplay/NewsprintDoorOrder.cs
+
+B-4007 · 11 przypadków NUnit EditMode, w tym 3 wyniki CargoFit.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/NewsprintDoorOrder.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g64-b4007-s25/proba
