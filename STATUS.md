@@ -8465,3 +8465,4 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 ‌
 436 / ADR 0822 — CheckOnly 1, brak prep5. Bez zapisu do junctionów. Następnie — Get-Content Data/SourceManifests/podlaskie-066-111.gugik-availability.json
 436 — WFS 8/8, staging prywatny 12/12 SHA, CheckOnly i DetachDerived 0. Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-066-111 --offline-index
+436 — build_region 0, Z 152.04, graf 64/69, 118 budynków. Dalej — Get-Content Data/Regions/podlaskie-066-111/roads.graph.json
