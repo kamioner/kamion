@@ -8549,3 +8549,6 @@ Dalej dla lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern
 
 B-5806 · Model po CargoFit, dobór według liczby, luzu i ID ordinal. Przed zmianą brak modelu i testów.
 Następnie: Get-Content game/Assets/_Project/Gameplay/SeedlingRackPick.cs
+
+B-5806 · Przygotowano 14 przypadków NUnit EditMode. Unity UNVERIFIED.
+Następnie: dotnet run --project artifacts/codex-g82-b5806-s25/proba -c Release
