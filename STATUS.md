@@ -8468,3 +8468,5 @@ Sprawdzono D102–107, S68 i CargoFit. SDK 10.0.404.
 Następnie: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g73-b4913-s25/proba --no-restore
 Model i metadane gotowe. Kopie w proba.
 Następnie: dotnet build C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g73-b4913-s25/proba
+Dodano 8 przypadków NUnit. Model skompilowany bez ostrzeżeń.
+Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g73-b4913-s25/proba po przygotowaniu asercji.
