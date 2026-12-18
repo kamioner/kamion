@@ -8359,4 +8359,5 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-091-154 -CacheRoot 'C:\
 ## codex-podlasie-auto-kafle-09-s25
 Partia 9 zapisana raz. Kolejka 30 → 61 (30 kafli i kontynuacja), pozostał tile-podlaskie-061-114-s25.
 Następny krok lidera — kontrola listy: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\lead-s25\later-tiles.txt'
-\ntile-podlaskie-072-122-s25 | ADR 0917 | CheckOnly exit 1, brak 8 rastrów prep5, 4 zgodne SHA przez junctiony tylko do odczytu. Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-072-122-s25/audit.py'
+tile-podlaskie-072-122-s25 | ADR 0917 | CheckOnly exit 1, brak 8 rastrów prep5, 4 zgodne SHA przez junctiony tylko do odczytu. Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-072-122-s25/audit.py'
+tile-podlaskie-072-122-s25 | 20 przecięć OSM, BDOT 107 centroidów, 77 testów OK. Lider po przywróceniu prep5: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-072-122 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
