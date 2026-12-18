@@ -1,0 +1,42 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0866, osie grafu, WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "qa0866_947008568",
+      "pos_en": [
+        -683.48,
+        869.21
+      ],
+      "heading_deg": 23.65,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "S61 ku p\u00f3\u0142nocnemu szwowi"
+    },
+    {
+      "id": "qa0866_418340348",
+      "pos_en": [
+        -239.91,
+        152.7
+      ],
+      "heading_deg": 223.47,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DW677 dojazd do ronda"
+    },
+    {
+      "id": "qa0866_97650182",
+      "pos_en": [
+        -633.36,
+        -1011.1
+      ],
+      "heading_deg": 182.41,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Dojazd od zabudowy"
+    }
+  ]
+}

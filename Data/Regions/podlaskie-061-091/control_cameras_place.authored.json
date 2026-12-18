@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0863 WORKING_VALUE",
+  "cameras": [
+    {
+      "fov_deg": 60,
+      "eye_m": 2.5,
+      "pitch_deg": 0,
+      "id": "s61-w",
+      "heading_deg": 28,
+      "pos_en": [
+        -1006.7430000000168,
+        -546.765000000014
+      ],
+      "note": "Kontrola osi i widoczności"
+    },
+    {
+      "fov_deg": 60,
+      "eye_m": 2.5,
+      "pitch_deg": 0,
+      "id": "s61-n",
+      "heading_deg": 18,
+      "pos_en": [
+        -439.8719999999739,
+        942.3580000000075
+      ],
+      "note": "Kontrola osi i widoczności"
+    },
+    {
+      "fov_deg": 60,
+      "eye_m": 2.5,
+      "pitch_deg": 0,
+      "id": "dw677",
+      "heading_deg": 218,
+      "pos_en": [
+        274.90099999995437,
+        -862.1110000000335
+      ],
+      "note": "Kontrola osi i widoczności"
+    },
+    {
+      "fov_deg": 60,
+      "eye_m": 2.5,
+      "pitch_deg": 0,
+      "id": "dojazd",
+      "heading_deg": 134,
+      "pos_en": [
+        960.9429999999702,
+        256.90099999995437
+      ],
+      "note": "Kontrola osi i widoczności"
+    }
+  ]
+}

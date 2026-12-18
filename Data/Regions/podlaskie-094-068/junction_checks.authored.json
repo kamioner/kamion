@@ -1,0 +1,13 @@
+{
+  "schema": "truck-sim-pl/junction-checks/1",
+  "provenance": "authored_override (ADR 0805), OSM podlaskie-261108 i orto GUGiK 2024. Rozmiary okien QA to WORKING_VALUE.",
+  "junctions": [
+    {"id":"south_dk19","center_2180":[765121.264,529663],"size_m":160,"note":"Szew S, DK19 do 094-067"},
+    {"id":"west_driveway","center_2180":[764915,530468],"size_m":160,"note":"Dojazd 1389759493 od 640398384 do gospodarstwa"},
+    {"id":"dk19_split","center_2180":[765187,530240],"size_m":220,"note":"Wyspy i łącznik 720586227, obie jezdnie i wlot zachodni"},
+    {"id":"pond_access","center_2180":[765517,530589],"size_m":180,"note":"Wjazd przy stawie widoczny na ortofoto, sprawdzić ciągłość i kolizje"},
+    {"id":"forest_track","center_2180":[765990.53,531076.368],"size_m":160,"note":"Styk z drogą polną 240998701"},
+    {"id":"north_crossing","center_2180":[766304.041,531384.168],"size_m":160,"note":"Wloty 240998772 i 240998775"},
+    {"id":"north_dk19","center_2180":[766637.156,531711],"size_m":160,"note":"Szew N, DK19 do 094-069, karta 416"}
+  ]
+}

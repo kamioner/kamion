@@ -1,0 +1,150 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0833, kamery WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "west",
+      "pos_en": [
+        -1010.4,
+        -817.02
+      ],
+      "heading_deg": 43,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Wjazd S61"
+    },
+    {
+      "id": "east",
+      "pos_en": [
+        1003.25,
+        696.17
+      ],
+      "heading_deg": 56,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Wylot S61"
+    },
+    {
+      "id": "exit",
+      "pos_en": [
+        590.3,
+        414.09
+      ],
+      "heading_deg": 67,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Zjazd ku DK64"
+    },
+    {
+      "id": "merge",
+      "pos_en": [
+        403.8,
+        315.52
+      ],
+      "heading_deg": 222,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Włączenie na S61 na zachód"
+    },
+    {
+      "id": "loop",
+      "pos_en": [
+        906.2,
+        417.51
+      ],
+      "heading_deg": 312,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Pętla na wschód"
+    },
+    {
+      "id": "branch",
+      "pos_en": [
+        556.67,
+        418.81
+      ],
+      "heading_deg": 256,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Zjazd z kierunku wschodniego"
+    },
+    {
+      "id": "local",
+      "pos_en": [
+        300.25,
+        153.38
+      ],
+      "heading_deg": 323,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Przejazd lokalny pod S61"
+    },
+    {
+      "id": "village",
+      "pos_en": [
+        -70.93,
+        620.48
+      ],
+      "heading_deg": 9,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Skrzyżowanie przy zabudowie"
+    },
+    {
+      "id": "north",
+      "pos_en": [
+        -299.18,
+        1000.57
+      ],
+      "heading_deg": 340,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Szew północny"
+    },
+    {
+      "id": "south",
+      "pos_en": [
+        818.89,
+        -1000.54
+      ],
+      "heading_deg": 160,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Szew południowy"
+    },
+    {
+      "id": "dk64",
+      "pos_en": [
+        1002.45,
+        341.55
+      ],
+      "heading_deg": 120,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Łącznica na wschód"
+    },
+    {
+      "id": "reverse",
+      "pos_en": [
+        1007.39,
+        713.9
+      ],
+      "heading_deg": 236,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Jezdnia zachodnia"
+    }
+  ]
+}

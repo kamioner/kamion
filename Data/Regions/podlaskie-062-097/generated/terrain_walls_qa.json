@@ -1,0 +1,98 @@
+{
+ "by_source": {
+  "skirt:cycle_red": 1,
+  "steep_grass:verge_grass": 6
+ },
+ "count": 7,
+ "cycle_retaining": {
+  "faces": 142,
+  "max_face_dz_m": 4.076
+ },
+ "max_m": 0.5,
+ "p99_m": 0.5,
+ "skirt_area": [
+  {
+   "e": 604.0,
+   "exposed_m2": 0.049,
+   "mat": "cycle_red",
+   "max_h": 0.35,
+   "n": 56.0,
+   "points": 1,
+   "run_m": 2.156,
+   "src": "bdot:76e331fd-15ff-4be2-940f-933b12b09630:0#2",
+   "visible": true
+  }
+ ],
+ "sliver_m2": 0.02,
+ "thin_steep_faces_skipped": 0,
+ "thresh_m": 0.15,
+ "verge_strips": {
+  "max_m": 0.5,
+  "skirt": 0,
+  "steep_grass": 4,
+  "worst": [
+   "steep_grass",
+   "c:w261687179:5522858300-2597312271:L:vg",
+   13.7,
+   1024.1
+  ]
+ },
+ "worst": [
+  {
+   "e": -5.5,
+   "h": 0.5,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": 1023.8,
+   "src": "c:w774695662:5522858306-5522858425:L:0"
+  },
+  {
+   "e": -5.4,
+   "h": 0.5,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": 1023.7,
+   "src": "c:w774695662:5522858306-5522858425:L:0"
+  },
+  {
+   "e": 1023.8,
+   "h": 0.5,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": -549.8,
+   "src": "c:w774695662:5522858425-5522858448:R:0"
+  },
+  {
+   "e": 1023.7,
+   "h": 0.5,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": -549.7,
+   "src": "c:w774695662:5522858425-5522858448:R:0"
+  },
+  {
+   "e": 1023.6,
+   "h": 0.5,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": -549.5,
+   "src": "c:w774695662:5522858425-5522858448:R:0"
+  },
+  {
+   "e": 1023.5,
+   "h": 0.5,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": -549.4,
+   "src": "c:w774695662:5522858425-5522858448:R:0"
+  },
+  {
+   "e": 604.0,
+   "h": 0.35,
+   "kind": "skirt",
+   "mat": "cycle_red",
+   "n": 56.0,
+   "src": "bdot:76e331fd-15ff-4be2-940f-933b12b09630:0#2"
+  }
+ ]
+}

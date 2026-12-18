@@ -1,0 +1,10 @@
+{
+  "schema": "truck-sim-pl/junction-checks/1",
+  "provenance": "authored_override ADR 0933. OSM 261108, rozmiary kadrów WORKING_VALUE",
+  "junctions": [
+    {"id":"dk63-w","center_2180":[723723,547293.775],"size_m":160,"note":"Szew z podlaskie-073-076"},
+    {"id":"wjazd","center_2180":[723803.76,547553.49],"size_m":160,"note":"Skręt na 796274112 z obu kierunków DK63"},
+    {"id":"koniec-dojazdu","center_2180":[724031.47,547634.98],"size_m":120,"note":"Sprawdzić bramy i możliwość zawracania"},
+    {"id":"dk63-n","center_2180":[723955.380,548095],"size_m":280,"note":"Szew z kartą 546 i zmiana ograniczenia prędkości"}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+ "schema":"truck-sim-pl/junction-checks/1",
+ "provenance":"authored_override ADR 0929, EPSG:2180, graf OSM, zakresy WORKING_VALUE",
+ "junctions":[
+ {"id":"rondo","center_2180":[723227,553135],"size_m":180,"note":"DK63 i DW690, geometria ronda"},
+ {"id":"lokalny","center_2180":[723197.924,553272.753],"size_m":160,"note":"Włączenie 307656719 do DK63, kontrola krawężnika"},
+ {"id":"wschod","center_2180":[723655.999,553358.852],"size_m":180,"note":"DW690 przy szwie E"},
+ {"id":"polnoc","center_2180":[722610.695,554239],"size_m":180,"note":"DK63 przy styku z kartą 542"}]
+}

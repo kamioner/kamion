@@ -1,0 +1,90 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "cameras": [
+    {
+      "id": "local_w",
+      "pos_en": [
+        -1005.4148176143644,
+        -842.8868266709615
+      ],
+      "heading_deg": 248.32,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 97514321, W - ciaglosc jezdni i poboczy"
+    },
+    {
+      "id": "1894b_n",
+      "pos_en": [
+        658.9192504932871,
+        1004.2990561735351
+      ],
+      "heading_deg": 9.921,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 97516112, N - ciaglosc jezdni i poboczy"
+    },
+    {
+      "id": "1894b_s",
+      "pos_en": [
+        -2.5883865320356563,
+        -1007.3791740314336
+      ],
+      "heading_deg": 146.206,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 287235544, S - ciaglosc jezdni i poboczy"
+    },
+    {
+      "id": "dk63_n",
+      "pos_en": [
+        875.782046038541,
+        1008.3824949696427
+      ],
+      "heading_deg": 321.341,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 312032708, N - ciaglosc jezdni i poboczy"
+    },
+    {
+      "id": "dk63_e",
+      "pos_en": [
+        1011.5062601024983,
+        838.7236407538876
+      ],
+      "heading_deg": 141.341,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 312032708, E - ciaglosc jezdni i poboczy"
+    },
+    {
+      "id": "dw648_s",
+      "pos_en": [
+        -298.32864298229106,
+        -1010.4570257910527
+      ],
+      "heading_deg": 227.379,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 532495843, S - ciaglosc jezdni i poboczy"
+    },
+    {
+      "id": "dw648_e",
+      "pos_en": [
+        1007.7167663020082,
+        -157.456171262078
+      ],
+      "heading_deg": 54.52,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 532495843, E - ciaglosc jezdni i poboczy"
+    }
+  ],
+  "provenance": "authored_override ADR 0717, OSM podlaskie-261108. QA framing and 20 m offset WORKING_VALUE."
+}

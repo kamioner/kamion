@@ -1,0 +1,92 @@
+{
+ "by_kind": {
+  "lane_blind_end": 3
+ },
+ "cases": [
+  {
+   "chain": "c:w743388745:6958319001-13132504548",
+   "dist_from_stop_m": 9.6,
+   "e": -867.03,
+   "junction": "j:n6958319001",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 52.8797802,
+   "lon": 22.5110076,
+   "n": -543.24,
+   "on_route": false,
+   "osm_ways": [
+    743388745
+   ],
+   "to_chain": "c:w97648652:2026325112-6958319004",
+   "turn_lanes": null,
+   "what": "kerb"
+  },
+  {
+   "chain": "c:w743388753:9463527851-6958319004",
+   "dist_from_stop_m": 27.2,
+   "e": -852.07,
+   "junction": "j:n6958319001",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 52.8797664,
+   "lon": 22.511229,
+   "n": -544.05,
+   "on_route": false,
+   "osm_ways": [
+    743388753
+   ],
+   "to_chain": "c:w743388752:6958319030-6958319031",
+   "turn_lanes": null,
+   "what": "kerb"
+  },
+  {
+   "chain": "c:w97648652:2026325112-6958319004",
+   "dist_from_stop_m": 9.1,
+   "e": -834.99,
+   "junction": "j:n6958319001",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 52.8797301,
+   "lon": 22.51148,
+   "n": -547.26,
+   "on_route": false,
+   "osm_ways": [
+    97648652
+   ],
+   "to_chain": "c:w743388745:6958319001-13132504548",
+   "turn_lanes": null,
+   "what": "kerb"
+  }
+ ],
+ "count": 3,
+ "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
+ "on_route": {},
+ "params": {
+  "dz_m": 0.8,
+  "kerb_ring_m": 0.3,
+  "lane_inset_m": 0.45,
+  "outbound_end_margin_m": 1.0,
+  "outbound_probe_m": 3.0,
+  "prop_inset_m": 0.2,
+  "station_m": 2.0,
+  "through_deg": 35.0
+ },
+ "region": "podlaskie-080-084",
+ "route_band_m": 30.0,
+ "route_segments_s_m": null,
+ "schema": "truck-sim-pl/road-consistency-qa/1",
+ "stats": {
+  "approach_lanes": 20,
+  "kerb_tris": 6162,
+  "lane_samples": 12228,
+  "lane_samples_beyond_tile": 13,
+  "marking_tris": 742,
+  "props_checked": 263
+ }
+}

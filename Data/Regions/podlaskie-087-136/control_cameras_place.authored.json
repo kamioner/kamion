@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "cameras": [
+    {
+      "id": "dk16-east",
+      "pos_en": [
+        984.03,
+        607.42
+      ],
+      "heading_deg": 92.34,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK16 east"
+    },
+    {
+      "id": "dk16-west",
+      "pos_en": [
+        -987.04,
+        879.23
+      ],
+      "heading_deg": 292.5,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK16 west"
+    },
+    {
+      "id": "dk16-village",
+      "pos_en": [
+        -73.82,
+        583.82
+      ],
+      "heading_deg": 265.97,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK16 village"
+    },
+    {
+      "id": "dk16-east-turn",
+      "pos_en": [
+        814.2,
+        614.82
+      ],
+      "heading_deg": 272.65,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK16 east-turn"
+    }
+  ],
+  "provenance": "authored_override ADR 0851, OSM 261108, WORKING_VALUE"
+}

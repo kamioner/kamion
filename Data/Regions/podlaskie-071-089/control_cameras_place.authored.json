@@ -1,0 +1,66 @@
+{
+  "provenance": "OSM 261108 EPSG:2180; framing WORKING_VALUE ADR 0489",
+  "schema": "truck-sim-pl/place-cameras/1",
+  "cameras": [
+    {
+      "id": "p071089_west",
+      "pos_en": [
+        -1019.221,
+        85.684
+      ],
+      "heading_deg": 240.73,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK66 west"
+    },
+    {
+      "id": "p071089_south",
+      "pos_en": [
+        -314.087,
+        -998.505
+      ],
+      "heading_deg": 136.76,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK66 south"
+    },
+    {
+      "id": "p071089_dmowski",
+      "pos_en": [
+        -845.345,
+        -34.621
+      ],
+      "heading_deg": 201.19,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK66 dmowski"
+    },
+    {
+      "id": "p071089_artyleria",
+      "pos_en": [
+        -816.694,
+        -511.621
+      ],
+      "heading_deg": 7.62,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK66 artyleria"
+    },
+    {
+      "id": "p071089_borzecki",
+      "pos_en": [
+        -500.513,
+        -810.181
+      ],
+      "heading_deg": 315.6,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK66 borzecki"
+    }
+  ]
+}
