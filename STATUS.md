@@ -8451,3 +8451,6 @@ Następny krok: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/art
 
 B-4707 — 8 przypadków NUnit EditMode, kopie modeli w proba.
 Następny krok: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g71-b4707-s25/proba
+
+B-4707 — .NET 26/26, GIS 77/77. Unity UNVERIFIED do odbioru fali z XML. Raport w C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g71-b4707-s25/WYNIKI.md.
+Następny krok dla lidera przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
