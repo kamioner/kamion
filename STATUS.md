@@ -8422,3 +8422,4 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 0876 podlaskie-084-059 · wpis 490 potwierdzony. Brak cache prep5, odtwarzanie z manifestów. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-084-059 -CacheRoot C:\kamion-wt\tile-podlaskie-084-059-s25/artifacts/tile-podlaskie-084-059-s25/cache -CheckOnly
 0876 podlaskie-084-059 · Prywatny staging 12/12 SHA, CheckOnly i DetachDerived rc 0. Dalej: & wgpy.cmd tools/worldgen/build_region.py --region podlaskie-084-059 --offline-index
 0876 podlaskie-084-059 · build_region offline rc 0. Dalej: Get-Content Data/Regions/podlaskie-084-059/region.yaml
+0876 podlaskie-084-059 · DK62 oba kierunki rc 0, kamery i punkty QA. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-084-059 --context --refresh-restrictions
