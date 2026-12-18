@@ -8398,3 +8398,7 @@ Dalej: Get-Content artifacts/tile-podlaskie-088-151-s25/roads.json
 ## tile-podlaskie-088-151-s25
 Osiem kamer i punktów QA OSM, w tym WD-5. Staging z E nadal zablokowany.
 Dalej: Set-Location E:\kamion-wt\tile-podlaskie-088-151-s25; pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-151 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
+
+## tile-podlaskie-088-151-s25
+ADR 0891 i raport częściowy. Lider musi przywrócić cache prep5.
+Dalej: Set-Location E:\kamion-wt\tile-podlaskie-088-151-s25; pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-151 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
