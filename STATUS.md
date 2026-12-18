@@ -8394,3 +8394,6 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-105-153 -CacheRoot
 
 537 ADR 0923 • coverage i 182c8836bd obecne. CheckOnly exit 1, brak katalogu cache prep5. derived nadal junction, generated brak.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-070-124 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
+
+537 • PBF SHA zgodne. S61 7,163 m N→E, bez łącznicy. 77 testów OK w 95,68 s.
+Dalej: Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-070-124.json
