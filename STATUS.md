@@ -8536,3 +8536,6 @@ Dalej: Copy-Item game/Assets/_Project/Gameplay/StandSeatRanges.cs,game/Assets/_P
 
 B-5602 | 8 przypadków NUnit przygotowanych, kopie źródeł w proba.
 Dalej: dotnet run --project artifacts/codex-g80-b5602-s25/proba
+
+B-5602 | .NET 8/8, 43 asercje, GIS 77/77. Unity UNVERIFIED do odbioru fali.
+Dalej po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B5602Tests'
