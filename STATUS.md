@@ -8379,3 +8379,4 @@ Produkty20 — druga partia 8 zweryfikowana wraz z 41 dodatkowymi GPKG. Dalej: p
 Produkty20 — usunięto łącznie 12 scalonych worktree. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 Produkty20 — ostatnia partia 4, zweryfikowane 262 GLB i 2 KRTG. Testy 77/77. Dalej: pwsh scripts/cli-jobs/rmwt.ps1 -Names tile-podlaskie-058-114-s25
 Produkty20 — opisano import i ograniczenia paczek. Dalej: git worktree list
+Produkty20 — 16 katalogów i gałęzi usuniętych, raport i handoff.csv w artifacts. Dalej: Import-Csv C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty20-s25\handoff.csv
