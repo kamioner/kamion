@@ -8409,3 +8409,6 @@ Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artif
 
 B-4005 · Model NewsprintBundles, suma zdarzeń per kiosk, kontrola CargoFit i zakresu long.
 Następny krok po dodaniu testów: dotnet run --project artifacts/codex-g64-b4005-s25/proba
+
+B-4005 · Game.Tests.B4005Tests, 14 przypadków EditMode do odbioru D107.
+Następny krok: dotnet run --project artifacts/codex-g64-b4005-s25/proba
