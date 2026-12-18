@@ -8558,3 +8558,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-5911 · Model, 1 stan na serię, bilans bez mnożenia liczby kartonów.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/GlazeLooseRepair.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g83-b5911-s25/proba
+
+B-5911 · Przygotowano 11 przypadków EditMode, oba GUID w guid.log.
+Dalej: dotnet new console -o artifacts/codex-g83-b5911-s25/proba --no-restore
