@@ -8438,3 +8438,6 @@ Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/arti
 ## B-4601 codex-g70-b4601-s25
 Model porównania i bramka CargoFit, kompilacja kopii .NET 10.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/WindowRackManifest.cs (przegląd przed NUnit).
+
+B-4601: 6 przypadków NUnit, kompilacja kopii z NUnit 3.14 bez ostrzeżeń i błędów.
+Następny krok: dotnet build artifacts/codex-g70-b4601-s25/proba (następnie konsola offline).
