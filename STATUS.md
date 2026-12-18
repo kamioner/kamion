@@ -8434,3 +8434,6 @@ B-4412 · Dodano 8 przypadków Game.Tests.B4412Tests.
 Następny krok · dotnet run --project artifacts/codex-g68-b4412-s25/proba
 B-4412 · Offline 8/8, 62 asercje, GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107.
 Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g68-b4412-s25/WYNIKI.md
+
+B-4603 · Model z walidacją całej kolejki i bramką CargoFit. Przeciążony bok nie ma planu.
+Następny krok · Copy-Item game/Assets/_Project/Gameplay/WindowRackDepth.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g70-b4603-s25/proba
