@@ -8549,3 +8549,6 @@ Dalej dla lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern
 
 B-5809: model i walidacja, okna scalane na kopiach osobno dla każdej brygady.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/SeedlingCrewSlot.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g82-b5809-s25\proba
+
+B-5809: przygotowano B5809Tests i kopie offline.
+Następnie: dotnet test C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g82-b5809-s25\proba/proba.csproj -- NUnit.TestOutputXml=C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g82-b5809-s25\proba
