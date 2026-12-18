@@ -1,0 +1,49 @@
+{
+ "by_source": {
+  "skirt:sidewalk_paving": 1
+ },
+ "count": 1,
+ "cycle_retaining": {
+  "faces": 440,
+  "max_face_dz_m": 3.288
+ },
+ "max_m": 0.35,
+ "p99_m": 0.35,
+ "skirt_area": [
+  {
+   "e": -832.0,
+   "exposed_m2": 0.393,
+   "mat": "sidewalk_paving",
+   "max_h": 0.35,
+   "n": 948.6,
+   "points": 1,
+   "run_m": 2.478,
+   "src": "osm:way/523237226:0:foot#1",
+   "visible": true
+  }
+ ],
+ "sliver_m2": 0.02,
+ "thin_steep_faces_skipped": 8,
+ "thresh_m": 0.15,
+ "verge_strips": {
+  "max_m": 0.702,
+  "skirt": 0,
+  "steep_grass": 7,
+  "worst": [
+   "steep_grass",
+   "c:w920722071:8548736098-8548736091:R:vg",
+   -334.6,
+   1024.1
+  ]
+ },
+ "worst": [
+  {
+   "e": -832.0,
+   "h": 0.35,
+   "kind": "skirt",
+   "mat": "sidewalk_paving",
+   "n": 948.6,
+   "src": "osm:way/523237226:0:foot#1"
+  }
+ ]
+}

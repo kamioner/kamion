@@ -1,0 +1,7 @@
+Get-Item: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-063-107-s25\scripts\stage-podlasie.ps1:30
+Line |
+  30 |      $item = Get-Item -LiteralPath $Path -Force
+     |              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Nie można odnaleźć ścieżki
+     | „C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache\Data\raw\gugik\podlasie-s25\82687_1711740_N-34-105-A-a-1-1.asc”, ponieważ nie istnieje.
+exit=1

@@ -1,0 +1,294 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0147",
+   "look_at": [
+    884.853,
+    247.127,
+    152.747
+   ],
+   "note": "driver eye 2.5 m, control route s = 147 m of 1174 m (Obwodnica Augustowa)",
+   "pos": [
+    926.176,
+    203.595,
+    154.35
+   ],
+   "route_s_m": 146.705,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0440",
+   "look_at": [
+    699.286,
+    474.138,
+    151.437
+   ],
+   "note": "driver eye 2.5 m, control route s = 440 m of 1174 m (unnamed)",
+   "pos": [
+    736.54,
+    427.104,
+    152.808
+   ],
+   "route_s_m": 440.114,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0734",
+   "look_at": [
+    521.799,
+    707.698,
+    153.267
+   ],
+   "note": "driver eye 2.5 m, control route s = 734 m of 1174 m (unnamed)",
+   "pos": [
+    556.854,
+    659.004,
+    154.088
+   ],
+   "route_s_m": 733.523,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1027",
+   "look_at": [
+    360.684,
+    952.833,
+    155.437
+   ],
+   "note": "driver eye 2.5 m, control route s = 1027 m of 1174 m (unnamed)",
+   "pos": [
+    393.915,
+    902.875,
+    156.37
+   ],
+   "route_s_m": 1026.932,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_01_above",
+   "look_at": [
+    624.27,
+    900.845,
+    144.835
+   ],
+   "note": "roundabout from ~40 m: ring_c:w171815269:1827912934-1827913056",
+   "pos": [
+    694.27,
+    980.845,
+    186.835
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_02_above",
+   "look_at": [
+    619.088,
+    932.481,
+    144.866
+   ],
+   "note": "roundabout from ~40 m: ring_c:w171815269:1827912984-5207136450",
+   "pos": [
+    689.088,
+    1012.481,
+    186.866
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_03_above",
+   "look_at": [
+    610.437,
+    898.76,
+    144.826
+   ],
+   "note": "roundabout from ~40 m: ring_c:w171815269:1827912987-1827912934",
+   "pos": [
+    680.437,
+    978.76,
+    186.826
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_04_above",
+   "look_at": [
+    597.862,
+    917.552,
+    144.837
+   ],
+   "note": "roundabout from ~40 m: ring_c:w171815269:1827912999-1827913032",
+   "pos": [
+    667.862,
+    997.552,
+    186.837
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_05_above",
+   "look_at": [
+    630.669,
+    924.331,
+    144.858
+   ],
+   "note": "roundabout from ~40 m: ring_c:w171815269:1827913014-1827912984",
+   "pos": [
+    700.669,
+    1004.331,
+    186.858
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_06_above",
+   "look_at": [
+    600.898,
+    906.278,
+    144.837
+   ],
+   "note": "roundabout from ~40 m: ring_c:w171815269:1827913032-1827912987",
+   "pos": [
+    670.898,
+    986.278,
+    186.837
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 62.0,
+   "id": "dk8_e",
+   "look_at": [
+    1051.913,
+    62.686,
+    146.121
+   ],
+   "note": "place camera: Wyjazd E",
+   "pos": [
+    985.0,
+    137.0,
+    154.87
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 62.0,
+   "id": "dk8_split",
+   "look_at": [
+    770.394,
+    378.471,
+    144.881
+   ],
+   "note": "place camera: Rozdzielenie DK8",
+   "pos": [
+    836.0,
+    303.0,
+    153.63
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 62.0,
+   "id": "dk8_n",
+   "look_at": [
+    285.0,
+    1070.603,
+    148.151
+   ],
+   "note": "place camera: Wyjazd N",
+   "pos": [
+    335.0,
+    984.0,
+    156.9
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 300.473,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    -94.117,
+    150.736
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -998.304,
+    -122.112,
+    150.068
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    94.274,
+    154.824
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    998.334,
+    122.297,
+    154.612
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    375.034,
+    -1023.0,
+    155.388
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    350.904,
+    -994.645,
+    156.563
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    819.374,
+    1023.0,
+    145.804
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    785.689,
+    1006.432,
+    146.273
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-087-140",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

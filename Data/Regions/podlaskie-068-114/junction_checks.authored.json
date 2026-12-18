@@ -1,0 +1,42 @@
+{
+ "schema": "truck-sim-pl/junction-checks/1",
+ "provenance": "authored_override (ADR 0824), OSM 261108, kadry WORKING_VALUE",
+ "junctions": [
+  {
+   "id": "west",
+   "center_2180": [
+    711545,
+    625180
+   ],
+   "size_m": 220,
+   "note": "S61 i dawna 61"
+  },
+  {
+   "id": "north",
+   "center_2180": [
+    712060,
+    625810
+   ],
+   "size_m": 218,
+   "note": "Rozdział jezdni S61"
+  },
+  {
+   "id": "access",
+   "center_2180": [
+    712260,
+    623961
+   ],
+   "size_m": 180,
+   "note": "Dojazd 1065109352"
+  },
+  {
+   "id": "local",
+   "center_2180": [
+    712280,
+    625730
+   ],
+   "size_m": 378,
+   "note": "Trzy przecięcia 537259356"
+  }
+ ]
+}
