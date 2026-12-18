@@ -8519,3 +8519,5 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 ## codex-g78-b5402-s25 · B-5402
 Model po bramce CargoFit, 3 osie, objętość checked, remis ordinal. W bazie brak modelu i testów.
 Następnie: Get-Content game/Assets/_Project/Gameplay/PipeCaseChoice.cs
+B-5402: NUnit Game.Tests.EditMode.B5402Tests, 10 przypadków. Unity UNVERIFIED.
+Następnie: dotnet run --project artifacts/codex-g78-b5402-s25/proba
