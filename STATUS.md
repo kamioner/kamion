@@ -8391,3 +8391,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/wo
 
 tile-podlaskie-072-121-s25 — Offline 81 węzłów 75 krawędzi 225 budynków
 Dalej: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd artifacts/tile-podlaskie-072-121-s25/audit.py
+
+tile-podlaskie-072-121-s25 — Przecięcia W i N oraz kontrola obu kierunków S61
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-072-121-s25
