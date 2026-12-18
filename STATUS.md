@@ -8381,3 +8381,6 @@ Dalej po odtworzeniu wejść: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-
 
 553. Prywatny staging 12/12 SHA OK, derived odłączone
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-058-111
+
+553. Offline-index 27 węzłów 26 krawędzi 84 budynki
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-058-111 --check-route
