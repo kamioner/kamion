@@ -8297,3 +8297,7 @@ ADR 0812. Audyt OSM zakończony, brak 11 wejść. Po przywróceniu prep5: pwsh s
 ## podlaskie-063-095 ADR 0838
 CheckOnly 1, brak cache prep5 i 8 rastrów. Junctiony bez zmian.
 Następny krok — Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+
+## podlaskie-063-095 ADR 0838
+WFS 4+4, odtworzono prywatny cache, SHA 12/12, staging 0.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-063-095 --offline-index
