@@ -8400,3 +8400,6 @@ Następny krok lidera: git diff main...codex-game-triage64-s25 -- docs/owner/BAC
 
 B-4204 codex-g66-b4204-s25 — model ApiaryStack, wysokości mm i przeciążenia kg, sumy Int64.
 Następnie po dodaniu B4204Tests — dotnet run --project artifacts/codex-g66-b4204-s25/proba
+
+B-4204 — 8 przypadków Game.Tests.EditMode.B4204Tests. Unity UNVERIFIED (D107).
+Następnie — Copy-Item game/Assets/_Project/Gameplay/ApiaryStack.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g66-b4204-s25/proba
