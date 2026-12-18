@@ -8559,3 +8559,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 ## B-5908 WIP
 Model GlazeHoistTrips i walidacja gotowe. Dalej testy granic i CargoFit.
 Następna komenda: git diff --check
+
+B-5908 WIP: 11 przypadków NUnit EditMode. Kopie w katalogu próby D107.
+Następna komenda po dodaniu próby: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g83-b5908-s25/proba -c Release
