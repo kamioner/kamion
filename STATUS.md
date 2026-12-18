@@ -8536,3 +8536,4 @@ B-5306 | NUnit, 8 przypadków. Dalej: dotnet run --project C:/Users/matma/Docume
 B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-5704 | Model i walidacja w mm. Dalej: Copy-Item game/Assets/_Project/Gameplay/LaneRailCuts.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g81-b5704-s25/proba
+B-5704 | 7 przypadków NUnit i kopie offline. Dalej: dotnet run --project artifacts/codex-g81-b5704-s25/proba -c Release
