@@ -1,0 +1,66 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM 261108, framing WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "p097120_south",
+      "pos_en": [
+        516,
+        -1000
+      ],
+      "eye_m": 1.6,
+      "pitch_deg": -2,
+      "heading_deg": 350,
+      "fov_deg": 65,
+      "note": "DK8 od Drygi"
+    },
+    {
+      "id": "p097120_cross",
+      "pos_en": [
+        403,
+        567
+      ],
+      "eye_m": 1.6,
+      "pitch_deg": -2,
+      "heading_deg": 270,
+      "fov_deg": 65,
+      "note": "Przecięcie z drogą lokalną, kontrola poziomów"
+    },
+    {
+      "id": "p097120_church",
+      "pos_en": [
+        120,
+        495
+      ],
+      "eye_m": 1.6,
+      "pitch_deg": -2,
+      "heading_deg": 292,
+      "fov_deg": 65,
+      "note": "Kościół i południowy przystanek"
+    },
+    {
+      "id": "p097120_village",
+      "pos_en": [
+        94,
+        604
+      ],
+      "eye_m": 1.6,
+      "pitch_deg": -2,
+      "heading_deg": 347,
+      "fov_deg": 65,
+      "note": "Wlot od wschodu i północny przystanek"
+    },
+    {
+      "id": "p097120_north",
+      "pos_en": [
+        490,
+        1000
+      ],
+      "eye_m": 1.6,
+      "pitch_deg": -2,
+      "heading_deg": 195,
+      "fov_deg": 65,
+      "note": "DK8 widok na południe"
+    }
+  ]
+}
