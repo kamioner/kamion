@@ -8431,3 +8431,5 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 ## B-4414 · codex-g68-b4414-s25
 Sprawdzono D102–107 i CargoFit. Brak BACKLOG-S63 i obu plików C# karty.
 Następny krok: dotnet new console --no-restore -o artifacts/codex-g68-b4414-s25/proba
+Dodano CeramicCredit z walidacją całej faktury i podziałem rabatu ordinal.
+Następny krok: dotnet build artifacts/codex-g68-b4414-s25/proba -p:NuGetAudit=false
