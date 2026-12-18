@@ -10,9 +10,9 @@ namespace Game.Tests.EditMode
         private const CargoFit.Feature Pallets = CargoFit.Feature.Pallets;
 
         [Test]
-        public void AggregatesBeforeRoundingAndAwardsLargestRemainder()
+        public void AggregatesBeforeRoundingAndAwardsTwoRemainders()
         {
-            var result = Split(Pallets, 7, new[]
+            var result = Split(Pallets, 9, new[]
             {
                 new Load("1", "A", 2, 2), new Load("2", "B", 1, 3),
                 new Load("3", "A", 1, 1), new Load("4", "C", 2, 1)
@@ -22,9 +22,9 @@ namespace Game.Tests.EditMode
             var s = result.Shares;
             Assert.AreEqual(3, s.Count);
             Assert.AreEqual(4L, s["A"]);
-            Assert.AreEqual(2L, s["B"]);
-            Assert.AreEqual(1L, s["C"]);
-            Assert.AreEqual(7L, s["A"] + s["B"] + s["C"]);
+            Assert.AreEqual(3L, s["B"]);
+            Assert.AreEqual(2L, s["C"]);
+            Assert.AreEqual(9L, s["A"] + s["B"] + s["C"]);
         }
 
         [Test]
@@ -107,4 +107,3 @@ namespace Game.Tests.EditMode
         }
     }
 }
-

@@ -8536,3 +8536,6 @@ Następnie: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifac
 
 B-5315 · 7 przypadków NUnit EditMode, przygotowano kopie do próby SDK.
 Następnie: Copy-Item game/Assets/_Project/Tests/EditMode/B5315Tests.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g77-b5315-s25/proba
+
+B-5315 · Próba dwóch pozostałych groszy, SDK 7/7, 52 asercje, 0 błędów i ostrzeżeń.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
