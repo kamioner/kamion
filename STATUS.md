@@ -8548,3 +8548,5 @@ B-6107 · Offline 22/22, 63 asercje, GIS 77/77. Unity UNVERIFIED do odbioru fali
 Dalej dla lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B6107Tests'
 B-6413 · Model EditionProof i walidacja. W bazie f743531c brak obu plików C# karty.
 Dalej: Get-Content game/Assets/_Project/Gameplay/EditionProof.cs
+B-6413 · Dodano 12 przypadków Game.Tests.EditMode.B6413Tests i metadane.
+Dalej: dotnet run --project artifacts/codex-g88-b6413-s25/proba
