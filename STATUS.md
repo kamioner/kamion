@@ -8463,3 +8463,4 @@ dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g71-b4712-s25
 B-4712: offline 9/9, 27 asercji, GIS 77/77. artifacts/codex-g71-b4712-s25/WYNIKI.md. Unity UNVERIFIED.
 Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern "Game.Tests.EditMode.B4712Tests"
  tile-podlaskie-063-107-s25 WIP 1. Karta 328 obecna, prep5 CheckOnly exit 1, brak cache. derived nadal junction. Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+tile-podlaskie-063-107-s25 WIP 2. PBF zgodny, S i W 0 m, brak 11 plików GUGiK. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
