@@ -8421,3 +8421,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4113 · HoneyBreakage, 3 typy danych, deduplikacja pozycji w kartonie i bramka CargoFit.
 Następny krok · git status --short -- game/Assets/_Project/Tests/EditMode/B4113Tests.cs
+
+B-4113 · NUnit Game.Tests.EditMode.B4113Tests, 21 przypadków.
+Następny krok · dotnet new console -o artifacts/codex-g65-b4113-s25/proba --no-restore
