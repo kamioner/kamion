@@ -8421,3 +8421,5 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4107 · HoneyJarPlan dla jednego formatu, bramka Pallets, cztery równoczesne limity.
 Następny krok · Get-Content game/Assets/_Project/Gameplay/HoneyJarPlan.cs
+B-4107 · 26 przypadków NUnit do odbioru D107.
+Następny krok · dotnet run --project "C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g65-b4107-s25/proba"
