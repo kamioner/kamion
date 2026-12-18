@@ -8351,3 +8351,4 @@ Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\ar
  tile-podlaskie-095-161-s25 — coverage 526 obecne, CheckOnly rc 1, brak cache prep5. OSM SHA zgodne. Następnie: Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-095-161.json
 tile-podlaskie-095-161-s25 — 15/15 SHA źródeł prywatnych zgodne po wznowieniu. Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' artifacts/tile-podlaskie-095-161-s25/asc.py
 tile-podlaskie-095-161-s25 — CheckOnly i DetachDerived rc 0 na ścieżce Git E:. Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-095-161 --offline-index
+tile-podlaskie-095-161-s25 — build_region rc 0, 127 węzłów, 126 krawędzi, 102 budynki, derived lokalny. Następnie: Get-Content Data/Regions/podlaskie-095-161/roads.graph.json
