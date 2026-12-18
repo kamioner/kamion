@@ -8533,3 +8533,6 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 
 B-5311 | LoomRolls.Inspect sumuje rozłączne przerwy, wymaga ciągłego odcinka. CargoFit przed walidacją.
 Następnie: Get-Content game/Assets/_Project/Gameplay/LoomRolls.cs # przygotuj B5311Tests
+
+B-5311 | 8 przypadków NUnit EditMode, kopie źródeł do D107.
+Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g77-b5311-s25\proba
