@@ -8368,3 +8368,5 @@ build_region OK 57/57, 113 budynków, Z 145.13, trzy punkty QA. derived lokalny.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-069-121 --check-route (slot heavy)
 Świat i eksport OK 1047 punktów. Przeszkody 0, bez nawierzchni 2. Testy 75 OK 2 pominięte.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-069-121
+ADR 0920. DK58 maxaxleload=8, próbki poza polem W/E, 2 ostrzeżenia lokalne. Win64 oczekuje.
+Dalej po dostarczeniu grafu 528: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-069-121,podlaskie-070-121 --json artifacts/tile-podlaskie-069-121-s25/east.json --md artifacts/tile-podlaskie-069-121-s25/east.md
