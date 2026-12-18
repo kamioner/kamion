@@ -8434,3 +8434,6 @@ B-4412 · Dodano 8 przypadków Game.Tests.B4412Tests.
 Następny krok · dotnet run --project artifacts/codex-g68-b4412-s25/proba
 B-4412 · Offline 8/8, 62 asercje, GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107.
 Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g68-b4412-s25/WYNIKI.md
+
+ADR 0945 · ponowny CheckOnly exit 1, brak cache prep5, 11 braków w raw, derived nadal współdzielony. Rejestr 559 obecny.
+Następny krok · Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-102-153.json
