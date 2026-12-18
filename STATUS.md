@@ -8309,3 +8309,7 @@ Następny krok — Get-Content Data/Regions/podlaskie-063-095/roads.graph.json
 ## podlaskie-063-095 ADR 0838
 Trasa S61 N-S, kamery szwów i punkty QA.
 Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-063-095-s25
+
+## podlaskie-063-095 ADR 0838
+Świat i eksport 0, 2062 m, testy 75 OK i 2 pominięte.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-063-095 --out artifacts/tile-podlaskie-063-095-s25/route_obstacles.json
