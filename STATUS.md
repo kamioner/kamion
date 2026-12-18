@@ -8512,3 +8512,6 @@ Dalej: dotnet new console --no-restore -o artifacts/codex-g75-b5111-s25/check
 
 B-5111 · 16 przypadków NUnit EditMode, kopia źródeł do kontroli offline.
 Dalej po zapisaniu Program.cs: dotnet run --project artifacts/codex-g75-b5111-s25/check -c Release
+
+B-5111 · .NET 409123/409123, budżety 77/77, GUID unikalne. artifacts/codex-g75-b5111-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej (lider po integracji fali i zajęciu slotu D107): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
