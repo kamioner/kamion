@@ -1,0 +1,30 @@
+  Trwa określanie projektów do przywrócenia...
+  Przywrócono element C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g89-b6504-s25\artifacts\codex-g89-b6504-s25\proba\Proba.csproj (w 290 ms).
+  Proba -> C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g89-b6504-s25\artifacts\codex-g89-b6504-s25\proba\bin\Debug\net10.0\Proba.dll
+Przebieg testu dla: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g89-b6504-s25\artifacts\codex-g89-b6504-s25\proba\bin\Debug\net10.0\Proba.dll (.NETCoreApp,Version=v10.0)
+Łączna liczba plików testowych dopasowanych do określonego wzorca: 1.
+NUnit Adapter 4.6.0.0: Test execution started
+Running all tests in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g89-b6504-s25\artifacts\codex-g89-b6504-s25\proba\bin\Debug\net10.0\Proba.dll
+   NUnit3TestExecutor discovered 16 of 16 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Powodzenie CalculatesDelivery(50,5,32,10,23L,3L,3) [21 ms]
+  Powodzenie CalculatesDelivery(50,5,35,10,20L,2L,10) [1 ms]
+  Powodzenie CalculatesDelivery(50,5,55,10,0L,0L,0) [< 1 ms]
+  Powodzenie CalculatesDelivery(50,5,60,10,0L,0L,0) [< 1 ms]
+  Powodzenie CalculatesDelivery(0,1,0,10,1L,1L,1) [< 1 ms]
+  Powodzenie CalculatesDelivery(int.MaxValue,int.MaxValue,0,1,4294967294L,4294967294L,1) [< 1 ms]
+  Powodzenie RejectsInvalidCounts(-1,0,0,1,"reservations") [8 ms]
+  Powodzenie RejectsInvalidCounts(0,-1,0,1,"reserve") [< 1 ms]
+  Powodzenie RejectsInvalidCounts(0,0,-1,1,"usableLocalSeats") [< 1 ms]
+NUnit Adapter 4.6.0.0: Test execution complete
+  Powodzenie RejectsInvalidCounts(0,0,0,0,"stackCapacity") [< 1 ms]
+  Powodzenie RejectsInvalidCounts(0,0,0,-1,"stackCapacity") [< 1 ms]
+  Powodzenie RepeatsPlanAfterDifferentRequest [2 ms]
+  Powodzenie WithholdsPlan(null,Unknown) [< 1 ms]
+  Powodzenie WithholdsPlan(8,Unknown) [< 1 ms]
+  Powodzenie WithholdsPlan(None,Incompatible) [< 1 ms]
+  Powodzenie WithholdsPlan(Refrigeration,Incompatible) [< 1 ms]
+
+Przebieg testu zakończony powodzeniem.
+Łączna liczba testów: 16
+     Zakończone pomyślnie: 16
+ Łączny czas: 1,9712 Sekundy
