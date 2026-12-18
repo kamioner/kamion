@@ -8485,3 +8485,4 @@ tile-podlaskie-090-150-s25 — 2/2 osi N zgodne z kartą 86, obie trasy geometry
 tile-podlaskie-093-157-s25 — coverage 520 potwierdzone, CheckOnly prep5 i lokalny exit 1, brak cache. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 tile-podlaskie-093-157-s25 — 77 passed 105,23 s. Dalej: Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-093-157.json
 tile-podlaskie-093-157-s25 — prywatny staging 12/12 SHA exit 0. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-093-157 --offline-index
+tile-podlaskie-093-157-s25 — build_region 78,59 s, 89/82/100. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-093-157-s25
