@@ -8295,3 +8295,4 @@ Testy GIS 77/77. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cl
 ADR 0812. Audyt OSM zakończony, brak 11 wejść. Po przywróceniu prep5: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-083 -CacheRoot 'C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
 453 ADR 0839. CheckOnly exit 1, brak cache prep5. OSM SHA OK. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-090-136 -CacheRoot artifacts/tile-podlaskie-090-136-s25/cache -CheckOnly
 453 prywatny staging 12 SHA OK, oba exit 0. Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-090-136 --offline-index
+453 Graf i teren offline. Dalej: Get-Content Data/Regions/podlaskie-090-136/roads.graph.json
