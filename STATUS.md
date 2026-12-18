@@ -8497,3 +8497,5 @@ Dalej: Get-Content Data/Regions/podlaskie-088-145/roads.graph.json
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-088-145 --context --refresh-restrictions
 349 | Generacja świata i eksport S61
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-088-145
+349 | QA W–N 479,95 m bez kolizji, pytest 75 pass 2 skip
+Dalej: Get-Content Data/Regions/podlaskie-088-145/generated/road_consistency_qa.json
