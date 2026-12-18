@@ -8518,3 +8518,6 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 
 tile-podlaskie-106-073-s25 — coverage 291 i ADR 0677 obecne. CheckOnly exit 1, brak cache prep5. Junctiony pozostawione bez zapisu.
 Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+
+tile-podlaskie-106-073-s25 — Prywatny staging z URL manifestów, CheckOnly i DetachDerived OK, SHA 8/8
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-106-073
