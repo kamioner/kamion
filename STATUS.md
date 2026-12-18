@@ -8447,3 +8447,6 @@ Następny krok: Get-Content artifacts/codex-g70-b4601-s25/WYNIKI.md
 
 B-4709 | Model KayakShuttle z oceną każdego objazdu i wyborem po zysku netto. D102 bez zmian.
 Następnie: Get-Content game/Assets/_Project/Gameplay/KayakShuttle.cs (przygotowanie prób granicznych NUnit).
+
+B-4709 | Dodano 6 przypadków NUnit w Game.Tests.EditMode.B4709Tests.
+Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g71-b4709-s25/proba
