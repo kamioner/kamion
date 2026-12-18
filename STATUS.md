@@ -8501,3 +8501,5 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd t
 Dalej: Get-Content Data/Regions/podlaskie-088-145/generated/road_consistency_qa.json
 349 | 77/77, N–W bez kolizji, 3 próbki bez nawierzchni do lokalizacji
 Dalej: Get-Content artifacts/tile-podlaskie-088-145-s25/reverseQA.json
+349 | ADR 0735 szwy, kontrole bram i odbiór GIS
+Dalej: Get-Content artifacts/tile-podlaskie-088-145-s25/plots.log
