@@ -8498,3 +8498,7 @@ Dalej po przywróceniu: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-08
 ## tile-podlaskie-099-144-s25 — ponowna kontrola
 Karta 366 w coverage.csv. CheckOnly exit 1, nie ma cache prep5. derived wspólny, generated brak.
 Dalej: Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-099-144.json
+
+## tile-podlaskie-099-144-s25 — staging
+Prywatna kopia 15/15 SHA zgodnych, CheckOnly i DetachDerived exit 0 z fizycznej ścieżki Git. Lokalny derived, brak generated.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-099-144 --offline-index
