@@ -8389,3 +8389,6 @@ Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 
 ## tile-podlaskie-106-153-s25 • WFS i 12 SHA zgodnych, staging prywatny exit 0
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-106-153 --offline-index
+
+## tile-podlaskie-106-153-s25 • Offline 61 węzłów 56 krawędzi 112 budynków Z 142.51
+Dalej: Get-Content Data/Regions/podlaskie-106-153/roads.graph.json
