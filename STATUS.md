@@ -8535,3 +8535,5 @@ B-5505 | Model GlassArtPayload, margines auta i przekroczenia palet w gramach.
 Następnie: Get-Content game/Assets/_Project/Gameplay/GlassArtPayload.cs
 B-5505 | Dodano 7 przypadków NUnit EditMode.
 Następnie: dotnet run --project artifacts/codex-g79-b5505-s25/proba
+B-5505 | .NET 7/7, 70 asercji, GIS 77/77. Raport artifacts/codex-g79-b5505-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
