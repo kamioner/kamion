@@ -8518,3 +8518,6 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 
 B-5215 · Model ChessReturns, cztery listy, bramka CargoFit i walidacja definicji. Baza 3108ea6.
 Dalej: New-Item -ItemType File game/Assets/_Project/Tests/EditMode/B5215Tests.cs
+
+B-5215 · 7 przypadków NUnit EditMode, w tym podmiana i powtórzenie.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/ChessReturns.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B5215Tests.cs artifacts/codex-g76-b5215-s25/proba
