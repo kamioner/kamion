@@ -8552,3 +8552,5 @@ Przeczytano zasady, D102–107 i S77. Baza b595fb68 bez modelu i testów. SDK 10
 Następnie: git diff --check -- game/Assets/_Project/Gameplay/SeedlingDoorOrder.cs
 Model waliduje całość po CargoFit i pomija rozładowany prefiks. Błędy danych zgłasza ArgumentException.
 Następnie: dotnet build artifacts/codex-g82-b5807-s25/proba
+NUnit Game.Tests.EditMode.B5807Tests: 9 przypadków przygotowanych do odbioru.
+Następnie: dotnet run --project artifacts/codex-g82-b5807-s25/proba
