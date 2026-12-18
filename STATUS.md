@@ -8456,3 +8456,5 @@ Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 
 B-4811 — model CandleGlass, próg na karton i filtr CargoFit. Następny krok
 Get-Content game/Assets/_Project/Gameplay/CandleGlass.cs
+B-4811 — 14 przypadków NUnit. Następny krok
+dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g72-b4811-s25/proba
