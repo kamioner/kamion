@@ -8559,3 +8559,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 ## tile-podlaskie-107-155-r2-s25 — audyt prep6
 10/10 SHA zgodnych. BLOCKED karta 516, NMT i orto 3/4, derived współdzielony.
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-107-155 -CacheRoot 'F:\kamion-archiwum\cache-prep\podlaskie-107-155' -CheckOnly
+CheckOnly odmowa. PRG 2009 w bbox ok. 1 281 802 m². OSM r1 zgodny SHA, DK16 na S hgv=no.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
