@@ -8409,3 +8409,6 @@ Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artif
 
 B-4214 codex-g66-b4214-s25 · Model rozlicza otwarte wydania po numerze i minucie, sortuje pasieki ordinal.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/ApiaryDeposit.cs
+
+B-4214 · Dodano Game.Tests.B4214Tests, 15 przypadków EditMode. D107 bez Unity.
+Następny krok: dotnet new console -o artifacts/codex-g66-b4214-s25/proba --no-restore
