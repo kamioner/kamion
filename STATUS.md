@@ -8424,3 +8424,6 @@ Następny krok · Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Asset
 
 B-4305 · 8 przypadków NUnit w Game.Tests.B4305Tests. Kopie modelu i CargoFit w proba.
 Następny krok · dotnet new console --no-restore -o artifacts/codex-g67-b4305-s25/proba
+
+B-4305 · .NET 8/8 przypadków, 74/74 asercje, GIS 77/77. Unity UNVERIFIED do XML fali (Game.Tests.B4305Tests).
+Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g67-b4305-s25/WYNIKI.md
