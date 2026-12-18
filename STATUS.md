@@ -8347,3 +8347,4 @@ B-3701 · .NET 39/39, 5 ostrzeżeń CS8625, GIS 77/77. Raport artifacts/codex-g6
 Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern "Game.Tests.B3701Tests"
 ### tile-podlaskie-085-143-s25 — karta 494, ADR 0880, brak cache prep5 (CheckOnly 1). Odtworzenie z manifestów. Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-085-143 -CacheRoot ./artifacts/tile-podlaskie-085-143-s25/recovery -CheckOnly
 12 SHA zgodnych, staging prywatny po ścieżce Git D:. Dalej: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-085-143
+Ingest rc=1, accepted offline index. Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-085-143 --offline-index
