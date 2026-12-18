@@ -8437,3 +8437,5 @@ Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/arti
 
 Karta 513, ADR 0899 wg blocked261-573.csv. Brak akceptacji PRG/NMT, staging zatrzymany. Wspólne junctiony bez zapisu.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -c "import rasterio,osmium"
+DK16 2097,631 m, hgv=no w obu kierunkach. Szew S zgodny XY z ADR 0895. Dowód osm.log.
+Dalej: Get-FileHash stage/*.asc
