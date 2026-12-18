@@ -1,0 +1,50 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0832, WORKING_VALUE 40 m przed wlotem, 1.5 m w prawo, oko 2.5 m, FOV 60",
+  "cameras": [
+    {
+      "id": "dk66_n3574765818_0",
+      "pos_en": [
+        -510.584,
+        -196.905
+      ],
+      "heading_deg": 151.44,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "note": "DK66, dojazd do n3574765818"
+    },
+    {
+      "id": "dk66_n3574765818_1",
+      "pos_en": [
+        -470.861,
+        -266.341
+      ],
+      "heading_deg": 331.77,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "note": "DK66, dojazd do n3574765818"
+    },
+    {
+      "id": "dk66_n1935825240_2",
+      "pos_en": [
+        -268.482,
+        -649.768
+      ],
+      "heading_deg": 151.85,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "note": "DK66, dojazd do n1935825240"
+    },
+    {
+      "id": "dk66_n1935825240_3",
+      "pos_en": [
+        -228.01,
+        -718.841
+      ],
+      "heading_deg": 331.71,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "note": "DK66, dojazd do n1935825240"
+    }
+  ]
+}

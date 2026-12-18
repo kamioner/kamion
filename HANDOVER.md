@@ -529,6 +529,27 @@ aw\derived\<kafel> /MIR` dla każdego przebudowanego kafla; przed reimportem spr
 - 22.11 01:2x (s24) :17 — 4 agentów wznowionych po limicie pracuje.
 - 22.11 :xx (s24) **Scalony monuments-s24 (ADR 0325)**: figura Zygmunta Augusta (2380 tris, kryza/korona/łańcuchy/płaszcz bez rąk — jak rzeźba; twarz toporna, w cieniu ciemna), bruk Placu Czarnieckiego: granit w romby z czerwonymi pasami (krata 2,255 m / 53,75° z ortofoto), tekstury +16,6 MB High; EditMode 1412/0. Kafle NIE synchronizowane (fala 6 przebudowuje bez tego kodu → knyszyn/tykocin do przebudowy po fali). Do usunięcia ręcznie: C:\artifacts\monuments-s24 (rendery Blendera poza repo, blokada zabezpieczeń). Pozostali: regen-wave-6, road-surface, banks-verges.
 - 22.11 :17 (s24) — 3 agentów w toku (fala 6/build #4, road-surface, banks-verges).
+- **18.12 14:39 (auto-merge)** scalono 1, pominięto 0 (konflikty).
+- **18.12 14:14 (auto-merge)** scalono 10, pominięto 0 (konflikty).
+- **18.12 13:46 (auto-merge)** scalono 9, pominięto 0 (konflikty).
+- **18.12 13:20 (auto-merge)** scalono 2, pominięto 0 (konflikty).
+- **18.12 12:44 (auto-merge)** scalono 29, pominięto 0 (konflikty).
+- **18.12 12:09 (auto-merge)** scalono 22, pominięto 0 (konflikty).
+- **18.12 11:36 (auto-merge)** scalono 17, pominięto 0 (konflikty).
+- **18.12 11:09 (auto-merge)** scalono 23, pominięto 0 (konflikty).
+- **18.12 10:06 (auto-merge)** scalono 64, pominięto 0 (konflikty).
+- **18.12 07:05 (auto-merge)** scalono 57, pominięto 0 (konflikty).
+- **18.12 05:33 (auto-merge)** scalono 22, pominięto 0 (konflikty).
+- **18.12 05:09 (auto-merge)** scalono 3, pominięto 0 (konflikty).
+- **18.12 04:45 (auto-merge)** scalono 5, pominięto 0 (konflikty).
+- **18.12 04:23 (auto-merge)** scalono 8, pominięto 0 (konflikty).
+- **18.12 04:01 (auto-merge)** scalono 6, pominięto 0 (konflikty).
+- **18.12 03:40 (auto-merge)** scalono 6, pominięto 0 (konflikty).
+- **18.12 03:17 (auto-merge)** scalono 5, pominięto 0 (konflikty).
+- **18.12 02:55 (auto-merge)** scalono 5, pominięto 0 (konflikty).
+- **18.12 02:33 (auto-merge)** scalono 8, pominięto 0 (konflikty).
+- **18.12 02:11 (auto-merge)** scalono 4, pominięto 0 (konflikty).
+- **18.12 01:49 (auto-merge)** scalono 6, pominięto 0 (konflikty).
 - **18.12 01:24 (auto-merge)** scalono 3, pominięto 0 (konflikty).
 - **18.12 01:02 (auto-merge)** scalono 11, pominięto 0 (konflikty).
 - **18.12 00:38 (auto-merge)** scalono 12, pominięto 0 (konflikty).
