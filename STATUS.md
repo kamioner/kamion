@@ -8422,3 +8422,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 ## tile-podlaskie-093-157-s25 — kontrola wejść
 Karta 520, baza 182c8836bd obecna. CheckOnly exit 1, brak cache prep5. OSM 261108 SHA zgodne. Bez odpinania junctionów.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+podlaskie-093-157 — 77 testów budżetowych zaliczonych (81,35 s), exit 0. Log artifacts/tile-podlaskie-093-157-s25/tests.log.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/tile-podlaskie-093-157-s25/osm.py
