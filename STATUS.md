@@ -8503,3 +8503,6 @@ Następnie → & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cm
 
 podlaskie-112-115 · Region 61 węzłów, 72 krawędzie, 110 budynków, Z 175.27 m
 Następnie → pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-112-115-s25
+
+podlaskie-112-115 · Kontrola trasy W–E zakończona
+Następnie → & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-112-115 --context --refresh-restrictions
