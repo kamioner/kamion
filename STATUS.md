@@ -8421,3 +8421,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4309 · Model StageFreightScan, decyzje w kolejności skanów, braki ordinal. Przed zmianą brak modelu i testów.
 Następny krok · Get-Content game/Assets/_Project/Gameplay/StageFreightScan.cs
+
+B-4309 · Game.Tests.B4309Tests, 11 przypadków EditMode. Unity UNVERIFIED (D107).
+Następny krok · New-Item -ItemType Directory 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g67-b4309-s25/proba'
