@@ -8435,3 +8435,5 @@ Dodano CeramicCredit z walidacją całej faktury i podziałem rabatu ordinal.
 Następny krok: dotnet build artifacts/codex-g68-b4414-s25/proba -p:NuGetAudit=false
 Dodano 7 przypadków Game.Tests.EditMode.B4414Tests. Model i CargoFit skompilowane offline.
 Następny krok: dotnet run --project artifacts/codex-g68-b4414-s25/proba --no-restore
+Offline PASS 4861 asercji, GIS 77/77. Raport artifacts/codex-g68-b4414-s25/WYNIKI.md. Unity UNVERIFIED (D107).
+Następny krok lidera przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode
