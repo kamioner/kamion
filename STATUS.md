@@ -8437,3 +8437,5 @@ Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/arti
 
 373 · Ponowny CheckOnly exit 1, brak cache prep5, derived junction. Bez stagingu. recheck.log w artifacts/tile-podlaskie-103-147-s25.
 Następny krok · & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-103-147-s25/seams373.py'
+373 · OSM 146/147/148 zgodne na S i N, 0 m. Ograniczenia w obu kierunkach. ADR 0759 uzupełniony.
+Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
