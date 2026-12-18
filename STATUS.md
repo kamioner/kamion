@@ -8401,3 +8401,5 @@ B-4208 · Model przelewania, dwie grupy zbiorników, masy long w gramach.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/ApiaryDecant.cs
 B-4208 · 6 przypadków NUnit EditMode. Unity UNVERIFIED (D107).
 Następny krok: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g66-b4208-s25\proba
+B-4208 · .NET 44/44, GIS 77/77, raport WYNIKI.md. Lider sprawdza 6 przypadków w XML EditMode (D107).
+Następny krok: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g66-b4208-s25\WYNIKI.md'
