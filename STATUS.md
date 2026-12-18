@@ -8518,3 +8518,6 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 
 G78 · Zarezerwowano B-5401–5415 i opisano 15 modeli S73. D107 offline.
 Następny krok: Get-Content docs/owner/BACKLOG-S73.md
+
+G78 · 15 kart i 15 wpisów kolejki potwierdzonych, 60 unikalnych ścieżek. D107 czeka na implementacje.
+Następny krok: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage78-s25/WYNIKI.md'

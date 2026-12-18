@@ -63,4 +63,3 @@ Dla jednego typu pustych skrzyń policz maksymalną liczbę w stosie z wysokośc
 ## B-5415 · Rozliczenie skrzyń · PipeHireLedger
 
 Dla każdej wypożyczonej skrzyni licz rozpoczęte okresy po terminie do zwrotu lub chwili raportu. Stosuj stawkę i pułap z umowy osobno na sztukę. Pokaż sumę w groszach bez księgowania. Sprawdź termin, minutę po nim i zwrot po chwili raportu.
-
