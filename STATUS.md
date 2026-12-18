@@ -8430,3 +8430,4 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 WIP produkty22 S25. Plan rmwt sprawdzony dla 11 scalonych z exit=0. Dalej uv run --no-project python artifacts/codex-podlasie-produkty22-s25/batch.py
 WIP produkty22. SHA, nagłówki i junctiony 11 paczek OK. Dalej pwsh artifacts/codex-podlasie-produkty22-s25/clean.ps1
 WIP produkty22. Usunięto 8 worktree. Kolejne 9 zakwalifikowanych. Dalej uv run --no-project python artifacts/codex-podlasie-produkty22-s25/second.py
+WIP produkty22. Zweryfikowano drugą partię i plan rmwt. Dalej pwsh artifacts/codex-podlasie-produkty22-s25/resume.ps1
