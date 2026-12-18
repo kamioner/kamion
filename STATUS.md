@@ -8412,3 +8412,6 @@ Następny krok: git diff --no-index -- /dev/null game/Assets/_Project/Tests/Edit
 
 B-4004 | 7 przypadków Game.Tests.EditMode.B4004Tests, bez uruchamiania Unity.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/NewsprintQuota.cs artifacts/codex-g64-b4004-s25/proba/
+
+B-4004 | .NET 75 848 asercji OK, budżety 77 PASS. Raport artifacts/codex-g64-b4004-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera po zbiorczym odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern "Game.Tests.EditMode.B4004Tests\."
