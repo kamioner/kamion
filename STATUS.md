@@ -8424,3 +8424,6 @@ Następny krok · dotnet build 'C:\Users\matma\Documents\Claude\kamion\artifacts
 
 B-4307 · Game.Tests.B4307Tests, 20 przypadków NUnit. Unity UNVERIFIED.
 Następny krok · dotnet run --project 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g67-b4307-s25\proba/proba.csproj' --no-restore
+
+B-4307 · Offline 30/30, GIS 77/77. Unity UNVERIFIED, lider sprawdza 20 przypadków Game.Tests.B4307Tests w XML.
+Następny krok · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g67-b4307-s25/WYNIKI.md'
