@@ -8500,3 +8500,6 @@ Fala 74 · 15 zleceń w kolejce, raport i manifest w artifacts/codex-game-triage
 
 B-5001 · Model RinkDeck, dwie orientacje, CargoFit i kontrola zakresu mm².
 Dalej: Get-Content game/Assets/_Project/Gameplay/RinkDeck.cs (przygotowanie prób NUnit).
+
+B-5001 · Game.Tests.EditMode.B5001Tests 17/17 offline, 64 asercje. Unity UNVERIFIED.
+Dalej: git ls-files "*test_budget_0221.py" "*test_typology_0238.py" "*test_world_v31.py" "*test_hero_bridge.py"
