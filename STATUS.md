@@ -8533,3 +8533,5 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 
 B-5508 | Model GlassArtCrew, scalanie zmian i wybór pary. Następnie testy offline po dodaniu przypadków.
 dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g79-b5508-s25\proba -c Release
+B-5508 | Dodano 11 przypadków NUnit EditMode. Następnie wykonanie odpowiedników offline.
+dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g79-b5508-s25\proba -c Release
