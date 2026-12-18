@@ -8479,3 +8479,7 @@ tile-podlaskie-097-072-s25 — zgodne XY DK19 na E i S, brama na 210042889. Po p
 ## Krynki 0527 • 2026-12-18 • 215d071ef3
 git merge main bez zmian. CheckOnly odrzuca kartę 142 przed sprawdzeniem SHA. Brak zgody w coverage.csv, derived nadal wspólny. Następnie uruchomić
 `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+### ADR 0527 • wynik kontroli
+77/77 GIS w 120,79 s. 34 przecięcia w seams-215d.csv. Blokada PRG utrzymana, odbiór świata i playera oczekuje. Po decyzji lidera i dostarczeniu prywatnych danych wykonać
+`pwsh scripts/stage-podlasie.ps1 -Region podlaskie-120-107 -CheckOnly -CacheRoot $CacheRoot`
