@@ -8552,3 +8552,6 @@ Następnie: Copy-Item game/Assets/_Project/Gameplay/BookReturns.cs,game/Assets/_
 
 B-6414: 14 przypadków NUnit przygotowanych do odbioru. Kopie w proba.
 Następnie: dotnet new console -o artifacts/codex-g88-b6414-s25/proba --no-restore
+
+B-6414: .NET 35/35, GIS 77/77. Raport artifacts/codex-g88-b6414-s25/WYNIKI.md. Unity UNVERIFIED (D107).
+Lider po odbiorze fali: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B6414Tests'
