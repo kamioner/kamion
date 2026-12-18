@@ -8369,3 +8369,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/
 
 509. Eksport trasy rdzenia
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-107-153 --out artifacts/tile-podlaskie-107-153-s25/route_obstacles.json
+
+509. QA kolizje 0, testy 75 OK 2 pominięte
+Dalej: Get-Content Data/Regions/podlaskie-107-153/generated/road_consistency_qa.json
