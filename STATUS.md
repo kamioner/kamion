@@ -8540,3 +8540,6 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6412 — BookshopRun porównuje oba kursy, sprawdza CargoFit, okna i przepełnienia.
 Następnie: Get-Content game/Assets/_Project/Gameplay/BookshopRun.cs
+
+B-6412 — 7 przypadków NUnit do odbioru D107.
+Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g88-b6412-s25/proba
