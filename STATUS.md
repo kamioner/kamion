@@ -8475,3 +8475,4 @@ ADR 0482 wznowienie 18.12. Prywatne wejścia 12/12 SHA, odłączono junctions. D
 0482 GIS 420/489, 2759 budynków, W–S 14, S–W 16. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-102-078-s25
 0482 world18 przerwany na viaduct_steel.png. Uzupełniono art-source w stagingu. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-102-078-s25
 0482 world19 OK, slot zwolniony, eksport 626 punktów. Dalej: wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-101-078,podlaskie-102-078
+0482 QA GIS W/S 0 FAIL, testy 75 passed, 2 skipped. Lider po integracji i uzgodnieniu Win64: pwsh scripts/unity-slot.ps1 -Status -Pool heavy -Owner tile-podlaskie-102-078-s25
