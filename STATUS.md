@@ -8564,3 +8564,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 373 r2 — Ingest rc=1, accepted offline index, PBF lokalny
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-103-147 --offline-index
+
+373 r2 — Region offline OK, 44 budynki, 3 krawędzie
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-147-s25
