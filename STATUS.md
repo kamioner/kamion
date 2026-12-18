@@ -8487,3 +8487,4 @@ tile-podlaskie-088-147-s25 — WFS 8/8, prywatny cache z manifestów, CheckOnly 
 tile-podlaskie-088-147-s25 — build_region 88,94 s, 39 budynków, Z 170,66. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-088-147 --check-route
 tile-podlaskie-088-147-s25 — 4/4 check-route OK, eksport S61 S-E. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-088-147-s25
 tile-podlaskie-088-147-s25 — świat i eksport 420 pkt, Nav w dowodach. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-088-147
+tile-podlaskie-088-147-s25 — GIS 0 kolizji, 4 próbki bez nawierzchni, 75 OK 2 skip. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -rs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
