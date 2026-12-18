@@ -8540,3 +8540,6 @@ Dalej: dotnet new console -o artifacts/codex-g84-b6011-s25/proba --no-restore
 
 B-6011: 17 przypadków NUnit EditMode, także granice int i brak operacji.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/BilliardRoomClearance.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B6011Tests.cs artifacts/codex-g84-b6011-s25/proba
+
+B-6011: offline 17/17, 58 asercji, GIS 77/77. Raport artifacts/codex-g84-b6011-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej (lider przy odbiorze fali): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
