@@ -8490,3 +8490,4 @@ tile-podlaskie-093-158-s25 Raport WYNIKI.md, blokada prep5. Po przywróceniu cac
 tile-podlaskie-093-158-s25 Wznowienie, merge main. Dalej pwsh scripts/stage-podlasie.ps1 -Region podlaskie-093-158 -CacheRoot C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache -CheckOnly
 tile-podlaskie-093-158-s25 SHA 16/16, prywatny staging OK. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-093-158 --offline-index
 tile-podlaskie-093-158-s25 Graf 106/109, 123 budynki, Z 207,22. Dalej Get-Content Data/Regions/podlaskie-093-158/roads.graph.json
+tile-podlaskie-093-158-s25 DW662 S-E check-route OK, 4 punkty QA. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-093-158-s25
