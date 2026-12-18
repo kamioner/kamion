@@ -8486,3 +8486,4 @@ tile-podlaskie-093-157-s25 — coverage 520 potwierdzone, CheckOnly prep5 i loka
 tile-podlaskie-093-157-s25 — 77 passed 105,23 s. Dalej: Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-093-157.json
 tile-podlaskie-093-157-s25 — prywatny staging 12/12 SHA exit 0. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-093-157 --offline-index
 tile-podlaskie-093-157-s25 — build_region 78,59 s, 89/82/100. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-093-157-s25
+tile-podlaskie-093-157-s25 — obie jezdnie check-route exit 0. Dalej po zajęciu slotu: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-093-157 --context --refresh-restrictions
