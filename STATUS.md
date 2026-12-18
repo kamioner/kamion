@@ -8409,3 +8409,6 @@ Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artif
 
 B-4006: model i kontrola CargoFit, walidacja całej listy, masa w gramach.
 Dalej: Get-Content game/Assets/_Project/Gameplay/NewsprintPalletMass.cs (przygotowanie B4006Tests).
+
+B-4006: 8 przypadków NUnit EditMode, Unity UNVERIFIED (D107).
+Dalej: Copy-Item game/Assets/_Project/Gameplay/NewsprintPalletMass.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g64-b4006-s25/proba
