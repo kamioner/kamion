@@ -8297,3 +8297,4 @@ ADR 0812. Audyt OSM zakończony, brak 11 wejść. Po przywróceniu prep5: pwsh s
 ### tile-podlaskie-063-094-s25 — ADR 0840
 Karta 454 w coverage.csv. Cache prep5 niedostępny (exit 1). WFS potwierdza 8 arkuszy, odtwarzanie prywatnych wejść wg SHA.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-063-094 -CacheRoot artifacts/tile-podlaskie-063-094-s25/cache -CheckOnly
+Karta 454: staging 12/12 zgodne SHA na fizycznej ścieżce E, izolacja OK. Pytest 77/77. Następnie: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-063-094 --offline-index
