@@ -8542,3 +8542,5 @@ B-6410 | Przeczytano zasady, D102–107 i S83. CargoFit zwraca trzy werdykty. SD
 Następny krok po napisaniu modelu: git diff --cached --check
 B-6410 | Model w jednym przebiegu, tara łączna Int64, ostatni karton po napełnieniu poprzednich.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/{CargoFit,BookCartons}.cs artifacts/codex-g88-b6410-s25/proba/
+B-6410 | 8 przypadków NUnit gotowych do odbioru D107.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/BookCartons.cs artifacts/codex-g88-b6410-s25/proba/
