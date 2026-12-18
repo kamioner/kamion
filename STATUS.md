@@ -8559,3 +8559,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 092-156 r2 | ADR 0904, karta 518 nadal blocked, brak zatwierdzenia coverage. Derived to współdzielony junction. Bez stagingu. Dalej: Get-ChildItem F:\kamion-archiwum\cache-prep\podlaskie-092-156 -File -Recurse | Get-FileHash
 
 092-156 r2 | SHA cache 13/13, PRG 2012 obejmuje bufor. NMT 15 → 1 (760878,709889). Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+092-156 r2 | GIS 77/77. BLOCKED ADR 0904. Raport artifacts/tile-podlaskie-092-156-r2-s25/WYNIKI.md. Po przypięciu pomiaru przez lidera sprawdzić decyzję: Select-String -Path Data/Plans/podlasie-s25/blocked*.csv,Data/Plans/podlasie-s25/coverage.csv -Pattern podlaskie-092-156
