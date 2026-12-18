@@ -8564,3 +8564,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6506 · Model jednego stosu, dwa niezależne limity i bramka CargoFit.
 Następny krok: dotnet new console -o artifacts/codex-g89-b6506-s25/proba --no-restore
+
+B-6506 · Przygotowano 18 przypadków NUnit EditMode, bez uruchamiania Unity.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/CinemaStack.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g89-b6506-s25/proba
