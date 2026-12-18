@@ -8517,3 +8517,5 @@ B-5107 · .NET 12/12, 0 błędów i ostrzeżeń, budżety 77/77, oba GUID unikal
 Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 B-5409 · Model historii jednej skrzyni z bramką CargoFit i ostatnim pewnym stanem. Baza 3108ea6 bez modelu i testów. D107, brak BACKLOG-S73 w gałęzi.
 Dalej po dodaniu przypadków: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g78-b5409-s25/proba
+B-5409 · Dodano 7 przypadków NUnit EditMode. Kompilacja modelu .NET 0 błędów i ostrzeżeń.
+Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g78-b5409-s25/proba
