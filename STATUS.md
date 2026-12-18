@@ -8418,9 +8418,19 @@ Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs
 
 B-4001 · GIS 77/77. Unity UNVERIFIED do zbiorczego odbioru D107, w XML sprawdzić 14 przypadków Game.Tests.B4001Tests.
 Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g64-b4001-s25\WYNIKI.md'
+
+B-4101 · Model HoneyCollection, bramka CargoFit, nadmiar osobno dla każdej pasieki.
+Następny krok · Copy-Item game/Assets/_Project/Gameplay/HoneyCollection.cs,game/Assets/_Project/Gameplay/CargoFit.cs 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g65-b4101-s25/proba'
+B-4101 · Dodano 15 przypadków NUnit Game.Tests.B4101Tests.
+Następny krok · dotnet new console -o 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g65-b4101-s25/proba' --no-restore
+B-4101 · .NET 10.0.404, 0 błędów i ostrzeżeń, 28/28 asercji offline.
+Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-4101 · GIS 77/77, GUID unikalne, Unity UNVERIFIED do odbioru D107 (15 przypadków Game.Tests.B4101Tests).
+Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g65-b4101-s25/WYNIKI.md'
 tile-podlaskie-060-113-s25 — 551/0937, prep5 niedostępny, CheckOnly 1. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-060-113 -CacheRoot artifacts/tile-podlaskie-060-113-s25/cache -CheckOnly
 tile-podlaskie-060-113-s25 — 14 SHA OK, prywatny staging. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-060-113 --offline-index
 tile-podlaskie-060-113-s25 — build_region 0, 17 węzłów, 16 krawędzi, 112 budynków. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-060-113 --check-route
 tile-podlaskie-060-113-s25 — check-route ES i SE 0. Po zajęciu heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-060-113 --context --refresh-restrictions
 tile-podlaskie-060-113-s25 — world 736 s, eksport 2403 m. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-060-113
 tile-podlaskie-060-113-s25 — GIS S OK, testy 75 passed 2 skipped, Win64 oczekuje uzgodnienia. Następnie: Get-Content 'artifacts/tile-podlaskie-060-113-s25/WYNIKI.md'
+tile-podlaskie-060-113-s25 — scalono 7863056014, staging lokalny, coverage 551. Dalej & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q -rs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
