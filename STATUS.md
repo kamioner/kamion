@@ -8296,3 +8296,4 @@ ADR 0812. Audyt OSM zakończony, brak 11 wejść. Po przywróceniu prep5: pwsh s
 453 ADR 0839. CheckOnly exit 1, brak cache prep5. OSM SHA OK. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-090-136 -CacheRoot artifacts/tile-podlaskie-090-136-s25/cache -CheckOnly
 453 prywatny staging 12 SHA OK, oba exit 0. Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-090-136 --offline-index
 453 Graf i teren offline. Dalej: Get-Content Data/Regions/podlaskie-090-136/roads.graph.json
+453 DK16 W-N i 8 punktów QA. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-090-136 --check-route
