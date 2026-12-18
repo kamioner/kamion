@@ -10,7 +10,7 @@ namespace Offline
     public sealed class OfflineChecks
     {
         // WORKING_VALUE: synthetic profiles, IDs and lengths in mm.
-        
+
         public void OrdinalChoiceAndManifestOrderAreRepeatable()
         {
             var input = new[] {
@@ -36,7 +36,7 @@ namespace Offline
             }
         }
 
-        
+
         public void EqualSideCountsCannotCompensateForDifferentProfilesOrLengths()
         {
             var input = new[] {
@@ -51,7 +51,7 @@ namespace Offline
                 Assert.AreEqual(input[i], result.Remaining[i]);
         }
 
-        
+
         public void FullLengthRangeNeedsNoArithmetic()
         {
             var result = Match(new[] {
@@ -65,7 +65,7 @@ namespace Offline
             Assert.AreEqual(0, Match(Array.Empty<Rail>(), Pallets).Pairs.Count);
         }
 
-        
+
         public void InvalidManifestIsRejected()
         {
             var left = new Rail("L", Left, "A", 900);
@@ -78,7 +78,7 @@ namespace Offline
             Assert.Throws<ArgumentOutOfRangeException>(() => Match(new[] { new Rail("X", Left, "A", -1) }, Pallets));
         }
 
-        
+
         public void BlockedCoursesSkipTheManifest()
         {
             CheckBlocked(null, CargoFit.Verdict.Unknown);
@@ -96,4 +96,3 @@ namespace Offline
         }
     }
 }
-

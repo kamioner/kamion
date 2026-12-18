@@ -8549,3 +8549,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 B-6002 | GIS 77/77 PASS, raport artifacts/codex-g84-b6002-s25/WYNIKI.md. Unity UNVERIFIED do odbioru fali.
 Dalej (lider po odbiorze): Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B6002Tests'
+
+B-6002 | Usunięto końcowe spacje w kopii offline, powtórzono próbę.
+Dalej: git diff --check 64c81ca48d HEAD
