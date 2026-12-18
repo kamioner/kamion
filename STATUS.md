@@ -8432,3 +8432,4 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 0901 · Odtworzono prywatny cache z manifestów. 13/13 SHA CheckOnly i DetachDerived exit 0. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-092-154 --offline-index
 0901 · build_region 78,28 s, 92/90, 127 budynków, Z 185,73. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-154-s25
 0901 · --check-route W–E oraz E–W exit 0 po 18 węzłów. Przywrócono oryginalny JSON. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-154-s25
+0901 · build_world exit 0 w 801,44 s, export 2220 m. Nav bytes odłożone do dowodów. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-092-154
