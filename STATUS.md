@@ -8470,3 +8470,5 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 Dalej: Get-Content Data/Regions/podlaskie-068-093/roads.graph.json
 298. --check-route S–W i W–S exit 0 po 4 węzły. Punkty QA w route_endpoints.json.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-068-093-s25
+298. build_world 757,11 s i eksport exit 0. 523 punkty. KRTG w dowodach poza game.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-068-093
