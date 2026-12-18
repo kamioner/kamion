@@ -35,12 +35,14 @@ namespace Game.Gameplay
         {
             public IReadOnlyList<string> TemporaryIds { get; }
             public IReadOnlyList<string> DeliveryIds { get; }
+            public IReadOnlyList<Crate> Extractions { get; }
             public long FinishMinute { get; }
 
-            internal Plan(List<string> temporary, List<string> delivery, long finish)
+            internal Plan(List<string> temporary, List<string> delivery, List<Crate> extractions, long finish)
             {
                 TemporaryIds = temporary.AsReadOnly();
                 DeliveryIds = delivery.AsReadOnly();
+                Extractions = extractions.AsReadOnly();
                 FinishMinute = finish;
             }
         }
@@ -71,6 +73,7 @@ namespace Game.Gameplay
                 ordered.Add(row.Id, row.FromDoor);
             }
 
+            var extractions = new List<Crate>();
             var temporary = new List<string>();
             var delivery = new List<string>();
             foreach (var crates in ordered.Values)
@@ -88,6 +91,7 @@ namespace Game.Gameplay
                 for (int i = 0; i <= last; i++)
                 {
                     var crate = crates[i];
+                    extractions.Add(crate);
                     (crate.StopId == stopId ? delivery : temporary).Add(crate.Id);
                 }
             }
@@ -100,7 +104,7 @@ namespace Game.Gameplay
             if (delivery.Count == 0 || temporary.Count > temporarySlots || finish > endMinute)
                 return (fit, Outcome.Infeasible, null);
 
-            return (fit, Outcome.Ready, new Plan(temporary, delivery, finish));
+            return (fit, Outcome.Ready, new Plan(temporary, delivery, extractions, finish));
         }
     }
 }

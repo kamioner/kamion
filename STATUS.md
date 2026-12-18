@@ -8519,3 +8519,6 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 ## codex-g78-b5408-s25 B-5408
 Model PipeBayOrder i kontrola CargoFit. BACKLOG-S73 brak na gałęzi.
 Dalej: git diff --check -- game/Assets/_Project/Tests/EditMode/B5408Tests.cs
+
+Dodana pełna kolejność wyjęć i 7 przypadków NUnit B5408Tests.
+Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g78-b5408-s25/proba
