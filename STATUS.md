@@ -8351,3 +8351,6 @@ Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\ar
 
 tile-podlaskie-071-121-s25 — Rejestr 529 potwierdzony, brak cache prep5 (CheckOnly exit 1)
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-121 -CacheRoot artifacts/tile-podlaskie-071-121-s25/cache -CheckOnly
+
+tile-podlaskie-071-121-s25 — Staging prywatny po sprawdzeniu SHA
+Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-071-121 --offline-index
