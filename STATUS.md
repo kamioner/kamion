@@ -8465,3 +8465,5 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 
 B-4903: model FIFO dla partii, walidacja i CargoFit. Bez sumowania stanów.
 Następnie: Get-Content game/Assets/_Project/Gameplay/ParquetPairs.cs
+B-4903: 7 przypadków NUnit EditMode. Unity UNVERIFIED.
+Następnie: dotnet new console -o artifacts/codex-g73-b4903-s25/proba --no-restore
