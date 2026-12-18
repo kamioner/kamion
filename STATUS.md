@@ -8494,3 +8494,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m p
 ## tile-podlaskie-071-083-s25 — testy i raport
 77 passed, 95,24 s. Blokada prep5, potrzebne przywrócenie cache przez lidera. Wyniki w artifacts/tile-podlaskie-071-083-s25/WYNIKI.md.
 Dalej po przywróceniu: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-083 -CacheRoot 'C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
+
+podlaskie-112-115 · Staging prywatny, SHA 12/12, WFS 8/8
+Następnie → & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-112-115
