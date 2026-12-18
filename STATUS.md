@@ -8541,3 +8541,4 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 B-6403 | D102–D107 i S83 sprawdzone. Brak modelu i testów. Dalej: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
 B-6403 | ReamMass sumuje mikrogramy i zwraca podpisany margines. Dalej: git diff HEAD~1 --check
 B-6403 | 7 przypadków NUnit EditMode. Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g88-b6403-s25/proba -c Release
+B-6403 | Offline 38/38, GIS 77/77. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g88-b6403-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
