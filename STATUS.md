@@ -8538,3 +8538,6 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 ## B-5706
 Model sprawdza dwa miejsca pary i wykrywa współdzielenie przed wydaniem wyniku. BACKLOG-S76 brak na gałęzi.
 Następnie przygotować NUnit i kopie do próby – Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/LanePairDrive.cs artifacts/codex-g81-b5706-s25/proba/
+
+Przygotowano Game.Tests.B5706Tests oraz próbę SDK na kopiach.
+Następnie dotnet run --project artifacts/codex-g81-b5706-s25/proba -c Release
