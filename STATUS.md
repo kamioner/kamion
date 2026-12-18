@@ -8457,3 +8457,6 @@ Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 ### B-4813 codex-g72-b4813-s25
 Model komisowy z kontrolą palet i zatrzymaniem na pierwszym niedoborze.
 Następnie: Get-Content game/Assets/_Project/Gameplay/CandleConsign.cs # przypadki NUnit
+
+B-4813: 6 przypadków NUnit, Unity UNVERIFIED wg D107.
+Następnie: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g72-b4813-s25\proba --no-restore
