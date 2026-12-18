@@ -8446,3 +8446,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C
 
 tile-podlaskie-062-093-s25 — eksport 1247 punktów. Szew N 4 drogi bez FAIL. Powtórzyć test przeszkód z route_links.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\kamion-wt\tile-podlaskie-062-093-s25\artifacts\tile-podlaskie-062-093-s25\cache/tools/worldgen/qa/route_obstacles.py --tiles podlaskie-062-093 --out artifacts/tile-podlaskie-062-093-s25/obstacles.json
+
+tile-podlaskie-062-093-s25 — W 5 i N 4 drogi bez FAIL. Trasa 0 kolizji, 75 passed, 2 skipped.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-062-093-s25/audit.py
