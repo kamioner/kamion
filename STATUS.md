@@ -8375,3 +8375,6 @@ Po przywróceniu cache — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094
 ## tile-podlaskie-073-079-s25 — kontrola wejść
 Karta 543 w coverage, CheckOnly 1, brak katalogu prep5. Nie odpinano junctionów.
 Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+77 testów GIS przeszło w 103,55 s. Potwierdzone SHA OSM i 3 archiwów powiatu 2013. Odtwarzanie prywatnego cache z manifestów.
+Dalej — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-073-079 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-073-079-s25/artifacts/tile-podlaskie-073-079-s25/cache' -CheckOnly
