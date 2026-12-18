@@ -8491,3 +8491,6 @@ Dalej: Get-Content Data/Regions/podlaskie-092-135/roads.graph.json
 
 tile-podlaskie-092-135-s25 — Trasa W–N przez most i sześć punktów QA
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-092-135 --check-route
+
+tile-podlaskie-092-135-s25 — check-route OK 8 węzłów
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-135-s25
