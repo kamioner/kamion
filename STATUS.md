@@ -8357,3 +8357,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/wo
 
 509. Ingest exit 1 odsyła do zaakceptowanego indeksu offline. Utworzono pusty derived po odpięciu
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-107-153 --offline-index
+
+509. build_region offline OK 88,95 s, pin 2025
+Dalej: Get-Content Data/Regions/podlaskie-107-153/roads.graph.json -Head 10
