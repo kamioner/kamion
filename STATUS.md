@@ -8418,3 +8418,7 @@ Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs
 
 B-4001 · GIS 77/77. Unity UNVERIFIED do zbiorczego odbioru D107, w XML sprawdzić 14 przypadków Game.Tests.B4001Tests.
 Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g64-b4001-s25\WYNIKI.md'
+
+### codex-g67-b4301-s25 · B-4301
+Model bilansu SKU, 5 stanów wyniku, kontrola zakresu Int64. BACKLOG-S62 nieobecny.
+Następnie sprawdź zależność prób offline — Get-ChildItem ~/.nuget/packages/nunit/3.14.0/lib
