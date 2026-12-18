@@ -8499,3 +8499,5 @@ tile-podlaskie-093-136-s25 — Szew W 5 dróg bez FAIL, 0 przeszkód, 2 próbki 
 Dalej: Get-Content artifacts/tile-podlaskie-093-136-s25/route_obstacles.json
 tile-podlaskie-093-136-s25 — ADR 0480, weryfikacja obu kierunków, przystanków i ograniczeń
 Dalej: Get-Content artifacts/tile-podlaskie-093-136-s25/verify.log
+tile-podlaskie-093-136-s25 — Raport i dowody skopiowane, Win64 oczekuje na uzgodnienie
+Dalej: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-093-136-s25/WYNIKI.md'
