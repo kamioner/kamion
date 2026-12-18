@@ -8387,3 +8387,5 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 QA 75 passed, 2 skipped. 64+64 GLB, 0 kolizji, 1 brak powierzchni.
 Następnie: Get-Content tools/worldgen/qa/route_obstacles.py
+ADR 0926. Obejrzano orto, luka ostatniej próbki 0,53 m za N. Odbiór zależny od karty 539 i Win64.
+Następnie po integracji 539: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-072-081,podlaskie-072-082 --json seam-539.json --md seam-539.md
