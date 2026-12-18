@@ -8512,3 +8512,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/ChessSpares.cs (przygotowanie N
 
 B-5211 · 8 przypadków NUnit EditMode, dane WORKING_VALUE.
 Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g76-b5211-s25/proba
+
+B-5211 · Offline 8/8, 37 asercji, GIS 77/77. Raport artifacts/codex-g76-b5211-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej (lider po zajęciu slotu D107, sprawdzić XML): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
