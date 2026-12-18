@@ -8351,3 +8351,6 @@ Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-058-112 --offl
 
 tile-podlaskie-058-112-s25 — Region offline wygenerowany
 Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-058-112 --check-route
+
+tile-podlaskie-058-112-s25 — DK63 N-E 1714,839 m, końce i cztery punkty QA
+Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-058-112 --check-route
