@@ -8570,3 +8570,6 @@ Dalej: rg '^## B-' docs/owner/BACKLOG-S84.md
 
 G89 · 15 kart i task.md, 60 rozłącznych ścieżek, porównano 1331 dokumentów.
 Dalej: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage89-s25/sciezki.txt'
+
+G89 · W kolejce 15/15 po jednym wpisie. Raport i dowody gotowe.
+Dalej: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage89-s25/WYNIKI.md'
