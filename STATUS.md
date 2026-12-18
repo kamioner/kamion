@@ -8498,3 +8498,5 @@ Dalej po przywróceniu: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-08
 ## codex-podlasie-produkty26-s25 • 18.12.2026
 9 z 12 scalonych z exit=0, 8 istniejących katalogów F. Plan i pomiar w initial.csv i start.csv.
 Następnie: uv run --no-project python artifacts/codex-podlasie-produkty26-s25/batch.py initial.csv
+Zabezpieczono 9 dostaw na F, zwolniono 8 worktree C i 1 E. Dowody w removed.csv.
+Następnie: pwsh -File artifacts/codex-podlasie-produkty26-s25/check.ps1
