@@ -8515,3 +8515,6 @@ Dalej: dotnet new console -o artifacts/codex-g75-b5107-s25/check --no-restore
 
 B-5107 · .NET 12/12, 0 błędów i ostrzeżeń, budżety 77/77, oba GUID unikalne. Unity UNVERIFIED. Raport artifacts/codex-g75-b5107-s25/WYNIKI.md.
 Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-5213 · Model paczek z kontrolą CargoFit i deduplikacją skanów. Dalej testy i próba SDK.
+Następna komenda: dotnet new console -o artifacts/codex-g76-b5213-s25/proba --no-restore
