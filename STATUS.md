@@ -8540,3 +8540,6 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6409 · Model kompletu i bilans składek, bramka CargoFit, iloczyn nakładu w Int64.
 Następnie: Get-Content game/Assets/_Project/Gameplay/BinderySets.cs
+
+B-6409 · 7 przypadków NUnit EditMode przygotowanych do odbioru D107.
+Następnie: dotnet run --project artifacts/codex-g88-b6409-s25/proba
