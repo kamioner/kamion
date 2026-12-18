@@ -8409,3 +8409,6 @@ Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artif
 
 B-4215 codex-g66-b4215-s25 · Model kursu, 5 stanów, powroty do punktu.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/ApiaryBackhaul.cs
+
+B-4215 · 8 przypadków NUnit EditMode, oba pliki meta.
+Następny krok: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g66-b4215-s25/proba
