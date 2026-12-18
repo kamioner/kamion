@@ -8432,3 +8432,5 @@ B-4501 · Model OrchestraParts liczy braki dla par sekcja/rodzaj po bramce Cargo
 Następny krok · Get-Content game/Assets/_Project/Gameplay/OrchestraParts.cs
 B-4501 · NUnit Game.Tests.B4501Tests, 15 przypadków. Kopie w proba.
 Następny krok · dotnet --version
+B-4501 · .NET 39/39, GIS 77/77. Unity UNVERIFIED do zbiorczego XML, Game.Tests.B4501Tests 15 przypadków.
+Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g69-b4501-s25\WYNIKI.md'
