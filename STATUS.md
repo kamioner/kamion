@@ -8533,3 +8533,5 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 
 B-5501 | GlassArtGrid po kontroli palet, indeksy od zera, licznik Int64 i migawka zajętych pól.
 Następnie (przygotowanie próby): dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g79-b5501-s25\proba --no-restore
+B-5501 | Dodano 8 przypadków NUnit EditMode, w tym kolizję przy zgodnej liczbie sztuk.
+Następnie (po skopiowaniu źródeł i przygotowaniu asercji): dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g79-b5501-s25\proba -c Release
