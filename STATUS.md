@@ -8537,3 +8537,4 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 
 ## codex-game-triage87-s25
 Zarezerwowano B-6301–6315 dla S82 po S81 fali 86. Następnie: git show main:game/Assets/_Project/Gameplay/CargoFit.cs
+S82 obejmuje 15 samodzielnych modeli. Następnie: git ls-tree -r --name-only main -- game/Assets/_Project
