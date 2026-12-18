@@ -8557,3 +8557,5 @@ B-5801 · SDK 14/14, 45 asercji, GIS 77/77. Raport artifacts/codex-g82-b5801-s25
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5801Tests'
 B-5813 · Model z walidacją i wspólnym limitem, brak planu przy odmowie CargoFit.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/SeedlingReplant.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g82-b5813-s25/proba
+B-5813 · 15 przypadków NUnit przygotowanych do odbioru D107. Kopie w proba.
+Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g82-b5813-s25/proba
