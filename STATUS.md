@@ -8456,3 +8456,6 @@ Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 
 B-4713 Model KayakDrain, 4 wyniki, czasy Int64 i kontrola CargoFit.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/KayakDrain.cs
+
+B-4713 NUnit Game.Tests.EditMode.B4713Tests, 13 przypadków do odbioru D107.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/KayakDrain.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g71-b4713-s25/proba
