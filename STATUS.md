@@ -8456,3 +8456,6 @@ Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 
 B-4807 Model CandleGate, trzy fazy i scalanie okien. SDK 10.0.404.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/CandleGate.cs
+
+B-4807 Dodano 10 przypadków NUnit EditMode. Unity UNVERIFIED.
+Następny krok: dotnet new console --no-restore -o artifacts/codex-g72-b4807-s25/proba
