@@ -8430,3 +8430,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4509 | Model OrchestraDoors, 2 orientacje, walidacja i CargoFit. Przed zmianą brak modelu i testów karty.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/OrchestraDoors.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g69-b4509-s25/proba
+
+B-4509 | Game.Tests.EditMode.B4509Tests: 5 przypadków, 57/57 asercji offline, 77/77 GIS. Unity UNVERIFIED do zbiorczego XML D107.
+Następny krok: dotnet run --project artifacts/codex-g69-b4509-s25/proba -c Release
