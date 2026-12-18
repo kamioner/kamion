@@ -8434,3 +8434,6 @@ Dalej: `Get-Content game/Assets/_Project/Gameplay/OrchestraKit.cs` przed testami
 
 B-4503: 7 przypadków NUnit w Game.Tests.B4503Tests, 24 asercje.
 Dalej: `Copy-Item game/Assets/_Project/Gameplay/OrchestraKit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g69-b4503-s25/proba`
+
+B-4503 offline PASS 7/7, 24 asercje, 87 380 porównań, GIS 77/77. Unity UNVERIFIED do odbioru D107.
+Dalej po odbiorze fali: `Get-ChildItem artifacts -Recurse -Filter *.xml | Select-String 'Game.Tests.B4503Tests'`
