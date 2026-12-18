@@ -8518,3 +8518,5 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 
 ## tile-podlaskie-095-162-s25 • 18.12.2026 • WIP 1
 ADR 0913 z blocked261-573.csv. CheckOnly odrzucony (1031 braków NMT), derived współdzielony, bez zapisu. SHA PBF zgodny. Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd ../../../artifacts/tile-podlaskie-095-162-s25/roads.py.
+
+WIP 2 • OSM 261108. Szwy S61/A5 i DW662, węzły i tagi w tile-podlaskie-095-162-s25/roads.log. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
