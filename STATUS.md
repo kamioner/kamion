@@ -8423,3 +8423,5 @@ B-4407 · Model CeramicAisle, stabilne usuwanie i suma long. BACKLOG-S63 nieobec
 Następny krok · Get-Content game/Assets/_Project/Gameplay/CeramicAisle.cs
 B-4407 · Dodano 7 przypadków Game.Tests.B4407Tests i unikalne GUID.
 Następny krok · Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/CeramicAisle.cs,game/Assets/_Project/Tests/EditMode/B4407Tests.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g68-b4407-s25/proba
+B-4407 · Offline 7/7, 31 asercji, GIS 77/77. Unity UNVERIFIED, lider sprawdza Game.Tests.B4407Tests w XML D107.
+Następny krok · Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g68-b4407-s25/WYNIKI.md'
