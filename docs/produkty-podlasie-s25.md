@@ -43,3 +43,7 @@ Pomiń 092-135 (tylko raport autora) i 107-070 (teren bez świata i trasy). Dla 
 Sprawdź commit z removed.csv i sumy z manifest.json przez junction kafla. Do odbioru wybierz 29 paczek z glb 130. Pozostałe 10 pomiń przy imporcie, w tym 097-142 bez dopuszczalnej trasy. Odtwórz w izolowanym projekcie Data/raw/derived/<kafel> i Data/Regions/<kafel>/generated. Dla 064-104 i 089-147 oba katalogi leżą pod stage/Data. Na 089-147 wybierz world_manifest.json z generated. Dla 064-104 przed odbiorem rozstrzygnij limit osi DK63 z ADR 0710.
 
 Trasy są w evidence. Na 094-138 użyj route.bytes, na 089-138 final_route.bytes po korekcie (obie kopie mają ten sam SHA-256), na pozostałych wybierz <kafel>_route.bytes. Na 086-144 sprawdź zgłoszenia edge_closures_check z raportu autora. Przed aktywacją wykonaj punkty 4 i 5.
+
+## Runda 21 z 18 grudnia
+
+W raporcie codex-podlasie-produkty21-s25 wybierz wiersz ze 130 GLB świata. Sprawdź również WYNIKI autora przed odbiorem. Dla 088-148 czytaj files jako listę obiektów z polami path, bytes i sha256. Ścieżki licz od manifest.json. Dla 085-141 oddziel props/street_props.glb od 130 plików świata. Dla 057-114 główny manifest zawiera świat i trasę. Rozpakowane wejścia GPKG mają osobny manifest w revisions/6df8dfd045b3e003629817625891fbe2505ce4fb. Sprawdzaj go względem tego podkatalogu. Wiersze z zerem GLB zachowują dowody prac częściowych.
