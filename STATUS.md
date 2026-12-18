@@ -8459,3 +8459,6 @@ Następnie: dotnet new console -o artifacts/codex-g72-b4802-s25/proba --no-resto
 
 B-4802 — dodano 11 przypadków Game.Tests.EditMode.B4802Tests. Unity UNVERIFIED.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/CandlePairs.cs artifacts/codex-g72-b4802-s25/proba
+
+B-4802 — kod 2bbb03aad9, .NET 2592/2592, GIS 77/77, raport artifacts/codex-g72-b4802-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode (XML Game.Tests.EditMode.B4802Tests, 11 przypadków).
