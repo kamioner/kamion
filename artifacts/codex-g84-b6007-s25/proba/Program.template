@@ -1,0 +1,42 @@
+using System;
+using Game.Gameplay;
+using static Game.Gameplay.BilliardSlatePallet;
+
+static class Program
+{
+    static int count;
+    static void Check(object expected, object actual)
+    {
+        if (!Equals(expected, actual)) throw new Exception($"{expected} != {actual}");
+        count++;
+    }
+
+    static void Main()
+    {
+        var input = new[] { new Slate("Z", 40000), new Slate("A", 49000) };
+        foreach (long spacer in new long[] { 1000, 1001 })
+        {
+            var result = Pack(CargoFit.Feature.Pallets, input, 100000, 10000, spacer);
+            Console.WriteLine($"WORKING_VALUE spacer={spacer} pallets={result.Pallets.Count}");
+            foreach (var pallet in result.Pallets)
+            {
+                foreach (var slate in pallet.Slates) Console.Write(slate.Id + " ");
+                Console.WriteLine($"gross={pallet.GrossG} g");
+            }
+        }
+        var cases = new OfflineCases();
+        foreach (var method in typeof(OfflineCases).GetMethods(System.Reflection.BindingFlags.DeclaredOnly |
+            System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance))
+        {
+            int start = count;
+            method.Invoke(cases, null);
+            Console.WriteLine($"{method.Name} PASS {count-start}");
+        }
+        Console.WriteLine($"PASS {count} assertions");
+    }
+
+    sealed class OfflineCases
+    {
+        // INSERT
+    }
+}

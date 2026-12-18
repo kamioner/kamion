@@ -1,0 +1,12 @@
+WORKING_VALUE spacer=1000 pallets=1
+Z A gross=100000 g
+WORKING_VALUE spacer=1001 pallets=2
+Z gross=50000 g
+A gross=59000 g
+OneExtraGramOfSpacerSplitsAnExactFit PASS 11
+PreservesOrderAndRestartsSpacerCountOnEachPallet PASS 30
+OverweightLastSlateCancelsWholePlan PASS 2
+RejectsMalformedDataEvenAfterHeavySlate PASS 15
+BlocksBeforeValidation PASS 9
+ExtremeMassesCannotWrap PASS 4
+PASS 71 assertions
