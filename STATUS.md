@@ -8546,3 +8546,6 @@ Dalej po dodaniu NUnit: git diff --cached --check
 
 B-6309 · Dodano 8 przypadków NUnit EditMode. D107 bez Unity.
 Dalej: dotnet run --project artifacts/codex-g87-b6309-s25/proba
+
+B-6309 · abffcf7d82, offline 10056/10056, GIS 77/77. Dowody artifacts/codex-g87-b6309-s25/WYNIKI.md.
+Lider D107 po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML, 8 przypadków Game.Tests.EditMode.B6309Tests).
