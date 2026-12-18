@@ -8371,3 +8371,4 @@ Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cm
 ## tile-podlaskie-094-158-s25 — ADR 0908 i OSM
 24 przecięcia, 8 połączeń kierunkowych S61, bez włączeń lokalnych. Brak 14 wejść GUGiK. Raport w artifacts/tile-podlaskie-094-158-s25/WYNIKI.md.
 Po przywróceniu cache — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-158 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
+⁞ tile-podlaskie-072-080-s25 — karta 541 obecna, CheckOnly kod 1, brak cache prep5. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
