@@ -8562,3 +8562,4 @@ Staging prep6 exit 0 z fizycznej ścieżki D (alias C odrzucony). Dalej: wgpy.cm
 build_region exit 0, graf 34/34, budynki 153. Dalej po QA i slocie: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-097-072 --check-route
 Punkty QA i check-route E-S exit 0, S-E exit 0. Dalej po slocie: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-097-072 --context --refresh-restrictions
 Świat exit 0 w 612,35 s. Dalej: wgpy.cmd scripts/export-route.py --region podlaskie-097-072
+Eksport 448 pkt, E i S bez FAIL, testy 75 OK 2 skip. Dalej: Get-Content artifacts/tile-podlaskie-097-072-r2-s25/obstacles.json
