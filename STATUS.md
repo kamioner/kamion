@@ -8395,3 +8395,5 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-105-153 -CacheRoot
 ## podlaskie-067-121 — ADR 0924
 Rejestr 538 obecny, CheckOnly=1, brak cache prep5. Nie odłączano derived.
 Dalej: Get-ChildItem F:/kamion-archiwum -Name
+Odtworzono prywatny cache z manifestów, 15/15 SHA, CheckOnly i DetachDerived OK w ścieżce Git. OSM DK58 2188,69 m, maxaxleload=8.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-067-121
