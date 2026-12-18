@@ -8587,3 +8587,7 @@ Dalej: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd 
 ### tile-podlaskie-057-111-r2-s25
 Szew E bez rozbieżności, brak kolizji, ostatnia próbka poza siatką 0,049 mm. Pętla niezatwierdzona.
 Dalej: `Get-Content artifacts/tile-podlaskie-057-111-r2-s25/verify.log`
+
+### tile-podlaskie-057-111-r2-s25
+ADR 0940, kontrola bramy, wejść i 302 SHA. Odbiór Win64 czeka na lidera.
+Dalej: `Get-Content artifacts/tile-podlaskie-057-111-r2-s25/WYNIKI.md`
