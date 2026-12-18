@@ -8465,3 +8465,6 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 
 438 ADR 0824 18.12. Brak cache prep5, oba tryby stagingu exit 1. Junctiony bez zmian.
 Dalej: Get-Content Data/SourceManifests/gugik-bdot10k-2006.json -Tail 15
+
+438 WFS 8/8, prywatne wejścia SHA 12/12, staging 0/0, derived lokalny.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-068-114 --offline-index
