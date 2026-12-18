@@ -8540,3 +8540,6 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6311 · Model scala odczyty flagami, porządkuje numery ordinal i sprawdza CargoFit.
 Następnie: Get-Content game/Assets/_Project/Gameplay/FoldCrateRejects.cs
+
+B-6311 · Dodano 5 przypadków NUnit i przygotowano odpowiednik offline.
+Następnie: dotnet run --project artifacts/codex-g87-b6311-s25/proba -c Release
