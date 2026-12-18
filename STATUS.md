@@ -8483,3 +8483,4 @@ tile-podlaskie-103-080-s25 Świat wygenerowany. Dalej: C:/Users/matma/Documents/
 tile-podlaskie-103-080-s25 Eksport 1307 punktów, 2613 m. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-080-s25
 tile-podlaskie-103-080-s25 GIS 0 kolizji, 5 próbek bez powierzchni, pytest 75 OK i 2 skip. Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-103-080
 tile-podlaskie-103-080-s25 Szew W bez FAIL, 64 GLB na tier, próbki 255–257 do kontroli. Dalej: Get-FileHash artifacts/podlaskie-103-080/derived/podlaskie-103-080/world/*.glb
+tile-podlaskie-103-080-s25 ADR 0623 i magazyn r2, 262 pliki zgodne SHA. Dalej po dostarczeniu grafu S: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-103-080,podlaskie-103-079
