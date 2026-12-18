@@ -8518,3 +8518,5 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 
 B-5411 · Model kolejki z bramką CargoFit, limitami mm/g i jednym oknem na stanowisko. BACKLOG-S73 brak na gałęzi.
 Następnie przygotować próbę i testy: dotnet new console -o artifacts/codex-g78-b5411-s25/proba --no-restore
+B-5411 · 8 przypadków NUnit EditMode, utworzony projekt próby. Unity UNVERIFIED wg D107.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/{CargoFit,PipeBenchQueue}.cs artifacts/codex-g78-b5411-s25/proba (bash)
