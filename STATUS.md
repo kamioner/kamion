@@ -8509,3 +8509,5 @@ Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform E
 
 B-5206 · Model ChessBroadcast, zapas na obu końcach, częściowy plan braków.
 Dalej po dodaniu testów: dotnet test C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g76-b5206-s25\proba
+B-5206 · .NET SDK 10.0.404, NUnit 8/8, 49 wywołań asercji.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
