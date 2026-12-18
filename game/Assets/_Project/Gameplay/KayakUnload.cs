@@ -61,53 +61,55 @@ namespace Game.Gameplay
             if (string.IsNullOrWhiteSpace(landingId) || racks == null || yardCapacity < 0)
                 return invalid;
 
-            var ordered = new SortedDictionary<string, Rack>(StringComparer.Ordinal);
+            var ordered = new SortedDictionary<string, (IReadOnlyList<Boat> Boats, int Last)>(StringComparer.Ordinal);
+            int peak = 0;
+            long count = 0;
             var ids = new HashSet<string>(StringComparer.Ordinal);
             foreach (var rack in racks)
             {
                 if (string.IsNullOrWhiteSpace(rack.Id) || rack.TopFirst == null ||
                     ordered.ContainsKey(rack.Id))
                     return invalid;
-                ordered.Add(rack.Id, rack);
-                foreach (var boat in rack.TopFirst)
+                int last = -1;
+                int deliveries = 0;
+                for (int i = 0; i < rack.TopFirst.Count; i++)
+                {
+                    var boat = rack.TopFirst[i];
                     if (string.IsNullOrWhiteSpace(boat.Id) || string.IsNullOrWhiteSpace(boat.LandingId)
                         || !ids.Add(boat.Id))
                         return invalid;
-            }
-
-            var operations = new List<(string, Move, string)>();
-            int peak = 0;
-            foreach (var rack in ordered.Values)
-            {
-                var boats = rack.TopFirst;
-                int last = boats.Count - 1;
-                while (last >= 0 && boats[last].LandingId != landingId)
-                    last--;
-
-                // Leave blockers on the yard until the deepest delivery is clear.
-                int blockers = 0;
-                for (int i = 0; i <= last; i++)
-                {
-                    bool deliver = boats[i].LandingId == landingId;
-                    if (!deliver) blockers++;
-                    if (blockers <= yardCapacity)
+                    if (boat.LandingId == landingId)
                     {
-                        if (operations.Count == int.MaxValue) return invalid;
-                        operations.Add((rack.Id, deliver ? Move.Deliver : Move.ToYard, boats[i].Id));
+                        last = i;
+                        deliveries++;
                     }
                 }
-                peak = Math.Max(peak, blockers);
-                if (peak > yardCapacity) continue;
-                if (blockers > int.MaxValue - operations.Count) return invalid;
 
-                for (int i = last - 1; i >= 0; i--)
-                    if (boats[i].LandingId != landingId)
-                        operations.Add((rack.Id, Move.Restore, boats[i].Id));
+                int blockers = last + 1 - deliveries;
+                peak = Math.Max(peak, blockers);
+                count += deliveries + 2L * blockers;
+                if (count > int.MaxValue) return invalid;
+                ordered.Add(rack.Id, (rack.TopFirst, last));
             }
 
-            return peak > yardCapacity
-                ? new Result(fit, Outcome.InsufficientSpace, peak)
-                : new Result(fit, Outcome.Ready, peak, operations);
+            if (peak > yardCapacity)
+                return new Result(fit, Outcome.InsufficientSpace, peak);
+
+            var operations = new List<(string, Move, string)>((int)count);
+            foreach (var rack in ordered)
+            {
+                var (boats, last) = rack.Value;
+                // Leave blockers on the yard until the deepest delivery is clear.
+                for (int i = 0; i <= last; i++)
+                {
+                    var move = boats[i].LandingId == landingId ? Move.Deliver : Move.ToYard;
+                    operations.Add((rack.Key, move, boats[i].Id));
+                }
+                for (int i = last - 1; i >= 0; i--)
+                    if (boats[i].LandingId != landingId)
+                        operations.Add((rack.Key, Move.Restore, boats[i].Id));
+            }
+            return new Result(fit, Outcome.Ready, peak, operations);
         }
     }
 }

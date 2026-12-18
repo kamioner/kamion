@@ -8446,3 +8446,5 @@ B-4601 offline 30/30 asercji, budżety 77/77. Unity UNVERIFIED do XML fali. Rapo
 Następny krok: Get-Content artifacts/codex-g70-b4601-s25/WYNIKI.md
 B-4706: model, bramka CargoFit, szczyt i limit placu. Baza 6c09cfe.
 Następnie: dotnet --list-sdks
+B-4706: 5 testów NUnit, liczba operacji sprawdzana w long przed alokacją.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/KayakUnload.cs artifacts/codex-g71-b4706-s25/proba
