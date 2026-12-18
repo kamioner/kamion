@@ -8512,3 +8512,5 @@ B-5108 · Model FencingCanopy z walidacją i oceną w kolejności trasy.
 Dalej: dotnet build artifacts/codex-g75-b5108-s25/Check.csproj
 B-5108 · B5108Tests, 11 przypadków EditMode do odbioru D107.
 Dalej: dotnet run --project artifacts/codex-g75-b5108-s25/Check.csproj
+B-5108 · Konsola .NET 11/11, oba GUID unikalne.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
