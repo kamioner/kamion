@@ -8439,3 +8439,5 @@ Karta 102 • ADR 0487 i punkty QA obecne. Brak 10 wejść GUGiK pod ścieżkami
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-115-077 -CheckOnly
 0487 • Odtworzono prywatny cache z przypiętych URL i lokalnego OSM. CheckOnly SHA 11/11.
 Następnie: Get-Content tools/worldgen/build_region.py
+0487 • build_region offline 61,94 s, graf 148/170, 1561 budynków w prywatnym artifacts/tile-podlaskie-115-077-s25/cache.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-115-077-s25
