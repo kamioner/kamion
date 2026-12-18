@@ -8430,3 +8430,5 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4501 · Model OrchestraParts liczy braki dla par sekcja/rodzaj po bramce CargoFit.
 Następny krok · Get-Content game/Assets/_Project/Gameplay/OrchestraParts.cs
+B-4501 · NUnit Game.Tests.B4501Tests, 15 przypadków. Kopie w proba.
+Następny krok · dotnet --version
