@@ -8374,3 +8374,6 @@ Po przywróceniu cache — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094
 
 podlaskie-058-113 — Rejestr 484 obecny, CheckOnly exit 1, brak ASC 1712070 w prep5
 Dalej: Get-Content artifacts/tile-podlaskie-058-113-s25/check.log
+
+podlaskie-058-113 — Prywatny staging SHA 13/13, CheckOnly i DetachDerived 0
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-058-113 --dry-run
