@@ -8563,3 +8563,5 @@ tile-podlaskie-091-136-r2-s25 — region offline NMT 2025. Dalej: `Get-Content D
 tile-podlaskie-091-136-r2-s25 — DK8 N-E i E-N po 11 węzłów, cztery kamery. Dalej: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-091-136-r2-s25`
 
 tile-podlaskie-091-136-r2-s25 — świat i eksport 1309 m. Dalej: `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-091-136 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-091-136-r2-s25/route.json`
+
+tile-podlaskie-091-136-r2-s25 — 75 testów OK, 2 pominięte, DK8 bez kolizji. Dalej: `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-091-136,podlaskie-092-136`
