@@ -8399,3 +8399,5 @@ Odtworzono prywatny cache z manifestów, 15/15 SHA, CheckOnly i DetachDerived OK
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-067-121
 Ingest rozpoznał indeks offline i zakończył kodem 1 zgodnie z komunikatem.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-067-121 --offline-index
+Build offline OK, 4 węzły, 2 krawędzie, 105 budynków.
+Dalej: Get-Content Data/Regions/podlaskie-067-121/roads.graph.json
