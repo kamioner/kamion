@@ -8488,3 +8488,4 @@ tile-podlaskie-116-078-s25 — staging 12/12 SHA, prywatny cache z URL manifest�
 tile-podlaskie-116-078-s25 — region offline, kotwica 165,13 m. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-116-078-s25
 tile-podlaskie-116-078-s25 — DW689 W–S check-route OK 21 węzłów. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-116-078-s25
 tile-podlaskie-116-078-s25 — wygenerowano świat kontekstowy. Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B scripts/export-route.py --region podlaskie-116-078
+tile-podlaskie-116-078-s25 — eksport trasy kod 0. Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/qa_report.py --region podlaskie-116-078
