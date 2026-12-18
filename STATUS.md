@@ -8403,3 +8403,6 @@ Następnie po dodaniu B4204Tests — dotnet run --project artifacts/codex-g66-b4
 
 B-4204 — 8 przypadków Game.Tests.EditMode.B4204Tests. Unity UNVERIFIED (D107).
 Następnie — Copy-Item game/Assets/_Project/Gameplay/ApiaryStack.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g66-b4204-s25/proba
+
+B-4204 — .NET 37/37, GIS 77/77, artifacts/codex-g66-b4204-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji fali — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B4204Tests, 8 przypadków).
