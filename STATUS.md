@@ -8533,3 +8533,5 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 
 B-5503 | Model wyboru skrzyni z bramką palet, walidacją i dokładnym porównaniem objętości.
 Następnie przygotuj próbę i testy: dotnet new console -o artifacts/codex-g79-b5503-s25/proba --no-restore
+B-5503 | 8 przypadków NUnit EditMode, w tym brak zgody, remisy i granice Int32.
+Następnie po skopiowaniu źródeł: dotnet run --project artifacts/codex-g79-b5503-s25/proba -c Release
