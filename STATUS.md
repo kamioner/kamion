@@ -8506,3 +8506,7 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 ## tile-podlaskie-094-067-s25
 Region offline wygenerowany z pinem NMT 2025
 Dalej: Get-Content Data/Regions/podlaskie-094-067/region.yaml
+
+## tile-podlaskie-094-067-s25
+DK19 check-route OK, 14 węzłów i 8 kamer szwów
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-094-067-s25
