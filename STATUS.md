@@ -8421,3 +8421,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4310 · Model z walidacją definicji, bramką CargoFit i sumowaniem przerw bez duplikowania minut.
 Następny krok · Get-Content game/Assets/_Project/Gameplay/StageFreightPause.cs
+
+B-4310 · Dodano 21 przypadków Game.Tests.B4310Tests, kopie źródeł w proba.
+Następny krok · dotnet run --project "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g67-b4310-s25\proba"
