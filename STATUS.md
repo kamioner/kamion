@@ -8364,3 +8364,5 @@ Następny krok lidera — kontrola listy: Get-Content 'C:\Users\matma\Documents\
 Karta 533, ADR 0919. CheckOnly exit 1, brak cache prep5 i 8 rastrów pod ścieżkami manifestów. SHA zgodne dla OSM i 3 ZIP. derived nadal wspólny. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 
 tile-podlaskie-071-123-s25 • 77 testów zaliczonych w 125,50 s. Dalej: Get-Content Data/SourceManifests/wave-offline-*podlaskie-071-123.json
+
+tile-podlaskie-071-123-s25 • WFS i SHA potwierdzone. Prywatny cache z manifestów, staging na fizycznej ścieżce D. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/build_region.py --region podlaskie-071-123 --offline-index
