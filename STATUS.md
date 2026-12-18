@@ -8561,3 +8561,6 @@ B-5813 · 15 przypadków NUnit przygotowanych do odbioru D107. Kopie w proba.
 Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g82-b5813-s25/proba
 B-5813 · SDK 41/41 asercji, GIS 77/77. Raport artifacts/codex-g82-b5813-s25/WYNIKI.md. Unity UNVERIFIED, 15 przypadków.
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5813Tests'
+
+G93 · Zarezerwowano B-6901–6915 i opisano 15 etapów S88.
+Dalej: git ls-tree -r --name-only main game/Assets/_Project
