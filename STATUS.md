@@ -8392,3 +8392,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 podlaskie-114-078-s25 — build_world i export-route zakończone
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-114-078 --out artifacts/tile-podlaskie-114-078-s25/route_obstacles.json
+
+podlaskie-114-078-s25 — Manifest far field, testy 75 OK i 2 pominięte, prywatny KRTG w dowodach
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-114-078 --out artifacts/tile-podlaskie-114-078-s25/route_obstacles.json
