@@ -8386,3 +8386,6 @@ Dalej — Get-Content Data/Regions/podlaskie-072-082/roads.graph.json
 
 tile-podlaskie-072-082-s25 — S–W i W–S brak trasy, S–1130366689 oba kierunki OK. Testy 75 passed 2 skipped.
 Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-072-082 --context --refresh-restrictions
+
+tile-podlaskie-072-082-s25 — Świat i eksport 0. 649 punktów, przeszkody 0. Plik Nav odłożony liderowi.
+Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-072-082 --out artifacts/tile-podlaskie-072-082-s25/junctions
