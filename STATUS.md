@@ -8381,3 +8381,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m p
 
 tile-podlaskie-059-113-s25 | pytest 77 passed w 312,77 s, exit 0. Lokalny PBF zgodny z SHA-256.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-059-113-s25/audit.py'
+
+tile-podlaskie-059-113-s25 | ADR 0938, graf S–N 2207,19 m, budowa S–E wykluczona. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-059-113-s25\WYNIKI.md. Lider: przywrócić cache prep5.
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-059-113 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
