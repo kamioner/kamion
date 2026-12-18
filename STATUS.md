@@ -8420,3 +8420,4 @@ B-4001 · GIS 77/77. Unity UNVERIFIED do zbiorczego odbioru D107, w XML sprawdzi
 Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g64-b4001-s25\WYNIKI.md'
 tile-podlaskie-060-113-s25 — 551/0937, prep5 niedostępny, CheckOnly 1. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-060-113 -CacheRoot artifacts/tile-podlaskie-060-113-s25/cache -CheckOnly
 tile-podlaskie-060-113-s25 — 14 SHA OK, prywatny staging. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-060-113 --offline-index
+tile-podlaskie-060-113-s25 — build_region 0, 17 węzłów, 16 krawędzi, 112 budynków. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-060-113 --check-route
