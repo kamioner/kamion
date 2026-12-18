@@ -8486,3 +8486,4 @@ tile-podlaskie-116-078-s25 — coverage 566 potwierdzone, CheckOnly 1, brak cach
 tile-podlaskie-116-078-s25 — WFS 8/8, lokalnie SHA OSM zgodne. Dalej: pwsh artifacts/tile-podlaskie-116-078-s25/fetch.ps1
 tile-podlaskie-116-078-s25 — staging 12/12 SHA, prywatny cache z URL manifestów. Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/build_region.py --region podlaskie-116-078 --offline-index
 tile-podlaskie-116-078-s25 — region offline, kotwica 165,13 m. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-116-078-s25
+tile-podlaskie-116-078-s25 — DW689 W–S check-route OK 21 węzłów. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-116-078-s25
