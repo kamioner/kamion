@@ -8540,3 +8540,6 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6304 | Model i walidacja, 4 rodzaje styku. Baza e578c46 bez modelu i testów.
 Następnie: New-Item game/Assets/_Project/Tests/EditMode/B6304Tests.cs -ItemType File
+
+B-6304 | NUnit 8 przypadków, 2 nowe GUID.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/FoldCrateAdapters.cs,game/Assets/_Project/Gameplay/CargoFit.cs -Destination artifacts/codex-g87-b6304-s25/proba
