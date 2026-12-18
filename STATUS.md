@@ -8377,3 +8377,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.
 
 tile-podlaskie-072-123-s25 — GIS 0, budżety 75 OK 2 skip, para na szwie S exit 1 i most do kontroli
 Następnie: Get-Content artifacts/tile-podlaskie-072-123-s25/edges.log
+
+tile-podlaskie-072-123-s25 — ADR 0918 i oględziny orto, odbiór z kartą 531 oczekuje
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-072-123,podlaskie-072-122 --json artifacts/tile-podlaskie-072-123-s25/seam-S.json --md artifacts/tile-podlaskie-072-123-s25/seam-S.md
