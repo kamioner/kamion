@@ -8439,3 +8439,5 @@ B-4608 · Model i bramka CargoFit, 4 stany wyniku. Baza 683e903e.
 Następny krok · Get-Content game/Assets/_Project/Gameplay/WindowRackHoist.cs
 B-4608 · 6 przypadków NUnit EditMode, granice minut i walidacja.
 Następny krok · dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g70-b4608-s25/proba
+B-4608 · .NET 6/6, 86 asercji, GIS 77/77. Unity UNVERIFIED do XML D107.
+Następny krok lidera · Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g70-b4608-s25/WYNIKI.md
