@@ -8560,3 +8560,4 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 Karta 403, prep6 CheckOnly 12 plików exit 0. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-097-072 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-097-072 -DetachDerived
 Staging prep6 exit 0 z fizycznej ścieżki D (alias C odrzucony). Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-097-072 --offline-index
 build_region exit 0, graf 34/34, budynki 153. Dalej po QA i slocie: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-097-072 --check-route
+Punkty QA i check-route E-S exit 0, S-E exit 0. Dalej po slocie: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-097-072 --context --refresh-restrictions
