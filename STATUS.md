@@ -8448,3 +8448,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 podlaskie-062-100 przebudowa 996,95 s. 1130 pkt, 0 kolizji, 0 braków nawierzchni. 75 passed, 2 skipped. Sprawdzić alarm w pasie 30 m.
 Następnie: Get-Content Data/Regions/podlaskie-062-100/generated/road_consistency_qa.json
+
+podlaskie-062-100 odbiór GIS częściowy, szew W bez FAIL, N/S/E i player oczekują. Raport artifacts/tile-podlaskie-062-100-s25/WYNIKI.md. Po dostarczeniu 459 i zajęciu heavy przez lidera:
+& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/qa/seams.py --tiles 'podlaskie-062-100,podlaskie-062-101' --json 'artifacts/tile-podlaskie-062-100-s25/n.json' --md 'artifacts/tile-podlaskie-062-100-s25/n.md'
