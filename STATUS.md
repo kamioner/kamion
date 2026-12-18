@@ -8421,3 +8421,5 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4405 — model i bramka CargoFit, wybór minimum palet i ID ordinal.
 Dalej: Get-Content game/Assets/_Project/Gameplay/CeramicLayers.cs
+B-4405 — 11 przypadków NUnit EditMode, WORKING_VALUE.
+Dalej: dotnet run --project artifacts/codex-g68-b4405-s25/proba
