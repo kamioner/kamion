@@ -8514,3 +8514,5 @@ Model Find waliduje wszystkie ID i zwraca pierwszy zakres w jednym rzędzie.
 Następny krok: `git diff --cached --check -- game/Assets/_Project/Tests/EditMode/B5109Tests.cs`
 13 przypadków B5109Tests do odbioru XML.
 Następny krok: dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g75-b5109-s25\Offline.csproj -c Release
+Offline 1286/1286, GUID unikalne, kompilacja bez ostrzeżeń.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
