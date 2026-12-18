@@ -8301,3 +8301,5 @@ Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlas
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-089-136 --offline-index
 0841 Offline 167 węzłów 169 krawędzi 290 budynków
 Dalej: Get-Content Data/Regions/podlaskie-089-136/region.yaml
+0841 DK16 W-E i punkty QA na podstawie grafu
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-089-136-s25
