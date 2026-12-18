@@ -8445,3 +8445,5 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 Dalej: Get-Content Data/Regions/podlaskie-108-065/roads.graph.json
 0832 — DK66 W–S, 4 kamery wlotów, OSM maxaxleload 8 t
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-108-065-s25
+0832 — check-route W do S exit 0, 6 węzłów
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-108-065-s25
