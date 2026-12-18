@@ -8533,3 +8533,6 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 
 B-5603 | Model stosu i walidacja po CargoFit. Dwie niezalezne flagi odmowy.
 Dalej: dotnet build artifacts/codex-g80-b5603-s25/proba
+
+B-5603 | SDK 10.0.404: model bez ostrzezen i bledow. Przygotowano 9 przypadkow NUnit.
+Dalej: dotnet run --project artifacts/codex-g80-b5603-s25/proba
