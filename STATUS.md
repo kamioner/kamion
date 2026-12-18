@@ -8406,3 +8406,6 @@ Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\art
 
 B-4202 codex-g66-b4202-s25 · .NET 4028/4028, GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107.
 Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g66-b4202-s25\WYNIKI.md'
+
+B-4010 codex-g64-b4010-s25 · Model pojedynczej dostawy i trzy powody zwrotu. Przed zmianą brak modelu i testów.
+Następny krok: Get-Content game/Assets/_Project/Gameplay/NewsprintDropBox.cs
