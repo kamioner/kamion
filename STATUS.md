@@ -8534,3 +8534,6 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 ## B-5611 codex-g80-b5611-s25
 Model StandRainDelay z kontrolą CargoFit i sumowaniem unii przerw. Start >= 0, czas czynny > 0.
 Następnie przygotować testy i próbę SDK. Komenda: dotnet --list-sdks
+
+B-5611: 20 przypadków NUnit, kompilacja SDK bez ostrzeżeń i błędów. GUID-y unikalne.
+Następnie uruchomić próbę offline: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g80-b5611-s25\proba/Probe.csproj
