@@ -8477,3 +8477,6 @@ Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie
 
 0538 · Świat w stagingu 720,61 s, eksport S61 1043 punkty
 Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-070-120-s25
+
+0538 · Budżety 75 passed, 2 skipped, heavy zwolniony
+Dalej — cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-070-120,podlaskie-070-119,podlaskie-070-121 --json C:\kamion-wt\tile-podlaskie-070-120-s25/artifacts/tile-podlaskie-070-120-s25/seams.json --md C:\kamion-wt\tile-podlaskie-070-120-s25/artifacts/tile-podlaskie-070-120-s25/seams.md
