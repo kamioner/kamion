@@ -1,0 +1,10 @@
+{
+ "schema":"truck-sim-pl/place-cameras/1",
+ "provenance":"authored_override (ADR 0823), OSM 35 m od szwu, azymut z następnych 25 m, ustawienia WORKING_VALUE",
+ "cameras":[
+  {"id":"s61_e_in","pos_en":[1005.88,191.91],"heading_deg":211.2,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"721536508 od E"},
+  {"id":"s61_s_out","pos_en":[415.09,-991.75],"heading_deg":203,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"721536508 do S"},
+  {"id":"s61_s_in","pos_en":[436.56,-991.79],"heading_deg":23,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"721536511 od S"},
+  {"id":"s61_e_out","pos_en":[1005.74,161.76],"heading_deg":31.4,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"721536511 do E"}
+ ]
+}
