@@ -8465,3 +8465,6 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 
 B-4911 • Model ParquetSeal, cztery rozłączne listy, konflikty także po zgodnym skanie. Baza 7a155363.
 Następnie: Get-Content game/Assets/_Project/Gameplay/ParquetSeal.cs
+
+B-4911 • 7 przypadków NUnit, kopie w proba. Unity UNVERIFIED (D107).
+Następnie: dotnet build C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g73-b4911-s25/proba
