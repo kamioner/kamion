@@ -8540,3 +8540,6 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6309 · e578c46ac8. Sprawdzono D102–107, S82 i CargoFit. Brak modelu i testów karty.
 Dalej po napisaniu modelu: git diff --cached --check
+
+B-6309 · Model Find, suma okien i odjęcie przerw, walidacja przed wyborem.
+Dalej po dodaniu NUnit: git diff --cached --check
