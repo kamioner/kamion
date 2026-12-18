@@ -8400,3 +8400,4 @@ Następny krok lidera: git diff main...codex-game-triage64-s25 -- docs/owner/BAC
 
 B-4201 · Model ApiaryPickup gotowy. Następnie: Get-Content game/Assets/_Project/Gameplay/ApiaryPickup.cs (przygotowanie testów B4201Tests).
 B-4201 · 18 przypadków NUnit. Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g66-b4201-s25/proba
+B-4201 · Offline 52/52, GIS 77/77, raport artifacts/codex-g66-b4201-s25/WYNIKI.md. Unity UNVERIFIED. Lider po D107: Select-Xml -Path $xmlEditMode -XPath "//test-case[@classname='Game.Tests.EditMode.B4201Tests']" | Group-Object { $_.Node.result }
