@@ -8412,3 +8412,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/NewsprintDoorOrder.cs
 
 B-4007 · 11 przypadków NUnit EditMode, w tym 3 wyniki CargoFit.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/NewsprintDoorOrder.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g64-b4007-s25/proba
+
+B-4007 · Offline 59/59, GIS 77/77, Unity UNVERIFIED do odbioru fali. Raport WYNIKI.md.
+Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g64-b4007-s25/proba -c Release
