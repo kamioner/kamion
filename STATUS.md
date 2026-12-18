@@ -8295,3 +8295,4 @@ Testy GIS 77/77. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cl
 ADR 0812. Audyt OSM zakończony, brak 11 wejść. Po przywróceniu prep5: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-083 -CacheRoot 'C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
 ADR 0842 | podlaskie-094-137 | coverage 456, CheckOnly exit 1, brak cache prep5. Junctiony pozostawione bez zmian.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+0842 | 77 passed, SHA OSM i 3 ZIP zgodne. Dalej: Get-Content Data/SourceManifests/wave-offline-*-podlaskie-094-137.json
