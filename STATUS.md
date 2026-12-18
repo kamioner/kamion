@@ -8537,3 +8537,6 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 
 B-6002 | Przeczytano zasady, D102–107 i CargoFit. BACKLOG-S79 brak w gałęzi. Model i testy nie istnieją.
 Dalej: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs; git status -sb
+
+B-6002 | Model Match, bramka CargoFit, dobór ordinal, emisja według pierwszej bandy. Długości wyłącznie porównywane.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/BilliardRailPairs.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g84-b6002-s25/proba
