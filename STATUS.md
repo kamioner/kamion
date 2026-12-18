@@ -8348,3 +8348,6 @@ Dalej: git worktree list
 
 tile-podlaskie-058-112-s25 — Staging prywatny OK przez ścieżkę Git, derived odłączone
 Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-058-112 --offline-index
+
+tile-podlaskie-058-112-s25 — Region offline wygenerowany
+Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-058-112 --check-route
