@@ -8365,3 +8365,6 @@ Następnie: Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-072-123.
 
 tile-podlaskie-072-123-s25 — Staging prywatny D, 12 SHA zgodnych, CheckOnly i DetachDerived 0
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-072-123 --offline-index
+
+tile-podlaskie-072-123-s25 — build_region offline 0, 86 węzłów, 85 krawędzi, 165 budynków
+Następnie: Get-Content Data/Regions/podlaskie-072-123/roads.graph.json
