@@ -8477,3 +8477,6 @@ Dalej: $rid='podlaskie-068-121'; & C:\Users\matma\Documents\Claude\kamion\script
 
 [tile-podlaskie-068-121-s25] World 520,62 s i eksport 1078 pkt, 5 z 6 alertów oznaczonych on_route
 Dalej: $rid='podlaskie-068-121'; & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+[tile-podlaskie-068-121-s25] Testy GIS 75 passed, 2 skipped
+Dalej: $rid='podlaskie-068-121'; & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-067-121,podlaskie-068-121,podlaskie-069-121
