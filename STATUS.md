@@ -8409,3 +8409,6 @@ Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artif
 
 B-4013 — model, 3 decyzje dla pary, CargoFit przed walidacją.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/NewsprintReturns.cs
+
+B-4013 — 5 przypadków NUnit EditMode, Unity UNVERIFIED.
+Następny krok: dotnet new console -o artifacts/codex-g64-b4013-s25/proba --no-restore
