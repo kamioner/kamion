@@ -8423,3 +8423,5 @@ tile-podlaskie-093-156-s25 — karta 519, ADR 0905, baza 16b6ca7604. CheckOnly e
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -c "import osmium, pyproj, shapely"
 podlaskie-093-156 — WFS 8/8 godeł, SHA PBF i pierwszego ASC zgodne. Odtwarzanie prywatnych wejść.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' artifacts/tile-podlaskie-093-156-s25/asc.py
+podlaskie-093-156 — 12/12 SHA, CheckOnly i DetachDerived 0 na prywatnym cache.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-093-156 --offline-index
