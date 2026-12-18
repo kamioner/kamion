@@ -8456,3 +8456,6 @@ Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 
 B-4714: sprawdzono D102–107, S66 i CargoFit. Brak modelu i testów na b6e97849.
 Następny krok: New-Item game/Assets/_Project/Gameplay/KayakRepair.cs -ItemType File
+
+B-4714: model z bramką CargoFit i zbiorem kodów na kadłub. Kolejność minut sprawdzana bez arytmetyki.
+Następny krok: New-Item game/Assets/_Project/Tests/EditMode/B4714Tests.cs -ItemType File
