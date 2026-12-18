@@ -21,7 +21,7 @@ void Verify(Outcome status, long? minute, Measurement[] data, long duration = 5,
     Expect(r.Status == status);
     Expect(r.ReadyMinute == minute);
     if (data != null) Expect(data.SequenceEqual(copy));
-    Console.WriteLine($"{assertions}: {r.Fit} {r.Status} {r.ReadyMinute}");
+    Console.WriteLine($"{assertions}: {r.Fit} {r.Status} {r.ReadyMinute}".TrimEnd());
 }
 Measurement M(string id, long from, long to, int temp = -190) => new(id, from, to, temp);
 var history = new[]{M("z",1438,1440,-200), M("Z",1440,1448,-180), M("a",1450,1460)};
