@@ -8401,3 +8401,5 @@ podlaskie-074-077 --check-route S–N i N–S OK (3 węzły), 4 kadry QA. Build 
 Następnie: robocopy art-source/world C:\kamion-wt\tile-podlaskie-074-077-s25\artifacts\tile-podlaskie-074-077-s25/run/art-source/world /E
 podlaskie-074-077 build_world OK 296,44 s, eksport 1036 punktów, raport GIS i rzuty gotowe. Brak route_links w kopii.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+podlaskie-074-077 ADR 0932, raport artifacts/tile-podlaskie-074-077-s25/WYNIKI.md. 75 passed, 2 skipped. Start 0,439 m poza S. Odbiór szwów i playera oczekuje.
+Po integracji: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-074-077,podlaskie-074-078,podlaskie-074-076 --json artifacts/tile-podlaskie-074-077-s25/pair.json --md artifacts/tile-podlaskie-074-077-s25/pair.md
