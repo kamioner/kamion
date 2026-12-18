@@ -8568,3 +8568,5 @@ B-6503: CinemaFrame i meta, ograniczone sumy z grupowaniem sztuk. Kompilacja kop
 Następnie po dodaniu testów: dotnet run --project artifacts/codex-g89-b6503-s25/proba
 B-6503: 8 przypadków B6503Tests, 53 asercje offline i 18 750 porównań z enumeracją OK. GUID bez kolizji.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-6503: budżety 77/77, raport i próba w artifacts/codex-g89-b6503-s25. Unity UNVERIFIED do odbioru D107.
+Następnie lider po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B6503Tests'
