@@ -8521,3 +8521,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/PipeLabelSwap.cs (przygoto
 
 B-5413 — 16 przypadków NUnit EditMode, kopie źródeł do kontroli offline.
 Następnie: dotnet run --project artifacts/codex-g78-b5413-s25/proba
+
+B-5413 — offline 1467/1467 asercji, 77/77 GIS, raport artifacts/codex-g78-b5413-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider D107: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B5413Tests, 16 przypadków).
