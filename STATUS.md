@@ -8531,3 +8531,7 @@ Dalej: Get-Content Data/Regions/podlaskie-084-080/roads.graph.json -Head 10
 ### tile-podlaskie-084-080-s25
 DK66 N–E check-route OK, 5 węzłów i kamery QA
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-084-080-s25
+
+### tile-podlaskie-084-080-s25
+Próba obu kierunków i build_world, kody w artifacts/tile-podlaskie-084-080-s25/time.log
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
