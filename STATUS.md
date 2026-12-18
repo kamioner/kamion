@@ -8380,3 +8380,6 @@ Dalej — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-072-082 -CacheRoot '
 
 tile-podlaskie-072-082-s25 — Staging prywatny 15/15 SHA, oba kody 0 na ścieżce fizycznej po kontroli aliasu.
 Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-072-082 --offline-index
+
+tile-podlaskie-072-082-s25 — Offline build_region 0. Z 137,58 m, 19 węzłów, 14 krawędzi, 162 budynki.
+Dalej — Get-Content Data/Regions/podlaskie-072-082/roads.graph.json
