@@ -8459,3 +8459,6 @@ Następny krok: New-Item game/Assets/_Project/Gameplay/KayakRepair.cs -ItemType 
 
 B-4714: model z bramką CargoFit i zbiorem kodów na kadłub. Kolejność minut sprawdzana bez arytmetyki.
 Następny krok: New-Item game/Assets/_Project/Tests/EditMode/B4714Tests.cs -ItemType File
+
+B-4714: dodano B4714Tests i drugi unikalny GUID. Próba offline w przygotowaniu.
+Następny krok: New-Item -ItemType Directory -Path 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g71-b4714-s25/proba'
