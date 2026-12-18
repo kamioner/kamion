@@ -8375,3 +8375,4 @@ Po przywróceniu cache — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094
 ## tile-podlaskie-088-148-s25 — kontrola wejść
 Karta 498, ADR 0884. CheckOnly exit 1, brak cache prep5 i 8 plików GUGiK w widocznych danych. SHA OSM zgodne. derived nadal wspólny, bez zapisu.
 Następnie — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd "C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-088-148-s25\audit.py"
+0884 — prywatny cache z URL manifestów, 9/9 SHA, staging przez kanoniczną ścieżkę Git. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-088-148 --offline-index
