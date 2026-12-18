@@ -1,0 +1,278 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0148",
+   "look_at": [
+    870.975,
+    276.515,
+    128.756
+   ],
+   "note": "driver eye 2.5 m, control route s = 148 m of 1186 m (Lipowa)",
+   "pos": [
+    915.954,
+    236.776,
+    131.244
+   ],
+   "route_s_m": 148.28,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0445",
+   "look_at": [
+    654.086,
+    478.771,
+    126.313
+   ],
+   "note": "driver eye 2.5 m, control route s = 445 m of 1186 m (Lipowa)",
+   "pos": [
+    699.169,
+    439.136,
+    125.25
+   ],
+   "route_s_m": 444.841,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0741",
+   "look_at": [
+    438.083,
+    681.94,
+    140.053
+   ],
+   "note": "driver eye 2.5 m, control route s = 741 m of 1186 m (Szosa Zambrowska)",
+   "pos": [
+    482.167,
+    641.265,
+    138.036
+   ],
+   "route_s_m": 741.402,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1038",
+   "look_at": [
+    315.123,
+    945.745,
+    146.339
+   ],
+   "note": "driver eye 2.5 m, control route s = 1038 m of 1186 m (Szosa Zambrowska)",
+   "pos": [
+    335.992,
+    889.511,
+    147.434
+   ],
+   "route_s_m": 1037.963,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_01_above",
+   "look_at": [
+    -832.585,
+    -349.213,
+    141.222
+   ],
+   "note": "roundabout from ~40 m: Rondo Podpułkownika Władysława Żwańskiego ps. \"Błękit\"",
+   "pos": [
+    -762.585,
+    -269.213,
+    183.222
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_02_above",
+   "look_at": [
+    -747.287,
+    818.775,
+    132.035
+   ],
+   "note": "roundabout from ~40 m: Rondo księdza biskupa Mikołaja Sasinowskiego",
+   "pos": [
+    -677.287,
+    898.775,
+    174.035
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "lipowa",
+   "look_at": [
+    930.786,
+    221.929,
+    130.245
+   ],
+   "note": "place camera: DW645 wjazd E",
+   "pos": [
+    1003.921,
+    153.729,
+    133.737
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "szosa",
+   "look_at": [
+    336.443,
+    810.608,
+    139.943
+   ],
+   "note": "place camera: Łuk DW645",
+   "pos": [
+    396.625,
+    730.744,
+    143.435
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "centrum",
+   "look_at": [
+    251.152,
+    1067.708,
+    143.372
+   ],
+   "note": "place camera: N do centrum",
+   "pos": [
+    298.099,
+    979.413,
+    146.864
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "powrot",
+   "look_at": [
+    312.025,
+    916.898,
+    143.378
+   ],
+   "note": "place camera: N z centrum",
+   "pos": [
+    268.188,
+    1006.777,
+    146.87
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "mezenin",
+   "look_at": [
+    -1016.892,
+    -929.838,
+    140.514
+   ],
+   "note": "place camera: DW679 S do W",
+   "pos": [
+    -963.9,
+    -1014.643,
+    144.006
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "rondo",
+   "look_at": [
+    -740.275,
+    -319.095,
+    139.327
+   ],
+   "note": "place camera: Rondo Żwańskiego – sprawdzić obwiednię zestawu",
+   "pos": [
+    -826.878,
+    -369.095,
+    142.819
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 278.806,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    -920.233,
+    144.402
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -1003.594,
+    -952.289,
+    144.493
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    135.221,
+    135.289
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    1006.353,
+    151.487,
+    134.389
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -495.561,
+    -1023.0,
+    142.804
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    -515.266,
+    -991.518,
+    143.265
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    258.471,
+    1023.0,
+    147.455
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    265.358,
+    1011.812,
+    147.429
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-065-098",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "truck-sim-pl/junction-checks/1",
+  "provenance": "authored_override ADR 0709, OSM, framing WORKING_VALUE",
+  "junctions": [
+    {
+      "id": "south",
+      "center_2180": [
+        706689.715,
+        603391.0
+      ],
+      "size_m": 300,
+      "note": "south"
+    },
+    {
+      "id": "roundabout",
+      "center_2180": [
+        706428,
+        604297
+      ],
+      "size_m": 300,
+      "note": "roundabout"
+    },
+    {
+      "id": "west",
+      "center_2180": [
+        705291.0,
+        605335.056
+      ],
+      "size_m": 300,
+      "note": "west"
+    }
+  ]
+}

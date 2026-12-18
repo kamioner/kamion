@@ -529,6 +529,45 @@ aw\derived\<kafel> /MIR` dla każdego przebudowanego kafla; przed reimportem spr
 - 22.11 01:2x (s24) :17 — 4 agentów wznowionych po limicie pracuje.
 - 22.11 :xx (s24) **Scalony monuments-s24 (ADR 0325)**: figura Zygmunta Augusta (2380 tris, kryza/korona/łańcuchy/płaszcz bez rąk — jak rzeźba; twarz toporna, w cieniu ciemna), bruk Placu Czarnieckiego: granit w romby z czerwonymi pasami (krata 2,255 m / 53,75° z ortofoto), tekstury +16,6 MB High; EditMode 1412/0. Kafle NIE synchronizowane (fala 6 przebudowuje bez tego kodu → knyszyn/tykocin do przebudowy po fali). Do usunięcia ręcznie: C:\artifacts\monuments-s24 (rendery Blendera poza repo, blokada zabezpieczeń). Pozostali: regen-wave-6, road-surface, banks-verges.
 - 22.11 :17 (s24) — 3 agentów w toku (fala 6/build #4, road-surface, banks-verges).
+- **18.12 07:05 (auto-merge)** scalono 57, pominięto 0 (konflikty).
+- **18.12 05:33 (auto-merge)** scalono 22, pominięto 0 (konflikty).
+- **18.12 05:09 (auto-merge)** scalono 3, pominięto 0 (konflikty).
+- **18.12 04:45 (auto-merge)** scalono 5, pominięto 0 (konflikty).
+- **18.12 04:23 (auto-merge)** scalono 8, pominięto 0 (konflikty).
+- **18.12 04:01 (auto-merge)** scalono 6, pominięto 0 (konflikty).
+- **18.12 03:40 (auto-merge)** scalono 6, pominięto 0 (konflikty).
+- **18.12 03:17 (auto-merge)** scalono 5, pominięto 0 (konflikty).
+- **18.12 02:55 (auto-merge)** scalono 5, pominięto 0 (konflikty).
+- **18.12 02:33 (auto-merge)** scalono 8, pominięto 0 (konflikty).
+- **18.12 02:11 (auto-merge)** scalono 4, pominięto 0 (konflikty).
+- **18.12 01:49 (auto-merge)** scalono 6, pominięto 0 (konflikty).
+- **18.12 01:24 (auto-merge)** scalono 3, pominięto 0 (konflikty).
+- **18.12 01:02 (auto-merge)** scalono 11, pominięto 0 (konflikty).
+- **18.12 00:38 (auto-merge)** scalono 12, pominięto 0 (konflikty).
+- **18.12 00:03 (auto-merge)** scalono 21, pominięto 0 (konflikty).
+- **17.12 23:50 (s25)** Właściciel zgodził się: (1) kafle same przenoszą produkty na F: (junction) i czyszczą worktree na końcu zlecenia (env.md + 20 kart w kolejce), (2) runner5: max 12 kafli naraz (TILES), (3) artifacts-to-hdd.ps1 co 6 h przenosi katalogi artifacts starsze niż doba na F:. auto-merge usuwa scalone worktree co 15 min. spendcap-requeue łapie też limit użycia (5 h).
+- **17.12 23:28 (auto-merge)** scalono 14, pominięto 0 (konflikty).
+- **17.12 23:08 (auto-merge)** scalono 23, pominięto 0 (konflikty).
+- **17.12 22:30 (auto-merge)** scalono 2, pominięto 3 (konflikty).
+- **17.12 21:55 (auto-merge)** scalono 21, pominięto 7 (konflikty).
+- **17.12 21:14 (auto-merge)** scalono 11, pominięto 6 (konflikty).
+- **17.12 20:30 (auto-merge)** scalono 15, pominięto 6 (konflikty).
+- **17.12 19:50 (auto-merge)** scalono 13, pominięto 6 (konflikty).
+- **17.12 19:00 (auto-merge)** scalono 25, pominięto 6 (konflikty).
+- **17.12 18:55 (s25)** queue-runner3 zastąpiony queue-runner5.sh (nohup w tle): worktree zakładane równolegle (PAR=6), rotacja dysków C/D/E (>60 GB), MAX=45. new-agent-worktree.ps1: przy C < 150 GB domyślnie D/E. Tempo startów ~6 zleceń / 4 min zamiast 1 / 3–5 min.
+- **17.12 18:19 (auto-merge)** scalono 33, pominięto 6 (konflikty).
+- **17.12 17:41 (auto-merge)** scalono 13, pominięto 6 (konflikty).
+- **17.12 17:02 (auto-merge)** scalono 18, pominięto 6 (konflikty).
+- **17.12 16:24 (auto-merge)** scalono 8, pominięto 6 (konflikty).
+- **17.12 15:43 (auto-merge)** scalono 17, pominięto 6 (konflikty).
+- **17.12 15:08 (auto-merge)** scalono 13, pominięto 5 (konflikty).
+- **17.12 14:33 (auto-merge)** scalono 16, pominięto 5 (konflikty).
+- **17.12 13:56 (auto-merge)** scalono 12, pominięto 5 (konflikty).
+- **17.12 13:21 (auto-merge)** scalono 9, pominięto 5 (konflikty).
+- **17.12 12:44 (auto-merge)** scalono 15, pominięto 5 (konflikty).
+- **17.12 12:07 (auto-merge)** scalono 22, pominięto 5 (konflikty).
+- **17.12 11:20 (auto-merge)** scalono 11, pominięto 5 (konflikty).
+- **17.12 10:39 (auto-merge)** scalono 3, pominięto 5 (konflikty).
 - **17.12 10:04 (auto-merge)** scalono 17, pominięto 5 (konflikty).
 - **17.12 09:30 (auto-merge)** scalono 12, pominięto 5 (konflikty).
 - **17.12 08:55 (auto-merge)** scalono 24, pominięto 5 (konflikty).

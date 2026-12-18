@@ -1,0 +1,92 @@
+{
+ "by_kind": {
+  "lane_blind_end": 3
+ },
+ "cases": [
+  {
+   "chain": "c:w189092752:5966266036-1642230887",
+   "dist_from_stop_m": 23.2,
+   "e": -739.16,
+   "junction": "j:n1642230887",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.6498535,
+   "lon": 23.1039157,
+   "n": -911.95,
+   "on_route": false,
+   "osm_ways": [
+    189092752
+   ],
+   "to_chain": "c:w205261183:1642230887-1642230904",
+   "turn_lanes": null,
+   "what": "kerb"
+  },
+  {
+   "chain": "c:w1489205917:6415301758-13650351736",
+   "dist_from_stop_m": 3.5,
+   "e": -398.93,
+   "junction": "j:n6415301758",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.6543652,
+   "lon": 23.1095081,
+   "n": -389.18,
+   "on_route": false,
+   "osm_ways": [
+    1489205917
+   ],
+   "to_chain": "c:w1064021336:9772648165-9772648155",
+   "turn_lanes": null,
+   "what": "kerb"
+  },
+  {
+   "chain": "c:w1064021336:9772648165-9772648155",
+   "dist_from_stop_m": 4.5,
+   "e": -398.15,
+   "junction": "j:n6415301758",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.6545429,
+   "lon": 23.1095372,
+   "n": -369.32,
+   "on_route": false,
+   "osm_ways": [
+    1064021336
+   ],
+   "to_chain": "c:w1489205917:6415301758-13650351736",
+   "turn_lanes": null,
+   "what": "kerb"
+  }
+ ],
+ "count": 3,
+ "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
+ "on_route": {},
+ "params": {
+  "dz_m": 0.8,
+  "kerb_ring_m": 0.3,
+  "lane_inset_m": 0.45,
+  "outbound_end_margin_m": 1.0,
+  "outbound_probe_m": 3.0,
+  "prop_inset_m": 0.2,
+  "station_m": 2.0,
+  "through_deg": 35.0
+ },
+ "region": "podlaskie-097-127",
+ "route_band_m": 30.0,
+ "route_segments_s_m": null,
+ "schema": "truck-sim-pl/road-consistency-qa/1",
+ "stats": {
+  "approach_lanes": 98,
+  "kerb_tris": 19658,
+  "lane_samples": 27798,
+  "lane_samples_beyond_tile": 31,
+  "marking_tris": 5397,
+  "props_checked": 393
+ }
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0651, OSM podlaskie-261108 © OpenStreetMap contributors ODbL. Kadry WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "dk8_north_s",
+      "pos_en": [
+        309.781,
+        979.011
+      ],
+      "heading_deg": 177.3,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK8 north"
+    },
+    {
+      "id": "dk8_north_n",
+      "pos_en": [
+        309.781,
+        979.011
+      ],
+      "heading_deg": 358.79,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK8 north"
+    },
+    {
+      "id": "dk8_local_s",
+      "pos_en": [
+        391.595,
+        -42.127
+      ],
+      "heading_deg": 175.14,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK8 local"
+    },
+    {
+      "id": "dk8_local_n",
+      "pos_en": [
+        399.215,
+        -131.804
+      ],
+      "heading_deg": 355.14,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK8 local"
+    },
+    {
+      "id": "dk8_south_s",
+      "pos_en": [
+        472.82,
+        -979.178
+      ],
+      "heading_deg": 174.91,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK8 south"
+    },
+    {
+      "id": "dk8_south_n",
+      "pos_en": [
+        472.82,
+        -979.178
+      ],
+      "heading_deg": 354.91,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK8 south"
+    }
+  ]
+}

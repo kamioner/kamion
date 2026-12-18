@@ -1,0 +1,58 @@
+{
+  "junctions": [
+    {
+      "id": "wiadukt",
+      "center_2180": [
+        699566,
+        592043
+      ],
+      "size_m": 160,
+      "note": "Kontrola rozdzielenia poziomów S61 i dojazdu."
+    },
+    {
+      "id": "polnoc",
+      "center_2180": [
+        699190,
+        593100
+      ],
+      "size_m": 160,
+      "note": "Jezdnie na dwóch różnych szwach."
+    },
+    {
+      "id": "poludnie",
+      "center_2180": [
+        700168,
+        591165
+      ],
+      "size_m": 180,
+      "note": "Obie jezdnie i równoległy dojazd."
+    },
+    {
+      "id": "lokalne",
+      "center_2180": [
+        700436.512,
+        592978.478
+      ],
+      "size_m": 150,
+      "note": "Połączenie drogi lokalnej z tertiary."
+    },
+    {
+      "note": "Kolizje na obu jezdniach pod wiaduktem.",
+      "center_2180": [
+        699335,
+        592520
+      ],
+      "id": "skrajnia",
+      "size_m": 160
+    },
+    {
+      "note": "Kontrola dojazdów i skrzyżowań lokalnych.",
+      "center_2180": [
+        700727,
+        591975
+      ],
+      "id": "wjazdy",
+      "size_m": 180
+    }
+  ]
+}

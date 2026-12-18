@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0706, OSM 261108, WORKING_VALUE camera settings",
+  "cameras": [
+    {
+      "id": "north_out",
+      "pos_en": [
+        -449.928,
+        984.053
+      ],
+      "heading_deg": 2.96,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "w856439659:8857299015-8420486680"
+    },
+    {
+      "id": "south_out",
+      "pos_en": [
+        -601.948,
+        -984.185
+      ],
+      "heading_deg": 185.51,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "w957184413:8857316217-7985459863"
+    },
+    {
+      "id": "south_in",
+      "pos_en": [
+        -590.066,
+        -984.186
+      ],
+      "heading_deg": 5.53,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "w957184416:7985459864-8857299016"
+    },
+    {
+      "id": "north_in",
+      "pos_en": [
+        -461.762,
+        984.048
+      ],
+      "heading_deg": 182.81,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "w966173566:8938715204-11291823130"
+    }
+  ]
+}

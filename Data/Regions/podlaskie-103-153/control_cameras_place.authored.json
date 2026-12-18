@@ -1,0 +1,66 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM 261108, EPSG:2180. Kadry WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "p103153_north",
+      "pos_en": [
+        -781.217,
+        982.41
+      ],
+      "heading_deg": 338,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "north"
+    },
+    {
+      "id": "p103153_south",
+      "pos_en": [
+        -478.528,
+        -979.988
+      ],
+      "heading_deg": 168,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "south"
+    },
+    {
+      "id": "p103153_east",
+      "pos_en": [
+        981.206,
+        39.133
+      ],
+      "heading_deg": 71,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "east"
+    },
+    {
+      "id": "p103153_south_east",
+      "pos_en": [
+        511.922,
+        -980.668
+      ],
+      "heading_deg": 199,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "south_east"
+    },
+    {
+      "id": "p103153_north_east",
+      "pos_en": [
+        511.942,
+        982.085
+      ],
+      "heading_deg": 338,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "north_east"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0700, EPSG:2180 roads.graph.json, camera and crop settings WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "seam_616105603",
+      "pos_en": [
+        -438.351,
+        -944.709
+      ],
+      "heading_deg": 56.21,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM way 616105603"
+    },
+    {
+      "id": "seam_616126209",
+      "pos_en": [
+        990.22,
+        745.952
+      ],
+      "heading_deg": 28.43,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM way 616126209"
+    },
+    {
+      "id": "seam_616126223",
+      "pos_en": [
+        977.638,
+        748.656
+      ],
+      "heading_deg": 208.49,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM way 616126223"
+    },
+    {
+      "id": "seam_1421380556",
+      "pos_en": [
+        -449.438,
+        -937.236
+      ],
+      "heading_deg": 236.1,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM way 1421380556"
+    },
+    {
+      "id": "seam_253851829",
+      "pos_en": [
+        603.879,
+        598.912
+      ],
+      "heading_deg": 151.67,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM way 253851829"
+    }
+  ]
+}

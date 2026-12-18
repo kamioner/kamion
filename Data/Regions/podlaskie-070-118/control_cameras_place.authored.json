@@ -1,0 +1,78 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0830, WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "west",
+      "pos_en": [
+        -999.04,
+        -406.6
+      ],
+      "heading_deg": 45.5,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM 958839232, WORKING_VALUE"
+    },
+    {
+      "id": "north",
+      "pos_en": [
+        -585.02,
+        989.9
+      ],
+      "heading_deg": 166.99,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM 965041685, WORKING_VALUE"
+    },
+    {
+      "id": "south_bridge",
+      "pos_en": [
+        -783.44,
+        -184.55
+      ],
+      "heading_deg": 39.25,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM 958839231, WORKING_VALUE"
+    },
+    {
+      "id": "north_bridge",
+      "pos_en": [
+        -524.82,
+        611.87
+      ],
+      "heading_deg": 179.06,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM 965041686, WORKING_VALUE"
+    },
+    {
+      "id": "local_north",
+      "pos_en": [
+        -809.04,
+        1005.16
+      ],
+      "heading_deg": 199.59,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM 337095722, WORKING_VALUE"
+    },
+    {
+      "id": "village",
+      "pos_en": [
+        587.58,
+        -1010.22
+      ],
+      "heading_deg": 336.72,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM 142231686, WORKING_VALUE"
+    }
+  ]
+}
