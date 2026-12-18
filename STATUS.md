@@ -8540,3 +8540,5 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6203 | Przeczytano zasady, D102–107 i S81. Brak modelu i testów na e578c46a. SDK 10.0.404.
 Następnie po implementacji: git diff --check
+B-6203 | GelatoStacks.Pack liczy pojemność z dwóch limitów, sprawdza ID i przydziela palety ordinal.
+Następnie: Get-Content game/Assets/_Project/Gameplay/GelatoStacks.cs
