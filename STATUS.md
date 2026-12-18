@@ -8522,3 +8522,5 @@ B-5415 | Model z limitem na sztukę i kontrolą sumy Int64.
 Dalej: New-Item game/Assets/_Project/Tests/EditMode/B5415Tests.cs -ItemType File
 B-5415 | Dodano 10 przypadków NUnit.
 Dalej: dotnet new console -o artifacts/codex-g78-b5415-s25/proba --no-restore
+B-5415 | .NET 39/39, GIS 77/77. Raport i próba w artifacts/codex-g78-b5415-s25. Unity UNVERIFIED.
+Dalej po odbiorze fali: Select-String -Path artifacts/tests/*.xml -Pattern "Game.Tests.EditMode.B5415Tests"
