@@ -8551,3 +8551,6 @@ Dalej: Get-Content Data/SourceManifests/gugik-bdot10k-2005.json
 
 tile-podlaskie-106-073-s25 — Dodatkowe BDOT i LoD1 powiatu 2005 zgodne z SHA
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-106-073 --context --refresh-restrictions
+
+tile-podlaskie-106-073-s25 — Regeneracja far_field po dodaniu 2005
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -rs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

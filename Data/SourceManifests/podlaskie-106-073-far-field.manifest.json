@@ -24,30 +24,30 @@
   },
   "building_height_sources": {
     "WORKING_VALUE-bdot-storeys-typology": 8,
-    "WORKING_VALUE-osm-storeys-typology": 87,
-    "gugik-lod1-measuredHeight": 194
+    "WORKING_VALUE-osm-storeys-typology": 86,
+    "gugik-lod1-measuredHeight": 209
   },
   "feature_counts": {
-    "buildings": 289,
+    "buildings": 303,
     "buildings_by_typology": {
       "block": 2,
       "hall": 36,
       "house": 5,
-      "office": 246
+      "office": 260
     },
     "chimneys": 0,
-    "forest_polygons": 427,
-    "power_lines": 36,
+    "forest_polygons": 504,
+    "power_lines": 59,
     "pylons": 1
   },
   "id": "podlaskie-106-073-far-field",
   "lod1_height_audit": {
-    "buildings": 48869,
+    "buildings": 90429,
     "conflicting_ids": 0,
     "duplicate_records": 0,
     "invalid_or_missing": 0,
-    "members": 281,
-    "usable_ids": 48869
+    "members": 536,
+    "usable_ids": 90429
   },
   "osm_lonlat_window": [
     23.1482,
@@ -67,10 +67,7 @@
     "2003",
     "2005"
   ],
-  "ring_powiaty_missing": [
-    "bdot10k-2005",
-    "lod1-2024-2005"
-  ],
+  "ring_powiaty_missing": [],
   "schema": "truck-sim-pl/source-manifest/1",
   "sources": [
     {
@@ -79,7 +76,11 @@
         "bdot10k/PL.PZGiK.335.BDOT10k.2003__OT_BUBD_A.gpkg": "4d8ac13321369eb05b9b940d30e38daa02da20200738605d441b49ed7ec9fcfa",
         "bdot10k/PL.PZGiK.335.BDOT10k.2003__OT_BUWT_P.gpkg": "62e04cfab58d558353b083621c5271de48a79a563a922660fb24698fd453a926",
         "bdot10k/PL.PZGiK.335.BDOT10k.2003__OT_PTLZ_A.gpkg": "2832f5e44180af0207ccf635a8266fbe081dddbcdd51cbbe681ae32634581713",
-        "bdot10k/PL.PZGiK.335.BDOT10k.2003__OT_SULN_L.gpkg": "87b41f68530906a1db589d081678ec54fbefe7c397126f5e81f1898c727330a2"
+        "bdot10k/PL.PZGiK.335.BDOT10k.2003__OT_SULN_L.gpkg": "87b41f68530906a1db589d081678ec54fbefe7c397126f5e81f1898c727330a2",
+        "bdot10k/PL.PZGiK.335.BDOT10k.2005__OT_BUBD_A.gpkg": "d0d9abac52612a27eaeaba42843a7a6664d086d03a020728c382a811a922b3d4",
+        "bdot10k/PL.PZGiK.335.BDOT10k.2005__OT_BUWT_P.gpkg": "b6229460466e6418d4ad6bf61e9c84572a2a68d56960ce182fc4e30b0c463e71",
+        "bdot10k/PL.PZGiK.335.BDOT10k.2005__OT_PTLZ_A.gpkg": "2241d37ebf460e910cfac0a82f754dd52f2df897be6ffe35a22f50ea95676a2d",
+        "bdot10k/PL.PZGiK.335.BDOT10k.2005__OT_SULN_L.gpkg": "1cf0b21500243e3cfa2bd58b4b984dd9a9dd78d5870896f37745ee304c3f5533"
       },
       "id": "gugik-bdot10k-2003+2005",
       "license": "Open public data — Art. 40a ust. 2 pkt 1 lit. a Prawa geodezyjnego i kartograficznego (Dz.U. 2020 poz. 276)",
@@ -88,7 +89,8 @@
     {
       "dataset": "Modele 3D budynków LoD1 (2024) powiaty 2003, 2005",
       "files": {
-        "lod1/2003_lod1_2024.zip": "31ddb9a5864110df6091cf544b61f9289014af3f19e3cb5ac68ca2dde8cb0308"
+        "lod1/2003_lod1_2024.zip": "31ddb9a5864110df6091cf544b61f9289014af3f19e3cb5ac68ca2dde8cb0308",
+        "lod1/2005_lod1_2024.zip": "75316b6de12778fa704030cb3fc51fb72c0a638ce3c7773765e68408799406ca"
       },
       "id": "gugik-lod1-2024-2003+2005",
       "license": "Open public data — Art. 40a ust. 2 pkt 1 lit. i Prawa geodezyjnego i kartograficznego",
@@ -106,7 +108,7 @@
   ],
   "streaming_building_policy": {
     "check_source_and_compressed_footprint": true,
-    "excluded_buildings": 218,
+    "excluded_buildings": 232,
     "inputs_sha256": {
       "Data/Regions/bialystok-antoniuk/route_start.json": "c4ade3f72bbde99423df651521d07389801dcc34c04d643107e6fb19a5af5041",
       "Data/Regions/bialystok-bacieczki-dobrzyniewo/route_start.json": "1cab329d003fb301b8fdffcf98928a336907f71fb6bdd3cfcd0dea318fc420a6",
@@ -649,6 +651,7 @@
       "Data/Regions/podlaskie-105-152/route_start.json": "692e3638d470a93e4caab144e74269c8c222e39116d9125fb91fbafde6235797",
       "Data/Regions/podlaskie-105-153/route_start.json": "2ba54d167f0d1badefb93c20e92e93d877eefc3578a29888ef2939e475b2ff10",
       "Data/Regions/podlaskie-106-072/route_start.json": "d14062ee631c2f99dae359fb697a42447da3d6129ef885325e23e95619fce092",
+      "Data/Regions/podlaskie-106-073/route_start.json": "c8635b15e0bbd459dc416a1d5f09c03687245f9061e48ca5efb05a9913dabd0f",
       "Data/Regions/podlaskie-106-090/route_start.json": "6e25d1ea4b8e5103c8146d363d74326ebb21f598c5e6d0764e1483e150aa5c11",
       "Data/Regions/podlaskie-106-091/route_start.json": "c266306a2af502f8d016949d70e50b58a4bbef859fe740b824c0baa4a53b22ca",
       "Data/Regions/podlaskie-106-092/route_start.json": "a96cfee60622d70ac76e3ea5ba3bde98eaa57d7e99f467a03079286f001228b5",
@@ -745,7 +748,7 @@
     "retained_buildings": 71,
     "route_clearance_m": 400.0,
     "schema": "far-field-building-ownership/1",
-    "source_buildings": 289,
+    "source_buildings": 303,
     "status": "WORKING_VALUE"
   }
 }
