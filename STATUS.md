@@ -8557,3 +8557,5 @@ B-5801 · SDK 14/14, 45 asercji, GIS 77/77. Raport artifacts/codex-g82-b5801-s25
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5801Tests'
 
 tile-podlaskie-088-136-r2-s25 coverage 458, CheckOnly rc=0. Dalej pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-136 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-088-136 -DetachDerived
+
+tile-podlaskie-088-136-r2-s25 prep6 staging rc=1. Dalej C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-088-136 --offline-index
