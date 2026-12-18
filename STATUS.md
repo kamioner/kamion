@@ -8377,3 +8377,4 @@ Dopisano tile-podlaskie-061-114-s25 raz. Kolejka 40 → 41, pozostało 0 gotowyc
 Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep5-s25\blocked.txt'
 ⊕ tile-podlaskie-115-080-s25 — wpis 562 potwierdzony, CheckOnly 1, brak cache prep5. OSM SHA OK, derived nadal junction. Próba odzyskania wejść i audyt OSM.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-115-080-s25/audit.py
+tile-podlaskie-115-080-s25 — WFS i SHA 13/13, prywatny staging z odtworzonego cache, odłączone junctiony.\nNastępnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-115-080
