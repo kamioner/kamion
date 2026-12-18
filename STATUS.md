@@ -8483,3 +8483,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd s
 
 449 eksport 129 punktów 258 m, bytes w dowodach
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-063-102
+
+449 64+64 GLB, zero kolizji, 3 próbki bez powierzchni. Szwy ponowić w UTF8
+Dalej: $env:PYTHONIOENCODING="utf-8"
