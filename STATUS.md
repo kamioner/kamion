@@ -8424,3 +8424,4 @@ Karta 561 obecna. CheckOnly prep5 exit 1, brak katalogu cache. Junctiony bez zmi
 0947: prywatny cache z URL indeksów WFS + PBF, 12 SHA OK, CheckOnly i DetachDerived exit 0 po wejściu przez git rev-parse --show-toplevel. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-104-153 --offline-index
 0947: ingest wskazał zaakceptowany indeks offline (exit 1), build_region exit 0. Graf 4/3, budynki 39, NMT bez luk, różnice zakładów do 0,94 m. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-153-s25
 0947: trasa W–E OK, 6 kamer, 4 punkty, 75 passed 2 skipped. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-153-s25
+0947: world i export exit 0, 1081 punktów. Kopia nawigacji przeniesiona do dowodów. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/edge_closures_check.py podlaskie-104-153
