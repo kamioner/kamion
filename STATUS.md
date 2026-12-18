@@ -8465,3 +8465,6 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 
 B-4909 | Model ParquetStaging, agregacja zmian na minutę, walidacja i CargoFit. SDK 10.0.404.
 Dalej: dotnet new console -o artifacts/codex-g73-b4909-s25/proba --no-restore
+
+B-4909 | 6 przypadków NUnit, projekt próby offline.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/ParquetStaging.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B4909Tests.cs artifacts/codex-g73-b4909-s25/proba
