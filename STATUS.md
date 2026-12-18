@@ -8539,3 +8539,4 @@ B-5701 | 7 przypadków NUnit. Dalej: dotnet run --project C:\Users\matma\Documen
 B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 B-6305 | Model opasań, walidacja i resztki. Dalej: Get-Content game/Assets/_Project/Gameplay/FoldCrateBands.cs (testy granic).
 B-6305 | 8 przypadków NUnit. Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g87-b6305-s25/proba -c Release
+B-6305 | Offline 63/63, GIS 77/77. artifacts/codex-g87-b6305-s25/WYNIKI.md. Unity UNVERIFIED. Dalej po zajęciu slotu przez lidera: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
