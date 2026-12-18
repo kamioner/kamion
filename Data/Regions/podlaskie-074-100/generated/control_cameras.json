@@ -1,0 +1,246 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0158",
+   "look_at": [
+    -806.441,
+    995.858,
+    124.573
+   ],
+   "note": "driver eye 2.5 m, control route s = 158 m of 1262 m (unnamed)",
+   "pos": [
+    -866.462,
+    996.267,
+    125.213
+   ],
+   "route_s_m": 157.738,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0473",
+   "look_at": [
+    -491.146,
+    985.171,
+    126.4
+   ],
+   "note": "driver eye 2.5 m, control route s = 473 m of 1262 m (unnamed)",
+   "pos": [
+    -551.167,
+    985.579,
+    127.514
+   ],
+   "route_s_m": 473.215,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0789",
+   "look_at": [
+    -175.897,
+    973.457,
+    131.064
+   ],
+   "note": "driver eye 2.5 m, control route s = 789 m of 1262 m (Szosa Białostocka)",
+   "pos": [
+    -235.904,
+    974.762,
+    130.585
+   ],
+   "route_s_m": 788.691,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1104",
+   "look_at": [
+    137.886,
+    981.336,
+    132.616
+   ],
+   "note": "driver eye 2.5 m, control route s = 1104 m of 1262 m (Szosa Białostocka)",
+   "pos": [
+    79.484,
+    967.387,
+    134.855
+   ],
+   "route_s_m": 1104.167,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dk64-west",
+   "look_at": [
+    -1099.939,
+    1007.701,
+    123.703
+   ],
+   "note": "place camera: Szew W",
+   "pos": [
+    -1000.02,
+    1003.67,
+    123.703
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dk64-srebrzysta",
+   "look_at": [
+    -890.191,
+    999.239,
+    123.858
+   ],
+   "note": "place camera: Srebrzysta",
+   "pos": [
+    -990.11,
+    1003.27,
+    123.858
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dk64-ryki",
+   "look_at": [
+    -799.251,
+    994.753,
+    124.915
+   ],
+   "note": "place camera: Ryki",
+   "pos": [
+    -899.149,
+    999.272,
+    124.915
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dk64-track",
+   "look_at": [
+    9.13,
+    964.411,
+    135.163
+   ],
+   "note": "place camera: Droga polna OSM 97515150",
+   "pos": [
+    -90.751,
+    969.296,
+    135.163
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dk64-lomzynska",
+   "look_at": [
+    201.962,
+    994.538,
+    134.464
+   ],
+   "note": "place camera: Łomżyńska",
+   "pos": [
+    104.336,
+    972.877,
+    134.464
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dk64-north",
+   "look_at": [
+    289.669,
+    1064.587,
+    132.457
+   ],
+   "note": "place camera: Szew N do karty 389",
+   "pos": [
+    205.115,
+    1011.196,
+    132.457
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 276.007,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    1004.639,
+    123.061
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -986.031,
+    1003.105,
+    123.523
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    1018.131,
+    117.325
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    1011.73,
+    982.167,
+    116.791
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    673.556,
+    -1023.0,
+    110.376
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    684.201,
+    -987.522,
+    109.627
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    225.392,
+    1023.0,
+    131.463
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    192.888,
+    1004.378,
+    132.382
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-074-100",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
