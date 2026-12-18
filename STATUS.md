@@ -8440,3 +8440,5 @@ Następny krok · Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-10
 Następny krok · & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-105-153 --offline-index
 506 · build_region offline 56,74 s, graf 47/47, 114 budynków, Z 156,31 m.
 Następny krok · Get-Content Data/Regions/podlaskie-105-153/roads.graph.json
+506 · check-route W–N i N–W po 4 węzły, 4 punkty kontroli i 3 kamery.
+Następny krok · pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-105-153-s25
