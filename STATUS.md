@@ -8540,3 +8540,6 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6214 · GelatoCharge liczy opłatę raz na ID punktu i sumuje kartony w checked. Przed zmianą brak modelu i testów.
 Następnie: git grep -n "class B6214Tests" -- game/Assets/_Project/Tests
+
+B-6214 · 5 przypadków NUnit, 23 asercje. Unity czeka na odbiór D107.
+Następnie: dotnet run --project artifacts/codex-g86-b6214-s25/proba
