@@ -8466,3 +8466,6 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 ## B-4912 codex-g73-b4912-s25
 Model gotowy. Numeracja od 1, braki osobno dla partii. Następnie przygotować testy po skopiowaniu źródeł:
 Copy-Item game/Assets/_Project/Gameplay/ParquetDamage.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g73-b4912-s25\proba
+
+B-4912: 11 przypadków NUnit, kopie w proba. Następnie po przygotowaniu projektu SDK:
+dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g73-b4912-s25\proba
