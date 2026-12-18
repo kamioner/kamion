@@ -8409,3 +8409,5 @@ Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artif
 
 B-4010 codex-g64-b4010-s25 · Model pojedynczej dostawy i trzy powody zwrotu. Przed zmianą brak modelu i testów.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/NewsprintDropBox.cs
+B-4010 · 19 przypadków NUnit, kopie źródeł w proba.
+Następny krok: dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g64-b4010-s25/proba --logger console
