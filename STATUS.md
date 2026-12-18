@@ -8435,3 +8435,5 @@ tile-podlaskie-072-122-s25 · build_region offline 129 węzłów, 139 krawędzi,
 Następny krok · Get-Content Data/Regions/podlaskie-072-122/region.yaml
 tile-podlaskie-072-122-s25 · S61 od 530 do 532, zgodne XYZ 12 styków, 6 punktów QA
 Następny krok · pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-072-122-s25
+tile-podlaskie-072-122-s25 · check-route exit 0, 13 węzłów
+Następny krok · pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-072-122-s25
