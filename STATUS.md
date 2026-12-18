@@ -8487,3 +8487,5 @@ tile-podlaskie-103-079-s25 — check-route W–S i S–W po 9 węzłów. Dalej w
 tile-podlaskie-103-079-s25 — Świat prywatny i eksport 179 punktów. Dalej w prywatnym stage: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-103-079 --out C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-103-079-s25/route_obstacles.json
 
 tile-podlaskie-103-079-s25 — Zapora W 8 m, konflikty nierozwiązane 1 do 0, pytest 75 passed 2 skipped. Dalej w prywatnym stage: wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-103-079
+
+tile-podlaskie-103-079-s25 — ADR 0483 i raport offline, Win64 oczekuje na lidera. Dalej w prywatnym stage: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-079-s25 (po uzgodnieniu importu i kontroli PHONE_RUN)
