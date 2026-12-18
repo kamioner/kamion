@@ -8559,3 +8559,7 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 ### 2026-12-19 tile-podlaskie-090-151-r2-s25
 ADR 0471 BLOCKED, brak 1 węzła NMT, SHA prep6 12/12, derived współdzielony. PRG do decyzji lidera.
 Dalej — Get-ChildItem F:\kamion-archiwum\cache-prep\podlaskie-090-151 -Recurse -Filter *.asc
+
+### 2026-12-19 tile-podlaskie-090-151-r2-s25
+NMT 2025 brak XY 756735 700447 wewnątrz kafla. Testy 77/77. Staging wstrzymany.
+Dalej — Po korekcie pokrycia i PRG przez lidera — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-090-151 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-090-151 -CheckOnly
