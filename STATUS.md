@@ -8480,3 +8480,4 @@ tile-podlaskie-103-080-s25 Ingest potwierdził indeks offline, kod ingest 1 1.59
 tile-podlaskie-103-080-s25 Graf 131 węzłów i 137 krawędzi, 382 budynki. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-080-s25
 tile-podlaskie-103-080-s25 Graf sprawdzony W-E i E-W. Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-103-080 --context --refresh-restrictions
 tile-podlaskie-103-080-s25 Świat wygenerowany. Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-103-080
+tile-podlaskie-103-080-s25 Eksport 1307 punktów, 2613 m. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-080-s25
