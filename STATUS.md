@@ -8439,3 +8439,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 0489 DK66 oba kierunki 42 węzły, 5 kamer i 5 punktów QA.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-071-089-s25
+
+0489 świat 2711 s, eksport 852 punkty, KRTG w dowodach. Heavy zwolniony.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-071-089 --out artifacts/tile-podlaskie-071-089-s25/obstacles.json
