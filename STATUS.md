@@ -8394,3 +8394,6 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-105-153 -CacheRoot
 
 G64 · Zarezerwowano B-4001–4015 i opisano 15 niezależnych kart S59. CargoFit jest na d17d11918e.
 Następny krok: rg '^## B-' docs/owner/BACKLOG-S59.md
+
+G64 · 15 kart w kolejce, 60 rozłącznych ścieżek, GIS 77 passed. Dowody w artifacts/codex-game-triage64-s25/WYNIKI.md. Odbiór Unity D107 pozostaje UNVERIFIED.
+Następny krok lidera: git diff main...codex-game-triage64-s25 -- docs/owner/BACKLOG-S59.md STATUS.md
