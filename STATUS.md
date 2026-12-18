@@ -8447,3 +8447,6 @@ Następny krok: Get-Content artifacts/codex-g70-b4601-s25/WYNIKI.md
 
 B-4613 model WindowRackNesting, grupy ordinal, CargoFit i checked. Baza 7e452c4 bez modelu i testów.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/WindowRackNesting.cs
+
+B-4613 dodano Game.Tests.EditMode.B4613Tests i kopie offline.
+Następny krok: dotnet test C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g70-b4613-s25/proba --logger trx
