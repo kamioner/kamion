@@ -8430,3 +8430,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4512 | Model OrchestraEncore porównuje 2 zakończenia i sprawdza CargoFit. D107 offline.
 Następnie: Get-Content game/Assets/_Project/Gameplay/OrchestraEncore.cs
+
+B-4512 | Dodano 17 przypadków NUnit i kopie do próby D107.
+Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g69-b4512-s25/proba
