@@ -8441,3 +8441,5 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m p
 Dalej: Get-Content Data/SourceManifests/podlaskie-108-065.gugik-availability.json
 0832 — WFS 8/8, staging prywatny 12/12 SHA, CheckOnly i DetachDerived exit 0
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-108-065 --offline-index
+0832 — build_region 60,94 s, 92 węzły, 100 krawędzi, 756 budynków
+Dalej: Get-Content Data/Regions/podlaskie-108-065/roads.graph.json
