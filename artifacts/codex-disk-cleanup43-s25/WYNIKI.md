@@ -79,3 +79,9 @@ Wolne przed pomiarem C, D, E w bajtach — [243226853376, 186710237184, 19085599
 
 
 
+Brak D:/kamion-archive i D:/kamion-backup.
+
+## Worktree i katalogi osierocone
+
+22 wstępnych kandydatów z exit=0 i scaloną gałęzią zniknęło z listy przed operacją. W ponownej kontroli 0 do usunięcia. Nie uruchamiałem rmwt. git worktree prune -nv nie wskazał wpisów. Jedyny katalog poza rejestrem to chroniony tile-bialystok-dojlidy-gorne-s25. Nie usunąłem worktree, gałęzi ani osieroconych katalogów.
+
