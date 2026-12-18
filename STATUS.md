@@ -8461,3 +8461,7 @@ Nastepnie: Get-Content game/Assets/_Project/Gameplay/CandleQuota.cs
 ### B-4806 WIP 2
 Game.Tests.EditMode.B4806Tests: 16 przypadkow. Kopie przygotowane do proby offline.
 Nastepnie po dodaniu Program.cs: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g72-b4806-s25/proba -c Release
+
+### B-4806 WIP 3
+Offline 57/57, GIS 77/77. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g72-b4806-s25/WYNIKI.md. Unity UNVERIFIED (D107).
+Lider po odbiorze fali: Select-String -Path 'artifacts/**/*.xml' -Pattern 'Game.Tests.EditMode.B4806Tests'
