@@ -8450,3 +8450,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 0679 · build_world i export-route OK, 1381 punktów
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-105-074
+
+0679 · GIS i szew S OK, 75 testów zaliczonych, 2 pominięte, Win64 oczekuje
+Następnie: git diff --stat 683e903e16 HEAD
