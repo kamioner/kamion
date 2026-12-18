@@ -8532,3 +8532,4 @@ B-5212 | GIS 77/77. Raport i próba w artifacts/codex-g76-b5212-s25. Unity UNVER
 Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-5509 · Model i walidacja plomb gotowe. Dalej: Get-Content game/Assets/_Project/Gameplay/GlassArtSeal.cs przed testami NUnit.
+B-5509 · Dodano 8 przypadków NUnit. Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g79-b5509-s25/proba
