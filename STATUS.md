@@ -8540,3 +8540,6 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6313: model propozycji, 4 powody pominięcia, bez księgowania.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/FoldCrateDeposit.cs artifacts/codex-g87-b6313-s25/proba
+
+B-6313: 5 przypadków NUnit, kopie źródeł do próby offline.
+Następnie: dotnet run --project artifacts/codex-g87-b6313-s25/proba
