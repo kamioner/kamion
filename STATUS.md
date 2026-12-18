@@ -8443,3 +8443,5 @@ Dalej: Get-Content Data/SourceManifests/podlaskie-108-065.gugik-availability.jso
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-108-065 --offline-index
 0832 — build_region 60,94 s, 92 węzły, 100 krawędzi, 756 budynków
 Dalej: Get-Content Data/Regions/podlaskie-108-065/roads.graph.json
+0832 — DK66 W–S, 4 kamery wlotów, OSM maxaxleload 8 t
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-108-065-s25
