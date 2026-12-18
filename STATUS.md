@@ -8561,3 +8561,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-103-147 -CacheRoot F:\k
 
 373 r2 — Staging prywatny E, 12 SHA256 OK, derived odłączony
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-103-147
+
+373 r2 — Ingest rc=1, accepted offline index, PBF lokalny
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-103-147 --offline-index
