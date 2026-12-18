@@ -8406,3 +8406,6 @@ Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\art
 
 B-4202 codex-g66-b4202-s25 · .NET 4028/4028, GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107.
 Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g66-b4202-s25\WYNIKI.md'
+
+## codex-g64-b4008-s25 B-4008
+Model wyjazdu i bramka CargoFit gotowe. Dalej testy i kopia do SDK: Copy-Item game/Assets/_Project/Gameplay/NewsprintDeparture.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g64-b4008-s25/proba
