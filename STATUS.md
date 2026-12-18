@@ -8438,3 +8438,5 @@ Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/arti
 Następny krok · Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-105-153.json
 506 · Prywatne odtworzenie z indeksów WFS i manifestów, SHA 12/12. CheckOnly i DetachDerived 0 przez zarejestrowaną ścieżkę.
 Następny krok · & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-105-153 --offline-index
+506 · build_region offline 56,74 s, graf 47/47, 114 budynków, Z 156,31 m.
+Następny krok · Get-Content Data/Regions/podlaskie-105-153/roads.graph.json
