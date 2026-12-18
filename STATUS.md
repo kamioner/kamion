@@ -8428,3 +8428,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -B a
 
 podlaskie-093-157 — 27 przecięć OSM, S61 4454,99 m, DW662 1796,11 m. DetachDerived z fizycznej ścieżki exit 1, brak ASC, derived nadal junction.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/tile-podlaskie-093-157-s25/graph.py
+
+podlaskie-093-157 — ADR 0906, 4 punkty QA, 2 lokalne połączenia z S do DW662 w OSM. Brak cache prep5, odbiór świata i playera oczekuje.
+Po przywróceniu cache: Set-Location C:/kamion-wt/tile-podlaskie-093-157-s25; pwsh scripts/stage-podlasie.ps1 -Region podlaskie-093-157 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
