@@ -8478,3 +8478,4 @@ tile-podlaskie-097-072-s25 — zgodne XY DK19 na E i S, brama na 210042889. Po p
 
 491 / 0877 ponowny odbiór. Wpis coverage jest, CheckOnly prep5 exit 1, derived wspólny. Produkty dfae21e4e8 na F. Dalej: Get-FileHash 'C:\Users\matma\Documents\Claude\kamion/artifacts/produkty-podlasie/podlaskie-083-059/manifest.json'
 491 — SHA 286/286, 1089080919 B. Archiwalny stage 13/13 CheckOnly i DetachDerived exit 0 z fizycznej ścieżki, junction derived odpięty. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-083-059
+491 — ingest exit 1 odsyła do indeksu, region offline exit 0 w 78,33 s bez różnic Git. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-083-059-s25
