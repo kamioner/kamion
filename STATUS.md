@@ -8436,3 +8436,6 @@ Następnie: Copy-Item game/Assets/_Project/Gameplay/OrchestraReceipt.cs,game/Ass
 
 B-4511 · SDK 10.0.404, 0 błędów i ostrzeżeń, 47/47 offline.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-4511 · GIS 77/77, raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g69-b4511-s25\WYNIKI.md. Unity UNVERIFIED (D107).
+Lider po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B4511Tests'
