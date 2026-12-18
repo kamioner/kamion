@@ -8409,3 +8409,4 @@ Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artif
 
 B-4015 | Model i kontrola CargoFit gotowe. Dalej: Get-Content game/Assets/_Project/Gameplay/NewsprintMargin.cs
 B-4015 | NUnit gotowy. Dalej: Copy-Item game/Assets/_Project/Gameplay/NewsprintMargin.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g64-b4015-s25/proba
+B-4015 | Offline 44/44, GIS 77/77 PASS. Unity UNVERIFIED. Lider przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
