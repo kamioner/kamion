@@ -8541,3 +8541,6 @@ Następnie przygotować testy i kopie: Copy-Item game/Assets/_Project/Gameplay/C
 
 B-5708: dodano Game.Tests.EditMode.B5708Tests i kopie do próby D107.
 Po utworzeniu projektu SDK: dotnet run --project artifacts/codex-g81-b5708-s25/proba
+
+B-5708: .NET NUnit 23/23 (48 asercji), GIS 77/77. Raport artifacts/codex-g81-b5708-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
