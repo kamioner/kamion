@@ -8544,3 +8544,5 @@ B-6308 | Model skrytki, walidacja i kolejność zdarzeń.
 Następnie: dotnet new console -o artifacts/codex-g87-b6308-s25/proba --no-restore
 B-6308 | 9 przypadków NUnit do odbioru fali.
 Następnie: dotnet run --project artifacts/codex-g87-b6308-s25/proba -c Release
+B-6308 | .NET 108/108, budżety 77/77, raport artifacts/codex-g87-b6308-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
