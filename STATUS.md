@@ -8422,3 +8422,5 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 ### ADR 0945 · podlaskie-102-153
 Karta 559 obecna. CheckOnly exit 1, brak cache prep5. Nie odpinano wspólnego derived. Inwentaryzacja w artifacts/tile-podlaskie-102-153-s25/inputs.csv.
 Dalej: Get-Content Data/Regions/podlaskie-102-152/roads.graph.json -First 12
+DW651 W–S 1637,515 m. Punkty QA i końce z PBF, styk S zgodny. Dalszy przebieg ku DW653 wymaga sprawdzenia na wschód od 102-152.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
