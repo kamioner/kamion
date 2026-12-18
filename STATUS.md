@@ -8360,3 +8360,4 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-091-154 -CacheRoot 'C:\
 Partia 9 zapisana raz. Kolejka 30 → 61 (30 kafli i kontynuacja), pozostał tile-podlaskie-061-114-s25.
 Następny krok lidera — kontrola listy: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\lead-s25\later-tiles.txt'
 tile-podlaskie-093-158-s25 Karta 521 potwierdzona, CheckOnly exit 1. Dalej Get-ChildItem Data/Plans/podlasie-s25
+tile-podlaskie-093-158-s25 DetachDerived exit 1, brak cache prep5. Dalej cmd /c wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
