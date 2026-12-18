@@ -8468,3 +8468,6 @@ Dalej: $rid='podlaskie-068-121'; Get-Content Data/SourceManifests/wave-offline-n
 
 [tile-podlaskie-068-121-s25] Staging prywatny 15/15 SHA, oba kody 0
 Dalej: $rid='podlaskie-068-121'; & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region $rid --offline-index
+
+[tile-podlaskie-068-121-s25] build_region offline 99,59 s, bez różnic w Git, lokalny derived
+Dalej: $rid='podlaskie-068-121'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-068-121-s25
