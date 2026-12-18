@@ -8560,3 +8560,5 @@ B-5905 · Model jednej serii, dwa limity i rozkład po indeksie. Brak podwójnyc
 Dalej: Get-Content game/Assets/_Project/Gameplay/GlazePalletLayers.cs i przygotować B5905Tests.
 B-5905 · 9 przypadków NUnit przygotowanych do odbioru.
 Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g83-b5905-s25/proba
+B-5905 · .NET 60/60 asercji, GIS 77/77. Raport artifacts/codex-g83-b5905-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5905Tests'
