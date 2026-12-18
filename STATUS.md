@@ -8498,3 +8498,4 @@ Fala 74 · Zarezerwowano B-5001–5015, propozycja S69. Następnie sprawdź nazw
 Fala 74 · 15 kart i task.md zweryfikowanych, 60 rozłącznych ścieżek. Po wysłaniu sprawdź kolejkę przez Select-String codex-g74- ../../..//artifacts/lead-s25/queue.txt
 Fala 74 · 15 zleceń w kolejce, raport i manifest w artifacts/codex-game-triage74-s25. Lider po integracji sprawdza komplet plików z katalogu głównego repo przez Get-Content artifacts/codex-game-triage74-s25/sciezki.txt | ForEach-Object { git cat-file -e "HEAD:$_" }
 B-5005 · Model RinkSkates, bilans w minucie gotowości i opcjonalny limit na rozmiar. Dalej: Get-Content game/Assets/_Project/Gameplay/RinkSkates.cs
+B-5005 · Dodano NUnit i metadane. Dalej: dotnet run --project artifacts/codex-g74-b5005-s25/proba
