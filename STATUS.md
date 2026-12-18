@@ -8429,3 +8429,5 @@ Karta 535 obecna. CheckOnly exit 1, brak cache prep5. derived pozostaje junction
 0921 WIP 4 — 18 SHA zgodnych, CheckOnly i DetachDerived exit 0 z kanonicznej ścieżki Git, brak derived i generated. Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-071-124 --offline-index
 
 0921 WIP 5 — build_region offline 57 węzłów, 60 krawędzi, 84 budynki. Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-071-124-s25
+
+0921 WIP 6 — check-route OK 7 węzłów, kamery z grafu. Dalej pod slotem heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-071-124 --context --refresh-restrictions
