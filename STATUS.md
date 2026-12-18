@@ -8397,3 +8397,5 @@ podlaskie-074-077 WFS potwierdził godła, prywatny cache z manifestów 11/11 SH
 Następnie w prywatnej kopii: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-074-077 --offline-index
 podlaskie-074-077 build_region offline exit 0. Z 129,88 m, 108 obiektów, 8 krawędzi, 0 braków NMT. Produkty w artifacts/tile-podlaskie-074-077-s25/run.
 Następnie: Get-Content Data/Regions/podlaskie-074-077/roads.graph.json
+podlaskie-074-077 --check-route S–N i N–S OK (3 węzły), 4 kadry QA. Build wymaga tekstur w prywatnej kopii.
+Następnie: robocopy art-source/world C:\kamion-wt\tile-podlaskie-074-077-s25\artifacts\tile-podlaskie-074-077-s25/run/art-source/world /E
