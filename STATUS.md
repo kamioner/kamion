@@ -8456,3 +8456,6 @@ Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 
 B-4801: dodano CandleInsert z filtrem palet, luzami całkowitymi i rankingiem. Stan w definicji wkładu.
 Następny krok: dotnet new console -o artifacts/codex-g72-b4801-s25/proba --no-restore
+
+B-4801: dodano 24 przypadki NUnit EditMode. Próba SDK utworzona.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/CandleInsert.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B4801Tests.cs artifacts/codex-g72-b4801-s25/proba
