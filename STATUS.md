@@ -8359,3 +8359,5 @@ Oba kierunki S61 check-route exit 0 po 13 węzłów. Zapisano S→E oraz 5 punkt
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-088-152-s25
 Świat 872,71 s, eksport 1071 pkt / 2141 m. Plik Nav z generatora przeniesiony do dowodów. Zwolniono heavy.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-088-152
+75 passed, 2 skipped. E 7 dróg, 0 FAIL, 1 przejście. Trasa 0 kolizji, 2 próbki bez nawierzchni.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/junction_topview.py --region podlaskie-088-152 --out 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-088-152-s25/junctions'
