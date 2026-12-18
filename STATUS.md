@@ -8539,3 +8539,4 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 Zarezerwowano B-6301–6315 dla S82 po S81 fali 86. Następnie: git show main:game/Assets/_Project/Gameplay/CargoFit.cs
 S82 obejmuje 15 samodzielnych modeli. Następnie: git ls-tree -r --name-only main -- game/Assets/_Project
 Utworzono 15 kart i task.md, 60 ścieżek bez trafień w 1377 plikach kart i main 64c81ca48d. Następnie: git diff HEAD~2 --check
+Potwierdzono 15 pojedynczych wpisów g87 w queue.txt. Raport w artifacts/codex-game-triage87-s25/WYNIKI.md. Lider po realizacji: git ls-tree -r --name-only main -- game/Assets/_Project | Select-String 'FoldCrate|B63(0[1-9]|1[0-5])Tests'
