@@ -8515,3 +8515,6 @@ Dalej: dotnet new console -o artifacts/codex-g75-b5107-s25/check --no-restore
 
 B-5107 · .NET 12/12, 0 błędów i ostrzeżeń, budżety 77/77, oba GUID unikalne. Unity UNVERIFIED. Raport artifacts/codex-g75-b5107-s25/WYNIKI.md.
 Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+G79 · Zarezerwowano B-5501–5515 w lead-s25, po S72 i S73. Plan S74 dla pracowni tkackich.
+Dalej: git ls-tree -r --name-only main -- game/Assets/_Project/Gameplay | Select-String Loom
