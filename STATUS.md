@@ -8400,3 +8400,6 @@ Dalej: Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-070-124.json
 
 537 • WFS 8/8, prywatny cache 18/18 SHA, CheckOnly i DetachDerived exit 0. Lokalny derived.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-070-124 --offline-index
+
+537 • build_region offline 0, 9 węzłów, 6 krawędzi, 95 budynków. Z 137,05 m.
+Dalej: Get-Content Data/Regions/podlaskie-070-124/roads.graph.json
