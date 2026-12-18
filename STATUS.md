@@ -8423,3 +8423,5 @@ B-4404 — Model rezerwy i dwa niezależne niedobory. Następnie skopiować źr�
 Copy-Item game/Assets/_Project/Gameplay/CeramicReserve.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g68-b4404-s25/proba
 B-4404 — 6 przypadków NUnit. Następnie próba offline.
 dotnet run --project artifacts/codex-g68-b4404-s25/proba
+B-4404 — .NET 52/52, GIS 77/77. Unity UNVERIFIED. Lider po integracji fali uruchamia w zajętym slocie heavy:
+pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
