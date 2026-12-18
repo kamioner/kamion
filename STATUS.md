@@ -8518,3 +8518,6 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 
 0799 • 3108ea6e2b • rejestr 413 obecny, CheckOnly 1, brak prep5. Prywatna weryfikacja 12 plików z manifestów WFS/GUGiK.
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-096-069-s25/pinned.json' -Raw | ConvertFrom-Json
+
+0799 • Prywatna kopia GUGiK wg indeksów prep5 i lokalny PBF. CheckOnly i DetachDerived 0, 13 SHA zgodnych.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-096-069 --offline-index
