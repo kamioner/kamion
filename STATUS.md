@@ -8559,3 +8559,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 ### tile-podlaskie-107-154-r2-s25
 ADR 0899, blocked261-573.csv i sources.authored.json blokują staging. Brak akceptacji coverage.csv. Wspólny junction derived pozostaje nietknięty.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+R2 audyt bez stagingu — 12/12 SHA wejść zgodnych, 88 035 luk poza PRG 2009 + 2 m, 77 testów OK. Archiwum 25/25 zgodne, 0 GLB.
+Dalej po decyzji lidera o masce i kontekście — sprawdź akceptację poleceniem: Select-String podlaskie-107-154 Data/Plans/podlasie-s25/coverage.csv
