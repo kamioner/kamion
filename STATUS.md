@@ -8543,3 +8543,6 @@ Następnie: New-Item game/Assets/_Project/Tests/EditMode/B6304Tests.cs -ItemType
 
 B-6304 | NUnit 8 przypadków, 2 nowe GUID.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/FoldCrateAdapters.cs,game/Assets/_Project/Gameplay/CargoFit.cs -Destination artifacts/codex-g87-b6304-s25/proba
+
+B-6304 | .NET 10 PASS 8/8, 51 asercji, 0 ostrzeżeń.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
