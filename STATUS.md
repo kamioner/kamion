@@ -8407,3 +8407,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 ## tile-podlaskie-106-153-s25 • Pięć kadrów orto i GLB, kontrola styków i dróg lokalnych
 Dalej: git status --short
+
+## tile-podlaskie-106-153-s25 • ADR 0893 i szew E, 3 zgodne przecięcia, 0 FAIL
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-106-153-s25/seam.md
