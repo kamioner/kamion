@@ -8541,3 +8541,5 @@ B-6306 | Model z osobnym saldem pełnych skrzynek i prefiksem wiązek.
 Dalej: git diff --check -- game/Assets/_Project/Tests/EditMode/B6306Tests.cs
 B-6306 | 6 przypadków NUnit EditMode.
 Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g87-b6306-s25\proba -c Release
+B-6306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g87-b6306-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej (lider po zajęciu slotu heavy): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
