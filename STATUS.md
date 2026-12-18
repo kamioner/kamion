@@ -8540,3 +8540,5 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6402 | Sprawdzono D102–107, S83 i CargoFit. Brak modelu i testów.
 Dalej: git diff --check -- game/Assets/_Project/Gameplay/MillLots.cs
+B-6402 | MillLots wybiera jedną partię w jednym przejściu, bez sumowania stanów.
+Dalej: git diff --cached --check -- game/Assets/_Project/Tests/EditMode/B6402Tests.cs
