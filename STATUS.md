@@ -8506,3 +8506,6 @@ Dalej: git ls-files "*test_budget_0221.py" "*test_typology_0238.py" "*test_world
 
 B-5001 · Budżety 77/77, GUID unikalne, artifacts/codex-g74-b5001-s25/WYNIKI.md. Unity UNVERIFIED.
 Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-5111 · Model FencingSequence, walidacja permutacji i CargoFit, szczyt także przy braku miejsca.
+Dalej: dotnet new console --no-restore -o artifacts/codex-g75-b5111-s25/check
