@@ -8543,3 +8543,6 @@ Następnie: git status --short; dotnet --version (przygotowanie B6109Tests).
 
 B-6109: przygotowano 24 przypadki NUnit i kopie offline.
 Następnie: dotnet test C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g85-b6109-s25\proba\proba.csproj --logger trx
+
+B-6109: offline 24/24 (81 asercji), GIS 77/77, raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g85-b6109-s25\WYNIKI.md. Unity UNVERIFIED do odbioru fali.
+Następnie po uzyskaniu XML przez lidera: Select-Xml -Path *.xml -XPath '//test-case[contains(@fullname, "Game.Tests.EditMode.B6109Tests")]'
