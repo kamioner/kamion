@@ -8540,3 +8540,6 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6314 | Sprawdzono S82, D102–107 i CargoFit. Na e578c46 brak modelu i testów.
 Następnie: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
+
+B-6314 | Model At, walidacja historii, grupowanie ordinal, zaległość po terminie.
+Następnie: Get-Content game/Assets/_Project/Gameplay/FoldCrateAging.cs
