@@ -8422,3 +8422,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 ## codex-game-triage69-s25 · rezerwacja
 S50 zajęty. Zarezerwowano B-4501–4515 dla S64. Baza 16b6ca7604.
 Następny krok — New-Item docs/owner/BACKLOG-S64.md -ItemType File
+
+S64 · 15 propozycji obsługi trasy orkiestry. D107, bez Unity.
+Następny krok — Get-Content docs/owner/BACKLOG-S64.md | Select-String 'B-45'
