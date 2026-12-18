@@ -8519,3 +8519,5 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 ## 556 podlaskie-090-149
 CheckOnly odrzucony. blocked261-573.csv wskazuje ADR 0942 i 44 braki NMT. Brak rejestracji w tools/worldgen/regions.py. Junction derived do wspólnych danych, bez zapisu.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+77 testów zaliczonych w 102,03 s. Log tests.log w artifacts/tile-podlaskie-090-149-s25.
+Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
