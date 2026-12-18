@@ -8540,3 +8540,4 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6213 | Model, 4 rodzaje skanów, braki według sklepu. Dalej: Get-Content game/Assets/_Project/Gameplay/GelatoReturns.cs
 B-6213 | 9 przypadków NUnit. Dalej: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g86-b6213-s25/proba --no-restore
+B-6213 | Offline 78/78, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g86-b6213-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu heavy): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
