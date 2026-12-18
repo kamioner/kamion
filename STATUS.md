@@ -8473,3 +8473,4 @@ Wznowienie 439 po merge 7a1553630c. Dalej pwsh scripts/stage-podlasie.ps1 -Regio
 439 CheckOnly exit 1, brak cache prep5. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 439 GIS 77/77 exit 0 (87,10 s). Dalej Get-Content Data/SourceManifests/gugik-*-2006.json
 439 WFS 8/8, staging prywatny E 12/12 exit 0. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-068-115 --offline-index
+439 build_region exit 0, 109/113/168. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-068-115 --check-route
