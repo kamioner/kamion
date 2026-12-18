@@ -8378,3 +8378,4 @@ Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\ar
 
 ## tile-podlaskie-092-151-s25 — kontrola wejść
 Karta 570 obecna, CheckOnly exit 1, brak katalogu prep5. OSM SHA zgodne. Następnie: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Testy budżetowe 77/77. Następnie: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' 'C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-092-151-s25/seams.py'
