@@ -8420,3 +8420,4 @@ B-4001 · GIS 77/77. Unity UNVERIFIED do zbiorczego odbioru D107, w XML sprawdzi
 Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g64-b4001-s25\WYNIKI.md'
 tile-podlaskie-103-153-s25 — Karta 560 obecna, CheckOnly 1, brak katalogu prep5. Dalej: git grep prep5 -- scripts
 tile-podlaskie-103-153-s25 — 77 testów OK, zgodny SHA OSM, brak 11 plików GUGiK. Dalej: cmd /c $wg artifacts/tile-podlaskie-103-153-s25/osm.py
+tile-podlaskie-103-153-s25 — OSM 2126,881 m N–S, pięć kamer i siedem punktów QA. Dalej: Test-Path $cache
