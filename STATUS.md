@@ -8421,3 +8421,5 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4102 — sprawdzono D102–107, S60 i CargoFit. Brak modelu i testów w bazie.
 Następnie: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
+B-4102 — dodano Split, kontrolę masy i osobną listę wiader bez roku.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/HoneyFlight.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g65-b4102-s25/proba
