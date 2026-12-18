@@ -8479,3 +8479,4 @@ tile-podlaskie-072-080-s25 — CheckOnly 1, brak cache prep5, 11/15 wejść poza
 tile-podlaskie-072-080-s25 — 15 SHA zgodnych, staging prywatny z manifestów. Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-072-080 --offline-index
 tile-podlaskie-072-080-s25 — build_region offline OK, Z 131.24. Dalej: Get-Content Data/Regions/podlaskie-072-080/roads.graph.json
 tile-podlaskie-072-080-s25 — DK63 E–N i kamery szwów oraz dojazdów. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-072-080-s25
+tile-podlaskie-072-080-s25 — check-route OK E–N i N–E. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-072-080-s25
