@@ -8521,3 +8521,6 @@ Dalej: New-Item -ItemType File game/Assets/_Project/Tests/EditMode/B5407Tests.cs
 
 B-5407 · 9 przypadków NUnit EditMode, oba nowe pliki .meta.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/PipeDockWindows.cs,game/Assets/_Project/Tests/EditMode/B5407Tests.cs "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g78-b5407-s25/proba"
+
+B-5407 · .NET 9/9, 32 asercje, budżety 77/77. Raport artifacts/codex-g78-b5407-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej dla lidera po zajęciu slotu D107: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
