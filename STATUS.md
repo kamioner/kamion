@@ -8521,3 +8521,6 @@ Dalej: Get-Content docs/owner/BACKLOG-S71.md -Encoding utf8
 
 S72 · 15 niezależnych modeli dostaw do pracowni tkackich, zakres D102 i D107.
 Dalej: Select-String '^## B-' docs/owner/BACKLOG-S72.md
+
+Fala 77 · 15 kart i task.md, 60 rozłącznych ścieżek. Sprawdzono 1342 plików odniesienia.
+Dalej: Select-String 'codex-g77-' 'C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt'
