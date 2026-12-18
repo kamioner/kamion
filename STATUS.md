@@ -8421,3 +8421,4 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 tile-podlaskie-103-153-s25 — Karta 560 obecna, CheckOnly 1, brak katalogu prep5. Dalej: git grep prep5 -- scripts
 tile-podlaskie-103-153-s25 — 77 testów OK, zgodny SHA OSM, brak 11 plików GUGiK. Dalej: cmd /c $wg artifacts/tile-podlaskie-103-153-s25/osm.py
 tile-podlaskie-103-153-s25 — OSM 2126,881 m N–S, pięć kamer i siedem punktów QA. Dalej: Test-Path $cache
+tile-podlaskie-103-153-s25 — ADR 0946 i WYNIKI.md, oczekiwanie na cache prep5. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-103-153 -CacheRoot $cache -CheckOnly
