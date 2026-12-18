@@ -8444,3 +8444,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd a
 
 podlaskie-103-153 • audyt PBF, 13 przecięć, dodano QA zachodu. Dalej sprawdzenie WFS i prywatne odtworzenie cache z przypiętych URL.
 Dalej: pwsh artifacts/tile-podlaskie-103-153-s25/recover.ps1
+
+podlaskie-103-153 • WFS i 12 SHA zgodnych, staging prywatny
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-103-153 --offline-index
