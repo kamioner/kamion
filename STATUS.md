@@ -8536,3 +8536,5 @@ B-5306 | NUnit, 8 przypadków. Dalej: dotnet run --project C:/Users/matma/Docume
 B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 B-6008 | Model od drzwi, stabilna kolejność i bramka CargoFit.
 Dalej: git diff --check -- game/Assets/_Project/Tests/EditMode/B6008Tests.cs
+B-6008 | NUnit 6 przypadków, dwa GUID.
+Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g84-b6008-s25/proba -c Release
