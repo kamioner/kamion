@@ -8540,3 +8540,5 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6111. Model i wykrywanie wzajemnych zamian gotowe. W bazie brak obu plików C#.
 Następnie: Get-Content game/Assets/_Project/Gameplay/FossilTourLabels.cs
+B-6111. Przygotowano 7 przypadków NUnit i kopie do próby offline.
+Następnie: dotnet run --project artifacts/codex-g85-b6111-s25/proba
