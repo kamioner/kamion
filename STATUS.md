@@ -8576,3 +8576,6 @@ Dalej & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools
 
 tile-podlaskie-069-118-r2-s25 QA GIS szwy S/E bez FAIL, 0 kolizji, 2 braki próbek. pytest 75 OK 2 skip.
 Dalej Get-Content artifacts/tile-podlaskie-069-118-r2-s25/obstacles.json
+
+tile-podlaskie-069-118-r2-s25 E-S exit 0. Obie próbki poza bbox. ADR 0829 i raport. Po uzgodnieniu importu sprawdzić blokadę.
+Dalej Test-Path 'C:\Users\matma\Documents\Claude\kamion/artifacts/locks/PHONE_RUN'
