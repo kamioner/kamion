@@ -8540,3 +8540,6 @@ Następnie przygotować testy i kopie offline: New-Item -ItemType Directory -For
 
 B-6104 · 6 przypadków NUnit EditMode, w tym 31/3 g i granica Int64.
 Następnie uruchomić odpowiednik offline: dotnet run --project artifacts/codex-g85-b6104-s25/proba
+
+B-6104 · Offline 76/76 asercji, GIS 77/77, raport artifacts/codex-g85-b6104-s25/WYNIKI.md.
+Unity UNVERIFIED. Lider w odbiorze fali sprawdza 6 przypadków Game.Tests.EditMode.B6104Tests w XML po: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
