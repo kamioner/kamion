@@ -8430,3 +8430,6 @@ Następny krok · C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.c
 
 tile-podlaskie-083-059-s25 · Region offline OK
 Następny krok · Get-Content Data/Regions/podlaskie-083-059/roads.graph.json
+
+tile-podlaskie-083-059-s25 · DK62 oba kierunki grafu, 7 portali
+Następny krok · C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-083-059 --context --refresh-restrictions
