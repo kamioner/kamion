@@ -8374,3 +8374,6 @@ Po przywróceniu cache — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094
 
 tile-podlaskie-072-082-s25 — 539, ADR 0925. CheckOnly=1, brak cache prep5. Derived nadal wspólny, bez zapisu.
 Dalej — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-072-082 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
+
+tile-podlaskie-072-082-s25 — WFS 8/8, prywatny cache 7/15 SHA po timeoutach GUGiK.
+Dalej — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-072-082 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-072-082-s25/artifacts/tile-podlaskie-072-082-s25/cache' -CheckOnly
