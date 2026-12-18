@@ -1,0 +1,90 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM 261108, ORTO 2024, WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "h114078_west",
+      "pos_en": [
+        -1000.033,
+        384.892
+      ],
+      "heading_deg": 273,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW689, szew W"
+    },
+    {
+      "id": "h114078_gate",
+      "pos_en": [
+        -132.967,
+        340.256
+      ],
+      "heading_deg": 93,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Zjazd na południe i brama na północy"
+    },
+    {
+      "id": "h114078_loop",
+      "pos_en": [
+        484.033,
+        310.256
+      ],
+      "heading_deg": 93,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Wjazd do hali, zweryfikować skręt zestawu"
+    },
+    {
+      "id": "h114078_town",
+      "pos_en": [
+        895.033,
+        288.256
+      ],
+      "heading_deg": 93,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Bielska, sprawdzić nawierzchnię przy skrzyżowaniu"
+    },
+    {
+      "id": "h114078_east",
+      "pos_en": [
+        1000.033,
+        283.292
+      ],
+      "heading_deg": 93,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW689, szew E"
+    },
+    {
+      "id": "h114078_north",
+      "pos_en": [
+        876.419,
+        1000.004
+      ],
+      "heading_deg": 359,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Szew N, dojazd do miasta"
+    },
+    {
+      "id": "h114078_south",
+      "pos_en": [
+        -83.256,
+        -1000.033
+      ],
+      "heading_deg": 177,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Szew S, zagrody"
+    }
+  ]
+}
