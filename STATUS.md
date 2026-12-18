@@ -8434,3 +8434,4 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m p
 Testy GIS 77/77 (107,94 s). Spis SHA w artifacts/tile-podlaskie-080-083-s25/files.csv. Następnie: Get-Content artifacts/tile-podlaskie-080-083-s25/files.csv
 WFS i SHA 11/11. CheckOnly i DetachDerived exit 0 z fizycznej ścieżki Git. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-080-083 --offline-index
 build_region offline exit 0 w 88,12 s, ingest exit 1 zgodnie z ochroną indeksu. Dalej: Get-Content Data/Regions/podlaskie-080-083/roads.graph.json -First 25
+24 węzły na trasie, zachowano precyzyjne końce ADR. 3 kadry QA. Dalej po Acquire heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-080-083 --context --refresh-restrictions
