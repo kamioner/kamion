@@ -8406,3 +8406,6 @@ Dalej: Get-Content Data/Regions/podlaskie-070-124/roads.graph.json
 
 537 • check-route 0 w obu kierunkach 1680N, 3 węzły. Orto pokazuje brakujące rondo. Cztery punkty QA.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-070-124-s25
+
+537 • world 424,72 s, eksport 2861 m, 1431 pkt, 4 SCC, slot zwolniony. KRTG w dowodach.
+Dalej: Get-Content Data/Regions/podlaskie-070-124/generated/road_consistency_qa.json
