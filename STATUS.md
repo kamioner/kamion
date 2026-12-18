@@ -8576,3 +8576,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 373 r2 — Budżety 75 OK, 2 pominięte w 307,94 s
 Dalej: Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-103-148.json
+
+373 r2 — QA 5 punktów, NMT N 2049 próbek, obejrzano 2 PNG
+Dalej: Get-Content Data/Regions/podlaskie-103-147/qa_points.json
