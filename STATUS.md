@@ -8305,3 +8305,7 @@ Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-job
 ## podlaskie-063-095 ADR 0838
 Offline build_region 0, graf 55/52, 72 budynki, Z 141.07 m.
 Następny krok — Get-Content Data/Regions/podlaskie-063-095/roads.graph.json
+
+## podlaskie-063-095 ADR 0838
+Trasa S61 N-S, kamery szwów i punkty QA.
+Następny krok — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-063-095-s25
