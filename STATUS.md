@@ -8430,3 +8430,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 ## B-4515 codex-g69-b4515-s25 · model
 OrchestraHire porównuje dwa zwroty, sprawdza palety i zakresy. Następny krok przed testami: git diff HEAD~1 HEAD --stat.
+
+## B-4515 · testy
+6 przypadków NUnit EditMode. Następny krok: Copy-Item game/Assets/_Project/Gameplay/OrchestraHire.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B4515Tests.cs 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g69-b4515-s25/proba/'
