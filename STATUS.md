@@ -8468,3 +8468,5 @@ Sprawdzono S68, D102–107 i CargoFit. Brak modelu i testów w bazie.
 Dalej: git status --short --branch
 Model gotowy. Ruchy chronologiczne, otwarty pobyt bez wyjścia, wspólne okna półotwarte.
 Dalej: dotnet new console --no-restore -o artifacts/codex-g73-b4910-s25/proba
+Dodano 9 przypadków NUnit B4910Tests.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/ParquetRest.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g73-b4910-s25/proba
