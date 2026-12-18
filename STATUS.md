@@ -8424,3 +8424,6 @@ Następny krok · pwsh scripts/stage-podlasie.ps1 -Region podlaskie-083-059 -Cac
 
 tile-podlaskie-083-059-s25 · 13 SHA OK, prywatny staging
 Następny krok · C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-083-059
+
+tile-podlaskie-083-059-s25 · Ingest wskazał zaakceptowany indeks offline (exit 1)
+Następny krok · C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-083-059 --offline-index
