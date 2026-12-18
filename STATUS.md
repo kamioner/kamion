@@ -8521,3 +8521,5 @@ Zarezerwowano B-5601–5615 dla S75. D107, wyłącznie dokumentacja.
 Dalej: git show main:game/Assets/_Project/Gameplay/CargoFit.cs
 S75 obejmuje 15 modeli obsługi trybun. CargoFit.Check potwierdzony na 3108ea6e2b.
 Dalej: Get-Content docs/owner/BACKLOG-S75.md
+15 kart S75, 60 rozłącznych ścieżek. Kontrola w artifacts/codex-game-triage80-s25/kontrola.txt.
+Dalej: Get-Content artifacts/codex-game-triage80-s25/zlecenia.txt
