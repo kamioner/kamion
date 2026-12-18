@@ -8519,3 +8519,6 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 ## B-5412 codex-g78-b5412-s25
 Model gotowy. CargoFit poprzedza walidację, zatrzymanie wyklucza brak tej samej części.
 Następnie: git diff --check -- game/Assets/_Project/Tests/EditMode/B5412Tests.cs
+
+B-5412: przygotowano 6 przypadków NUnit EditMode. Unity UNVERIFIED (D107).
+Następnie: dotnet run --project artifacts/codex-g78-b5412-s25/proba
