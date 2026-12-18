@@ -8377,3 +8377,6 @@ Dalej — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-po
 
 produkty19 — 6 manifestów zgodnych, 655 GLB i 5 KRTG. 094-158 tylko dowody. Brak dodatkowych produktów.
 Dalej — pwsh scripts/cli-jobs/rmwt.ps1 -Names tile-podlaskie-071-121-s25
+
+produkty19 — usunięto 6 worktree i 6 gałęzi po ponownej kontroli scalenia i statusu.
+Dalej — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty19-s25/removed.csv'
