@@ -8465,3 +8465,6 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 
 tile-podlaskie-067-109-s25 — karta 322 w coverage, 182c8836bd w HEAD. CheckOnly prep5 exit 1, brak cache. Derived junction, staging wstrzymany.
 Następny krok: Get-Content Data/SourceManifests/wave-offline-*podlaskie-067-109.json
+
+tile-podlaskie-067-109-s25 — WFS 4+4, prywatny staging 12/12 SHA OK, odłączono derived
+Następny krok: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-067-109 --offline-index --output-root artifacts/tile-podlaskie-067-109-s25/products
