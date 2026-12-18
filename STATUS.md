@@ -8377,3 +8377,6 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-114-078 -CacheRoot
 
 podlaskie-114-078-s25 — Prywatna kopia 9 wejść zgodna z SHA, CheckOnly 0
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-114-078 --offline-index
+
+podlaskie-114-078-s25 — DetachDerived 0 przez fizyczną ścieżkę Git, lokalny staging
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-114-078 --offline-index
