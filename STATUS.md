@@ -8412,3 +8412,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/NewsprintPalletMass.cs (przygot
 
 B-4006: 8 przypadków NUnit EditMode, Unity UNVERIFIED (D107).
 Dalej: Copy-Item game/Assets/_Project/Gameplay/NewsprintPalletMass.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g64-b4006-s25/proba
+
+B-4006: .NET 39/39, pytest 77/77. Lider sprawdzi 8 przypadków w zbiorczym XML Unity (UNVERIFIED).
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g64-b4006-s25/WYNIKI.md
