@@ -8418,3 +8418,7 @@ Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs
 
 B-4001 · GIS 77/77. Unity UNVERIFIED do zbiorczego odbioru D107, w XML sprawdzić 14 przypadków Game.Tests.B4001Tests.
 Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g64-b4001-s25\WYNIKI.md'
+
+## B-4409 codex-g68-b4409-s25
+Sprawdzono D102–107 i CargoFit. Brak BACKLOG-S63, modelu i klasy testowej na 16b6ca76.
+Dalej: git diff --check
