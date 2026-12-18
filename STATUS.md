@@ -8430,3 +8430,4 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 0901 · Karta 515 w coverage. CheckOnly exit 1, brak cache prep5, derived nadal junction. Bez zapisu do raw. Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 0901 · 77 testów GIS OK w 99,25 s. Następnie Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 0901 · Odtworzono prywatny cache z manifestów. 13/13 SHA CheckOnly i DetachDerived exit 0. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-092-154 --offline-index
+0901 · build_region 78,28 s, 92/90, 127 budynków, Z 185,73. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-154-s25
