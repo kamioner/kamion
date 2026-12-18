@@ -8444,3 +8444,6 @@ Dalej — C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools
 
 tile-podlaskie-113-087-s25 — build_region offline OK, pin NMT 2025
 Dalej — Get-Content Data/Regions/podlaskie-113-087/region.yaml
+
+tile-podlaskie-113-087-s25 — DW685 check-route 37 węzłów w obu kierunkach
+Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-113-087-s25
