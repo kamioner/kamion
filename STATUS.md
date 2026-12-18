@@ -8427,3 +8427,6 @@ Następny krok · Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Asset
 
 B-4303 · 25 przypadków NUnit. Kopie źródeł w proba.
 Następny krok po dodaniu próby · dotnet run --project artifacts/codex-g67-b4303-s25/proba
+
+B-4303 · SDK 10.0.404, 0 błędów i ostrzeżeń, offline 39/39.
+Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
