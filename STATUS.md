@@ -8561,3 +8561,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-072-100 -CacheRoot F:/k
 
 401 r2 prep6 12 SHA OK, odpięty junction, lokalne katalogi na D
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-072-100
+
+401 r2 ingest exit 1, indeks offline zaakceptowany, OSM cached
+Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-072-100 --offline-index
