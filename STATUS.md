@@ -8538,3 +8538,5 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 ### B-5703 · codex-g81-b5703-s25
 D102–107 przeczytane, BACKLOG-S76 brak w bazie. Model wydaje pary według ID, niedobory osobno dla każdego zamówienia.
 Następny krok (testy) — `Get-Content game/Assets/_Project/Gameplay/LaneShoePairs.cs`
+B-5703 · Dodano Game.Tests.B5703Tests z przypadkami braków, granic, walidacji i CargoFit.
+Następny krok — `dotnet test artifacts/codex-g81-b5703-s25/proba` po przygotowaniu kopii.
