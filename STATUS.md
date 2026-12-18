@@ -8428,3 +8428,5 @@ DK16 W–W oraz W–E przez dojazd lokalny w obu kierunkach exit 0 (5/6 węzłó
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-148-s25
 build_world i export-route exit 0, 788 s, KRTG 37/30, 89 punktów. 5 lane_blind_end poza trasą.
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+QA 75 passed, 2 skipped. W 8/8, 130 GLB SHA OK. Ostatni punkt pokrywa W. edge_closures_check exit 1, sprawdzić ResolveClosures. ADR 0883.
+Dalej: Get-Content docs/adr/0883-podlaskie-104-148.md
