@@ -8390,3 +8390,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 553. Build 560,74 s, eksport 1114 punktów
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+553. QA 75 OK 2 pominięte, szew E bez FAIL, 1 próbka poza polem
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-058-111 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-058-111-s25/recheck.json
