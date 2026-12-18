@@ -8433,3 +8433,6 @@ Następnie: Get-Content 'C:\Users\matma\Documents\Claude\kamion/artifacts/codex-
 
 podlaskie-062-100 — prywatny staging D: 12/12 SHA, CheckOnly i DetachDerived exit 0. Indeks WFS offline, 8 plików z GUGiK, 4 lokalne. derived lokalny, generated brak.
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/build_region.py --region podlaskie-062-100 --offline-index
+
+podlaskie-062-100 build_region offline 98,88 s, 125 węzłów, 140 krawędzi, 617 budynków, Z 125,07 m, 0 luk NMT.
+Następnie: Get-Content Data/Regions/podlaskie-062-100/roads.graph.json -First 10
