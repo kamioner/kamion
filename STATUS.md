@@ -8439,3 +8439,5 @@ B-4603 · Model z walidacją całej kolejki i bramką CargoFit. Przeciążony bo
 Następny krok · Copy-Item game/Assets/_Project/Gameplay/WindowRackDepth.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g70-b4603-s25/proba
 B-4603 · Dodano 9 przypadków Game.Tests.B4603Tests, kopie źródeł do próby offline.
 Następny krok · dotnet new console --no-restore -o artifacts/codex-g70-b4603-s25/proba
+B-4603 · Offline 9/9, 33 asercje, GIS 77/77. Unity UNVERIFIED, lider sprawdza Game.Tests.B4603Tests w XML fali.
+Następny krok · Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g70-b4603-s25/WYNIKI.md -Encoding utf8
