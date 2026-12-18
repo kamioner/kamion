@@ -8447,3 +8447,5 @@ Dalej: Get-Content Data/Regions/podlaskie-108-065/roads.graph.json
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-108-065-s25
 0832 — check-route W do S exit 0, 6 węzłów
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-108-065-s25
+0832 — S do W OK, world exit 1 przy far_field PRG poza polem, KRTG w dowodach
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' scripts/export-route.py --region podlaskie-108-065
