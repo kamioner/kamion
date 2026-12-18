@@ -8424,3 +8424,5 @@ Model bilansu SKU, 5 stanów wyniku, kontrola zakresu Int64. BACKLOG-S62 nieobec
 Następnie sprawdź zależność prób offline — Get-ChildItem ~/.nuget/packages/nunit/3.14.0/lib
 Dodano Game.Tests.B4301Tests, 6 przypadków NUnit i osobny GUID.
 Następnie — dotnet run --project artifacts/codex-g67-b4301-s25/proba
+Offline .NET 10.0.404 — 37/37 asercji, 0 błędów i ostrzeżeń. Budżety GIS 77/77. Unity UNVERIFIED (D107).
+Następnie lider po odbiorze fali — Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.B4301Tests'
