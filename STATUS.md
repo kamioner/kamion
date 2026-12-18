@@ -8518,3 +8518,6 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 
 B-5404 · Model masy, 3 etapy kontroli i filtr palet. Brak BACKLOG-S73 w tej gałęzi.
 Dalej: dotnet new console -o artifacts/codex-g78-b5404-s25/proba --no-restore
+
+B-5404 · 8 przypadków NUnit EditMode do odbioru D107.
+Dalej: dotnet run --project artifacts/codex-g78-b5404-s25/proba
