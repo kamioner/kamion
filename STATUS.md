@@ -8394,3 +8394,5 @@ tile-podlaskie-057-114-s25 Region offline exit 0, 64 węzły, 63 krawędzie, 202
 tile-podlaskie-057-114-s25 DK63 E-N i N-E check-route 0 po 17 węzłów, cztery punkty QA. Dalej po zajęciu heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-057-114 --context --refresh-restrictions
 
 tile-podlaskie-057-114-s25 World i eksport 0, 939 m, 470 punktów, 3 lane_blind_end poza trasą. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-057-114 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-057-114-s25/obstacles.json
+
+tile-podlaskie-057-114-s25 QA GIS bez kolizji, dwie próbki bez nawierzchni, 75 passed 2 skipped. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-057-114-s25/obstacles.json
