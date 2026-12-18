@@ -8411,3 +8411,6 @@ Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artif
 Model wyjazdu i bramka CargoFit gotowe. Dalej testy i kopia do SDK: Copy-Item game/Assets/_Project/Gameplay/NewsprintDeparture.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g64-b4008-s25/proba
 
 B-4008: dodano NUnit Game.Tests.B4008Tests i kopie do próby. Dalej: dotnet run --project artifacts/codex-g64-b4008-s25/proba
+
+B-4008: offline 13/13, 57 asercji, budżety 77/77. Raport artifacts/codex-g64-b4008-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej lider (D107, zbiorczo po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
