@@ -8444,3 +8444,6 @@ Następny krok: dotnet build artifacts/codex-g70-b4601-s25/proba (następnie kon
 
 B-4601 offline 30/30 asercji, budżety 77/77. Unity UNVERIFIED do XML fali. Raport i logi gotowe.
 Następny krok: Get-Content artifacts/codex-g70-b4601-s25/WYNIKI.md
+
+B-4710 Model KayakLanding i bramka CargoFit gotowe. Przed zmianą brak modelu i testów na 6c09cfea1a.
+Następny krok: Get-Content game/Assets/_Project/Gameplay/KayakLanding.cs
