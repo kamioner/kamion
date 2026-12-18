@@ -8536,3 +8536,5 @@ Model GlassArtFace i bramka CargoFit gotowe. Baza 955a93a bez modelu i testów.
 Następnie testy NUnit i próba: `dotnet new console -o artifacts/codex-g79-b5510-s25/proba --no-restore`
 Dodano Game.Tests.B5510Tests (16 przypadków). Projekt konsolowy przygotowany.
 Następnie po skopiowaniu źródeł i dodaniu asercji: `dotnet run --project artifacts/codex-g79-b5510-s25/proba -c Release`
+.NET PASS 220/220, pytest 77/77. Raport artifacts/codex-g79-b5510-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zajęciu slotu w odbiorze fali: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola XML Game.Tests.B5510Tests.
