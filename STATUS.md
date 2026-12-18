@@ -8398,3 +8398,6 @@ Następny krok: New-Item docs/owner/BACKLOG-S61.md
 
 S61 opisuje 15 decyzji wraz z przypadkami brzegowymi.
 Następny krok: New-Item -ItemType Directory artifacts/codex-game-triage66-s25/zadania
+
+15 kart i task.md gotowych. 60 unikalnych ścieżek, brak kolizji z main i w 135 dokumentach.
+Następny krok: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt' -Tail 15
