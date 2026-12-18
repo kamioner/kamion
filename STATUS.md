@@ -8519,3 +8519,6 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 ### codex-g77-b5303-s25 · B-5303
 Model LoomRack z bramką CargoFit, walidacją i przydziałem 1:1. Przed zmianą brak modelu i testów B5303.
 Następnie dopisać testy i sprawdzić przez git diff --check
+
+B-5303 · 8 przypadków Game.Tests.B5303Tests, oba GUID sprawdzone.
+Następnie przygotować kopie i wykonać dotnet run --project artifacts/codex-g77-b5303-s25/proba
