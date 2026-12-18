@@ -8539,3 +8539,4 @@ B-5701 | 7 przypadków NUnit. Dalej: dotnet run --project C:\Users\matma\Documen
 B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 B-6112 | Model salda i pierwszego maksimum. Dalej: Get-Content game/Assets/_Project/Gameplay/FossilTourCases.cs (testy graniczne)
 B-6112 | 7 przypadków NUnit. Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g85-b6112-s25/proba -c Release
+B-6112 | .NET 76/76, GIS 77/77. artifacts/codex-g85-b6112-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
