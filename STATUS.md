@@ -8400,3 +8400,6 @@ Następny krok lidera: git diff main...codex-game-triage64-s25 -- docs/owner/BAC
 
 tile-podlaskie-073-076-s25 — Rejestr 548 potwierdzony, brak cache prep5 (CheckOnly exit 1)
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-073-076 -CacheRoot $cache -CheckOnly
+
+tile-podlaskie-073-076-s25 — WFS 4+4, prywatny staging 15/15 SHA, odpięte derived
+Dalej: & $wg tools/worldgen/build_region.py --region podlaskie-073-076 --offline-index
