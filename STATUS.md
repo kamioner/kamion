@@ -8576,3 +8576,6 @@ Dalej: wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-088-151
 
 0891 r2 · GIS 75 OK, 2 pominięte. E/S/N bez FAIL. Obejrzano orto i GLB.
 Dalej: Get-Content artifacts/tile-podlaskie-088-151-r2-s25/local.log
+
+0891 r2 · Raport r2 i ADR, odbiór Win64 oraz W oczekują
+Dalej: wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-088-151,podlaskie-087-151 --json artifacts/tile-podlaskie-088-151-r2-s25/W.json --md artifacts/tile-podlaskie-088-151-r2-s25/W.md
