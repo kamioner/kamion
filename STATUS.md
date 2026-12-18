@@ -8477,3 +8477,4 @@ tile-podlaskie-097-072-s25 — 77 testów OK, 119,94 s. Dalej: cmd /c C:\Users\m
 tile-podlaskie-097-072-s25 — zgodne XY DK19 na E i S, brama na 210042889. Po przywróceniu cache przez lidera: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-097-072 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
 tile-podlaskie-103-080-s25 Staging prywatny 12/12 SHA. Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-103-080
 tile-podlaskie-103-080-s25 Ingest potwierdził indeks offline, kod ingest 1 1.5994139. Dalej: C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-103-080 --offline-index
+tile-podlaskie-103-080-s25 Graf 131 węzłów i 137 krawędzi, 382 budynki. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-080-s25
