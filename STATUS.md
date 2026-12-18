@@ -8557,3 +8557,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytes
 
 tile-podlaskie-106-073-s25 — Finalne budżety 75 OK, 2 pominięte. Brak luk powiatów w tle.
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-106-073-s25/verify.log
+
+tile-podlaskie-106-073-s25 — ADR 0677 warunkowy odbiór GIS, player oczekuje
+Dalej: git diff --stat 3108ea6e2b HEAD
