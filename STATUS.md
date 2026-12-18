@@ -8442,3 +8442,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-06
 
 434. build_world 0 (915 s), export 0 (6 s), 1060 pkt / 2119 m. Plik Nav przeniesiony do dowodów. Poza trasą 12 zgłoszeń.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-067-113
+
+434. QA 75 passed / 2 skipped, obejrzano 5 porównań i 3 mapy. 64+64 GLB, 0 kolizji, brak próbki poza S. Oczekuje Win64 i graf 432.
+Po udostępnieniu grafu: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-067-113,podlaskie-067-112 --json artifacts/tile-podlaskie-067-113-s25/south.json --md artifacts/tile-podlaskie-067-113-s25/south.md
