@@ -8464,3 +8464,5 @@ B-4712: offline 9/9, 27 asercji, GIS 77/77. artifacts/codex-g71-b4712-s25/WYNIKI
 Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern "Game.Tests.EditMode.B4712Tests"
 ⁘ Karta 298 ADR 0684. Rejestr obecny, CheckOnly exit 1, brak cache prep5. Nie odłączono derived.
 Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+298. WFS i prywatna kopia prep5, 17/17 SHA, CheckOnly i DetachDerived exit 0 w ścieżce Git.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-068-093 --offline-index
