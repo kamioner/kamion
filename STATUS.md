@@ -8428,3 +8428,6 @@ Następny krok — Get-Content docs/owner/BACKLOG-S64.md | Select-String 'B-45'
 
 15 kart S64, 60 rozłącznych ścieżek, brak kolizji z main 16b6ca7604 i przeszukanymi kartami.
 Następny krok — Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt -Tail 15
+
+G69 · 15 zleceń zapisanych i zweryfikowanych w queue.txt. Raport w artifacts/codex-game-triage69-s25/WYNIKI.md.
+Następny krok lidera — git diff --stat 16b6ca7604..codex-game-triage69-s25
