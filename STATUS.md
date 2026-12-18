@@ -8412,3 +8412,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/NewsprintReturns.cs
 
 B-4013 — 5 przypadków NUnit EditMode, Unity UNVERIFIED.
 Następny krok: dotnet new console -o artifacts/codex-g64-b4013-s25/proba --no-restore
+
+B-4013 — .NET 37/37, budżety 77/77. Unity UNVERIFIED do zbiorczego odbioru XML.
+Następny krok dla lidera: Get-Content artifacts/codex-g64-b4013-s25/WYNIKI.md
