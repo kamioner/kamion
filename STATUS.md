@@ -8560,3 +8560,5 @@ B-5912: Model, 4 rodzaje zdarzeń i braki ordinal. Przed zmianą brak modelu i t
 Następnie: Copy-Item game/Assets/_Project/Gameplay/GlazeProofScan.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g83-b5912-s25/proba
 B-5912: 6 przypadków NUnit EditMode, kopie źródeł do próby offline.
 Następnie: dotnet run --project artifacts/codex-g83-b5912-s25/proba
+B-5912: .NET 6/6, 27/27 asercji, budżety 77/77. Raport artifacts/codex-g83-b5912-s25/WYNIKI.md. Unity UNVERIFIED (D107).
+Lider po zbiorczym odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B5912Tests'
