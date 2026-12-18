@@ -8534,3 +8534,5 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 ## B-5608 · codex-g80-b5608-s25
 Przeczytano zasady, D102–107, S75 i CargoFit. W 955a93a brak modelu i testów B-5608.
 Następnie: `dotnet new console -o artifacts/codex-g80-b5608-s25/proba --no-restore`
+B-5608 | Model z trzema wymiarami, kontrolą przepełnienia i listą odmów w kolejności danych.
+Następnie: dotnet run --project artifacts/codex-g80-b5608-s25/proba -c Release
