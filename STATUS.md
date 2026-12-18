@@ -8436,3 +8436,5 @@ B-4412 · Offline 8/8, 62 asercje, GIS 77/77. Unity UNVERIFIED do zbiorczego XML
 Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g68-b4412-s25/WYNIKI.md
 
 - 2026-12-18 ADR 0530 Lipsk. Staging prywatny, 8/8 SHA. Następnie: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-106-132
+
+- 2026-12-18 ADR 0530 Lipsk. Region offline z NMT 2025. Następnie: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-106-132 --check-route
