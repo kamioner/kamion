@@ -8491,3 +8491,4 @@ ADR 0647 — scalono main, coverage 261 obecny. Dalej: pwsh scripts/stage-podlas
 0647 — Świat wygenerowany. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-071-087
 0647 — Eksport 1025 punktów. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-071-087 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-071-087-s25/obstacles.json
 0647 — QA GIS i szwy, powtórka UTF8. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-071-087,podlaskie-070-087,podlaskie-072-087,podlaskie-071-088
+0647 — Szwy W E N sprawdzone. Dalej w heavy cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
