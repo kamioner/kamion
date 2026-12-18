@@ -8456,3 +8456,6 @@ Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 
 B-4802 codex-g72-b4802-s25 — model, walidacja, BFS i bramka CargoFit gotowe.
 Następnie: dotnet new console -o artifacts/codex-g72-b4802-s25/proba --no-restore
+
+B-4802 — dodano 11 przypadków Game.Tests.EditMode.B4802Tests. Unity UNVERIFIED.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/CandlePairs.cs artifacts/codex-g72-b4802-s25/proba
