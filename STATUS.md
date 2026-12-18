@@ -8543,3 +8543,6 @@ Następnie: dotnet new console -o artifacts/codex-g88-b6404-s25/proba --no-resto
 
 B-6404: 9 przypadków NUnit EditMode i szablon próby offline.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/ReamLayers.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g88-b6404-s25/proba
+
+B-6404: .NET 9/9, 47 asercji, GIS 77/77, GUID unikalne. Raport artifacts/codex-g88-b6404-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
