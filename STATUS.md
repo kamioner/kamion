@@ -8563,3 +8563,5 @@ B-5813 · SDK 41/41 asercji, GIS 77/77. Raport artifacts/codex-g82-b5813-s25/WYN
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5813Tests'
 B-6505 · Model z bramką paletową i iteracyjnymi ścieżkami powiększającymi. Braki oddzielone od błędów danych.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CinemaCases.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g89-b6505-s25/proba
+B-6505 · 9 przypadków NUnit EditMode, w tym zmiana pierwszej pary i dłuższa ścieżka. Kopie do próby SDK gotowe.
+Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g89-b6505-s25/proba
