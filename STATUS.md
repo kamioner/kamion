@@ -8540,3 +8540,6 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6204 · e578c46 przed zmianą bez modelu ani testów. Dodano GelatoPrecool z kontrolą CargoFit i walidacją całej osi czasu.
 Następnie: git diff --check -- game/Assets/_Project/Tests/EditMode/B6204Tests.cs
+
+B-6204 · Dodano B6204Tests i drugi GUID. Testy obejmują reset, deklaracje, walidację, powtarzalność i granicę long.
+Następnie: dotnet run --project artifacts/codex-g86-b6204-s25/proba -c Release
