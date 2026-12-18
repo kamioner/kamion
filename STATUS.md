@@ -8541,3 +8541,5 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 B-6205 — GelatoBay i walidacja gotowe. Dalej po dodaniu testów: git diff --check
 
 B-6205 — 7 przypadków NUnit EditMode. Dalej: dotnet run --project artifacts/codex-g86-b6205-s25/proba
+
+B-6205 — offline 36/36, GIS 77/77, dowody WYNIKI.md. Po odbiorze fali D107 lider sprawdza XML: Select-String -Path artifacts/logs/*.xml -Pattern Game.Tests.EditMode.B6205Tests
