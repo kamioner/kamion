@@ -8438,3 +8438,5 @@ Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/arti
 - 2026-12-18 ADR 0530 Lipsk. Staging prywatny, 8/8 SHA. Następnie: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-106-132
 
 - 2026-12-18 ADR 0530 Lipsk. Region offline z NMT 2025. Następnie: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-106-132 --check-route
+
+- 2026-12-18 ADR 0530 Lipsk. DW673 check-route N-W i W-N OK. Następnie: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-106-132 --context --refresh-restrictions
