@@ -8419,3 +8419,4 @@ Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs
 B-4001 · GIS 77/77. Unity UNVERIFIED do zbiorczego odbioru D107, w XML sprawdzić 14 przypadków Game.Tests.B4001Tests.
 Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g64-b4001-s25\WYNIKI.md'
 B-4105 · Dodano HoneyDock i walidację po CargoFit. Następnie sprawdź testy przez `git diff --check`.
+B-4105 · Dodano 8 przypadków NUnit. Następnie `dotnet new console -o artifacts/codex-g65-b4105-s25/proba --no-restore`.
