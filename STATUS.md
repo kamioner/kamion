@@ -8441,3 +8441,6 @@ Następnie po dodaniu modelu i metadanych: git diff --cached --check
 
 B-4602 · Model BFS i meta. dotnet build kopii bez błędów i ostrzeżeń.
 Następnie po napisaniu testów: Copy-Item game/Assets/_Project/Tests/EditMode/B4602Tests.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g70-b4602-s25/proba
+
+B-4602 · 8 przypadków NUnit skompilowanych, oba GUID unikalne w Assets.
+Następnie po przygotowaniu próby: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g70-b4602-s25/proba/offline
