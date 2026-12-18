@@ -8499,3 +8499,4 @@ Fala 74 · 15 kart i task.md zweryfikowanych, 60 rozłącznych ścieżek. Po wys
 Fala 74 · 15 zleceń w kolejce, raport i manifest w artifacts/codex-game-triage74-s25. Lider po integracji sprawdza komplet plików z katalogu głównego repo przez Get-Content artifacts/codex-game-triage74-s25/sciezki.txt | ForEach-Object { git cat-file -e "HEAD:$_" }
 B-5010 · Sprawdzono D102–107, S69 i CargoFit. Brak modelu i testów na wejściu.
 Następny krok po napisaniu modelu: git diff --cached --check
+B-5010 · Model liczy osoby na granicach zmian, waliduje zakresy i ID. Następnie sprawdź testy po dodaniu do indeksu: git diff --cached --check
