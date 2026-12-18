@@ -8509,3 +8509,6 @@ Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform E
 
 B-5207 · Model ChessCrates, kontrola CargoFit i masy brutto, manifest sekcji. Przed zmianą brak modelu.
 Dalej: Get-Content game/Assets/_Project/Gameplay/ChessCrates.cs
+
+B-5207 · Przygotowano Game.Tests.EditMode.B5207Tests (16 przypadków) i kopie do próby offline.
+Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g76-b5207-s25\proba -c Release
