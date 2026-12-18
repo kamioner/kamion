@@ -8559,3 +8559,7 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 ### tile-podlaskie-057-111-r2-s25
 Karta 554, prep6 CheckOnly 12 plików, exit 0.
 Dalej: `pwsh scripts/stage-podlasie.ps1 -Region podlaskie-057-111 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-057-111 -DetachDerived`
+
+### tile-podlaskie-057-111-r2-s25
+Staging prep6 na ścieżce Git E po odrzuceniu aliasu C, 12 SHA, exit 0.
+Dalej: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-057-111 --offline-index`
