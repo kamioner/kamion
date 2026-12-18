@@ -8505,3 +8505,5 @@ Model oblicza pełny bilans i pamięta pierwsze naruszenie. CargoFit poprzedza w
 Następny krok: `Get-Content game/Assets/_Project/Gameplay/RinkBuffer.cs` i przygotowanie B5011Tests.
 Dodano 9 przypadków NUnit B5011Tests. Próba będzie korzystać z kopii źródeł.
 Następny krok: `dotnet --list-sdks` i kompilacja w artifacts/codex-g74-b5011-s25/proba.
+B-5011 · kod 722b046b62. Offline 78/78 asercji, GIS 77/77. Raport artifacts/codex-g74-b5011-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zbiorczym odbiorze D107: `Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B5011Tests'` (9 przypadków).
