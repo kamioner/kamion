@@ -8534,3 +8534,5 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 ## B-5510
 Model GlassArtFace i bramka CargoFit gotowe. Baza 955a93a bez modelu i testów.
 Następnie testy NUnit i próba: `dotnet new console -o artifacts/codex-g79-b5510-s25/proba --no-restore`
+Dodano Game.Tests.B5510Tests (16 przypadków). Projekt konsolowy przygotowany.
+Następnie po skopiowaniu źródeł i dodaniu asercji: `dotnet run --project artifacts/codex-g79-b5510-s25/proba -c Release`
