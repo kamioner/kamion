@@ -8561,3 +8561,6 @@ Dalej: New-Item -ItemType Directory -Force artifacts/codex-g83-b5914-s25/proba
 
 B-5914 · 6 przypadków NUnit EditMode, kopie źródeł i projekt SDK gotowe.
 Dalej: dotnet run --project artifacts/codex-g83-b5914-s25/proba -c Release
+
+B-5914 · SDK 6/6, 41 asercji, GIS 77/77. Raport artifacts/codex-g83-b5914-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5914Tests'
