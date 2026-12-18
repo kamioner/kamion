@@ -8462,3 +8462,4 @@ dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g71-b4712-s25
 
 B-4712: offline 9/9, 27 asercji, GIS 77/77. artifacts/codex-g71-b4712-s25/WYNIKI.md. Unity UNVERIFIED.
 Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern "Game.Tests.EditMode.B4712Tests"
+ tile-podlaskie-063-107-s25 WIP 1. Karta 328 obecna, prep5 CheckOnly exit 1, brak cache. derived nadal junction. Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
