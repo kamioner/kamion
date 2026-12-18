@@ -8519,3 +8519,6 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 ## B-5214 — codex-g76-b5214-s25
 Model ChessRent po analizie D102–107 i S71. Osobne limity i pule, konflikty bez rachunku.
 Dalej: git diff --check -- game/Assets/_Project/Tests/EditMode/B5214Tests.cs
+
+B-5214 — przygotowano 23 przypadki NUnit i kopie do próby D107.
+Dalej: dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g76-b5214-s25/proba/proba.csproj -c Release
