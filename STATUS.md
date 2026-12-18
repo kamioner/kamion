@@ -8363,3 +8363,6 @@ Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pyt
 
 tile-podlaskie-104-150-s25 testy budżetowe 75 OK 2 pominięte
 Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-104-150-s25/qa.py
+
+tile-podlaskie-104-150-s25 W zgodne 4 styki XY, NMT 2018/2025 max 1 m, 128 chunków
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-104-150-s25/gis.log
