@@ -8388,3 +8388,5 @@ tile-podlaskie-057-114-s25 WIP 1. Karta 493, ADR 0879, 182c8836bd w HEAD. Cache 
 tile-podlaskie-057-114-s25 Prywatny staging D, WFS 8/8, SHA 15/15, CheckOnly i DetachDerived 0. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-057-114
 
 tile-podlaskie-057-114-s25 Ingest 1, zaakceptowany indeks offline. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-057-114 --offline-index
+
+tile-podlaskie-057-114-s25 Region offline exit 0, 64 węzły, 63 krawędzie, 202 budynki. Dalej: Get-Content Data/Regions/podlaskie-057-114/roads.graph.json
