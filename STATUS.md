@@ -8447,3 +8447,6 @@ Następny krok: Get-Content artifacts/codex-g70-b4601-s25/WYNIKI.md
 
 B-4705 — model KayakOverhang, bramka CargoFit, granice long w mm i walidacja ID. Baza f0638382 bez modelu.
 Następny krok — Get-Content game/Assets/_Project/Gameplay/KayakOverhang.cs
+
+B-4705 — NUnit Game.Tests.EditMode.B4705Tests, 15 przypadków. Unity UNVERIFIED (D107).
+Następny krok — dotnet new console -o artifacts/codex-g71-b4705-s25/proba --no-restore
