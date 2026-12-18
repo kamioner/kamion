@@ -8510,3 +8510,5 @@ B-5108 · Przed zmianami brak modelu i testów, GIS 77/77.
 Dalej: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
 B-5108 · Model FencingCanopy z walidacją i oceną w kolejności trasy.
 Dalej: dotnet build artifacts/codex-g75-b5108-s25/Check.csproj
+B-5108 · B5108Tests, 11 przypadków EditMode do odbioru D107.
+Dalej: dotnet run --project artifacts/codex-g75-b5108-s25/Check.csproj
