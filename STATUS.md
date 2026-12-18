@@ -8539,3 +8539,4 @@ B-5701 | 7 przypadków NUnit. Dalej: dotnet run --project C:\Users\matma\Documen
 B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-6108 — model wyboru trasy i blokad gotowy. Dalej `Get-Content game/Assets/_Project/Gameplay/FossilTourDoors.cs` i testy NUnit.
+B-6108 — 6 przypadków NUnit. Dalej `dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g85-b6108-s25/proba` po przygotowaniu kopii.
