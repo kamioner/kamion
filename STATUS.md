@@ -8532,3 +8532,5 @@ B-5212 | GIS 77/77. Raport i próba w artifacts/codex-g76-b5212-s25. Unity UNVER
 Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 B-5615 | Model północy, walidacja całej historii i CargoFit. Baza 955a93a1.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/StandRentalDays.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g80-b5615-s25/proba
+B-5615 | Przygotowano 7 przypadków NUnit EditMode. GUID testów 641c1c6c4e844ddf89be57773ad4a2ce.
+Następnie: dotnet run --project artifacts/codex-g80-b5615-s25/proba
