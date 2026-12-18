@@ -8517,3 +8517,5 @@ B-5107 · .NET 12/12, 0 błędów i ostrzeżeń, budżety 77/77, oba GUID unikal
 Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 0947 | Ponowna kontrola 3108ea6e2b. Karta 561 obecna, brak cache prep5 i lokalnego ASC, CheckOnly 1. derived wspólny, generated lokalny. Bez zapisu do obu. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-104-153,podlaskie-105-153
+
+0947 | Odtworzono prywatny cache z manifestów. 12/12 SHA, staging na fizycznej ścieżce worktree. Wstępnie E ΔZ -0,13 m. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-104-153
