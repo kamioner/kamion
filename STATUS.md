@@ -8483,3 +8483,4 @@ ADR 0647 — cztery zestawy GIS na bazie: 77 passed, 81,11 s. Następnie: Select
 ADR 0647 — SHA i rozmiary 9/9 zgodne z 182c8836bd. DK63 S–N 2049,7565 m, maxaxleload=10. Brak coverage 261, oczekuje integracji lidera.
 Po integracji: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-087 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
 ADR 0647 — scalono main, coverage 261 obecny. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-087 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
+0647 — CheckOnly exit 1, brak cache prep5. Odtworzenie prywatne z indeksów lidera. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-087 -CacheRoot artifacts/tile-podlaskie-071-087-s25/cache -CheckOnly
