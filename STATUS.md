@@ -8533,3 +8533,4 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 
 B-5515 | Model rozliczenia i walidacja. Dalej: git diff --check po dodaniu B5515Tests.cs.
 B-5515 | Testy NUnit gotowe. Dalej: dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g79-b5515-s25/proba
+B-5515 | .NET 11/11, budżety 77/77 PASS. Unity UNVERIFIED. Lider przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
