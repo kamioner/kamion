@@ -8569,3 +8569,7 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/CinemaThrow.cs
 ## B-6502 — testy
 21 przypadków NUnit, w tym skrajne iloczyny i wszystkie werdykty.
 Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g89-b6502-s25\proba
+
+## B-6502 — odbiór offline
+21/21 NUnit .NET, 42 asercje, GIS 77/77. Unity UNVERIFIED do zbiorczego XML. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g89-b6502-s25/WYNIKI.md
+Następnie (lider, po odbiorze): Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B6502Tests'
