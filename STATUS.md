@@ -8421,3 +8421,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4306 · StageFreightBay, walidacja i scalanie w skanie. BACKLOG-S62 brak w bazie.
 Następny krok · Get-Content game/Assets/_Project/Gameplay/StageFreightBay.cs
+
+B-4306 · 10 przypadków NUnit EditMode, oba GUID wygenerowane.
+Następny krok · Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/StageFreightBay.cs 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g67-b4306-s25/proba'
