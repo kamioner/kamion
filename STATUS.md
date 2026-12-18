@@ -8445,3 +8445,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 0489 QA 75 passed, 2 skipped. Zapory W z 4 do 2 par ogółem, obie przecina ResolveClosures. Trasa 0 kolizji, 1 próbka bez nawierzchni.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-071-089,podlaskie-070-089,podlaskie-071-088
+
+0489 szwy W/S 45 dróg bez FAIL/UWAGA, N/E brak grafów. DK63 35/38, DK66 42/42. Odbiór Win64 oczekuje uzgodnienia.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-071-089-s25/WYNIKI.md
