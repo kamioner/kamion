@@ -8567,3 +8567,6 @@ Następnie  Get-Content Data/Regions/podlaskie-059-113/terrain.json
 
 ## tile-podlaskie-059-113-r2-s25 — QA S-N OK, N-S exit 0, tylko techniczna
 Następnie  C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-059-113 --context --refresh-restrictions
+
+## tile-podlaskie-059-113-r2-s25 — Świat i eksport OK 2205 m
+Następnie  C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-059-113 --out artifacts/tile-podlaskie-059-113-r2-s25/route_obstacles.json
