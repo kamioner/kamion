@@ -8421,3 +8421,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4111 · Model jednego SKU, kolejność po terminie i ID zamówienia, zaległości na pozycjach. Baza 16b6ca76 bez modelu i testów.
 Następny krok · Get-Content game/Assets/_Project/Gameplay/HoneyAllocation.cs
+
+B-4111 · Game.Tests.B4111Tests, 15 przypadków NUnit. Kopie do próby offline przygotowane.
+Następny krok · dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g65-b4111-s25/proba --no-restore
