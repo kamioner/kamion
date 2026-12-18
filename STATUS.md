@@ -8471,3 +8471,4 @@ ADR 0825 i artifacts/tile-podlaskie-068-115-s25/WYNIKI.md. S61 4413,663 m, 4 ł�
 Po przywróceniu cache: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-068-115 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
 Wznowienie 439 po merge 7a1553630c. Dalej pwsh scripts/stage-podlasie.ps1 -Region podlaskie-068-115 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
 439 CheckOnly exit 1, brak cache prep5. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+439 GIS 77/77 exit 0 (87,10 s). Dalej Get-Content Data/SourceManifests/gugik-*-2006.json
