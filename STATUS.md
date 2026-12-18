@@ -8433,3 +8433,5 @@ tile-podlaskie-072-122-s25 · Prywatny staging 12/12 SHA, CheckOnly i DetachDeri
 Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-072-122 --offline-index
 tile-podlaskie-072-122-s25 · build_region offline 129 węzłów, 139 krawędzi, 112 budynków
 Następny krok · Get-Content Data/Regions/podlaskie-072-122/region.yaml
+tile-podlaskie-072-122-s25 · S61 od 530 do 532, zgodne XYZ 12 styków, 6 punktów QA
+Następny krok · pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-072-122-s25
