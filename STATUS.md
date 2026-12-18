@@ -8521,3 +8521,5 @@ CheckOnly odrzucony. blocked261-573.csv wskazuje ADR 0942 i 44 braki NMT. Brak r
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 77 testów zaliczonych w 102,03 s. Log tests.log w artifacts/tile-podlaskie-090-149-s25.
 Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+OSM zweryfikowany SHA, 5 przecięć DW, 6 kierunków między szwami. ADR 0942 wg blocked261-573.csv. Odbiór GIS i playera oczekuje na uzupełnienie NMT i rejestru przez lidera.
+Po uzupełnieniu: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-090-149 -CheckOnly
