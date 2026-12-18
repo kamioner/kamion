@@ -8359,3 +8359,15 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-091-154 -CacheRoot 'C:\
 ## codex-podlasie-auto-kafle-09-s25
 Partia 9 zapisana raz. Kolejka 30 → 61 (30 kafli i kontynuacja), pozostał tile-podlaskie-061-114-s25.
 Następny krok lidera — kontrola listy: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\lead-s25\later-tiles.txt'
+
+## tile-podlaskie-094-158-s25 — kontrola wejść
+Karta 522 i baza 182c8836bd potwierdzone. CheckOnly=1, brak cache prep5, wspólny derived pozostawiony bez zapisu. SHA OSM zgodne.
+Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## tile-podlaskie-094-158-s25 — budżety
+77 passed in 101.98s, log artifacts/tile-podlaskie-094-158-s25/tests.log. Testy bazowe bez wygenerowanego kafla.
+Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-094-158-s25/osm.py
+
+## tile-podlaskie-094-158-s25 — ADR 0908 i OSM
+24 przecięcia, 8 połączeń kierunkowych S61, bez włączeń lokalnych. Brak 14 wejść GUGiK. Raport w artifacts/tile-podlaskie-094-158-s25/WYNIKI.md.
+Po przywróceniu cache — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-158 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
