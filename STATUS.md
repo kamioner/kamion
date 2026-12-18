@@ -8536,3 +8536,5 @@ B-5306 | NUnit, 8 przypadków. Dalej: dotnet run --project C:/Users/matma/Docume
 B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 prep6 | Rejestr i indeksy SHA 36/36, 303 różne pliki, 16 kart w blocked*.csv. 
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-podlasie-prep6-s25/cache.py fetch
+prep6 | 76 plików na F przed wznowieniem transferu, poprawka limitu curl i odczyt archiwum prep2.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-podlasie-prep6-s25/cache.py fetch

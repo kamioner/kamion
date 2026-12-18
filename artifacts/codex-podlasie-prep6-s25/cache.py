@@ -36,7 +36,59 @@ for t in ids:
   assert re.fullmatch(r'Data/raw/(gugik(?:-wave21)?/[a-z0-9-]+|osm)/[\w.-]+',path)
   assert unique.setdefault(path,(t,f))[1]['sha256']==f['sha256']
 print(len(unique),sum(f['size_bytes'] for t,f in unique.values()),sum(map(len,tiles.values())))
-for path,(t,f) in unique.items():
- if not Path(path).exists() and ('podlasie-s25' not in path or not f['url'].endswith(Path(path).name)):print(path,f['url'])
-
+import zipfile,numpy as np,threading
+lock=threading.Lock()
+def convert(src,dst):
+ with lock:
+  with zipfile.ZipFile(src) as z:
+   with z.open(z.namelist()[0]) as stream: x,y,h=np.loadtxt(stream).T
+  assert np.all(x==x.astype(int)) and np.all(y==y.astype(int))
+  x,y=x.astype(int),y.astype(int)
+  w,l=np.ptp(x)+1,np.ptp(y)+1
+  grid=np.full((l,w),-9999.)
+  grid[y.max()-y,x-x.min()]=h
+  assert np.sum(grid!=-9999)==len(x)
+  np.savetxt(dst,grid,fmt='%.6f',header=f'ncols {w}\nnrows {l}\nxllcenter {x.min()}\nyllcenter {y.min()}\ncellsize 1\nNODATA_value -9999',comments='')
+def valid(p,f):
+ if not p.is_file() or p.stat().st_size!=f['size_bytes']:return False
+ with p.open('rb') as h:return hashlib.file_digest(h,'sha256').hexdigest()==f['sha256']
+def fetch(item):
+ path,(t,f)=item
+ dst=b/t/path
+ try:
+  if valid(dst,f):return
+  assert not dst.exists()
+  dst.parent.mkdir(parents=True,exist_ok=True)
+  tmp=d/(f['sha256']+'.part')
+  if valid(Path(path),f):shutil.copyfile(path,tmp)
+  else:
+   r=f.get('source',f)
+   src=d/(r['sha256']+'.part')
+   assert r['url'].startswith('https://opendata.geoportal.gov.pl/')
+   for folder in ('codex-podlasie-prep-s25','codex-podlasie-prep2-s25'):
+    old=Path('F:/kamion-archiwum/artifacts')/folder/'cache'/r['local_path']
+    if valid(old,r):
+     shutil.copyfile(old,src)
+     break
+   if not valid(src,r) and src.exists() and src.stat().st_size<r['size_bytes']:
+    subprocess.run(['curl.exe','-fsSL','-C','-','--max-time','1200','-o',src,r['url']])
+   if not valid(src,r):
+    subprocess.run(['curl.exe','-fsSL','--retry','3','--max-time','1200','-o',src,r['url']],check=True)
+   assert valid(src,r),'download SHA'
+   if src!=tmp:convert(src,tmp)
+  assert valid(tmp,f),'conversion SHA'
+  shutil.copyfile(tmp,dst)
+  assert valid(dst,f),'disk SHA'
+  tmp.unlink()
+ except Exception as e:print('ERROR',path,repr(e),flush=True)
+if sys.argv[1:] == ['fetch']:
+ with ThreadPoolExecutor(10) as pool:list(pool.map(fetch,unique.items()))
+ for t,files in tiles.items():
+  for f in files:
+   path=f['local_path']
+   src=b/unique[path][0]/path
+   dst=b/t/path
+   if src.is_file() and not dst.exists():
+    dst.parent.mkdir(parents=True,exist_ok=True)
+    os.link(src,dst)
 
