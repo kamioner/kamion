@@ -8421,3 +8421,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4315 · Model wyboru pleneru i walidacja po CargoFit. Koniec obsługi przed zamknięciem.
 Następny krok · Copy-Item game/Assets/_Project/Gameplay/StageFreightCircuit.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g67-b4315-s25/proba
+
+B-4315 · 7 przypadków NUnit Game.Tests.B4315Tests, kopie do próby offline.
+Następny krok · dotnet new console --no-restore -o artifacts/codex-g67-b4315-s25/proba
