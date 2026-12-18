@@ -8399,3 +8399,5 @@ G64 · 15 kart w kolejce, 60 rozłącznych ścieżek, GIS 77 passed. Dowody w ar
 Następny krok lidera: git diff main...codex-game-triage64-s25 -- docs/owner/BACKLOG-S59.md STATUS.md
 
 B-4207 codex-g66-b4207-s25 | Model ApiaryDock i walidacja. Dalej: dotnet new console --no-restore -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g66-b4207-s25/proba
+
+B-4207 codex-g66-b4207-s25 | NUnit Game.Tests.EditMode.B4207Tests. Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g66-b4207-s25/proba
