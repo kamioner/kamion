@@ -8429,3 +8429,5 @@ B-4101 · GIS 77/77, GUID unikalne, Unity UNVERIFIED do odbioru D107 (15 przypad
 Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g65-b4101-s25/WYNIKI.md'
 B-4508 · Model OrchestraLift, walidacja, najdłuższe dopuszczalne grupy i czas ostatniej dostawy.
 Następny krok · Get-Content game/Assets/_Project/Gameplay/OrchestraLift.cs
+B-4508 · Game.Tests.B4508Tests, 8 przypadków. Kompilacja .NET z NUnit OK, próba konsolowa 75/75.
+Następny krok · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g69-b4508-s25\gis.log' -Tail 5
