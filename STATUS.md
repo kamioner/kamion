@@ -8353,3 +8353,5 @@ tile-podlaskie-085-058-s25 — build_region offline NMT 2025 z 139.62 m. Następ
 tile-podlaskie-085-058-s25 — DK62 oba kierunki 14 węzłów i 5 kamer QA. Następnie `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-085-058 --context --refresh-restrictions`
 
 tile-podlaskie-085-058-s25 — Świat i eksport 1071 punktów. Następnie `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-085-058 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-085-058-s25/obs.json`
+
+tile-podlaskie-085-058-s25 — QA GIS 75 passed 2 skipped, odbiór Win64 oczekuje. Następnie `Get-FileHash F:/kamion-archiwum/produkty-podlasie/podlaskie-085-058/manifest.json`
