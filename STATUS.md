@@ -8375,3 +8375,6 @@ Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifa
 
 tile-podlaskie-104-150-s25 ADR 0885 kontekst, limit 7.5 t, GLB 0 m poza asfaltem wewnątrz
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-104-150-s25/WYNIKI.md
+
+tile-podlaskie-104-150-s25 archiwum F 340 plików 1691986207 B, SHA OK, prywatny staging i derived usunięte
+Dalej: Get-FileHash 'C:\Users\matma\Documents\Claude\kamion\artifacts\produkty-podlasie\podlaskie-104-150\manifest.json'
