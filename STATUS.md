@@ -8468,3 +8468,6 @@ Dalej po odtworzeniu wejść: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-
 
 tile-podlaskie-067-108-s25 – WFS 4+4, prywatny staging 12/12 SHA OK, CheckOnly i DetachDerived exit 0
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-067-108 --offline-index
+
+tile-podlaskie-067-108-s25 – Graf, teren i orto z zaakceptowanego indeksu offline
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-108-s25
