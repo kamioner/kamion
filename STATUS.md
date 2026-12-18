@@ -8448,3 +8448,6 @@ Następny krok: Get-Content artifacts/codex-g70-b4601-s25/WYNIKI.md
 ### codex-g71-b4702-s25 · B-4702
 Model przydziału wioseł, walidacja i bramka CargoFit. Przed zmianą 0 plików karty.
 Następnie: dotnet new console -o artifacts/codex-g71-b4702-s25/proba --no-restore
+
+B-4702 · Dodano 6 przypadków NUnit EditMode, oba nowe pliki .meta.
+Następnie: dotnet run --project artifacts/codex-g71-b4702-s25/proba -c Release
