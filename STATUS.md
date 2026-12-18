@@ -8422,3 +8422,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 ## B-4112 codex-g65-b4112-s25
 Model HoneyDropOrder i bramka CargoFit gotowe. Baza 16b6ca76 bez modelu.
 Następnie: Get-Content game/Assets/_Project/Gameplay/HoneyDropOrder.cs
+
+Dodano 6 przypadków NUnit B4112Tests, w tym A B A i walidację po blokadzie.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/HoneyDropOrder.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g65-b4112-s25/proba
