@@ -8351,3 +8351,4 @@ Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\ar
 tile-podlaskie-105-152-s25 — karta 504, prep5 CheckOnly exit 1, brak cache. Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 tile-podlaskie-105-152-s25 — 12/12 SHA OK, prywatny staging z URL WFS i manifestów. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-105-152 --offline-index
 tile-podlaskie-105-152-s25 — graf 81/85, 163 budynki, Z 153,31. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-105-152-s25
+tile-podlaskie-105-152-s25 — DW653 check-route OK, kamery i punkty QA. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-105-152 --context --refresh-restrictions (slot heavy)
