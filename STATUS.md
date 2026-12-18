@@ -8474,3 +8474,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-06
 
 tile-podlaskie-067-108-s25 – Świat i trasa N, 1031 punktów, slot zwolniony
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-067-108
+
+tile-podlaskie-067-108-s25 – Budżety 75 OK 2 skip, szew S 6 dróg bez FAIL, qa_report błąd dla 0 budynków
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-067-108 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-067-108-s25/junctions
