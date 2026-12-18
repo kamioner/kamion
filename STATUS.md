@@ -8374,3 +8374,6 @@ Po przywróceniu cache — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094
 
 podlaskie-114-078-s25 — Karta 565 potwierdzona, CheckOnly prep5 exit 1, brak ASC pod wskazaną ścieżką
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-114-078 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
+
+podlaskie-114-078-s25 — Prywatna kopia 9 wejść zgodna z SHA, CheckOnly 0
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-114-078 --offline-index
