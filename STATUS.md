@@ -8567,3 +8567,6 @@ Dalej: New-Item game/Assets/_Project/Gameplay/CinemaSetup.cs
 
 B-6509 • CinemaSetup.Evaluate liczy najpóźniejszy koniec gałęzi, sprawdza graf, minuty i palety.
 Dalej: New-Item game/Assets/_Project/Tests/EditMode/B6509Tests.cs
+
+B-6509 • Przygotowano Game.Tests.B6509Tests, 9 przypadków NUnit EditMode.
+Dalej: dotnet new console -o artifacts/codex-g89-b6509-s25/proba --no-restore
