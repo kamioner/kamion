@@ -8536,3 +8536,6 @@ Dalej: dotnet build artifacts/codex-g80-b5603-s25/proba
 
 B-5603 | SDK 10.0.404: model bez ostrzezen i bledow. Przygotowano 9 przypadkow NUnit.
 Dalej: dotnet run --project artifacts/codex-g80-b5603-s25/proba
+
+B-5603 | Offline 9/9, 80 asercji, GIS 77/77. Raport artifacts/codex-g80-b5603-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider przy odbiorze D107: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
