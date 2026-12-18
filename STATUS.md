@@ -8446,3 +8446,7 @@ Następnie: dotnet run --project artifacts/codex-g70-b4607-s25/proba
 ## B-4607 · NUnit
 6 przypadków Game.Tests.EditMode.B4607Tests. Kompilacja kopii w artifacts/codex-g70-b4607-s25/proba.
 Następnie: dotnet run --project artifacts/codex-g70-b4607-s25/proba
+
+## B-4607 · odbiór offline
+08952b7636, 51/51 asercji, 77/77 GIS. Raport artifacts/codex-g70-b4607-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie lider zbiorczo: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
