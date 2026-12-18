@@ -8450,3 +8450,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
 
 B-4708 · Model z walidacją całej trasy i sumą checked od meldunku, 1 nowy GUID.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/KayakRiverEta.cs.meta
+
+B-4708 · 11 przypadków NUnit, drugi unikalny GUID. Unity UNVERIFIED.
+Następny krok: Copy-Item game/Assets/_Project/Tests/EditMode/B4708Tests.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g71-b4708-s25\proba
