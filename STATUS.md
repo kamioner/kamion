@@ -8509,3 +8509,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-08
 
 tile-podlaskie-088-139-s25 — DK8 oba kierunki OK, 3 punkty QA
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-088-139-s25
+
+tile-podlaskie-088-139-s25 — Świat i eksport 831 punktów
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-088-139-s25
