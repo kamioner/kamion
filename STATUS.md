@@ -8465,3 +8465,6 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 
 [tile-podlaskie-068-121-s25] Karta 536 obecna, brak cache prep5 (CheckOnly 1), odtwarzam wejścia z manifestów
 Dalej: $rid='podlaskie-068-121'; Get-Content Data/SourceManifests/wave-offline-nmt-$rid.json
+
+[tile-podlaskie-068-121-s25] Staging prywatny 15/15 SHA, oba kody 0
+Dalej: $rid='podlaskie-068-121'; & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region $rid --offline-index
