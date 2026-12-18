@@ -8375,3 +8375,6 @@ Po przywróceniu cache — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094
 ### ADR 0954 | podlaskie-091-150
 Karta 568 obecna. CheckOnly exit 1, brak cache prep5, 14 wejść GUGiK niedostępnych. OSM SHA zgodne. Derived nadal współdzielone, bez zapisu.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+ADR 0954 | 77 passed w 99,90 s, exit 0. Log artifacts/tile-podlaskie-091-150-s25/tests.log.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' artifacts/tile-podlaskie-091-150-s25/osm.py
