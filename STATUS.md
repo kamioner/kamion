@@ -8558,3 +8558,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-5905 · Model jednej serii, dwa limity i rozkład po indeksie. Brak podwójnych definicji przez konstrukcję API.
 Dalej: Get-Content game/Assets/_Project/Gameplay/GlazePalletLayers.cs i przygotować B5905Tests.
+B-5905 · 9 przypadków NUnit przygotowanych do odbioru.
+Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g83-b5905-s25/proba
