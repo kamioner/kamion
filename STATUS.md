@@ -8423,3 +8423,4 @@ tile-podlaskie-068-121-s25 • 536/0922, rejestr OK, CheckOnly=1 (brak cache pre
 tile-podlaskie-068-121-s25 • 15 SHA OK, prywatny staging. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-068-121 --offline-index
 tile-podlaskie-068-121-s25 • region offline 40 węzłów 39 krawędzi 64 budynki. Dalej: Get-Content Data/Regions/podlaskie-068-121/roads.graph.json
 tile-podlaskie-068-121-s25 • DK58 E-W i 6 punktów QA. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-068-121-s25
+tile-podlaskie-068-121-s25 • check-route E-W OK, 15 węzłów, OSM maxaxleload 8 t. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-068-121-s25
