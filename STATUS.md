@@ -8429,3 +8429,5 @@ B-4101 · GIS 77/77, GUID unikalne, Unity UNVERIFIED do odbioru D107 (15 przypad
 Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g65-b4101-s25/WYNIKI.md'
 tile-podlaskie-072-122-s25 · Rejestr 531 obecny. CheckOnly exit 1, brak cache prep5. derived nadal współdzielone, bez zapisu.
 Następny krok · Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-072-122.json
+tile-podlaskie-072-122-s25 · Prywatny staging 12/12 SHA, CheckOnly i DetachDerived exit 0
+Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-072-122 --offline-index
