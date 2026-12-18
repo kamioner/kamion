@@ -8474,3 +8474,5 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-06
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-068-093
 298. Testy 75 OK, 2 pominięte. Przeszkody 0. Podejrzana para na W. Ponowiono szwy UTF-8.
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-068-093-s25/067-093.md'
+298. Szwy S/W bez FAIL, 64+64 GLB, porównano trzy rzuty z orto. Win64 oczekuje. KRTG i raport w C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-068-093-s25.
+Lider przed importem: Test-Path 'C:\Users\matma\Documents\Claude\kamion/artifacts/locks/PHONE_RUN'
