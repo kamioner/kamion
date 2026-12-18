@@ -8537,3 +8537,6 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 
 B-6104 · Model obciążenia i bramka palet. ID punktu lokalne dla podstawy, okazy unikalne w kursie.
 Następnie przygotować testy i kopie offline: New-Item -ItemType Directory -Force artifacts/codex-g85-b6104-s25/proba
+
+B-6104 · 6 przypadków NUnit EditMode, w tym 31/3 g i granica Int64.
+Następnie uruchomić odpowiednik offline: dotnet run --project artifacts/codex-g85-b6104-s25/proba
