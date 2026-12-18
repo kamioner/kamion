@@ -8533,3 +8533,5 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 
 B-5513 | Sprawdzono zasady, D102–D107 i CargoFit. W bazie 955a93a brak modelu i testów.
 Następnie po implementacji: git diff --check
+B-5513 | Model grupuje uszkodzenia po wzorze, wydziela brak oględzin i odrzuca błędne dane.
+Następnie po dodaniu przypadków: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g79-b5513-s25\proba
