@@ -8298,3 +8298,4 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 0842 | 77 passed, SHA OSM i 3 ZIP zgodne. Dalej: Get-Content Data/SourceManifests/wave-offline-*-podlaskie-094-137.json
 0842 | WFS, prywatny staging 11/11 SHA, DetachDerived exit 0 z fizycznej ścieżki Git E:. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-094-137 --offline-index
 0842 | build_region 85/96/294, DK16 hgv=delivery, punkty QA. Dalej po zajęciu heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-094-137 --check-route
+0842 | check-route exit 0, 6 węzłów, tranzyt HGV niezatwierdzony. Dalej po zajęciu heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-094-137 --context --refresh-restrictions
