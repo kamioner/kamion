@@ -8549,3 +8549,5 @@ Dalej dla lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern
 
 B-5804 · Model rozstawu z CargoFit, walidacją całej listy i obliczeniami long.
 Dalej: git diff --check HEAD -- game/Assets/_Project/Tests/EditMode/B5804Tests.cs
+B-5804 · 7 przypadków NUnit EditMode przygotowanych do D107.
+Dalej: dotnet run --project artifacts/codex-g82-b5804-s25/proba -c Release
