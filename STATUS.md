@@ -8508,3 +8508,5 @@ B-5001 · Budżety 77/77, GUID unikalne, artifacts/codex-g74-b5001-s25/WYNIKI.md
 Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-5204 · Model ChessSheets po analizie D102–107 i S71. Dalej po dodaniu B5204Tests i skopiowaniu źródeł: dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g76-b5204-s25/proba
+
+B-5204 · Dodano NUnit i kopie do próby D107. Dalej: dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g76-b5204-s25/proba --logger detailed
