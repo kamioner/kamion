@@ -8391,3 +8391,6 @@ Staging prywatny 12 plików SHA OK, CheckOnly i DetachDerived exit 0. Następnie
 
 ### tile-podlaskie-094-160-s25 2026-12-18T04:46:43
 build_region offline exit 0, graf 127/129, 110 budynków. Następnie: Get-Content Data/Regions/podlaskie-094-160/roads.graph.json
+
+### tile-podlaskie-094-160-s25 2026-12-18T04:47:18
+Trasa kontrolna S61 S-E i punkty QA. Następnie: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-094-160 --context --refresh-restrictions
