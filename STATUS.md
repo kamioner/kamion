@@ -8543,3 +8543,6 @@ Następnie: git diff --no-index -- /dev/null game/Assets/_Project/Tests/EditMode
 
 B-6207 | 6 przypadków NUnit, odbiór Unity wg D107 odłożony.
 Następnie: dotnet run --project artifacts/codex-g86-b6207-s25/proba
+
+B-6207 | .NET 63/63, GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107.
+Następnie (lider): Select-String -Path <EditMode.xml> -Pattern 'Game.Tests.EditMode.B6207Tests'
