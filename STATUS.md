@@ -8566,3 +8566,5 @@ G92 | Zarezerwowano B-6801–6815 dla S87. D107, bez Unity.
 Następny krok: git diff --check -- docs/owner/BACKLOG-S87.md
 G92 | Propozycja S87 obejmuje 15 modeli przewozu borówek z próbami granicznymi.
 Następny krok: git show --check HEAD
+G92 | 15 kart i task.md zweryfikowanych, 60 ścieżek bez kolizji z main 34fe6afc2d i 107 katalogami kart.
+Następny krok: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts/lead-s25/queue.txt' -Tail 15
