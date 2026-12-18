@@ -8371,3 +8371,7 @@ Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cm
 ## tile-podlaskie-094-158-s25 — ADR 0908 i OSM
 24 przecięcia, 8 połączeń kierunkowych S61, bez włączeń lokalnych. Brak 14 wejść GUGiK. Raport w artifacts/tile-podlaskie-094-158-s25/WYNIKI.md.
 Po przywróceniu cache — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-158 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
+
+## Podlasie – partia 10
+Dopisano tile-podlaskie-061-114-s25 raz. Kolejka 40 → 41, pozostało 0 gotowych, 12 blokad.
+Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep5-s25\blocked.txt'
