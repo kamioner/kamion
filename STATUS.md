@@ -8555,3 +8555,5 @@ Dalej: dotnet run --project artifacts/codex-g82-b5801-s25/proba
 
 B-5801 · SDK 14/14, 45 asercji, GIS 77/77. Raport artifacts/codex-g82-b5801-s25/WYNIKI.md. Unity UNVERIFIED.
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5801Tests'
+
+[tile-podlaskie-089-153-r2-s25] SHA prep6 15 plików OK. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-089-153 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-089-153 -DetachDerived
