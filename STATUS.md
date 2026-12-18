@@ -8350,3 +8350,4 @@ Podlasie 08 — queue.txt 21 → 52 (30 kafli i kontynuacja 09), later-tiles.txt
 Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep5-s25\blocked.txt'
 ‌
 ADR 0914 | 528 | 182c8836bd obecny. CheckOnly exit 1, brak cache prep5. OSM SHA OK. Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-070-121 -CacheRoot artifacts/podlaskie-070-121/cache -CheckOnly
+0914 | Prywatny cache odbudowany z manifestów. CheckOnly i DetachDerived OK, 8 plików. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-070-121
