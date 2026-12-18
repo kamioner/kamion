@@ -8503,3 +8503,6 @@ Model RinkStops i meta. Stosy od góry, ID ordinal, CargoFit przed walidacją. B
 Następny krok: Get-Content game/Assets/_Project/Gameplay/RinkStops.cs (przygotowanie NUnit).
 
 B-5008: 6 metod NUnit i meta. Następny krok po przygotowaniu kopii: dotnet run --project artifacts/codex-g74-b5008-s25/proba
+
+B-5008 ece9bbe9d3: .NET 6/6, 69 asercji, GIS 77/77. Raport artifacts/codex-g74-b5008-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider przy odbiorze fali 74 po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B5008Tests).
