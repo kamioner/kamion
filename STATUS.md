@@ -8468,3 +8468,6 @@ Następny krok: Get-Content Data/SourceManifests/wave-offline-*podlaskie-067-109
 
 tile-podlaskie-067-109-s25 — WFS 4+4, prywatny staging 12/12 SHA OK, odłączono derived
 Następny krok: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-067-109 --offline-index --output-root artifacts/tile-podlaskie-067-109-s25/products
+
+tile-podlaskie-067-109-s25 — Offline 82 węzły, 86 krawędzi, 44 budynki, Z 150.88 m, 0 braków NMT
+Następny krok: Get-Content Data/Regions/podlaskie-067-109/terrain.json
