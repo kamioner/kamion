@@ -8437,3 +8437,5 @@ Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/arti
 
 Karta 102 • ADR 0487 i punkty QA obecne. Brak 10 wejść GUGiK pod ścieżkami manifestów, derived współdzielony. 
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-115-077 -CheckOnly
+0487 • Odtworzono prywatny cache z przypiętych URL i lokalnego OSM. CheckOnly SHA 11/11.
+Następnie: Get-Content tools/worldgen/build_region.py
