@@ -8555,3 +8555,7 @@ Dalej: dotnet run --project artifacts/codex-g82-b5801-s25/proba
 
 B-5801 · SDK 14/14, 45 asercji, GIS 77/77. Raport artifacts/codex-g82-b5801-s25/WYNIKI.md. Unity UNVERIFIED.
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5801Tests'
+
+## B-5909 codex-g83-b5909-s25
+Model jednej partii i GUID obu skryptów. Suma i iloczyny w Int64.
+Następnie: Get-Content game/Assets/_Project/Gameplay/GlazeSiteSplit.cs
