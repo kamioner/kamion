@@ -8501,3 +8501,5 @@ B-5002 · Dodano RinkBoards, walidację i minimalizację dla dwóch długości. 
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/RinkBoards.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g74-b5002-s25/proba/
 B-5002 · Dodano 6 przypadków NUnit EditMode oraz kopie do próby SDK.
 Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g74-b5002-s25/proba -c Release
+B-5002 · SDK 10.0.404 PASS, 112 asercji równoważnych, 156000 porównań z enumeracją, budżety 77/77. Unity UNVERIFIED do odbioru fali.
+Lider po integracji i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
