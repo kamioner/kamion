@@ -8503,3 +8503,5 @@ Sprawdzono D102–107, S69 i CargoFit. Na cd032300 brak modelu i testów. SDK 10
 Następny krok: New-Item -ItemType File game/Assets/_Project/Gameplay/RinkExchange.cs
  B-5013 · Model z walidacją, uporządkowanymi pulami i listą odbiorów. Log w artifacts/codex-g74-b5013-s25/build.log.
 Następny krok: New-Item -ItemType File game/Assets/_Project/Tests/EditMode/B5013Tests.cs
+B-5013 · Dodano 9 przypadków NUnit EditMode. Unity UNVERIFIED wg D107.
+Następny krok: dotnet build artifacts/codex-g74-b5013-s25/proba
