@@ -8394,3 +8394,7 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 ## tile-podlaskie-088-151-s25
 77 testów budżetowych PASS w 137,40 s.
 Dalej: Get-Content artifacts/tile-podlaskie-088-151-s25/roads.json
+
+## tile-podlaskie-088-151-s25
+Osiem kamer i punktów QA OSM, w tym WD-5. Staging z E nadal zablokowany.
+Dalej: Set-Location E:\kamion-wt\tile-podlaskie-088-151-s25; pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-151 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
