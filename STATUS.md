@@ -8543,3 +8543,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/BookshopRun.cs
 
 B-6412 — 7 przypadków NUnit do odbioru D107.
 Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g88-b6412-s25/proba
+
+B-6412 — .NET 7/7, 75 asercji, GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107.
+Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g88-b6412-s25/WYNIKI.md
