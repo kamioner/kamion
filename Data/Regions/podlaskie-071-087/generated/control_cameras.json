@@ -1,0 +1,233 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0146",
+   "look_at": [
+    -734.393,
+    -818.926,
+    129.933
+   ],
+   "note": "driver eye 2.5 m, control route s = 146 m of 2050 m (Zambrowska)",
+   "pos": [
+    -732.065,
+    -878.903,
+    131.382
+   ],
+   "route_s_m": 146.411,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0439",
+   "look_at": [
+    -738.305,
+    -526.131,
+    130.766
+   ],
+   "note": "driver eye 2.5 m, control route s = 439 m of 2050 m (Zambrowska)",
+   "pos": [
+    -735.663,
+    -586.102,
+    131.737
+   ],
+   "route_s_m": 439.234,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0732",
+   "look_at": [
+    -744.056,
+    -233.371,
+    130.564
+   ],
+   "note": "driver eye 2.5 m, control route s = 732 m of 2050 m (Zambrowska)",
+   "pos": [
+    -741.329,
+    -293.331,
+    131.098
+   ],
+   "route_s_m": 732.056,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1025",
+   "look_at": [
+    -749.111,
+    59.407,
+    132.56
+   ],
+   "note": "driver eye 2.5 m, control route s = 1025 m of 2050 m (Zambrowska)",
+   "pos": [
+    -746.464,
+    -0.559,
+    134.032
+   ],
+   "route_s_m": 1024.878,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1318",
+   "look_at": [
+    -755.015,
+    352.17,
+    133.925
+   ],
+   "note": "driver eye 2.5 m, control route s = 1318 m of 2050 m (Zambrowska)",
+   "pos": [
+    -752.06,
+    292.22,
+    134.887
+   ],
+   "route_s_m": 1317.701,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1611",
+   "look_at": [
+    -762.43,
+    644.897,
+    134.755
+   ],
+   "note": "driver eye 2.5 m, control route s = 1611 m of 2050 m (Aleja Wojska Polskiego)",
+   "pos": [
+    -759.117,
+    584.967,
+    136.492
+   ],
+   "route_s_m": 1610.523,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1903",
+   "look_at": [
+    -770.017,
+    937.62,
+    130.755
+   ],
+   "note": "driver eye 2.5 m, control route s = 1903 m of 2050 m (Aleja Wojska Polskiego)",
+   "pos": [
+    -766.982,
+    877.678,
+    133.208
+   ],
+   "route_s_m": 1903.345,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "dk63_s",
+   "look_at": [
+    -693.176,
+    -1106.032,
+    127.342
+   ],
+   "note": "place camera: DK63 seam s",
+   "pos": [
+    -724.144,
+    -1010.948,
+    130.834
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "dk63_n",
+   "look_at": [
+    -773.505,
+    1065.669,
+    127.134
+   ],
+   "note": "place camera: DK63 seam n",
+   "pos": [
+    -770.66,
+    965.709,
+    130.626
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 281.564,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    -26.267,
+    131.001
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -1010.29,
+    -29.103,
+    131.201
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    -775.139,
+    130.888
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    987.14,
+    -765.902,
+    130.943
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -120.0,
+    -1023.0,
+    130.02
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    -120.0,
+    -986.0,
+    130.11
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    -772.315,
+    1023.0,
+    130.165
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -771.237,
+    986.015,
+    130.744
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-071-087",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

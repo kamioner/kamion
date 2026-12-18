@@ -1,0 +1,42 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0958, parametry kamer WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dw689-west",
+      "pos_en": [
+        -984.1,
+        -15.31
+      ],
+      "heading_deg": 274.37,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DW689 west – kontrola osi i poboczy"
+    },
+    {
+      "id": "dw689-bend",
+      "pos_en": [
+        -541.09,
+        -147.65
+      ],
+      "heading_deg": 119.86,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DW689 bend – kontrola osi i poboczy"
+    },
+    {
+      "id": "dw689-east",
+      "pos_en": [
+        992.44,
+        -967.93
+      ],
+      "heading_deg": 127.9,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DW689 east – kontrola osi i poboczy"
+    }
+  ]
+}

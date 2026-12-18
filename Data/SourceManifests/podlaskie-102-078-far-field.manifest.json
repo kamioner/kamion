@@ -1,0 +1,117 @@
+{
+  "adr": "0085-far-field-backdrop",
+  "appearance_policy": {
+    "classification": "declared function; height alone does not imply an energy plant",
+    "closed_roofs_all_tiers": true,
+    "industrial_panel_min_height_m": 12.0,
+    "not_measured": [
+      "wall_colour",
+      "cladding_modules",
+      "glazing_band",
+      "roof_fascia"
+    ],
+    "panel_alpha": 0.25,
+    "panel_ribbon_alpha": 0.65,
+    "schema": "far-field-appearance/2",
+    "source_hall_counts": {
+      "energy": 5,
+      "industrial": 135,
+      "other": 359
+    },
+    "source_panel_hall_count": 4,
+    "status": "WORKING_VALUE",
+    "windowless_roof_fascia_all_tiers": true
+  },
+  "building_height_sources": {
+    "WORKING_VALUE-bdot-storeys-typology": 88,
+    "WORKING_VALUE-osm-storeys-typology": 1016,
+    "gugik-lod1-measuredHeight": 2569,
+    "osm-height-tag-UNVERIFIED": 1
+  },
+  "feature_counts": {
+    "buildings": 3674,
+    "buildings_by_typology": {
+      "block": 208,
+      "hall": 499,
+      "house": 1189,
+      "office": 1778
+    },
+    "chimneys": 5,
+    "forest_polygons": 382,
+    "power_lines": 144,
+    "pylons": 93
+  },
+  "id": "podlaskie-102-078-far-field",
+  "lod1_height_audit": {
+    "buildings": 48869,
+    "conflicting_ids": 0,
+    "duplicate_records": 0,
+    "invalid_or_missing": 0,
+    "members": 281,
+    "usable_ids": 48869
+  },
+  "osm_lonlat_window": [
+    23.0361,
+    52.6625,
+    23.3275,
+    52.8422
+  ],
+  "region": "podlaskie-102-078",
+  "region_inputs_sha256": {
+    "region/buildings.geojson": "35e5c874fdc004122ea531c304a407391ab2200bba985e96a644b6eedebf09e6"
+  },
+  "ring_bounds_local_m": {
+    "inner_half_m": 1024.0,
+    "outer_half_m": 4200.0
+  },
+  "ring_powiaty": [
+    "2003"
+  ],
+  "ring_powiaty_missing": [],
+  "schema": "truck-sim-pl/source-manifest/1",
+  "sources": [
+    {
+      "dataset": "BDOT10k powiaty 2003: OT_PTLZ_A, OT_BUBD_A, OT_BUWT_P, OT_SULN_L",
+      "files": {
+        "bdot10k/PL.PZGiK.335.BDOT10k.2003__OT_BUBD_A.gpkg": "4d8ac13321369eb05b9b940d30e38daa02da20200738605d441b49ed7ec9fcfa",
+        "bdot10k/PL.PZGiK.335.BDOT10k.2003__OT_BUWT_P.gpkg": "62e04cfab58d558353b083621c5271de48a79a563a922660fb24698fd453a926",
+        "bdot10k/PL.PZGiK.335.BDOT10k.2003__OT_PTLZ_A.gpkg": "2832f5e44180af0207ccf635a8266fbe081dddbcdd51cbbe681ae32634581713",
+        "bdot10k/PL.PZGiK.335.BDOT10k.2003__OT_SULN_L.gpkg": "87b41f68530906a1db589d081678ec54fbefe7c397126f5e81f1898c727330a2"
+      },
+      "id": "gugik-bdot10k-2003",
+      "license": "Open public data — Art. 40a ust. 2 pkt 1 lit. a Prawa geodezyjnego i kartograficznego (Dz.U. 2020 poz. 276)",
+      "provider": "Główny Urząd Geodezji i Kartografii (GUGiK)"
+    },
+    {
+      "dataset": "Modele 3D budynków LoD1 (2024) powiaty 2003",
+      "files": {
+        "lod1/2003_lod1_2024.zip": "31ddb9a5864110df6091cf544b61f9289014af3f19e3cb5ac68ca2dde8cb0308"
+      },
+      "id": "gugik-lod1-2024-2003",
+      "license": "Open public data — Art. 40a ust. 2 pkt 1 lit. i Prawa geodezyjnego i kartograficznego",
+      "provider": "Główny Urząd Geodezji i Kartografii (GUGiK)"
+    },
+    {
+      "dataset": "podlaskie-261108.osm.pbf (ring outside the tile, lon/lat window osm_lonlat_window)",
+      "files": {
+        "osm/podlaskie-261108.osm.pbf": "0ff26cd42f175a5711c69b6d3087a9dcd3bb93367eda16809c75a11ce6c3869d"
+      },
+      "id": "geofabrik-osm-podlaskie-261108",
+      "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+      "provider": "OpenStreetMap contributors / Geofabrik GmbH"
+    }
+  ],
+  "streaming_building_policy": {
+    "check_source_and_compressed_footprint": true,
+    "excluded_buildings": 3674,
+    "inputs_sha256": {
+      "tools/worldgen/regions.py": "cd81efd23e8aaa1ca86c9d04c9e1b651280e8afc327b4959e99b287d10861d38"
+    },
+    "reserve_all_registered_tiles": true,
+    "retained_buildings": 0,
+    "route_clearance_m": 400.0,
+    "schema": "far-field-building-ownership/1",
+    "source_buildings": 3674,
+    "status": "WORKING_VALUE"
+  }
+}

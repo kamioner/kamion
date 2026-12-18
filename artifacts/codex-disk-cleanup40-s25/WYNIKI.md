@@ -1,0 +1,309 @@
+# Przegląd dysków 18.12.2026
+Wolne przed (GB, 10⁹ B), godz. 11:50
+- C 313.2893184 GB
+- D 166.527479808 GB
+- E 170.768924672 GB
+Rozmiary logiczne w bajtach bez dowiązań. Pomiar kroczący, 14 ścieżek kafli zniknęło podczas odczytu. Library wliczone w worktree. Brak D:\kamion-archive i D:\kamion-backup.
+## wt — największe katalogi (do 30)
+- 203835876722  E:\kamion-wt\build12-s25
+- 67416577007  C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\win-build
+- 11823904239  C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3
+- 10078577727  D:\kamion-wt\tile-podlaskie-064-098-s25
+- 10019837700  C:\kamion-wt\tile-podlaskie-115-077-s25
+- 8484099738  C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a1e9a7a0a869fb425
+- 8025496209  C:\kamion-wt\tile-podlaskie-062-099-s25
+- 7896502484  E:\kamion-wt\tile-podlaskie-089-153-s25
+- 7883846746  C:\kamion-wt\tile-podlaskie-108-065-s25
+- 7877545932  C:\kamion-wt\tile-podlaskie-107-065-s25
+- 7863019689  E:\kamion-wt\tile-podlaskie-089-136-s25
+- 7840264415  C:\kamion-wt\tile-podlaskie-103-153-s25
+- 7762297359  C:\kamion-wt\tile-podlaskie-105-153-s25
+- 7753422125  C:\kamion-wt\tile-podlaskie-088-151-s25
+- 7746923892  C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-090-138-s25
+- 7715919818  C:\kamion-wt\tile-podlaskie-105-074-s25
+- 7538237194  C:\kamion-wt\tile-podlaskie-068-116-s25
+- 7493709993  C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-101-144-s25
+- 7463203407  D:\kamion-wt\tile-podlaskie-071-086-s25
+- 7394503516  D:\kamion-wt\tile-podlaskie-066-110-s25
+- 7376144335  D:\kamion-wt\tile-podlaskie-107-067-s25
+- 6226487325  C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-dojlidy-gorne-s25
+- 6000554039  C:\kamion-wt\codex-g71-b4713-s25
+- 6000554013  C:\kamion-wt\codex-g71-b4712-s25
+- 6000537362  C:\kamion-wt\codex-disk-cleanup40-s25
+- 5997335998  C:\kamion-wt\codex-g71-b4706-s25
+- 5996049291  E:\kamion-wt\codex-g71-b4705-s25
+- 5995646338  C:\kamion-wt\codex-g71-b4707-s25
+- 5995621330  E:\kamion-wt\codex-g71-b4711-s25
+- 5995575469  E:\kamion-wt\codex-g71-b4709-s25
+## art — największe katalogi (do 30)
+- 978972491  C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-115-077-s25
+- 494978893  C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-072-101-s25
+- 478764540  C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-086-136-s25
+- 347892274  C:\Users\matma\Documents\Claude\kamion\artifacts\lead-s25
+- 208673016  C:\Users\matma\Documents\Claude\kamion\artifacts\codex-truck-merge-s25
+- 206379960  C:\Users\matma\Documents\Claude\kamion\artifacts\neon-paving-s24-out
+- 206299015  C:\Users\matma\Documents\Claude\kamion\artifacts\fields2-s24
+- 202977956  C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g39-g41-s25
+- 198531550  C:\Users\matma\Documents\Claude\kamion\artifacts\neon-farfield-s24
+- 197774293  C:\Users\matma\Documents\Claude\kamion\artifacts\codex-b268-s25
+- 195728315  C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g45-g47-s25
+- 192484708  C:\Users\matma\Documents\Claude\kamion\artifacts\codex-b975-s25
+- 188812201  C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g42-g44-s25
+- 187588295  C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g48-g50-s25
+- 186736383  C:\Users\matma\Documents\Claude\kamion\artifacts\monument2-s24
+- 186196232  C:\Users\matma\Documents\Claude\kamion\artifacts\codex-pc-low-ab-s25
+- 185509156  C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g51-g53-s25
+- 180890447  C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g36-g38-s25
+- 179462662  C:\Users\matma\Documents\Claude\kamion\artifacts\rut-far-s24
+- 178892185  C:\Users\matma\Documents\Claude\kamion\artifacts\tykocin-plaza-s24
+- 178779649  C:\Users\matma\Documents\Claude\kamion\artifacts\codex-b978-s25
+- 175055351  C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbior-g21-s25
+- 174603901  C:\Users\matma\Documents\Claude\kamion\artifacts\codex-backlog-r305-s25
+- 173781149  C:\Users\matma\Documents\Claude\kamion\artifacts\codex-dash-items-s24
+- 172929424  C:\Users\matma\Documents\Claude\kamion\artifacts\forest-height-s24
+- 172330530  C:\Users\matma\Documents\Claude\kamion\artifacts\night-polish-s24
+- 171589777  C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g5-opor-s25
+- 171577099  C:\Users\matma\Documents\Claude\kamion\artifacts\neon-tykocin-facades-s24
+- 170834746  C:\Users\matma\Documents\Claude\kamion\artifacts\forest2-s24
+- 170500730  C:\Users\matma\Documents\Claude\kamion\artifacts\neon-bales-s24
+## lib — największe katalogi (do 30)
+- 48942055242  E:\kamion-wt\build12-s25\game\Library
+- 18830890837  C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\win-build\game\Library
+- 2878327423  C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\game\Library
+- 580964730  C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a1e9a7a0a869fb425\game\Library
+## Usunięte przez rmwt.ps1 po dry run, exit=0, czystym statusie i is-ancestor main
+- 6002639952 B  C:\kamion-wt\codex-g72-b4804-s25
+- 6002630666 B  C:\kamion-wt\codex-g72-b4803-s25
+- 6001564568 B  C:\kamion-wt\codex-g72-b4802-s25
+- 6002625377 B  C:\kamion-wt\codex-g72-b4801-s25
+- 6000555168 B  C:\kamion-wt\codex-g71-b4715-s25
+- 6000553893 B  C:\kamion-wt\codex-g71-b4714-s25
+- 6000554039 B  C:\kamion-wt\codex-g71-b4713-s25
+## Osierocone katalogi i cache
+Jedyny osierocony katalog tile-bialystok-dojlidy-gorne-s25 chroniony. Po pustym dry run wykonano git worktree prune. Gałęzie zachowane. Brak cli-try*.log powyżej 50 MB. Library tylko w chronionych katalogach. Globalny cache uv w AppData poza repo pozostawiony zgodnie z zakazem czyszczenia katalogów użytkownika.
+Usunięte cache (B)
+- codex-podlasie-produkty16-s25 .pytest_cache 530
+- codex-podlasie-produkty18-s25 .pytest_cache 530
+- codex-podlasie-produkty20-s25 .pytest_cache 530
+- codex-g71-b4703-s25 .pytest_cache 7158
+- codex-podlasie-produkty17-s25 .pytest_cache 530
+- codex-g70-b4614-s25 .pytest_cache 7158
+- codex-g72-b4805-s25 .pytest_cache 7158
+- codex-g72-b4806-s25 .pytest_cache 7158
+- codex-g72-b4807-s25 .pytest_cache 7158
+- codex-g72-b4808-s25 .pytest_cache 7158
+- codex-g72-b4809-s25 .pytest_cache 7158
+- codex-g72-b4810-s25 .pytest_cache 7158
+- codex-g72-b4811-s25 .pytest_cache 7158
+- codex-g72-b4812-s25 .pytest_cache 7158
+- codex-g72-b4813-s25 .pytest_cache 7158
+- codex-g72-b4815-s25 .pytest_cache 7158
+- codex-g73-b4901-s25 .pytest_cache 7158
+- codex-g73-b4903-s25 .pytest_cache 7158
+- codex-g73-b4904-s25 .pytest_cache 7158
+- codex-g73-b4905-s25 .pytest_cache 7158
+- codex-g73-b4906-s25 .pytest_cache 7158
+- codex-g73-b4907-s25 .pytest_cache 7158
+- codex-g73-b4908-s25 .pytest_cache 7158
+- codex-g73-b4909-s25 .pytest_cache 7158
+- codex-g73-b4911-s25 .pytest_cache 7158
+- codex-g73-b4914-s25 .pytest_cache 7158
+- codex-podlasie-produkty19-s25 .pytest_cache 530
+- codex-podlasie-produkty21-s25 .pytest_cache 530
+- codex-podlasie-produkty22-s25 .pytest_cache 7158
+## Wynik 2026-12-18T12:23:06
+Usunięto 7 worktree na C (42011123663 B) i 29 katalogów cache. Zmiana wolnego miejsca obejmuje równoległe zlecenia i działania innych procesów. Rozmiary logiczne nie mierzą zwolnionych bloków.
+- C po 289.023905792 GB, zmiana -24.265412608 GB, usunięte cache 158536 B
+- D po 176.544329728 GB, zmiana 10.01684992 GB, usunięte cache 1590 B
+- E po 209.094193152 GB, zmiana 38.32526848 GB, usunięte cache 7688 B
+## Decyzje lidera
+Przejrzeć gałęzie poniżej przed scaleniem. Po odbiorze produktów rozważyć zwolnienie prywatnych worktree kafli. Osobnej zgody wymaga czyszczenie chronionych Library i globalnego cache uv. Bez zmian gry, Unity, visual QA i testów GIS.
+## Niescalone z exit= (188), main 7a1553630c
+- codex-b092-s25 exit=0 2026-12-03T21:24:57
+- codex-b092fix-s25 exit=0 2026-12-03T22:27:07
+- codex-b103-s25 exit=0 2026-12-03T21:23:58
+- codex-b106-s25 exit=0 2026-12-03T21:23:22
+- codex-b113-s25 exit=0 2026-12-03T21:26:00
+- codex-b113fix-s25 exit=0 2026-12-03T22:25:57
+- codex-b116-s25 exit=0 2026-12-03T21:25:45
+- codex-b116fix-s25 exit=0 2026-12-03T22:25:32
+- codex-b131-s25 exit=0 2026-12-03T21:31:01
+- codex-b134-s25 exit=0 2026-12-03T21:46:08
+- codex-b135-s25 exit=0 2026-12-03T21:39:06
+- codex-b135fix-s25 exit=0 2026-12-03T22:30:11
+- codex-b136-s25 exit=0 2026-12-03T21:46:06
+- codex-b136fix-s25 exit=0 2026-12-03T22:41:30
+- codex-b137-s25 exit=0 2026-12-03T21:51:44
+- codex-b137fix-s25 exit=0 2026-12-03T23:06:51
+- codex-b138-s25 exit=0 2026-12-03T21:38:08
+- codex-b139-s25 exit=0 2026-12-03T21:51:23
+- codex-b141-s25 exit=0 2026-12-03T21:46:45
+- codex-b142-s25 exit=0 2026-12-03T21:49:45
+- codex-b144-s25 exit=0 2026-12-03T21:48:49
+- codex-b146-s25 exit=0 2026-12-03T21:38:22
+- codex-b147-s25 exit=0 2026-12-03T21:48:30
+- codex-b152-s25 exit=0 2026-12-03T21:52:14
+- codex-b153-s25 exit=0 2026-12-03T21:54:35
+- codex-b154-s25 exit=0 2026-12-03T22:27:41
+- codex-b155-s25 exit=0 2026-12-03T22:29:53
+- codex-b155fix-s25 exit=0 2026-12-03T23:04:32
+- codex-b156-s25 exit=0 2026-12-03T22:31:38
+- codex-b156fix-s25 exit=0 2026-12-03T23:53:52
+- codex-b157-s25 exit=0 2026-12-03T22:30:10
+- codex-b157fix-s25 exit=0 2026-12-03T23:05:30
+- codex-b158-s25 exit=0 2026-12-03T22:33:13
+- codex-b158fix-s25 exit=0 2026-12-03T23:53:07
+- codex-b162-s25 exit=0 2026-12-03T22:28:21
+- codex-b163-s25 exit=0 2026-12-03T22:30:41
+- codex-b165-s25 exit=0 2026-12-03T22:34:25
+- codex-b165fix-s25 exit=0 2026-12-03T23:55:29
+- codex-b167-s25 exit=0 2026-12-03T22:39:46
+- codex-b168-s25 exit=0 2026-12-03T22:39:05
+- codex-b169-s25 exit=0 2026-12-03T22:28:57
+- codex-b169fix-s25 exit=0 2026-12-03T23:06:31
+- codex-b170-s25 exit=0 2026-12-03T22:33:19
+- codex-b171-s25 exit=0 2026-12-03T22:29:08
+- codex-b171fix-s25 exit=0 2026-12-03T23:06:06
+- codex-b172-s25 exit=0 2026-12-03T22:36:20
+- codex-b173-s25 exit=0 2026-12-03T22:33:06
+- codex-b174-s25 exit=0 2026-12-03T23:08:09
+- codex-b175-s25 exit=0 2026-12-03T23:09:56
+- codex-b176-s25 exit=0 2026-12-03T23:09:21
+- codex-b177-s25 exit=0 2026-12-03T23:09:47
+- codex-b181-s25 exit=0 2026-12-03T23:15:47
+- codex-b186-s25 exit=0 2026-12-03T23:28:15
+- codex-b188-s25 exit=0 2026-12-03T23:13:09
+- codex-b189-s25 exit=0 2026-12-03T23:13:52
+- codex-b189fix-s25 exit=0 2026-12-03T23:54:55
+- codex-b190-s25 exit=0 2026-12-03T23:10:19
+- codex-b191-s25 exit=0 2026-12-03T23:23:45
+- codex-b192-s25 exit=0 2026-12-03T23:24:02
+- codex-b193-s25 exit=0 2026-12-03T23:23:55
+- codex-b194-s25 exit=0 2026-12-03T23:54:40
+- codex-b195-s25 exit=0 2026-12-03T23:55:40
+- codex-b195fix-s25 exit=0 2026-12-04T00:54:00
+- codex-b196-s25 exit=0 2026-12-03T23:58:02
+- codex-b197-s25 exit=0 2026-12-03T23:58:15
+- codex-b198-s25 exit=0 2026-12-04T00:01:09
+- codex-b199-s25 exit=0 2026-12-04T00:00:52
+- codex-b199fix-s25 exit=0 2026-12-04T00:52:55
+- codex-b200-s25 exit=0 2026-12-04T00:04:39
+- codex-b201-s25 exit=0 2026-12-04T00:03:20
+- codex-b206-s25 exit=0 2026-12-03T23:58:17
+- codex-b207-s25 exit=0 2026-12-04T00:06:58
+- codex-b208-s25 exit=0 2026-12-04T00:13:19
+- codex-b209-s25 exit=0 2026-12-04T00:15:10
+- codex-b210-s25 exit=0 2026-12-04T00:15:17
+- codex-b211-s25 exit=0 2026-12-04T00:11:49
+- codex-b212-s25 exit=0 2026-12-04T00:15:30
+- codex-b213-s25 exit=0 2026-12-04T00:13:39
+- codex-b229-s25 exit=0 2026-12-04T00:38:43
+- codex-b231-s25 exit=0 2026-12-04T00:48:42
+- codex-b234-s25 exit=0 2026-12-04T01:29:27
+- codex-b239-s25 exit=0 2026-12-04T01:38:43
+- codex-b240-s25 exit=0 2026-12-04T01:40:17
+- codex-b241-s25 exit=0 2026-12-04T01:36:51
+- codex-b243-s25 exit=0 2026-12-04T01:34:55
+- codex-b246-s25 exit=0 2026-12-04T01:39:28
+- codex-b247-s25 exit=0 2026-12-04T01:41:23
+- codex-b249-s25 exit=0 2026-12-04T01:40:58
+- codex-b250-s25 exit=0 2026-12-04T01:41:32
+- codex-b252-s25 exit=0 2026-12-04T01:42:34
+- codex-b254-s25 exit=0 2026-12-04T02:07:30
+- codex-b255-s25 exit=0 2026-12-04T02:13:52
+- codex-b256-s25 exit=0 2026-12-04T02:05:07
+- codex-b257-s25 exit=0 2026-12-04T02:12:13
+- codex-b258-s25 exit=0 2026-12-04T02:14:42
+- codex-b259-s25 exit=0 2026-12-04T02:17:44
+- codex-b260-s25 exit=0 2026-12-04T02:03:43
+- codex-b261-s25 exit=0 2026-12-04T02:02:10
+- codex-b262-s25 exit=0 2026-12-04T02:13:50
+- codex-b263-s25 exit=0 2026-12-04T02:20:17
+- codex-b264-s25 exit=0 2026-12-04T02:14:09
+- codex-b266-s25 exit=0 2026-12-04T01:59:32
+- codex-b267-s25 exit=0 2026-12-04T02:06:28
+- codex-b268-s25 exit=0 2026-12-04T02:16:29
+- codex-b269-s25 exit=0 2026-12-04T02:18:08
+- codex-b270-s25 exit=0 2026-12-04T02:23:17
+- codex-b271-s25 exit=0 2026-12-04T02:28:46
+- codex-b272-s25 exit=0 2026-12-04T02:22:40
+- codex-b455-s25 exit=0 2026-12-05T01:52:51
+- codex-b549-s25 exit=0 2026-12-06T04:57:27
+- codex-b551-s25 exit=0 2026-12-06T05:25:54
+- codex-b556-s25 exit=0 2026-12-06T06:53:38
+- codex-g11-polskie-nazwy-s25 exit=0 2026-12-12T14:57:09
+- codex-g50-b2609-s25 exit=0 2026-12-17T08:10:21
+- codex-g51-b2701-s25 exit=0 2026-12-17T08:25:46
+- codex-g51-b2702-s25 exit=0 2026-12-17T08:26:31
+- codex-g51-b2715-s25 exit=0 2026-12-17T08:36:45
+- codex-g54-b3001-s25 exit=0 2026-12-17T11:27:53
+- codex-g56-b3201-s25 exit=0 2026-12-17T14:30:01
+- codex-g56-b3207-s25 exit=0 2026-12-17T14:43:14
+- codex-g56-b3210-s25 exit=0 2026-12-17T14:46:15
+- codex-g56-b3214-s25 exit=0 2026-12-17T14:49:19
+- codex-g63-b3903-s25 exit=0 2026-12-17T23:10:03
+- codex-g63-b3907-s25 exit=0 2026-12-17T23:15:37
+- codex-g70-b4614-s25 exit=0 2026-12-18T11:08:50
+- codex-g71-b4703-s25 exit=0 2026-12-18T11:33:42
+- codex-g72-b4805-s25 exit=0 2026-12-18T12:01:19
+- codex-g72-b4806-s25 exit=0 2026-12-18T12:01:32
+- codex-g72-b4807-s25 exit=0 2026-12-18T12:02:15
+- codex-g72-b4808-s25 exit=0 2026-12-18T12:03:15
+- codex-g72-b4809-s25 exit=0 2026-12-18T12:04:05
+- codex-g72-b4810-s25 exit=0 2026-12-18T12:04:52
+- codex-g72-b4811-s25 exit=0 2026-12-18T12:05:29
+- codex-g72-b4812-s25 exit=0 2026-12-18T12:06:27
+- codex-g72-b4813-s25 exit=0 2026-12-18T12:07:18
+- codex-g72-b4814-s25 exit=0 2026-12-18T12:08:07
+- codex-g72-b4815-s25 exit=0 2026-12-18T12:08:43
+- codex-g73-b4901-s25 exit=0 2026-12-18T12:09:52
+- codex-g73-b4902-s25 exit=0 2026-12-18T12:10:26
+- codex-g73-b4903-s25 exit=0 2026-12-18T12:11:11
+- codex-g73-b4904-s25 exit=0 2026-12-18T12:12:21
+- codex-g73-b4905-s25 exit=0 2026-12-18T12:13:13
+- codex-g73-b4906-s25 exit=0 2026-12-18T12:14:17
+- codex-g73-b4907-s25 exit=0 2026-12-18T12:14:49
+- codex-g73-b4908-s25 exit=0 2026-12-18T12:15:24
+- codex-g73-b4909-s25 exit=0 2026-12-18T12:16:08
+- codex-g73-b4910-s25 exit=0 2026-12-18T12:17:09
+- codex-g73-b4911-s25 exit=0 2026-12-18T12:17:46
+- codex-g73-b4912-s25 exit=0 2026-12-18T12:18:37
+- codex-g73-b4913-s25 exit=0 2026-12-18T12:19:24
+- codex-g73-b4914-s25 exit=0 2026-12-18T12:20:26
+- codex-g73-b4915-s25 exit=0 2026-12-18T12:21:07
+- codex-podlasie-produkty13-s25 exit=0 2026-12-17T15:36:41
+- codex-podlasie-produkty15-s25 exit=0 2026-12-17T21:12:30
+- codex-podlasie-produkty16-s25 exit=0 2026-12-18T00:03:23
+- codex-podlasie-produkty17-s25 exit=0 2026-12-18T01:18:50
+- codex-podlasie-produkty18-s25 exit=0 2026-12-18T01:29:43
+- codex-podlasie-produkty19-s25 exit=0 2026-12-18T02:10:53
+- codex-podlasie-produkty20-s25 exit=0 2026-12-18T03:27:44
+- codex-podlasie-produkty21-s25 exit=0 2026-12-18T06:22:54
+- codex-podlasie-produkty22-s25 exit=0 2026-12-18T09:24:03
+- codex-podlasie-produkty4-s25 exit=0 2026-12-17T06:44:34
+- codex-podlasie-produkty5-s25 exit=0 2026-12-17T06:45:35
+- codex-podlasie-produkty6-s25 exit=0 2026-12-17T06:44:38
+- codex-podlasie-produkty8-s25 exit=0 2026-12-17T06:46:59
+- codex-podlasie-produkty9-s25 exit=0 2026-12-17T06:47:30
+- codex-post12-integ-s25 exit=0 2026-12-03T23:15:56
+- codex-post12-integ2-s25 exit=0 2026-12-04T00:52:24
+- codex-post12-integ3-s25 exit=0 2026-12-04T03:30:48
+- codex-post12-integ4-s25 exit=0 2026-12-04T05:34:49
+- mistral-review-integration2-s25 exit=0 2026-12-02T22:11:57
+- mistral-review-w20-vqa-s25 exit=0 2026-12-02T20:18:32
+- tile-podlaskie-062-099-s25 exit=0 2026-12-18T09:28:08
+- tile-podlaskie-063-107-s25 exit=0 2026-12-18T12:22:41
+- tile-podlaskie-066-110-s25 exit=0 2026-12-18T12:22:37
+- tile-podlaskie-068-100-s25 exit=0 2026-12-17T21:02:04
+- tile-podlaskie-068-115-s25 exit=0 2026-12-17T21:24:10
+- tile-podlaskie-068-116-s25 exit=0 2026-12-17T22:09:18
+- tile-podlaskie-071-086-s25 exit=0 2026-12-17T21:16:23
+- tile-podlaskie-071-087-s25 exit=0 2026-12-17T10:04:35
+- tile-podlaskie-088-145-s25 exit=0 2026-12-17T16:05:43
+- tile-podlaskie-088-151-s25 exit=0 2026-12-18T10:14:50
+- tile-podlaskie-089-153-s25 exit=0 2026-12-18T09:40:41
+- tile-podlaskie-090-138-s25 exit=0 2026-12-17T16:45:11
+- tile-podlaskie-093-158-s25 exit=0 2026-12-18T01:40:53
+- tile-podlaskie-094-134-s25 exit=0 2026-12-17T12:53:18
+- tile-podlaskie-101-144-s25 exit=0 2026-12-17T17:52:12
+- tile-podlaskie-107-067-s25 exit=0 2026-12-17T21:30:27

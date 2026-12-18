@@ -1,0 +1,10 @@
+{
+ "schema":"truck-sim-pl/place-cameras/1",
+ "provenance":"authored_override ADR 0917, osie grafu, kadry WORKING_VALUE",
+ "cameras":[
+  {"id":"south","pos_en":[-907.537,-1024],"heading_deg":35,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"Od karty 530, sprawdzić bramy."},
+  {"id":"exit","pos_en":[-509.74,-341.653],"heading_deg":12,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"Rozdział jezdni na zjeździe."},
+  {"id":"east","pos_en":[1024,769.88],"heading_deg":231,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"DW665, wjazdy do zabudowy."},
+  {"id":"north","pos_en":[-639.41,1024],"heading_deg":170,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"Od karty 532 na południe."}
+ ]
+}

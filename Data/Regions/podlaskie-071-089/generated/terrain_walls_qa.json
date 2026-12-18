@@ -1,0 +1,114 @@
+{
+ "by_source": {
+  "skirt:yard_asphalt": 5
+ },
+ "count": 5,
+ "cycle_retaining": {
+  "faces": 970,
+  "max_face_dz_m": 0.603
+ },
+ "max_m": 0.346,
+ "p99_m": 0.346,
+ "skirt_area": [
+  {
+   "e": -814.1,
+   "exposed_m2": 0.295,
+   "mat": "yard_asphalt",
+   "max_h": 0.337,
+   "n": 335.9,
+   "points": 2,
+   "run_m": 3.3,
+   "src": "osm:way/317858203:0#2:edge",
+   "visible": true
+  },
+  {
+   "e": -750.4,
+   "exposed_m2": 0.231,
+   "mat": "yard_asphalt",
+   "max_h": 0.346,
+   "n": 621.0,
+   "points": 1,
+   "run_m": 2.269,
+   "src": "osm:way/311576320:0#0:edge",
+   "visible": true
+  },
+  {
+   "e": -480.4,
+   "exposed_m2": 0.062,
+   "mat": "yard_asphalt",
+   "max_h": 0.344,
+   "n": 611.0,
+   "points": 1,
+   "run_m": 0.95,
+   "src": "osm:way/587455988:0#1:edge",
+   "visible": true
+  },
+  {
+   "e": -1013.1,
+   "exposed_m2": 0.054,
+   "mat": "yard_asphalt",
+   "max_h": 0.293,
+   "n": -374.8,
+   "points": 1,
+   "run_m": 0.952,
+   "src": "osm:way/502380021:0#0:edge",
+   "visible": true
+  }
+ ],
+ "sliver_m2": 0.02,
+ "thin_steep_faces_skipped": 75,
+ "thresh_m": 0.15,
+ "verge_strips": {
+  "max_m": 0.938,
+  "skirt": 4,
+  "steep_grass": 57,
+  "worst": [
+   "skirt",
+   "j:n4194876017:corner2:vg",
+   -48.0,
+   1019.8
+  ]
+ },
+ "worst": [
+  {
+   "e": -750.4,
+   "h": 0.346,
+   "kind": "skirt",
+   "mat": "yard_asphalt",
+   "n": 621.0,
+   "src": "osm:way/311576320:0#0:edge"
+  },
+  {
+   "e": -480.4,
+   "h": 0.344,
+   "kind": "skirt",
+   "mat": "yard_asphalt",
+   "n": 611.0,
+   "src": "osm:way/587455988:0#1:edge"
+  },
+  {
+   "e": -814.1,
+   "h": 0.337,
+   "kind": "skirt",
+   "mat": "yard_asphalt",
+   "n": 335.9,
+   "src": "osm:way/317858203:0#2:edge"
+  },
+  {
+   "e": -762.4,
+   "h": 0.323,
+   "kind": "skirt",
+   "mat": "yard_asphalt",
+   "n": 361.2,
+   "src": "osm:way/317858203:0#2:edge"
+  },
+  {
+   "e": -1013.1,
+   "h": 0.293,
+   "kind": "skirt",
+   "mat": "yard_asphalt",
+   "n": -374.8,
+   "src": "osm:way/502380021:0#0:edge"
+  }
+ ]
+}

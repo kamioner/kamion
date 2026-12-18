@@ -1,0 +1,165 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0056",
+   "look_at": [
+    916.53,
+    939.038,
+    142.52
+   ],
+   "note": "driver eye 2.5 m, control route s = 56 m of 338 m (unnamed)",
+   "pos": [
+    972.729,
+    917.929,
+    144.63
+   ],
+   "route_s_m": 56.321,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0169",
+   "look_at": [
+    812.489,
+    982.211,
+    143.095
+   ],
+   "note": "driver eye 2.5 m, control route s = 169 m of 338 m (unnamed)",
+   "pos": [
+    868.668,
+    961.047,
+    143.581
+   ],
+   "route_s_m": 168.964,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0282",
+   "look_at": [
+    711.856,
+    1024.0,
+    144.746
+   ],
+   "note": "driver eye 2.5 m, control route s = 282 m of 338 m (unnamed)",
+   "pos": [
+    764.638,
+    1004.247,
+    145.153
+   ],
+   "route_s_m": 281.607,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dk16_n",
+   "look_at": [
+    683.012,
+    1035.868,
+    145.018
+   ],
+   "note": "place camera: Włączenie przy północnym szwie",
+   "pos": [
+    775.4,
+    997.6,
+    145.018
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dk16_e",
+   "look_at": [
+    1070.188,
+    875.432,
+    144.778
+   ],
+   "note": "place camera: Szew z kartą 465",
+   "pos": [
+    977.8,
+    913.7,
+    144.778
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 291.111,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    922.374,
+    154.661
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -988.535,
+    935.976,
+    155.722
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    894.532,
+    144.795
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    988.891,
+    909.071,
+    144.512
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    373.493,
+    -1023.0,
+    150.075
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    365.528,
+    -1001.36,
+    150.259
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    711.856,
+    1023.0,
+    145.636
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    724.786,
+    1018.631,
+    145.461
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-086-136",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

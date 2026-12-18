@@ -1,0 +1,42 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0724, DK8 OSM 237597792. Camera parameters WORKING_VALUE.",
+  "cameras": [
+    {
+      "heading_deg": 329,
+      "id": "dk8_0724_1",
+      "fov_deg": 62,
+      "note": "DK8, kontrola osi i szwu",
+      "pitch_deg": -5,
+      "pos_en": [
+        -941.8980000000447,
+        -414.1800000000512
+      ],
+      "eye_m": 2.6
+    },
+    {
+      "heading_deg": 151,
+      "id": "dk8_0724_3",
+      "fov_deg": 62,
+      "note": "DK8, kontrola osi i szwu",
+      "pitch_deg": -5,
+      "pos_en": [
+        -747.1480000000447,
+        -762.4329999999609
+      ],
+      "eye_m": 2.6
+    },
+    {
+      "heading_deg": 151,
+      "id": "dk8_0724_5",
+      "fov_deg": 62,
+      "note": "DK8, kontrola osi i szwu",
+      "pitch_deg": -5,
+      "pos_en": [
+        -604.560999999987,
+        -1021.0080000000307
+      ],
+      "eye_m": 2.6
+    }
+  ]
+}
