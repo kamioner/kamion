@@ -8397,3 +8397,6 @@ Następny krok: rg '^## B-' docs/owner/BACKLOG-S59.md
 
 G64 · 15 kart w kolejce, 60 rozłącznych ścieżek, GIS 77 passed. Dowody w artifacts/codex-game-triage64-s25/WYNIKI.md. Odbiór Unity D107 pozostaje UNVERIFIED.
 Następny krok lidera: git diff main...codex-game-triage64-s25 -- docs/owner/BACKLOG-S59.md STATUS.md
+
+tile-podlaskie-073-076-s25 — Rejestr 548 potwierdzony, brak cache prep5 (CheckOnly exit 1)
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-073-076 -CacheRoot $cache -CheckOnly
