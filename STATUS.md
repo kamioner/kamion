@@ -8582,3 +8582,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m p
 
 tile-podlaskie-061-108-r2-s25 — Testy budżetowe exit 0, trasa 257 m i raporty generatora
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/junction_topview.py --region podlaskie-061-108 --out artifacts/tile-podlaskie-061-108-r2-s25/junctions
+
+tile-podlaskie-061-108-r2-s25 — GIS, 7 porównań z orto, 3 próbki poza bbox, kontrola E i N
+Dalej: Get-Content artifacts/tile-podlaskie-061-108-r2-s25/podlaskie-062-108.md
