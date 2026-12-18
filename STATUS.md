@@ -8559,3 +8559,7 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 ### $job — audyt prep6
 ADR 0942. SHA 13/13. Po fallbacku nadal 44 braki wewnątrz pola. Staging zablokowany.
 Dalej: cmd /c $wg -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+### $job — wynik R2
+GIS bazowe 77/77, 135,55 s. Raport artifacts/$job/WYNIKI.md. Oczekuje na uzupełnienie NMT, PRG i zatwierdzenie przez lidera.
+Po zatwierdzeniu: pwsh scripts/stage-podlasie.ps1 -Region $rid -CacheRoot $cache -CheckOnly
