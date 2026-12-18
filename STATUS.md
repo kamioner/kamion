@@ -8515,3 +8515,6 @@ Dalej: dotnet new console -o artifacts/codex-g75-b5107-s25/check --no-restore
 
 B-5107 · .NET 12/12, 0 błędów i ostrzeżeń, budżety 77/77, oba GUID unikalne. Unity UNVERIFIED. Raport artifacts/codex-g75-b5107-s25/WYNIKI.md.
 Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+G78 · Zarezerwowano B-5401–5415 i opisano 15 modeli S73. D107 offline.
+Następny krok: Get-Content docs/owner/BACKLOG-S73.md
