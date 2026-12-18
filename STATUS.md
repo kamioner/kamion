@@ -8393,3 +8393,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-07
 
 tile-podlaskie-073-080-s25 — build_world 376,2 s i export 848 punktów, slot zwolniony.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-073-080 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-073-080-s25 --px 440
+
+tile-podlaskie-073-080-s25 — ADR 0928, QA orto i raport. Odbiór playera oczekuje. Po integracji 541:
+cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-073-080,podlaskie-072-080 --json C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-073-080-s25/seam.json --md C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-073-080-s25/seam.md
