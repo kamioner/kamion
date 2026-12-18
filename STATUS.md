@@ -8433,3 +8433,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/OrchestraEncore.cs
 
 B-4512 | Dodano 17 przypadków NUnit i kopie do próby D107.
 Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g69-b4512-s25/proba
+
+B-4512 | .NET 78/78, budżety 77/77. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g69-b4512-s25/WYNIKI.md. Unity UNVERIFIED, 17 przypadków.
+Następnie lider w zbiorczym odbiorze D107 po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
