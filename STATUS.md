@@ -8482,3 +8482,5 @@ tile-podlaskie-074-100-s25 — WFS 8/8, staging prywatny 12/12 SHA, oba kody 0
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-074-100 --offline-index
 tile-podlaskie-074-100-s25 — build_region offline 92,10 s, Z 113,73
 Dalej: Get-Content Data/Regions/podlaskie-074-100/roads.graph.json
+tile-podlaskie-074-100-s25 — DK64 W–N i sześć punktów QA, check-route OK
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-074-100 --context --refresh-restrictions
