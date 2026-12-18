@@ -8378,3 +8378,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 tile-podlaskie-073-080-s25 — 77 testów zaliczonych w 130,41 s. Log tests.log.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-073-080 -CacheRoot . -CheckOnly
+
+tile-podlaskie-073-080-s25 — DK63 W–S 1694,72 m, SHA OSM i 3 archiwów zgodne. 8 rastrów brak.
+Dalej: Get-Content Data/SourceManifests/wave-offline-*-podlaskie-073-080.json
