@@ -8434,3 +8434,6 @@ Następny krok: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 
 0938: PBF zgodny z SHA, 47 obiektów highway, 17 przecięć, brak szerokości bramy. ADR uzupełniony.
 Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+0938: 77 passed w 80,52 s. Brak 13 wejść GUGiK. Lider: przywrócić cache prep5. Odbiór GIS i playera oczekuje.
+Następny krok: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-059-113 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
