@@ -8403,3 +8403,5 @@ Build offline OK, 4 węzły, 2 krawędzie, 105 budynków.
 Dalej: Get-Content Data/Regions/podlaskie-067-121/roads.graph.json
 QA 4 punkty, oś DK58 E-W, orto pokazuje pominięte dojazdy.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-121-s25
+Check-route OK E-W i W-E, po 2 węzły.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-121-s25
