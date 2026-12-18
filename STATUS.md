@@ -8567,3 +8567,7 @@ Dalej: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd 
 ### tile-podlaskie-057-111-r2-s25
 build_region offline 99,44 s, exit 0. Pin 2025.
 Dalej: `Get-Content Data/Regions/podlaskie-057-111/generated/roads.graph.json -First 10`
+
+### tile-podlaskie-057-111-r2-s25
+Trzy ciągi w dwóch kierunkach, 5 kamer i punkty QA, DW647 E-S.
+Dalej: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-057-111-r2-s25`

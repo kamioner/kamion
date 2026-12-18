@@ -1,0 +1,66 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0940, graph EPSG:2180; camera settings WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "look_647_east",
+      "pos_en": [
+        1002.043,
+        -937.475
+      ],
+      "heading_deg": 252,
+      "eye_m": 2.6,
+      "fov_deg": 62,
+      "pitch_deg": -5,
+      "note": "ADR 0940 east"
+    },
+    {
+      "id": "look_647_south",
+      "pos_en": [
+        767.477,
+        -1003.675
+      ],
+      "heading_deg": 75,
+      "eye_m": 2.6,
+      "fov_deg": 62,
+      "pitch_deg": -5,
+      "note": "ADR 0940 south"
+    },
+    {
+      "id": "look_647_west",
+      "pos_en": [
+        -997,
+        -1017
+      ],
+      "heading_deg": 284,
+      "eye_m": 2.6,
+      "fov_deg": 62,
+      "pitch_deg": -5,
+      "note": "ADR 0940 west"
+    },
+    {
+      "id": "look_647_north",
+      "pos_en": [
+        -288,
+        1004
+      ],
+      "heading_deg": 153,
+      "eye_m": 2.6,
+      "fov_deg": 62,
+      "pitch_deg": -5,
+      "note": "ADR 0940 north"
+    },
+    {
+      "id": "look_647_access",
+      "pos_en": [
+        614.583,
+        -936.361
+      ],
+      "heading_deg": 155,
+      "eye_m": 2.6,
+      "fov_deg": 62,
+      "pitch_deg": -5,
+      "note": "ADR 0940 access"
+    }
+  ]
+}
