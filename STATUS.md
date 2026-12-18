@@ -8509,3 +8509,6 @@ Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform E
 
 B-5107 · Po lekturze zasad i D102–107 dodano FencingForks.Select, 2 kieszenie, kontrola CargoFit i ID.
 Dalej: Get-Content game/Assets/_Project/Gameplay/FencingForks.cs | Select-String "Status"
+
+B-5107 · B5107Tests, 16 przypadków NUnit do odbioru XML.
+Dalej: dotnet new console -o artifacts/codex-g75-b5107-s25/check --no-restore
