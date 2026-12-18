@@ -8521,3 +8521,5 @@ tile-podlaskie-086-079-s25 • 382/0768, CheckOnly 1, brak prep5. Derived juncti
 tile-podlaskie-086-079-s25 • 15 źródeł SHA OK, prywatny staging. Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-086-079 --offline-index
 
 tile-podlaskie-086-079-s25 • region offline. Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-086-079-s25
+
+tile-podlaskie-086-079-s25 • DK66 oba kierunki grafu. Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-086-079 --context --refresh-restrictions
