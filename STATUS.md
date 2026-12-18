@@ -8448,3 +8448,6 @@ Następny krok: Get-Content artifacts/codex-g70-b4601-s25/WYNIKI.md
 ## B-4707 — codex-g71-b4707-s25
 Dodano KayakLaunch, walidację, sumę okien i FIFO do pierwszej odmowy.
 Następny krok: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g71-b4707-s25/proba --no-restore
+
+B-4707 — 8 przypadków NUnit EditMode, kopie modeli w proba.
+Następny krok: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g71-b4707-s25/proba
