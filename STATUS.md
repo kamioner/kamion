@@ -8561,3 +8561,6 @@ Następnie: dotnet --list-sdks
 
 B-5906 — 6 przypadków NUnit EditMode. SDK 10.0.404.
 Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g83-b5906-s25\proba
+
+B-5906 — .NET 6/6, 80 asercji, GIS 77/77. Raport artifacts/codex-g83-b5906-s25/WYNIKI.md.
+D107 Unity UNVERIFIED. Następnie lider w odbiorze fali po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
