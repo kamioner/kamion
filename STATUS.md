@@ -8540,3 +8540,6 @@ Następny krok: $ Get-Content game/Assets/_Project/Gameplay/BilliardCaseDeposit.
 
 B-6015 4 przypadki NUnit przygotowane do odbioru D107.
 Następny krok: $ dotnet new console -o artifacts/codex-g84-b6015-s25/proba --no-restore
+
+B-6015 D107 offline 52/52, GIS 77/77, raport i logi skopiowane. Unity UNVERIFIED, odbiór lidera.
+Następny krok: $ pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
