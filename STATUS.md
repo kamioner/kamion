@@ -8535,3 +8535,5 @@ B-5503 | Model wyboru skrzyni z bramką palet, walidacją i dokładnym porównan
 Następnie przygotuj próbę i testy: dotnet new console -o artifacts/codex-g79-b5503-s25/proba --no-restore
 B-5503 | 8 przypadków NUnit EditMode, w tym brak zgody, remisy i granice Int32.
 Następnie po skopiowaniu źródeł: dotnet run --project artifacts/codex-g79-b5503-s25/proba -c Release
+B-5503 | Offline 8/8, 58 asercji, GIS 77/77. Raport artifacts/codex-g79-b5503-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie lider po zajęciu slotu sprawdza XML fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
