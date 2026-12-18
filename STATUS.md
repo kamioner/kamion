@@ -8540,3 +8540,6 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6107 · Model przecięcia dwóch zmian, walidacja i CargoFit. BACKLOG-S80 nieobecny.
 Dalej: Get-Content game/Assets/_Project/Gameplay/FossilTourEscort.cs
+
+B-6107 · Dodano NUnit i kopie do próby D107.
+Dalej: dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g85-b6107-s25/proba/proba.csproj -- NUnit.TestOutputXml=C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g85-b6107-s25/proba
