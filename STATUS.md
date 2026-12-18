@@ -8378,3 +8378,4 @@ Następnie — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wg
 0884 — prywatny cache z URL manifestów, 9/9 SHA, staging przez kanoniczną ścieżkę Git. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-088-148 --offline-index
 0884 — build_region exit 0, 44 węzły, 40 krawędzi, 185 budynków. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-088-148-s25\audit.py
 0884 — PA 13 poza grafem, 32 krawędzie, kamery i trasa E–N. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-088-148-s25
+0884 — świat i eksport 331 punktów S61. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-088-148
