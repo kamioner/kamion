@@ -8438,3 +8438,7 @@ Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/arti
 ## B-4607 · D107
 Sprawdzono kontrakt CargoFit i S65. Brak modelu i testów. SDK 10.0.404.
 Następnie po dodaniu modelu: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/WindowRackGate.cs artifacts/codex-g70-b4607-s25/proba
+
+## B-4607 · model
+Dodano WindowRackGate, 2 osie obrysu, remisy i pierwsze przeszkody. Log w artifacts/codex-g70-b4607-s25/build.log.
+Następnie: dotnet run --project artifacts/codex-g70-b4607-s25/proba
