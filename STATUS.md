@@ -8431,3 +8431,4 @@ tile-podlaskie-062-101-s25 · 18.12.2026 · coverage 459 obecne, CheckOnly exit 
 tile-podlaskie-062-101-s25 · WFS 8/8, staging prywatny 12/12 SHA, derived lokalny · Następna komenda · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-062-101
 tile-podlaskie-062-101-s25 · ingest exit 1, zaakceptowany indeks offline · Następna komenda · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-062-101 --offline-index
 tile-podlaskie-062-101-s25 · build_region offline exit 0 · Następna komenda · Get-Content Data/Regions/podlaskie-062-101/region.yaml
+tile-podlaskie-062-101-s25 · check-route 2/2 po 4 węzły, trasa S-E i punkty QA · Następna komenda · pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-062-101-s25
