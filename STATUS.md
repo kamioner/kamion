@@ -8518,4 +8518,7 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 
 ## B-5410 — model
 Dodano PipeShockReview i metadane. BACKLOG-S73 brak w bazie 3108ea6.
-Następnie: Copy-Item game/Assets/_Project/Gameplay/{CargoFit,PipeShockReview}.cs artifacts/codex-g78-b5410-s25/proba
+Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/PipeShockReview.cs artifacts/codex-g78-b5410-s25/proba
+
+Dodano 7 przypadków NUnit i skopiowano źródła do próby offline.
+Następnie: dotnet new console --no-restore -o artifacts/codex-g78-b5410-s25/proba
