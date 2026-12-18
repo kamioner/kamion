@@ -8433,3 +8433,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-089 -CacheRoot C:\U
 
 0489 staging prywatny 12/12 SHA OK, odpięte derived, osm, gugik.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-071-089 --offline-index
+
+0489 build_region offline 609 węzłów, 738 krawędzi, 1454 bryły, Z 129.01 m.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-071-089 --check-route
