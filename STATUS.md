@@ -8300,3 +8300,5 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-063-094 -CacheRoot arti
 Karta 454: staging 12/12 zgodne SHA na fizycznej ścieżce E, izolacja OK. Pytest 77/77. Następnie: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-063-094 --offline-index
 454: build_region offline OK, 47/46, 178 budynków, Z 138.01 m, bez luk. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-063-094-s25
 454: world 1139.58 s, check-route i eksport OK. Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-063-094 --out C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-063-094-s25/route_obstacles.json
+454 ADR 0840: QA offline, kolizje 0, próbka poza S, 1 lane_blind_end na S61, closures exit 1. Brak grafu 452, odbiór Win64 oczekuje.
+Po integracji 452: wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-063-094,podlaskie-063-095 --json C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-063-094-s25/seam.json --md C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-063-094-s25/seam.md
