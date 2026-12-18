@@ -8504,3 +8504,8 @@ Zarezerwowano B-5201–5215 i opisano modele wystawy. Dalej sprawdź zakres prze
 Po wykryciu kolizji Exhibit zmieniono S71 na logistykę turniejów szachowych. 15 kart i zleceń gotowych. Dalej kontrola kolejki przed dopisaniem.
 
     Select-String 'codex-g76-b' 'C:\Users\matma\Documents\Claude\kamion\artifacts\lead-s25/queue.txt'
+
+## codex-game-triage76-s25 · zlecono 15/15
+Raport i wykaz w artifacts/codex-game-triage76-s25. Dalej kontrola wpisów przez lidera.
+
+    Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-game-triage76-s25/WYNIKI.md'
