@@ -8570,3 +8570,6 @@ Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-069
 
 tile-podlaskie-069-118-r2-s25 check-route exit 0, pięć węzłów.
 Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-069-118-r2-s25
+
+tile-podlaskie-069-118-r2-s25 Świat i eksport exit 0, 426 punktów 851 m. KRTG w dowodach.
+Dalej & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-069-118
