@@ -8388,3 +8388,6 @@ Dalej — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-095-160 -CacheRoot '
 
 tile-podlaskie-095-160-s25 WFS 8/8, OSM SHA OK, S61 2532.39 m, DW662 446.67 m
 Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-095-160-s25/osm.py
+
+tile-podlaskie-095-160-s25 Staging prywatny 15/15 SHA OK, CheckOnly i DetachDerived exit 0
+Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-095-160 --offline-index
