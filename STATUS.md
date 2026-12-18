@@ -8537,3 +8537,4 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 
 B-5707 | Model LaneDockOrder i walidacja planu gotowe. Dalej: Get-Content game/Assets/_Project/Gameplay/LaneDockOrder.cs (przygotowanie NUnit).
 B-5707 | Dodano Game.Tests.B5707Tests. Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g81-b5707-s25/proba -c Release
+B-5707 | .NET 14/14, 41 asercji i 9841 porównań, GIS 77/77. Raport artifacts/codex-g81-b5707-s25/WYNIKI.md. Dalej po zbiorczym odbiorze Unity D107: Select-String -Path <plik-XML> -Pattern Game.Tests.B5707Tests
