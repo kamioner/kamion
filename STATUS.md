@@ -8374,3 +8374,4 @@ Po przywróceniu cache — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094
 WIP 0955 podlaskie-091-151 — coverage 569 obecny, CheckOnly 1 (brak cache prep5), derived nadal współdzielony. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 WIP 0955 — 77 testów OK, PBF zgodny. Dalej po odtworzeniu cache: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-091-151 -CacheRoot artifacts/0955/cache -CheckOnly
 WIP 0955 — 15/15 SHA OK, prywatny staging ukończony. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-091-151 --offline-index
+WIP 0955 — build_region 346 węzłów, 409 krawędzi, 788 budynków, 0 braków NMT. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-091-151-s25
