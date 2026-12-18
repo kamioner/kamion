@@ -8510,3 +8510,7 @@ Dalej: Get-Content Data/Regions/podlaskie-094-067/region.yaml
 ## tile-podlaskie-094-067-s25
 DK19 check-route OK, 14 węzłów i 8 kamer szwów
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-094-067-s25
+
+## tile-podlaskie-094-067-s25
+Świat i eksport 1055 punktów, Nav przeniesiony do prywatnego derived
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-094-067
