@@ -8462,3 +8462,7 @@ dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g71-b4712-s25
 
 B-4712: offline 9/9, 27 asercji, GIS 77/77. artifacts/codex-g71-b4712-s25/WYNIKI.md. Unity UNVERIFIED.
 Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern "Game.Tests.EditMode.B4712Tests"
+
+## B-4913 · codex-g73-b4913-s25
+Sprawdzono D102–107, S68 i CargoFit. SDK 10.0.404.
+Następnie: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g73-b4913-s25/proba --no-restore
