@@ -8430,3 +8430,5 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4513 | D102–107 i S64 przeczytane. Brak modelu i testów. CargoFit blokuje plan przed walidacją tras.
 Dalej: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
+B-4513 | Model porównuje 4 warianty, sumuje w Int64, zapisuje wizyty z rozładunkiem.
+Dalej: dotnet build artifacts/codex-g69-b4513-s25/proba
