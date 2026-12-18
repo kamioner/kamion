@@ -8486,3 +8486,5 @@ tile-podlaskie-074-100-s25 — DK64 W–N i sześć punktów QA, check-route OK
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-074-100 --context --refresh-restrictions
 tile-podlaskie-074-100-s25 — Świat i eksport DK64, check-route w obu kierunkach
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-074-100
+tile-podlaskie-074-100-s25 — QA W i N bez FAIL, 75 testów OK, 2 pominięte, edges 1
+Dalej: Get-Content artifacts/tile-podlaskie-074-100-s25/obstacles.json
