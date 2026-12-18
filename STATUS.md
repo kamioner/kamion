@@ -8424,3 +8424,5 @@ B-4114. Sprawdzono S60, D102–107 i CargoFit. Na starcie brak modelu i testów.
 Następnie po dodaniu modelu uruchom git diff --cached --check
 B-4114. Model rozdziela dostawy i zwroty, zwraca nadmiar lokalnie i rozpoznaje 5 stanów.
 Następnie po dodaniu testów sprawdź GUID komendą rg '^guid:' game/Assets/_Project/Gameplay/HoneyRecall.cs.meta game/Assets/_Project/Tests/EditMode/B4114Tests.cs.meta
+B-4114. Dodano 7 przypadków Game.Tests.B4114Tests.
+Następnie uruchom próbę offline po przygotowaniu kopii: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g65-b4114-s25/proba
