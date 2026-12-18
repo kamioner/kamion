@@ -8360,3 +8360,6 @@ Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-058-112
 
 tile-podlaskie-058-112-s25 — Szew E 3 drogi bez FAIL, 75 testów OK, 2 pominięte
 Dalej: wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-058-112 --out $ev/junctions
+
+tile-podlaskie-058-112-s25 — ADR 0869, E-N OK, 128 SHA chunków OK, odbiór Win64 oczekuje
+Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-058-112-s25/WYNIKI.md
