@@ -8411,3 +8411,5 @@ Karta 550 w coverage.csv. CheckOnly exit 1, brak katalogu prep5 z cache-path.txt
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 ADR 0936 | 77 passed in 198.61s, exit 0 (tests.log). Dostępny URL NMT z manifestu.
 Następnie: pwsh -File artifacts/tile-podlaskie-061-111-s25/restore.ps1
+ADR 0936 | 12/12 SHA zgodnych po wznowieniu z URL manifestów. Staging z fizycznej ścieżki Git E:, prywatne derived.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-061-111 --offline-index
