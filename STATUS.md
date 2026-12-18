@@ -8480,3 +8480,6 @@ pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-112-s
 
 tile-podlaskie-067-112-s25 — build_world context OK
 cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-067-112
+
+tile-podlaskie-067-112-s25 — Eksport 2104 m, KRTG w dowodach
+cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-067-112 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-067-112-s25/route_obstacles.json
