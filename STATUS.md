@@ -8494,3 +8494,5 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m p
 ## tile-podlaskie-071-083-s25 — testy i raport
 77 passed, 95,24 s. Blokada prep5, potrzebne przywrócenie cache przez lidera. Wyniki w artifacts/tile-podlaskie-071-083-s25/WYNIKI.md.
 Dalej po przywróceniu: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-083 -CacheRoot 'C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
+
+414 • 18.12.2026 • coverage OK, prep5 CheckOnly rc 1, brak cache. Odtworzenie prywatne z manifestów. Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-097-131 -CacheRoot C:\kamion-wt\tile-podlaskie-097-131-s25/artifacts/tile-podlaskie-097-131-s25/cache -CheckOnly
