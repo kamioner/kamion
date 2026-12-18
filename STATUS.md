@@ -8561,3 +8561,6 @@ Dalej: Copy-Item game/Assets/_Project/Gameplay/GlazeLooseRepair.cs,game/Assets/_
 
 B-5911 · Przygotowano 11 przypadków EditMode, oba GUID w guid.log.
 Dalej: dotnet new console -o artifacts/codex-g83-b5911-s25/proba --no-restore
+
+B-5911 · SDK 48/48 asercji, GIS 77/77. Raport artifacts/codex-g83-b5911-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5911Tests'
