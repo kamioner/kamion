@@ -8540,3 +8540,6 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6109: Replay, wspólna historia plomb i stan przed pierwszym błędem. Baza c88bd927 bez modelu.
 Następnie: git status --short; dotnet --version (przygotowanie B6109Tests).
+
+B-6109: przygotowano 24 przypadki NUnit i kopie offline.
+Następnie: dotnet test C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g85-b6109-s25\proba\proba.csproj --logger trx
