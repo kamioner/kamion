@@ -8433,3 +8433,4 @@ tile-podlaskie-089-149-s25 • build_region offline po zaakceptowaniu indeksu. N
 tile-podlaskie-089-149-s25 • Szwy S N W zgodne XYZ, końce i punkty QA. Następnie & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-089-149 --check-route
 tile-podlaskie-089-149-s25 • Świat i eksport S-N 1163 punkty. Następnie & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-089-149
 tile-podlaskie-089-149-s25 • QA GIS 75 passed 2 skipped, trzy pary zamknięć. Następnie Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-089-149-s25/route_obstacles.json'
+tile-podlaskie-089-149-s25 • Odbiór częściowy, pomiar obu kierunków i wyjątków QA. Następnie Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-089-149-s25/WYNIKI.md'
