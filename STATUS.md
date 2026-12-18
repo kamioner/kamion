@@ -8488,3 +8488,5 @@ tile-podlaskie-074-100-s25 — Świat i eksport DK64, check-route w obu kierunka
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-074-100
 tile-podlaskie-074-100-s25 — QA W i N bez FAIL, 75 testów OK, 2 pominięte, edges 1
 Dalej: Get-Content artifacts/tile-podlaskie-074-100-s25/obstacles.json
+tile-podlaskie-074-100-s25 — Oględziny orto i GLB, kontrola dojazdów i bram
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-074-100-s25/WYNIKI.md
