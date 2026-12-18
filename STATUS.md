@@ -8477,3 +8477,4 @@ Karta 99 ADR 0484, wznowienie 18.12. Brak cache prep3, miejsce dostępne. Dalej 
 0484 build_region offline 210/241, 1132 budynki. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-103-078 --check-route
 0484 DW689 po 18 węzłów N-E i E-N, kamery. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-078-s25
 0484 Świat i eksport 885 punktów. Dalej wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-103-078
+0484 QA 75 passed, 2 skipped. S bez FAIL, cztery pary zamknięć do kontroli. Po udostępnieniu grafów: wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-103-078,podlaskie-102-078,podlaskie-103-079,podlaskie-104-078,podlaskie-103-077
