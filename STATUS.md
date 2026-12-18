@@ -8375,3 +8375,6 @@ Po przywróceniu cache — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094
 ## Podlasie – partia 10
 Dopisano tile-podlaskie-061-114-s25 raz. Kolejka 40 → 41, pozostało 0 gotowych, 12 blokad.
 Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep5-s25\blocked.txt'
+ 
+553 / ADR 0939. Rejestr OK, CheckOnly kod 1, brak cache prep5. Derived nadal wspólne.
+Dalej po odtworzeniu wejść: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-058-111 -CacheRoot ./artifacts/tile-podlaskie-058-111-s25/cache -CheckOnly
