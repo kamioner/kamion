@@ -8535,3 +8535,5 @@ B-5309 | LoomDock: dwa kalendarze, walidacja i najwcześniejszy wspólny termin 
 Następnie: Get-Content game/Assets/_Project/Gameplay/LoomDock.cs
 B-5309 | 7 przypadków NUnit Game.Tests.B5309Tests, w tym granice long i kolejność CargoFit.
 Następnie: dotnet new console -o artifacts/codex-g77-b5309-s25/proba --no-restore
+B-5309 | c232b92773 .NET 55/55, porównania 36864/36864, GIS 77/77. Raport artifacts/codex-g77-b5309-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie (lider, zbiorczy XML dla Game.Tests.B5309Tests): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
