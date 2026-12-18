@@ -8564,3 +8564,6 @@ Dalej & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools
 
 tile-podlaskie-069-118-r2-s25 build_region exit 0, graf 101/103, 149 budynków, Z 153.23 m.
 Dalej Get-Content Data/Regions/podlaskie-069-118/roads.graph.json
+
+tile-podlaskie-069-118-r2-s25 Trasa S61 S-E i trzy punkty QA.
+Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-069-118-r2-s25
