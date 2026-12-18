@@ -8385,3 +8385,6 @@ Po przywróceniu prep5 — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-057
 
 tile-podlaskie-095-160-s25 ADR 0911, coverage 525, CheckOnly=1
 Dalej — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-095-160 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -DetachDerived
+
+tile-podlaskie-095-160-s25 WFS 8/8, OSM SHA OK, S61 2532.39 m, DW662 446.67 m
+Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-095-160-s25/osm.py
