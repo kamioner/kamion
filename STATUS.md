@@ -8515,5 +8515,8 @@ Dalej: dotnet new console -o artifacts/codex-g75-b5107-s25/check --no-restore
 
 B-5107 · .NET 12/12, 0 błędów i ostrzeżeń, budżety 77/77, oba GUID unikalne. Unity UNVERIFIED. Raport artifacts/codex-g75-b5107-s25/WYNIKI.md.
 Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
-`nB-5305 | Model LoomWarp, kontrola CargoFit i osobne resztki. Przed zmianą brak modelu i testów.
+
+B-5305 | Model LoomWarp, kontrola CargoFit i osobne resztki. Przed zmianą brak modelu i testów.
 Następnie: dotnet build artifacts/codex-g77-b5305-s25/proba
+B-5305 | 8 przypadków NUnit, 41 asercji offline PASS. Unity UNVERIFIED.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
