@@ -8409,3 +8409,5 @@ Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artif
 
 B-4213 · Model wyboru oferty, 5 stanów. Baza 80a037bf bez ApiaryFreight.
 Następnie: Get-Content game/Assets/_Project/Gameplay/ApiaryFreight.cs
+B-4213 · NUnit, 7 przypadków. Unity UNVERIFIED (D107).
+Następnie: Copy-Item game/Assets/_Project/Gameplay/ApiaryFreight.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B4213Tests.cs 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g66-b4213-s25\proba'
