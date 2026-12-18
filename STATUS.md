@@ -8437,3 +8437,5 @@ build_region offline exit 0 w 88,12 s, ingest exit 1 zgodnie z ochroną indeksu.
 24 węzły na trasie, zachowano precyzyjne końce ADR. 3 kadry QA. Dalej po Acquire heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-080-083 --context --refresh-restrictions
 Świat 818,24 s, eksport 1483 pkt / 2966 m. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-080-083 --out artifacts/tile-podlaskie-080-083-s25/obstacles.json
 Szew E 11 dróg, 0 FAIL. Pary zapór 2 → 1 (ResolveClosures), kolizje 0. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-080-083,podlaskie-080-084 --json artifacts/tile-podlaskie-080-083-s25/n.json --md artifacts/tile-podlaskie-080-083-s25/n.md
+QA podlaskie-080-083 N/E bez FAIL, 64+64 GLB, maxaxleload=10, ostatnia próbka 0,603 m w sąsiedzie. Odbiór Win64 po uzgodnieniu.
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-080-083-s25/WYNIKI.md'
