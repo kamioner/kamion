@@ -8386,3 +8386,6 @@ Następnie: Get-Content Data/Regions/podlaskie-114-078/roads.graph.json
 
 podlaskie-114-078-s25 — DW689 W–E 2050,652 m, 7 kamer, szew E 7/7
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-114-078-s25
+
+podlaskie-114-078-s25 — Sprawdzone kierunki DW689 przez check-route
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-114-078 --context --refresh-restrictions
