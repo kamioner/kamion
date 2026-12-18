@@ -8510,3 +8510,5 @@ Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform E
 ## B-5205 · codex-g76-b5205-s25
 Model ChessTables i meta. Brak miejsc zwraca niedobór i pusty wybór.
 Następnie: Get-Content game/Assets/_Project/Gameplay/ChessTables.cs
+NUnit B5205Tests, 18 przypadków i kopie do próby SDK.
+Następnie: dotnet run --project artifacts/codex-g76-b5205-s25/proba
