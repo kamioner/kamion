@@ -8497,3 +8497,12 @@ Dalej po przywróceniu: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-08
 Fala 74 · Zarezerwowano B-5001–5015, propozycja S69. Następnie sprawdź nazwy przed wygenerowaniem kart przez rg -n "Rink|B50[01][0-9]Tests" game/Assets/_Project -g "*.cs"
 Fala 74 · 15 kart i task.md zweryfikowanych, 60 rozłącznych ścieżek. Po wysłaniu sprawdź kolejkę przez Select-String codex-g74- ../../..//artifacts/lead-s25/queue.txt
 Fala 74 · 15 zleceń w kolejce, raport i manifest w artifacts/codex-game-triage74-s25. Lider po integracji sprawdza komplet plików z katalogu głównego repo przez Get-Content artifacts/codex-game-triage74-s25/sciezki.txt | ForEach-Object { git cat-file -e "HEAD:$_" }
+
+B-5001 · Model RinkDeck, dwie orientacje, CargoFit i kontrola zakresu mm².
+Dalej: Get-Content game/Assets/_Project/Gameplay/RinkDeck.cs (przygotowanie prób NUnit).
+
+B-5001 · Game.Tests.EditMode.B5001Tests 17/17 offline, 64 asercje. Unity UNVERIFIED.
+Dalej: git ls-files "*test_budget_0221.py" "*test_typology_0238.py" "*test_world_v31.py" "*test_hero_bridge.py"
+
+B-5001 · Budżety 77/77, GUID unikalne, artifacts/codex-g74-b5001-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
