@@ -8430,3 +8430,6 @@ Dalej: $ cmd /c wgpy.cmd tools/worldgen/build_region.py --region podlaskie-082-0
 
 ## tile-podlaskie-082-059-s25 — Offline 24 węzły, 20 krawędzi, 195 budynków, punkty QA
 Dalej: $ pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-082-059-s25
+
+## tile-podlaskie-082-059-s25 — Świat High i Low, KRTG, trasa 198 punktów
+Dalej: $ cmd /c wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
