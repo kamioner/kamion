@@ -1,0 +1,8 @@
+PASS InterleavedSetsUseOrdinalIds
+PASS CorrectCountWithDuplicateBlocksReleaseUntilCorrected
+PASS ForeignIndicesAndUnorderedSetsStaySeparate
+PASS MaximumOrderWithNoSlates
+PASS RepeatPreservesInputAndDuplicateOrder
+PASS InvalidManifestThrows
+PASS CargoGateSkipsManifest
+7 cases, 42 assertions
