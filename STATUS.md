@@ -8403,3 +8403,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/ApiarySample.cs (przygotow
 
 B-4206: 5 przypadków NUnit i kopie do próby D107.
 Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g66-b4206-s25/proba (po dodaniu projektu offline).
+
+B-4206: .NET 47/47, GIS 77/77, artifacts/codex-g66-b4206-s25/WYNIKI.md. Unity UNVERIFIED (D107).
+Lider po odbiorze fali: rg 'Game.Tests.EditMode.B4206Tests' -g '*.xml' C:/Users/matma/Documents/Claude/kamion/artifacts
