@@ -8470,3 +8470,5 @@ Model gotowy. Ruchy chronologiczne, otwarty pobyt bez wyjścia, wspólne okna p�
 Dalej: dotnet new console --no-restore -o artifacts/codex-g73-b4910-s25/proba
 Dodano 9 przypadków NUnit B4910Tests.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/ParquetRest.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g73-b4910-s25/proba
+Kompilacja .NET bez ostrzeżeń, offline 55/55, oba GUID unikalne.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
