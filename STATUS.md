@@ -8558,3 +8558,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 373 r2 — prep6 CheckOnly OK, 12 plików, wpis 373
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-103-147 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-103-147 -DetachDerived
+
+373 r2 — Staging prywatny E, 12 SHA256 OK, derived odłączony
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-103-147
