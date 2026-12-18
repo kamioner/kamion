@@ -8540,3 +8540,6 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6206 krok 1. GelatoAccess sprawdza zgodność, dane i pierwszy zablokowany postój w dwóch przebiegach.
 Następnie: git add game/Assets/_Project/Tests/EditMode/B6206Tests.cs* STATUS.md
+
+B-6206 krok 2. Dodano 6 przypadków NUnit EditMode w Game.Tests.EditMode.B6206Tests.
+Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g86-b6206-s25\proba
