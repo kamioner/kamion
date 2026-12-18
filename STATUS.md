@@ -8437,3 +8437,6 @@ Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/arti
 
 tile-podlaskie-095-069-s25 · Rejestr 415 OK, prep5 CheckOnly exit 1, brak cache. Odtwarzanie z manifestów.
 Następny krok · pwsh scripts/stage-podlasie.ps1 -Region podlaskie-095-069 -CacheRoot artifacts/tile-podlaskie-095-069-s25/cache -CheckOnly
+
+tile-podlaskie-095-069-s25 · Prywatny staging 12/12 SHA, CheckOnly i DetachDerived exit 0.
+Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-095-069 --offline-index
