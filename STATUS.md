@@ -8477,3 +8477,4 @@ tile-podlaskie-097-072-s25 — 77 testów OK, 119,94 s. Dalej: cmd /c C:\Users\m
 tile-podlaskie-097-072-s25 — zgodne XY DK19 na E i S, brama na 210042889. Po przywróceniu cache przez lidera: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-097-072 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
 tile-podlaskie-072-080-s25 — CheckOnly 1, brak cache prep5, 11/15 wejść poza lokalnymi ścieżkami. Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 tile-podlaskie-072-080-s25 — 15 SHA zgodnych, staging prywatny z manifestów. Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-072-080 --offline-index
+tile-podlaskie-072-080-s25 — build_region offline OK, Z 131.24. Dalej: Get-Content Data/Regions/podlaskie-072-080/roads.graph.json
