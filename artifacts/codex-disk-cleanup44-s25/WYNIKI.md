@@ -3,3 +3,56 @@
 Pierwszy odczyt wolnego miejsca w bajtach wyniósł C 176320401408, D 174418956288, E 168584876032. W trakcie pomiaru liczba wpisów Git wzrosła ze 114 do 123. Zmiany wolnego miejsca obejmują równoległe zadania.
 
 Rozmiary logiczne pomijają punkty ponownej analizy i katalogi wyłączone przez lidera. Aliasy z .claude/worktrees są rozliczane na dysku docelowym, w tym C:\kamion-wt. GB oznacza 10⁹ bajtów.
+
+## Usunięte worktree po kontroli scalenia i próbie rmwt
+
+- D:\kamion-wt\codex-g85-b6109-s25 | 6059599305 B | exit=0 2026-12-18T20:21:03
+- D:\kamion-wt\codex-g85-b6115-s25 | 6059598739 B | exit=0 2026-12-18T20:42:11
+- D:\kamion-wt\codex-g86-b6202-s25 | 6060061166 B | exit=0 2026-12-18T20:44:20
+- D:\kamion-wt\codex-g88-b6415-s25 | 6060890217 B | exit=0 2026-12-18T21:44:39
+- C:\kamion-wt\codex-g82-b5804-s25 | 6060669494 B | exit=0 2026-12-18T21:53:27
+- C:\kamion-wt\codex-g85-b6107-s25 | 6059445453 B | exit=0 2026-12-18T20:18:22
+- C:\kamion-wt\codex-g85-b6108-s25 | 6059598980 B | exit=0 2026-12-18T20:20:02
+- C:\kamion-wt\codex-g85-b6113-s25 | 6059600057 B | exit=0 2026-12-18T20:37:52
+- C:\kamion-wt\codex-g85-b6114-s25 | 6059598789 B | exit=0 2026-12-18T20:40:28
+- C:\kamion-wt\codex-g86-b6201-s25 | 6060056466 B | exit=0 2026-12-18T20:42:55
+- C:\kamion-wt\codex-g86-b6203-s25 | 6060058222 B | exit=0 2026-12-18T20:46:10
+- C:\kamion-wt\codex-g86-b6204-s25 | 6060564695 B | exit=0 2026-12-18T20:47:23
+- C:\kamion-wt\codex-g86-b6205-s25 | 6059728770 B | exit=0 2026-12-18T20:48:27
+- C:\kamion-wt\codex-g86-b6206-s25 | 6059599554 B | exit=0 2026-12-18T20:49:20
+- C:\kamion-wt\codex-g86-b6207-s25 | 6060056848 B | exit=0 2026-12-18T20:50:18
+- C:\kamion-wt\codex-g86-b6208-s25 | 6060052469 B | exit=0 2026-12-18T20:51:42
+- C:\kamion-wt\codex-g86-b6209-s25 | 6060062748 B | exit=0 2026-12-18T20:52:49
+- C:\kamion-wt\codex-g86-b6210-s25 | 6060060940 B | exit=0 2026-12-18T20:54:12
+- C:\kamion-wt\codex-g86-b6211-s25 | 6059591915 B | exit=0 2026-12-18T20:55:06
+- C:\kamion-wt\codex-g86-b6212-s25 | 6064363777 B | exit=0 2026-12-18T20:57:31
+- C:\kamion-wt\codex-g86-b6213-s25 | 6059599593 B | exit=0 2026-12-18T20:58:25
+- C:\kamion-wt\codex-g86-b6214-s25 | 6061342793 B | exit=0 2026-12-18T20:59:32
+- C:\kamion-wt\codex-g86-b6215-s25 | 6060054510 B | exit=0 2026-12-18T21:01:12
+- C:\kamion-wt\codex-g87-b6301-s25 | 6060061005 B | exit=0 2026-12-18T21:05:15
+- C:\kamion-wt\codex-g87-b6302-s25 | 6061686149 B | exit=0 2026-12-18T21:03:12
+- C:\kamion-wt\codex-g87-b6303-s25 | 6059597516 B | exit=0 2026-12-18T21:08:30
+- C:\kamion-wt\codex-g87-b6304-s25 | 6060072421 B | exit=0 2026-12-18T21:04:51
+- C:\kamion-wt\codex-g87-b6305-s25 | 6060073849 B | exit=0 2026-12-18T21:05:47
+- C:\kamion-wt\codex-g87-b6306-s25 | 6059592166 B | exit=0 2026-12-18T21:06:41
+- C:\kamion-wt\codex-g87-b6307-s25 | 6060059109 B | exit=0 2026-12-18T21:07:38
+- C:\kamion-wt\codex-g87-b6308-s25 | 6060058556 B | exit=0 2026-12-18T21:08:25
+- C:\kamion-wt\codex-g87-b6309-s25 | 6060067098 B | exit=0 2026-12-18T21:09:42
+- C:\kamion-wt\codex-g87-b6310-s25 | 6059599624 B | exit=0 2026-12-18T21:10:29
+- C:\kamion-wt\codex-g87-b6311-s25 | 6060059304 B | exit=0 2026-12-18T21:11:06
+- C:\kamion-wt\codex-g87-b6312-s25 | 6059601026 B | exit=0 2026-12-18T21:12:19
+- C:\kamion-wt\codex-g87-b6313-s25 | 6060064336 B | exit=0 2026-12-18T21:13:08
+- C:\kamion-wt\codex-g87-b6314-s25 | 6060058516 B | exit=0 2026-12-18T21:14:21
+- C:\kamion-wt\codex-g87-b6315-s25 | 6059600170 B | exit=0 2026-12-18T21:14:49
+- C:\kamion-wt\codex-g88-b6401-s25 | 6060059518 B | exit=0 2026-12-18T21:15:45
+- C:\kamion-wt\codex-g88-b6402-s25 | 6059598665 B | exit=0 2026-12-18T21:17:06
+- C:\kamion-wt\codex-g88-b6403-s25 | 6059598199 B | exit=0 2026-12-18T21:18:19
+- C:\kamion-wt\codex-g88-b6404-s25 | 6060062283 B | exit=0 2026-12-18T21:18:56
+- C:\kamion-wt\codex-g88-b6405-s25 | 6059599062 B | exit=0 2026-12-18T21:19:39
+- C:\kamion-wt\codex-g88-b6406-s25 | 6060072084 B | exit=0 2026-12-18T21:20:46
+- C:\kamion-wt\codex-g88-b6407-s25 | 6059598019 B | exit=0 2026-12-18T21:21:29
+- C:\kamion-wt\codex-g88-b6408-s25 | 6061691520 B | exit=0 2026-12-18T21:23:28
+- C:\kamion-wt\codex-g88-b6412-s25 | 6059599533 B | exit=0 2026-12-18T21:41:18
+- C:\kamion-wt\codex-g88-b6413-s25 | 6061496207 B | exit=0 2026-12-18T21:42:57
+- C:\kamion-wt\codex-g88-b6414-s25 | 6061852117 B | exit=0 2026-12-18T21:43:32
+- C:\kamion-wt\codex-podlasie-prep6-s25 | 6290755892 B | exit=0 2026-12-18T21:29:24
