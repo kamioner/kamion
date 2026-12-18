@@ -8489,3 +8489,4 @@ tile-podlaskie-093-158-s25 ADR 0907, szwy OSM. Dalej Get-Content artifacts/tile-
 tile-podlaskie-093-158-s25 Raport WYNIKI.md, blokada prep5. Po przywróceniu cache z katalogu Git: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-093-158 -CacheRoot $cache -CheckOnly
 tile-podlaskie-093-158-s25 Wznowienie, merge main. Dalej pwsh scripts/stage-podlasie.ps1 -Region podlaskie-093-158 -CacheRoot C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache -CheckOnly
 tile-podlaskie-093-158-s25 SHA 16/16, prywatny staging OK. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-093-158 --offline-index
+tile-podlaskie-093-158-s25 Graf 106/109, 123 budynki, Z 207,22. Dalej Get-Content Data/Regions/podlaskie-093-158/roads.graph.json
