@@ -8540,3 +8540,6 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6212: po lekturze D102–107 i S81 dodano GelatoReceipt z kontrolą pozostałej liczby kartonów i blokadą CargoFit.
 Dalej: Get-Content game/Assets/_Project/Gameplay/GelatoReceipt.cs; dotnet --list-sdks
+
+B-6212: dodano 11 przypadków NUnit i kopie do próby offline.
+Dalej: dotnet test artifacts/codex-g86-b6212-s25/proba/Receipt.csproj -- NUnit.TestOutputXml=.
