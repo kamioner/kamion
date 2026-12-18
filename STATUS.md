@@ -8426,3 +8426,5 @@ B-4409 · Model rozdziela pięć grup, zachowuje kolejność skanów i sortuje b
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/CeramicScan.cs artifacts/codex-g68-b4409-s25/proba
 B-4409 · Dodano 8 przypadków NUnit Game.Tests.B4409Tests i kopie źródeł do próby.
 Dalej: dotnet new console -o artifacts/codex-g68-b4409-s25/proba --no-restore
+B-4409 · .NET 31/31 asercji, GIS 77/77. Unity UNVERIFIED do odbioru D107 (8 przypadków Game.Tests.B4409Tests).
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g68-b4409-s25\WYNIKI.md'
