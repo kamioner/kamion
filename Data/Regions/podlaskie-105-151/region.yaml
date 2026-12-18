@@ -1,0 +1,68 @@
+id: podlaskie-105-151
+title: Podlasie 105-151
+status: WORKING_ASSUMPTION (Podlasie, karta 502)
+candidate: podlaskie-105-151
+crs:
+  horizontal: EPSG:2180 (ETRF2000-PL / CS92)
+  vertical: PL-EVRF2007-NH (EPSG:9651)
+  axes_unity: X = east (EPSG:2180 x), Y = up, Z = north (EPSG:2180 y)  [ADR 0003]
+bbox:
+  xmin: 787211
+  ymin: 699647
+  xmax: 789259
+  ymax: 701695
+  width_m: 2048
+  height_m: 2048
+origin:
+  x: 788235
+  y: 700671
+  z: 151.1
+  note: 'floating-origin anchor: Unity (0,0,0) = this point; z = NMT height at the point (EVRF2007)'
+teryt_powiat: '2009'
+products:
+  buildings.geojson: Data/Regions/podlaskie-105-151/buildings.geojson
+  ortho.json: Data/Regions/podlaskie-105-151/ortho.json
+  roads.graph.json: Data/Regions/podlaskie-105-151/roads.graph.json
+  terrain.json: Data/Regions/podlaskie-105-151/terrain.json
+big_products_not_in_git:
+- Data/raw/derived/podlaskie-105-151/heightmap_2049.r16
+- Data/raw/derived/podlaskie-105-151/ortho_0p25m.tif
+sources:
+- id: osm-geofabrik-podlaskie
+  license: ODbL 1.0
+  attribution: © OpenStreetMap contributors
+  manifest: Data/SourceManifests/osm-geofabrik-podlaskie.json
+  manifest_sha256: dc6d5828b063d6b395b7b071e0a4674d61ce74649bcc739ed5ef375374684a90
+- id: wave-offline-nmt-podlaskie-105-151
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/wave-offline-nmt-podlaskie-105-151.json
+  manifest_sha256: 7e5d389d2d8a0000fc7b467483636dbfd0bc2376a5da00bb767f9e7c1e5d8a45
+- id: wave-offline-orto-podlaskie-105-151
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/wave-offline-orto-podlaskie-105-151.json
+  manifest_sha256: 29b3071fe69c540f422431492d8e5566b1516592fb06f9c0cdf0fe4470aec93a
+- id: gugik-bdot10k-2009
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/gugik-bdot10k-2009.json
+  manifest_sha256: 878a957c023a3efb70da5d95f4b611fd439a52d730f972da20cc145920f2a80a
+- id: gugik-lod1-2024-2009
+  license: 'CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: ''dostępne
+    bezpłatnie i możliwe do dowolnego wykorzystania'''
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0'
+  manifest: Data/SourceManifests/gugik-lod1-2024-2009.json
+  manifest_sha256: 2b71c8d79ba4e4a6e3330c49d60cbd3b5c640419ca7bd345074c4de293f09afb
+- id: gugik-lod2-2017-2009
+  license: 'CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: ''dostępne
+    bezpłatnie i możliwe do dowolnego wykorzystania'''
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0'
+  manifest: Data/SourceManifests/gugik-lod2-2017-2009.json
+  manifest_sha256: 7c568ac881f062a5b67b9626a63cf2ac6892600a59235c8fba6c9348c9892245
+rebuild:
+- uv run --project tools/worldgen tools/worldgen/ingest.py --region podlaskie-105-151
+- uv run --project tools/worldgen tools/worldgen/build_region.py --region podlaskie-105-151

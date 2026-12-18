@@ -1,0 +1,222 @@
+# Pomiar dysków • 18.12.2026
+GB dziesiętne. Wolne przed pomiarem według Get-PSDrive.
+- C 207.398805504 GB
+- D 131.91596032 GB
+- E 83.193417728 GB
+## Największe worktree (63 zmierzonych)
+Rozmiar logiczny bez punktów ponownej analizy. Pominięto nazwy chronione. W trakcie pomiaru zmieniał się rejestr Git. W próbie brak lokalnych game/Library, game/Temp i game/obj.
+- C codex-g65-b4113-s25 — 5.9572 GB
+- C codex-g65-b4115-s25 — 5.9571 GB
+- C codex-g65-b4106-s25 — 5.9571 GB
+- C codex-g65-b4104-s25 — 5.956 GB
+- C codex-g65-b4112-s25 — 5.956 GB
+- C codex-g65-b4108-s25 — 5.9555 GB
+- C codex-g65-b4102-s25 — 5.9555 GB
+- C codex-g65-b4105-s25 — 5.9555 GB
+- C codex-g65-b4110-s25 — 5.9555 GB
+- C codex-g65-b4114-s25 — 5.9551 GB
+- C codex-g65-b4111-s25 — 5.9551 GB
+- C codex-g65-b4107-s25 — 5.9551 GB
+- C codex-g65-b4109-s25 — 5.9551 GB
+- C codex-g65-b4103-s25 — 5.9551 GB
+- C codex-game-triage67-s25 — 5.955 GB
+- C codex-g66-b4215-s25 — 5.9538 GB
+- E codex-g64-b4011-s25 — 5.9538 GB
+- D codex-g66-b4214-s25 — 5.9537 GB
+- E codex-g64-b4012-s25 — 5.9521 GB
+- E codex-g64-b4013-s25 — 5.9521 GB
+- E codex-g64-b4015-s25 — 5.9518 GB
+- E codex-g65-b4101-s25 — 5.9517 GB
+- C codex-g66-b4212-s25 — 5.9517 GB
+- D codex-g64-b4010-s25 — 5.9517 GB
+- C codex-g64-b4014-s25 — 5.9517 GB
+- C codex-g66-b4213-s25 — 5.9517 GB
+- C codex-g64-b4009-s25 — 5.9516 GB
+- C codex-g66-b4209-s25 — 5.9512 GB
+- C codex-g66-b4211-s25 — 5.9491 GB
+- C codex-g66-b4210-s25 — 5.9491 GB
+## Największe artifacts (3535 zmierzonych)
+-  lead-s25 — 0.3479 GB
+-  codex-truck-merge-s25 — 0.2087 GB
+-  neon-paving-s24-out — 0.2064 GB
+-  fields2-s24 — 0.2063 GB
+-  codex-odbior-g39-g41-s25 — 0.203 GB
+-  neon-farfield-s24 — 0.1985 GB
+-  codex-b268-s25 — 0.1978 GB
+-  codex-odbior-g45-g47-s25 — 0.1957 GB
+-  codex-b975-s25 — 0.1925 GB
+-  codex-odbior-g42-g44-s25 — 0.1888 GB
+-  codex-odbior-g48-g50-s25 — 0.1876 GB
+-  monument2-s24 — 0.1867 GB
+-  codex-pc-low-ab-s25 — 0.1862 GB
+-  codex-odbior-g51-g53-s25 — 0.1855 GB
+-  codex-odbior-g36-g38-s25 — 0.1809 GB
+-  rut-far-s24 — 0.1795 GB
+-  tykocin-plaza-s24 — 0.1789 GB
+-  codex-b978-s25 — 0.1788 GB
+-  codex-odbior-g21-s25 — 0.1751 GB
+-  codex-backlog-r305-s25 — 0.1746 GB
+-  codex-dash-items-s24 — 0.1738 GB
+-  forest-height-s24 — 0.1729 GB
+-  night-polish-s24 — 0.1723 GB
+-  codex-g5-opor-s25 — 0.1716 GB
+-  neon-tykocin-facades-s24 — 0.1716 GB
+-  forest2-s24 — 0.1708 GB
+-  neon-bales-s24 — 0.1705 GB
+-  odbior-bialystok-dojlidy-izabelin-s25 — 0.1701 GB
+-  codex-b073-tyre-s25 — 0.1683 GB
+-  codex-low-trees-s25 — 0.1663 GB
+## Worktree
+Siedem scalonych z exit=0 (codex-g66-b4209-s25 do b4215) zniknęło z rejestru podczas pomiaru. Przy ponownej kontroli brak kandydatów. Nie usunąłem worktree ani gałęzi. Próbne prune wcześniej obejmowało chroniony wpis, później lista była pusta. Jedyny niezarejestrowany katalog to chroniony tile-bialystok-dojlidy-gorne-s25. D:/kamion-archive i D:/kamion-backup nie znaleziono.
+## Późniejsze scalenia i usunięcia przez rmwt.ps1
+Rozmiary logiczne z pomiaru przed usunięciem. Sprawdzono czystość Git, junction derived, exit=0, kolejki i merge-base --is-ancestor względem main. Gałęzie zachowano.
+- C:\kamion-wt\codex-g64-b4009-s25 — 5951649898 B
+- C:\kamion-wt\codex-g64-b4014-s25 — 5951657315 B
+- C:\kamion-wt\codex-g65-b4102-s25 — 5955517605 B
+- C:\kamion-wt\codex-g65-b4103-s25 — 5955054282 B
+- D:\kamion-wt\codex-g64-b4010-s25 — 5951659329 B
+- E:\kamion-wt\codex-g64-b4011-s25 — 5953750952 B
+- E:\kamion-wt\codex-g64-b4012-s25 — 5952117892 B (Git zakończył usuwanie, katalog i wpis zniknęły, pozostał pusty junction na C:)
+## Kolizja i cache
+Inny proces czyścił b4013 i b4015. Skan b4013 zgłosił brak katalogu, przy b4015 zatrzymałem swoją zdublowaną serię. Nie zaliczam tych katalogów. Prune odłożone, bo próbny przebieg wskazał trwające usunięcia. Automatyczna kontrola odrzuciła odpięcie martwego junction b4012 i zbiorcze kasowanie cache (blocked by policy). Usunąłem tylko poniższe nieśledzone pliki nodeids. Pozostały pliki opisowe i cache pominięte ze względu na równoległe sprzątanie. Nie znaleziono __pycache__ w skanowanej grupie. uv cache prune nie znalazł zbędnych wpisów. Brak cli-try*.log powyżej 50 MB w pomiarze bez junctionów i nazw chronionych.
+- C:\kamion-wt\codex-podlasie-produkty19-s25\.pytest_cache\v\cache\nodeids — 6628 B
+- C:\kamion-wt\codex-podlasie-produkty21-s25\.pytest_cache\v\cache\nodeids — 6628 B
+- D:\kamion-wt\codex-podlasie-produkty16-s25\.pytest_cache\v\cache\nodeids — 6628 B
+- D:\kamion-wt\codex-podlasie-produkty18-s25\.pytest_cache\v\cache\nodeids — 6628 B
+- D:\kamion-wt\codex-podlasie-produkty20-s25\.pytest_cache\v\cache\nodeids — 6628 B
+- E:\kamion-wt\codex-podlasie-produkty17-s25\.pytest_cache\v\cache\nodeids — 6628 B
+## Bilans 08:37:50 • GB wolne i zmiana netto przy równoległych operacjach
+- C 63.143911424 GB, zmiana -144.25489408 GB
+- D 61.527580672 GB, zmiana -70.388379648 GB
+- E 54.948614144 GB, zmiana -28.244803584 GB
+## Niescalone worktree z exit= (89), w tym chronione. Stan względem 7863056014
+- codex-g63-b3903-s25 exit=0
+- codex-g63-b3907-s25 exit=0
+- codex-g68-b4404-s25 exit=0
+- codex-g68-b4405-s25 exit=0
+- codex-g68-b4408-s25 exit=0
+- codex-g68-b4409-s25 exit=0
+- codex-g68-b4412-s25 exit=0
+- codex-g68-b4415-s25 exit=0
+- codex-g69-b4501-s25 exit=0
+- codex-g69-b4502-s25 exit=0
+- codex-g69-b4503-s25 exit=0
+- codex-g69-b4505-s25 exit=0
+- codex-g69-b4513-s25 exit=0
+- codex-game-triage70-s25 exit=0
+- codex-game-triage71-s25 exit=0
+- codex-game-triage72-s25 exit=0
+- codex-game-triage73-s25 exit=0
+- codex-podlasie-produkty19-s25 exit=0
+- codex-podlasie-produkty21-s25 exit=0
+- tile-podlaskie-057-111-s25 exit=0
+- tile-podlaskie-060-113-s25 exit=0
+- tile-podlaskie-061-108-s25 exit=0
+- tile-podlaskie-067-106-s25 exit=0
+- tile-podlaskie-068-116-s25 exit=0
+- tile-podlaskie-068-121-s25 exit=0
+- tile-podlaskie-071-124-s25 exit=0
+- tile-podlaskie-074-076-s25 exit=0
+- tile-podlaskie-083-059-s25 exit=0
+- tile-podlaskie-093-156-s25 exit=0
+- tile-podlaskie-104-148-s25 exit=0
+- tile-podlaskie-104-153-s25 exit=0
+- codex-g50-b2609-s25 exit=0
+- codex-g51-b2701-s25 exit=0
+- codex-g51-b2702-s25 exit=0
+- codex-g51-b2715-s25 exit=0
+- codex-g54-b3001-s25 exit=0
+- codex-g56-b3207-s25 exit=0
+- codex-g56-b3210-s25 exit=0
+- codex-g56-b3214-s25 exit=0
+- codex-podlasie-produkty4-s25 exit=0
+- codex-podlasie-produkty5-s25 exit=0
+- codex-podlasie-produkty6-s25 exit=0
+- codex-podlasie-produkty8-s25 exit=0
+- codex-podlasie-produkty9-s25 exit=0
+- tile-podlaskie-060-110-s25 exit=0
+- tile-podlaskie-090-138-s25 exit=0
+- tile-podlaskie-101-144-s25 exit=0
+- tile-podlaskie-104-074-s25 exit=0
+- codex-g56-b3201-s25 exit=0
+- codex-g68-b4403-s25 exit=0
+- codex-g68-b4406-s25 exit=0
+- codex-g68-b4407-s25 exit=0
+- codex-g68-b4410-s25 exit=0
+- codex-g68-b4411-s25 exit=0
+- codex-g68-b4413-s25 exit=0
+- codex-g68-b4414-s25 exit=0
+- codex-g69-b4504-s25 exit=0
+- codex-g69-b4511-s25 exit=0
+- codex-podlasie-produkty16-s25 exit=0
+- codex-podlasie-produkty18-s25 exit=0
+- codex-podlasie-produkty20-s25 exit=0
+- codex-post12-integ3-s25 exit=0
+- codex-post12-integ4-s25 exit=0
+- tile-podlaskie-059-113-s25 exit=0
+- tile-podlaskie-063-099-s25 exit=0
+- tile-podlaskie-066-110-s25 exit=0
+- tile-podlaskie-071-086-s25 exit=0
+- tile-podlaskie-093-158-s25 exit=0
+- tile-podlaskie-107-067-s25 exit=0
+- codex-g11-polskie-nazwy-s25 exit=0
+- codex-g69-b4506-s25 exit=0
+- codex-g69-b4507-s25 exit=0
+- codex-g69-b4508-s25 exit=0
+- codex-g69-b4509-s25 exit=0
+- codex-g69-b4510-s25 exit=0
+- codex-g69-b4512-s25 exit=0
+- codex-g69-b4514-s25 exit=0
+- codex-g69-b4515-s25 exit=0
+- codex-podlasie-produkty13-s25 exit=0
+- codex-podlasie-produkty15-s25 exit=0
+- codex-podlasie-produkty17-s25 exit=0
+- tile-podlaskie-061-111-s25 exit=0
+- tile-podlaskie-063-098-s25 exit=0
+- tile-podlaskie-068-100-s25 exit=0
+- tile-podlaskie-068-115-s25 exit=0
+- tile-podlaskie-071-087-s25 exit=0
+- tile-podlaskie-088-145-s25 exit=0
+- tile-podlaskie-089-153-s25 exit=0
+- tile-podlaskie-094-134-s25 exit=0
+## Dla lidera
+Uzgodnić jeden proces sprzątania, po zakończeniu bieżących operacji sprawdzić junction b4012 i wznowić kwalifikację poniższych 39 wpisów (w tym w trakcie usuwania). Po odbiorze wyników rozważyć scalenia i archiwizację starych artefaktów. Bez zmian gry, bez Unity, visual-qa i testów budżetowych.
+- codex-g65-b4104-s25
+- codex-g65-b4105-s25
+- codex-g65-b4106-s25
+- codex-g65-b4107-s25
+- codex-g65-b4108-s25
+- codex-g65-b4109-s25
+- codex-g65-b4110-s25
+- codex-g65-b4111-s25
+- codex-g65-b4112-s25
+- codex-g65-b4113-s25
+- codex-g65-b4114-s25
+- codex-g65-b4115-s25
+- codex-g67-b4301-s25
+- codex-g67-b4302-s25
+- codex-g67-b4303-s25
+- codex-g67-b4304-s25
+- codex-g67-b4305-s25
+- codex-g67-b4306-s25
+- codex-g67-b4307-s25
+- codex-g67-b4308-s25
+- codex-g67-b4309-s25
+- codex-g67-b4310-s25
+- codex-g67-b4311-s25
+- codex-g67-b4312-s25
+- codex-g67-b4313-s25
+- codex-g67-b4314-s25
+- codex-g67-b4315-s25
+- codex-g68-b4401-s25
+- codex-game-triage67-s25
+- codex-game-triage68-s25
+- codex-game-triage69-s25
+- codex-podlasie-karty6-s25
+- codex-g68-b4402-s25
+- codex-g65-b4101-s25
+- codex-g66-b4203-s25
+- codex-g66-b4204-s25
+- codex-g66-b4205-s25
+- codex-g66-b4206-s25
+- codex-g66-b4208-s25

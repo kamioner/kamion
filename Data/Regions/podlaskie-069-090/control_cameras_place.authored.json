@@ -1,0 +1,58 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "ADR 0806, © OpenStreetMap contributors 261108 ODbL, kadry WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dk63_n_in",
+      "pos_en": [
+        -616.327,
+        994.669
+      ],
+      "heading_deg": 316.27,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK63 do północnego szwu i drogi lokalnej",
+      "surface": "top_road"
+    },
+    {
+      "id": "rondo_in",
+      "pos_en": [
+        201.051,
+        129.918
+      ],
+      "heading_deg": 133.54,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK63 przed rondem",
+      "surface": "top_road"
+    },
+    {
+      "id": "dk66_s_in",
+      "pos_en": [
+        617.029,
+        -986.48
+      ],
+      "heading_deg": 183.57,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK66 do południowego szwu",
+      "surface": "top_road"
+    },
+    {
+      "id": "dk_e_in",
+      "pos_en": [
+        1002.64,
+        -764.86
+      ],
+      "heading_deg": 142.39,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Wschodni wylot ronda do szwu E",
+      "surface": "top_road"
+    }
+  ]
+}

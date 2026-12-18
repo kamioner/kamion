@@ -1,0 +1,102 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0853, OSM 261108. Parametry QA WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "s61-s",
+      "pos_en": [
+        963.878,
+        -999.674
+      ],
+      "heading_deg": 232.54,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "S61 ku południu"
+    },
+    {
+      "id": "s61-e",
+      "pos_en": [
+        992.227,
+        -996.868
+      ],
+      "heading_deg": 52.59,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "S61 ku wschodowi"
+    },
+    {
+      "id": "village",
+      "pos_en": [
+        -604.966,
+        863.921
+      ],
+      "heading_deg": 347.48,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Skrzyżowanie z drogą do zabudowy"
+    },
+    {
+      "id": "south",
+      "pos_en": [
+        352.694,
+        -984.078
+      ],
+      "heading_deg": 3.57,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Dojazd od szwu S"
+    },
+    {
+      "id": "north",
+      "pos_en": [
+        -96.88,
+        1004.853
+      ],
+      "heading_deg": 50.34,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Wyjazd na szew N"
+    },
+    {
+      "id": "farms",
+      "pos_en": [
+        14.927,
+        -261.742
+      ],
+      "heading_deg": 328.38,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Wjazdy do zagród"
+    },
+    {
+      "id": "service",
+      "pos_en": [
+        989.132,
+        -941.387
+      ],
+      "heading_deg": 231.16,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Droga obok S61"
+    },
+    {
+      "id": "ne",
+      "pos_en": [
+        980.758,
+        967.154
+      ],
+      "heading_deg": 124.3,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Połączenie przy szwie E"
+    }
+  ]
+}

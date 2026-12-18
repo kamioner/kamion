@@ -1,0 +1,66 @@
+{
+ "by_kind": {
+  "marking_off_carriageway": 1,
+  "obstacle_in_lane": 1
+ },
+ "cases": [
+  {
+   "chain": "c:w1472124722:8765916509-5522754306",
+   "e": 1023.82,
+   "junction": null,
+   "kind": "marking_off_carriageway",
+   "lat": 53.0608485,
+   "lon": 21.9728937,
+   "n": -480.88,
+   "on_route": false,
+   "osm_ways": [
+    1472124722,
+    947008599
+   ],
+   "surface": "none",
+   "what": "P-7b"
+  },
+  {
+   "chain": "c:w957452100:5522753846-5522753842",
+   "e": 1022.07,
+   "junction": null,
+   "kind": "obstacle_in_lane",
+   "lane": 0,
+   "lat": 53.0630881,
+   "lon": 21.9730217,
+   "n": -231.54,
+   "on_route": false,
+   "osm_ways": [
+    957452100
+   ],
+   "s": 2.5,
+   "what": "verge_grass"
+  }
+ ],
+ "count": 2,
+ "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
+ "on_route": {},
+ "params": {
+  "dz_m": 0.8,
+  "kerb_ring_m": 0.3,
+  "lane_inset_m": 0.45,
+  "outbound_end_margin_m": 1.0,
+  "outbound_probe_m": 3.0,
+  "prop_inset_m": 0.2,
+  "station_m": 2.0,
+  "through_deg": 35.0
+ },
+ "region": "podlaskie-061-093",
+ "route_band_m": 30.0,
+ "route_segments_s_m": null,
+ "schema": "truck-sim-pl/road-consistency-qa/1",
+ "stats": {
+  "approach_lanes": 6,
+  "kerb_tris": 9877,
+  "lane_samples": 16261,
+  "lane_samples_beyond_tile": 28,
+  "lane_samples_in_taper": 2,
+  "marking_tris": 3863,
+  "props_checked": 159
+ }
+}
