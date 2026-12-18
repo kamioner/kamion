@@ -8528,3 +8528,4 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-134 -CacheRoot 'C:\
 0691 • Prywatny staging 12 SHA OK, prep5 zastąpiono plikami indeksu i kopią 4 wejść. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-094-134
 0691 • ingest exit 1, accepted offline index, OSM cached. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-094-134 --offline-index
 0691 • region offline OK 37 węzłów 41 krawędzi 117 budynków. Dalej: Get-Content Data/Regions/podlaskie-094-134/roads.graph.json -Head 22
+0691 • Przecięcia DK8 i punkty QA z grafu. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-094-134-s25
