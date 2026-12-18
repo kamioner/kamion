@@ -8431,3 +8431,5 @@ tile-podlaskie-072-122-s25 · Rejestr 531 obecny. CheckOnly exit 1, brak cache p
 Następny krok · Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-072-122.json
 tile-podlaskie-072-122-s25 · Prywatny staging 12/12 SHA, CheckOnly i DetachDerived exit 0
 Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-072-122 --offline-index
+tile-podlaskie-072-122-s25 · build_region offline 129 węzłów, 139 krawędzi, 112 budynków
+Następny krok · Get-Content Data/Regions/podlaskie-072-122/region.yaml
