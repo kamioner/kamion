@@ -8381,3 +8381,6 @@ Dalej — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-073-079 -CacheRoot '
 
 tile-podlaskie-073-079-s25 — 12 wejść zgodnych z SHA, prywatny staging
 Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-073-079 --offline-index
+
+tile-podlaskie-073-079-s25 — Offline ingest i build_region, 226 węzłów, 262 krawędzie, 1068 budynków
+Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-073-079-s25/audit.py
