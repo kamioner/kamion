@@ -8384,3 +8384,5 @@ tile-podlaskie-057-111-s25 • ADR 0940 proponowany, odbiór oczekuje. Raport ar
 Po przywróceniu prep5 — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-057-111 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
 ‌
 tile-podlaskie-057-114-s25 WIP 1. Karta 493, ADR 0879, 182c8836bd w HEAD. Cache prep5 niedostępny (CheckOnly 1), derived jest junctionem. Odtworzenie prywatne wg SHA. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-057-114 -CacheRoot D:\kamion-wt\tile-podlaskie-057-114-s25/artifacts/tile-podlaskie-057-114-s25/cache -CheckOnly
+
+tile-podlaskie-057-114-s25 Prywatny staging D, WFS 8/8, SHA 15/15, CheckOnly i DetachDerived 0. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-057-114
