@@ -8421,3 +8421,5 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4101 · Model HoneyCollection, bramka CargoFit, nadmiar osobno dla każdej pasieki.
 Następny krok · Copy-Item game/Assets/_Project/Gameplay/HoneyCollection.cs,game/Assets/_Project/Gameplay/CargoFit.cs 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g65-b4101-s25/proba'
+B-4101 · Dodano 15 przypadków NUnit Game.Tests.B4101Tests.
+Następny krok · dotnet new console -o 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g65-b4101-s25/proba' --no-restore
