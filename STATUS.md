@@ -8412,3 +8412,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/ApiaryJarRun.cs
 
 B-4209 · Game.Tests.B4209Tests, 14 przypadków EditMode. Kopie do próby SDK.
 Następny krok: dotnet run --project artifacts/codex-g66-b4209-s25/proba -c Release
+
+B-4209 · SDK 74433/74433, GIS 77/77. Unity UNVERIFIED, 14 przypadków do XML D107.
+Następny krok lidera: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g66-b4209-s25/WYNIKI.md'
