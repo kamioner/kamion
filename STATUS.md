@@ -8298,3 +8298,4 @@ ADR 0812. Audyt OSM zakończony, brak 11 wejść. Po przywróceniu prep5: pwsh s
 453 Graf i teren offline. Dalej: Get-Content Data/Regions/podlaskie-090-136/roads.graph.json
 453 DK16 W-N i 8 punktów QA. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-090-136 --check-route
 453 Świat i eksport OK. Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-090-136
+453 GIS 75 passed, 2 skipped. Po dostarczeniu karty 451: wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-090-136,podlaskie-091-136 --json seam.json --md seam.md
