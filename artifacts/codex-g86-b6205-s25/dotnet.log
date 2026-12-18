@@ -1,0 +1,8 @@
+PASS EquipmentPrecedesValidation
+PASS MergesUnsortedChainWithoutChangingInput
+PASS FitsBetweenBlocksAcrossMidnight
+PASS EarliestThenOrdinalRegardlessOfOrder
+PASS RejectsMalformedScheduleEvenAfterValidCandidate
+PASS InvalidRangesDifferFromNoCapacity
+PASS NeverWrapsEndMinute
+Assertions: 36
