@@ -8384,3 +8384,6 @@ Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cm
 
 tile-podlaskie-073-079-s25 — Offline ingest i build_region, 226 węzłów, 262 krawędzie, 1068 budynków
 Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-073-079-s25/audit.py
+
+tile-podlaskie-073-079-s25 — Trasa DK63 N do DW690 E, check-route 19 węzłów
+Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-073-079 --context --refresh-restrictions (slot heavy)
