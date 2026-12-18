@@ -8435,3 +8435,7 @@ Następna komenda: dotnet new console --no-restore -o C:/Users/matma/Documents/C
 ### B-4510 — testy
 Game.Tests.EditMode.B4510Tests, 11 przypadków. .NET 10 offline 31/31, Unity UNVERIFIED. Trwa GIS.
 Następna komenda: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g69-b4510-s25/gis.log -Tail 8
+
+### B-4510 — odbiór offline
+GIS 77/77, kopie zgodne, raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g69-b4510-s25/WYNIKI.md. Lider sprawdza 11 przypadków w XML po odbiorze fali.
+Następna komenda dla lidera: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B4510Tests'
