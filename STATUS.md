@@ -8431,3 +8431,4 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-061-108-s25\seams.py
 331 / ADR 0717 · Pomiary OSM powtórzone, 4 styki DK/DW po 0 m. Dodano 7 punktów i kamer QA oraz pustą listę korekt.
 Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+331 / ADR 0717 · 77/77 w 70,49 s. Oczekuje na cache prep5 od lidera. Następny krok po udostępnieniu · pwsh scripts/stage-podlasie.ps1 -Region podlaskie-061-108 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
