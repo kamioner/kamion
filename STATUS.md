@@ -8483,3 +8483,5 @@ tile-podlaskie-093-136-s25 — Brak cache prep3, dostępne przypięte rekordy WF
 Dalej: Get-Content Data/SourceManifests/podlaskie-093-136.gugik-availability.json
 tile-podlaskie-093-136-s25 — Odtworzono staging, 12 SHA zgodnych, 8 arkuszy WFS
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-093-136
+tile-podlaskie-093-136-s25 — ingest 1, accepted offline index
+Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-093-136 --offline-index
