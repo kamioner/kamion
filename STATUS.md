@@ -8398,3 +8398,6 @@ Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' s
 
 0943 podlaskie-102-151 — Eksport trasy
 Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/edge_closures_check.py podlaskie-102-151
+
+0943 podlaskie-102-151 — Manifest far field, eksport Nav przeniesiony do dowodów
+Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/edge_closures_check.py podlaskie-102-151
