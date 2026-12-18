@@ -8469,3 +8469,6 @@ Copy-Item game/Assets/_Project/Gameplay/ParquetDamage.cs,game/Assets/_Project/Ga
 
 B-4912: 11 przypadków NUnit, kopie w proba. Następnie po przygotowaniu projektu SDK:
 dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g73-b4912-s25\proba
+
+B-4912: .NET 51/51, pytest 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g73-b4912-s25/WYNIKI.md. Unity UNVERIFIED. Lider po integracji sprawdza Game.Tests.EditMode.B4912Tests w XML (11 przypadków).
+Następny krok lidera po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
