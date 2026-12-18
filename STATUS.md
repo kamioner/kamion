@@ -8502,3 +8502,7 @@ Dalej: curl.exe -I https://opendata.geoportal.gov.pl/bdot10k/schemat2021/GPKG/20
 ## tile-podlaskie-094-067-s25
 Odtworzono prywatny cache z WFS i manifestów, staging 12/12 SHA OK
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-094-067 --offline-index
+
+## tile-podlaskie-094-067-s25
+Region offline wygenerowany z pinem NMT 2025
+Dalej: Get-Content Data/Regions/podlaskie-094-067/region.yaml
