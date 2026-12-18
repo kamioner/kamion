@@ -8409,3 +8409,6 @@ Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artif
 
 B-4012 · Model rezerwy, dwa powody pominięcia i kontrola CargoFit.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/NewsprintReserve.cs
+
+B-4012 · 6 przypadków NUnit EditMode, w tym 3 werdykty CargoFit.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/NewsprintReserve.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B4012Tests.cs artifacts/codex-g64-b4012-s25/proba
