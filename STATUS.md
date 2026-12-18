@@ -8535,3 +8535,5 @@ B-5508 | Model GlassArtCrew, scalanie zmian i wybór pary. Następnie testy offl
 dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g79-b5508-s25\proba -c Release
 B-5508 | Dodano 11 przypadków NUnit EditMode. Następnie wykonanie odpowiedników offline.
 dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g79-b5508-s25\proba -c Release
+B-5508 | Offline 68/68, kompilacja NUnit OK, GIS 77/77. Raport artifacts/codex-g79-b5508-s25/WYNIKI.md. Unity UNVERIFIED, lider sprawdza 11 przypadków Game.Tests.B5508Tests w XML.
+Następnie (lider po zajęciu slotu fali): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
