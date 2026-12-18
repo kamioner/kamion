@@ -8544,3 +8544,5 @@ B-6209 — model liczy minimum i brakujące minuty osobno. Incompatible blokuje 
 Następnie: New-Item -ItemType Directory -Force artifacts/codex-g86-b6209-s25/proba
 B-6209 — 6 przypadków NUnit, dwa nowe GUID bez trafień w śledzonych meta.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/GelatoExposure.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g86-b6209-s25/proba
+B-6209 — .NET SDK 10.0.404, 6/6 prób i 112 asercji PASS. GUID występują tylko w swoich meta.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
