@@ -8561,3 +8561,6 @@ Następnie  pwsh scripts/stage-podlasie.ps1 -Region podlaskie-059-113 -CacheRoot
 
 ## tile-podlaskie-059-113-r2-s25 — Staging prywatny prep6 OK, pin 2025
 Następnie  C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-059-113 --offline-index
+
+## tile-podlaskie-059-113-r2-s25 — Region offline OK 68 węzłów 71 krawędzi 116 budynków
+Następnie  Get-Content Data/Regions/podlaskie-059-113/terrain.json
