@@ -8480,3 +8480,4 @@ tile-podlaskie-117-079-s25 — OSM SHA zgodne, wariant W–W przez 1900545130 i 
 tile-podlaskie-117-079-s25 — 77/77 w 112,43 s. Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-117-079-s25/west.csv'
 tile-podlaskie-117-079-s25 — 8/8 XY W zgodnych z ways.csv 116-079. ADR 0957, brak zatwierdzonego pokrycia. Po uzupełnieniu przez lidera: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-117-079 -CheckOnly
 18.12 produkty25 — 12 scalonych, 9 z exit=0, stan dysków w start.csv. Dalej: uv run --no-project python C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty25-s25\batch.py final.csv
+Produkty25 — zweryfikowano i usunięto 9 worktree, szczegóły w removed.csv. Dalej: git worktree prune --dry-run --verbose
