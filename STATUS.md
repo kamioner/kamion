@@ -8501,3 +8501,5 @@ B-5105 · Przed zmianami brak modelu i testów. GIS 77/77. Sprawdzono kontrakt C
 Dalej: New-Item game/Assets/_Project/Gameplay/FencingCrates.cs -ItemType File
 B-5105 · FencingCrates.Pack i meta. Osobne reszty rozmiarów, sumy long, status palet przed walidacją.
 Dalej: New-Item game/Assets/_Project/Tests/EditMode/B5105Tests.cs -ItemType File
+B-5105 · 16 przypadków NUnit EditMode i meta, w tym odmowy, limity, niezmienność wejścia. Unity UNVERIFIED.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/FencingCrates.cs artifacts/codex-g75-b5105-s25/offline
