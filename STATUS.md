@@ -8534,7 +8534,7 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 B-5306 | Model LoomCrates, stan po poprawnym prefiksie. Dalej: git diff --check -- game/Assets/_Project/Tests/EditMode/B5306Tests.cs
 B-5306 | NUnit, 8 przypadków. Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g77-b5306-s25/proba -c Release
 B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
-prep6 | Rejestr i indeksy SHA 36/36, 303 różne pliki, 16 kart w blocked*.csv. 
+prep6 | Rejestr i indeksy SHA 36/36, 303 różne pliki, 16 kart w blocked*.csv.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-podlasie-prep6-s25/cache.py fetch
 prep6 | 76 plików na F przed wznowieniem transferu, poprawka limitu curl i odczyt archiwum prep2.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-podlasie-prep6-s25/cache.py fetch
@@ -8542,3 +8542,5 @@ prep6 | F: 435 ścieżek, 303 pliki SHA OK, 11 224 406 111 B.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-057-111 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-057-111 -CheckOnly
 prep6 | CheckOnly 057-111, 071-083, 104-151 exit 0. Budżety 77/77.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-podlasie-prep6-s25/dispatch.py
+prep6 | 36 task.md r2, 36 dopisanych do kolejki bez duplikatów. 20 kart w coverage, 16 z blokadami. Raport WYNIKI.md.
+Dalej (lider): Select-String -Path 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep6-s25\WYNIKI.md' -Pattern BLOKADA
