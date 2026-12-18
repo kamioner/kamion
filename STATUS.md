@@ -8536,3 +8536,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/LoomRolls.cs # przygotuj B
 
 B-5311 | 8 przypadków NUnit EditMode, kopie źródeł do D107.
 Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g77-b5311-s25\proba
+
+B-5311 | D107 .NET 46 706 asercji PASS, GIS 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g77-b5311-s25\WYNIKI.md. Unity UNVERIFIED.
+Następnie (lider, 8 przypadków w XML): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
