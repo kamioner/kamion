@@ -8559,3 +8559,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 tile-podlaskie-091-136-r2-s25 — prep6, 12 plików SHA OK, staging prywatny. Dalej: `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-091-136 --offline-index`
 
 tile-podlaskie-091-136-r2-s25 — region offline NMT 2025. Dalej: `Get-Content Data/Regions/podlaskie-091-136/region.yaml`
+
+tile-podlaskie-091-136-r2-s25 — DK8 N-E i E-N po 11 węzłów, cztery kamery. Dalej: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-091-136-r2-s25`
