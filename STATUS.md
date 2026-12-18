@@ -8471,3 +8471,6 @@ Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Pro
 
 B-4914: 7 przypadków NUnit EditMode, kopie źródeł w proba.
 Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g73-b4914-s25/proba
+
+B-4914: .NET 7/7, 54/54 asercje, GIS 77/77. Raport artifacts/codex-g73-b4914-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B4914Tests'
