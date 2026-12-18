@@ -8474,3 +8474,6 @@ Następny krok: Get-Content Data/Regions/podlaskie-067-109/terrain.json
 
 tile-podlaskie-067-109-s25 — S61 check-route S-N 7 węzłów i N-S 6, 6 kamer QA
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-109-s25
+
+tile-podlaskie-067-109-s25 — Ograniczenia OSM 0 relacji, pytest 75 OK 2 skip, uzupełniono PRG
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-109-s25
