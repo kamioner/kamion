@@ -8537,3 +8537,6 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 
 B-6011: model obu orientacji, bramka CargoFit, obliczenia long. BACKLOG-S79 brak w gałęzi.
 Dalej: dotnet new console -o artifacts/codex-g84-b6011-s25/proba --no-restore
+
+B-6011: 17 przypadków NUnit EditMode, także granice int i brak operacji.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/BilliardRoomClearance.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B6011Tests.cs artifacts/codex-g84-b6011-s25/proba
