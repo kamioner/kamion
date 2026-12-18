@@ -8421,3 +8421,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 0875 • Karta 489, powiaty 2010 i 1426. CheckOnly prep5 nie znalazł cache. Bez zapisu do wspólnego derived.
 Dalej po odtworzeniu wejść: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-084-058 -CacheRoot artifacts/0875/cache -CheckOnly
+
+0875 • WFS 8/8, staging prywatny 15/15 SHA, CheckOnly i DetachDerived 0 przez fizyczną ścieżkę Git.
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-084-058 --offline-index
