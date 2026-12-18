@@ -8348,3 +8348,10 @@ Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pa
 
 Podlasie 08 — queue.txt 21 → 52 (30 kafli i kontynuacja 09), later-tiles.txt 61 → 31. Zweryfikowano batch-08.txt.
 Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep5-s25\blocked.txt'
+
+tile-podlaskie-091-154-s25 — karta 514, ADR 0900. CheckOnly exit 1, brak katalogu prep5. Bez odpinania junctionów.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-091-154-s25/osm.py
+OSM 261108 SHA zgodne. DW662 2419,18 m, S61 3829,05 m. Szew S 2018/2025 do pomiaru.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+ADR 0900 proponowany. 77 passed w 94,66 s. Raport artifacts/tile-podlaskie-091-154-s25/WYNIKI.md. Lider przywraca cache prep5.
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-091-154 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
