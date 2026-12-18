@@ -8492,3 +8492,6 @@ cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users
 
 tile-podlaskie-067-112-s25 — Pomiary bram, dojazdów i budżetów
 Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-067-112-s25/public.log
+
+tile-podlaskie-067-112-s25 — ADR i raport GIS, oczekuje Win64
+Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-067-112-s25/WYNIKI.md
