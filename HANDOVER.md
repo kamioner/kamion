@@ -529,6 +529,7 @@ aw\derived\<kafel> /MIR` dla każdego przebudowanego kafla; przed reimportem spr
 - 22.11 01:2x (s24) :17 — 4 agentów wznowionych po limicie pracuje.
 - 22.11 :xx (s24) **Scalony monuments-s24 (ADR 0325)**: figura Zygmunta Augusta (2380 tris, kryza/korona/łańcuchy/płaszcz bez rąk — jak rzeźba; twarz toporna, w cieniu ciemna), bruk Placu Czarnieckiego: granit w romby z czerwonymi pasami (krata 2,255 m / 53,75° z ortofoto), tekstury +16,6 MB High; EditMode 1412/0. Kafle NIE synchronizowane (fala 6 przebudowuje bez tego kodu → knyszyn/tykocin do przebudowy po fali). Do usunięcia ręcznie: C:\artifacts\monuments-s24 (rendery Blendera poza repo, blokada zabezpieczeń). Pozostali: regen-wave-6, road-surface, banks-verges.
 - 22.11 :17 (s24) — 3 agentów w toku (fala 6/build #4, road-surface, banks-verges).
+- **18.12 01:02 (auto-merge)** scalono 11, pominięto 0 (konflikty).
 - **18.12 00:38 (auto-merge)** scalono 12, pominięto 0 (konflikty).
 - **18.12 00:03 (auto-merge)** scalono 21, pominięto 0 (konflikty).
 - **17.12 23:50 (s25)** Właściciel zgodził się: (1) kafle same przenoszą produkty na F: (junction) i czyszczą worktree na końcu zlecenia (env.md + 20 kart w kolejce), (2) runner5: max 12 kafli naraz (TILES), (3) artifacts-to-hdd.ps1 co 6 h przenosi katalogi artifacts starsze niż doba na F:. auto-merge usuwa scalone worktree co 15 min. spendcap-requeue łapie też limit użycia (5 h).
