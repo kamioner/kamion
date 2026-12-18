@@ -8456,3 +8456,4 @@ Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 
 ## codex-g72-b4810-s25
 B-4810 model CandleStack, walidacja i raport bufora. Dalej: Get-Content game/Assets/_Project/Gameplay/CandleStack.cs
+B-4810 NUnit 5 przypadków. Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g72-b4810-s25\proba
