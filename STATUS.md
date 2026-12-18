@@ -8567,3 +8567,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 373 r2 — Region offline OK, 44 budynki, 3 krawędzie
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-147-s25
+
+373 r2 — Brak domyślnego kandydata, StopIteration, DK16 hgv=delivery
+Dalej: Get-Content Data/Regions/podlaskie-103-147/roads.graph.json
