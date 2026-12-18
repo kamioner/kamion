@@ -8422,3 +8422,5 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 ### codex-g67-b4301-s25 · B-4301
 Model bilansu SKU, 5 stanów wyniku, kontrola zakresu Int64. BACKLOG-S62 nieobecny.
 Następnie sprawdź zależność prób offline — Get-ChildItem ~/.nuget/packages/nunit/3.14.0/lib
+Dodano Game.Tests.B4301Tests, 6 przypadków NUnit i osobny GUID.
+Następnie — dotnet run --project artifacts/codex-g67-b4301-s25/proba
