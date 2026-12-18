@@ -8412,3 +8412,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/NewsprintReserve.cs
 
 B-4012 · 6 przypadków NUnit EditMode, w tym 3 werdykty CargoFit.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/NewsprintReserve.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B4012Tests.cs artifacts/codex-g64-b4012-s25/proba
+
+B-4012 · .NET 32/32, GIS 77/77. Unity UNVERIFIED do XML D107.
+Następny krok lidera: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g64-b4012-s25/WYNIKI.md'
