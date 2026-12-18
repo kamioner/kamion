@@ -8520,3 +8520,4 @@ tile-podlaskie-097-120-s25 ADR 0465. Staging prywatny, 12 SHA OK. Dalej: wgpy.cm
 tile-podlaskie-097-120-s25 offline-index 35 węzłów, 32 krawędzie, 177 brył. Dalej po przygotowaniu trasy i zajęciu heavy: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-097-120 --check-route
 tile-podlaskie-097-120-s25 punkty QA, trasa S-N i N-S. Dalej w heavy: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-097-120 --context --refresh-restrictions
 tile-podlaskie-097-120-s25 świat i eksport 1034 punkty. Dalej: wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-097-120
+tile-podlaskie-097-120-s25 GIS S/N OK, pytest 75 passed 2 skipped, player oczekuje. Dalej po archiwizacji i uzgodnieniu importu: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-097-120-s25
