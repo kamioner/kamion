@@ -8355,3 +8355,5 @@ Prywatna kopia z URL manifestów + OSM. CheckOnly i DetachDerived exit 0, 15/15 
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-088-152 --offline-index
 build_region offline exit 0 w 84,82 s, prywatny derived. Zachowano pin NMT 2025.
 Dalej: Get-Content Data/Regions/podlaskie-088-152/roads.graph.json -First 40
+Oba kierunki S61 check-route exit 0 po 13 węzłów. Zapisano S→E oraz 5 punktów QA.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-088-152-s25
