@@ -8374,3 +8374,6 @@ Po przywróceniu cache — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094
 
 produkty19 — 45 worktree, 15 scalonych, 6 z exit=0. Dziewięć bez statusu zostaje.
 Dalej — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty19-s25\final.csv'
+
+produkty19 — 6 manifestów zgodnych, 655 GLB i 5 KRTG. 094-158 tylko dowody. Brak dodatkowych produktów.
+Dalej — pwsh scripts/cli-jobs/rmwt.ps1 -Names tile-podlaskie-071-121-s25
