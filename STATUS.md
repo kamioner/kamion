@@ -8537,3 +8537,5 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 
 B-6006 | Model Pack, bramka CargoFit, walidacja i obliczenia O(1). Brak BACKLOG-S79 w bazie.
 Następnie: Get-Content game/Assets/_Project/Gameplay/BilliardFrameNest.cs
+B-6006 | Dodano 23 przypadki NUnit EditMode, w tym 129 i 130 mm.
+Następnie: New-Item -ItemType Directory -Path artifacts/codex-g84-b6006-s25/proba
