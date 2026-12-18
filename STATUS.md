@@ -8521,3 +8521,5 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 0947 | Odtworzono prywatny cache z manifestów. 12/12 SHA, staging na fizycznej ścieżce worktree. Wstępnie E ΔZ -0,13 m. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-104-153
 
 0947 | Ingest wskazał zaakceptowany indeks, build_region exit 0. Graf i pin bez zmian. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-153-s25
+
+0947 | check-route, build_world i export exit 0. Slot zwolniony. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
