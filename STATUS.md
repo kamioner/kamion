@@ -8355,3 +8355,7 @@ OSM 261108 SHA zgodne. DW662 2419,18 m, S61 3829,05 m. Szew S 2018/2025 do pomia
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 ADR 0900 proponowany. 77 passed w 94,66 s. Raport artifacts/tile-podlaskie-091-154-s25/WYNIKI.md. Lider przywraca cache prep5.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-091-154 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
+
+## codex-podlasie-auto-kafle-09-s25
+Partia 9 zapisana raz. Kolejka 30 → 61 (30 kafli i kontynuacja), pozostał tile-podlaskie-061-114-s25.
+Następny krok lidera — kontrola listy: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\lead-s25\later-tiles.txt'
