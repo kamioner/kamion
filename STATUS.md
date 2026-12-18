@@ -8450,3 +8450,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/KayakSeats.cs
 
 B-4701. Dodano 17 przypadków NUnit EditMode, w tym int.MaxValue i trzy werdykty.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/KayakSeats.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g71-b4701-s25/proba
+
+B-4701. Offline 3922/3922 asercji, GIS 77/77. Unity UNVERIFIED do XML fali 71.
+Następny krok: Get-Content artifacts/codex-g71-b4701-s25/WYNIKI.md -Encoding utf8
