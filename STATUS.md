@@ -8510,3 +8510,5 @@ Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform E
 ## codex-g75-b5110-s25 · B-5110
 Dodano FencingCrew.Find i .meta. Model scala kopie dwóch grafików i sprawdza CargoFit.
 Następny krok — przygotować kopię do prób: `Copy-Item game/Assets/_Project/Gameplay/*.cs artifacts/codex-g75-b5110-s25`
+Dodano 20 przypadków B5110Tests oraz .meta. Do kopii trafiły tylko CargoFit.cs i FencingCrew.cs.
+Następny krok — konsola offline: `dotnet run --project artifacts/codex-g75-b5110-s25/Check.csproj`
