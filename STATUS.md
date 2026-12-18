@@ -8445,3 +8445,5 @@ Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd t
 Dalej: Get-Content Data/Regions/podlaskie-107-065/roads.graph.json
 435 DK66 --check-route N-E i E-N exit 0 po 3 węzły. Kamery na szwach i skrzyżowaniu.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-107-065-s25
+435 build_world exit 1 po 319,90 s, far_field PRG/BDOT luka 445895 m². KRTG w dowodach. Slot zwolniony.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-107-065
