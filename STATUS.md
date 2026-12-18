@@ -8354,3 +8354,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-121 -CacheRoot arti
 
 tile-podlaskie-071-121-s25 — Staging prywatny po sprawdzeniu SHA
 Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-071-121 --offline-index
+
+tile-podlaskie-071-121-s25 — Offline build_region 92 wezly 85 krawedzi 235 budynkow
+Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-071-121 --check-route
