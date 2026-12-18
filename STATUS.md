@@ -8476,3 +8476,5 @@ Lider po odbiorze fali 73: Select-String -Path artifacts/tests/*.xml -Pattern 'G
 Brak cache prep3. WFS potwierdził 8/8 godeł i URL. Następnie w katalogu fizycznym: . artifacts/tile-podlaskie-102-079-s25/fetch.ps1 (rid i ev wg nazwy karty).
 
 podlaskie-102-079 • SHA 12/12, odpięto derived, prywatne osm i gugik. Kolejno w artifacts/tile-podlaskie-102-079-s25/private • & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/build_region.py --region podlaskie-102-079 --offline-index
+
+podlaskie-102-079 • build_region 76,87 s, 630 węzłów, 745 krawędzi, 3241 budynków, NMT bez braków. Pod heavy w private: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/roads/build_world.py --region podlaskie-102-079 --check-route
