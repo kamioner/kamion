@@ -8443,3 +8443,6 @@ Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs
 
 tile-podlaskie-095-069-s25 · build_region offline OK, Z 171,90 m.
 Następny krok · Get-Content Data/Regions/podlaskie-095-069/route_endpoints.json
+
+tile-podlaskie-095-069-s25 · Trasa DK19 i pięć punktów QA.
+Następny krok · pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-095-069-s25
