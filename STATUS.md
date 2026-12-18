@@ -8432,3 +8432,5 @@ G70 · 15 rezerwacji B-4601–4615 dla S65 po sprawdzeniu main 7863056014 i S64.
 Następny krok · git diff -- docs/owner/BACKLOG-S65.md
 G70 · S65 zawiera 15 niezależnych modeli dostaw okien na stojakach.
 Następny krok · Get-Content docs/owner/BACKLOG-S65.md
+G70 · 15 kart, 60 unikalnych ścieżek, kontrola main 78630560140547708830bdba28ec6a01ccfe9c11.
+Następny krok · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts/codex-game-triage70-s25/sciezki.txt'
