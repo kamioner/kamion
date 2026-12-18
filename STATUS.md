@@ -8521,3 +8521,6 @@ Dalej po dodaniu testów: git diff --check
 
 B-5302 · Dodano Game.Tests.EditMode.B5302Tests, 9 przypadków NUnit. Unity UNVERIFIED.
 Dalej po przygotowaniu próby: dotnet run --project artifacts/codex-g77-b5302-s25/proba
+
+B-5302 · Kod 37f509334c, kompilacja bez ostrzeżeń i błędów, 45/45 asercji offline, 77/77 budżetów, GUID unikalne. Raport artifacts/codex-g77-b5302-s25/WYNIKI.md.
+Dalej dla lidera D107 po zajęciu slotu (Unity UNVERIFIED, 9 przypadków do sprawdzenia w XML): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
