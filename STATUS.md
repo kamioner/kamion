@@ -8465,3 +8465,6 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 
 B-4901 Model, CargoFit, sumowanie i opcjonalny stan paczek. Baza 304a594e bez modelu i testów.
 Dalej: Get-Content game/Assets/_Project/Gameplay/ParquetRooms.cs
+
+B-4901 Dodano 10 przypadków NUnit EditMode. Unity UNVERIFIED.
+Dalej: dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g73-b4901-s25/proba/proba.csproj
