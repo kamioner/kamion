@@ -8476,3 +8476,4 @@ tile-podlaskie-097-072-s25 — karta 403, ADR 0789. CheckOnly exit 1, brak cache
 tile-podlaskie-097-072-s25 — 77 testów OK, 119,94 s. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-072-s25/audit.py
 tile-podlaskie-097-072-s25 — zgodne XY DK19 na E i S, brama na 210042889. Po przywróceniu cache przez lidera: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-097-072 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
 WIP codex-podlasie-produkty24-s25 – 4/9 scalonych z exit=0. Następnie uv run --no-project python artifacts/codex-podlasie-produkty24-s25/batch.py final.csv
+WIP codex-podlasie-produkty24-s25 – 4 kopie SHA i junctiony sprawdzone, usunięto 4 worktree i gałęzie. Dalej git worktree list
