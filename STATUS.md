@@ -8515,3 +8515,6 @@ Dalej: dotnet new console -o artifacts/codex-g75-b5107-s25/check --no-restore
 
 B-5107 · .NET 12/12, 0 błędów i ostrzeżeń, budżety 77/77, oba GUID unikalne. Unity UNVERIFIED. Raport artifacts/codex-g75-b5107-s25/WYNIKI.md.
 Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+0799 • 3108ea6e2b • rejestr 413 obecny, CheckOnly 1, brak prep5. Prywatna weryfikacja 12 plików z manifestów WFS/GUGiK.
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-096-069-s25/pinned.json' -Raw | ConvertFrom-Json
