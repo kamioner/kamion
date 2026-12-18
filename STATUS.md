@@ -8540,3 +8540,4 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6108 — model wyboru trasy i blokad gotowy. Dalej `Get-Content game/Assets/_Project/Gameplay/FossilTourDoors.cs` i testy NUnit.
 B-6108 — 6 przypadków NUnit. Dalej `dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g85-b6108-s25/proba` po przygotowaniu kopii.
+B-6108 — SDK 61/61, GIS 77/77, raport gotowy. Unity UNVERIFIED. Lider po odbiorze D107: `Select-String -Path <plik-XML> -Pattern Game.Tests.EditMode.B6108Tests`.
