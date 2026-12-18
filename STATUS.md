@@ -8410,3 +8410,5 @@ Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artif
 Następnie: Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-065-098.json
 549 Prywatny staging 15 plików SHA OK
 Następnie: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-065-098 --offline-index
+549 Graf 308/368, 642 budynki, Z 143 m
+Następnie: Get-Content Data/Regions/podlaskie-065-098/roads.graph.json
