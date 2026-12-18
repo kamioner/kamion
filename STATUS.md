@@ -8397,3 +8397,6 @@ Następny krok: rg '^## B-' docs/owner/BACKLOG-S59.md
 
 G64 · 15 kart w kolejce, 60 rozłącznych ścieżek, GIS 77 passed. Dowody w artifacts/codex-game-triage64-s25/WYNIKI.md. Odbiór Unity D107 pozostaje UNVERIFIED.
 Następny krok lidera: git diff main...codex-game-triage64-s25 -- docs/owner/BACKLOG-S59.md STATUS.md
+
+B-4206: model ApiarySample, ostatnia minuta, konflikty i licznik korekt na beczkę.
+Następnie: Get-Content game/Assets/_Project/Gameplay/ApiarySample.cs (przygotowanie NUnit).
