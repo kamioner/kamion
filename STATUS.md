@@ -8351,3 +8351,4 @@ Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\ar
 ‌
 ADR 0914 | 528 | 182c8836bd obecny. CheckOnly exit 1, brak cache prep5. OSM SHA OK. Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-070-121 -CacheRoot artifacts/podlaskie-070-121/cache -CheckOnly
 0914 | Prywatny cache odbudowany z manifestów. CheckOnly i DetachDerived OK, 8 plików. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-070-121
+0914 | ingest exit 1 (accepted offline index), build_region offline exit 0. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-070-121 --check-route
