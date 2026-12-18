@@ -8444,3 +8444,6 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 0679 · build_region 227 budynków, 12 węzłów, 10 krawędzi, Z 150.31
 Następnie: Get-Content Data/Regions/podlaskie-105-074/roads.graph.json
+
+0679 · DK66 check-route S-W i W-S po 4 węzły, 3 punkty QA
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-105-074-s25
