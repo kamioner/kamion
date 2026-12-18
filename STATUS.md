@@ -8538,3 +8538,4 @@ B-5701 | LanePinSets, pełne wydania według kolejności torów, niedobór bez p
 B-5701 | 7 przypadków NUnit. Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g81-b5701-s25/proba -c Release
 B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 B-6405 | MillPickup, postój od przyjazdu do końca. Dalej: git diff --check -- game/Assets/_Project/Tests/EditMode/B6405Tests.cs
+B-6405 | 7 przypadków EditMode. Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g88-b6405-s25\proba -c Release
