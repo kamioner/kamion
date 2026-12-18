@@ -8401,3 +8401,5 @@ Następny krok lidera: git diff main...codex-game-triage64-s25 -- docs/owner/BAC
 B-4207 codex-g66-b4207-s25 | Model ApiaryDock i walidacja. Dalej: dotnet new console --no-restore -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g66-b4207-s25/proba
 
 B-4207 codex-g66-b4207-s25 | NUnit Game.Tests.EditMode.B4207Tests. Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g66-b4207-s25/proba
+
+B-4207 codex-g66-b4207-s25 | Offline 27/27, GIS 77/77, raport WYNIKI.md. D107 dla lidera po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode
