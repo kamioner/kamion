@@ -8424,3 +8424,6 @@ Następny krok · Get-Content game/Assets/_Project/Gameplay/StageFreightScan.cs
 
 B-4309 · Game.Tests.B4309Tests, 11 przypadków EditMode. Unity UNVERIFIED (D107).
 Następny krok · New-Item -ItemType Directory 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g67-b4309-s25/proba'
+
+B-4309 · .NET 45/45, GIS 77/77. Unity UNVERIFIED, lider sprawdza 11 przypadków Game.Tests.B4309Tests w XML fali.
+Następny krok · Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g67-b4309-s25/WYNIKI.md' -Encoding utf8
