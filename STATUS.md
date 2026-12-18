@@ -8406,3 +8406,6 @@ Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\art
 
 B-4202 codex-g66-b4202-s25 · .NET 4028/4028, GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107.
 Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g66-b4202-s25\WYNIKI.md'
+
+B-4002: model Select dla pojedynczej wysyłki, walidacja całej tabeli po CargoFit. D107 bez Unity.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/NewsprintEdition.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g64-b4002-s25/proba
