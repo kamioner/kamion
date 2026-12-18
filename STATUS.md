@@ -8406,3 +8406,7 @@ Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\art
 
 B-4202 codex-g66-b4202-s25 · .NET 4028/4028, GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107.
 Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g66-b4202-s25\WYNIKI.md'
+
+## B-4011 codex-g64-b4011-s25
+Model NewsprintBypass, ocena bazy i wariantów po awarii, bramka CargoFit.
+Następnie: Get-Content game/Assets/_Project/Gameplay/NewsprintBypass.cs
