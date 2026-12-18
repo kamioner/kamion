@@ -8511,3 +8511,5 @@ Rejestr 514 obecny. CheckOnly exit 1, brak cache prep5. Bez odpinania derived. D
 0900: build_world zakończony. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B scripts/export-route.py --region podlaskie-091-154
 
 0900: eksport 1210 punktów, 0 kolizji, 1 próbka bez nawierzchni. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -X utf8 tools/worldgen/qa/seams.py --tiles podlaskie-091-154,podlaskie-091-153
+
+0900: GIS częściowy, południe 4 FAIL, E 0 FAIL, W/N brak par. Testy 75 passed, 2 skipped. Po uzgodnieniu NMT z liderem ponowić: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -X utf8 tools/worldgen/qa/seams.py --tiles podlaskie-091-154,podlaskie-091-153
