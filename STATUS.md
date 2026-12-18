@@ -8430,3 +8430,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 tile-podlaskie-062-100-s25 — karta 460 obecna, 182c8836bd w HEAD. CheckOnly exit 1, brak katalogu cache prep5, derived nadal współdzielony.
 Następnie: Get-Content 'C:\Users\matma\Documents\Claude\kamion/artifacts/codex-podlasie-prep5-s25/WYNIKI.md'
+
+podlaskie-062-100 — prywatny staging D: 12/12 SHA, CheckOnly i DetachDerived exit 0. Indeks WFS offline, 8 plików z GUGiK, 4 lokalne. derived lokalny, generated brak.
+Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/build_region.py --region podlaskie-062-100 --offline-index
