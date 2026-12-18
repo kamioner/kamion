@@ -8405,3 +8405,5 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-105-153 -CacheRoot
 [tile-podlaskie-074-079-s25] Świat i eksport 2396 m. Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-074-079 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-074-079-s25/route_obstacles.json
 
 [tile-podlaskie-074-079-s25] Szew W bez FAIL, kolizja s1286 do diagnozy. Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-074-079
+
+[tile-podlaskie-074-079-s25] Profil GLB i orto, DW690 i DK63 rozłączne. Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-074-079
