@@ -8437,3 +8437,5 @@ Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/arti
 
 435 ADR 0821 — coverage 431, CheckOnly exit 1, nie ma cache prep5. derived współdzielony, generated brak.
 Dalej: Get-Content tools/worldgen/gugik_index.py
+435 WFS 8/8, staging prywatny 6/15 po timeoutach.
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-107-065 -CacheRoot ./artifacts/tile-podlaskie-107-065-s25/cache -CheckOnly
