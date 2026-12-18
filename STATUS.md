@@ -8426,3 +8426,7 @@ Dalej — Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
 ## codex-g65-b4104-s25 · B-4104
 Dodano HoneySeal z bramką Pallets i czterema rodzajami rozbieżności.
 Dalej — Get-Content game/Assets/_Project/Gameplay/HoneySeal.cs
+
+## codex-g65-b4104-s25 · B-4104
+Dodano 7 przypadków NUnit Game.Tests.B4104Tests.
+Dalej — dotnet --version
