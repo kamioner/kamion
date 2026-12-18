@@ -8352,3 +8352,4 @@ Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\ar
 0888 WFS i SHA 12/12, CheckOnly i DetachDerived 0. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-105-151 --offline-index
 0888 region 43/45, 135 budynków, DK16 NW/WN check 0, ograniczenia HGV. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-105-151-s25
 0888 świat i eksport 0, 567 m. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-105-151 --out 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-105-151-s25/obstacles.json'
+0888 QA 75 passed 2 skipped, przeszkody 0, decyzja kontekstowa oczekuje. Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-105-151-s25/WYNIKI.md'
