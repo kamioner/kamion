@@ -8446,3 +8446,5 @@ Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/arti
 - 2026-12-18 ADR 0530 Lipsk. Eksport 1215 punktów, KRTG w dowodach. Następnie: wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-106-132
 
 - 2026-12-18 ADR 0530 Lipsk. QA GIS, 2 próbki poza rdzeniem N i W. Następnie: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+- 2026-12-18 ADR 0530 Lipsk. Budżety 75 zaliczonych, 2 pominięte. ADR 0530, player oczekuje. Następnie: wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-106-132,podlaskie-106-133 (po dostarczeniu grafu N)
