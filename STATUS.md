@@ -8453,3 +8453,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/KayakRiverEta.cs.meta
 
 B-4708 · 11 przypadków NUnit, drugi unikalny GUID. Unity UNVERIFIED.
 Następny krok: Copy-Item game/Assets/_Project/Tests/EditMode/B4708Tests.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g71-b4708-s25\proba
+
+B-4708 · 9c41bfb5b0, offline 34/34, GIS 77/77. Unity UNVERIFIED do XML fali 71 (Game.Tests.B4708Tests, 11).
+Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g71-b4708-s25\WYNIKI.md -Encoding utf8
