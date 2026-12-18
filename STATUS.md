@@ -8470,3 +8470,4 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 433. World i eksport rc=0, 2485 m. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-066-110
 433. GIS i szew E, 75 passed 2 skipped, odbiór playera oczekuje. Lider przed importem Get-Content artifacts/tile-podlaskie-066-110-s25/WYNIKI.md
 433. WIP 0819 po scaleniu main. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+433. ADR 0819 po main 7a1553630c. 75 passed, 2 skipped, styk E 0 m, dwa punkty poza polem. Import do uzgodnienia. Lider: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-066-110-s25\WYNIKI.md'
