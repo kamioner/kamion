@@ -8397,3 +8397,6 @@ Trasa kontrolna S61 S-E i punkty QA. Następnie: wgpy.cmd tools/worldgen/roads/b
 
 ### tile-podlaskie-094-160-s25 2026-12-18T04:58:31
 Rdzeń wygenerowany, far_field exit 1 luka PRG 803661 m2. Następnie: wgpy.cmd scripts/export-route.py --region podlaskie-094-160
+
+### tile-podlaskie-094-160-s25 2026-12-18T05:01:09
+Export 1257.9 m, 75 testów OK, 2 pominięte, konflikt zamknięć N. Następnie: wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-094-160
