@@ -8423,3 +8423,5 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 Karta 535 obecna. CheckOnly exit 1, brak cache prep5. derived pozostaje junctionem, generated brak. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 
 0921 WIP 2 — 77 passed, 80.95 s. Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-124 -CacheRoot artifacts/private/cache -CheckOnly (po odtworzeniu wejść).
+
+0921 WIP 3 — OSM S61 W→S i S→N, 1802B S–E. Trasa W→S do sprawdzenia. Po stagingu: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-071-124 --offline-index
