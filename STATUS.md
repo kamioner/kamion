@@ -8480,3 +8480,5 @@ podlaskie-102-079 • SHA 12/12, odpięto derived, prywatne osm i gugik. Kolejno
 podlaskie-102-079 • build_region 76,87 s, 630 węzłów, 745 krawędzi, 3241 budynków, NMT bez braków. Pod heavy w private: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/roads/build_world.py --region podlaskie-102-079 --check-route
 
 podlaskie-102-079 • check-route N→E 43, E→N 42. Pod heavy w private: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/roads/build_world.py --region podlaskie-102-079 --context --refresh-restrictions
+
+podlaskie-102-079 • build_world 6243,27 s, eksport 1350 punktów. W/N 29/29 XY, trzy różnice szerokości. Następnie w private: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/qa/route_obstacles.py --help
