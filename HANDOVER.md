@@ -529,6 +529,7 @@ aw\derived\<kafel> /MIR` dla każdego przebudowanego kafla; przed reimportem spr
 - 22.11 01:2x (s24) :17 — 4 agentów wznowionych po limicie pracuje.
 - 22.11 :xx (s24) **Scalony monuments-s24 (ADR 0325)**: figura Zygmunta Augusta (2380 tris, kryza/korona/łańcuchy/płaszcz bez rąk — jak rzeźba; twarz toporna, w cieniu ciemna), bruk Placu Czarnieckiego: granit w romby z czerwonymi pasami (krata 2,255 m / 53,75° z ortofoto), tekstury +16,6 MB High; EditMode 1412/0. Kafle NIE synchronizowane (fala 6 przebudowuje bez tego kodu → knyszyn/tykocin do przebudowy po fali). Do usunięcia ręcznie: C:\artifacts\monuments-s24 (rendery Blendera poza repo, blokada zabezpieczeń). Pozostali: regen-wave-6, road-surface, banks-verges.
 - 22.11 :17 (s24) — 3 agentów w toku (fala 6/build #4, road-surface, banks-verges).
+- **18.12 22:31 (auto-merge)** scalono 9, pominięto 0 (konflikty).
 - **18.12 22:20 (lider s25):** ok. 21:50 padły wszystkie demony bash (runner5, auto-merge, hdd/disk-guard, failwt, spendcap) — prawdopodobnie restart powłoki sesji. Uruchomione ponownie (nohup). prep6 exit=0: cache 36 kafli w F:\kamion-archiwum\cache-prep, 36 zleceń tile-*-r2 w kolejce. Etap 1–2: 537/573.
 - **18.12 21:47 (auto-merge)** scalono 52, pominięto 0 (konflikty).
 - **18.12 20:19 (auto-merge)** scalono 43, pominięto 0 (konflikty).
