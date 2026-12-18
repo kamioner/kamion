@@ -8421,3 +8421,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4109 · HoneyCases, podział ordinal i sumy kontrolowane. Przed zmianą brak modelu i testów.
 Następny krok · Get-Content game/Assets/_Project/Gameplay/HoneyCases.cs
+
+B-4109 · 12 przypadków NUnit, w tym 3 werdykty i przepełnienia obu sum.
+Następny krok · dotnet new console -o 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g65-b4109-s25\proba' --no-restore
