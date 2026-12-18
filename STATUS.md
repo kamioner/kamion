@@ -8538,3 +8538,5 @@ G85 | Zarezerwowano B-6101–6115 po B-6015. CargoFit dostępny na main 64c81ca4
 G85 | Dalej — git diff --check -- docs/owner/BACKLOG-S80.md
 G85 | S80 obejmuje 15 modeli transportu wystawy.
 G85 | Dalej — Select-String "^\| B-" docs/owner/BACKLOG-S80.md
+G85 | 15 kart w queue.txt, 60 odrębnych ścieżek. Raport w artifacts/codex-game-triage85-s25/WYNIKI.md.
+G85 | Dalej po scaleniu kart — Get-Content artifacts/codex-game-triage85-s25/sciezki.txt | Where-Object { -not (Test-Path $_) }
