@@ -8391,3 +8391,6 @@ Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cm
 
 tile-podlaskie-095-160-s25 Staging prywatny 15/15 SHA OK, CheckOnly i DetachDerived exit 0
 Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-095-160 --offline-index
+
+tile-podlaskie-095-160-s25 Region offline 113 węzłów, 115 krawędzi, 118 budynków
+Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-095-160 --check-route
