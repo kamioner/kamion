@@ -8395,3 +8395,6 @@ Dalej: Get-Content Data/Regions/podlaskie-106-153/roads.graph.json
 
 ## tile-podlaskie-106-153-s25 • DK16 hgv=no, kontrola lokalna 206341661 w obie strony
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-106-153-s25
+
+## tile-podlaskie-106-153-s25 • Build częściowy, far_field PRG poza pokryciem 7495741 m2
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-106-153
