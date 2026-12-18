@@ -8409,3 +8409,6 @@ Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artif
 
 B-4002: model Select dla pojedynczej wysyłki, walidacja całej tabeli po CargoFit. D107 bez Unity.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/NewsprintEdition.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g64-b4002-s25/proba
+
+B-4002: Game.Tests.B4002Tests, 10 przypadków EditMode, oba pliki modelu skopiowane do próby.
+Następnie: dotnet run --project artifacts/codex-g64-b4002-s25/proba
