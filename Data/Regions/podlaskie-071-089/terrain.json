@@ -1,0 +1,35 @@
+{
+ "bbox": [
+  717579,
+  572671,
+  719627,
+  574719
+ ],
+ "encoding": {
+  "decode": "z_m = offset_m + value * scale_m_per_unit",
+  "dtype": "uint16 little-endian",
+  "file": "Data/raw/derived/podlaskie-071-089/heightmap_2049.r16",
+  "offset_m": 112.0,
+  "quantisation_step_mm": 0.412,
+  "scale_m_per_unit": 0.0004119935912108034,
+  "span_m": 27.0
+ },
+ "height_datum": "PL-EVRF2007-NH (EPSG:9651)",
+ "missing_samples": 0,
+ "node_ij_to_xy": "x = bbox.xmin + i, y = bbox.ymax - j  (row 0 = north edge)",
+ "samples": [
+  2049,
+  2049
+ ],
+ "sampling": "exact: tile nodes coincide with NMT cell centres (xllcenter at integer metres); no interpolation",
+ "sha256_r16": "e2bcefe83e3a39400c18771397ca132f710a902ea61d6394da3b7a3a13e96499",
+ "source_crs": "EPSG:2180",
+ "source_manifest": "wave-offline-nmt-podlaskie-071-089",
+ "spacing_m": 1.0,
+ "stats_m": {
+  "max": 137.19,
+  "mean": 127.02,
+  "min": 113.85
+ },
+ "unity_hint": "Unity Terrain RAW import: 16-bit, Windows byte order, flip vertically (Unity row 0 = south); terrain size x/z = bbox width/height, y = span_m, position y = offset_m - origin_z"
+}
