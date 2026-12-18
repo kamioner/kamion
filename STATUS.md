@@ -8520,3 +8520,5 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 ADR 0913 z blocked261-573.csv. CheckOnly odrzucony (1031 braków NMT), derived współdzielony, bez zapisu. SHA PBF zgodny. Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd ../../../artifacts/tile-podlaskie-095-162-s25/roads.py.
 
 WIP 2 • OSM 261108. Szwy S61/A5 i DW662, węzły i tagi w tile-podlaskie-095-162-s25/roads.log. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+WIP 3 • ADR 0913, 77/77 testów. Odbiór GIS i Win64 wstrzymany. Po uzupełnieniu pokrycia przez lidera powtórzyć pwsh scripts/stage-podlasie.ps1 -Region podlaskie-095-162 -CheckOnly -CacheRoot (Get-Content ../../../artifacts/codex-podlasie-prep5-s25/cache-path.txt)
