@@ -8538,3 +8538,6 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 ## codex-g85-b6106-s25 · B-6106
 Model FIFO z walidacją całej kolejki i blokadą na pierwszej niewykonalnej palecie. BACKLOG-S80 brak w tej gałęzi.
 Następnie: `Get-Content game/Assets/_Project/Gameplay/FossilTourLift.cs` i przygotowanie NUnit.
+
+B-6106: dodano NUnit i kopie do próby SDK.
+Następnie: dotnet test C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g85-b6106-s25/proba/Lift.csproj -- NUnit.TestOutputXml=C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g85-b6106-s25/proba
