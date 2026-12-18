@@ -8415,3 +8415,5 @@ B-4212 | Dodano 8 przypadków Game.Tests.B4212Tests i sprawdzono GUID.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/ApiaryReceipt.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g66-b4212-s25/proba
 B-4212 | SDK 10.0.404 Release, 0 błędów i ostrzeżeń, 2292 asercje PASS.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-4212 | GIS 77/77 PASS. Raport WYNIKI.md. Unity UNVERIFIED do zbiorczego XML D107.
+Następny krok lidera po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
