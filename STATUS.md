@@ -8422,3 +8422,5 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 ### codex-g68-b4410-s25 · B-4410
 Model liczy pozycje od 1, rozróżnia zawartość i pojemność. BACKLOG-S63 nieobecny.
 Następnie: dotnet new console -o artifacts/codex-g68-b4410-s25/proba --no-restore
+B-4410 · Dodano Game.Tests.EditMode.B4410Tests (16 przypadków), przygotowano projekt próby.
+Następnie: dotnet run --project artifacts/codex-g68-b4410-s25/proba -c Release
