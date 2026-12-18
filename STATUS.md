@@ -8541,3 +8541,4 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 ### B-6110 · codex-g85-b6110-s25
 Sprawdzono D102–107, S80 i CargoFit. W c88bd927 brak modelu i testów. SDK 10.0.404.
 Następnie po zapisaniu modelu: `git diff --cached --check`.
+B-6110 | Model z walidacją i historią ruchów [rozładunek, próba). Dalej po dodaniu testów: git diff --cached --check
