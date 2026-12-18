@@ -8560,3 +8560,4 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 - WIP 1. CheckOnly exit 1, brak wpisu coverage, NMT -3484, PRG do potwierdzenia. Rozmiary i SHA zgodne 17/17. Bez stagingu. Dalej uruchomić
     cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 - WIP 2. 77 passed w 140,22 s. Dalej po wskazaniu PBF prep6 w kopii skryptu poprzedniej rundy uruchomić cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-082-058-r2-s25\osm.py
+- WIP 3. DK62 W–N 1915,531 m, maxaxleload=8. Po zatwierdzeniu NMT i PRG przez lidera uruchomić pwsh scripts/stage-podlasie.ps1 -Region podlaskie-082-058 -CheckOnly -CacheRoot F:\kamion-archiwum\cache-prep
