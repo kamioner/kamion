@@ -8499,3 +8499,4 @@ Fala 74 · 15 kart i task.md zweryfikowanych, 60 rozłącznych ścieżek. Po wys
 Fala 74 · 15 zleceń w kolejce, raport i manifest w artifacts/codex-game-triage74-s25. Lider po integracji sprawdza komplet plików z katalogu głównego repo przez Get-Content artifacts/codex-game-triage74-s25/sciezki.txt | ForEach-Object { git cat-file -e "HEAD:$_" }
 B-5006 | Model i walidacja gotowe. Dalej: Get-Content game/Assets/_Project/Gameplay/RinkLockers.cs i przygotowanie B5006Tests.
 B-5006 | 6 przypadków NUnit. Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g74-b5006-s25/proba
+B-5006 | e0ab575081, offline 69/69, GIS 77/77, Unity UNVERIFIED. Lider po odbiorze fali: Select-String -Path $xml -Pattern "Game.Tests.EditMode.B5006Tests" (6 przypadków).
