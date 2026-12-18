@@ -8437,3 +8437,4 @@ Rejestr 547 potwierdzony. CheckOnly prep5 exit 1, brak katalogu cache. Nie odpin
 
 0933 Raport artifacts/tile-podlaskie-074-076-s25/WYNIKI.md. Po przywróceniu prep5 następny krok pwsh scripts/stage-podlasie.ps1 -Region podlaskie-074-076 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
 0933 Wznowienie po merge main. Dalej pwsh scripts/stage-podlasie.ps1 -Region podlaskie-074-076 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
+0933 CheckOnly exit 1, brak prep5. Dalej Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-074-076.json
