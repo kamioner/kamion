@@ -8500,3 +8500,6 @@ Fala 74 · 15 zleceń w kolejce, raport i manifest w artifacts/codex-game-triage
 
 B-5012 · Model RinkOpening, indeks dostawy, montaż równoległy, walidacja. Baza cd032300.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/RinkOpening.cs artifacts/codex-g74-b5012-s25/proba
+
+B-5012 · Dodano 6 przypadków NUnit EditMode. Kopie modelu i CargoFit w proba.
+Dalej: dotnet new console -o artifacts/codex-g74-b5012-s25/proba --no-restore
