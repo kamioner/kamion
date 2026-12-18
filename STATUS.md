@@ -8509,3 +8509,5 @@ Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform E
 
 B-5210 · Model ChessDraw porównuje numery i grupuje zmiany. CargoFit blokuje kurs przed walidacją.
 Dalej: Get-Content game/Assets/_Project/Gameplay/ChessDraw.cs
+B-5210 · Dodano 13 przypadków NUnit do odbioru D107.
+Dalej: dotnet new console -o "$a/proba" --no-restore
