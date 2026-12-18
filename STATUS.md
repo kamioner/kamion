@@ -8503,3 +8503,6 @@ Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/
 
 B-5012 · Dodano 6 przypadków NUnit EditMode. Kopie modelu i CargoFit w proba.
 Dalej: dotnet new console -o artifacts/codex-g74-b5012-s25/proba --no-restore
+
+B-5012 · SDK 10.0.404, 0 błędów i ostrzeżeń, 63/63 asercje offline.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
