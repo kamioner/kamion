@@ -8418,3 +8418,7 @@ Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs
 
 B-4001 · GIS 77/77. Unity UNVERIFIED do zbiorczego odbioru D107, w XML sprawdzić 14 przypadków Game.Tests.B4001Tests.
 Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g64-b4001-s25\WYNIKI.md'
+
+### ADR 0945 · podlaskie-102-153
+Karta 559 obecna. CheckOnly exit 1, brak cache prep5. Nie odpinano wspólnego derived. Inwentaryzacja w artifacts/tile-podlaskie-102-153-s25/inputs.csv.
+Dalej: Get-Content Data/Regions/podlaskie-102-152/roads.graph.json -First 12
