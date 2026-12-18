@@ -8490,3 +8490,7 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-083 -CacheRoot 'C:/
 ## tile-podlaskie-071-083-s25 — OSM
 4/15 SHA zgodne w raw, 11 braków. Dwa dojazdy wracają przez kartę 424, NMT 2022/2025. ADR 0812.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## tile-podlaskie-071-083-s25 — testy i raport
+77 passed, 95,24 s. Blokada prep5, potrzebne przywrócenie cache przez lidera. Wyniki w artifacts/tile-podlaskie-071-083-s25/WYNIKI.md.
+Dalej po przywróceniu: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-083 -CacheRoot 'C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
