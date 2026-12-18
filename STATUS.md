@@ -8500,3 +8500,4 @@ Dalej po przywróceniu: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-08
 414 • build_region rc 0, graf 6/3, 8 budynków, oba styki zgodne z 310. Następnie: Get-Content Data/Regions/podlaskie-097-131/roads.graph.json
 414 • QA W-W i kontrola obu kierunków. Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-097-131 --context --refresh-restrictions
 414 • generacja świata i próba eksportu. Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/edge_closures_check.py podlaskie-097-131
+414 • manifest far field i testy GIS. Następnie: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-097-131-s25/time18.log'
