@@ -8539,3 +8539,5 @@ G81 | Rezerwacja B-5701–5715 i propozycja S76 na bazie b39f56a2f4. D107, 15 ka
 Dalej: git diff --check HEAD~1 HEAD
 G81 | 15 kart i task.md zweryfikowanych, 60 ścieżek bez kolizji z main i 1317 kartami. 15 pojedynczych wpisów queue.txt.
 Dalej: git diff --check b39f56a2f4 HEAD
+G81 | GIS 77/77, raport i log w artifacts/codex-game-triage81-s25/. Unity UNVERIFIED (D107).
+Dalej: git diff --check b39f56a2f4 HEAD
