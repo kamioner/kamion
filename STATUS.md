@@ -8518,3 +8518,6 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 
 Fala 77 · Zarezerwowano B-5301–5315 dla S72. CargoFit dostępny na main 3108ea6e2b.
 Dalej: Get-Content docs/owner/BACKLOG-S71.md -Encoding utf8
+
+S72 · 15 niezależnych modeli dostaw do pracowni tkackich, zakres D102 i D107.
+Dalej: Select-String '^## B-' docs/owner/BACKLOG-S72.md
