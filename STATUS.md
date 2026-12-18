@@ -8438,3 +8438,6 @@ Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/arti
 ### podlaskie-103-153 • ADR 0946
 HEAD 683e903e16 zawiera prep5. CheckOnly exit 1, brak cache prep5. derived nadal wspólny, bez zapisu.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+podlaskie-103-153 • 77 passed w 129,06 s. Spis wejść w artifacts/tile-podlaskie-103-153-s25/inputs.log.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-103-153-s25/osm.py
