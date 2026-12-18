@@ -8536,3 +8536,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/StandBayAccess.cs
 
 B-5606: 6 przypadków NUnit do odbioru D107.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/StandBayAccess.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g80-b5606-s25/proba
+
+B-5606: .NET 9868/9868, GIS 77/77, NUnit kompilacja OK. Raport artifacts/codex-g80-b5606-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider przy odbiorze fali po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
