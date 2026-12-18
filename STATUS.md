@@ -8377,3 +8377,4 @@ Dopisano tile-podlaskie-061-114-s25 raz. Kolejka 40 → 41, pozostało 0 gotowyc
 Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep5-s25\blocked.txt'
 tile-podlaskie-085-141-s25 • Karta 488 potwierdzona, brak prep5, odtwarzanie z 487 i 2001. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-085-141 -CacheRoot stage -CheckOnly
 tile-podlaskie-085-141-s25 • Prywatny staging 14 SHA zgodnych, odłączono derived. Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-085-141 --offline-index
+tile-podlaskie-085-141-s25 • Region offline 54 węzły 48 krawędzi 64 budynki. Dalej: Get-Content Data/Regions/podlaskie-085-141/roads.graph.json
