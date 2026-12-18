@@ -8434,3 +8434,5 @@ G70 · S65 zawiera 15 niezależnych modeli dostaw okien na stojakach.
 Następny krok · Get-Content docs/owner/BACKLOG-S65.md
 G70 · 15 kart, 60 unikalnych ścieżek, kontrola main 78630560140547708830bdba28ec6a01ccfe9c11.
 Następny krok · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts/codex-game-triage70-s25/sciezki.txt'
+G70 · 15 zleceń zweryfikowanych w kolejce, GIS 77/77, odbiór Unity osobno wg D107.
+Następny krok · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts/codex-game-triage70-s25/WYNIKI.md'
