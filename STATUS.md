@@ -8540,3 +8540,4 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6411 | EditionSplit, podział kartonów i bramka CargoFit. Dalej: Get-Content game/Assets/_Project/Gameplay/EditionSplit.cs
 B-6411 | 14 przypadków NUnit. Dalej: Copy-Item game/Assets/_Project/Gameplay/EditionSplit.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g88-b6411-s25/proba
+B-6411 | .NET 69/69, GIS 77/77, artifacts/codex-g88-b6411-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
