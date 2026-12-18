@@ -8439,3 +8439,5 @@ Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/arti
 Dalej: Get-Content tools/worldgen/gugik_index.py
 435 WFS 8/8, staging prywatny 6/15 po timeoutach.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-107-065 -CacheRoot ./artifacts/tile-podlaskie-107-065-s25/cache -CheckOnly
+435 prywatny staging SHA 15/15, CheckOnly i DetachDerived exit 0. Odłączono derived.
+Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-107-065 --offline-index
