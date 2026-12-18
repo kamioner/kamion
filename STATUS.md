@@ -8518,3 +8518,6 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 
 B-5405 · Model z bramką palet i geometrią Int64. BACKLOG-S73 brak w gałęzi.
 Dalej po dodaniu testów i próby: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g78-b5405-s25\proba
+
+B-5405 · 7 przypadków NUnit EditMode, w tym różnica 1 mm² i walidacja po przeszkodzie.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/PipeStairTurn.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g78-b5405-s25\proba
