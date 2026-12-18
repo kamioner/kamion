@@ -8507,3 +8507,5 @@ Rejestr 514 obecny. CheckOnly exit 1, brak cache prep5. Bez odpinania derived. D
 0900: build_region 0, 124 krawędzie, 149 budynków, Z 204,42. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-091-154-s25/south.py'
 
 0900: DW662 --check-route 0 w obu kierunkach, 15 węzłów. S61 ΔZ -7,11 i -4,96 m. Dalej po Acquire heavy: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/roads/build_world.py --region podlaskie-091-154 --context --refresh-restrictions
+
+0900: build_world zakończony. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B scripts/export-route.py --region podlaskie-091-154
