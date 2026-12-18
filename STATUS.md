@@ -8447,3 +8447,6 @@ Dalej — Get-Content Data/Regions/podlaskie-113-087/region.yaml
 
 tile-podlaskie-113-087-s25 — DW685 check-route 37 węzłów w obu kierunkach
 Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-113-087-s25
+
+tile-podlaskie-113-087-s25 — świat i eksport 1160 punktów, KRTG w dowodach
+Dalej — C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-113-087
