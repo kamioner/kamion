@@ -8489,3 +8489,5 @@ Po przywróceniu cache: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-14
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-145 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
 349 | prep5 CheckOnly exit 1, WFS potwierdził 8/8 URL. Prywatne odtworzenie z pinów.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-145 -CacheRoot artifacts/tile-podlaskie-088-145-s25/cache -CheckOnly
+349 | Staging prywatny E, 15/15 SHA, derived izolowany
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-088-145 --offline-index
