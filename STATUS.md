@@ -8510,3 +8510,6 @@ Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform E
 ## codex-podlasie-produkty27-s25 — kwalifikacja
 16 scalonych kafli z exit=0, w tym 14 z istniejącym magazynem. Osobne rewizje na F.
 Następny krok: uv run --no-project python C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty27-s25\batch.py initial.csv
+
+codex-podlasie-produkty27-s25 — 16 paczek zweryfikowanych na F, 16 worktree i gałęzi usuniętych. Pomiary w removed.csv.
+Następny krok: pwsh -File C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty27-s25\check.ps1
