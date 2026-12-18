@@ -8432,3 +8432,5 @@ B-4513 | D102–107 i S64 przeczytane. Brak modelu i testów. CargoFit blokuje p
 Dalej: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
 B-4513 | Model porównuje 4 warianty, sumuje w Int64, zapisuje wizyty z rozładunkiem.
 Dalej: dotnet build artifacts/codex-g69-b4513-s25/proba
+B-4513 | Game.Tests.B4513Tests 13 przypadków, 58 asercji offline PASS. Oba GUID pojedyncze w Assets.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
