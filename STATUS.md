@@ -8395,3 +8395,6 @@ Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie
 
 0943 podlaskie-102-151 — build_world context i ograniczenia
 Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' scripts/export-route.py --region podlaskie-102-151
+
+0943 podlaskie-102-151 — Eksport trasy
+Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/edge_closures_check.py podlaskie-102-151
