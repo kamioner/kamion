@@ -8500,3 +8500,6 @@ Fala 74 · 15 zleceń w kolejce, raport i manifest w artifacts/codex-game-triage
 
 B-5014 · Model RinkRent, 5 statusów, limit na sztukę i osobne braki.
 Następnie: Get-Content game/Assets/_Project/Gameplay/RinkRent.cs # przygotowanie B5014Tests
+
+B-5014 · 11 przypadków NUnit, kopie w proba.
+Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g74-b5014-s25\proba
