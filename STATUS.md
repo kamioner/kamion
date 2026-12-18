@@ -8457,3 +8457,6 @@ Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 ## B-4804 · codex-g72-b4804-s25
 Sprawdzono D102–107, S67 i CargoFit. Brak modelu i testów na b6e97849. SDK 10.0.404.
 Dalej: git diff --check po dodaniu CandleLayers.cs i .meta.
+
+B-4804 · Model z walidacją ID, checked i dwiema flagami limitów. Osobno oznaczona za duża paleta.
+Dalej: git add game/Assets/_Project/Tests/EditMode/B4804Tests.cs game/Assets/_Project/Tests/EditMode/B4804Tests.cs.meta po napisaniu NUnit.
