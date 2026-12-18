@@ -8460,3 +8460,6 @@ Dalej: git diff --check po dodaniu CandleLayers.cs i .meta.
 
 B-4804 · Model z walidacją ID, checked i dwiema flagami limitów. Osobno oznaczona za duża paleta.
 Dalej: git add game/Assets/_Project/Tests/EditMode/B4804Tests.cs game/Assets/_Project/Tests/EditMode/B4804Tests.cs.meta po napisaniu NUnit.
+
+B-4804 · Dodano 15 przypadków Game.Tests.EditMode.B4804Tests. Unity UNVERIFIED (D107).
+Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g72-b4804-s25/proba po skopiowaniu źródeł i przygotowaniu próby.
