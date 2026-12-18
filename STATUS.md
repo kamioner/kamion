@@ -8435,3 +8435,7 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/CeramicRacks.cs
 ### B-4415 · testy
 Dodano 6 przypadków NUnit z danymi WORKING_VALUE.
 Następny krok: dotnet run --project artifacts/codex-g68-b4415-s25/proba
+
+### B-4415 · odbiór offline
+.NET 6/6, 22 asercje, budżety 77/77, GUID unikalne. Unity UNVERIFIED do zbiorczego XML D107.
+Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B4415Tests'
