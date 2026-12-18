@@ -8512,3 +8512,6 @@ Następny krok: Copy-Item game/Assets/_Project/Gameplay/ChessBoards.cs,game/Asse
 
 B-5201 · 16 przypadków NUnit, kopie źródeł w proba.
 Następny krok: dotnet test artifacts/codex-g76-b5201-s25/proba -c Release
+
+B-5201 · .NET 16/16, 84 asercje, GIS 77/77, GUID unikalne. Raport artifacts/codex-g76-b5201-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej (lider D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
