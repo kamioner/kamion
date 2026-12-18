@@ -8407,3 +8407,6 @@ Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -
 
 0943 podlaskie-102-151 — Budżety 75 passed 2 skipped
 Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/junction_topview.py --region podlaskie-102-151 --out 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-102-151-s25/junctions'
+
+0943 podlaskie-102-151 — ADR i przegląd 10 porównań orto–GLB, próbka poza E
+Dalej — git diff --check 4f5e6a3054 HEAD
