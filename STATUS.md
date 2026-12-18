@@ -8430,3 +8430,5 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 G70 · 15 rezerwacji B-4601–4615 dla S65 po sprawdzeniu main 7863056014 i S64.
 Następny krok · git diff -- docs/owner/BACKLOG-S65.md
+G70 · S65 zawiera 15 niezależnych modeli dostaw okien na stojakach.
+Następny krok · Get-Content docs/owner/BACKLOG-S65.md
