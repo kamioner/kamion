@@ -8366,3 +8366,5 @@ Karta 533, ADR 0919. CheckOnly exit 1, brak cache prep5 i 8 rastrów pod ścież
 tile-podlaskie-071-123-s25 • 77 testów zaliczonych w 125,50 s. Dalej: Get-Content Data/SourceManifests/wave-offline-*podlaskie-071-123.json
 
 tile-podlaskie-071-123-s25 • WFS i SHA potwierdzone. Prywatny cache z manifestów, staging na fizycznej ścieżce D. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/build_region.py --region podlaskie-071-123 --offline-index
+
+tile-podlaskie-071-123-s25 • build_region offline OK. Dalej: Get-Content Data/Regions/podlaskie-071-123/roads.graph.json
