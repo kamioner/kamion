@@ -8540,3 +8540,6 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6312: model suszenia, walidacja i dwa GUID. Baza e578c46 bez modelu i testów.
 Następnie: Get-Content game/Assets/_Project/Gameplay/FoldCrateDryRelease.cs
+
+B-6312: 7 przypadków NUnit EditMode. Unity UNVERIFIED.
+Następnie: New-Item -ItemType Directory -Force C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g87-b6312-s25/proba
