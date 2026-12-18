@@ -8433,3 +8433,5 @@ podlaskie-093-156 — world 0 (962,1 s), export 420 pkt, 839 m. 13 uwag poza tra
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-093-156 --out artifacts/tile-podlaskie-093-156-s25/route_obstacles.json
 podlaskie-093-156 — testy 75 OK, 2 skip. Blokada S61 W-N 448–466 m i N-W 372 m. Prywatny KRTG w artifacts/tile-podlaskie-093-156-s25.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' artifacts/tile-podlaskie-093-156-s25/profile.py
+podlaskie-093-156 — ADR 0905, 26 portali, odbiór wstrzymany na wiadukcie. Dowody artifacts/tile-podlaskie-093-156-s25/WYNIKI.md.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' artifacts/tile-podlaskie-093-156-s25/profile.py
