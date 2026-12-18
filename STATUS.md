@@ -8453,3 +8453,12 @@ Następny krok: dotnet test C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 
 B-4613 offline 14/14 przypadków, 58 asercji, budżety 77/77. Unity UNVERIFIED do XML fali D107.
 Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g70-b4613-s25/WYNIKI.md
+
+B-4712: Replay, walidacja definicji, zwroty przed wydaniami, oryginalne indeksy.
+Dalej: Get-ChildItem "$HOME/.nuget/packages" -Filter "*nunit*"
+
+B-4712: NUnit, 9 przypadków. Dalej:
+dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g71-b4712-s25/proba/proba.csproj
+
+B-4712: offline 9/9, 27 asercji, GIS 77/77. artifacts/codex-g71-b4712-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern "Game.Tests.EditMode.B4712Tests"
