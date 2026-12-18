@@ -8512,3 +8512,6 @@ Następnie → & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cm
 
 podlaskie-112-115 · Eksport 1049 punktów
 Następnie → & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+podlaskie-112-115 · Testy 75 OK, 2 pominięte. Graf zgodny W S N
+Następnie → & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/podlaskie-112-115/qa.py C:/Users/matma/Documents/Claude/kamion/artifacts/produkty-podlasie
