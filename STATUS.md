@@ -8465,3 +8465,6 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 
 B-4906: model ParquetSequence, jeden ruch na obcą paletę na postój. Próba .NET w artifacts/codex-g73-b4906-s25/proba.
 Dalej po dodaniu testów: dotnet run --project artifacts/codex-g73-b4906-s25/proba
+
+B-4906: 7 przypadków Game.Tests.EditMode.B4906Tests. Model .NET 0 błędów i ostrzeżeń.
+Dalej: dotnet run --project artifacts/codex-g73-b4906-s25/proba
