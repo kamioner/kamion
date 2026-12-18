@@ -1,0 +1,78 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0947, osie grafu, parametry kamer WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "qa0947_W",
+      "pos_en": [
+        -1000.15,
+        60.53
+      ],
+      "heading_deg": 252.53,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Kontrola osi i poboczy W"
+    },
+    {
+      "id": "qa0947_rozjazd",
+      "pos_en": [
+        -926.64,
+        92.04
+      ],
+      "heading_deg": 66.61,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Kontrola osi i poboczy rozjazd"
+    },
+    {
+      "id": "qa0947_E",
+      "pos_en": [
+        999.41,
+        -72.26
+      ],
+      "heading_deg": 83.96,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Kontrola osi i poboczy E"
+    },
+    {
+      "id": "qa0947_dojazd",
+      "pos_en": [
+        86.43,
+        -104.49
+      ],
+      "heading_deg": 280.16,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Kontrola osi i poboczy dojazd"
+    },
+    {
+      "id": "qa0947_N",
+      "pos_en": [
+        -466.95,
+        999.0
+      ],
+      "heading_deg": 359.49,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Kontrola osi i poboczy N"
+    },
+    {
+      "id": "qa0947_odnoga",
+      "pos_en": [
+        -827.88,
+        174.37
+      ],
+      "heading_deg": 209.31,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Kontrola osi i poboczy odnoga"
+    }
+  ]
+}
