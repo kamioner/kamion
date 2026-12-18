@@ -8521,3 +8521,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/PipeEmptyStack.cs
 
 B-5414 · NUnit 21 przypadków, w tym przepełnienie i powtarzalność. Unity UNVERIFIED.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/PipeEmptyStack.cs artifacts/codex-g78-b5414-s25/proba
+
+B-5414 · .NET SDK 10.0.404, 69/69 asercji, 0 błędów i ostrzeżeń, GUID unikalne.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
