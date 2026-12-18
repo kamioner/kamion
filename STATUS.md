@@ -8530,3 +8530,5 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-5212 | GIS 77/77. Raport i próba w artifacts/codex-g76-b5212-s25. Unity UNVERIFIED do zbiorczego XML.
 Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+B-5615 | Model północy, walidacja całej historii i CargoFit. Baza 955a93a1.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/StandRentalDays.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g80-b5615-s25/proba
