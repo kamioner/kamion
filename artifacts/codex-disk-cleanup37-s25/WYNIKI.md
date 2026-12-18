@@ -38,3 +38,11 @@ Pomiar sekwencyjny bez dowiązań. Library zawiera się w worktree. Aliasy C uwz
 - 6.226 GB — repo\.claude\worktrees\tile-bialystok-dojlidy-gorne-s25
 - 6.199 GB — C:\kamion-wt\tile-podlaskie-074-079-s25
 - 6.058 GB — E:\kamion-wt\tile-podlaskie-058-111-s25
+
+## Worktree i katalogi bez rejestracji
+W pierwszym spisie 80 wpisów Git wraz z main. Oba katalogi poza rejestrem były chronione (tile-bialystok-dojlidy-gorne-s25 i tile-podlaskie-116-078-s25). Nie usuwałem katalogów ani gałęzi na tym etapie.
+
+Po skanie trzy zakończone zlecenia przeszły merge-base --is-ancestor względem main, kontrolę kolejek i rmwt -DryRun. Inny proces rozpoczął usuwanie. Pomiary w bajtach, bez zaliczania ich do własnych oszczędności.
+- C:\kamion-wt\codex-game-triage65-s25 — 5943037744 B
+- D:\kamion-wt\codex-game-triage66-s25 — 5943031949 B
+- D:\kamion-wt\codex-game-triage64-s25 — 5943039047 B
