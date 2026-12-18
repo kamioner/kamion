@@ -8459,3 +8459,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/KayakDrain.cs
 
 B-4713 NUnit Game.Tests.EditMode.B4713Tests, 13 przypadków do odbioru D107.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/KayakDrain.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g71-b4713-s25/proba
+
+B-4713 offline 13/13, 99 asercji, budżety 77/77. Unity UNVERIFIED do XML fali 71.
+Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g71-b4713-s25/WYNIKI.md
