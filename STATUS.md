@@ -8400,3 +8400,6 @@ Następny krok lidera: git diff main...codex-game-triage64-s25 -- docs/owner/BAC
 
 B-4202 codex-g66-b4202-s25 · Model wyboru beczek i walidacja CargoFit.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/ApiaryDrumLoad.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g66-b4202-s25\proba
+
+B-4202 codex-g66-b4202-s25 · 6 przypadków NUnit do odbioru D107.
+Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g66-b4202-s25\proba --no-restore
