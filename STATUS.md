@@ -8546,3 +8546,6 @@ Dalej: Copy-Item game/Assets/_Project/Gameplay/PressBuffer.cs,game/Assets/_Proje
 
 B-6408 | Przygotowano 12 przypadków NUnit EditMode, oba GUID sprawdzone. Kopie w proba.
 Dalej: dotnet run --project artifacts/codex-g88-b6408-s25/proba -c Release
+
+B-6408 | fdadba8, offline 67025 asercji OK, GIS 77/77. Raport i próba w artifacts/codex-g88-b6408-s25. Unity UNVERIFIED.
+Dalej dla lidera po integracji fali ze slotem heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
