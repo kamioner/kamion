@@ -8509,3 +8509,6 @@ Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform E
 
 B-5111 · Model FencingSequence, walidacja permutacji i CargoFit, szczyt także przy braku miejsca.
 Dalej: dotnet new console --no-restore -o artifacts/codex-g75-b5111-s25/check
+
+B-5111 · 16 przypadków NUnit EditMode, kopia źródeł do kontroli offline.
+Dalej po zapisaniu Program.cs: dotnet run --project artifacts/codex-g75-b5111-s25/check -c Release
