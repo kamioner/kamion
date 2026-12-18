@@ -8552,3 +8552,6 @@ Dalej po napisaniu modelu: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,g
 
 B-6415 | PrintFreight z deduplikacją (operacja, ID ordinal). Próba WORKING_VALUE 500 ml × 1 gr/l, przychód 0 gr → wynik -1 gr.
 Dalej po dodaniu przypadków: dotnet run --project artifacts/codex-g88-b6415-s25/proba --no-restore
+
+B-6415 | 7 przypadków Game.Tests.EditMode.B6415Tests. Kompilacja kopii z NUnit 3.14.0 bez błędów i ostrzeżeń.
+Dalej: dotnet run --project artifacts/codex-g88-b6415-s25/proba --no-restore
