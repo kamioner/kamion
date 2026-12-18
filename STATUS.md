@@ -8305,3 +8305,5 @@ Dalej: Get-Content Data/Regions/podlaskie-089-136/region.yaml
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-089-136-s25
 0841 Świat i eksport 1141 punktów, KRTG 1 SCC
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-089-136 --out 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-089-136-s25/obstacles.json'
+0841 QA GIS 64+64, 0 kolizji, brak próbki poza E. Zestawienia w C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-089-136-s25.
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-089-136-s25/verify.log'
