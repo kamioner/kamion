@@ -43,3 +43,7 @@ Pomiń 092-135 (tylko raport autora) i 107-070 (teren bez świata i trasy). Dla 
 Sprawdź commit z removed.csv i sumy z manifest.json przez junction kafla. Do odbioru wybierz 29 paczek z glb 130. Pozostałe 10 pomiń przy imporcie, w tym 097-142 bez dopuszczalnej trasy. Odtwórz w izolowanym projekcie Data/raw/derived/<kafel> i Data/Regions/<kafel>/generated. Dla 064-104 i 089-147 oba katalogi leżą pod stage/Data. Na 089-147 wybierz world_manifest.json z generated. Dla 064-104 przed odbiorem rozstrzygnij limit osi DK63 z ADR 0710.
 
 Trasy są w evidence. Na 094-138 użyj route.bytes, na 089-138 final_route.bytes po korekcie (obie kopie mają ten sam SHA-256), na pozostałych wybierz <kafel>_route.bytes. Na 086-144 sprawdź zgłoszenia edge_closures_check z raportu autora. Przed aktywacją wykonaj punkty 4 i 5.
+
+## Runda produkty24 z 18 grudnia
+
+Przez junction w artifacts/produkty-podlasie wybierz podlaskie-063-102/revisions/1c9295153dc1bcd900d0d636e9e03699b15190f9 albo katalog główny podlaskie-066-110. Przyjmij manifest.json z wybranego katalogu. Zastosuj punkty 2–5 powyżej do Data/raw/derived i Data/Regions w tej samej paczce. Trasa pierwszego kafla to evidence/podlaskie-063-102_route18.bytes. Przy imporcie nadaj jej nazwę podlaskie-063-102_route.bytes. Dla drugiego wybierz evidence/podlaskie-066-110_route.bytes (kopia local ma identyczny SHA-256). Rewizje 063-107 i 097-072 z tej rundy zawierają tylko materiały diagnostyczne. Wymagają uzupełnienia wejść prep5.
