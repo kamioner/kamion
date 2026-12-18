@@ -8368,3 +8368,5 @@ tile-podlaskie-071-123-s25 • 77 testów zaliczonych w 125,50 s. Dalej: Get-Con
 tile-podlaskie-071-123-s25 • WFS i SHA potwierdzone. Prywatny cache z manifestów, staging na fizycznej ścieżce D. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B tools/worldgen/build_region.py --region podlaskie-071-123 --offline-index
 
 tile-podlaskie-071-123-s25 • build_region offline OK. Dalej: Get-Content Data/Regions/podlaskie-071-123/roads.graph.json
+
+tile-podlaskie-071-123-s25 • Trasa S61 i kamery. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-071-123-s25
