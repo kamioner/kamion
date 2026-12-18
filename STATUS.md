@@ -8341,3 +8341,5 @@ GIS 77/77. Raport artifacts/codex-g63-b3902-s25/WYNIKI.md. Unity UNVERIFIED do z
 Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.B3902Tests'
 
 tile-podlaskie-092-058-s25 • 482 ADR 0868. 182c8836bd obecny, CheckOnly prep5 exit 1 (brak cache), derived nadal junction. Dalej: Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-092-058.json
+
+tile-podlaskie-092-058-s25 • Prywatny staging 12 SHA zgodnych. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-092-058 --offline-index
