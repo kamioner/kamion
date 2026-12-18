@@ -8418,3 +8418,7 @@ Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs
 
 B-4001 · GIS 77/77. Unity UNVERIFIED do zbiorczego odbioru D107, w XML sprawdzić 14 przypadków Game.Tests.B4001Tests.
 Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g64-b4001-s25\WYNIKI.md'
+
+## codex-game-triage68-s25
+Zarezerwowano B-4401–4415 i opisano 15 pozycji S63. CargoFit obecny na main 16b6ca7604.
+Następny krok po przygotowaniu kart: `Get-ChildItem artifacts/codex-game-triage68-s25/zadania | Measure-Object`
