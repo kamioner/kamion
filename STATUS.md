@@ -8459,3 +8459,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/CandleGate.cs
 
 B-4807 Dodano 10 przypadków NUnit EditMode. Unity UNVERIFIED.
 Następny krok: dotnet new console --no-restore -o artifacts/codex-g72-b4807-s25/proba
+
+B-4807 Offline 10/10, 45 asercji, GIS 77/77. Unity UNVERIFIED do XML fali.
+Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g72-b4807-s25/WYNIKI.md
