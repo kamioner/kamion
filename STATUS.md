@@ -8418,3 +8418,5 @@ Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs
 
 B-4001 · GIS 77/77. Unity UNVERIFIED do zbiorczego odbioru D107, w XML sprawdzić 14 przypadków Game.Tests.B4001Tests.
 Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g64-b4001-s25\WYNIKI.md'
+Karta 497. Rejestr i indeksy obecne, brak cache prep5 pod ścieżką z cache-path.txt (CheckOnly exit 1). Odtworzenie prywatne z archiwum W i przypiętych danych WFS.
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-104-148 -CacheRoot stage -CheckOnly
