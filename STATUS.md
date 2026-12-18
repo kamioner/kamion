@@ -8503,3 +8503,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/RinkRent.cs # przygotowani
 
 B-5014 · 11 przypadków NUnit, kopie w proba.
 Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g74-b5014-s25\proba
+
+B-5014 · 6644a500d0 offline 11/11, 84 asercje, GIS 77/77, Unity UNVERIFIED do XML fali 74.
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g74-b5014-s25\WYNIKI.md
