@@ -8405,3 +8405,5 @@ QA 4 punkty, oś DK58 E-W, orto pokazuje pominięte dojazdy.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-121-s25
 Check-route OK E-W i W-E, po 2 węzły.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-121-s25
+Świat i eksport OK, 1095 punktów. Kopia Nav przeniesiona do dowodów.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-067-121
