@@ -8424,3 +8424,6 @@ Następny krok · Get-Content game/Assets/_Project/Gameplay/StageFreightBay.cs
 
 B-4306 · 10 przypadków NUnit EditMode, oba GUID wygenerowane.
 Następny krok · Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/StageFreightBay.cs 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g67-b4306-s25/proba'
+
+B-4306 · .NET 78/78 asercji, 69984 porównań, GIS 77/77. Unity UNVERIFIED, odbiór D107 w XML.
+Następny krok lidera · Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B4306Tests'
