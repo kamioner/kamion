@@ -8447,3 +8447,6 @@ Następny krok: Get-Content artifacts/codex-g70-b4601-s25/WYNIKI.md
 
 B-4708 · Stan początkowy 6c09cfea, brak modelu i testów. D107, SDK 10.0.404.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
+
+B-4708 · Model z walidacją całej trasy i sumą checked od meldunku, 1 nowy GUID.
+Następny krok: Get-Content game/Assets/_Project/Gameplay/KayakRiverEta.cs.meta
