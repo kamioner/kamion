@@ -8471,3 +8471,4 @@ Dalej: dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g73-b4
 
 B-4901 Offline 10/10, 71 asercji, GIS 77/77. Raport artifacts/codex-g73-b4901-s25/WYNIKI.md. Unity UNVERIFIED.
 Lider po odbiorze fali 73: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B4901Tests'
+ADR 0482 wznowienie 18.12. Prywatne wejścia 12/12 SHA, odłączono junctions. Dalej w stagingu: wgpy.cmd tools/worldgen/ingest.py --region podlaskie-102-078
