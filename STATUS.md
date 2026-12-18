@@ -8520,3 +8520,5 @@ B-5305 | Model LoomWarp, kontrola CargoFit i osobne resztki. Przed zmianą brak 
 Następnie: dotnet build artifacts/codex-g77-b5305-s25/proba
 B-5305 | 8 przypadków NUnit, 41 asercji offline PASS. Unity UNVERIFIED.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-5305 | 77 testów GIS PASS, 2 unikalne GUID, raport artifacts/codex-g77-b5305-s25/WYNIKI.md. Lider sprawdza 8 przypadków w XML fali.
+Następnie: git diff --stat 3108ea6e2b HEAD
