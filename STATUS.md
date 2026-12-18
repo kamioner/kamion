@@ -8514,3 +8514,7 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-09
 ## tile-podlaskie-099-144-s25 — check
 check exit 0, log artifacts/tile-podlaskie-099-144-s25/check.log. Tylko QA geometrii.
 Dalej: git status --short
+
+## tile-podlaskie-099-144-s25 — world
+world exit 0, log artifacts/tile-podlaskie-099-144-s25/world.log. Tylko QA geometrii.
+Dalej: git status --short
