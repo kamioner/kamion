@@ -8423,4 +8423,7 @@ B-4303 · Przed zmianą 77/77 GIS, brak modelu i testów B4303. D107 offline.
 Następny krok po dodaniu modelu · git diff --check
 
 B-4303 · Model z trzema orientacjami, luzem na każdej osi i walidacją po CargoFit.
-Następny krok · Copy-Item game/Assets/_Project/Gameplay/{CargoFit,StageFreightDoors}.cs artifacts/codex-g67-b4303-s25/proba/ (bash)
+Następny krok · Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/StageFreightDoors.cs artifacts/codex-g67-b4303-s25/proba/
+
+B-4303 · 25 przypadków NUnit. Kopie źródeł w proba.
+Następny krok po dodaniu próby · dotnet run --project artifacts/codex-g67-b4303-s25/proba
