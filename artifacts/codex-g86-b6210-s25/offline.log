@@ -1,0 +1,12 @@
+PASS ChargeCapsThenDrainEndsExactlyAtReserve
+PASS StopsAfterFirstUnsafeMinuteEvenWithRechargeAhead
+PASS CrossingOnLastMinuteBelongsToDrainingSegment
+PASS LowAtDepartureHasNoElapsedMinute
+PASS ExtremeRatesAndMinutesDoNotWrap
+PASS RejectsInvalidEnergyBounds
+PASS RejectsBadIdsAndIntervalsBeforeSimulation
+PASS MissingDeclaration
+PASS PalletsOnly
+PASS CoolingOnly
+Offline cases=10, checks=57
+Reference checks=39600, total=39657
