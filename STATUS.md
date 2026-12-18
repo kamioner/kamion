@@ -8540,3 +8540,6 @@ Następnie: git diff --check && dotnet --version (próba D107 po dodaniu testów
 
 B-6012: 5 przypadków NUnit EditMode, 33 asercje. Unity UNVERIFIED.
 Następnie: dotnet new console -o artifacts/codex-g84-b6012-s25/proba --no-restore
+
+B-6012: offline 33/33, GIS 77/77. Raport artifacts/codex-g84-b6012-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
