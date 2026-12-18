@@ -8555,3 +8555,6 @@ Dalej: dotnet run --project artifacts/codex-g82-b5801-s25/proba
 
 B-5801 · SDK 14/14, 45 asercji, GIS 77/77. Raport artifacts/codex-g82-b5801-s25/WYNIKI.md. Unity UNVERIFIED.
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5801Tests'
+
+B-5914 · Model z dziennikiem wydań, zwrotów i odmów oraz sumami odbiorców. Dane błędne zgłaszają wyjątek.
+Dalej: New-Item -ItemType Directory -Force artifacts/codex-g83-b5914-s25/proba
