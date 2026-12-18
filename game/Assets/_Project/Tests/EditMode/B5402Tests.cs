@@ -22,7 +22,7 @@ namespace Game.Tests.EditMode
         {
             var cases = new[]
             {
-                new Case("A", Pipe, Outer, Pads),
+                new Case("A", Pipe, Inner, Pads),
                 new Case("B", Pipe, new Dimensions(1050, 200, 100), default),
                 Box("C")
             };

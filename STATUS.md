@@ -8521,3 +8521,5 @@ Model po bramce CargoFit, 3 osie, objętość checked, remis ordinal. W bazie br
 Następnie: Get-Content game/Assets/_Project/Gameplay/PipeCaseChoice.cs
 B-5402: NUnit Game.Tests.EditMode.B5402Tests, 10 przypadków. Unity UNVERIFIED.
 Następnie: dotnet run --project artifacts/codex-g78-b5402-s25/proba
+B-5402: mniejsza skrzynia A odpada po wkładkach. Próba .NET PASS 33/33, 10/10 przypadków.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
