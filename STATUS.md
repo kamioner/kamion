@@ -8503,3 +8503,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 
 ## tile-podlaskie-104-148-s25 — Odtworzono region offline w 62,98 s bez różnic Git
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-148-s25
+
+## tile-podlaskie-104-148-s25 — Sprawdzono cztery kierunki QA
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-104-148 --context --refresh-restrictions
