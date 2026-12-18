@@ -8464,3 +8464,4 @@ B-4712: offline 9/9, 27 asercji, GIS 77/77. artifacts/codex-g71-b4712-s25/WYNIKI
 Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern "Game.Tests.EditMode.B4712Tests"
 
 441 ADR 0827 (18.12) HEAD 7a1553630c. CheckOnly 1, brak prep5, SHA 4/17. Bez odpinania derived. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+441 testy GIS 77/77, 75,81 s. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-069-116-s25\audit.py
