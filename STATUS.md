@@ -8436,3 +8436,4 @@ tile-podlaskie-067-114-s25 — 77 passed (395,30 s), brak katalogu prep5. Po prz
 ADR 0823 — wznowienie po scaleniu 7863056014, karta 437 potwierdzona. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-067-114 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
 ADR 0823 — WFS 6/6, prywatny cache z manifestów 10/10 SHA, staging 0, odłączono derived. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-067-114 --offline-index
 ADR 0823 — region offline 22 węzły, 16 krawędzi, 0 budynków. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-114-s25
+ADR 0823 — check-route S61 S-E kod 0. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-114-s25
