@@ -8424,3 +8424,6 @@ Następny krok · git status --short -- game/Assets/_Project/Tests/EditMode/B411
 
 B-4113 · NUnit Game.Tests.EditMode.B4113Tests, 21 przypadków.
 Następny krok · dotnet new console -o artifacts/codex-g65-b4113-s25/proba --no-restore
+
+B-4113 · SHA kodu 698e53e38f, 64/64 asercje offline, GIS 77/77. Unity UNVERIFIED, lider sprawdza 21 przypadków Game.Tests.EditMode.B4113Tests w XML D107.
+Następny krok · Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g65-b4113-s25/WYNIKI.md' -Encoding utf8
