@@ -8511,3 +8511,5 @@ B-5115 · Przed zmianą 0 plików funkcji. Dodano FencingReturns z kontrolą Car
 Dalej: dotnet new console -o artifacts/codex-g75-b5115-s25/check --no-restore
 B-5115 · Przygotowano 12 przypadków NUnit EditMode do D107, bez uruchamiania.
 Dalej: dotnet run --project artifacts/codex-g75-b5115-s25/check -c Release
+B-5115 · .NET 14/14, budżety 77/77, dwa unikalne GUID. Unity UNVERIFIED. Raport artifacts/codex-g75-b5115-s25/WYNIKI.md.
+Dalej (lider po zajęciu slotu D107): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
