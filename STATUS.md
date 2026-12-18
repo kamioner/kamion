@@ -8470,3 +8470,4 @@ ADR 0803 — scalono main, CheckOnly 1. Dalej: cmd /c C:\Users\matma\Documents\C
 ADR 0803 — 12 SHA OK, prywatny staging i DetachDerived OK. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-068-100 --offline-index
 ADR 0803 — offline-index 22 węzły, 16 krawędzi, 40 budynków, bez luk NMT/orto. Dalej: Get-Content Data/Regions/podlaskie-068-100/roads.graph.json
 ADR 0803 — 7 kamer i punktów, obie trasy po 6 węzłów OK. Dalej po Acquire heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-068-100 --context --refresh-restrictions
+ADR 0803 — world + export OK, 1030 punktów. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-068-100
