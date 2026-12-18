@@ -8366,3 +8366,5 @@ tile-podlaskie-088-150-s25 — Wybór S61 S–N po kontroli czterech kierunków.
 tile-podlaskie-088-150-s25 — Świat S61, dwie flagi lane_blind_end. Dalej `wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-088-150`
 
 tile-podlaskie-088-150-s25 — ADR 0889 i końcowy audyt GIS. Dalej `Get-FileHash F:\kamion-archiwum\produkty-podlasie\podlaskie-088-150\manifest.json`
+
+tile-podlaskie-088-150-s25 — Archiwum 373 pliki SHA OK, junction i porządki. Dalej `Get-FileHash F:\kamion-archiwum\produkty-podlasie\podlaskie-088-150\manifest.json`
