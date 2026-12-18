@@ -8518,3 +8518,7 @@ Dalej: git status --short
 ## tile-podlaskie-099-144-s25 — world
 world exit 0, log artifacts/tile-podlaskie-099-144-s25/world.log. Tylko QA geometrii.
 Dalej: git status --short
+
+## tile-podlaskie-099-144-s25 — export
+export exit 0, log artifacts/tile-podlaskie-099-144-s25/export.log. Tylko QA geometrii.
+Dalej: git status --short
