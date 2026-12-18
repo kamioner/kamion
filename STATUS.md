@@ -8360,3 +8360,6 @@ Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' t
 
 tile-podlaskie-090-153-s25 — region offline, 150 węzłów, 147 krawędzi, 181 budynków
 Dalej — Get-Content Data/Regions/podlaskie-090-153/region.yaml
+
+tile-podlaskie-090-153-s25 — DW655 S–N i punkty QA na szwach
+Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-090-153-s25
