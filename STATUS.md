@@ -8454,3 +8454,6 @@ ADR i artifacts/tile-podlaskie-060-110-s25/WYNIKI.md. Prywatne JSON-y generated 
 
 ### 0720 WIP 9
 Wznowienie i integracja main do gałęzi zadania. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-060-110,podlaskie-061-110,podlaskie-060-111
+
+### 0720 WIP 10
+Szwy E/N sprawdzone, 0 FAIL, przejście E 0,25 m. Prywatne raporty JSON jak na karcie 333. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -rs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
