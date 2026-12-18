@@ -8480,3 +8480,5 @@ tile-podlaskie-079-085-s25 — ponowny CheckOnly exit 1, brak cache prep5, cover
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 tile-podlaskie-079-085-s25 — SHA 4/12 OK, 8 rastrów brak. GIS 77/77 w 104,92 s.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-079-085-s25/access.py
+tile-podlaskie-079-085-s25 — DK66 i 5 włączeń w składowej dwukierunkowej, 860,052 m poza nią. Raport w artifacts/tile-podlaskie-079-085-s25/WYNIKI.md.
+Po przywróceniu prep5: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-079-085 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
