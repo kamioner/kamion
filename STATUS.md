@@ -8465,3 +8465,6 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 
 449 ADR 0835. coverage OK, prep5 CheckOnly exit 1 (brak cache). Odtwarzam lokalne wejścia wg SHA.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-063-102 -CacheRoot C:\kamion-wt\tile-podlaskie-063-102-s25/artifacts/tile-podlaskie-063-102-s25/cache -CheckOnly
+
+449 15/15 SHA OK, prywatny staging exit 0
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-063-102 --offline-index
