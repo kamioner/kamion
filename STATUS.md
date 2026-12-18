@@ -8421,6 +8421,8 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 ## B-4403
 Model podziału w mm² z nawrotami, limit 8 pokoi i 6 partii (WORKING_VALUE).
-Dalej: `Copy-Item game/Assets/_Project/Gameplay/{CargoFit,CeramicRooms}.cs artifacts/codex-g68-b4403-s25/proba` (bash: cp).
+Dalej: `Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/CeramicRooms.cs artifacts/codex-g68-b4403-s25/proba`
 Dodano 7 przypadków NUnit i skopiowano źródła modelu do próby.
 Dalej: `dotnet run --project artifacts/codex-g68-b4403-s25/proba`.
+Offline PASS 7 przypadków / 59 asercji, budżety PASS 77. Dowody i WYNIKI.md skopiowane. Unity UNVERIFIED.
+Lider po odbiorze fali: `Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B4403Tests'`.
