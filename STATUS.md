@@ -8520,3 +8520,5 @@ B-5304 · Model LoomYarn z bramką CargoFit i niedoborem jednej partii. Brak BAC
 Dalej po dodaniu testów: dotnet build artifacts/codex-g77-b5304-s25/proba
 B-5304 · 9 przypadków NUnit EditMode. Unity UNVERIFIED do D107.
 Dalej: dotnet build artifacts/codex-g77-b5304-s25/proba
+B-5304 · SHA kodu 7e9fd0b29c, offline 118180 asercji PASS, budżety 77/77, raport artifacts/codex-g77-b5304-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej dla lidera po zajęciu slotu heavy w D107: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
