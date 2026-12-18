@@ -1,0 +1,66 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM 261108 DK62. QA framing WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "dk62_west",
+      "pos_en": [
+        -1024,
+        686.698
+      ],
+      "heading_deg": 108,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "west"
+    },
+    {
+      "id": "dk62_loop",
+      "pos_en": [
+        292.572,
+        284.532
+      ],
+      "heading_deg": 107,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "loop"
+    },
+    {
+      "id": "dk62_access",
+      "pos_en": [
+        618.893,
+        185.026
+      ],
+      "heading_deg": 107,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "access"
+    },
+    {
+      "id": "dk62_town",
+      "pos_en": [
+        930.189,
+        89.951
+      ],
+      "heading_deg": 107,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "town"
+    },
+    {
+      "id": "dk62_east",
+      "pos_en": [
+        1024,
+        61.273
+      ],
+      "heading_deg": 287,
+      "eye_m": 2.5,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "east"
+    }
+  ]
+}
