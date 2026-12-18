@@ -8441,3 +8441,6 @@ Następnie: uv run --no-project python artifacts/codex-podlasie-produkty23-s25/b
 
 29 worktree i gałęzi usunięto po SHA i próbie rmwt. 104-148 ma inny raport, 104-151 zmienił HEAD.
 Następnie: uv run --no-project python artifacts/codex-podlasie-produkty23-s25/batch.py second.csv
+
+Odebrano drugą listę, 25/25, razem 54. Zachowano obie wersje raportu 104-148.
+Następnie: Get-Content artifacts/codex-podlasie-produkty23-s25/cache.txt
