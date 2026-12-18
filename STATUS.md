@@ -8561,3 +8561,6 @@ Dalej pwsh scripts/stage-podlasie.ps1 -Region podlaskie-069-118 -CacheRoot F:\ka
 
 tile-podlaskie-069-118-r2-s25 Staging prywatny D, 15/15 SHA, exit 0. NMT 2025.
 Dalej & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-069-118 --offline-index
+
+tile-podlaskie-069-118-r2-s25 build_region exit 0, graf 101/103, 149 budynków, Z 153.23 m.
+Dalej Get-Content Data/Regions/podlaskie-069-118/roads.graph.json
