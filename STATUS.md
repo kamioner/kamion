@@ -8549,3 +8549,6 @@ Dalej dla lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern
 
 B-5808 · Model wjazdu, 4 wyniki dla zgodnego ładunku. W bazie brak modelu i testów.
 Dalej: Get-Content game/Assets/_Project/Gameplay/SeedlingGateFit.cs
+
+B-5808 · 6 przypadków NUnit przygotowanych do odbioru D107.
+Dalej: dotnet run --project "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g82-b5808-s25\proba"
