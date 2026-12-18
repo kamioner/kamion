@@ -8391,3 +8391,4 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C
 
 tile-podlaskie-105-153-s25 — ADR 0892, 17 przecięć, DK16 hgv=no w obu kierunkach
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-105-153 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
+tile-podlaskie-074-078-s25 — karta 545, ADR 0931. CheckOnly exit 1, brak cache prep5. OSM SHA256 zgodny. Bez zmian junctionów. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
