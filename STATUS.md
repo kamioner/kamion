@@ -8369,3 +8369,6 @@ Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlask
 
 tile-podlaskie-104-150-s25 korony z orto do walidacji GIS
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-150-s25
+
+tile-podlaskie-104-150-s25 regeneracja z koronami, walidator 9 błędów
+Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-104-150-s25/qa.py
