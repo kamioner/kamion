@@ -8518,3 +8518,6 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 
 B-5401 · Model spisu z kontrolą palet i trzema listami rozbieżności.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/PipeRankManifest.cs,game/Assets/_Project/Gameplay/CargoFit.cs 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g78-b5401-s25\proba'
+
+B-5401 · Dodano 10 przypadków NUnit. Kopie źródeł w proba.
+Dalej: dotnet restore 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g78-b5401-s25\proba/proba.csproj'
