@@ -8418,3 +8418,6 @@ Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs
 
 B-4001 · GIS 77/77. Unity UNVERIFIED do zbiorczego odbioru D107, w XML sprawdzić 14 przypadków Game.Tests.B4001Tests.
 Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g64-b4001-s25\WYNIKI.md'
+
+Podlasie karty6 · 549/549 ID etapów 1–2 ma kartę i źródła, 405 ma junction_checks, 12 blokad prep5.
+Następny krok · Import-Csv artifacts/codex-podlasie-karty6-s25/pokrycie.csv | Group-Object etap,junction_checks
