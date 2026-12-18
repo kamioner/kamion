@@ -8403,3 +8403,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/ApiaryBatchLock.cs (przygotowan
 
 B-4205: Game.Tests.B4205Tests, 9 przypadków NUnit.
 Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g66-b4205-s25/proba
+
+B-4205: kod 6600bd5efa, offline 9/9, 48 asercji, GIS 77/77. Raport artifacts/codex-g66-b4205-s25/WYNIKI.md.
+Unity UNVERIFIED. Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode (XML Game.Tests.B4205Tests).
