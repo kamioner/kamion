@@ -8375,3 +8375,5 @@ Karta 567 ADR 0953. CheckOnly prep5 exit 1, brak cache. OSM SHA zgodne. Prywatne
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-116-077 -CacheRoot artifacts/tile-podlaskie-116-077-s25/cache -CheckOnly
 0953 WFS i staging prywatny 9/9 SHA, NMT 2022
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-116-077 --offline-index
+0953 build_region offline OK
+Dalej: Get-Content Data/Regions/podlaskie-116-077/roads.graph.json
