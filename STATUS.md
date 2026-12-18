@@ -8508,3 +8508,5 @@ B-5001 · Budżety 77/77, GUID unikalne, artifacts/codex-g74-b5001-s25/WYNIKI.md
 Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 B-5108 · Przed zmianami brak modelu i testów, GIS 77/77.
 Dalej: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
+B-5108 · Model FencingCanopy z walidacją i oceną w kolejności trasy.
+Dalej: dotnet build artifacts/codex-g75-b5108-s25/Check.csproj
