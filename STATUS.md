@@ -8532,3 +8532,5 @@ B-5212 | GIS 77/77. Raport i próba w artifacts/codex-g76-b5212-s25. Unity UNVER
 Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 B-5605 | Model parowania po wersji i wysokości. Dwie listy ID ordinal na grupę, bez sumowania mm.
 Następnie: Get-Content game/Assets/_Project/Gameplay/StandStairPairs.cs
+B-5605 | 7 przypadków NUnit EditMode. Sprawdzenie GUID w śledzonych .meta.
+Następnie: New-Item -ItemType Directory -Force artifacts/codex-g80-b5605-s25/proba
