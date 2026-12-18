@@ -8420,3 +8420,4 @@ B-4001 · GIS 77/77. Unity UNVERIFIED do zbiorczego odbioru D107, w XML sprawdzi
 Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g64-b4001-s25\WYNIKI.md'
 
 B-4304 · Model plecakowy i CargoFit. Następnie · Get-Content game/Assets/_Project/Gameplay/StageFreightPriority.cs
+B-4304 · 8 przypadków NUnit. Następnie · dotnet run --project artifacts/codex-g67-b4304-s25/proba
