@@ -8537,5 +8537,7 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 B-5701 | LanePinSets, pełne wydania według kolejności torów, niedobór bez pobrania. Dalej: git diff --check -- game/Assets/_Project/Tests/EditMode/B5701Tests.cs
 B-5701 | 7 przypadków NUnit. Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g81-b5701-s25/proba -c Release
 B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
-B-6306 | Model z osobnym saldem pełnych skrzynek i prefiksem wiązek. 
+B-6306 | Model z osobnym saldem pełnych skrzynek i prefiksem wiązek.
 Dalej: git diff --check -- game/Assets/_Project/Tests/EditMode/B6306Tests.cs
+B-6306 | 6 przypadków NUnit EditMode.
+Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g87-b6306-s25\proba -c Release
