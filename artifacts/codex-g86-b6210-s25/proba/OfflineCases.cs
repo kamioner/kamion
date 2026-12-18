@@ -9,7 +9,7 @@ namespace Game.Tests.EditMode
     {
         const CargoFit.Feature Both = CargoFit.Feature.Pallets | CargoFit.Feature.Refrigeration;
 
-        
+
         public void ChargeCapsThenDrainEndsExactlyAtReserve()
         {
             var route = new[] { new Segment("A", 1438, 1441, 15), new Segment("a", 1441, 1445, -20) };
@@ -23,7 +23,7 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(copy, route);
         }
 
-        
+
         public void StopsAfterFirstUnsafeMinuteEvenWithRechargeAhead()
         {
             var result = Evaluate(Both, 100, 60, 20, new[] {
@@ -34,7 +34,7 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(10, result.RemainingWh);
         }
 
-        
+
         public void CrossingOnLastMinuteBelongsToDrainingSegment()
         {
             var result = Evaluate(Both, 50, 37, 20, new[] {
@@ -44,7 +44,7 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(19, result.RemainingWh);
         }
 
-        
+
         public void LowAtDepartureHasNoElapsedMinute()
         {
             var result = Evaluate(Both, 50, 19, 20, new[] { new Segment("plug", 1, 2, 20) });
@@ -53,7 +53,7 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(19, result.RemainingWh);
         }
 
-        
+
         public void ExtremeRatesAndMinutesDoNotWrap()
         {
             const int max = int.MaxValue;
@@ -66,7 +66,7 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(0, exact.RemainingWh);
         }
 
-        
+
         public void RejectsInvalidEnergyBounds()
         {
             var route = new[] { new Segment("a", 0, 1, 0) };
@@ -77,7 +77,7 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(Outcome.InvalidData, Evaluate(Both, 10, 1, 11, route).Status);
         }
 
-        
+
         public void RejectsBadIdsAndIntervalsBeforeSimulation()
         {
             void Invalid(params Segment[] route)
@@ -114,4 +114,3 @@ namespace Game.Tests.EditMode
          public void CoolingOnly() => Skipped(CargoFit.Feature.Refrigeration, CargoFit.Verdict.Incompatible);
     }
 }
-

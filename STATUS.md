@@ -8549,3 +8549,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 B-6210 | GIS 77/77 PASS, raport artifacts/codex-g86-b6210-s25/WYNIKI.md. Unity UNVERIFIED do zbiorczego XML D107.
 Następny krok lidera po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-6210 | Usunięto końcowe spacje kopii offline, ponowiono próbę.
+Następny krok: git diff --check e578c46a HEAD
