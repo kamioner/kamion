@@ -8542,3 +8542,5 @@ B-6209 — sprawdzono D102–107, S81 i CargoFit. W bazie brak modelu i testów.
 Następnie: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
 B-6209 — model liczy minimum i brakujące minuty osobno. Incompatible blokuje kurs przed walidacją.
 Następnie: New-Item -ItemType Directory -Force artifacts/codex-g86-b6209-s25/proba
+B-6209 — 6 przypadków NUnit, dwa nowe GUID bez trafień w śledzonych meta.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/GelatoExposure.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g86-b6209-s25/proba
