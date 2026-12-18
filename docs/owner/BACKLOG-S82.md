@@ -65,4 +65,3 @@ Na wskazaną minutę odtwórz otwarte wypożyczenia z wydania, terminu i opcjona
 ## B-6315 · Bilans obiegu o północy · FoldCrateMidnight
 
 Z początkowych stanów lokalizacji i transferów między nimi w dobie symulacji wyprowadź stany zamknięcia według typu. Kontroluj ujemny stan po każdym ruchu i zachowanie sumy. W tej samej minucie stosuj kolejność dziennika. Sprawdź ruch tuż przed północą i dokładnie na granicy następnej doby.
-
