@@ -8422,3 +8422,5 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 ## B-4409 codex-g68-b4409-s25
 Sprawdzono D102–107 i CargoFit. Brak BACKLOG-S63, modelu i klasy testowej na 16b6ca76.
 Dalej: git diff --check
+B-4409 · Model rozdziela pięć grup, zachowuje kolejność skanów i sortuje braki ordinal.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/CeramicScan.cs artifacts/codex-g68-b4409-s25/proba
