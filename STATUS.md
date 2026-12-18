@@ -8445,3 +8445,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 podlaskie-062-100 QA 75 passed, 2 skipped. W 6 dróg 0 FAIL. Start po przesunięciu na pas 0,758 m poza polem. Przeniesiono na n5952406392.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-062-100-s25
+
+podlaskie-062-100 przebudowa 996,95 s. 1130 pkt, 0 kolizji, 0 braków nawierzchni. 75 passed, 2 skipped. Sprawdzić alarm w pasie 30 m.
+Następnie: Get-Content Data/Regions/podlaskie-062-100/generated/road_consistency_qa.json

@@ -87,7 +87,7 @@
   "schema": "truck-sim-pl/far-field-qa/1",
   "streaming_building_policy": {
     "check_source_and_compressed_footprint": true,
-    "excluded_buildings": 1992,
+    "excluded_buildings": 2004,
     "inputs_sha256": {
       "Data/Regions/bialystok-antoniuk/route_start.json": "c4ade3f72bbde99423df651521d07389801dcc34c04d643107e6fb19a5af5041",
       "Data/Regions/bialystok-bacieczki-dobrzyniewo/route_start.json": "1cab329d003fb301b8fdffcf98928a336907f71fb6bdd3cfcd0dea318fc420a6",
@@ -209,6 +209,7 @@
       "Data/Regions/podlaskie-061-110/route_start.json": "54b264e172f996080a4909e3240504385fe745ce8249a7ab4245233dc53de864",
       "Data/Regions/podlaskie-062-094/route_start.json": "d9daae0c841bfe1510ec1a627fc5530a104c1e111d4f7b1d30f8768ceab55638",
       "Data/Regions/podlaskie-062-098/route_start.json": "f39864554daa5c20b7838ca35856533b5ef44d5c4230636c17d9078f16b7deb1",
+      "Data/Regions/podlaskie-062-100/route_start.json": "203bfb7b8f55a3febc3ddfb26efe6df9735675d8d19f5f296d9698e9b83285a5",
       "Data/Regions/podlaskie-062-107/route_start.json": "ba13e496e4179697381b296a797358a792bf5a53897477607136934c33dd8613",
       "Data/Regions/podlaskie-062-108/route_start.json": "32caffc95febf8323e0a23def7ec7f301117f2bd2c5c663a4d8ba0ab20ccc08c",
       "Data/Regions/podlaskie-063-096/route_start.json": "c4600b75c12aa9e61503e1e7049b40329003ca1bcac034ae8c6f8c1b9f074802",
@@ -643,7 +644,7 @@
       "tools/worldgen/regions.py": "cd81efd23e8aaa1ca86c9d04c9e1b651280e8afc327b4959e99b287d10861d38"
     },
     "reserve_all_registered_tiles": true,
-    "retained_buildings": 272,
+    "retained_buildings": 260,
     "route_clearance_m": 400.0,
     "schema": "far-field-building-ownership/1",
     "source_buildings": 2264,
@@ -651,7 +652,7 @@
   },
   "tiers": {
     "High": {
-      "bytes": 2812220,
+      "bytes": 2792412,
       "file": "Data/raw/derived/podlaskie-062-100/world/far_field.glb",
       "power_lod": {
         "pylons": 29,
@@ -661,12 +662,12 @@
       "sectors": {
         "far_east": {
           "by_material": {
-            "far_field_buildings": 3013,
+            "far_field_buildings": 2824,
             "forest_edge_mixed_far_atlas": 3648
           },
           "submeshes": 2,
-          "triangles": 6661,
-          "vertices": 11809
+          "triangles": 6472,
+          "vertices": 11420
         },
         "far_north": {
           "by_material": {
@@ -696,7 +697,7 @@
           "vertices": 14363
         }
       },
-      "sha256": "b8b0a186849ae46ce5c5df586d33ce441915a741cfa0a7c6fa9d09b1fe35114c",
+      "sha256": "aab32d00d87295eba70e1bd8828d45d18457f01daf3016b324bb22326242674b",
       "skyline": {
         "landmark_stack_proxies": [],
         "min_building_h_m": 24.0,
@@ -705,11 +706,11 @@
         "submeshes": 1,
         "triangles": 250
       },
-      "total_triangles": 39132,
-      "total_vertices": 60474
+      "total_triangles": 38943,
+      "total_vertices": 60085
     },
     "Low": {
-      "bytes": 330852,
+      "bytes": 323832,
       "file": "Data/raw/derived/podlaskie-062-100/world/far_field.low.glb",
       "power_lod": {
         "pylons": 24,
@@ -719,12 +720,12 @@
       "sectors": {
         "far_east": {
           "by_material": {
-            "far_field_buildings": 771,
+            "far_field_buildings": 681,
             "forest_edge_mixed_far_atlas": 310
           },
           "submeshes": 2,
-          "triangles": 1081,
-          "vertices": 2019
+          "triangles": 991,
+          "vertices": 1839
         },
         "far_north": {
           "by_material": {
@@ -754,7 +755,7 @@
           "vertices": 1804
         }
       },
-      "sha256": "5366f2379f828784b8bba03c1c9528641963200ece58b58f1cbc870db63acfcf",
+      "sha256": "1c28ff2d226e55f20faa187fe720318e3c7701eafcb8cb356560b55d6d56a978",
       "skyline": {
         "landmark_stack_proxies": [],
         "min_building_h_m": 24.0,
@@ -763,8 +764,8 @@
         "submeshes": 1,
         "triangles": 170
       },
-      "total_triangles": 5432,
-      "total_vertices": 8456
+      "total_triangles": 5342,
+      "total_vertices": 8276
     }
   }
 }
