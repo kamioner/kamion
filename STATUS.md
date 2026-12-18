@@ -8571,3 +8571,5 @@ tile-podlaskie-088-136-r2-s25 check-route rc=0. Dalej C:/Users/matma/Documents/C
 tile-podlaskie-088-136-r2-s25 world rc=0. Dalej C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-088-136
 
 tile-podlaskie-088-136-r2-s25 export rc=0. Dalej C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-088-136,podlaskie-089-136
+
+tile-podlaskie-088-136-r2-s25 seam rc=1. Dalej C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
