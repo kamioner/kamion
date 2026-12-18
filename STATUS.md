@@ -8408,3 +8408,4 @@ B-4202 codex-g66-b4202-s25 · .NET 4028/4028, GIS 77/77. Unity UNVERIFIED do zbi
 Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g66-b4202-s25\WYNIKI.md'
 
 B-4015 | Model i kontrola CargoFit gotowe. Dalej: Get-Content game/Assets/_Project/Gameplay/NewsprintMargin.cs
+B-4015 | NUnit gotowy. Dalej: Copy-Item game/Assets/_Project/Gameplay/NewsprintMargin.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g64-b4015-s25/proba
