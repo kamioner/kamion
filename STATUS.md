@@ -8375,3 +8375,6 @@ Po przywróceniu cache — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094
 ## tile-podlaskie-073-080-s25 — kontrola wejść
 Karta 542 obecna. CheckOnly kod 1, brak cache prep5. Derived nadal wspólny, bez zapisu.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
+
+tile-podlaskie-073-080-s25 — 77 testów zaliczonych w 130,41 s. Log tests.log.
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-073-080 -CacheRoot . -CheckOnly
