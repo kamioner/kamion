@@ -8544,3 +8544,5 @@ B-6215 | GelatoMidnight sumuje rozłączne odcinki i dodatnie wpływy, oddziela 
 Dalej: git diff --check -- game/Assets/_Project/Tests/EditMode/B6215Tests.cs
 B-6215 | 6 przypadków NUnit EditMode, m.in. północ, przepełnienia i bramka CargoFit.
 Dalej: dotnet run --project artifacts/codex-g86-b6215-s25/proba -c Release
+B-6215 | .NET 29/29, GIS 77/77, GUID unikalne. Raport artifacts/codex-g86-b6215-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej (lider po zajęciu slotu, sprawdzić XML): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
