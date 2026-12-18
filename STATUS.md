@@ -8395,3 +8395,6 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-105-153 -CacheRoot
 ## Fala 66 – rezerwacja
 Zarezerwowane B-4201–4215, 15 kart S61. D107, bez Unity.
 Następny krok: New-Item docs/owner/BACKLOG-S61.md
+
+S61 opisuje 15 decyzji wraz z przypadkami brzegowymi.
+Następny krok: New-Item -ItemType Directory artifacts/codex-game-triage66-s25/zadania
