@@ -8566,3 +8566,5 @@ B-6503: przeczytano zasady i D102–107, brak BACKLOG-S84 i obu klas w bazie. SD
 Następnie po napisaniu modelu: dotnet build artifacts/codex-g89-b6503-s25/proba
 B-6503: CinemaFrame i meta, ograniczone sumy z grupowaniem sztuk. Kompilacja kopii z CargoFit 0 błędów i ostrzeżeń.
 Następnie po dodaniu testów: dotnet run --project artifacts/codex-g89-b6503-s25/proba
+B-6503: 8 przypadków B6503Tests, 53 asercje offline i 18 750 porównań z enumeracją OK. GUID bez kolizji.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
