@@ -8466,3 +8466,5 @@ B-4915: ParquetSweep, maksymalizacja i zaległości, do dwóch grup stosów na t
 Następnie: dotnet run --project artifacts/codex-g73-b4915-s25/proba
 B-4915: 8 przypadków Game.Tests.EditMode.B4915Tests, w tym long.MaxValue i rozłączne wizyty.
 Następnie: pwsh -File artifacts/codex-g73-b4915-s25/check.ps1
+B-4915: SDK 0 błędów i ostrzeżeń, offline 8/8 (63 asercje), GIS 77/77. Raport artifacts/codex-g73-b4915-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B4915Tests'
