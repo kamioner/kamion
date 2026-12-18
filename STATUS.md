@@ -8385,3 +8385,5 @@ podlaskie-114-079 • W–E i E–W po 4 węzły, 10 kamer QA
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-114-079-s25
 podlaskie-114-079 • Świat i eksport 2088 m, 1045 próbek
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/edge_closures_check.py podlaskie-114-079
+podlaskie-114-079 • ADR 0950, szew E 2/2, kolizje 0, próbka poza W 1, DW685 przez 115-078
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-114-079 --out 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-114-079-s25/route_obstacles.json'
