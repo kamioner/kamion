@@ -8449,3 +8449,5 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-10
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-108-065-s25
 0832 — S do W OK, world exit 1 przy far_field PRG poza polem, KRTG w dowodach
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' scripts/export-route.py --region podlaskie-108-065
+0832 — eksport W–S 1008 punktów i 2014 m
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-108-065 --out artifacts/tile-podlaskie-108-065-s25/obstacles.json
