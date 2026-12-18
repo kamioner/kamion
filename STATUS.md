@@ -8453,3 +8453,6 @@ Następny krok: dotnet test C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 
 B-4613 offline 14/14 przypadków, 58 asercji, budżety 77/77. Unity UNVERIFIED do XML fali D107.
 Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g70-b4613-s25/WYNIKI.md
+
+B-4812 · Model CandleRefill, bramka palet i ranking strat na ciągłej osi minut.
+Dalej: dotnet new console -o artifacts/codex-g72-b4812-s25/proba --no-restore
