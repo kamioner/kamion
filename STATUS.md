@@ -8485,3 +8485,5 @@ tile-podlaskie-090-150-s25 — 2/2 osi N zgodne z kartą 86, obie trasy geometry
 
 tile-podlaskie-124-100-s25 • 18.12 ponowny CheckOnly odrzucony. Karta 218 w blocked161-260.csv, derived wspólny, brak generated.
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+tile-podlaskie-124-100-s25 • cztery zestawy pytest, exit 0. 77 passed in 99.87s (0:01:39)
+Dalej: Select-String '826123' C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-123-100-s25/edge.log
