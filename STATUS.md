@@ -8440,3 +8440,6 @@ Dalej: Import-Csv artifacts/tile-podlaskie-062-093-s25/seams.csv
 
 tile-podlaskie-062-093-s25 — trasa W → N OK, 9 węzłów. Dodano 5 kadrów QA.
 Dalej po zajęciu heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\kamion-wt\tile-podlaskie-062-093-s25\artifacts\tile-podlaskie-062-093-s25\cache/tools/worldgen/roads/build_world.py --region podlaskie-062-093 --context --refresh-restrictions
+
+tile-podlaskie-062-093-s25 — build_world 0, 6 zgłoszeń poza trasą, produkty prywatne. Slot zwolniony.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\kamion-wt\tile-podlaskie-062-093-s25\artifacts\tile-podlaskie-062-093-s25\cache/scripts/export-route.py --region podlaskie-062-093
