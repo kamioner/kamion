@@ -8533,3 +8533,6 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 
 B-5313 | Sprawdzono D102–107, S72 i CargoFit. Brak modelu i testów na 955a93a1.
 Dalej: git status --short -- game/Assets/_Project/Gameplay/LoomPickup.cs
+
+B-5313 | Model, walidacja definicji, historia ruchów i pierwsze naruszenie. Masa sumowana w long.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/LoomPickup.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g77-b5313-s25/proba
