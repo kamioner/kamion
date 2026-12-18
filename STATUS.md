@@ -8352,3 +8352,7 @@ Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\ar
 ## tile-podlaskie-088-149-s25 • 2026-12-18T00:38:51
 Rejestr potwierdzony, brak cache prep5
 Następnie pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-149 -CacheRoot artifacts/tile-podlaskie-088-149-s25/cache -CheckOnly
+
+## tile-podlaskie-088-149-s25 • 2026-12-18T01:07:40
+Prywatny staging 15/15 SHA zgodne
+Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-088-149 --offline-index
