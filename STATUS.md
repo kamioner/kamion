@@ -8508,6 +8508,8 @@ B-5001 · Budżety 77/77, GUID unikalne, artifacts/codex-g74-b5001-s25/WYNIKI.md
 Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-5114 · FencingRescue.Select, kompletność jednego magazynu, termin, dystans i ID. Przed zmianą brak modelu i testów.
-Dalej: Copy-Item game/Assets/_Project/Gameplay/{CargoFit,FencingRescue}.cs artifacts/codex-g75-b5114-s25/check/
+Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/FencingRescue.cs artifacts/codex-g75-b5114-s25/check/
 B-5114 · B5114Tests, 11 przypadków NUnit do odbioru D107. Kopie modelu i CargoFit przygotowane.
 Dalej: dotnet build artifacts/codex-g75-b5114-s25/check
+B-5114 · .NET 16/16, GIS 77/77, oba GUID unikalne. Raport artifacts/codex-g75-b5114-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej (lider po integracji fali i zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
