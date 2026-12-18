@@ -8440,3 +8440,4 @@ Testy budżetowe 77/77, 143,07 s. Dalej cmd /c C:\Users\matma\Documents\Claude\k
 OSM 195,741 m E–N. N zgodny z 104-075 do 1 mm. E bez grafu 105-074. Następnie pwsh scripts/stage-podlasie.ps1 -Region podlaskie-104-074 -CacheRoot $cache -CheckOnly po przywróceniu prep5.
 Raport lokalny artifacts/tile-podlaskie-104-074-s25/WYNIKI.md. Po udostępnieniu cache ponowić pwsh scripts/stage-podlasie.ps1 -Region podlaskie-104-074 -CacheRoot $cache -CheckOnly
 0680 wznowienie. Scalono 683e903e16, zachowano oba dzienniki. Dalej pwsh scripts/stage-podlasie.ps1 -Region podlaskie-104-074 -CacheRoot $cache -CheckOnly
+0680 CheckOnly exit 1. Brak prep5 wg cache-path.txt, bez zapisów do junctionów. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
