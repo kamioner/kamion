@@ -8492,3 +8492,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 449 budżety 75 OK 2 pominięte 110,14 s
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py -rs
+
+449 ADR 0835 GIS, wyjątki na obu jezdniach, oczekuje Win64
+Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy
