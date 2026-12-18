@@ -8381,3 +8381,5 @@ tile-podlaskie-115-080-s25 — WFS i SHA 13/13, prywatny staging z odtworzonego 
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-115-080
 tile-podlaskie-115-080-s25 — ingest exit 1 odsyła do zaakceptowanego indeksu, build_region offline exit 0. 75/81, 620 budynków, NMT bez luk.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-115-080-s25/audit.py
+tile-podlaskie-115-080-s25 — 1979,273 m DW685, pięć kadrów orto, kontrola grafu i kamery S–E.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-115-080-s25
