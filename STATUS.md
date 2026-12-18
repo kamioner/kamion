@@ -8430,3 +8430,5 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4505 · Model i bramka CargoFit, dwa przebiegi po pasach.
 Następnie · Get-Content game/Assets/_Project/Gameplay/OrchestraAccess.cs
+B-4505 · 11 przypadków NUnit, w tym 3 werdykty.
+Następnie · dotnet new console -o artifacts/codex-g69-b4505-s25/proba --no-restore
