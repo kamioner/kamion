@@ -8418,3 +8418,7 @@ Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs
 
 B-4001 · GIS 77/77. Unity UNVERIFIED do zbiorczego odbioru D107, w XML sprawdzić 14 przypadków Game.Tests.B4001Tests.
 Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g64-b4001-s25\WYNIKI.md'
+
+## B-4403
+Model podziału w mm² z nawrotami, limit 8 pokoi i 6 partii (WORKING_VALUE).
+Dalej: `Copy-Item game/Assets/_Project/Gameplay/{CargoFit,CeramicRooms}.cs artifacts/codex-g68-b4403-s25/proba` (bash: cp).
