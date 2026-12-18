@@ -8570,3 +8570,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-10
 
 373 r2 — Brak domyślnego kandydata, StopIteration, DK16 hgv=delivery
 Dalej: Get-Content Data/Regions/podlaskie-103-147/roads.graph.json
+
+373 r2 — NS i SN rc=0 po dwa węzły, wyłącznie test topologii
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
