@@ -8422,3 +8422,4 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 ## tile-podlaskie-104-153-s25 ADR 0947
 Karta 561 obecna. CheckOnly prep5 exit 1, brak katalogu cache. Junctiony bez zmian. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 0947: prywatny cache z URL indeksów WFS + PBF, 12 SHA OK, CheckOnly i DetachDerived exit 0 po wejściu przez git rev-parse --show-toplevel. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-104-153 --offline-index
+0947: ingest wskazał zaakceptowany indeks offline (exit 1), build_region exit 0. Graf 4/3, budynki 39, NMT bez luk, różnice zakładów do 0,94 m. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-153-s25
