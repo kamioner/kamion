@@ -8500,3 +8500,5 @@ Fala 74 · 15 zleceń w kolejce, raport i manifest w artifacts/codex-game-triage
 
 B-5003 · Model RinkClamps liczy złącza kierunkowe i końcówki, rozdziela brak złącza, niedobór i błąd danych.
 Następnie sprawdź kontrakt testów poleceniem Get-Content game/Assets/_Project/Gameplay/RinkClamps.cs
+B-5003 · 7 przypadków NUnit w Game.Tests.EditMode.B5003Tests, dane WORKING_VALUE.
+Następnie skopiuj źródła przez Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/RinkClamps.cs,game/Assets/_Project/Tests/EditMode/B5003Tests.cs ../../../artifacts/codex-g74-b5003-s25/proba/
