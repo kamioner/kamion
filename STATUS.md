@@ -8537,3 +8537,6 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 
 B-5713 — model, 1 definicja na typ, leniwe stosy. Brak BACKLOG-S76 w gałęzi.
 Dalej: Get-Content game/Assets/_Project/Gameplay/LaneEmptyNest.cs
+
+B-5713 — 16 przypadków NUnit i kopie do próby SDK.
+Dalej: dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g81-b5713-s25/proba/proba.csproj
