@@ -8468,3 +8468,6 @@ Następnie po dodaniu modelu: git diff --cached --check
 
 B-4914: model wycenia paczki według pozycji, zwraca przyczyny w kolejności zgłoszeń.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/ParquetCredit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g73-b4914-s25/proba/
+
+B-4914: 7 przypadków NUnit EditMode, kopie źródeł w proba.
+Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g73-b4914-s25/proba
