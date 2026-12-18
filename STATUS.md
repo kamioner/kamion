@@ -8540,3 +8540,5 @@ prep6 | 76 plików na F przed wznowieniem transferu, poprawka limitu curl i odcz
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-podlasie-prep6-s25/cache.py fetch
 prep6 | F: 435 ścieżek, 303 pliki SHA OK, 11 224 406 111 B.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-057-111 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-057-111 -CheckOnly
+prep6 | CheckOnly 057-111, 071-083, 104-151 exit 0. Budżety 77/77.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-podlasie-prep6-s25/dispatch.py
