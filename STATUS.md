@@ -8434,3 +8434,5 @@ B-4412 · Dodano 8 przypadków Game.Tests.B4412Tests.
 Następny krok · dotnet run --project artifacts/codex-g68-b4412-s25/proba
 B-4412 · Offline 8/8, 62 asercje, GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107.
 Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g68-b4412-s25/WYNIKI.md
+B-4611 · Model odbioru, trzy listy ordinal, zwroty tylko z odmów. Baza 683e903 bez modelu i testów.
+Następny krok · dotnet new console --no-restore -o artifacts/codex-g70-b4611-s25/proba
