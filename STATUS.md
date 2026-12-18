@@ -8408,3 +8408,5 @@ B-4202 codex-g66-b4202-s25 · .NET 4028/4028, GIS 77/77. Unity UNVERIFIED do zbi
 Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g66-b4202-s25\WYNIKI.md'
 549 / ADR 0935. CheckOnly exit 1, brak cache prep5. OSM i trzy ZIP 2007 zgodne SHA, junctiony bez zmian.
 Następnie: Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-065-098.json
+549 Prywatny staging 15 plików SHA OK
+Następnie: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-065-098 --offline-index
