@@ -8472,3 +8472,4 @@ ADR 0803 — offline-index 22 węzły, 16 krawędzi, 40 budynków, bez luk NMT/o
 ADR 0803 — 7 kamer i punktów, obie trasy po 6 węzłów OK. Dalej po Acquire heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-068-100 --context --refresh-restrictions
 ADR 0803 — world + export OK, 1030 punktów. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-068-100
 ADR 0803 — QA W/E OK, 75 passed 2 skipped po izolacji, 77 passed przed. Dalej po uzgodnieniu importu: Get-Content artifacts/tile-podlaskie-068-100-s25/WYNIKI.md
+ADR 0803 — raport i sumy w C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-068-100-s25. Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-068-100-s25/WYNIKI.md'
