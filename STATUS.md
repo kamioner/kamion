@@ -8564,3 +8564,6 @@ Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-088-151 --offl
 
 0891 r2 · Offline 86 węzłów, 89 krawędzi, 79 budynków, Z 181.17 m
 Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-088-151 --check-route
+
+0891 r2 · DW652 N–E check-route exit 0, 18 węzłów
+Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-088-151 --context --refresh-restrictions
