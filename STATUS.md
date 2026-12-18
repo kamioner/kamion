@@ -8537,3 +8537,4 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 
 B-5710 | Model z walidacją przed oceną trasy. Dalej: Get-Content game/Assets/_Project/Gameplay/LaneDoorRoute.cs
 B-5710 | 9 przypadków NUnit. Dalej: dotnet run --project ../../../artifacts/codex-g81-b5710-s25/proba
+B-5710 | PASS .NET 16426 asercji i GIS 77 testów. Unity UNVERIFIED do XML fali. Dalej: Get-Content ../../../artifacts/codex-g81-b5710-s25/WYNIKI.md
