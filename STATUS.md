@@ -8421,3 +8421,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4402 · Model CeramicShade, stan wolnych kartonów i dobór pary po CargoFit. SDK 10.0.404.
 Następny krok · Get-Content game/Assets/_Project/Gameplay/CeramicShade.cs
+
+B-4402 · 11 przypadków NUnit Game.Tests.B4402Tests, WORKING_VALUE.
+Następny krok · dotnet new console --no-restore -o artifacts/codex-g68-b4402-s25/proba
