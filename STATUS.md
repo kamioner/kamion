@@ -8512,3 +8512,6 @@ Dalej: Copy-Item game/Assets/_Project/Gameplay/ChessRelay.cs,game/Assets/_Projec
 
 B-5209 · Przygotowane 24 przypadki NUnit i kopie w projekcie SDK.
 Dalej: dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g76-b5209-s25/proba -c Release -- NUnit.TestOutputXml=C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g76-b5209-s25/xml
+
+B-5209 · .NET 24/24, 47 asercji, GIS 77/77. Dowody artifacts/codex-g76-b5209-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej (lider D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
