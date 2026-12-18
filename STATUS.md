@@ -8383,3 +8383,6 @@ Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' t
 
 0943 podlaskie-102-151 — build_region offline 57,68 s, pin NMT 2024
 Dalej — Get-Content Data/Regions/podlaskie-102-151/roads.graph.json -First 20
+
+0943 podlaskie-102-151 — Trasa W-E, 6 szwów i 4 skrzyżowania QA
+Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-102-151-s25
