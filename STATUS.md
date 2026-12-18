@@ -8397,3 +8397,6 @@ Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cm
 
 tile-podlaskie-095-160-s25 S61 N do W, check-route OK, 8 kamer, 3 punkty QA
 Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-095-160-s25
+
+tile-podlaskie-095-160-s25 Export S61, build_world exit 1 przy far_field, luka 2223317 m2 poza polem
+Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-095-160
