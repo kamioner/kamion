@@ -8378,3 +8378,4 @@ Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\ar
 tile-podlaskie-085-141-s25 • Karta 488 potwierdzona, brak prep5, odtwarzanie z 487 i 2001. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-085-141 -CacheRoot stage -CheckOnly
 tile-podlaskie-085-141-s25 • Prywatny staging 14 SHA zgodnych, odłączono derived. Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-085-141 --offline-index
 tile-podlaskie-085-141-s25 • Region offline 54 węzły 48 krawędzi 64 budynki. Dalej: Get-Content Data/Regions/podlaskie-085-141/roads.graph.json
+tile-podlaskie-085-141-s25 • QA oraz obie trasy S61 po 4 węzły OK. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-085-141 --context --refresh-restrictions
