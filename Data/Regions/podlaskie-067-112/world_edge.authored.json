@@ -1,0 +1,8 @@
+{
+  "schema": "truck-sim-pl/world-edge-authored/1",
+  "note": "ADR 0818. Rozdzielić zapory dawnej DK61 przy szwie N przed zbiegiem osi. Parametry WORKING_VALUE do QA Win64.",
+  "closures": [
+    {"id":"local-north-east","near_en":[-54.519,1024],"radius_m":3,"setback_m":8},
+    {"id":"local-north-west","near_en":[-65.166,1024],"radius_m":3,"setback_m":8}
+  ]
+}
