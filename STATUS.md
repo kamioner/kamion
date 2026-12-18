@@ -8515,3 +8515,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-08
 
 tile-podlaskie-088-139-s25 — 75 passed 2 skipped, 0 kolizji, 3 próbki do lokalizacji
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-088-139,podlaskie-089-139,podlaskie-088-140
+
+tile-podlaskie-088-139-s25 — Szwy E i N 0 FAIL, trzy próbki poza bbox. Odbiór Win64 oczekuje
+Dalej: pwsh scripts/unity-slot.ps1 -Status -Pool heavy -Owner tile-podlaskie-088-139-s25
