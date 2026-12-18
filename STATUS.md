@@ -8434,3 +8434,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 tile-podlaskie-062-093-s25 — 12/12 SHA. Odtworzono prywatny cache z indeksu WFS i 4 wejść. CheckOnly i DetachDerived 0 przez ścieżkę Git. Junction derived odłączony.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-062-093-s25/cache/tools/worldgen/build_region.py --region podlaskie-062-093 --offline-index
+
+tile-podlaskie-062-093-s25 — build_region offline 0, 80 węzłów, 92 krawędzie, 223 budynki, Z 138,58 m. Rastry w prywatnym artifacts.
+Dalej: Import-Csv artifacts/tile-podlaskie-062-093-s25/seams.csv
