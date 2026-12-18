@@ -8385,3 +8385,5 @@ tile-podlaskie-115-080-s25 — 1979,273 m DW685, pięć kadrów orto, kontrola g
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-115-080-s25
 tile-podlaskie-115-080-s25 — obie trasy po 24 węzły, world i eksport OK. 990 punktów. 8 uwag poza trasą.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-115-080 --out artifacts/tile-podlaskie-115-080-s25/route_obstacles.json
+tile-podlaskie-115-080-s25 — ADR 0948. QA S 0 FAIL, testy 75 OK / 2 skipped, dwa końce pasa poza bbox. Odbiór Win64 oczekuje.
+Następnie: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-115-080-s25/WYNIKI.md'
