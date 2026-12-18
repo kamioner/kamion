@@ -43,3 +43,11 @@ Pomiń 092-135 (tylko raport autora) i 107-070 (teren bez świata i trasy). Dla 
 Sprawdź commit z removed.csv i sumy z manifest.json przez junction kafla. Do odbioru wybierz 29 paczek z glb 130. Pozostałe 10 pomiń przy imporcie, w tym 097-142 bez dopuszczalnej trasy. Odtwórz w izolowanym projekcie Data/raw/derived/<kafel> i Data/Regions/<kafel>/generated. Dla 064-104 i 089-147 oba katalogi leżą pod stage/Data. Na 089-147 wybierz world_manifest.json z generated. Dla 064-104 przed odbiorem rozstrzygnij limit osi DK63 z ADR 0710.
 
 Trasy są w evidence. Na 094-138 użyj route.bytes, na 089-138 final_route.bytes po korekcie (obie kopie mają ten sam SHA-256), na pozostałych wybierz <kafel>_route.bytes. Na 086-144 sprawdź zgłoszenia edge_closures_check z raportu autora. Przed aktywacją wykonaj punkty 4 i 5.
+
+## Odbiór rundy produkty27
+
+W katalogu raportu `artifacts/codex-podlasie-produkty27-s25` wybierz wiersz z `removed.csv`. Pierwsza kolumna to nazwa kafla, trzecia to commit, ostatnia to ścieżka manifestu względem junction kafla. Dla 097-120 wybierz główny `manifest.json` z tym samym commitem. Rewizja zawiera uzupełnienie dowodów. Dla 093-137 użyj aktualnego manifestu rewizji po odzyskaniu 255 plików derived. Wiersz CSV dokumentuje wcześniejszy stan. Porównaj pliki z `evidence/sha18.csv`.
+
+Przed importem zastosuj punkty 1–5. W 102-078 katalog Data znajduje się pod `artifacts/tile-podlaskie-102-078-s25/input`, w 102-079 pod `artifacts/tile-podlaskie-102-079-s25/private`. Wybieraj trasę według pola routes, także dla 088-147 (`evidence/nav18.bytes`) i 094-067 (w derived). Pomiń aktualne rewizje 090-149, 095-162, 097-122, 104-148 i 109-063 bez GLB świata.
+
+Przed kolejnym rmwt porównaj wykaz produktów z raportem autora i spisem plików poza Git. Sprawdź również katalogi bezpośrednio pod artifacts, w tym private, input i stage. Jeśli autor zgłosił wygenerowany świat, zatrzymaj usuwanie do czasu potwierdzenia jego obecności i sum w magazynie.
