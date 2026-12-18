@@ -1,0 +1,78 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108, EPSG:2180. Kadry i zakresy WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "west",
+      "pos_en": [
+        -1024.0,
+        -386.607
+      ],
+      "heading_deg": 34.2,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 51763091"
+    },
+    {
+      "id": "bridge",
+      "pos_en": [
+        -953.642,
+        -282.787
+      ],
+      "heading_deg": 214.3,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 51763104"
+    },
+    {
+      "id": "fork",
+      "pos_en": [
+        -774.491,
+        -19.241
+      ],
+      "heading_deg": 214.9,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 439575949"
+    },
+    {
+      "id": "east",
+      "pos_en": [
+        1024.0,
+        233.232
+      ],
+      "heading_deg": 266.1,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 1491824021"
+    },
+    {
+      "id": "north_in",
+      "pos_en": [
+        -504.871,
+        1024.0
+      ],
+      "heading_deg": 192.6,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 439575952"
+    },
+    {
+      "id": "north_out",
+      "pos_en": [
+        -518.237,
+        943.013
+      ],
+      "heading_deg": 10.3,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "OSM 439591854"
+    }
+  ]
+}

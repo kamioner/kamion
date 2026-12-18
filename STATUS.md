@@ -8482,3 +8482,4 @@ tile-podlaskie-117-079-s25 — 8/8 XY W zgodnych z ways.csv 116-079. ADR 0957, b
 18.12 | ADR 0478 | Prywatny staging 12/12 SHA, WFS prep3, pin 2025. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-093-137
 0478 ingest18.log accepted offline index. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-093-137 --offline-index --output-root artifacts/private
 0478 build_region offline 101,49 s, 301/334, 1283 budynki, rastry artifacts/private. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-093-137-s25
+0478 DK16 kontrola do rozdziału, 6 kamer, szwy W 14/14 N 25/25. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-093-137-s25
