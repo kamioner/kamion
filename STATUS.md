@@ -8410,3 +8410,6 @@ Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' t
 
 0943 podlaskie-102-151 — ADR i przegląd 10 porównań orto–GLB, próbka poza E
 Dalej — git diff --check 4f5e6a3054 HEAD
+
+0943 podlaskie-102-151 — Raport WYNIKI.md i SHA w artifacts, odbiór playera oczekuje
+Dalej — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-102-151-s25/WYNIKI.md'
