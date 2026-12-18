@@ -8550,3 +8550,5 @@ B-6413 · Model EditionProof i walidacja. W bazie f743531c brak obu plików C# k
 Dalej: Get-Content game/Assets/_Project/Gameplay/EditionProof.cs
 B-6413 · Dodano 12 przypadków Game.Tests.EditMode.B6413Tests i metadane.
 Dalej: dotnet run --project artifacts/codex-g88-b6413-s25/proba
+B-6413 · Offline 40/40 asercji, GIS 77/77. Raport artifacts/codex-g88-b6413-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej dla lidera po odbiorze fali: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B6413Tests'
