@@ -8497,3 +8497,5 @@ Dalej po przywróceniu: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-08
 Fala 74 · Zarezerwowano B-5001–5015, propozycja S69. Następnie sprawdź nazwy przed wygenerowaniem kart przez rg -n "Rink|B50[01][0-9]Tests" game/Assets/_Project -g "*.cs"
 Fala 74 · 15 kart i task.md zweryfikowanych, 60 rozłącznych ścieżek. Po wysłaniu sprawdź kolejkę przez Select-String codex-g74- ../../..//artifacts/lead-s25/queue.txt
 Fala 74 · 15 zleceń w kolejce, raport i manifest w artifacts/codex-game-triage74-s25. Lider po integracji sprawdza komplet plików z katalogu głównego repo przez Get-Content artifacts/codex-game-triage74-s25/sciezki.txt | ForEach-Object { git cat-file -e "HEAD:$_" }
+B-5010 · Sprawdzono D102–107, S69 i CargoFit. Brak modelu i testów na wejściu.
+Następny krok po napisaniu modelu: git diff --cached --check
