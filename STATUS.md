@@ -8443,3 +8443,7 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 ### 568 — świat i eksport
 check-route 0, build_world 0, export 0. 614 punktów DW653. Slot zwolniony. Produkt Nav tylko tego ID.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+### 568 — odbiór offline
+75 passed, 2 skipped. Szew N bez różnic osi i Z obu DW. W/E/S i player oczekują. Brak potwierdzonego nawrotu.
+Następnie po integracji zachodu: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-090-150,podlaskie-091-150 --json artifacts/tile-podlaskie-091-150-s25/W.json --md artifacts/tile-podlaskie-091-150-s25/W.md
