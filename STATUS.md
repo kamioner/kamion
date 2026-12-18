@@ -8438,3 +8438,6 @@ Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/arti
 ## codex-podlasie-produkty23-s25 – inwentaryzacja
 31 scalonych z exit=0, 16 istniejących katalogów F. Stan początkowy w start.csv.
 Następnie: uv run --no-project python artifacts/codex-podlasie-produkty23-s25/batch.py
+
+29 worktree i gałęzi usunięto po SHA i próbie rmwt. 104-148 ma inny raport, 104-151 zmienił HEAD.
+Następnie: uv run --no-project python artifacts/codex-podlasie-produkty23-s25/batch.py second.csv
