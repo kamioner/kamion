@@ -8400,3 +8400,6 @@ Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie
 
 tile-podlaskie-095-160-s25 Export S61, build_world exit 1 przy far_field, luka 2223317 m2 poza polem
 Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-095-160
+
+tile-podlaskie-095-160-s25 GIS 75 passed 2 skipped, 0 kolizji, 2 braki nawierzchni, para E do kontroli
+Dalej — Get-Content artifacts/tile-podlaskie-095-160-s25/route_obstacles.json
