@@ -8382,3 +8382,4 @@ Karta 555, ADR 0941. CheckOnly prep5 zwrócił 1 (brak cache). derived nadal wsp
 0941 · 3. Region 132 węzły / 149 krawędzi / 221 budynków, brak luk NMT i orto. Dalej Get-Content Data/Regions/podlaskie-090-148/roads.graph.json
 0941 · 4. Kontrola SN/NS/ZS/SZ OK, kamery i rondo. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-090-148-s25
 0941 · 5. Świat i eksport OK 2562 m. KRTG w dowodach. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-090-148-s25
+0941 · 6. QA 75 passed, 2 skipped. W bez FAIL. Zawracanie zablokowane (22 próbki bez powierzchni). Dalej Get-Content docs/adr/0941-podlaskie-090-148.md
