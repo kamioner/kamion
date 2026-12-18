@@ -8430,3 +8430,7 @@ Dalej — Get-Content game/Assets/_Project/Gameplay/HoneySeal.cs
 ## codex-g65-b4104-s25 · B-4104
 Dodano 7 przypadków NUnit Game.Tests.B4104Tests.
 Dalej — dotnet --version
+
+## codex-g65-b4104-s25 · B-4104
+Offline PASS 38/38, 7 przypadków, 0 błędów i ostrzeżeń, GUID unikalne.
+Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -p no:cacheprovider -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
