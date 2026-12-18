@@ -8501,3 +8501,5 @@ Fala 74 · 15 zleceń w kolejce, raport i manifest w artifacts/codex-game-triage
 ## B-5008 codex-g74-b5008-s25
 Model RinkStops i meta. Stosy od góry, ID ordinal, CargoFit przed walidacją. Baza cd032300 bez modelu i testów.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/RinkStops.cs (przygotowanie NUnit).
+
+B-5008: 6 metod NUnit i meta. Następny krok po przygotowaniu kopii: dotnet run --project artifacts/codex-g74-b5008-s25/proba
