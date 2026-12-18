@@ -8438,3 +8438,6 @@ Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/arti
 ## tile-podlaskie-094-159-s25 • ADR 0909
 Karta 523 zablokowana w blocked261-573.csv, brak 66938 próbek NMT. Staging odmówił, derived nadal współdzielony, bez zapisu.
 Następnie: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+
+podlaskie-094-159 • OSM 31635,112 m, 22 przecięcia, 2 nakazy. Kierunki S61 i DW drożne w modelu OSM. Bez odbioru Z.
+Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
