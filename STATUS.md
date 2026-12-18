@@ -8484,3 +8484,4 @@ ADR 0647 — SHA i rozmiary 9/9 zgodne z 182c8836bd. DK63 S–N 2049,7565 m, max
 Po integracji: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-087 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
 ADR 0647 — scalono main, coverage 261 obecny. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-087 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
 0647 — CheckOnly exit 1, brak cache prep5. Odtworzenie prywatne z indeksów lidera. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-087 -CacheRoot artifacts/tile-podlaskie-071-087-s25/cache -CheckOnly
+0647 — Staging prywatny 9/9. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-071-087 --offline-index
