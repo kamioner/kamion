@@ -8409,3 +8409,5 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-06
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-067-121
 75 passed, 2 skipped. QA bez kolizji, jeden brak nawierzchni. Raport GIS wymaga ścieżki modułów.
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-067-121-s25/obstacles.json
+Korekta kierunku eksportu W-E. Kontrole EW i WE powtórzone, próbka 0 poza W o 0,913 m.
+Dalej: git diff --stat d17d11918e HEAD
