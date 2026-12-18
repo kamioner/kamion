@@ -8384,3 +8384,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 553. Offline-index 27 węzłów 26 krawędzi 84 budynki
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-058-111 --check-route
+
+553. DW647 2227,57 m, oba kierunki OK po 10 węzłów, kamery i skrzyżowania
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-058-111 --check-route
