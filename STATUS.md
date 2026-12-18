@@ -8520,3 +8520,5 @@ G79 · Zarezerwowano B-5501–5515 w lead-s25, po S72 i S73. Plan S74 dla pracow
 Dalej: git ls-tree -r --name-only main -- game/Assets/_Project/Gameplay | Select-String Loom
 G79 · Korekta po sprawdzeniu S72. S74 obejmuje witraże, 15 niezależnych modeli po CargoFit z main.
 Dalej: Select-String '^B-55' docs/owner/BACKLOG-S74.md | Measure-Object
+G79 · 15 kart i task.md, 60 rozłącznych ścieżek. Kopie w artifacts/codex-game-triage79-s25/.
+Dalej: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/backlog-reserved.txt' | Select-String 'codex-game-triage79-s25' | Measure-Object
