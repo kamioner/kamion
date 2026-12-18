@@ -8421,3 +8421,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4110 · HoneyStack liczy warstwy i kartony dla jednego SKU po kontroli CargoFit.
 Następny krok · git diff --no-index -- /dev/null game/Assets/_Project/Tests/EditMode/B4110Tests.cs
+
+B-4110 · Dodano Game.Tests.B4110Tests, 19 przypadków EditMode.
+Następny krok · dotnet run --project artifacts/codex-g65-b4110-s25/proba
