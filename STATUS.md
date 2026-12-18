@@ -8418,3 +8418,5 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 Następnie: wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-065-098
 549 QA GIS 0 kolizji, 2 próbki poza bbox, pytest 75 OK 2 pominięte
 Następnie: Get-Content artifacts/tile-podlaskie-065-098-s25/audit.log
+549 ADR 0935 i audyt szwów, no_u_turn 20110679
+Następnie: git diff --stat 80a037bf56 HEAD
