@@ -8491,3 +8491,5 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-145 -CacheRoot 'C:\
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-145 -CacheRoot artifacts/tile-podlaskie-088-145-s25/cache -CheckOnly
 349 | Staging prywatny E, 15/15 SHA, derived izolowany
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-088-145 --offline-index
+349 | build_region 35 węzłów, 26 krawędzi, 69 budynków
+Dalej: Get-Content Data/Regions/podlaskie-088-145/roads.graph.json
