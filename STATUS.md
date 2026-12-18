@@ -8571,3 +8571,7 @@ Dalej: `Get-Content Data/Regions/podlaskie-057-111/generated/roads.graph.json -F
 ### tile-podlaskie-057-111-r2-s25
 Trzy ciągi w dwóch kierunkach, 5 kamer i punkty QA, DW647 E-S.
 Dalej: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-057-111-r2-s25`
+
+### tile-podlaskie-057-111-r2-s25
+check-route OK 9 węzłów. Orto wskazuje łuk 292902997 przy 292902996.
+Dalej: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-057-111 --context --refresh-restrictions`
