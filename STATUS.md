@@ -8389,3 +8389,5 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.
 
 572 — świat 64+64 GLB, eksport 1152 punktów, slot zwolniony
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --region podlaskie-118-077
+572 — ADR 0958, 75 passed 2 skipped, 0 kolizji, próbka poza W i High +19720 do odbioru. WYNIKI.md w artifacts/tile-podlaskie-118-077-s25. Kontrola przeszkód używa --tiles.
+Następnie po integracji W: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-118-077,podlaskie-117-077 --json artifacts/tile-podlaskie-118-077-s25/W.json --md artifacts/tile-podlaskie-118-077-s25/W.md
