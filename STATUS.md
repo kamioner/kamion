@@ -8441,3 +8441,5 @@ B-4604 | Find sprawdza palety, waliduje ID i masy, bada cięcia od zera w dwóch
 Następny krok | Get-Content game/Assets/_Project/Gameplay/WindowRackBalance.cs
 B-4604 | Dodano 12 przypadków NUnit EditMode w Game.Tests.EditMode.B4604Tests. Unity UNVERIFIED.
 Następny krok | dotnet run --project artifacts/codex-g70-b4604-s25/proba
+B-4604 | 770ebee252 offline PASS 12/12, 30 asercji + 45927 porównań, GIS 77/77. Raport artifacts/codex-g70-b4604-s25/WYNIKI.md.
+Lider po zbiorczym odbiorze D107 (Unity UNVERIFIED) | Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B4604Tests'
