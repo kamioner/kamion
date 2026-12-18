@@ -8421,3 +8421,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4115 · Model zwrotów i bramka CargoFit. Numery jako ID ordinal, brak dopasowań daje poprawny raport.
 Następny krok · New-Item game/Assets/_Project/Tests/EditMode/B4115Tests.cs -ItemType File
+
+B-4115 · Dodano 12 przypadków NUnit EditMode, w tym 3 werdykty CargoFit.
+Następny krok · dotnet run --project artifacts/codex-g65-b4115-s25/proba
