@@ -8424,3 +8424,6 @@ Dalej po odtworzeniu wejść: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-
 
 0875 • WFS 8/8, staging prywatny 15/15 SHA, CheckOnly i DetachDerived 0 przez fizyczną ścieżkę Git.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-084-058 --offline-index
+
+0875 • build_region 0. 206 budynków, graf 8/6, NMT 111,05–142,07 m, bez luk. QA w 5 punktach.
+Dalej po wyborze końców: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-084-058-s25
