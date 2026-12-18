@@ -8433,3 +8433,5 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 G73 · S68, 15 modeli transportu parkietu. Następnie: git ls-tree -r --name-only main game | Select-String 'Parquet|B49[01][0-9]Tests'
 
 G73 · 15 kart i task.md, 60 odrębnych ścieżek, sprawdzono 1067 plików. Następnie: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt' -Tail 15
+
+G73 · 15 zleceń w kolejce po jednym wpisie, raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage73-s25/WYNIKI.md. Następnie po integracji: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage73-s25/sciezki.txt' | ForEach-Object { git cat-file -e "main:$_" }
