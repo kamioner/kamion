@@ -8429,3 +8429,4 @@ B-4101 · GIS 77/77, GUID unikalne, Unity UNVERIFIED do odbioru D107 (15 przypad
 Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g65-b4101-s25/WYNIKI.md'
 tile-podlaskie-089-149-s25 • CheckOnly i DetachDerived exit 1, brak cache prep5. Próba odtworzenia wg ADR 0739. Następnie Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-089-149.json
 tile-podlaskie-089-149-s25 • WFS i 15 SHA zgodne, staging prywatny. Następnie & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-089-149
+tile-podlaskie-089-149-s25 • build_region offline po zaakceptowaniu indeksu. Następnie Get-Content Data/Regions/podlaskie-089-149/region.yaml
