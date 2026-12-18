@@ -8485,3 +8485,5 @@ tile-podlaskie-103-079-s25 — DW689 W–S, kamery i trzy punkty QA. Dalej w pry
 tile-podlaskie-103-079-s25 — check-route W–S i S–W po 9 węzłów. Dalej w prywatnym stage: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-103-079 --context --refresh-restrictions
 
 tile-podlaskie-103-079-s25 — Świat prywatny i eksport 179 punktów. Dalej w prywatnym stage: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-103-079 --out C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-103-079-s25/route_obstacles.json
+
+tile-podlaskie-103-079-s25 — Zapora W 8 m, konflikty nierozwiązane 1 do 0, pytest 75 passed 2 skipped. Dalej w prywatnym stage: wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-103-079

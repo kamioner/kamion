@@ -1,0 +1,16 @@
+{
+  "schema": "truck-sim-pl/world-edge-authored/1",
+  "note": "ADR 0483, 0295. Współrzędne EN względem kotwicy regionu.",
+  "closures": [
+    {
+      "id": "west-residential-226599503",
+      "near_en": [-1024, -1021],
+      "radius_m": 2,
+      "setback_m": 8,
+      "reason": "Kolizja z zaporą w489774440 przy ustawieniu domyślnym, odstęp 0,1 m. Odsunięcie i promień WORKING_VALUE.",
+      "confidence": "medium",
+      "verify": "WorldEdgeBuilder, szew SW po imporcie"
+    }
+  ]
+}
+
