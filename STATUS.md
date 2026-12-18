@@ -8517,3 +8517,4 @@ B-5107 · .NET 12/12, 0 błędów i ostrzeżeń, budżety 77/77, oba GUID unikal
 Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 tile-podlaskie-097-120-s25 ADR 0465. Staging prywatny, 12 SHA OK. Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-097-120 --offline-index
+tile-podlaskie-097-120-s25 offline-index 35 węzłów, 32 krawędzie, 177 brył. Dalej po przygotowaniu trasy i zajęciu heavy: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-097-120 --check-route
