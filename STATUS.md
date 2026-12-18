@@ -8550,3 +8550,5 @@ Dalej dla lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern
 ### codex-g82-b5807-s25 · B-5807
 Przeczytano zasady, D102–107 i S77. Baza b595fb68 bez modelu i testów. SDK 10.0.404.
 Następnie: git diff --check -- game/Assets/_Project/Gameplay/SeedlingDoorOrder.cs
+Model waliduje całość po CargoFit i pomija rozładowany prefiks. Błędy danych zgłasza ArgumentException.
+Następnie: dotnet build artifacts/codex-g82-b5807-s25/proba
