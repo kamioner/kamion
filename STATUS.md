@@ -8555,3 +8555,6 @@ Dalej po dodaniu przypadków: dotnet run --project artifacts/codex-g88-b6415-s25
 
 B-6415 | 7 przypadków Game.Tests.EditMode.B6415Tests. Kompilacja kopii z NUnit 3.14.0 bez błędów i ostrzeżeń.
 Dalej: dotnet run --project artifacts/codex-g88-b6415-s25/proba --no-restore
+
+B-6415 | Offline 41/41 asercji, 7 przypadków, GIS 77/77. Unity UNVERIFIED do zbiorczego odbioru D107.
+Dalej dla lidera po zajęciu slotu w odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
