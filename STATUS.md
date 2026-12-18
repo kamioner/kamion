@@ -8453,3 +8453,7 @@ Następny krok: dotnet test C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 
 B-4613 offline 14/14 przypadków, 58 asercji, budżety 77/77. Unity UNVERIFIED do XML fali D107.
 Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g70-b4613-s25/WYNIKI.md
+
+### codex-g71-b4715-s25 · B-4715
+Model KayakNextDay z bramką palet, minimum salda i kontrolą zakresu stanu po dowozie.
+Następnie: Get-Content game/Assets/_Project/Gameplay/KayakNextDay.cs (próby graniczne NUnit).
