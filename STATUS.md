@@ -8434,3 +8434,4 @@ tile-podlaskie-060-113-s25 — check-route ES i SE 0. Po zajęciu heavy: & 'C:\U
 tile-podlaskie-060-113-s25 — world 736 s, eksport 2403 m. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-060-113
 tile-podlaskie-060-113-s25 — GIS S OK, testy 75 passed 2 skipped, Win64 oczekuje uzgodnienia. Następnie: Get-Content 'artifacts/tile-podlaskie-060-113-s25/WYNIKI.md'
 tile-podlaskie-060-113-s25 — scalono 7863056014, staging lokalny, coverage 551. Dalej & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q -rs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+tile-podlaskie-060-113-s25 — SHA 285/285, pytest 75 OK, 2 pominięcia bialystok-industrial-c. Win64 i nawrót oczekują uzgodnienia. Lider · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-060-113-s25\WYNIKI.md'
