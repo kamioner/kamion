@@ -8516,3 +8516,6 @@ Następny krok: pwsh -File C:\Users\matma\Documents\Claude\kamion\artifacts\code
 
 codex-podlasie-produkty27-s25 — 093-137: w archiwizacji pominięto artifacts/private. Region odtworzony z wejść w izolowanej kopii, konieczna kontrola sha18.csv.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-podlasie-produkty27-s25
+
+codex-podlasie-produkty27-s25 — 093-137: 255 plików derived i 10 generated zgodnych z sha18.csv na F, 130 GLB. Slot zwolniony. Kolejne 7 kwalifikacji.
+Następny krok: uv run --no-project python C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty27-s25\batch.py final.csv
