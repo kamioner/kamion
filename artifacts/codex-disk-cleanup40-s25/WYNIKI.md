@@ -79,3 +79,35 @@ Rozmiary logiczne w bajtach bez dowiązań. Pomiar kroczący, 14 ścieżek kafli
 - 6000555168 B  C:\kamion-wt\codex-g71-b4715-s25
 - 6000553893 B  C:\kamion-wt\codex-g71-b4714-s25
 - 6000554039 B  C:\kamion-wt\codex-g71-b4713-s25
+## Osierocone katalogi i cache
+Jedyny osierocony katalog tile-bialystok-dojlidy-gorne-s25 chroniony. Po pustym dry run wykonano git worktree prune. Gałęzie zachowane. Brak cli-try*.log powyżej 50 MB. Library tylko w chronionych katalogach. Globalny cache uv w AppData poza repo pozostawiony zgodnie z zakazem czyszczenia katalogów użytkownika.
+Usunięte cache (B)
+- codex-podlasie-produkty16-s25 .pytest_cache 530
+- codex-podlasie-produkty18-s25 .pytest_cache 530
+- codex-podlasie-produkty20-s25 .pytest_cache 530
+- codex-g71-b4703-s25 .pytest_cache 7158
+- codex-podlasie-produkty17-s25 .pytest_cache 530
+- codex-g70-b4614-s25 .pytest_cache 7158
+- codex-g72-b4805-s25 .pytest_cache 7158
+- codex-g72-b4806-s25 .pytest_cache 7158
+- codex-g72-b4807-s25 .pytest_cache 7158
+- codex-g72-b4808-s25 .pytest_cache 7158
+- codex-g72-b4809-s25 .pytest_cache 7158
+- codex-g72-b4810-s25 .pytest_cache 7158
+- codex-g72-b4811-s25 .pytest_cache 7158
+- codex-g72-b4812-s25 .pytest_cache 7158
+- codex-g72-b4813-s25 .pytest_cache 7158
+- codex-g72-b4815-s25 .pytest_cache 7158
+- codex-g73-b4901-s25 .pytest_cache 7158
+- codex-g73-b4903-s25 .pytest_cache 7158
+- codex-g73-b4904-s25 .pytest_cache 7158
+- codex-g73-b4905-s25 .pytest_cache 7158
+- codex-g73-b4906-s25 .pytest_cache 7158
+- codex-g73-b4907-s25 .pytest_cache 7158
+- codex-g73-b4908-s25 .pytest_cache 7158
+- codex-g73-b4909-s25 .pytest_cache 7158
+- codex-g73-b4911-s25 .pytest_cache 7158
+- codex-g73-b4914-s25 .pytest_cache 7158
+- codex-podlasie-produkty19-s25 .pytest_cache 530
+- codex-podlasie-produkty21-s25 .pytest_cache 530
+- codex-podlasie-produkty22-s25 .pytest_cache 7158
