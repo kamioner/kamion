@@ -8364,3 +8364,7 @@ Następnie Get-Content Data/Regions/podlaskie-088-149/roads.graph.json
 ## tile-podlaskie-088-149-s25 • 2026-12-18T01:10:27
 Trasa S61 na północ i punkty QA
 Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-088-149 --check-route
+
+## tile-podlaskie-088-149-s25 • 2026-12-18T01:10:48
+Oba kierunki check-route OK, WD-2 nad S61
+Następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-088-149 --context --refresh-restrictions
