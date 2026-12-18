@@ -8487,3 +8487,5 @@ Następnie: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 Po przywróceniu cache: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-145 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
 349 | Wznowienie po scaleniu main d9d6fc7789, coverage 4+4.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-145 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
+349 | prep5 CheckOnly exit 1, WFS potwierdził 8/8 URL. Prywatne odtworzenie z pinów.
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-145 -CacheRoot artifacts/tile-podlaskie-088-145-s25/cache -CheckOnly
