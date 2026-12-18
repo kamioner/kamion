@@ -8534,3 +8534,5 @@ B-5607 | Baza 955a93a1, brak modelu i testów. Sprawdzono S75, D102–107, Cargo
 Następnie: New-Item game/Assets/_Project/Gameplay/StandForkliftSlot.cs -ItemType File
 B-5607 | Model scala okna na kopiach, wybiera ciągły termin i rozróżnia błędy od braku terminu.
 Następnie: New-Item game/Assets/_Project/Tests/EditMode/B5607Tests.cs -ItemType File
+B-5607 | Przygotowano 19 przypadków NUnit i kopie do próby SDK.
+Następnie: dotnet run --project artifacts/codex-g80-b5607-s25/proba
