@@ -8561,3 +8561,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/GlazeRoomDemand.cs
 
 B-5901 | 15 przypadków NUnit EditMode. Unity czeka na odbiór fali.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/GlazeRoomDemand.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B5901Tests.cs artifacts/codex-g83-b5901-s25/proba
+
+B-5901 | .NET 30/30, GIS 77/77. Raport artifacts/codex-g83-b5901-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider w odbiorze D107 po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
