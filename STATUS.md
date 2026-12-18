@@ -8501,3 +8501,7 @@ Fala 74 · 15 zleceń w kolejce, raport i manifest w artifacts/codex-game-triage
 ### codex-g74-b5007-s25 B-5007 — model
 D102–107, S69. Dwa ustawienia, limity brutto, częściowa warstwa, CargoFit przed walidacją.
 Dalej: Get-Content game/Assets/_Project/Gameplay/RinkCrates.cs (przygotowanie testów B5007Tests).
+
+### B-5007 — testy
+8 przypadków NUnit EditMode, także granice Int64 i brak planu.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/{CargoFit,RinkCrates}.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g74-b5007-s25/proba (bash: cp odpowiedników).
