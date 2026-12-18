@@ -8439,3 +8439,5 @@ tile-podlaskie-108-065-s25 — karta 446, 182c8836bd w HEAD. CheckOnly exit 1, b
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 0832 — pytest 77 passed, 93,99 s, exit 0. PBF zgodny z SHA.
 Dalej: Get-Content Data/SourceManifests/podlaskie-108-065.gugik-availability.json
+0832 — WFS 8/8, staging prywatny 12/12 SHA, CheckOnly i DetachDerived exit 0
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-108-065 --offline-index
