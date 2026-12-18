@@ -8561,3 +8561,4 @@ tile-podlaskie-071-083-r2-s25 — region offline 24 krawędzie 141 budynków. Da
 tile-podlaskie-071-083-r2-s25 — DK63 N-S i punkty QA. Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-071-083 --check-route
 tile-podlaskie-071-083-r2-s25 — check-route OK 7 węzłów. Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-071-083 --context --refresh-restrictions
 tile-podlaskie-071-083-r2-s25 — build_world OK. Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-071-083
+tile-podlaskie-071-083-r2-s25 — eksport 1098 punktów. Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-071-083 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-071-083-r2-s25/obstacles.json
