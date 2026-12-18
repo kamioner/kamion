@@ -8562,3 +8562,6 @@ Następna komenda: git diff --check
 
 B-5908 WIP: 11 przypadków NUnit EditMode. Kopie w katalogu próby D107.
 Następna komenda po dodaniu próby: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g83-b5908-s25/proba -c Release
+
+B-5908 D107: .NET 44/44, GIS 77/77. Raport artifacts/codex-g83-b5908-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zbiorczym odbiorze: Select-String -Path $xml -Pattern 'Game.Tests.EditMode.B5908Tests'
