@@ -8378,3 +8378,6 @@ Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\ar
 
 ## tile-podlaskie-116-080-s25 — staging 1
 coverage 563/0949 OK. CheckOnly exit 1, brak cache prep5, derived nadal junction, generated brak. Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+
+### tile-podlaskie-116-080-s25 — WFS i 13 SHA zgodne, prywatny staging z URL manifestów
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-116-080
