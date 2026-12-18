@@ -8484,3 +8484,5 @@ tile-podlaskie-074-100-s25 — build_region offline 92,10 s, Z 113,73
 Dalej: Get-Content Data/Regions/podlaskie-074-100/roads.graph.json
 tile-podlaskie-074-100-s25 — DK64 W–N i sześć punktów QA, check-route OK
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-074-100 --context --refresh-restrictions
+tile-podlaskie-074-100-s25 — Świat i eksport DK64, check-route w obu kierunkach
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-074-100
