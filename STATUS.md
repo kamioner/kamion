@@ -8500,3 +8500,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 
 ## tile-podlaskie-104-148-s25 — Staging prywatny po ścieżce z git worktree, exit 0
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-104-148 --offline-index
+
+## tile-podlaskie-104-148-s25 — Odtworzono region offline w 62,98 s bez różnic Git
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-148-s25
