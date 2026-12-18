@@ -8481,3 +8481,4 @@ tile-podlaskie-117-079-s25 — 77/77 w 112,43 s. Dalej: Get-Content 'C:\Users\ma
 tile-podlaskie-117-079-s25 — 8/8 XY W zgodnych z ways.csv 116-079. ADR 0957, brak zatwierdzonego pokrycia. Po uzupełnieniu przez lidera: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-117-079 -CheckOnly
 18.12 produkty25 — 12 scalonych, 9 z exit=0, stan dysków w start.csv. Dalej: uv run --no-project python C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty25-s25\batch.py final.csv
 Produkty25 — zweryfikowano i usunięto 9 worktree, szczegóły w removed.csv. Dalej: git worktree prune --dry-run --verbose
+Produkty25 — 77 testów GIS OK, brak dozwolonych cache Unity. Druga partia po scaleniach: uv run --no-project python C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty25-s25\batch.py final.csv
