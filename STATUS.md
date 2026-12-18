@@ -8436,3 +8436,6 @@ Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 
 podlaskie-062-100 build_region offline 98,88 s, 125 węzłów, 140 krawędzi, 617 budynków, Z 125,07 m, 0 luk NMT.
 Następnie: Get-Content Data/Regions/podlaskie-062-100/roads.graph.json -First 10
+
+podlaskie-062-100 graf kierunkowy E→N 2561,659 m, N→E 3009,204 m. Trasa, 4 punkty QA, 5 kamer. Orto 2024 pokazuje roboty na S61.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-062-100-s25
