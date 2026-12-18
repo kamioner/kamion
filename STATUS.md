@@ -8533,3 +8533,6 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 
 B-5614 WIP: model StandPickupWait, dwa niezależne czasy, kontrola CargoFit i checked.
 Następnie: Get-Content game/Assets/_Project/Gameplay/StandPickupWait.cs (przypadki NUnit).
+
+B-5614 WIP: 7 przypadków NUnit EditMode do odbioru D107.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/StandPickupWait.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B5614Tests.cs artifacts/codex-g80-b5614-s25/proba
