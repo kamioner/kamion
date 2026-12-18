@@ -8437,3 +8437,6 @@ Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/arti
 
 B-4610 — model obu tras i bramka CargoFit.
 Dalej: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g70-b4610-s25/proba --no-restore
+
+B-4610 — 7 przypadków NUnit EditMode.
+Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g70-b4610-s25/proba
