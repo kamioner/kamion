@@ -8432,3 +8432,4 @@ tile-podlaskie-062-101-s25 · WFS 8/8, staging prywatny 12/12 SHA, derived lokal
 tile-podlaskie-062-101-s25 · ingest exit 1, zaakceptowany indeks offline · Następna komenda · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-062-101 --offline-index
 tile-podlaskie-062-101-s25 · build_region offline exit 0 · Następna komenda · Get-Content Data/Regions/podlaskie-062-101/region.yaml
 tile-podlaskie-062-101-s25 · check-route 2/2 po 4 węzły, trasa S-E i punkty QA · Następna komenda · pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-062-101-s25
+tile-podlaskie-062-101-s25 · build_world exit 0, dwie przeszkody poza trasą · Następna komenda · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-062-101
