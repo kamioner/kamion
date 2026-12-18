@@ -8423,3 +8423,5 @@ B-4312 · Model zwrotów, 4 rozłączne listy, bramka Pallets. Przed zmianą bra
 Następny krok · Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/StageFreightReturns.cs 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g67-b4312-s25/proba'
 B-4312 · Dodano Game.Tests.B4312Tests i kopie offline.
 Następny krok · dotnet test 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g67-b4312-s25/proba/proba.csproj' -c Release
+B-4312 · .NET 14/14, 53 asercje, GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107.
+Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g67-b4312-s25/WYNIKI.md'
