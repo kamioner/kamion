@@ -8377,3 +8377,6 @@ Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 
 tile-podlaskie-104-152-s25 — Prywatny staging 12/12 SHA OK, WFS 2024, CheckOnly i DetachDerived exit 0
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-104-152 --offline-index
+
+tile-podlaskie-104-152-s25 — build_region offline OK, pin NMT 2024
+Dalej: Get-Content Data/Regions/podlaskie-104-152/roads.graph.json -Raw | ConvertFrom-Json
