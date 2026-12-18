@@ -8474,3 +8474,6 @@ Dalej: $rid='podlaskie-068-121'; pwsh scripts/unity-slot.ps1 -Acquire -Pool heav
 
 [tile-podlaskie-068-121-s25] Kontrola DK58 w obu kierunkach kod 0
 Dalej: $rid='podlaskie-068-121'; & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region $rid --context --refresh-restrictions
+
+[tile-podlaskie-068-121-s25] World 520,62 s i eksport 1078 pkt, 5 z 6 alertów oznaczonych on_route
+Dalej: $rid='podlaskie-068-121'; & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
