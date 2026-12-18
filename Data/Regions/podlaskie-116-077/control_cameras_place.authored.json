@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0953, kamery WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dw685-n",
+      "pos_en": [
+        -898.78,
+        1012.05
+      ],
+      "heading_deg": 41.66,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Widok na szew dw685-n"
+    },
+    {
+      "id": "dw685-w",
+      "pos_en": [
+        -1008.14,
+        898.74
+      ],
+      "heading_deg": 262.51,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Widok na szew dw685-w"
+    },
+    {
+      "id": "dw689-e",
+      "pos_en": [
+        1008.48,
+        246.97
+      ],
+      "heading_deg": 104.09,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Widok na szew dw689-e"
+    },
+    {
+      "id": "dw689-n",
+      "pos_en": [
+        -73.18,
+        1010.4
+      ],
+      "heading_deg": 328.19,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Widok na szew dw689-n"
+    }
+  ]
+}

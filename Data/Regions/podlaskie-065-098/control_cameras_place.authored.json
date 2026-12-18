@@ -1,0 +1,78 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM 261108, QA WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "lipowa",
+      "pos_en": [
+        1003.921,
+        153.729
+      ],
+      "heading_deg": 313,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW645 wjazd E"
+    },
+    {
+      "id": "szosa",
+      "pos_en": [
+        396.625,
+        730.744
+      ],
+      "heading_deg": 323,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Łuk DW645"
+    },
+    {
+      "id": "centrum",
+      "pos_en": [
+        298.099,
+        979.413
+      ],
+      "heading_deg": 332,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "N do centrum"
+    },
+    {
+      "id": "powrot",
+      "pos_en": [
+        268.188,
+        1006.777
+      ],
+      "heading_deg": 154,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "N z centrum"
+    },
+    {
+      "id": "mezenin",
+      "pos_en": [
+        -963.9,
+        -1014.643
+      ],
+      "heading_deg": 328,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DW679 S do W"
+    },
+    {
+      "id": "rondo",
+      "pos_en": [
+        -826.878,
+        -369.095
+      ],
+      "heading_deg": 60,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Rondo Żwańskiego – sprawdzić obwiednię zestawu"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "truck-sim-pl/world-edge-authored/1",
+  "note": "ADR 0830, EPSG:2180 local EN. WORKING_VALUE.",
+  "closures": [
+    {
+      "id": "south-367418624",
+      "near_en": [556.68, -1024.0],
+      "radius_m": 2.0,
+      "setback_m": 25.0,
+      "reason": "At the default setback the two arms of the fork (ways 142231686 and 367418624) have closure rows only 0.43 m apart. Keep this row closer to the south edge, before the fork.",
+      "confidence": "medium",
+      "verify": "WorldEdgeBuilder and drive across south seam"
+    }
+  ]
+}

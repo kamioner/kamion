@@ -1,0 +1,122 @@
+{
+ "by_source": {
+  "skirt:verge_grass": 1,
+  "steep_grass:verge_grass": 9
+ },
+ "count": 10,
+ "cycle_retaining": {
+  "faces": 5,
+  "max_face_dz_m": 0.762
+ },
+ "max_m": 0.5,
+ "p99_m": 0.5,
+ "skirt_area": [
+  {
+   "e": 1023.5,
+   "exposed_m2": 0.342,
+   "mat": "verge_grass",
+   "max_h": 0.206,
+   "n": -220.1,
+   "points": 1,
+   "run_m": 7.887,
+   "src": "c:w311415543:4976280478-2491597200:L",
+   "visible": true
+  }
+ ],
+ "sliver_m2": 0.02,
+ "thin_steep_faces_skipped": 4,
+ "thresh_m": 0.15,
+ "verge_strips": {
+  "max_m": 0.659,
+  "skirt": 0,
+  "steep_grass": 33,
+  "worst": [
+   "steep_grass",
+   "c:w632250862:35291189-1585578545:R:vg",
+   -886.8,
+   -1015.3
+  ]
+ },
+ "worst": [
+  {
+   "e": 174.0,
+   "h": 0.5,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": -1023.8,
+   "src": "c:w305579983:1827022742-1827022733:R:0"
+  },
+  {
+   "e": 174.3,
+   "h": 0.5,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": -1023.9,
+   "src": "c:w305579983:1827022742-1827022733:R:0"
+  },
+  {
+   "e": 174.3,
+   "h": 0.5,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": -1023.7,
+   "src": "c:w305579983:1827022742-1827022733:R:0"
+  },
+  {
+   "e": 1023.8,
+   "h": 0.5,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": -220.3,
+   "src": "c:w311415543:4976280478-2491597200:L"
+  },
+  {
+   "e": 1023.7,
+   "h": 0.5,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": -220.3,
+   "src": "c:w311415543:4976280478-2491597200:L"
+  },
+  {
+   "e": 1023.1,
+   "h": 0.5,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": -219.0,
+   "src": "c:w311415543:4976280478-2491597200:L"
+  },
+  {
+   "e": 1024.7,
+   "h": 0.5,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": -219.5,
+   "src": "c:w311415543:4976280478-2491597200:L"
+  },
+  {
+   "e": 1023.9,
+   "h": 0.5,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": -220.5,
+   "src": "c:w311415543:4976280478-2491597200:L"
+  },
+  {
+   "e": 1024.9,
+   "h": 0.5,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": -219.6,
+   "src": "c:w311415543:4976280478-2491597200:L"
+  },
+  {
+   "e": 1023.5,
+   "h": 0.206,
+   "kind": "skirt",
+   "mat": "verge_grass",
+   "n": -220.1,
+   "src": "c:w311415543:4976280478-2491597200:L"
+  }
+ ]
+}

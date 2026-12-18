@@ -1,0 +1,30 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0694, camera parameters WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dk8_west",
+      "pos_en": [
+        -1008.889,
+        -330.48
+      ],
+      "heading_deg": 155.322,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK8 from west"
+    },
+    {
+      "id": "dk8_south",
+      "pos_en": [
+        -702.874,
+        -986.94
+      ],
+      "heading_deg": 335.258,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK8 from south"
+    }
+  ]
+}

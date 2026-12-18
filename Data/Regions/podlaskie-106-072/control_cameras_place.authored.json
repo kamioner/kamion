@@ -1,0 +1,9 @@
+{
+ "schema":"truck-sim-pl/place-cameras/1",
+ "provenance":"authored_override ADR 0676, osie grafu EPSG:2180, parametry kamer WORKING_VALUE",
+ "cameras":[
+  {"id":"dk66_e","pos_en":[1013.671,9.983],"heading_deg":332,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"Od szwu E ku N"},
+  {"id":"dk66_n","pos_en":[543.66,886.243],"heading_deg":152,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"Powrót do E"},
+  {"id":"village","pos_en":[628.30,-336.33],"heading_deg":131,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"Dojazdy przy n1375508370"}
+ ]
+}

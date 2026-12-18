@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0656, WORKING_VALUE",
+  "cameras": [
+    {
+      "fov_deg": 60,
+      "eye_m": 2.5,
+      "pitch_deg": 0,
+      "id": "dk62-east",
+      "heading_deg": 77.66,
+      "note": "DK62 east",
+      "pos_en": [
+        999,
+        -56.83999999999069
+      ]
+    },
+    {
+      "fov_deg": 60,
+      "eye_m": 2.5,
+      "pitch_deg": 0,
+      "id": "dk62-cross",
+      "heading_deg": 257.66,
+      "note": "DK62 cross",
+      "pos_en": [
+        726.2719999999972,
+        -116.41099999999861
+      ]
+    },
+    {
+      "fov_deg": 60,
+      "eye_m": 2.5,
+      "pitch_deg": 0,
+      "id": "dk62-west",
+      "heading_deg": 257.66,
+      "note": "DK62 west",
+      "pos_en": [
+        -960.9479999999749,
+        -485.775
+      ]
+    },
+    {
+      "fov_deg": 60,
+      "eye_m": 2.5,
+      "pitch_deg": 0,
+      "id": "dk62-west-return",
+      "heading_deg": 77.66,
+      "note": "DK62 west-return",
+      "pos_en": [
+        -1010.9479999999749,
+        -496.725
+      ]
+    }
+  ]
+}

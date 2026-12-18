@@ -1,0 +1,42 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override (ADR 0755), DK16 OSM 39035558, hgv=delivery, maxaxleload=8",
+  "cameras": [
+    {
+      "id": "fracki_south",
+      "pos_en": [
+        -333.405,
+        -1010.936
+      ],
+      "heading_deg": 68.08,
+      "eye_m": 2.5,
+      "fov_deg": 60.0,
+      "pitch_deg": 0.0,
+      "note": "DK16, kontrola osi i widoczności. Parametry kamery WORKING_VALUE wg ADR 0203."
+    },
+    {
+      "id": "fracki_junction",
+      "pos_en": [
+        768.769,
+        -566.971
+      ],
+      "heading_deg": 68.09,
+      "eye_m": 2.5,
+      "fov_deg": 60.0,
+      "pitch_deg": 0.0,
+      "note": "DK16, kontrola osi i widoczności. Parametry kamery WORKING_VALUE wg ADR 0203."
+    },
+    {
+      "id": "fracki_east",
+      "pos_en": [
+        991.514,
+        -477.613
+      ],
+      "heading_deg": 248.15,
+      "eye_m": 2.5,
+      "fov_deg": 60.0,
+      "pitch_deg": 0.0,
+      "note": "DK16, kontrola osi i widoczności. Parametry kamery WORKING_VALUE wg ADR 0203."
+    }
+  ]
+}

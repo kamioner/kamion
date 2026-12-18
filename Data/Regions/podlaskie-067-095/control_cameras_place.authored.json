@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0687, OSM 261108. Odleglosci kamer, oko i FOV WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "droga_n_s_35",
+      "pos_en": [
+        -921.11,
+        992.96
+      ],
+      "heading_deg": 151.98,
+      "eye_m": 2.5,
+      "fov_deg": 60.0,
+      "pitch_deg": 0.0,
+      "note": "Od szwu N w kierunku S, 35 m po osi OSM."
+    },
+    {
+      "id": "droga_s_w_35",
+      "pos_en": [
+        -77.71,
+        -992.11
+      ],
+      "heading_deg": 335.66,
+      "eye_m": 2.5,
+      "fov_deg": 60.0,
+      "pitch_deg": 0.0,
+      "note": "Od szwu S w kierunku W, 35 m po osi OSM."
+    },
+    {
+      "id": "droga_s_w_480",
+      "pos_en": [
+        -319.41,
+        -619.38
+      ],
+      "heading_deg": 323.73,
+      "eye_m": 2.5,
+      "fov_deg": 60.0,
+      "pitch_deg": 0.0,
+      "note": "Od szwu S w kierunku W, 480 m po osi OSM."
+    },
+    {
+      "id": "droga_w_s_35",
+      "pos_en": [
+        -995.59,
+        120.69
+      ],
+      "heading_deg": 125.72,
+      "eye_m": 2.5,
+      "fov_deg": 60.0,
+      "pitch_deg": 0.0,
+      "note": "Od szwu W w kierunku S, 35 m po osi OSM."
+    }
+  ]
+}
