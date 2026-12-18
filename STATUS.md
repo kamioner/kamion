@@ -8471,3 +8471,6 @@ Dalej: dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g73-b4
 
 B-4901 Offline 10/10, 71 asercji, GIS 77/77. Raport artifacts/codex-g73-b4901-s25/WYNIKI.md. Unity UNVERIFIED.
 Lider po odbiorze fali 73: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B4901Tests'
+
+### podlaskie-102-079 • wznowienie 18.12 • ADR 0481
+Brak cache prep3. WFS potwierdził 8/8 godeł i URL. Następnie w katalogu fizycznym: . artifacts/tile-podlaskie-102-079-s25/fetch.ps1 (rid i ev wg nazwy karty).
