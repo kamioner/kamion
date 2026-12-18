@@ -8540,3 +8540,6 @@ Select-String "^- B-" docs/owner/BACKLOG-S79.md
 
 G84 · 15 kart i task.md sprawdzonych, 60 różnych ścieżek. Kolejka przed wpisem
 Select-String codex-g84- C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt
+
+G84 · 15 wpisów potwierdzonych w kolejce, raport WYNIKI.md. Lider przed integracją
+Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage84-s25/WYNIKI.md
