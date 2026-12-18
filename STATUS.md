@@ -8450,3 +8450,6 @@ Następnie · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgp
 
 0921 WIP 10 — 269/269 SHA zgodnych, pytest 75 passed, 2 skipped, exit 0 w 157,95 s.
 Dalej · Get-Content 'C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-071-124-s25/WYNIKI.md'
+
+0921 — raport końcowy GIS i dowody skopiowane. Dwa pominięcia dotyczą bialystok-industrial-c. Odbiór Win64 oczekuje na uzgodnienie.
+Lider · Get-Content 'C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-071-124-s25/WYNIKI.md'
