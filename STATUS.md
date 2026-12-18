@@ -8435,3 +8435,4 @@ Następny krok · dotnet run --project artifacts/codex-g68-b4412-s25/proba
 B-4412 · Offline 8/8, 62 asercje, GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107.
 Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g68-b4412-s25/WYNIKI.md
 0887 · 18.12 · Karta 501 w coverage.csv. CheckOnly exit 1, brak cache prep5. Nie odłączono współdzielonego derived. Następny krok — Get-Content Data/Regions/podlaskie-104-150/roads.graph.json
+0887 · 7/7 szwów drogowych OSM w grafach sąsiadów, 0/7 track. Orto 4/4, NMT 1/4. GIS 77/77. Lider po odtworzeniu prep5 — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-104-151 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
