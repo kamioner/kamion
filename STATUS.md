@@ -8434,3 +8434,13 @@ B-4412 · Dodano 8 przypadków Game.Tests.B4412Tests.
 Następny krok · dotnet run --project artifacts/codex-g68-b4412-s25/proba
 B-4412 · Offline 8/8, 62 asercje, GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107.
 Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g68-b4412-s25/WYNIKI.md
+
+## B-4601 codex-g70-b4601-s25
+Model porównania i bramka CargoFit, kompilacja kopii .NET 10.
+Następny krok: Get-Content game/Assets/_Project/Gameplay/WindowRackManifest.cs (przegląd przed NUnit).
+
+B-4601: 6 przypadków NUnit, kompilacja kopii z NUnit 3.14 bez ostrzeżeń i błędów.
+Następny krok: dotnet build artifacts/codex-g70-b4601-s25/proba (następnie konsola offline).
+
+B-4601 offline 30/30 asercji, budżety 77/77. Unity UNVERIFIED do XML fali. Raport i logi gotowe.
+Następny krok: Get-Content artifacts/codex-g70-b4601-s25/WYNIKI.md
