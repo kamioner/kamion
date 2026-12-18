@@ -8480,3 +8480,6 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-pod
 
 tile-podlaskie-067-109-s25 — build_world i export OK, 1055 punktów, GIS i rzuty szwów
 Następny krok: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-067-109-s25/products/tools/worldgen/qa/route_obstacles.py --tiles podlaskie-067-109 --out artifacts/tile-podlaskie-067-109-s25/obstacles.json
+
+tile-podlaskie-067-109-s25 — QA obu tras bez koliderów, ostrzeżenie wiaduktu N-S, odbiór oczekuje
+Następny krok: Get-Content artifacts/tile-podlaskie-067-109-s25/WYNIKI.md
