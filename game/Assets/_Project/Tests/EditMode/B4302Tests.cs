@@ -24,14 +24,14 @@ namespace Game.Tests.EditMode
         {
             var crates = new[] {
                 new Crate("Z", 50, 20), new Crate("A", 30, 10),
-                new Crate("a", 1, 10), new Crate("B", 80, 5), new Crate("C", 1, 35)
+                new Crate("a", 1, 10), new Crate("B", 80, 5), new Crate("C", 1, 36)
             };
             var result = Pack(Ready | Feature.Refrigeration, crates, 101, 50, 20, 10);
             Assert.AreEqual(Status.Packed, result.Outcome);
             Assert.AreEqual(3, result.Pallets.Count);
             CheckPallet(result.Pallets[0], 0, 3, 101, 50);
             CheckPallet(result.Pallets[1], 3, 4, 100, 15);
-            CheckPallet(result.Pallets[2], 4, 5, 21, 45);
+            CheckPallet(result.Pallets[2], 4, 5, 21, 46);
             Assert.AreEqual("Z", crates[0].Id);
             Assert.AreEqual("A", crates[1].Id);
         }
