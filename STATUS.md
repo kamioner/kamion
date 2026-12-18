@@ -8383,3 +8383,6 @@ Dalej: Get-Content Data/Regions/podlaskie-058-113/region.yaml
 
 podlaskie-058-113 — DK63 2124,578 m w obie strony, 13 włączeń i 4 kamery
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-058-113-s25
+
+podlaskie-058-113 — build_world 568 s i export 1063 punktów, 0 relacji zakazów
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
