@@ -8509,3 +8509,4 @@ Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform E
 
 B-5208 | Model puli i pakowania gotowy. Dalej: Get-Content game/Assets/_Project/Gameplay/ChessRounds.cs i przygotowanie B5208Tests.
 B-5208 | Dodano 6 testów NUnit. Dalej: dotnet run --project artifacts/codex-g76-b5208-s25/proba
+B-5208 | PASS .NET 35/35, GIS 77/77. Unity UNVERIFIED. Lider przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode (sprawdzić 6 przypadków w XML).
