@@ -8518,3 +8518,6 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 
 B-5213 · Model paczek z kontrolą CargoFit i deduplikacją skanów. Dalej testy i próba SDK.
 Następna komenda: dotnet new console -o artifacts/codex-g76-b5213-s25/proba --no-restore
+
+B-5213 · SDK 10.0.404, 7/7 przypadków offline, 34 asercje. Unity UNVERIFIED.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
