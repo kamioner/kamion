@@ -8347,3 +8347,5 @@ B-3701 · .NET 39/39, 5 ostrzeżeń CS8625, GIS 77/77. Raport artifacts/codex-g6
 Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern "Game.Tests.B3701Tests"
 
 tile-podlaskie-085-058-s25 — Staging prywatny 15/15 SHA, powiaty 2010 i 1426. Następnie `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-085-058`
+
+tile-podlaskie-085-058-s25 — build_region offline NMT 2025 z 139.62 m. Następnie `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-085-058 --check-route`
