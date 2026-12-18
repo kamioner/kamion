@@ -8444,3 +8444,6 @@ Następnie po napisaniu testów: Copy-Item game/Assets/_Project/Tests/EditMode/B
 
 B-4602 · 8 przypadków NUnit skompilowanych, oba GUID unikalne w Assets.
 Następnie po przygotowaniu próby: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g70-b4602-s25/proba/offline
+
+B-4602 · Offline 8/8 i 512 grafów, 2079 asercji. GIS 77/77. Unity UNVERIFIED do XML D107.
+Następny krok lidera · Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g70-b4602-s25/WYNIKI.md
