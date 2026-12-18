@@ -8409,3 +8409,6 @@ Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artif
 
 B-4014 codex-g64-b4014-s25 · Model, kontrola partii przed sumowaniem i CargoFit.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/NewsprintBales.cs
+
+B-4014 · 6 przypadków NUnit, kopie w proba.
+Następny krok: dotnet run --project 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g64-b4014-s25\proba'
