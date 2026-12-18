@@ -8536,3 +8536,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/StandSectionReady.cs
 
 B-5610 | Przygotowano 9 przypadków NUnit i kopie do próby offline.
 Następnie: dotnet test C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g80-b5610-s25/proba -- NUnit.TestOutputXml=C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g80-b5610-s25
+
+B-5610 | Offline 9/9, 38 asercji, GIS 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g80-b5610-s25\WYNIKI.md. Unity UNVERIFIED do XML fali.
+Następnie (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
