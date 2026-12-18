@@ -8424,3 +8424,6 @@ Następny krok: New-Item -ItemType File game/Assets/_Project/Tests/EditMode/B410
 
 B-4108 · Dodano 7 przypadków NUnit EditMode. Unity UNVERIFIED (D107).
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/HoneyLabels.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g65-b4108-s25/proba
+
+B-4108 · Offline 57/57, budżety 77/77, raport artifacts/codex-g65-b4108-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok dla lidera po zbiorczym odbiorze: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B4108Tests'
