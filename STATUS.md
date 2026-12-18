@@ -8525,3 +8525,4 @@ Po udostępnieniu cache przez lidera wykonaj: pwsh scripts/stage-podlasie.ps1 -R
 0691 WIP po wznowieniu • scalono main 3108ea6e2b, coverage 305 obecne.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-134 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
 0691 • prep5 CheckOnly=1, 4 zgodne SHA lokalnie, brak 8 rastrów. Po odtworzeniu z indeksu WFS: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-134 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-094-134-s25\artifacts\tile-podlaskie-094-134-s25\cache' -CheckOnly
+0691 • Prywatny staging 12 SHA OK, prep5 zastąpiono plikami indeksu i kopią 4 wejść. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-094-134
