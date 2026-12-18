@@ -8439,3 +8439,5 @@ B-4606 · Model dwóch prefiksów, wspólne miejsca i bramka CargoFit.
 Następny krok · Copy-Item game/Assets/_Project/Gameplay/WindowRackAccess.cs artifacts/codex-g70-b4606-s25/proba
 B-4606 · Dodano 8 przypadków NUnit EditMode. Kopie źródeł w proba.
 Następny krok · dotnet build artifacts/codex-g70-b4606-s25/proba
+B-4606 · .NET 6741 prób, 53323 asercje PASS, GIS 77/77. Unity UNVERIFIED, do potwierdzenia 8 przypadków w XML.
+Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g70-b4606-s25/WYNIKI.md
