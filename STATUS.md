@@ -8388,3 +8388,6 @@ Karta 524 potwierdzona, brak cache prep5 (CheckOnly exit 1). Następnie: pwsh sc
 
 ### tile-podlaskie-094-160-s25 2026-12-18T04:45:44
 Staging prywatny 12 plików SHA OK, CheckOnly i DetachDerived exit 0. Następnie: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-094-160 --offline-index
+
+### tile-podlaskie-094-160-s25 2026-12-18T04:46:43
+build_region offline exit 0, graf 127/129, 110 budynków. Następnie: Get-Content Data/Regions/podlaskie-094-160/roads.graph.json
