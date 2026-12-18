@@ -8530,3 +8530,6 @@ Dalej: Get-Content Data/Regions/podlaskie-106-073/roads.graph.json
 
 tile-podlaskie-106-073-s25 — Kontrola DK66 S-W i W-S oraz cztery punkty QA
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-106-073 --check-route
+
+tile-podlaskie-106-073-s25 — Kontrola trasy generatora OK
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-106-073 --context --refresh-restrictions
