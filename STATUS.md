@@ -8383,3 +8383,5 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-11
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-116-077
 0953 Eksport 695 pkt, testy 75 OK 2 skip, para zapór N
 Dalej: Get-Content artifacts/tile-podlaskie-116-077-s25/route_obstacles.json
+0953 ADR i audyt bramy, szwów oraz braków nawierzchni
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-116-077,podlaskie-116-078 --json artifacts/tile-podlaskie-116-077-s25/N.json --md artifacts/tile-podlaskie-116-077-s25/N.md
