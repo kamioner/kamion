@@ -8399,3 +8399,5 @@ podlaskie-074-077 build_region offline exit 0. Z 129,88 m, 108 obiektów, 8 kraw
 Następnie: Get-Content Data/Regions/podlaskie-074-077/roads.graph.json
 podlaskie-074-077 --check-route S–N i N–S OK (3 węzły), 4 kadry QA. Build wymaga tekstur w prywatnej kopii.
 Następnie: robocopy art-source/world C:\kamion-wt\tile-podlaskie-074-077-s25\artifacts\tile-podlaskie-074-077-s25/run/art-source/world /E
+podlaskie-074-077 build_world OK 296,44 s, eksport 1036 punktów, raport GIS i rzuty gotowe. Brak route_links w kopii.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
