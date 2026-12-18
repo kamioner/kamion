@@ -8521,3 +8521,5 @@ B-5301 · LoomKits.Compare porównuje pary zestaw/część. Ilości dodatnie Int
 Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g77-b5301-s25\proba
 B-5301 · 8 przypadków NUnit skompilowanych, 33/33 asercje offline, .NET SDK 10.0.404 bez błędów i ostrzeżeń.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-5301 · 77/77 testów budżetowych, 2 unikalne GUID. Raport artifacts/codex-g77-b5301-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zajęciu slotu podczas odbioru D107 sprawdza 8 przypadków w XML po komendzie: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
