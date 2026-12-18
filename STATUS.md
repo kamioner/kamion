@@ -8494,3 +8494,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m p
 ## tile-podlaskie-071-083-s25 — testy i raport
 77 passed, 95,24 s. Blokada prep5, potrzebne przywrócenie cache przez lidera. Wyniki w artifacts/tile-podlaskie-071-083-s25/WYNIKI.md.
 Dalej po przywróceniu: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-083 -CacheRoot 'C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
+
+## codex-game-triage75-s25 · S70
+Zarezerwowano B-5101–5115, przygotowano backlog. Dalej sprawdź zależność przed zleceniem kart poleceniem git show main:game/Assets/_Project/Gameplay/CargoFit.cs
