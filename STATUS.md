@@ -8448,3 +8448,6 @@ Następny krok: Get-Content artifacts/codex-g70-b4601-s25/WYNIKI.md
 ## B-4704 · codex-g71-b4704-s25
 Model doboru par z cofaniem, walidacją i CargoFit. Następnie testy i próba offline.
 Następna komenda: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g71-b4704-s25/proba
+
+B-4704 · NUnit Game.Tests.EditMode.B4704Tests, .NET offline 6/6, 51 asercji. Unity UNVERIFIED.
+Następna komenda: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
