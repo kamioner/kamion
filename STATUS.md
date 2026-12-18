@@ -8579,3 +8579,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' scri
 
 tile-podlaskie-061-108-r2-s25 — Eksport trasy i kontrola przeszkód
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py
+
+tile-podlaskie-061-108-r2-s25 — Testy budżetowe exit 0, trasa 257 m i raporty generatora
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/junction_topview.py --region podlaskie-061-108 --out artifacts/tile-podlaskie-061-108-r2-s25/junctions
