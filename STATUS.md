@@ -8354,3 +8354,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-107-153 -CacheRoot C:\k
 
 509. Prywatny staging 12/12 SHA OK, derived lokalny, generated brak
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-107-153
+
+509. Ingest exit 1 odsyła do zaakceptowanego indeksu offline. Utworzono pusty derived po odpięciu
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-107-153 --offline-index
