@@ -8381,3 +8381,4 @@ Karta 570 obecna, CheckOnly exit 1, brak katalogu prep5. OSM SHA zgodne. Następ
 Testy budżetowe 77/77. Następnie: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' 'C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-092-151-s25/seams.py'
 Prywatne odtworzenie z przypiętych URL, CheckOnly i DetachDerived exit 0, 15 SHA zgodnych. Następnie: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-092-151 --offline-index
 build_region --offline-index --output-root artifacts/tile-podlaskie-092-151-s25/stage exit 0. 95 węzłów, 100 krawędzi, 384 budynki. Następnie: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' 'C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-092-151-s25/seams.py'
+11 szwów grafu i punkty QA, ograniczenie 7,5 t na południu. Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-151-s25
