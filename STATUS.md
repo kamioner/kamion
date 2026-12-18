@@ -8561,3 +8561,5 @@ BLOCKED, brak wpisu coverage, 9 luk NMT. Cache prep6 8/8 SHA i rozmiarów zgodny
 Następnie: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/tile-podlaskie-092-155-r2-s25/audit.py
 Audyt rastrów (audit.log) — 8 braków w rdzeniu i 1 w marginesie, orto 0. PRG rdzeń 2012, ±4200 m także 2063 (brak paczek w prep6 kafla).
 Następnie: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+77 passed w 120,55 s. Najbliższa luka 6,39 m od DW662 (wyciąg r1). Bez świata, bez odbioru. Lider — uzupełnić NMT i paczki 2063, zatwierdzić PRG i coverage, odizolować katalogi.
+Następnie po aktualizacji wejść: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/tile-podlaskie-092-155-r2-s25/audit.py
