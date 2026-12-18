@@ -8541,3 +8541,4 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 ### B-6211 · codex-g86-b6211-s25
 Model wyboru magazynu z walidacją i bramką CargoFit. Następnie `dotnet new console --no-restore -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g86-b6211-s25/proba`.
 B-6211 · Dodano 10 przypadków NUnit i metadane. Następnie `pwsh C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g86-b6211-s25/proba/check.ps1`.
+B-6211 · .NET 62/62, GIS 77/77. Raport artifacts/codex-g86-b6211-s25/WYNIKI.md. Unity UNVERIFIED. Lider po integracji fali: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola XML.
