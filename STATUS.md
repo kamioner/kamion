@@ -8565,3 +8565,4 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 G94 · Zarezerwowano B-7001–7015 w lead-s25/backlog-reserved.txt. B-3101 zajęte przez g55. Dalej po spisaniu S89 uruchom git diff --check.
 G94 · S89 i 15 kart, 60 ścieżek bez kolizji z main i 109 katalogami zadania. Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage94-s25/sciezki.txt | Sort-Object -Unique | Measure-Object
 G94 · 15 task.md zweryfikowanych i dopisanych po jednym wpisie do queue.txt. Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt | Select-String '^codex-g94-'
+G94 · Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage94-s25/WYNIKI.md. Dalej po scaleniu: git ls-tree -r --name-only HEAD | Select-String 'Detour|B70(0[1-9]|1[0-5])Tests'
