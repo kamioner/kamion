@@ -8421,3 +8421,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 Fala 67 · S62 i rezerwacja B-4301–4315.
 Następny krok · Get-Content docs/owner/BACKLOG-S62.md
+
+Fala 67 · 15 kart i 60 rozłącznych ścieżek po kontroli 1079 plików.
+Następny krok · Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage67-s25/sciezki.txt
