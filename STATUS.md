@@ -8444,3 +8444,5 @@ Następny krok · Get-Content Data/Regions/podlaskie-105-153/roads.graph.json
 Następny krok · pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-105-153-s25
 506 · build_world exit 1 po 384,79 s, far_field PRG/BDOT 292813 m² poza pokryciem. KRTG przeniesiony do dowodów, manifest częściowy poza commitem.
 Następny krok · & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' scripts/export-route.py --region podlaskie-105-153
+506 · Eksport W–N 708 punktów, 1414 m. route_obstacles 0/0/0, edge_closures 0.
+Następny krok · & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
