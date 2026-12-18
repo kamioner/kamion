@@ -8397,3 +8397,6 @@ Następny krok: rg '^## B-' docs/owner/BACKLOG-S59.md
 
 G64 · 15 kart w kolejce, 60 rozłącznych ścieżek, GIS 77 passed. Dowody w artifacts/codex-game-triage64-s25/WYNIKI.md. Odbiór Unity D107 pozostaje UNVERIFIED.
 Następny krok lidera: git diff main...codex-game-triage64-s25 -- docs/owner/BACKLOG-S59.md STATUS.md
+
+B-4202 codex-g66-b4202-s25 · Model wyboru beczek i walidacja CargoFit.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/ApiaryDrumLoad.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g66-b4202-s25\proba
