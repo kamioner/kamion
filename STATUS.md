@@ -8529,3 +8529,5 @@ tile-podlaskie-086-079-s25 • świat i eksport 1110 punktów. Dalej — & 'C:\U
 tile-podlaskie-086-079-s25 • QA GIS E i N, 0 kolizji. Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 
 tile-podlaskie-086-079-s25 • 75 passed i 2 skipped, orto sprawdzone. Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q -rs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+tile-podlaskie-086-079-s25 • raport GIS, S/W i Win64 oczekują. Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-086-079,podlaskie-087-079,podlaskie-086-080,podlaskie-085-079,podlaskie-086-078 --json artifacts/tile-podlaskie-086-079-s25/seams.json --md artifacts/tile-podlaskie-086-079-s25/seams.md
