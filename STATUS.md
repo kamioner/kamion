@@ -8543,3 +8543,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/FoldCrateMidnight.cs
 
 B-6315 — 5 przypadków NUnit EditMode, w tym obie granice doby i limit long.
 Następny krok: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g87-b6315-s25/proba --no-restore
+
+B-6315 — .NET 58/58, budżety 77/77, raport w artifacts/codex-g87-b6315-s25/WYNIKI.md. Unity UNVERIFIED do odbioru D107 z XML.
+Następny krok (powtórka offline): dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g87-b6315-s25/proba -p:Nullable=disable -p:UseSharedCompilation=false
