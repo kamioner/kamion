@@ -8537,3 +8537,6 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 
 G86 • Zarezerwowano B-6201–6215 dla S81. CargoFit dostępny na 64c81ca48d.
 Dalej: git diff --check -- docs/owner/BACKLOG-S81.md
+
+G86 • S81 zawiera 15 modeli dostaw chłodnią.
+Dalej: Get-Content docs/owner/BACKLOG-S81.md
