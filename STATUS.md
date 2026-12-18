@@ -8536,3 +8536,6 @@ Następnie: Copy-Item game/Assets/_Project/Gameplay/LoomLabels.cs,game/Assets/_P
 
 B-5312 | 7 przypadków NUnit, kopie modelu i CargoFit w proba.
 Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g77-b5312-s25/proba
+
+B-5312 | Offline 7/7, 49 asercji, GIS 77/77. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g77-b5312-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie (lider, zbiorczo D107): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
