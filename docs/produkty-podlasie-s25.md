@@ -45,3 +45,5 @@ Sprawdź commit z removed.csv i sumy z manifest.json przez junction kafla. Do od
 Trasy są w evidence. Na 094-138 użyj route.bytes, na 089-138 final_route.bytes po korekcie (obie kopie mają ten sam SHA-256), na pozostałych wybierz <kafel>_route.bytes. Na 086-144 sprawdź zgłoszenia edge_closures_check z raportu autora. Przed aktywacją wykonaj punkty 4 i 5.
 
 Przy odbiorze odróżniaj katalog zlecenia artifacts/tile-podlaskie-XXX-YYY-s25 od paczki w magazynie. Sam task.md i obecność gałęzi w historii main nie potwierdzają wykonania zadania. Przed przeniesieniem wymagaj exit=0 w cli.status tego zlecenia. Przy braku statusu pozostaw worktree i gałąź do wyjaśnienia.
+
+Dla 085-058 użyj głównego manifest.json do importu świata. supplement-18/manifest.json opisuje wyłącznie dodatkowe wejścia GUGiK. Ich ścieżki licz względem supplement-18.
