@@ -8533,3 +8533,6 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 
 B-5511: model GlassArtEdges, 2 listy krawędzi, licznik pustych pól long.
 Dalej: Get-Content game/Assets/_Project/Gameplay/GlassArtEdges.cs (przygotować przypadki B5511Tests).
+
+B-5511: 7 przypadków NUnit EditMode, bez uruchamiania Unity.
+Dalej: pwsh -File artifacts/codex-g79-b5511-s25/proba.ps1 (przygotować i wykonać próbę offline).
