@@ -8373,3 +8373,4 @@ Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cm
 Po przywróceniu cache — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-158 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
 Runda produkty20 — 4 scalone kafle z exit=0 na C, 090-153 ma generated poza Git. Dalej: uv run --no-project python artifacts/codex-podlasie-produkty20-s25/archive.py
 Produkty20 — cztery manifesty i junctiony, 388 GLB świata. Dalej: uv run --no-project python artifacts/codex-podlasie-produkty20-s25/verify.py artifacts/codex-podlasie-produkty20-s25
+Produkty20 — SHA, 391 GLB, 3 KRTG, brak różnic, plany rmwt sprawdzone. Dalej: pwsh scripts/cli-jobs/rmwt.ps1 -Names tile-podlaskie-072-122-s25
