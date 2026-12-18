@@ -8536,3 +8536,4 @@ B-5306 | NUnit, 8 przypadków. Dalej: dotnet run --project C:/Users/matma/Docume
 B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-6005: model kasety i CargoFit. Dalej: Get-Content game/Assets/_Project/Gameplay/BilliardBallTray.cs
+B-6005: 5 przypadków NUnit. Dalej: dotnet run --project artifacts/codex-g84-b6005-s25/proba
