@@ -8447,3 +8447,6 @@ Dalej: pwsh artifacts/tile-podlaskie-103-153-s25/recover.ps1
 
 podlaskie-103-153 • WFS i 12 SHA zgodnych, staging prywatny
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-103-153 --offline-index
+
+podlaskie-103-153 • build_region 25 węzłów 24 krawędzie 171 budynków
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-103-153-s25
