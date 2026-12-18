@@ -8537,3 +8537,6 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 
 G83 — zarezerwowano B-5901–5915 w backlog-reserved.txt. CargoFit dostępny na main 64c81ca48d.
 Następny krok: git diff --check -- docs/owner/BACKLOG-S78.md
+
+G83 — S78 opisuje 15 modeli i próby graniczne. Integracja osobno.
+Następny krok: Get-Content docs/owner/BACKLOG-S78.md -Encoding utf8 | Select-String '^\|B-'
