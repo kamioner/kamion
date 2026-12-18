@@ -8543,3 +8543,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/GelatoReceipt.cs; dotnet --list
 
 B-6212: dodano 11 przypadków NUnit i kopie do próby offline.
 Dalej: dotnet test artifacts/codex-g86-b6212-s25/proba/Receipt.csproj -- NUnit.TestOutputXml=.
+
+B-6212: .NET 11/11, 102 asercje, GIS 77/77. Dowody w artifacts/codex-g86-b6212-s25. Unity UNVERIFIED.
+Dalej (lider przy odbiorze fali): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
