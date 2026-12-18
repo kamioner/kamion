@@ -8412,3 +8412,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/NewsprintInsert.cs
 
 B-4003 — 7 przypadków NUnit EditMode.
 Następny krok: dotnet new console -o artifacts/codex-g64-b4003-s25/proba --no-restore
+
+B-4003 — .NET 34/34, GIS 77/77, raport artifacts/codex-g64-b4003-s25/WYNIKI.md. Unity UNVERIFIED do D107.
+Następny krok lidera po odbiorze: Select-String 'Game.Tests.EditMode.B4003Tests' artifacts/logs/*.xml
