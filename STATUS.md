@@ -8410,3 +8410,6 @@ Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artif
 ## B-4210
 Model z bramką CargoFit, sumowaniem SKU i atomowym rozchodem. Brak SKU oznacza zero.
 Następnie: Get-Content game/Assets/_Project/Gameplay/ApiaryCaseMix.cs
+
+B-4210: 5 przypadków NUnit EditMode, kopie źródeł w proba.
+Następnie: dotnet build "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g66-b4210-s25\proba"
