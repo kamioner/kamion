@@ -8421,3 +8421,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4313 · Model jednej wizyty, unia i kontrola przepełnienia. Przed zmianą brak modelu i testów.
 Następny krok · Get-Content game/Assets/_Project/Gameplay/StageFreightWaitFee.cs
+
+B-4313 · 17 przypadków NUnit przygotowanych do D107. Skopiowano źródła.
+Następny krok · dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g67-b4313-s25/proba --no-restore
