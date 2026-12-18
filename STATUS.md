@@ -8530,3 +8530,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-5212 | GIS 77/77. Raport i próba w artifacts/codex-g76-b5212-s25. Unity UNVERIFIED do zbiorczego XML.
 Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-5503 | Model wyboru skrzyni z bramką palet, walidacją i dokładnym porównaniem objętości.
+Następnie przygotuj próbę i testy: dotnet new console -o artifacts/codex-g79-b5503-s25/proba --no-restore
