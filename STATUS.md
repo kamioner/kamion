@@ -8518,3 +8518,5 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 
 B-5304 · Model LoomYarn z bramką CargoFit i niedoborem jednej partii. Brak BACKLOG-S72 w bazie 3108ea6e.
 Dalej po dodaniu testów: dotnet build artifacts/codex-g77-b5304-s25/proba
+B-5304 · 9 przypadków NUnit EditMode. Unity UNVERIFIED do D107.
+Dalej: dotnet build artifacts/codex-g77-b5304-s25/proba
