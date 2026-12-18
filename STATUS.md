@@ -8395,3 +8395,5 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-105-153 -CacheRoot
 Następnie: git worktree list --porcelain
 podlaskie-074-077 WFS potwierdził godła, prywatny cache z manifestów 11/11 SHA, staging 0/0 w fizycznej ścieżce worktree. Brak derived i generated.
 Następnie w prywatnej kopii: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-074-077 --offline-index
+podlaskie-074-077 build_region offline exit 0. Z 129,88 m, 108 obiektów, 8 krawędzi, 0 braków NMT. Produkty w artifacts/tile-podlaskie-074-077-s25/run.
+Następnie: Get-Content Data/Regions/podlaskie-074-077/roads.graph.json
