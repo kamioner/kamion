@@ -8374,3 +8374,6 @@ Po przywróceniu cache — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094
 ‌
 ADR 0943 podlaskie-102-151 — coverage 557, CheckOnly 1, brak cache prep5. OSM SHA zgodne. Odtwarzanie z indeksów WFS do prywatnego katalogu.
 Dalej — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-102-151 -CacheRoot artifacts/tile-podlaskie-102-151-s25/cache -CheckOnly
+
+0943 podlaskie-102-151 — Staging 10/10 SHA, CheckOnly i DetachDerived 0, prywatne wejścia
+Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-102-151
