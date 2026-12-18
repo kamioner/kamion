@@ -8537,3 +8537,6 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 
 G84 · Rezerwacja B-6001–6015 i S79, 15 kart. Następnie wykonaj
 Select-String "^- B-" docs/owner/BACKLOG-S79.md
+
+G84 · 15 kart i task.md sprawdzonych, 60 różnych ścieżek. Kolejka przed wpisem
+Select-String codex-g84- C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt
