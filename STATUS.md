@@ -8540,3 +8540,5 @@ Produkty28 S25. 8 scalonych kafli exit=0 (6 C, 2 E). Dalej: uv run --no-project 
 Produkty28. 6 rewizji C na F, SHA OK. Dalej po E: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts/codex-podlasie-produkty28-s25/check.ps1
 
 Produkty28. 8 paczek na F, 8 worktree usuniętych, pytest 77 OK. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts/codex-podlasie-produkty28-s25/removed.csv
+
+Produkty28. 2943 pliki, 1040 GLB, SHA OK, cache SSD bez kandydatów. Odbiór: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts/codex-podlasie-produkty28-s25/WYNIKI.md
