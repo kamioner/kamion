@@ -8504,3 +8504,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
 
 B-5015 · Model porównuje koszty pełnych tras, pilnuje limitów i remisu ordinal.
 Dalej: dotnet build artifacts/codex-g74-b5015-s25/proba
+
+B-5015 · Dodano 10 przypadków NUnit. Model z CargoFit skompilowany bez ostrzeżeń.
+Dalej: Copy-Item game/Assets/_Project/Tests/EditMode/B5015Tests.cs artifacts/codex-g74-b5015-s25/proba
