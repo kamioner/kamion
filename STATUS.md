@@ -8374,3 +8374,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 tile-podlaskie-072-123-s25 — Świat i eksport 0, 591 punktów, 1181 m
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-072-123 --out artifacts/tile-podlaskie-072-123-s25/route_obstacles.json
+
+tile-podlaskie-072-123-s25 — GIS 0, budżety 75 OK 2 skip, para na szwie S exit 1 i most do kontroli
+Następnie: Get-Content artifacts/tile-podlaskie-072-123-s25/edges.log
