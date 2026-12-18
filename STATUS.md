@@ -8413,3 +8413,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/NewsprintBypass.cs
 
 B-4011: 8 przypadków NUnit EditMode, oba nowe GUID.
 Następnie: New-Item -ItemType Directory -Force artifacts/codex-g64-b4011-s25/proba
+
+B-4011: kompilacja .NET OK, 36/36 asercji offline, 77/77 GIS. Raport artifacts/codex-g64-b4011-s25/WYNIKI.md. Unity UNVERIFIED (D107).
+Lider po odbiorze fali: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B4011Tests'
