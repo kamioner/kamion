@@ -8566,3 +8566,5 @@ B-6501 | 34fe6afc bez modelu i testów. BACKLOG-S84 nieobecny. Dodano CinemaScre
 Następnie przygotować testy i kopie offline: `New-Item -ItemType Directory -Force artifacts/codex-g89-b6501-s25/proba`
 B-6501 | Dodano 8 przypadków NUnit i kopie do próby .NET SDK.
 Następnie po dodaniu licznika asercji: `dotnet run --project artifacts/codex-g89-b6501-s25/proba`
+B-6501 | .NET 8/8, 58 asercji, budżety 77/77. Raport artifacts/codex-g89-b6501-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie lider w zbiorczym odbiorze D107: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola XML Game.Tests.EditMode.B6501Tests.
