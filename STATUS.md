@@ -8555,3 +8555,7 @@ Dalej: dotnet run --project artifacts/codex-g82-b5801-s25/proba
 
 B-5801 · SDK 14/14, 45 asercji, GIS 77/77. Raport artifacts/codex-g82-b5801-s25/WYNIKI.md. Unity UNVERIFIED.
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5801Tests'
+
+### tile-podlaskie-092-155-r2-s25 · ADR 0903
+BLOCKED, brak wpisu coverage, 9 luk NMT. Cache prep6 8/8 SHA i rozmiarów zgodnych z wykazem r1. derived i gugik współdzielone, bez stagingu.
+Następnie: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/tile-podlaskie-092-155-r2-s25/audit.py
