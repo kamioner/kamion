@@ -8509,3 +8509,5 @@ Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform E
 
 B-5115 · Przed zmianą 0 plików funkcji. Dodano FencingReturns z kontrolą CargoFit i sumy groszy.
 Dalej: dotnet new console -o artifacts/codex-g75-b5115-s25/check --no-restore
+B-5115 · Przygotowano 12 przypadków NUnit EditMode do D107, bez uruchamiania.
+Dalej: dotnet run --project artifacts/codex-g75-b5115-s25/check -c Release
