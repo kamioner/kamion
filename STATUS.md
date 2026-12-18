@@ -8565,3 +8565,5 @@ tile-podlaskie-091-136-r2-s25 — DK8 N-E i E-N po 11 węzłów, cztery kamery. 
 tile-podlaskie-091-136-r2-s25 — świat i eksport 1309 m. Dalej: `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-091-136 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-091-136-r2-s25/route.json`
 
 tile-podlaskie-091-136-r2-s25 — 75 testów OK, 2 pominięte, DK8 bez kolizji. Dalej: `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-091-136,podlaskie-092-136`
+
+tile-podlaskie-091-136-r2-s25 — ADR 0837, cztery szwy i sześć kontroli tras. Dalej: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-091-136-r2-s25/WYNIKI.md`
