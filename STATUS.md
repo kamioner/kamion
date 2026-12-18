@@ -8492,3 +8492,4 @@ tile-podlaskie-116-078-s25 — eksport trasy kod 0. Dalej: & C:/Users/matma/Docu
 tile-podlaskie-116-078-s25 — raporty GIS i widoki skrzyżowań. Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 tile-podlaskie-116-078-s25 — testy budżetowe kod 0. Dalej: Get-Content artifacts/tile-podlaskie-116-078-s25/time.txt
 tile-podlaskie-116-078-s25 — audyt W i S, dwa błędy poza trasą, oba braki powierzchni poza bbox. Dalej: Get-Content artifacts/tile-podlaskie-116-078-s25/audit.log
+tile-podlaskie-116-078-s25 — ADR 0952, szwy UTF-8 i oględziny 24 punktów orto. Dalej: Get-Content artifacts/tile-podlaskie-116-078-s25/WYNIKI.md
