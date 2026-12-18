@@ -8386,3 +8386,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.
 
 572 — DW689 oba kierunki i 3 kamery, dojazd access=no wyłączony
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-118-077 --context --refresh-restrictions (slot heavy)
+
+572 — świat 64+64 GLB, eksport 1152 punktów, slot zwolniony
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/route_obstacles.py --region podlaskie-118-077
