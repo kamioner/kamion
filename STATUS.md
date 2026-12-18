@@ -8422,3 +8422,4 @@ tile-podlaskie-060-113-s25 — 551/0937, prep5 niedostępny, CheckOnly 1. Dalej:
 tile-podlaskie-060-113-s25 — 14 SHA OK, prywatny staging. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-060-113 --offline-index
 tile-podlaskie-060-113-s25 — build_region 0, 17 węzłów, 16 krawędzi, 112 budynków. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-060-113 --check-route
 tile-podlaskie-060-113-s25 — check-route ES i SE 0. Po zajęciu heavy: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-060-113 --context --refresh-restrictions
+tile-podlaskie-060-113-s25 — world 736 s, eksport 2403 m. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-060-113
