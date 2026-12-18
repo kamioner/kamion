@@ -8564,3 +8564,4 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 tile-podlaskie-090-138-r2-s25 — main 34fe6afc2d, coverage 336, CheckOnly 12/12 exit 0. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-090-138 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-090-138 -DetachDerived
 tile-podlaskie-090-138-r2-s25 — staging 12 plików exit 0 po przejściu na fizyczną ścieżkę Git E:, lokalne derived i generated. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-090-138 --offline-index
+tile-podlaskie-090-138-r2-s25 — build_region 140/144, 314 budynków, Z 126 m. Dalej: Get-Content Data/Regions/podlaskie-090-138/roads.graph.json
