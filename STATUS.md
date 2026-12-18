@@ -8447,3 +8447,6 @@ Następny krok: Get-Content artifacts/codex-g70-b4601-s25/WYNIKI.md
 
 B-4710 Model KayakLanding i bramka CargoFit gotowe. Przed zmianą brak modelu i testów na 6c09cfea1a.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/KayakLanding.cs
+
+B-4710 Dodano 7 przypadków NUnit EditMode. Unity UNVERIFIED.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/KayakLanding.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g71-b4710-s25/proba
