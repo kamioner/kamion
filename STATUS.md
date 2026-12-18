@@ -8517,3 +8517,4 @@ B-5107 · .NET 12/12, 0 błędów i ostrzeżeń, budżety 77/77, oba GUID unikal
 Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 463 podlaskie-109-063 ADR 0849. Preflight BLOCKED PRG/NMT/ORTO, stage.log. Dalej kontrola OSM z worktree przez wgpy.cmd, po uzupełnieniu pwsh scripts/stage-podlasie.ps1 -Region podlaskie-109-063 -DetachDerived
+463 ADR 0849. OSM 261108 potwierdza access=no na 1715,657 m DK66. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
