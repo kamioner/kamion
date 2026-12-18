@@ -8533,3 +8533,5 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 
 B-5512 | Model doboru dla jednego okna, przed zmianą 0 plików karty. Popyt definiuje kolory.
 Następnie po dopisaniu testów: dotnet run --project artifacts/codex-g79-b5512-s25/proba
+B-5512 | 6 przypadków NUnit EditMode, w tym 11 zestawów błędnych danych.
+Następnie: dotnet run --project artifacts/codex-g79-b5512-s25/proba -c Release
