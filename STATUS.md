@@ -8386,3 +8386,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 tile-podlaskie-058-114-s25 — Świat 497,62 s i eksport 634 punktów
 Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-058-114
+
+tile-podlaskie-058-114-s25 — ADR 0871, 130 GLB zgodnych, 75 testów OK, 2 pominięte, szwy otwarte
+Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-058-114-s25/WYNIKI.md
