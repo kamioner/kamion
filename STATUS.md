@@ -8456,3 +8456,6 @@ Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 
 B-4712: Replay, walidacja definicji, zwroty przed wydaniami, oryginalne indeksy.
 Dalej: Get-ChildItem "$HOME/.nuget/packages" -Filter "*nunit*"
+
+B-4712: NUnit, 9 przypadków. Dalej:
+dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g71-b4712-s25/proba/proba.csproj
