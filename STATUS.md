@@ -8510,3 +8510,7 @@ Dalej: Get-Content Data/Regions/podlaskie-099-144/roads.graph.json
 ## tile-podlaskie-099-144-s25 — geometria
 S–E i E–S po 157,877 m, tranzyt HGV 11,5 t/oś niedostępny. 4 kamery i 4 punkty QA. Bez wyjątku.
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-099-144-s25
+
+## tile-podlaskie-099-144-s25 — check
+check exit 0, log artifacts/tile-podlaskie-099-144-s25/check.log. Tylko QA geometrii.
+Dalej: git status --short
