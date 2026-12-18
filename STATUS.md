@@ -8509,3 +8509,6 @@ Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform E
 
 B-5211 · Model kolejki i zwrotów po ID zgłoszenia, czas otwartych do końca okna.
 Dalej: Get-Content game/Assets/_Project/Gameplay/ChessSpares.cs (przygotowanie NUnit)
+
+B-5211 · 8 przypadków NUnit EditMode, dane WORKING_VALUE.
+Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g76-b5211-s25/proba
