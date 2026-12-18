@@ -8483,3 +8483,4 @@ tile-podlaskie-090-150-s25 — 18.12 ponowny CheckOnly odrzucony, brak coverage.
 tile-podlaskie-090-150-s25 — 77 passed w 125,15 s na bazie repozytorium. Dalej: Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-090-150.json
 tile-podlaskie-090-150-s25 — 2/2 osi N zgodne z kartą 86, obie trasy geometryczne DW662, SHA 1/12. Po uzupełnieniu NMT i zatwierdzeniu przez lidera: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-090-150 -CheckOnly
 tile-podlaskie-116-078-s25 — coverage 566 potwierdzone, CheckOnly 1, brak cache prep5. Dalej: Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-116-078.json
+tile-podlaskie-116-078-s25 — WFS 8/8, lokalnie SHA OSM zgodne. Dalej: pwsh artifacts/tile-podlaskie-116-078-s25/fetch.ps1
