@@ -8543,3 +8543,6 @@ Następnie: git grep -n "class B6214Tests" -- game/Assets/_Project/Tests
 
 B-6214 · 5 przypadków NUnit, 23 asercje. Unity czeka na odbiór D107.
 Następnie: dotnet run --project artifacts/codex-g86-b6214-s25/proba
+
+B-6214 · .NET 23/23 asercje, GIS 77/77. Raport i próba w artifacts/codex-g86-b6214-s25. Unity UNVERIFIED.
+Po odbiorze fali sprawdzić XML: Get-ChildItem artifacts -Recurse -Filter *.xml | Select-String 'Game.Tests.EditMode.B6214Tests'
