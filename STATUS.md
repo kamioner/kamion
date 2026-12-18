@@ -8483,3 +8483,6 @@ Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-068-
 
 438 testy GIS z prywatną kopią instancji C. 77 passed in 117.77s (0:01:57)
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-068-114-s25/verify.py
+
+438 SHA 192/192, oba kierunki zgodne, QA lokalnej 537259342 oczekuje. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-068-114-s25/WYNIKI.md.
+Lider: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-068-114-s25/WYNIKI.md
