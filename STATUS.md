@@ -8453,3 +8453,7 @@ Następny krok: dotnet test C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 
 B-4613 offline 14/14 przypadków, 58 asercji, budżety 77/77. Unity UNVERIFIED do XML fali D107.
 Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g70-b4613-s25/WYNIKI.md
+
+## codex-g72-b4809-s25 B-4809
+Model sprawdza n+1 luk i 3 werdykty CargoFit. Następny krok po dodaniu przypadków offline:
+dotnet run --project artifacts/codex-g72-b4809-s25/proba
