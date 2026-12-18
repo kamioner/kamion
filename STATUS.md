@@ -8430,3 +8430,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 434 / ADR 0820. Rejestr obecny, raw lokalny, derived junction, generated brak. CheckOnly prep5 exit 1, brak cache. Pin 2025 bez fallbacku.
 Dalej: Get-Content Data/SourceManifests/*podlaskie-067-113*.json
+
+434. WFS 8/8 URL, SHA 12/12. Prywatny CheckOnly i DetachDerived 0, po odpięciu utworzono pusty derived.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-067-113
