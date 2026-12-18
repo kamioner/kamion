@@ -8503,3 +8503,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/FencingCorners.cs
 
 B-5103 · Dodano 16 przypadków NUnit EditMode. Unity UNVERIFIED (D107).
 Następnie: dotnet new console --no-restore -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g75-b5103-s25\offline
+
+B-5103 · .NET 16/16, GIS 77/77, unikalne GUID. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g75-b5103-s25\WYNIKI.md.
+Następnie lider po zbiorczym odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern B5103Tests
