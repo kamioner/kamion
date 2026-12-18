@@ -8354,3 +8354,6 @@ Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-058-112 -
 
 tile-podlaskie-058-112-s25 — DK63 N-E 1714,839 m, końce i cztery punkty QA
 Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-058-112 --check-route
+
+tile-podlaskie-058-112-s25 — Świat i eksport 859 punktów, 12 lane_blind_end poza trasą
+Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-058-112
