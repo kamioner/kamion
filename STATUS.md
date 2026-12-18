@@ -8378,3 +8378,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -m p
 
 ADR 0954 | 77 passed w 99,90 s, exit 0. Log artifacts/tile-podlaskie-091-150-s25/tests.log.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' artifacts/tile-podlaskie-091-150-s25/osm.py
+
+ADR 0954 | DW653 E–N i DW655 W–N dwukierunkowe w OSM. 3 kamery i trasa robocza, brak potwierdzonego zawracania.
+Po odtworzeniu cache: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-091-150 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
