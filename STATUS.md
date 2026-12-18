@@ -8465,3 +8465,7 @@ Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifact
 ### codex-g71-b4715-s25 · próba .NET
 Skorygowano dane próby przepełnienia szczytu (graniczne MaxValue jest dopuszczalne). Logi w artifacts/codex-g71-b4715-s25.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+### codex-g71-b4715-s25 · odbiór offline
+.NET 30/30, GIS 77/77. Raport artifacts/codex-g71-b4715-s25/WYNIKI.md. Unity UNVERIFIED do zbiorczego odbioru D107.
+Lider po odbiorze: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B4715Tests'
