@@ -1,0 +1,66 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "ADR 0938, OSM. Framing WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "kolno_south",
+      "pos_en": [
+        58.234,
+        -1024.0
+      ],
+      "heading_deg": 0,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "Kolno 97516321"
+    },
+    {
+      "id": "kolno_sw",
+      "pos_en": [
+        -8.267,
+        -50.712
+      ],
+      "heading_deg": 46,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "asfalt / żwir"
+    },
+    {
+      "id": "kolno_ne",
+      "pos_en": [
+        139.355,
+        89.621
+      ],
+      "heading_deg": 330,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "żwir / asfalt"
+    },
+    {
+      "id": "kolno_north",
+      "pos_en": [
+        -270.892,
+        1024.0
+      ],
+      "heading_deg": 160,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "332076563"
+    },
+    {
+      "id": "kolno_gate",
+      "pos_en": [
+        695.95,
+        -822.766
+      ],
+      "heading_deg": 270,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "14022528789"
+    }
+  ]
+}

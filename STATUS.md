@@ -8564,3 +8564,6 @@ Następnie  C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd too
 
 ## tile-podlaskie-059-113-r2-s25 — Region offline OK 68 węzłów 71 krawędzi 116 budynków
 Następnie  Get-Content Data/Regions/podlaskie-059-113/terrain.json
+
+## tile-podlaskie-059-113-r2-s25 — QA S-N OK, N-S exit 0, tylko techniczna
+Następnie  C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-059-113 --context --refresh-restrictions
