@@ -8565,3 +8565,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 [tile-podlaskie-089-153-r2-s25] Punkty QA i weryfikacja obu jezdni. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-089-153 --context --refresh-restrictions
 
 [tile-podlaskie-089-153-r2-s25] Świat i eksport S61 1118 m. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-089-153 --out artifacts/tile-podlaskie-089-153-r2-s25/route_obstacles.json
+
+[tile-podlaskie-089-153-r2-s25] QA GIS szew S 4 drogi bez FAIL. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
