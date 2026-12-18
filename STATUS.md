@@ -8437,3 +8437,5 @@ Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/arti
 
 B-4603 · Model z walidacją całej kolejki i bramką CargoFit. Przeciążony bok nie ma planu.
 Następny krok · Copy-Item game/Assets/_Project/Gameplay/WindowRackDepth.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g70-b4603-s25/proba
+B-4603 · Dodano 9 przypadków Game.Tests.B4603Tests, kopie źródeł do próby offline.
+Następny krok · dotnet new console --no-restore -o artifacts/codex-g70-b4603-s25/proba
