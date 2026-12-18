@@ -8532,3 +8532,4 @@ B-5212 | GIS 77/77. Raport i próba w artifacts/codex-g76-b5212-s25. Unity UNVER
 Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-5306 | Model LoomCrates, stan po poprawnym prefiksie. Dalej: git diff --check -- game/Assets/_Project/Tests/EditMode/B5306Tests.cs
+B-5306 | NUnit, 8 przypadków. Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g77-b5306-s25/proba -c Release
