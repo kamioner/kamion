@@ -8538,3 +8538,7 @@ Następnie: dotnet run --project artifacts/codex-g80-b5612-s25/proba
 ## B-5612 testy
 8 przypadków NUnit, kompilacja kopii z NUnit 3.14.0 bez błędów.
 Następnie: dotnet run --project artifacts/codex-g80-b5612-s25/proba
+
+## B-5612 odbiór offline
+43/43 asercje, 77/77 GIS. Raport i logi w artifacts/codex-g80-b5612-s25. Unity UNVERIFIED do zbiorczego XML.
+Następnie (lider po odbiorze): Select-String -Path artifacts/logs/*.xml -Pattern 'Game.Tests.EditMode.B5612Tests'
