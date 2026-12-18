@@ -8562,3 +8562,6 @@ Dalej — Get-ChildItem F:\kamion-archiwum\cache-prep\podlaskie-090-150 -Recurse
 
 ADR 0472 r2 — zmierzono 5 luk wewnątrz i 14 w buforze S. Współrzędne w nodes.log.
 Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+0472 r2 — 77/77 GIS. Raport artifacts/tile-podlaskie-090-150-r2-s25/WYNIKI.md. Oczekuje na GRID1 i PRG lidera.
+Po zatwierdzeniu — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-090-150 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-090-150 -CheckOnly
