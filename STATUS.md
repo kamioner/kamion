@@ -8561,3 +8561,6 @@ B-5813 · 15 przypadków NUnit przygotowanych do odbioru D107. Kopie w proba.
 Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g82-b5813-s25/proba
 B-5813 · SDK 41/41 asercji, GIS 77/77. Raport artifacts/codex-g82-b5813-s25/WYNIKI.md. Unity UNVERIFIED, 15 przypadków.
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5813Tests'
+
+B-6510 | Baza fc8c2f65, brak modelu i testów. CargoFit zwraca Status, SDK 10.0.404. BACKLOG-S84 nieobecny.
+Następnie: git diff --check -- game/Assets/_Project/Gameplay/CinemaSlot.cs
