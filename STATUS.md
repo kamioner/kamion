@@ -8294,3 +8294,4 @@ Karta 426 obecna, brak cache prep5 (CheckOnly exit 1), derived nadal współdzie
 Testy GIS 77/77. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-071-083-s25/audit.py
 ADR 0812. Audyt OSM zakończony, brak 11 wejść. Po przywróceniu prep5: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-083 -CacheRoot 'C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
 453 ADR 0839. CheckOnly exit 1, brak cache prep5. OSM SHA OK. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-090-136 -CacheRoot artifacts/tile-podlaskie-090-136-s25/cache -CheckOnly
+453 prywatny staging 12 SHA OK, oba exit 0. Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-090-136 --offline-index
