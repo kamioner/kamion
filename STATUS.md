@@ -8444,3 +8444,7 @@ Następny krok: dotnet build artifacts/codex-g70-b4601-s25/proba (następnie kon
 
 B-4601 offline 30/30 asercji, budżety 77/77. Unity UNVERIFIED do XML fali. Raport i logi gotowe.
 Następny krok: Get-Content artifacts/codex-g70-b4601-s25/WYNIKI.md
+
+## B-4704 · codex-g71-b4704-s25
+Model doboru par z cofaniem, walidacją i CargoFit. Następnie testy i próba offline.
+Następna komenda: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g71-b4704-s25/proba
