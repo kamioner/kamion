@@ -8403,3 +8403,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tool
 
 537 • build_region offline 0, 9 węzłów, 6 krawędzi, 95 budynków. Z 137,05 m.
 Dalej: Get-Content Data/Regions/podlaskie-070-124/roads.graph.json
+
+537 • check-route 0 w obu kierunkach 1680N, 3 węzły. Orto pokazuje brakujące rondo. Cztery punkty QA.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-070-124-s25
