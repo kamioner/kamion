@@ -8399,3 +8399,6 @@ Dalej: Get-Content tools/worldgen/qa/junction_topview.py
 
 ### tile-podlaskie-116-080-s25 — Porównanie orto i GLB w 3 punktach, braki powierzchni tylko poza W i S
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-116-080-s25
+
+### tile-podlaskie-116-080-s25 — ADR 0949, DW685 sprawdzona w obu kierunkach, odbiór warunkowy
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-116-080,podlaskie-115-080 --json C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-116-080-s25/W.json --md C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-116-080-s25/W.md (po dostarczeniu sąsiada)
