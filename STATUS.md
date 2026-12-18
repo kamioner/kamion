@@ -8536,3 +8536,5 @@ B-5306 | NUnit, 8 przypadków. Dalej: dotnet run --project C:/Users/matma/Docume
 B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 G85 | Zarezerwowano B-6101–6115 po B-6015. CargoFit dostępny na main 64c81ca48d.
 G85 | Dalej — git diff --check -- docs/owner/BACKLOG-S80.md
+G85 | S80 obejmuje 15 modeli transportu wystawy.
+G85 | Dalej — Select-String "^\| B-" docs/owner/BACKLOG-S80.md
