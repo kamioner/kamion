@@ -8519,3 +8519,5 @@ B-5409 · Model historii jednej skrzyni z bramką CargoFit i ostatnim pewnym sta
 Dalej po dodaniu przypadków: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g78-b5409-s25/proba
 B-5409 · Dodano 7 przypadków NUnit EditMode. Kompilacja modelu .NET 0 błędów i ostrzeżeń.
 Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g78-b5409-s25/proba
+B-5409 · Offline 164/164, 7 przypadków, budżety 77/77. NUnit skompilowany, Unity UNVERIFIED. artifacts/codex-g78-b5409-s25/WYNIKI.md
+Dalej dla lidera po zajęciu slotu D107: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
