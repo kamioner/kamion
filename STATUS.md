@@ -8552,3 +8552,6 @@ Następnie: Copy-Item game/Assets/_Project/Gameplay/SeedlingCrewSlot.cs,game/Ass
 
 B-5809: przygotowano B5809Tests i kopie offline.
 Następnie: dotnet test C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g82-b5809-s25\proba/proba.csproj -- NUnit.TestOutputXml=C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g82-b5809-s25\proba
+
+B-5809: .NET NUnit 16/16, 68 asercji, GIS 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g82-b5809-s25/WYNIKI.md. Unity UNVERIFIED (D107).
+Lider przy zbiorczym odbiorze po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
