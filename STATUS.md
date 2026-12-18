@@ -8573,3 +8573,6 @@ Dalej: Get-Content Data/Regions/podlaskie-103-147/roads.graph.json
 
 373 r2 — NS i SN rc=0 po dwa węzły, wyłącznie test topologii
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+373 r2 — Budżety 75 OK, 2 pominięte w 307,94 s
+Dalej: Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-103-148.json
