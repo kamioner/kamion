@@ -8470,3 +8470,5 @@ Model i metadane gotowe. Kopie w proba.
 Następnie: dotnet build C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g73-b4913-s25/proba
 Dodano 8 przypadków NUnit. Model skompilowany bez ostrzeżeń.
 Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g73-b4913-s25/proba po przygotowaniu asercji.
+Offline 61/61, budżety 77/77. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g73-b4913-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
