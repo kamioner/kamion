@@ -1,0 +1,117 @@
+{
+  "adr": "0085-far-field-backdrop",
+  "appearance_policy": {
+    "classification": "declared function; height alone does not imply an energy plant",
+    "closed_roofs_all_tiers": true,
+    "industrial_panel_min_height_m": 12.0,
+    "not_measured": [
+      "wall_colour",
+      "cladding_modules",
+      "glazing_band",
+      "roof_fascia"
+    ],
+    "panel_alpha": 0.25,
+    "panel_ribbon_alpha": 0.65,
+    "schema": "far-field-appearance/2",
+    "source_hall_counts": {
+      "energy": 1,
+      "industrial": 127,
+      "other": 245
+    },
+    "source_panel_hall_count": 0,
+    "status": "WORKING_VALUE",
+    "windowless_roof_fascia_all_tiers": true
+  },
+  "building_height_sources": {
+    "WORKING_VALUE-bdot-storeys-typology": 73,
+    "WORKING_VALUE-osm-storeys-typology": 709,
+    "gugik-lod1-measuredHeight": 2239,
+    "osm-height-tag-UNVERIFIED": 1
+  },
+  "feature_counts": {
+    "buildings": 3022,
+    "buildings_by_typology": {
+      "block": 359,
+      "hall": 373,
+      "house": 848,
+      "office": 1442
+    },
+    "chimneys": 3,
+    "forest_polygons": 388,
+    "power_lines": 45,
+    "pylons": 31
+  },
+  "id": "podlaskie-093-137-far-field",
+  "lod1_height_audit": {
+    "buildings": 36434,
+    "conflicting_ids": 0,
+    "duplicate_records": 0,
+    "invalid_or_missing": 0,
+    "members": 307,
+    "usable_ids": 36434
+  },
+  "osm_lonlat_window": [
+    22.8624,
+    53.7557,
+    23.157,
+    53.9353
+  ],
+  "region": "podlaskie-093-137",
+  "region_inputs_sha256": {
+    "region/buildings.geojson": "fc45260d2de6c4241226d395e16dc56c28f14f487377cf67bae7b120cf3a935a"
+  },
+  "ring_bounds_local_m": {
+    "inner_half_m": 1024.0,
+    "outer_half_m": 4200.0
+  },
+  "ring_powiaty": [
+    "2001"
+  ],
+  "ring_powiaty_missing": [],
+  "schema": "truck-sim-pl/source-manifest/1",
+  "sources": [
+    {
+      "dataset": "BDOT10k powiaty 2001: OT_PTLZ_A, OT_BUBD_A, OT_BUWT_P, OT_SULN_L",
+      "files": {
+        "bdot10k/PL.PZGiK.335.BDOT10k.2001__OT_BUBD_A.gpkg": "7aebb34e062d1748ca5ae60895fa27c82451092f74ae27abed197aed1867ce5f",
+        "bdot10k/PL.PZGiK.335.BDOT10k.2001__OT_BUWT_P.gpkg": "f72fa68333b63f84abced3865f1a039bb55ab6857fb1c1a3dc1da2dd09548f8f",
+        "bdot10k/PL.PZGiK.335.BDOT10k.2001__OT_PTLZ_A.gpkg": "840e8b18e13c476c73bf40b64a06350c1f4e24a75e3ebd954909e428e97016f5",
+        "bdot10k/PL.PZGiK.335.BDOT10k.2001__OT_SULN_L.gpkg": "45144e4166d02d519afe928aaebe4cf0de7d231e6016a5424f0e84d914b8f409"
+      },
+      "id": "gugik-bdot10k-2001",
+      "license": "Open public data — Art. 40a ust. 2 pkt 1 lit. a Prawa geodezyjnego i kartograficznego (Dz.U. 2020 poz. 276)",
+      "provider": "Główny Urząd Geodezji i Kartografii (GUGiK)"
+    },
+    {
+      "dataset": "Modele 3D budynków LoD1 (2024) powiaty 2001",
+      "files": {
+        "lod1/2001_lod1_2024.zip": "c8be19bff5efb9f476a84e576d5f796ac7f4f8615cf8120eeb490ae931468879"
+      },
+      "id": "gugik-lod1-2024-2001",
+      "license": "Open public data — Art. 40a ust. 2 pkt 1 lit. i Prawa geodezyjnego i kartograficznego",
+      "provider": "Główny Urząd Geodezji i Kartografii (GUGiK)"
+    },
+    {
+      "dataset": "podlaskie-261108.osm.pbf (ring outside the tile, lon/lat window osm_lonlat_window)",
+      "files": {
+        "osm/podlaskie-261108.osm.pbf": "0ff26cd42f175a5711c69b6d3087a9dcd3bb93367eda16809c75a11ce6c3869d"
+      },
+      "id": "geofabrik-osm-podlaskie-261108",
+      "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+      "provider": "OpenStreetMap contributors / Geofabrik GmbH"
+    }
+  ],
+  "streaming_building_policy": {
+    "check_source_and_compressed_footprint": true,
+    "excluded_buildings": 2990,
+    "inputs_sha256": {
+      "tools/worldgen/regions.py": "cd81efd23e8aaa1ca86c9d04c9e1b651280e8afc327b4959e99b287d10861d38"
+    },
+    "reserve_all_registered_tiles": true,
+    "retained_buildings": 32,
+    "route_clearance_m": 400.0,
+    "schema": "far-field-building-ownership/1",
+    "source_buildings": 3022,
+    "status": "WORKING_VALUE"
+  }
+}
