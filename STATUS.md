@@ -8377,3 +8377,6 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-058-114 -CacheRoot
 
 tile-podlaskie-058-114-s25 — Staging prywatny 15/15 SHA, oba kody 0
 Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-058-114 --offline-index
+
+tile-podlaskie-058-114-s25 — Region offline 63,88 s, 28 budynków, Z 120,71 m
+Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-058-114 --check-route
