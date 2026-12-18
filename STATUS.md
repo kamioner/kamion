@@ -8374,3 +8374,4 @@ Po przywróceniu cache — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094
 Runda produkty20 — 4 scalone kafle z exit=0 na C, 090-153 ma generated poza Git. Dalej: uv run --no-project python artifacts/codex-podlasie-produkty20-s25/archive.py
 Produkty20 — cztery manifesty i junctiony, 388 GLB świata. Dalej: uv run --no-project python artifacts/codex-podlasie-produkty20-s25/verify.py artifacts/codex-podlasie-produkty20-s25
 Produkty20 — SHA, 391 GLB, 3 KRTG, brak różnic, plany rmwt sprawdzone. Dalej: pwsh scripts/cli-jobs/rmwt.ps1 -Names tile-podlaskie-072-122-s25
+Produkty20 — usunięto 4 worktree, przyrost netto 29,604 GB podczas usuwania. Dalej: Import-Csv artifacts/codex-podlasie-produkty20-s25/remaining.csv
