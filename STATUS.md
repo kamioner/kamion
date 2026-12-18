@@ -8485,3 +8485,6 @@ Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 
 tile-podlaskie-092-135-s25 — Staging prywatny 12/12 SHA OK, odłączono derived
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-092-135 --offline-index
+
+tile-podlaskie-092-135-s25 — build_region offline 89 węzłów 91 krawędzi 259 budynków
+Dalej: Get-Content Data/Regions/podlaskie-092-135/roads.graph.json
