@@ -8424,3 +8424,5 @@ Model rozlicza 3 stany po kontroli palet. Brak BACKLOG-S62 w gałęzi.
 Dalej: dotnet new console -o artifacts/codex-g67-b4314-s25/proba --no-restore
 Dodano 7 przypadków NUnit B4314Tests i metadane.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/StageFreightDeposit.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g67-b4314-s25/proba
+Offline 56/56, GIS 77/77. Raport artifacts/codex-g67-b4314-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej (lider przy odbiorze fali po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
