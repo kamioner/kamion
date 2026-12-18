@@ -8441,3 +8441,5 @@ Następny krok · Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-10
 Następny krok · & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-102-153 --offline-index
 0945 · offline-index exit 0, NMT 2024 i orto bez luk, 26 węzłów, 18 krawędzi, 133 budynki.
 Następny krok · pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-102-153-s25
+0945 · check-route, world i export exit 0. 819 punktów, 1636 m, slot zwolniony. Nav bytes odłożony do dowodów.
+Następny krok · & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-102-153 --out artifacts/tile-podlaskie-102-153-s25/obstacles.json
