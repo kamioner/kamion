@@ -8423,3 +8423,5 @@ B-4406: model CeramicForks, bramka CargoFit, progi mm i g, remis ordinal.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/C*Fit.cs,game/Assets/_Project/Gameplay/CeramicForks.cs artifacts/codex-g68-b4406-s25/proba
 B-4406: dodano 17 przypadków NUnit EditMode i skopiowano modele.
 Następnie: dotnet run --project artifacts/codex-g68-b4406-s25/proba
+B-4406: offline 17/17, 42 asercje, GIS 77/77. Raport artifacts/codex-g68-b4406-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie lider w odbiorze fali po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
