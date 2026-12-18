@@ -8478,3 +8478,5 @@ tile-podlaskie-097-072-s25 — zgodne XY DK19 na E i S, brama na 210042889. Po p
 
 tile-podlaskie-074-100-s25 — ponowna kontrola 390, CheckOnly 1, brak katalogu prep5. Bez odpinania derived.
 Dalej: Get-Content Data/SourceManifests/wave-offline-*-podlaskie-074-100.json
+tile-podlaskie-074-100-s25 — WFS 8/8, staging prywatny 12/12 SHA, oba kody 0
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-074-100 --offline-index
