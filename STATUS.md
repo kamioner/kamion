@@ -8399,3 +8399,4 @@ G64 · 15 kart w kolejce, 60 rozłącznych ścieżek, GIS 77 passed. Dowody w ar
 Następny krok lidera: git diff main...codex-game-triage64-s25 -- docs/owner/BACKLOG-S59.md STATUS.md
 
 B-4201 · Model ApiaryPickup gotowy. Następnie: Get-Content game/Assets/_Project/Gameplay/ApiaryPickup.cs (przygotowanie testów B4201Tests).
+B-4201 · 18 przypadków NUnit. Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g66-b4201-s25/proba
