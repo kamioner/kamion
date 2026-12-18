@@ -8510,3 +8510,5 @@ B-5113: model i bramka CargoFit gotowe. Baza f0c9e31 bez modelu i testów.
 Dalej: Get-Content game/Assets/_Project/Gameplay/FencingInspection.cs
 B-5113: 12 przypadków NUnit przygotowanych do XML fali.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/FencingInspection.cs artifacts/codex-g75-b5113-s25
+B-5113: .NET 12/12, budżety 77/77, GUID unikalne. Unity UNVERIFIED (D107).
+Dalej (lider po odbiorze fali): Select-String B5113Tests artifacts/tests/*.xml
