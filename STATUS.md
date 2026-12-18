@@ -8559,3 +8559,5 @@ B-5913 · Model zwrotu, kontrola CargoFit i potrącenie od pozycji. Baza 5084f5f
 Dalej: Copy-Item game/Assets/_Project/Gameplay/{GlazeReturnCredit,CargoFit}.cs artifacts/codex-g83-b5913-s25/proba/ (bash)
 B-5913 · Przygotowano 7 przypadków NUnit, kopie źródeł do próby SDK.
 Dalej: dotnet run --project artifacts/codex-g83-b5913-s25/proba
+B-5913 · SDK 7/7, 43 asercje, GIS 77/77. artifacts/codex-g83-b5913-s25/WYNIKI.md. Unity UNVERIFIED.
+Po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5913Tests'
