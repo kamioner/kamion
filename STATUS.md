@@ -8446,3 +8446,6 @@ Następny krok · Get-Content Data/Regions/podlaskie-095-069/route_endpoints.jso
 
 tile-podlaskie-095-069-s25 · Trasa DK19 i pięć punktów QA.
 Następny krok · pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-095-069-s25
+
+tile-podlaskie-095-069-s25 · DK19 W–E oraz E–W po 9 węzłów, check-route exit 0.
+Następny krok · pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-095-069-s25
