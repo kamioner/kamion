@@ -8533,3 +8533,6 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 
 B-5609: model po CargoFit, bilans minutowy i kontrola przepełnienia.
 Następnie: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g80-b5609-s25/proba --no-restore
+
+B-5609: przygotowano 7 przypadków NUnit EditMode i projekt próby offline.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/StandBufferPeak.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g80-b5609-s25/proba
