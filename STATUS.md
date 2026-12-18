@@ -8471,3 +8471,4 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 441 Region offline OK. Dalej: Get-Content Data/Regions/podlaskie-069-116/terrain.json
 441 Trasa S61 i QA. Dalej po Acquire: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-069-116 --context --refresh-restrictions
 441 World OK 702,74 s. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-069-116
+441 Eksport S61. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-069-116 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-069-116-s25/route_obstacles.json
