@@ -8506,3 +8506,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 tile-podlaskie-088-139-s25 — Offline GIS 49 węzłów, 47 krawędzi, 262 budynki, Z 140.4
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-088-139-s25
+
+tile-podlaskie-088-139-s25 — DK8 oba kierunki OK, 3 punkty QA
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-088-139-s25
