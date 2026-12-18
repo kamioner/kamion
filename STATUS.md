@@ -8436,3 +8436,6 @@ Następny krok · C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.c
 
 tile-podlaskie-083-059-s25 · Świat i eksport 1152 punktów
 Następny krok · C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-083-059
+
+tile-podlaskie-083-059-s25 · 75 passed 2 skipped, przeszkody 0
+Następny krok · C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-083-059
