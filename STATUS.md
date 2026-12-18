@@ -8567,3 +8567,6 @@ Dalej: git ls-tree -r --name-only main game/Assets/_Project
 
 G93 · Po kolizji z S57 zmiana na olej lniany. 15 kart, 60 ścieżek bez konfliktów z main i kartami z 108 katalogów.
 Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt -Tail 15
+
+G93 · Zweryfikowano 15 task.md i wpisów kolejki. Raport WYNIKI.md w artefaktach G93.
+Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage93-s25/WYNIKI.md -Encoding utf8
