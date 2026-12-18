@@ -8406,3 +8406,6 @@ Dalej: & $wg tools/worldgen/build_region.py --region podlaskie-073-076 --offline
 
 tile-podlaskie-073-076-s25 — Offline GIS 13 węzłów, 11 krawędzi, 171 budynków
 Dalej: & $wg tools/worldgen/roads/build_world.py --region podlaskie-073-076 --check-route
+
+tile-podlaskie-073-076-s25 — DK63 oba kierunki, punkty QA i kamery
+Dalej: & $wg tools/worldgen/roads/build_world.py --region podlaskie-073-076 --context --refresh-restrictions
