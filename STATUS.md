@@ -8414,3 +8414,7 @@ Następnie: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-065-098 -
 Następnie: Get-Content Data/Regions/podlaskie-065-098/roads.graph.json
 549 DW645 E–N check-route OK, 11 węzłów, 6 kamer
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-065-098-s25
+549 świat 1382 s, eksport 1186 m, slot zwolniony.
+Następnie: wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-065-098
+549 QA GIS 0 kolizji, 2 próbki poza bbox, pytest 75 OK 2 pominięte
+Następnie: Get-Content artifacts/tile-podlaskie-065-098-s25/audit.log
