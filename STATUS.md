@@ -8494,3 +8494,4 @@ tile-podlaskie-093-158-s25 DW662 S-E check-route OK, 4 punkty QA. Dalej pwsh scr
 tile-podlaskie-093-158-s25 Świat i eksport DW662, cztery kierunki OK. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-093-158
 tile-podlaskie-093-158-s25 GIS i szew E bez FAIL, 3 próbki bez nawierzchni. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 tile-podlaskie-093-158-s25 75 passed, 2 skipped. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -rs tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py -k 'forest_trees_reference or instances_emitted'
+tile-podlaskie-093-158-s25 NMT i orto bez luk, ADR 0907 z uwagami QA. Dalej git diff --stat ca1cd1dc7f^2 HEAD
