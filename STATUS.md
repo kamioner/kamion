@@ -8530,3 +8530,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-5212 | GIS 77/77. Raport i próba w artifacts/codex-g76-b5212-s25. Unity UNVERIFIED do zbiorczego XML.
 Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-5502 | Model ramy z CargoFit i luzami Int64 na obu osiach.
+Następnie: Get-Content game/Assets/_Project/Gameplay/GlassArtBorder.cs
