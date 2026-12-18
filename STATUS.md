@@ -8570,3 +8570,6 @@ Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-088-151 -
 
 0891 r2 · Świat wygenerowany w 795 s, slot zwolniony
 Dalej: wgpy.cmd scripts/export-route.py --region podlaskie-088-151
+
+0891 r2 · Eksport 1234 punkty, 2467 m bez przeszkód
+Dalej: wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-088-151 --out artifacts/tile-podlaskie-088-151-r2-s25/junctions
