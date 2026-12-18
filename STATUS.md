@@ -8524,3 +8524,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/wo
 
 tile-podlaskie-106-073-s25 — Ingest exit 1 kieruje do zaakceptowanego indeksu offline
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-106-073 --offline-index
+
+tile-podlaskie-106-073-s25 — Region offline 21 węzłów, 23 krawędzie, 366 budynków
+Dalej: Get-Content Data/Regions/podlaskie-106-073/roads.graph.json
