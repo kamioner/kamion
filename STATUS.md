@@ -8393,3 +8393,6 @@ Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cm
 
 tile-podlaskie-073-079-s25 — DW690 E do DK63 N bez kolizji, ostatnia próbka już na karcie 542
 Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-073-079 --context --refresh-restrictions (slot heavy)
+
+tile-podlaskie-073-079-s25 — Odbudowa świata i eksport DW690 do DK63, zero kolizji w polu
+Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-073-079 --out artifacts/tile-podlaskie-073-079-s25/junctions
