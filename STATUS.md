@@ -8533,3 +8533,6 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 
 B-5312 | Model porównuje pierwszy skan z planem, rozdziela 4 kategorie. Baza 955a93a bez modelu.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/LoomLabels.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g77-b5312-s25/proba
+
+B-5312 | 7 przypadków NUnit, kopie modelu i CargoFit w proba.
+Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g77-b5312-s25/proba
