@@ -8509,3 +8509,6 @@ Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform E
 
 B-5209 · ChessRelay liczy cztery etapy i wybiera terminowy kurs. Brak planu przy blokadzie CargoFit, brak wyboru przy niewykonalności.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/ChessRelay.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g76-b5209-s25/proba/
+
+B-5209 · Przygotowane 24 przypadki NUnit i kopie w projekcie SDK.
+Dalej: dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g76-b5209-s25/proba -c Release -- NUnit.TestOutputXml=C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g76-b5209-s25/xml
