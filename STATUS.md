@@ -8359,3 +8359,4 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-091-154 -CacheRoot 'C:\
 ### codex-podlasie-produkty18-s25 — 18.12.2026
 Skan w scan.csv. Osiem scalonych kafli bez cli.status, brak zgody na usunięcie według warunków zadania. Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
 Runda 18 zakończona bez usunięć. Brak cache Unity na sprawdzonych SSD. GIS 77/77. Następny krok lidera: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty18-s25\WYNIKI.md
+W trakcie testów scalono 104-150 i 085-058. SHA, glTF 2 i KRTG potwierdzone. Dodatkowe 37 plików GUGiK w supplement-18. Następnie pwsh scripts/cli-jobs/rmwt.ps1 -Names tile-podlaskie-104-150-s25
