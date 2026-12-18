@@ -8376,3 +8376,4 @@ WIP 0955 — 77 testów OK, PBF zgodny. Dalej po odtworzeniu cache: pwsh scripts
 WIP 0955 — 15/15 SHA OK, prywatny staging ukończony. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-091-151 --offline-index
 WIP 0955 — build_region 346 węzłów, 409 krawędzi, 788 budynków, 0 braków NMT. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-091-151-s25
 WIP 0955 — DW655 W→S check-route OK 29 węzłów, trzy punkty QA. W slocie heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-091-151 --context --refresh-restrictions
+WIP 0955 — world 1177 s, export 727 punktów. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-091-151 --out artifacts/0955/obstacles.json
