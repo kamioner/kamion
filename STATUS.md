@@ -8432,3 +8432,5 @@ B-4504 | Model i bramka CargoFit gotowe. Przed zmianą brak modelu i testów.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/OrchestraPallet.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g69-b4504-s25/proba
 B-4504 | NUnit Game.Tests.EditMode.B4504Tests, 21 przypadków. Unity UNVERIFIED.
 Następnie: dotnet run --project artifacts/codex-g69-b4504-s25/proba
+B-4504 | .NET 51/51, GIS 77/77, NUnit 21 przypadków skompilowanych. WYNIKI.md gotowy. Unity UNVERIFIED.
+Lider po zbiorczym odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B4504Tests'
