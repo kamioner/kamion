@@ -8462,3 +8462,6 @@ dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g71-b4712-s25
 
 B-4712: offline 9/9, 27 asercji, GIS 77/77. artifacts/codex-g71-b4712-s25/WYNIKI.md. Unity UNVERIFIED.
 Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern "Game.Tests.EditMode.B4712Tests"
+
+tile-podlaskie-067-112-s25 — Rejestr 432 OK, prep5 CheckOnly exit 1, odzyskanie z manifestów
+pwsh scripts/stage-podlasie.ps1 -Region podlaskie-067-112 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-067-112-s25/artifacts/tile-podlaskie-067-112-s25/cache' -CheckOnly
