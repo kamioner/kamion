@@ -8538,3 +8538,4 @@ B-5701 | LanePinSets, pełne wydania według kolejności torów, niedobór bez p
 B-5701 | 7 przypadków NUnit. Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g81-b5701-s25/proba -c Release
 B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 B-6113 | Model i walidacja trasy. Dalej: Get-Content game/Assets/_Project/Gameplay/FossilTourHandoff.cs
+B-6113 | 8 przypadków NUnit. Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g85-b6113-s25/proba -c Release
