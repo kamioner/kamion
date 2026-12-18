@@ -8390,3 +8390,6 @@ Dalej: Get-Content Data/Regions/podlaskie-116-080/roads.graph.json
 
 ### tile-podlaskie-116-080-s25 — QA szwów i check-route W-S oraz S-W po 5 węzłów
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-116-080-s25
+
+### tile-podlaskie-116-080-s25 — build_world i eksport 2338 m, KRTG w dowodach
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-116-080 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-116-080-s25/route_obstacles.json
