@@ -8482,3 +8482,4 @@ tile-podlaskie-117-079-s25 — 8/8 XY W zgodnych z ways.csv 116-079. ADR 0957, b
 18.12 produkty25 — 12 scalonych, 9 z exit=0, stan dysków w start.csv. Dalej: uv run --no-project python C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty25-s25\batch.py final.csv
 Produkty25 — zweryfikowano i usunięto 9 worktree, szczegóły w removed.csv. Dalej: git worktree prune --dry-run --verbose
 Produkty25 — 77 testów GIS OK, brak dozwolonych cache Unity. Druga partia po scaleniach: uv run --no-project python C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty25-s25\batch.py final.csv
+18.12 produkty25 — 19 paczek na F, 13 światów, 6 diagnostycznych. Trzy bez statusu pozostają na E. Lider: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty25-s25\WYNIKI.md

@@ -43,3 +43,7 @@ Pomiń 092-135 (tylko raport autora) i 107-070 (teren bez świata i trasy). Dla 
 Sprawdź commit z removed.csv i sumy z manifest.json przez junction kafla. Do odbioru wybierz 29 paczek z glb 130. Pozostałe 10 pomiń przy imporcie, w tym 097-142 bez dopuszczalnej trasy. Odtwórz w izolowanym projekcie Data/raw/derived/<kafel> i Data/Regions/<kafel>/generated. Dla 064-104 i 089-147 oba katalogi leżą pod stage/Data. Na 089-147 wybierz world_manifest.json z generated. Dla 064-104 przed odbiorem rozstrzygnij limit osi DK63 z ADR 0710.
 
 Trasy są w evidence. Na 094-138 użyj route.bytes, na 089-138 final_route.bytes po korekcie (obie kopie mają ten sam SHA-256), na pozostałych wybierz <kafel>_route.bytes. Na 086-144 sprawdź zgłoszenia edge_closures_check z raportu autora. Przed aktywacją wykonaj punkty 4 i 5.
+
+## Odbiór produktów z rundy 25
+
+W artifacts/codex-podlasie-produkty25-s25/WYNIKI.md odczytaj kolumnę „Manifest w katalogu kafla”. Otwórz tę ścieżkę przez junction artifacts/produkty-podlasie/<kafel> i zastosuj kroki 1–5. Dla 067-109 szukaj Data pod artifacts/tile-podlaskie-067-109-s25/products, dla 070-120 pod artifacts/tile-podlaskie-070-120-s25/private. Modele z art-source/world/landmarks są źródłami poza zestawem 130 GLB. Dla 067-112 użyj evidence/nav18.bytes jako podlaskie-067-112_route.bytes, dla 103-080 wybierz trasę z evidence/r2. Sześć rewizji z glb równym 0 pomiń przy imporcie.
