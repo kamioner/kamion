@@ -8539,3 +8539,7 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 ### tile-podlaskie-084-080-s25
 75 testów OK, 2 pominięte, 64+64 GLB, kontrola orto
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-084-080 --out artifacts/tile-podlaskie-084-080-s25/route_obstacles.json
+
+### tile-podlaskie-084-080-s25
+Szwy E i N bez uwag, przeszkody 0, player oczekuje na uzgodnienie
+Dalej: git show --stat HEAD
