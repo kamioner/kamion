@@ -8420,3 +8420,5 @@ B-4001 · GIS 77/77. Unity UNVERIFIED do zbiorczego odbioru D107, w XML sprawdzi
 Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g64-b4001-s25\WYNIKI.md'
 Karta 497. Rejestr i indeksy obecne, brak cache prep5 pod ścieżką z cache-path.txt (CheckOnly exit 1). Odtworzenie prywatne z archiwum W i przypiętych danych WFS.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-104-148 -CacheRoot stage -CheckOnly
+Staging prywatny 12/12 SHA OK, CheckOnly i DetachDerived exit 0. Dane W i cztery arkusze GUGiK wg indeksu WFS. NMT 2025.
+Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-104-148 --offline-index
