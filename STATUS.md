@@ -8521,3 +8521,6 @@ Dalej: New-Item -ItemType File game/Assets/_Project/Tests/EditMode/B5215Tests.cs
 
 B-5215 · 7 przypadków NUnit EditMode, w tym podmiana i powtórzenie.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/ChessReturns.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B5215Tests.cs artifacts/codex-g76-b5215-s25/proba
+
+B-5215 · .NET 7/7, 47 asercji, budżety 77/77. Raport artifacts/codex-g76-b5215-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej dla lidera po zajęciu slotu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
