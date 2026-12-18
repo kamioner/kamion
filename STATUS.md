@@ -8357,3 +8357,6 @@ Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-071-121 --offl
 
 tile-podlaskie-071-121-s25 — Offline build_region 92 wezly 85 krawedzi 235 budynkow
 Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-071-121 --check-route
+
+tile-podlaskie-071-121-s25 — Trasa S61 W-E 7 wezlow, punkty QA
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-071-121-s25
