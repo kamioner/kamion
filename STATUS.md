@@ -8532,3 +8532,4 @@ B-5212 | GIS 77/77. Raport i próba w artifacts/codex-g76-b5212-s25. Unity UNVER
 Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-5515 | Model rozliczenia i walidacja. Dalej: git diff --check po dodaniu B5515Tests.cs.
+B-5515 | Testy NUnit gotowe. Dalej: dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g79-b5515-s25/proba
