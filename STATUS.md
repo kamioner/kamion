@@ -8424,3 +8424,5 @@ Model liczy pozycje od 1, rozróżnia zawartość i pojemność. BACKLOG-S63 nie
 Następnie: dotnet new console -o artifacts/codex-g68-b4410-s25/proba --no-restore
 B-4410 · Dodano Game.Tests.EditMode.B4410Tests (16 przypadków), przygotowano projekt próby.
 Następnie: dotnet run --project artifacts/codex-g68-b4410-s25/proba -c Release
+B-4410 · 387d05c431, offline 23/23, GIS 77/77, Unity UNVERIFIED. Raport artifacts/codex-g68-b4410-s25/WYNIKI.md.
+Lider po zbiorczym odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B4410Tests'
