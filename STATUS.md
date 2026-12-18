@@ -8540,3 +8540,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs; git status -sb
 
 B-6002 | Model Match, bramka CargoFit, dobór ordinal, emisja według pierwszej bandy. Długości wyłącznie porównywane.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/BilliardRailPairs.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g84-b6002-s25/proba
+
+B-6002 | 5 przypadków NUnit EditMode, kopie źródeł do próby D107.
+Dalej: dotnet run --project artifacts/codex-g84-b6002-s25/proba -c Release
