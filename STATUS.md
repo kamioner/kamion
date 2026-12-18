@@ -8494,3 +8494,7 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m p
 ## tile-podlaskie-071-083-s25 — testy i raport
 77 passed, 95,24 s. Blokada prep5, potrzebne przywrócenie cache przez lidera. Wyniki w artifacts/tile-podlaskie-071-083-s25/WYNIKI.md.
 Dalej po przywróceniu: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-083 -CacheRoot 'C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
+
+## tile-podlaskie-094-067-s25 — ponowna kontrola 18.12
+coverage 425 OK, prep5 CheckOnly exit 1, derived współdzielony. Sprawdzam dostępność źródeł.
+Dalej: curl.exe -I https://opendata.geoportal.gov.pl/bdot10k/schemat2021/GPKG/20/2010_GPKG.zip
