@@ -8542,4 +8542,7 @@ B-6408 | Sprawdzono S83, D102–107 i CargoFit. Na e578c46 brak modelu i testów
 Dalej: git status --short -- game/Assets/_Project/Gameplay/PressBuffer.cs
 
 B-6408 | PressBuffer liczy pełne porcje między dostawami, pilnuje ID i zakresu long. Bramka CargoFit przed symulacją.
-Dalej: Copy-Item game/Assets/_Project/Gameplay/*[rt].cs artifacts/codex-g88-b6408-s25/proba/
+Dalej: Copy-Item game/Assets/_Project/Gameplay/PressBuffer.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g88-b6408-s25/proba/
+
+B-6408 | Przygotowano 12 przypadków NUnit EditMode, oba GUID sprawdzone. Kopie w proba.
+Dalej: dotnet run --project artifacts/codex-g88-b6408-s25/proba -c Release
