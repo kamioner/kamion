@@ -8533,3 +8533,6 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 
 B-5314 | Model kaucji i rozliczenia per pracownia. W bazie 955a93a brak modelu i testów.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/LoomDeposit.cs,game/Assets/_Project/Gameplay/CargoFit.cs 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g77-b5314-s25\proba'
+
+B-5314 | Kompilacja .NET 0 błędów, 0 ostrzeżeń. Dodano 8 przypadków NUnit EditMode.
+Następnie: dotnet run --project 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g77-b5314-s25\proba' -p:Nullable=disable
