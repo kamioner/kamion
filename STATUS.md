@@ -8500,3 +8500,5 @@ Fala 74 · 15 zleceń w kolejce, raport i manifest w artifacts/codex-game-triage
 
 B-5101 · Model FencingPanels z kontrolą CargoFit i licznikiem Int64. Przed zmianą brak modelu i testów.
 Następnie przygotuj próby odbioru według karty: Get-Content docs/owner/BACKLOG-S70.md -TotalCount 14
+B-5101 · Dodano 14 przypadków NUnit EditMode, wykonanie w Unity odłożone zgodnie z D107.
+Następnie utwórz kopię do sprawdzenia offline: dotnet new console --no-restore -o artifacts/codex-g75-b5101-s25/check
