@@ -8440,3 +8440,5 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-158 -CacheRoot arti
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-094-158 --offline-index
 522. Region 103 węzły, 98 krawędzi, 111 budynków, Z 205.49 m, brak luk.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-094-158 --check-route
+522. Osiem kamer, S61 oba kierunki 6 węzłów, trasa W-N.
+Dalej po zajęciu heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-094-158 --context --refresh-restrictions
