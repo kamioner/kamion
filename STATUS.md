@@ -8540,3 +8540,6 @@ Następny krok: git diff --check -- docs/owner/BACKLOG-S78.md
 
 G83 — S78 opisuje 15 modeli i próby graniczne. Integracja osobno.
 Następny krok: Get-Content docs/owner/BACKLOG-S78.md -Encoding utf8 | Select-String '^\|B-'
+
+G83 — 15 kart i task.md, 60 rozłącznych ścieżek, brak kolizji z main i 1272 kartami.
+Następny krok: Select-String 'codex-g83-' 'C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt'
