@@ -8440,3 +8440,4 @@ Rejestr 547 potwierdzony. CheckOnly prep5 exit 1, brak katalogu cache. Nie odpin
 0933 CheckOnly exit 1, brak prep5. Dalej Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-074-076.json
 0933 Prywatny staging 16/16 SHA, DetachDerived exit 0. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-074-076 --offline-index
 0933 build_region offline OK. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-074-076 --check-route (slot heavy)
+0933 check-route OK 4 węzły. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-074-076 --context --refresh-restrictions (slot heavy)
