@@ -8536,3 +8536,5 @@ B-5306 | NUnit, 8 przypadków. Dalej: dotnet run --project C:/Users/matma/Docume
 B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 B-6007 | Model Pack, 4 wyniki, kontrola limitu przed dodawaniem. BACKLOG-S79 brak w HEAD.
 Dalej: Get-Content game/Assets/_Project/Gameplay/BilliardSlatePallet.cs
+B-6007 | 6 przypadków NUnit EditMode, w tym 1000 → 1001 g.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/BilliardSlatePallet.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g84-b6007-s25/proba
