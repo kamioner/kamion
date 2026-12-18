@@ -8431,3 +8431,4 @@ tile-podlaskie-089-149-s25 • CheckOnly i DetachDerived exit 1, brak cache prep
 tile-podlaskie-089-149-s25 • WFS i 15 SHA zgodne, staging prywatny. Następnie & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-089-149
 tile-podlaskie-089-149-s25 • build_region offline po zaakceptowaniu indeksu. Następnie Get-Content Data/Regions/podlaskie-089-149/region.yaml
 tile-podlaskie-089-149-s25 • Szwy S N W zgodne XYZ, końce i punkty QA. Następnie & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-089-149 --check-route
+tile-podlaskie-089-149-s25 • Świat i eksport S-N 1163 punkty. Następnie & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-089-149
