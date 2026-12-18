@@ -8459,3 +8459,6 @@ Dalej: dotnet new console -o artifacts/codex-g72-b4812-s25/proba --no-restore
 
 B-4812 · Dodano 8 przypadków NUnit EditMode. Projekt próby .NET utworzony.
 Dalej: dotnet run --project artifacts/codex-g72-b4812-s25/proba
+
+B-4812 · Offline 8/8, 34 asercje, GIS 77/77. Raport artifacts/codex-g72-b4812-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej (lider, odbiór fali D107): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
