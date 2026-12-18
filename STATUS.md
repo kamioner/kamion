@@ -8567,3 +8567,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 0680 r2 | Świat High i Low, eksport 98 punktów, KRTG w dowodach. Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-104-074 --out artifacts/tile-podlaskie-104-074-r2-s25/obs.json
 
 0680 r2 | Szwy E i N bez FAIL, 3 próbki poza polem, orto i graf dwukierunkowy. Dalej: wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+0680 r2 | 75 passed, 2 skipped. GIS i WYNIKI.md gotowe. Po uzgodnieniu importu i kontroli PHONE_RUN lider zajmuje slot: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-074-r2-s25
