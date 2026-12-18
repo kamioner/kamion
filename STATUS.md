@@ -8534,3 +8534,5 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 ## codex-g77-b5310-s25
 B-5310: model z trzema stanami, kontrolą CargoFit i przepełnienia.
 Następnie: `dotnet new console --no-restore -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g77-b5310-s25\proba`
+Dodano 18 przypadków NUnit i kopie do próby .NET.
+Następnie: `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g77-b5310-s25\proba`
