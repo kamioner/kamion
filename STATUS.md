@@ -8540,3 +8540,6 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6310 WIP 1. Model FIFO, walidacja sumy Int64 i kontrola CargoFit. Przeczytano D102–107 i S82.
 Następnie sprawdź nazwy testów poleceniem git grep B6310Tests -- game/Assets/_Project/Tests
+
+B-6310 WIP 2. Dodano 6 przypadków NUnit EditMode. Następna komenda przygotowuje próbę offline.
+Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/FoldCrateBatchTrace.cs -Destination C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g87-b6310-s25\proba
