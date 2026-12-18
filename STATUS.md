@@ -8410,3 +8410,5 @@ Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artif
 ## codex-g66-b4211-s25 B-4211
 Model z bramką CargoFit, deduplikacją miejsc i sumą long. Brak zmian D102.
 Następnie sprawdź kontrakt do testów poleceniem `Get-Content game/Assets/_Project/Gameplay/ApiaryBreakage.cs`.
+B4211Tests zawiera 11 przypadków. Kopie w katalogu proba.
+Następnie uruchom próbę offline przez dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g66-b4211-s25\proba
