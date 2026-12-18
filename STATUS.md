@@ -8500,3 +8500,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\c
 
 tile-podlaskie-116-079-s25 — Testy 75 OK 2 pominięte
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-116-079
+
+tile-podlaskie-116-079-s25 — QA W i N 16 dróg bez FAIL, 128 SHA OK, zapory W/S i koniec E do kontroli
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-116-079
