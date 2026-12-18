@@ -8410,3 +8410,6 @@ Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artif
 ## B-4011 codex-g64-b4011-s25
 Model NewsprintBypass, ocena bazy i wariantów po awarii, bramka CargoFit.
 Następnie: Get-Content game/Assets/_Project/Gameplay/NewsprintBypass.cs
+
+B-4011: 8 przypadków NUnit EditMode, oba nowe GUID.
+Następnie: New-Item -ItemType Directory -Force artifacts/codex-g64-b4011-s25/proba
