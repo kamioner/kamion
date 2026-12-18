@@ -8518,3 +8518,7 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 ## tile-podlaskie-094-067-s25
 QA GIS S i E bez FAIL, próbka 0 na S do kontroli, pytest 75 OK i 2 skip
 Dalej: Get-Content artifacts/tile-podlaskie-094-067-s25/obs.json
+
+## tile-podlaskie-094-067-s25
+Raport i dowody skopiowane, odbiór Win64 oczekuje
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-094-067-s25/WYNIKI.md'
