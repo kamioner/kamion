@@ -8564,3 +8564,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6503: przeczytano zasady i D102–107, brak BACKLOG-S84 i obu klas w bazie. SDK 10.0.404, NUnit 3.14.0.
 Następnie po napisaniu modelu: dotnet build artifacts/codex-g89-b6503-s25/proba
+B-6503: CinemaFrame i meta, ograniczone sumy z grupowaniem sztuk. Kompilacja kopii z CargoFit 0 błędów i ostrzeżeń.
+Następnie po dodaniu testów: dotnet run --project artifacts/codex-g89-b6503-s25/proba
