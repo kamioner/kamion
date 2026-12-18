@@ -8585,3 +8585,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 
 tile-podlaskie-061-108-r2-s25 — GIS, 7 porównań z orto, 3 próbki poza bbox, kontrola E i N
 Dalej: Get-Content artifacts/tile-podlaskie-061-108-r2-s25/podlaskie-062-108.md
+
+tile-podlaskie-061-108-r2-s25 — ADR 0717, potwierdzone szwy E i N, odbiór playera oczekuje
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-061-108,podlaskie-061-107
