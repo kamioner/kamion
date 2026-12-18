@@ -8521,3 +8521,6 @@ Dalej: Copy-Item game/Assets/_Project/Gameplay/PipeRankManifest.cs,game/Assets/_
 
 B-5401 · Dodano 10 przypadków NUnit. Kopie źródeł w proba.
 Dalej: dotnet restore 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g78-b5401-s25\proba/proba.csproj'
+
+B-5401 · .NET 36/36 asercji, budżety 77/77. Unity UNVERIFIED. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g78-b5401-s25\WYNIKI.md
+Dalej dla lidera po zajęciu slotu heavy w D107: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
