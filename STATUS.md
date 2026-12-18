@@ -8409,3 +8409,6 @@ Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artif
 
 B-4001 codex-g64-b4001-s25 · Model zamknięcia nakładu, walidacja historii i CargoFit. Baza 80a037bf bez modelu i testów.
 Następny krok · Get-Content game/Assets/_Project/Gameplay/NewsprintCutoff.cs
+
+B-4001 · Game.Tests.B4001Tests, 14 przypadków EditMode. Kopie do odbioru offline.
+Następny krok · dotnet --version
