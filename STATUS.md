@@ -8301,3 +8301,7 @@ Następny krok — Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 ## podlaskie-063-095 ADR 0838
 WFS 4+4, odtworzono prywatny cache, SHA 12/12, staging 0.
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-063-095 --offline-index
+
+## podlaskie-063-095 ADR 0838
+Offline build_region 0, graf 55/52, 72 budynki, Z 141.07 m.
+Następny krok — Get-Content Data/Regions/podlaskie-063-095/roads.graph.json
