@@ -8463,8 +8463,8 @@ dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g71-b4712-s25
 B-4712: offline 9/9, 27 asercji, GIS 77/77. artifacts/codex-g71-b4712-s25/WYNIKI.md. Unity UNVERIFIED.
 Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern "Game.Tests.EditMode.B4712Tests"
 
-podlaskie-067-108-s25 – wpis 321 i ADR 0707 obecne. CheckOnly exit 1, brak cache prep5. OSM SHA zgodne.
-Dalej po odtworzeniu wejść: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-067-108 -CacheRoot C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-067-108-s25\artifacts\podlaskie-067-108-s25\cache -CheckOnly
+tile-podlaskie-067-108-s25 – wpis 321 i ADR 0707 obecne. CheckOnly exit 1, brak cache prep5. OSM SHA zgodne.
+Dalej po odtworzeniu wejść: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-067-108 -CacheRoot C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-067-108-s25\artifacts\tile-podlaskie-067-108-s25\cache -CheckOnly
 
 tile-podlaskie-067-108-s25 – WFS 4+4, prywatny staging 12/12 SHA OK, CheckOnly i DetachDerived exit 0
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-067-108 --offline-index
@@ -8480,3 +8480,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/wo
 
 tile-podlaskie-067-108-s25 – Kontrola orto, obu pasów i profilu pod przekryciem
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-067-108,podlaskie-067-109 --json C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-067-108-s25/north.json --md C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-067-108-s25/north.md
+
+tile-podlaskie-067-108-s25 – raport C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-067-108-s25/WYNIKI.md, odbiór Win64 oczekuje. Po dostarczeniu grafu 322:
+& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-067-108,podlaskie-067-109 --json 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-067-108-s25/north.json' --md 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-067-108-s25/north.md'
