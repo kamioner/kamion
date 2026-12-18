@@ -8464,3 +8464,5 @@ B-4712: offline 9/9, 27 asercji, GIS 77/77. artifacts/codex-g71-b4712-s25/WYNIKI
 Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern "Game.Tests.EditMode.B4712Tests"
 B-4904: model unii drzwi, zakup per fragment, opcjonalny limit sztuk i CargoFit.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/ParquetBorder.cs artifacts/codex-g73-b4904-s25/proba/
+B-4904: 11 przypadków NUnit, kopie w proba.
+Następnie: dotnet build artifacts/codex-g73-b4904-s25/proba
