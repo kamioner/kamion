@@ -8426,3 +8426,4 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 0876 podlaskie-084-059 · Świat i eksport 445 punktów DK62. Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-084-059 --out C:/Users/matma/Documents/Claude/kamion\artifacts\tile-podlaskie-084-059-s25/route_obstacles.json
 0876 podlaskie-084-059 · QA GIS 75 zaliczonych, 2 pominięte, 130 GLB zgodnych z manifestem. Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion\artifacts\tile-podlaskie-084-059-s25/route_obstacles.json
 0876 podlaskie-084-059 · ADR 0876 i warunki odbioru szwu S. Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion\artifacts\tile-podlaskie-084-059-s25/WYNIKI.md
+0876 podlaskie-084-059 · Archiwum F zweryfikowane przez junction, prywatne produkty usunięte z worktree. Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion\artifacts\tile-podlaskie-084-059-s25/WYNIKI.md
