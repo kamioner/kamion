@@ -8443,3 +8443,5 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-107-065 -CacheRoot ./ar
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-107-065 --offline-index
 435 build_region 59,80 s, 8 węzłów, 6 krawędzi, 5 budynków, Z 180,09. Braki rastrów 0.
 Dalej: Get-Content Data/Regions/podlaskie-107-065/roads.graph.json
+435 DK66 --check-route N-E i E-N exit 0 po 3 węzły. Kamery na szwach i skrzyżowaniu.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-107-065-s25
