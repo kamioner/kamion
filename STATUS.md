@@ -8424,3 +8424,5 @@ Sprawdzono D102–107 i CargoFit. Brak BACKLOG-S63, modelu i klasy testowej na 1
 Dalej: git diff --check
 B-4409 · Model rozdziela pięć grup, zachowuje kolejność skanów i sortuje braki ordinal.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/CeramicScan.cs artifacts/codex-g68-b4409-s25/proba
+B-4409 · Dodano 8 przypadków NUnit Game.Tests.B4409Tests i kopie źródeł do próby.
+Dalej: dotnet new console -o artifacts/codex-g68-b4409-s25/proba --no-restore
