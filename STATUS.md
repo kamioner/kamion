@@ -8471,3 +8471,6 @@ Dalej — Set-Location C:\kamion-wt\tile-podlaskie-070-120-s25/artifacts/tile-po
 
 0538 · S61 oba kierunki 7 i 8 węzłów, 6 kamer, 4 punkty kontroli
 Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-070-120-s25
+
+0538 · Udokumentuj dwie jednopunktowe linie OT_SKRP_L i prywatny filtr
+Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-070-120-s25
