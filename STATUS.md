@@ -8503,3 +8503,5 @@ Dalej: Get-Content Data/Regions/podlaskie-088-145/generated/road_consistency_qa.
 Dalej: Get-Content artifacts/tile-podlaskie-088-145-s25/reverseQA.json
 349 | ADR 0735 szwy, kontrole bram i odbiór GIS
 Dalej: Get-Content artifacts/tile-podlaskie-088-145-s25/plots.log
+349 | GIS gotowy, 64+64 GLB. Win64 oczekuje na uzgodnienie, szew N na sąsiada. Dowody C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-088-145-s25.
+Dalej: Test-Path 'C:\Users\matma\Documents\Claude\kamion/artifacts/locks/PHONE_RUN'
