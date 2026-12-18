@@ -8401,3 +8401,5 @@ Ingest rozpoznał indeks offline i zakończył kodem 1 zgodnie z komunikatem.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-067-121 --offline-index
 Build offline OK, 4 węzły, 2 krawędzie, 105 budynków.
 Dalej: Get-Content Data/Regions/podlaskie-067-121/roads.graph.json
+QA 4 punkty, oś DK58 E-W, orto pokazuje pominięte dojazdy.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-121-s25
