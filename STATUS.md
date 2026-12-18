@@ -8424,3 +8424,6 @@ Następny krok · New-Item -ItemType File game/Assets/_Project/Tests/EditMode/B4
 
 B-4411 · Dodano 10 przypadków NUnit EditMode i przygotowano kopie do próby offline.
 Następny krok · dotnet new console -o artifacts/codex-g68-b4411-s25/proba --no-restore
+
+B-4411 · SDK 10/10 prób, 41/41 asercji, GIS 77/77. Unity UNVERIFIED, lider sprawdza 10 przypadków Game.Tests.B4411Tests w XML D107.
+Następny krok · Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g68-b4411-s25\WYNIKI.md
