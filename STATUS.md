@@ -8525,3 +8525,5 @@ tile-podlaskie-086-079-s25 • region offline. Dalej — pwsh scripts/unity-slot
 tile-podlaskie-086-079-s25 • DK66 oba kierunki grafu. Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-086-079 --context --refresh-restrictions
 
 tile-podlaskie-086-079-s25 • świat i eksport 1110 punktów. Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-086-079 --out artifacts/tile-podlaskie-086-079-s25/obstacles.json
+
+tile-podlaskie-086-079-s25 • QA GIS E i N, 0 kolizji. Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
