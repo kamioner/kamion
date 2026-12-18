@@ -8468,3 +8468,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/ParquetShelter.cs
 
 B-4907 — 9 przypadków NUnit EditMode. Unity UNVERIFIED (D107).
 Dalej: dotnet run --project artifacts/codex-g73-b4907-s25/proba
+
+B-4907 — .NET 9/9, 86 asercji, GIS 77/77. Raport artifacts/codex-g73-b4907-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern "Game.Tests.EditMode.B4907Tests"
