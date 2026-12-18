@@ -8494,3 +8494,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m p
 ## tile-podlaskie-071-083-s25 — testy i raport
 77 passed, 95,24 s. Blokada prep5, potrzebne przywrócenie cache przez lidera. Wyniki w artifacts/tile-podlaskie-071-083-s25/WYNIKI.md.
 Dalej po przywróceniu: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-083 -CacheRoot 'C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
+Fala 74 · Zarezerwowano B-5001–5015, propozycja S69. Następnie sprawdź nazwy przed wygenerowaniem kart przez rg -n "Rink|B50[01][0-9]Tests" game/Assets/_Project -g "*.cs"
+Fala 74 · 15 kart i task.md zweryfikowanych, 60 rozłącznych ścieżek. Po wysłaniu sprawdź kolejkę przez Select-String codex-g74- ../../..//artifacts/lead-s25/queue.txt
+Fala 74 · 15 zleceń w kolejce, raport i manifest w artifacts/codex-game-triage74-s25. Lider po integracji sprawdza komplet plików z katalogu głównego repo przez Get-Content artifacts/codex-game-triage74-s25/sciezki.txt | ForEach-Object { git cat-file -e "HEAD:$_" }
