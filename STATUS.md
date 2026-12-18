@@ -8535,3 +8535,5 @@ B-5512 | Model doboru dla jednego okna, przed zmianą 0 plików karty. Popyt def
 Następnie po dopisaniu testów: dotnet run --project artifacts/codex-g79-b5512-s25/proba
 B-5512 | 6 przypadków NUnit EditMode, w tym 11 zestawów błędnych danych.
 Następnie: dotnet run --project artifacts/codex-g79-b5512-s25/proba -c Release
+B-5512 | Offline 6/6, 60 asercji, GIS 77/77. Raport artifacts/codex-g79-b5512-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie lider po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
