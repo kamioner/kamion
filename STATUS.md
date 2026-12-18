@@ -8434,3 +8434,7 @@ B-4412 · Dodano 8 przypadków Game.Tests.B4412Tests.
 Następny krok · dotnet run --project artifacts/codex-g68-b4412-s25/proba
 B-4412 · Offline 8/8, 62 asercje, GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107.
 Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g68-b4412-s25/WYNIKI.md
+
+### tile-podlaskie-105-074-s25 · ADR 0679
+Karta 293 obecna. CheckOnly prep5 exit 1, brak cache. PBF zgodny z SHA, derived nadal współdzielony. Odtworzenie prywatne z manifestów.
+Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-105-074 -CacheRoot artifacts/tile-podlaskie-105-074-s25/cache -CheckOnly
