@@ -8532,3 +8532,5 @@ B-5212 | GIS 77/77. Raport i próba w artifacts/codex-g76-b5212-s25. Unity UNVER
 Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 B-5607 | Baza 955a93a1, brak modelu i testów. Sprawdzono S75, D102–107, CargoFit i SDK 10.0.404.
 Następnie: New-Item game/Assets/_Project/Gameplay/StandForkliftSlot.cs -ItemType File
+B-5607 | Model scala okna na kopiach, wybiera ciągły termin i rozróżnia błędy od braku terminu.
+Następnie: New-Item game/Assets/_Project/Tests/EditMode/B5607Tests.cs -ItemType File
