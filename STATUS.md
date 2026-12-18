@@ -8345,3 +8345,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-058-112 -CacheRoot $cac
 
 tile-podlaskie-058-112-s25 — Odtworzono prywatny cache z manifestów, 13 SHA OK, DetachDerived 1
 Dalej: git worktree list
+
+tile-podlaskie-058-112-s25 — Staging prywatny OK przez ścieżkę Git, derived odłączone
+Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-058-112 --offline-index
