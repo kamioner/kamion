@@ -8415,3 +8415,6 @@ Dalej: & $wg tools/worldgen/qa/route_obstacles.py --tiles podlaskie-073-076
 
 tile-podlaskie-073-076-s25 — Budżety 75 OK 2 pominięte, 0 kolizji, 2 próbki bez nawierzchni
 Dalej: & $wg tools/worldgen/qa_report.py --region podlaskie-073-076
+
+tile-podlaskie-073-076-s25 — ADR 0934 i QA orto–GLB, próbki poza S i E
+Dalej: & $wg tools/worldgen/qa/seams.py --tiles podlaskie-073-076,podlaskie-074-076
