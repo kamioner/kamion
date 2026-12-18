@@ -8462,3 +8462,6 @@ dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g71-b4712-s25
 
 B-4712: offline 9/9, 27 asercji, GIS 77/77. artifacts/codex-g71-b4712-s25/WYNIKI.md. Unity UNVERIFIED.
 Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern "Game.Tests.EditMode.B4712Tests"
+
+449 ADR 0835. coverage OK, prep5 CheckOnly exit 1 (brak cache). Odtwarzam lokalne wejścia wg SHA.
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-063-102 -CacheRoot C:\kamion-wt\tile-podlaskie-063-102-s25/artifacts/tile-podlaskie-063-102-s25/cache -CheckOnly
