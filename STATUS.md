@@ -8558,3 +8558,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-5906 — model kolejki jednej rampy, walidacja i bramka CargoFit.
 Następnie: dotnet --list-sdks
+
+B-5906 — 6 przypadków NUnit EditMode. SDK 10.0.404.
+Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g83-b5906-s25\proba
