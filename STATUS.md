@@ -8434,3 +8434,4 @@ B-4412 · Dodano 8 przypadków Game.Tests.B4412Tests.
 Następny krok · dotnet run --project artifacts/codex-g68-b4412-s25/proba
 B-4412 · Offline 8/8, 62 asercje, GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107.
 Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g68-b4412-s25/WYNIKI.md
+ podlaskie-108-063 WIP 1. Karta 457, brak zatwierdzenia coverage.csv, luka PRG 10 979 m² (prep5), stage -CheckOnly odmówił. Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
