@@ -8390,3 +8390,5 @@ tile-podlaskie-057-114-s25 Prywatny staging D, WFS 8/8, SHA 15/15, CheckOnly i D
 tile-podlaskie-057-114-s25 Ingest 1, zaakceptowany indeks offline. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-057-114 --offline-index
 
 tile-podlaskie-057-114-s25 Region offline exit 0, 64 węzły, 63 krawędzie, 202 budynki. Dalej: Get-Content Data/Regions/podlaskie-057-114/roads.graph.json
+
+tile-podlaskie-057-114-s25 DK63 E-N i N-E check-route 0 po 17 węzłów, cztery punkty QA. Dalej po zajęciu heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-057-114 --context --refresh-restrictions
