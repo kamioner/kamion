@@ -8537,3 +8537,4 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 
 B-6010 | Model i bramka CargoFit, dwa kalendarze. Dalej: Get-Content game/Assets/_Project/Gameplay/BilliardCrewSlot.cs
 B-6010 | 6 testów NUnit. Dalej: dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g84-b6010-s25/proba -c Release
+B-6010 | 6/6 NUnit offline, 53 asercje, GIS 77/77. artifacts/codex-g84-b6010-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider przy odbiorze fali po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
