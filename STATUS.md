@@ -8443,3 +8443,6 @@ Dalej po zajęciu heavy: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\c
 
 tile-podlaskie-062-093-s25 — build_world 0, 6 zgłoszeń poza trasą, produkty prywatne. Slot zwolniony.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\kamion-wt\tile-podlaskie-062-093-s25\artifacts\tile-podlaskie-062-093-s25\cache/scripts/export-route.py --region podlaskie-062-093
+
+tile-podlaskie-062-093-s25 — eksport 1247 punktów. Szew N 4 drogi bez FAIL. Powtórzyć test przeszkód z route_links.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\kamion-wt\tile-podlaskie-062-093-s25\artifacts\tile-podlaskie-062-093-s25\cache/tools/worldgen/qa/route_obstacles.py --tiles podlaskie-062-093 --out artifacts/tile-podlaskie-062-093-s25/obstacles.json
