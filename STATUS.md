@@ -8536,3 +8536,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/StandPickupWait.cs (przypa
 
 B-5614 WIP: 7 przypadków NUnit EditMode do odbioru D107.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/StandPickupWait.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B5614Tests.cs artifacts/codex-g80-b5614-s25/proba
+
+B-5614 D107: .NET 34/34, GIS 77/77. Unity UNVERIFIED. Raport i logi w artifacts/codex-g80-b5614-s25.
+Lider po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
