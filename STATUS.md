@@ -8297,3 +8297,5 @@ Karta 455 ADR 0841. Rejestr obecny, pin 2025. CheckOnly exit 1, brak katalogu pr
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-089-136 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
 0841 Testy budżetowe 77/77, OSM SHA zgodne. Log C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-089-136-s25/tests.log
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-089-136-s25/inputs.json'
+0841 Staging prywatny 12 plików SHA OK
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-089-136 --offline-index
