@@ -8409,3 +8409,6 @@ Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie
 
 tile-podlaskie-095-160-s25 Świat i eksport exit 0, tło 93302/8306 tris, 2 lane_blind_end na trasie
 Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-095-160 --out artifacts/tile-podlaskie-095-160-s25/final.json
+
+tile-podlaskie-095-160-s25 Punkt via S61 zamiast skrótu przez motorway_link 692488044
+Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-095-160-s25
