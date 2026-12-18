@@ -8354,3 +8354,4 @@ tile-podlaskie-095-161-s25 — CheckOnly i DetachDerived rc 0 na ścieżce Git E
 tile-podlaskie-095-161-s25 — build_region rc 0, 127 węzłów, 126 krawędzi, 102 budynki, derived lokalny. Następnie: Get-Content Data/Regions/podlaskie-095-161/roads.graph.json
 tile-podlaskie-095-161-s25 — S61 S-N, 9 kamer, 18 punktów, check-route OK. Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-095-161 --context --refresh-restrictions
 tile-podlaskie-095-161-s25 — build_world rc 1, PRG/BDOT uncovered 15870275 m² w far_field. Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' scripts/export-route.py --region podlaskie-095-161
+tile-podlaskie-095-161-s25 — export 2093 m, kolizja s=2018, pytest 75 OK 2 skip. Następnie: Get-Content artifacts/tile-podlaskie-095-161-s25/route_obstacles.json
