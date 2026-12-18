@@ -8538,3 +8538,6 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 ### B-5708 codex-g81-b5708-s25
 Model FIFO i bramka CargoFit gotowe. Wózek wyczerpujący udźwig oznacza odłożenie całej kolejki.
 Następnie przygotować testy i kopie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/LaneServiceLift.cs artifacts/codex-g81-b5708-s25/proba/
+
+B-5708: dodano Game.Tests.EditMode.B5708Tests i kopie do próby D107.
+Po utworzeniu projektu SDK: dotnet run --project artifacts/codex-g81-b5708-s25/proba
