@@ -71,3 +71,11 @@ Rozmiary logiczne w bajtach bez dowiązań. Pomiar kroczący, 14 ścieżek kafli
 - 18830890837  C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\win-build\game\Library
 - 2878327423  C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\game\Library
 - 580964730  C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a1e9a7a0a869fb425\game\Library
+## Usunięte przez rmwt.ps1 po dry run, exit=0, czystym statusie i is-ancestor main
+- 6002639952 B  C:\kamion-wt\codex-g72-b4804-s25
+- 6002630666 B  C:\kamion-wt\codex-g72-b4803-s25
+- 6001564568 B  C:\kamion-wt\codex-g72-b4802-s25
+- 6002625377 B  C:\kamion-wt\codex-g72-b4801-s25
+- 6000555168 B  C:\kamion-wt\codex-g71-b4715-s25
+- 6000553893 B  C:\kamion-wt\codex-g71-b4714-s25
+- 6000554039 B  C:\kamion-wt\codex-g71-b4713-s25
