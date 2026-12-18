@@ -8431,3 +8431,7 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 ### B-4415 · model
 Dodano CeramicRacks, walidację definicji, historię odrzuceń i wiek w minutach.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/CeramicRacks.cs
+
+### B-4415 · testy
+Dodano 6 przypadków NUnit z danymi WORKING_VALUE.
+Następny krok: dotnet run --project artifacts/codex-g68-b4415-s25/proba
