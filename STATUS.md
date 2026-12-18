@@ -8465,3 +8465,6 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 
 0538 · WFS 4 NMT i 4 orto, staging 12/12 SHA, odpięte junctiony
 Dalej — cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-070-120
+
+0538 · build_region offline 89,85 s, produkty binarne w prywatnym stagingu
+Dalej — Set-Location C:\kamion-wt\tile-podlaskie-070-120-s25/artifacts/tile-podlaskie-070-120-s25/private; cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-070-120 --check-route
