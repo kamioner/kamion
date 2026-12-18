@@ -8542,3 +8542,5 @@ B-6215 | Sprawdzono D102–107, S81 i CargoFit. Brak modelu i testów na e578c46
 Dalej: git diff --check -- game/Assets/_Project/Gameplay/GelatoMidnight.cs
 B-6215 | GelatoMidnight sumuje rozłączne odcinki i dodatnie wpływy, oddziela blokadę od błędu danych.
 Dalej: git diff --check -- game/Assets/_Project/Tests/EditMode/B6215Tests.cs
+B-6215 | 6 przypadków NUnit EditMode, m.in. północ, przepełnienia i bramka CargoFit.
+Dalej: dotnet run --project artifacts/codex-g86-b6215-s25/proba -c Release
