@@ -8378,3 +8378,4 @@ Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\ar
  
 ## tile-podlaskie-090-148-s25 · 1
 Karta 555, ADR 0941. CheckOnly prep5 zwrócił 1 (brak cache). derived nadal wspólny, generated nie istnieje. Po odnalezieniu kopii wykonaj `pwsh scripts/stage-podlasie.ps1 -Region podlaskie-090-148 -CacheRoot $cache -CheckOnly`.
+0941 · 2. WFS 4+4, odtworzony prywatnie cache 15/15 SHA, staging OK. Ingest wskazuje zaakceptowany indeks. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-090-148 --offline-index
