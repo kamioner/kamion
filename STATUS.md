@@ -8445,3 +8445,5 @@ tile-podlaskie-072-122-s25 · GIS 75 passed, 2 skipped, exit 0
 Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-072-122 --out artifacts/tile-podlaskie-072-122-s25/junctions
 tile-podlaskie-072-122-s25 · QA szwów S i N bez uwag, bez kolizji, 2 próbki poza polem
 Następny krok · Get-Content artifacts/tile-podlaskie-072-122-s25/route_obstacles.json
+tile-podlaskie-072-122-s25 · Raport i dowody skopiowane, Win64 oczekuje
+Następny krok · Get-Content 'C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-072-122-s25/WYNIKI.md'
