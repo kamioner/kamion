@@ -8407,3 +8407,5 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-105-153 -CacheRoot
 [tile-podlaskie-074-079-s25] Szew W bez FAIL, kolizja s1286 do diagnozy. Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-074-079
 
 [tile-podlaskie-074-079-s25] Profil GLB i orto, DW690 i DK63 rozłączne. Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-074-079
+
+[tile-podlaskie-074-079-s25] S-W również kolizja, przywrócono W-S. Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
