@@ -8428,3 +8428,4 @@ Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs
 B-4101 · GIS 77/77, GUID unikalne, Unity UNVERIFIED do odbioru D107 (15 przypadków Game.Tests.B4101Tests).
 Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g65-b4101-s25/WYNIKI.md'
 tile-podlaskie-062-101-s25 · 18.12.2026 · coverage 459 obecne, CheckOnly exit 1, brak prep5. derived nadal junction. Następny krok · Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-062-101.json
+tile-podlaskie-062-101-s25 · WFS 8/8, staging prywatny 12/12 SHA, derived lokalny · Następna komenda · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-062-101
