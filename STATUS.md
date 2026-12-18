@@ -8446,3 +8446,5 @@ Następny krok · pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-p
 Następny krok · & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' scripts/export-route.py --region podlaskie-105-153
 506 · Eksport W–N 708 punktów, 1414 m. route_obstacles 0/0/0, edge_closures 0.
 Następny krok · & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+506 · W/E/S 11 par XY zgodnych, W ΔZ −0,13 m. N bez grafu. GIS 75 passed, 2 skipped. Częściowe JSON w dowodach.
+Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-105-153-s25/world.log' -Tail 29
