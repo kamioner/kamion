@@ -8474,3 +8474,6 @@ Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie
 
 0538 · Udokumentuj dwie jednopunktowe linie OT_SKRP_L i prywatny filtr
 Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-070-120-s25
+
+0538 · Świat w stagingu 720,61 s, eksport S61 1043 punkty
+Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-070-120-s25
