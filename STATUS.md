@@ -8425,3 +8425,5 @@ Karta 535 obecna. CheckOnly exit 1, brak cache prep5. derived pozostaje junction
 0921 WIP 2 — 77 passed, 80.95 s. Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-124 -CacheRoot artifacts/private/cache -CheckOnly (po odtworzeniu wejść).
 
 0921 WIP 3 — OSM S61 W→S i S→N, 1802B S–E. Trasa W→S do sprawdzenia. Po stagingu: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-071-124 --offline-index
+
+0921 WIP 4 — 18 SHA zgodnych, CheckOnly i DetachDerived exit 0 z kanonicznej ścieżki Git, brak derived i generated. Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-071-124 --offline-index
