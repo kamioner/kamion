@@ -8425,3 +8425,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -B -
 
 podlaskie-093-157 — 77 testów budżetowych zaliczonych (81,35 s), exit 0. Log artifacts/tile-podlaskie-093-157-s25/tests.log.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/tile-podlaskie-093-157-s25/osm.py
+
+podlaskie-093-157 — 27 przecięć OSM, S61 4454,99 m, DW662 1796,11 m. DetachDerived z fizycznej ścieżki exit 1, brak ASC, derived nadal junction.
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/tile-podlaskie-093-157-s25/graph.py
