@@ -8421,3 +8421,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4305 · Model z bramką CargoFit i minimum przystanków w każdym rzędzie. Brak BACKLOG-S62 w tej gałęzi.
 Następny krok · Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/StageFreightLane.cs artifacts/codex-g67-b4305-s25/proba/
+
+B-4305 · 8 przypadków NUnit w Game.Tests.B4305Tests. Kopie modelu i CargoFit w proba.
+Następny krok · dotnet new console --no-restore -o artifacts/codex-g67-b4305-s25/proba
