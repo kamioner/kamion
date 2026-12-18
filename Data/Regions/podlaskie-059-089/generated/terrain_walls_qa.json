@@ -1,0 +1,138 @@
+{
+ "by_source": {
+  "skirt:path_asphalt": 1,
+  "steep_grass:verge_grass": 11
+ },
+ "count": 12,
+ "cycle_retaining": {
+  "faces": 0,
+  "max_face_dz_m": 0.0
+ },
+ "max_m": 3.193,
+ "p99_m": 2.915,
+ "skirt_area": [
+  {
+   "e": 940.6,
+   "exposed_m2": 0.742,
+   "mat": "path_asphalt",
+   "max_h": 3.193,
+   "n": -759.7,
+   "points": 1,
+   "run_m": 1.774,
+   "src": "bdot:1062de92-1297-4007-b83e-6d301cf2d176:0#0",
+   "visible": true
+  }
+ ],
+ "sliver_m2": 0.02,
+ "thin_steep_faces_skipped": 1,
+ "thresh_m": 0.15,
+ "verge_strips": {
+  "max_m": 0.372,
+  "skirt": 0,
+  "steep_grass": 1,
+  "worst": [
+   "steep_grass",
+   "c:w575529203:10676472938-5522401196:L:vg",
+   1024.0,
+   -784.4
+  ]
+ },
+ "worst": [
+  {
+   "e": 940.6,
+   "h": 3.193,
+   "kind": "skirt",
+   "mat": "path_asphalt",
+   "n": -759.7,
+   "src": "bdot:1062de92-1297-4007-b83e-6d301cf2d176:0#0"
+  },
+  {
+   "e": 942.6,
+   "h": 0.665,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": -920.2,
+   "src": "c:w716027526:5522401327-7935557133:L:3"
+  },
+  {
+   "e": 943.7,
+   "h": 0.6,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": -914.5,
+   "src": "c:w716027526:5522401327-7935557133:L:3"
+  },
+  {
+   "e": 943.4,
+   "h": 0.597,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": -914.5,
+   "src": "c:w716027526:5522401327-7935557133:L:3"
+  },
+  {
+   "e": 943.3,
+   "h": 0.509,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": -920.3,
+   "src": "c:w716027526:5522401327-7935557133:L:3"
+  },
+  {
+   "e": 943.0,
+   "h": 0.509,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": -919.9,
+   "src": "c:w716027526:5522401327-7935557133:L:3"
+  },
+  {
+   "e": 943.4,
+   "h": 0.506,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": -915.1,
+   "src": "c:w716027526:5522401327-7935557133:L:3"
+  },
+  {
+   "e": 943.9,
+   "h": 0.506,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": -915.0,
+   "src": "c:w716027526:5522401327-7935557133:L:3"
+  },
+  {
+   "e": 944.1,
+   "h": 0.504,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": -914.7,
+   "src": "c:w716027526:5522401327-7935557133:L:3"
+  },
+  {
+   "e": 944.5,
+   "h": 0.504,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": -914.6,
+   "src": "c:w716027526:5522401327-7935557133:L:3"
+  },
+  {
+   "e": 943.2,
+   "h": 0.471,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": -914.9,
+   "src": "c:w716027526:5522401327-7935557133:L:3"
+  },
+  {
+   "e": 942.8,
+   "h": 0.464,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": -915.0,
+   "src": "c:w716027526:5522401327-7935557133:L:3"
+  }
+ ]
+}

@@ -8232,6 +8232,7 @@ Następnie: dotnet run --project artifacts/codex-g55-b3105-s25/proba
 B-3105 · 77/77 GIS, raport i logi gotowe. Lider: odbiór EditMode wg D107.
 Następnie: Get-Content artifacts/codex-g55-b3105-s25/WYNIKI.md
 
+<<<<<<< HEAD
 B-3108 — Model scala otwarcia po CargoFit. Następnie `dotnet new console -o artifacts/codex-g55-b3108-s25/proba --no-restore`.
 B-3108 — 20/20 asercji .NET, trzy testy EditMode do odbioru. Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 B-3108 — GIS 77/77, raport i logi w artifacts/codex-g55-b3108-s25. Unity UNVERIFIED (D107). Lider przed odbiorem EditMode B3108Tests: `dotnet run --project artifacts/codex-g55-b3108-s25/proba`.
@@ -8289,9 +8290,147 @@ Karta 401 w coverage.csv. Brak cache prep5, E: poniżej progu 40 GiB, derived na
 ADR 0787 — SHA OSM i 3 archiwów zgodne. DK64 W ↔ N przez most. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 ADR 0787 — 77 testów OK, BDOT 226 centroidów, 232 obrysy. Brak cache prep5. Raport artifacts/tile-podlaskie-072-100-s25/WYNIKI.md. Dalej po przywróceniu cache: Set-Location E:\kamion-wt\tile-podlaskie-072-100-s25; pwsh scripts/stage-podlasie.ps1 -Region podlaskie-072-100 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
 
+## 0812 podlaskie-071-083 — kontrola wejść
+Karta 426 obecna, brak cache prep5 (CheckOnly exit 1), derived nadal współdzielony. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+Testy GIS 77/77. Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-071-083-s25/audit.py
+ADR 0812. Audyt OSM zakończony, brak 11 wejść. Po przywróceniu prep5: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-083 -CacheRoot 'C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
+
+## codex-game-triage61-s25 · S56
+Zarezerwowano B-3701–3715 i opisano modele pralni. Dalej sprawdź komplet pozycji poleceniem rg '^## B-' docs/owner/BACKLOG-S56.md.
+Przygotowano karty i task.md. Dalej sprawdź ścieżki przed zleceniem — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-game-triage61-s25/sciezki.txt' | Group-Object | Where-Object Count -gt 1
+Zlecono 15 kart, potwierdzono pojedyncze wpisy i 60 rozłącznych ścieżek. Lider po wykonaniu sprawdzi wyniki — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts/codex-g61-b37*-s25/cli.status'
+Usunięto pusty wiersz na końcu S56. Kontrola — git diff --check a7e8a8be90 HEAD
+
+B-3711: model dwuprzebiegowy, CargoFit, sumy long i kontrola manifestu.
+Dalej po dodaniu prób: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g61-b3711-s25/proba
+
+B-3711: 7 przypadków Game.Tests.B3711Tests, 34/34 asercje offline. Unity UNVERIFIED.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-3711: 77/77 GIS, oba GUID unikalne. Raport w C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g61-b3711-s25/WYNIKI.md.
+Dalej dla lidera po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+=======
+B-3112 Model gotowy. NoSolution podaje postoj i powod przerwania ciaglosci.
+Nastepny krok: dotnet new console -o artifacts/codex-g55-b3112-s25/proba --no-restore
+
+B-3112 Dodano 15 testów NUnit. Próba .NET 15/15, 60 asercji.
+Następny krok: Get-Content artifacts/codex-g55-b3112-s25/run.log
+
+B-3112 Budżety 77/77. Raport lokalny gotowy. Unity UNVERIFIED do odbioru D107.
+Następny krok lidera: Get-Content artifacts/codex-g55-b3112-s25/WYNIKI.md -Encoding UTF8
+>>>>>>> codex-g55-b3112-s25
+
+## B-3806
+Model rozładunku z bramką CargoFit, rzędy od zera, porządek ordinal. Cele definiuje początkowy ładunek.
+Następny krok — dotnet new console -o artifacts/codex-g62-b3806-s25/proba --no-restore
+Dodano 7 przypadków Game.Tests.B3806Tests i kopie modelu oraz CargoFit do próby SDK.
+Następny krok — dotnet run --project artifacts/codex-g62-b3806-s25/proba
+.NET 35/35 asercji, 0 błędów i ostrzeżeń. Budżety 77/77. Unity UNVERIFIED do zbiorczego EditMode D107.
+Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g62-b3806-s25/WYNIKI.md -Encoding utf8
+
+## B-3902 · codex-g63-b3902-s25
+Przeczytano zasady, D102–107 i S58. CargoFit rozróżnia brak deklaracji i pusty zestaw.
+Następny krok po dodaniu modelu: `git diff --cached --check`.
+Model liczy pełne worki w Int64, brak odmiany oznacza zapas 0. Dodano 1 GUID.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/PotatoSeedOrder.cs artifacts/codex-g63-b3902-s25/proba
+NUnit Game.Tests.B3902Tests, 12 przypadków. Drugi GUID.
+Następny krok: dotnet run --project artifacts/codex-g63-b3902-s25/proba
+Offline 35/35, kompilacja bez ostrzeżeń.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+GIS 77/77. Raport artifacts/codex-g63-b3902-s25/WYNIKI.md. Unity UNVERIFIED do zbiorczego XML.
+Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.B3902Tests'
+B-3701 · Model LinenRoomSets, unikalny stan według rodzaju, kontrola iloczynu i bramka CargoFit.
+Następny krok: Get-Content game/Assets/_Project/Gameplay/LinenRoomSets.cs
+B-3701 · 8 przypadków NUnit EditMode. Unity UNVERIFIED.
+Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g61-b3701-s25\proba --no-restore
+B-3701 · .NET 39/39, 5 ostrzeżeń CS8625, GIS 77/77. Raport artifacts/codex-g61-b3701-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern "Game.Tests.B3701Tests"
+
+Podlasie 08 — queue.txt 21 → 52 (30 kafli i kontynuacja 09), later-tiles.txt 61 → 31. Zweryfikowano batch-08.txt.
+Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep5-s25\blocked.txt'
+
+tile-podlaskie-091-154-s25 — karta 514, ADR 0900. CheckOnly exit 1, brak katalogu prep5. Bez odpinania junctionów.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-091-154-s25/osm.py
+OSM 261108 SHA zgodne. DW662 2419,18 m, S61 3829,05 m. Szew S 2018/2025 do pomiaru.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+ADR 0900 proponowany. 77 passed w 94,66 s. Raport artifacts/tile-podlaskie-091-154-s25/WYNIKI.md. Lider przywraca cache prep5.
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-091-154 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
+
+## codex-podlasie-auto-kafle-09-s25
+Partia 9 zapisana raz. Kolejka 30 → 61 (30 kafli i kontynuacja), pozostał tile-podlaskie-061-114-s25.
+Następny krok lidera — kontrola listy: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\lead-s25\later-tiles.txt'
+
+## tile-podlaskie-094-158-s25 — kontrola wejść
+Karta 522 i baza 182c8836bd potwierdzone. CheckOnly=1, brak cache prep5, wspólny derived pozostawiony bez zapisu. SHA OSM zgodne.
+Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## tile-podlaskie-094-158-s25 — budżety
+77 passed in 101.98s, log artifacts/tile-podlaskie-094-158-s25/tests.log. Testy bazowe bez wygenerowanego kafla.
+Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-094-158-s25/osm.py
+
+## tile-podlaskie-094-158-s25 — ADR 0908 i OSM
+24 przecięcia, 8 połączeń kierunkowych S61, bez włączeń lokalnych. Brak 14 wejść GUGiK. Raport w artifacts/tile-podlaskie-094-158-s25/WYNIKI.md.
+Po przywróceniu cache — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-158 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
+
+## Podlasie – partia 10
+Dopisano tile-podlaskie-061-114-s25 raz. Kolejka 40 → 41, pozostało 0 gotowych, 12 blokad.
+Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep5-s25\blocked.txt'
+
+tile-podlaskie-057-111-s25 • 554/0940 w coverage, CheckOnly exit 1, brak cache prep5. Derived nadal junction, brak zapisu. Następnie — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'artifacts/tile-podlaskie-057-111-s25/audit.py'
+tile-podlaskie-057-111-s25 • DW647 E–S 345,327 m oraz S–W 56,792 m. Dowód artifacts/tile-podlaskie-057-111-s25/osm.log.
+Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+tile-podlaskie-057-111-s25 • 77 passed in 79.75s, exit 0. Dalej — Get-Content artifacts/tile-podlaskie-057-111-s25/inputs.csv
+tile-podlaskie-057-111-s25 • ADR 0940 proponowany, odbiór oczekuje. Raport artifacts/tile-podlaskie-057-111-s25/WYNIKI.md.
+Po przywróceniu prep5 — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-057-111 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
+
+tile-podlaskie-105-153-s25 — CheckOnly 1, brak cache prep5, zgodny SHA OSM
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+tile-podlaskie-105-153-s25 — 77 testów GIS OK w 113,24 s
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-105-153-s25\seams.py
+
+tile-podlaskie-105-153-s25 — ADR 0892, 17 przecięć, DK16 hgv=no w obu kierunkach
+Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-105-153 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
+
+G64 · Zarezerwowano B-4001–4015 i opisano 15 niezależnych kart S59. CargoFit jest na d17d11918e.
+Następny krok: rg '^## B-' docs/owner/BACKLOG-S59.md
+
+G64 · 15 kart w kolejce, 60 rozłącznych ścieżek, GIS 77 passed. Dowody w artifacts/codex-game-triage64-s25/WYNIKI.md. Odbiór Unity D107 pozostaje UNVERIFIED.
+Następny krok lidera: git diff main...codex-game-triage64-s25 -- docs/owner/BACKLOG-S59.md STATUS.md
+
+B-4202 codex-g66-b4202-s25 · Model wyboru beczek i walidacja CargoFit.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/ApiaryDrumLoad.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g66-b4202-s25\proba
+
+B-4202 codex-g66-b4202-s25 · 6 przypadków NUnit do odbioru D107.
+Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g66-b4202-s25\proba --no-restore
+
+B-4202 codex-g66-b4202-s25 · .NET 4028/4028, GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107.
+Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g66-b4202-s25\WYNIKI.md'
+
+B-4001 codex-g64-b4001-s25 · Model zamknięcia nakładu, walidacja historii i CargoFit. Baza 80a037bf bez modelu i testów.
+Następny krok · Get-Content game/Assets/_Project/Gameplay/NewsprintCutoff.cs
+
+B-4001 · Game.Tests.B4001Tests, 14 przypadków EditMode. Kopie do odbioru offline.
+Następny krok · dotnet --version
+
+B-4001 · .NET SDK 10.0.404, kompilacja bez ostrzeżeń i błędów, 28/28 asercji offline.
+Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-4001 · GIS 77/77. Unity UNVERIFIED do zbiorczego odbioru D107, w XML sprawdzić 14 przypadków Game.Tests.B4001Tests.
+Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g64-b4001-s25\WYNIKI.md'
+
+B-4101 · Model HoneyCollection, bramka CargoFit, nadmiar osobno dla każdej pasieki.
+Następny krok · Copy-Item game/Assets/_Project/Gameplay/HoneyCollection.cs,game/Assets/_Project/Gameplay/CargoFit.cs 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g65-b4101-s25/proba'
+B-4101 · Dodano 15 przypadków NUnit Game.Tests.B4101Tests.
+Następny krok · dotnet new console -o 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g65-b4101-s25/proba' --no-restore
+B-4101 · .NET 10.0.404, 0 błędów i ostrzeżeń, 28/28 asercji offline.
+Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-4101 · GIS 77/77, GUID unikalne, Unity UNVERIFIED do odbioru D107 (15 przypadków Game.Tests.B4101Tests).
+Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g65-b4101-s25/WYNIKI.md'
 ## tile-podlaskie-067-114-s25 — kontrola wejść
 Brak cache prep5. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-067-114-s25/roads.py
 
 tile-podlaskie-067-114-s25 — pomiar OSM i propozycja QA, graf UNVERIFIED. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 
 tile-podlaskie-067-114-s25 — 77 passed (395,30 s), brak katalogu prep5. Po przywróceniu danych: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-067-114 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
+ADR 0823 — wznowienie po scaleniu 7863056014, karta 437 potwierdzona. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-067-114 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
