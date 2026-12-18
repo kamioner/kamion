@@ -8543,3 +8543,5 @@ B-6302 | 7 przypadków NUnit w Game.Tests.EditMode.B6302Tests.
 Dalej po przygotowaniu kopii: dotnet run --project artifacts/codex-g87-b6302-s25/proba -c Release
 B-6302 | .NET 10.0.404 PASS 41/41, 7 przypadków offline.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-6302 | GIS 77/77. Raport i próba w artifacts/codex-g87-b6302-s25. Unity UNVERIFIED.
+Lider po integracji i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
