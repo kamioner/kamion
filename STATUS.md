@@ -8409,3 +8409,6 @@ Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artif
 
 B-4004 | Model NewsprintQuota, CargoFit, agregacja i dokładne reszty. Baza 80a037bf56 bez modelu.
 Następny krok: git diff --no-index -- /dev/null game/Assets/_Project/Tests/EditMode/B4004Tests.cs
+
+B-4004 | 7 przypadków Game.Tests.EditMode.B4004Tests, bez uruchamiania Unity.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/NewsprintQuota.cs artifacts/codex-g64-b4004-s25/proba/
