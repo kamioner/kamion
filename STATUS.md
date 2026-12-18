@@ -8351,3 +8351,6 @@ Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\ar
 
 tile-podlaskie-090-153-s25 — karta 511 obecna, CheckOnly exit 1, brak cache prep5. OSM SHA zgodne. Nie odpięto derived.
 Następny krok — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-090-153-s25\osm.py'
+
+tile-podlaskie-090-153-s25 — WFS i 15 SHA zgodne, prywatny staging z manifestów
+Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-090-153
