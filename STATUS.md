@@ -8342,3 +8342,6 @@ Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pa
 
 tile-podlaskie-058-112-s25 — Rejestr 483 potwierdzony, CheckOnly 1, brak ASC w prep5
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-058-112 -CacheRoot $cache -CheckOnly
+
+tile-podlaskie-058-112-s25 — Odtworzono prywatny cache z manifestów, 13 SHA OK, DetachDerived 1
+Dalej: git worktree list
