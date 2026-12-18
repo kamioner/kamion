@@ -8421,3 +8421,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4108 · Model HoneyLabels z kontrolą CargoFit, walidacją i pobraniami. Przed zmianą brak modelu i testów.
 Następny krok: New-Item -ItemType File game/Assets/_Project/Tests/EditMode/B4108Tests.cs
+
+B-4108 · Dodano 7 przypadków NUnit EditMode. Unity UNVERIFIED (D107).
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/HoneyLabels.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g65-b4108-s25/proba
