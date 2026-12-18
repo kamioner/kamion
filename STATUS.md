@@ -8468,3 +8468,6 @@ Dalej po dodaniu testów: dotnet run --project artifacts/codex-g73-b4906-s25/pro
 
 B-4906: 7 przypadków Game.Tests.EditMode.B4906Tests. Model .NET 0 błędów i ostrzeżeń.
 Dalej: dotnet run --project artifacts/codex-g73-b4906-s25/proba
+
+B-4906: .NET 7/7, 80 asercji, GIS 77/77. artifacts/codex-g73-b4906-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po odbiorze fali: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B4906Tests'
