@@ -8439,3 +8439,6 @@ Następny krok | Get-Content Data/Regions/podlaskie-061-114/roads.graph.json -Ra
 
 tile-podlaskie-061-114-s25 · Kontrola 1869B S-E i E-S
 Następny krok | cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-061-114 --context --refresh-restrictions
+
+tile-podlaskie-061-114-s25 · build_world i export 2476 m, 1238 punktów
+Następny krok | cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-061-114 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-061-114-s25/route_obstacles.json
