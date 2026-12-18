@@ -8509,3 +8509,6 @@ Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform E
 
 B-5112 · Przeczytano zasady, D102–107, S70 i CargoFit. Brak modelu i testów na f0c9e31c.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g75-b5112-s25/
+
+B-5112 · Allocate przydziela pełne zestawy po kolei, sumuje braki w long i zwraca resztę. Kopia CargoFit gotowa.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/FencingLighting.cs artifacts/codex-g75-b5112-s25/
