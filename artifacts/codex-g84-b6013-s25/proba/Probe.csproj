@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="nunit.framework" HintPath="$(UserProfile)/.nuget/packages/nunit/3.14.0/lib/netstandard2.0/nunit.framework.dll" />
+  </ItemGroup>
+</Project>

@@ -8534,5 +8534,7 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 B-5306 | Model LoomCrates, stan po poprawnym prefiksie. Dalej: git diff --check -- game/Assets/_Project/Tests/EditMode/B5306Tests.cs
 B-5306 | NUnit, 8 przypadków. Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g77-b5306-s25/proba -c Release
 B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
-`nB-6013 — Model przydziałów gotowy. Dalej: Get-Content game/Assets/_Project/Gameplay/BilliardSwapLedger.cs przed testami NUnit.
+
+B-6013 — Model przydziałów gotowy. Dalej: Get-Content game/Assets/_Project/Gameplay/BilliardSwapLedger.cs przed testami NUnit.
 B-6013 — 6 przypadków NUnit. Dalej: dotnet run --project artifacts/codex-g84-b6013-s25/proba po przygotowaniu kopii.
+B-6013 — .NET 31/31, GIS 77/77. Unity UNVERIFIED. Lider przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode (po zajęciu slotu), sprawdzić XML Game.Tests.EditMode.B6013Tests.
