@@ -8437,3 +8437,4 @@ Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/arti
 
 B-4605 · Model i walidacja CargoFit. Następny krok · New-Item game/Assets/_Project/Tests/EditMode/B4605Tests.cs -ItemType File
 B-4605 · 7 przypadków NUnit. Następny krok · Copy-Item game/Assets/_Project/Gameplay/WindowRackDeck.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g70-b4605-s25/proba
+B-4605 · Offline 7/7, 86 asercji, GIS 77/77. Unity UNVERIFIED do XML D107. Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g70-b4605-s25/WYNIKI.md
