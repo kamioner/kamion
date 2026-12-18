@@ -8540,3 +8540,5 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6406 | Sprawdzono S83, D102–107 i CargoFit. Brak modelu i testów na e578c46a.
 Następny krok po napisaniu modelu: git diff --cached --check
+B-6406 | Plan z kontrolą manifestu, kolejką dostępnych palet i przeszkodami do ostatniej palety odbiorcy.
+Następny krok: dotnet new console -o artifacts/codex-g88-b6406-s25/proba --no-restore
