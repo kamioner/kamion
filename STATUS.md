@@ -8474,3 +8474,6 @@ Dalej: Get-Content Data/Regions/podlaskie-068-114/terrain.json
 
 438 szew W 6/6, orto overlay.png, punkty QA i trasa.
 Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-068-114-s25/heavy.ps1 check,world,export
+
+438 check-route 0, trzy węzły.
+Dalej: pwsh C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-068-114-s25/heavy.ps1 world,export
