@@ -8421,3 +8421,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 tile-podlaskie-083-059-s25 · Rejestr OK, brak cache prep5, próba odtworzenia z pinów
 Następny krok · pwsh scripts/stage-podlasie.ps1 -Region podlaskie-083-059 -CacheRoot artifacts/tile-podlaskie-083-059-s25/stage -CheckOnly
+
+tile-podlaskie-083-059-s25 · 13 SHA OK, prywatny staging
+Następny krok · C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-083-059
