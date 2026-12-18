@@ -8537,3 +8537,6 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 
 B-6009: model, 2 orientacje i 6 przyczyn odmowy. BACKLOG-S79 brak w gałęzi.
 Dalej: Get-Content game/Assets/_Project/Gameplay/BilliardClubLift.cs (przygotowanie NUnit).
+
+B-6009: 8 przypadków NUnit EditMode, oba GUID sprawdzone w indeksie.
+Dalej: dotnet run --project artifacts/codex-g84-b6009-s25/proba -c Release (po przygotowaniu kopii).
