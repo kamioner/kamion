@@ -8381,3 +8381,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-073-080 -CacheRoot . -C
 
 tile-podlaskie-073-080-s25 — DK63 W–S 1694,72 m, SHA OSM i 3 archiwów zgodne. 8 rastrów brak.
 Dalej: Get-Content Data/SourceManifests/wave-offline-*-podlaskie-073-080.json
+
+tile-podlaskie-073-080-s25 — WFS 8/8, staging 12 SHA na D, lokalny cache zamiast brakującego prep5.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-073-080 --dry-run
