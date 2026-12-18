@@ -8447,3 +8447,6 @@ Następny krok: Get-Content artifacts/codex-g70-b4601-s25/WYNIKI.md
 
 B-4615 model dwóch kursów i bramka CargoFit gotowe. D102–107 sprawdzone.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/WindowRackRetry.cs
+
+B-4615 Game.Tests.B4615Tests, 21 przypadków do odbioru.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/WindowRackRetry.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B4615Tests.cs artifacts/codex-g70-b4615-s25/proba
