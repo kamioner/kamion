@@ -8530,3 +8530,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-5212 | GIS 77/77. Raport i próba w artifacts/codex-g76-b5212-s25. Unity UNVERIFIED do zbiorczego XML.
 Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-5613 | Model stosów, walidacja i CargoFit. Następnie testy granic.
+Komenda: dotnet new console -o artifacts/codex-g80-b5613-s25/proba --no-restore
