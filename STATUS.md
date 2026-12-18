@@ -8429,3 +8429,5 @@ B-4101 · GIS 77/77, GUID unikalne, Unity UNVERIFIED do odbioru D107 (15 przypad
 Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g65-b4101-s25/WYNIKI.md'
 
 ## Fala 73 — rezerwacja B-4901–4915, S68. Następnie: git grep -i pralni -- docs/owner
+
+G73 · S68, 15 modeli transportu parkietu. Następnie: git ls-tree -r --name-only main game | Select-String 'Parquet|B49[01][0-9]Tests'
