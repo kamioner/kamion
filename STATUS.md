@@ -8422,3 +8422,5 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 ## codex-g67-b4314-s25 B-4314
 Model rozlicza 3 stany po kontroli palet. Brak BACKLOG-S62 w gałęzi.
 Dalej: dotnet new console -o artifacts/codex-g67-b4314-s25/proba --no-restore
+Dodano 7 przypadków NUnit B4314Tests i metadane.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/StageFreightDeposit.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g67-b4314-s25/proba
