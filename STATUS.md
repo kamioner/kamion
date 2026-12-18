@@ -8299,3 +8299,5 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-089-136 -CacheRoot 'C:\
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-089-136-s25/inputs.json'
 0841 Staging prywatny 12 plików SHA OK
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-089-136 --offline-index
+0841 Offline 167 węzłów 169 krawędzi 290 budynków
+Dalej: Get-Content Data/Regions/podlaskie-089-136/region.yaml
