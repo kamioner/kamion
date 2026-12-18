@@ -8427,3 +8427,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tool
 
 0875 • build_region 0. 206 budynków, graf 8/6, NMT 111,05–142,07 m, bez luk. QA w 5 punktach.
 Dalej po wyborze końców: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-084-058-s25
+
+0875 • Kontrole EN NE EL LE zaliczone. Trasa QA N–E, maxaxleload 8 t wg OSM.
+Dalej w slocie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-084-058 --context --refresh-restrictions
