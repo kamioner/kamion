@@ -8362,3 +8362,6 @@ Następny krok lidera — kontrola listy: Get-Content 'C:\Users\matma\Documents\
 
 tile-podlaskie-072-123-s25 — Karta 532 potwierdzona, CheckOnly 1, brak katalogu prep5
 Następnie: Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-072-123.json
+
+tile-podlaskie-072-123-s25 — Staging prywatny D, 12 SHA zgodnych, CheckOnly i DetachDerived 0
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-072-123 --offline-index
