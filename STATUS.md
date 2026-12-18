@@ -8353,3 +8353,4 @@ tile-podlaskie-091-153-s25 — karta 512 obecna, CheckOnly kod 1, brak cache pre
 tile-podlaskie-091-153-s25 — 77/77, 172.83 s. SHA OSM zgodne. Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-091-153-s25\szwy.py
 tile-podlaskie-091-153-s25 — prywatne 15/15 SHA, DetachDerived kod 0 na ścieżce Git E. Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-091-153
 tile-podlaskie-091-153-s25 — build_region 0, graf 151/147, NMT 2025 bez luk. Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-091-153-s25\szwy.py
+tile-podlaskie-091-153-s25 — 4 przebiegi osi, 8 kamer, check-route 0 (9 węzłów). Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-091-153-s25
