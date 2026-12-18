@@ -3,7 +3,12 @@ import subprocess,struct,hashlib,sys
 assert git('branch','--show-current')==d.name
 def archive(w,k,sha):
  w=P(w); b='tile-'+k+'-s25'; f=P('F:/kamion-archiwum/produkty-podlasie')/k; j=a/'produkty-podlasie'/k
- assert (a/b/'cli.status').read_text().startswith('exit=0 ') and not os.path.lexists(j)
+ versioned=os.path.lexists(j)
+ if versioned:
+  assert j.resolve()==f.resolve() and (f/'manifest.json').exists()
+  f=f/'revisions'/sha
+  j=j/'revisions'/sha
+  assert not f.exists() and f.resolve().is_relative_to((F/k).resolve())
  assert subprocess.call(['git','merge-base','--is-ancestor',b,'main'])==0
  assert not (f/'manifest.json').exists()
  files={}; worlds=[]; routes=[]; manifests=[]
@@ -35,7 +40,7 @@ def archive(w,k,sha):
  total=sum(v[0] for v in files.values())
  m=dict(tile=k,commit=sha,files=files,total=total,glb=len(worlds),worlds=worlds,routes=routes,manifests=manifests)
  (f/'manifest.json').write_text(json.dumps(m,indent=2),encoding='utf8')
- subprocess.run(['pwsh','-NoProfile','-Command',f"New-Item -ItemType Junction -Path '{j}' -Target '{f}' -ErrorAction Stop | Out-Null"],check=True)
+ if not versioned:subprocess.run(['pwsh','-NoProfile','-Command',f"New-Item -ItemType Junction -Path '{j}' -Target '{f}' -ErrorAction Stop | Out-Null"],check=True)
  assert j.resolve()==f.resolve() and json.loads((j/'manifest.json').read_bytes())==m
  shutil.copyfile(f/'manifest.json',a/d.name/(k+'.json'))
  return m
@@ -70,7 +75,7 @@ def process(w,k,sha):
  print(row,flush=True)
  with open(d/'removed.csv','a',newline='') as h:csv.writer(h).writerow(row)
  shutil.copyfile(d/'removed.csv',out/'removed.csv')
-rows=[r[:3] for r in csv.reader(open(d/sys.argv[2])) if r[3]=='ready']
+rows=[r[:3] for r in csv.reader(open(d/sys.argv[2])) if r[3] in ('ready','exists')]
 for r in rows[int(sys.argv[1]):int(sys.argv[1])+10]:
  try:process(*r)
  except Exception as e:
@@ -79,6 +84,7 @@ for r in rows[int(sys.argv[1]):int(sys.argv[1])+10]:
   with open(d/'errors.log','a') as h:h.write(str(r)+repr(e)+'\n')
 print(space())
 with open(d/'space.csv','a',newline='') as h:csv.writer(h).writerow([sys.argv[1],*space()])
+
 
 
 
