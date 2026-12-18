@@ -8540,3 +8540,6 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6307: model i bramka CargoFit, porównania bez arytmetyki czasu. Przed zmianą brak modelu i testów.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/FoldCrateCleanBay.cs (przygotowanie NUnit).
+
+B-6307: 7 przypadków NUnit EditMode, oba pliki meta.
+Następny krok: dotnet new console -o artifacts/codex-g87-b6307-s25/proba --no-restore
