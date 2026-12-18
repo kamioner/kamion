@@ -8351,3 +8351,6 @@ Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\ar
 
 509 ADR 0895. Rejestr OK, prep5 niedostępny, staging przez alias odmówiony. Derived nadal współdzielony, bez zapisu.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-107-153 -CacheRoot C:\kamion-wt\tile-podlaskie-107-153-s25\artifacts/tile-podlaskie-107-153-s25\cache -CheckOnly
+
+509. Prywatny staging 12/12 SHA OK, derived lokalny, generated brak
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-107-153
