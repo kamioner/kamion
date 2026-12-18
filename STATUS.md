@@ -8549,3 +8549,6 @@ Dalej dla lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern
 
 B-5801 · Model SeedlingOrder, 3 klucze sumowania, wspólny zapas gatunku i pochodzenia.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/*Order.cs artifacts/codex-g82-b5801-s25/proba
+
+B-5801 · Przygotowano 14 przypadków NUnit i kopie do próby SDK.
+Dalej: dotnet run --project artifacts/codex-g82-b5801-s25/proba
