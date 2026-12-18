@@ -8540,3 +8540,5 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6410 | Przeczytano zasady, D102–107 i S83. CargoFit zwraca trzy werdykty. SDK 10.0.404.
 Następny krok po napisaniu modelu: git diff --cached --check
+B-6410 | Model w jednym przebiegu, tara łączna Int64, ostatni karton po napełnieniu poprzednich.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/{CargoFit,BookCartons}.cs artifacts/codex-g88-b6410-s25/proba/
