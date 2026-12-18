@@ -8518,3 +8518,6 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 
 B-5302 · LoomGate sprawdza do 2 orientacji w jednym przebiegu, z luzami w mm. BACKLOG-S72 brak na gałęzi.
 Dalej po dodaniu testów: git diff --check
+
+B-5302 · Dodano Game.Tests.EditMode.B5302Tests, 9 przypadków NUnit. Unity UNVERIFIED.
+Dalej po przygotowaniu próby: dotnet run --project artifacts/codex-g77-b5302-s25/proba
