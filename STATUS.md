@@ -8474,3 +8474,5 @@ Lider po odbiorze fali 73: Select-String -Path artifacts/tests/*.xml -Pattern 'G
 
 ### podlaskie-102-079 • wznowienie 18.12 • ADR 0481
 Brak cache prep3. WFS potwierdził 8/8 godeł i URL. Następnie w katalogu fizycznym: . artifacts/tile-podlaskie-102-079-s25/fetch.ps1 (rid i ev wg nazwy karty).
+
+podlaskie-102-079 • SHA 12/12, odpięto derived, prywatne osm i gugik. Kolejno w artifacts/tile-podlaskie-102-079-s25/private • & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/build_region.py --region podlaskie-102-079 --offline-index
