@@ -8507,3 +8507,6 @@ Dalej: dotnet build artifacts/codex-g74-b5015-s25/proba
 
 B-5015 · Dodano 10 przypadków NUnit. Model z CargoFit skompilowany bez ostrzeżeń.
 Dalej: Copy-Item game/Assets/_Project/Tests/EditMode/B5015Tests.cs artifacts/codex-g74-b5015-s25/proba
+
+B-5015 · SHA kodu 56468b471f, .NET 63/63 asercje, GIS 77/77. Unity UNVERIFIED do zbiorczego XML (10 przypadków).
+Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g74-b5015-s25/WYNIKI.md
