@@ -8456,3 +8456,6 @@ Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 
 B-4808 | CandleCart.Plan grupuje skany, rozróżnia błędy i przeciążenie, chroni dystans przed przepełnieniem.
 Dalej: Get-Content game/Assets/_Project/Gameplay/CandleCart.cs (przygotować B4808Tests).
+
+B-4808 | Dodano 9 przypadków NUnit EditMode. Unity UNVERIFIED (D107).
+Dalej: dotnet new console -o artifacts/codex-g72-b4808-s25/proba --no-restore
