@@ -8375,3 +8375,6 @@ Po przywróceniu cache — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094
 ## Podlasie – partia 10
 Dopisano tile-podlaskie-061-114-s25 raz. Kolejka 40 → 41, pozostało 0 gotowych, 12 blokad.
 Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-prep5-s25\blocked.txt'
+
+## tile-podlaskie-116-080-s25 — staging 1
+coverage 563/0949 OK. CheckOnly exit 1, brak cache prep5, derived nadal junction, generated brak. Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
