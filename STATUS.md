@@ -8501,3 +8501,5 @@ Fala 74 · 15 zleceń w kolejce, raport i manifest w artifacts/codex-game-triage
 ## B-5004 / codex-g74-b5004-s25
 Model i metadane gotowe. Wspólna szerokość, kolejność zamówienia, remis ordinal, brak bez częściowego planu.
 Następne polecenie po dodaniu testów: dotnet build C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g74-b5004-s25/proba
+Dodano 6 przypadków NUnit B5004Tests. Unity UNVERIFIED wg D107.
+Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g74-b5004-s25/proba
