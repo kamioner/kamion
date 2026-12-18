@@ -8409,3 +8409,6 @@ Dalej: & $wg tools/worldgen/roads/build_world.py --region podlaskie-073-076 --ch
 
 tile-podlaskie-073-076-s25 — DK63 oba kierunki, punkty QA i kamery
 Dalej: & $wg tools/worldgen/roads/build_world.py --region podlaskie-073-076 --context --refresh-restrictions
+
+tile-podlaskie-073-076-s25 — Świat i eksport 699 punktów, KRTG 2 składowe
+Dalej: & $wg tools/worldgen/qa/route_obstacles.py --tiles podlaskie-073-076
