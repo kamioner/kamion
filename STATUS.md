@@ -8573,3 +8573,6 @@ Następnie  C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd too
 
 ## tile-podlaskie-059-113-r2-s25 — GIS, 64+64 GLB, 75 passed 2 skipped, 2 braki nawierzchni
 Następnie  Get-Content artifacts/tile-podlaskie-059-113-r2-s25/route_obstacles.json
+
+## tile-podlaskie-059-113-r2-s25 — Raport r2, szwy W E S zgodne, odbiór wstrzymany
+Następnie  Get-Content artifacts/tile-podlaskie-059-113-r2-s25/WYNIKI.md
