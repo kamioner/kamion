@@ -1,0 +1,68 @@
+# Pomiar dysków • 18.12.2026
+GB dziesiętne. Wolne przed pomiarem według Get-PSDrive.
+- C 207.398805504 GB
+- D 131.91596032 GB
+- E 83.193417728 GB
+## Największe worktree (63 zmierzonych)
+Rozmiar logiczny bez punktów ponownej analizy. Pominięto nazwy chronione. W trakcie pomiaru zmieniał się rejestr Git. W próbie brak lokalnych game/Library, game/Temp i game/obj.
+- C codex-g65-b4113-s25 — 5.9572 GB
+- C codex-g65-b4115-s25 — 5.9571 GB
+- C codex-g65-b4106-s25 — 5.9571 GB
+- C codex-g65-b4104-s25 — 5.956 GB
+- C codex-g65-b4112-s25 — 5.956 GB
+- C codex-g65-b4108-s25 — 5.9555 GB
+- C codex-g65-b4102-s25 — 5.9555 GB
+- C codex-g65-b4105-s25 — 5.9555 GB
+- C codex-g65-b4110-s25 — 5.9555 GB
+- C codex-g65-b4114-s25 — 5.9551 GB
+- C codex-g65-b4111-s25 — 5.9551 GB
+- C codex-g65-b4107-s25 — 5.9551 GB
+- C codex-g65-b4109-s25 — 5.9551 GB
+- C codex-g65-b4103-s25 — 5.9551 GB
+- C codex-game-triage67-s25 — 5.955 GB
+- C codex-g66-b4215-s25 — 5.9538 GB
+- E codex-g64-b4011-s25 — 5.9538 GB
+- D codex-g66-b4214-s25 — 5.9537 GB
+- E codex-g64-b4012-s25 — 5.9521 GB
+- E codex-g64-b4013-s25 — 5.9521 GB
+- E codex-g64-b4015-s25 — 5.9518 GB
+- E codex-g65-b4101-s25 — 5.9517 GB
+- C codex-g66-b4212-s25 — 5.9517 GB
+- D codex-g64-b4010-s25 — 5.9517 GB
+- C codex-g64-b4014-s25 — 5.9517 GB
+- C codex-g66-b4213-s25 — 5.9517 GB
+- C codex-g64-b4009-s25 — 5.9516 GB
+- C codex-g66-b4209-s25 — 5.9512 GB
+- C codex-g66-b4211-s25 — 5.9491 GB
+- C codex-g66-b4210-s25 — 5.9491 GB
+## Największe artifacts (3535 zmierzonych)
+-  lead-s25 — 0.3479 GB
+-  codex-truck-merge-s25 — 0.2087 GB
+-  neon-paving-s24-out — 0.2064 GB
+-  fields2-s24 — 0.2063 GB
+-  codex-odbior-g39-g41-s25 — 0.203 GB
+-  neon-farfield-s24 — 0.1985 GB
+-  codex-b268-s25 — 0.1978 GB
+-  codex-odbior-g45-g47-s25 — 0.1957 GB
+-  codex-b975-s25 — 0.1925 GB
+-  codex-odbior-g42-g44-s25 — 0.1888 GB
+-  codex-odbior-g48-g50-s25 — 0.1876 GB
+-  monument2-s24 — 0.1867 GB
+-  codex-pc-low-ab-s25 — 0.1862 GB
+-  codex-odbior-g51-g53-s25 — 0.1855 GB
+-  codex-odbior-g36-g38-s25 — 0.1809 GB
+-  rut-far-s24 — 0.1795 GB
+-  tykocin-plaza-s24 — 0.1789 GB
+-  codex-b978-s25 — 0.1788 GB
+-  codex-odbior-g21-s25 — 0.1751 GB
+-  codex-backlog-r305-s25 — 0.1746 GB
+-  codex-dash-items-s24 — 0.1738 GB
+-  forest-height-s24 — 0.1729 GB
+-  night-polish-s24 — 0.1723 GB
+-  codex-g5-opor-s25 — 0.1716 GB
+-  neon-tykocin-facades-s24 — 0.1716 GB
+-  forest2-s24 — 0.1708 GB
+-  neon-bales-s24 — 0.1705 GB
+-  odbior-bialystok-dojlidy-izabelin-s25 — 0.1701 GB
+-  codex-b073-tyre-s25 — 0.1683 GB
+-  codex-low-trees-s25 — 0.1663 GB
