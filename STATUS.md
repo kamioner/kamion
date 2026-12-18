@@ -8430,3 +8430,4 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 tile-podlaskie-064-098-s25 • ADR 0468. Wznowienie z 7863056014. CheckOnly nie znalazł 11 wejść w lokalnym zestawie. Następnie po odtworzeniu z manifestów: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-064-098 -DetachDerived
 tile-podlaskie-064-098-s25 • 15/15 SHA, prywatny staging artifacts/0468. Dalej: Set-Location artifacts/0468; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/ingest.py --region podlaskie-064-098
+tile-podlaskie-064-098-s25 • GIS 471 krawędzi, 1479 budynków, Z 119.58. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-064-098-s25
