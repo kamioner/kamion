@@ -8510,3 +8510,5 @@ Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform E
 ## B-5109
 Sprawdzono S70, D102–107 i CargoFit. W bazie 48782512 brak modelu i testów.
 Następny krok: `git diff --check -- game/Assets/_Project/Gameplay/FencingBays.cs`
+Model Find waliduje wszystkie ID i zwraca pierwszy zakres w jednym rzędzie.
+Następny krok: `git diff --cached --check -- game/Assets/_Project/Tests/EditMode/B5109Tests.cs`
