@@ -8518,3 +8518,6 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 
 B-5212 | Sprawdzono D102–107, S71 i CargoFit. Brak modelu i testów na 3108ea6e.
 Następnie: git add game/Assets/_Project/Gameplay/ChessLabels.cs game/Assets/_Project/Gameplay/ChessLabels.cs.meta STATUS.md
+
+B-5212 | ChessLabels.Compare liczy trzy listy przedziałów po granicach long.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/ChessLabels.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g76-b5212-s25/proba
