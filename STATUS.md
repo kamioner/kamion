@@ -8380,3 +8380,6 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tool
 
 tile-podlaskie-104-152-s25 — build_region offline OK, pin NMT 2024
 Dalej: Get-Content Data/Regions/podlaskie-104-152/roads.graph.json -Raw | ConvertFrom-Json
+
+tile-podlaskie-104-152-s25 — DW653 2109,552 m, check-route w obu kierunkach OK, 8 kamer
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-152-s25
