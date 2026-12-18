@@ -8486,3 +8486,7 @@ tile-podlaskie-090-150-s25 — 2/2 osi N zgodne z kartą 86, obie trasy geometry
 ## tile-podlaskie-071-083-s25 — preflight
 182c8836bd obecny, karta 426, powiaty 1416 i 2014. CheckOnly exit 1, brak cache prep5. Derived nadal wspólny, bez zapisu.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-083 -CacheRoot 'C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-podlasie-prep5-s25/artifacts/codex-podlasie-prep5-s25/cache' -CheckOnly
+
+## tile-podlaskie-071-083-s25 — OSM
+4/15 SHA zgodne w raw, 11 braków. Dwa dojazdy wracają przez kartę 424, NMT 2022/2025. ADR 0812.
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
