@@ -8349,3 +8349,5 @@ tile-podlaskie-092-058-s25 • Offline 21 węzłów 25 krawędzi 136 budynków. 
 tile-podlaskie-092-058-s25 • DK62 oba kierunki check-route exit 0, pięć punktów QA. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-092-058 --context --refresh-restrictions
 
 tile-podlaskie-092-058-s25 • Świat i eksport 2126 m, KRTG w dowodach. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-092-058 --out artifacts/tile-podlaskie-092-058-s25/obstacles.json
+
+tile-podlaskie-092-058-s25 • Korekta opisu eksportu E-W, ponowna kontrola odrębnych par. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-092-058
