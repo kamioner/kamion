@@ -8425,3 +8425,5 @@ B-4302 Dodano 6 przypadków NUnit EditMode.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/StageFreightStack.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g67-b4302-s25/proba
 B-4302 Korekta przykładu z 50 do 51 mm brutto dla podziału.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-4302 .NET 43/43, GIS 77/77. Unity UNVERIFIED do odbioru fali.
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g67-b4302-s25/WYNIKI.md' -Encoding utf8
