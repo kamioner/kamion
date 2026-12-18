@@ -8509,3 +8509,6 @@ Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform E
 
 B-5201 · Model obsady sal, rezerwa raz na salę i bramka CargoFit. Dalej testy NUnit.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/ChessBoards.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g76-b5201-s25/proba
+
+B-5201 · 16 przypadków NUnit, kopie źródeł w proba.
+Następny krok: dotnet test artifacts/codex-g76-b5201-s25/proba -c Release
