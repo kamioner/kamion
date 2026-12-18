@@ -8503,3 +8503,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/RinkDeck.cs (przygotowanie pró
 
 B-5001 · Game.Tests.EditMode.B5001Tests 17/17 offline, 64 asercje. Unity UNVERIFIED.
 Dalej: git ls-files "*test_budget_0221.py" "*test_typology_0238.py" "*test_world_v31.py" "*test_hero_bridge.py"
+
+B-5001 · Budżety 77/77, GUID unikalne, artifacts/codex-g74-b5001-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
