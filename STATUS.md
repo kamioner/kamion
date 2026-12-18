@@ -8456,3 +8456,6 @@ Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 
 B-4812 · Model CandleRefill, bramka palet i ranking strat na ciągłej osi minut.
 Dalej: dotnet new console -o artifacts/codex-g72-b4812-s25/proba --no-restore
+
+B-4812 · Dodano 8 przypadków NUnit EditMode. Projekt próby .NET utworzony.
+Dalej: dotnet run --project artifacts/codex-g72-b4812-s25/proba
