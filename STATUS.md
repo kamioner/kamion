@@ -8543,3 +8543,6 @@ Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Pro
 
 B-6313: 5 przypadków NUnit, kopie źródeł do próby offline.
 Następnie: dotnet run --project artifacts/codex-g87-b6313-s25/proba
+
+B-6313: offline 31/31, GIS 77/77, raport artifacts/codex-g87-b6313-s25/WYNIKI.md. Unity UNVERIFIED do odbioru D107.
+Powtórzenie: dotnet run --project artifacts/codex-g87-b6313-s25/proba
