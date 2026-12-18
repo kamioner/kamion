@@ -8511,3 +8511,5 @@ B-5210 · Model ChessDraw porównuje numery i grupuje zmiany. CargoFit blokuje k
 Dalej: Get-Content game/Assets/_Project/Gameplay/ChessDraw.cs
 B-5210 · Dodano 13 przypadków NUnit do odbioru D107.
 Dalej: dotnet new console -o "$a/proba" --no-restore
+B-5210 · Offline 67/67, budżety 77/77, raport artifacts/codex-g76-b5210-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej (lider po zajęciu slotu, sprawdzić 13 przypadków w XML): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
