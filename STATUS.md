@@ -8299,3 +8299,4 @@ Karta 454 w coverage.csv. Cache prep5 niedostępny (exit 1). WFS potwierdza 8 ar
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-063-094 -CacheRoot artifacts/tile-podlaskie-063-094-s25/cache -CheckOnly
 Karta 454: staging 12/12 zgodne SHA na fizycznej ścieżce E, izolacja OK. Pytest 77/77. Następnie: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-063-094 --offline-index
 454: build_region offline OK, 47/46, 178 budynków, Z 138.01 m, bez luk. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-063-094-s25
+454: world 1139.58 s, check-route i eksport OK. Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-063-094 --out C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-063-094-s25/route_obstacles.json
