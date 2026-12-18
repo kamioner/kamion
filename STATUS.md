@@ -8543,3 +8543,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
 
 B-6314 | Model At, walidacja historii, grupowanie ordinal, zaległość po terminie.
 Następnie: Get-Content game/Assets/_Project/Gameplay/FoldCrateAging.cs
+
+B-6314 | 5 przypadków NUnit EditMode do odbioru fali.
+Następnie: dotnet run --project artifacts/codex-g87-b6314-s25/proba
