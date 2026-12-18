@@ -8539,3 +8539,5 @@ B-6101: Model pokrycia i bramka CargoFit gotowe. BACKLOG-S80 nieobecny.
 Dalej: Get-Content game/Assets/_Project/Gameplay/FossilTourLoans.cs.meta
 B-6101: Przygotowano NUnit EditMode, wykonanie Unity czeka na odbiór D107.
 Dalej: dotnet new console -o artifacts/codex-g85-b6101-s25/proba --no-restore
+B-6101: .NET 16/16, 56 asercji, GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107.
+Dalej: Get-Content artifacts/codex-g85-b6101-s25/WYNIKI.md -Encoding utf8
