@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0677, DK66, parametry WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dk66_south",
+      "pos_en": [
+        453.327,
+        -993.149
+      ],
+      "heading_deg": 331.8,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Od karty 290"
+    },
+    {
+      "id": "dk66_village",
+      "pos_en": [
+        -257.777,
+        404.48
+      ],
+      "heading_deg": 306.0,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Dojazdy w Malinnikach"
+    },
+    {
+      "id": "dk66_west",
+      "pos_en": [
+        -994.856,
+        970.945
+      ],
+      "heading_deg": 129.4,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Od szwu W"
+    },
+    {
+      "id": "dk66_junction",
+      "pos_en": [
+        -787.004,
+        798.633
+      ],
+      "heading_deg": 309.2,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Skrzy\u017cowania i wjazdy"
+    }
+  ]
+}
