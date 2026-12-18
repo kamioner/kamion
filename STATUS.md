@@ -8518,3 +8518,6 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 
 B-5414 · Model PipeEmptyStack, jedna definicja, bramka CargoFit, kontrola miejsc i wysokości.
 Dalej: Get-Content game/Assets/_Project/Gameplay/PipeEmptyStack.cs
+
+B-5414 · NUnit 21 przypadków, w tym przepełnienie i powtarzalność. Unity UNVERIFIED.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/PipeEmptyStack.cs artifacts/codex-g78-b5414-s25/proba
