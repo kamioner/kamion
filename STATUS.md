@@ -8508,3 +8508,5 @@ B-5001 · Budżety 77/77, GUID unikalne, artifacts/codex-g74-b5001-s25/WYNIKI.md
 Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 B-5113: model i bramka CargoFit gotowe. Baza f0c9e31 bez modelu i testów.
 Dalej: Get-Content game/Assets/_Project/Gameplay/FencingInspection.cs
+B-5113: 12 przypadków NUnit przygotowanych do XML fali.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/FencingInspection.cs artifacts/codex-g75-b5113-s25
