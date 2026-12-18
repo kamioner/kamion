@@ -8506,3 +8506,6 @@ Dalej: git ls-files "*test_budget_0221.py" "*test_typology_0238.py" "*test_world
 
 B-5001 · Budżety 77/77, GUID unikalne, artifacts/codex-g74-b5001-s25/WYNIKI.md. Unity UNVERIFIED.
 Dalej (lider, odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-5112 · Przeczytano zasady, D102–107, S70 i CargoFit. Brak modelu i testów na f0c9e31c.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g75-b5112-s25/
