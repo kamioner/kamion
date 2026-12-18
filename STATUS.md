@@ -8372,3 +8372,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/wo
 
 509. QA kolizje 0, testy 75 OK 2 pominięte
 Dalej: Get-Content Data/Regions/podlaskie-107-153/generated/road_consistency_qa.json
+
+509. OSM DK16 hgv=no, 7.5 t, nacisk 8 t. Zmiana na lokalny W-N do QA
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-107-153-s25
