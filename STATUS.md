@@ -8395,3 +8395,5 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-105-153 -CacheRoot
 Fala 65 · Rezerwacja B-4101–4115 i propozycja S60. Dalej: git show main:game/Assets/_Project/Gameplay/CargoFit.cs
 
 G65 · 15 kart i task.md, 60 ścieżek, GIS 77/77. Dalej: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt' -Tail 15
+
+G65 · W kolejce 15/15, raport gotowy. Odbiór po integracji: git ls-tree -r --name-only main -- @(Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage65-s25/sciezki.txt')
