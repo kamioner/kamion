@@ -8377,3 +8377,5 @@ Karta 540 obecna. CheckOnly exit 1, brak cache prep5, derived nadal współdziel
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-072-081 -CacheRoot . -CheckOnly
 Prywatny cache z manifestów WFS i lokalnych źródeł. SHA 15/15, CheckOnly i DetachDerived exit 0 z fizycznej ścieżki E:. Katalogi lokalne.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-072-081
+Ingest exit 1 z komunikatem accepted offline index, OSM z cache.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-072-081 --offline-index
