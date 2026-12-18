@@ -8410,3 +8410,6 @@ Dalej: git status --short
 
 ## tile-podlaskie-106-153-s25 • ADR 0893 i szew E, 3 zgodne przecięcia, 0 FAIL
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-106-153-s25/seam.md
+
+## tile-podlaskie-106-153-s25 • Raport WYNIKI i SHA, odbiór wstrzymany na far_field oraz HGV
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-106-153-s25/WYNIKI.md
