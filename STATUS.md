@@ -8552,3 +8552,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/SeedlingGateFit.cs
 
 B-5808 · 6 przypadków NUnit przygotowanych do odbioru D107.
 Dalej: dotnet run --project "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g82-b5808-s25\proba"
+
+B-5808 · Offline 6/6, 66 asercji, GIS 77/77. Raport artifacts/codex-g82-b5808-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej po odbiorze fali: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B5808Tests'
