@@ -8513,3 +8513,6 @@ Następny krok: uv run --no-project python C:\Users\matma\Documents\Claude\kamio
 
 codex-podlasie-produkty27-s25 — 16 paczek zweryfikowanych na F, 16 worktree i gałęzi usuniętych. Pomiary w removed.csv.
 Następny krok: pwsh -File C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty27-s25\check.ps1
+
+codex-podlasie-produkty27-s25 — 093-137: w archiwizacji pominięto artifacts/private. Region odtworzony z wejść w izolowanej kopii, konieczna kontrola sha18.csv.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-podlasie-produkty27-s25
