@@ -8447,3 +8447,6 @@ Karta 535 obecna. CheckOnly exit 1, brak cache prep5. derived pozostaje junction
 
 0921 WIP 9 — scalono main 7863056014, generator bez zmian. Zachowano obie historie STATUS.
 Następnie · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+0921 WIP 10 — 269/269 SHA zgodnych, pytest 75 passed, 2 skipped, exit 0 w 157,95 s.
+Dalej · Get-Content 'C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-071-124-s25/WYNIKI.md'
