@@ -8389,3 +8389,6 @@ Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cm
 
 tile-podlaskie-072-082-s25 — Świat i eksport 0. 649 punktów, przeszkody 0. Plik Nav odłożony liderowi.
 Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-072-082 --out artifacts/tile-podlaskie-072-082-s25/junctions
+
+tile-podlaskie-072-082-s25 — ADR 0925 proponowany kontekst. Trzy porównania GLB z orto, brak skrzyżowania DK63.
+Dalej — Get-Content artifacts/tile-podlaskie-072-082-s25/WYNIKI.md
