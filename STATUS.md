@@ -8534,3 +8534,6 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 ## B-5604 — codex-g80-b5604-s25
 Model doboru skrzyni, bramka CargoFit, walidacja i obrót w poziomie. Przed zmianą brak modelu i testów.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/StandRailCrate.cs artifacts/codex-g80-b5604-s25/proba
+
+B-5604: 10 przypadków NUnit EditMode przygotowanych do D107. Skopiowano model i CargoFit.
+Następny krok: dotnet new console -o artifacts/codex-g80-b5604-s25/proba --no-restore
