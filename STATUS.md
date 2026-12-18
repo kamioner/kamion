@@ -8491,3 +8491,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\c
 
 tile-podlaskie-116-079-s25 — build_region 157 węzłów 187 krawędzi 1170 budynków Z 167,69
 Następnie: Get-Content Data/Regions/podlaskie-116-079/roads.graph.json -First 10
+
+tile-podlaskie-116-079-s25 — OSM 179638593 oba kierunki OK 4 węzły, 4 kamery
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-116-079-s25
