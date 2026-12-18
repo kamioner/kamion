@@ -8415,3 +8415,5 @@ ADR 0936 | 12/12 SHA zgodnych po wznowieniu z URL manifestów. Staging z fizyczn
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-061-111 --offline-index
 ADR 0936 | build_region offline exit 0, 10 krawędzi, 12 budynków, Z 141.75
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-061-111-s25
+ADR 0936 | check-route exit 0, cztery węzły na asfalcie, kamery i kontrole placu
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-061-111-s25
