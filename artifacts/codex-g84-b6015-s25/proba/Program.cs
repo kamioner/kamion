@@ -10,7 +10,7 @@ namespace Game.Tests.EditMode
     {
         const CargoFit.Feature Pallets = CargoFit.Feature.Pallets;
 
-        
+
         static void DifferentRatesConserveEachClubAndTrip()
         {
             var issues = new[] { new Issue("X", "Z", 301), new Issue("x", "A", 500),
@@ -44,7 +44,7 @@ namespace Game.Tests.EditMode
                 new Issue("Y", "Z", 799) }, issues);
         }
 
-        
+
         static void MaximumRefundOnlyOnce()
         {
             var r = Settle(Pallets, new[] { new Issue("M", "A", long.MaxValue),
@@ -54,7 +54,7 @@ namespace Game.Tests.EditMode
             Sequence(new[] { "M" }, r.DuplicateIds);
         }
 
-        
+
         static void RejectsInvalidInputAndTripOverflow()
         {
             var empty = Array.Empty<string>();
@@ -69,7 +69,7 @@ namespace Game.Tests.EditMode
             Throws<OverflowException>(() => Settle(Pallets, new[] { one, new Issue("Y", "B", long.MaxValue) }, empty));
         }
 
-        
+
         static void BlockedCoursesSkipInput()
         {
             Equal(CargoFit.Verdict.Unknown, Settle(null, null, null).Verdict);

@@ -8543,3 +8543,6 @@ Następny krok: $ dotnet new console -o artifacts/codex-g84-b6015-s25/proba --no
 
 B-6015 D107 offline 52/52, GIS 77/77, raport i logi skopiowane. Unity UNVERIFIED, odbiór lidera.
 Następny krok: $ pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-6015 Wyłączono wygenerowane pliki obj z dowodów i usunięto końcowe spacje.
+Następny krok: $ git diff --check 64c81ca48d HEAD
