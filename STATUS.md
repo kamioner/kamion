@@ -8425,3 +8425,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/HoneyDropOrder.cs
 
 Dodano 6 przypadków NUnit B4112Tests, w tym A B A i walidację po blokadzie.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/HoneyDropOrder.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g65-b4112-s25/proba
+
+B-4112 offline PASS 118111 asercji, GIS 77/77. Raport artifacts/codex-g65-b4112-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie lider po zbiorczym odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B4112Tests'
