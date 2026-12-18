@@ -8436,3 +8436,6 @@ Dalej: $ cmd /c wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/te
 
 ## tile-podlaskie-082-059-s25 — ADR 0878, testy 75 OK 2 skip, 3 próbki za szwami
 Dalej: $ Get-FileHash F:\kamion-archiwum\produkty-podlasie\podlaskie-082-059\manifest.json
+
+## tile-podlaskie-082-059-s25 — Archiwum b2f50563bf, 308 plików SHA OK, blokada usunięcia kopii lokalnych
+Dalej: $ Get-FileHash 'C:\Users\matma\Documents\Claude\kamion\artifacts\produkty-podlasie\podlaskie-082-059\manifest.json'
