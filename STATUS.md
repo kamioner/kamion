@@ -8552,3 +8552,5 @@ Dodano rozliczenie tac i zwroty, kontrolę CargoFit i atomową obsługę przekro
 Dalej: dotnet run --project artifacts/codex-g82-b5812-s25/proba
 B-5812 — przygotowano 7 przypadków NUnit EditMode. Unity UNVERIFIED.
 Dalej: dotnet run --project artifacts/codex-g82-b5812-s25/proba
+B-5812 — offline 85/85 asercji, GIS 77/77. Raport artifacts/codex-g82-b5812-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider zbiorczo po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
