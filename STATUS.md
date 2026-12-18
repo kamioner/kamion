@@ -8430,3 +8430,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 G72 · Zarezerwowano B-4801–4815 dla S67. CargoFit zgodny z main 7863056014.
 Następny krok: Get-Content docs/owner/BACKLOG-S67.md
+
+G72 · 15 kart D107 i 60 rozłącznych ścieżek w artifacts/codex-game-triage72-s25/.
+Następny krok: Get-Content artifacts/codex-game-triage72-s25/sciezki.txt | Sort-Object -Unique | Measure-Object
