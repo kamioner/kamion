@@ -8533,3 +8533,6 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 
 B-5606: model StandBayAccess, 1 para na zablokowany tor, postoje od 1.
 Dalej: Get-Content game/Assets/_Project/Gameplay/StandBayAccess.cs
+
+B-5606: 6 przypadków NUnit do odbioru D107.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/StandBayAccess.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g80-b5606-s25/proba
