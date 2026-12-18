@@ -8465,3 +8465,6 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 
 B-4914: sprawdzono D102–107, S68 i CargoFit. W bazie brak modelu i testów.
 Następnie po dodaniu modelu: git diff --cached --check
+
+B-4914: model wycenia paczki według pozycji, zwraca przyczyny w kolejności zgłoszeń.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/ParquetCredit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g73-b4914-s25/proba/
