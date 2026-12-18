@@ -56,3 +56,14 @@ Rozmiary logiczne pomijają punkty ponownej analizy i katalogi wyłączone przez
 - C:\kamion-wt\codex-g88-b6413-s25 | 6061496207 B | exit=0 2026-12-18T21:42:57
 - C:\kamion-wt\codex-g88-b6414-s25 | 6061852117 B | exit=0 2026-12-18T21:43:32
 - C:\kamion-wt\codex-podlasie-prep6-s25 | 6290755892 B | exit=0 2026-12-18T21:29:24
+- D:\kamion-wt\codex-g82-b5814-s25 | 6065059288 B | exit=0 2026-12-18T22:39:37
+- D:\kamion-wt\codex-g83-b5901-s25 | 6062351581 B | exit=0 2026-12-18T22:42:32
+- D:\kamion-wt\codex-g83-b5909-s25 | 6060378317 B | exit=0 2026-12-18T22:56:01
+- D:\kamion-wt\codex-g83-b5911-s25 | 6062396741 B | exit=0 2026-12-18T22:57:16
+- D:\kamion-wt\codex-g83-b5915-s25 | 6065061192 B | exit=0 2026-12-18T23:00:03
+- C:\kamion-wt\codex-g82-b5813-s25 | 6060292688 B | exit=0 2026-12-18T22:37:35
+- C:\kamion-wt\codex-g82-b5815-s25 | 6060293293 B | exit=0 2026-12-18T22:41:17
+- C:\kamion-wt\codex-g83-b5907-s25 | 6062373938 B | exit=0 2026-12-18T22:55:03
+- C:\kamion-wt\codex-g83-b5908-s25 | 6060357886 B | exit=0 2026-12-18T22:55:46
+- C:\kamion-wt\codex-g83-b5910-s25 | 6062394457 B | exit=0 2026-12-18T22:56:48
+- C:\kamion-wt\codex-g83-b5912-s25 | 6062057872 B | exit=0 2026-12-18T22:58:05
