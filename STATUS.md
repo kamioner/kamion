@@ -8563,3 +8563,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 0680 r2 | Offline GIS 504 budynki, 19 węzłów, 16 krawędzi. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-104-074 --check-route
 
 0680 r2 | check-route E do N exit 0, cztery węzły. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-104-074 --context --refresh-restrictions
+
+0680 r2 | Świat High i Low, eksport 98 punktów, KRTG w dowodach. Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-104-074 --out artifacts/tile-podlaskie-104-074-r2-s25/obs.json
