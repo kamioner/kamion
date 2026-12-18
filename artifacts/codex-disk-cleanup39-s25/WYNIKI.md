@@ -68,3 +68,5 @@ GB dziesiętne, rozmiary logiczne bez dowiązań i chronionych nazw. Pomiar roz�
 - codex-low-trees-s25 — 0.166264145
 ## game/Library (bajty)
 Zbadano 89 worktree. Poniżej niezerowe wyniki.
+## Worktree i osierocone katalogi
+W pierwszym odczycie 28 scalonych zakończonych, po pomiarze 0. Pozostało 61 zakończonych niescalonych. Brak fizycznych osieroconych katalogów w dozwolonej części. Usunięcia własne 0, bez zmian gałęzi. D:/kamion-archive i D:/kamion-backup nie znaleziono.
