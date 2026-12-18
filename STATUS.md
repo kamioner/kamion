@@ -8374,3 +8374,4 @@ Po przywróceniu cache — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094
 ⁞ tile-podlaskie-072-080-s25 — karta 541 obecna, CheckOnly kod 1, brak cache prep5. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 0927 — 77 passed (135,62 s). Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-072-080-s25/audit.py
 0927 — audyt OSM, DK63 E–N 749,07 m, brama 10975115793. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-072-080 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
+0927 — prywatny cache 15/15 SHA OK, DetachDerived kod 1, Git wskazuje inny katalog NTFS. Dalej: git worktree list --porcelain
