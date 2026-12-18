@@ -8386,3 +8386,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-10
 
 tile-podlaskie-104-152-s25 — Świat context i eksport 1055 punktów, 0 błędów spójności dróg
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-104-152 --out 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-104-152-s25/obstacles.json'
+
+tile-podlaskie-104-152-s25 — QA 75 passed, 2 skipped, W zero FAIL, jeden punkt no-surface
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-104-152-s25/obstacles.json'
