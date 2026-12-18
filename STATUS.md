@@ -8363,3 +8363,6 @@ Dalej — Get-Content Data/Regions/podlaskie-090-153/region.yaml
 
 tile-podlaskie-090-153-s25 — DW655 S–N i punkty QA na szwach
 Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-090-153-s25
+
+tile-podlaskie-090-153-s25 — check-route OK, 16 węzłów
+Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-090-153-s25
