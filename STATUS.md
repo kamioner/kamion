@@ -8477,3 +8477,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/wo
 
 tile-podlaskie-067-108-s25 – Budżety 75 OK 2 skip, szew S 6 dróg bez FAIL, qa_report błąd dla 0 budynków
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-067-108 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-067-108-s25/junctions
+
+tile-podlaskie-067-108-s25 – Kontrola orto, obu pasów i profilu pod przekryciem
+Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-067-108,podlaskie-067-109 --json C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-067-108-s25/north.json --md C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-067-108-s25/north.md
