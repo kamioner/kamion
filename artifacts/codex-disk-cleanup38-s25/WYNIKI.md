@@ -68,3 +68,11 @@ Rozmiar logiczny bez punktów ponownej analizy. Pominięto nazwy chronione. W tr
 -  codex-low-trees-s25 — 0.1663 GB
 ## Worktree
 Siedem scalonych z exit=0 (codex-g66-b4209-s25 do b4215) zniknęło z rejestru podczas pomiaru. Przy ponownej kontroli brak kandydatów. Nie usunąłem worktree ani gałęzi. Próbne prune wcześniej obejmowało chroniony wpis, później lista była pusta. Jedyny niezarejestrowany katalog to chroniony tile-bialystok-dojlidy-gorne-s25. D:/kamion-archive i D:/kamion-backup nie znaleziono.
+## Późniejsze scalenia i usunięcia przez rmwt.ps1
+Rozmiary logiczne z pomiaru przed usunięciem. Sprawdzono czystość Git, junction derived, exit=0, kolejki i merge-base --is-ancestor względem main. Gałęzie zachowano.
+- C:\kamion-wt\codex-g64-b4009-s25 — 5951649898 B
+- C:\kamion-wt\codex-g64-b4014-s25 — 5951657315 B
+- C:\kamion-wt\codex-g65-b4102-s25 — 5955517605 B
+- C:\kamion-wt\codex-g65-b4103-s25 — 5955054282 B
+- D:\kamion-wt\codex-g64-b4010-s25 — 5951659329 B
+- E:\kamion-wt\codex-g64-b4011-s25 — 5953750952 B
