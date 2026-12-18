@@ -8468,3 +8468,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/ParquetRooms.cs
 
 B-4901 Dodano 10 przypadków NUnit EditMode. Unity UNVERIFIED.
 Dalej: dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g73-b4901-s25/proba/proba.csproj
+
+B-4901 Offline 10/10, 71 asercji, GIS 77/77. Raport artifacts/codex-g73-b4901-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po odbiorze fali 73: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B4901Tests'
