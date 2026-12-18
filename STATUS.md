@@ -8465,3 +8465,4 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 
 441 ADR 0827 (18.12) HEAD 7a1553630c. CheckOnly 1, brak prep5, SHA 4/17. Bez odpinania derived. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 441 testy GIS 77/77, 75,81 s. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-069-116-s25\audit.py
+441 OSM identyczne SHA logu, WFS potwierdza 10 URL. Dalej po odtworzeniu kopii: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-069-116 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-069-116-s25\artifacts\tile-podlaskie-069-116-s25\cache' -CheckOnly
