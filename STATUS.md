@@ -8515,3 +8515,6 @@ Dalej: dotnet new console -o artifacts/codex-g75-b5107-s25/check --no-restore
 
 B-5107 · .NET 12/12, 0 błędów i ostrzeżeń, budżety 77/77, oba GUID unikalne. Unity UNVERIFIED. Raport artifacts/codex-g75-b5107-s25/WYNIKI.md.
 Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-5302 · LoomGate sprawdza do 2 orientacji w jednym przebiegu, z luzami w mm. BACKLOG-S72 brak na gałęzi.
+Dalej po dodaniu testów: git diff --check
