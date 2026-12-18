@@ -8434,3 +8434,6 @@ Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -
 
 podlaskie-082-058 — 77 testów OK w 98,17 s. SHA-256 OSM zgodny z manifestem.
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -c 'import osmium, pyproj, shapely'
+
+podlaskie-082-058 — DK62 W–N 1915,531 m, OSM 8 t/oś. Raport artifacts/tile-podlaskie-082-058-s25/WYNIKI.md. Brak prywatnych produktów.
+Po uzupełnieniu NMT przez lidera: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-082-058 -CheckOnly -CacheRoot $CacheRoot
