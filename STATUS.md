@@ -8431,3 +8431,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 ## podlaskie-082-058 — kontrola wejść
 Karta 495 (ADR 0881 wg blocked261-573.csv), brak 3484 próbek NMT. CheckOnly odrzuca staging, derived jest junction do wspólnego katalogu.
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+podlaskie-082-058 — 77 testów OK w 98,17 s. SHA-256 OSM zgodny z manifestem.
+Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -c 'import osmium, pyproj, shapely'
