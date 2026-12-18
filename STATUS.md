@@ -8436,3 +8436,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 0489 build_region offline 609 węzłów, 738 krawędzi, 1454 bryły, Z 129.01 m.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-071-089 --check-route
+
+0489 DK66 oba kierunki 42 węzły, 5 kamer i 5 punktów QA.
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-071-089-s25
