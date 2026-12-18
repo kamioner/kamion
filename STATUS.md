@@ -8540,3 +8540,6 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6201 · Model GelatoOrders, kontrola CargoFit, retransmisji i pojemności. Dwa nowe GUID.
 Następnie: git grep -n B6201Tests -- game
+
+B-6201 · Dodano 6 przypadków NUnit EditMode. Próba offline w przygotowaniu.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/GelatoOrders.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g86-b6201-s25/proba
