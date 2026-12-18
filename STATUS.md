@@ -8434,3 +8434,6 @@ B-4412 · Dodano 8 przypadków Game.Tests.B4412Tests.
 Następny krok · dotnet run --project artifacts/codex-g68-b4412-s25/proba
 B-4412 · Offline 8/8, 62 asercje, GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107.
 Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g68-b4412-s25/WYNIKI.md
+### Karta 388, ADR 0774 wg blocked261-573.csv
+CheckOnly odrzucony. derived to junction, generated brak. Bez zapisu do cache.
+Dalej: Get-FileHash (Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-115-121.json -Raw | ConvertFrom-Json).files.ForEach({ 'C:\Users\matma\Documents\Claude\kamion/artifacts/codex-podlasie-prep5-s25/cache/' + \.local_path })
