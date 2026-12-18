@@ -8459,3 +8459,6 @@ Dalej: Get-ChildItem "$HOME/.nuget/packages" -Filter "*nunit*"
 
 B-4712: NUnit, 9 przypadków. Dalej:
 dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g71-b4712-s25/proba/proba.csproj
+
+B-4712: offline 9/9, 27 asercji, GIS 77/77. artifacts/codex-g71-b4712-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern "Game.Tests.EditMode.B4712Tests"
