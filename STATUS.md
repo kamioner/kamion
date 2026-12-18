@@ -8557,3 +8557,5 @@ B-5801 · SDK 14/14, 45 asercji, GIS 77/77. Raport artifacts/codex-g82-b5801-s25
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5801Tests'
 B-5913 · Model zwrotu, kontrola CargoFit i potrącenie od pozycji. Baza 5084f5f bez modelu.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/{GlazeReturnCredit,CargoFit}.cs artifacts/codex-g83-b5913-s25/proba/ (bash)
+B-5913 · Przygotowano 7 przypadków NUnit, kopie źródeł do próby SDK.
+Dalej: dotnet run --project artifacts/codex-g83-b5913-s25/proba
