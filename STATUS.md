@@ -8430,3 +8430,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 0489 Zambrów — wznowienie 18.12. Indeksy prep3 4+4, brak arkuszy w cache wejściowym. Wspólne junctiony bez zapisu.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-089 -CacheRoot C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-071-089-s25/artifacts/tile-podlaskie-071-089-s25/cache -CheckOnly
+
+0489 staging prywatny 12/12 SHA OK, odpięte derived, osm, gugik.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-071-089 --offline-index
