@@ -8540,3 +8540,6 @@ Następnie: git diff --check; dotnet --version
 
 B-6105: 11 przypadków NUnit, w tym blokada po zdjęciu A.
 Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g85-b6105-s25/proba
+
+B-6105: .NET 22921 asercji PASS, GIS 77 PASS. Unity UNVERIFIED (D107).
+Następnie lider przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
