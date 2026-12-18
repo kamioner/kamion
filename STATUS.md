@@ -8465,3 +8465,5 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 
 B-4905 · Model ParquetCrate, dwa kierunki, limity i ranking. Baza 66bb6994.
 Dalej: Get-Content game/Assets/_Project/Gameplay/ParquetCrate.cs
+B-4905 · 9 przypadków NUnit EditMode do odbioru D107.
+Dalej: dotnet build artifacts/codex-g73-b4905-s25/proba
