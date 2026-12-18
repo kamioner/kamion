@@ -8540,3 +8540,5 @@ D102–107 przeczytane, BACKLOG-S76 brak w bazie. Model wydaje pary według ID, 
 Następny krok (testy) — `Get-Content game/Assets/_Project/Gameplay/LaneShoePairs.cs`
 B-5703 · Dodano Game.Tests.B5703Tests z przypadkami braków, granic, walidacji i CargoFit.
 Następny krok — `dotnet test artifacts/codex-g81-b5703-s25/proba` po przygotowaniu kopii.
+B-5703 · .NET 15/15, 39 asercji, GIS 77/77. Raport i logi w artifacts/codex-g81-b5703-s25. Unity UNVERIFIED.
+Następny krok lidera w odbiorze D107 — `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola Game.Tests.B5703Tests w XML.
