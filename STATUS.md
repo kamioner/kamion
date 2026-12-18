@@ -8381,3 +8381,4 @@ tile-podlaskie-085-141-s25 • Region offline 54 węzły 48 krawędzi 64 budynki
 tile-podlaskie-085-141-s25 • QA oraz obie trasy S61 po 4 węzły OK. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-085-141 --context --refresh-restrictions
 tile-podlaskie-085-141-s25 • Świat wygenerowany, 6 uwag poza trasą. Dalej: wgpy.cmd scripts/export-route.py --region podlaskie-085-141
 tile-podlaskie-085-141-s25 • Eksport 1342 m bez kolizji, GIS OK. Dalej: wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-085-141,podlaskie-085-142
+tile-podlaskie-085-141-s25 • ADR 0874, szew N 7/7, testy 75 OK 2 pominięte. Dalej: Get-FileHash game/Assets/_Project/UI/Resources/CabDisplay/Nav/podlaskie-085-141_route.bytes
