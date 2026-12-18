@@ -8435,3 +8435,4 @@ Następny krok · dotnet run --project artifacts/codex-g68-b4412-s25/proba
 B-4412 · Offline 8/8, 62 asercje, GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107.
 Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g68-b4412-s25/WYNIKI.md
  podlaskie-108-063 WIP 1. Karta 457, brak zatwierdzenia coverage.csv, luka PRG 10 979 m² (prep5), stage -CheckOnly odmówił. Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+podlaskie-108-063 WIP 2. PRG potwierdzone, OSM 213,254 m dróg, oba szwy N zgodne XY z 108-064. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
