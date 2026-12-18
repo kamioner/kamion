@@ -8541,3 +8541,6 @@ Następnie przygotować NUnit i kopie do próby – Copy-Item game/Assets/_Proje
 
 Przygotowano Game.Tests.B5706Tests oraz próbę SDK na kopiach.
 Następnie dotnet run --project artifacts/codex-g81-b5706-s25/proba -c Release
+
+B-5706 offline PASS 13/13, 45 asercji, GIS 77/77. Raport i próba w artifacts/codex-g81-b5706-s25. Unity UNVERIFIED.
+Lider po zbiorczym odbiorze D107 – Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.B5706Tests'
