@@ -8558,3 +8558,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-5912: Model, 4 rodzaje zdarzeń i braki ordinal. Przed zmianą brak modelu i testów.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/GlazeProofScan.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g83-b5912-s25/proba
+B-5912: 6 przypadków NUnit EditMode, kopie źródeł do próby offline.
+Następnie: dotnet run --project artifacts/codex-g83-b5912-s25/proba
