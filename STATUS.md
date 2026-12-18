@@ -8463,3 +8463,6 @@ Dalej: git add game/Assets/_Project/Tests/EditMode/B4804Tests.cs game/Assets/_Pr
 
 B-4804 · Dodano 15 przypadków Game.Tests.EditMode.B4804Tests. Unity UNVERIFIED (D107).
 Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g72-b4804-s25/proba po skopiowaniu źródeł i przygotowaniu próby.
+
+B-4804 · e652f05019, .NET 82/82, GIS 77/77, raport WYNIKI.md. Unity UNVERIFIED.
+Dalej dla lidera po zbiorczym odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B4804Tests'
