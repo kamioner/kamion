@@ -8413,3 +8413,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/ApiaryCaseMix.cs
 
 B-4210: 5 przypadków NUnit EditMode, kopie źródeł w proba.
 Następnie: dotnet build "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g66-b4210-s25\proba"
+
+B-4210: .NET 32/32, budżety 77/77. Unity UNVERIFIED do zbiorczego XML (Game.Tests.EditMode.B4210Tests, 5 przypadków).
+Następnie: Get-Content "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g66-b4210-s25/WYNIKI.md" -Encoding utf8
