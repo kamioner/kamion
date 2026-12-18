@@ -8459,3 +8459,6 @@ Następny krok: dotnet new console -o artifacts/codex-g72-b4801-s25/proba --no-r
 
 B-4801: dodano 24 przypadki NUnit EditMode. Próba SDK utworzona.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/CandleInsert.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B4801Tests.cs artifacts/codex-g72-b4801-s25/proba
+
+B-4801: .NET 24/24, 53 asercje wg kodu, GIS 77/77. Unity UNVERIFIED do XML fali D107.
+Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g72-b4801-s25/WYNIKI.md
