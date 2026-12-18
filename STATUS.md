@@ -8379,3 +8379,5 @@ Budżety 77/77, 95,56 s, exit 0. Log C:\Users\matma\Documents\Claude\kamion\arti
 Dalej: Get-Content Data/SourceManifests/wave-offline-*-podlaskie-114-079.json
 podlaskie-114-079 • WFS 5+5, staging 14 SHA OK, prywatne katalogi
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-114-079
+podlaskie-114-079 • Offline 10 węzłów, 9 krawędzi, 415 budynków
+Dalej: Get-Content Data/Regions/podlaskie-114-079/roads.graph.json
