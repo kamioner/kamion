@@ -8377,3 +8377,5 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-116-077 -CacheRoot arti
 Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-116-077 --offline-index
 0953 build_region offline OK
 Dalej: Get-Content Data/Regions/podlaskie-116-077/roads.graph.json
+0953 DW689 E-N 7 węzłów, kamery i kontrole szwów
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-116-077-s25
