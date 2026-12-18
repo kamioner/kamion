@@ -8438,3 +8438,6 @@ Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/arti
 ## tile-podlaskie-113-087-s25 • wznowienie 18.12
 ADR 0532 i QA obecne. Brak cache prep3 po przenosinach. Odtworzenie prywatne wg SHA.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-113-087 -CacheRoot artifacts/tile-podlaskie-113-087-s25/cache -DetachDerived
+
+tile-podlaskie-113-087-s25 — 10 SHA zgodnych, staging prywatny
+Dalej — C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/ingest.py --region podlaskie-113-087
