@@ -1,0 +1,11 @@
+{
+ "schema":"truck-sim-pl/junction-checks/1",
+ "provenance":"authored_override (ADR 0855), EPSG:2180, roads.graph.json. Kadry QA WORKING_VALUE.",
+ "junctions":[
+  {"id":"west","center_2180":[699270,581480],"size_m":280,"note":"Szew W i droga poprzeczna"},
+  {"id":"mop","center_2180":[699605,581800],"size_m":740,"note":"Obie pary łącznic i drogi serwisowe MOP"},
+  {"id":"village","center_2180":[700550,582487],"size_m":260,"note":"Przecięcie S61 i dojazdu lokalnego na różnych poziomach"},
+  {"id":"north","center_2180":[701100,582850],"size_m":200,"note":"Dwie jezdnie na szwie N"},
+  {"id":"dw677","center_2180":[701077,581494],"size_m":240,"note":"Węzeł 1130377051, wjazdy do zabudowy"}
+ ]
+}
