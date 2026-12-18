@@ -8521,3 +8521,6 @@ Następnie: git add game/Assets/_Project/Gameplay/ChessLabels.cs game/Assets/_Pr
 
 B-5212 | ChessLabels.Compare liczy trzy listy przedziałów po granicach long.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/ChessLabels.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g76-b5212-s25/proba
+
+B-5212 | Przygotowano 7 przypadków NUnit i kopie modelu oraz CargoFit.
+Następnie: dotnet run --project artifacts/codex-g76-b5212-s25/proba
