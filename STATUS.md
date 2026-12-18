@@ -8504,4 +8504,8 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/RinkCrates.cs (przygotowanie te
 
 ### B-5007 — testy
 8 przypadków NUnit EditMode, także granice Int64 i brak planu.
-Dalej: Copy-Item game/Assets/_Project/Gameplay/{CargoFit,RinkCrates}.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g74-b5007-s25/proba (bash: cp odpowiedników).
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g74-b5007-s25/run.ps1'
+
+### B-5007 — odbiór offline
+.NET 49/49 asercji, GIS 77/77. Unity UNVERIFIED do zbiorczego XML fali 74.
+Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g74-b5007-s25/WYNIKI.md'
