@@ -8505,3 +8505,5 @@ Model FencingCovers liczy pasy i rolki w O(1), zwraca reszty po indeksie. Dodano
 Dalej: dotnet new console --no-restore -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g75-b5104-s25/offline
 Dodano 16 przypadków NUnit i meta. Przygotowano kopię źródeł .NET.
 Dalej po zapisaniu programu: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g75-b5104-s25/offline
+Offline 72011/72011, budżety 77/77. Unity UNVERIFIED według D107. Lider sprawdza B5104Tests w zbiorczym XML.
+Powtórzenie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g75-b5104-s25/offline --no-build
