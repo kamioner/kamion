@@ -8536,3 +8536,5 @@ B-5607 | Model scala okna na kopiach, wybiera ciągły termin i rozróżnia bł�
 Następnie: New-Item game/Assets/_Project/Tests/EditMode/B5607Tests.cs -ItemType File
 B-5607 | Przygotowano 19 przypadków NUnit i kopie do próby SDK.
 Następnie: dotnet run --project artifacts/codex-g80-b5607-s25/proba
+B-5607 | adea05d472, .NET 73767 asercji PASS, GIS 77/77. Raport artifacts/codex-g80-b5607-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie (lider po zajęciu slotu, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
