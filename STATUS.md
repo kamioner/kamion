@@ -8427,3 +8427,6 @@ Następny krok · C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.c
 
 tile-podlaskie-083-059-s25 · Ingest wskazał zaakceptowany indeks offline (exit 1)
 Następny krok · C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-083-059 --offline-index
+
+tile-podlaskie-083-059-s25 · Region offline OK
+Następny krok · Get-Content Data/Regions/podlaskie-083-059/roads.graph.json
