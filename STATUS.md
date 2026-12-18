@@ -8431,3 +8431,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 ## podlaskie-059-113 / ADR 0938
 Karta 552 obecna. CheckOnly exit 1, brak cache prep5. Nie odpięto derived.
 Następny krok: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
+
+0938: PBF zgodny z SHA, 47 obiektów highway, 17 przecięć, brak szerokości bramy. ADR uzupełniony.
+Następny krok: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
