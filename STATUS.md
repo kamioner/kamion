@@ -8486,3 +8486,4 @@ ADR 0647 — scalono main, coverage 261 obecny. Dalej: pwsh scripts/stage-podlas
 0647 — CheckOnly exit 1, brak cache prep5. Odtworzenie prywatne z indeksów lidera. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-087 -CacheRoot artifacts/tile-podlaskie-071-087-s25/cache -CheckOnly
 0647 — Staging prywatny 9/9. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-071-087 --offline-index
 0647 — Graf 80/80, 278 budynków. Dalej Get-Content Data/Regions/podlaskie-071-087/roads.graph.json -First 12
+0647 — DK63 S-N i punkty QA. Dalej po zajęciu heavy cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-071-087 --check-route

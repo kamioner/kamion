@@ -1,0 +1,30 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM podlaskie-261108, framing WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dk63_s",
+      "pos_en": [
+        -724.1439999999711,
+        -1010.9479999999749
+      ],
+      "heading_deg": 161.96,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK63 seam s"
+    },
+    {
+      "id": "dk63_n",
+      "pos_en": [
+        -770.6600000000326,
+        965.7090000000317
+      ],
+      "heading_deg": 358.37,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK63 seam n"
+    }
+  ]
+}
