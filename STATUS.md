@@ -8422,3 +8422,5 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 ### codex-g68-b4401-s25 · B-4401
 Model dla wybranego ID, kontrola palet, dokładna reszta i przepełnienie. BACKLOG-S63 nieobecny.
 Następnie: dotnet new console -o "C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g68-b4401-s25/proba" --no-restore
+B-4401 · Dodane 17 przypadków NUnit EditMode. Kopie źródeł w proba.
+Następnie: dotnet build "C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g68-b4401-s25/proba" -c Release
