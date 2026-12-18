@@ -8348,3 +8348,4 @@ Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pa
 
 tile-podlaskie-085-144-s25 ADR 0882. Karta 496 obecna, brak cache prep5, CheckOnly 1. Bez zmian junctionów. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 tile-podlaskie-085-144-s25 77/77 testów OK, tests.log. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-085-144-s25\audit.py
+tile-podlaskie-085-144-s25 prywatny stage 12 SHA OK, detached. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-085-144 --offline-index
