@@ -8378,3 +8378,6 @@ Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cm
 
 77 testów GIS przeszło w 103,55 s. Potwierdzone SHA OSM i 3 archiwów powiatu 2013. Odtwarzanie prywatnego cache z manifestów.
 Dalej — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-073-079 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-podlaskie-073-079-s25/artifacts/tile-podlaskie-073-079-s25/cache' -CheckOnly
+
+tile-podlaskie-073-079-s25 — 12 wejść zgodnych z SHA, prywatny staging
+Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-073-079 --offline-index
