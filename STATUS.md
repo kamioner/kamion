@@ -8441,3 +8441,5 @@ Dalej: Get-Content tools/worldgen/gugik_index.py
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-107-065 -CacheRoot ./artifacts/tile-podlaskie-107-065-s25/cache -CheckOnly
 435 prywatny staging SHA 15/15, CheckOnly i DetachDerived exit 0. Odłączono derived.
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-107-065 --offline-index
+435 build_region 59,80 s, 8 węzłów, 6 krawędzi, 5 budynków, Z 180,09. Braki rastrów 0.
+Dalej: Get-Content Data/Regions/podlaskie-107-065/roads.graph.json
