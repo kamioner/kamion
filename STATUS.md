@@ -8412,3 +8412,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/ApiaryDeposit.cs
 
 B-4214 · Dodano Game.Tests.B4214Tests, 15 przypadków EditMode. D107 bez Unity.
 Następny krok: dotnet new console -o artifacts/codex-g66-b4214-s25/proba --no-restore
+
+B-4214 · .NET 43/43, GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107.
+Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g66-b4214-s25\WYNIKI.md'
