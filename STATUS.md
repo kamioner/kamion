@@ -8533,3 +8533,6 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 
 B-5315 · Model LoomFreight, 4 stany, dokładne gramometry i reszty. D107 offline.
 Następnie: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g77-b5315-s25/proba --no-restore
+
+B-5315 · 7 przypadków NUnit EditMode, przygotowano kopie do próby SDK.
+Następnie: Copy-Item game/Assets/_Project/Tests/EditMode/B5315Tests.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g77-b5315-s25/proba
