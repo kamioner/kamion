@@ -8450,3 +8450,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/KayakLanding.cs
 
 B-4710 Dodano 7 przypadków NUnit EditMode. Unity UNVERIFIED.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/KayakLanding.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g71-b4710-s25/proba
+
+B-4710 .NET 40529/40529, budżety 77/77. Unity UNVERIFIED do XML fali.
+Następny krok: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g71-b4710-s25/WYNIKI.md'
