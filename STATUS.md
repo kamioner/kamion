@@ -8539,3 +8539,5 @@ B-5701 | 7 przypadków NUnit. Dalej: dotnet run --project C:\Users\matma\Documen
 B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-6205 — GelatoBay i walidacja gotowe. Dalej po dodaniu testów: git diff --check
+
+B-6205 — 7 przypadków NUnit EditMode. Dalej: dotnet run --project artifacts/codex-g86-b6205-s25/proba
