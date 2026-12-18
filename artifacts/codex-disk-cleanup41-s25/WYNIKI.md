@@ -75,3 +75,6 @@ Bajty logiczne, do 30 pozycji na zestaw. Pomiar kroczący bez dowiązań i bez b
 ## Weryfikacja worktree
 Zarejestrowane poza main 70, w tym started 13. Sprawdzono git merge-base --is-ancestor względem main, końcówki cli.status, queue.txt i research-pending.txt. Plików /tmp/p i /tmp/p2 nie było. Po wykluczeniach 0 zakończonych i scalonych do rmwt. Usunięto 0 worktree i 0 gałęzi. git worktree prune -n -v bez wpisów.
 Jedyny niezarejestrowany katalog tile-bialystok-dojlidy-gorne-s25 jest chroniony. Usunięto 0 osieroconych katalogów.
+## Cache i logi
+Usunięto 8 nieśledzonych plików z .pytest_cache w C:\kamion-wt\codex-podlasie-produkty24-s25 i codex-podlasie-produkty25-s25, po 7158 B. Odczyt po operacji potwierdził 0 plików. Automatyczna kontrola odrzuciła usuwanie katalogów zgodnie z polityką środowiska. Zostały puste podkatalogi.
+Pozostałe cache Pythona i wszystkie 4 Library oraz 1 pusty Temp są chronione. Nie znaleziono game/obj ani cli-try*.log powyżej 50 MB. Cache uv w AppData poza repo, pominięty zgodnie z zakazem czyszczenia profilu.
