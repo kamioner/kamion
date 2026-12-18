@@ -8361,3 +8361,5 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-08
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-088-152
 75 passed, 2 skipped. E 7 dróg, 0 FAIL, 1 przejście. Trasa 0 kolizji, 2 próbki bez nawierzchni.
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/junction_topview.py --region podlaskie-088-152 --out 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-088-152-s25/junctions'
+ADR 0894 i QA. Próbki poza bbox S 0,209 m i E 1,101 m. Brak publicznego włączenia S61. Odbiór Win64 oczekuje uzgodnienia.
+Dalej po integracji S: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-088-152,podlaskie-088-151 --json 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-088-152-s25/S.json' --md 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-088-152-s25/S.md'
