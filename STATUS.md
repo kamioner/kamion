@@ -8380,3 +8380,6 @@ Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd t
 
 tile-podlaskie-058-114-s25 — Region offline 63,88 s, 28 budynków, Z 120,71 m
 Następnie: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-058-114 --check-route
+
+tile-podlaskie-058-114-s25 — DK63 1265,806 m, oba kierunki 5 węzłów, 6 kamer
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-058-114-s25
