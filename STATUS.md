@@ -8418,3 +8418,6 @@ Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs
 
 B-4001 · GIS 77/77. Unity UNVERIFIED do zbiorczego odbioru D107, w XML sprawdzić 14 przypadków Game.Tests.B4001Tests.
 Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g64-b4001-s25\WYNIKI.md'
+
+B-4315 · Model wyboru pleneru i walidacja po CargoFit. Koniec obsługi przed zamknięciem.
+Następny krok · Copy-Item game/Assets/_Project/Gameplay/StageFreightCircuit.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g67-b4315-s25/proba
