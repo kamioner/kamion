@@ -8500,3 +8500,6 @@ Fala 74 · 15 zleceń w kolejce, raport i manifest w artifacts/codex-game-triage
 
 tile-podlaskie-088-139-s25 — karta 339 potwierdzona. CheckOnly exit 1, brak cache prep5, derived junction bez zapisu.
 Dalej po odtworzeniu wejść: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-139 -CacheRoot artifacts/tile-podlaskie-088-139-s25/cache -CheckOnly
+
+tile-podlaskie-088-139-s25 — Prywatny staging 12/12 SHA OK, CheckOnly i DetachDerived exit 0
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-088-139 --offline-index
