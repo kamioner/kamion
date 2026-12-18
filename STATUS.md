@@ -8438,3 +8438,6 @@ Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/arti
 ## B-4602
 Przeczytano reguły, D102–107 i S65. Brak modelu i testów na 683e903e. SDK 10.0.404.
 Następnie po dodaniu modelu i metadanych: git diff --cached --check
+
+B-4602 · Model BFS i meta. dotnet build kopii bez błędów i ostrzeżeń.
+Następnie po napisaniu testów: Copy-Item game/Assets/_Project/Tests/EditMode/B4602Tests.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g70-b4602-s25/proba
