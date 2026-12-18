@@ -8421,3 +8421,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4411 · Model CeramicCoverage, zgodność palet i trzech ID, niedobór w mm², pełne kartony i brak możliwości zamówienia.
 Następny krok · New-Item -ItemType File game/Assets/_Project/Tests/EditMode/B4411Tests.cs
+
+B-4411 · Dodano 10 przypadków NUnit EditMode i przygotowano kopie do próby offline.
+Następny krok · dotnet new console -o artifacts/codex-g68-b4411-s25/proba --no-restore
