@@ -8558,3 +8558,4 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 tile-podlaskie-071-083-r2-s25 — coverage 426, prep6 CheckOnly 15 OK. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-083 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-071-083 -DetachDerived
 tile-podlaskie-071-083-r2-s25 — staging D prep6 OK. Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-071-083 --offline-index
 tile-podlaskie-071-083-r2-s25 — region offline 24 krawędzie 141 budynków. Dalej: Get-Content Data/Regions/podlaskie-071-083/roads.graph.json
+tile-podlaskie-071-083-r2-s25 — DK63 N-S i punkty QA. Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-071-083 --check-route
