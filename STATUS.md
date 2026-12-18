@@ -8468,3 +8468,6 @@ Dalej: dotnet new console -o artifacts/codex-g73-b4909-s25/proba --no-restore
 
 B-4909 | 6 przypadków NUnit, projekt próby offline.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/ParquetStaging.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B4909Tests.cs artifacts/codex-g73-b4909-s25/proba
+
+B-4909 | Offline 6/6, 64 asercje, budżety 77/77. Raport artifacts/codex-g73-b4909-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej (lider po integracji, D107, slot heavy): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
