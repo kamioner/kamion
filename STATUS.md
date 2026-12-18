@@ -8540,3 +8540,6 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6208 | Przeczytano zasady, D102–107, S81 i CargoFit. Baza e578c46a, SDK 10.0.404.
 Następnie po implementacji: git diff --cached --check
+
+B-6208 | GelatoDoors.Measure przycina i scala zgłoszenia obu drzwi. Kopie 2 źródeł w proba.
+Następnie: dotnet run --project artifacts/codex-g86-b6208-s25/proba
