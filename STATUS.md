@@ -8430,3 +8430,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4514 | Model OrchestraWorkshop, bramka CargoFit, trzy listy i walidacja.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/OrchestraWorkshop.cs,game/Assets/_Project/Gameplay/CargoFit.cs 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g69-b4514-s25/proba'
+
+B-4514 | Game.Tests.EditMode.B4514Tests: 4/4 offline, 36 wywołań asercji. Unity UNVERIFIED.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
