@@ -8468,3 +8468,6 @@ pwsh scripts/stage-podlasie.ps1 -Region podlaskie-067-112 -CacheRoot 'C:\Users\m
 
 tile-podlaskie-067-112-s25 — WFS 8/8, staging prywatny 12 SHA OK
 cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-067-112
+
+tile-podlaskie-067-112-s25 — Ingest exit 1, accepted offline index, PBF cached
+cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-067-112 --offline-index
