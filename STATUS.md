@@ -8499,3 +8499,4 @@ Fala 74 · 15 kart i task.md zweryfikowanych, 60 rozłącznych ścieżek. Po wys
 Fala 74 · 15 zleceń w kolejce, raport i manifest w artifacts/codex-game-triage74-s25. Lider po integracji sprawdza komplet plików z katalogu głównego repo przez Get-Content artifacts/codex-game-triage74-s25/sciezki.txt | ForEach-Object { git cat-file -e "HEAD:$_" }
 B-5009 · RinkYard i GUID modelu gotowe. Dalej sprawdź kontrakt testów przez Get-Content game/Assets/_Project/Gameplay/RinkYard.cs
 B-5009 · 14 przypadków NUnit, kopie w proba. Dalej dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g74-b5009-s25\proba
+B-5009 · .NET 10033/10033, GIS 77/77, raport artifacts/codex-g74-b5009-s25/WYNIKI.md. Unity UNVERIFIED. Lider ze slotem przy odbiorze fali sprawdza 14 przypadków w XML po pwsh scripts/test.ps1 -Platform EditMode
