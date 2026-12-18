@@ -8518,3 +8518,5 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 
 B-5415 | Sprawdzono D102–107 i CargoFit. Brak BACKLOG-S73 i modelu na bazie 3108ea6.
 Dalej: New-Item game/Assets/_Project/Gameplay/PipeHireLedger.cs -ItemType File
+B-5415 | Model z limitem na sztukę i kontrolą sumy Int64.
+Dalej: New-Item game/Assets/_Project/Tests/EditMode/B5415Tests.cs -ItemType File
