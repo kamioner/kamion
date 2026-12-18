@@ -8555,3 +8555,7 @@ Dalej: dotnet run --project artifacts/codex-g82-b5801-s25/proba
 
 B-5801 · SDK 14/14, 45 asercji, GIS 77/77. Raport artifacts/codex-g82-b5801-s25/WYNIKI.md. Unity UNVERIFIED.
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5801Tests'
+
+### 2026-12-19 tile-podlaskie-090-151-r2-s25
+ADR 0471 BLOCKED, brak 1 węzła NMT, SHA prep6 12/12, derived współdzielony. PRG do decyzji lidera.
+Dalej — Get-ChildItem F:\kamion-archiwum\cache-prep\podlaskie-090-151 -Recurse -Filter *.asc
