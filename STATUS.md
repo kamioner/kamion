@@ -8555,3 +8555,7 @@ Dalej: dotnet run --project artifacts/codex-g82-b5801-s25/proba
 
 B-5801 · SDK 14/14, 45 asercji, GIS 77/77. Raport artifacts/codex-g82-b5801-s25/WYNIKI.md. Unity UNVERIFIED.
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5801Tests'
+
+## tile-podlaskie-107-155-r2-s25 — audyt prep6
+10/10 SHA zgodnych. BLOCKED karta 516, NMT i orto 3/4, derived współdzielony.
+Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-107-155 -CacheRoot 'F:\kamion-archiwum\cache-prep\podlaskie-107-155' -CheckOnly
