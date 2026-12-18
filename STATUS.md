@@ -8412,3 +8412,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/ApiaryBackhaul.cs
 
 B-4215 · 8 przypadków NUnit EditMode, oba pliki meta.
 Następny krok: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g66-b4215-s25/proba
+
+B-4215 · .NET 5433/5433, GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107 (8 przypadków).
+Następny krok lidera: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g66-b4215-s25/WYNIKI.md'
