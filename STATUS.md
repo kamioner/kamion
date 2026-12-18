@@ -8472,3 +8472,4 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 441 Trasa S61 i QA. Dalej po Acquire: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-069-116 --context --refresh-restrictions
 441 World OK 702,74 s. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region podlaskie-069-116
 441 Eksport S61. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-069-116 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-069-116-s25/route_obstacles.json
+441 QA 762 m bez kolizji, 5 zgłoszeń poza trasą, 64+64 GLB. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
