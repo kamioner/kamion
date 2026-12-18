@@ -8391,3 +8391,5 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C
 
 tile-podlaskie-105-153-s25 — ADR 0892, 17 przecięć, DK16 hgv=no w obu kierunkach
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-105-153 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
+
+Fala 65 · Rezerwacja B-4101–4115 i propozycja S60. Dalej: git show main:game/Assets/_Project/Gameplay/CargoFit.cs
