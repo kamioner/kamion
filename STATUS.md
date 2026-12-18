@@ -8366,3 +8366,6 @@ Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifa
 
 tile-podlaskie-104-150-s25 W zgodne 4 styki XY, NMT 2018/2025 max 1 m, 128 chunków
 Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-104-150-s25/gis.log
+
+tile-podlaskie-104-150-s25 korony z orto do walidacji GIS
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-150-s25
