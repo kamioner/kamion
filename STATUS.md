@@ -8518,3 +8518,4 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 
 tile-podlaskie-097-120-s25 ADR 0465. Staging prywatny, 12 SHA OK. Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-097-120 --offline-index
 tile-podlaskie-097-120-s25 offline-index 35 węzłów, 32 krawędzie, 177 brył. Dalej po przygotowaniu trasy i zajęciu heavy: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-097-120 --check-route
+tile-podlaskie-097-120-s25 punkty QA, trasa S-N i N-S. Dalej w heavy: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-097-120 --context --refresh-restrictions
