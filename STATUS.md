@@ -8456,3 +8456,5 @@ Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 
 B-4805 · Model z trzema kryteriami i bramką palet. Następny krok
 dotnet new console -o artifacts/codex-g72-b4805-s25/proba --no-restore
+B-4805 · 6 testów, 486 porównań z enumeracją. Następny krok po skopiowaniu źródeł
+dotnet run --project artifacts/codex-g72-b4805-s25/proba
