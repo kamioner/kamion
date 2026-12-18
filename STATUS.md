@@ -8558,3 +8558,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-5814 · Model obiegu stojaków i kontrola CargoFit. Terminy bez arytmetyki, stan po poprawnym prefiksie.
 Dalej: Get-Content game/Assets/_Project/Gameplay/SeedlingReturn.cs
+
+B-5814 · Przygotowano 17 przypadków NUnit i drugi GUID.
+Dalej: dotnet test artifacts/codex-g82-b5814-s25/proba
