@@ -8540,3 +8540,5 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6308 | D102–D107 i S82 przeczytane. Brak modelu i testów w bazie, SDK 10.0.404.
 Następnie po implementacji: git diff --check
+B-6308 | Model skrytki, walidacja i kolejność zdarzeń.
+Następnie: dotnet new console -o artifacts/codex-g87-b6308-s25/proba --no-restore
