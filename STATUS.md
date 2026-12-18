@@ -8499,3 +8499,5 @@ Fala 74 · 15 kart i task.md zweryfikowanych, 60 rozłącznych ścieżek. Po wys
 Fala 74 · 15 zleceń w kolejce, raport i manifest w artifacts/codex-game-triage74-s25. Lider po integracji sprawdza komplet plików z katalogu głównego repo przez Get-Content artifacts/codex-game-triage74-s25/sciezki.txt | ForEach-Object { git cat-file -e "HEAD:$_" }
 B-5105 · Przed zmianami brak modelu i testów. GIS 77/77. Sprawdzono kontrakt CargoFit i D102–107.
 Dalej: New-Item game/Assets/_Project/Gameplay/FencingCrates.cs -ItemType File
+B-5105 · FencingCrates.Pack i meta. Osobne reszty rozmiarów, sumy long, status palet przed walidacją.
+Dalej: New-Item game/Assets/_Project/Tests/EditMode/B5105Tests.cs -ItemType File
