@@ -8350,3 +8350,4 @@ Następny krok lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pa
 Ingest rc=1, accepted offline index. Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-085-143 --offline-index
 build_region OK. Dalej: Get-Content Data/Regions/podlaskie-085-143/roads.graph.json -First 30
 29 punktów granicznych i S61 S-E. Dalej po slocie heavy: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-085-143 --check-route
+check-route OK. Dalej w slocie: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-085-143 --context --refresh-restrictions
