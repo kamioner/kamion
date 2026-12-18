@@ -8523,3 +8523,5 @@ S75 obejmuje 15 modeli obsługi trybun. CargoFit.Check potwierdzony na 3108ea6e2
 Dalej: Get-Content docs/owner/BACKLOG-S75.md
 15 kart S75, 60 rozłącznych ścieżek. Kontrola w artifacts/codex-game-triage80-s25/kontrola.txt.
 Dalej: Get-Content artifacts/codex-game-triage80-s25/zlecenia.txt
+15 task.md sprawdzonych po zapisie, każde zlecenie raz w queue.txt.
+Dalej: git diff --check 3108ea6e2b HEAD
