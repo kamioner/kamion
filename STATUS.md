@@ -8466,3 +8466,5 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 ## B-4910 codex-g73-b4910-s25
 Sprawdzono S68, D102–107 i CargoFit. Brak modelu i testów w bazie.
 Dalej: git status --short --branch
+Model gotowy. Ruchy chronologiczne, otwarty pobyt bez wyjścia, wspólne okna półotwarte.
+Dalej: dotnet new console --no-restore -o artifacts/codex-g73-b4910-s25/proba
