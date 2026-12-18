@@ -8518,3 +8518,5 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 
 G79 · Zarezerwowano B-5501–5515 w lead-s25, po S72 i S73. Plan S74 dla pracowni tkackich.
 Dalej: git ls-tree -r --name-only main -- game/Assets/_Project/Gameplay | Select-String Loom
+G79 · Korekta po sprawdzeniu S72. S74 obejmuje witraże, 15 niezależnych modeli po CargoFit z main.
+Dalej: Select-String '^B-55' docs/owner/BACKLOG-S74.md | Measure-Object
