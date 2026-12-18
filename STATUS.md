@@ -8397,3 +8397,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-070-124 -CacheRoot 'C:\
 
 537 • PBF SHA zgodne. S61 7,163 m N→E, bez łącznicy. 77 testów OK w 95,68 s.
 Dalej: Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-070-124.json
+
+537 • WFS 8/8, prywatny cache 18/18 SHA, CheckOnly i DetachDerived exit 0. Lokalny derived.
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-070-124 --offline-index
