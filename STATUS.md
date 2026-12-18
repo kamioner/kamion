@@ -8563,3 +8563,7 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/GlazeSiteSplit.cs
 ## B-5909 codex-g83-b5909-s25
 NUnit EditMode: 7 przypadków, w tym permutacja remisu i Int32.MaxValue.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/GlazeSiteSplit.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B5909Tests.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g83-b5909-s25/proba
+
+## B-5909 codex-g83-b5909-s25
+Offline PASS 606670 asercji, pytest 77/77. Unity UNVERIFIED do zbiorczego XML.
+Następnie (lider, odbiór fali po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
