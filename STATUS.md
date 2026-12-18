@@ -8450,3 +8450,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/WindowRackRetry.cs
 
 B-4615 Game.Tests.B4615Tests, 21 przypadków do odbioru.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/WindowRackRetry.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B4615Tests.cs artifacts/codex-g70-b4615-s25/proba
+
+B-4615 kompilacja bez ostrzeżeń, 49/49 offline, GUID unikalne.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
