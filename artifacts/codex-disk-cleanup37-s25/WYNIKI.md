@@ -46,3 +46,16 @@ Po skanie trzy zakończone zlecenia przeszły merge-base --is-ancestor względem
 - C:\kamion-wt\codex-game-triage65-s25 — 5943037744 B
 - D:\kamion-wt\codex-game-triage66-s25 — 5943031949 B
 - D:\kamion-wt\codex-game-triage64-s25 — 5943039047 B
+
+## Weryfikacja usunięć i cache
+Wszystkie trzy ścieżki triage zniknęły z dysków i rejestru w trakcie równoległego rmwt. git worktree prune -n -v nie wykazał pozostałości. Własne usunięcia worktree i gałęzi — 0.
+
+Automatyczna kontrola odrzuciła usuwanie cache, również pojedynczych plików (blocked by policy). Pozostało 35 790 B w pięciu katalogach .pytest_cache po 7158 B w codex-podlasie-produkty16–20-s25.
+
+W skanie brak cli-try*.log powyżej 50 MB. Brak kwalifikujących się Library, Temp, obj lub __pycache__ w sprawdzonych zakończonych worktree. Globalny cache uv leży poza repo w AppData, więc zgodnie z zakazem pozostawiono go bez zmian. D:\kamion-archive i D:\kamion-backup nie istnieją pod wskazanymi ścieżkami.
+
+### Library (B, wszystkie chronione)
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a1e9a7a0a869fb425\game\Library — 580964730
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\agent-a492e5af856a32ed3\game\Library — 2878327423
+- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\win-build\game\Library — 18830890837
+- E:\kamion-wt\build12-s25\game\Library — 48942055242
