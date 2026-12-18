@@ -8537,3 +8537,4 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 
 B-5704 | Model i walidacja w mm. Dalej: Copy-Item game/Assets/_Project/Gameplay/LaneRailCuts.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g81-b5704-s25/proba
 B-5704 | 7 przypadków NUnit i kopie offline. Dalej: dotnet run --project artifacts/codex-g81-b5704-s25/proba -c Release
+B-5704 | Offline 7/7, 41 asercji, GIS 77/77. artifacts/codex-g81-b5704-s25/WYNIKI.md. Unity UNVERIFIED. Lider po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
