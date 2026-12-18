@@ -8560,3 +8560,5 @@ B-5907 · Model po CargoFit, stos na każdy rząd, pierwsza przeszkoda według g
 Następnie sprawdź kontrakt pod testy: `Get-Content game/Assets/_Project/Gameplay/GlazeLoadAccess.cs`
 B-5907 · 7 przypadków NUnit EditMode przygotowanych do D107. Bez Unity.
 Następnie: `dotnet build artifacts/codex-g83-b5907-s25/proba` po utworzeniu projektu próbnego.
+B-5907 · Offline 78766/78766, 9841 układów, budżety 77/77. Unity UNVERIFIED do zbiorczego XML.
+Powtórka: `dotnet run --project artifacts/codex-g83-b5907-s25/proba`
