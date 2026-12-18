@@ -8543,3 +8543,6 @@ Następnie po implementacji: git diff --cached --check
 
 B-6208 | GelatoDoors.Measure przycina i scala zgłoszenia obu drzwi. Kopie 2 źródeł w proba.
 Następnie: dotnet run --project artifacts/codex-g86-b6208-s25/proba
+
+B-6208 | 7 przypadków Game.Tests.EditMode.B6208Tests. Unity UNVERIFIED do odbioru.
+Następnie: dotnet run --project artifacts/codex-g86-b6208-s25/proba
