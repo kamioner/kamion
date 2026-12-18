@@ -8493,3 +8493,5 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-088-145 -CacheRoot arti
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-088-145 --offline-index
 349 | build_region 35 węzłów, 26 krawędzi, 69 budynków
 Dalej: Get-Content Data/Regions/podlaskie-088-145/roads.graph.json
+349 | S61 oba kierunki check-route OK, 4 kamery
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-088-145 --context --refresh-restrictions
