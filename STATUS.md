@@ -8475,3 +8475,4 @@ Wznowienie 439 po merge 7a1553630c. Dalej pwsh scripts/stage-podlasie.ps1 -Regio
 439 WFS 8/8, staging prywatny E 12/12 exit 0. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-068-115 --offline-index
 439 build_region exit 0, 109/113/168. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-068-115 --check-route
 439 check-route S/N exit 0 po 5 wezlow. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-068-115-s25
+439 world 1042,40 s, eksport 2208 m. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-068-115 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-068-115-s25/route_obstacles.json
