@@ -8434,3 +8434,5 @@ Rejestr zgodny. blocked261-573.csv wskazuje brak 1 węzła NMT. stage -CheckOnly
 tile-podlaskie-092-156-s25 • 10/10 plików GUGiK i PBF zgodne z SHA. Prywatny stage do diagnostyki. Następnie: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 
 tile-podlaskie-092-156-s25 • 77 testów zaliczonych (114,35 s). Następnie: & 'C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd' -B 'C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-092-156-s25/audit.py'
+
+tile-podlaskie-092-156-s25 • ADR 0904, luka NMT (760878,709889), GIS zablokowany przed stagingiem. Po zatwierdzeniu pokrycia: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-092-156 -CheckOnly
