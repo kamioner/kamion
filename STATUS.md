@@ -8377,3 +8377,6 @@ Dalej — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-102-151 -CacheRoot a
 
 0943 podlaskie-102-151 — Staging 10/10 SHA, CheckOnly i DetachDerived 0, prywatne wejścia
 Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-102-151
+
+0943 podlaskie-102-151 — Ingest 1 po OSM, zaakceptowany indeks offline wymaga build_region
+Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-102-151 --offline-index
