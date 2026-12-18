@@ -8518,3 +8518,6 @@ Następnie → & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cm
 
 podlaskie-112-115 · ADR 0622, szwy NMT W S N poniżej 1 mm, E oczekuje
 Następnie → Get-FileHash Data/Regions/podlaskie-112-115/route_start.json
+
+podlaskie-112-115 · Magazyn 277/277 SHA, 599779739 B. Odbiór Win64 oczekuje
+Następnie → Test-Path Data/Regions/podlaskie-113-115/roads.graph.json
