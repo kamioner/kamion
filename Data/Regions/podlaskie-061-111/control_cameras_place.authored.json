@@ -1,0 +1,10 @@
+{
+ "schema":"truck-sim-pl/place-cameras/1",
+ "provenance":"authored_override ADR 0936, ustawienia kamer WORKING_VALUE",
+ "cameras":[
+  {"id":"kolno-w","pos_en":[-1004,-695.1],"heading_deg":244,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"Szew zachodni do Kolna."},
+  {"id":"plac-w","pos_en":[-833,-612],"heading_deg":40,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"Widoczność pierwszego wjazdu."},
+  {"id":"plac-e","pos_en":[-751,-572],"heading_deg":283,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"Drugi wjazd od wschodu."},
+  {"id":"droga-n","pos_en":[637,988],"heading_deg":2,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"Odizolowany odcinek gruntowy."}
+ ]
+}

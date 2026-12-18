@@ -1,0 +1,64 @@
+{
+ "by_kind": {
+  "obstacle_in_lane": 2
+ },
+ "cases": [
+  {
+   "chain": "c:w203615635:2136252740-4384154507",
+   "e": -182.52,
+   "junction": null,
+   "kind": "obstacle_in_lane",
+   "lane": 0,
+   "lat": 53.8578868,
+   "lon": 22.9145583,
+   "n": 1023.95,
+   "on_route": false,
+   "osm_ways": [
+    203615635
+   ],
+   "s": 0.5,
+   "what": "none"
+  },
+  {
+   "chain": "c:w203615635:2136252740-4384154507",
+   "e": -180.31,
+   "junction": null,
+   "kind": "obstacle_in_lane",
+   "lane": 0,
+   "lat": 53.8578849,
+   "lon": 22.9145916,
+   "n": 1023.85,
+   "on_route": false,
+   "osm_ways": [
+    203615635
+   ],
+   "s": 2.5,
+   "what": "none"
+  }
+ ],
+ "count": 2,
+ "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
+ "on_route": {},
+ "params": {
+  "dz_m": 0.8,
+  "kerb_ring_m": 0.3,
+  "lane_inset_m": 0.45,
+  "outbound_end_margin_m": 1.0,
+  "outbound_probe_m": 3.0,
+  "prop_inset_m": 0.2,
+  "station_m": 2.0,
+  "through_deg": 35.0
+ },
+ "region": "podlaskie-090-137",
+ "route_band_m": 30.0,
+ "route_segments_s_m": null,
+ "schema": "truck-sim-pl/road-consistency-qa/1",
+ "stats": {
+  "approach_lanes": 80,
+  "kerb_tris": 31277,
+  "lane_samples": 42030,
+  "lane_samples_beyond_tile": 57,
+  "marking_tris": 3381,
+  "props_checked": 489
+ }
+}

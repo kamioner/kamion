@@ -1,0 +1,30 @@
+{
+  "provenance": "authored_override ADR 0684",
+  "description": "DK63 | kontrola między granicami pola przy przejeździe kolejowym",
+  "start_epsg2180": [
+    711774.756,
+    580863
+  ],
+  "end_epsg2180": [
+    711435,
+    581851.627
+  ],
+  "qa_epsg2180": {
+    "rail": [
+      711445.631,
+      581820.212
+    ],
+    "junction": [
+      711731.017,
+      580991.075
+    ],
+    "stop_s": [
+      711752.13,
+      580929.178
+    ],
+    "stop_n": [
+      711693.397,
+      581100.827
+    ]
+  }
+}

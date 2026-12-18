@@ -1,0 +1,11 @@
+{
+  "schema": "truck-sim-pl/junction-checks/1",
+  "provenance": "authored_override ADR 0893, EPSG:2180, węzły grafu OSM 261108, rozmiary kadrów WORKING_VALUE",
+  "junctions": [
+    {"id":"dk16-zachod","center_2180":[789268.497,703755.367],"size_m":120,"note":"Szew W i włączenie 206341661 do DK16"},
+    {"id":"dojazd","center_2180":[789655.532,703878.913],"size_m":120,"note":"Koniec trasy kontrolnej przy zjeździe"},
+    {"id":"dk16-jezioro","center_2180":[791006.934,705534.812],"size_m":180,"note":"DK16 i droga 178797874 z limitem 10 t"},
+    {"id":"lokalna-wschod","center_2180":[791307,704267.748],"size_m":150,"note":"Szew E, osobne przecięcia 206341661 i 273344818"},
+    {"id":"odgalezienie","center_2180":[790687.88,704654.41],"size_m":150,"note":"Kontrola lane_blind_end na 273344818"}
+  ]
+}

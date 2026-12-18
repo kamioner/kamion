@@ -1,0 +1,16 @@
+{
+  "schema": "truck-sim-pl/world-edge-authored/1",
+  "note": "ADR 0817. Odległości w metrach względem kotwicy regionu.",
+  "closures": [
+    {
+      "id": "ramp-west",
+      "near_en": [
+        -1024,
+        -731.396
+      ],
+      "radius_m": 3,
+      "setback_m": 8,
+      "reason": "WORKING_VALUE. OSM 1417635844 i 434861126. Przy domyślnym odsunięciu zapory przecinają się przy rondzie (edge_closures_check, 51 stopni)."
+    }
+  ]
+}

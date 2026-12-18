@@ -1,0 +1,90 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0900, kamery WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dw-s",
+      "pos_en": [
+        -481.38,
+        -1007.62
+      ],
+      "heading_deg": 35,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Kontrola dw-s"
+    },
+    {
+      "id": "dw-n",
+      "pos_en": [
+        750.0,
+        1008.24
+      ],
+      "heading_deg": 218,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Kontrola dw-n"
+    },
+    {
+      "id": "przystanek",
+      "pos_en": [
+        -250.08,
+        -661.12
+      ],
+      "heading_deg": 34,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Kontrola przystanek"
+    },
+    {
+      "id": "s61-s",
+      "pos_en": [
+        739.6,
+        -1004.0
+      ],
+      "heading_deg": 0,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Kontrola s61-s"
+    },
+    {
+      "id": "s61-e",
+      "pos_en": [
+        1014.0,
+        953.34
+      ],
+      "heading_deg": 210,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Kontrola s61-e"
+    },
+    {
+      "id": "s61-wyjazd",
+      "pos_en": [
+        1011.14,
+        708.11
+      ],
+      "heading_deg": 40,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Kontrola s61-wyjazd"
+    },
+    {
+      "id": "dojazd",
+      "pos_en": [
+        -773.13,
+        -1007.62
+      ],
+      "heading_deg": 35,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "Kontrola dojazd"
+    }
+  ]
+}

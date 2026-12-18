@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0752 | OSM 261108 + GUGiK 2024 | QA only, hgv=delivery, maxaxleload=8",
+  "cameras": [
+    {
+      "id": "south_in",
+      "pos_en": [
+        906.788,
+        -1019.158
+      ],
+      "heading_deg": 52.86,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK16 QA WORKING_VALUE"
+    },
+    {
+      "id": "east_in",
+      "pos_en": [
+        1015.104,
+        -933.799
+      ],
+      "heading_deg": 233.09,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK16 QA WORKING_VALUE"
+    },
+    {
+      "id": "south_out",
+      "pos_en": [
+        936.331,
+        -993.02
+      ],
+      "heading_deg": 232.86,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK16 QA WORKING_VALUE"
+    },
+    {
+      "id": "east_out",
+      "pos_en": [
+        954.104,
+        -983.371
+      ],
+      "heading_deg": 53.09,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK16 QA WORKING_VALUE"
+    }
+  ]
+}

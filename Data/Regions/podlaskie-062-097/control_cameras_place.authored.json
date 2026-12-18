@@ -1,0 +1,9 @@
+{
+  "schema":"truck-sim-pl/place-cameras/1",
+  "provenance":"authored_override ADR 0850. OSM 261108, pozycje względem kotwicy, ustawienia WORKING_VALUE.",
+  "cameras":[
+    {"id":"s61-e","pos_en":[996.82,-522.44],"heading_deg":147,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"Wyjazd na E."},
+    {"id":"s61-n","pos_en":[29.49,982.21],"heading_deg":327,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"Wyjazd na N."},
+    {"id":"wiadukt","pos_en":[599.4,59.66],"heading_deg":56,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"Przejazd lokalny nad S61."}
+  ]
+}

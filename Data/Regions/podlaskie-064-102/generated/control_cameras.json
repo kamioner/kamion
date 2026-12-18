@@ -1,0 +1,410 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0161",
+   "look_at": [
+    -871.909,
+    -671.807,
+    107.481
+   ],
+   "note": "driver eye 2.5 m, control route s = 161 m of 2571 m (Via Baltica)",
+   "pos": [
+    -912.344,
+    -716.199,
+    108.688
+   ],
+   "route_s_m": 160.684,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0482",
+   "look_at": [
+    -637.641,
+    -451.885,
+    107.696
+   ],
+   "note": "driver eye 2.5 m, control route s = 482 m of 2571 m (Via Baltica)",
+   "pos": [
+    -680.468,
+    -493.972,
+    108.888
+   ],
+   "route_s_m": 482.053,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0803",
+   "look_at": [
+    -388.433,
+    -249.049,
+    108.557
+   ],
+   "note": "driver eye 2.5 m, control route s = 803 m of 2571 m (Via Baltica)",
+   "pos": [
+    -434.284,
+    -287.788,
+    109.556
+   ],
+   "route_s_m": 803.421,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1125",
+   "look_at": [
+    -126.891,
+    -62.428,
+    111.015
+   ],
+   "note": "driver eye 2.5 m, control route s = 1125 m of 2571 m (Via Baltica)",
+   "pos": [
+    -175.43,
+    -97.699,
+    111.644
+   ],
+   "route_s_m": 1124.789,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1446",
+   "look_at": [
+    141.218,
+    114.755,
+    113.207
+   ],
+   "note": "driver eye 2.5 m, control route s = 1446 m of 2571 m (Via Baltica)",
+   "pos": [
+    92.442,
+    79.729,
+    115.254
+   ],
+   "route_s_m": 1446.158,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1768",
+   "look_at": [
+    407.005,
+    295.397,
+    107.139
+   ],
+   "note": "driver eye 2.5 m, control route s = 1768 m of 2571 m (Via Baltica)",
+   "pos": [
+    358.552,
+    259.93,
+    109.188
+   ],
+   "route_s_m": 1767.526,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s2089",
+   "look_at": [
+    673.677,
+    474.74,
+    105.963
+   ],
+   "note": "driver eye 2.5 m, control route s = 2089 m of 2571 m (Via Baltica)",
+   "pos": [
+    624.989,
+    439.618,
+    107.399
+   ],
+   "route_s_m": 2088.894,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s2410",
+   "look_at": [
+    940.427,
+    653.965,
+    107.293
+   ],
+   "note": "driver eye 2.5 m, control route s = 2410 m of 2571 m (Via Baltica)",
+   "pos": [
+    891.74,
+    618.843,
+    108.348
+   ],
+   "route_s_m": 2410.263,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "west",
+   "look_at": [
+    -942.2,
+    -743.885,
+    108.408
+   ],
+   "note": "place camera: Wjazd S61",
+   "pos": [
+    -1010.4,
+    -817.02,
+    108.408
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "east",
+   "look_at": [
+    1086.154,
+    752.089,
+    108.641
+   ],
+   "note": "place camera: Wylot S61",
+   "pos": [
+    1003.25,
+    696.17,
+    108.641
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "exit",
+   "look_at": [
+    682.35,
+    453.163,
+    107.477
+   ],
+   "note": "place camera: Zjazd ku DK64",
+   "pos": [
+    590.3,
+    414.09,
+    107.477
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "merge",
+   "look_at": [
+    336.887,
+    241.206,
+    108.167
+   ],
+   "note": "place camera: Włączenie na S61 na zachód",
+   "pos": [
+    403.8,
+    315.52,
+    108.167
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "loop",
+   "look_at": [
+    831.886,
+    484.423,
+    112.939
+   ],
+   "note": "place camera: Pętla na wschód",
+   "pos": [
+    906.2,
+    417.51,
+    112.939
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "branch",
+   "look_at": [
+    459.64,
+    394.618,
+    107.589
+   ],
+   "note": "place camera: Zjazd z kierunku wschodniego",
+   "pos": [
+    556.67,
+    418.81,
+    107.589
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "local",
+   "look_at": [
+    240.068,
+    233.244,
+    104.272
+   ],
+   "note": "place camera: Przejazd lokalny pod S61",
+   "pos": [
+    300.25,
+    153.38,
+    104.272
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "village",
+   "look_at": [
+    -55.287,
+    719.249,
+    104.824
+   ],
+   "note": "place camera: Skrzyżowanie przy zabudowie",
+   "pos": [
+    -70.93,
+    620.48,
+    104.824
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "north",
+   "look_at": [
+    -333.382,
+    1094.539,
+    116.076
+   ],
+   "note": "place camera: Szew północny",
+   "pos": [
+    -299.18,
+    1000.57,
+    116.076
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "south",
+   "look_at": [
+    853.092,
+    -1094.509,
+    112.797
+   ],
+   "note": "place camera: Szew południowy",
+   "pos": [
+    818.89,
+    -1000.54,
+    112.797
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "dk64",
+   "look_at": [
+    1089.053,
+    291.55,
+    113.146
+   ],
+   "note": "place camera: Łącznica na wschód",
+   "pos": [
+    1002.45,
+    341.55,
+    113.146
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "reverse",
+   "look_at": [
+    924.486,
+    657.981,
+    108.673
+   ],
+   "note": "place camera: Jezdnia zachodnia",
+   "pos": [
+    1007.39,
+    713.9,
+    108.673
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 261.065,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    -812.715,
+    108.093
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -997.948,
+    -785.051,
+    108.496
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    328.874,
+    112.93
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    991.248,
+    348.143,
+    112.726
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    827.538,
+    -1023.0,
+    112.558
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    815.13,
+    -988.101,
+    112.288
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    -307.89,
+    1023.0,
+    114.903
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -294.649,
+    988.382,
+    116.183
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-064-102",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

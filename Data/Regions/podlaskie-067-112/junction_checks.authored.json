@@ -1,0 +1,10 @@
+{
+  "schema": "truck-sim-pl/junction-checks/1",
+  "provenance": "authored_override (ADR 0818), OSM Geofabrik 261108, EPSG:2180. Kadry size_m WORKING_VALUE, porównanie orto oczekuje.",
+  "junctions": [
+    {"id":"j1_s","center_2180":[709859.502,619775],"size_m":240,"note":"Szew 431, dwie jezdnie i dawna DK61. Sprawdzić przystanek 11278384737."},
+    {"id":"j2_access","center_2180":[709882.079,620210.187],"size_m":240,"note":"Brama 11278399083. Wykluczyć trasowanie przez 1217204909, 1217204910 i 1217204911."},
+    {"id":"j3_bridge","center_2180":[710215.064,621468.854],"size_m":240,"note":"Sprawdzić trzy osobne mosty oraz ciągłość lokalnego dojazdu."},
+    {"id":"j4_n","center_2180":[710339.523,621793.915],"size_m":240,"note":"Rozdział dawnej DK61, przystanek 11278351895 i szew północny S61."}
+  ]
+}

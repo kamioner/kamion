@@ -1,0 +1,10 @@
+{
+  "schema":"truck-sim-pl/junction-checks/1",
+  "provenance":"authored_override ADR 0856, graf EPSG:2180, zakresy WORKING_VALUE",
+  "junctions":[
+    {"id":"dw645","center_2180":[698954.768,596872.361],"size_m":220,"note":"Skrzyżowanie z dojazdami do zabudowy"},
+    {"id":"lokalne","center_2180":[698779.578,596014.242],"size_m":180,"note":"Rozgałęzienie i wjazdy"},
+    {"id":"s61","center_2180":[699095,595630],"size_m":320,"note":"Dwie jezdnie i drogi serwisowe"},
+    {"id":"polnoc","center_2180":[698051,597240],"size_m":90,"note":"Początek DW645"}
+  ]
+}

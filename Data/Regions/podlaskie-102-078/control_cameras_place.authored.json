@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "ADR 0482, OSM DK66. Framing WORKING_VALUE.",
+  "cameras": [
+    {
+      "id": "dk66_west_0",
+      "pos_en": [
+        -1012.962,
+        -471.147
+      ],
+      "heading_deg": 113.1,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "west"
+    },
+    {
+      "id": "dk66_west_180",
+      "pos_en": [
+        -1012.962,
+        -471.147
+      ],
+      "heading_deg": 293.1,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "west"
+    },
+    {
+      "id": "dk66_south_0",
+      "pos_en": [
+        57.891,
+        -1017.093
+      ],
+      "heading_deg": 305.14,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "south"
+    },
+    {
+      "id": "dk66_south_180",
+      "pos_en": [
+        57.891,
+        -1017.093
+      ],
+      "heading_deg": 125.14,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "south"
+    }
+  ]
+}
