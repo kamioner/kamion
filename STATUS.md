@@ -8406,3 +8406,15 @@ Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\art
 
 B-4202 codex-g66-b4202-s25 · .NET 4028/4028, GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107.
 Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g66-b4202-s25\WYNIKI.md'
+
+B-4001 codex-g64-b4001-s25 · Model zamknięcia nakładu, walidacja historii i CargoFit. Baza 80a037bf bez modelu i testów.
+Następny krok · Get-Content game/Assets/_Project/Gameplay/NewsprintCutoff.cs
+
+B-4001 · Game.Tests.B4001Tests, 14 przypadków EditMode. Kopie do odbioru offline.
+Następny krok · dotnet --version
+
+B-4001 · .NET SDK 10.0.404, kompilacja bez ostrzeżeń i błędów, 28/28 asercji offline.
+Następny krok · cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-4001 · GIS 77/77. Unity UNVERIFIED do zbiorczego odbioru D107, w XML sprawdzić 14 przypadków Game.Tests.B4001Tests.
+Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g64-b4001-s25\WYNIKI.md'
