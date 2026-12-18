@@ -8549,3 +8549,6 @@ Dalej dla lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern
 
 B-6415 | Sprawdzono D102–107, S83 i CargoFit. Brak modelu i testów. Utworzono próbę SDK 10.0.404.
 Dalej po napisaniu modelu: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/PrintFreight.cs artifacts/codex-g88-b6415-s25/proba
+
+B-6415 | PrintFreight z deduplikacją (operacja, ID ordinal). Próba WORKING_VALUE 500 ml × 1 gr/l, przychód 0 gr → wynik -1 gr.
+Dalej po dodaniu przypadków: dotnet run --project artifacts/codex-g88-b6415-s25/proba --no-restore
