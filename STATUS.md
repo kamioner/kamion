@@ -8564,3 +8564,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 G92 | Zarezerwowano B-6801–6815 dla S87. D107, bez Unity.
 Następny krok: git diff --check -- docs/owner/BACKLOG-S87.md
+G92 | Propozycja S87 obejmuje 15 modeli przewozu borówek z próbami granicznymi.
+Następny krok: git show --check HEAD
