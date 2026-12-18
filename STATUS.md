@@ -8462,3 +8462,6 @@ Następny krok: New-Item game/Assets/_Project/Tests/EditMode/B4714Tests.cs -Item
 
 B-4714: dodano B4714Tests i drugi unikalny GUID. Próba offline w przygotowaniu.
 Następny krok: New-Item -ItemType Directory -Path 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g71-b4714-s25/proba'
+
+B-4714: a036de66c5, offline 13/13 i 38 asercji, GIS 77/77. Unity UNVERIFIED do XML fali 71.
+Następny krok: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g71-b4714-s25/WYNIKI.md' -Encoding utf8
