@@ -8543,3 +8543,6 @@ Dalej po napisaniu modelu: git diff --cached --check
 
 B-6309 · Model Find, suma okien i odjęcie przerw, walidacja przed wyborem.
 Dalej po dodaniu NUnit: git diff --cached --check
+
+B-6309 · Dodano 8 przypadków NUnit EditMode. D107 bez Unity.
+Dalej: dotnet run --project artifacts/codex-g87-b6309-s25/proba
