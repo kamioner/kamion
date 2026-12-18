@@ -8465,3 +8465,6 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 
 ## B-4902 — model wyboru jednej partii, 5 statusów, walidacja bez sumowania.
 Następny krok po dodaniu testów: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g73-b4902-s25/proba
+
+B-4902 — Game.Tests.EditMode.B4902Tests offline 18/18, 58 asercji, GIS 77/77. Unity UNVERIFIED do odbioru fali.
+Następny krok lidera po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
