@@ -8497,3 +8497,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-09
 
 tile-podlaskie-092-135-s25 — Świat i eksport 821 punktów 1642 m
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-092-135
+
+tile-podlaskie-092-135-s25 — QA 75 passed 2 skipped, szwy 0 FAIL, konflikt W i 2 no-surface
+Dalej: Get-Content artifacts/tile-podlaskie-092-135-s25/obstacles.json
