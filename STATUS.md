@@ -8436,3 +8436,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tool
 
 0875 • GIS, testy 75/2 skip, E zgodny. Pierwszy punkt 0,185 mm poza powierzchnią. Player oczekuje. ADR 0875.
 Dalej: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-084-058-s25/audit.log'
+
+0875 • Archiwum 374 pliki, 1368209109 B, SHA potwierdzone. Junction gotowy, prywatny staging, derived i KRTG usunięte po kontroli. WYNIKI.md w C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-084-058-s25.
+Dalej dla lidera: Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produkty-podlasie/podlaskie-084-058/manifest.json'
