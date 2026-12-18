@@ -8517,3 +8517,4 @@ B-5107 · .NET 12/12, 0 błędów i ostrzeżeń, budżety 77/77, oba GUID unikal
 Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 419 ADR 0805 · Rejestr obecny, prep5 CheckOnly rc=1 (brak cache), derived wspólny. Odtworzenie z manifestów w prywatnym katalogu. Dalej po pobraniu: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-068 -CacheRoot C:\kamion-wt\tile-podlaskie-094-068-s25\artifacts\tile-podlaskie-094-068-s25\cache -CheckOnly
+419 · 12/12 SHA zgodne, CheckOnly i DetachDerived rc=0, derived i generated prywatne. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-094-068 --offline-index
