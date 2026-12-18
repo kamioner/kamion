@@ -8564,3 +8564,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 G89 · Zarezerwowano B-6501–6515 po S83. main 34fe6afc2d.
 Dalej: git show main:game/Assets/_Project/Gameplay/CargoFit.cs
+
+G89 · S84, 15 niezależnych modeli kina objazdowego. CargoFit potwierdzony na main.
+Dalej: rg '^## B-' docs/owner/BACKLOG-S84.md
