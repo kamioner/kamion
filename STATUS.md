@@ -8540,3 +8540,6 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6207 | Model GelatoStops, ciągłe minuty, 5 wyników, walidacja całej trasy.
 Następnie: git diff --no-index -- /dev/null game/Assets/_Project/Tests/EditMode/B6207Tests.cs
+
+B-6207 | 6 przypadków NUnit, odbiór Unity wg D107 odłożony.
+Następnie: dotnet run --project artifacts/codex-g86-b6207-s25/proba
