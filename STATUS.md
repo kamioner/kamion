@@ -8434,3 +8434,5 @@ B-4412 · Dodano 8 przypadków Game.Tests.B4412Tests.
 Następny krok · dotnet run --project artifacts/codex-g68-b4412-s25/proba
 B-4412 · Offline 8/8, 62 asercje, GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107.
 Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g68-b4412-s25/WYNIKI.md
+
+B-4605 · Model i walidacja CargoFit. Następny krok · New-Item game/Assets/_Project/Tests/EditMode/B4605Tests.cs -ItemType File
