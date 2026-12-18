@@ -8433,3 +8433,6 @@ Dalej w slocie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.
 
 0875 • build_world 0, export 0, 1240,37 m i 621 punktów, slot zwolniony. KRTG poza Git.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-084-058 --out 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-084-058-s25/obstacles.json'
+
+0875 • GIS, testy 75/2 skip, E zgodny. Pierwszy punkt 0,185 mm poza powierzchnią. Player oczekuje. ADR 0875.
+Dalej: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-084-058-s25/audit.log'
