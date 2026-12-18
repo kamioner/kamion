@@ -8424,3 +8424,6 @@ Następny krok · Get-Content game/Assets/_Project/Gameplay/HoneyCases.cs
 
 B-4109 · 12 przypadków NUnit, w tym 3 werdykty i przepełnienia obu sum.
 Następny krok · dotnet new console -o 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g65-b4109-s25\proba' --no-restore
+
+B-4109 · .NET 12/12, 45 asercji, GIS 77/77. Unity UNVERIFIED do zbiorczego odbioru D107 (Game.Tests.B4109Tests, 12 w XML).
+Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g65-b4109-s25\WYNIKI.md' -Encoding utf8
