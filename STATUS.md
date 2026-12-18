@@ -8557,3 +8557,4 @@ B-5801 · SDK 14/14, 45 asercji, GIS 77/77. Raport artifacts/codex-g82-b5801-s25
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5801Tests'
 tile-podlaskie-097-122-r2-s25 — ADR 0536, 12 SHA prep6 zgodnych, prywatny staging artifacts/r2. Dalej: cd artifacts/r2; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-097-122
 tile-podlaskie-097-122-r2-s25 ingest 1 accepted offline index. Dalej w artifacts/r2: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-097-122 --offline-index
+tile-podlaskie-097-122-r2-s25 region OK, Z 138.1, kamery i kontrole. Dalej po heavy w artifacts/r2: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-097-122 --check-route
