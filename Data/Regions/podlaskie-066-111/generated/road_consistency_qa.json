@@ -17,7 +17,7 @@
    "lat": 53.3873847,
    "lon": 22.1391826,
    "n": -570.16,
-   "on_route": false,
+   "on_route": true,
    "osm_ways": [
     252782279
    ],
@@ -94,7 +94,9 @@
  ],
  "count": 5,
  "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
- "on_route": {},
+ "on_route": {
+  "lane_blind_end": 1
+ },
  "params": {
   "dz_m": 0.8,
   "kerb_ring_m": 0.3,
@@ -107,7 +109,12 @@
  },
  "region": "podlaskie-066-111",
  "route_band_m": 30.0,
- "route_segments_s_m": null,
+ "route_segments_s_m": [
+  [
+   0.0,
+   1628.0
+  ]
+ ],
  "schema": "truck-sim-pl/road-consistency-qa/1",
  "stats": {
   "approach_lanes": 60,
