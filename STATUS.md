@@ -8530,3 +8530,7 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-5212 | GIS 77/77. Raport i próba w artifacts/codex-g76-b5212-s25. Unity UNVERIFIED do zbiorczego XML.
 Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+## B-5611 codex-g80-b5611-s25
+Model StandRainDelay z kontrolą CargoFit i sumowaniem unii przerw. Start >= 0, czas czynny > 0.
+Następnie przygotować testy i próbę SDK. Komenda: dotnet --list-sdks
