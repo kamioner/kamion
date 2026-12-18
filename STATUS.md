@@ -8439,3 +8439,6 @@ Dalej: Get-Content Data/Regions/podlaskie-067-113/roads.graph.json
 
 434. Pin 2025, Z 156,32 m. Braki NMT i orto 0. Pięć punktów QA, --check-route 0 (8 węzłów).
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-113-s25
+
+434. build_world 0 (915 s), export 0 (6 s), 1060 pkt / 2119 m. Plik Nav przeniesiony do dowodów. Poza trasą 12 zgłoszeń.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-067-113
