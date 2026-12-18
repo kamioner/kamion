@@ -8378,3 +8378,6 @@ Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\ar
  
 553 / ADR 0939. Rejestr OK, CheckOnly kod 1, brak cache prep5. Derived nadal wspólne.
 Dalej po odtworzeniu wejść: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-058-111 -CacheRoot ./artifacts/tile-podlaskie-058-111-s25/cache -CheckOnly
+
+553. Prywatny staging 12/12 SHA OK, derived odłączone
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-058-111
