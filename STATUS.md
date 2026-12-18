@@ -8394,3 +8394,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd artifact
 
 tile-podlaskie-072-121-s25 — Przecięcia W i N oraz kontrola obu kierunków S61
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-072-121-s25
+
+tile-podlaskie-072-121-s25 — Świat i eksport W-N 94 punkty
+Dalej: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-072-121
