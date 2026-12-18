@@ -1,0 +1,95 @@
+{
+ "schema": "truck-sim-pl/route-obstacles/1",
+ "adr": "0300",
+ "envelope": {
+  "half_width_m": 1.2,
+  "floor_m": 0.35,
+  "top_m": 3.8
+ },
+ "tiles": [
+  {
+   "tile": "podlaskie-095-161",
+   "built": true,
+   "routes": [
+    {
+     "route": "route_start",
+     "length_m": 2092.9,
+     "no_surface_samples": 2,
+     "colliders": [
+      {
+       "kind": "collider",
+       "label": "road_collision|collision_fence",
+       "s": [
+        2018.0,
+        2018.0
+       ],
+       "first_en": [
+        43.0,
+        950.1
+       ],
+       "dz": [
+        -2.74,
+        0.59
+       ],
+       "samples": 1
+      }
+     ],
+     "visual": [
+      {
+       "kind": "visual",
+       "label": "bridge|barrier_steel",
+       "s": [
+        2018.0,
+        2018.0
+       ],
+       "first_en": [
+        43.0,
+        950.1
+       ],
+       "dz": [
+        0.66,
+        1.69
+       ],
+       "samples": 1
+      },
+      {
+       "kind": "visual",
+       "label": "bridge|bridge_concrete",
+       "s": [
+        2018.0,
+        2018.0
+       ],
+       "first_en": [
+        43.0,
+        950.1
+       ],
+       "dz": [
+        -1.06,
+        0.59
+       ],
+       "samples": 1
+      },
+      {
+       "kind": "visual",
+       "label": "bridge|ramp_wall_blocks",
+       "s": [
+        2018.0,
+        2018.0
+       ],
+       "first_en": [
+        43.0,
+        950.1
+       ],
+       "dz": [
+        -2.74,
+        0.59
+       ],
+       "samples": 1
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "colliders_total": 1
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "OSM 261108 DK63, kadry WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "czerwone_n",
+      "pos_en": [
+        -144.926,
+        901.017
+      ],
+      "heading_deg": 155,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK63 czerwone-n"
+    },
+    {
+      "id": "czerwone",
+      "pos_en": [
+        -47.509,
+        719.832
+      ],
+      "heading_deg": 145,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK63 czerwone"
+    },
+    {
+      "id": "kolno",
+      "pos_en": [
+        357.888,
+        271.616
+      ],
+      "heading_deg": 120,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK63 kolno"
+    },
+    {
+      "id": "kolno_e",
+      "pos_en": [
+        1003.711,
+        -80.699
+      ],
+      "heading_deg": 108,
+      "eye_m": 1.6,
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "note": "DK63 kolno-e"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "truck-sim-pl/junction-checks/1",
+  "provenance": "authored_override (ADR 0820), graf OSM 261108 i przystanek 11278291770, EPSG:2180. Kadry size_m WORKING_VALUE.",
+  "junctions": [
+    {"id":"j1_s","center_2180":[710287.02,621998.14],"size_m":400,"note":"Przystanek, rozdział jezdni i dojazdy na szwie S."},
+    {"id":"j2_w","center_2180":[709464.91,622888.95],"size_m":360,"note":"Dojazdy do posesji i bramy przy skrzyżowaniu zachodnim."},
+    {"id":"j3_mop","center_2180":[710535.29,622709.94],"size_m":600,"note":"Osobne wjazdy i wyjazdy MOP. Sprawdzić ciągłość obu jezdni."},
+    {"id":"j4_local","center_2180":[710609.15,623026.98],"size_m":440,"note":"Droga poprzeczna i różnice poziomów przy S61."},
+    {"id":"j5_n","center_2180":[710833.86,623871],"size_m":260,"note":"Szew N, jezdnie i równoległe drogi lokalne."}
+  ]
+}

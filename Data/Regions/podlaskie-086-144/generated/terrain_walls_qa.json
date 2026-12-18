@@ -1,0 +1,77 @@
+{
+ "by_source": {
+  "skirt:j:verge_grass": 2,
+  "steep_grass:j:verge_grass": 1
+ },
+ "count": 3,
+ "cycle_retaining": {
+  "faces": 0,
+  "max_face_dz_m": 0.0
+ },
+ "max_m": 0.5,
+ "p99_m": 0.496,
+ "skirt_area": [
+  {
+   "e": -642.4,
+   "exposed_m2": 0.423,
+   "mat": "verge_grass",
+   "max_h": 0.228,
+   "n": -440.8,
+   "points": 1,
+   "run_m": 9.033,
+   "src": "j:n2705868434",
+   "visible": true
+  },
+  {
+   "e": -96.1,
+   "exposed_m2": 0.376,
+   "mat": "verge_grass",
+   "max_h": 0.319,
+   "n": 487.1,
+   "points": 1,
+   "run_m": 4.91,
+   "src": "j:n3127205840",
+   "visible": true
+  }
+ ],
+ "sliver_m2": 0.02,
+ "thin_steep_faces_skipped": 34,
+ "thresh_m": 0.15,
+ "verge_strips": {
+  "max_m": 1.189,
+  "skirt": 2,
+  "steep_grass": 50,
+  "worst": [
+   "skirt",
+   "c:w632250862:35291189-1585578545:L:vg",
+   -924.8,
+   1023.9
+  ]
+ },
+ "worst": [
+  {
+   "e": -30.6,
+   "h": 0.5,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": 623.1,
+   "src": "j:n3127205842:corner1"
+  },
+  {
+   "e": -96.1,
+   "h": 0.319,
+   "kind": "skirt",
+   "mat": "verge_grass",
+   "n": 487.1,
+   "src": "j:n3127205840:corner0"
+  },
+  {
+   "e": -642.4,
+   "h": 0.228,
+   "kind": "skirt",
+   "mat": "verge_grass",
+   "n": -440.8,
+   "src": "j:n2705868434:corner2"
+  }
+ ]
+}

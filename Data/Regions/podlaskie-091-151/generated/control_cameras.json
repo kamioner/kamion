@@ -1,0 +1,278 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0145",
+   "look_at": [
+    -936.085,
+    125.951,
+    174.589
+   ],
+   "note": "driver eye 2.5 m, control route s = 145 m of 1455 m (Michała Marii Świtalskiego)",
+   "pos": [
+    -963.562,
+    179.328,
+    176.207
+   ],
+   "route_s_m": 145.498,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0436",
+   "look_at": [
+    -817.677,
+    -123.582,
+    169.97
+   ],
+   "note": "driver eye 2.5 m, control route s = 436 m of 1455 m (Generała Ryszarda Kuklińskiego)",
+   "pos": [
+    -850.098,
+    -73.532,
+    173.304
+   ],
+   "route_s_m": 436.494,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0727",
+   "look_at": [
+    -719.958,
+    -396.496,
+    166.496
+   ],
+   "note": "driver eye 2.5 m, control route s = 727 m of 1455 m (Generała Ryszarda Kuklińskiego)",
+   "pos": [
+    -736.781,
+    -338.934,
+    165.731
+   ],
+   "route_s_m": 727.49,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1018",
+   "look_at": [
+    -665.81,
+    -682.188,
+    163.707
+   ],
+   "note": "driver eye 2.5 m, control route s = 1018 m of 1455 m (Generała Ryszarda Kuklińskiego)",
+   "pos": [
+    -678.065,
+    -623.378,
+    167.322
+   ],
+   "route_s_m": 1018.485,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1309",
+   "look_at": [
+    -763.128,
+    -944.737,
+    161.715
+   ],
+   "note": "driver eye 2.5 m, control route s = 1309 m of 1455 m (100-lecia Niepodległości)",
+   "pos": [
+    -740.711,
+    -888.985,
+    162.774
+   ],
+   "route_s_m": 1309.481,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_01_above",
+   "look_at": [
+    -683.632,
+    -784.811,
+    161.567
+   ],
+   "note": "roundabout from ~40 m: Rondo Bohaterów Powstania Sejneńskiego",
+   "pos": [
+    -613.632,
+    -704.811,
+    203.567
+   ],
+   "type": "persp"
+  },
+  {
+   "clearance": {
+    "unresolved": "tile"
+   },
+   "fov_deg": 55.0,
+   "id": "roundabout_02_above",
+   "look_at": [
+    -483.729,
+    993.083,
+    164.115
+   ],
+   "note": "roundabout from ~40 m: ring_c:w222386506:1985838997-3384720039",
+   "pos": [
+    -413.729,
+    1073.083,
+    206.115
+   ],
+   "type": "persp"
+  },
+  {
+   "clearance": {
+    "unresolved": "tile"
+   },
+   "fov_deg": 55.0,
+   "id": "roundabout_03_above",
+   "look_at": [
+    -463.516,
+    998.5,
+    163.366
+   ],
+   "note": "roundabout from ~40 m: ring_c:w222386506:2313563616-2313563619",
+   "pos": [
+    -393.516,
+    1078.5,
+    205.366
+   ],
+   "type": "persp"
+  },
+  {
+   "clearance": {
+    "unresolved": "tile"
+   },
+   "fov_deg": 55.0,
+   "id": "roundabout_04_above",
+   "look_at": [
+    -468.908,
+    1011.488,
+    163.226
+   ],
+   "note": "roundabout from ~40 m: ring_c:w222386506:2313563619-2313563622",
+   "pos": [
+    -398.908,
+    1091.488,
+    205.226
+   ],
+   "type": "persp"
+  },
+  {
+   "clearance": {
+    "unresolved": "tile"
+   },
+   "fov_deg": 55.0,
+   "id": "roundabout_05_above",
+   "look_at": [
+    -485.903,
+    1007.438,
+    163.944
+   ],
+   "note": "roundabout from ~40 m: ring_c:w222386506:2313563622-3384720046",
+   "pos": [
+    -415.903,
+    1087.438,
+    205.944
+   ],
+   "type": "persp"
+  },
+  {
+   "clearance": {
+    "unresolved": "tile"
+   },
+   "fov_deg": 55.0,
+   "id": "roundabout_06_above",
+   "look_at": [
+    -471.164,
+    991.077,
+    163.947
+   ],
+   "note": "roundabout from ~40 m: ring_c:w222386506:3384720039-2313563616",
+   "pos": [
+    -401.164,
+    1071.077,
+    205.947
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 313.281,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    311.694,
+    176.639
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -1007.743,
+    277.347,
+    176.466
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    -431.165,
+    153.422
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    986.241,
+    -435.435,
+    153.744
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -795.178,
+    -1023.0,
+    164.311
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    -780.886,
+    -988.79,
+    163.574
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    731.901,
+    1023.0,
+    157.307
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    695.729,
+    1012.368,
+    157.673
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-091-151",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

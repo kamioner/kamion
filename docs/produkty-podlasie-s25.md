@@ -31,3 +31,15 @@ Otwórz manifest.json przez junction kafla w magazynie na C. W 15 paczkach z rap
 W rundzie produkty10 sprawdzono 259 junctionów. Plik junctions.csv w katalogu raportu podaje cel każdego linku w chwili kontroli. Wartość ok oznacza zgodność ścieżki i dostępność katalogu na F. Przed importem ponownie sprawdź cel linku oraz sumy plików z manifestu wybranej rewizji, również gdy ok ma wartość True.
 
 Przy odbiorze na SSD zaplanuj miejsce także na odtworzenie cache Unity. W rundzie produkty11 samo game/Library projektu odbiorowego codex-odbior-g45-g47-s25 zajmowało 2 674 328 860 B plików. To pomiar jednego projektu. Po usunięciu cache ponowny import rozpocznij od sprawdzenia manifestu dostawy przez artifacts/produkty-podlasie/<kafel> i wyboru właściwej rewizji na F.
+
+## Runda produkty12 z 17 grudnia
+
+Wybierz kafel z removed.csv w artifacts/codex-podlasie-produkty12-s25. Otwórz manifest.json przez junction artifacts/produkty-podlasie/<kafel> i porównaj commit z kolumną sha. Po sprawdzeniu sum plików odtwórz w izolowanej kopii projektu Data/raw/derived/<kafel> i Data/Regions/<kafel>/generated z tych samych ścieżek paczki. Skorzystaj z evidence/<kafel>_route.bytes. Katalogi gugik i osm zawierają wejścia stagingu. Nie kopiuj ich do wspólnego Data/raw. Dla 088-058 kopia trasy pochodzi z zasobów Nav. Przed aktywacją wykonaj kontrole z punktów 4 i 5.
+
+Pomiń 092-135 (tylko raport autora) i 107-070 (teren bez świata i trasy). Dla 107-070 przed wznowieniem przeczytaj ADR 0673 i zweryfikuj ograniczenie nacisku osi na DK66.
+
+## Runda produkty14
+
+Sprawdź commit z removed.csv i sumy z manifest.json przez junction kafla. Do odbioru wybierz 29 paczek z glb 130. Pozostałe 10 pomiń przy imporcie, w tym 097-142 bez dopuszczalnej trasy. Odtwórz w izolowanym projekcie Data/raw/derived/<kafel> i Data/Regions/<kafel>/generated. Dla 064-104 i 089-147 oba katalogi leżą pod stage/Data. Na 089-147 wybierz world_manifest.json z generated. Dla 064-104 przed odbiorem rozstrzygnij limit osi DK63 z ADR 0710.
+
+Trasy są w evidence. Na 094-138 użyj route.bytes, na 089-138 final_route.bytes po korekcie (obie kopie mają ten sam SHA-256), na pozostałych wybierz <kafel>_route.bytes. Na 086-144 sprawdź zgłoszenia edge_closures_check z raportu autora. Przed aktywacją wykonaj punkty 4 i 5.

@@ -1,0 +1,11 @@
+{
+  "schema":"truck-sim-pl/place-cameras/1",
+  "provenance":"authored_override ADR 0846. Graf EPSG:2180, ustawienia WORKING_VALUE.",
+  "cameras":[
+    {"id":"kupiski-dw645","pos_en":[1024,174.96],"heading_deg":298,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"Od wschodniego szwu DW645."},
+    {"id":"kupiski-east","pos_en":[-277.531,318.08],"heading_deg":240,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"Wjazd na wschodnie rondo."},
+    {"id":"kupiski-merge","pos_en":[-430.066,550.716],"heading_deg":48,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"Koniec łącznicy ku północy."},
+    {"id":"kupiski-north","pos_en":[4.594,1024],"heading_deg":229,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"S61 od pola 459."},
+    {"id":"kupiski-local","pos_en":[-195.019,168.009],"heading_deg":125,"eye_m":2.5,"fov_deg":60,"pitch_deg":0,"note":"Dojazdy do posesji."}
+  ]
+}
