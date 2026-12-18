@@ -8390,3 +8390,6 @@ Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cm
 
 tile-podlaskie-073-079-s25 — Świat i eksport 1718 m, 6 relacji OSM
 Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-073-079 --out artifacts/tile-podlaskie-073-079-s25/route_obstacles.json
+
+tile-podlaskie-073-079-s25 — DW690 E do DK63 N bez kolizji, ostatnia próbka już na karcie 542
+Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-073-079 --context --refresh-restrictions (slot heavy)
