@@ -8362,3 +8362,4 @@ Następny krok lidera — kontrola listy: Get-Content 'C:\Users\matma\Documents\
 tile-podlaskie-093-158-s25 Karta 521 potwierdzona, CheckOnly exit 1. Dalej Get-ChildItem Data/Plans/podlasie-s25
 tile-podlaskie-093-158-s25 DetachDerived exit 1, brak cache prep5. Dalej cmd /c wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
 tile-podlaskie-093-158-s25 77 testów OK. Dalej cmd /c wgpy.cmd artifacts/tile-podlaskie-093-158-s25/osm.py
+tile-podlaskie-093-158-s25 ADR 0907, szwy OSM. Dalej Get-Content artifacts/tile-podlaskie-093-158-s25/osm.log
