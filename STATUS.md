@@ -8421,3 +8421,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4106 · HoneySample, trzy masy w gramach, walidacja historii po CargoFit. Baza 16b6ca76 bez modelu i testów.
 Następny krok · Get-Content game/Assets/_Project/Gameplay/HoneySample.cs
+
+B-4106 · 8 przypadków Game.Tests.B4106Tests, w tym konflikt historyczny i granice long.
+Następny krok · dotnet new console -o artifacts/codex-g65-b4106-s25/proba --no-restore
