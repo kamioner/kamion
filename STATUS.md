@@ -8560,3 +8560,5 @@ B-5815 · Model oferty z rozbiciem na postoje, kontrolą CargoFit i zakresu long
 Dalej · Get-Content game/Assets/_Project/Gameplay/SeedlingFreight.cs
 B-5815 · Przygotowano 11 przypadków NUnit EditMode. Unity UNVERIFIED.
 Dalej · dotnet new console --no-restore -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g82-b5815-s25/proba
+B-5815 · SDK 11/11, 48 asercji, GIS 77/77. Raport artifacts/codex-g82-b5815-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej po zbiorczym EditMode · Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5815Tests'
