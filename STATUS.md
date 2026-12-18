@@ -8530,3 +8530,7 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-5212 | GIS 77/77. Raport i próba w artifacts/codex-g76-b5212-s25. Unity UNVERIFIED do zbiorczego XML.
 Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+## B-5604 — codex-g80-b5604-s25
+Model doboru skrzyni, bramka CargoFit, walidacja i obrót w poziomie. Przed zmianą brak modelu i testów.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/StandRailCrate.cs artifacts/codex-g80-b5604-s25/proba
