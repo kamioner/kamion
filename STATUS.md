@@ -8355,3 +8355,4 @@ tile-podlaskie-091-153-s25 — prywatne 15/15 SHA, DetachDerived kod 0 na ście�
 tile-podlaskie-091-153-s25 — build_region 0, graf 151/147, NMT 2025 bez luk. Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-091-153-s25\szwy.py
 tile-podlaskie-091-153-s25 — 4 przebiegi osi, 8 kamer, check-route 0 (9 węzłów). Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-091-153-s25
 tile-podlaskie-091-153-s25 — build_world i export 0, GIS i rzuty 0. Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-091-153-s25\audit.py
+tile-podlaskie-091-153-s25 — GIS częściowy, oczekuje 511 i Win64. Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-091-153-s25\WYNIKI.md'
