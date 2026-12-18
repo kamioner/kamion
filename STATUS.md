@@ -8570,3 +8570,6 @@ Następnie  C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd too
 
 ## tile-podlaskie-059-113-r2-s25 — Świat i eksport OK 2205 m
 Następnie  C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-059-113 --out artifacts/tile-podlaskie-059-113-r2-s25/route_obstacles.json
+
+## tile-podlaskie-059-113-r2-s25 — GIS, 64+64 GLB, 75 passed 2 skipped, 2 braki nawierzchni
+Następnie  Get-Content artifacts/tile-podlaskie-059-113-r2-s25/route_obstacles.json
