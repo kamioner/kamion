@@ -8530,3 +8530,7 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-5212 | GIS 77/77. Raport i próba w artifacts/codex-g76-b5212-s25. Unity UNVERIFIED do zbiorczego XML.
 Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+## B-5510
+Model GlassArtFace i bramka CargoFit gotowe. Baza 955a93a bez modelu i testów.
+Następnie testy NUnit i próba: `dotnet new console -o artifacts/codex-g79-b5510-s25/proba --no-restore`
