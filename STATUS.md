@@ -8514,3 +8514,7 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-09
 ## tile-podlaskie-094-067-s25
 Świat i eksport 1055 punktów, Nav przeniesiony do prywatnego derived
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-094-067
+
+## tile-podlaskie-094-067-s25
+QA GIS S i E bez FAIL, próbka 0 na S do kontroli, pytest 75 OK i 2 skip
+Dalej: Get-Content artifacts/tile-podlaskie-094-067-s25/obs.json
