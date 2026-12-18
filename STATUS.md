@@ -8483,3 +8483,5 @@ tile-podlaskie-103-079-s25 — build_region offline 245 węzłów 265 krawędzi 
 tile-podlaskie-103-079-s25 — DW689 W–S, kamery i trzy punkty QA. Dalej w prywatnym stage: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-103-079 --check-route
 
 tile-podlaskie-103-079-s25 — check-route W–S i S–W po 9 węzłów. Dalej w prywatnym stage: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-103-079 --context --refresh-restrictions
+
+tile-podlaskie-103-079-s25 — Świat prywatny i eksport 179 punktów. Dalej w prywatnym stage: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-103-079 --out C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-103-079-s25/route_obstacles.json
