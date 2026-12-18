@@ -8457,3 +8457,7 @@ Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 ### codex-g71-b4715-s25 · B-4715
 Model KayakNextDay z bramką palet, minimum salda i kontrolą zakresu stanu po dowozie.
 Następnie: Get-Content game/Assets/_Project/Gameplay/KayakNextDay.cs (próby graniczne NUnit).
+
+### codex-g71-b4715-s25 · testy
+6 przypadków Game.Tests.EditMode.B4715Tests. D107, bez Unity.
+Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g71-b4715-s25\proba
