@@ -8537,3 +8537,6 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 
 B-6004 | Model pakietów, dwa niezależne braki w Int64, blokada CargoFit. BACKLOG-S79 poza gałęzią.
 Dalej: git diff --check -- game/Assets/_Project/Tests/EditMode/B6004Tests.cs
+
+B-6004 | Game.Tests.EditMode.B6004Tests, 16 przypadków NUnit do odbioru.
+Dalej: dotnet run --project artifacts/codex-g84-b6004-s25/proba -c Release
