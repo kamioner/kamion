@@ -8540,3 +8540,6 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6210 | Model GelatoReserve, kontrola CargoFit i progu w O(n). Baza e578c46a.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/GelatoReserve.cs (testy granic NUnit).
+
+B-6210 | 10 przypadków NUnit EditMode, Unity UNVERIFIED wg D107.
+Następny krok: New-Item -ItemType Directory -Force artifacts/codex-g86-b6210-s25/proba
