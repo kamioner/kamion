@@ -8380,3 +8380,6 @@ Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' t
 
 0943 podlaskie-102-151 — Ingest 1 po OSM, zaakceptowany indeks offline wymaga build_region
 Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-102-151 --offline-index
+
+0943 podlaskie-102-151 — build_region offline 57,68 s, pin NMT 2024
+Dalej — Get-Content Data/Regions/podlaskie-102-151/roads.graph.json -First 20
