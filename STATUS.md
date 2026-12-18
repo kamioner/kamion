@@ -8453,3 +8453,6 @@ Dalej — C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools
 
 tile-podlaskie-113-087-s25 — QA DW685 blokada W-S, kadr skrzyżowania, 75 zaliczonych 2 pominięte
 Dalej — C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-113-087 --out artifacts/tile-podlaskie-113-087-s25/junctions
+
+tile-podlaskie-113-087-s25 — 6 porównań z orto, SHA i raport GIS. Odbiór zablokowany
+Dalej — Get-Content C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-113-087-s25/WYNIKI.md
