@@ -8540,3 +8540,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/LaneEmptyNest.cs
 
 B-5713 — 16 przypadków NUnit i kopie do próby SDK.
 Dalej: dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g81-b5713-s25/proba/proba.csproj
+
+B-5713 — .NET 16/16, 43 asercje, GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107.
+Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g81-b5713-s25/WYNIKI.md
