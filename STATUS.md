@@ -8564,3 +8564,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6501 | 34fe6afc bez modelu i testów. BACKLOG-S84 nieobecny. Dodano CinemaScreen z CargoFit, walidacją i iloczynami Int64.
 Następnie przygotować testy i kopie offline: `New-Item -ItemType Directory -Force artifacts/codex-g89-b6501-s25/proba`
+B-6501 | Dodano 8 przypadków NUnit i kopie do próby .NET SDK.
+Następnie po dodaniu licznika asercji: `dotnet run --project artifacts/codex-g89-b6501-s25/proba`
