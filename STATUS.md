@@ -8485,3 +8485,6 @@ tile-podlaskie-090-150-s25 — 2/2 osi N zgodne z kartą 86, obie trasy geometry
 
 tile-podlaskie-116-079-s25 — wznowienie na 0401c76125, potwierdzony ADR 0488, brak 11 wejść GUGiK w raw, cache prep3 niedostępny. Odtwarzam z URL manifestów.
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-116-079 -CacheRoot artifacts/tile-podlaskie-116-079-s25/cache -DetachDerived
+
+tile-podlaskie-116-079-s25 — Staging prywatny 12/12 SHA
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\artifacts\..\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-116-079 --offline-index
