@@ -8534,3 +8534,7 @@ Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -Buil
 ## B-5612 model
 Rozliczenie atomowe per dokument, 4 decyzje. SDK 10.0.404, 0 błędów i ostrzeżeń.
 Następnie: dotnet run --project artifacts/codex-g80-b5612-s25/proba
+
+## B-5612 testy
+8 przypadków NUnit, kompilacja kopii z NUnit 3.14.0 bez błędów.
+Następnie: dotnet run --project artifacts/codex-g80-b5612-s25/proba
