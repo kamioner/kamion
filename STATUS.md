@@ -8435,3 +8435,7 @@ Następnie: Get-Content Data/SourceManifests/wave-offline-*-podlaskie-091-150.js
 ### 568 — staging
 15/15 SHA zgodnych po odtworzeniu z manifestów. CheckOnly 0, DetachDerived 0 z katalogu Git. Brak derived i generated, lokalne gugik/osm.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-091-150 --offline-index
+
+### 568 — build_region
+Offline 82,01 s, 78 węzłów, 81 krawędzi i 132 budynki.
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-091-150-s25
