@@ -1,0 +1,78 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0538, OSM podlaskie-261108, kadry WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "s61_s_in",
+      "pos_en": [
+        -363.505,
+        -999.525
+      ],
+      "heading_deg": 348.23,
+      "eye_m": 2.5,
+      "fov_deg": 55,
+      "pitch_deg": -3,
+      "note": "S61 s_in, OSM 253844038"
+    },
+    {
+      "id": "s61_s_out",
+      "pos_en": [
+        -386.056,
+        -989.679
+      ],
+      "heading_deg": 168.7,
+      "eye_m": 2.5,
+      "fov_deg": 55,
+      "pitch_deg": -3,
+      "note": "S61 s_out, OSM 253844047"
+    },
+    {
+      "id": "s61_n_out",
+      "pos_en": [
+        -550.16,
+        990.766
+      ],
+      "heading_deg": 18.11,
+      "eye_m": 2.5,
+      "fov_deg": 55,
+      "pitch_deg": -3,
+      "note": "S61 n_out, OSM 375764601"
+    },
+    {
+      "id": "s61_n_in",
+      "pos_en": [
+        -568.02,
+        1000.172
+      ],
+      "heading_deg": 197.62,
+      "eye_m": 2.5,
+      "fov_deg": 55,
+      "pitch_deg": -3,
+      "note": "S61 n_in, OSM 253844019"
+    },
+    {
+      "id": "s61_bridge1",
+      "pos_en": [
+        -586.281,
+        57.787
+      ],
+      "heading_deg": 348.91,
+      "eye_m": 2.5,
+      "fov_deg": 55,
+      "pitch_deg": -3,
+      "note": "S61 bridge1, OSM 253844038"
+    },
+    {
+      "id": "s61_bridge2",
+      "pos_en": [
+        -597.542,
+        809.486
+      ],
+      "heading_deg": 12.38,
+      "eye_m": 2.5,
+      "fov_deg": 55,
+      "pitch_deg": -3,
+      "note": "S61 bridge2, OSM 375764601"
+    }
+  ]
+}

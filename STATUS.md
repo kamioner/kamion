@@ -8468,3 +8468,6 @@ Dalej — cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cm
 
 0538 · build_region offline 89,85 s, produkty binarne w prywatnym stagingu
 Dalej — Set-Location C:\kamion-wt\tile-podlaskie-070-120-s25/artifacts/tile-podlaskie-070-120-s25/private; cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-070-120 --check-route
+
+0538 · S61 oba kierunki 7 i 8 węzłów, 6 kamer, 4 punkty kontroli
+Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-070-120-s25
