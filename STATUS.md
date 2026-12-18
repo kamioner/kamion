@@ -8530,3 +8530,4 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-134 -CacheRoot 'C:\
 0691 • region offline OK 37 węzłów 41 krawędzi 117 budynków. Dalej: Get-Content Data/Regions/podlaskie-094-134/roads.graph.json -Head 22
 0691 • Przecięcia DK8 i punkty QA z grafu. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-094-134-s25
 0691 • Oba kierunki DK8 check-route OK. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-094-134 --context --refresh-restrictions
+0691 • Świat i eksport OK 1066 punktów, 6 uwag poza trasą. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-094-134-s25
