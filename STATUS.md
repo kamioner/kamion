@@ -8433,3 +8433,4 @@ tile-podlaskie-064-098-s25 • 15/15 SHA, prywatny staging artifacts/0468. Dalej
 tile-podlaskie-064-098-s25 • GIS 471 krawędzi, 1479 budynków, Z 119.58. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-064-098-s25
 tile-podlaskie-064-098-s25 • DW677 oba kierunki, świat i eksport 1126 punktów. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/qa_report.py --region podlaskie-064-098 (w artifacts/0468)
 tile-podlaskie-064-098-s25 • Trasa N-E między kartami z grafami, kolizja N-S na rondzie udokumentowana. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-064-098-s25
+tile-podlaskie-064-098-s25 • Przebudowa N-E 64+64 GLB, zero kolizji, pięć uwag do pasów. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/qa/seams.py --tiles podlaskie-064-098,podlaskie-064-099,podlaskie-065-098 (w artifacts/0468)

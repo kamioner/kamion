@@ -113,14 +113,15 @@
   ],
   "streaming_building_policy": {
     "check_source_and_compressed_footprint": true,
-    "excluded_buildings": 4534,
+    "excluded_buildings": 4617,
     "inputs_sha256": {
+      "Data/Regions/podlaskie-064-098/route_start.json": "74e20fa62c93ca8826810ef1feef40801ac89c358884f1086ca9f2df65b2aacb",
       "Data/Regions/podlaskie-064-099/route_start.json": "61af48a7648e944ec553a024a6dafbc93d46cc18c012f4432528f86505126818",
       "Data/Regions/podlaskie-065-098/route_start.json": "e0ca6a55e31e45f73597ae362c8875679948528f3af6b96f45d82cfef81f4526",
       "tools/worldgen/regions.py": "cd81efd23e8aaa1ca86c9d04c9e1b651280e8afc327b4959e99b287d10861d38"
     },
     "reserve_all_registered_tiles": true,
-    "retained_buildings": 381,
+    "retained_buildings": 298,
     "route_clearance_m": 400.0,
     "schema": "far-field-building-ownership/1",
     "source_buildings": 4915,
