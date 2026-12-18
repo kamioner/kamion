@@ -8521,3 +8521,6 @@ Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlas
 
 0799 • Prywatna kopia GUGiK wg indeksów prep5 i lokalny PBF. CheckOnly i DetachDerived 0, 13 SHA zgodnych.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-096-069 --offline-index
+
+0799 • build_region offline 0 w 53,93 s, wygenerowano graf i teren.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-096-069 --check-route
