@@ -8424,3 +8424,6 @@ Następny krok · git diff --no-index -- /dev/null game/Assets/_Project/Tests/Ed
 
 B-4110 · Dodano Game.Tests.B4110Tests, 19 przypadków EditMode.
 Następny krok · dotnet run --project artifacts/codex-g65-b4110-s25/proba
+
+B-4110 · .NET 57/57 asercji, GIS 77/77. Unity UNVERIFIED do odbioru D107, Game.Tests.B4110Tests 19 przypadków.
+Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g65-b4110-s25\WYNIKI.md' -Encoding utf8
