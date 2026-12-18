@@ -8453,3 +8453,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-10
 
 podlaskie-103-153 • świat i eksport, KRTG prywatnie w derived, 1 próbka bez nawierzchni
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-103-153,podlaskie-103-152 --json artifacts/tile-podlaskie-103-153-s25/s.json --md artifacts/tile-podlaskie-103-153-s25/s.md
+
+podlaskie-103-153 • QA GIS S i E bez FAIL, W N oraz Win64 oczekują
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-103-153,podlaskie-102-153 --json artifacts/tile-podlaskie-103-153-s25/W.json --md artifacts/tile-podlaskie-103-153-s25/W.md
