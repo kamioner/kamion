@@ -8421,3 +8421,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4311 | Model odbioru z CargoFit, walidacją i terminem bramy. BACKLOG-S62 brak na gałęzi.
 Następnie: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g67-b4311-s25/proba --no-restore
+
+B-4311 | NUnit Game.Tests.EditMode.B4311Tests, 5 przypadków. Projekt próby utworzony.
+Następnie po skopiowaniu źródeł: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g67-b4311-s25/proba
