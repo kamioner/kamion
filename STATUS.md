@@ -8527,3 +8527,5 @@ tile-podlaskie-086-079-s25 • DK66 oba kierunki grafu. Dalej — & 'C:\Users\ma
 tile-podlaskie-086-079-s25 • świat i eksport 1110 punktów. Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-086-079 --out artifacts/tile-podlaskie-086-079-s25/obstacles.json
 
 tile-podlaskie-086-079-s25 • QA GIS E i N, 0 kolizji. Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+tile-podlaskie-086-079-s25 • 75 passed i 2 skipped, orto sprawdzone. Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q -rs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
