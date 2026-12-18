@@ -8437,3 +8437,4 @@ ADR 0823 — wznowienie po scaleniu 7863056014, karta 437 potwierdzona. Dalej: p
 ADR 0823 — WFS 6/6, prywatny cache z manifestów 10/10 SHA, staging 0, odłączono derived. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-067-114 --offline-index
 ADR 0823 — region offline 22 węzły, 16 krawędzi, 0 budynków. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-114-s25
 ADR 0823 — check-route S61 S-E kod 0. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-067-114-s25
+ADR 0823 — świat 864,6 s i eksport 679 punktów. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-067-114
