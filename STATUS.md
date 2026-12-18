@@ -8434,3 +8434,7 @@ Dalej — dotnet --version
 ## codex-g65-b4104-s25 · B-4104
 Offline PASS 38/38, 7 przypadków, 0 błędów i ostrzeżeń, GUID unikalne.
 Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -p no:cacheprovider -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## codex-g65-b4104-s25 · B-4104
+GIS 77/77. Raport i logi w artifacts/codex-g65-b4104-s25. Unity UNVERIFIED do odbioru fali.
+Dalej — Select-String -Path artifacts/tests/*.xml -Pattern "Game.Tests.B4104Tests\."
