@@ -8437,3 +8437,5 @@ Następny krok lidera · Get-Content C:/Users/matma/Documents/Claude/kamion/arti
 
 ADR 0945 · ponowny CheckOnly exit 1, brak cache prep5, 11 braków w raw, derived nadal współdzielony. Rejestr 559 obecny.
 Następny krok · Get-Content Data/SourceManifests/wave-offline-nmt-podlaskie-102-153.json
+0945 · WFS 8/8, prywatny cache z manifestów 12/12 SHA. CheckOnly i DetachDerived exit 0 w fizycznym katalogu tej gałęzi. Lokalny derived, brak generated.
+Następny krok · & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-102-153 --offline-index
