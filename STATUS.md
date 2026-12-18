@@ -8519,3 +8519,6 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 ### codex-g78-b5403-s25 · B-5403
 Model palet z walidacją i przydziałem stosowym. Baza 3108ea6 bez modelu i testów.
 Następnie: Get-Content game/Assets/_Project/Gameplay/PipeCradleSlots.cs
+
+B-5403 · 6 przypadków NUnit Game.Tests.B5403Tests gotowych do odbioru D107.
+Następnie: dotnet new console -o artifacts/codex-g78-b5403-s25/proba --no-restore
