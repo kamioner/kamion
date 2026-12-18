@@ -8382,3 +8382,6 @@ Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -
 tile-podlaskie-057-111-s25 • 77 passed in 79.75s, exit 0. Dalej — Get-Content artifacts/tile-podlaskie-057-111-s25/inputs.csv
 tile-podlaskie-057-111-s25 • ADR 0940 proponowany, odbiór oczekuje. Raport artifacts/tile-podlaskie-057-111-s25/WYNIKI.md.
 Po przywróceniu prep5 — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-057-111 -CacheRoot 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-podlasie-prep5-s25\artifacts\codex-podlasie-prep5-s25\cache' -CheckOnly
+
+tile-podlaskie-072-121-s25 — Karta 530 obecna, pierwotna ścieżka prep5 niedostępna
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-072-121 -CacheRoot C:\Users\matma\Documents\Claude\kamion/artifacts/codex-podlasie-prep5-s25/cache -CheckOnly
