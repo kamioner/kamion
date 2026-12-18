@@ -8421,3 +8421,5 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4302 Model gotowy, zakresy [od, do), walidacja przed podziałem. BACKLOG-S62 brak.
 Dalej: Get-Content game/Assets/_Project/Gameplay/StageFreightStack.cs
+B-4302 Dodano 6 przypadków NUnit EditMode.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/StageFreightStack.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g67-b4302-s25/proba
