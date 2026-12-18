@@ -8450,3 +8450,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/KayakDiversion.cs
 
 B-4711 | 6 przypadków NUnit EditMode, bez uruchamiania Unity.
 Następny krok: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g71-b4711-s25/proba
+
+B-4711 | Offline 29/29, budżety 77/77. Unity UNVERIFIED do XML fali (6 przypadków).
+Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g71-b4711-s25/WYNIKI.md
