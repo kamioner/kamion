@@ -8430,3 +8430,6 @@ Dalej po wyborze końców: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Own
 
 0875 • Kontrole EN NE EL LE zaliczone. Trasa QA N–E, maxaxleload 8 t wg OSM.
 Dalej w slocie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-084-058 --context --refresh-restrictions
+
+0875 • build_world 0, export 0, 1240,37 m i 621 punktów, slot zwolniony. KRTG poza Git.
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-084-058 --out 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-084-058-s25/obstacles.json'
