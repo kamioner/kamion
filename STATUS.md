@@ -8556,3 +8556,5 @@ NUnit Game.Tests.EditMode.B5807Tests: 9 przypadków przygotowanych do odbioru.
 Następnie: dotnet run --project artifacts/codex-g82-b5807-s25/proba
 Offline PASS 3284 rzędy, 49282 asercje, kompilacja bez błędów i ostrzeżeń.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+GIS 77/77. WYNIKI.md, logi i proba skopiowane i sprawdzone SHA-256. Unity UNVERIFIED.
+Lider po integracji w odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
