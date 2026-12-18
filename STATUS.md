@@ -8397,3 +8397,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-07
 
 tile-podlaskie-072-121-s25 — Świat i eksport W-N 94 punkty
 Dalej: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-072-121
+
+tile-podlaskie-072-121-s25 — GIS i testy 75 PASS 2 SKIP, bez kolizji W-N
+Dalej: git diff --stat 6d2ae4ff5e
