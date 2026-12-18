@@ -8517,3 +8517,5 @@ B-5107 · .NET 12/12, 0 błędów i ostrzeżeń, budżety 77/77, oba GUID unikal
 Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 tile-podlaskie-086-079-s25 • 382/0768, CheckOnly 1, brak prep5. Derived junction, bez zapisu. Dalej — Get-FileHash Data/raw/osm/*261108*pbf
+
+tile-podlaskie-086-079-s25 • 15 źródeł SHA OK, prywatny staging. Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-086-079 --offline-index
