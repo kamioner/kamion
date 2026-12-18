@@ -8522,3 +8522,6 @@ Dalej: git diff --check -- game/Assets/_Project/Tests/EditMode/B5408Tests.cs
 
 Dodana pełna kolejność wyjęć i 7 przypadków NUnit B5408Tests.
 Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g78-b5408-s25/proba
+
+Offline 63/63 asercji, GIS 77/77. Unity UNVERIFIED do XML fali. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g78-b5408-s25/WYNIKI.md.
+Dalej (lider, odbiór fali po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
