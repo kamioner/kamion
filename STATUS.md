@@ -8501,3 +8501,5 @@ Rejestr 514 obecny. CheckOnly exit 1, brak cache prep5. Bez odpinania derived. D
 0900: SHA PBF zgodny. Testy budżetowe 77/77, 121,44 s. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-091-154-s25/south.py'
 
 0900: prywatny cache 15 SHA zgodnych, CheckOnly 0, DetachDerived 1 (ścieżka rejestru). Dalej: git worktree list --porcelain
+
+0900: staging 0 przez C:/kamion-wt/tile-podlaskie-091-154-s25, derived lokalny, generated nie istnieje. Ingest 1 (accepted offline index). Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/build_region.py --region podlaskie-091-154 --offline-index
