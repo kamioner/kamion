@@ -8522,3 +8522,6 @@ Następnie: git diff --check -- game/Assets/_Project/Tests/EditMode/B5412Tests.c
 
 B-5412: przygotowano 6 przypadków NUnit EditMode. Unity UNVERIFIED (D107).
 Następnie: dotnet run --project artifacts/codex-g78-b5412-s25/proba
+
+B-5412: .NET 6/6, 41 asercji, GIS 77/77. Raport artifacts/codex-g78-b5412-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider przy odbiorze D107 po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
