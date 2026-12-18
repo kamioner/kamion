@@ -8378,3 +8378,5 @@ Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\ar
 
 572 / ADR 0958 — wpis coverage potwierdzony, prep5 CheckOnly exit 1, brak cache. derived nadal wspólny, bez zapisu.
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-118-077 -CacheRoot artifacts/tile-podlaskie-118-077-s25/cache -CheckOnly
+572 — WFS 4+4, prywatny cache z URL manifestów i lokalnego OSM. SHA 12/12, CheckOnly i DetachDerived exit 0 na E:, brak generated.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-118-077 --offline-index
