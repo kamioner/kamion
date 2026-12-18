@@ -8501,3 +8501,5 @@ Fala 74 · 15 zleceń w kolejce, raport i manifest w artifacts/codex-game-triage
 ### B-5011 codex-g74-b5011-s25
 Przeczytano zasady, D102–107, S69 i CargoFit. Na cd032300 brak modelu i testów B-5011.
 Następny krok po napisaniu modelu i testów: `git diff --cached --check`.
+Model oblicza pełny bilans i pamięta pierwsze naruszenie. CargoFit poprzedza walidację.
+Następny krok: `Get-Content game/Assets/_Project/Gameplay/RinkBuffer.cs` i przygotowanie B5011Tests.
