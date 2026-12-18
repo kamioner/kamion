@@ -8497,3 +8497,5 @@ tile-podlaskie-093-136-s25 — Budżety 75 passed, 2 skipped
 Dalej: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-093-136
 tile-podlaskie-093-136-s25 — Szew W 5 dróg bez FAIL, 0 przeszkód, 2 próbki do lokalizacji
 Dalej: Get-Content artifacts/tile-podlaskie-093-136-s25/route_obstacles.json
+tile-podlaskie-093-136-s25 — ADR 0480, weryfikacja obu kierunków, przystanków i ograniczeń
+Dalej: Get-Content artifacts/tile-podlaskie-093-136-s25/verify.log
