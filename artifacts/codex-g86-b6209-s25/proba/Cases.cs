@@ -10,7 +10,7 @@ namespace Game.Tests.EditMode
     {
         const CargoFit.Feature Both = CargoFit.Feature.Pallets | CargoFit.Feature.Refrigeration;
 
-        
+
         public void ClipsPerBatchAcrossMidnightAndRepeatsWithoutMutation()
         {
             var loads = new[] { new Batch("a", 1438, 1446, -180, 5),
@@ -42,7 +42,7 @@ namespace Game.Tests.EditMode
             Probe.Equal(inspect, result.RequiresInspection);
         }
 
-        
+
         public void GapsAtBothEndsAndInsidePreserveLowerBound()
         {
             var loads = new[] { new Batch("A", 10, 20, -180, 3), new Batch("B", 10, 20, -180, 2),
@@ -55,7 +55,7 @@ namespace Game.Tests.EditMode
             Check(Evaluate(Both, loads, Array.Empty<Reading>()).Results[0], "A", 0, 10, false);
         }
 
-        
+
         public void FullAxisDoesNotWrap()
         {
             var loads = new[] { new Batch("A", 0, long.MaxValue, -1, long.MaxValue) };
@@ -63,7 +63,7 @@ namespace Game.Tests.EditMode
             Check(Evaluate(Both, loads, samples).Results[0], "A", long.MaxValue, 0, false);
         }
 
-        
+
         public void CargoFitPrecedesValidation()
         {
             Blocked(null, CargoFit.Verdict.Unknown);
@@ -81,7 +81,7 @@ namespace Game.Tests.EditMode
             Probe.Equal(0, report.Results.Count);
         }
 
-        
+
         public void RejectsInvalidBatchesAtomically()
         {
             var samples = Array.Empty<Reading>();
@@ -94,7 +94,7 @@ namespace Game.Tests.EditMode
                 Invalid(new[] { new Batch("A", 0, 1, 0, 0), bad }, samples);
         }
 
-        
+
         public void RejectsInvalidOrOverlappingReadingsEvenOutsideTrip()
         {
             var loads = new[] { new Batch("A", 0, 2, 0, 0) };
@@ -114,4 +114,3 @@ namespace Game.Tests.EditMode
         }
     }
 }
-
