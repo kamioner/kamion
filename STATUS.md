@@ -8442,3 +8442,7 @@ Następnie po dodaniu modelu: Copy-Item game/Assets/_Project/Gameplay/CargoFit.c
 ## B-4607 · model
 Dodano WindowRackGate, 2 osie obrysu, remisy i pierwsze przeszkody. Log w artifacts/codex-g70-b4607-s25/build.log.
 Następnie: dotnet run --project artifacts/codex-g70-b4607-s25/proba
+
+## B-4607 · NUnit
+6 przypadków Game.Tests.EditMode.B4607Tests. Kompilacja kopii w artifacts/codex-g70-b4607-s25/proba.
+Następnie: dotnet run --project artifacts/codex-g70-b4607-s25/proba
