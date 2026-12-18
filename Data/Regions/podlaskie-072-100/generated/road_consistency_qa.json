@@ -1,0 +1,92 @@
+{
+ "by_kind": {
+  "lane_blind_end": 3
+ },
+ "cases": [
+  {
+   "chain": "c:w407479696:1129042953-10991789704",
+   "dist_from_stop_m": 16.3,
+   "e": -1024.27,
+   "junction": "j:n10991789704",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.1893425,
+   "lon": 22.288513,
+   "n": 390.47,
+   "on_route": false,
+   "osm_ways": [
+    407479696
+   ],
+   "to_chain": "c:w407479696:10991789704-1128964795",
+   "turn_lanes": null,
+   "what": "none"
+  },
+  {
+   "chain": "c:w1454091792:1129042953-1096334595",
+   "dist_from_stop_m": 12.0,
+   "e": -735.28,
+   "junction": "j:n1129042953",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.1913023,
+   "lon": 22.2929918,
+   "n": 622.09,
+   "on_route": false,
+   "osm_ways": [
+    1454091792
+   ],
+   "to_chain": "c:w287234287:1096327102-1129042953",
+   "turn_lanes": null,
+   "what": "none"
+  },
+  {
+   "chain": "c:w287234287:1096327102-1129042953",
+   "dist_from_stop_m": 15.0,
+   "e": -731.22,
+   "junction": "j:n1129042953",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.1912996,
+   "lon": 22.2930524,
+   "n": 621.97,
+   "on_route": false,
+   "osm_ways": [
+    287234287
+   ],
+   "to_chain": "c:w1454091792:1129042953-1096334595",
+   "turn_lanes": null,
+   "what": "none"
+  }
+ ],
+ "count": 3,
+ "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
+ "on_route": {},
+ "params": {
+  "dz_m": 0.8,
+  "kerb_ring_m": 0.3,
+  "lane_inset_m": 0.45,
+  "outbound_end_margin_m": 1.0,
+  "outbound_probe_m": 3.0,
+  "prop_inset_m": 0.2,
+  "station_m": 2.0,
+  "through_deg": 35.0
+ },
+ "region": "podlaskie-072-100",
+ "route_band_m": 30.0,
+ "route_segments_s_m": null,
+ "schema": "truck-sim-pl/road-consistency-qa/1",
+ "stats": {
+  "approach_lanes": 28,
+  "kerb_tris": 11593,
+  "lane_samples": 15894,
+  "lane_samples_beyond_tile": 17,
+  "marking_tris": 1172,
+  "props_checked": 234
+ }
+}
