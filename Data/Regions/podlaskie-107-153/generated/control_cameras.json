@@ -2,53 +2,138 @@
  "cameras": [
   {
    "fov_deg": 60.0,
-   "id": "route_s0026",
+   "id": "route_s0201",
    "look_at": [
-    -959.404,
-    977.907,
-    134.932
+    -813.079,
+    -349.168,
+    134.493
    ],
-   "note": "driver eye 2.5 m, control route s = 26 m of 156 m (unnamed)",
+   "note": "driver eye 2.5 m, control route s = 201 m of 3222 m (unnamed)",
    "pos": [
-    -1003.413,
-    937.087,
-    136.865
+    -852.405,
+    -394.239,
+    136.356
    ],
-   "route_s_m": 25.924,
+   "route_s_m": 201.368,
    "type": "persp"
   },
   {
    "fov_deg": 60.0,
-   "id": "route_s0078",
+   "id": "route_s0604",
    "look_at": [
-    -920.548,
-    1012.234,
-    134.991
+    -553.071,
+    -43.12,
+    132.818
    ],
-   "note": "driver eye 2.5 m, control route s = 78 m of 156 m (unnamed)",
+   "note": "driver eye 2.5 m, control route s = 604 m of 3222 m (unnamed)",
    "pos": [
-    -964.438,
-    971.291,
-    136.229
+    -590.146,
+    -90.314,
+    133.917
    ],
-   "route_s_m": 77.771,
+   "route_s_m": 604.104,
    "type": "persp"
   },
   {
    "fov_deg": 60.0,
-   "id": "route_s0130",
+   "id": "route_s1007",
    "look_at": [
-    -907.23,
-    1024.0,
-    134.953
+    -284.238,
+    -215.868,
+    134.593
    ],
-   "note": "driver eye 2.5 m, control route s = 130 m of 156 m (unnamed)",
+   "note": "driver eye 2.5 m, control route s = 1007 m of 3222 m (unnamed)",
    "pos": [
-    -925.582,
-    1005.619,
-    136.264
+    -327.286,
+    -174.048,
+    136.684
    ],
-   "route_s_m": 129.618,
+   "route_s_m": 1006.84,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1410",
+   "look_at": [
+    62.862,
+    -267.508,
+    132.533
+   ],
+   "note": "driver eye 2.5 m, control route s = 1410 m of 3222 m (unnamed)",
+   "pos": [
+    4.866,
+    -282.954,
+    133.176
+   ],
+   "route_s_m": 1409.577,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1812",
+   "look_at": [
+    437.756,
+    -131.804,
+    133.202
+   ],
+   "note": "driver eye 2.5 m, control route s = 1812 m of 3222 m (unnamed)",
+   "pos": [
+    388.284,
+    -165.636,
+    135.267
+   ],
+   "route_s_m": 1812.313,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s2215",
+   "look_at": [
+    686.624,
+    118.98,
+    135.214
+   ],
+   "note": "driver eye 2.5 m, control route s = 2215 m of 3222 m (unnamed)",
+   "pos": [
+    678.215,
+    59.55,
+    136.349
+   ],
+   "route_s_m": 2215.049,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s2618",
+   "look_at": [
+    777.18,
+    510.624,
+    137.23
+   ],
+   "note": "driver eye 2.5 m, control route s = 2618 m of 3222 m (unnamed)",
+   "pos": [
+    767.274,
+    451.579,
+    138.581
+   ],
+   "route_s_m": 2617.785,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s3021",
+   "look_at": [
+    728.133,
+    890.709,
+    142.794
+   ],
+   "note": "driver eye 2.5 m, control route s = 3021 m of 3222 m (unnamed)",
+   "pos": [
+    743.694,
+    832.734,
+    143.793
+   ],
+   "route_s_m": 3020.521,
    "type": "persp"
   },
   {
@@ -312,7 +397,7 @@
     0.0,
     0.0
    ],
-   "height": 283.761,
+   "height": 284.764,
    "id": "ortho_tile",
    "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
    "size_m": 2048.0,

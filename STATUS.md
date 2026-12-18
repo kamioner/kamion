@@ -8375,3 +8375,6 @@ Dalej: Get-Content Data/Regions/podlaskie-107-153/generated/road_consistency_qa.
 
 509. OSM DK16 hgv=no, 7.5 t, nacisk 8 t. Zmiana na lokalny W-N do QA
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-107-153-s25
+
+509. Lokalna W-N 3218,58 m, 1 brak nawierzchni, 2 lane_blind_end, ponownie blokada PRG
+Dalej: Get-Content artifacts/tile-podlaskie-107-153-s25/route_obstacles.json
