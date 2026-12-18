@@ -8563,3 +8563,4 @@ B-5813 · SDK 41/41 asercji, GIS 77/77. Raport artifacts/codex-g82-b5813-s25/WYN
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5813Tests'
 
 G94 · Zarezerwowano B-7001–7015 w lead-s25/backlog-reserved.txt. B-3101 zajęte przez g55. Dalej po spisaniu S89 uruchom git diff --check.
+G94 · S89 i 15 kart, 60 ścieżek bez kolizji z main i 109 katalogami zadania. Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage94-s25/sciezki.txt | Sort-Object -Unique | Measure-Object
