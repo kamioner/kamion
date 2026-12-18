@@ -8430,3 +8430,6 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 
 B-4511 · Model odbioru jednej sali, kontrola konfliktów i bramka CargoFit.
 Następnie: Get-Content game/Assets/_Project/Gameplay/OrchestraReceipt.cs
+
+B-4511 · 11 przypadków NUnit B4511Tests, bez uruchamiania Unity.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/OrchestraReceipt.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B4511Tests.cs 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g69-b4511-s25\proba'
