@@ -8392,3 +8392,6 @@ Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie
 
 0943 podlaskie-102-151 — check-route E-W OK
 Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-102-151-s25
+
+0943 podlaskie-102-151 — build_world context i ograniczenia
+Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' scripts/export-route.py --region podlaskie-102-151
