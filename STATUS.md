@@ -8519,3 +8519,7 @@ Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps
 ### tile-podlaskie-084-080-s25 — kontrola wejść
 Karta 385 w coverage, CheckOnly exit 1 (brak cache prep5). Derived nadal współdzielony. Odtwarzanie prywatnej kopii wg manifestów.
 Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-084-080 -CacheRoot artifacts/tile-podlaskie-084-080-s25/cache -CheckOnly
+
+### tile-podlaskie-084-080-s25
+Prywatny staging 12/12 SHA, WFS 2024 i 2025
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-084-080
