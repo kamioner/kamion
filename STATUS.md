@@ -8431,3 +8431,7 @@ Następny krok lidera · Get-Content 'C:\Users\matma\Documents\Claude\kamion\art
 ### 568 — kontrola wejść
 coverage.csv zawiera 0954. CheckOnly prep5 zwrócił 1, brak katalogu cache. derived jest junctionem, generated brak.
 Następnie: Get-Content Data/SourceManifests/wave-offline-*-podlaskie-091-150.json
+
+### 568 — staging
+15/15 SHA zgodnych po odtworzeniu z manifestów. CheckOnly 0, DetachDerived 0 z katalogu Git. Brak derived i generated, lokalne gugik/osm.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-091-150 --offline-index
