@@ -8538,3 +8538,5 @@ B-6008 | Model od drzwi, stabilna kolejność i bramka CargoFit.
 Dalej: git diff --check -- game/Assets/_Project/Tests/EditMode/B6008Tests.cs
 B-6008 | NUnit 6 przypadków, dwa GUID.
 Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g84-b6008-s25/proba -c Release
+B-6008 | Offline 29/29, GIS 77/77. artifacts/codex-g84-b6008-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
