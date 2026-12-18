@@ -8515,3 +8515,6 @@ Dalej: dotnet new console -o artifacts/codex-g75-b5107-s25/check --no-restore
 
 B-5107 · .NET 12/12, 0 błędów i ostrzeżeń, budżety 77/77, oba GUID unikalne. Unity UNVERIFIED. Raport artifacts/codex-g75-b5107-s25/WYNIKI.md.
 Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+tile-podlaskie-106-073-s25 — coverage 291 i ADR 0677 obecne. CheckOnly exit 1, brak cache prep5. Junctiony pozostawione bez zapisu.
+Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
