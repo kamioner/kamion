@@ -8345,3 +8345,5 @@ tile-podlaskie-092-058-s25 • 482 ADR 0868. 182c8836bd obecny, CheckOnly prep5 
 tile-podlaskie-092-058-s25 • Prywatny staging 12 SHA zgodnych. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-092-058 --offline-index
 
 tile-podlaskie-092-058-s25 • Offline 21 węzłów 25 krawędzi 136 budynków. Dalej: Get-Content Data/Regions/podlaskie-092-058/roads.graph.json
+
+tile-podlaskie-092-058-s25 • DK62 oba kierunki check-route exit 0, pięć punktów QA. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-092-058 --context --refresh-restrictions
