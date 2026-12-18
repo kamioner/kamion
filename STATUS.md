@@ -8398,3 +8398,4 @@ codex-podlasie-produkty21-s25 — usunięto 11 worktree i scalone gałęzie. Dal
 codex-podlasie-produkty21-s25 — druga kontrola po scaleniach, 6/6 archiwów SHA OK. Dalej pwsh scripts/cli-jobs/rmwt.ps1 -Names tile-podlaskie-085-141-s25 -DryRun
 codex-podlasie-produkty21-s25 — 17 usuniętych worktree i gałęzi. Dalej cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 codex-podlasie-produkty21-s25 — 77 testów OK. Stan o 04:30 obejmuje jeszcze 5 kafli. Dalej uv run --no-project python artifacts/codex-podlasie-produkty21-s25/batch.py
+codex-podlasie-produkty21-s25 — 5/5 SHA OK, sprawdzono plan oraz uzupełnienie 057-114. Dalej pwsh artifacts/codex-podlasie-produkty21-s25/clean.ps1
