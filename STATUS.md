@@ -8469,3 +8469,5 @@ B-4905 · 9 przypadków NUnit EditMode do odbioru D107.
 Dalej: dotnet build artifacts/codex-g73-b4905-s25/proba
 B-4905 · .NET 10, 0 błędów i ostrzeżeń, offline 9/9 i 60 asercji.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-4905 · GIS 77/77, GUID unikalne, raport i kopia dowodów w artifacts/codex-g73-b4905-s25. Unity UNVERIFIED.
+Lider po odbiorze fali: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B4905Tests'
