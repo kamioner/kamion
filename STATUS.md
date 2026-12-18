@@ -8433,3 +8433,6 @@ Następny krok: Get-Content docs/owner/BACKLOG-S67.md
 
 G72 · 15 kart D107 i 60 rozłącznych ścieżek w artifacts/codex-game-triage72-s25/.
 Następny krok: Get-Content artifacts/codex-game-triage72-s25/sciezki.txt | Sort-Object -Unique | Measure-Object
+
+G72 · Potwierdzono 15 task.md i 15 wpisów kolejki. Raport WYNIKI.md gotowy.
+Następny krok lidera po integracji: Get-Content artifacts/codex-game-triage72-s25/sciezki.txt | ForEach-Object { git cat-file -e HEAD:$_ }
