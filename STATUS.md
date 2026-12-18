@@ -8372,3 +8372,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-10
 
 tile-podlaskie-104-150-s25 regeneracja z koronami, walidator 9 błędów
 Dalej: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-104-150-s25/qa.py
+
+tile-podlaskie-104-150-s25 ADR 0885 kontekst, limit 7.5 t, GLB 0 m poza asfaltem wewnątrz
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-104-150-s25/WYNIKI.md
