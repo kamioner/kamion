@@ -8385,3 +8385,6 @@ Po przywróceniu prep5 — pwsh scripts/stage-podlasie.ps1 -Region podlaskie-057
 
 ### tile-podlaskie-094-160-s25 2026-12-18T03:38:21
 Karta 524 potwierdzona, brak cache prep5 (CheckOnly exit 1). Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-160 -CacheRoot $local -CheckOnly
+
+### tile-podlaskie-094-160-s25 2026-12-18T04:45:44
+Staging prywatny 12 plików SHA OK, CheckOnly i DetachDerived exit 0. Następnie: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-094-160 --offline-index
