@@ -8410,3 +8410,7 @@ Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artif
 ## codex-g64-b4009-s25 · B-4009
 Dodano wybór odjazdu i walidację po CargoFit.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/NewsprintFeeder.cs
+
+## codex-g64-b4009-s25 · B-4009
+Dodano 6 przypadków NUnit B4009Tests.
+Następny krok: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g64-b4009-s25\proba
