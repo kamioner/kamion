@@ -8479,3 +8479,5 @@ tile-podlaskie-097-072-s25 — zgodne XY DK19 na E i S, brama na 210042889. Po p
 tile-podlaskie-103-079-s25 — Staging prep3 12/12 SHA, prywatne wejścia. Dalej w prywatnym stage: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-103-079 --offline-index
 
 tile-podlaskie-103-079-s25 — build_region offline 245 węzłów 265 krawędzi 1994 budynki. Dalej w prywatnym stage: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-103-079 --check-route
+
+tile-podlaskie-103-079-s25 — DW689 W–S, kamery i trzy punkty QA. Dalej w prywatnym stage: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-103-079 --check-route
