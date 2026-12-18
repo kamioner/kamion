@@ -8396,3 +8396,6 @@ Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cm
 
 tile-podlaskie-073-079-s25 — Odbudowa świata i eksport DW690 do DK63, zero kolizji w polu
 Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-073-079 --out artifacts/tile-podlaskie-073-079-s25/junctions
+
+tile-podlaskie-073-079-s25 — ADR 0929, 4 punkty QA, zweryfikowane 128 GLB, otwarta kolizja N do E
+Dalej — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-073-079,podlaskie-073-080 --json artifacts/tile-podlaskie-073-079-s25/seam.json --md artifacts/tile-podlaskie-073-079-s25/seam.md (po dostarczeniu karty 542)
