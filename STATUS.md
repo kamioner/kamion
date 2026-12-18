@@ -8383,3 +8383,5 @@ tile-podlaskie-115-080-s25 — ingest exit 1 odsyła do zaakceptowanego indeksu,
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-115-080-s25/audit.py
 tile-podlaskie-115-080-s25 — 1979,273 m DW685, pięć kadrów orto, kontrola grafu i kamery S–E.
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-115-080-s25
+tile-podlaskie-115-080-s25 — obie trasy po 24 węzły, world i eksport OK. 990 punktów. 8 uwag poza trasą.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-115-080 --out artifacts/tile-podlaskie-115-080-s25/route_obstacles.json
