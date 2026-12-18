@@ -8537,3 +8537,6 @@ B-5306 | .NET 69/69, GIS 77/77. Raport artifacts/codex-g77-b5306-s25/WYNIKI.md. 
 
 B-6001: model i bramka CargoFit, braki wyliczane na żądanie. BACKLOG-S79 brak w Git.
 Następnie: Get-Content game/Assets/_Project/Gameplay/BilliardSlateRun.cs
+
+B-6001: 7 przypadków NUnit EditMode, w tym korekta dubla.
+Następnie: dotnet run --project artifacts/codex-g84-b6001-s25/proba
