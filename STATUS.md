@@ -8565,3 +8565,4 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 G90 rezerwacja B-6601–6615. Dalej: git diff --check -- docs/owner/BACKLOG-S85.md
 G90 S85 propozycja 15 etapów planetarium. Dalej: git ls-tree -r --name-only main game/Assets/_Project
 G90 15 kart i task.md, 60 unikalnych ścieżek. Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\lead-s25\queue.txt -Tail 15
+G90 15 wpisów potwierdzonych, raport gotowy. Dalej: git status -sb
