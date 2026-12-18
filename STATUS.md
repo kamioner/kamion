@@ -8409,3 +8409,6 @@ Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artif
 
 B-4209 codex-g66-b4209-s25 · Model rozlewu, 4 blokady, bramka CargoFit.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/ApiaryJarRun.cs
+
+B-4209 · Game.Tests.B4209Tests, 14 przypadków EditMode. Kopie do próby SDK.
+Następny krok: dotnet run --project artifacts/codex-g66-b4209-s25/proba -c Release
