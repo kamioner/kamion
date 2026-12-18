@@ -8458,3 +8458,5 @@ B-4805 · Model z trzema kryteriami i bramką palet. Następny krok
 dotnet new console -o artifacts/codex-g72-b4805-s25/proba --no-restore
 B-4805 · 6 testów, 486 porównań z enumeracją. Następny krok po skopiowaniu źródeł
 dotnet run --project artifacts/codex-g72-b4805-s25/proba
+B-4805 · .NET 6/6, 1494 asercje, GIS 77/77. Unity UNVERIFIED. Lider po integracji fali i zajęciu slotu
+pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
