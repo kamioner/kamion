@@ -8553,3 +8553,6 @@ Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Pro
 
 B-5810 · Przygotowano 14 przypadków NUnit EditMode do odbioru D107.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/SeedlingShade.cs,game/Assets/_Project/Tests/EditMode/B5810Tests.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g82-b5810-s25/proba
+
+B-5810 · 34d6f33ef4b8e102db2a06fcc7aa1c367b0bc806 · .NET 15174 asercje PASS, GIS 77 PASS. Unity UNVERIFIED do odbioru fali.
+Następnie: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g82-b5810-s25/WYNIKI.md'
