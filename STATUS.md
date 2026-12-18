@@ -8437,3 +8437,4 @@ tile-podlaskie-062-101-s25 · eksport S-E 560 punktów, Nav w dowodach · Nastę
 tile-podlaskie-062-101-s25 · szew E 4 drogi, brak grafów W S N · Następna komenda · pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-062-101-s25
 tile-podlaskie-062-101-s25 · pytest 75 OK 2 pominięte · Następna komenda · Get-Content Data/Regions/podlaskie-062-101/generated/world_manifest.json
 tile-podlaskie-062-101-s25 · GIS 12022,606 m, 128 GLB zgodne SHA, orto sprawdzone · Następna komenda · pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-062-101-s25
+tile-podlaskie-062-101-s25 · 75 passed 2 skipped dla industrial-c, ADR i odbiór offline · Następna komenda · Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-062-101-s25/WYNIKI.md'
