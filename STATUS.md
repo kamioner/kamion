@@ -8495,3 +8495,5 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd t
 Dalej: Get-Content Data/Regions/podlaskie-088-145/roads.graph.json
 349 | S61 oba kierunki check-route OK, 4 kamery
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-088-145 --context --refresh-restrictions
+349 | Generacja świata i eksport S61
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-088-145
