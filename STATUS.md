@@ -8567,3 +8567,6 @@ Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-088-151 -
 
 0891 r2 · DW652 N–E check-route exit 0, 18 węzłów
 Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-088-151 --context --refresh-restrictions
+
+0891 r2 · Świat wygenerowany w 795 s, slot zwolniony
+Dalej: wgpy.cmd scripts/export-route.py --region podlaskie-088-151
