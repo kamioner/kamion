@@ -8406,6 +8406,8 @@ Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\art
 
 B-4202 codex-g66-b4202-s25 · .NET 4028/4028, GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107.
 Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g66-b4202-s25\WYNIKI.md'
- 
+
 B-4212 | Sprawdzono D102–107, S61 i CargoFit. Brak modelu i testów na 80a037bf.
 Następny krok po dodaniu modelu: git diff --check
+B-4212 | Model rozlicza SKU w kolejności ordinal, kontroluje limity przed dodawaniem i rozróżnia 5 stanów.
+Następny krok: dotnet new console --no-restore -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g66-b4212-s25/proba
