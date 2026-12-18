@@ -8412,3 +8412,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/NewsprintBales.cs
 
 B-4014 · 6 przypadków NUnit, kopie w proba.
 Następny krok: dotnet run --project 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g64-b4014-s25\proba'
+
+B-4014 · .NET 30/30, GIS 77/77. Unity UNVERIFIED do zbiorczego XML D107 (6 przypadków).
+Następny krok lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g64-b4014-s25\WYNIKI.md'
