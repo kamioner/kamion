@@ -8396,3 +8396,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 ### tile-podlaskie-116-080-s25 — 75 passed 2 skipped, 0 kolizji, 2 próbki bez nawierzchni, para N do QA
 Dalej: Get-Content tools/worldgen/qa/junction_topview.py
+
+### tile-podlaskie-116-080-s25 — Porównanie orto i GLB w 3 punktach, braki powierzchni tylko poza W i S
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-116-080-s25
