@@ -8558,3 +8558,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-5907 · Model po CargoFit, stos na każdy rząd, pierwsza przeszkoda według głębokości. Przed zmianą brak modelu i testów.
 Następnie sprawdź kontrakt pod testy: `Get-Content game/Assets/_Project/Gameplay/GlazeLoadAccess.cs`
+B-5907 · 7 przypadków NUnit EditMode przygotowanych do D107. Bez Unity.
+Następnie: `dotnet build artifacts/codex-g83-b5907-s25/proba` po utworzeniu projektu próbnego.
