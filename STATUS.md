@@ -8555,3 +8555,7 @@ Dalej: dotnet run --project artifacts/codex-g82-b5801-s25/proba
 
 B-5801 · SDK 14/14, 45 asercji, GIS 77/77. Raport artifacts/codex-g82-b5801-s25/WYNIKI.md. Unity UNVERIFIED.
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5801Tests'
+
+### $job — audyt prep6
+ADR 0942. SHA 13/13. Po fallbacku nadal 44 braki wewnątrz pola. Staging zablokowany.
+Dalej: cmd /c $wg -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
