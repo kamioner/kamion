@@ -8499,3 +8499,5 @@ Dalej po przywróceniu: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-071-08
 Rejestr 514 obecny. CheckOnly exit 1, brak cache prep5. Bez odpinania derived. Dalej: Get-FileHash Data/raw/osm/podlaskie-261108.osm.pbf
 
 0900: SHA PBF zgodny. Testy budżetowe 77/77, 121,44 s. Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-podlaskie-091-154-s25/south.py'
+
+0900: prywatny cache 15 SHA zgodnych, CheckOnly 0, DetachDerived 1 (ścieżka rejestru). Dalej: git worktree list --porcelain
