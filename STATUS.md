@@ -8521,3 +8521,6 @@ Dalej po dodaniu testów i próby: dotnet run --project C:\Users\matma\Documents
 
 B-5405 · 7 przypadków NUnit EditMode, w tym różnica 1 mm² i walidacja po przeszkodzie.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/PipeStairTurn.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g78-b5405-s25\proba
+
+B-5405 · .NET 50/50 asercji, 7 przypadków, pytest 77/77. Raport artifacts/codex-g78-b5405-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej dla lidera po zajęciu slotu D107: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
