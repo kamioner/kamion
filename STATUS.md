@@ -8433,3 +8433,6 @@ Dalej: $ pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-
 
 ## tile-podlaskie-082-059-s25 — Świat High i Low, KRTG, trasa 198 punktów
 Dalej: $ cmd /c wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## tile-podlaskie-082-059-s25 — ADR 0878, testy 75 OK 2 skip, 3 próbki za szwami
+Dalej: $ Get-FileHash F:\kamion-archiwum\produkty-podlasie\podlaskie-082-059\manifest.json
