@@ -8579,3 +8579,6 @@ Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifa
 
 401 r2 world 716,94 s, testy 75 OK 2 pominięte
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/export-route.py --region podlaskie-072-100
+
+401 r2 eksport 673 pkt, zero przeszkód, pięć porównań orto
+Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-072-100
