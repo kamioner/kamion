@@ -8354,3 +8354,6 @@ Następny krok — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wg
 
 tile-podlaskie-090-153-s25 — WFS i 15 SHA zgodne, prywatny staging z manifestów
 Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ingest.py --region podlaskie-090-153
+
+tile-podlaskie-090-153-s25 — ingest rozpoznał zaakceptowany indeks offline (exit 1)
+Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-090-153 --offline-index
