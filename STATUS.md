@@ -8450,3 +8450,6 @@ Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie
 
 tile-podlaskie-113-087-s25 — świat i eksport 1160 punktów, KRTG w dowodach
 Dalej — C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-113-087
+
+tile-podlaskie-113-087-s25 — QA DW685 blokada W-S, kadr skrzyżowania, 75 zaliczonych 2 pominięte
+Dalej — C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/junction_topview.py --region podlaskie-113-087 --out artifacts/tile-podlaskie-113-087-s25/junctions
