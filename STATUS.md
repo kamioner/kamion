@@ -8517,3 +8517,5 @@ B-5107 · .NET 12/12, 0 błędów i ostrzeżeń, budżety 77/77, oba GUID unikal
 Dalej dla lidera przy odbiorze fali D107 po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 B-5301 · Sprawdzono D102–107 i CargoFit. Brak BACKLOG-S72 i obu plików C# w bazie 3108ea6.
 Dalej po dodaniu modelu: git diff --cached --check
+B-5301 · LoomKits.Compare porównuje pary zestaw/część. Ilości dodatnie Int32, pusta lista skrzyń daje braki.
+Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g77-b5301-s25\proba
