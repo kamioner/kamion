@@ -8540,3 +8540,6 @@ B-5701 | .NET 43/43, GIS 77/77, artifacts/codex-g81-b5701-s25/WYNIKI.md. Unity U
 
 B-6303 — model stosu w mm, jeden typ na stos, remis ordinal, arytmetyka long.
 Następnie: Get-Content game/Assets/_Project/Gameplay/FoldCrateNesting.cs
+
+B-6303 — 20 przypadków NUnit i kopie offline.
+Następnie: dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g87-b6303-s25/proba/proba.csproj
