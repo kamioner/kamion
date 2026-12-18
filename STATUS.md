@@ -8467,3 +8467,4 @@ Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 
 436 — WFS 8/8, staging prywatny 12/12 SHA, CheckOnly i DetachDerived 0. Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-066-111 --offline-index
 436 — build_region 0, Z 152.04, graf 64/69, 118 budynków. Dalej — Get-Content Data/Regions/podlaskie-066-111/roads.graph.json
 436 — check-route 0, DW647 W → S61 S, 15 węzłów, 17 kamer. Dalej — pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-066-111-s25
+436 — world/export 0, 2255 m. Dalej — & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/route_obstacles.py --tiles podlaskie-066-111 --out 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-066-111-s25/route_obstacles.json'
