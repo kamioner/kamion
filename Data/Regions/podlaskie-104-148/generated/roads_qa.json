@@ -1,0 +1,770 @@
+{
+ "chains": [
+  {
+   "axis_smoothing_dev_max_m": 0.43,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w1212685078:11235236819-11235236821",
+   "lanes": [
+    2
+   ],
+   "length_m": 90.6,
+   "max_grade": 0.0451,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.01,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w1307774746:12110659096-3581977457",
+   "lanes": [
+    2
+   ],
+   "length_m": 0.9,
+   "max_grade": 0.0758,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.0,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.07,
+   "highway": [
+    "primary"
+   ],
+   "id": "c:w1309922884:3581977453-600324183",
+   "lanes": [
+    2
+   ],
+   "length_m": 4.3,
+   "max_grade": 0.0126,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.014,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    7.0
+   ],
+   "width_src": [
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.11,
+   "highway": [
+    "residential"
+   ],
+   "id": "c:w139959752:4487825585-600324183",
+   "lanes": [
+    2
+   ],
+   "length_m": 1.4,
+   "max_grade": 0.0019,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.004,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    6.5
+   ],
+   "width_src": [
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.2,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w352407194:3581977439-7994949262",
+   "lanes": [
+    2
+   ],
+   "length_m": 54.0,
+   "max_grade": 0.0462,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.03,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.34,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w352407194:7994949262-3581977452",
+   "lanes": [
+    2
+   ],
+   "length_m": 36.9,
+   "max_grade": 0.0919,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.049,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.56,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w352407198:3581977441-3581977448",
+   "lanes": [
+    2
+   ],
+   "length_m": 56.5,
+   "max_grade": 0.0412,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.026,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.92,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w352407198:3581977448-3581977464",
+   "lanes": [
+    2
+   ],
+   "length_m": 47.0,
+   "max_grade": 0.0568,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.022,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.22,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w352407203:3581977458-3581977466",
+   "lanes": [
+    2
+   ],
+   "length_m": 51.1,
+   "max_grade": 0.0159,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.012,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.14,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w352407203:3581977466-3581977470",
+   "lanes": [
+    2
+   ],
+   "length_m": 61.4,
+   "max_grade": 0.0359,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.018,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.45,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w352407204:3581977453-3581977458",
+   "lanes": [
+    2
+   ],
+   "length_m": 21.0,
+   "max_grade": 0.0091,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.007,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.38,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w352407204:3581977458-3581977473",
+   "lanes": [
+    2
+   ],
+   "length_m": 22.9,
+   "max_grade": 0.0199,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.005,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.21,
+   "bridge_m": 0.0,
+   "grade_limit": 0.11,
+   "highway": [
+    "unclassified"
+   ],
+   "id": "c:w39035560:1891363443-1978321394",
+   "lanes": [
+    2
+   ],
+   "length_m": 2281.8,
+   "max_grade": 0.0475,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.026,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5,
+    6.3
+   ],
+   "width_src": [
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.08,
+   "bridge_m": 0.0,
+   "grade_limit": 0.11,
+   "highway": [
+    "tertiary"
+   ],
+   "id": "c:w451968638:1438415173-4487719761",
+   "lanes": [
+    2
+   ],
+   "length_m": 225.1,
+   "max_grade": 0.0253,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.007,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    6.5
+   ],
+   "width_src": [
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w451977862:4487825578-4487825585",
+   "lanes": [
+    2
+   ],
+   "length_m": 13.3,
+   "max_grade": 0.0128,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.006,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.16,
+   "bridge_m": 0.0,
+   "grade_limit": 0.11,
+   "highway": [
+    "primary"
+   ],
+   "id": "c:w456091316:465517546-4952971934",
+   "lanes": [
+    2
+   ],
+   "length_m": 55.2,
+   "max_grade": 0.0349,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.01,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    7.0
+   ],
+   "width_src": [
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.19,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w493863568:3581977466-9001318256",
+   "lanes": [
+    2
+   ],
+   "length_m": 25.3,
+   "max_grade": 0.0876,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.01,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.35,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w546677726:5282759194-5282759184",
+   "lanes": [
+    2
+   ],
+   "length_m": 105.0,
+   "max_grade": 0.0417,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.036,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.37,
+   "bridge_m": 0.0,
+   "grade_limit": 0.11,
+   "highway": [
+    "unclassified"
+   ],
+   "id": "c:w546896699:8257545621-2781560539",
+   "lanes": [
+    2
+   ],
+   "length_m": 321.0,
+   "max_grade": 0.0697,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.072,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    6.0
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.65,
+   "bridge_m": 0.0,
+   "grade_limit": 0.11,
+   "highway": [
+    "unclassified"
+   ],
+   "id": "c:w632429676:465517546-11235236819",
+   "lanes": [
+    2
+   ],
+   "length_m": 49.4,
+   "max_grade": 0.0402,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.092,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    6.3
+   ],
+   "width_src": [
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.11,
+   "bridge_m": 0.0,
+   "grade_limit": 0.11,
+   "highway": [
+    "primary"
+   ],
+   "id": "c:w720453205:600324183-465517546",
+   "lanes": [
+    2
+   ],
+   "length_m": 115.8,
+   "max_grade": 0.0302,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.007,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    7.0
+   ],
+   "width_src": [
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 1.16,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w857519292:3581977448-7994949246",
+   "lanes": [
+    2
+   ],
+   "length_m": 176.3,
+   "max_grade": 0.0566,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.139,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 1.14,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w857519295:3581977438-3581977439",
+   "lanes": [
+    2
+   ],
+   "length_m": 53.8,
+   "max_grade": 0.0674,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.04,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w857519295:3581977439-3581977441",
+   "lanes": [
+    2
+   ],
+   "length_m": 38.7,
+   "max_grade": 0.0379,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.014,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.45,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w857519295:3581977441-5282757620",
+   "lanes": [
+    2
+   ],
+   "length_m": 82.3,
+   "max_grade": 0.0199,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.057,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w857519296:7994949264-3581977443",
+   "lanes": [
+    2
+   ],
+   "length_m": 46.4,
+   "max_grade": 0.059,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.047,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.26,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w857519297:7994949264-7994949262",
+   "lanes": [
+    2
+   ],
+   "length_m": 40.5,
+   "max_grade": 0.1122,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.221,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  }
+ ],
+ "junction_notes": {
+  "j:n600324183": [
+   "corner 0-1: no fillet fits (alpha 76 deg) -> sharp",
+   "corner 2-0: no fillet fits (alpha 104 deg) -> sharp"
+  ]
+ },
+ "region": "podlaskie-104-148",
+ "schema": "truck-sim-pl/roads-qa/1",
+ "summary": {
+  "authored_paint": [],
+  "axis_smoothing_deviation_m": {
+   "max": 1.157,
+   "p50": 0.0,
+   "p95": 0.219
+  },
+  "bridges": [],
+  "chains": 27,
+  "clearance_by_class_m": {
+   "A": 5.0,
+   "D": 4.5,
+   "G": 4.5,
+   "GP": 4.5,
+   "L": 4.5,
+   "S": 5.0,
+   "Z": 4.5
+  },
+  "compact_roundabouts": [],
+  "crossings_in_junction": [],
+  "crossings_merged": 0,
+  "crossings_p11": 0,
+  "crossings_skipped": [],
+  "crossings_snapped": 0,
+  "decals": {
+   "gullies": 201,
+   "oil": 5,
+   "patches": 97,
+   "seal_cracks": {
+    "longitudinal": 79,
+    "transverse": 162,
+    "tris": 3140
+   }
+  },
+  "emergency_signal_junctions": [],
+  "footprint_nodes": 66173,
+  "fork_abreast": [],
+  "fork_shifts": [],
+  "fork_tapers": [],
+  "gore_p21": {},
+  "gores": {
+   "gores": [],
+   "islands": [],
+   "kerb_dropped_m": 0.0,
+   "kerb_tris_in_fill": 0,
+   "paved": {},
+   "rejected": [],
+   "rule": {
+    "max_slope": 0.1,
+    "min_island_m2": 5.0,
+    "min_island_w_m": 2.0,
+    "sliver_max_len_m": 60.0,
+    "status": "WORKING_VALUE"
+   }
+  },
+  "grade_over_limit": [],
+  "junction_patches": {
+   "polar": 9,
+   "repaired": 1
+  },
+  "junctions": 10,
+  "junctions_earclip": [],
+  "junctions_repaired": [
+   "j:n600324183"
+  ],
+  "low_confidence": [
+   "bridge deck heights interpolated between abutments (NMT = ground under deck); piers by rule",
+   "sidewalks inferred from parallel OSM footways (≤ 1.4 m from the sidewalk centre line)",
+   "kerb returns: WORKING_VALUE radii by class (standards.CURB_RADIUS)",
+   "carriageway width: BDOT10k clamped to PTB2022 §17 ranges, else class standard"
+  ],
+  "markings": {
+   "P-1 centre line": 5,
+   "P-13": 1
+  },
+  "markings_overlap_removed_tris": 0,
+  "median_fills": [],
+  "nmt_nodes_replaced_under_decks": 0,
+  "overrides_applied": [],
+  "overrides_stale": [],
+  "paint_clear_tris": {},
+  "paint_erased_in_zones_tris": 0,
+  "painted_zones": [],
+  "profile_ties": [],
+  "roundabout_junctions": 0,
+  "seam_shoulders": {
+   "in_chain_ramps": 0,
+   "seam_sides": 0
+  },
+  "seam_tapers": [
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w451977862:4487825578-4487825585",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "podlaskie-103-148",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w456091316:465517546-4952971934",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "podlaskie-103-148",
+    "step_m": 0.25,
+    "width_other": 7.0,
+    "width_own": 7.0,
+    "width_seam": 7.0
+   }
+  ],
+  "sides_on_carriageway_culled": {
+   "kerb_tris": 32,
+   "parts": 29,
+   "side_tris": 25
+  },
+  "signalised_junctions": 0,
+  "through_lines": {
+   "crossing_pairs_skipped": 0,
+   "junctions": 2,
+   "lines": {
+    "lane": 2
+   },
+   "pairs": 10,
+   "unmatched": 0
+  },
+  "verge_strips": {
+   "chunks": 19,
+   "tris": 6657
+  },
+  "walled_ramps": []
+ }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "truck-sim-pl/world-edge-authored/1",
+  "note": "ADR 0489, ADR 0295. Local EN from 718603,573695.",
+  "closures": [
+    {
+      "id": "p071089-west-97647613",
+      "near_en": [
+        -1024,
+        67.7
+      ],
+      "radius_m": 2,
+      "setback_m": 8,
+      "reason": "WORKING_VALUE. Separate residential 97647613 from primary 688438802. Default rows intersect at 63 degrees. Verify streaming with 070-089."
+    },
+    {
+      "setback_m": 8,
+      "reason": "WORKING_VALUE. Separate 244950678 from 688438846 before ResolveClosures.",
+      "id": "p071089-244950678",
+      "radius_m": 2,
+      "near_en": [
+        -1024,
+        119.4
+      ]
+    }
+  ]
+}

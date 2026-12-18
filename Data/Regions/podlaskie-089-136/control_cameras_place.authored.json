@@ -1,0 +1,126 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0841 WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "west-w",
+      "pos_en": [
+        -989.26,
+        862.56
+      ],
+      "heading_deg": 263,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK16 west"
+    },
+    {
+      "id": "east-e",
+      "pos_en": [
+        989.0,
+        18.34
+      ],
+      "heading_deg": 90,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK16 east"
+    },
+    {
+      "id": "local-2-w",
+      "pos_en": [
+        940.85,
+        24.09
+      ],
+      "heading_deg": 281,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK16 local-2"
+    },
+    {
+      "id": "local-2-e",
+      "pos_en": [
+        874.06,
+        43.81
+      ],
+      "heading_deg": 112,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK16 local-2"
+    },
+    {
+      "id": "local-3-w",
+      "pos_en": [
+        -353.32,
+        754.03
+      ],
+      "heading_deg": 300,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK16 local-3"
+    },
+    {
+      "id": "local-3-e",
+      "pos_en": [
+        -414.48,
+        788.04
+      ],
+      "heading_deg": 118,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK16 local-3"
+    },
+    {
+      "id": "local-4-w",
+      "pos_en": [
+        386.96,
+        326.36
+      ],
+      "heading_deg": 300,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK16 local-4"
+    },
+    {
+      "id": "local-4-e",
+      "pos_en": [
+        326.39,
+        361.45
+      ],
+      "heading_deg": 120,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK16 local-4"
+    },
+    {
+      "id": "local-5-w",
+      "pos_en": [
+        -541.43,
+        855.91
+      ],
+      "heading_deg": 298,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK16 local-5"
+    },
+    {
+      "id": "local-5-e",
+      "pos_en": [
+        -606.3,
+        880.7
+      ],
+      "heading_deg": 104,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "DK16 local-5"
+    }
+  ]
+}

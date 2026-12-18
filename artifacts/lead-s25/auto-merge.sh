@@ -11,5 +11,7 @@ while true; do
     bash artifacts/lead-s25/merge.sh $L > /tmp/automerge.out 2>&1
     n=$(wc -w < /tmp/merged.txt); ab=$(grep -c ABORT /tmp/automerge.out)
     echo "- **$(date '+%d.%m %H:%M') (auto-merge)** scalono $n, pominięto $ab (konflikty)." > /tmp/k.txt; sed -i '531r /tmp/k.txt' HANDOVER.md; git add HANDOVER.md; git commit -q -m "HANDOVER auto-merge" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
-    git push -q kamioner main >/dev/null 2>&1; echo "$(date +%T) auto-merge: $n scalonych, $ab konfliktów" >> $LOG; fi
-  sleep 1800; done
+    git push -q kamioner main >/dev/null 2>&1
+    for m in $(cat /tmp/merged.txt); do case $m in tile-podlaskie-*) continue;; esac; pwsh -NoProfile -File scripts/cli-jobs/rmwt.ps1 -Names $m >/dev/null 2>&1; git branch -D -q $m 2>/dev/null; done; git worktree prune
+    echo "$(date +%T) auto-merge: $n scalonych, $ab konfliktów" >> $LOG; fi
+  sleep 900; done

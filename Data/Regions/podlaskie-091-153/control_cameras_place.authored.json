@@ -1,0 +1,102 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0898, optyka WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "s61-wn-in",
+      "pos_en": [
+        -1005.62,
+        -848.45
+      ],
+      "heading_deg": 65.25,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "s61-wn kontrola szwu"
+    },
+    {
+      "id": "s61-wn-out",
+      "pos_en": [
+        727.39,
+        1002.18
+      ],
+      "heading_deg": 29.22,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "s61-wn kontrola szwu"
+    },
+    {
+      "id": "dw662-nw-in",
+      "pos_en": [
+        -501.23,
+        1005.87
+      ],
+      "heading_deg": 201.63,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "dw662-nw kontrola szwu"
+    },
+    {
+      "id": "dw662-nw-out",
+      "pos_en": [
+        -1012.32,
+        -216.81
+      ],
+      "heading_deg": 207.92,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "dw662-nw kontrola szwu"
+    },
+    {
+      "id": "s61-nw-in",
+      "pos_en": [
+        714.76,
+        1006.57
+      ],
+      "heading_deg": 209.36,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "s61-nw kontrola szwu"
+    },
+    {
+      "id": "s61-nw-out",
+      "pos_en": [
+        -1001.0,
+        -831.46
+      ],
+      "heading_deg": 244.79,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "s61-nw kontrola szwu"
+    },
+    {
+      "id": "dw662-wn-in",
+      "pos_en": [
+        -1014.66,
+        -221.23
+      ],
+      "heading_deg": 27.92,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "dw662-wn kontrola szwu"
+    },
+    {
+      "id": "dw662-wn-out",
+      "pos_en": [
+        -503.07,
+        1001.23
+      ],
+      "heading_deg": 21.63,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "dw662-wn kontrola szwu"
+    }
+  ]
+}

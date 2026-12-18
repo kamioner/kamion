@@ -1,0 +1,78 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0921, graph EPSG:2180; camera settings WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "west_in",
+      "pos_en": [
+        -1022.2,
+        1007.11
+      ],
+      "heading_deg": 168.56,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM way 1031109202"
+    },
+    {
+      "id": "south_out",
+      "pos_en": [
+        254.84,
+        -977.31
+      ],
+      "heading_deg": 140.89,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM way 1031106408"
+    },
+    {
+      "id": "south_in",
+      "pos_en": [
+        300.93,
+        -1016.18
+      ],
+      "heading_deg": 321.44,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM way 222939548"
+    },
+    {
+      "id": "north_out",
+      "pos_en": [
+        -999.46,
+        965.09
+      ],
+      "heading_deg": 348.76,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM way 1031106410"
+    },
+    {
+      "id": "local_farms",
+      "pos_en": [
+        649.75,
+        -211.19
+      ],
+      "heading_deg": 33.53,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM way 287446000"
+    },
+    {
+      "id": "east_out",
+      "pos_en": [
+        964.56,
+        -25.09
+      ],
+      "heading_deg": 100.0,
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "note": "OSM way 173278171"
+    }
+  ]
+}
