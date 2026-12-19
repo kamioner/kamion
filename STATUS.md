@@ -8573,3 +8573,6 @@ Dalej przygotować NUnit i próbę offline od polecenia: dotnet new console -o a
 
 B-6910 · Game.Tests.EditMode.B6910Tests gotowe. Próba .NET 10 PASS, 18 przypadków i 52 asercje.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-6910 · GIS 77/77, raport artifacts/codex-g93-b6910-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B6910Tests'
