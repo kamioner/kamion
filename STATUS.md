@@ -8773,3 +8773,8 @@ B-9601 WIP NUnit Game.Tests.EditMode.B9601Tests, 7 przypadkow.
 Dalej: dotnet new console -o artifacts/codex-g120-b9601-s25/proba
 B-9601 .NET 22252/22252, GIS 77/77. Unity UNVERIFIED (D107).
 Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g120-b9601-s25/WYNIKI.md
+
+## codex-g120-b9609-s25 · B-9609 · Krzesła sędziowskie
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Baza 67ce9638f2 bez ShuttleChairLift. Wzorce: FossilTourLift, GlazeHoistTrips, B9605Tests.
+- Następny krok: zapisać game/Assets/_Project/Gameplay/ShuttleChairLift.cs i testy B9609Tests.
