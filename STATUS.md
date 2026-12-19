@@ -8657,3 +8657,5 @@ Model ReliefMapKey: bramka CargoFit, walidacja i iteracyjne ścieżki powiększa
 Następnie: `dotnet --list-sdks` i przygotowanie testów oraz próby offline.
 NUnit Game.Tests.EditMode.B8802Tests: 7 przypadków do odbioru D107, bez uruchamiania Unity.
 Następnie: `dotnet run --project artifacts/codex-g112-b8802-s25/proba -c Release` po przygotowaniu kopii.
+Offline PASS: 2598 asercji, 77 testów GIS. Unity UNVERIFIED do zbiorczego odbioru D107.
+Następnie lider: `Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B8802Tests'` po odbiorze fali (7 przypadków).
