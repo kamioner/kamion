@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7711 — CulletTrace.Replay, FIFO i atomowa odmowa, CargoFit przed walidacją.
 Następnie: Get-Content game/Assets/_Project/Gameplay/CulletTrace.cs
+
+B-7711 — przygotowano 6 przypadków NUnit EditMode, bez uruchamiania Unity.
+Następnie: New-Item -ItemType Directory -Force artifacts/codex-g101-b7711-s25/proba
