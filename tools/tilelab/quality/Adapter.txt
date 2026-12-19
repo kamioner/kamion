@@ -2,6 +2,8 @@
         public Texture2D clouds;
         public Mesh[] props;
         public Material propMaterial;
+        public Material[] propMaterials;
+        public int[] propMaterialStart;
         public Material foliage;
         public Texture2D[] atlases;
 
@@ -18,14 +20,18 @@
             counts=new int[size];
             library = ScriptableObject.CreateInstance<WorldInstanceSet>();
             library.prototypes = new WorldInstanceSet.Prototype[size];
-            library.materials = new Material[size];
+            library.materials = new Material[atlases.Length+propMaterials.Length];
             for (int i=atlases.Length;i<size;i++)
             {
-                var mesh=props[i-atlases.Length];
-                library.prototypes[i]=new WorldInstanceSet.Prototype {name=mesh.name,lods=new[]{mesh}};
-                library.materials[i]=propMaterial;
+                int p=i-atlases.Length;
+                var mesh=props[p];
+                int start=atlases.Length+propMaterialStart[p];
+                library.prototypes[i]=new WorldInstanceSet.Prototype {
+                    name=mesh.name, lods=new[]{mesh}, materialStart=new[]{start} };
                 batches[i]=new Matrix4x4[1023];
             }
+            for (int i=0;i<propMaterials.Length;i++)
+                library.materials[atlases.Length+i]=propMaterials[i];
             for (int i=0;i<atlases.Length;i++)
             {
                 batches[i]=new Matrix4x4[1023];
@@ -37,7 +43,7 @@
                     triangles=new[]{0,1,2,0,2,3} };
                 mesh.bounds=new Bounds(Vector3.up*.5f,new Vector3(w*2,1,w*2));
                 library.prototypes[i]=new WorldInstanceSet.Prototype {
-                    name=atlas.name.Substring("impostor_".Length), lods=new[]{mesh} };
+                    name=atlas.name.Substring("impostor_".Length), lods=new[]{mesh}, materialStart=new[]{i} };
                 library.materials[i]=new Material(foliage){mainTexture=atlas,enableInstancing=true};
             }
         }
@@ -66,8 +72,12 @@
 
         void Draw(int p,int n)
         {
-            Graphics.DrawMeshInstanced(visible.prototypes[p].lods[0],0,visible.materials[p],
-                batches[p],n,null,ShadowCastingMode.Off,false,0,null,LightProbeUsage.Off);
+            var proto=visible.prototypes[p];
+            var mesh=proto.lods[0];
+            int start=proto.materialStart!=null && proto.materialStart.Length>0 ? proto.materialStart[0] : p;
+            for (int s=0;s<mesh.subMeshCount;s++)
+                Graphics.DrawMeshInstanced(mesh,s,visible.materials[start+s],
+                    batches[p],n,null,ShadowCastingMode.Off,false,0,null,LightProbeUsage.Off);
         }
 
         void Weather(bool clear,Camera cam,Light sun)

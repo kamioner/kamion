@@ -6,6 +6,9 @@
 - Krok 2. `tools/tilelab/quality/pack_props.py`: 50 prototypów, 56 materiałów, missing=0, library_sha256=`cbb650c29b6b4da727043143a4d134c7d554cfab50185a9de2a2bba38860bc4a`. baseColorFactor z GLB jest liniowy — packer zapisuje albedo sRGB. Słup bierze `furniture_concrete`, pylon `furniture_galv` przyciemniony wg ADR 0127, lakier aut `car_dirt.png`. Brakujące normal/rough z luminancji albedo. Plandeka: fałdy WORKING_VALUE, podłoga jasności 0,22.
 - Następny krok: render przed `pwsh tools/tilelab/quality/quality.ps1` (slot heavy, PHONE_RUN) na shaderach jakości 3, potem UV/submesh/PBR w laboratorium.
 
+- Krok 3. Render przed: GIS 77/77 w 88,69 s; Unity Personal po skopiowaniu nowszej licencji z magazynu Hub; High 1920×1080, GPU `NVIDIA GeForce GTX 1070`, load_ms=284.848. Kadry `before-*-{polna,fields,above}.png` clear/overcast: latarnie jak białe patyki, słupy i pylon bez materiału. Laboratorium dostaje UV, submeshe i mapy; `PointRenderer.ValidateLibrary` wymaga albedo.
+- Następny krok: render po `pwsh tools/tilelab/quality/quality.ps1`, obejrzeć PNG, ADR 0961, testy GIS.
+
 ## codex-g115-b9113-s25 · B-9113 Dopłata za opóźnienie
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 oraz docs/owner/BACKLOG-S110.md. Brak EventHireOvertime i B9113Tests. Wzorzec S110: czysty C# bez CargoFit, minuty całkowite, grosze, InvalidData vs NoSolution.

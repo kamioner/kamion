@@ -44,6 +44,12 @@ $code|Set-Content "$l/Assets/TileProbe.cs"
 Copy-Item "$PSScriptRoot/Build.txt" "$l/Assets/Editor/Build.cs"
 Copy-Item "$r/../../Import/GlbReader.cs","$r/../../Import/MiniJson.cs" "$l/Assets/Editor"
 Copy-Item "$d/props.txt" "$l/props.txt"
+cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd "$PSScriptRoot/pack_props.py" "$d/props.txt" "$d/library"
+if ($LASTEXITCODE) { throw 'pack_props' }
+New-Item -ItemType Directory -Force "$l/library" | Out-Null
+Copy-Item "$d/library/manifest.json" "$l/library/manifest.json"
+New-Item -ItemType Directory -Force "$l/library/maps" | Out-Null
+Copy-Item "$d/library/maps/*" "$l/library/maps"
 $libs=@(Get-Item Data/raw/derived/knyszyn-w/props/street_props.glb,art-source/world/vegetation/trees.glb)
 foreach($name in (Get-Content "$d/props.txt") -like 'fab_*'){
     $libs+=Get-ChildItem art-source/world/megascans/_generated -Recurse -Filter "$name.glb" | Sort-Object FullName | Select-Object -First 1
@@ -62,6 +68,15 @@ try {
  Get-Content "$d/tests.log" -Tail 4
  if($LASTEXITCODE){Write-Warning 'pytest failed'}
  while(Test-Path "$a/locks/PHONE_RUN"){Start-Sleep 60}
+ . "$PWD/scripts/env.ps1"
+ Repair-UnityLicenseVisibility
+ $hubLicense = Get-ChildItem "$env:LOCALAPPDATA\Packages\*\LocalCache\Local\Unity\licenses\UnityEntitlementLicense.xml" -ErrorAction SilentlyContinue |
+     Sort-Object LastWriteTime -Descending | Select-Object -First 1
+ $localLicense = Join-Path $env:LOCALAPPDATA 'Unity\licenses\UnityEntitlementLicense.xml'
+ if ($hubLicense -and ((-not (Test-Path $localLicense)) -or $hubLicense.LastWriteTime -gt (Get-Item $localLicense).LastWriteTime)) {
+     New-Item -ItemType Directory -Force (Split-Path $localLicense) | Out-Null
+     Copy-Item $hubLicense.FullName $localLicense -Force
+ }
  $exe='C:/Program Files/Unity/Hub/Editor/6000.3.28f1/Editor/Unity.exe'
  $proc=Start-Process $exe -Wait -PassThru -WindowStyle Hidden -ArgumentList "-batchmode -quit -projectPath `"$l`" -buildTarget Win64 -executeMethod Build.Run -logFile `"$d/editor.log`""
  if($proc.ExitCode){Select-String "$d/editor.log" -Pattern 'error |Exception|failed' | Select-Object -Last 12; throw $proc.ExitCode}
