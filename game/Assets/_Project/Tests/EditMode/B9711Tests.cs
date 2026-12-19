@@ -197,7 +197,7 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(Outcome.InvalidData, Plan(Pallets, "O", "T", 0, 10, Speed, "A",
                 new[] { Wh("W", 0, 10, 1, (string)null) }, okLegs).Status);
             Assert.AreEqual(Outcome.InvalidData, Plan(Pallets, "O", "T", 0, 10, Speed, "A",
-                new Warehouse { Id = "W", OpenMinute = 0, CloseMinute = 10, IssueMinutes = 1, BallClasses = null }, okLegs).Status);
+                new[] { new Warehouse { Id = "W", OpenMinute = 0, CloseMinute = 10, IssueMinutes = 1, BallClasses = null } }, okLegs).Status);
             Assert.AreEqual(Outcome.InvalidData, Plan(Pallets, "O", "T", 0, 10, Speed, "A",
                 new[] { Wh("W", 0, 10, 1, "A", "A") }, okLegs).Status);
             Assert.AreEqual(Outcome.InvalidData, Plan(Pallets, "O", "T", 0, 10, Speed, "A",
