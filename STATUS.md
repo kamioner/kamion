@@ -1,3 +1,11 @@
+## codex-g115-b9111-s25 · B-9111 Zwrot po imprezie
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S110.md. Brak wcześniejszego `EventHireReturn` i `B9111Tests`. Model w czystym C# (tylko biblioteka standardowa, bez `CargoFit` i bez Unity).
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/EventHireReturn.cs` oraz `.meta` (GUID `53953c47b905436eac9904056a1025c0`). Rozliczanie per `(ContractId, ModelId)`, odrębne uszkodzenia i saldo braków, nadwyżka w jednej umowie jest błędem nawet przy niedoborze w drugiej, pełna walidacja zakresów/odwołań/duplikatów/przepełnień, `InvalidData` vs `NoSolution`, sortowanie zdarzeń po minucie i ID Ordinal.
+- Krok 3. Zapisano `game/Assets/_Project/Tests/EditMode/B9111Tests.cs` oraz `.meta` (GUID `f52dc9559e9549aab6848f4adfec46af`) — 7 przypadków NUnit EditMode.
+- Krok 4. Kompilacja `CompileTests.csproj` (-warnaserror, .NET SDK 10.0.404, C# 9, NUnit 3.14.0): 0 ostrzeżeń, 0 błędów (`build.log`). Próba offline `Probe.csproj`: **7/7 przypadków, 319/319 asercji PASS** (`offline.log`). Unity nieuruchamiany (D107).
+- Następny krok dla lidera: `git merge --no-ff codex-g115-b9111-s25`, potem zbiorczy odbiór EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i potwierdzenie 7 przypadków `Game.Tests.EditMode.B9111Tests` w XML.
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
