@@ -8684,3 +8684,6 @@ B-9206 | .NET 7/7, 44 asercje, GIS 77/77. Raport C:\Users\matma\Documents\Claude
 
 B-9306 | Model wydaje komplet po sprawdzeniu wszystkich pozycji. CargoFit przed walidacją.
 Dalej po dodaniu testów: git diff --check
+
+B-9306 | Dodano 6 przypadków NUnit EditMode.
+Dalej: dotnet run --project artifacts/codex-g117-b9306-s25/proba
