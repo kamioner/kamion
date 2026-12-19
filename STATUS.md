@@ -6,6 +6,9 @@
 - Krok 2. Zapisano `EventHireOvertime.cs` (GUID `30af8ab9adba402d990616660992aca5`). Ostatni zwrot po minucie, remis ID ordinal; tolerancja; bloki rozpoczęte; pułap; brak zwrotu = NoSolution.
 - Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9113Tests.cs` oraz `.meta`.
 
+- Krok 3. Zapisano `B9113Tests.cs` (GUID `90c6abe6443a4289a09a68e378b1d633`), 7 przypadków NUnit EditMode. Unity nie uruchamiano.
+- Następny krok: skompilować kopie w `artifacts/codex-g115-b9113-s25/proba` przez `dotnet build` i uruchomić asercje offline.
+
 ## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S105.md. Brak LibraryRunDetour i B8608Tests. Jedyna zależność zewnętrzna: CargoFit.cs (tylko odczyt).
