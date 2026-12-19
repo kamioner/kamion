@@ -8705,3 +8705,4 @@ Dalej: dotnet new console --no-restore -o artifacts/codex-g118-b9404-s25/proba
 B-9404 | Offline 6/6, 37 asercji, GIS 77/77. artifacts/codex-g118-b9404-s25/WYNIKI.md. Unity UNVERIFIED.
 Dalej dla lidera po zajęciu slotu, kontrola XML Game.Tests.EditMode.B9404Tests: pwsh scripts/test.ps1 -Platform EditMode
 tile-podlaskie-107-155-r3-s25 — Scalenie main i zachowanie obu historii. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-107-155 --check-route
+tile-podlaskie-107-155-r3-s25 — check-route OK. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-107-155 --context --refresh-restrictions
