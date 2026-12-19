@@ -8809,3 +8809,5 @@ Próba offline .NET SDK 10.0.404 (`Release -warnaserror`): 0 błędów, 0 ostrze
 Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
 B-9511 · Przeczytano zasady, D102–107, S114 i CargoFit. SDK 10.0.404, punkt wyjścia 63480b19.
 Dalej: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
+B-9511 · Model, blokada CargoFit, walidacja i sortowanie ordinal. Braki liczone dla całego zamówienia.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/PotteryRunSets.cs artifacts/codex-g119-b9511-s25/proba
