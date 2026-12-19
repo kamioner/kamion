@@ -8799,3 +8799,10 @@ Release SDK 10.0.404 bez błędów i ostrzeżeń. Offline 34/34.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 GIS 77/77. Raport i logi w C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8602-s25. Unity UNVERIFIED, odbiór zbiorczy XML.
 Następnie lider: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+### B-8710 · codex-g111-b8710-s25
+Sprawdzono CLAUDE.md, AGENT-RULES.md, docs/06, D102–D107, BACKLOG-S106.md i CargoFit.cs. Brak modelu i testów na starcie.
+Dodano `Game.Gameplay.DairyHaulExposure` + `.meta` (guid `219a129f449e49f994640061d2bb149b`) oraz `Game.Tests.EditMode.B8710Tests` + `.meta` (guid `9596ecdce0f541c18fef35c64e1f2070`, 7 przypadków).
+Weryfikacja offline .NET SDK 10.0.404 (`LangVersion=9.0`, `ImplicitUsings=disable`, `-warnaserror`): 0 błędów, 0 ostrzeżeń, 7/7 PASS, 105 asercji (`C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g111-b8710-s25\offline.log`).
+Unity UNVERIFIED — zbiorczy odbiór fali (D107). Testy GIS nieuruchamiane (zmiana wyłącznie 4 nowych plików C#/.meta, poza światem/GIS).
+Następnie lider: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
