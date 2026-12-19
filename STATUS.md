@@ -8678,3 +8678,4 @@ Lider po zajęciu slotu sprawdza 7 przypadków w XML — pwsh scripts/test.ps1 -
 
 B-9209 · Model, walidacja i dobór zestawów gotowe. Dalej: dotnet new console -o artifacts/codex-g116-b9209-s25/proba --no-restore
 B-9209 · Dodano 5 przypadków NUnit. Dalej: dotnet run --project artifacts/codex-g116-b9209-s25/proba
+B-9209 · Offline 556/556, budżety 77/77, raport WYNIKI.md. Dalej lider D107: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (zbiorczo, sprawdzić 5 przypadków w XML).
