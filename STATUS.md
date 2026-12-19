@@ -8661,3 +8661,4 @@ B-8508 offline 62/62 asercje, GIS 77/77, GUID unikalne. Unity UNVERIFIED do zbio
 Model i meta gotowe. Termin w minutach Int64, remis ordinal, przepełnienie to InvalidData.
 Następnie `Copy-Item game/Assets/_Project/Gameplay/CycleStageWaveDrop.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g113-b8902-s25\proba`.
 Dodano 7 przypadków Game.Tests.B8902Tests i meta. Następnie dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g113-b8902-s25\proba po przygotowaniu próby.
+Offline 86/86, GIS 77/77. Unity UNVERIFIED do XML fali D107. Następnie dla lidera Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g113-b8902-s25\WYNIKI.md
