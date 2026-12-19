@@ -8744,3 +8744,4 @@ Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m p
 tile-podlaskie-124-100-r3-s25 scalono main, zachowano oba dzienniki. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py
 tile-podlaskie-124-100-r3-s25 pytest 75 OK, 2 skipped. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/edge_closures_check.py podlaskie-124-100
 tile-podlaskie-124-100-r3-s25 szew W 5 dróg 0 FAIL, produkty revisions/330ab3e13f625276c7c25acbfde922256ae3980d zweryfikowane SHA. Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-124-100-r3-s25/audit.log'
+tile-podlaskie-124-100-r3-s25 raport i ADR 0604, odbiór playera oczekuje. Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-124-100-r3-s25/WYNIKI.md'
