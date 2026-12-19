@@ -8619,3 +8619,4 @@ B-8405 — .NET 26/26, GIS 77/77, raport artifacts/codex-g108-b8405-s25/WYNIKI.m
 tile-podlaskie-090-151-r3-s25 — CheckOnly 12/12, LFS bez wskaźników. Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-090-151 -CacheRoot F:/kamion-archiwum/cache-prep/podlaskie-090-151 -DetachDerived
  tile-podlaskie-090-151-r3-s25 — Prywatny staging 12/12. Dalej: & wgpy.cmd tools/worldgen/build_region.py --region podlaskie-090-151 --offline-index
  tile-podlaskie-090-151-r3-s25 — Region offline OK. Dalej: & wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-090-151 --check-route
+ tile-podlaskie-090-151-r3-s25 — N-S 46 węzłów, cztery punkty QA. Dalej: & wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-090-151 --context --refresh-restrictions
