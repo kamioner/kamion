@@ -8807,3 +8807,8 @@ Dodano testy NUnit `Game.Tests.EditMode.B8607Tests` (8 przypadków, guid `56fc3c
 Następnie: zbudować i uruchomić próbę offline w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8607-s25\proba` przez .NET SDK.
 Próba offline .NET SDK 10.0.404 (`Release -warnaserror`): 0 błędów, 0 ostrzeżeń, `8/8 PASS`, `119/119` asercji. GIS pytest: `77 passed in 221.96s`. Raport i logi w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8607-s25\WYNIKI.md`. Unity `UNVERIFIED` (odbiór zbiorczy D107).
 Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
+
+## codex-g115-b9107-s25 · B-9107 · Brygada montażowa (EventHireCrew)
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES.md, docs/06, D102–D107 i BACKLOG-S110.md. Wygenerowano unikalne GUID-y (`9009f3ddb22148e29893d3dd506d0701`, `4f42030fe0ac4bbeb472beab6d7decac`).
+- Krok 2. Zaimplementowano czysty C# `Game.Gameplay.EventHireCrew` (+ `.meta`) bez zależności od innych kart: scalanie nachodzących/stycznych zmian per osoba, sweep-line po osi `[od, do)` minut całkowitych z grupowaniem wszystkich zmian na danej minucie (zachowanie ciągłości przy wymianie składu bez spadku liczebności), rozróżnienie `Found`/`NotFound`/`InvalidInput` z `ErrorReason`, kontrola zakresów/odwołań/duplikatów definicji/przepełnień, sortowanie ordinal.
+- Następny krok: dodać `game/Assets/_Project/Tests/EditMode/B9107Tests.cs` (+ `.meta`), potem zbudować próbę offline .NET w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g115-b9107-s25\proba`.
