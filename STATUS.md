@@ -8770,3 +8770,5 @@ tile-podlaskie-094-159-r3-s25 Archiwum F:/kamion-archiwum/produkty-podlasie/podl
 
 B-9605 WIP. Model jednej hali, zwroty przed wydaniami, 3 werdykty CargoFit.
 Dalej: Get-Content game/Assets/_Project/Gameplay/ShuttleRacketLoan.cs
+B-9605 WIP. 7 przypadków NUnit EditMode, w tym styk i przepełnienie.
+Dalej: dotnet new console -o artifacts/codex-g120-b9605-s25/proba --no-restore
