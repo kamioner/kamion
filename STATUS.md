@@ -8814,3 +8814,5 @@ GIS 77/77 PASS. Dodano GlazingRackFork.Check i walidację pełnej tabeli bez ary
 Następnie `Copy-Item game/Assets/_Project/Gameplay/{CargoFit,GlazingRackFork}.cs artifacts/codex-g114-b9004-s25/proba` (bash).
 Dodano 11 przypadków NUnit i skopiowano trzy źródła do proba.
 Następnie `dotnet build artifacts/codex-g114-b9004-s25/proba -c Release -warnaserror` po utworzeniu projektu próby.
+.NET SDK 10.0.404 Release bez ostrzeżeń i błędów. NUnit offline 11/11, 45 asercji. GUID unikalne, kopie zgodne SHA-256. Dowody w artifacts/codex-g114-b9004-s25/WYNIKI.md.
+D107 Unity UNVERIFIED. Lider przy odbiorze fali po zajęciu slotu: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola XML Game.Tests.EditMode.B9004Tests.
