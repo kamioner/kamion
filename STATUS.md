@@ -8687,3 +8687,5 @@ Model rozładunku po kontroli CargoFit, walidacja ID i pokrycia trasy. W bazie d
 Następny krok: `cp game/Assets/_Project/Gameplay/{CargoFit,RegattaClubBackhaul}.cs artifacts/codex-g117-b9313-s25/proba` (bash).
 Dodano 5 przypadków NUnit EditMode, skopiowano źródła do próby offline.
 Następny krok: `dotnet run --project artifacts/codex-g117-b9313-s25/proba -c Release` po przygotowaniu próby.
+Offline 16 722 asercje PASS, budżety 77 PASS. Raport artifacts/codex-g117-b9313-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera po zbiorczym odbiorze fali: `rg "Game.Tests.EditMode.B9313Tests" artifacts/tests -g "*.xml"`.
