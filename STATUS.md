@@ -8567,3 +8567,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/DomeCustody.cs
 
 B-6613 · Przygotowano Game.Tests.EditMode.B6613Tests, 15 przypadków.
 Następny krok: dotnet test artifacts/codex-g90-b6613-s25/proba
+
+B-6613 · Offline 15/15, 39 asercji, GIS 77/77. Raport i logi w artifacts/codex-g90-b6613-s25. Unity UNVERIFIED.
+Następny krok lidera po odbiorze fali: Get-ChildItem artifacts -Recurse -Filter *.xml | Select-String 'Game.Tests.EditMode.B6613Tests'
