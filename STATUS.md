@@ -8615,3 +8615,5 @@ B-8407: model kontroli i wymian, walidacja całej historii i CargoFit. W bazie b
 Dalej: dotnet new console -o artifacts/codex-g108-b8407-s25/proba --no-restore
 B-8407: 7 przypadków NUnit EditMode przygotowanych do odbioru D107.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/MicrofilmSealTrail.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g108-b8407-s25/proba
+B-8407: .NET 7/7, 57 asercji, GIS 77/77, GUID unikalne. artifacts/codex-g108-b8407-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (Game.Tests.EditMode.B8407Tests, 7 w XML).
