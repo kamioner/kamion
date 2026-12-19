@@ -8576,3 +8576,6 @@ Następny krok: dotnet new console --no-restore -o C:\Users\matma\Documents\Clau
 
 B-7012 · Game.Tests.B7012Tests, 7 przypadków do odbioru Unity.
 Następny krok: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g94-b7012-s25\proba
+
+B-7012 · 54/54 asercje offline, 77/77 GIS, kompilacja NUnit bez błędów. Unity UNVERIFIED do odbioru XML.
+Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g94-b7012-s25\WYNIKI.md
