@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7313 · Sprawdzono D102–D107, S92 i CargoFit. W bazie brak modelu i testów.
 Dalej: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
+
+B-7313 · Model i metadane gotowe, kompilacja offline OK. Grupy według właściciela i stanu, ID ordinal.
+Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g97-b7313-s25/proba
