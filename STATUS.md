@@ -8655,3 +8655,5 @@ Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produ
 ## codex-g109-b8515-s25 B-8515
 Model RailExpoFee, 3 typy wpisów, dni od 0, bramka Pallets. BACKLOG-S104 brak w bazie.
 Następnie `Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/RailExpoFee.cs artifacts/codex-g109-b8515-s25/proba`.
+B-8515 przygotowano 8 przypadków NUnit EditMode i kopie modelu z CargoFit.
+Następnie `dotnet new console --no-restore -o artifacts/codex-g109-b8515-s25/proba`.
