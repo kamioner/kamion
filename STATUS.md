@@ -8591,3 +8591,7 @@ Następnie na kopii SDK dotnet run --project artifacts/codex-g100-b7601-s25/Offl
 
 B-7601 — offline 33/33 asercje, GIS 77/77. Raport artifacts/codex-g100-b7601-s25/WYNIKI.md. Unity UNVERIFIED.
 Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (sprawdzić Game.Tests.EditMode.B7601Tests w XML).
+
+### B-8103 | codex-g105-b8103-s25
+Sprawdzono D102–107 i CargoFit. Brak BACKLOG-S100 i modelu na bazie 9e60da87. SDK 10.0.404.
+Następny krok po napisaniu modelu: `git diff --cached --check`.
