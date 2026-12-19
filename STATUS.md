@@ -8573,3 +8573,6 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 
 B-7113 | Model po CargoFit, 3 pola zgodności, kolejka i niedobory. BACKLOG-S90 brak w bazie.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/KilnTileReserve.cs
+
+B-7113 | 8 przypadków NUnit i kopie do próby SDK.
+Następny krok: dotnet test artifacts/codex-g95-b7113-s25/proba/proba.csproj -c Release
