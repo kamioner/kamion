@@ -8582,3 +8582,7 @@ Dalej: New-Item -ItemType Directory -Force artifacts/codex-g99-b7515-s25/proba
 ## B-7515 · próba .NET
 PASS 57 asercji, 7 przypadków, 0 błędów i ostrzeżeń.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## B-7515 · odbiór
+GIS 77 PASS, raport i logi w artifacts/codex-g99-b7515-s25. Unity UNVERIFIED do zbiorczego XML.
+Dalej: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g99-b7515-s25/WYNIKI.md
