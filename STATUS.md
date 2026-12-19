@@ -8693,3 +8693,6 @@ Dalej (lider po integracji i zajęciu slotu): pwsh scripts/test.ps1 -Platform Ed
 
 B-9413 · Model rozlicza pary kaszta/symbol w porządku ordinal bez sum globalnych.
 Następnie: New-Item -ItemType Directory -Force 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g118-b9413-s25\proba' i przygotowanie prób.
+
+B-9413 · Przygotowano 5 przypadków NUnit EditMode, w tym zamianę bez strat.
+Następnie: pwsh -File 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g118-b9413-s25\proba.ps1'
