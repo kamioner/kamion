@@ -8582,3 +8582,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-7101 — GIS 77/77, raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g95-b7101-s25/WYNIKI.md. Unity UNVERIFIED (D107).
 Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.Tests.EditMode.B7101Tests'
+
+B-7602: model jednego zamówienia, 6 przyczyn odmowy, bramka CargoFit. Baza 1462f5a878.
+Następnie: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g100-b7602-s25/offline --no-restore
