@@ -8588,3 +8588,6 @@ Następny krok: dotnet new console -o artifacts/codex-g96-b7206-s25/proba --no-r
 
 B-7206: 7 przypadków NUnit EditMode przygotowanych do odbioru D107. Utworzono projekt próby.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/VeloPartsBrakes.cs artifacts/codex-g96-b7206-s25/proba
+
+B-7206: offline 34/34, 7 przypadków. Raport artifacts/codex-g96-b7206-s25/WYNIKI.md. Unity UNVERIFIED do zbiorczego XML.
+Następny krok (powtórka): Set-Location artifacts/codex-g96-b7206-s25/proba; pwsh -File run.ps1
