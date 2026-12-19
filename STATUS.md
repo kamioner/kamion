@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8012: model Replay, CargoFit, walidacja i stan przed konfliktem. Brak BACKLOG-S99 na gałęzi.
 Dalej: Get-Content game/Assets/_Project/Gameplay/OrienteerCustody.cs
+
+B-8012: 6 metod NUnit EditMode, oba GUID wygenerowane.
+Dalej: New-Item -ItemType Directory -Force artifacts/codex-g104-b8012-s25/proba
