@@ -116,6 +116,8 @@ E:\kamion-wt\codex-podlasie-produkty17-s25 5878404419
 E:\kamion-wt\codex-podlasie-produkty27-s25 8518400543
 E:\kamion-wt\codex-podlasie-produkty29-s25 6069419350
 E:\kamion-wt\codex-podlasie-produkty34-s25 6079919061
+E:\kamion-wt\codex-g106-b8207-s25 4209443095
+E:\kamion-wt\codex-g106-b8208-s25 4291802509
 ~~~
 ### Niescalone z exit= poza chronionymi (136)
 ~~~
@@ -256,12 +258,12 @@ codex-post12-integ4-s25 exit=0
 mistral-review-integration2-s25 exit=0
 mistral-review-w20-vqa-s25 exit=0
 ~~~
-Usunięto 15 kolejnych worktree przez rmwt.ps1. Następny krok — `uv run --no-project python audit48.py`.
+Usunięto również dwie pozostałości g106. Następny krok — `git worktree prune --dry-run`.
 
 ### Bilans
 GB dziesiętne. Zmiana wolnego miejsca obejmuje również inne procesy.
 | Dysk | Wolne po (B) | Zmiana od początku (GB) | Zmiana od wznowienia (GB) | Suma usuniętych katalogów (GB) |
 |---|---:|---:|---:|---:|
-| C | 501344641024 | 265.471 | 0.793 | 95.037 |
+| C | 501366427648 | 265.492 | 0.814 | 95.037 |
 | D | 171429933056 | 19.541 | -1.540 | 23.763 |
-| E | 188016644096 | -8.378 | 100.491 | 99.094 |
+| E | 196680511488 | 0.286 | 109.155 | 107.595 |
