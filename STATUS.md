@@ -8815,3 +8815,12 @@ Dodano testy NUnit `Game.Tests.EditMode.B8607Tests` (8 przypadków, guid `56fc3c
 Następnie: zbudować i uruchomić próbę offline w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8607-s25\proba` przez .NET SDK.
 Próba offline .NET SDK 10.0.404 (`Release -warnaserror`): 0 błędów, 0 ostrzeżeń, `8/8 PASS`, `119/119` asercji. GIS pytest: `77 passed in 221.96s`. Raport i logi w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8607-s25\WYNIKI.md`. Unity `UNVERIFIED` (odbiór zbiorczy D107).
 Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
+## B-9004 · codex-g114-b9004-s25
+Sprawdzono S109, D102–107 i CargoFit. W bazie brak modelu i testów B9004.
+Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+GIS 77/77 PASS. Dodano GlazingRackFork.Check i walidację pełnej tabeli bez arytmetyki na masie i wysięgu.
+Następnie `Copy-Item game/Assets/_Project/Gameplay/{CargoFit,GlazingRackFork}.cs artifacts/codex-g114-b9004-s25/proba` (bash).
+Dodano 11 przypadków NUnit i skopiowano trzy źródła do proba.
+Następnie `dotnet build artifacts/codex-g114-b9004-s25/proba -c Release -warnaserror` po utworzeniu projektu próby.
+.NET SDK 10.0.404 Release bez ostrzeżeń i błędów. NUnit offline 11/11, 45 asercji. GUID unikalne, kopie zgodne SHA-256. Dowody w artifacts/codex-g114-b9004-s25/WYNIKI.md.
+D107 Unity UNVERIFIED. Lider przy odbiorze fali po zajęciu slotu: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola XML Game.Tests.EditMode.B9004Tests.
