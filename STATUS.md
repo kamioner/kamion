@@ -8659,3 +8659,5 @@ B-8513 · Replay odtwarza ruchy, raportuje konflikty i grupuje odbiory ordinal. 
 Dalej: `dotnet new console -o artifacts/codex-g109-b8513-s25/proba --no-restore`
 B-8513 · Przygotowano 7 przypadków NUnit EditMode, w tym ponowny zwrot i wznowienie wydawania.
 Dalej: `Get-Content artifacts/codex-g109-b8513-s25/proba/proba.csproj`
+B-8513 · .NET 10.0.404 PASS 7/7, 32 asercje, 0 ostrzeżeń i błędów. Oba GUID unikalne.
+Dalej: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
