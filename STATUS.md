@@ -1,3 +1,9 @@
+## codex-g122-b9808-s25 · B-9808 Wybór rampy hali
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S117.md oraz CargoFit.cs. Wzorzec algorytmu: TableTennisDockChoice (B-9707) + B9707Tests.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/VolleyballDockWindow.cs` i `.meta` (GUID `c1ba446088c047b9bd49a152afdfd9bb`, unikalny wg git grep), commit `c631851d04`. Najwcześniejsza wolna luka `[od, do)` w godzinach każdej rampy po odjęciu rezerwacji, styk dozwolony, najwcześniejszy start wygrywa, remisy po ID ordinal, CargoFit przed walidacją, InvalidData vs Infeasible, bez przepełnień (forma odejmowania), wejście niezmieniane.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9808Tests.cs` + `.meta` (NUnit EditMode, 7 przypadków), commit WIP.
+
 ## codex-g121-b9715-s25 · B-9715 Kursy na przełomie dnia
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S116.md oraz CargoFit.cs. Brak TableTennisNightLedger i B9715Tests.
