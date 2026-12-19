@@ -8569,3 +8569,5 @@ B-5905 · GIS 77/77, raport artifacts/codex-g83-b5905-s25/WYNIKI.md. Unity UNVER
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5905Tests'
 
 B-7413: model sald filii i bramka CargoFit. Dalej: Get-Content game/Assets/_Project/Gameplay/BookRelayCrateDebt.cs (przegląd przed NUnit).
+
+B-7413: 7 przypadków NUnit EditMode. Dalej: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g98-b7413-s25/proba --no-restore
