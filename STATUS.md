@@ -8669,3 +8669,5 @@ Następny krok lidera po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps
 
 B-8912 · Model grupuje zwroty, sprawdza CargoFit i sumy Int64. Pełne stosy liczone dzieleniem.
 Następnie: dotnet new console --no-restore -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g113-b8912-s25\proba
+B-8912 · NUnit Game.Tests.EditMode.B8912Tests, 9 przypadków. Kopie w proba.
+Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g113-b8912-s25\proba -c Release
