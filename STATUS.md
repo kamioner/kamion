@@ -8597,3 +8597,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/PaneRescueShock.cs
 
 B-7909: przygotowano 8 przypadków NUnit i kopie do próby SDK.
 Następnie: dotnet run --project artifacts/codex-g103-b7909-s25/proba -c Release
+
+B-7909: offline 38/38, GIS 77/77, raport i dowody skopiowane. Unity UNVERIFIED do XML fali.
+Następnie (lider, slot heavy): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
