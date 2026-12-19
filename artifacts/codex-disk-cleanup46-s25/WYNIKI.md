@@ -99,3 +99,13 @@ Brak.
 - C:\kamion-wt\codex-g91-b6714-s25 6079189424
 - C:\kamion-wt\codex-g95-b7101-s25 6078192238
 - C:\kamion-wt\codex-g95-b7105-s25 6079173436
+- C:\kamion-wt\codex-game-triage97-s25 6078188805
+- C:\kamion-wt\codex-game-triage95-s25 6078188767
+- C:\kamion-wt\codex-game-triage102-s25 6078230598
+- C:\kamion-wt\codex-game-triage101-s25 6078222819
+- C:\kamion-wt\codex-game-triage100-s25 6078182411
+- C:\kamion-wt\codex-g99-b7510-s25 6080403596
+- C:\kamion-wt\codex-g99-b7509-s25 6078182799
+- C:\kamion-wt\codex-g99-b7508-s25 6079161394
+
+Po git worktree prune brak osieroconych katalogów fizycznych. Równolegle działał inny rmwt, przy codex-g95-b7110-s25 katalog zniknął w trakcie operacji. Pominięto go w sumie. D:\kamion-archive i D:\kamion-backup nie znaleziono.
