@@ -3,6 +3,9 @@
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S106. Brak DairyHaulZone i B8703Tests. Model: przecięcie zamkniętych zakresów partii i agregatu w dziesiątych °C, nastawa najbliższa bieżącej albo niewykonalność. CargoFit tylko odczyt.
 - Następny krok: zapisać `game/Assets/_Project/Gameplay/DairyHaulZone.cs` oraz `.meta`.
 
+- Krok 2. Zapisano DairyHaulZone.cs (GUID a1468a69106c4682862e62526e12b3bd). Przecięcie zamknięte, nastawa najbliższa bieżącej, styk w jednym punkcie dozwolony, remis granic po ID ordinal. CargoFit przed walidacją; Unknown/Incompatible bez wyniku.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B8703Tests.cs` oraz `.meta`.
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
