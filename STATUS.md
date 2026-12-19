@@ -8596,3 +8596,4 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 19.12 ADR 0960 — 16 odblokowanych, 5 potwierdzonych, CheckOnly 21/21 OK. Dalej: wgpy.cmd -m pytest -q tests/gis/test_podlasie_gaps.py tests/gis/test_podlasie_registry.py
 19.12 ADR 0960 — selektor powiatów A00 i dokładny A02, filtr budynków dalekiego planu, rejestr i IDW 9/9. Dalej: wgpy.cmd -m artifacts.codex-podlasie-luki-s25.verify
 19.12 ADR 0960 — wspólna kontynuacja, szwy 15,59 i 0,40 → 0 m, CheckOnly 21/21. Dalej: wgpy.cmd -m pytest -q tests/gis/test_podlasie_gaps.py tests/gis/test_stage_ortho_masks.py
+19.12 ADR 0960 — 129 testów OK, maski PNG obejrzane, 21 kart r3 wpisanych raz do queue.txt. Dalej po integracji: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-115-121 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-115-121 -CheckOnly
