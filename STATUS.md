@@ -8606,3 +8606,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8403 — model porównuje dwa kursy, jedna para na ID zbioru. Błędy wejścia zgłasza ArgumentException.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/MicrofilmSeparation.cs artifacts/codex-g108-b8403-s25/proba
+
+B-8403 — 6 przypadków NUnit, kopie źródeł w proba.
+Następnie: dotnet run --project artifacts/codex-g108-b8403-s25/proba
