@@ -8588,3 +8588,6 @@ Następnie: dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-
 
 B-7706 — 9 przypadków Game.Tests.B7706Tests, model .NET 0 błędów.
 Następnie: dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g101-b7706-s25/proba/proba.csproj
+
+B-7706 — offline 27/27, budżety 77/77, raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g101-b7706-s25/WYNIKI.md. Unity UNVERIFIED.
+Odbiór fali przez lidera po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
