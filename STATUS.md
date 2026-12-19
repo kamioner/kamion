@@ -8588,3 +8588,6 @@ Dalej po dodaniu przypadków: dotnet run --project artifacts/codex-g97-b7312-s25
 
 B-7312 — 5 przypadków EditMode, odpowiednik offline 59/59. Unity UNVERIFIED.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-7312 — GIS 77/77, raport i dowody w artifacts/codex-g97-b7312-s25/WYNIKI.md. Odbiór D107 u lidera.
+Dalej po integracji w slocie lidera: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
