@@ -8574,3 +8574,7 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 ## B-7515 · model
 CargoFit i rozliczenia pełnej historii, doby od 0. Brak BACKLOG-S94 na gałęzi.
 Dalej: Get-Content game/Assets/_Project/Gameplay/ClockDialLedger.cs
+
+## B-7515 · testy
+7 przypadków Game.Tests.B7515Tests do odbioru Unity.
+Dalej: New-Item -ItemType Directory -Force artifacts/codex-g99-b7515-s25/proba
