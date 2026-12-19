@@ -8685,3 +8685,6 @@ B-9206 | .NET 7/7, 44 asercje, GIS 77/77. Raport C:\Users\matma\Documents\Claude
 ### B-9401 · codex-g118-b9401-s25
 Model liczy skład według kroju i znaku BMP. W bazie d39a161f brak obu plików C#.
 Następnie przygotować próbę i testy — `dotnet new console -o artifacts/codex-g118-b9401-s25/proba --no-restore`.
+
+B-9401 · Przygotowano 5 testów EditMode oraz projekt próby offline.
+Następnie po skopiowaniu źródeł i dodaniu asercji: dotnet run --project artifacts/codex-g118-b9401-s25/proba -c Release
