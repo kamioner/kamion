@@ -8609,3 +8609,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/MicrofilmReelPick.cs (przeglad 
 
 B-8401: przygotowano 7 przypadkow NUnit EditMode. Unity UNVERIFIED wg D107.
 Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g108-b8401-s25/proba -c Release (po przygotowaniu kopii).
+
+B-8401: .NET 49178/49178 asercji, GIS 77/77. Raport artifacts/codex-g108-b8401-s25/WYNIKI.md.
+Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B8401Tests, 7 przypadkow).
