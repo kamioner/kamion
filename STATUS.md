@@ -1,3 +1,10 @@
+## codex-g110-b8605-s25 · B-8605 · dostęp do palet
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES.md, docs/06*, D102–D107, BACKLOG-S105.md oraz CargoFit.cs. Baza `e0c66e6fd3520c669afe3318bd319d620aec2256` bez plików B-8605.
+- Krok 2. Utworzono `LibraryRunAccess.cs`, `B8605Tests.cs` oraz oba `.meta` z unikalnymi GUID (`fc182a3a3a194e059bcf092e5b7c6b59`, `91471c9f42c441bd900f11d73a386646`, `NO_COLLISIONS` w `git grep`).
+- Krok 3. Zweryfikowano offline kopie `CargoFit.cs` i `LibraryRunAccess.cs` (identyczne SHA-256) w `.NET SDK 10.0.404` z `LangVersion=9.0` i `-warnaserror`: 0 błędów, 0 ostrzeżeń, 8/8 przypadków, 173 asercje PASS (`artifacts/codex-g110-b8605-s25/build.log`, `offline.log`).
+- Następny krok dla lidera przy odbiorze fali: `git merge --no-ff codex-g110-b8605-s25`, potem zbiorcze testy Unity `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (sprawdzić 8 przypadków `Game.Tests.EditMode.B8605Tests` w XML).
+
 ## codex-b916-s25 · profil jakości Gate 3
 
 - Krok 1. Przeczytano reguły, rundę 259 i ADR 0246. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-916. Parser wybiera pierwszy BEGIN z logu, a weryfikator pomija tier manifestu.
