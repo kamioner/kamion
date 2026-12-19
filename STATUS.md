@@ -8567,3 +8567,6 @@ Dalej: dotnet build artifacts/codex-g92-b6810-s25/proba
 
 B-6810 · .NET build 0 błędów i ostrzeżeń, dodano 12 przypadków NUnit EditMode.
 Dalej: dotnet run --project artifacts/codex-g92-b6810-s25/proba
+
+B-6810 · SDK PASS 77 asercji / 12 przypadków, GIS 77 passed. WYNIKI.md i logi w artifacts/codex-g92-b6810-s25. Unity UNVERIFIED.
+Lider po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B6810Tests'
