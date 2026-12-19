@@ -8811,3 +8811,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
 ### B-9108 · codex-g115-b9108-s25
 Przeczytano CLAUDE.md, AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 (docs/11_DECYZJE_WLASCICIELA.md) i docs/owner/BACKLOG-S110.md. Dodano model `Game.Gameplay.EventHireRoute` (`game/Assets/_Project/Gameplay/EventHireRoute.cs` + `.meta`, guid `faa1db69a1fa4379b763f6d497b0ae48`, unikalny względem repo).
 Następnie: dodać testy NUnit `Game.Tests.EditMode.B9108Tests` + `.meta` (`git add game/Assets/_Project/Tests/EditMode/B9108Tests.cs*`).
+Dodano testy NUnit `Game.Tests.EditMode.B9108Tests` (7 przypadków, `game/Assets/_Project/Tests/EditMode/B9108Tests.cs` + `.meta`, guid `9aae1e9faea24f3e9444fce67ae2582e`, unikalny względem repo).
+Następnie: utworzyć i uruchomić próbę offline .NET SDK w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g115-b9108-s25\proba`.
