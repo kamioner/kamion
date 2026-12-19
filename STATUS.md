@@ -8635,3 +8635,6 @@ Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd too
 
 ## tile-podlaskie-067-106-r3-s25 — Szwy 12/12 OK, DK64 przez 064-102, próbka za S do odbioru z 067-105
 Następnie: Get-Content artifacts/tile-podlaskie-067-106-r3-s25/seams.md
+
+## tile-podlaskie-067-106-r3-s25 — Raport WYNIKI.md i SHA256.csv w prywatnych artifacts, oczekuje Win64
+Następnie: pwsh scripts/unity-slot.ps1 -Status
