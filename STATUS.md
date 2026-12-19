@@ -8588,3 +8588,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/BalloonMeetRoute.cs
 
 B-7307: 5 przypadków NUnit EditMode przygotowanych do D107. Następna próba offline po skopiowaniu źródeł.
 dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g97-b7307-s25/proba
+
+B-7307: offline 28/28 asercji, 5 przypadków. GIS 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g97-b7307-s25/WYNIKI.md. Unity UNVERIFIED (D107).
+Lider po odbiorze fali: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B7307Tests'
