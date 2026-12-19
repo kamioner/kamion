@@ -8622,3 +8622,5 @@ tile-podlaskie-124-100-r3-s25 staging 9/9 na D: (cel junction), osobne osm/gugik
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-124-100 --offline-index
 tile-podlaskie-124-100-r3-s25 GRID1 2025, PRG, 129 wezlow, 156 krawedzi, 230 budynkow
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-124-100-r3-s25
+tile-podlaskie-124-100-r3-s25 DK65 i punkty QA
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-124-100,podlaskie-123-100
