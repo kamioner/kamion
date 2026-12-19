@@ -8598,3 +8598,5 @@ B-8015: model raportu, walidacja i próg z danych. Doba od minuty 0, remisy wed�
 Następnie: New-Item game/Assets/_Project/Tests/EditMode/B8015Tests.cs -ItemType File
 B-8015: przygotowano 4 przypadki NUnit EditMode, w tym przepełnienie i powtarzalność.
 Następnie: dotnet build artifacts/codex-g104-b8015-s25/proba
+B-8015: .NET 48/48, GIS 77/77, raport i logi w artifacts/codex-g104-b8015-s25. Unity UNVERIFIED.
+Następnie lider w zbiorczym odbiorze D107: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
