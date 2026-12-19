@@ -8567,3 +8567,6 @@ Następny krok — Get-Content docs/owner/BACKLOG-S86.md
 
 G91 · 15 kart D107, 60 rozłącznych ścieżek, brak kolizji w 52 manifestach i 60 kartach.
 Następny krok — Get-Content artifacts/codex-game-triage91-s25/zlecenia.txt
+
+G91 · Zweryfikowano 15 task.md i wpisów kolejki, opublikowano WYNIKI.md.
+Następny krok lidera — Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts/codex-game-triage91-s25/sciezki.txt | ForEach-Object { Test-Path -LiteralPath $_ }
