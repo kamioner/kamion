@@ -8573,3 +8573,5 @@ B-6904 · NUnit Game.Tests.EditMode.B6904Tests, 11 przypadków do odbioru.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/FlaxOilScale.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g93-b6904-s25/proba
 B-6904 · .NET SDK 10.0.404 PASS 11 przypadków, 52 asercje, offline.log.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-6904 · GIS 77/77 PASS. Raport artifacts/codex-g93-b6904-s25/WYNIKI.md i dowody skopiowane. Unity UNVERIFIED (D107).
+Dalej po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B6904Tests'
