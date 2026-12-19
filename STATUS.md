@@ -8742,3 +8742,4 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-12
 tile-podlaskie-124-100-r3-s25 DK65 do skrzyzowania przed szlabanem
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py
 tile-podlaskie-124-100-r3-s25 scalono main, zachowano oba dzienniki. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py
+tile-podlaskie-124-100-r3-s25 pytest 75 OK, 2 skipped. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/edge_closures_check.py podlaskie-124-100
