@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8010 — model OrienteerClosure, bramka CargoFit, blokady ordinal i kontrola sumy minut. BACKLOG-S99 nieobecny.
 Dalej: Get-Content game/Assets/_Project/Gameplay/OrienteerClosure.cs (przygotowanie B8010Tests).
+
+B-8010 — 6 przypadków NUnit EditMode, w tym granice long i powtarzalność.
+Dalej: dotnet run --project artifacts/codex-g104-b8010-s25/proba
