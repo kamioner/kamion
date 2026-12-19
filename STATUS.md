@@ -1,3 +1,9 @@
+## codex-game-triage122-s25 · fala 122
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md oraz D102–D107. Na main ostatni backlog to S115 (B-9601–9615). B-9701–9715 zarezerwował triage121. Wolne numery: B-9801–9815.
+- Krok 2. Dopisano B-9801–9815 `codex-game-triage122-s25` do `artifacts/lead-s25/backlog-reserved.txt` (15 unikalnych wpisów). Temat: turniej siatkówki na Podlasiu, BACKLOG-S117.
+- Następny krok: zapisać `docs/owner/BACKLOG-S117.md` i 15 kart w `artifacts/codex-game-triage122-s25/zadania/`.
+
 ## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S105.md. Brak LibraryRunDetour i B8608Tests. Jedyna zależność zewnętrzna: CargoFit.cs (tylko odczyt).
