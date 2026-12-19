@@ -4,6 +4,9 @@
 - Krok 2. Dopisano B-9801–9815 `codex-game-triage122-s25` do `artifacts/lead-s25/backlog-reserved.txt` (15 unikalnych wpisów). Temat: turniej siatkówki na Podlasiu, BACKLOG-S117.
 - Następny krok: zapisać `docs/owner/BACKLOG-S117.md` i 15 kart w `artifacts/codex-game-triage122-s25/zadania/`.
 
+- Krok 3. Zapisano `docs/owner/BACKLOG-S117.md` (turniej siatkówki) oraz 15 kart `codex-g122-b9801-s25`–`b9815`. `sciezki.txt`: 60 różnych ścieżek, 0 istniejących w worktree, 0 trafień klas Volleyball* w Gameplay. GIS 77/77 w 80,96 s (`gis.log`).
+- Następny krok: złożyć `task.md` kart, dopisać `queue.txt`, skopiować artefakty i zapisać `WYNIKI.md`.
+
 ## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S105.md. Brak LibraryRunDetour i B8608Tests. Jedyna zależność zewnętrzna: CargoFit.cs (tylko odczyt).
