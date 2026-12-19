@@ -8687,3 +8687,6 @@ Dalej: Copy-Item game/Assets/_Project/Gameplay/LetterpressChaseFit.cs,game/Asset
 
 B-9403 | Przygotowano Game.Tests.EditMode.B9403Tests, 6 przypadków NUnit.
 Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g118-b9403-s25\proba
+
+B-9403 | .NET 6/6, 42 asercje, GIS 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g118-b9403-s25\WYNIKI.md. Unity UNVERIFIED.
+Dalej (lider po zajęciu slotu D107): pwsh scripts/test.ps1 -Platform EditMode
