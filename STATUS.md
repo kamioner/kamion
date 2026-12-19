@@ -8681,3 +8681,6 @@ B-9206 | Model CragVanStops, kontrola startu i odbiorów. Dalej: dotnet run --pr
 B-9206 | NUnit, 7 przypadków. Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g116-b9206-s25\proba
 
 B-9206 | .NET 7/7, 44 asercje, GIS 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g116-b9206-s25/WYNIKI.md. Unity UNVERIFIED. Dalej (lider, D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode
+
+B-9305 | Model przydziału wolnych gniazd, walidacja i CargoFit.
+Dalej: Get-Content game/Assets/_Project/Gameplay/RegattaOarRack.cs
