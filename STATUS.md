@@ -8597,3 +8597,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/PaneRescueHold.cs # przygo
 
 B-7910 — dodano 9 przypadków NUnit EditMode i metadane. Unity UNVERIFIED wg D107.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/PaneRescueHold.cs artifacts/codex-g103-b7910-s25/proba
+
+B-7910 — .NET 39/39, GIS 77/77. Raport i próba w artifacts/codex-g103-b7910-s25. Unity UNVERIFIED.
+Następnie lider po integracji i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode # XML Game.Tests.EditMode.B7910Tests, 9 przypadków
