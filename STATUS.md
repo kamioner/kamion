@@ -8804,3 +8804,7 @@ Następnie lider: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S106 (B-8704). CargoFit tylko odczyt. Zapisano `game/Assets/_Project/Gameplay/DairyHaulPrecool.cs` (GUID 4d1fb54e7f2546738ea3952b127bc315) i `game/Assets/_Project/Tests/EditMode/B8704Tests.cs` (GUID 30ab5f0b74fe4dae96dd5bce8634e00b), 8 przypadków NUnit. Commit 8fbe2511ad.
 - Następny krok: `dotnet run --project artifacts/codex-g111-b8704-s25/proba -c Release` (próba offline kopii modelu i CargoFit przez .NET SDK).
+
+- Krok 2. Proba offline .NET SDK 10.0.404 (`dotnet run --project artifacts/codex-g111-b8704-s25/proba -c Release`): 8/8 PASS, 42/42 asercji, 0 ostrzeżeń (TreatWarningsAsErrors), exit 0 — `proba/proba.log`. GIS budżetowe: 77/77 passed w 180,86 s — `gis.log`. Poprawiono `const Feature?` na static readonly (CS0283). Commit 1f9ef92ddd.
+- Krok 3. WYNIKI.md + sha256.txt + logi w `artifacts/codex-g111-b8704-s25/` (worktree) i skopiowane do `C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g111-b8704-s25/` (SHA-256 zgodne, 8/8 plików, bez bin/obj). Unity NIE uruchamiany (D107) — B8704Tests UNVERIFIED do zbiorczego odbioru z XML.
+- Następny krok dla lidera: `git merge --no-ff codex-g111-b8704-s25`, potem `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (oczekiwane B8704Tests 8/8).
