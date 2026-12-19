@@ -8573,3 +8573,6 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 
 B-7103 — model porównania cyklicznego i bramka CargoFit. Brak BACKLOG-S90.md w bazie.
 Następnie: Get-Content game/Assets/_Project/Gameplay/KilnTileFrieze.cs
+
+B-7103 — przygotowano 15 przypadków NUnit EditMode, kopie źródeł do próby offline.
+Następnie: dotnet --list-sdks
