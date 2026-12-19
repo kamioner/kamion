@@ -8697,3 +8697,5 @@ B-9409 · Model z walidacją i kontrolą przepełnień. Przejazdy przypisane do 
 Następny krok po dodaniu prób: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g118-b9409-s25/proba
 B-9409 · Kompilacja modelu 0 błędów i ostrzeżeń. NUnit przygotowany, 6 przypadków.
 Następny krok po przygotowaniu kopii offline: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g118-b9409-s25/proba
+B-9409 · Offline 27/27 asercji, budżety 77/77. Raport artifacts/codex-g118-b9409-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera po zbiorczym odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B9409Tests'
