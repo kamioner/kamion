@@ -8591,3 +8591,7 @@ Następnie na kopii SDK dotnet run --project artifacts/codex-g100-b7601-s25/Offl
 
 B-7601 — offline 33/33 asercje, GIS 77/77. Raport artifacts/codex-g100-b7601-s25/WYNIKI.md. Unity UNVERIFIED.
 Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (sprawdzić Game.Tests.EditMode.B7601Tests w XML).
+
+## Fala 104 · S99
+Zarezerwowano B-8001–8015 i opisano 15 niezależnych modeli. S50 zajęty przez falę 55.
+Następny krok — Select-String '^\| B-' docs/owner/BACKLOG-S99.md
