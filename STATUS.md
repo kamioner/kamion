@@ -8610,3 +8610,5 @@ B-8404 — Pack zachowuje kolejność tac i kaset, liczy brutto i pominięcia. Z
 Następnie: New-Item game/Assets/_Project/Tests/EditMode/B8404Tests.cs -ItemType File
 B-8404 — 7 przypadków NUnit przygotowanych do odbioru.
 Następnie: dotnet new console --no-restore -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g108-b8404-s25/proba
+B-8404 — offline 41/41, GIS 77/77, kompilacja NUnit bez ostrzeżeń i błędów. artifacts/codex-g108-b8404-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B8404Tests, 7 przypadków).
