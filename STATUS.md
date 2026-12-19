@@ -8593,3 +8593,6 @@ B-7601 — offline 33/33 asercje, GIS 77/77. Raport artifacts/codex-g100-b7601-s
 Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (sprawdzić Game.Tests.EditMode.B7601Tests w XML).
 B-7813 — sprawdzono D102–D107, S97 i CargoFit. Przed zmianą brak modelu i testów.
 Następny krok po implementacji: git diff --cached --check
+
+B-7813 — model porównuje ID ordinal, ogranicza sumę przed dodawaniem, rozróżnia 4 stany oceny.
+Następny krok po dodaniu prób: dotnet run --project artifacts/codex-g102-b7813-s25/proba
