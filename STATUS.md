@@ -8564,3 +8564,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6607 · GIS przed 77/77. DomeBell i walidacja przedziałów gotowe.
 Dalej: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g90-b6607-s25\proba --no-restore
+
+B-6607 · 22 przypadki EditMode, oba GUID unikalne. Próba wymaga jeszcze Main (CS5001).
+Dalej po dodaniu Main: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g90-b6607-s25\proba --no-restore
