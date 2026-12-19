@@ -8678,3 +8678,6 @@ Lider po zajęciu slotu sprawdza 7 przypadków w XML — pwsh scripts/test.ps1 -
 
 Podlasie 39 — 117-079 R3 scalony, exit=1. Bez usuwania. Audyt w artifacts/codex-podlasie-produkty39-s25/audit.csv.
 Dalej — Get-Content docs/produkty-podlasie-s25.md -Tail 20
+
+Podlasie 39 — 26 kafli, 25 niescalonych, 1 exit=1. Brak cache w 87 zakończonych worktree. GIS 77/77. Raport artifacts/codex-podlasie-produkty39-s25/WYNIKI.md.
+Lider przed wznowieniem — Get-Content C:\Users\matma\Documents\Claude\kamion/artifacts/tile-podlaskie-117-079-r3-s25/cli.status
