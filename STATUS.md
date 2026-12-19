@@ -6,6 +6,12 @@
 - Krok 2. Zapisano B8706Tests.cs + .meta (GUID cda8bb69ea0242b7984cf73b5fdceea6), 8 przypadków: TypicalSequenceReturnsActiveSealNumber, ReapplyingRemovedSealReportsReusedSeal (próba graniczna), ViolationsAreReportedAtTheFirstOffendingEvent, SameTimeEventsBreakTiesByOrdinalEventId, ServiceMayEndExactlyAtTheWindowBoundary, RejectsInvalidData, CargoFitGateVerdictsReturnNoResult, RepeatDoesNotMutateInputsAndGivesSameResult. Commit wip.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-g111-b8706-s25/proba/check.ps1` (offline .NET 10, kopie CargoFit + DairyHaulSeal, ciała testów jako asercje konsolowe).
 
+- Krok 3. Probe offline zielona: kompilacja .NET 10.0.404 (net10.0, C# 9, NUnit 3.14.0 z cache) 0 błędów / 0 ostrzeżeń, 8/8 przypadków, 65/65 asercji PASS (`artifacts/codex-g111-b8706-s25/proba/offline.log`). Testy budżetowe GIS 77/77 passed w 166,50 s (`artifacts/codex-g111-b8706-s25/gis.log`). Unity nie uruchamiano (D107). GUID-y unikalne (guid.log). SHA-256 kodu w sha256.log.
+- Następny krok: raport `artifacts/codex-g111-b8706-s25/WYNIKI.md`, kopia artefaktów do main `artifacts/`, końcowy commit.
+
+- Krok 4. WYNIKI.md zapisany (SHA, komendy, logi, dane WORKING_VALUE, przed/po, 8 przypadków / 65 asercji, klasa Game.Tests.EditMode.B8706Tests, Unity UNVERIFIED). Artefakty skopiowane do C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g111-b8706-s25\. Brak zmian w ProjectSettings/Packages/asmdef; `git status` czysty poza STATUS.md.
+- Następny krok dla lidera: `git merge --no-ff codex-g111-b8706-s25`, potem zbiorczy EditMode fali `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (oczekiwane 8 przypadki B8706Tests w XML).
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
