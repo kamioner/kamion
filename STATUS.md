@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7215 WIP. Model wylicza netto w kolejności ofert, CargoFit przed walidacją.
 Dalej: dotnet new console -o artifacts/codex-g96-b7215-s25/proba --no-restore
+
+B-7215 WIP. Przygotowano 25 przypadków NUnit EditMode.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/{CargoFit,VeloPartsRush}.cs artifacts/codex-g96-b7215-s25/proba
