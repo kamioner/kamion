@@ -8573,3 +8573,4 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 
 B-7201 | Model przydzialu calych zlecen, CargoFit, walidacja. Dalej: Get-Content game/Assets/_Project/Gameplay/VeloPartsTires.cs (testy D107).
 B-7201 | 7 przypadkow NUnit przygotowanych. Dalej: dotnet run --project artifacts/codex-g96-b7201-s25/proba
+B-7201 | Offline 7/7, 53 asercje, GIS 77/77. artifacts/codex-g96-b7201-s25/WYNIKI.md. Dalej lider przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode (sprawdz XML B7201Tests).
