@@ -6,6 +6,9 @@
 - Krok 2. Zapisano `TableTennisPaddleCases.cs` (GUID `97c821f2f1544116b39b842863e21ab1`). Rakietki od najcięższej; wolny futerał o najmniejszym wystarczającym limicie; masa równa limitowi pasuje. InvalidData vs Incomplete. CargoFit przed walidacją. Wejście kopiowane.
 - Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9702Tests.cs` oraz `.meta`.
 
+- Krok 3. Zapisano `B9702Tests.cs` (GUID `4434ae515ae94881a30293383282e49b`), 7 przypadków NUnit w `Game.Tests.EditMode.B9702Tests`. Pokrycie: wynik typowy, masa równa limitowi, trzy werdykty CargoFit, błędne dane vs Incomplete, powtarzalność.
+- Następny krok: `dotnet build artifacts/codex-g121-b9702-s25/proba -c Release -warnaserror` potem GIS.
+
 ## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S105.md. Brak LibraryRunDetour i B8608Tests. Jedyna zależność zewnętrzna: CargoFit.cs (tylko odczyt).
