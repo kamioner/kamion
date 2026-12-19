@@ -8718,3 +8718,6 @@ Po merge main (419c2ea606) zarezerwowano B-8701–8715 dla S106. Następnie spra
 WIP S106 i 15 kart D107 gotowe. Następnie (Get-Content artifacts/codex-game-triage111-s25/sciezki.txt | Sort-Object -Unique).Count i kontrola kolizji.
 
 Fala 111 zlecona. Poprawiono opis S106, 60 wolnych ścieżek, 15 zleceń, GIS 77/77. Po integracji lider sprawdza komplet plików poleceniem Get-Content artifacts/codex-game-triage111-s25/sciezki.txt | ForEach-Object { git cat-file -e HEAD:$_ } przed D107.
+
+## B-8507 — wznowienie, main scalony, brak wcześniejszego modelu i testów.
+Następnie: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
