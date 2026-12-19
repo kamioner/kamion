@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 G103 • Rezerwacja B-7901–7915 po S97. D107, tylko dokumentacja.
 Następny krok: Get-Content docs/owner/BACKLOG-S97.md -Encoding utf8
+
+G103 • S98, 15 modeli kursu naprawczego bez zależności od S74.
+Następny krok: rg '^## B-' docs/owner/BACKLOG-S98.md
