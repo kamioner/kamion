@@ -8681,3 +8681,6 @@ Następnie: dotnet new console -o artifacts/codex-g116-b9213-s25/proba --no-rest
 
 B-9213 | 7 przypadków NUnit EditMode i oba GUID.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CragRepairQuote.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g116-b9213-s25/proba
+
+B-9213 | .NET 50/50, budżety 77/77, raport artifacts/codex-g116-b9213-s25/WYNIKI.md. Unity UNVERIFIED do zbiorczego XML.
+Następnie lider: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
