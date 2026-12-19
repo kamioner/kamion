@@ -8621,3 +8621,5 @@ tile-podlaskie-104-151-r3-s25 · prep6 CheckOnly 12/12 exit 0. Następnie `pwsh 
 tile-podlaskie-104-151-r3-s25 · staging prywatny E exit 0. Następnie `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-104-151 --offline-index`
 
 tile-podlaskie-104-151-r3-s25 · GIS offline i próba DK16 S-E. Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-151-r3-s25`
+
+tile-podlaskie-104-151-r3-s25 · check-route 4 węzły, tranzyt HGV zablokowany. Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-151-r3-s25`
