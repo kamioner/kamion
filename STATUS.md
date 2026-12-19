@@ -8565,3 +8565,7 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 ### B-6812 · model
 BerryTrace rozdziela blokadę, kontrolę i nieznane partie. BACKLOG-S87 brak na gałęzi.
 Dalej: `New-Item game/Assets/_Project/Tests/EditMode/B6812Tests.cs -ItemType File`
+
+### B-6812 · NUnit
+Game.Tests.EditMode.B6812Tests, 7 przypadków do odbioru D107.
+Dalej: `Copy-Item game/Assets/_Project/Gameplay/BerryTrace.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g92-b6812-s25/proba`
