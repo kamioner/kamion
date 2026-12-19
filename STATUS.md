@@ -8571,3 +8571,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 B-6903 wybor gospodarstwa i okna. Dalej: Get-Content game/Assets/_Project/Gameplay/FlaxOilFarms.cs (testy D107)
 
 B-6903 NUnit 6 przypadkow. Dalej po przygotowaniu kopii: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g93-b6903-s25\proba
+
+B-6903 offline 35/35, GIS 77/77, C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g93-b6903-s25\WYNIKI.md. Unity UNVERIFIED. Po odbiorze: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B6903Tests'
