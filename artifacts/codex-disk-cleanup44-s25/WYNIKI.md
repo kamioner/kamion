@@ -73,3 +73,5 @@ Rozmiary logiczne pomijają punkty ponownej analizy i katalogi wyłączone przez
 - E:\kamion-wt\codex-g85-b6110-s25 | 6061688311 B | exit=0 2026-12-18T20:36:49
 - E:\kamion-wt\codex-g85-b6111-s25 | 6060568288 B | exit=0 2026-12-18T20:40:49
 - E:\kamion-wt\codex-g85-b6112-s25 | 6059599790 B | exit=0 2026-12-18T20:42:07
+- E:\kamion-wt\codex-g88-b6410-s25 | 6060057671 B | exit=0 2026-12-18T21:45:56
+- E:\kamion-wt\codex-g88-b6411-s25 | 6060573159 B | exit=0 2026-12-18T21:47:20
