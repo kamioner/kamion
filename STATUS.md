@@ -8614,3 +8614,6 @@ Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-8409 Model i walidacja całej tabeli, termin włącznie. Przed zmianą brak modelu i testów.
 Następny krok po napisaniu testów: git diff --check
+
+B-8409 Dodano 5 przypadków NUnit EditMode. Unity UNVERIFIED wg D107.
+Następny krok po skopiowaniu źródeł: dotnet run --project artifacts/codex-g108-b8409-s25/proba
