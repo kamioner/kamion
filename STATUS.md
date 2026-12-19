@@ -8576,3 +8576,6 @@ Następnie: dotnet build artifacts/codex-g99-b7513-s25/proba -c Release
 
 B-7513: build modelu 0 błędów, 0 ostrzeżeń. Przygotowano 11 przypadków NUnit.
 Następnie po przygotowaniu próby: dotnet run --project artifacts/codex-g99-b7513-s25/proba -c Release
+
+B-7513: offline 11/11, 98 asercji, GIS 77/77. Unity UNVERIFIED do odbioru fali.
+Następnie lider: git diff --stat a259c233 codex-g99-b7513-s25
