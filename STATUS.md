@@ -8576,3 +8576,6 @@ Następny krok: git ls-files game/*LoomWarp*
 
 G99 · S94 zawiera 15 niezależnych modeli transportu zegarów. CargoFit.Check potwierdzony na bazie.
 Następny krok: rg '^## B-' docs/owner/BACKLOG-S94.md
+
+G99 · 15 kart, 60 różnych ścieżek bez kolizji. Karty i sciezki.txt skopiowane do katalogu lidera.
+Następny krok: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt' -Tail 15
