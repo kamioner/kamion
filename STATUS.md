@@ -8596,3 +8596,5 @@ B-8015: sprawdzono D102–107 i CargoFit. Brak BACKLOG-S99 oraz obu klas w bazie
 Następnie: New-Item game/Assets/_Project/Gameplay/OrienteerNight.cs -ItemType File
 B-8015: model raportu, walidacja i próg z danych. Doba od minuty 0, remisy według kolejności zdarzeń.
 Następnie: New-Item game/Assets/_Project/Tests/EditMode/B8015Tests.cs -ItemType File
+B-8015: przygotowano 4 przypadki NUnit EditMode, w tym przepełnienie i powtarzalność.
+Następnie: dotnet build artifacts/codex-g104-b8015-s25/proba
