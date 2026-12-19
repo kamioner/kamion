@@ -8576,3 +8576,6 @@ Dalej: git diff --check && dotnet --version
 
 B-7203 | Przygotowano 7 przypadków NUnit bez startu Unity.
 Dalej: dotnet new console -o artifacts/codex-g96-b7203-s25/proba --no-restore
+
+B-7203 | Offline PASS 76 asercji, GIS 77/77, raport artifacts/codex-g96-b7203-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
