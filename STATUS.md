@@ -8591,3 +8591,15 @@ Następnie na kopii SDK dotnet run --project artifacts/codex-g100-b7601-s25/Offl
 
 B-7601 — offline 33/33 asercje, GIS 77/77. Raport artifacts/codex-g100-b7601-s25/WYNIKI.md. Unity UNVERIFIED.
 Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (sprawdzić Game.Tests.EditMode.B7601Tests w XML).
+
+B-7802 — sprawdzono D102–D107, S97 i CargoFit. Na aea1997 brak modelu i testów B-7802.
+Następny krok: New-Item game/Assets/_Project/Gameplay/MiniGolfJoints.cs -ItemType File
+
+B-7802 — model z walidacją i bilansem ordinal, dwa GUID. Brak reguły przerywa obliczenie bez częściowego wyniku.
+Następny krok: New-Item game/Assets/_Project/Tests/EditMode/B7802Tests.cs -ItemType File
+
+B-7802 — przygotowano 6 przypadków NUnit EditMode, w tym powtórzenie i sprawdzenie danych wejściowych.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/MiniGolfJoints.cs,game/Assets/_Project/Tests/EditMode/B7802Tests.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g102-b7802-s25/proba
+
+B-7802 — .NET Release 42/42 asercje, GIS 77/77, GUID unikalne. Raport artifacts/codex-g102-b7802-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (6 przypadków Game.Tests.EditMode.B7802Tests w XML).
