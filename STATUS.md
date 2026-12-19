@@ -8570,3 +8570,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 B-6902 · Model FIFO z tarą i CargoFit. Dalej: Copy-Item game/Assets/_Project/Gameplay/{CargoFit,FlaxOilPickup}.cs proba/ (bash w katalogu roboczym z podstawioną ścieżką proba).
 B-6902 · 20 przypadków NUnit. Dalej po przygotowaniu próby: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g93-b6902-s25/proba -c Release
 B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g93-b6902-s25/WYNIKI.md. Unity UNVERIFIED. Po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B6902Tests'
+
+B-7507 · ClockDialAccess, 3 stany operacji, walidacja przed wyborem okna.
+Dalej: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g99-b7507-s25\proba --no-restore
