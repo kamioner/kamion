@@ -1,3 +1,8 @@
+## codex-g120-b9615-s25 · B-9615 · Rozliczenie futerałów (ShuttleCaseBond)
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107, BACKLOG-S115. Model `game/Assets/_Project/Gameplay/ShuttleCaseBond.cs` (krotka Fit/Outcome/Result jak RegattaCrateBond; potrącenie min(damage, kaucja), brak = cała kaucja; wiersze w kolejności protokołu, reszta po ID ordinal) + `Tests/EditMode/B9615Tests.cs`, oba .meta z unikalnymi GUID. Commit `806a641b68`.
+- Następny krok: proba offline .NET — `cd artifacts/codex-g120-b9615-s25 && dotnet build proba -c Release -warnaserror && dotnet run --project proba -c Release --no-build`.
+
 ## codex-b916-s25 · profil jakości Gate 3
 
 - Krok 1. Przeczytano reguły, rundę 259 i ADR 0246. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-916. Parser wybiera pierwszy BEGIN z logu, a weryfikator pomija tier manifestu.
