@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8002 — OrienteerCodes porównuje kody po ID, obsługuje 3 rodzaje różnic i bramkę CargoFit. Brak BACKLOG-S99 na gałęzi.
 Następnie przygotować B8002Tests i kopie do próby: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g104-b8002-s25/proba
+
+B-8002 — Game.Tests.EditMode.B8002Tests, .NET 10 i NUnit 3.14 offline: 6/6, 54 asercje.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
