@@ -8687,3 +8687,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/RegattaDockGap.cs i przygotowan
 
 B-9309 | 7 przypadków NUnit EditMode gotowych do odbioru D107.
 Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g117-b9309-s25\proba
+
+B-9309 | Offline 7/7, 32 asercje, GIS 77/77. C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g117-b9309-s25\WYNIKI.md. Unity UNVERIFIED.
+Dalej (lider D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode
