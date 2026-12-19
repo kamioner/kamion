@@ -8815,3 +8815,6 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
 
 - Krok 2. Zapisano B9101Tests.cs (guid `088fd5b015cf44399b894806cb7c7c30`), 6 przypadków NUnit: wynik typowy, granica (7 nóg vs 9 blatów → 1 zestaw), trzy werdykty CargoFit, błędne dane vs brak rozwiązania, deterministyczność i niezmienność wejścia, limity long.MaxValue bez przepełnienia.
 - Następny krok: commit WIP, potem proba offline: `dotnet run --project artifacts/codex-g115-b9101-s25/proba -c Release`.
+
+- Krok 3. Proba offline: `dotnet run --project artifacts/codex-g115-b9101-s25/proba -c Release` → PASS 47 asercji; `dotnet build artifacts/codex-g115-b9101-s25/CompileTests.csproj -c Release` → 0 błędów, 0 ostrzeżeń (NUnit 3.14.0, net10.0, C# 9). Poprawiono reszty na odejmowanie po zestawach (23 blaty/2 na zestaw → reszta 9, nie 1). GIS: 77 passed in 214,36 s.
+- Następny krok: WYNIKI.md + sha256 + końcowy commit, kopia artefaktów do main.

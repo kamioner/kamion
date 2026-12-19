@@ -34,7 +34,7 @@ namespace Game.Tests.EditMode
 
             var full = Calculate(Pallets, new Recipe(1, 4), 9, 8).Result;
             Assert.AreEqual(2, full.Sets);
-            Assert.AreEqual(1, full.TopsLeft);
+            Assert.AreEqual(7, full.TopsLeft);
             Assert.AreEqual(0, full.LegsLeft);
         }
 
@@ -95,7 +95,7 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(first.Result.TopsLeft, second.Result.TopsLeft);
             Assert.AreEqual(first.Result.LegsLeft, second.Result.LegsLeft);
             Assert.AreEqual(8, first.Result.Sets);      // min(100/3=33, 41/5=8)
-            Assert.AreEqual(1, first.Result.TopsLeft);  // 100 - 8*3
+            Assert.AreEqual(76, first.Result.TopsLeft); // 100 - 8*3
             Assert.AreEqual(1, first.Result.LegsLeft);  // 41 - 8*5
 
             Assert.AreEqual(3, recipe.TopsPerSet);
