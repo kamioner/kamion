@@ -9,6 +9,9 @@
 - Krok 3. Zapisano B9611Tests.cs (GUID de30c87e6c904374b1a48d08b00b3ea1), 7 przypadków NUnit. Offline 7/7 i 43/43 asercji. Unity nie uruchamiano.
 - Następny krok: `dotnet build artifacts/codex-g120-b9611-s25/proba -c Release -warnaserror` potem GIS.
 
+- Krok 4. Kompilacja .NET 0/0, offline 43/43, GIS 77/77 w 123,39 s. GUID-y unikalne. Raport: artifacts/codex-g120-b9611-s25/WYNIKI.md. Unity UNVERIFIED.
+- Następny krok dla lidera: `git merge --no-ff codex-g120-b9611-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
+
 ## codex-b916-s25 · profil jakości Gate 3
 
 - Krok 1. Przeczytano reguły, rundę 259 i ADR 0246. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-916. Parser wybiera pierwszy BEGIN z logu, a weryfikator pomija tier manifestu.
