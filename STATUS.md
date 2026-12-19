@@ -8669,3 +8669,6 @@ Następny krok lidera po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps
 
 B-9205 · Model CragMatRoll z kontrolą CargoFit i naddatków. Baza 1727242ce bez modelu i testów.
 Następny krok: New-Item game/Assets/_Project/Tests/EditMode/B9205Tests.cs
+
+B-9205 · Dodano 9 przypadków NUnit EditMode, bez uruchamiania Unity.
+Następny krok: dotnet new console --no-restore -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g116-b9205-s25\proba
