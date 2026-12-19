@@ -8723,3 +8723,5 @@ B-8505: git merge main, fast-forward do 6846d1333a. Brak wcześniejszego modelu 
 Następnie: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
 B-8505: model z kontrolą CargoFit, walidacją i iteracyjną zmianą przydziałów. Kolejność ordinal.
 Następnie: dotnet new console -o artifacts/codex-g109-b8505-s25/proba --no-restore
+B-8505: 6 przypadków NUnit EditMode i kopie źródeł do próby offline.
+Następnie: dotnet build artifacts/codex-g109-b8505-s25/proba
