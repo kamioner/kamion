@@ -8597,3 +8597,6 @@ Następnie testy granic i werdyktów: Get-Content game/Assets/_Project/Gameplay/
 
 B-7807 | 7 przypadków NUnit EditMode przygotowanych do odbioru D107.
 Następnie próba offline na kopiach: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g102-b7807-s25\proba
+
+B-7807 | Offline 7/7, 55 asercji, GIS 77/77. Raport artifacts/codex-g102-b7807-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider przy odbiorze fali D107: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
