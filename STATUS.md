@@ -8627,3 +8627,6 @@ Następnie `Get-Content Data/Regions/podlaskie-092-156/roads.graph.json`
 
 ## tile-podlaskie-092-156-r3-s25 — S61 S–E od karty 517 i 10 punktów QA
 Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-156-r3-s25`
+
+## tile-podlaskie-092-156-r3-s25 — Koniec 5 m od E na 692571985, przy 20 m snap na drogę 1426379092
+Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-092-156-r3-s25`
