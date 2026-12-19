@@ -8588,3 +8588,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
 
 B-7609: Allocate, walidacja, reszty Int64, remis ordinal, kolejność wejścia.
 Dalej: Get-Content game/Assets/_Project/Gameplay/PuzzleDepotSplit.cs
+
+B-7609: przygotowano 8 przypadków NUnit EditMode.
+Dalej: dotnet run --project artifacts/codex-g100-b7609-s25
