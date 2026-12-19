@@ -8597,3 +8597,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/OrienteerBattery.cs
 
 B-8005 — przygotowano 7 przypadków NUnit EditMode. Unity UNVERIFIED.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/OrienteerBattery.cs artifacts/codex-g104-b8005-s25/proba
+
+B-8005 — .NET 28/28, GIS 77/77. artifacts/codex-g104-b8005-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B8005Tests, 7 przypadków).
