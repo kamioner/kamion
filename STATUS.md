@@ -8576,3 +8576,6 @@ Następny krok — Get-Content docs/owner/BACKLOG-S93.md
 
 G101 • S96, 15 kart, 60 rozłącznych ścieżek. CargoFit z main, LooseBulk.
 Następny krok — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts/lead-s25/queue.txt' -Tail 15
+
+G101 • 15 zleceń odczytanych po zapisie, 15 wpisów potwierdzonych w kolejce.
+Następny krok lidera — Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts/codex-g101-*-s25/cli.status'
