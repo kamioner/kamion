@@ -2,7 +2,11 @@
 
 Fikcyjny kurs palet z produktami mlecznymi. Dyspozytor planuje załadunek, ocenia przebieg przewozu i rozlicza dostawę. Każdy model działa samodzielnie. D107 przewiduje testy offline i zbiorczy odbiór Unity po scaleniu.
 
-Dane dostarcz wprost, bez importowania innych modeli fali. Koniec obsługi na granicy okna jest dopuszczalny. Czysty C## B-8701 · Kompletacja partii · DairyHaulPick
+Dane dostarcz wprost, bez importowania innych modeli fali. Koniec obsługi na granicy okna jest dopuszczalny. Czysty C# w Game.Gameplay, typy pomocnicze zagnieżdżone. Przed operacją dla przesyłek na paletach wywołaj CargoFit.Check(CargoFit.Feature.Pallets | CargoFit.Feature.Refrigeration, declared). Przy Unknown lub Incompatible zwróć werdykt bez wyniku. Nie zmieniaj wejścia. Rozróżnij błędne dane i niewykonalność. Sprawdź identyfikatory, odwołania, zakresy i przepełnienia. Zachowaj kolejność zdarzeń, pozostałe remisy rozstrzygaj po ID ordinal. Czas w ciągłych minutach symulacji, przedziały [od, do), masa w g, długość w mm, kwoty w groszach. Parametry z danych fikcyjnego scenariusza, przykłady WORKING_VALUE.
+
+D102 obejmuje PLN, stałą cenę paliwa z ustawień, nowe oferty stałego klienta po 3 udanych opłaconych dostawach, jedną firmę na profil i raport o północy symulacji. Bez zapisu gry, UI, skórek, ruchu AI, scen, świata, KTL, kierownic i migracji. Integracja osobno.
+
+## B-8701 · Kompletacja partii · DairyHaulPick
 
 Wybierz kartony wskazanego produktu według najkrótszego pozostałego terminu, pomijając partie wygasłe w chwili odbioru. Zwróć pobrania i niedobór. Próba graniczna — Partia wygasa dokładnie przy odbiorze i pozostaje w magazynie.
 
