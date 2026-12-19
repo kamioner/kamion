@@ -8564,3 +8564,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6813 — model BerryGrade, 3 klasy, trwały konflikt, kontrola CargoFit.
 Następnie: Get-Content game/Assets/_Project/Gameplay/BerryGrade.cs
+
+B-6813 — dodano 8 przypadków NUnit, przebieg offline w proba.
+Następnie: dotnet run --project "C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g92-b6813-s25\proba"
