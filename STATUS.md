@@ -8658,3 +8658,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/RailExpoSpare.cs
 
 B-8511 – kompilacja modelu 0 błędów i ostrzeżeń. Dodano 8 przypadków NUnit EditMode.
 Następny krok: dotnet build artifacts/codex-g109-b8511-s25/proba --disable-build-servers
+
+B-8511 – PASS .NET 8 przypadków, 45 asercji, GIS 77/77. Unity UNVERIFIED do zbiorczego XML.
+Następny krok dla lidera po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B8511Tests'
