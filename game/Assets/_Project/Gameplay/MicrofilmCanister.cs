@@ -21,7 +21,7 @@ namespace Game.Gameplay
 
         public enum Outcome { InvalidData, NoFit, Selected }
 
-        // Brak wyniku doboru oznacza, ?e CargoFit nie dopu?ci? operacji.
+        // A null outcome means CargoFit blocked selection.
         public static (CargoFit.Verdict Verdict, Outcome? Result, string CanisterId) Select(
             CargoFit.Feature? declared, int reelDiameterMm, int reelWidthMm,
             int clearancePerSideMm, IReadOnlyList<Canister> canisters)

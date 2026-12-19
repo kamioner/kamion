@@ -8606,3 +8606,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8402 — model doboru, kontrola CargoFit i obu osi w Int64. Baza 63e568293f bez modelu.
 Dalej po dodaniu prób: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g108-b8402-s25/proba -c Release
+
+B-8402 — 5 przypadków NUnit EditMode, poprawiono kodowanie komentarza.
+Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g108-b8402-s25/proba -c Release
