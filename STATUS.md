@@ -8594,3 +8594,5 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8113 · Model kontroli partii z bramką CargoFit i porównaniem w long. BACKLOG-S100 brak w bazie.
 Następnie po dodaniu testów: dotnet run --project artifacts/codex-g105-b8113-s25/proba
+B-8113 · Dodano B8113Tests, 16 przypadków NUnit z próbą przekraczającą zakres iloczynu int.
+Następnie po przygotowaniu kopii: dotnet test artifacts/codex-g105-b8113-s25/proba
