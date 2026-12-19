@@ -8669,3 +8669,6 @@ Następny krok lidera po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps
 
 B-8907 — Model rzędu i cztery stany wyniku, CargoFit przed walidacją. Następny krok — przygotować testy po sprawdzeniu API.
 Komenda: Get-Content game/Assets/_Project/Gameplay/CycleStageRackOrder.cs
+
+B-8907 — 7 przypadków NUnit, w tym wspólna blokada i powtarzalność. Następna próba offline.
+Komenda: dotnet --version
