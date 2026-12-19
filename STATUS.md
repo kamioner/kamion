@@ -8678,3 +8678,6 @@ Lider po zajęciu slotu sprawdza 7 przypadków w XML — pwsh scripts/test.ps1 -
 
 B-9304 | Model i walidacja gotowe. Granice [od, do), wysokości w mm.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/RegattaPontoonStack.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g117-b9304-s25/proba
+
+B-9304 | 6 przypadków NUnit EditMode do odbioru D107.
+Dalej: dotnet run --project artifacts/codex-g117-b9304-s25/proba
