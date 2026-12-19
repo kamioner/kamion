@@ -8597,3 +8597,5 @@ B-7905 — model od pustego stojaka, historia g·mm, pierwsze przekroczenie, wal
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/PaneRescueBalance.cs artifacts/codex-g103-b7905-s25/proba/
 B-7905 — przygotowano 22 przypadki NUnit i kopie do próby .NET SDK.
 Następny krok: dotnet test artifacts/codex-g103-b7905-s25/proba -- NUnit.TestOutputXml=xml
+B-7905 — .NET 22/22, 72 asercje, GIS 77/77. Raport i dowody zweryfikowane SHA-256 w artifacts/codex-g103-b7905-s25. Unity UNVERIFIED.
+Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (sprawdzić Game.Tests.EditMode.B7905Tests w XML).
