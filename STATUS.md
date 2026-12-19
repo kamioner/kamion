@@ -8672,3 +8672,5 @@ Dodano model demontażu z kontrolą CargoFit, czasu, cykli i remisów.
 Następny krok po dodaniu prób — dotnet run --project artifacts/codex-g113-b8913-s25/proba
 Dodano 8 przypadków NUnit i lokalny zbiór odwołań dla każdego zadania.
 Następny krok — dotnet build artifacts/codex-g113-b8913-s25/proba
+Offline .NET 36/36 asercji, GIS 77/77, oba GUID pojedyncze. Unity UNVERIFIED.
+Następny krok lidera po integracji fali — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
