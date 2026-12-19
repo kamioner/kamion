@@ -10,7 +10,10 @@
 - Następny krok: `dotnet build artifacts/codex-g111-b8702-s25/proba -c Release -warnaserror`
 
 - Krok 4. Poprawiono próbę graniczną: limit 625000 g daje 60 skrzynek z obrotem i brutto dokładnie na limicie. Offline 7/7 i 78/78 asercji. Unity nie uruchamiano.
-- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+- Krok 5. Kompilacja .NET 0/0, offline 78/78, GIS 77/77 w 129,83 s. GUID-y unikalne. Raport: artifacts/codex-g111-b8702-s25/WYNIKI.md. Unity UNVERIFIED.
+- Następny krok dla lidera: `git merge --no-ff codex-g111-b8702-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
 
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
