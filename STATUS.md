@@ -8596,3 +8596,5 @@ B-7808 | Przeczytano zasady, D102–107 i S97. Brak modelu i testów. CargoFit z
 Następnie po implementacji: git diff --cached --check
 B-7808 | Model z walidacją i podziałem FIFO. Pusta kolejka daje 0 kursów.
 Następnie: Get-Content game/Assets/_Project/Gameplay/MiniGolfShuttle.cs
+B-7808 | Przygotowano 7 przypadków NUnit EditMode. Unity UNVERIFIED wg D107.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/MiniGolfShuttle.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g102-b7808-s25/proba
