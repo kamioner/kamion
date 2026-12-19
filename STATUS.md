@@ -7,6 +7,9 @@
 - Krok 3. Zapisano `docs/owner/BACKLOG-S117.md` (turniej siatkówki) oraz 15 kart `codex-g122-b9801-s25`–`b9815`. `sciezki.txt`: 60 różnych ścieżek, 0 istniejących w worktree, 0 trafień klas Volleyball* w Gameplay. GIS 77/77 w 80,96 s (`gis.log`).
 - Następny krok: złożyć `task.md` kart, dopisać `queue.txt`, skopiować artefakty i zapisać `WYNIKI.md`.
 
+- Krok 4. Złożono 15 `task.md` (`env.md` + nagłówek z nazwą + karta). Dopisano `codex-g122-b9801-s25`–`b9815` do `queue.txt` (każda nazwa raz). Bez nowego planisty i bez ponownego odbioru g51–53. Raport: `artifacts/codex-game-triage122-s25/WYNIKI.md`.
+- Następny krok dla lidera: scalić `docs/owner/BACKLOG-S117.md` z gałęzi `codex-game-triage122-s25`, potem uruchomić karty z kolejki.
+
 ## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S105.md. Brak LibraryRunDetour i B8608Tests. Jedyna zależność zewnętrzna: CargoFit.cs (tylko odczyt).
