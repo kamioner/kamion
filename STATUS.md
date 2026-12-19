@@ -1,3 +1,11 @@
+## codex-ktl-20-ktl_gate-s25 · bramka migracji KTL
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, ADR 0546, kartę 20 i pc-budgets. Worktree na 249ed2958d bez `tools/pcperf/ktl_gate.py`. Player #12 jest na E: (`c4ba86cd50` / content `9b2880c4f815`). Brak Library, brak drugiego playera KTL, PHONE_RUN brak. Obejrzano archiwalne kamery knyszyn-w: scena ma rów, pobocze i linie; prototyp KTL1 ich nie ma.
+- Następny krok: zapisać `tools/pcperf/ktl_gate.py`, potem `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/ktl-20/test_gate.py`.
+
+- Krok 2. Zapisano `tools/pcperf/ktl_gate.py`. Próby syntetyczne: PASS równości, FAIL regresji p95, INVALID przerwanej trasy, FAIL kafla > 2 MB, PASS pętli 12 (45 kafli), FAIL pomiaru informational. Kody CLI 0/1/2. To nie jest pomiar playera.
+- Następny krok: slot heavy, potem `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
 ## codex-b916-s25 · profil jakości Gate 3
 
 - Krok 1. Przeczytano reguły, rundę 259 i ADR 0246. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-916. Parser wybiera pierwszy BEGIN z logu, a weryfikator pomija tier manifestu.
