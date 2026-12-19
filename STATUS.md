@@ -8574,3 +8574,5 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 ### B-7511 — rozpoznanie
 Baza a259c23303, D102–107 i CargoFit sprawdzone. BACKLOG-S94.md brak. SDK 10.0.404.
 Dalej: git diff --check
+Model gotowy. Start = 0, postoje od 1, ponowne wydanie to błąd danych.
+Dalej: dotnet new console -o artifacts/codex-g99-b7511-s25/proba --no-restore
