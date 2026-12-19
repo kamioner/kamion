@@ -1,8 +1,11 @@
 ## codex-g119-b9507-s25 · B-9507 Przydział do wypału
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S114.md. Brak PotteryRunBatch i B9507Tests. Jedyna zależność projektowa: CargoFit.cs (tylko odczyt).
-- Krok 2. Zapisano `game/Assets/_Project/Gameplay/PotteryRunBatch.cs` oraz `.meta` (GUID `4c6d1fc011ca4792a0671df214245059`). Model: niepodzielne partie w kolejności zgłoszeń `(ArrivalMinute, Id ordinal)` przypisywane do najwcześniejszej zgodnej sesji `(CloseMinute, Id ordinal)` z `ArrivalMinute < CloseMinute` i wystarczającą liczbą miejsc; odrzucone trafiają do `Waiting` bez zużywania miejsc.
-- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9507Tests.cs` oraz `.meta`, potem `dotnet build artifacts/codex-g119-b9507-s25/proba -c Release -warnaserror`.
+- Krok 2. Zapisano i zacommitowano (`c5aaa127e0`) `game/Assets/_Project/Gameplay/PotteryRunBatch.cs` oraz `.meta` (GUID `4c6d1fc011ca4792a0671df214245059`). Model: niepodzielne partie w kolejności zgłoszeń `(ArrivalMinute, Id ordinal)` przypisywane do najwcześniejszej zgodnej sesji `(CloseMinute, Id ordinal)` z `ArrivalMinute < CloseMinute` i wystarczającą liczbą miejsc; odrzucone trafiają do `Waiting` bez zużywania miejsc.
+- Krok 3. Zapisano i zacommitowano (`b26282d58c`) `game/Assets/_Project/Tests/EditMode/B9507Tests.cs` oraz `.meta` (GUID `b4f700fc229a4f379ee76a081da4fcb9`), 8 przypadków NUnit (`Game.Tests.EditMode.B9507Tests`).
+- Krok 4. Offline `.NET SDK 10.0.404` (`net10.0`, `LangVersion=9.0`, `TreatWarningsAsErrors=true`): `build.log` 0 błędów / 0 ostrzeżeń; `offline.log` 8/8 przypadków PASS, 113 asercji PASS. GUID-y unikalne w `game/Assets/_Project` (`SCANNED_META=4662`, po `COUNT=1`, `guid.log`).
+- Krok 5. Zapisano `artifacts/codex-g119-b9507-s25/WYNIKI.md` i skopiowano dowody do `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g119-b9507-s25\`. Unity UNVERIFIED (D107). Testy budżetowe GIS nie uruchamiane (brak zmian w GIS/worldgen).
+- Następny krok dla lidera: `git merge --no-ff codex-g119-b9507-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 8 przypadków `Game.Tests.EditMode.B9507Tests`).
 
 ## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
 
