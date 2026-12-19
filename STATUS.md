@@ -8833,3 +8833,6 @@ Dalej: Get-Content docs/owner/BACKLOG-S116.md
 
 G121 · S116 przepisano na turniej tenisa stołowego: poprzednie nazwy BowlingPinSets i BowlingShoePairs kolidowały z S86.
 Dalej: zapisać 15 kart w artifacts/codex-game-triage121-s25/zadania/
+
+G121 · Zapisano 15 kart S116 (tenis stołowy) i 60 rozłącznych ścieżek. Kolizje klas z S86 usunięte.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
