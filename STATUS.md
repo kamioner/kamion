@@ -8810,3 +8810,6 @@ Następnie lider: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 - Krok 3. Zapisano B8701Tests.cs (GUID 912dca5a0a6f4bf7b778e67595d5e086), 7 przypadków NUnit: typowy FEFO, granica wygaśnięcia przy odbiorze, niedobór, remis ordinal i int.MaxValue, trzy werdykty CargoFit, błędne dane, powtarzalność.
 - Następny krok: skopiować model i CargoFit do `artifacts/codex-g111-b8701-s25/proba` i `dotnet build artifacts/codex-g111-b8701-s25/proba -c Release -warnaserror`.
+
+- Krok 4. Kompilacja .NET 0/0, offline 7/7 i 125/125 asercji. GIS 77/77 w 144,38 s. GUID-y unikalne. Raport: artifacts/codex-g111-b8701-s25/WYNIKI.md. Unity UNVERIFIED.
+- Następny krok dla lidera: `git merge --no-ff codex-g111-b8701-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
