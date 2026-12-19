@@ -8926,3 +8926,8 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 - B-9806 zakończone. GIS 77/77. Raport artifacts/codex-g122-b9806-s25/WYNIKI.md. Unity UNVERIFIED.
 - Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML dla Game.Tests.EditMode.B9806Tests, 6 przypadków).
+
+## codex-g126-b10312-s25 · B-10312 Czy zdążę po zapasowe choinki
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz CargoFit.cs (`docs/owner/BACKLOG-S122.md` brak w tym worktree). Wzorzec: ArcherySpareArrows.cs, VolleyballSpareBalls.cs, MarketTreeHeight.cs, MarketRearUnload.cs. Zapisano `game/Assets/_Project/Gameplay/MarketSpareTrees.cs` + `.meta` (GUID `a7fc50df5b034462930772042e07d1aa`, unikalny).
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B10312Tests.cs` + `.meta` (GUID `89e9d2d1ee6e4715bda06236e18dd36b`), commit WIP.
