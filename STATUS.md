@@ -1,3 +1,9 @@
+## codex-g123-b9905-s25 · B-9905 Kaski na rozgrzewkę
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S118.md (B-9905) oraz CargoFit.cs. Wzorzec: FloorballRinkRelease.cs + B9910Tests.cs.
+- Krok 2 (commit 77f6cd632c). Zapisano `game/Assets/_Project/Gameplay/FloorballHelmetPeak.cs` + `.meta` (GUID `5273beefd1414841a68d3b32c52cc867`, unikalny) oraz `game/Assets/_Project/Tests/EditMode/B9905Tests.cs` + `.meta` (GUID `55b2089584a34f02bd22a2b17f173a00`, unikalny). Szczyt równoczesnych wypożyczeń per hala/rozmiar z okien [od, do), w tej samej minucie najpierw zwrot; ExtraSpare = max(0, peak - stan); CargoFit.Check(Pallets, declared) przed walidacją; InvalidData vs Infeasible (puste okno); nasycanie long.MaxValue; 6 przypadków NUnit. Unity nie uruchamiano (D107).
+- Następny krok: próba offline .NET — `dotnet run --project artifacts/codex-g123-b9905-s25/proba -c Release` oraz `dotnet build artifacts/codex-g123-b9905-s25/CompileTests.csproj -c Release`, potem pytest GIS przez wgpy.cmd, WYNIKI.md.
+
 ## codex-g122-b9807-s25 · B-9807 Taśma na linie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S117.md oraz CargoFit.cs. Brak VolleyballLineTape i B9807Tests.
