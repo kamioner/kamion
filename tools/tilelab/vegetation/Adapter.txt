@@ -15,6 +15,7 @@
         public Material sky;
         public Texture2D clouds;
         public Mesh[] props;
+        public string[] propNames;
         public Material[] propMaterials;
         public int[] propMaterialStart;
         public TreeProtoDef[] trees;
@@ -97,7 +98,7 @@
                 var mesh = props[p];
                 int start = treeMaterials.Length + propMaterialStart[p];
                 library.prototypes[i] = new WorldInstanceSet.Prototype {
-                    name = mesh.name,
+                    name = (propNames != null && p < propNames.Length) ? propNames[p] : mesh.name,
                     lods = new[] { mesh },
                     materialStart = new[] { start },
                     lodEndM = new[] { 1500f }
@@ -274,7 +275,7 @@
                 if (len < 0.5f) continue;
                 fwd = new Vector3(fwd.x / len, 0f, fwd.z / len);
                 Vector3 outDir = sp.side.normalized;
-                float stepS = rural ? 1.15f : 2.1f; // WORKING_VALUE spacing along road
+                float stepS = rural ? 0.85f : 1.9f; // WORKING_VALUE spacing along road
                 int nSteps = Mathf.Max(1, Mathf.CeilToInt(len / stepS));
                 for (int s = 0; s < nSteps; s++)
                 {
@@ -287,16 +288,16 @@
                         // Shoulder-edge low plant (keeps shoulder from looking like a ruler edge)
                         float dt = (H01(h0) - 0.5f) * (0.8f / nSteps);
                         float t = Mathf.Clamp01(tBase + dt);
-                        float offEdge = sp.half + (rural ? 0.58f + H01(Hash(h0, 1u, 11u)) * 1.15f : 0.42f + H01(Hash(h0, 1u, 11u)) * 0.70f);
+                        float offEdge = sp.half + (rural ? 0.55f + H01(Hash(h0, 1u, 11u)) * 1.15f : 0.42f + H01(Hash(h0, 1u, 11u)) * 0.70f);
                         Vector3 pEdge = Vector3.Lerp(sp.a, sp.b, t) + outDir * (side * offEdge);
-                        if (!NearRoad(pEdge, rural ? 0.52f : 0.38f))
+                        if (!NearRoad(pEdge, rural ? 0.50f : 0.38f))
                         {
                             pEdge.y = SampleNmtY(pEdge.x, pEdge.z) - 0.04f;
                             float yaw = H01(Hash(h0, 2u, 13u)) * Mathf.PI;
                             // Orient cards predominantly across the road so the driver sees faces.
                             Vector3 rDir = Vector3.Lerp(outDir, new Vector3(Mathf.Cos(yaw), 0f, Mathf.Sin(yaw)), 0.35f).normalized;
-                            float w = 0.44f + H01(Hash(h0, 3u, 17u)) * 0.46f;
-                            float h = 0.16f + H01(Hash(h0, 4u, 19u)) * 0.22f;
+                            float w = 0.48f + H01(Hash(h0, 3u, 17u)) * 0.48f;
+                            float h = 0.20f + H01(Hash(h0, 4u, 19u)) * 0.26f;
                             float tone = 0.84f + H01(Hash(h0, 5u, 23u)) * 0.22f;
                             AddCard(pEdge, rDir, w, h, PickShort(H01(Hash(h0, 6u, 29u))), false, tone);
                         }
@@ -306,21 +307,21 @@
                         for (int z = 0; z < 2; z++)
                         {
                             uint hz = Hash(h0, (uint)(z + 10), 43u);
-                            if (H01(hz) > (z == 0 ? 0.78f : 0.62f)) continue;
-                            float offD = sp.half + (z == 0 ? 1.75f + H01(Hash(hz, 1u, 5u)) * 1.6f : 3.35f + H01(Hash(hz, 1u, 5u)) * 2.1f);
+                            if (H01(hz) > (z == 0 ? 0.88f : 0.74f)) continue;
+                            float offD = sp.half + (z == 0 ? 1.65f + H01(Hash(hz, 1u, 5u)) * 1.6f : 3.25f + H01(Hash(hz, 1u, 5u)) * 2.3f);
                             Vector3 pD = Vector3.Lerp(sp.a, sp.b, t) + outDir * (side * offD);
-                            if (NearRoad(pD, 0.9f)) continue;
+                            if (NearRoad(pD, 0.85f)) continue;
                             pD.y = SampleNmtY(pD.x, pD.z) - 0.05f;
                             float yaw = H01(Hash(hz, 2u, 7u)) * Mathf.PI;
                             Vector3 rDir = new Vector3(Mathf.Cos(yaw), 0f, Mathf.Sin(yaw));
                             rDir = Vector3.Lerp(outDir, rDir, 0.45f).normalized;
-                            float w = 0.48f + H01(Hash(hz, 3u, 9u)) * 0.52f;
-                            float h = (z == 0 ? 0.28f : 0.42f) + H01(Hash(hz, 4u, 11u)) * (z == 0 ? 0.34f : 0.44f);
+                            float w = 0.54f + H01(Hash(hz, 3u, 9u)) * 0.56f;
+                            float h = (z == 0 ? 0.34f : 0.48f) + H01(Hash(hz, 4u, 11u)) * (z == 0 ? 0.38f : 0.48f);
                             float tone = 0.82f + H01(Hash(hz, 5u, 13u)) * 0.22f;
                             int cellIdx = PickTall(H01(Hash(hz, 6u, 15u)), colony);
                             AddCard(pD, rDir, w, h, cellIdx, true, tone);
-                            // 28% cross-card for volume from above and from the side
-                            if (H01(Hash(hz, 7u, 17u)) < 0.28f)
+                            // 32% cross-card for volume from above and from the side
+                            if (H01(Hash(hz, 7u, 17u)) < 0.32f)
                             {
                                 Vector3 rCross = new Vector3(-rDir.z, 0f, rDir.x);
                                 AddCard(pD, rCross, w * 0.9f, h * 0.95f, cellIdx, true, tone * 0.95f);
@@ -364,7 +365,52 @@
                 mr.receiveShadows = false;
                 farTris += m.triangles.Length / 3;
             }
-            Debug.Log($"FAR_FOREST meshes={farMeshes.Length} tris={farTris}");
+            // Horizon ground apron sealing the seam between the 2048x2048 m tile edge and the far forest ring.
+            const int segs = 32;
+            const float inner = 1020f, outer = 1800f;
+            var av = new List<Vector3>();
+            var an = new List<Vector3>();
+            var ai = new List<int>();
+            void AddStrip(Vector3 p0, Vector3 p1, Vector3 dirOut)
+            {
+                int k0 = av.Count;
+                for (int s = 0; s <= segs; s++)
+                {
+                    float t = s / (float)segs;
+                    Vector3 b = Vector3.Lerp(p0, p1, t);
+                    b.y = SampleNmtY(b.x, b.z) - 0.35f;
+                    Vector3 o = b + dirOut * (outer - inner) + Vector3.down * 1.5f;
+                    av.Add(b); av.Add(o);
+                    an.Add(Vector3.up); an.Add(Vector3.up);
+                    if (s < segs)
+                    {
+                        int k = k0 + s * 2;
+                        ai.Add(k); ai.Add(k + 1); ai.Add(k + 2);
+                        ai.Add(k + 2); ai.Add(k + 1); ai.Add(k + 3);
+                    }
+                }
+            }
+            AddStrip(new Vector3(-inner, 0, inner), new Vector3(inner, 0, inner), Vector3.forward);
+            AddStrip(new Vector3(inner, 0, inner), new Vector3(inner, 0, -inner), Vector3.right);
+            AddStrip(new Vector3(inner, 0, -inner), new Vector3(-inner, 0, -inner), Vector3.back);
+            AddStrip(new Vector3(-inner, 0, -inner), new Vector3(-inner, 0, inner), Vector3.left);
+            var apronMesh = new Mesh { name = "FarApron" };
+            apronMesh.SetVertices(av);
+            apronMesh.SetNormals(an);
+            var ac = new Color[av.Count];
+            apronMesh.SetColors(ac);
+            apronMesh.SetTriangles(ai, 0);
+            apronMesh.RecalculateBounds();
+            var apron = new GameObject("FarApron");
+            apron.transform.SetParent(transform, false);
+            apron.AddComponent<MeshFilter>().sharedMesh = apronMesh;
+            var amr = apron.AddComponent<MeshRenderer>();
+            var aMat = new Material(ground);
+            aMat.SetFloat("_UseParcels", 0f);
+            amr.sharedMaterial = aMat;
+            amr.shadowCastingMode = ShadowCastingMode.Off;
+            amr.receiveShadows = false;
+            Debug.Log($"FAR_FOREST meshes={farMeshes.Length} tris={farTris} apron_tris={ai.Count/3}");
         }
 
         void LateUpdate()

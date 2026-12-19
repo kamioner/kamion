@@ -118,6 +118,7 @@ public static class Build
         var materials = Obj(manifest.Get("materials"));
         var shader = AssetDatabase.LoadAssetAtPath<Shader>("Assets/Props.shader");
         var meshes = new List<Mesh>();
+        var propNames = new List<string>();
         var mats = new List<Material>();
         var starts = new List<int>();
         var cache = new Dictionary<string, Material>();
@@ -149,10 +150,12 @@ public static class Build
                     mats.Add(material);
                 }
                 meshes.Add(mesh);
+                propNames.Add(item.Name);
             }
         }
         if (names.Count > 0) throw new Exception("Missing props " + string.Join(",", names));
         probe.props = meshes.ToArray();
+        probe.propNames = propNames.ToArray();
         probe.propMaterials = mats.ToArray();
         probe.propMaterialStart = starts.ToArray();
     }

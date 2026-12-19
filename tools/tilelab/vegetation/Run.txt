@@ -69,11 +69,11 @@
                 }
             }
 
-            // LOD sweep on dk65_polna maple (440.8, 127.3, 524.5) at clear weather to verify zero popping across 0->1->2.
+            // LOD sweep on dk65_polna maple (440.8, 127.3, 524.5) from the open asphalt side to verify zero popping across 0->1->2.
             Weather(true, cam, sun);
             Vector3 maple = new Vector3(440.8f, 127.3f, 524.5f);
             float[] sweepDists = new[] { 12f, 22f, 26f, 35f, 65f, 78f, 98f };
-            Vector3 sweepDir = new Vector3(0.84f, 0f, -0.54f).normalized; // along Polna view direction
+            Vector3 sweepDir = new Vector3(0.65f, 0f, -0.76f).normalized; // unobstructed SE side over open DK65 road
             foreach (float dist in sweepDists) {
                 Vector3 pos = maple + sweepDir * dist;
                 pos.y = maple.y + 3.2f;
