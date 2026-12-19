@@ -157,3 +157,6 @@ W raporcie rundy 6 plik junctions.csv potwierdza zgodność celu junctionu z naz
 ## Odbiór po usunięciu worktree
 
 Brak lokalnej gałęzi kafla nie przesądza o braku produktu. Listę dostaw odczytaj z magazynu, uwzględniając również revisions. Dla wybranej dostawy sprawdź w repozytorium pole commit poleceniem `git merge-base --is-ancestor <SHA> main`. Tylko kod 0 potwierdza scalenie. Następnie sprawdź zgodność z rewizją do importu i wykonaj kontrole plików opisane powyżej.
+## Odbiór po usunięciu worktree
+
+Jeśli gałąź kafla została już usunięta, sprawdź obecność rewizji z manifestu przez `git merge-base --is-ancestor <commit> main`. Wynik 0 potwierdza scalenie. Pobierz pliki regionu z tej rewizji w izolowanej kopii, a binaria z odpowiadającej jej paczki na F zgodnie z krokami 1–5. Przy braku rewizji lub błędzie Git wstrzymaj odbiór i sprawdź historię z liderem.
