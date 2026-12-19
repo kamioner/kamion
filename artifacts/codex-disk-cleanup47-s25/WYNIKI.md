@@ -160,3 +160,7 @@ Brak lub błąd odczytu poniższych ścieżek.
 - codex-g97-b7302-s25 (C) 6.0789 GB
 - codex-g96-b7215-s25 (C) 6.0794 GB
 - codex-g96-b7214-s25 (C) 6.0811 GB
+
+## Katalogi poza rejestrem
+
+Pozostawiono chroniony tile-bialystok-dojlidy-gorne-s25. Innych osieroconych zwykłych katalogów nie stwierdzono.
