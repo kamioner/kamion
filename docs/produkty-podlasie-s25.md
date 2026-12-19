@@ -133,3 +133,6 @@ W rundzie produkty32 wszystkie 12 gałęzi miało exit=0, lecz żadna nie była 
 ## Dwie rewizje tego samego kafla
 
 Dla 062-099 istnieją gałęzie pierwotna i R2. Przed importem ustal z liderem SHA wybranej rewizji. Odczytaj manifest.json przez junction w artifacts/produkty-podlasie i porównaj pole commit z tym SHA. Jeśli magazyn zawiera inną wersję, zachowaj ją i wstrzymaj import do czasu dostarczenia właściwej paczki. Po potwierdzeniu rewizji wykonaj kontrole i import z punktów 1–5.
+## Odbiór po audycie bez dostawy
+
+W rundzie 34 nie dodano paczek. Dla ponowionego kafla porównaj pole commit w manifest.json na F z SHA odbieranej gałęzi. Sprawdź również revisions/<SHA>/manifest.json. Jeśli żadna paczka nie odpowiada tej rewizji, wstrzymaj import do czasu archiwizacji po scaleniu. Samo istnienie junctionu na C nie potwierdza dostawy.
