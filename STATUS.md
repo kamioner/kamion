@@ -8651,3 +8651,7 @@ Następnie `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-p
 
 ## tile-podlaskie-092-156-r3-s25 — Archiwum 361 plików SHA OK, usunięto 1390670275 B
 Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produkty-podlasie/podlaskie-092-156/revisions/7a1dcd03a4a5ac8e4865d5cad2fcbf361e89c9eb/manifest.json'`
+
+## G113 · rezerwacja S108
+Na 8424b7cf56 potwierdzono CargoFit i zajęte S50. Zarezerwowano B-8901–8915 przed pisaniem kart.
+Następnie sprawdź zakres poleceniem `Get-Content artifacts/codex-game-triage113-s25/rezerwacje.txt -Tail 15`.
