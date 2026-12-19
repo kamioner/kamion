@@ -1,3 +1,10 @@
+## codex-g123-b9911-s25 · B-9911 Dostęp do palet od tyłu
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S118.md oraz CargoFit.cs. Wzorzec: VolleyballRearAccess (B-9810) + B9810Tests.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/FloorballRearAccess.cs` i `.meta` (GUID `792ed5ce6f6740508ee9e01791ca6570`, unikalny). Niezależne rzędy od drzwi, kolejność hal z `hallOrder`, na każdym postoju palety do chwilowego wyjęcia przed najgłębszą paletą hali (wspólna przeszkoda liczona raz na postój), dostarczone usuwane, kolejność reszty odtwarzana, CargoFit.Check(Pallets, declared) przed walidacją, InvalidData vs Infeasible, arytmetyka `checked`, remisy po ID ordinal. Commit `3fd13f3168`.
+- Krok 3. Zapisano `game/Assets/_Project/Tests/EditMode/B9911Tests.cs` i `.meta` (GUID `3e582b141ca240e490fa60794a3419b5`, unikalny), 8 przypadków NUnit EditMode: typowy dokładny wynik, próba graniczna (dwie dostawy dzielą tę samą paletę zasłaniającą), 3 werdykty CargoFit, błędne dane, Infeasible, puste wejście, powtarzalność, ordinal case-sensitive. Unity nie uruchamiano (D107).
+- Następny krok: proba offline .NET SDK w `artifacts/codex-g123-b9911-s25/proba` — `dotnet build -c Release` i `dotnet run -c Release --no-build`, logi do `artifacts/codex-g123-b9911-s25/`, potem WYNIKI.md i commit.
+
 ## codex-g122-b9807-s25 · B-9807 Taśma na linie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S117.md oraz CargoFit.cs. Brak VolleyballLineTape i B9807Tests.
