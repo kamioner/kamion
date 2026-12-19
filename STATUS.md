@@ -8619,3 +8619,5 @@ B-8405 — .NET 26/26, GIS 77/77, raport artifacts/codex-g108-b8405-s25/WYNIKI.m
 tile-podlaskie-107-155-r3-s25 — CheckOnly 10 plików OK, NMT 2025, ADR 0960. Dalej `pwsh scripts/stage-podlasie.ps1 -Region podlaskie-107-155 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-107-155 -DetachDerived`
 
 tile-podlaskie-107-155-r3-s25 — Staging prywatny z SHA. Dalej `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-107-155 --offline-index`
+
+tile-podlaskie-107-155-r3-s25 — Offline-index 58 węzłów 67 krawędzi 57 budynków. Dalej `Get-Content Data/Regions/podlaskie-107-155/roads.graph.json`
