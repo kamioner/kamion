@@ -8914,3 +8914,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 ## B-9806 codex-g122-b9806-s25
 - Po fast-forward d1c55e2c34 dodano model i metadane. Hale według minimum i ID ordinal.
 - Dalej: New-Item -ItemType File game/Assets/_Project/Tests/EditMode/B9806Tests.cs
+- Dodano 6 przypadków NUnit B9806Tests i metadane.
+- Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g122-b9806-s25/proba
