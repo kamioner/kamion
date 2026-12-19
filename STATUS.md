@@ -8670,3 +8670,6 @@ Następny krok lidera po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps
 ## B-8909 | codex-g113-b8909-s25
 Model obiegu z walidacją i kolejką ładowania. Baza 1727242ce5 bez modelu i testów.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/CycleStageRadioPool.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g113-b8909-s25/proba
+
+B-8909 | 6 przypadków NUnit EditMode, w tym zwrot przez północ i przepełnienie.
+Następny krok: Copy-Item game/Assets/_Project/Tests/EditMode/B8909Tests.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g113-b8909-s25
