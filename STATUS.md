@@ -1,4 +1,10 @@
+## codex-g114-b9012-s25 · B-9012 Dosyłka zamienników
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S109. Brak GlazingRackReplacement i B9012Tests. Model: wolne tafle do uszkodzonych przy zgodności szerokości, wysokości bez obrotu, grubości i powłoki; każda tafla raz; braki zwracane. Dwa zgłoszenia o jeden zamiennik: wcześniejsze zdarzenie, remis ID ordinal. Bez CargoFit i bez innych kart.
+- Następny krok: zapisać `game/Assets/_Project/Gameplay/GlazingRackReplacement.cs` oraz `.meta`.
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
+
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
 - Następny krok: zapisać `game/Assets/_Project/Gameplay/ShuttleCourtRelease.cs` oraz `.meta`.
