@@ -6,6 +6,9 @@
 - Krok 2. Zapisano `EventHireRepair.cs` (GUID `48bd9cb193314a2683e9e8e39383cd87`, unikalny wg `git grep`). Kolejność zgłoszeń z wejścia; najwcześniejszy start `max(ReportMinute, FreeFrom)`; remis stanowisk po ID ordinal; brak zgodności nie blokuje kolejnego stołu.
 - Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9114Tests.cs` oraz `.meta`.
 
+- Krok 3. Zapisano `B9114Tests.cs` (GUID `6942ec9fa0a044d096d993b9fbdb0605`, unikalny wg `git grep`), 7 przypadków NUnit: wynik typowy, granica bez blokady, remis stanowisk, NoSolution, błędne dane, przepełnienie, determinizm i niezmienność wejścia.
+- Następny krok: skompilować kopie w `artifacts/codex-g115-b9114-s25/proba` przez `dotnet build` i uruchomić równoważne asercje offline.
+
 ## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S105.md. Brak LibraryRunDetour i B8608Tests. Jedyna zależność zewnętrzna: CargoFit.cs (tylko odczyt).
