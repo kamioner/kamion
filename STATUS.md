@@ -8824,3 +8824,11 @@ Dodano 11 przypadków NUnit i skopiowano trzy źródła do proba.
 Następnie `dotnet build artifacts/codex-g114-b9004-s25/proba -c Release -warnaserror` po utworzeniu projektu próby.
 .NET SDK 10.0.404 Release bez ostrzeżeń i błędów. NUnit offline 11/11, 45 asercji. GUID unikalne, kopie zgodne SHA-256. Dowody w artifacts/codex-g114-b9004-s25/WYNIKI.md.
 D107 Unity UNVERIFIED. Lider przy odbiorze fali po zajęciu slotu: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola XML Game.Tests.EditMode.B9004Tests.
+
+## Fala 126 · codex-game-triage126-s25 (S121 · B-10201–10215)
+Zarezerwowano B-10201–10215 w `artifacts/lead-s25/backlog-reserved.txt` (pozostawiając B-10001–10015 / S119 dla triage124 i B-10101–10115 / S120 dla triage125).
+Utworzono `docs/owner/BACKLOG-S121.md` (Turniej łuczniczy na Podlasiu, D102–D107), 15 kart `Archery*` i `sciezki.txt` (60/60 unikalnych ścieżek, 0 kolizji w Gameplay/EditMode/innych zadaniach).
+Zbudowano 15 plików `artifacts/codex-g126-b10201-s25/task.md`…`b10215/task.md` i dopisano 15 nazw do `artifacts/lead-s25/queue.txt` (bez tworzenia kolejnego planisty — tryb równoległy).
+GIS pytest (`wgpy.cmd`): `--collect-only` 77 testów; podzbiory 57/77 passed, 0 failed (20 cięższych deselected = UNVERIFIED).
+Dowody w `artifacts/codex-game-triage126-s25/` (i kopia w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-game-triage126-s25\`).
+Następny krok dla lidera: `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` i zbiorczy odbiór D107 po zakończeniu kart g126.
