@@ -8662,3 +8662,6 @@ Dalej: git diff --check && dotnet --list-sdks
 
 B-8809 · Przygotowano 5 przypadków NUnit EditMode.
 Dalej: pwsh artifacts/codex-g112-b8809-s25/proba.ps1
+
+B-8809 · .NET 46/46, budżety 77/77. Unity UNVERIFIED (D107).
+Dalej dla lidera przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
