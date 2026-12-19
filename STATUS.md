@@ -8824,3 +8824,8 @@ Dodano 11 przypadków NUnit i skopiowano trzy źródła do proba.
 Następnie `dotnet build artifacts/codex-g114-b9004-s25/proba -c Release -warnaserror` po utworzeniu projektu próby.
 .NET SDK 10.0.404 Release bez ostrzeżeń i błędów. NUnit offline 11/11, 45 asercji. GUID unikalne, kopie zgodne SHA-256. Dowody w artifacts/codex-g114-b9004-s25/WYNIKI.md.
 D107 Unity UNVERIFIED. Lider przy odbiorze fali po zajęciu slotu: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola XML Game.Tests.EditMode.B9004Tests.
+
+## codex-g115-b9115-s25 · B-9115 Ponowny wynajem
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 oraz docs/owner/BACKLOG-S110.md. W worktree brak `EventHireReuse.cs` i `B9115Tests.cs`. Model liczy najwcześniejszą minutę zebrania żądanych krzeseł z zapasu minus rezerwa i z partii po czyszczeniu; partie z tą samą minutą gotowości sumują się, także na granicy terminu.
+- Następny krok: zapisać `game/Assets/_Project/Gameplay/EventHireReuse.cs` oraz `.meta`.
