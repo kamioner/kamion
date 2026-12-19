@@ -1,6 +1,6 @@
 # B-9905 | codex-g123-b9905-s25 · FloorballHelmetPeak (kaski na rozgrzewkę)
 
-Gałąź `codex-g123-b9905-s25`, ostatni commit z tym zadaniem: `57d9008889` (WIP model+testy 77f6cd632c, STATUS 3addf5d11b, końcowy z WYNIKI.md 57d9008889).
+Gałąź `codex-g123-b9905-s25`, ostatni commit z tym zadaniem: HEAD gałęzi (patrz `git log`; WIP model+testy `77f6cd632c`, STATUS `3addf5d11b`, końcowy commit dodaje WYNIKI.md).
 Baza: `4fd09b976b` (HANDOVER auto-merge). Tylko 4 pliki w repo: `game/Assets/_Project/Gameplay/FloorballHelmetPeak.cs` (+`.meta`, guid `5273beefd1414841a68d3b32c52cc867`) i `game/Assets/_Project/Tests/EditMode/B9905Tests.cs` (+`.meta`, guid `55b2089584a34f02bd22a2b17f173a00`). GUID-y unikalne w `game/Assets` (grep: każdy występuje dokładnie raz, tylko we własnym `.meta` — `guid.log`). ProjectSettings/Packages/asmdef nietknięte; Unity nieuruchamiany (D107); brak zmian w Data/.
 
 ## SHA kodu (sha256.txt)
