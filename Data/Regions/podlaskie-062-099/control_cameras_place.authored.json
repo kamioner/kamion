@@ -1,0 +1,66 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override ADR 0847 WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "look_rondo",
+      "pos_en": [
+        -903.07,
+        -896.586
+      ],
+      "heading_deg": 90,
+      "eye_m": 2.6,
+      "fov_deg": 62,
+      "pitch_deg": -5,
+      "note": "ADR 0847 rondo"
+    },
+    {
+      "id": "look_armii",
+      "pos_en": [
+        789.759,
+        -456.404
+      ],
+      "heading_deg": 270,
+      "eye_m": 2.6,
+      "fov_deg": 62,
+      "pitch_deg": -5,
+      "note": "ADR 0847 armii"
+    },
+    {
+      "id": "look_west",
+      "pos_en": [
+        -1024.0,
+        -862.661
+      ],
+      "heading_deg": 90,
+      "eye_m": 2.6,
+      "fov_deg": 62,
+      "pitch_deg": -5,
+      "note": "ADR 0847 west"
+    },
+    {
+      "id": "look_east",
+      "pos_en": [
+        1024.0,
+        -389.008
+      ],
+      "heading_deg": 270,
+      "eye_m": 2.6,
+      "fov_deg": 62,
+      "pitch_deg": -5,
+      "note": "ADR 0847 east"
+    },
+    {
+      "id": "look_s61",
+      "pos_en": [
+        -1014.627,
+        -1024
+      ],
+      "heading_deg": 347,
+      "eye_m": 2.6,
+      "fov_deg": 62,
+      "pitch_deg": -5,
+      "note": "ADR 0847 s61"
+    }
+  ]
+}
