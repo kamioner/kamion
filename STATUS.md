@@ -8714,3 +8714,5 @@ Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlas
 
 ## Fala 111 · 19.12.2026
 Po merge main (419c2ea606) zarezerwowano B-8701–8715 dla S106. Następnie sprawdź kontrakt poleceniem git show HEAD:game/Assets/_Project/Gameplay/CargoFit.cs.
+
+WIP S106 i 15 kart D107 gotowe. Następnie (Get-Content artifacts/codex-game-triage111-s25/sciezki.txt | Sort-Object -Unique).Count i kontrola kolizji.
