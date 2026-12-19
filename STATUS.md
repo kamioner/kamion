@@ -8773,3 +8773,6 @@ Następny krok — dotnet new console -o artifacts/codex-g120-b9608-s25/proba --
 
 B-9608 5 przypadków NUnit EditMode dla B9608Tests.
 Następny krok — dotnet run --project artifacts/codex-g120-b9608-s25/proba
+
+B-9608 35/35 asercji offline, GIS 77/77. Raport WYNIKI.md. Unity UNVERIFIED do odbioru fali.
+Następny krok — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (lider po scaleniu)
