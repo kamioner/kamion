@@ -8570,3 +8570,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 B-6902 · Model FIFO z tarą i CargoFit. Dalej: Copy-Item game/Assets/_Project/Gameplay/{CargoFit,FlaxOilPickup}.cs proba/ (bash w katalogu roboczym z podstawioną ścieżką proba).
 B-6902 · 20 przypadków NUnit. Dalej po przygotowaniu próby: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g93-b6902-s25/proba -c Release
 B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g93-b6902-s25/WYNIKI.md. Unity UNVERIFIED. Po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B6902Tests'
+
+produkty32 · 19.12.2026 · 12 kafli z exit=0, 0 scalonych. Library lub Temp tylko w projektach chronionych. Dowód w artifacts/codex-podlasie-produkty32-s25/audit.csv.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
