@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-7810 | Model Choose, walidacja i ranking. Baza 91b10b7 bez modelu i testów.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/MiniGolfRescue.cs 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g102-b7810-s25/proba'
+
+B-7810 | 6 przypadków NUnit EditMode przygotowanych do D107.
+Dalej: dotnet run --project 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g102-b7810-s25/proba' -c Release
