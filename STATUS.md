@@ -8597,3 +8597,5 @@ Dodano OrchardTieBands.FindLowest z walidacją i sortowaniem kopii po początku 
 Następnie: Get-Content game/Assets/_Project/Gameplay/OrchardTieBands.cs
 B-8107 · Przygotowano 13 przypadków NUnit EditMode. Unity odroczone zgodnie z D107.
 Następnie: dotnet --version
+B-8107 · .NET 10 PASS, 27 289 asercji, 9072 porównania z przeszukiwaniem co mm. Oba GUID unikalne.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
