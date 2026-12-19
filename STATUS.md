@@ -8571,3 +8571,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 B-7413: model sald filii i bramka CargoFit. Dalej: Get-Content game/Assets/_Project/Gameplay/BookRelayCrateDebt.cs (przegląd przed NUnit).
 
 B-7413: 7 przypadków NUnit EditMode. Dalej: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g98-b7413-s25/proba --no-restore
+
+B-7413: .NET 78/78, GIS 77/77. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g98-b7413-s25/WYNIKI.md. Unity UNVERIFIED. Lider przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode (sprawdzić B7413Tests w XML).
