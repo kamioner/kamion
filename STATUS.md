@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8105 · Model porównuje przedziały po CargoFit, bez zmian wejścia. Brak BACKLOG-S100.md na bazie 9e60da87.
 Następnie przygotować testy i próbę SDK. New-Item -ItemType Directory -Force artifacts/codex-g105-b8105-s25/proba
+
+B-8105 · Przygotowano Game.Tests.B8105Tests (8 przypadków) i kopie źródeł do próby. Unity UNVERIFIED.
+Następnie po dopisaniu asercji: dotnet run --project artifacts/codex-g105-b8105-s25/proba
