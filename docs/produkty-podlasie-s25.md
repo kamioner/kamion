@@ -122,3 +122,8 @@ Dla gałęzi z końcówką -r2-s25 użyj tego samego junctionu podlaskie-XXX-YYY
 Otwórz artifacts/produkty-podlasie/<kafel> i potwierdź cel F:/kamion-archiwum/produkty-podlasie/<kafel>. W removed.csv z raportu produkty30 ostatnia kolumna wskazuje manifest względem junctionu. Dla 089-153 leży w katalogu głównym, dla pozostałych w revisions/<pełny SHA>/manifest.json. Sprawdź commit z trzeciej kolumny oraz rozmiar i SHA-256 każdego pliku względem katalogu manifestu.
 
 Pomiń sześć audytów z glb równym 0. Dla siedmiu światów odtwórz Data/raw/derived/<kafel> i Data/Regions/<kafel>/generated w izolowanym projekcie. Importuj modele według generated/world_manifest.json. Trasę <kafel>_route.bytes weź z local dla 088-151 i 089-153, dla pozostałych z evidence. Sprawdź ograniczenia w WYNIKI.md autora i wykonaj kontrole odbiorowe, w tym szew 071-083.
+## Runda produkty31 z 19 grudnia
+
+W artifacts/codex-podlasie-produkty31-s25/removed.csv wybierz wiersz z 130 w szóstej kolumnie. Do junctionu artifacts/produkty-podlasie/<kafel> dopisz ostatnią kolumnę. Porównaj commit manifestu z trzecią kolumną. Ścieżki plików licz od katalogu tego manifestu. Wykonaj kontrole z punktów 1–5.
+
+Dla 097-122 oba katalogi danych odtwórz spod artifacts/r2/Data, dla pozostałych spod Data. Trasy 104-074 i 059-113 pobierz z local, pozostałe z evidence. Przy dwóch trasach porównaj SHA przed wyborem i wstrzymaj import przy rozbieżności. Dla 059-113 i 090-138 zachowano też Data/SourceManifests/*-far-field.manifest.json. Pomiń dziesięć paczek dowodowych i 103-147. Ten ostatni ma teren bez świata i trasy. Przed wznowieniem sprawdź ADR 0759 oraz decyzję lidera o tranzycie.
