@@ -8609,3 +8609,6 @@ Następnie: dotnet new console -o artifacts/codex-g107-b8307-s25/proba --no-rest
 
 B-8307 — 7 przypadków NUnit EditMode, kopie źródeł do próby D107.
 Następnie: dotnet build artifacts/codex-g107-b8307-s25/proba -c Release
+
+B-8307 — Release 36/36 asercji offline, GIS 77/77, raport artifacts/codex-g107-b8307-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML, 7 przypadków Game.Tests.EditMode.B8307Tests).
