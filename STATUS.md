@@ -8596,3 +8596,5 @@ B-7912 | Sprawdzono D102–107 i CargoFit, brak BACKLOG-S98. SDK 10.0.404.
 Następnie: dotnet new console -o artifacts/codex-g103-b7912-s25/proba --no-restore
 B-7912 | Model FIFO, scalanie opadów, walidacja. dotnet build 0 błędów i ostrzeżeń.
 Następnie: Get-Content game/Assets/_Project/Gameplay/PaneRescueDryDock.cs
+B-7912 | 9 przypadków NUnit EditMode przygotowanych do odbioru D107.
+Następnie: dotnet run --project artifacts/codex-g103-b7912-s25/proba
