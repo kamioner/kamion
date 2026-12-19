@@ -8577,3 +8577,5 @@ B-7110. Dodano model z walidacją i numeracją od 1.
 Następnie: git diff HEAD~1 -- game/Assets/_Project/Gameplay
 B-7110. Dwa przebiegi liniowe rozdzielają wybór zablokowanego ID od wyboru przeszkody.
 Następnie: git diff --check HEAD~1 HEAD
+B-7110. Dodano 6 przypadków NUnit EditMode.
+Następnie: dotnet run --project artifacts/codex-g95-b7110-s25/proba
