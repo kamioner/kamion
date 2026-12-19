@@ -8651,3 +8651,7 @@ Następnie `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-p
 
 ## tile-podlaskie-092-156-r3-s25 — Archiwum 361 plików SHA OK, usunięto 1390670275 B
 Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produkty-podlasie/podlaskie-092-156/revisions/7a1dcd03a4a5ac8e4865d5cad2fcbf361e89c9eb/manifest.json'`
+
+## Produkty Podlasia 36 — kwalifikacja
+117-079 R3 scalony, exit=1 po wyczerpaniu limitu workspace. Brak kwalifikujących się kafli.
+Następnie `git worktree list --porcelain` i kontrola Library oraz Temp.
