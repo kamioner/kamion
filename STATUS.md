@@ -8807,3 +8807,8 @@ Dodano testy NUnit `Game.Tests.EditMode.B8607Tests` (8 przypadków, guid `56fc3c
 Następnie: zbudować i uruchomić próbę offline w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8607-s25\proba` przez .NET SDK.
 Próba offline .NET SDK 10.0.404 (`Release -warnaserror`): 0 błędów, 0 ostrzeżeń, `8/8 PASS`, `119/119` asercji. GIS pytest: `77 passed in 221.96s`. Raport i logi w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8607-s25\WYNIKI.md`. Unity `UNVERIFIED` (odbiór zbiorczy D107).
 Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
+
+## codex-g115-b9105-s25 · B-9105 Częściowy załadunek (EventHireBatch)
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S110 (B-9105). Wzór: CulletColor/B7701. Zapisano `game/Assets/_Project/Gameplay/EventHireBatch.cs` + `.meta` (guid `1163e8b8f39144b88fb9f52d4201d0d5`, unikalny). Najdłuższy początkowy fragment kolejki palet pod oba limity (masa g, miejsca sztuki), powód zatrzymania + oba limity w wyniku, ciężka paleta nie jest omijana, CargoFit(Pallets, declared) przed walidacją, walidacja całej kolejki nawet po zatrzymaniu.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9105Tests.cs` + `.meta`.
