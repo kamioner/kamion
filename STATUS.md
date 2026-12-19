@@ -1,3 +1,8 @@
+## codex-ktl-q4-01-s25 · KTL jakość 4, tekstury prototypów
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, ADR 0546, D104 oraz raporty rundy runtime i jakości 3. Kafel detail.ktl 1 940 119 B, 50 prototypów w props.txt. GLB regionu ma UV, część materiałów bez albedo; brak map normal/roughness w street_props. Biblioteka art-source nie zawiera bali ani części tablic — źródłem jest derived knyszyn-w.
+- Następny krok: render przed `pwsh tools/tilelab/quality/quality.ps1` (slot heavy, PHONE_RUN), potem pakiet albedo/normal/roughness.
+
 ## codex-g115-b9113-s25 · B-9113 Dopłata za opóźnienie
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 oraz docs/owner/BACKLOG-S110.md. Brak EventHireOvertime i B9113Tests. Wzorzec S110: czysty C# bez CargoFit, minuty całkowite, grosze, InvalidData vs NoSolution.
