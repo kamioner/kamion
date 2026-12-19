@@ -8572,3 +8572,5 @@ B-7410 • Model rozlicza skany w kolejności, braki według kodu ordinal. D102�
 Następny krok po napisaniu testów: git diff --check
 B-7410 • 7 przypadków NUnit. CargoFit poprzedza walidację, skany czytane raz.
 Następny krok: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g98-b7410-s25/proba
+B-7410 • .NET 7/7, 45 asercji, GIS 77/77. Unity UNVERIFIED do zbiorczego XML.
+Następny krok dla lidera: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g98-b7410-s25\WYNIKI.md'
