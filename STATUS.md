@@ -8615,3 +8615,5 @@ Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 tile-podlaskie-063-107-r3-s25 — prep6 CheckOnly 0, 12 plików, LFS bez wskaźników. Dalej `pwsh scripts/stage-podlasie.ps1 -Region podlaskie-063-107 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-063-107 -DetachDerived`
 
 tile-podlaskie-063-107-r3-s25 — Staging prywatny po SHA, ścieżka fizyczna D. Dalej `wgpy.cmd tools/worldgen/build_region.py --region podlaskie-063-107 --offline-index`
+
+tile-podlaskie-063-107-r3-s25 — Region offline 20 węzłów 13 krawędzi 118 budynków. Dalej `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-063-107 --check-route`
