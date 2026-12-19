@@ -8799,3 +8799,9 @@ Release SDK 10.0.404 bez błędów i ostrzeżeń. Offline 34/34.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 GIS 77/77. Raport i logi w C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8602-s25. Unity UNVERIFIED, odbiór zbiorczy XML.
 Następnie lider: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+### B-8715 · codex-g111-b8715-s25
+Dodano `Game.Gameplay.DairyHaulMidnight` i `Game.Tests.EditMode.B8715Tests` wraz z unikalnymi `.meta` (commit `9fd01efb7d71016d3d6fffb37ed47de1e893ca16`).
+Offline .NET SDK 10.0.404 (C# 9.0, TreatWarningsAsErrors): 0 ostrzeżeń, 0 błędów; 9/9 przypadków, 177/177 asercji PASS.
+Raport i dowody: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g111-b8715-s25\WYNIKI.md`. Unity EditMode i pytest GIS: UNVERIFIED (D107 / zakaz tasków w tle).
+Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
