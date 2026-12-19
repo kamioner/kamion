@@ -8597,3 +8597,6 @@ Następnie: dotnet new console -o artifacts/codex-g105-b8110-s25/proba --no-rest
 
 B-8110 — 7 metod NUnit i projekt próby offline. Następnie skopiować modele i wykonać asercje.
 Komenda: Copy-Item game/Assets/_Project/Gameplay/OrchardWindHold.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g105-b8110-s25/proba
+
+B-8110 — 115/115 offline, GIS 77/77. Raport artifacts/codex-g105-b8110-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B8110Tests, 7 przypadków).
