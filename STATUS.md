@@ -8588,3 +8588,6 @@ B-7605: Model pakowania cyklicznego i reszty, kontrola CargoFit. Następnie przy
 
 B-7605: 8 przypadków NUnit, kompilacja .NET bez ostrzeżeń i błędów. Następnie weryfikacja offline
 `dotnet run --project artifacts/codex-g100-b7605-s25/Check.csproj`.
+
+B-7605: PASS 9527 asercji offline, 77 GIS, GUID unikalne. Unity UNVERIFIED. Lider po integracji fali
+`pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola XML Game.Tests.EditMode.B7605Tests.
