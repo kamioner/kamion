@@ -163,6 +163,9 @@ namespace TileLab
             input.ReadUInt32(); // node pair
             float half = input.ReadUInt16()*0.005f;
             int count = input.ReadUInt16();
+            // Suppress lateral shoulder/dash on tiny doubly-trimmed junction connector stubs (e.g. <1 m remnant).
+            bool stub = (profile & 64) != 0 && (profile & 12) == 12 && count <= 2;
+            if (stub) { gravel = null; paint = null; }
             var a = Point(input) + Vector3.up*0.08f;
             Vector3 last = default;
             for (int i=1; i<count; i++)

@@ -576,7 +576,7 @@ def build_island_curbs(lines, stations, paved_union=None):
         if loop.area > 1500:
             continue
         if paved_union is not None:
-            shape = loop.difference(paved_union).buffer(-0.10, join_style="mitre")
+            shape = loop.difference(paved_union).buffer(-0.02, join_style="mitre")
             shape = shape.buffer(-0.45, join_style="round", quad_segs=6).buffer(0.45, join_style="round", quad_segs=6)
             shape = shape.simplify(0.06)
         else:
