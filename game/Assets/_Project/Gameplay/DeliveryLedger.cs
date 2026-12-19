@@ -38,7 +38,24 @@ namespace Game.Gameplay
             }
         }
 
-        const int Version = 1;
+        const int Version = 2;
+        // WORKING_VALUE: resource limits, including legacy imports.
+        const int MaxEntries = 100000, MaxBytes = 32 * 1024 * 1024, MaxNameBytes = 4096;
+
+        static uint Checksum(Stream stream, long length)
+        {
+            stream.Position = 0;
+            uint crc = uint.MaxValue;
+            while (length-- > 0)
+            {
+                int b = stream.ReadByte();
+                if (b < 0) throw new InvalidDataException("Short ledger.");
+                crc ^= (byte)b;
+                for (int bit = 0; bit < 8; bit++)
+                    crc = (crc >> 1) ^ ((crc & 1) == 0 ? 0u : 0xedb88320u);
+            }
+            return ~crc;
+        }
 
         // Cumulative on the synchronous writer thread, including all profile instances.
         [ThreadStatic] static long contentBytes;
@@ -74,8 +91,10 @@ namespace Game.Gameplay
                 throw new ArgumentException("Missing delivery definition.", nameof(definitionId));
 
             using var guard = LockProfile();
-            bool exists = File.Exists(path);
+            bool exists = File.Exists(path) || File.Exists(path + ".bak");
             var state = exists ? Load() : new Snapshot(openingBalanceIfNew);
+            if (state.Entries.Count >= MaxEntries || Encoding.UTF8.GetByteCount(definitionId) > MaxNameBytes)
+                throw new InvalidDataException("Delivery limit exceeded.");
             var id = Guid.NewGuid();
             state.Entries.Add(new Delivery(id, definitionId, null));
             Save(state, exists);
@@ -101,15 +120,59 @@ namespace Game.Gameplay
         // Replay in settlement order so reopening uses the same decimal arithmetic.
         Snapshot Load()
         {
-            using var reader = new BinaryReader(File.OpenRead(path), new UTF8Encoding(false, true));
-            if (reader.ReadInt32() != Version) throw new InvalidDataException("Unknown ledger version.");
+            try { return ReadFile(path); }
+            catch (Exception e) when ((e is InvalidDataException || e is FileNotFoundException)
+                && File.Exists(path + ".bak"))
+            {
+                var recovered = ReadFile(path + ".bak");
+                Save(recovered, File.Exists(path), recovering: true);
+                return recovered;
+            }
+        }
+
+        static Snapshot ReadFile(string file)
+        {
+            using var stream = File.OpenRead(file);
+            if (stream.Length < 24 || stream.Length > MaxBytes)
+                throw new InvalidDataException("Invalid ledger size.");
+            using var reader = new BinaryReader(stream, new UTF8Encoding(false, true));
+            try { return Replay(reader); }
+            catch (Exception e) when (e is EndOfStreamException || e is ArgumentException ||
+                e is FormatException || e is OverflowException)
+            {
+                throw new InvalidDataException("Malformed ledger.", e);
+            }
+        }
+
+        static Snapshot Replay(BinaryReader reader)
+        {
+            var stream = reader.BaseStream;
+            int version = reader.ReadInt32();
+            long end = stream.Length;
+            if (version == Version)
+            {
+                end -= sizeof(uint);
+                if (Checksum(stream, end) != reader.ReadUInt32())
+                    throw new InvalidDataException("Ledger CRC mismatch.");
+                stream.Position = sizeof(int);
+            }
+            else if (version != 1) throw new NotSupportedException("Unknown ledger version.");
             var state = new Snapshot(reader.ReadDecimal());
             int count = reader.ReadInt32();
+            if (count < 1 || count > MaxEntries || count > (end - stream.Position) / 19)
+                throw new InvalidDataException("Invalid delivery count.");
             var ids = new HashSet<Guid>();
             for (int i = 0; i < count; i++)
             {
-                var id = new Guid(reader.ReadBytes(16));
-                string definition = reader.ReadString();
+                var bytes = reader.ReadBytes(16);
+                if (bytes.Length != 16) throw new InvalidDataException("Incomplete delivery ID.");
+                var id = new Guid(bytes);
+                // BinaryWriter prefixes strings with their 7-bit encoded UTF-8 length.
+                int size = reader.ReadByte();
+                if (size >= 128) size = (size & 127) | (reader.ReadByte() << 7);
+                if (size > MaxNameBytes || size > end - stream.Position)
+                    throw new InvalidDataException("Invalid definition length.");
+                string definition = new UTF8Encoding(false, true).GetString(reader.ReadBytes(size));
                 byte paid = reader.ReadByte();
                 if (paid > 1 || !ids.Add(id) || string.IsNullOrWhiteSpace(definition))
                     throw new InvalidDataException("Invalid delivery.");
@@ -117,16 +180,16 @@ namespace Game.Gameplay
                 state.Entries.Add(new Delivery(id, definition, amount));
                 state.Balance += amount.GetValueOrDefault();
             }
-            if (count < 1 || reader.BaseStream.Position != reader.BaseStream.Length)
+            if (stream.Position != end)
                 throw new InvalidDataException("Invalid ledger length.");
             return state;
         }
 
-        void Save(Snapshot state, bool replace)
+        void Save(Snapshot state, bool replace, bool recovering = false)
         {
             // A crash before publication leaves only a disposable staging file.
             string temp = path + ".tmp";
-            using (var stream = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.None))
+            using (var stream = new FileStream(temp, FileMode.Create, FileAccess.ReadWrite, FileShare.None))
             using (var writer = new BinaryWriter(stream, new UTF8Encoding(false, true)))
             {
                 serializationCount++;
@@ -144,9 +207,14 @@ namespace Game.Gameplay
                 }
                 contentBytes += stream.Position - contentStart;
                 writer.Flush();
+                if (stream.Position + sizeof(uint) > MaxBytes) throw new InvalidDataException("Ledger too large.");
+                uint crc = Checksum(stream, stream.Position);
+                writer.Write(crc);
+                headerBytes += sizeof(uint);
+                writer.Flush();
                 stream.Flush(true);
             }
-            if (replace) File.Replace(temp, path, null);
+            if (replace) File.Replace(temp, path, recovering ? null : path + ".bak");
             else File.Move(temp, path);
         }
     }
