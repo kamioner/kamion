@@ -8933,3 +8933,6 @@ Dalej: Get-Content game/Assets/_Project/World/Runtime/Streaming/WorldStreamer.cs
 
 K-04 i TOP 1–2: blokada gracza, bez Cube i KTL1, odczyt poza klatką z kontrolą wersji 2/1 i SHA biblioteki. Archiwum 3 × generator 1.
 Dalej: Get-Content game/Assets/_Project/World/Runtime/Procedural/KtlProvider.cs
+
+K-05: SHA strumieniowo 64 KiB, odczyt zakresów, anulowanie po ostatnim użytkowniku. Osobno ID wersji i SHA pliku.
+Dalej: dotnet --list-sdks
