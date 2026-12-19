@@ -8591,3 +8591,6 @@ Następnie na kopii SDK dotnet run --project artifacts/codex-g100-b7601-s25/Offl
 
 B-7601 — offline 33/33 asercje, GIS 77/77. Raport artifacts/codex-g100-b7601-s25/WYNIKI.md. Unity UNVERIFIED.
 Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (sprawdzić Game.Tests.EditMode.B7601Tests w XML).
+
+B-8014 • Sprawdzono D102–D107 i CargoFit. BACKLOG-S99 nieobecny. SDK 10.0.404.
+Następnie: git add game/Assets/_Project/Gameplay/OrienteerDeposit.cs* STATUS.md
