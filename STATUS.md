@@ -8573,3 +8573,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/FlaxOilReturns.cs (przygotowani
 
 B-6913: przygotowano 8 przypadków NUnit EditMode.
 Dalej: dotnet new console -o artifacts/codex-g93-b6913-s25/proba --no-restore
+
+B-6913: .NET 8/8 przypadków, 41 asercji, GIS 77/77. Unity UNVERIFIED (D107).
+Dalej po odbiorze fali: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B6913Tests'
