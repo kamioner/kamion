@@ -8599,3 +8599,7 @@ Następnie w PowerShell: New-Item -ItemType Directory -Force artifacts/codex-g10
 ### B-7803 · NUnit
 8 przypadków Game.Tests.EditMode.B7803Tests gotowych do odbioru D107.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/MiniGolfArch.cs artifacts/codex-g102-b7803-s25/proba/
+
+### B-7803 · odbiór offline
+.NET 51/51 asercji, GIS 77/77, raport i logi skopiowane z kontrolą SHA-256. Unity UNVERIFIED.
+Lider po zbiorczym EditMode sprawdza 8 przypadków: Select-String -Path $xml -Pattern '<test-case .*Game\.Tests\.EditMode\.B7803Tests\.'
