@@ -8614,3 +8614,6 @@ Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 ## tile-podlaskie-067-106-r3-s25 — ADR 0960, coverage 319, LFS bez wskaźników, CheckOnly 15 plików OK
 Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-067-106 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-067-106 -DetachDerived
+
+## tile-podlaskie-067-106-r3-s25 — Staging prywatny 15 plików, SHA OK, indeks offline
+Następnie: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-067-106 --offline-index
