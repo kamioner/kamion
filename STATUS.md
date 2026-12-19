@@ -4,7 +4,8 @@
 - Krok 2. Zapisano `TableTennisBallTubes.cs` (GUID `180f3fe0843f42109e9bb9f3448eb739`). Suma meczów hali i klasy, pełne tuby, nadmiar sztuk, hale nie dzielą tuby. CargoFit przed walidacją. InvalidData osobno od Packed.
 - Krok 3. Zapisano `B9703Tests.cs` (GUID `6519c131802d4ac48b322ffff341119b`), 7 przypadków NUnit: wynik typowy, granica hali, kolejność zdarzeń, błędne dane, trzy werdykty CargoFit, powtarzalność, limity Int64.
 - Krok 4. Offline `.NET` `LangVersion=9.0`, `TreatWarningsAsErrors=true`: kompilacja 0/0; `OfflineCases` 7/7 PASS, 128 asercji (`build.log`, `offline.log`). GIS 77 passed in 764.63s (`gis.log`). Unity UNVERIFIED (D107).
-- Następny krok: zapisać `artifacts/codex-g121-b9703-s25/WYNIKI.md` i skopiować dowody do repo głównego.
+- Krok 5. Raport: `artifacts/codex-g121-b9703-s25/WYNIKI.md`. GUID-y unikalne. Unity UNVERIFIED.
+- Następny krok dla lidera: `git merge --no-ff codex-g121-b9703-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
 
 ## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
 
