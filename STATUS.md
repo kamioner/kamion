@@ -8574,5 +8574,8 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 B-7505 – model po CargoFit, dwa przebiegi, suma long. BACKLOG-S94 nieobecny.
 Następnie: git diff --check --cached
 
-B-7505 – Game.Tests.B7505Tests,  przypadków. Kopie do D107 gotowe.
+B-7505 – Game.Tests.B7505Tests, 20 przypadków. Kopie do D107 gotowe.
 Następnie: dotnet run --project artifacts/codex-g99-b7505-s25/proba -c Release
+
+B-7505 – PASS 32965 asercji .NET, 77 testów GIS. Unity UNVERIFIED do odbioru fali.
+Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
