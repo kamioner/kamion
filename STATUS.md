@@ -8914,3 +8914,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 ## B-10209 codex-g126-b10209-s25
 - Po fast-forward do c0d24d55de dodano model wyboru rampy z kontrolą CargoFit i zakresów.
 - Dalej: `git add game/Assets/_Project/Tests/EditMode/B10209Tests.cs*` po napisaniu prób.
+- Dodano 6 przypadków NUnit B10209Tests i metadane.
+- Dalej w katalogu dowodów: `dotnet run --project proba`.
