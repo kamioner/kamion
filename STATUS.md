@@ -8824,3 +8824,8 @@ Dodano 11 przypadków NUnit i skopiowano trzy źródła do proba.
 Następnie `dotnet build artifacts/codex-g114-b9004-s25/proba -c Release -warnaserror` po utworzeniu projektu próby.
 .NET SDK 10.0.404 Release bez ostrzeżeń i błędów. NUnit offline 11/11, 45 asercji. GUID unikalne, kopie zgodne SHA-256. Dowody w artifacts/codex-g114-b9004-s25/WYNIKI.md.
 D107 Unity UNVERIFIED. Lider przy odbiorze fali po zajęciu slotu: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola XML Game.Tests.EditMode.B9004Tests.
+
+## codex-g119-b9515-s25 · B-9515 Rozliczenie pracowni
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 oraz docs/owner/BACKLOG-S114.md. Brak PotteryRunClosing i B9515Tests. Jedyna zależność projektowa: CargoFit.cs (tylko odczyt). GUID-y przygotowane: `6c506833b89043fabb3b203d4cfb5719`, `d651b657749947158bbef52681f96a6b`.
+- Następny krok: zapisać `game/Assets/_Project/Gameplay/PotteryRunClosing.cs` oraz `.meta`.
