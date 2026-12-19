@@ -1,3 +1,10 @@
+## codex-g111-b8712-s25 · B-8712 Przeładunek awaryjny
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107, BACKLOG-S106 i CargoFit.cs. Brak DairyHaulTransfer i B8712Tests.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/DairyHaulTransfer.cs` (GUID `9567a1f2502046c2aedc208e9193718d`) i `game/Assets/_Project/Tests/EditMode/B8712Tests.cs` (GUID `d53f01f6e0344ff2a00b15f87f0b7076`, 9 przypadków NUnit). Brak kolizji GUID w `git grep`. Commit kodu: `212ca67ac72ce6abf54144e0cffdad101a0e2207`.
+- Krok 3. Weryfikacja offline .NET SDK 10.0.404 (LangVersion 9, `-warnaserror`): `proba.csproj` 0/0, asercje offline **145/145 PASS**, `compile-tests.csproj` (`B8712Tests.cs` + stub NUnit) 0/0. Unity **UNVERIFIED** (D107). Testy GIS nie uruchamiane (izolowane pliki C#/.meta).
+- Krok 4. Zapisano raport `artifacts/codex-g111-b8712-s25/WYNIKI.md` i skopiowano dowody do centralnych artefaktów.
+- Następny krok dla lidera: `git merge --no-ff codex-g111-b8712-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (oczekiwane `Game.Tests.EditMode.B8712Tests`, 9 przypadków).
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
