@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8007 — model od końca, walidacja danych, CargoFit, zapas ze znakiem. Brak BACKLOG-S99.md w gałęzi.
 Następnie dotnet build artifacts/codex-g104-b8007-s25/proba/Offline.csproj
+
+B-8007 — build SDK 0 błędów i ostrzeżeń, przygotowano 7 przypadków NUnit.
+Następnie dotnet run --project artifacts/codex-g104-b8007-s25/proba/Offline.csproj po dodaniu próby konsolowej.
