@@ -8769,3 +8769,5 @@ tile-podlaskie-094-159-r3-s25 raport WYNIKI.md, player oczekuje. Dalej: Get-Cont
 tile-podlaskie-094-159-r3-s25 Archiwum F:/kamion-archiwum/produkty-podlasie/podlaskie-094-159/revisions/4793ed1dfe0e834a4c931fd311d9106799c82c45/manifest.json, 322 pliki, 1506455153 B. Rozmiary i SHA-256 sprawdzone przez istniejący junction. Usunięto prywatne produkty i cache (1606248071 B). Dalej: Get-Content F:/kamion-archiwum/produkty-podlasie/podlaskie-094-159/revisions/4793ed1dfe0e834a4c931fd311d9106799c82c45/manifest.json
 B-9602 WIP ShuttlePostPairs, 1 stan na standard, sumy long i bramka CargoFit.
 Dalej: Get-Content game/Assets/_Project/Gameplay/ShuttlePostPairs.cs
+B-9602 WIP 7 przypadków NUnit EditMode, w tym 5 podstaw i suma ponad int.
+Dalej: dotnet --version
