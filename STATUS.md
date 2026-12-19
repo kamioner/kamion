@@ -8720,3 +8720,6 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 ### tile-podlaskie-079-085-r3-s25 — 75 testów OK, 2 pominięte (tests.log)
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-079-085 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-079-085-r3-s25/route_obstacles.json
+
+### tile-podlaskie-079-085-r3-s25 — raport WYNIKI.md, 279 SHA OK, 0 kolizji, brak powierzchni na końcu E, Win64 oczekuje
+Następnie: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-079-085-r3-s25/trace.log
