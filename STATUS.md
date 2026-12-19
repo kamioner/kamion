@@ -8633,3 +8633,6 @@ Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pyt
 
 tile-podlaskie-115-121-r3-s25 — 75 testów OK 2 pominięte, szew W 7 dróg, błąd wydruku cp1250
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-114-121,podlaskie-115-121
+
+tile-podlaskie-115-121-r3-s25 — ADR 0774 R3, szew W bez FAIL, audyt PRG, GLB i PBF
+Dalej: Get-Content artifacts/tile-podlaskie-115-121-r3-s25/audit.log
