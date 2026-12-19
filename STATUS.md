@@ -8566,3 +8566,5 @@ B-6606: DomeStops, walidacja całej trasy i skan od drzwi. BACKLOG-S85 brak na g
 Następnie: Get-Content game/Assets/_Project/Gameplay/DomeStops.cs
 B-6606: 6 przypadków NUnit EditMode.
 Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g90-b6606-s25/proba
+B-6606: offline 6/6, 25 asercji, budżety 77/77. Unity UNVERIFIED do odbioru XML.
+Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g90-b6606-s25/WYNIKI.md
