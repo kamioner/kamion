@@ -8564,3 +8564,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 G91 · Rezerwacja B-6701–6715 i propozycja S86, 15 kursów i operacji dla kręgielni.
 Następny krok — Get-Content docs/owner/BACKLOG-S86.md
+
+G91 · 15 kart D107, 60 rozłącznych ścieżek, brak kolizji w 52 manifestach i 60 kartach.
+Następny krok — Get-Content artifacts/codex-game-triage91-s25/zlecenia.txt
