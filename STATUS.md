@@ -8609,3 +8609,6 @@ Następny krok — Get-Content game/Assets/_Project/Gameplay/ArchiveHandover.cs
 
 B-8310 · 7 przypadków NUnit EditMode, w tym powtórzenia i puste wejścia. Unity UNVERIFIED.
 Następny krok — dotnet new console -o artifacts/codex-g107-b8310-s25/proba --no-restore
+
+B-8310 · Release 0 ostrzeżeń, 54/54 asercji offline, 77/77 GIS. Raport artifacts/codex-g107-b8310-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera przy odbiorze fali — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
