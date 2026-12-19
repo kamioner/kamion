@@ -8601,3 +8601,5 @@ B-8103 — przygotowano 9 przypadków NUnit EditMode. Unity UNVERIFIED.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/OrchardPollinatorGap.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g105-b8103-s25/proba
 B-8103 — .NET PASS 31 + 73 696 porównań z przeglądem par, kompilacja NUnit 0 błędów i ostrzeżeń.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-8103 — GIS 77/77, raport artifacts/codex-g105-b8103-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B8103Tests, 9 przypadków).
