@@ -8771,3 +8771,5 @@ B-9602 WIP ShuttlePostPairs, 1 stan na standard, sumy long i bramka CargoFit.
 Dalej: Get-Content game/Assets/_Project/Gameplay/ShuttlePostPairs.cs
 B-9602 WIP 7 przypadków NUnit EditMode, w tym 5 podstaw i suma ponad int.
 Dalej: dotnet --version
+B-9602 .NET PASS 1487 asercji, GIS 77/77. Unity UNVERIFIED do odbioru fali 120.
+Dalej (lider po integracji): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
