@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7212: model blokady całych skrzyń, walidacja i CargoFit. Następnie próba D107 po dodaniu testów.
 Komenda: dotnet run --project artifacts/codex-g96-b7212-s25/proba
+
+B-7212: 6 metod NUnit, kopie w projekcie offline. Następnie budżety.
+Komenda: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
