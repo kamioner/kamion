@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-7809 — MiniGolfOpening, kontrola CargoFit, braki i czas montażu. Baza 3e7fe5d bez modelu i testów.
 Następnie: Get-Content game/Assets/_Project/Gameplay/MiniGolfOpening.cs (przygotowanie B7809Tests).
+
+B-7809 — kompilacja modelu 0 błędów i ostrzeżeń, przygotowano 7 przypadków NUnit.
+Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g102-b7809-s25\proba
