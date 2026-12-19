@@ -8572,3 +8572,5 @@ B-7005 · DetourRacks i bramka CargoFit, walidacja całej listy oraz masy w g.
 Dalej: Get-Content game/Assets/_Project/Gameplay/DetourRacks.cs
 B-7005 · 6 przypadków NUnit EditMode przygotowanych do odbioru D107.
 Dalej: dotnet --version
+B-7005 · .NET 70/70 asercji, GIS 77/77. Raport artifacts/codex-g94-b7005-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B7005Tests'
