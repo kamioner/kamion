@@ -1,3 +1,9 @@
+## codex-g125-b10105-s25 · B-10105 Pojemniki z żywicą na rozgrzewkę (HandballResinPeak)
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S120.md (B-10105) oraz CargoFit.cs. Wzorzec: scalony do main FloorballHelmetPeak.cs + B9905Tests.cs (B-9905, ta sama semantyka szczytu) oraz codex-g125-b10102-s25.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/HandballResinPeak.cs` + `.meta` (GUID `3948b5ee675c4471850e75f9cea54aa8`, unikalny w game/Assets) oraz `game/Assets/_Project/Tests/EditMode/B10105Tests.cs` + `.meta` (GUID `a6174ce5af1e4f249c2c0fe2625a466d`, unikalny). Szczyt równoczesnych rezerwacji per typ żywicy z okien [od, do), w tej samej minucie najpierw zwrot (remisy po ID ordinal); ExtraToDeliver = max(0, peak − stan hali); CargoFit.Check(Pallets, declared) przed walidacją (Unknown/Incompatible → FitBlocked bez wyniku); InvalidData vs Infeasible (puste okno); saturacja long.MaxValue; 6 przypadków NUnit. Unity nie uruchamiano (D107).
+- Następny krok: próba offline .NET — `dotnet run --project artifacts/codex-g125-b10105-s25/proba -c Release` oraz `dotnet build artifacts/codex-g125-b10105-s25/CompileTests.csproj -c Release`, potem pytest GIS przez wgpy.cmd, WYNIKI.md, commit.
+
 ## codex-g123-b9905-s25 · B-9905 Kaski na rozgrzewkę
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S118.md (B-9905) oraz CargoFit.cs. Wzorzec: FloorballRinkRelease.cs + B9910Tests.cs.
