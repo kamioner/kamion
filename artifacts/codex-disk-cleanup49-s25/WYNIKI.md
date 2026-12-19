@@ -97,3 +97,171 @@ Usunięto wyłącznie martwe junctiony w REPO\.claude\worktrees po exit=0 i wery
 - codex-g88-b6409-s25
 
 Następne polecenie `git worktree prune -n -v` po zakończeniu równoległych operacji.
+
+## STATUS • wynik końcowy
+Pomiar 2026-12-19 15:41:46, main 2d2df09262. Zmiana netto obejmuje równoległe operacje innych procesów. Własne usunięcia obejmują 0 B treści plików. Nie mierzono narzutu metadanych.
+
+| Dysk | Wolne przed GB | Wolne po GB | Zmiana GB |
+|---|---:|---:|---:|
+| C | 501,338 | 503,156 | 1,818 |
+| D | 166,895 | 180,964 | 14,068 |
+| E | 190,467 | 239,038 | 48,570 |
+
+Usunięto pusty C:\kamion-wt\codex-g80-b5601-s25\.pytest_cache (0 B). Wszystkie zmierzone Library były chronione. Nie znaleziono innych dostępnych do usunięcia cache w zakończonych zleceniach ani cli-try*.log powyżej 50 MB w badanych artifacts. Pominięto uv cache prune, gdyż cache jest w AppData poza repo. Testy budget_0221, typology_0238, world_v31 i hero_bridge przez wgpy.cmd przeszły (77/77). Brak zmian wizualnych, bez Unity i visual-qa.
+
+Lider może po odbiorze produktów ocenić zwolnienie Library build12-s25 i win-build (łącznie 67,773 GB logicznie). Wymaga to uchylenia ochrony. Przy kolejnym sprawdzeniu prune nadal wskazywał chroniony wpis tile-podlaskie-107-155-r3-s25. Poprzedni wpis triage119 zniknął. Następny krok lidera po przeglądzie wyników to ponowna kontrola poleceniem `git branch --no-merged main`.
+
+## Niescalone gałęzie z exit=0 (151)
+Status z artifacts według nazwy gałęzi. Lista obejmuje również gałęzie bez worktree. Sukces procesu wymaga jeszcze oceny wyniku przez lidera.
+
+- codex-b092-s25
+- codex-b092fix-s25
+- codex-b103-s25
+- codex-b106-s25
+- codex-b113-s25
+- codex-b113fix-s25
+- codex-b116-s25
+- codex-b116fix-s25
+- codex-b131-s25
+- codex-b134-s25
+- codex-b135-s25
+- codex-b135fix-s25
+- codex-b136-s25
+- codex-b136fix-s25
+- codex-b137-s25
+- codex-b137fix-s25
+- codex-b138-s25
+- codex-b139-s25
+- codex-b141-s25
+- codex-b142-s25
+- codex-b144-s25
+- codex-b146-s25
+- codex-b147-s25
+- codex-b152-s25
+- codex-b153-s25
+- codex-b154-s25
+- codex-b155-s25
+- codex-b155fix-s25
+- codex-b156-s25
+- codex-b156fix-s25
+- codex-b157-s25
+- codex-b157fix-s25
+- codex-b158-s25
+- codex-b158fix-s25
+- codex-b162-s25
+- codex-b163-s25
+- codex-b165-s25
+- codex-b165fix-s25
+- codex-b167-s25
+- codex-b168-s25
+- codex-b169-s25
+- codex-b169fix-s25
+- codex-b170-s25
+- codex-b171-s25
+- codex-b171fix-s25
+- codex-b172-s25
+- codex-b173-s25
+- codex-b174-s25
+- codex-b175-s25
+- codex-b176-s25
+- codex-b177-s25
+- codex-b181-s25
+- codex-b186-s25
+- codex-b188-s25
+- codex-b189-s25
+- codex-b189fix-s25
+- codex-b190-s25
+- codex-b191-s25
+- codex-b192-s25
+- codex-b193-s25
+- codex-b194-s25
+- codex-b195-s25
+- codex-b195fix-s25
+- codex-b196-s25
+- codex-b197-s25
+- codex-b198-s25
+- codex-b199-s25
+- codex-b199fix-s25
+- codex-b200-s25
+- codex-b201-s25
+- codex-b206-s25
+- codex-b207-s25
+- codex-b208-s25
+- codex-b209-s25
+- codex-b210-s25
+- codex-b211-s25
+- codex-b212-s25
+- codex-b213-s25
+- codex-b229-s25
+- codex-b231-s25
+- codex-b234-s25
+- codex-b239-s25
+- codex-b240-s25
+- codex-b241-s25
+- codex-b243-s25
+- codex-b246-s25
+- codex-b247-s25
+- codex-b249-s25
+- codex-b250-s25
+- codex-b252-s25
+- codex-b254-s25
+- codex-b255-s25
+- codex-b256-s25
+- codex-b257-s25
+- codex-b258-s25
+- codex-b259-s25
+- codex-b260-s25
+- codex-b261-s25
+- codex-b262-s25
+- codex-b263-s25
+- codex-b264-s25
+- codex-b266-s25
+- codex-b267-s25
+- codex-b268-s25
+- codex-b269-s25
+- codex-b270-s25
+- codex-b271-s25
+- codex-b272-s25
+- codex-b455-s25
+- codex-b549-s25
+- codex-b551-s25
+- codex-b556-s25
+- codex-g109-b8515-s25
+- codex-g11-polskie-nazwy-s25
+- codex-g120-b9601-s25
+- codex-g50-b2609-s25
+- codex-g51-b2701-s25
+- codex-g51-b2702-s25
+- codex-g51-b2715-s25
+- codex-g54-b3001-s25
+- codex-g56-b3201-s25
+- codex-g56-b3207-s25
+- codex-g56-b3210-s25
+- codex-g56-b3214-s25
+- codex-g63-b3903-s25
+- codex-g63-b3907-s25
+- codex-g70-b4614-s25
+- codex-g71-b4703-s25
+- codex-g80-b5601-s25
+- codex-g91-b6703-s25
+- codex-post12-integ-s25
+- codex-post12-integ2-s25
+- codex-post12-integ3-s25
+- codex-post12-integ4-s25
+- mistral-review-integration2-s25
+- mistral-review-w20-vqa-s25
+- tile-podlaskie-062-099-r2-s25
+- tile-podlaskie-062-099-r3-s25
+- tile-podlaskie-062-099-s25
+- tile-podlaskie-063-107-r2-s25
+- tile-podlaskie-063-107-r3-s25
+- tile-podlaskie-067-106-r2-s25
+- tile-podlaskie-067-106-r3-s25
+- tile-podlaskie-068-116-s25
+- tile-podlaskie-069-118-s25
+- tile-podlaskie-079-085-r2-s25
+- tile-podlaskie-088-151-s25
+- tile-podlaskie-089-153-s25
+- tile-podlaskie-090-138-s25
+- tile-podlaskie-091-136-s25
+- tile-podlaskie-104-151-r2-s25
