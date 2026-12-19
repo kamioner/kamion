@@ -8917,3 +8917,6 @@ Następny krok: git branch --no-merged HEAD --list 'codex-ktl-q4-*-s25' codex-et
 
 KTL 006 — 77 testów GIS PASS (136,73 s). 0/100 w archiwum, 100 bez klasyfikacji. Raport artifacts/codex-ktl-eksport-006-s25/WYNIKI.md. Brak eksportera i czytnika, niescalone Q4 05–07 i etap3-plan.
 Po integracji przez lidera następny krok na gałęzi zadania: git merge main
+
+KTL 006 — merge 6b5cafdda7, nadal brak export_batch.py i check_offline.py. Q4 05–09 poza HEAD.
+Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
