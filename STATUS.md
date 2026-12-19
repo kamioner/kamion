@@ -8566,3 +8566,5 @@ B-6514 · Model zwrotu i walidacja manifestów, bramka CargoFit. BACKLOG-S84 nie
 Dalej po dodaniu testów: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g89-b6514-s25\proba
 B-6514 · 18 przypadków NUnit EditMode przygotowanych do odbioru.
 Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g89-b6514-s25\proba
+B-6514 · Offline 18/18, 45/45 asercji, GIS 77/77. artifacts/codex-g89-b6514-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B6514Tests'
