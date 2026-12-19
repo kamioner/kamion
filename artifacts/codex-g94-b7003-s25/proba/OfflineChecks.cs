@@ -11,7 +11,7 @@ namespace Game.Tests.EditMode
     {
         const Feature Pallets = Feature.Pallets;
 
-        
+
         public void LocalSurplusStaysWithCrewAndBaseServesQueue()
         {
             var result = Allocate(Pallets | Feature.LooseBulk,
@@ -33,7 +33,7 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(new Stock("red", 0), result.Result.Remaining[1]);
         }
 
-        
+
         public void MissingTypeCannotBorrowOtherStock()
         {
             var plan = Allocate(Pallets, new[] { new Stock("A", 9) },
@@ -43,7 +43,7 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(new Stock("A", 9), plan.Remaining[0]);
         }
 
-        
+
         public void LimitsDoNotRequireSummingDemand()
         {
             const int max = int.MaxValue;
@@ -55,7 +55,7 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(max, rows[2].Shortage);
         }
 
-        
+
         public void NoPlanWithoutConfirmedPallets()
         {
             var stock = new[] { new Stock("t", 1) };
@@ -71,7 +71,7 @@ namespace Game.Tests.EditMode
             Assert.IsNull(rejected.Result);
         }
 
-        
+
         public void InvalidInputsAreErrors()
         {
             var s = Array.Empty<Stock>();
@@ -89,7 +89,7 @@ namespace Game.Tests.EditMode
                 new[] { new Request("A", "t", 1, 0), new Request("A", "t", 2, 1) }));
         }
 
-        
+
         public void RepeatableWithoutMutatingInputs()
         {
             var stock = new[] { new Stock("a", 3), new Stock("Z", 0) };
@@ -104,4 +104,3 @@ namespace Game.Tests.EditMode
         }
     }
 }
-

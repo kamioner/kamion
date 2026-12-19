@@ -8576,3 +8576,6 @@ Następny krok: dotnet run --project artifacts/codex-g94-b7003-s25/proba
 
 B-7003 | Offline 35 asercji, 6 przypadków, 77 testów GIS OK. Unity UNVERIFIED (D107).
 Po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern Game.Tests.EditMode.B7003Tests
+
+B-7003 | Oczyszczono odstępy w kopii offline, ponowiono próbę.
+Po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern Game.Tests.EditMode.B7003Tests
