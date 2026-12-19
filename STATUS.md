@@ -8678,3 +8678,6 @@ Lider po zajęciu slotu sprawdza 7 przypadków w XML — pwsh scripts/test.ps1 -
 
 B-9303 — model porównuje osobno start i metę, rozdziela braki, nadmiar i numery nieaktywne.
 Następnie przygotować próbę — dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g117-b9303-s25/proba --no-restore
+
+B-9303 — 5 przypadków NUnit, kopie w proba. Następnie uruchomić odpowiednik offline.
+dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g117-b9303-s25/proba -c Release
