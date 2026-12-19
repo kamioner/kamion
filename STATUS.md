@@ -8773,3 +8773,8 @@ B-9601 WIP NUnit Game.Tests.EditMode.B9601Tests, 7 przypadkow.
 Dalej: dotnet new console -o artifacts/codex-g120-b9601-s25/proba
 B-9601 .NET 22252/22252, GIS 77/77. Unity UNVERIFIED (D107).
 Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g120-b9601-s25/WYNIKI.md
+
+## codex-g120-b9614-s25 · B-9614 · Klatki na sprzęt powrotny (ShuttleReturnCages)
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107, BACKLOG-S115 oraz wzorce fali (ShuttleRacketLoan, BikeUnloadOrder, B9605Tests). Napisano game/Assets/_Project/Gameplay/ShuttleReturnCages.cs (Outcome Unknown/Incompatible/NoSpace/Clear, wyładunek pełnych przed odbiorem zwrotów, stosy pustych wg typu z limitem piętrzenia, pierwszy brak miejsc) i Tests/EditMode/B9614Tests.cs (8 przypadków). Oba .meta z unikalnymi GUID (1537d62b..., 9c020b43...).
+- Następny krok: próba offline .NET w artifacts/codex-g120-b9614-s25/proba: `dotnet build proba -c Release -warnaserror` oraz `dotnet run --project proba -c Release --no-build`.
