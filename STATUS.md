@@ -8598,3 +8598,5 @@ B-7912 | Model FIFO, scalanie opadów, walidacja. dotnet build 0 błędów i ost
 Następnie: Get-Content game/Assets/_Project/Gameplay/PaneRescueDryDock.cs
 B-7912 | 9 przypadków NUnit EditMode przygotowanych do odbioru D107.
 Następnie: dotnet run --project artifacts/codex-g103-b7912-s25/proba
+B-7912 | Offline 34/34, GIS 77/77, GUID unikalne. WYNIKI.md i dowody skopiowane. Unity UNVERIFIED.
+Lider po integracji w odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
