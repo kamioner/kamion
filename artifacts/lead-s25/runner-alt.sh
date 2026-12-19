@@ -6,7 +6,9 @@
 cd /c/Users/matma/Documents/Claude/kamion
 TOOL=${TOOL:-grok}; QNAME=${QNAME:-$TOOL}; MAXALT=${MAXALT:-5}
 Q=artifacts/lead-s25/queue-$QNAME.txt; LOG=artifacts/lead-s25/queue-runner.log
-MINE=artifacts/lead-s25/alt-$QNAME-jobs.txt; PAUSE=artifacts/lead-s25/pause-$QNAME.txt; touch $Q $MINE
+MINE=artifacts/lead-s25/alt-$QNAME$ACCT-jobs.txt; PAUSE=artifacts/lead-s25/pause-$QNAME$ACCT.txt; touch $Q $MINE
+# ACCT=2: drugie konto Antigravity (samsufidev, token w pliku w ~/.gemini-2); z ONLYWHEN=<plik pauzy konta 1> działa tylko podczas jego pauzy
+[ "$ACCT" = 2 ] && export AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1 ANTIGRAVITY_GEMINI_DIR='C:\Users\matma\.gemini-2'
 LIMRE='429|rate.?limit|quota|usage limit|spend cap|insufficient|exceeded|too many requests|credit'
 probe() { cd "C:/Users/matma/AppData/Local/Temp"; case $TOOL in
   grok) out=$(timeout 120 /c/Users/matma/.grok/bin/grok.exe -p "Odpowiedz jednym słowem: ok" 2>&1);;
@@ -28,6 +30,7 @@ while true; do
     last=$(stat -c %Y $PAUSE); if [ $(( $(date +%s) - last )) -ge $wait_s ]; then
       if probe; then rm -f $PAUSE; echo "$(date +%T) alt-$QNAME: limit minął, wznawiam" >> $LOG; else touch $PAUSE; echo "$(date +%T) alt-$QNAME: nadal limit, kolejna próba za $((wait_s/3600)) h. Użycie: $(usage)" >> $LOG; fi
     fi; sleep 60; continue; fi
+  [ -n "$ONLYWHEN" ] && [ ! -f "$ONLYWHEN" ] && { sleep 60; continue; }
   [ -s $Q ] || { sleep 60; continue; }
   [ "$(running)" -ge "$MAXALT" ] && { sleep 30; continue; }
   x=$(head -1 $Q); sed -i 1d $Q; [ -z "$x" ] && continue
