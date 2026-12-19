@@ -8573,3 +8573,6 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 
 B-7112 | Model porównuje dwa protokoły w trzech kategoriach po CargoFit. BACKLOG-S90 brak w bazie.
 Następnie sprawdzić kontrakt przed testami: git show HEAD:game/Assets/_Project/Gameplay/KilnTileCracks.cs
+
+B-7112 | 13 przypadków NUnit EditMode, oba GUID wygenerowane.
+Następnie przygotować próbę: New-Item -ItemType Directory -Force artifacts/codex-g95-b7112-s25/proba
