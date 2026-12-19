@@ -8574,3 +8574,5 @@ B-7414 | Model z limitem skrzyń, CargoFit i checked. Kopie w proba.
 Dalej: dotnet build C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g98-b7414-s25/proba -c Release
 B-7414 | Kompilacja modelu 0 błędów, 6 przypadków NUnit do odbioru.
 Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g98-b7414-s25/proba -c Release
+B-7414 | PASS 31 asercji .NET, GIS 77/77. Unity UNVERIFIED do zbiorczego XML.
+Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g98-b7414-s25/WYNIKI.md
