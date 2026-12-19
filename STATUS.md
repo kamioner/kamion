@@ -1,3 +1,11 @@
+## codex-game-triage130-s25 · Fala 130 · S125 (B-10601–10615 Squash)
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, `CargoFit.cs`, `BACKLOG-S120/S121.md` oraz wzorzec `triage126`. Zarezerwowano `B-10601`–`B-10615` dla `codex-game-triage130-s25` w `C:\Users\matma\Documents\Claude\kamion\artifacts\lead-s25\backlog-reserved.txt` (15/15 unikalne).
+- Krok 2 (commit `e08e602525`). Dodano `docs/owner/BACKLOG-S125.md` („Turniej squasha na Podlasiu”, `Squash*`, 15 niezależnych pozycji, D102 + D107 + `CargoFit.Check(CargoFit.Feature.Pallets, declared)`).
+- Krok 3. Wygenerowano 15 kart `artifacts/codex-game-triage130-s25/zadania/codex-g130-b10601..b10615-s25.md` i `sciezki.txt` (60/60 unikalnych ścieżek; 0 istniejących plików docelowych; 0 kolizji z 85 plikami `sciezki.txt` innych fal i 2037 plikami `zadania/*.md`). Utworzono 15 zleceń `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g130-b106NN-s25\task.md` (`env.md` + `card-header-game.txt` + karta) i dopisano 15 nazw do `queue.txt` (15/15 unikalne). Nie tworzono `triage131` ani nie powtarzano `codex-odbior-g51-g53-s25`.
+- Krok 4. GIS (`wgpy.cmd`): `--collect-only` → `77 tests collected in 2.50s`; szybkie podzbiory → `57/77 passed, 0 failed` (`gis.log`; 20 cięższych testów `UNVERIFIED`). Raport `WYNIKI.md` i dowody skopiowane do `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-game-triage130-s25\`. Bez Unity i `build_world` (D107).
+- Następny krok dla lidera: `git merge --no-ff codex-game-triage130-s25`, potem po wykonaniu kart `codex-g130-b10601..b10615-s25` pełny GIS (`C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`) oraz zbiorczy odbiór EditMode D107 dla `Game.Tests.EditMode.B10601Tests`…`B10615Tests`.
+
 ## codex-g126-b10214-s25 · B-10214 Kaucje za łuki klubowe
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S121.md (B-10214) oraz CargoFit.cs. Wzorzec: FloorballStickBond.cs + B10210Tests.cs.
