@@ -1,0 +1,29 @@
+  Trwa określanie projektów do przywrócenia...
+  Przywrócono element C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g91-b6713-s25\artifacts\codex-g91-b6713-s25\proba\proba.csproj (w 210 ms).
+  proba -> C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g91-b6713-s25\artifacts\codex-g91-b6713-s25\proba\bin\Debug\net10.0\proba.dll
+Przebieg testu dla: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g91-b6713-s25\artifacts\codex-g91-b6713-s25\proba\bin\Debug\net10.0\proba.dll (.NETCoreApp,Version=v10.0)
+Łączna liczba plików testowych dopasowanych do określonego wzorca: 1.
+NUnit Adapter 4.6.0.0: Test execution started
+Running all tests in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g91-b6713-s25\artifacts\codex-g91-b6713-s25\proba\bin\Debug\net10.0\proba.dll
+   NUnit3TestExecutor discovered 15 of 15 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Powodzenie BlocksCourse(null,Unknown) [18 ms]
+  Powodzenie BlocksCourse(8,Unknown) [< 1 ms]
+  Powodzenie BlocksCourse(None,Incompatible) [< 1 ms]
+  Powodzenie BlocksCourse(LooseBulk,Incompatible) [< 1 ms]
+  Powodzenie BreaksTieAtCutoffByOrdinalId [4 ms]
+  Powodzenie EmptyQueueReturnsEmptySelection [1 ms]
+  Powodzenie HandlesMaximumValuesWithoutSubtractionOrOversizedAllocation [< 1 ms]
+  Powodzenie NoCapacityOrZeroLimitReturnsEmptySelection(1,0) [< 1 ms]
+  Powodzenie NoCapacityOrZeroLimitReturnsEmptySelection(0,1) [< 1 ms]
+NUnit Adapter 4.6.0.0: Test execution complete
+  Powodzenie RejectsNegativeValues(-1,0,1,1) [5 ms]
+  Powodzenie RejectsNegativeValues(0,-1,1,1) [< 1 ms]
+  Powodzenie RejectsNegativeValues(0,0,-1,1) [< 1 ms]
+  Powodzenie RejectsNegativeValues(0,0,1,-1) [< 1 ms]
+  Powodzenie SelectsOldestBelowLimitWithoutChangingRequests [1 ms]
+  Powodzenie ValidatesEvenExcludedRequestsWithoutSlots [1 ms]
+
+Przebieg testu zakończony powodzeniem.
+Łączna liczba testów: 15
+     Zakończone pomyślnie: 15
+ Łączny czas: 1,6492 Sekundy
