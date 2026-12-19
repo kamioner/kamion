@@ -8779,3 +8779,5 @@ Model porównuje plomby po ID skrzyni w 4 kategoriach. Bramka CargoFit przed wal
 Dalej: Copy-Item game/Assets/_Project/Gameplay/LibraryRunSeal.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g110-b8609-s25/proba
 Dodano 6 przypadków NUnit EditMode i kopie do próby offline.
 Dalej: dotnet build artifacts/codex-g110-b8609-s25/proba/proba.csproj -c Release
+Offline PASS 29 asercji, 77 testów GIS, GUID unikalne. Unity UNVERIFIED do odbioru fali.
+Dalej (lider): git show ac6606283988a14e4853cc57439b5dc55bfcbac4 --stat
