@@ -8586,3 +8586,4 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 B-7703 | Sprawdzono D102–107, S96 i CargoFit. Dalej: git diff --check -- game/Assets/_Project/Gameplay/CulletMagnet.cs
 B-7703 | Model, bilans i walidacja. Dalej: dotnet new console -o artifacts/codex-g101-b7703-s25/proba --no-restore
 B-7703 | Przygotowano 6 przypadków NUnit. Dalej: dotnet run --project artifacts/codex-g101-b7703-s25/proba
+B-7703 | .NET 3910/3910, oba GUID unikalne. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
