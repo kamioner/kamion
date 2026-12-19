@@ -1,3 +1,10 @@
+## codex-g122-b9801-s25 · B-9801 Komplety siatek z antenkami
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S117.md oraz CargoFit.cs (tylko odczyt). Brak wcześniejszych VolleyballNetKits i B9801Tests.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/VolleyballNetKits.cs` (GUID `dee8e78612894b959f7f8f9f548414df`, SHA-256 `4bc4961f98a4700b7a172f851c2ac8aa7eb6e16d27f9977e37182c1a3c095170`) i `.meta`. Czysty C# w `Game.Gameplay`, bramka `CargoFit.Check(Pallets, declared)`, dwie fazy alokacji (najpierw wymagane korty, potem nadwyżka), bez parowania przy niedoborze, bez mutacji wejścia, remisy ordinal, `checked` przed przepełnieniem.
+- Krok 3. Zapisano `game/Assets/_Project/Tests/EditMode/B9801Tests.cs` (GUID `3df54ad06ede4845a0671b062f8cc517`, SHA-256 `9d4b2b53e6ecfdc48f1541f8d2f9d2924b36918e11234a6da74be7e8eceab874`) i `.meta` — 8 przypadków NUnit EditMode. Oba GUID-y unikalne w repo (`guid.log`).
+- Krok 4. Offline `.NET SDK 10.0.404` (`LangVersion=9.0`, `TreatWarningsAsErrors=true`): 0 błędów, 0 ostrzeżeń; 8/8 PASS, 135 asercji (`build.log`, `offline.log`). Unity i testy GIS nie uruchamiano (D107 / zakaz zadań w tle; brak zmian GIS/worldgen). Raport: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g122-b9801-s25\WYNIKI.md`.
+- Następny krok dla lidera: `git merge --no-ff codex-g122-b9801-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 8 przypadków `Game.Tests.EditMode.B9801Tests`).
 ## codex-g115-b9113-s25 · B-9113 Dopłata za opóźnienie
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 oraz docs/owner/BACKLOG-S110.md. Brak EventHireOvertime i B9113Tests. Wzorzec S110: czysty C# bez CargoFit, minuty całkowite, grosze, InvalidData vs NoSolution.
