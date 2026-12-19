@@ -8678,3 +8678,6 @@ Lider po zajęciu slotu sprawdza 7 przypadków w XML — pwsh scripts/test.ps1 -
 
 B-9212 WIP: CragSetTrace, chronologiczny rejestr i braki ordinal, walidacja po CargoFit.
 Dalej: dotnet --list-sdks (przygotowanie testów B9212Tests i próby D107).
+
+B-9212 WIP: 4 przypadki NUnit, kopie źródeł do D107.
+Dalej: dotnet run --project artifacts/codex-g116-b9212-s25/proba -c Release (po dodaniu programu offline).
