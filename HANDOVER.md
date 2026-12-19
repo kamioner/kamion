@@ -529,6 +529,7 @@ aw\derived\<kafel> /MIR` dla każdego przebudowanego kafla; przed reimportem spr
 - 22.11 01:2x (s24) :17 — 4 agentów wznowionych po limicie pracuje.
 - 22.11 :xx (s24) **Scalony monuments-s24 (ADR 0325)**: figura Zygmunta Augusta (2380 tris, kryza/korona/łańcuchy/płaszcz bez rąk — jak rzeźba; twarz toporna, w cieniu ciemna), bruk Placu Czarnieckiego: granit w romby z czerwonymi pasami (krata 2,255 m / 53,75° z ortofoto), tekstury +16,6 MB High; EditMode 1412/0. Kafle NIE synchronizowane (fala 6 przebudowuje bez tego kodu → knyszyn/tykocin do przebudowy po fali). Do usunięcia ręcznie: C:\artifacts\monuments-s24 (rendery Blendera poza repo, blokada zabezpieczeń). Pozostali: regen-wave-6, road-surface, banks-verges.
 - 22.11 :17 (s24) — 3 agentów w toku (fala 6/build #4, road-surface, banks-verges).
+- **19.12 16:15 (właściciel):** Mistral (Vibe CLI 3.1.2) i Grok (Grok Build 2.0.25) są zalogowane przez właściciela i można ich używać bez limitu. start-job.ps1 ma -Tool grok (grok.exe -p … --always-approve), -Tool mistral już był. Demon runner-alt.sh (TOOL=grok|mistral, MAXALT=4) bierze zlecenia z artifacts/lead-s25/queue-grok.txt i queue-mistral.txt. Pilot to 4+4 karty g120/g110, a Grok już commituje. Limit 2 zleceń do północy dotyczy tylko Codexa.
 - **19.12 16:02 (auto-merge)** scalono 7, pominięto 2 (konflikty).
 - **19.12 15:33 (auto-merge)** scalono 4, pominięto 2 (konflikty).
 - **19.12 15:11 (auto-merge)** scalono 1, pominięto 2 (konflikty).
