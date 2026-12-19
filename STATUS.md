@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 G105 · Zarezerwowano B-8101–8115 w backlog-reserved.txt, po G104. D107, bez Unity.
 Następny krok: git diff --check -- docs/owner/BACKLOG-S100.md
+
+G105 · S100 obejmuje 15 niezależnych modeli dla sadów. CargoFit obecny w main.
+Następny krok: Get-Content docs/owner/BACKLOG-S100.md
