@@ -8586,3 +8586,4 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 B-7315 | Sprawdzono S92, D102-D107 i CargoFit. Brak modelu i testów. Następnie: git diff --check po dodaniu modelu.
 B-7315 | Model per ekipa, jedna decyzja na ID palety, checked i CargoFit. Następnie: dotnet build artifacts/codex-g97-b7315-s25/proba po przygotowaniu próby.
 B-7315 | Przygotowano 7 przypadków NUnit EditMode. Następnie: dotnet run --project artifacts/codex-g97-b7315-s25/proba po dodaniu konsoli offline.
+B-7315 | PASS offline 33/33 i GIS 77/77. Raport artifacts/codex-g97-b7315-s25/WYNIKI.md. Lider D107 po zajęciu slotu zbiorczego: pwsh scripts/test.ps1 -Platform EditMode (XML Game.Tests.EditMode.B7315Tests).
