@@ -1,3 +1,9 @@
+## codex-g126-b10310-s25 · B-10310 Otwarcie stoiska
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S122.md (B-10310, w main) oraz CargoFit.cs. Wzorzec: FloorballRinkRelease.cs + B9910Tests.cs. Brak MarketStallRelease i B10310Tests.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/MarketStallRelease.cs` + `.meta` (GUID `9b0ede910f7c4aa990cebd0e1e9c7f0d`). Pierwsza minuta gotowości stoiska po odbiorach częściowych; niegotowe w Pending z brakami; CargoFit przed walidacją; InvalidData vs Pending (niewykonalne otwarcie); kolejność zdarzeń, remisy ordinal; bez przepełnienia przy nadwyżce.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B10310Tests.cs` oraz `.meta`.
+
 ## codex-g123-b9905-s25 · B-9905 Kaski na rozgrzewkę
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S118.md (B-9905) oraz CargoFit.cs. Wzorzec: FloorballRinkRelease.cs + B9910Tests.cs.
