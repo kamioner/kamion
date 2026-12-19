@@ -8619,3 +8619,5 @@ B-8405 — .NET 26/26, GIS 77/77, raport artifacts/codex-g108-b8405-s25/WYNIKI.m
 tile-podlaskie-104-151-r3-s25 · prep6 CheckOnly 12/12 exit 0. Następnie `pwsh scripts/stage-podlasie.ps1 -Region podlaskie-104-151 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-104-151 -DetachDerived`
 
 tile-podlaskie-104-151-r3-s25 · staging prywatny E exit 0. Następnie `C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-104-151 --offline-index`
+
+tile-podlaskie-104-151-r3-s25 · GIS offline i próba DK16 S-E. Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-104-151-r3-s25`
