@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7609: D102–107 i CargoFit sprawdzone. Brak modelu i testów na starcie.
 Dalej: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
+
+B-7609: Allocate, walidacja, reszty Int64, remis ordinal, kolejność wejścia.
+Dalej: Get-Content game/Assets/_Project/Gameplay/PuzzleDepotSplit.cs
