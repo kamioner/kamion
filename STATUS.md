@@ -8576,3 +8576,6 @@ Następnie: uv run --no-project python C:\Users\matma\Documents\Claude\kamion\ar
 
 produkty31 — usunięto 10 po SHA. Do kontroli 097-122, dwa manifesty far-field i teren 103-147.
 Następnie: uv run --no-project python C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty31-s25\retry.py final.csv
+
+produkty31 — zabezpieczono 14/14, kolejne 4 zakończyły się exit=0.
+Następnie: uv run --no-project python C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty31-s25\retry.py extra.csv
