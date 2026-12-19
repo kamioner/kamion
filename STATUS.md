@@ -8588,3 +8588,6 @@ Dalej: Get-ChildItem ~/.nuget/packages/nunit3testadapter,~/.nuget/packages/micro
 
 B-7314 WIP — testy NUnit i kopie do próby offline.
 Dalej: dotnet test artifacts/codex-g97-b7314-s25/proba -p:RestoreSources="$HOME/.nuget/packages" --logger "console;verbosity=detailed"
+
+B-7314 offline 17/17, budżety 77/77. Raport i logi w artifacts/codex-g97-b7314-s25. Unity UNVERIFIED do odbioru D107.
+Dalej po odbiorze fali: Select-String -Path $xmlFali -Pattern 'Game.Tests.EditMode.B7314Tests'
