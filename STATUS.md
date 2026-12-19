@@ -8570,3 +8570,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-7404 Model obciążenia i bramka CargoFit. BACKLOG-S93 brak w bazie.
 Dalej: Get-Content game/Assets/_Project/Gameplay/BookRelayShelfLoad.cs – przygotowanie testów B7404Tests.
+
+B-7404 Dodano 10 przypadków EditMode.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/BookRelayShelfLoad.cs,game/Assets/_Project/Gameplay/CargoFit.cs -Destination C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g98-b7404-s25/proba
