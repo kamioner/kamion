@@ -8563,3 +8563,4 @@ B-5813 · SDK 41/41 asercji, GIS 77/77. Raport artifacts/codex-g82-b5813-s25/WYN
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5813Tests'
 
 B-6805 | Model BerryPrecool i kontrola CargoFit gotowe. Dalej po dodaniu testów: git diff --check
+B-6805 | 9 przypadków NUnit. Dalej: dotnet run --project artifacts/codex-g92-b6805-s25/proba
