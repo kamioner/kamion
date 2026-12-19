@@ -8681,3 +8681,6 @@ Następnie: dotnet new console -o artifacts/codex-g116-b9211-s25/proba --no-rest
 
 B-9211 Dodano 5 przypadków NUnit EditMode. Unity UNVERIFIED.
 Następnie: dotnet run --project artifacts/codex-g116-b9211-s25/proba
+
+B-9211 Offline 26/26, budżety 77/77, raport artifacts/codex-g116-b9211-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zajęciu slotu w odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
