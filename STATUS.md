@@ -3,7 +3,9 @@
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md. BACKLOG-S116 nie istnieje (nie scalony). Jedyna zależność: CargoFit.cs (tylko odczyt). Unity nieuruchamiane (D107).
 - Krok 2. Zapisano `game/Assets/_Project/Gameplay/TableTennisRearAccess.cs` (GUID `c48850021bd14364b95d9b3ce4b6fada`) i `game/Assets/_Project/Tests/EditMode/B9709Tests.cs` (GUID `6523e5402d5a48f0977d5c3ce857bfbe`), 7 przypadków NUnit. Model: hale w zadanej kolejności → postoje → rzędy od drzwi; per postój: DeliverIds (kolejność zdarzeń), RemoveIds (pierwsze zdarzenie, remisy po ID ordinal), RestoreIds (oryginalna kolejność), RemoveMassG; bramka CargoFit przed walidacją; InvalidData vs NoSolution.
 - Krok 3. Proba offline .NET SDK 10.0.404: `dotnet run --project artifacts/codex-g121-b9709-s25/proba -c Release -warnaserror` → `PASS total assertions: 84` (offline.log); `dotnet build artifacts/codex-g121-b9709-s25/CompileTests.csproj -c Release -warnaserror` → 0 błędów, 0 ostrzeżeń (build.log).
-- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` (gis.log), potem WYNIKI.md + sha256.txt i commit końcowy.
+- Krok 4. GIS przez python z PYTHONPATH wg `wgpy.cmd` (cmd /c w tym sandboxzie nie przekazuje argumentów): 77 passed in 299,22 s (`artifacts/codex-g121-b9709-s25/gis.log`, PYTEST_RC=0). GUID-y unikalne w HEAD (`git grep -l -e <guid> HEAD -- "*.meta"` → tylko własne pliki).
+- Krok 5. `artifacts/codex-g121-b9709-s25/` (WYNIKI.md, sha256.txt, offline.log, build.log, gis.log, proba/, CompileTests.csproj) skopiowane do `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g121-b9709-s25\`. Unity UNVERIFIED (D107).
+- Następny krok dla lidera: `git merge --no-ff codex-g121-b9709-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 7 przypadków `Game.Tests.EditMode.B9709Tests`).
 
 ## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
 
