@@ -8669,3 +8669,6 @@ Następny krok lidera po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps
 
 B-8910: model Replay, historia i pierwszy odrzucony skan. 4 etapy.
 Nastepny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g113-b8910-s25\proba
+
+B-8910: 7 przypadkow, 60 asercji offline OK, GIS 77/77. Unity UNVERIFIED (D107).
+Nastepny krok lidera w odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
