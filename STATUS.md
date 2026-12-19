@@ -3,6 +3,9 @@
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 oraz docs/owner/BACKLOG-S110.md. Brak EventHireRepair.cs i B9114Tests.cs. Model: przydział uszkodzonych stołów w kolejności zgłoszeń do najwcześniej wolnego stanowiska zgodnego z typem usterki; brak zgodności pierwszego stołu nie blokuje kolejnego. Bez CargoFit i bez innych kart.
 - Następny krok: zapisać `game/Assets/_Project/Gameplay/EventHireRepair.cs` oraz `.meta`.
 
+- Krok 2. Zapisano `EventHireRepair.cs` (GUID `48bd9cb193314a2683e9e8e39383cd87`, unikalny wg `git grep`). Kolejność zgłoszeń z wejścia; najwcześniejszy start `max(ReportMinute, FreeFrom)`; remis stanowisk po ID ordinal; brak zgodności nie blokuje kolejnego stołu.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9114Tests.cs` oraz `.meta`.
+
 ## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S105.md. Brak LibraryRunDetour i B8608Tests. Jedyna zależność zewnętrzna: CargoFit.cs (tylko odczyt).
