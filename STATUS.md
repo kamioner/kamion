@@ -1,3 +1,9 @@
+## codex-g126-b10313-s25 · B-10313 Gdzie są grzałki gazowe
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S122.md (B-10313) oraz CargoFit.cs. Wzorzec: ArcheryTimerCustody.cs + B10213Tests.cs (fala 126) i VolleyballWhistleCustody.cs. Brak MarketHeaterCustody i B10313Tests w tym worktree.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/MarketHeaterCustody.cs` + `.meta` (GUID `87c286991cab4484ab0d0f2c734c3b02`) oraz `game/Assets/_Project/Tests/EditMode/B10313Tests.cs` + `.meta` (GUID `3622fedfca704dc9af0c35fe2938e74b`), 6 przypadków NUnit. Replay z manifestu i przekazań auto/stoiska/baza; ta sama minuta = kolejność wejścia; SenderMismatch = indeks + ostatni stan; CargoFit przed walidacją; InvalidData vs SenderMismatch. Unity nie uruchamiano (D107).
+- Następny krok: próba offline .NET — `dotnet run --project artifacts/codex-g126-b10313-s25/proba -c Release` oraz kompilacja `B10313Tests.cs`, potem pytest GIS przez wgpy.cmd, WYNIKI.md.
+
 ## codex-g123-b9905-s25 · B-9905 Kaski na rozgrzewkę
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S118.md (B-9905) oraz CargoFit.cs. Wzorzec: FloorballRinkRelease.cs + B9910Tests.cs.
