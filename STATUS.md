@@ -8693,3 +8693,5 @@ Dalej (lider po integracji i zajęciu slotu): pwsh scripts/test.ps1 -Platform Ed
 
 B-9410 | Model z sumowaniem zmian na minutę, walidacją i 3 werdyktami CargoFit.
 Dalej: dotnet new console -o artifacts/codex-g118-b9410-s25/proba --no-restore
+B-9410 | Przygotowano 6 przypadków NUnit i projekt próby offline.
+Dalej: dotnet run --project artifacts/codex-g118-b9410-s25/proba
