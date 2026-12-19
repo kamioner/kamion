@@ -8572,3 +8572,5 @@ B-7415 | D102–D107 i CargoFit sprawdzone. Brak BACKLOG-S93 i obu klas w bazie.
 Następnie generowanie GUID dla modelu i testów: 1..2 | ForEach-Object { [guid]::NewGuid().ToString('N') }
 B-7415 | Model z 2 rodzajami zdarzeń i grupowaniem według filii docelowej. Granica bez dodawania minut.
 Dalej: Get-Content game/Assets/_Project/Gameplay/BookRelayMidnight.cs
+B-7415 | 8 przypadków NUnit przygotowanych do odbioru D107.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/BookRelayMidnight.cs,game/Assets/_Project/Tests/EditMode/B7415Tests.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g98-b7415-s25/proba/
