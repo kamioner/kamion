@@ -8568,3 +8568,5 @@ B-6510 | CinemaSlot.Find scala godziny i blokady na kopiach, sprawdza długość
 Następnie: dotnet build artifacts/codex-g89-b6510-s25/proba
 B-6510 | 7 przypadków NUnit, kompilacja kopii .NET 10 bez ostrzeżeń i błędów.
 Następnie: dotnet run --project artifacts/codex-g89-b6510-s25/proba --no-build
+B-6510 | SHA kodu 226775c943, offline 7/7 i 106 asercji, GIS 77/77. Unity UNVERIFIED do XML fali.
+Następnie: Get-Content artifacts/codex-g89-b6510-s25/WYNIKI.md
