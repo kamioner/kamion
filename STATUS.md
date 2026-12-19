@@ -8606,3 +8606,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8310 · Model ArchiveHandover po kontroli D102–D107. Cztery listy, bramka CargoFit, walidacja ID i definicji.
 Następny krok — Get-Content game/Assets/_Project/Gameplay/ArchiveHandover.cs
+
+B-8310 · 7 przypadków NUnit EditMode, w tym powtórzenia i puste wejścia. Unity UNVERIFIED.
+Następny krok — dotnet new console -o artifacts/codex-g107-b8310-s25/proba --no-restore
