@@ -1,4 +1,14 @@
-# Porządki na dyskach 18.12.2026
+# Porządki na dyskach 18–19.12.2026
+
+## Bilans 2026-12-19T02:46:33
+
+Usunięto 96 worktree. Gałęzie zachowano. Lista niescalonych obejmuje 60 zakończonych zleceń z zarejestrowanym worktree poza wyłączeniami, względem main a259c23303.
+
+| Dysk | Wolne przed GB | Wolne po GB | Zmiana netto GB | Worktree | Usunięte logicznie GB |
+|---|---:|---:|---:|---:|---:|
+| C | 176,320 | 285,441 | 109,121 | 55 | 333,579 |
+| D | 174,419 | 70,686 | -103,733 | 27 | 163,814 |
+| E | 168,585 | 178,721 | 10,136 | 14 | 84,848 |
 
 Pierwszy odczyt wolnego miejsca w bajtach wyniósł C 176320401408, D 174418956288, E 168584876032. W trakcie pomiaru liczba wpisów Git wzrosła ze 114 do 123. Zmiany wolnego miejsca obejmują równoległe zadania.
 
@@ -96,6 +106,12 @@ Rozmiary logiczne pomijają punkty ponownej analizy i katalogi wyłączone przez
 - C:\kamion-wt\codex-g90-b6603-s25 | 6069899144 B | exit=0 2026-12-19T01:09:24
 - C:\kamion-wt\codex-g90-b6611-s25 | 6071517686 B | exit=0 2026-12-19T01:15:27
 - C:\kamion-wt\codex-g90-b6614-s25 | 6071496641 B | exit=0 2026-12-19T01:16:57
+- E:\kamion-wt\codex-g82-b5809-s25 | 6060201819 B | exit=0 2026-12-18T22:38:59
+- E:\kamion-wt\codex-g82-b5811-s25 | 6061168341 B | exit=0 2026-12-18T22:46:15
+- E:\kamion-wt\codex-g82-b5812-s25 | 6062294791 B | exit=0 2026-12-18T22:47:18
+- E:\kamion-wt\codex-g83-b5906-s25 | 6060293420 B | exit=0 2026-12-18T23:30:57
+- E:\kamion-wt\codex-g83-b5913-s25 | 6062390151 B | exit=0 2026-12-18T23:47:25
+- E:\kamion-wt\codex-g83-b5914-s25 | 6061282535 B | exit=0 2026-12-18T23:48:07
 
 ## Pomiary przed usuwaniem
 
@@ -238,9 +254,72 @@ Inwentaryzacja przebiegała etapami. Uzupełniłem ją pomiarami bezpośrednio p
 - codex-low-trees-s25 — 166264145 B
 
 Nie znaleziono plików game/Library ani cli-try*.log powyżej 50 MB w skanie. Brak D:\kamion-archive i D:\kamion-backup. Plików /tmp/p i /tmp/p2 nie było w lokalizacji Git Bash podczas pierwszej kontroli. Sprawdzano także C:\tmp oraz obie listy lead-s25.
-- E:\kamion-wt\codex-g82-b5809-s25 | 6060201819 B | exit=0 2026-12-18T22:38:59
-- E:\kamion-wt\codex-g82-b5811-s25 | 6061168341 B | exit=0 2026-12-18T22:46:15
-- E:\kamion-wt\codex-g82-b5812-s25 | 6062294791 B | exit=0 2026-12-18T22:47:18
-- E:\kamion-wt\codex-g83-b5906-s25 | 6060293420 B | exit=0 2026-12-18T23:30:57
-- E:\kamion-wt\codex-g83-b5913-s25 | 6062390151 B | exit=0 2026-12-18T23:47:25
-- E:\kamion-wt\codex-g83-b5914-s25 | 6061282535 B | exit=0 2026-12-18T23:48:07
+
+## Zakres i decyzje lidera
+
+Ostatnią listę kandydatów zamknięto 19.12 o 01:42. Równolegle działał inny rmwt.ps1. Pominięto znikające ścieżki, w tym codex-g92-b6802-s25. Po git worktree prune nie stwierdzono trwałych osieroconych katalogów w kontrolowanej serii. Dodatkowe sześć pomiarów E z ostatniej serii podano w wykazie usunięć poza pierwotnym rankingiem.
+Automatyczna kontrola odrzuciła rekurencyjne usunięcie czterech .pytest_cache po 7158 B (blocked by policy). Globalny cache uv znajduje się poza repo. Nie zmieniano gry, nie uruchamiano Unity, visual-qa ani testów GIS.
+Lider może scalić zaakceptowane wyniki poniżej i uruchomić jedną kolejną kontrolę po zakończeniu bieżących zleceń. Warto ustalić jednego wykonawcę rmwt i zdecydować o osobnym uv cache prune poza repo.
+
+## Niescalone zakończone zlecenia
+
+- codex-g11-polskie-nazwy-s25 — exit=0 2026-12-12T14:57:09
+- codex-g50-b2609-s25 — exit=0 2026-12-17T08:10:21
+- codex-g51-b2701-s25 — exit=0 2026-12-17T08:25:46
+- codex-g51-b2702-s25 — exit=0 2026-12-17T08:26:31
+- codex-g51-b2715-s25 — exit=0 2026-12-17T08:36:45
+- codex-g54-b3001-s25 — exit=0 2026-12-17T11:27:53
+- codex-g56-b3201-s25 — exit=0 2026-12-17T14:30:01
+- codex-g56-b3207-s25 — exit=0 2026-12-17T14:43:14
+- codex-g56-b3210-s25 — exit=0 2026-12-17T14:46:15
+- codex-g56-b3214-s25 — exit=0 2026-12-17T14:49:19
+- codex-g63-b3903-s25 — exit=0 2026-12-17T23:10:03
+- codex-g63-b3907-s25 — exit=0 2026-12-17T23:15:37
+- codex-g70-b4614-s25 — exit=0 2026-12-18T11:08:50
+- codex-g71-b4703-s25 — exit=0 2026-12-18T11:33:42
+- codex-g80-b5601-s25 — exit=0 2026-12-18T18:57:10
+- codex-g91-b6701-s25 — exit=0 2026-12-19T02:24:14
+- codex-g91-b6702-s25 — exit=0 2026-12-19T02:24:59
+- codex-g91-b6703-s25 — exit=0 2026-12-19T02:25:38
+- codex-g91-b6704-s25 — exit=0 2026-12-19T02:26:33
+- codex-g91-b6705-s25 — exit=0 2026-12-19T02:27:07
+- codex-g91-b6706-s25 — exit=0 2026-12-19T02:28:12
+- codex-g91-b6707-s25 — exit=0 2026-12-19T02:29:09
+- codex-g91-b6708-s25 — exit=0 2026-12-19T02:30:16
+- codex-g91-b6709-s25 — exit=0 2026-12-19T02:30:54
+- codex-g91-b6710-s25 — exit=0 2026-12-19T02:31:36
+- codex-g91-b6711-s25 — exit=0 2026-12-19T02:32:26
+- codex-g91-b6712-s25 — exit=0 2026-12-19T02:33:00
+- codex-g91-b6713-s25 — exit=0 2026-12-19T02:33:34
+- codex-g91-b6714-s25 — exit=0 2026-12-19T02:34:32
+- codex-g91-b6715-s25 — exit=0 2026-12-19T02:35:44
+- codex-g98-b7410-s25 — exit=0 2026-12-19T02:19:31
+- codex-g98-b7411-s25 — exit=0 2026-12-19T02:20:15
+- codex-g98-b7412-s25 — exit=0 2026-12-19T02:20:54
+- codex-g98-b7413-s25 — exit=0 2026-12-19T02:21:19
+- codex-g98-b7414-s25 — exit=0 2026-12-19T02:22:20
+- codex-g98-b7415-s25 — exit=0 2026-12-19T02:23:49
+- codex-podlasie-produkty13-s25 — exit=0 2026-12-17T15:36:41
+- codex-podlasie-produkty15-s25 — exit=0 2026-12-17T21:12:30
+- codex-podlasie-produkty16-s25 — exit=0 2026-12-18T00:03:23
+- codex-podlasie-produkty17-s25 — exit=0 2026-12-18T01:18:50
+- codex-podlasie-produkty18-s25 — exit=0 2026-12-18T01:29:43
+- codex-podlasie-produkty19-s25 — exit=0 2026-12-18T02:10:53
+- codex-podlasie-produkty20-s25 — exit=0 2026-12-18T03:27:44
+- codex-podlasie-produkty21-s25 — exit=0 2026-12-18T06:22:54
+- codex-podlasie-produkty22-s25 — exit=0 2026-12-18T09:24:03
+- codex-podlasie-produkty23-s25 — exit=0 2026-12-18T12:25:33
+- codex-podlasie-produkty24-s25 — exit=0 2026-12-18T13:33:14
+- codex-podlasie-produkty25-s25 — exit=0 2026-12-18T14:31:55
+- codex-podlasie-produkty26-s25 — exit=0 2026-12-18T15:56:47
+- codex-podlasie-produkty27-s25 — exit=0 2026-12-18T18:38:55
+- codex-podlasie-produkty28-s25 — exit=0 2026-12-18T19:49:53
+- codex-podlasie-produkty29-s25 — exit=0 2026-12-19T01:25:33
+- codex-podlasie-produkty30-s25 — exit=0 2026-12-19T01:05:30
+- codex-podlasie-produkty4-s25 — exit=0 2026-12-17T06:44:34
+- codex-podlasie-produkty5-s25 — exit=0 2026-12-17T06:45:35
+- codex-podlasie-produkty6-s25 — exit=0 2026-12-17T06:44:38
+- codex-podlasie-produkty8-s25 — exit=0 2026-12-17T06:46:59
+- codex-podlasie-produkty9-s25 — exit=0 2026-12-17T06:47:30
+- codex-post12-integ3-s25 — exit=0 2026-12-04T03:30:48
+- codex-post12-integ4-s25 — exit=0 2026-12-04T05:34:49
