@@ -8600,3 +8600,6 @@ Następnie: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifac
 
 B-8009 · 7 przypadków NUnit do odbioru D107, kopie źródeł modelu i CargoFit w proba.
 Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g104-b8009-s25/proba -c Release
+
+B-8009 · .NET 64/64, GIS 77/77, raport artifacts/codex-g104-b8009-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji i zajęciu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B8009Tests, 7 przypadków).
