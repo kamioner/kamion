@@ -8573,3 +8573,6 @@ Następny krok — dotnet new console -o artifacts/codex-g98-b7411-s25/proba --n
 
 B-7411 • 6 przypadków NUnit, kompilacja kopii .NET SDK 10.0.404 bez błędów i ostrzeżeń.
 Następny krok po przygotowaniu próby — dotnet run --project artifacts/codex-g98-b7411-s25/proba --disable-build-servers
+
+B-7411 • 67/67 asercji offline, 77/77 testów GIS. Raport i logi w artifacts/codex-g98-b7411-s25/WYNIKI.md i katalogu odbioru. Unity UNVERIFIED.
+Następny krok lidera po integracji — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
