@@ -8693,3 +8693,5 @@ Dalej (lider po integracji i zajęciu slotu): pwsh scripts/test.ps1 -Platform Ed
 
 B-9409 · Sprawdzono D102–107, S113 i CargoFit. Na f88e31ae66 brak modelu i testów.
 Następny krok po napisaniu modelu: git diff --check
+B-9409 · Model z walidacją i kontrolą przepełnień. Przejazdy przypisane do kolejnych par warsztatów.
+Następny krok po dodaniu prób: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g118-b9409-s25/proba
