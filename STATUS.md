@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8110 — model OrchardWindHold, walidacja i wyszukiwanie na kopii blokad. BACKLOG-S100 brak w bazie.
 Następnie: dotnet new console -o artifacts/codex-g105-b8110-s25/proba --no-restore
+
+B-8110 — 7 metod NUnit i projekt próby offline. Następnie skopiować modele i wykonać asercje.
+Komenda: Copy-Item game/Assets/_Project/Gameplay/OrchardWindHold.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g105-b8110-s25/proba
