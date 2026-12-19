@@ -8570,3 +8570,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-7008 · DetourConvoy wybiera najwcześniejszy przejazd, sprawdza wszystkie ID i zwraca oba czasy oczekiwania.
 Dalej: git diff --check -- game/Assets/_Project/Tests/EditMode/B7008Tests.cs
+B-7008 · Dodano 8 przypadków NUnit EditMode i unikalny GUID testów.
+Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g94-b7008-s25\proba
