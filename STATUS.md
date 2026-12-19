@@ -8569,3 +8569,5 @@ B-5905 · GIS 77/77, raport artifacts/codex-g83-b5905-s25/WYNIKI.md. Unity UNVER
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5905Tests'
 B-7403 · Model podziału jednego tytułu, walidacja i bramka CargoFit. Pełne rundy liczone zbiorczo.
 Dalej: Get-Content game/Assets/_Project/Gameplay/BookRelayLoanSplit.cs
+B-7403 · Przygotowano Game.Tests.EditMode.B7403Tests (9 przypadków). Unity UNVERIFIED.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/BookRelayLoanSplit.cs artifacts/codex-g98-b7403-s25/proba/
