@@ -3,6 +3,9 @@
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, ADR 0546, D104 oraz raporty jakosc3 i swiat-runtime. knyszyn-w: 70 tarcz (A-7 14, B-20 2, B-33_70 6, B-33_90 5, D-1 22, D-42 1, D-43 1, D-6 16, T-1_150 3), 67 słupków. Lab rundy 3 składa tarcze jako szare prostokąty (LOD1 bez tekstury MASK) i skaluje słupek do 1 m zamiast `sz` 2,71–3,04 m. OSM: give_way 6, stop 2, maxspeed 1; unknown {}. Przy goniadzka_above są A-7 na wlotach (np. 541,7/478,2 i 562,1/476,6).
 - Następny krok: wygenerować brakujące tarcze i laboratorium znaków, potem `pwsh tools/tilelab/signs/lab.ps1`.
 
+- Krok 2. Wygenerowano tarcze A-7, B-20, B-33_70/90, D-1, D-6, D-42, D-43, T-1_150 z `signs.py` (DejaVu, bez marek). Kafel `detail.ktl` 1 940 119 B, SHA-256 `ba695506…` bez zmiany formatu. Sidecar `signs-sz.txt` dla 67 słupków. Lab `tools/tilelab/signs/` składa LOD0 z UV i MASK. Pominięte kody: brak.
+- Następny krok: `pwsh tools/tilelab/signs/lab.ps1` (slot heavy, High clear/overcast).
+
 ## codex-g121-b9715-s25 · B-9715 Kursy na przełomie dnia
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S116.md oraz CargoFit.cs. Brak TableTennisNightLedger i B9715Tests.

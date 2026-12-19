@@ -1,0 +1,124 @@
+using Game.World.Import;
+using System.Collections.Generic;
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+public static class Build
+{
+    static Color Tint(GlbReader lib, GlbReader.MeshNode item, GlbReader.Primitive part)
+    {
+        var info = lib.Materials.Find(m => m.Name == part.Material);
+        Color tint = (info?.BaseColorFactor ?? Color.gray).gamma;
+        if (info?.HasBaseColorTexture == true)
+            tint *= item.Name.Contains("grass") || item.Name.StartsWith("tree_floor") ||
+                item.Name=="fab_boxwood" || item.Name=="fab_elderberry"
+                ? new Color(.32f,.39f,.18f) : Color.gray;
+        return tint;
+    }
+
+    static void Props(TileLab.TileProbe probe)
+    {
+        var names = new HashSet<string>(File.ReadAllLines("props.txt"));
+        var meshes = new List<Mesh>();
+        var faces = new List<Material>();
+        var signShader = AssetDatabase.LoadAssetAtPath<Shader>("Assets/Signs.shader");
+        var propShader = AssetDatabase.LoadAssetAtPath<Shader>("Assets/Props.shader");
+        probe.propMaterial = new Material(propShader) { enableInstancing = true };
+        probe.plateBack = new Material(propShader) { enableInstancing = true };
+        AssetDatabase.CreateAsset(probe.propMaterial, "Assets/Props.mat");
+        AssetDatabase.CreateAsset(probe.plateBack, "Assets/PlateBack.mat");
+        foreach (var path in File.ReadAllLines("libs.txt"))
+        {
+            var lib = GlbReader.Load(path);
+            foreach (var item in lib.Nodes)
+            {
+                if (!names.Remove(item.Name)) continue;
+                bool plate = item.Name.StartsWith("plate_", StringComparison.Ordinal);
+                bool post = item.Name == "sign_post";
+                var node = plate || post ? item : (lib.Find(item.Name + ".lod1") ?? item);
+                var points = new List<Vector3>();
+                var colors = new List<Color32>();
+                var uvs = new List<Vector2>();
+                var faceIdx = new List<int>();
+                var backIdx = new List<int>();
+                var allIdx = new List<int>();
+                foreach (var part in node.Primitives)
+                {
+                    int start = points.Count;
+                    points.AddRange(part.Positions);
+                    bool face = plate && part.Material != null && part.Material.StartsWith("sign_", StringComparison.Ordinal);
+                    Color tint = face ? Color.white : Tint(lib, item, part);
+                    if (post) tint = new Color(.42f, .43f, .44f); // WORKING_VALUE galvanised post
+                    for (int i = 0; i < part.Positions.Length; i++)
+                    {
+                        colors.Add(tint);
+                        uvs.Add(part.Uv0 != null ? part.Uv0[i] : Vector2.zero);
+                    }
+                    var dest = plate ? (face ? faceIdx : backIdx) : allIdx;
+                    foreach (int i in part.Indices) dest.Add(start + i);
+                }
+                var mesh = new Mesh { name = item.Name, indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+                mesh.SetVertices(points);
+                mesh.SetColors(colors);
+                mesh.SetUVs(0, uvs);
+                if (plate)
+                {
+                    mesh.subMeshCount = 2;
+                    mesh.SetTriangles(faceIdx, 0);
+                    mesh.SetTriangles(backIdx, 1);
+                }
+                else mesh.SetTriangles(allIdx, 0);
+                mesh.RecalculateNormals();
+                mesh.RecalculateBounds();
+                AssetDatabase.CreateAsset(mesh, "Assets/" + item.Name + ".asset");
+                meshes.Add(mesh);
+                if (plate)
+                {
+                    string code = item.Name.Substring(6);
+                    var tex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/sign_" + code + ".png");
+                    if (!tex) throw new Exception("Missing face " + code);
+                    var mat = new Material(signShader) { enableInstancing = true, mainTexture = tex };
+                    AssetDatabase.CreateAsset(mat, "Assets/sign_" + code + ".mat");
+                    faces.Add(mat);
+                    Debug.Log($"SIGN {item.Name} faceTris={faceIdx.Count/3} backTris={backIdx.Count/3} tex={tex.width}x{tex.height}");
+                }
+                else faces.Add(null);
+            }
+        }
+        if (names.Count > 0) throw new Exception("Missing props " + string.Join(",", names));
+        probe.props = meshes.ToArray();
+        probe.signFaces = faces.ToArray();
+    }
+
+    public static void Run()
+    {
+        var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
+        var p = new GameObject("Probe").AddComponent<TileLab.TileProbe>();
+        Props(p);
+        p.ground = AssetDatabase.GetBuiltinExtraResource<Material>("Default-Material.mat");
+        p.wall = new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/Ground.shader"));
+        AssetDatabase.CreateAsset(p.wall, "Assets/Ground.mat");
+        p.sky = new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/Sky.shader"));
+        p.clouds = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/T_ClearClouds.png");
+        AssetDatabase.CreateAsset(p.sky, "Assets/Sky.mat");
+        p.foliage = new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/Vegetation.shader")) { enableInstancing = true };
+        AssetDatabase.CreateAsset(p.foliage, "Assets/Foliage.mat");
+        p.wall.SetTexture("_Grass", AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Grass.png"));
+        p.asphalt = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Asphalt.jpg");
+        p.gravelMap = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Gravel.jpg");
+        p.atlases = Directory.GetFiles("Assets", "impostor_tree_*.png")
+            .OrderBy(x => x, StringComparer.Ordinal)
+            .Select(x => AssetDatabase.LoadAssetAtPath<Texture2D>(x.Replace('\\', '/')))
+            .ToArray();
+        if (p.atlases.Length == 0 || !p.foliage) throw new Exception("Missing vegetation");
+        EditorSceneManager.SaveScene(scene, "Assets/Diagnostic.unity");
+        var report = BuildPipeline.BuildPlayer(new[] { "Assets/Diagnostic.unity" },
+            "out/Diagnostic.exe", BuildTarget.StandaloneWindows64, BuildOptions.None);
+        if (report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded)
+            throw new Exception("Build failed");
+    }
+}
