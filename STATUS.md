@@ -8597,3 +8597,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/MiniGolfLoad.cs
 
 B-7806 | 5 przypadków NUnit EditMode przygotowanych do odbioru D107.
 Następny krok: dotnet run --project artifacts/codex-g102-b7806-s25/proba
+
+B-7806 | .NET 41/41 asercji, GIS 77/77. Raport i dowody skopiowane. Unity UNVERIFIED do odbioru fali.
+Następny krok lidera po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B7806Tests'
