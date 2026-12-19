@@ -11,7 +11,7 @@ namespace Game.Tests.EditMode
     // WORKING_VALUE: synthetic shipment, temperatures in tenths of °C, times in simulation minutes.
     public class B8704Tests
     {
-        const Feature? Declared = Pallets | Refrigeration;
+        static readonly Feature? Declared = Pallets | Refrigeration;
 
         [Test]
         public void TypicalCoolingFinishesBeforeDeadline()
