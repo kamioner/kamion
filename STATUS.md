@@ -8577,3 +8577,5 @@ B-7106 | Model z walidacją i checked, różnice w gramach w kolejności odczyt�
 Następny krok: dotnet new nunit --no-restore -o artifacts/codex-g95-b7106-s25/proba
 B-7106 | Przygotowano Game.Tests.EditMode.B7106Tests, 7 przypadków NUnit i projekt próby.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/KilnTileTare.cs,game/Assets/_Project/Tests/EditMode/B7106Tests.cs artifacts/codex-g95-b7106-s25/proba
+B-7106 | Offline 7/7, 32 asercje, GIS 77/77. Raport i logi w artifacts/codex-g95-b7106-s25. Unity UNVERIFIED.
+Następny krok lidera przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
