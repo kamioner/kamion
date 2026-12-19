@@ -8611,3 +8611,5 @@ B-8115: dodano 6 przypadków NUnit. Build modelu 0 błędów, 0 ostrzeżeń.
 Dalej: dotnet run --project artifacts/codex-g105-b8115-s25/proba -c Release
 B-8115: 6/6 offline, 52 asercje, GIS 77/77. Raport artifacts/codex-g105-b8115-s25/WYNIKI.md. Unity UNVERIFIED.
 Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (Game.Tests.EditMode.B8115Tests, 6 w XML).
+B-8410: model wyboru trasy, walidacja i CargoFit. Następnie testy NUnit i próba offline.
+Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g108-b8410-s25\proba --no-restore
