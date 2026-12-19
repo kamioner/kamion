@@ -8585,3 +8585,5 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7305 · Model z bramką CargoFit, walidacją i przydziałem według długości oraz ID. Przed zmianą brak modelu i testów.
 Następnie przygotować testy i sprawdzić je poleceniem git diff --check --cached
+B-7305 · Dodano 5 przypadków NUnit EditMode. Unity czeka na odbiór fali D107.
+Następnie po skopiowaniu źródeł uruchomić dotnet run --project artifacts/codex-g97-b7305-s25/proba
