@@ -8659,3 +8659,5 @@ B-8510 · 6 przypadków NUnit obejmuje także dwa pierścienie i niezmienność 
 Następnie `dotnet run --project artifacts/codex-g109-b8510-s25/proba` po przygotowaniu kopii.
 B-8510 · .NET SDK 10.0.404, 6/6 prób i 35 asercji PASS, 0 błędów i ostrzeżeń.
 Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+B-8510 · GIS 77/77 PASS. Raport i dowody w artifacts/codex-g109-b8510-s25. Unity UNVERIFIED do odbioru D107.
+Następnie lider po integracji `pwsh scripts/test.ps1 -Platform EditMode` i kontrola 6 przypadków Game.Tests.EditMode.B8510Tests w XML.
