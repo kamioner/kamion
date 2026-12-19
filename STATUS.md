@@ -8596,3 +8596,5 @@ B-7907 — PaneRescueGate, 4 stany operacji po CargoFit, walidacja całej trasy.
 Dalej: New-Item -ItemType Directory -Force artifacts/codex-g103-b7907-s25/proba
 B-7907 — 7 metod NUnit Game.Tests.EditMode.B7907Tests do odbioru D107.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/PaneRescueGate.cs artifacts/codex-g103-b7907-s25/proba
+B-7907 — 98/98 asercji .NET, GIS 77/77, dwa unikalne GUID. Dowody artifacts/codex-g103-b7907-s25/WYNIKI.md.
+Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B7907Tests, 7 przypadków).
