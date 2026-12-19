@@ -3,6 +3,9 @@
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
 - Następny krok: zapisać `game/Assets/_Project/Gameplay/ShuttleCourtRelease.cs` oraz `.meta`.
 
+- Krok 2. Zapisano ShuttleCourtRelease.cs (GUID fe7773ca13eb4ed494f9978640ab5756). Odbiory częściowe schodzą z zapotrzebowania kortu; pierwsza minuta kompletu; niegotowe z brakami ordinal. CargoFit przed walidacją.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9611Tests.cs` oraz `.meta`.
+
 ## codex-b916-s25 · profil jakości Gate 3
 
 - Krok 1. Przeczytano reguły, rundę 259 i ADR 0246. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-916. Parser wybiera pierwszy BEGIN z logu, a weryfikator pomija tier manifestu.
