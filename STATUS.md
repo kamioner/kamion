@@ -8572,3 +8572,5 @@ B-7408 | Odczytano zasady, D102–107 i CargoFit. Brak BACKLOG-S93 i obu plików
 Dalej: git status --short -- game/Assets/_Project/Gameplay/BookRelayDryTransfer.cs
 B-7408 | Model z unią opadów, walidacją i 2 nowymi GUID sprawdzonymi w game.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/BookRelayDryTransfer.cs artifacts/codex-g98-b7408-s25/proba
+B-7408 | 6 przypadków NUnit EditMode i kopie do próby .NET.
+Dalej: dotnet run --project artifacts/codex-g98-b7408-s25/proba -c Release
