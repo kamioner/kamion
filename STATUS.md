@@ -8913,3 +8913,4 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 
 ### codex-ktl-eksport-009-s25 — WIP
 Po git merge main (601f6d29dd) przygotowano listę partii. Brak eksportera i czytnika. Następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+KTL 009 — 77 testów OK, 100 kafli czeka na integrację planu etapu 3 i Q4-05/06/07. Raport artifacts/codex-ktl-eksport-009-s25/WYNIKI.md. Po integracji przez lidera wykonaj `git merge main`.
