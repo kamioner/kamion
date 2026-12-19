@@ -8587,3 +8587,5 @@ B-7613 | Przeczytano reguły, D102–107, S95 i CargoFit. SDK 10.0.404.
 Następnie: git grep -n PuzzleDepotReturns -- game/Assets/_Project/Gameplay
 B-7613 | Model rozlicza jeden numer raz, uwzględnia wcześniejsze uznanie i kontroluje sumę.
 Następnie: Get-Content game/Assets/_Project/Gameplay/PuzzleDepotReturns.cs.meta
+B-7613 | Dodano 8 przypadków NUnit EditMode i drugie meta.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/PuzzleDepotReturns.cs artifacts/codex-g100-b7613-s25
