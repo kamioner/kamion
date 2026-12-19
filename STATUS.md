@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8014 • Sprawdzono D102–D107 i CargoFit. BACKLOG-S99 nieobecny. SDK 10.0.404.
 Następnie: git add game/Assets/_Project/Gameplay/OrienteerDeposit.cs* STATUS.md
+
+B-8014 • Model rozlicza 3 stany sztuki, kontroluje sumę i limit kaucji. Brak stawki daje MissingTariff.
+Następnie: git add game/Assets/_Project/Tests/EditMode/B8014Tests.cs* STATUS.md
