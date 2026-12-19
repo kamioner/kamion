@@ -8596,3 +8596,5 @@ B-8008 · Model Choose, walidacja i ranking po końcu, dojeździe i ID. Brak BAC
 Dalej: dotnet new console -o artifacts/codex-g104-b8008-s25/proba --no-restore
 B-8008 · 12 metod NUnit EditMode, projekt konsolowy SDK utworzony.
 Dalej: pwsh -File artifacts/codex-g104-b8008-s25/proba/run.ps1
+B-8008 · SDK 10.0.404 Release 12/12, 60 asercji, 0 ostrzeżeń i błędów. GIS 77/77. Unity UNVERIFIED do odbioru z XML.
+Dalej: Get-Content artifacts/codex-g104-b8008-s25/WYNIKI.md
