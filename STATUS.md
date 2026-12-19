@@ -8804,3 +8804,6 @@ Następnie lider: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107, BACKLOG-S106. Zapisano `DairyHaulDoor.cs` (GUID 58d35e5d76754ef4b0836ed91fd22388) + `B8708Tests.cs` (GUID fba72195274f46e1b907141ee85c5b42), commit `ff7f488ec6`. 8 przypadków NUnit.
 - Następny krok: próba offline .NET — `dotnet run --project artifacts/codex-g111-b8708-s25/proba -c Release`.
+
+- Krok 2. Próba offline .NET 10.0.404: 8/8 PASS, 81/81 asercji, exit 0 (`artifacts/codex-g111-b8708-s25/proba/proba.log`), kopie SHA-identyczne z `game/`. GIS 77/77 w 90,20 s (`gis.log`). GUID-y unikalne. Unity nie uruchamiano (D107).
+- Następny krok: `git add artifacts/codex-g111-b8708-s25 STATUS.md && git commit`, potem WYNIKI.md i raport dla lidera.
