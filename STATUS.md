@@ -8773,3 +8773,7 @@ B-9601 WIP NUnit Game.Tests.EditMode.B9601Tests, 7 przypadkow.
 Dalej: dotnet new console -o artifacts/codex-g120-b9601-s25/proba
 B-9601 .NET 22252/22252, GIS 77/77. Unity UNVERIFIED (D107).
 Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g120-b9601-s25/WYNIKI.md
+
+### B-8602 · codex-g110-b8602-s25
+Sprawdzono S105, D102–107 i CargoFit. Brak modelu i testów na starcie.
+Następnie po implementacji: git diff --check
