@@ -8570,3 +8570,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-7407 | Model dla jednego okna otwarcia, CargoFit, walidacja i suma spotkań. BACKLOG-S93 brak w gałęzi.
 Następnie: Get-Content game/Assets/_Project/Gameplay/BookRelayReadingRoom.cs
+
+B-7407 | 12 przypadków NUnit EditMode, oba GUID wygenerowane.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/BookRelayReadingRoom.cs,game/Assets/_Project/Tests/EditMode/B7407Tests.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g98-b7407-s25/proba
