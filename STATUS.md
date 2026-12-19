@@ -8573,3 +8573,6 @@ Następnie: dotnet new console -o artifacts/codex-g94-b7013-s25/proba --no-resto
 
 B-7013: Przygotowano 8 przypadków NUnit EditMode bez uruchamiania Unity.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/DetourCollect.cs artifacts/codex-g94-b7013-s25/proba
+
+B-7013: .NET 10 Release, 39 asercji OK, 0 ostrzeżeń i błędów. GUID unikalne.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
