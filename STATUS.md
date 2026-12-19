@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8109: model sumuje odcinki do odbioru. Powtórzenie stanu to błąd danych. BACKLOG-S100 brak w bazie 9e60da8711.
 Dalej: dotnet run --project artifacts/codex-g105-b8109-s25/proba po przygotowaniu testów.
+
+B-8109: przygotowano 9 metod NUnit w Game.Tests.B8109Tests.
+Dalej: dotnet run --project artifacts/codex-g105-b8109-s25/proba -c Release
