@@ -2,7 +2,9 @@
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107. Brak docs/owner/BACKLOG-S116.md w worktree i w repo głównym. Brak TableTennisTableKits i B9701Tests. Jedyna zależność zewnętrzna: CargoFit.cs (tylko odczyt). Model: zliczanie sprawnych stołów i siatek według rozmiaru, komplety, luźne sztuki i braki bez łączenia różnych rozmiarów.
 - Krok 2. Zapisano `TableTennisTableKits.cs` (GUID `ca730a1946524164963a9810495a5330`) i `B9701Tests.cs` (GUID `9d1caeeed31b4f02a1a26b530cf66cb9`), 7 przypadków NUnit. Komplety tylko w obrębie rozmiaru; uszkodzone sztuki pomijane; CargoFit przed walidacją.
-- Następny krok: skopiować model i CargoFit do `artifacts/codex-g121-b9701-s25/proba` i skompilować `dotnet build`.
+- Krok 3. Offline `.NET SDK 10.0.404` (`LangVersion=9.0`, `TreatWarningsAsErrors=true`): `proba.csproj` skompilował kopie `CargoFit.cs` + `TableTennisTableKits.cs` z 0 błędów i 0 ostrzeżeń; `OfflineCases` 7/7 PASS, 88 asercji (`build.log`, `offline.log`).
+- Krok 4. Testy budżetowe GIS przez `wgpy.cmd`: 77 passed in 86.87s (`gis.log`). Raport: `artifacts/codex-g121-b9701-s25/WYNIKI.md`. Unity UNVERIFIED (D107).
+- Następny krok dla lidera: `git merge --no-ff codex-g121-b9701-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 7 przypadków `Game.Tests.EditMode.B9701Tests`).
 
 ## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
 
