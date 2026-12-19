@@ -8587,4 +8587,7 @@ B-7301 — model porównuje ID skrzyń osobno dla każdej ekipy, sprawdza CargoF
 Następny krok: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g97-b7301-s25/proba --no-restore
 
 B-7301 — przygotowano 7 przypadków NUnit EditMode, w tym zamianę dwóch palet.
-Następny krok: Copy-Item game/Assets/_Project/Gameplay/{CargoFit,BalloonMeetTeams}.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g97-b7301-s25/proba (bash: cp)
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/BalloonMeetTeams.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g97-b7301-s25/proba
+
+B-7301 — offline 52/52 asercje, GIS 77/77. Raport w artifacts/codex-g97-b7301-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera przy odbiorze fali po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode
