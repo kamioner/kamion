@@ -8799,3 +8799,11 @@ Release SDK 10.0.404 bez błędów i ostrzeżeń. Offline 34/34.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 GIS 77/77. Raport i logi w C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8602-s25. Unity UNVERIFIED, odbiór zbiorczy XML.
 Następnie lider: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+### B-8607 · codex-g110-b8607-s25
+Sprawdzono CLAUDE.md, AGENT-RULES, docs/06, D102–D107, BACKLOG-S105 i CargoFit. Dodano model `Game.Gameplay.LibraryRunDelay` (`LibraryRunDelay.cs` + `.meta`, guid `5a37f69872df463a9660eb72032bee84`, unikalny).
+Następnie: dodać testy NUnit `Game.Tests.EditMode.B8607Tests` + `.meta` (`git add game/Assets/_Project/Tests/EditMode/B8607Tests.cs*`).
+Dodano testy NUnit `Game.Tests.EditMode.B8607Tests` (8 przypadków, guid `56fc3c9fe8b24db6b14dd548c097cd2d`, unikalny).
+Następnie: zbudować i uruchomić próbę offline w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8607-s25\proba` przez .NET SDK.
+Próba offline .NET SDK 10.0.404 (`Release -warnaserror`): 0 błędów, 0 ostrzeżeń, `8/8 PASS`, `119/119` asercji. GIS pytest: `77 passed in 221.96s`. Raport i logi w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8607-s25\WYNIKI.md`. Unity `UNVERIFIED` (odbiór zbiorczy D107).
+Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
