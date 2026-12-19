@@ -8599,3 +8599,7 @@ Dalej: git grep -i IceCream -- game/Assets docs/owner
 ## G108 · S103
 Propozycja 15 niezależnych modeli transportu mikrofilmów. D102 i D107 wpisane do zakresu.
 Dalej: Select-String '^## B-' docs/owner/BACKLOG-S103.md
+
+## G108 · karty
+15 kart, 60 różnych ścieżek, brak kolizji na main i w 3447 plikach planów i zleceń. Rezerwacje pojedyncze.
+Dalej: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt' -Tail 15
