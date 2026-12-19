@@ -8567,3 +8567,6 @@ Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/
 
 B-6815: NUnit Game.Tests.EditMode.B6815Tests, 8 przypadków. Kopie w proba.
 Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g92-b6815-s25/proba
+
+B-6815: .NET 46/46 asercji, GIS 77/77. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g92-b6815-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej (lider po zbiorczym odbiorze): Get-ChildItem artifacts/tests -Filter *.xml | Select-String 'Game.Tests.EditMode.B6815Tests'
