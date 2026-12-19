@@ -8573,3 +8573,4 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 
 B-7202 — Model VeloPartsTubes i walidacja gotowe. Dalej: Get-Content game/Assets/_Project/Gameplay/VeloPartsTubes.cs i przygotowanie NUnit.
 B-7202 — Przygotowano 7 przypadków NUnit. Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g96-b7202-s25\proba
+B-7202 — Offline 26/26 asercji, budżety 77/77. Raport artifacts/codex-g96-b7202-s25/WYNIKI.md. Dalej lider w odbiorze D107 po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode (sprawdzić 7 przypadków w XML).
