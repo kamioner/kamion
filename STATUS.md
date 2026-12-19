@@ -8675,3 +8675,6 @@ Komenda: dotnet --version
 
 B-8907 — .NET 48/48 asercji, GIS 77/77, GUID unikalne. artifacts/codex-g113-b8907-s25/WYNIKI.md. Unity UNVERIFIED.
 Lider po zajęciu slotu sprawdza 7 przypadków w XML — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-9214 — dodano CragCrateRent, kontrolę palet i limit na skrzynię.
+Następny krok po dodaniu prób — dotnet run --project artifacts/codex-g116-b9214-s25/proba
