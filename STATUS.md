@@ -8655,3 +8655,5 @@ Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produ
 ## B-8510 · codex-g109-b8510-s25
 Model sprawdza spójność i stopnie, rozróżnia błędy wejścia i blokadę CargoFit.
 Następnie `Get-Content game/Assets/_Project/Gameplay/RailExpoCircuit.cs` przed testami NUnit.
+B-8510 · 6 przypadków NUnit obejmuje także dwa pierścienie i niezmienność wejścia.
+Następnie `dotnet run --project artifacts/codex-g109-b8510-s25/proba` po przygotowaniu kopii.
