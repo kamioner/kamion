@@ -8597,3 +8597,6 @@ Następnie: dotnet new console -o artifacts/codex-g105-b8111-s25/proba --no-rest
 
 B-8111 — 7 przypadków NUnit EditMode, przygotowany projekt próby .NET.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/OrchardAlleyTurn.cs,game/Assets/_Project/Tests/EditMode/B8111Tests.cs artifacts/codex-g105-b8111-s25/proba
+
+B-8111 — 39/39 offline, GIS 77/77. Raport artifacts/codex-g105-b8111-s25/WYNIKI.md, Unity UNVERIFIED.
+Lider przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B8111Tests, 7 przypadków).
