@@ -8573,3 +8573,6 @@ Następnie: uv run --no-project python C:\Users\matma\Documents\Claude\kamion\ar
 
 produkty31 — 6 paczek zweryfikowanych i usuniętych, trwa E. 097-122 ma osobny staging artifacts/r2, zachowany do ponownej kontroli.
 Następnie: uv run --no-project python C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty31-s25\retry.py retry.csv
+
+produkty31 — usunięto 10 po SHA. Do kontroli 097-122, dwa manifesty far-field i teren 103-147.
+Następnie: uv run --no-project python C:\Users\matma\Documents\Claude\kamion\artifacts\codex-podlasie-produkty31-s25\retry.py final.csv
