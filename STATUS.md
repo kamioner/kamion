@@ -8564,3 +8564,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6815: Model doby PLN, walidacja i CargoFit. Brak BACKLOG-S87 na gałęzi.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/BerryStatement.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g92-b6815-s25/proba
+
+B-6815: NUnit Game.Tests.EditMode.B6815Tests, 8 przypadków. Kopie w proba.
+Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g92-b6815-s25/proba
