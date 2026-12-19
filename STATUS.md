@@ -8657,3 +8657,6 @@ Następny krok — dotnet new console -o artifacts/codex-g112-b8803-s25/proba --
 
 B-8803 — Game.Tests.EditMode.B8803Tests, 7/7 i 38 asercji offline. Unity UNVERIFIED.
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-8803 — 77/77 GIS, kopie źródeł zgodne SHA-256. Dowody w artifacts/codex-g112-b8803-s25/WYNIKI.md.
+Lider po zbiorczym odbiorze — Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B8803Tests'
