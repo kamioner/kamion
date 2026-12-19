@@ -8910,3 +8910,13 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Następny krok: `dotnet build` + `dotnet run` próby offline w `artifacts/codex-g126-b10205-s25/proba` (kopie modelu i CargoFit), logi, SHA-256, commit WIP.
 - Krok 4. Próba offline `.NET SDK 10.0.404` (`net10.0`, `LangVersion=9.0`, `TreatWarningsAsErrors=true`) w `artifacts/codex-g126-b10205-s25/proba`: `build.log` exit 0, 0 ostrzeżeń / 0 błędów (3,07 s); `offline.log` exit 0, **8/8 PASS, 124 asercje**. Kopie SHA-256 zgodne z repo (`sha256.log`), GUID-y po razie w `*.meta` (`guid.log`). WYNIKI.md: `artifacts/codex-g126-b10205-s25/WYNIKI.md` + kopia do `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g126-b10205-s25\`. Unity nie uruchamiano (D107) — UNVERIFIED do zbiorczego odbioru. Testy GIS nie uruchamiane (brak zmian GIS/świata).
 - Następny krok dla lidera: `git merge --no-ff codex-g126-b10205-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 8 przypadków `Game.Tests.EditMode.B10205Tests`).
+
+## B-9806 codex-g122-b9806-s25
+- Po fast-forward d1c55e2c34 dodano model i metadane. Hale według minimum i ID ordinal.
+- Dalej: New-Item -ItemType File game/Assets/_Project/Tests/EditMode/B9806Tests.cs
+- Dodano 6 przypadków NUnit B9806Tests i metadane.
+- Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g122-b9806-s25/proba
+- Próba .NET 6/6, 37 asercji, 0 błędów i ostrzeżeń. GUID unikalne.
+- Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+- B-9806 zakończone. GIS 77/77. Raport artifacts/codex-g122-b9806-s25/WYNIKI.md. Unity UNVERIFIED.
+- Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML dla Game.Tests.EditMode.B9806Tests, 6 przypadków).
