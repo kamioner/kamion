@@ -8575,3 +8575,4 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 Zarezerwowano B-7601–7615 dla S95, CargoFit dostępny na main. Po napisaniu propozycji sprawdź liczbę kart poleceniem `(Select-String "^## B-" docs/owner/BACKLOG-S95.md).Count`.
 S95 zawiera 15 niezależnych kart. Następnie sprawdź manifest po wygenerowaniu poleceniem `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage100-s25/sciezki.txt | Sort-Object -Unique | Measure-Object`.
 Wygenerowano 15 kart i task.md, sprawdzono 60 ścieżek. Następnie kontrola kolejki przez `Select-String "^codex-g100-" C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt`.
+G100 zlecona, 15 unikalnych wpisów i raport. Lider po integracji sprawdza pliki na SHA przez `git ls-tree -r --name-only HEAD -- game/Assets/_Project | Select-String "PuzzleDepot|B76(0[1-9]|1[0-5])Tests"` przed odbiorem D107.
