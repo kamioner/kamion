@@ -8659,3 +8659,5 @@ B-8508 offline 62/62 asercje, GIS 77/77, GUID unikalne. Unity UNVERIFIED do zbio
 
 B-8905 | Model podziału, kontrola CargoFit, ID i sumy mas.
 Dalej sprawdź kontrakt przed testami: git show HEAD:game/Assets/_Project/Gameplay/CycleStageKitSplit.cs
+B-8905 | 7 przypadków NUnit Game.Tests.B8905Tests.
+Dalej próba offline: dotnet run --project artifacts/codex-g113-b8905-s25/proba
