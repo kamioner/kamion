@@ -8775,3 +8775,5 @@ B-9601 .NET 22252/22252, GIS 77/77. Unity UNVERIFIED (D107).
 Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g120-b9601-s25/WYNIKI.md
 B-8603 WIP model LibraryRunSpine, GUID .meta, NUnit Game.Tests.EditMode.B8603Tests (8 przypadkow).
 Dalej: dotnet test artifacts/codex-g110-b8603-s25/proba/Proba.csproj -v normal
+B-8603 .NET 8/8 (71 asercji, 0 bledow, 0 ostrzezen). SHA kodu e984b5112aef67f2e1454b842925bbce3e9799e8. Unity UNVERIFIED (D107); GIS pytest UNVERIFIED (brak zmian GIS, >10s).
+Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g110-b8603-s25/WYNIKI.md
