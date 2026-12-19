@@ -8661,3 +8661,4 @@ B-8508 offline 62/62 asercje, GIS 77/77, GUID unikalne. Unity UNVERIFIED do zbio
 E 117-079 exit=1 pominięty. D trzy scalone exit=0, istnieją rewizje F. Dalej: pwsh scripts/cli-jobs/rmwt.ps1 -Names tile-podlaskie-108-063-r3-s25 -DryRun
 SHA, glTF 2 i KRTG OK dla trzech rewizji, dry-run D zgodny. 109-063 tylko do wznowienia. Dalej: pwsh scripts/cli-jobs/rmwt.ps1 -Names tile-podlaskie-108-063-r3-s25
 Usunięto tile-podlaskie-108-063-r3-s25 po weryfikacji. Zmiana D 6183026688 B. Dalej: git worktree list
+Usunięto tile-podlaskie-109-063-r3-s25 po weryfikacji. Zmiana D 6182871040 B. Dalej: git worktree list
