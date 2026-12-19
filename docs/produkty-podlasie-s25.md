@@ -151,3 +151,6 @@ if ($link.LinkType -ne 'Junction' -or $link.Target -ne "F:\kamion-archiwum\produ
 Get-Content -LiteralPath "$($link.FullName)/manifest.json" -Raw -ErrorAction Stop |
     ConvertFrom-Json -ErrorAction Stop | Select-Object commit, glb, total
 ```
+## Kontrola przed odbiorem z F
+
+W raporcie rundy 6 plik junctions.csv potwierdza zgodność celu junctionu z nazwą kafla i obecność głównego manifestu w chwili pomiaru. Przed importem sprawdź ponownie cel przez (Get-Item -LiteralPath $katalogKafla).Target. Następnie wybierz manifest zgodny z rewizją regionu i zweryfikuj pliki według punktu 2. Sam wpis w CSV nie potwierdza integralności produktów ani kompletności świata.
