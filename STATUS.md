@@ -8587,3 +8587,5 @@ B-7302 · Model dwóch orientacji, bramka CargoFit, niedobór i walidacja. W baz
 Następnie przygotować testy i kopie offline poleceniem `Copy-Item game/Assets/_Project/Gameplay/{CargoFit,BalloonMeetMats}.cs artifacts/codex-g97-b7302-s25/proba`.
 B-7302 · 17 przypadków NUnit. Kopie wykonane przez Copy-Item z jawną listą ścieżek w PowerShell.
 Następnie `dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g97-b7302-s25/proba -c Release`.
+B-7302 · Offline 17/17, 64 asercje, budżety 77/77. Raport w artifacts/codex-g97-b7302-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zajęciu slotu w odbiorze fali: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`, sprawdzić Game.Tests.EditMode.B7302Tests w XML.
