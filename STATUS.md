@@ -8599,3 +8599,5 @@ B-7914 · Model z walidacją i historią zwrotów. Taryfa bieżąca poza API, ze
 Następnie po przygotowaniu prób `dotnet run --project artifacts/codex-g103-b7914-s25/proba`.
 B-7914 · 7 przypadków NUnit EditMode gotowych do odbioru D107.
 Następnie `dotnet run --project artifacts/codex-g103-b7914-s25/proba` po przeniesieniu asercji.
+B-7914 · Offline .NET PASS 7/7, 44 asercje. Log w artifacts/codex-g103-b7914-s25/offline.log.
+Dalej `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
