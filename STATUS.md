@@ -1,3 +1,10 @@
+## codex-g110-b8606-s25 · B-8606 · Okno przy bibliotece
+
+- Krok 1. Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, `D102–D107` w `docs/11_DECYZJE_WLASCICIELA.md`, `docs/owner/BACKLOG-S105.md` i `CargoFit.cs`. Wzorce sprawdzono na `LibraryReadingSlot.cs`, `ArchiveDockSlot.cs`, `BerryDockSlot.cs`, `IceCreamDockSlot.cs`, `CinemaSlot.cs` oraz `B9605Tests.cs`.
+- Krok 2. Dodano `game/Assets/_Project/Gameplay/LibraryRunSlot.cs` (czysty C#, `CargoFit.Check(Pallets, declared)` przed walidacją, scalanie okien/blokad `[od, do)`, remisy po ID ordinal, ochrona przepełnień `Int64`) i `game/Assets/_Project/Tests/EditMode/B8606Tests.cs` (10 przypadków NUnit) wraz z `.meta` (unikalne GUID-y: `bd9f6afde5a7480b9eb1f69d314a8a48`, `65cd519b3d2f4204b9d451b4df0913a0`, 0 kolizji). Commit kodu: `7fd146106cc3acfc1bdb8915921ff3a11ed9b485`.
+- Krok 3. Próba offline `.NET SDK 10.0.404` (`C# 9.0`, `ImplicitUsings=disable`, `TreatWarningsAsErrors=true`) na kopiach byte-for-byte `CargoFit.cs` i `LibraryRunSlot.cs`: **0 błędów, 0 ostrzeżeń, 10/10 przypadków, 121 asercji PASS**. Testy budżetowe GIS (`wgpy.cmd`): **77 passed in 201.51s**. Dowody i raport: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8606-s25\WYNIKI.md` (`build.log`, `offline.log`, `guid.log`, `gis.log`, `proba/`). Unity `UNVERIFIED` (D107).
+- Następny krok dla lidera: `git merge --no-ff codex-g110-b8606-s25`, potem zbiorczy odbiór fali 110 w Unity: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (10 przypadków `Game.Tests.EditMode.B8606Tests`).
+
 ## codex-b916-s25 · profil jakości Gate 3
 
 - Krok 1. Przeczytano reguły, rundę 259 i ADR 0246. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-916. Parser wybiera pierwszy BEGIN z logu, a weryfikator pomija tier manifestu.
