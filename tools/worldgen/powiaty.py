@@ -94,6 +94,13 @@ def _sokolka_extension():
     return {f["properties"]["teryt"]: shape(f["geometry"]) for f in doc["features"]}
 
 
+@lru_cache(maxsize=1)
+def _adr0960_foreign():
+    # A00 complement only within audited tile rings. No waiver for domestic gaps.
+    path = BOUNDARIES.with_name("adr0960-outside.geojson")
+    return shape(json.loads(path.read_bytes())["geometry"])
+
+
 def _extended_shares(b, aoi, boundaries):
     base = box(*aoi)
     remainder = b.difference(base)
@@ -104,8 +111,19 @@ def _extended_shares(b, aoi, boundaries):
             geom = geom.difference(coverage)
             extra[code] = extra[code].union(geom) if code in extra else geom
         coverage = shapely.union_all(list(extra.values()))
+    if b.intersects(box(822947, 592023, 831347, 600423)):
+        # Exact A02 extract around 124-100, before the simplified layers.
+        doc = json.loads(BOUNDARIES.with_name("adr0960-counties.geojson").read_bytes())
+        extra = dict(extra)
+        for f in doc["features"]:
+            code = f["properties"]["teryt"]
+            addition = shape(f["geometry"]).difference(coverage)
+            extra[code] = extra[code].union(addition) if code in extra else addition
+            coverage = coverage.union(addition)
     # Use the original PRG simplification tolerance for gaps between dated extracts.
     uncovered = remainder.difference(base.union(coverage).buffer(SIMPLIFY_M))
+    if not uncovered.is_empty:
+        uncovered = uncovered.difference(_adr0960_foreign())
     if not uncovered.is_empty:
         raise ValueError(f"PRG/BDOT: uncovered {uncovered.area:.0f} m², EPSG:2180 {uncovered.bounds}")
     areas = {code: b.intersection(geom).area for code, geom in boundaries.items()}

@@ -8594,3 +8594,4 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 19.12 codex-podlasie-luki-s25 — ADR 0960, 5 wpisów zatwierdzonych i 16 zablokowanych. Dalej: wgpy.cmd -m tools.worldgen.podlasie_gaps
 19.12 ADR 0960 — IDW i maska granicy w generatorze i audycie, 3 testy OK. Dalej: wgpy.cmd -m artifacts.codex-podlasie-luki-s25.prepare
 19.12 ADR 0960 — 16 odblokowanych, 5 potwierdzonych, CheckOnly 21/21 OK. Dalej: wgpy.cmd -m pytest -q tests/gis/test_podlasie_gaps.py tests/gis/test_podlasie_registry.py
+19.12 ADR 0960 — selektor powiatów A00 i dokładny A02, filtr budynków dalekiego planu, rejestr i IDW 9/9. Dalej: wgpy.cmd -m artifacts.codex-podlasie-luki-s25.verify
