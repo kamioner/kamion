@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7206: model rezerwuje 2 pary atomowo, brak kodu w magazynie oznacza zero. BACKLOG-S91 niedostępny.
 Następny krok: dotnet new console -o artifacts/codex-g96-b7206-s25/proba --no-restore
+
+B-7206: 7 przypadków NUnit EditMode przygotowanych do odbioru D107. Utworzono projekt próby.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/VeloPartsBrakes.cs artifacts/codex-g96-b7206-s25/proba
