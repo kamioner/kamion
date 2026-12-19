@@ -1,0 +1,19 @@
+== dotnet --version ==
+10.0.404
+== dotnet run -c Release ==
+PASS total assertions: 62
+exit=0
+== dotnet build -c Release -warnaserror ==
+Kompilacja powiodła się.
+    Ostrzeżenia: 0
+    Liczba błędów: 0
+
+Czas, który upłynął: 00:00:01.52
+== sha256 ==
+4fa1a2227879b8e47793cab1c7c4b1cf966fd2a088d20435b695762da90da174 *proba/CargoFit.cs
+3db40b0e5e08ee9a79d99953207021ef1442b81cc1da15a0aef73392bc200fc7 *proba/DairyHaulProbe.cs
+d54df0e45d773e28de25af1683c3590ed4539d49a8945a7eaf6a3dfeaa027623 *proba/Program.cs
+dd88d8dae83c1ab0fa70e959447739f6f196bacc1156ce96c897b7782a10ecad *proba/Proba.csproj
+3db40b0e5e08ee9a79d99953207021ef1442b81cc1da15a0aef73392bc200fc7 *../../game/Assets/_Project/Gameplay/DairyHaulProbe.cs
+4fa1a2227879b8e47793cab1c7c4b1cf966fd2a088d20435b695762da90da174 *../../game/Assets/_Project/Gameplay/CargoFit.cs
+70f483c2213f75d24d96050d0ef02e9d58f4c41f41edd83bad5bbbfe3e541e30 *../../game/Assets/_Project/Tests/EditMode/B8709Tests.cs
