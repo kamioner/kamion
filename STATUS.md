@@ -8687,3 +8687,6 @@ Następnie przygotować NUnit i próbę offline — dotnet new console -o artifa
 
 B-9312 · .NET SDK 10.0.404, 7 przypadków i 38 asercji offline OK. Unity UNVERIFIED.
 Następnie sprawdzić budżety — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-9312 · Budżety GIS 77/77 OK. Raport WYNIKI.md i dowody skopiowane, SHA-256 zgodne.
+Lider po zbiorczym EditMode fali 117 — Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B9312Tests'
