@@ -8606,3 +8606,5 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8309 — model, kontrola danych i symulacja wszystkich luk. Następnie testy NUnit.
 Następna komenda: Get-Content game/Assets/_Project/Gameplay/ArchiveUrgentBox.cs
+B-8309 — 7 przypadków NUnit gotowych do próby offline.
+Następna komenda: dotnet run --project artifacts/codex-g107-b8309-s25/proba -c Release
