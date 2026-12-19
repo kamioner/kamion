@@ -8567,3 +8567,6 @@ Następnie: git status --short -- game/Assets/_Project/Gameplay/BerryPickupOrder
 
 B-6804: model obu tras, diagnostyka wizyt i braków, kontrola przepełnień.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/BerryPickupOrder.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g92-b6804-s25\proba
+
+B-6804: 11 przypadków NUnit, kopie w proba.
+Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g92-b6804-s25\proba
