@@ -8721,3 +8721,6 @@ Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\cod
 
 B-8502 • 6 metod NUnit, 46 asercji offline PASS. GUID unikalne w indeksie.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-8502 • GIS 77 PASS, offline 6/6 PASS, 46 asercji. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g109-b8502-s25\WYNIKI.md. Unity UNVERIFIED do odbioru fali.
+Dalej (lider po integracji): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
