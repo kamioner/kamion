@@ -164,3 +164,6 @@ Jeśli gałąź kafla została już usunięta, sprawdź obecność rewizji z man
 ## Odbiór R3 z rundy 35
 
 Dla 082-058, 090-149, 090-150 i 092-156 wybierz revisions/<commit> według kolumny commit w CSV rundy 35. Dla 090-149 i 092-156 końcowy commit gałęzi zmienił wyłącznie STATUS.md. Świat pochodzi z poprzedniego commitu. Przy imporcie 090-150 użyj Data/raw/derived/podlaskie-090-150 oraz Data/Regions/podlaskie-090-150/generated względem katalogu rewizji, a trasę weź z evidence. Licz 130 plików GLB w katalogu world. Dodatkowy props/street_props.glb również wymaga sprawdzenia SHA i nagłówka glTF 2.
+### Ponowna próba po błędzie CLI
+
+Jeśli scalony kafel ma `exit=1`, pozostaw jego worktree do wznowienia. Przy odbiorze sprawdź, czy manifest na F odpowiada żądanemu commitowi. Junction może nadal prowadzić do wcześniejszej dostawy. Po udanym wznowieniu ponownie sprawdź scalenie aktualnego HEAD i `exit=0` przed archiwizacją.
