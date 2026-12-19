@@ -1,3 +1,11 @@
+## codex-g110-b8615-s25 · B-8615 Rozliczenie kursu bibliotecznego
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S105. Brak LibraryRunReceipt i B8615Tests. Model: suma stawek w groszach za potwierdzone skrzynie według filii i łącznie; duplikat ignorowany, obce ID odrzucone, nierozliczone bez księgowania. CargoFit tylko odczyt.
+- Następny krok: zapisać `game/Assets/_Project/Gameplay/LibraryRunReceipt.cs` oraz `.meta`.
+
+- Krok 2. Zapisano LibraryRunReceipt.cs (GUID 52e351076f7b43258142617a1c647446). Pierwsze potwierdzenie księguje stawkę skrzyni; duplikat ignorowany; obce ID odrzucone; nierozliczone ordinal bez księgowania; filie ordinal. Pusty manifest = NoSolution. CargoFit przed walidacją.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B8615Tests.cs` oraz `.meta`.
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
