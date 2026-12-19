@@ -8661,3 +8661,5 @@ B-8813 · ReliefMapLoad liczy start i dwie fazy wizyty, sprawdza ID i zakres lon
 Dalej po dodaniu testów: dotnet run --project artifacts/codex-g112-b8813-s25/proba
 B-8813 · Dodano 6 przypadków NUnit EditMode.
 Dalej: dotnet run --project artifacts/codex-g112-b8813-s25/proba
+B-8813 · .NET 79/79 asercji, GIS 77/77, Unity UNVERIFIED do odbioru fali.
+Dalej dla lidera po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
