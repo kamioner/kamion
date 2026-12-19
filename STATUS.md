@@ -8570,3 +8570,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-7014 · Model sortowania i walidacja, trzy grupy ordinal. Następnie przygotować testy.
 Komenda: git diff --check
+
+B-7014 · Przygotowano 7 przypadków NUnit EditMode. Następnie próba offline.
+Komenda: dotnet run --project artifacts/codex-g94-b7014-s25/proba
