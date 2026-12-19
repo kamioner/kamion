@@ -8624,3 +8624,6 @@ Następnie: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd too
 
 ## tile-podlaskie-092-155-r3-s25 — ingest exit 1 accepted offline index
 Następnie: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-092-155 --offline-index
+
+## tile-podlaskie-092-155-r3-s25 — Region offline OK, pin 2018, punkty ADR 0903
+Następnie: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-092-155 --check-route
