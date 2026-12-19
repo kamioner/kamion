@@ -8587,3 +8587,5 @@ B-7210 — Przeczytano zasady, D102–D107 i CargoFit. BACKLOG-S91 brak na gał�
 Następnie: git grep -n VeloPartsDetour -- game/Assets/_Project/Gameplay
 B-7210 — Model z walidacją, trzema kontrolowanymi sumami czasu i rankingiem pełnych braków.
 Następnie: Get-Content game/Assets/_Project/Gameplay/VeloPartsDetour.cs
+B-7210 — 7 przypadków NUnit EditMode, oba nowe GUID. Odbiór Unity odroczony D107.
+Następnie: dotnet new console -o artifacts/codex-g96-b7210-s25/proba --no-restore
