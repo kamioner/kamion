@@ -1,5 +1,8 @@
 ## codex-ktl-q4-01-s25 · KTL jakość 4, tekstury prototypów
 
+- Krok 5. Render po pigmencie: GIS 77/77 w 93,25 s (ponownie 77 passed in 108,22 s); load_ms=308.568; 12345 instancji; High 1920×1080 GTX 1070. Obejrzane PNG clear/overcast: latarnie galv mean 172,9, słup beton mean 155,0, pylon mean 94,7, bele słomy na horyzoncie pól. 15 pojazdów poza stożkiem trzech kamer (najbliższy 1155,7 m od Polnej). Kafel 1 940 119 B, SHA `ba695506…`. ADR 0961, wpisy LICENSES. Raport: `artifacts/codex-ktl-q4-01-s25/WYNIKI.md`.
+- Następny krok dla lidera: przejrzeć gałąź `codex-ktl-q4-01-s25` i raport; pojazdy sprawdzić kamerą, która je obejmuje.
+
 - Krok 4. Pierwszy render po: GIS 77/77 w 88,26 s; load_ms=379.371; 12345 instancji. Latarnie na `after-clear-polna` jaśniejsze niż przed (atlas galv ~243, clipping). Kadry zachowane w `after1/`. Pigment WORKING_VALUE z materials.py: concrete_pole mean ~155, furniture_galv ~173, pylon_steel ~95, library_sha256=`e855036802a14db030188fcbddc6ee772f9a85280440fd73af4809440b510aad`. `Build.txt` nadpisuje mapy i assety przy ponownym buildzie laboratorium.
 - Następny krok: render po `pwsh tools/tilelab/quality/quality.ps1`, obejrzeć PNG High clear/overcast.
 
