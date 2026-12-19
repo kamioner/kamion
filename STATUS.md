@@ -8573,3 +8573,6 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 
 B-7513: model wyceny i parowania po numerze, dwie sumy w groszach. Brak BACKLOG-S94 w bazie.
 Następnie: dotnet build artifacts/codex-g99-b7513-s25/proba -c Release
+
+B-7513: build modelu 0 błędów, 0 ostrzeżeń. Przygotowano 11 przypadków NUnit.
+Następnie po przygotowaniu próby: dotnet run --project artifacts/codex-g99-b7513-s25/proba -c Release
