@@ -8561,3 +8561,6 @@ B-5813 · 15 przypadków NUnit przygotowanych do odbioru D107. Kopie w proba.
 Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g82-b5813-s25/proba
 B-5813 · SDK 41/41 asercji, GIS 77/77. Raport artifacts/codex-g82-b5813-s25/WYNIKI.md. Unity UNVERIFIED, 15 przypadków.
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5813Tests'
+
+B-6612 | Model DomePickup, kontrola CargoFit i terminu. Brak BACKLOG-S85 na gałęzi.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/DomePickup.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g90-b6612-s25/proba
