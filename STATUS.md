@@ -8805,3 +8805,5 @@ Sprawdzono CLAUDE.md, AGENT-RULES, docs/06, D102–D107, BACKLOG-S105 i CargoFit
 Następnie: dodać testy NUnit `Game.Tests.EditMode.B8607Tests` + `.meta` (`git add game/Assets/_Project/Tests/EditMode/B8607Tests.cs*`).
 Dodano testy NUnit `Game.Tests.EditMode.B8607Tests` (8 przypadków, guid `56fc3c9fe8b24db6b14dd548c097cd2d`, unikalny).
 Następnie: zbudować i uruchomić próbę offline w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8607-s25\proba` przez .NET SDK.
+Próba offline .NET SDK 10.0.404 (`Release -warnaserror`): 0 błędów, 0 ostrzeżeń, `8/8 PASS`, `119/119` asercji. GIS pytest: `77 passed in 221.96s`. Raport i logi w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8607-s25\WYNIKI.md`. Unity `UNVERIFIED` (odbiór zbiorczy D107).
+Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
