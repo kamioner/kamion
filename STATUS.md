@@ -8588,3 +8588,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/VeloPartsLoan.cs
 
 B-7213 — NUnit, 10 przypadków kontroli i walidacji.
 Następnie: dotnet test C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g96-b7213-s25\proba
+
+B-7213 — .NET 10/10, 61 asercji, GIS 77/77. Unity UNVERIFIED do zbiorczego EditMode z XML.
+Następnie: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g96-b7213-s25\WYNIKI.md'
