@@ -8685,3 +8685,5 @@ B-9311 · Model sprawdza saldo każdej pary partia/stanowisko po każdym zdarzen
 Następny krok — Get-Content game/Assets/_Project/Gameplay/RegattaFlagRecall.cs
 B-9311 · Dodano 7 przypadków NUnit i sprawdzono GUID obu plików.
 Następny krok — dotnet run --project artifacts/codex-g117-b9311-s25/proba
+B-9311 · Offline 7/7, 37/37 asercji, budżety 77/77. Unity UNVERIFIED do XML fali 117.
+Następny krok lidera po integracji fali — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
