@@ -8623,3 +8623,6 @@ Następnie: Get-Content Data/Regions/podlaskie-079-085/roads.graph.json
 
 ### tile-podlaskie-079-085-r3-s25 — DK66 kontrola obu kierunków i kamery
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-079-085 --context --refresh-restrictions
+
+### tile-podlaskie-079-085-r3-s25 — Świat i eksport 95 punktów
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-079-085 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-079-085-r3-s25/route_obstacles.json
