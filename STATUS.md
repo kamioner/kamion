@@ -8573,3 +8573,6 @@ Następnie: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifac
 
 B-7412: dodano 7 przypadków NUnit i kopie do próby offline.
 Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g98-b7412-s25\proba
+
+B-7412: .NET 41/41, GIS 77/77, raport artifacts/codex-g98-b7412-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie lider zbiorczo po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
