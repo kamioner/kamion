@@ -8681,3 +8681,6 @@ Komenda po przygotowaniu próby — dotnet run --project artifacts/codex-g116-b9
 
 B-9215 — 6 przypadków, 31/31 asercji offline. Następny krok — budżety GIS.
 cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-9215 — GIS 77/77, unikalne GUID, raport artifacts/codex-g116-b9215-s25/WYNIKI.md. Unity UNVERIFIED. Lider po zajęciu slotu sprawdza Game.Tests.EditMode.B9215Tests (6 przypadków) w XML.
+pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
