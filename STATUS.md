@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-7902 — model porównania od zewnątrz, 3 wyniki po CargoFit. Brak BACKLOG-S98 w bazie.
 Dalej: Get-Content game/Assets/_Project/Gameplay/PaneRescueMirror.cs # przygotować B7902Tests
+
+B-7902 — 6 przypadków NUnit EditMode, oba kierunki walidacji.
+Dalej: dotnet new console -o artifacts/codex-g103-b7902-s25/proba --no-restore
