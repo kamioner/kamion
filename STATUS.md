@@ -8702,3 +8702,5 @@ Dalej dla lidera po zajęciu slotu, kontrola XML Game.Tests.EditMode.B9404Tests:
 
 ## Fala 110 · synchronizacja 54c06d9a90 i rezerwacja B-8601–8615 w lead-s25
 Dalej — git add docs/owner/BACKLOG-S105.md
+
+S105 · 15 modeli przewozu książek. Dalej — git add -f artifacts/codex-game-triage110-s25/zadania
