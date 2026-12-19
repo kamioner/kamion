@@ -3,7 +3,8 @@
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S109. Brak GlazingRackDeposit i B9014Tests. Model: wydania i zwroty po numerze stojaka; po każdym zdarzeniu pierwotna kaucja i saldo otwartych wydań. Zmiana taryfy przed zwrotem nie zmienia kwoty zwrotu. Bez CargoFit i bez innych kart.
 - Krok 2. Zapisano GlazingRackDeposit.cs (GUID 2ea4707fcd0b485da541caa5f9060086). Wydanie zapisuje kaucję z taryfy zdarzenia; zwrot oddaje pierwotną kwotę i ignoruje późniejszą taryfę. Dziennik po każdym zdarzeniu: RefundGr i OpenBalanceGr; otwarte stojaki ordinal. Wadliwe dane InvalidInput, niemożliwa sekwencja NoSolution.
 - Krok 3. Zapisano B9014Tests.cs (GUID fbd999b0a37c41bda601f1404c2a4cdf), 6 przypadków NUnit: typowy dziennik, zmiana taryfy przed zwrotem, NoSolution, wadliwe wejście, powtarzalność i niezmienność, pusta lista oraz ordinal przy tej samej minucie.
-- Następny krok: `dotnet build artifacts/codex-g114-b9014-s25/proba -c Release -warnaserror`
+- Krok 4. Offline NUnit 6/6, 169 asercji. Kompilacja .NET 10.0.404 C# 9 Release, 0 błędów i ostrzeżeń. Unity nie uruchamiano.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
