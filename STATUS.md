@@ -8572,3 +8572,5 @@ B-7414 | Sprawdzono D102–107 i CargoFit, brak BACKLOG-S93 i modelu w bazie.
 Dalej: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs.meta
 B-7414 | Model z limitem skrzyń, CargoFit i checked. Kopie w proba.
 Dalej: dotnet build C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g98-b7414-s25/proba -c Release
+B-7414 | Kompilacja modelu 0 błędów, 6 przypadków NUnit do odbioru.
+Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g98-b7414-s25/proba -c Release
