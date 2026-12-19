@@ -8845,3 +8845,9 @@ Następnie: dodać testy NUnit `Game.Tests.EditMode.B9508Tests` (`game/Assets/_P
 Dodano testy NUnit `Game.Tests.EditMode.B9508Tests` (`4b2816c771`, 9 przypadków, 102 asercje wykonane) oraz dowody offline w `artifacts/codex-g119-b9508-s25/`.
 Próba .NET SDK 10.0.404 (`Release -warnaserror`): 0 błędów, 0 ostrzeżeń; NUnit offline `9/9 PASS` (`102` asercje), wyrocznia `2387` przypadków (`21491` asercji) PASS. GIS pytest: `77 passed in 97.79s`. Unity `UNVERIFIED` (odbiór zbiorczy D107).
 Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (kontrola XML dla `Game.Tests.EditMode.B9508Tests`).
+
+## B-10210 · codex-g126-b10210-s25
+Przeczytano CLAUDE.md, AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107, BACKLOG-S121.md oraz CargoFit.cs. Dodano model `Game.Gameplay.ArcheryLaneRelease` (`ArcheryLaneRelease.cs` + `.meta`, guid `ac6b8c1a39b4428e93671607e0b60d53`, unikalny) i testy NUnit `Game.Tests.EditMode.B10210Tests` (`B10210Tests.cs` + `.meta`, guid `95bd72ff14454bd69f8079ad2369babc`, unikalny).
+Próba offline .NET SDK 10.0.404 (`net10.0`, `LangVersion=9.0`, `TreatWarningsAsErrors=true`): 0 błędów, 0 ostrzeżeń, `7/7 PASS`, `118` asercji. Syntax-check `B10210Tests.cs` ze stubem NUnit: 0 błędów, 0 ostrzeżeń. Unity `UNVERIFIED` (odbiór zbiorczy D107).
+Testy GIS (`tests/gis/*`): nieuruchomione w tej sesji (brak zmian w GIS, zakaz background tasków w tej konfiguracji — narzędzie ma max 10 s sync wait).
+Następnie lider: `git merge --no-ff codex-g126-b10210-s25` i `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (kontrola XML dla `Game.Tests.EditMode.B10210Tests`).
