@@ -8564,3 +8564,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6810 · Model kosztu z CargoFit, dokładnym licznikiem i walidacją. BACKLOG-S87 brak w gałęzi.
 Dalej: dotnet build artifacts/codex-g92-b6810-s25/proba
+
+B-6810 · .NET build 0 błędów i ostrzeżeń, dodano 12 przypadków NUnit EditMode.
+Dalej: dotnet run --project artifacts/codex-g92-b6810-s25/proba
