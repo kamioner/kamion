@@ -8619,3 +8619,5 @@ tile-podlaskie-063-107-r3-s25 — Staging prywatny po SHA, ścieżka fizyczna D.
 tile-podlaskie-063-107-r3-s25 — Region offline 20 węzłów 13 krawędzi 118 budynków. Dalej `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-063-107 --check-route`
 
 tile-podlaskie-063-107-r3-s25 — DK63 oba kierunki OK, punkty QA granic. Dalej `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-063-107 --context --refresh-restrictions`
+
+tile-podlaskie-063-107-r3-s25 — Świat z kontekstem i eksport 180 punktów. Dalej `wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-063-107`
