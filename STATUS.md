@@ -8593,3 +8593,5 @@ B-7601 — offline 33/33 asercje, GIS 77/77. Raport artifacts/codex-g100-b7601-s
 Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (sprawdzić Game.Tests.EditMode.B7601Tests w XML).
 B-7905 — sprawdzono D102–D107 i CargoFit. Brak BACKLOG-S98 i obu klas w bazie aff8e7c9.
 Następny krok: git diff --check -- game/Assets/_Project/Gameplay/PaneRescueBalance.cs
+B-7905 — model od pustego stojaka, historia g·mm, pierwsze przekroczenie, walidacja całej sekwencji i bramka CargoFit.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/PaneRescueBalance.cs artifacts/codex-g103-b7905-s25/proba/
