@@ -13,16 +13,16 @@ namespace Game.Tests.EditMode
         [Test]
         public void UnequalSamplesAreWeightedAndRepeatable()
         {
-            var samples = new[] { new Sample("D", "a", 100, 1), new Sample("D", "A", 9900, 0) };
-            var first = Evaluate(Bulk, "D", samples, 100);
+            var samples = new[] { new Sample("D", "a", 100, 1), new Sample("D", "A", 9900, 1) };
+            var first = Evaluate(Bulk, "D", samples, 200);
             Assert.AreEqual(CargoFit.Verdict.Compatible, first.Fit);
             Assert.AreEqual(Decision.Accepted, first.Measurement.Value.Status);
             Assert.AreEqual(10000L, first.Measurement.Value.MassG);
-            Assert.AreEqual(1L, first.Measurement.Value.CeramicG);
-            Assert.AreEqual(first, Evaluate(Bulk, "D", samples, 100));
+            Assert.AreEqual(2L, first.Measurement.Value.CeramicG);
+            Assert.AreEqual(first, Evaluate(Bulk, "D", samples, 200));
             Assert.AreEqual(new Sample("D", "a", 100, 1), samples[0]);
-            Assert.AreEqual(new Sample("D", "A", 9900, 0), samples[1]);
-            Assert.AreEqual(Decision.Rejected, Evaluate(Bulk, "D", samples, 99).Measurement.Value.Status);
+            Assert.AreEqual(new Sample("D", "A", 9900, 1), samples[1]);
+            Assert.AreEqual(Decision.Rejected, Evaluate(Bulk, "D", samples, 199).Measurement.Value.Status);
         }
 
         [TestCase(3000000L, 4L, 1, Decision.Rejected)]
