@@ -8624,3 +8624,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/wo
 
 tile-podlaskie-094-159-r3-s25 — Offline 301 wezlow 345 krawedzi 402 budynki
 Dalej: Get-Content Data/Regions/podlaskie-094-159/region.yaml
+
+tile-podlaskie-094-159-r3-s25 — S61 S-N i kamery szwow oraz DW
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-094-159-r3-s25
