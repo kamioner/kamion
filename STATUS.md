@@ -8934,3 +8934,7 @@ Następny krok — cmd //c "C:/Users/matma/Documents/Claude/kamion/scripts/cli-j
 ## tile-dk65-grajewo-19-s25 · ADR 0998 — testy budżetowe zielone
 wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py → 75 passed, 2 skipped in 93.20s, exit 0 (log pytest_gis.log). Slot heavy zwolniony. Import Win64 i visual-qa High clear/overcast — do uzgodnienia z liderem, odbiór playera OCZEKUJĄCY.
 Następny krok — raport artifacts/tile-dk65-grajewo-19-s25/WYNIKI.md (worktree + kopia do C:\Users\matma\Documents\Claude\kamion\artifacts\tile-dk65-grajewo-19-s25\), końcowy commit.
+
+## tile-dk65-grajewo-19-s25 · ADR 0998 — GOTOWE (bez importu Win64)
+Raport WYNIKI.md zapisany w artifacts/tile-dk65-grajewo-19-s25/ (worktree + kopia do C:\Users\matma\Documents\Claude\kamion\artifacts\tile-dk65-grajewo-19-s25\). Wszystkie kroki wykonane poza importem Win64/visual-qa (oczekuje zgody lidera — odbiór playera OCZEKUJĄCY). Testy 75 passed / 2 skipped. Slot heavy zwolniony. Ostatni commit 854560e227 + WYNIKI.
+Następny krok dla lidera: git merge --no-ff tile-dk65-grajewo-19-s25, potem import-region + visual-qa High clear/overcast i przejazd szwów w obu kierunkach.
