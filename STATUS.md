@@ -8594,3 +8594,5 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8008 · Model Choose, walidacja i ranking po końcu, dojeździe i ID. Brak BACKLOG-S99 na bazie 9e60da8711.
 Dalej: dotnet new console -o artifacts/codex-g104-b8008-s25/proba --no-restore
+B-8008 · 12 metod NUnit EditMode, projekt konsolowy SDK utworzony.
+Dalej: pwsh -File artifacts/codex-g104-b8008-s25/proba/run.ps1
