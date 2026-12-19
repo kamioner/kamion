@@ -8617,3 +8617,6 @@ Następny krok: Copy-Item game/Assets/_Project/Gameplay/MicrofilmNightLedger.cs,
 
 B-8415 WIP — 6 przypadków NUnit EditMode przygotowanych do odbioru.
 Następny krok: dotnet run --project artifacts/codex-g108-b8415-s25/proba
+
+B-8415 — PASS offline 6 przypadków, 30 asercji, 77 testów GIS. Unity UNVERIFIED do odbioru z XML.
+Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g108-b8415-s25\WYNIKI.md
