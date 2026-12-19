@@ -8564,3 +8564,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6604 — DomeRamp sprawdza 2 orientacje i pierwsze bramy, waliduje dane. Brak BACKLOG-S85 na gałęzi.
 Dalej: New-Item -ItemType Directory -Force artifacts/codex-g90-b6604-s25/proba
+B-6604 — przygotowano 10 przypadków NUnit i kopie do próby SDK.
+Dalej po dodaniu Program.cs: dotnet run --project artifacts/codex-g90-b6604-s25/proba
