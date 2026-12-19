@@ -14,6 +14,11 @@ if (-not (Test-Path $wt)) {
 if (-not (Test-Path $wt)) {
     $a = @('-NoProfile','-File','scripts/new-agent-worktree.ps1','-Name',$Name); if ($CopyDerived) { $a += '-CopyDerived' }
     pwsh @a *> "$o\worktree.log"
+    # new-agent-worktree może założyć worktree na D:/E: — ponownie ustal ścieżkę
+    if (-not (Test-Path $wt)) {
+        $hit = git -C $R worktree list --porcelain | Select-String -Pattern '^worktree ' | ForEach-Object { $_.Line.Substring(9) } | Where-Object { (Split-Path $_ -Leaf) -eq $Name } | Select-Object -First 1
+        if ($hit) { $wt = $hit -replace '/', '\' }
+    }
 }
 $prompt = "Worktree: $wt (gałąź $Name). Nazwa zadania: $Name.`n`n" + (Get-Content "$R\scripts\cli-jobs\RULES.md" -Raw) + "`n`n" + (Get-Content "$o\task.md" -Raw)
 Set-Content "$o\prompt.full.md" $prompt -Encoding utf8
