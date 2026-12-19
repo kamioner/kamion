@@ -8857,3 +8857,6 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 
 - Krok 4. Poprawiono `new Warehouse{...}` → tablica w obu miejscach (błąd CS1503). Próba offline: `dotnet run --project artifacts/codex-g121-b9711-s25/proba -c Release` → `PASS total assertions: 84`, exit 0 (`offline.log`). Kompilacja NUnit: `dotnet build artifacts/codex-g121-b9711-s25/CompileTests.csproj -c Release` → 0 błędów, 0 ostrzeżeń (`build.log`, kopie CargoFit.cs + TableTennisSpareTrip.cs + B9711Tests.cs vs nunit.framework 3.14.0).
 - Następny krok: testy budżetowe GIS przez `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 5. GIS przez `cmd //c "C:/.../wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py"` → 77 passed in 87,79 s (`gis.log`). Napisano `artifacts/codex-g121-b9711-s25/WYNIKI.md` + `sha256.txt` (SHA-256 kodu i proby). Unity UNVERIFIED (D107).
+- Następny krok dla lidera: `git merge --no-ff codex-g121-b9711-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 7 przypadków `Game.Tests.EditMode.B9711Tests`).
