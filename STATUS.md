@@ -8926,3 +8926,7 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 - B-9806 zakończone. GIS 77/77. Raport artifacts/codex-g122-b9806-s25/WYNIKI.md. Unity UNVERIFIED.
 - Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML dla Game.Tests.EditMode.B9806Tests, 6 przypadków).
+
+## codex-game-triage133-s25 · 2026-12-20
+- Zarezerwowano `B-10901–10915` w `C:\Users\matma\Documents\Claude\kamion\artifacts\lead-s25\backlog-reserved.txt` (15 wpisów, 0 kolizji) i dodano `docs/owner/BACKLOG-S128.md` (Przegląd orkiestr dętych na Podlasiu, prefiks `Brass*`, D102–D107).
+- Następny krok: wygenerować 15 kart w `artifacts/codex-game-triage133-s25/zadania/` oraz `sciezki.txt` i sprawdzić brak kolizji z pozostałymi falami i repo.
