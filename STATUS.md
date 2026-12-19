@@ -8620,3 +8620,4 @@ tile-podlaskie-108-063-r3-s25 — Staging prywatny 12 plików po ścieżce Git D
 tile-podlaskie-108-063-r3-s25 — Offline 4 węzły 2 odcinki 4 budynki, NMT 2024. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-108-063 --check-route
 tile-podlaskie-108-063-r3-s25 — 4 kontrole tras OK, DK66 E do N. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-108-063 --context --refresh-restrictions
 tile-podlaskie-108-063-r3-s25 — GEOS na zaokrąglonym lesie, lokalne make_valid, pytest 75 OK 2 skip. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd Data/Regions/podlaskie-108-063/authored_overrides/build_0843.py
+tile-podlaskie-108-063-r3-s25 — Świat po make_valid i trasa. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/edge_closures_check.py podlaskie-108-063
