@@ -8799,3 +8799,10 @@ Release SDK 10.0.404 bez błędów i ostrzeżeń. Offline 34/34.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 GIS 77/77. Raport i logi w C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8602-s25. Unity UNVERIFIED, odbiór zbiorczy XML.
 Następnie lider: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+### B-8713 · codex-g111-b8713-s25
+Przeczytano CLAUDE.md, AGENT-RULES.md, docs/06*, D102–D107, BACKLOG-S106.md i CargoFit.cs. Na starcie (05554d189f) brak modelu DairyHaulReceipt i testów B8713Tests.
+Dodano `Game.Gameplay.DairyHaulReceipt` (+ `.meta` guid `71105818035e423bba8d9beffa9fa9eb`) oraz `Game.Tests.EditMode.B8713Tests` (+ `.meta` guid `176a9b5325074e42a340fdebe8af16ad`, 8 przypadków NUnit EditMode).
+Offline .NET SDK 10.0.404 (`LangVersion 9.0`, `ImplicitUsings=disable`, `-warnaserror`): 0 błędów, 0 ostrzeżeń; 8/8 PASS, 208 asercji. GIS pytest: 77 passed (151.87s). Unity UNVERIFIED (D107).
+Dowody i raport: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g111-b8713-s25\WYNIKI.md`.
+Następny krok (lider, zbiorczy odbiór fali): `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
