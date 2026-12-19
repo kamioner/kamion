@@ -8595,3 +8595,5 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 B-8112 — model bilansu kwater i walidacja. Dalej: New-Item -ItemType Directory -Path 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g105-b8112-s25\proba' (próba .NET i B8112Tests).
 
 B-8112 — przygotowano 7 przypadków NUnit EditMode. Dalej: dotnet run --project 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g105-b8112-s25\proba' -c Release
+
+B-8112 — offline 84/84, GIS 77/77. Raport artifacts/codex-g105-b8112-s25/WYNIKI.md. Unity UNVERIFIED. Lider po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B8112Tests).
