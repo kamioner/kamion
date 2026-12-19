@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8006 — model wydawania, osobny wierzchołek każdego stosu, pełna walidacja przed symulacją.
 Następnie po dodaniu testów: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g104-b8006-s25/proba
+
+B-8006 — dodano 8 przypadków NUnit EditMode.
+Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g104-b8006-s25/proba
