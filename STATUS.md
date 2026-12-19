@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-7815 — MiniGolfReturn wybiera bazę według kosztu i ID, kontroluje okno i miejsca. Przed zmianą brak modelu i testów.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/MiniGolfReturn.cs (przygotowanie B7815Tests).
+
+B-7815 — przygotowano 11 przypadków NUnit EditMode, w tym 4 granice zaokrąglenia.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/MiniGolfReturn.cs,game/Assets/_Project/Tests/EditMode/B7815Tests.cs artifacts/codex-g102-b7815-s25/proba
