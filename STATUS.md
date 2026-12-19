@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7708: model, walidacja, suma postojów i kontrola zakresu long. Przed zmianą brak modelu i testów.
 Następnie: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g101-b7708-s25\proba --no-restore
+
+B-7708: 8 przypadków NUnit EditMode, oba GUID wygenerowane.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/CulletCrusher.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g101-b7708-s25\proba
