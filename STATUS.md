@@ -8629,3 +8629,6 @@ Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 ### tile-podlaskie-062-099-r3-s25 — Świat i eksport 0, 2190 m, 1095 punktów
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-062-099
+
+### tile-podlaskie-062-099-r3-s25 — GIS i szwy 0, 75 testów OK, 2 pominięte, 2 próbki bez nawierzchni
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-062-099 --out artifacts/tile-podlaskie-062-099-r3-s25/obstacles.json
