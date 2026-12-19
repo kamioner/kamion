@@ -8630,3 +8630,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-11
 
 tile-podlaskie-115-121-r3-s25 — Świat i eksport DK19 1397 m 699 punktów
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+tile-podlaskie-115-121-r3-s25 — 75 testów OK 2 pominięte, szew W 7 dróg, błąd wydruku cp1250
+Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/seams.py --tiles podlaskie-114-121,podlaskie-115-121
