@@ -114,3 +114,6 @@ Przed kolejnym rmwt porównaj wykaz produktów z raportem autora i spisem plikó
 ## Runda 28 z 18 grudnia
 
 Ścieżki z kolumny „Manifest względem kafla” w `artifacts/codex-podlasie-produkty28-s25/WYNIKI.md` dołącz do `artifacts/produkty-podlasie/<kafel>/`. Dla sześciu dostaw z C wybierz rewizję z tabeli. Dla 094-134 i 094-137 użyj manifestu w korzeniu kafla. Sprawdź pole `commit` względem trzeciej kolumny `removed.csv` i wykonaj kontrole opisane powyżej. W 094-137 uwzględnij dodatkowy manifest w `Data/SourceManifests`, którego nie ma w rewizji Git. Przed aktywacją sprawdź ograniczenia przejazdu opisane w raporcie autora.
+## Wybór rewizji przy ponownym uruchomieniu kafla
+
+Dla gałęzi z końcówką -r2-s25 użyj tego samego junctionu podlaskie-XXX-YYY. W removed.csv z rundy archiwizacji odszukaj pełny SHA dostawy. Otwórz wskazany tam manifest.json w korzeniu kafla albo w revisions/<SHA>. Ścieżki z files rozwiązuj względem katalogu tego manifestu. Przed krokiem 1 porównaj tile i commit z zamówioną dostawą. Brak zgodnej paczki zgłoś liderowi. Sam dodatni wynik sprawdzenia przodka main może dotyczyć wspólnego commitu startowego wielu zadań.
