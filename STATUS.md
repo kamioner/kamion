@@ -8567,3 +8567,6 @@ Dalej po dodaniu przypadków i próby: dotnet run --project artifacts/codex-g92-
 
 B-6807 — 14 przypadków NUnit EditMode, przygotowano kopie do próby offline.
 Dalej: dotnet run --project artifacts/codex-g92-b6807-s25/proba
+
+B-6807 — offline 14 przypadków, 68 asercji PASS, GIS 77 PASS. WYNIKI.md w artifacts/codex-g92-b6807-s25. Unity UNVERIFIED.
+Dalej dla lidera przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
