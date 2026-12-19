@@ -8690,3 +8690,6 @@ Dalej: Copy-Item game/Assets/_Project/Gameplay/RegattaOarRack.cs,game/Assets/_Pr
 
 B-9305 | Offline 6/6, 29 asercji, GIS 77/77. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g117-b9305-s25/WYNIKI.md. Unity UNVERIFIED.
 Dalej (lider po integracji i zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode
+
+B-9404 | Model sumuje masę od góry, zwraca przekroczenia od dołu. Walidacja ID i sum Int64.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/LetterpressTrayStack.cs artifacts/codex-g118-b9404-s25/proba/
