@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-7806 | Model MiniGolfLoad po sprawdzeniu CargoFit, walidacja trasy i migawki od drzwi.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/MiniGolfLoad.cs
+
+B-7806 | 5 przypadków NUnit EditMode przygotowanych do odbioru D107.
+Następny krok: dotnet run --project artifacts/codex-g102-b7806-s25/proba
