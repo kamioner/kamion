@@ -8702,3 +8702,4 @@ Dalej dla lidera po zajęciu slotu, kontrola XML Game.Tests.EditMode.B9404Tests:
 WIP tile-podlaskie-117-079-r3-s25 baza 54c06d9a90, CheckOnly 12/12. Dalej pwsh scripts/stage-podlasie.ps1 -Region podlaskie-117-079 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-117-079 -DetachDerived
 tile-podlaskie-117-079-r3-s25 87 budynkow, 5 krawedzi. Dalej Get-Content Data/Regions/podlaskie-117-079/roads.graph.json
 tile-podlaskie-117-079-r3-s25 W-W QA. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-117-079-r3-s25
+tile-podlaskie-117-079-r3-s25 World i eksport 1107 m. Dalej wgpy.cmd tools/worldgen/qa_report.py --region podlaskie-117-079
