@@ -8606,3 +8606,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8301 · ArchiveRuns.Split dzieli spis po kontroli palet. Zakresy domknięte, klucz dział/odbiorca/numer.
 Dalej: Get-Content game/Assets/_Project/Gameplay/ArchiveRuns.cs
+
+B-8301 · Przygotowano 9 przypadków NUnit EditMode, kopie w proba.
+Dalej: dotnet run --project artifacts/codex-g107-b8301-s25/proba
