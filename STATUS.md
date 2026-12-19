@@ -8595,3 +8595,5 @@ B-7905 — sprawdzono D102–D107 i CargoFit. Brak BACKLOG-S98 i obu klas w bazi
 Następny krok: git diff --check -- game/Assets/_Project/Gameplay/PaneRescueBalance.cs
 B-7905 — model od pustego stojaka, historia g·mm, pierwsze przekroczenie, walidacja całej sekwencji i bramka CargoFit.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/PaneRescueBalance.cs artifacts/codex-g103-b7905-s25/proba/
+B-7905 — przygotowano 22 przypadki NUnit i kopie do próby .NET SDK.
+Następny krok: dotnet test artifacts/codex-g103-b7905-s25/proba -- NUnit.TestOutputXml=xml
