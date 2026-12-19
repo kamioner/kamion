@@ -1,3 +1,11 @@
+## codex-g123-b9901-s25 · B-9901 Pary kijów jednej długości
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S118.md oraz CargoFit.cs. Brak FloorballStickPairs i B9901Tests.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/FloorballStickPairs.cs` i `.meta` (GUID `dd21bac462ff4662a3336b9c6764ea9e`, unikalny) oraz `game/Assets/_Project/Tests/EditMode/B9901Tests.cs` i `.meta` (GUID `a990480b73ac4b0da6c5c6cc09fc2afd`, unikalny). Commit kodu: `f94983af13de33ae9b88718b75997860f39d6f47`.
+- Krok 3. Offline `.NET SDK 10.0.404` (`LangVersion=9.0`, `TreatWarningsAsErrors=true`): `build.log` 0 ostrzeżeń / 0 błędów (6,10 s); `offline.log` `7/7` przypadków PASS, `193` asercje; `nunit-syntax.log` 0 ostrzeżeń / 0 błędów (5,84 s). Kopie w `proba/` zgodne SHA-256 (`sha256.log`), GUID-y unikalne (`guid.log`).
+- Krok 4. Zapisano raport `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g123-b9901-s25\WYNIKI.md`. Unity `UNVERIFIED` (D107). Testy GIS nieuruchomione (brak zmian GIS/świata oraz zakaz zadań w tle).
+- Następny krok dla lidera: `git merge --no-ff codex-g123-b9901-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 7 przypadków `Game.Tests.EditMode.B9901Tests`).
+
 ## codex-g121-b9715-s25 · B-9715 Kursy na przełomie dnia
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S116.md oraz CargoFit.cs. Brak TableTennisNightLedger i B9715Tests.
