@@ -8587,3 +8587,5 @@ B-7604 · Przeczytano zasady, D102–107 i S95. CargoFit zwraca Status i Missing
 Dalej: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
 B-7604 · Model Match łączy po trzech polach, sprawdza wspólną unikalność ID i sortuje kopie ordinal.
 Dalej: git diff HEAD~1 HEAD -- game/Assets/_Project/Gameplay/PuzzleDepotLids.cs
+B-7604 · Przygotowano Game.Tests.EditMode.B7604Tests, 7 przypadków. Unity UNVERIFIED.
+Dalej: dotnet run --project artifacts/codex-g100-b7604-s25/check
