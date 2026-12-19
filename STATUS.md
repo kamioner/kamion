@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-7807 | Model MiniGolfGate po kontroli CargoFit, sortowanie kopii blokad i wybór po końcu oraz ID.
 Następnie testy granic i werdyktów: Get-Content game/Assets/_Project/Gameplay/MiniGolfGate.cs
+
+B-7807 | 7 przypadków NUnit EditMode przygotowanych do odbioru D107.
+Następnie próba offline na kopiach: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g102-b7807-s25\proba
