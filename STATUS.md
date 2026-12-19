@@ -3,6 +3,8 @@
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S117.md oraz CargoFit.cs. Wzorzec algorytmu: TableTennisDockChoice (B-9707) + B9707Tests.
 - Krok 2. Zapisano `game/Assets/_Project/Gameplay/VolleyballDockWindow.cs` i `.meta` (GUID `c1ba446088c047b9bd49a152afdfd9bb`, unikalny wg git grep), commit `c631851d04`. Najwcześniejsza wolna luka `[od, do)` w godzinach każdej rampy po odjęciu rezerwacji, styk dozwolony, najwcześniejszy start wygrywa, remisy po ID ordinal, CargoFit przed walidacją, InvalidData vs Infeasible, bez przepełnień (forma odejmowania), wejście niezmieniane.
 - Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9808Tests.cs` + `.meta` (NUnit EditMode, 7 przypadków), commit WIP.
+- Krok 3. Zapisano `game/Assets/_Project/Tests/EditMode/B9808Tests.cs` i `.meta` (GUID `d7abbffbb3d14be28ebe2f59cd4ebd60`, unikalny wg git grep), commit `92546b2a91`. 8 przypadków NUnit EditMode: 3 werdykty CargoFit przed walidacją, dokładny wynik typowy, próba graniczna (koniec obsługi = zamknięcie rampy + styki z rezerwacjami), najwcześniejszy start + remis ID ordinal, błędne dane (ID/odwołania/zakresy), niewykonalność + brzeg long.MaxValue bez przepełnień, powtarzalność bez mutowania wejścia. Unity nie uruchamiano (D107).
+- Następny krok: offline proba w `artifacts/codex-g122-b9808-s25/proba` — `dotnet build` kopii `CargoFit.cs` + `VolleyballDockWindow.cs` (net10.0, LangVersion 9.0, TreatWarningsAsErrors) i równoważne asercje w `Program.cs`.
 
 ## codex-g121-b9715-s25 · B-9715 Kursy na przełomie dnia
 
