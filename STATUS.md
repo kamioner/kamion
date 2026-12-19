@@ -1,3 +1,10 @@
+## codex-g126-b10303-s25 · B-10303 Cięcie materiału na dachy stoisk
+
+- Krok 1. Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, D102–D107 w `docs/11_DECYZJE_WLASCICIELA.md` oraz `CargoFit.cs`. Brak `docs/owner/BACKLOG-S122.md` w tym worktree. Brak wcześniejszych `MarketCanopyCuts` i `B10303Tests`.
+- Krok 2 (commit `546e9f1e55`). Zapisano `game/Assets/_Project/Gameplay/MarketCanopyCuts.cs` + `.meta` (GUID `496a8fbb50ed4cb2b341fc0b9444a0b1`, unikalny) oraz `game/Assets/_Project/Tests/EditMode/B10303Tests.cs` + `.meta` (GUID `06473beda8b74c0bb83fa71ca83f4d49`, unikalny), 6 przypadków NUnit EditMode. Liczenie pełnych płacht po odjęciu uszkodzonych końców z rzazem tylko między płachtami (ostatnia płachta może kończyć się równo na krawędzi rolki), suma i braki do zamówienia, `CargoFit.Check(Pallets, declared)` przed walidacją, `checked` bez przepełnienia, `InvalidData` vs `Shortage`, sortowanie po `RollId` ordinal, bez mutacji wejścia.
+- Krok 3 (weryfikacja offline, D107 — Unity nieuruchamiany). `.NET SDK 10.0.404` (`LangVersion=9.0`, `TreatWarningsAsErrors=true`, `proba.csproj` + `NUnitShim.cs` na dokładnych kopiach z potwierdzonym SHA-256): `build.log` `0` ostrzeżeń / `0` błędów (`5,23 s`); `offline.log` `6/6` przypadków `PASS`, `165` asercji. Raport: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g126-b10303-s25\WYNIKI.md`. Testy GIS nie uruchamiane (brak zmian GIS/świata). Unity `UNVERIFIED` (D107).
+- Następny krok dla lidera: `git merge --no-ff codex-g126-b10303-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 6 przypadków `Game.Tests.EditMode.B10303Tests`).
+
 ## codex-g123-b9905-s25 · B-9905 Kaski na rozgrzewkę
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S118.md (B-9905) oraz CargoFit.cs. Wzorzec: FloorballRinkRelease.cs + B9910Tests.cs.
