@@ -8717,3 +8717,4 @@ Podlasie 42 — 77 testów zaliczonych, brak cache do usunięcia. Raport i tabel
 Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-117-079-r3-s25\cli.status'
 tile-podlaskie-090-151-r3-s25 — Wznowienie po przerwaniu świata. Dalej pwsh scripts/stage-podlasie.ps1 -Region podlaskie-090-151 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-090-151 -CheckOnly
 tile-podlaskie-090-151-r3-s25 — SHA 12/12 po scaleniu. Dalej pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-090-151-r3-s25
+tile-podlaskie-090-151-r3-s25 — 64 GLB na tier, eksport 2379 m. Dalej & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
