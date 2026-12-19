@@ -8570,3 +8570,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-7006 · Model DetourDeck, 1 rząd, grupy od końca trasy, suma w Int64. Baza 1d4ce4c.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/DetourDeck.cs
+
+B-7006 · Game.Tests.EditMode.B7006Tests, offline .NET 13/13, oba GUID unikalne w Assets.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
