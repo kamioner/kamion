@@ -8618,3 +8618,6 @@ Następnie: git diff --no-index -- /dev/null game/Assets/_Project/Tests/EditMode
 
 B-8413 przygotowano 7 przypadków NUnit EditMode.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/MicrofilmReturnRack.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B8413Tests.cs 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g108-b8413-s25\proba'
+
+B-8413 offline 61/61, GIS 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g108-b8413-s25\WYNIKI.md. Unity UNVERIFIED.
+Lider po zbiorczym odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B8413Tests'
