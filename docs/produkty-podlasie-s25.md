@@ -54,3 +54,9 @@ W artifacts/codex-podlasie-produkty17-s25/removed.csv druga kolumna zawiera peł
 ## Dostawy z rundy produkty13
 
 Przez artifacts/produkty-podlasie/<kafel>/manifest.json sprawdź commit i SHA-256 manifestu z removed.csv raportu codex-podlasie-produkty13-s25. Następnie wykonaj kontrolę files z punktu 2. Dla 095-134 i 096-130 wybierz świat i generated z evidence/private/Data oraz trasę z routes. Modele pomocnicze z art-source pomiń przy liczeniu 130 plików świata. Katalog cache/Data zawiera wejścia do ponownej generacji. Dla 096-129 zachowano też evidence/partial. Ten kafel oraz 068-093, 105-074, 106-073 i 067-106 nie mają świata w dostawie. Wstrzymaj ich import do uzupełnienia danych.
+ 
+## Odbiór produktów z rundy produkty15
+
+Po wskazaniu rewizji z mine.csv lub second.csv uruchom z worktree `uv run --no-project python artifacts/codex-podlasie-produkty15-s25/audit.py`. W audit.csv wymagaj OK dla wybranego kafla. Kontrola odczytuje manifest przez junction na C i sprawdza pliki na F. W dziesięciu paczkach z 130 GLB świata dodatkowy model leży poza katalogiem world. Do izolowanego projektu odbiorowego przenieś Data/raw/derived/<id> i Data/Regions/<id>/generated według world_manifest.json. Nie importuj cache.
+
+Z routes wybierz dokładnie <id>_route.bytes. Dla 082-082 pomiń final.bytes, dla 086-080 użyj trasy z derived. Dla 087-079 przed aktywacją sprawdź odtworzony KRTG w playerze i szwy DK66. Dwa eksporty z bbf3b2b58b dały ten sam skrót, zgodność z oryginałem UNVERIFIED. Pomiń 071-083, 094-067 i 096-069 do czasu uzupełnienia wejść i budowy świata.
