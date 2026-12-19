@@ -16,6 +16,7 @@
         Camera view;
         Mesh[] shadowMeshes;
         Mesh contactMesh;
+        Matrix4x4[] contactBatch;
 
         void PrepareTrees()
         {
@@ -27,10 +28,11 @@
             library.prototypes = new WorldInstanceSet.Prototype[size];
             library.materials = new Material[atlases.Length+propMaterials.Length];
             contactMesh=new Mesh {
-                vertices=new[]{new Vector3(-.22f,.03f,-.22f),new Vector3(-.22f,.03f,.22f),new Vector3(.22f,.03f,.22f),new Vector3(.22f,.03f,-.22f)},
+                vertices=new[]{new Vector3(-.32f,.02f,-.32f),new Vector3(-.32f,.02f,.32f),new Vector3(.32f,.02f,.32f),new Vector3(.32f,.02f,-.32f)},
                 uv=new[]{Vector2.zero,Vector2.up,Vector2.one,Vector2.right},
                 triangles=new[]{0,1,2,0,2,3} };
-            contactMesh.bounds=new Bounds(Vector3.up*.03f,new Vector3(.44f,.02f,.44f));
+            contactMesh.bounds=new Bounds(Vector3.up*.02f,new Vector3(.64f,.02f,.64f));
+            contactBatch=new Matrix4x4[1023];
             for (int i=atlases.Length;i<size;i++)
             {
                 int p=i-atlases.Length;
@@ -106,8 +108,16 @@
                 Graphics.DrawMeshInstanced(shadowMeshes[p],0,foliageShadow,
                     batches[p],n,null,ShadowCastingMode.ShadowsOnly,true,0,null,LightProbeUsage.Off);
                 if (contact)
+                {
+                    // Contact disc stays in metres. The tree matrix scale is the trunk height.
+                    for (int i=0;i<n;i++)
+                    {
+                        var m=batches[p][i];
+                        contactBatch[i]=Matrix4x4.TRS(new Vector3(m.m03,m.m13+.14f,m.m23),Quaternion.identity,Vector3.one);
+                    }
                     Graphics.DrawMeshInstanced(contactMesh,0,contact,
-                        batches[p],n,null,ShadowCastingMode.Off,true,0,null,LightProbeUsage.Off);
+                        contactBatch,n,null,ShadowCastingMode.Off,false,0,null,LightProbeUsage.Off);
+                }
             }
         }
 

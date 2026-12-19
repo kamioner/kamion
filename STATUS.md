@@ -1,5 +1,10 @@
 ## codex-ktl-q4-06-s25 · cienie i osadzenie drzew
 
+- Krok 3. Po: cienie koron są na Polnej, polach i z góry; overcast jest miękki. `detail.ktl` bez zmian, 1 940 119 B. Rzut kamery: brzoza `tree_birchyoung_0` E 446,0 N 519,6, podstawa y=752. Piksele przed: pień do y=752, murawa od y=753. Sink −0,12 m nie przesunął pnia na kadrze. Impostor dostał przedłużenie 0,25 m WORKING_VALUE w grunt, tarcza AO bez skali wysokości drzewa.
+- Następny krok: `pwsh tools/tilelab/quality/quality.ps1` i obejrzeć `after-clear-polna.png`.
+
+## codex-ktl-q4-06-s25 · cienie i osadzenie drzew
+
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, ADR 0546, raporty rundy runtime i jakości 3. Luka: brak cieni drzew, pień brzozy na dk65_polna nie styka się z murawą. Pomiar: 11 295 drzew, Z vs teren wizualny p50 0,000 m; atlasy mają pień do dolnej krawędzi, laboratorium nie clampuje impostorów (produkcja: clamp true). DrawMeshInstanced ma ShadowCastingMode.Off, Ground nie odbiera cieni.
 - Następny krok: skopiować kafel i uruchomić przed `pwsh tools/tilelab/quality/quality.ps1`.
 

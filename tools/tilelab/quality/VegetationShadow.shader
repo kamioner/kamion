@@ -27,6 +27,10 @@ Shader "Lab/VegetationShadow" {
     vary o;
     UNITY_SETUP_INSTANCE_ID(v);
     UNITY_TRANSFER_INSTANCE_ID(v,o);
+    // Same bury as Lab/Vegetation, in object units of this instance.
+    float scale=length(unity_ObjectToWorld._m00_m10_m20);
+    float bury=.25; // WORKING_VALUE
+    v.vertex.y=v.vertex.y*(scale+bury)/max(scale,.1)-bury/max(scale,.1);
     TRANSFER_SHADOW_CASTER_NORMALOFFSET(o)
     o.uv=float2(v.uv.x/6,v.uv.y);
     return o;
