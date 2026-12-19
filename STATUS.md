@@ -8585,3 +8585,4 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7309 — Model okien i kontrola CargoFit. Dalej: Get-Content game/Assets/_Project/Gameplay/BalloonMeetWindows.cs (przygotowanie testów).
 B-7309 — 9 przypadków NUnit. Dalej: dotnet run --project artifacts/codex-g97-b7309-s25/proba (po przygotowaniu kopii).
+B-7309 — .NET 39/39, GIS 77/77, raport artifacts/codex-g97-b7309-s25/WYNIKI.md. D107 Unity UNVERIFIED. Lider po odbiorze: Select-String -Path <raport.xml> -Pattern Game.Tests.EditMode.B7309Tests
