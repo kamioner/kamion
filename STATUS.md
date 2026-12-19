@@ -5,6 +5,9 @@
 - Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9811Tests.cs` + `.meta` (NUnit EditMode, Unity nie uruchamiamy — D107).
 - Krok 3. Zapisano `B9811Tests.cs` + `.meta` (GUID `ab5f8b66-c727-4511-973c-9d8856935d19`, unikalny), klasa `Game.Tests.EditMode.B9811Tests`, 7 przypadków. Commit `825359f161`. Unity nie uruchamiano (D107).
 - Następny krok: próba offline — skopiować `CargoFit.cs` + `VolleyballSpareBalls.cs` + równoważne asercje do `artifacts/codex-g122-b9811-s25/proba/`, `dotnet build` + `dotnet run` (.NET SDK 10.0.404).
+- Krok 4. Proba offline (`artifacts/codex-g122-b9811-s25/proba/`, .NET SDK 10.0.404, LangVersion 9.0, TreatWarningsAsErrors): `build.log` BUILD_RC=0, 0 ostrzeżeń / 0 błędów; `offline.log` RUN_RC=0 — 7/7 przypadków PASS, 75 asercji. Kopie SHA-256 zgodne (`sha256.log`). Dodatkowo kompilacja samego `B9811Tests.cs` ze stubem NUnit: `nunit-check/nunit-build.log` RC=0, 0 ostrzeżeń.
+- Krok 5. GIS przez `wgpy.cmd` (poprawna forma `cmd //c ...`): `gis.log` — `77 passed in 162.80s`, GIS_EXIT=0.
+- Następny krok: raport `artifacts/codex-g122-b9811-s25/WYNIKI.md` + kopia artefaktów do `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g122-b9811-s25\`. Unity UNVERIFIED (D107).
 
 ## codex-g121-b9715-s25 · B-9715 Kursy na przełomie dnia
 
