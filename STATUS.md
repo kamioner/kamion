@@ -8573,3 +8573,5 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 
 B-7106 | Sprawdzono D102–107 i CargoFit. Brak BACKLOG-S90 i obu plików C# w bazie a259c233.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
+B-7106 | Model z walidacją i checked, różnice w gramach w kolejności odczytów.
+Następny krok: dotnet new nunit --no-restore -o artifacts/codex-g95-b7106-s25/proba
