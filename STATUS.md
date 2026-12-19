@@ -8767,3 +8767,5 @@ tile-podlaskie-094-159-r3-s25 WIP 130 GLB, pytest 75 OK 2 skipped. Dalej: Get-Co
 tile-podlaskie-094-159-r3-s25 WIP GIS 22 przecięcia, 130 GLB v2 SHA OK. 85 bridge_kerb do kontroli. Dalej: Get-Content Data/Regions/podlaskie-094-159/generated/road_consistency_qa.json
 tile-podlaskie-094-159-r3-s25 raport WYNIKI.md, player oczekuje. Dalej: Get-Content F:/kamion-archiwum/produkty-podlasie/podlaskie-094-159/revisions/<SHA>/manifest.json
 tile-podlaskie-094-159-r3-s25 Archiwum F:/kamion-archiwum/produkty-podlasie/podlaskie-094-159/revisions/4793ed1dfe0e834a4c931fd311d9106799c82c45/manifest.json, 322 pliki, 1506455153 B. Rozmiary i SHA-256 sprawdzone przez istniejący junction. Usunięto prywatne produkty i cache (1606248071 B). Dalej: Get-Content F:/kamion-archiwum/produkty-podlasie/podlaskie-094-159/revisions/4793ed1dfe0e834a4c931fd311d9106799c82c45/manifest.json
+B-9607 Model gotowy. Przed zmianą brak modelu i testów. Następnie sprawdzenie testów po dodaniu pliku.
+Dalej: git diff --check
