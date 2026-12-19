@@ -8573,3 +8573,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/DetourFeet.cs przed te
 
 B-7002 · 7 przypadków NUnit EditMode przygotowanych, kopie w proba.
 Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g94-b7002-s25/proba --no-restore
+
+B-7002 · .NET 7/7, 27 asercji, budżety 77/77. Unity UNVERIFIED do zbiorczego XML D107.
+Następny krok: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g94-b7002-s25/WYNIKI.md'
