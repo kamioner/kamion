@@ -116,7 +116,7 @@ namespace Game.Tests.EditMode
                         new[] { "A" }, Array.Empty<Crate>()),
                     Visit("p2", "Monki", 530, 480, 600, 10,
                         Array.Empty<string>(),
-                        new[] { Box("C", "Monki"), Box("D", "Monki") })
+                        new[] { Box("C", "Monki"), Box("D", "Monki"), Box("E", "Monki") })
                 });
             Assert.AreEqual(Outcome.Infeasible, later.Status);
             Assert.AreEqual(FailReason.Capacity, later.Plan.Reason);

@@ -9,6 +9,12 @@
 - Krok 3. Zapisano B8613Tests.cs (GUID 2c6c8cb6f49b4d60b4690a157f29a6b3), 8 przypadków NUnit. Unity nie uruchamiano.
 - Następny krok: skopiować model do `artifacts/codex-g110-b8613-s25/proba` i `dotnet build artifacts/codex-g110-b8613-s25/proba -c Release -warnaserror`.
 
+- Krok 4. Poprawiono próbę przepełnienia (odbiór 3 skrzyń). Offline 114/114 asercji, kompilacja testów 0/0, GIS 77/77 w 190,96 s. Unity nie uruchamiano.
+- Następny krok: zapisać `artifacts/codex-g110-b8613-s25/WYNIKI.md` i skopiować dowody do katalogu głównego artifacts.
+
+- Krok 5. Raport w artifacts/codex-g110-b8613-s25/WYNIKI.md. Unity UNVERIFIED do zbiorczego odbioru.
+- Następny krok dla lidera: `git merge --no-ff codex-g110-b8613-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
