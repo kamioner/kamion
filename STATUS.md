@@ -8929,3 +8929,6 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 
 ### codex-audyt-fix-gra-s25 — Księga v2 CRC32, migracja v1, kopia, limity, blokada ustawień i odrzucanie duplikatów. Testy w toku.
 Następny krok: `Get-Content game/Assets/_Project/Vehicle/Physics/CombinationModel.cs`
+
+### codex-audyt-fix-gra-s25 — Fizyka, ograniczenie pamięci, mokry asfalt i rozpinanie. 6 z 6 prób offline zielonych.
+Następny krok: `dotnet test tools/loop-runner/Tests -c Release`

@@ -63,6 +63,7 @@ namespace Game.Vehicle.Physics
             FifthWheel.ResetState();
             CouplingArmed = false;
             LandingLegs = default;
+            canReleaseAtSpeed = false;
             Trailer = trailer;
             FifthWheel.Contact.SetGeometry(Tractor.Def.bodyBoxes, trailer?.Def.bodyBoxes);
             TrailerForce = Vec3.Zero; TrailerTorque = Vec3.Zero;
@@ -96,10 +97,13 @@ namespace Game.Vehicle.Physics
 
         public double StaticKingpinLoad => Trailer != null && FifthWheel.Coupled ? Trailer.StaticNoseLoad(true) : 0;
 
-        /// <summary>Opens the jaw. Refused (returns false) when the landing gear is not down: there is no chassis-ground collision to catch the nose.</summary>
+        const double ReleaseSpeed = 0.2; // m/s, WORKING_VALUE
+        bool canReleaseAtSpeed;
+
+        /// <summary>Requires a stationary combination in the last fixed step. Opens the jaw. Refused (returns false) when the landing gear is not down: there is no chassis-ground collision to catch the nose.</summary>
         public bool Uncouple()
         {
-            if (Trailer == null || !FifthWheel.Coupled) return false;
+            if (!canReleaseAtSpeed || Trailer == null || !FifthWheel.Coupled) return false;
             if (!Trailer.LandingGearDown || Trailer.LandingGearFootY > Trailer.Def.landingGear.loweredFootY + 0.01) return false;
             FifthWheel.Release();
             Trailer.Brakes.ParkValveApplied = true;
@@ -117,6 +121,10 @@ namespace Game.Vehicle.Physics
 
         public void Step(double dt, in ChassisState tractorState, in ChassisState trailerState, in DriverInput input, IGroundQuery ground)
         {
+            var a = tractorState.LinearVelocity;
+            var b = trailerState.LinearVelocity;
+            canReleaseAtSpeed = a.Magnitude < ReleaseSpeed && b.Magnitude < ReleaseSpeed
+                && (a - b).Magnitude < ReleaseSpeed;
             Tractor.Gravity = Gravity;
             UpdateCouplingLinks();
             Tractor.Step(dt, tractorState, input, ground);
