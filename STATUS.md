@@ -8591,3 +8591,7 @@ Następnie na kopii SDK dotnet run --project artifacts/codex-g100-b7601-s25/Offl
 
 B-7601 — offline 33/33 asercje, GIS 77/77. Raport artifacts/codex-g100-b7601-s25/WYNIKI.md. Unity UNVERIFIED.
 Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (sprawdzić Game.Tests.EditMode.B7601Tests w XML).
+
+## codex-game-triage108-s25 · rezerwacja
+B-8401–8415 zarezerwowane po B-8315. S103 wynika z numeracji S97–101. CargoFit dostępny na main ef83f0765a.
+Dalej: git grep -i IceCream -- game/Assets docs/owner
