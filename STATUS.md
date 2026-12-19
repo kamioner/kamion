@@ -8726,3 +8726,5 @@ B-8506: model utrzymuje wspólne ustawienia i waliduje całą drogę.
 Dalej: `dotnet new console -o artifacts/codex-g109-b8506-s25/proba --no-restore`
 B-8506: przygotowano 6 przypadków NUnit EditMode.
 Dalej: `dotnet run --project artifacts/codex-g109-b8506-s25/proba`
+B-8506: offline 33/33, budżety 77/77. Unity UNVERIFIED do XML fali.
+Dalej: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g109-b8506-s25/WYNIKI.md`
