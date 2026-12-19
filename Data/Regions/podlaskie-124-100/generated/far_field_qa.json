@@ -84,7 +84,7 @@
   "schema": "truck-sim-pl/far-field-qa/1",
   "streaming_building_policy": {
     "check_source_and_compressed_footprint": true,
-    "excluded_buildings": 30,
+    "excluded_buildings": 43,
     "inputs_sha256": {
       "Data/Regions/bialystok-antoniuk/route_start.json": "c4ade3f72bbde99423df651521d07389801dcc34c04d643107e6fb19a5af5041",
       "Data/Regions/bialystok-bacieczki-dobrzyniewo/route_start.json": "1cab329d003fb301b8fdffcf98928a336907f71fb6bdd3cfcd0dea318fc420a6",
@@ -726,6 +726,7 @@
       "Data/Regions/podlaskie-122-099/route_start.json": "05bf95449415f3ebc6101c277b01fb5f42e8fc899571912cc1bec77e375082c1",
       "Data/Regions/podlaskie-123-099/route_start.json": "4aab4324ccf71032b41afadb231c899df03d3c97b1061127a58b2192a8660c12",
       "Data/Regions/podlaskie-123-100/route_start.json": "c1423eba034f4d7edf2bf09101b7a79baf44f594aaaad025bed716af4d9d0544",
+      "Data/Regions/podlaskie-124-100/route_start.json": "491d249a512b9ed1550cbd53c60a3cb4208bf8b1fc23757307620f289c004c62",
       "Data/Regions/s8-01/route_start.json": "a58fcc72d19b3c9564b41c852ebbb2d8c7c547dc8509c8841024265c04c47622",
       "Data/Regions/s8-02/route_start.json": "264f8c9626e35f5b456ba47aec2646458178b811f7ef145801c7a518da343f48",
       "Data/Regions/s8-03/route_start.json": "c1b2d2ac03919f9aabe415036e65a87256d82508b3987000d9f890ef0f65f171",
@@ -745,7 +746,7 @@
       "tools/worldgen/regions.py": "cd81efd23e8aaa1ca86c9d04c9e1b651280e8afc327b4959e99b287d10861d38"
     },
     "reserve_all_registered_tiles": true,
-    "retained_buildings": 106,
+    "retained_buildings": 93,
     "route_clearance_m": 400.0,
     "schema": "far-field-building-ownership/1",
     "source_buildings": 136,
@@ -753,7 +754,7 @@
   },
   "tiers": {
     "High": {
-      "bytes": 3646892,
+      "bytes": 3626540,
       "file": "Data/raw/derived/podlaskie-124-100/world/far_field.glb",
       "power_lod": {
         "pylons": 0,
@@ -781,12 +782,12 @@
         },
         "far_south": {
           "by_material": {
-            "far_field_buildings": 1274,
+            "far_field_buildings": 1082,
             "forest_edge_mixed_far_atlas": 15294
           },
           "submeshes": 2,
-          "triangles": 16568,
-          "vertices": 23546
+          "triangles": 16376,
+          "vertices": 23146
         },
         "far_west": {
           "by_material": {
@@ -798,7 +799,7 @@
           "vertices": 21480
         }
       },
-      "sha256": "a0ae08d700f749c15dc45f71c43ec58f8c809949a42253ae1bc73d352e356c3b",
+      "sha256": "3fcbfdc691dfd53500644e9183d9acda1ecbccf133d3d61957c17fbb08b6d717",
       "skyline": {
         "landmark_stack_proxies": [],
         "min_building_h_m": 24.0,
@@ -807,11 +808,11 @@
         "submeshes": 0,
         "triangles": 0
       },
-      "total_triangles": 56281,
-      "total_vertices": 80461
+      "total_triangles": 56089,
+      "total_vertices": 80061
     },
     "Low": {
-      "bytes": 344324,
+      "bytes": 336444,
       "file": "Data/raw/derived/podlaskie-124-100/world/far_field.low.glb",
       "power_lod": {
         "pylons": 0,
@@ -839,12 +840,12 @@
         },
         "far_south": {
           "by_material": {
-            "far_field_buildings": 307,
+            "far_field_buildings": 207,
             "forest_edge_mixed_far_atlas": 1544
           },
           "submeshes": 2,
-          "triangles": 1851,
-          "vertices": 2689
+          "triangles": 1751,
+          "vertices": 2487
         },
         "far_west": {
           "by_material": {
@@ -856,7 +857,7 @@
           "vertices": 2271
         }
       },
-      "sha256": "54ca04a91655175fe620b3ceff42b8cc325f3fdb69cf19c83efd392375105985",
+      "sha256": "7a284353727eba8cf55cc0cfb9fe94e67c901b23b059651be2d9383670d657cf",
       "skyline": {
         "landmark_stack_proxies": [],
         "min_building_h_m": 24.0,
@@ -865,8 +866,8 @@
         "submeshes": 0,
         "triangles": 0
       },
-      "total_triangles": 6685,
-      "total_vertices": 8961
+      "total_triangles": 6585,
+      "total_vertices": 8759
     }
   }
 }

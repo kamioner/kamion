@@ -8626,3 +8626,5 @@ tile-podlaskie-124-100-r3-s25 DK65 i punkty QA
 Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa/seams.py --tiles podlaskie-124-100,podlaskie-123-100
 tile-podlaskie-124-100-r3-s25 Pierwszy eksport 827 m, kolizja 818 m przy szlabanie 279996617
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-124-100-r3-s25
+tile-podlaskie-124-100-r3-s25 DK65 do skrzyzowania przed szlabanem
+Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py
