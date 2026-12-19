@@ -8572,3 +8572,4 @@ B-6902 · 20 przypadków NUnit. Dalej po przygotowaniu próby: dotnet run --proj
 B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g93-b6902-s25/WYNIKI.md. Unity UNVERIFIED. Po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B6902Tests'
 
 G95 · main a259c23303, rezerwacja B-7101–7115 dla S90. Dalej: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
+G95 · S90, 15 kart w artifacts/codex-game-triage95-s25/zadania. Dalej: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage95-s25/sciezki.txt' | Group-Object
