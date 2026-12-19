@@ -8655,3 +8655,6 @@ Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produ
 ## codex-g109-b8501-s25 · B-8501
 Model i metadane gotowe. Brak BACKLOG-S104 w gałęzi.
 Następnie `Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/RailExpoLine.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g109-b8501-s25/proba`
+
+B-8501 · Przygotowano 6 metod NUnit i kopie do próby offline.
+Następnie `dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g109-b8501-s25/proba`
