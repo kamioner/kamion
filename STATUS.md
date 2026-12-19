@@ -1,3 +1,9 @@
+## codex-g123-b9908-s25 · B-9908 Ławki do windy
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S118.md oraz CargoFit.cs. Wzorzec: FloorballPadSlots.cs + B9907Tests.cs. Brak FloorballBenchLift i B9908Tests.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/FloorballBenchLift.cs` i `.meta` (GUID `3f6cf7ac1eb34a50a5a410be5b751e35`, unikalny). Zachłanny podział kolejki palet na maksymalne kolejne partie według masy (g) i miejsc, pierwsza paleta cięższa niż pusta winda = Infeasible z FirstImpossiblePalletId, CargoFit.Check(Pallets, declared) przed walidacją, InvalidData vs Infeasible, domknięte limity, bez przepełnień (strzeżenie remaining), wejście niemodyfikowane.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9908Tests.cs` oraz `.meta` (NUnit EditMode, Unity nie uruchamiamy — D107).
+
 ## codex-g122-b9807-s25 · B-9807 Taśma na linie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S117.md oraz CargoFit.cs. Brak VolleyballLineTape i B9807Tests.
