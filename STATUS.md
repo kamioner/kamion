@@ -1,7 +1,8 @@
 ## codex-g114-b9014-s25 · B-9014 Kaucje za stojaki
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S109. Brak GlazingRackDeposit i B9014Tests. Model: wydania i zwroty po numerze stojaka; po każdym zdarzeniu pierwotna kaucja i saldo otwartych wydań. Zmiana taryfy przed zwrotem nie zmienia kwoty zwrotu. Bez CargoFit i bez innych kart.
-- Następny krok: zapisać `game/Assets/_Project/Gameplay/GlazingRackDeposit.cs` oraz `.meta`.
+- Krok 2. Zapisano GlazingRackDeposit.cs (GUID 2ea4707fcd0b485da541caa5f9060086). Wydanie zapisuje kaucję z taryfy zdarzenia; zwrot oddaje pierwotną kwotę i ignoruje późniejszą taryfę. Dziennik po każdym zdarzeniu: RefundGr i OpenBalanceGr; otwarte stojaki ordinal. Wadliwe dane InvalidInput, niemożliwa sekwencja NoSolution.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9014Tests.cs` oraz `.meta`.
 
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
