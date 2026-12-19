@@ -8824,3 +8824,8 @@ Dodano 11 przypadków NUnit i skopiowano trzy źródła do proba.
 Następnie `dotnet build artifacts/codex-g114-b9004-s25/proba -c Release -warnaserror` po utworzeniu projektu próby.
 .NET SDK 10.0.404 Release bez ostrzeżeń i błędów. NUnit offline 11/11, 45 asercji. GUID unikalne, kopie zgodne SHA-256. Dowody w artifacts/codex-g114-b9004-s25/WYNIKI.md.
 D107 Unity UNVERIFIED. Lider przy odbiorze fali po zajęciu slotu: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola XML Game.Tests.EditMode.B9004Tests.
+
+## codex-game-triage123-s25 · fala 123 · S118 unihokej
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, docs/09, D102–D107. S115 na gałęzi wyczerpany (B-9601–9615). S116/S117 na gałęziach triage121/122, B-9701–9815 zarezerwowane. Wolne numery od B-9901. Zarezerwowano B-9901–9915 w lead-s25/backlog-reserved.txt. Zapisano docs/owner/BACKLOG-S118.md (15 pozycji, modele Floorball*).
+- Następny krok: zapisać 15 kart w artifacts/codex-game-triage123-s25/zadania/ i sciezki.txt.
