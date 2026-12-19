@@ -8573,3 +8573,4 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 B-7512 · Sprawdzono D102–107 i CargoFit. Brak BACKLOG-S94 i obu plików C#. Dalej po dodaniu modelu: git diff --cached --check
 B-7512 · ClockDialBench.Evaluate, 4 wyniki operacji i bramka CargoFit. Dalej po dodaniu testów: git diff --cached --check
 B-7512 · 7 przypadków NUnit. Po przygotowaniu kopii: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g99-b7512-s25/proba -c Release
+B-7512 · .NET 102/102, GIS 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g99-b7512-s25/WYNIKI.md. Unity UNVERIFIED. Po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B7512Tests'
