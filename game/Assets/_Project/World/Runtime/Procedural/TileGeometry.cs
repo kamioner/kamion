@@ -281,12 +281,12 @@ namespace TileLab
                     gRightIn[i] = axis[i] + rights[i] * half;
                     gLeftOut[i] = RoadJobs.Sample(st, RoadJobs.Crown - 3).position;
                     gRightOut[i] = RoadJobs.Sample(st, RoadJobs.Crown + 3).position;
-                    // Road-aligned UVs so crushed gravel runs naturally along the road.
-                    float v = dist[i] * 0.65f;
+                    // Road-aligned UVs at ~4-5 m macro scale so crushed gravel stays sharp (not mip-blurred).
+                    float v = dist[i] * 0.20f;
                     gLeftUvIn[i] = new Vector2(0f, v);
-                    gLeftUvOut[i] = new Vector2(gravelW * 1.05f, v);
+                    gLeftUvOut[i] = new Vector2(gravelW * 0.26f, v);
                     gRightUvIn[i] = new Vector2(0f, v);
-                    gRightUvOut[i] = new Vector2(gravelW * 1.05f, v);
+                    gRightUvOut[i] = new Vector2(gravelW * 0.26f, v);
                 }
             }
 
@@ -374,20 +374,21 @@ namespace TileLab
         }
 
         // Build continuous road-aligned rural ditch cross-section from RoadJobs.Sample:
-        // gravel outer edge -> inner slope (1:1.5) -> flat ditch bottom (0.40 m) ->
-        // backslope (1:1.5) -> smooth grassy tie-in berm to the cut NMT boundary.
+        // gravel outer edge -> inner slope (1:1.9) -> flat ditch bottom (0.45 m) ->
+        // backslope (1:1.9) -> smooth grassy tie-in berm to the cut NMT boundary.
         public static void BuildRuralDitch(RuralChain chain, TerrainJobs.Grid grid,
             List<Vector2[]> otherRoads, Geometry ditch, List<RoadJobs.Footprint> footprints)
         {
-            const float ditchDepthFull = 0.60f;  // standards.DITCH_DEPTH
-            const float ditchSlope = 1.5f;       // standards.DITCH_SLOPE (1:1.5)
-            const float ditchBottom = 0.40f;     // standards.DITCH_BOTTOM_W
+            const float ditchDepthFull = 0.48f;  // matches measured DK65 base.ktl ditch (~0.48-0.50 m)
+            const float ditchSlope = 1.9f;       // WORKING_VALUE: gentle grassed rural slope
+            const float ditchBottom = 0.45f;     // standards.DITCH_BOTTOM_W ~0.40 m
             const float gravelGrade = -0.06f;    // standards.SHOULDER_CROSSFALL
-            const float tieMargin = 1.40f;       // WORKING_VALUE: outer berm width to clear lidar ditch
+            const float tieMargin = 1.25f;       // WORKING_VALUE: outer berm width to clear lidar ditch
 
             int n = chain.axis.Length;
             if (n < 2) return;
             float total = chain.distance[n - 1];
+            if (total < 45f) return;
             float uGravel = chain.halfWidth + chain.gravelWidth;
             float xTieFull = uGravel + ditchDepthFull * ditchSlope + ditchBottom + ditchDepthFull * ditchSlope + tieMargin;
 
@@ -445,7 +446,7 @@ namespace TileLab
                             float d = DistanceToSegment(probe2, nearRoads[r][0], nearRoads[r][1]);
                             if (d < minDist) minDist = d;
                         }
-                        if (minDist < 10f) t *= SmoothStep((minDist - 4.5f) / 5.5f);
+                        if (minDist < 13f) t *= SmoothStep((minDist - 7.5f) / 5.5f);
                     }
                     sideT[sIdx][i] = t;
                     sideDepth[sIdx][i] = ditchDepthFull * t;
@@ -494,11 +495,12 @@ namespace TileLab
                     p4[sIdx][i] = v4;
                     p5[sIdx][i] = v5;
                     p6[sIdx][i] = chain.axis[i] + chain.right[i] * (sign * xBack);
-                    p6[sIdx][i].y = yTarget;
                     p7[sIdx][i] = chain.axis[i] + chain.right[i] * (sign * xTie);
                     // Match exact NMT elevation at the cut rim so JoinRims flanges stay invisible (~0 cm height step).
                     float exactNmt = SampleBilinear(grid, p7[sIdx][i].x, p7[sIdx][i].z);
                     p7[sIdx][i].y = Mathf.Lerp(v3.y, exactNmt, t);
+                    // Blend backslope top slightly with outer rim to prevent a 1-pixel shadow crease on cross slopes.
+                    p6[sIdx][i].y = Mathf.Max(v5.y + 0.12f * (d / ditchDepthFull), Mathf.Lerp(yTarget, p7[sIdx][i].y, 0.35f));
                 }
             }
 
@@ -519,16 +521,16 @@ namespace TileLab
             }
 
             // Left side (outer -> inner) and right side (inner -> outer) keep +Y winding.
-            // Subtle bottom AO: 192 at ditch bottom, 246 at gravel lip, 250 at backslope top, 255 at outer tie-in.
-            ditch.AddStrip(p4[0], p3[0], activeL, 192, 246, hasColors: true);
-            ditch.AddStrip(p5[0], p4[0], activeL, 192, 192, hasColors: true);
-            ditch.AddStrip(p6[0], p5[0], activeL, 250, 192, hasColors: true);
-            ditch.AddStrip(p7[0], p6[0], activeL, 255, 250, hasColors: true);
+            // Subtle bottom AO: 232 at ditch bottom, 250 at gravel lip, 252 at backslope top, 255 at outer tie-in.
+            ditch.AddStrip(p4[0], p3[0], activeL, 232, 250, hasColors: true);
+            ditch.AddStrip(p5[0], p4[0], activeL, 232, 232, hasColors: true);
+            ditch.AddStrip(p6[0], p5[0], activeL, 252, 232, hasColors: true);
+            ditch.AddStrip(p7[0], p6[0], activeL, 255, 252, hasColors: true);
 
-            ditch.AddStrip(p3[1], p4[1], activeR, 246, 192, hasColors: true);
-            ditch.AddStrip(p4[1], p5[1], activeR, 192, 192, hasColors: true);
-            ditch.AddStrip(p5[1], p6[1], activeR, 192, 250, hasColors: true);
-            ditch.AddStrip(p6[1], p7[1], activeR, 250, 255, hasColors: true);
+            ditch.AddStrip(p3[1], p4[1], activeR, 250, 232, hasColors: true);
+            ditch.AddStrip(p4[1], p5[1], activeR, 232, 232, hasColors: true);
+            ditch.AddStrip(p5[1], p6[1], activeR, 232, 252, hasColors: true);
+            ditch.AddStrip(p6[1], p7[1], activeR, 252, 255, hasColors: true);
         }
 
         // Subtract rural road+ditch footprints from one TerrainJobs patch MeshData and
