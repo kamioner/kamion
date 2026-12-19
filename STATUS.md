@@ -12,6 +12,9 @@
 - Krok 4. Kompilacja .NET 10.0.404 C# 9 Release 0/0, offline NUnit 6/6 i 105 asercji, GIS 77/77 w 117,11 s. GUID-y unikalne. Unity nie uruchamiano.
 - Następny krok: zapisać `artifacts/codex-g114-b9013-s25/WYNIKI.md` i skopiować dowody do centralnych artefaktów.
 
+- Krok 5. WYNIKI.md i dowody skopiowano do centralnych artefaktów; SHA-256 kopii zgodne. Unity UNVERIFIED.
+- Następny krok dla lidera: `git merge --no-ff codex-g114-b9013-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
