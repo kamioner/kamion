@@ -8913,3 +8913,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 
 B-9512 po aktualizacji do f14785d2ca. Dodano PotteryRunBackhaul i meta, osobny bilans dostaw i stojaków.
 Dalej: git add game/Assets/_Project/Tests/EditMode/B9512Tests.cs*
+B-9512 dodano 7 przypadków Game.Tests.EditMode.B9512Tests i meta.
+Dalej w artifacts/codex-g119-b9512-s25/proba: dotnet run -c Release
