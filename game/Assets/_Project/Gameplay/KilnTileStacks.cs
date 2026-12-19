@@ -59,42 +59,39 @@ namespace Game.Gameplay
             for (int s = 0; s < stacks.Count; s++)
             {
                 var stack = stacks[s] ?? throw new ArgumentException("Missing stack.", nameof(stacks));
-                // The earliest delivery below must pass every later-stop tile above it.
-                // Walking upwards replaces deeper blockers with the first exposed one.
-                int earliest = int.MaxValue;
+                // A tile is blocked iff a later delivery lies above it.
+                int latestAbove = -1;
+                int earliestBlocked = int.MaxValue;
                 string target = null;
-                string blocker = null;
-                for (int n = stack.Count; n > 0; n--)
+                for (int i = 0; i < stack.Count; i++)
                 {
-                    Tile tile = stack[n - 1];
+                    Tile tile = stack[i];
                     if (string.IsNullOrWhiteSpace(tile.Id) || !ids.Add(tile.Id) ||
                         tile.StopId == null || !order.TryGetValue(tile.StopId, out int stop))
-                        throw new ArgumentException("Invalid tile ID, duplicate or unknown stop.", nameof(stacks));
+                        throw new ArgumentException("Expected unique tile IDs and known stops.", nameof(stacks));
 
-                    if (stop > earliest)
-                        blocker = tile.Id;
-                    else if (stop < earliest)
+                    if (stop < latestAbove && (stop < earliestBlocked ||
+                        (stop == earliestBlocked && string.CompareOrdinal(tile.Id, target) < 0)))
                     {
-                        // Keep any deeper conflict before considering an earlier target.
-                        Consider();
-                        earliest = stop;
+                        earliestBlocked = stop;
                         target = tile.Id;
-                        blocker = null;
                     }
-                    else if (string.CompareOrdinal(tile.Id, target) < 0 && blocker == null)
-                        target = tile.Id;
+                    latestAbove = Math.Max(latestAbove, stop);
                 }
-                Consider();
 
-                void Consider()
+                if (target == null || earliestBlocked > firstStop) continue;
+                // Skip accessible tiles, including peers for the same stop.
+                for (int i = 0; i < stack.Count; i++)
                 {
-                    if (blocker == null) return;
-                    if (earliest < firstStop || (earliest == firstStop &&
-                        string.CompareOrdinal(blocker, first.Value.BlockerId) < 0))
+                    Tile tile = stack[i];
+                    if (order[tile.StopId] <= earliestBlocked) continue;
+                    if (earliestBlocked < firstStop ||
+                        string.CompareOrdinal(tile.Id, first.Value.BlockerId) < 0)
                     {
-                        firstStop = earliest;
-                        first = new Blockage(checked(s + 1), blocker, target);
+                        firstStop = earliestBlocked;
+                        first = new Blockage(checked(s + 1), tile.Id, target);
                     }
+                    break;
                 }
             }
             return (status, !first.HasValue, first);
