@@ -8658,3 +8658,5 @@ Dodano 6 przypadków NUnit Game.Tests.B8508Tests. Następnie `dotnet run --proje
 B-8508 offline 62/62 asercje, GIS 77/77, GUID unikalne. Unity UNVERIFIED do zbiorczego XML D107. Następnie dla lidera `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g109-b8508-s25\WYNIKI.md`.
 B-8811 | ReliefMapReturn, 4 przejścia i pierwszy błąd od indeksu 0.
 Dalej przygotowanie próby: Copy-Item game/Assets/_Project/Gameplay/ReliefMapReturn.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g112-b8811-s25/proba
+B-8811 | Game.Tests.B8811Tests, 6 przypadków, 40/40 asercji offline.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
