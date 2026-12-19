@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7602: model jednego zamówienia, 6 przyczyn odmowy, bramka CargoFit. Baza 1462f5a878.
 Następnie: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g100-b7602-s25/offline --no-restore
+
+B-7602: przygotowano 8 przypadków NUnit EditMode.
+Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g100-b7602-s25/offline
