@@ -8588,3 +8588,6 @@ Następnie: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifac
 
 B-7602: przygotowano 8 przypadków NUnit EditMode.
 Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g100-b7602-s25/offline
+
+B-7602: offline 23/23, GIS 77/77. Unity UNVERIFIED. Raport w artifacts/codex-g100-b7602-s25.
+Następnie (lider, odbiór fali): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
