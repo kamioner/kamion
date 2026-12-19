@@ -8807,3 +8807,6 @@ Następnie lider: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 - Krok 2. Próba offline .NET 10.0.404: 8/8 PASS, 81/81 asercji, exit 0 (`artifacts/codex-g111-b8708-s25/proba/proba.log`), kopie SHA-identyczne z `game/`. GIS 77/77 w 90,20 s (`gis.log`). GUID-y unikalne. Unity nie uruchamiano (D107).
 - Następny krok: `git add artifacts/codex-g111-b8708-s25 STATUS.md && git commit`, potem WYNIKI.md i raport dla lidera.
+
+- Krok 3. WYNIKI.md zapisane, dowody skopiowane do repo głównego `artifacts/codex-g111-b8708-s25/`. Commit `3ad480c23a`, `git status` czysty. Unity UNVERIFIED (D107).
+- Następny krok dla lidera: `git merge --no-ff codex-g111-b8708-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (XML z `B8708Tests`, 8 przypadków, oczekiwane 8/8).
