@@ -8573,3 +8573,6 @@ Dalej przygotować testy i sprawdzić zmiany przez `git diff --check`.
 
 B-6906 · 6 przypadków NUnit EditMode przygotowanych do odbioru D107.
 Dalej próba offline `dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g93-b6906-s25/proba`.
+
+B-6906 · Offline 6/6, 34 asercje PASS, budżety 77 PASS. Raport artifacts/codex-g93-b6906-s25/WYNIKI.md.
+Unity UNVERIFIED. Lider zbiorczo `pwsh scripts/test.ps1 -Platform EditMode` i kontrola XML Game.Tests.EditMode.B6906Tests.
