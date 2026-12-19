@@ -8824,3 +8824,7 @@ Dodano 11 przypadków NUnit i skopiowano trzy źródła do proba.
 Następnie `dotnet build artifacts/codex-g114-b9004-s25/proba -c Release -warnaserror` po utworzeniu projektu próby.
 .NET SDK 10.0.404 Release bez ostrzeżeń i błędów. NUnit offline 11/11, 45 asercji. GUID unikalne, kopie zgodne SHA-256. Dowody w artifacts/codex-g114-b9004-s25/WYNIKI.md.
 D107 Unity UNVERIFIED. Lider przy odbiorze fali po zajęciu slotu: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola XML Game.Tests.EditMode.B9004Tests.
+
+## Fala 125 · codex-game-triage125-s25 · S120
+Zarezerwowano B-10101–10115 w `artifacts/lead-s25/backlog-reserved.txt` (S119/B-100xx zostawiono wolne dla triage124; S121–S122 należą do triage126). Dodano `docs/owner/BACKLOG-S120.md` (Turniej piłki ręcznej na Podlasiu, modele `Handball*`, D102 + D107).
+Następnie: wygenerować 15 kart `artifacts/codex-game-triage125-s25/zadania/codex-g125-b101NN-s25.md` i `sciezki.txt` oraz zweryfikować brak kolizji.
