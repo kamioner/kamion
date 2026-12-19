@@ -8621,3 +8621,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-159 -CacheRoot F:/k
 
 tile-podlaskie-094-159-r3-s25 — Staging prep6 na fizycznej sciezce E, 12 plikow
 Dalej: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-094-159 --offline-index
+
+tile-podlaskie-094-159-r3-s25 — Offline 301 wezlow 345 krawedzi 402 budynki
+Dalej: Get-Content Data/Regions/podlaskie-094-159/region.yaml
