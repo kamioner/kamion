@@ -8624,3 +8624,6 @@ Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/wo
 
 tile-podlaskie-095-162-r3-s25 Offline 204 wezly 259 krawedzi 67 budynkow
 Dalej: Get-Content Data/Regions/podlaskie-095-162/roads.graph.json
+
+tile-podlaskie-095-162-r3-s25 S61 A5 check-route OK 11 wezlow, kamery i skrzyzowania
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-095-162-r3-s25
