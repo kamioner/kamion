@@ -8687,3 +8687,6 @@ Następny krok — New-Item game/Assets/_Project/Tests/EditMode/B9402Tests.cs -I
 
 B-9402 | Przygotowano 8 przypadków NUnit EditMode. Unity UNVERIFIED wg D107.
 Następny krok — Copy-Item game/Assets/_Project/Gameplay/LetterpressCasePick.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B9402Tests.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g118-b9402-s25\proba
+
+B-9402 | Offline 3095/3095, budżety 77/77, GUID unikalne. Raport artifacts/codex-g118-b9402-s25/WYNIKI.md.
+Następny krok dla lidera przy zbiorczym odbiorze D107 — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
