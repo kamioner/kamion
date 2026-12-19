@@ -8654,3 +8654,6 @@ Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produ
 
 B-8805 | Model Pack, 2 limity, zakresy [start,end), pusta lista daje 0 kaset. BACKLOG-S107 brak na gałęzi.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/ReliefMapRack.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g112-b8805-s25/proba
+
+B-8805 | 7 przypadków NUnit EditMode, w tym 11 g przy limicie 10 g (WORKING_VALUE).
+Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g112-b8805-s25/proba
