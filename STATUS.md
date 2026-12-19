@@ -8714,3 +8714,6 @@ Dalej: Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlas
 
 B-8504 po git merge main (419c2ea606). Brak modelu i testów na starcie. D107 offline.
 Dalej: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
+
+B-8504 model gotowy, sumowanie w long, kolejki ID ordinal.
+Dalej: Get-Content game/Assets/_Project/Gameplay/RailExpoPairs.cs
