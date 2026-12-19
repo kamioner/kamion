@@ -2,7 +2,8 @@
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, ADR 0546, D104, raporty swiat-runtime i jakosc3/q4-01. Luka: na Polnej słupy i pylon bez przewodów. knyszyn-w: 260 `power_pole`, 9 `pylon`, 23 linie BDOT OT_SULN_L, 5 OSM 110 kV. Kamery dk65_polna / dk65_fields_nw / goniadzka_above. Format KTL bez zmiany (sidecar laboratorium).
 - Krok 2. Planer `tools/tilelab/wires/plan.py`: 262 przęsła (7 WN, 255 SN), 0 zerwanych końców, min. prześwit nad koroną 9,653 m przy skrajni WORKING_VALUE 5,00 m. Sidecar `wires.bin` 1 255 752 B poza budżetem kafla. Kafel bez zmian: 1 940 119 B, SHA256 `ba695506e2936302048a7ff149915997f3f1e8cd751c2fb4124fb859d0e8d27a`. ADR 0962.
-- Następny krok: laboratorium przed `pwsh tools/tilelab/wires/lab.ps1 -Mode before`
+- Krok 3 (commit b0def60fb3). Laboratorium przed: `pwsh tools/tilelab/wires/lab.ps1 -Mode before` exit 0. GIS 77 passed in 72.86s. High 1920×1080, GTX 1070, load_ms=414.822. Na `before-*-polna` słupy i pylon bez przewodów; fields i above też bez linii. PNG w `artifacts/codex-ktl-q4-07-s25/`.
+- Następny krok: laboratorium po `pwsh tools/tilelab/wires/lab.ps1 -SkipBuild -Mode after`
 
 ## codex-g123-b9905-s25 · B-9905 Kaski na rozgrzewkę
 
