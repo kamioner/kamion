@@ -8623,3 +8623,6 @@ Następnie: Get-Content Data/Regions/podlaskie-062-099/roads.graph.json
 
 ### tile-podlaskie-062-099-r3-s25 — Trasa od łącznicy, 5 kamer i punktów QA, audyt OSM
 Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-062-099-r3-s25
+
+### tile-podlaskie-062-099-r3-s25 — check-route 0, 22 węzły, orto obejrzane
+Następnie: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-062-099-r3-s25
