@@ -8614,3 +8614,6 @@ Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 ### tile-podlaskie-090-150-r3-s25 — Staging prywatny 12 SHA zgodnych, ADR 0960
 Dalej `wgpy.cmd tools/worldgen/ingest.py --region podlaskie-090-150`
+
+### tile-podlaskie-090-150-r3-s25 — Indeks offline, 609 węzłów i 2623 budynki
+Dalej `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-090-150 --check-route`
