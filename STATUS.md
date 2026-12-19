@@ -8600,3 +8600,6 @@ Następny krok: Get-Content docs/owner/BACKLOG-S100.md
 
 G105 · 15 kart i task.md zweryfikowanych, 60 różnych ścieżek, zero trafień w 1730 plikach planów i zleceń.
 Następny krok: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt' -Tail 15
+
+G105 · Potwierdzono 15 nazw w kolejce. Raport WYNIKI.md przekazany liderowi.
+Następny krok: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage105-s25/sciezki.txt' | Measure-Object
