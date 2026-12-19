@@ -8612,3 +8612,6 @@ Następnie: dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-
 
 B-8305 — 8 przypadków NUnit EditMode, log kompilacji modelu w build.log.
 Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g107-b8305-s25/proba -c Release
+
+B-8305 — Release 51/51 asercji offline, GIS 77/77. Raport artifacts/codex-g107-b8305-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML, 8 przypadków Game.Tests.EditMode.B8305Tests).
