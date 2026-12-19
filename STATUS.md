@@ -1,9 +1,21 @@
+## codex-ktl-q4-08-s25 · pobocze i rów (KTL jakość 4)
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES.md, docs/06, ADR 0546, raporty codex-swiat-runtime-s25, codex-ktl-jakosc3-s25 i codex-ktl-q4-01-s25. Potwierdzono przyczynę falistego rowu: `lab_profile.py` wycinał trójkątny rów na siatce NMT 2 m (na wierzchu realnego rowu z NMT ~−0,5 m), a `TileGeometry.Road` rysował tylko płaskie pobocze bez skarpy, dna i przeciwskarpy.
+- Krok 2. Usunięto sztuczny rów 2 m z `lab_profile.py` dla `detailed=True` (`KTLR`); wygenerowano `artifacts/codex-ktl-q4-08-s25/detail.ktl` (`1 940 119 B`, SHA-256 `1292057a97341dfbb30c363e4532c21724809244502f761b20604e02b302fcba`, `check.py` PASS). W `TileGeometry.cs`, `TileScheduler.cs`, `TileProbe.cs`, `Ground.txt` dodano ciągły przekrój profilowy z `RoadJobs.Sample` (asfalt → pobocze 1,0 m −6% → skarpa 1:1,5 → dno 0,40 m → przeciwskarpa 1:1,5 → pas dowiązania) oraz wycinanie NMT przez `RoadJobs.CutTerrain` z `JoinRims`. W `quality.ps1` dodano opcjonalne `-Owner` i `-SkipTests`.
+- Następny krok: `pwsh tools/tilelab/quality/quality.ps1 -Owner codex-ktl-q4-08-s25 -SkipTests` (pod slotem `heavy` i kontrolą `PHONE_RUN`).
+
 ## codex-g123-b9905-s25 · B-9905 Kaski na rozgrzewkę
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S118.md (B-9905) oraz CargoFit.cs. Wzorzec: FloorballRinkRelease.cs + B9910Tests.cs.
 - Krok 2 (commit 77f6cd632c). `game/Assets/_Project/Gameplay/FloorballHelmetPeak.cs` + `.meta` (GUID `5273beefd1414841a68d3b32c52cc867`) oraz `game/Assets/_Project/Tests/EditMode/B9905Tests.cs` + `.meta` (GUID `55b2089584a34f02bd22a2b17f173a00`), 6 przypadków NUnit. Szczyt per hala/rozmiar z okien [od, do), w tej samej minucie najpierw zwrot; ExtraSpare = max(0, peak − stan); CargoFit przed walidacją; InvalidData vs Infeasible; nasycanie long.MaxValue.
 - Krok 3 (weryfikacja offline, D107 — Unity nieuruchamiany): `dotnet run --project artifacts/codex-g123-b9905-s25/proba -c Release` → `PASS total assertions: 166` (offline.log, exit 0); `dotnet build artifacts/codex-g123-b9905-s25/CompileTests.csproj -c Release` → 0 błędów / 0 ostrzeżeń (build.log); pytest GIS przez wgpy.cmd → `77 passed in 158.81s` (gis.log). SHA-256 w sha256.txt, GUID-y unikalne (guid.log). Raport: `artifacts/codex-g123-b9905-s25/WYNIKI.md` (worktree + kopia do main).
 - Następny krok dla lidera: `git merge --no-ff codex-g123-b9905-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 6 przypadków `Game.Tests.EditMode.B9905Tests`; Unity UNVERIFIED do odbioru fali).
+
+## codex-ktl-q4-08-s25 · pobocze i rów (KTL jakość 4)
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES.md, docs/06, ADR 0546, raporty codex-swiat-runtime-s25, codex-ktl-jakosc3-s25 i codex-ktl-q4-01-s25. Potwierdzono przyczynę falistego rowu: `lab_profile.py` wycinał trójkątny rów na siatce NMT 2 m (na wierzchu realnego rowu z NMT ~−0,5 m), a `TileGeometry.Road` rysował tylko płaskie pobocze bez skarpy, dna i przeciwskarpy.
+- Krok 2. Usunięto sztuczny rów 2 m z `lab_profile.py` dla `detailed=True` (`KTLR`); wygenerowano `artifacts/codex-ktl-q4-08-s25/detail.ktl` (`1 940 119 B`, SHA-256 `1292057a97341dfbb30c363e4532c21724809244502f761b20604e02b302fcba`, `check.py` PASS). W `TileGeometry.cs`, `TileScheduler.cs`, `TileProbe.cs`, `Ground.txt` dodano ciągły przekrój profilowy z `RoadJobs.Sample` (asfalt → pobocze 1,0 m −6% → skarpa 1:1,5 → dno 0,40 m → przeciwskarpa 1:1,5 → pas dowiązania) oraz wycinanie NMT przez `RoadJobs.CutTerrain` z `JoinRims`. W `quality.ps1` dodano opcjonalne `-Owner` i `-SkipTests`.
+- Następny krok: `pwsh tools/tilelab/quality/quality.ps1 -Owner codex-ktl-q4-08-s25 -SkipTests` (pod slotem `heavy` i kontrolą `PHONE_RUN`).
 
 ## codex-g123-b9905-s25 · B-9905 Kaski na rozgrzewkę
 

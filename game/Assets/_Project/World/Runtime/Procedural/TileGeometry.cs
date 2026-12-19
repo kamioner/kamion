@@ -46,7 +46,20 @@ namespace TileLab
     sealed class Geometry
     {
         public readonly List<Vector3> points = new();
+        public readonly List<Vector3> normals = new();
+        public readonly List<Vector2> uvs = new();
+        public readonly List<Color32> colors = new();
         public readonly List<int> indices = new();
+
+        public sealed class RuralChain
+        {
+            public Vector3[] axis;
+            public Vector3[] right;
+            public float[] distance;
+            public float halfWidth;
+            public float gravelWidth;
+            public int flags;
+        }
 
         public void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d)
         {
@@ -54,6 +67,54 @@ namespace TileLab
             points.Add(a); points.Add(b); points.Add(c); points.Add(d);
             indices.Add(k); indices.Add(k+1); indices.Add(k+2);
             indices.Add(k); indices.Add(k+2); indices.Add(k+3);
+        }
+
+        // Smooth longitudinal ribbon strip with crisp cross-sectional edges.
+        // Winding matches Quad(a_left, b_left, b_right, a_right) -> +Y normal.
+        public void AddStrip(Vector3[] left, Vector3[] right, bool[] active,
+            byte leftAo, byte rightAo, Vector2[] leftUv = null, Vector2[] rightUv = null,
+            bool hasColors = false)
+        {
+            int n = left.Length;
+            int[] li = new int[n];
+            int[] ri = new int[n];
+            for (int i = 0; i < n; i++) li[i] = ri[i] = -1;
+            int start = points.Count;
+            for (int i = 0; i < n - 1; i++)
+            {
+                if (!active[i]) continue;
+                if (li[i] < 0)
+                {
+                    li[i] = points.Count;
+                    points.Add(left[i]);
+                    if (leftUv != null) uvs.Add(leftUv[i]);
+                    if (hasColors) colors.Add(new Color32(0, 0, 100, leftAo));
+                }
+                if (ri[i] < 0)
+                {
+                    ri[i] = points.Count;
+                    points.Add(right[i]);
+                    if (rightUv != null) uvs.Add(rightUv[i]);
+                    if (hasColors) colors.Add(new Color32(0, 0, 100, rightAo));
+                }
+                li[i + 1] = points.Count;
+                points.Add(left[i + 1]);
+                if (leftUv != null) uvs.Add(leftUv[i + 1]);
+                if (hasColors) colors.Add(new Color32(0, 0, 100, leftAo));
+
+                ri[i + 1] = points.Count;
+                points.Add(right[i + 1]);
+                if (rightUv != null) uvs.Add(rightUv[i + 1]);
+                if (hasColors) colors.Add(new Color32(0, 0, 100, rightAo));
+
+                indices.Add(li[i]); indices.Add(li[i + 1]); indices.Add(ri[i + 1]);
+                indices.Add(li[i]); indices.Add(ri[i + 1]); indices.Add(ri[i]);
+            }
+            if (points.Count > start && normals.Count == start)
+            {
+                // Keep normals synchronized only if this geometry tracks explicit normals.
+                for (int i = start; i < points.Count; i++) normals.Add(Vector3.up);
+            }
         }
 
         public void House(BinaryReader input, Geometry roofs)
@@ -134,54 +195,423 @@ namespace TileLab
             }
         }
 
-        public void Road(BinaryReader input, Geometry gravel = null, Geometry paint = null, int profile = 0)
+        public void Road(BinaryReader input, Geometry gravel = null, Geometry paint = null, int profile = 0,
+            List<RuralChain> ruralChains = null, List<Vector2[]> roadSegments = null)
         {
             float distance = (profile & 3)==1 ? input.ReadUInt16()*.01f : 0f;
             input.ReadUInt32(); // node pair
             float half = input.ReadUInt16()*0.005f;
             int count = input.ReadUInt16();
-            var a = Point(input) + Vector3.up*0.08f;
-            Vector3 last = default;
-            for (int i=1; i<count; i++)
+            var raw = new Vector3[count];
+            for (int i = 0; i < count; i++) raw[i] = Point(input) + Vector3.up * 0.08f;
+            if (count < 2) return;
+
+            var axis = new List<Vector3>(count);
+            axis.Add(raw[0]);
+            for (int i = 1; i < count; i++)
             {
-                var b = Point(input) + Vector3.up*0.08f;
-                var side = Vector3.Cross(Vector3.up,b-a).normalized*half;
-                if (side.sqrMagnitude == 0) continue;
-                if (last == default) last = side;
-                Quad(a-last,b-side,b+side,a+last);
-                float length = Vector3.Distance(a,b);
-                if (gravel != null)
+                var d = raw[i] - axis[axis.Count - 1];
+                if (d.x * d.x + d.z * d.z > 1e-6f) axis.Add(raw[i]);
+            }
+            int n = axis.Count;
+            if (n < 2) return;
+
+            if (roadSegments != null && (profile & 3) != 1)
+            {
+                for (int i = 0; i < n - 1; i++)
+                    roadSegments.Add(new[] { new Vector2(axis[i].x, axis[i].z), new Vector2(axis[i + 1].x, axis[i + 1].z) });
+            }
+
+            var segN = new Vector3[n - 1];
+            var dist = new float[n];
+            dist[0] = distance;
+            for (int i = 0; i < n - 1; i++)
+            {
+                var d = axis[i + 1] - axis[i];
+                segN[i] = Vector3.Cross(Vector3.up, new Vector3(d.x, 0, d.z)).normalized;
+                dist[i + 1] = dist[i] + Vector3.Distance(axis[i], axis[i + 1]);
+            }
+
+            // Unit miter right vectors; keep endpoints perpendicular to match junction cuts.
+            var rights = new Vector3[n];
+            rights[0] = segN[0];
+            rights[n - 1] = segN[n - 2];
+            for (int i = 1; i < n - 1; i++)
+            {
+                var bis = segN[i - 1] + segN[i];
+                if (bis.sqrMagnitude < 1e-6f) rights[i] = segN[i];
+                else
                 {
-                    // WORKING_VALUE, KTLQ two-lane rural section. Keep junctions clear.
-                    float margin = Mathf.Min(distance, (count-1-i)*length);
-                    if (profile != 0 || margin >= 9)
+                    bis.Normalize();
+                    float denom = Mathf.Max(0.75f, Vector3.Dot(bis, segN[i]));
+                    rights[i] = bis / denom;
+                }
+            }
+
+            int kind = profile & 3;
+            float gravelW = kind == 2 ? 0.55f : 1.00f; // WORKING_VALUE (xsec_rules.yaml g-single-ground: 1.00 m)
+            float gravelGrade = kind == 2 ? -0.05f : -0.06f; // standards.SHOULDER_CROSSFALL = 0.06
+
+            if (kind == 1 && ruralChains != null)
+            {
+                ruralChains.Add(new RuralChain {
+                    axis = axis.ToArray(), right = rights, distance = dist,
+                    halfWidth = half, gravelWidth = gravelW, flags = profile
+                });
+            }
+
+            bool emitGravel = gravel != null && (profile != 0 || n >= 2);
+            var gLeftIn = emitGravel ? new Vector3[n] : null;
+            var gLeftOut = emitGravel ? new Vector3[n] : null;
+            var gLeftUvIn = emitGravel ? new Vector2[n] : null;
+            var gLeftUvOut = emitGravel ? new Vector2[n] : null;
+            var gRightIn = emitGravel ? new Vector3[n] : null;
+            var gRightOut = emitGravel ? new Vector3[n] : null;
+            var gRightUvIn = emitGravel ? new Vector2[n] : null;
+            var gRightUvOut = emitGravel ? new Vector2[n] : null;
+            var gActive = emitGravel ? new bool[n - 1] : null;
+
+            for (int i = 0; i < n; i++)
+            {
+                if (emitGravel)
+                {
+                    var r2 = new Vector2(rights[i].x, rights[i].z);
+                    var section = new RoadJobs.Side {
+                        halfWidth = half, laneWidth = half, gravel = gravelW, gravelGrade = gravelGrade
+                    };
+                    var st = new RoadJobs.Station {
+                        axis = axis[i], right = r2, left = section, rightSide = section
+                    };
+                    gLeftIn[i] = axis[i] - rights[i] * half;
+                    gRightIn[i] = axis[i] + rights[i] * half;
+                    gLeftOut[i] = RoadJobs.Sample(st, RoadJobs.Crown - 3).position;
+                    gRightOut[i] = RoadJobs.Sample(st, RoadJobs.Crown + 3).position;
+                    // Road-aligned UVs so crushed gravel runs naturally along the road.
+                    float v = dist[i] * 0.40f;
+                    gLeftUvIn[i] = new Vector2(0f, v);
+                    gLeftUvOut[i] = new Vector2(gravelW * 0.65f, v);
+                    gRightUvIn[i] = new Vector2(0f, v);
+                    gRightUvOut[i] = new Vector2(gravelW * 0.65f, v);
+                }
+            }
+
+            for (int i = 0; i < n - 1; i++)
+            {
+                Vector3 a = axis[i], b = axis[i + 1];
+                Vector3 last = rights[i] * half, side = rights[i + 1] * half;
+                Quad(a - last, b - side, b + side, a + last);
+                float segLen = dist[i + 1] - dist[i];
+                float margin = Mathf.Min(dist[i], dist[n - 1] - dist[i + 1]);
+                bool shoulderHere = gravel != null && (profile != 0 || margin >= 9f);
+                if (shoulderHere)
+                {
+                    gActive[i] = true;
+                    if (paint != null && (profile & 16) == 0)
                     {
-                        var section = new RoadJobs.Side { halfWidth=half, laneWidth=half, gravel=(profile & 3)==2 ? .55f : 1f, gravelGrade=-0.05f };
-                        var from = new RoadJobs.Station { axis=a, right=new Vector2(last.x,last.z)/half, left=section, rightSide=section };
-                        var to = new RoadJobs.Station { axis=b, right=new Vector2(side.x,side.z)/half, left=section, rightSide=section };
-                        for (int sign=-1; sign<=1; sign+=2)
+                        Stripe(paint, a, b, last, side, -(half - 0.2f), half);
+                        Stripe(paint, a, b, last, side, half - 0.2f, half);
+                    }
+                    // WORKING_VALUE: 4 m paint / 8 m gap. KTLR carries phase over trimmed junctions.
+                    if (paint != null)
+                        for (float dash = Mathf.Floor(dist[i] / 12f) * 12f; dash < dist[i] + segLen; dash += 12f)
                         {
-                            var p = RoadJobs.Sample(from,RoadJobs.Crown+sign*3).position;
-                            var q = RoadJobs.Sample(to,RoadJobs.Crown+sign*3).position;
-                            if (sign<0) gravel.Quad(p,q,b-side,a-last);
-                            else gravel.Quad(a+last,b+side,q,p);
-                            if (paint != null && (profile & 16)==0) Stripe(paint,a,b,last,side,sign*(half-.2f),half);
+                            float t0 = Mathf.Max(0, (dash - dist[i]) / segLen);
+                            float t1 = Mathf.Min(1, (dash + 4 - dist[i]) / segLen);
+                            if (t0 < t1) Stripe(paint, Vector3.Lerp(a, b, t0), Vector3.Lerp(a, b, t1),
+                                Vector3.Lerp(last, side, t0), Vector3.Lerp(last, side, t1), 0, half);
                         }
-                        // WORKING_VALUE: 4 m paint / 8 m gap. KTLR carries phase over trimmed junctions.
-                        if (paint != null)
-                        for (float dash = Mathf.Floor(distance/12)*12; dash<distance+length; dash+=12)
+                }
+            }
+
+            if (emitGravel)
+            {
+                gravel.AddStrip(gLeftOut, gLeftIn, gActive, 255, 255, gLeftUvOut, gLeftUvIn);
+                gravel.AddStrip(gRightIn, gRightOut, gActive, 255, 255, gRightUvIn, gRightUvOut);
+            }
+        }
+
+        static float SmoothStep(float t)
+        {
+            t = Mathf.Clamp01(t);
+            return t * t * (3f - 2f * t);
+        }
+
+        static float SampleBilinear(TerrainJobs.Grid grid, float worldX, float worldZ)
+        {
+            float scale = grid.unitsPerMetre;
+            float maxCoord = grid.columns * grid.Size;
+            float gx = Mathf.Clamp((worldX - grid.northWest.x) * scale, 0f, maxCoord);
+            float gz = Mathf.Clamp((grid.northWest.z - worldZ) * scale, 0f, maxCoord);
+            int x0 = Mathf.Min(grid.columns * grid.Size - 1, Mathf.FloorToInt(gx));
+            int z0 = Mathf.Min(grid.rows * grid.Size - 1, Mathf.FloorToInt(gz));
+            float fx = gx - x0, fz = gz - z0;
+            float h00 = grid.Height(x0, z0), h10 = grid.Height(x0 + 1, z0);
+            float h01 = grid.Height(x0, z0 + 1), h11 = grid.Height(x0 + 1, z0 + 1);
+            return Mathf.Lerp(Mathf.Lerp(h00, h10, fx), Mathf.Lerp(h01, h11, fx), fz) + grid.northWest.y;
+        }
+
+        static float DistanceToSegment(Vector2 p, Vector2 a, Vector2 b)
+        {
+            var ab = b - a;
+            float len2 = ab.sqrMagnitude;
+            if (len2 < 1e-6f) return Vector2.Distance(p, a);
+            float t = Mathf.Clamp01(Vector2.Dot(p - a, ab) / len2);
+            return Vector2.Distance(p, a + ab * t);
+        }
+
+        static float[] BoxSmooth(float[] values, int radius, int passes)
+        {
+            int n = values.Length;
+            var a = (float[])values.Clone();
+            var b = new float[n];
+            for (int pass = 0; pass < passes; pass++)
+            {
+                for (int i = 0; i < n; i++)
+                {
+                    int lo = Mathf.Max(0, i - radius), hi = Mathf.Min(n - 1, i + radius);
+                    float sum = 0f;
+                    for (int j = lo; j <= hi; j++) sum += a[j];
+                    b[i] = sum / (hi - lo + 1);
+                }
+                (a, b) = (b, a);
+            }
+            return a;
+        }
+
+        // Build continuous road-aligned rural ditch cross-section from RoadJobs.Sample:
+        // gravel outer edge -> inner slope (1:1.5) -> flat ditch bottom (0.40 m) ->
+        // backslope (1:1.5) -> smooth grassy tie-in berm to the cut NMT boundary.
+        public static void BuildRuralDitch(RuralChain chain, TerrainJobs.Grid grid,
+            List<Vector2[]> otherRoads, Geometry ditch, List<RoadJobs.Footprint> footprints)
+        {
+            const float ditchDepthFull = 0.60f;  // standards.DITCH_DEPTH
+            const float ditchSlope = 1.5f;       // standards.DITCH_SLOPE (1:1.5)
+            const float ditchBottom = 0.40f;     // standards.DITCH_BOTTOM_W
+            const float gravelGrade = -0.06f;    // standards.SHOULDER_CROSSFALL
+            const float tieMargin = 1.40f;       // WORKING_VALUE: outer berm width to clear lidar ditch
+
+            int n = chain.axis.Length;
+            if (n < 2) return;
+            float total = chain.distance[n - 1];
+            float uGravel = chain.halfWidth + chain.gravelWidth;
+            float xTieFull = uGravel + ditchDepthFull * ditchSlope + ditchBottom + ditchDepthFull * ditchSlope + tieMargin;
+
+            var sideDepth = new float[2][];
+            var sideT = new float[2][];
+            var p3 = new Vector3[2][];
+            var p4 = new Vector3[2][];
+            var p5 = new Vector3[2][];
+            var p6 = new Vector3[2][];
+            var p7 = new Vector3[2][];
+
+            for (int sIdx = 0; sIdx < 2; sIdx++)
+            {
+                int sign = sIdx == 0 ? -1 : 1;
+                sideDepth[sIdx] = new float[n];
+                sideT[sIdx] = new float[n];
+                var rawGround = new float[n];
+                for (int i = 0; i < n; i++)
+                {
+                    float marginStart = (chain.flags & 4) != 0 ? chain.distance[i] : float.MaxValue;
+                    float marginEnd = (chain.flags & 8) != 0 ? total - chain.distance[i] : float.MaxValue;
+                    float t = SmoothStep((Mathf.Min(marginStart, marginEnd) - 2f) / 12f);
+
+                    Vector3 probe = chain.axis[i] + chain.right[i] * (sign * (uGravel + 1.3f));
+                    Vector2 probe2 = new Vector2(probe.x, probe.z);
+                    if (otherRoads != null && t > 0f)
+                    {
+                        float minDist = float.MaxValue;
+                        for (int r = 0; r < otherRoads.Count; r++)
                         {
-                            float t0 = Mathf.Max(0,(dash-distance)/length);
-                            float t1 = Mathf.Min(1,(dash+4-distance)/length);
-                            if (t0<t1) Stripe(paint,Vector3.Lerp(a,b,t0),Vector3.Lerp(a,b,t1),
-                                Vector3.Lerp(last,side,t0),Vector3.Lerp(last,side,t1),0,half);
+                            float d = DistanceToSegment(probe2, otherRoads[r][0], otherRoads[r][1]);
+                            if (d < minDist) minDist = d;
                         }
+                        if (minDist < 10f) t *= SmoothStep((minDist - 4.5f) / 5.5f);
+                    }
+                    sideT[sIdx][i] = t;
+                    sideDepth[sIdx][i] = ditchDepthFull * t;
+
+                    Vector3 tiePos = chain.axis[i] + chain.right[i] * (sign * xTieFull);
+                    rawGround[i] = SampleBilinear(grid, tiePos.x, tiePos.z);
+                }
+
+                // Smooth outer ground height longitudinally (~18 m window) so no 2 m lidar wave enters the backslope.
+                float[] smoothGround = BoxSmooth(rawGround, 3, 3);
+                p3[sIdx] = new Vector3[n];
+                p4[sIdx] = new Vector3[n];
+                p5[sIdx] = new Vector3[n];
+                p6[sIdx] = new Vector3[n];
+                p7[sIdx] = new Vector3[n];
+
+                for (int i = 0; i < n; i++)
+                {
+                    float d = sideDepth[sIdx][i];
+                    float t = sideT[sIdx][i];
+                    var section = new RoadJobs.Side {
+                        halfWidth = chain.halfWidth, laneWidth = chain.halfWidth,
+                        gravel = chain.gravelWidth, gravelGrade = gravelGrade,
+                        depth = d, bankRunPerRise = ditchSlope, bottom = ditchBottom
+                    };
+                    var st = new RoadJobs.Station {
+                        axis = chain.axis[i], right = new Vector2(chain.right[i].x, chain.right[i].z),
+                        left = section, rightSide = section
+                    };
+                    Vector3 v3 = RoadJobs.Sample(st, RoadJobs.Crown + sign * 3).position;
+                    p3[sIdx][i] = v3;
+                    if (d <= 0.01f)
+                    {
+                        p4[sIdx][i] = p5[sIdx][i] = p6[sIdx][i] = p7[sIdx][i] = v3;
+                        continue;
+                    }
+                    Vector3 v4 = RoadJobs.Sample(st, RoadJobs.Crown + sign * 4).position;
+                    Vector3 v5 = RoadJobs.Sample(st, RoadJobs.Crown + sign * 5).position;
+                    float u5 = uGravel + d * ditchSlope + ditchBottom;
+                    float yTarget = Mathf.Lerp(v3.y, smoothGround[i], t);
+                    yTarget = Mathf.Max(v5.y + 0.12f * (d / ditchDepthFull), yTarget);
+                    float runBack = Mathf.Clamp((yTarget - v5.y) * ditchSlope, 0.25f * (d / ditchDepthFull), 1.85f);
+                    float xBack = u5 + runBack;
+                    float xTie = Mathf.Lerp(uGravel, Mathf.Max(xBack + 0.65f, xTieFull), t);
+
+                    p4[sIdx][i] = v4;
+                    p5[sIdx][i] = v5;
+                    p6[sIdx][i] = chain.axis[i] + chain.right[i] * (sign * xBack);
+                    p6[sIdx][i].y = yTarget;
+                    p7[sIdx][i] = chain.axis[i] + chain.right[i] * (sign * xTie);
+                    p7[sIdx][i].y = yTarget;
+                }
+            }
+
+            var activeL = new bool[n - 1];
+            var activeR = new bool[n - 1];
+            for (int i = 0; i < n - 1; i++)
+            {
+                activeL[i] = sideDepth[0][i] > 0.01f || sideDepth[0][i + 1] > 0.01f;
+                activeR[i] = sideDepth[1][i] > 0.01f || sideDepth[1][i + 1] > 0.01f;
+                if (activeL[i] || activeR[i])
+                {
+                    var fp = new RoadJobs.Footprint {
+                        left0 = p7[0][i], left1 = p7[0][i + 1],
+                        right1 = p7[1][i + 1], right0 = p7[1][i]
+                    };
+                    if (fp.Valid) footprints.Add(fp);
+                }
+            }
+
+            // Left side (outer -> inner) and right side (inner -> outer) keep +Y winding.
+            // Subtle bottom AO: 192 at ditch bottom, 246 at gravel lip, 250 at backslope top, 255 at outer tie-in.
+            ditch.AddStrip(p4[0], p3[0], activeL, 192, 246, hasColors: true);
+            ditch.AddStrip(p5[0], p4[0], activeL, 192, 192, hasColors: true);
+            ditch.AddStrip(p6[0], p5[0], activeL, 250, 192, hasColors: true);
+            ditch.AddStrip(p7[0], p6[0], activeL, 255, 250, hasColors: true);
+
+            ditch.AddStrip(p3[1], p4[1], activeR, 246, 192, hasColors: true);
+            ditch.AddStrip(p4[1], p5[1], activeR, 192, 192, hasColors: true);
+            ditch.AddStrip(p5[1], p6[1], activeR, 192, 250, hasColors: true);
+            ditch.AddStrip(p6[1], p7[1], activeR, 250, 255, hasColors: true);
+        }
+
+        // Subtract rural road+ditch footprints from one TerrainJobs patch MeshData and
+        // emit smooth-normal terrain triangles plus upward-oriented grass rim flanges.
+        public static void EmitCutTerrain(Mesh.MeshData data, TerrainJobs.Grid grid,
+            List<RoadJobs.Footprint> footprints, Geometry terrainOut, Geometry flangeOut)
+        {
+            var verts = data.GetVertexData<TerrainJobs.Vertex>();
+            var tris = data.GetIndexData<int>();
+            int triCount = data.GetSubMesh(0).indexCount / 3;
+
+            var srcTris = new NativeArray<RoadJobs.Triangle>(triCount, Allocator.TempJob);
+            var fps = new NativeArray<RoadJobs.Footprint>(footprints.ToArray(), Allocator.TempJob);
+            var offsets = new NativeArray<int>(triCount + 1, Allocator.TempJob);
+            var candList = new List<int>(triCount * 2);
+
+            try
+            {
+                for (int i = 0; i < triCount; i++)
+                {
+                    Vector3 a = verts[tris[i * 3]].position;
+                    Vector3 b = verts[tris[i * 3 + 1]].position;
+                    Vector3 c = verts[tris[i * 3 + 2]].position;
+                    srcTris[i] = new RoadJobs.Triangle(a, b, c);
+                    float minX = Mathf.Min(a.x, Mathf.Min(b.x, c.x));
+                    float maxX = Mathf.Max(a.x, Mathf.Max(b.x, c.x));
+                    float minZ = Mathf.Min(a.z, Mathf.Min(b.z, c.z));
+                    float maxZ = Mathf.Max(a.z, Mathf.Max(b.z, c.z));
+                    offsets[i] = candList.Count;
+                    for (int f = 0; f < fps.Length; f++)
+                    {
+                        var fp = fps[f];
+                        float fMinX = Mathf.Min(Mathf.Min(fp.left0.x, fp.left1.x), Mathf.Min(fp.right0.x, fp.right1.x));
+                        float fMaxX = Mathf.Max(Mathf.Max(fp.left0.x, fp.left1.x), Mathf.Max(fp.right0.x, fp.right1.x));
+                        float fMinZ = Mathf.Min(Mathf.Min(fp.left0.z, fp.left1.z), Mathf.Min(fp.right0.z, fp.right1.z));
+                        float fMaxZ = Mathf.Max(Mathf.Max(fp.left0.z, fp.left1.z), Mathf.Max(fp.right0.z, fp.right1.z));
+                        if (maxX >= fMinX && minX <= fMaxX && maxZ >= fMinZ && minZ <= fMaxZ)
+                            candList.Add(f);
                     }
                 }
-                distance += length;
-                last = side;
-                a = b;
+                offsets[triCount] = candList.Count;
+
+                using var candidates = new NativeArray<int>(candList.ToArray(), Allocator.TempJob);
+                using var result = new NativeList<RoadJobs.Triangle>(triCount, Allocator.TempJob);
+                using var scratch = new NativeList<RoadJobs.Triangle>(16, Allocator.TempJob);
+                using var flanges = new NativeList<RoadJobs.Triangle>(64, Allocator.TempJob);
+
+                new RoadJobs.CutTerrain {
+                    terrain = srcTris, footprints = fps, offsets = offsets,
+                    candidates = candidates, result = result, scratch = scratch, flanges = flanges
+                }.Run();
+
+                for (int i = 0; i < result.Length; i++)
+                    AddGridTriangle(terrainOut, result[i], grid);
+                for (int i = 0; i < flanges.Length; i++)
+                    AddFlangeTriangle(flangeOut, flanges[i]);
             }
+            finally
+            {
+                srcTris.Dispose();
+                fps.Dispose();
+                offsets.Dispose();
+            }
+        }
+
+        static Vector3 GridNormal(TerrainJobs.Grid grid, Vector3 p)
+        {
+            float scale = grid.unitsPerMetre;
+            int max = grid.columns * grid.Size;
+            int x = Mathf.Clamp(Mathf.RoundToInt((p.x - grid.northWest.x) * scale), 0, max);
+            int z = Mathf.Clamp(Mathf.RoundToInt((grid.northWest.z - p.z) * scale), 0, max);
+            int l = Mathf.Max(0, x - 1), r = Mathf.Min(max, x + 1);
+            int t = Mathf.Max(0, z - 1), b = Mathf.Min(max, z + 1);
+            float dx = (grid.Height(l, z) - grid.Height(r, z)) * scale / (r - l);
+            float dz = (grid.Height(x, b) - grid.Height(x, t)) * scale / (b - t);
+            return new Vector3(dx, 1f, dz).normalized;
+        }
+
+        static void AddGridTriangle(Geometry g, RoadJobs.Triangle tri, TerrainJobs.Grid grid)
+        {
+            int k = g.points.Count;
+            g.points.Add(tri.a); g.points.Add(tri.b); g.points.Add(tri.c);
+            g.normals.Add(GridNormal(grid, tri.a));
+            g.normals.Add(GridNormal(grid, tri.b));
+            g.normals.Add(GridNormal(grid, tri.c));
+            g.uvs.Add(new Vector2(tri.a.x, tri.a.z));
+            g.uvs.Add(new Vector2(tri.b.x, tri.b.z));
+            g.uvs.Add(new Vector2(tri.c.x, tri.c.z));
+            g.colors.Add(new Color32(255, 0, 100, 0));
+            g.colors.Add(new Color32(255, 0, 100, 0));
+            g.colors.Add(new Color32(255, 0, 100, 0));
+            g.indices.Add(k); g.indices.Add(k + 1); g.indices.Add(k + 2);
+        }
+
+        static void AddFlangeTriangle(Geometry g, RoadJobs.Triangle tri)
+        {
+            Vector3 a = tri.a, b = tri.b, c = tri.c;
+            if (Vector3.Cross(b - a, c - a).y < 0f) (b, c) = (c, b);
+            int k = g.points.Count;
+            g.points.Add(a); g.points.Add(b); g.points.Add(c);
+            g.colors.Add(new Color32(0, 0, 100, 255));
+            g.colors.Add(new Color32(0, 0, 100, 255));
+            g.colors.Add(new Color32(0, 0, 100, 255));
+            g.indices.Add(k); g.indices.Add(k + 1); g.indices.Add(k + 2);
         }
 
         static void Stripe(Geometry paint, Vector3 a, Vector3 b, Vector3 start, Vector3 end, float x, float half)

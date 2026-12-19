@@ -38,7 +38,7 @@ namespace TileLab
             return null;
         }
 
-        Material shoulder, white, parcelGround, curb;
+        Material shoulder, white, parcelGround, curb, ditchGrass;
         Texture2D parcels;
 
         void OnDestroy()
@@ -47,6 +47,7 @@ namespace TileLab
             if (curb != null) Destroy(curb);
             if (white != null) Destroy(white);
             if (parcelGround != null) Destroy(parcelGround);
+            if (ditchGrass != null) Destroy(ditchGrass);
             if (parcels != null) Destroy(parcels);
         }
 
@@ -64,7 +65,11 @@ namespace TileLab
 
         static Geometry Submit(TileScheduler queue, Geometry part, Material material, bool solid)
         {
-            queue.Enqueue(part.points,part.indices,material,solid);
+            queue.Enqueue(
+                part.points, part.indices, material, solid,
+                part.uvs.Count == part.points.Count ? part.uvs : null,
+                part.colors.Count == part.points.Count ? part.colors : null,
+                part.normals.Count == part.points.Count ? part.normals : null);
             return new Geometry();
         }
 
@@ -78,7 +83,10 @@ namespace TileLab
             var gravel = new Geometry();
             var paint = new Geometry();
             var dirt = new Geometry();
-            shoulder = profiles ? Detail(new Color(.56f,.48f,.37f)) : null;
+            var ruralChains = detailed ? new List<Geometry.RuralChain>() : null;
+            var otherSegments = detailed ? new List<Vector2[]>() : null;
+            // Neutral crushed-stone grey-tan (WORKING_VALUE, aligned with stage 1-2 scene shoulder).
+            shoulder = profiles ? Detail(new Color(.60f,.57f,.52f)) : null;
             white = profiles ? Detail(new Color(.83f,.82f,.75f)) : null;
             for (int i=0; i<edges; i++)
             {
@@ -86,7 +94,8 @@ namespace TileLab
                 int kind = flags & 3;
                 var surface = kind==3 ? dirt : g;
                 surface.Road(input,kind==1 || kind==2 ? gravel : null,
-                    kind==1 || (flags & 16)!=0 ? paint : null,detailed ? flags : 0);
+                    kind==1 || (flags & 16)!=0 ? paint : null,detailed ? flags : 0,
+                    ruralChains, otherSegments);
                 if (Due) { yield return Pause(); slice.Start(); }
                 if (g.points.Count >= 2048) g = Submit(queue,g,road,true);
                 if (Due) { yield return Pause(); slice.Start(); }
@@ -143,7 +152,17 @@ namespace TileLab
                     ground=parcelGround=new Material(ground);
                     ground.SetTexture("_Parcels",parcels);
                     ground.SetFloat("_UseParcels",1);
+                    ditchGrass=new Material(ground);
+                    ditchGrass.SetFloat("_UseParcels",0);
+                    if (ditchGrass.HasProperty("_UseGrass")) ditchGrass.SetFloat("_UseGrass",1);
                 }
+                else if (ground.HasProperty("_UseGrass"))
+                {
+                    ditchGrass=new Material(ground);
+                    ditchGrass.SetFloat("_UseParcels",0);
+                    ditchGrass.SetFloat("_UseGrass",1);
+                }
+                else ditchGrass=ground;
             }
             yield return Pause(); slice.Start();
             stage = "road-submit";
@@ -192,12 +211,60 @@ namespace TileLab
             };
             yield return Pause();
             slice.Start();
+            List<RoadJobs.Footprint>[] patchFootprints = null;
+            var ditch = new Geometry();
+            var cutTerrain = new Geometry();
+            int totalFootprints = 0;
+            if (detailed && ruralChains != null && ruralChains.Count > 0)
+            {
+                stage = "ditch";
+                var allFootprints = new List<RoadJobs.Footprint>();
+                for (int i = 0; i < ruralChains.Count; i++)
+                {
+                    Geometry.BuildRuralDitch(ruralChains[i], grid, otherSegments, ditch, allFootprints);
+                    if (ditch.points.Count >= 2048) ditch = Submit(queue, ditch, ditchGrass, false);
+                    if (Due) { yield return Pause(); slice.Start(); }
+                }
+                ditch = Submit(queue, ditch, ditchGrass, false);
+                totalFootprints = allFootprints.Count;
+                patchFootprints = new List<RoadJobs.Footprint>[1024];
+                for (int i = 0; i < allFootprints.Count; i++)
+                {
+                    var fp = allFootprints[i];
+                    float minX = Mathf.Min(Mathf.Min(fp.left0.x, fp.left1.x), Mathf.Min(fp.right0.x, fp.right1.x)) - 0.5f;
+                    float maxX = Mathf.Max(Mathf.Max(fp.left0.x, fp.left1.x), Mathf.Max(fp.right0.x, fp.right1.x)) + 0.5f;
+                    float minZ = Mathf.Min(Mathf.Min(fp.left0.z, fp.left1.z), Mathf.Min(fp.right0.z, fp.right1.z)) - 0.5f;
+                    float maxZ = Mathf.Max(Mathf.Max(fp.left0.z, fp.left1.z), Mathf.Max(fp.right0.z, fp.right1.z)) + 0.5f;
+                    int px0 = Mathf.Clamp(Mathf.FloorToInt((minX + 1024f) / 64f), 0, 31);
+                    int px1 = Mathf.Clamp(Mathf.FloorToInt((maxX + 1024f) / 64f), 0, 31);
+                    int py0 = Mathf.Clamp(Mathf.FloorToInt((1024f - maxZ) / 64f), 0, 31);
+                    int py1 = Mathf.Clamp(Mathf.FloorToInt((1024f - minZ) / 64f), 0, 31);
+                    for (int py = py0; py <= py1; py++)
+                    for (int px = px0; px <= px1; px++)
+                    {
+                        int p = py * 32 + px;
+                        (patchFootprints[p] ??= new List<RoadJobs.Footprint>()).Add(fp);
+                    }
+                    if ((i & 63) == 63 && Due) { yield return Pause(); slice.Start(); }
+                }
+                yield return Pause();
+                slice.Start();
+            }
             stage = "terrain";
             double longest = 0;
+            int cutPatches = 0;
             for (int k=0; k<1024;)
             {
                 int first = k;
-                do { k++; } while (k<1024 && offsets[k]-offsets[first]<TileScheduler.TerrainFlushVertices);
+                bool cut = patchFootprints != null && patchFootprints[first] != null;
+                if (cut)
+                {
+                    k++;
+                }
+                else
+                {
+                    do { k++; } while (k<1024 && (patchFootprints == null || patchFootprints[k] == null) && offsets[k]-offsets[first]<TileScheduler.TerrainFlushVertices);
+                }
                 var data = Mesh.AllocateWritableMeshData(1);
                 bool published = false;
                 try
@@ -210,16 +277,32 @@ namespace TileLab
                         while (!job.IsCompleted) { yield return Pause(); slice.Start(); }
                     }
                     finally { job.Complete(); }
-                    var mesh = new Mesh();
-                    TerrainJobs.Publish(data,mesh,ref longest);
-                    published = true;
-                    var patch = new GameObject("NMT");
-                    patch.transform.SetParent(transform,false);
-                    patch.AddComponent<MeshFilter>().sharedMesh = mesh;
-                    patch.AddComponent<MeshRenderer>().sharedMaterial = ground;
+                    if (cut)
+                    {
+                        Geometry.EmitCutTerrain(data[0], grid, patchFootprints[first], cutTerrain, ditch);
+                        cutPatches++;
+                        if (cutTerrain.points.Count >= 2048) cutTerrain = Submit(queue, cutTerrain, ground, false);
+                        if (ditch.points.Count >= 2048) ditch = Submit(queue, ditch, ditchGrass, false);
+                    }
+                    else
+                    {
+                        var mesh = new Mesh();
+                        TerrainJobs.Publish(data,mesh,ref longest);
+                        published = true;
+                        var patch = new GameObject("NMT");
+                        patch.transform.SetParent(transform,false);
+                        patch.AddComponent<MeshFilter>().sharedMesh = mesh;
+                        patch.AddComponent<MeshRenderer>().sharedMaterial = ground;
+                    }
                 }
                 finally { if (!published) data.Dispose(); }
                 if (Due) { yield return Pause(); slice.Start(); }
+            }
+            if (detailed)
+            {
+                cutTerrain = Submit(queue, cutTerrain, ground, false);
+                ditch = Submit(queue, ditch, ditchGrass, false);
+                Debug.Log($"KTL ditch chains={ruralChains?.Count ?? 0} footprints={totalFootprints} cutPatches={cutPatches}");
             }
             Debug.Log($"KTL terrain publish max_ms={longest:F4}");
             yield return Pause();

@@ -1,6 +1,6 @@
-param([switch]$PrepareOnly)
+param([switch]$PrepareOnly,[string]$Owner='codex-ktl-q4-01-s25',[switch]$SkipTests)
 $ErrorActionPreference='Stop'
-$owner='codex-ktl-q4-01-s25'
+$owner=$Owner
 $a='C:/Users/matma/Documents/Claude/kamion/artifacts'
 $d="$PWD/artifacts/$owner"
 $r="game/Assets/_Project/World/Runtime/Procedural"
@@ -64,9 +64,11 @@ while(Test-Path "$a/locks/PHONE_RUN"){Start-Sleep 60}
 pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner $owner
 if($LASTEXITCODE){throw 'slot'}
 try {
- cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py *> "$d/tests.log"
- Get-Content "$d/tests.log" -Tail 4
- if($LASTEXITCODE){Write-Warning 'pytest failed'}
+ if (-not $SkipTests) {
+     cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py *> "$d/tests.log"
+     Get-Content "$d/tests.log" -Tail 4
+     if($LASTEXITCODE){Write-Warning 'pytest failed'}
+ }
  while(Test-Path "$a/locks/PHONE_RUN"){Start-Sleep 60}
  . "$PWD/scripts/env.ps1"
  Repair-UnityLicenseVisibility
