@@ -8677,3 +8677,4 @@ B-8907 — .NET 48/48 asercji, GIS 77/77, GUID unikalne. artifacts/codex-g113-b8
 Lider po zajęciu slotu sprawdza 7 przypadków w XML — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-9209 · Model, walidacja i dobór zestawów gotowe. Dalej: dotnet new console -o artifacts/codex-g116-b9209-s25/proba --no-restore
+B-9209 · Dodano 5 przypadków NUnit. Dalej: dotnet run --project artifacts/codex-g116-b9209-s25/proba
