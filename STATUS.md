@@ -8931,3 +8931,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz CargoFit.cs (`docs/owner/BACKLOG-S122.md` brak w tym worktree). Wzorzec: ArcherySpareArrows.cs, VolleyballSpareBalls.cs, MarketTreeHeight.cs, MarketRearUnload.cs. Zapisano `game/Assets/_Project/Gameplay/MarketSpareTrees.cs` + `.meta` (GUID `a7fc50df5b034462930772042e07d1aa`, unikalny).
 - Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B10312Tests.cs` + `.meta` (GUID `89e9d2d1ee6e4715bda06236e18dd36b`), commit WIP.
+- Krok 2. Zapisano `game/Assets/_Project/Tests/EditMode/B10312Tests.cs` + `.meta` (GUID `89e9d2d1ee6e4715bda06236e18dd36b`, unikalny), 8 przypadków NUnit EditMode.
+- Następny krok: zbudować i uruchomić próbę offline .NET SDK w `artifacts/codex-g126-b10312-s25/proba` oraz testy NUnit offline.
