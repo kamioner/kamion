@@ -8618,3 +8618,5 @@ B-8411: przygotowano 6 przypadków NUnit EditMode, Unity UNVERIFIED.
 Dalej: dotnet --list-sdks (próba offline na kopiach)
 B-8411: .NET SDK 10.0.404, 6/6, 38 asercji, 0 błędów i ostrzeżeń. GUID unikalne.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-8411: GIS 77/77. Raport artifacts/codex-g108-b8411-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B8411Tests, 6 przypadków).
