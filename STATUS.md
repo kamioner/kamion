@@ -8613,3 +8613,6 @@ Następny krok: Copy-Item game/Assets/_Project/Gameplay/ArchiveShelfFit.cs,game/
 
 B-8311: kopie tablic jako Array dla CollectionAssert.
 Następny krok: dotnet run --project artifacts/codex-g107-b8311-s25/proba
+
+B-8311: offline 43/43, GIS 77/77, raport skopiowany. Unity UNVERIFIED do XML fali.
+Następny krok: Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g107-b8311-s25/WYNIKI.md
