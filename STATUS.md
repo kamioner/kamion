@@ -1,3 +1,8 @@
+## codex-g121-b9702-s25 · B-9702 Rakietki do futerałów
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md. BACKLOG-S116.md nie jest scalony. Brak TableTennisPaddleCases i B9702Tests. Jedyna zależność zewnętrzna: CargoFit.cs (tylko odczyt). Model: rakietki od najcięższej do wolnego futerału o najmniejszym wystarczającym limicie masy; masa równa limitowi pasuje.
+- Następny krok: zapisać `game/Assets/_Project/Gameplay/TableTennisPaddleCases.cs` oraz `.meta`.
+
 ## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S105.md. Brak LibraryRunDetour i B8608Tests. Jedyna zależność zewnętrzna: CargoFit.cs (tylko odczyt).
