@@ -8926,3 +8926,12 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 - B-9806 zakończone. GIS 77/77. Raport artifacts/codex-g122-b9806-s25/WYNIKI.md. Unity UNVERIFIED.
 - Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML dla Game.Tests.EditMode.B9806Tests, 6 przypadków).
+
+## codex-game-triage131-s25 · Fala 131 · S126 (B-10701–10715 Birding)
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107, BACKLOG-S121.md, CargoFit.cs oraz stan równoległych fal (`triage126–134`). Wybrano wolny przedział `S126 / B-10701–10715` i prefiks `Birding*` (Zlot ornitologiczny nad Biebrzą, 0 trafień w backlogach, Gameplay, EditMode, `sciezki.txt`).
+- Krok 2. Zarezerwowano `B-10701–10715` w `C:\Users\matma\Documents\Claude\kamion\artifacts\lead-s25\backlog-reserved.txt` (linie 1198–1212).
+- Krok 3. Zapisano `docs/owner/BACKLOG-S126.md` (15 pozycji, D102–D107, `CargoFit.Check(Pallets, declared)`), commit `113d788722`.
+- Krok 4. Wygenerowano 15 kart w `artifacts/codex-game-triage131-s25/zadania/`, `sciezki.txt` (60 unikalnych ścieżek), 15 plików `artifacts/codex-g131-b107NN-s25/task.md` oraz dopisano 15 wpisów do `artifacts/lead-s25/queue.txt` (linie 103–117). Kontrola kolizji: 0 w 89 plikach `sciezki.txt`, 0 w katalogach UI/AI, 0 w 2097 plikach `artifacts/*/zadania/*.md`. Bez tworzenia następnego planisty (instrukcja równoległości 17.12).
+- Krok 5. Testy GIS (`wgpy.cmd`): `--collect-only` 77/77 (1,68 s); uruchomione podzbiory 57/77 passed, 0 failed (20 deselected — `UNVERIFIED`, szczegóły w `gis.log`). Zapisano `artifacts/codex-game-triage131-s25/WYNIKI.md`.
+- Następny krok dla lidera: `git merge --no-ff codex-game-triage131-s25` i uruchomienie `codex-g131-b10701-s25`…`b10715` z `artifacts/lead-s25/queue.txt`.
+
