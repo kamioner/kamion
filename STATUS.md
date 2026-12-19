@@ -8564,3 +8564,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 Lipiny r2, ADR 0957. BLOCKED w blocked261-573.csv i sources.authored.json, 12 plików cache (445583499 B), derived to junction. Bez stagingu.
 Dalej audyt tylko do odczytu: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/tile-podlaskie-117-079-r2-s25/nmt.py
+
+0957 r2. Luka w rdzeniu (812014, 552741), Z kotwicy 186,49 m. Zgodne SHA 8/8 rasterów. Bez interpolacji.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
