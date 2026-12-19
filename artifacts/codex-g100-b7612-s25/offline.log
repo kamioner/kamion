@@ -1,0 +1,19 @@
+  Trwa określanie projektów do przywrócenia...
+  Przywrócono element C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g100-b7612-s25\artifacts\codex-g100-b7612-s25\proba\proba.csproj (w 319 ms).
+  proba -> C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g100-b7612-s25\artifacts\codex-g100-b7612-s25\proba\bin\Debug\net10.0\proba.dll
+Przebieg testu dla: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g100-b7612-s25\artifacts\codex-g100-b7612-s25\proba\bin\Debug\net10.0\proba.dll (.NETCoreApp,Version=v10.0)
+Łączna liczba plików testowych dopasowanych do określonego wzorca: 1.
+NUnit Adapter 4.6.0.0: Test execution started
+Running all tests in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g100-b7612-s25\artifacts\codex-g100-b7612-s25\proba\bin\Debug\net10.0\proba.dll
+   NUnit3TestExecutor discovered 5 of 5 NUnit test cases using Current Discovery mode, Non-Explicit run
+NUnit Adapter 4.6.0.0: Test execution complete
+  Powodzenie ExactKeyAndQuantityRequiredBeforeMultiPartShipment [55 ms]
+  Powodzenie InvalidDefinitionsThrowEvenAfterAShortage [15 ms]
+  Powodzenie MissingDeclaration [1 ms]
+  Powodzenie MissingLastPartLeavesStockForLaterSmallerRequest [1 ms]
+  Powodzenie NoPalletSupport [1 ms]
+
+Przebieg testu zakończony powodzeniem.
+Łączna liczba testów: 5
+     Zakończone pomyślnie: 5
+ Łączny czas: 3,6632 Sekundy
