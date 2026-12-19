@@ -8776,3 +8776,5 @@ Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g120-b
 
 B-8612 Model grupuje zwroty, sprawdza filie i palety. Cztery stany operacji.
 Dalej: Get-Content game/Assets/_Project/Gameplay/LibraryRunReturn.cs
+B-8612 Game.Tests.B8612Tests ma 6 przypadków NUnit. Unity UNVERIFIED.
+Dalej: git grep -F -f artifacts/codex-g110-b8612-s25/guids.txt -- '*.meta'
