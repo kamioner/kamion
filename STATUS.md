@@ -1,3 +1,8 @@
+## codex-korytarze-dokoncz-s25 · 105 kafli korytarzy
+
+- Krok 1. Rejestr 105/105, availability i wave-offline uzupełnione dla dk8-korycin-02–18, dw670-01–21, dw676-suprasl-04–07. Pokrycie: NMT rdzeń 0 na 104 kaflach, orto 0 na 105, PRG wewnątrz PL 105. `dk65-grajewo-04` miał 1 węzeł NoData w (746844, 626910). GRID1 WCS = 0 (odrzucone). Arkusz 2022 `N-34-94-C-b-4-2` ma 132,29 m; fallback uzupełnia 1 węzeł, IDW 0. Inwentarz: 460 unikalnych plików, 16,97 GiB.
+- Następny krok: `"/c/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd" -X utf8 -B artifacts/codex-korytarze-dokoncz-s25/cache.py fetch`
+
 ## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S105.md. Brak LibraryRunDetour i B8608Tests. Jedyna zależność zewnętrzna: CargoFit.cs (tylko odczyt).

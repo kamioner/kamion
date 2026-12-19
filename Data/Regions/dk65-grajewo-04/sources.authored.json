@@ -1,0 +1,5 @@
+{
+  "provenance": "authored_override (ADR 0209/0960), korytarz DK65 etap 3",
+  "nmt_fallback_manifest": "wave-offline-nmt-fallback-dk65-grajewo-04",
+  "reason": "ADR 0960. Węzeł EPSG:2180 (746844, 626910) ma NoData na arkuszach 2024/2025. GRID1 WCS zwrócił 0 przy sąsiadach ~132,8 m, więc odrzucono jako brak. Arkusz 1 m N-34-94-C-b-4-2 z 2022 r. ma pomiar 132,29 m. Uzupełniać wyłącznie brakujące węzły. Use --offline-index."
+}

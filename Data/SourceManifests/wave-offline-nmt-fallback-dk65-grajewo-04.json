@@ -1,0 +1,31 @@
+{
+  "provider": "Główny Urząd Geodezji i Kartografii",
+  "license": "GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)",
+  "license_status": "LEGAL_REVIEW_REQUIRED (statutory basis cited from secondary sources, not from ISAP text)",
+  "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)",
+  "crs": "EPSG:2180 (PL-1992)",
+  "id": "wave-offline-nmt-fallback-dk65-grajewo-04",
+  "region": "dk65-grajewo-04",
+  "product": "NMT",
+  "index_service": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NumerycznyModelTerenuEVRF2007/WFS/Skorowidze",
+  "usage": "Only missing nodes of the primary NMT mosaic; ADR 0960 measurement before IDW",
+  "files": [
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/76753/76753_1293288_N-34-94-C-b-4-2.asc",
+      "godlo": "N-34-94-C-b-4-2",
+      "akt_data": "2022-08-27",
+      "akt_rok": "2022",
+      "char_przestrz": "1.00 m",
+      "uklad_xy": "PL-1992",
+      "uklad_h": "PL-EVRF2007-NH",
+      "blad_sr_wys": "0.60",
+      "blad_sr_syt": "0.60",
+      "format": "ARC/INFO ASCII GRID",
+      "dt_pzgik": "2023-02-08",
+      "local_path": "Data/raw/gugik/korytarze-s25/76753_1293288_N-34-94-C-b-4-2.asc",
+      "sha256": "e6a2df9fcaf6afbafda9d9a8641ddcae0b304bfbe6bf52f427b6766b33f95785",
+      "size_bytes": 36743813,
+      "downloaded_utc": "2026-12-19T20:43:00+00:00"
+    }
+  ]
+}
