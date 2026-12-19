@@ -8657,3 +8657,6 @@ Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/
 
 B-8805 | 7 przypadków NUnit EditMode, w tym 11 g przy limicie 10 g (WORKING_VALUE).
 Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g112-b8805-s25/proba
+
+B-8805 | Offline 30/30 asercji, budżety 77/77. Unity UNVERIFIED do XML fali.
+Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g112-b8805-s25/WYNIKI.md
