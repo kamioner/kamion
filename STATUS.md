@@ -8598,3 +8598,6 @@ Następny krok — Select-String '^\| B-' docs/owner/BACKLOG-S99.md
 
 Fala 104 · 15 kart, 60 unikalnych ścieżek, sprawdzono 60 manifestów i 80 kart innych prac.
 Następny krok — Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt' -Tail 15
+
+Fala 104 · zweryfikowano 15 task.md i wpisów kolejki. Raport w artifacts/codex-game-triage104-s25/WYNIKI.md.
+Następny krok lidera — git diff --stat cac5733de2..codex-game-triage104-s25
