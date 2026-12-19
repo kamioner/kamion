@@ -9,6 +9,9 @@
 - Krok 3. Zapisano B9009Tests.cs (GUID 281b36b979bf4348882494994e49ba5d), 7 przypadków NUnit: typowy, nachodzące opady, zagnieżdżone luki, remis ID, wadliwe wejście, NoSolution/long.MaxValue, powtarzalność i niezmienność.
 - Następny krok: skopiować źródła do `artifacts/codex-g114-b9009-s25/proba` i `dotnet build artifacts/codex-g114-b9009-s25/proba -c Release -warnaserror`.
 
+- Krok 4. Kompilacja .NET 0/0, offline 42/42 asercji, GIS 77/77 w 192,26 s. GUID-y unikalne. Raport: artifacts/codex-g114-b9009-s25/WYNIKI.md. Unity UNVERIFIED.
+- Następny krok dla lidera: `git merge --no-ff codex-g114-b9009-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`.
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 
