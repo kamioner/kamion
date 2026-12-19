@@ -8567,3 +8567,6 @@ Dalej: dotnet new console -o artifacts/codex-g90-b6614-s25/proba --no-restore
 
 B-6614 WIP: 7 przypadków NUnit EditMode, projekt SDK w proba.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/DomeDetour.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B6614Tests.cs artifacts/codex-g90-b6614-s25/proba
+
+B-6614 offline PASS 7/7, 34 asercje, budżety 77/77. Raport WYNIKI.md w artifacts/codex-g90-b6614-s25. Unity UNVERIFIED.
+Lider po zbiorczym odbiorze: Get-ChildItem artifacts/tests/*.xml | Select-String 'Game.Tests.EditMode.B6614Tests'
