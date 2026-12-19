@@ -8579,3 +8579,6 @@ Następny krok: `dotnet run --project artifacts/codex-g98-b7401-s25/proba` po pr
 
 B-7401 | SDK 10.0.404, 0 błędów i ostrzeżeń, offline 9/9 i 41 asercji. GUID tylko w nowych meta.
 Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+B-7401 | GIS 77/77. Raport i próba w artifacts/codex-g98-b7401-s25, również kopia dla lidera. Unity UNVERIFIED.
+Następny krok lidera po integracji fali: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola 9 przypadków Game.Tests.EditMode.B7401Tests w XML.
