@@ -1,3 +1,6 @@
+- Krok 3. Zapisano `game/Assets/_Project/Tests/EditMode/B9908Tests.cs` i `.meta` (GUID `07a317ce7216423ba9f5b5c21580cea1`, unikalny), 7 przypadków NUnit EditMode (`Game.Tests.EditMode.B9908Tests`): werdykty CargoFit przed walidacją, typowy podział na partie, limit miejsc, domknięte limity + long.MaxValue bez przepełnienia, próba graniczna (paleta > pusta winda), błędne dane, powtarzalność i niemodyfikowanie wejścia. Unity nie uruchamiano (D107).
+- Następny krok: proba offline — skopiować `CargoFit.cs`, `FloorballBenchLift.cs`, `B9908Tests.cs` do `artifacts/codex-g123-b9908-s25/proba` z `NUnitShim.cs` + `Program.cs` i uruchomić `dotnet build -c Release` oraz `dotnet run -c Release --no-build`.
+
 ## codex-g123-b9908-s25 · B-9908 Ławki do windy
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S118.md oraz CargoFit.cs. Wzorzec: FloorballPadSlots.cs + B9907Tests.cs. Brak FloorballBenchLift i B9908Tests.
