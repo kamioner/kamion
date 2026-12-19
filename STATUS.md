@@ -8617,3 +8617,6 @@ Następnie: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-062-099 -CacheRoot
 
 ### tile-podlaskie-062-099-r3-s25 — Staging 0 po przejściu na fizyczną ścieżkę E, SHA maski zgodne
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-062-099 --offline-index
+
+### tile-podlaskie-062-099-r3-s25 — build_region 0 w 70,81 s, 102 węzły, 108 krawędzi, 546 budynków
+Następnie: Get-Content Data/Regions/podlaskie-062-099/roads.graph.json
