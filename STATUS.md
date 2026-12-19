@@ -9,6 +9,9 @@
 - Krok 3. Zapisano `B9114Tests.cs` (GUID `6942ec9fa0a044d096d993b9fbdb0605`, unikalny wg `git grep`), 7 przypadków NUnit: wynik typowy, granica bez blokady, remis stanowisk, NoSolution, błędne dane, przepełnienie, determinizm i niezmienność wejścia.
 - Następny krok: skompilować kopie w `artifacts/codex-g115-b9114-s25/proba` przez `dotnet build` i uruchomić równoważne asercje offline.
 
+- Krok 4. Offline `.NET SDK 10.0.404` (`LangVersion=9.0`, `TreatWarningsAsErrors=true`): kompilacja 0 błędów / 0 ostrzeżeń; 7/7 PASS, 221 asercji. GIS 77 passed in 734.71s. Unity UNVERIFIED (D107). Raport: `artifacts/codex-g115-b9114-s25/WYNIKI.md`.
+- Następny krok dla lidera: `git merge --no-ff codex-g115-b9114-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 7 przypadków `Game.Tests.EditMode.B9114Tests`).
+
 ## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S105.md. Brak LibraryRunDetour i B8608Tests. Jedyna zależność zewnętrzna: CargoFit.cs (tylko odczyt).
