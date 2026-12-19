@@ -8618,3 +8618,6 @@ B-8405 — .NET 26/26, GIS 77/77, raport artifacts/codex-g108-b8405-s25/WYNIKI.m
 
 ## tile-podlaskie-092-156-r3-s25 — SHA 13 wejść OK, GRID1 1, braki 0
 Następnie `pwsh scripts/stage-podlasie.ps1 -Region podlaskie-092-156 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-092-156 -DetachDerived`
+
+## tile-podlaskie-092-156-r3-s25 — Prywatny staging 13 plików w zarejestrowanym celu junction D
+Następnie `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/build_region.py --region podlaskie-092-156 --offline-index`
