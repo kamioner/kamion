@@ -8688,3 +8688,6 @@ Następnie przygotować próbę i testy — `dotnet new console -o artifacts/cod
 
 B-9401 · Przygotowano 5 testów EditMode oraz projekt próby offline.
 Następnie po skopiowaniu źródeł i dodaniu asercji: dotnet run --project artifacts/codex-g118-b9401-s25/proba -c Release
+
+B-9401 · Offline 5/5, 27 asercji, budżety 77/77. Raport artifacts/codex-g118-b9401-s25/WYNIKI.md.
+Następnie lider w odbiorze fali D107 — `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola XML.
