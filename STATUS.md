@@ -8695,3 +8695,5 @@ B-9414 · Model Replay i meta gotowe. Stan po poprawnym prefiksie, indeks od 0.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/LetterpressPlateCustody.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g118-b9414-s25/proba
 B-9414 · 5 przypadków NUnit przygotowanych do odbioru D107.
 Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g118-b9414-s25/proba
+B-9414 · .NET 29/29, budżety 77/77. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g118-b9414-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie lider po odbiorze fali: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B9414Tests'
