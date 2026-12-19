@@ -29,3 +29,7 @@ W blocked81-160.csv wpisano 4/4 arkusze obu warstw, 0 braków na 4 464 769 węz�
 Z audit.log wyodrębniono 34 punkty przecięcia 32 dróg OSM z obwodem pola (seams-215d.csv, EPSG:2180). W ma 20 punktów, S 3, E 5 i N 6. Way 168385549 przecina S i E, a 499917568 N i E. To liczby przecięć geometrycznych. Nie potwierdzają przejezdności ani zgodności grafów sąsiadów. Wlot W–S nadal do decyzji lidera.
 
 Karta 142 pozostaje w blocked81-160.csv. CheckOnly odrzuca ją w scripts/stage-podlasie.ps1 w wierszu 19. W ośmiu ścieżkach manifestów brak plików (inputs-215d.log zawiera oczekiwane SHA). Raport prep3 wskazuje cache w innym worktree, poza zakresem zlecenia. Potrzebne zatwierdzenie maski granicy i zakresu OSM przez lidera, obsługa wyjątku w walidatorze, wpis coverage.csv i prywatna kopia wejść.
+
+## Prep6, 19.12.2026
+
+Na 1d4ce4c97d w cache F:\kamion-archiwum\cache-prep\podlaskie-120-107 zweryfikowano rozmiary i SHA-256 12/12 plików względem indeksu prep6 (568 680 066 B). Poprzedni brak plików nie dotyczy tego cache. Nadal brak zgody w coverage.csv. Przed stagingiem lider musi rozstrzygnąć maskę PRG/BDOT, zakres OSM i zapewnić izolację derived. Dowody w artifacts/tile-podlaskie-120-107-r2-s25.
