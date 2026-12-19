@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-7812 · Model zwrotów, 4 rodzaje zdarzeń, braki ordinal. Przed zmianą brak modelu i testów.
 Dalej: Get-Content game/Assets/_Project/Gameplay/MiniGolfClubs.cs (testy B7812Tests).
+
+B-7812 · Dodano 7 przypadków NUnit EditMode, oba pliki mają nowe GUID.
+Dalej: dotnet run --project artifacts/codex-g102-b7812-s25/proba -c Release (po przygotowaniu kopii).
