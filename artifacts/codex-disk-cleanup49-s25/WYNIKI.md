@@ -84,3 +84,16 @@ Następne polecenie `git worktree list --porcelain`.
 | 18,830891 | REPO\.claude\worktrees\win-build\game\Library |
 | 2,878327 | REPO\.claude\worktrees\agent-a492e5af856a32ed3\game\Library |
 | 0,580965 | REPO\.claude\worktrees\agent-a1e9a7a0a869fb425\game\Library |
+
+## STATUS • worktree i odsyłacze
+Nie usunięto żadnego worktree ani gałęzi. W czasie próby rmwt -DryRun znikały pliki codex-game-triage119-s25 (6,103 GB w pomiarze przed). Brak .git i równoległe zmiany uniemożliwiły bezpieczne usunięcie. git worktree prune -n wskazał też chronione tile-podlaskie-095-162-r3-s25, więc pominięto globalne prune. Jedyny niezarejestrowany katalog fizyczny tile-bialystok-dojlidy-gorne-s25 pozostawiono.
+
+Usunięto wyłącznie martwe junctiony w REPO\.claude\worktrees po exit=0 i weryfikacji is-ancestor main. Każdy miał 0 B danych docelowych. Sprawdzono queue.txt i research-pending.txt, /tmp/p i /tmp/p2 nie znaleziono.
+
+- codex-g106-b8209-s25
+- codex-g64-b4012-s25
+- codex-g64-b4013-s25
+- codex-g76-b5210-s25
+- codex-g88-b6409-s25
+
+Następne polecenie `git worktree prune -n -v` po zakończeniu równoległych operacji.
