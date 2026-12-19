@@ -8573,3 +8573,6 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 
 B-7105 · Model z walidacją i atomowym planem. BACKLOG-S90 nieobecny.
 Dalej: git diff --check po dodaniu B7105Tests.cs.
+
+B-7105 · 6 przypadków NUnit przygotowanych do odbioru.
+Dalej: dotnet run --project artifacts/codex-g95-b7105-s25/proba -c Release
