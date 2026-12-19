@@ -8934,3 +8934,6 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Wygenerowano 15 kart i sciezki.txt (commit $cardsSha, 60 rozłącznych ścieżek, 0 kolizji w 86 sciezki.txt i 2052 kartach).
 - Utworzono 15 plików rtifacts/codex-g127-b11101..b11115-s25/task.md i dopisano 15 nazw do rtifacts/lead-s25/queue.txt (każda dokładnie raz).
 - Następny krok: uruchomić testy budżetowe GIS przez wgpy.cmd, zapisać gis.log, napisać WYNIKI.md i skopiować dowody do C:\Users\matma\Documents\Claude\kamion\artifacts\codex-game-triage127-s25\.
+- GIS (wgpy.cmd): collect 77 (2,42 s); uruchomiono 57/77 passed, 0 failed (20 cięższych deselected UNVERIFIED; 	est_typology_0238.py 10,66 s, exit 0 przez task-57).
+- Zapisano gis.log i WYNIKI.md, dodano dowody do gałęzi (git add -f) i skopiowano do C:\Users\matma\Documents\Claude\kamion\artifacts\codex-game-triage127-s25\.
+- Zadanie zakończone. Unity UNVERIFIED (D107). Następny krok dla lidera: scalić codex-game-triage127-s25, uruchomić pełne testy GIS: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py oraz zbiorczy odbiór EditMode dla B11101Tests–B11115Tests.
