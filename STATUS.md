@@ -8661,3 +8661,5 @@ B-8905 | Model podziału, kontrola CargoFit, ID i sumy mas.
 Dalej sprawdź kontrakt przed testami: git show HEAD:game/Assets/_Project/Gameplay/CycleStageKitSplit.cs
 B-8905 | 7 przypadków NUnit Game.Tests.B8905Tests.
 Dalej próba offline: dotnet run --project artifacts/codex-g113-b8905-s25/proba
+B-8905 | .NET 36/36, GIS 77/77, oba GUID unikalne. Unity UNVERIFIED do XML D107.
+Dalej dla lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g113-b8905-s25/WYNIKI.md
