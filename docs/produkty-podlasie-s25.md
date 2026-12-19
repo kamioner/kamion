@@ -2,7 +2,7 @@
 
 Katalog odbioru to C:\Users\matma\Documents\Claude\kamion\artifacts\produkty-podlasie\podlaskie-XXX-YYY. Każdy kafel ma manifest.json. Pole commit identyfikuje scaloną rewizję. Klucze files są względnymi ścieżkami w paczce. Wartości zawierają kolejno bajty, SHA-256 i historyczną ścieżkę źródłową. Ta ostatnia może już nie istnieć. Pole total obejmuje także wejścia i dowody.
 
-1. Wybierz kafel z glb równym 130 i niepustymi routes, worlds oraz manifests. glb równe 0 oznacza brak świata. Takie archiwa służą tylko do wznowienia pracy. Nie aktywuj ich w grze.
+1. Wybierz kafel ze 130 plikami GLB w katalogu world i niepustymi routes, worlds oraz manifests. glb równe 0 oznacza brak świata. Takie archiwa służą tylko do wznowienia pracy. Nie aktywuj ich w grze.
 2. Przed importem sprawdź każdy plik z files względem rozmiaru i SHA-256. W GLB wymagaj magic glTF, wersji 2 i długości zgodnej z plikiem. KRTG musi zaczynać się od czterech bajtów ASCII KRTG. Zatrzymaj odbiór przy różnicy.
 3. W izolowanej kopii projektu użyj regionu z rewizji commit. Z worlds odczytaj ścieżkę przykładowego chunku. Skopiuj jego katalog kafla (dwa poziomy powyżej pliku) do prywatnego Data/raw/derived/<kafel>. Z manifests wybierz world_manifest.json własnego regionu i przenieś zawartość katalogu generated do prywatnego Data/Regions/<kafel>/generated. Dla 104-088 źródłem jest qa. Dla 099-074 wybierz bezpośrednio Data/Regions, pomiń zagnieżdżone materiały kontroli szwów. Prefiks stage jest częścią paczki. Nie kopiuj całego stage do projektu.
 4. Porównaj ścieżki, bajty i SHA-256 wszystkich 64 par High/Low i obu far_field z wybranym world_manifest.json. Użyj trasy z routes w game/Assets/_Project/UI/Resources/CabDisplay/Nav/<kafel>_route.bytes. Nie mieszaj manifestów i binariów z różnych dostaw. Nie zapisuj przez junctiony do współdzielonych danych.
@@ -43,3 +43,161 @@ Pomiń 092-135 (tylko raport autora) i 107-070 (teren bez świata i trasy). Dla 
 Sprawdź commit z removed.csv i sumy z manifest.json przez junction kafla. Do odbioru wybierz 29 paczek z glb 130. Pozostałe 10 pomiń przy imporcie, w tym 097-142 bez dopuszczalnej trasy. Odtwórz w izolowanym projekcie Data/raw/derived/<kafel> i Data/Regions/<kafel>/generated. Dla 064-104 i 089-147 oba katalogi leżą pod stage/Data. Na 089-147 wybierz world_manifest.json z generated. Dla 064-104 przed odbiorem rozstrzygnij limit osi DK63 z ADR 0710.
 
 Trasy są w evidence. Na 094-138 użyj route.bytes, na 089-138 final_route.bytes po korekcie (obie kopie mają ten sam SHA-256), na pozostałych wybierz <kafel>_route.bytes. Na 086-144 sprawdź zgłoszenia edge_closures_check z raportu autora. Przed aktywacją wykonaj punkty 4 i 5.
+
+## Odbiór rundy produkty17
+
+W artifacts/codex-podlasie-produkty17-s25/removed.csv druga kolumna zawiera pełny commit. Otwórz artifacts/produkty-podlasie/<kafel>/manifest.json przez junction na F. Porównaj commit, rozmiary i SHA-256 z files. Ścieżki są względne wobec katalogu manifestu. Trzecia wartość wpisu files to historyczna ścieżka źródła. W izolowanym projekcie odtwórz derived i generated z tej samej rewizji, odczytaj routes i sprawdź KRTG. Importuj GLB wskazane przez generated/world_manifest.json. Licznik glb obejmuje też kopie robocze.
+
+- Dla 096-070 i 066-100 wybierz artifacts/tile-<kafel>-s25/private/Data, dla 060-090 użyj product/Data zamiast private/Data.
+- Dla 085-142 oraz 104-151 dodatkowe dowody są w revisions/<pełny commit>/manifest.json. Świat 085-142 pochodzi z głównego manifestu b82e2b7ffe. Końcowy commit 9e7f4bdea zmienia tylko STATUS.md.
+- Pomiń paczki bez świata. Dla 108-064 odbiór wstrzymany przez autora. Dla 072-101 w Git jest route_start.json, w paczce brak KRTG. Przed aktywacją odtwórz i zweryfikuj trasę. Sprawdź ograniczenia z WYNIKI.md autora każdego kafla i wykonaj punkty 4 i 5.
+## Dostawy z rundy produkty13
+
+Przez artifacts/produkty-podlasie/<kafel>/manifest.json sprawdź commit i SHA-256 manifestu z removed.csv raportu codex-podlasie-produkty13-s25. Następnie wykonaj kontrolę files z punktu 2. Dla 095-134 i 096-130 wybierz świat i generated z evidence/private/Data oraz trasę z routes. Modele pomocnicze z art-source pomiń przy liczeniu 130 plików świata. Katalog cache/Data zawiera wejścia do ponownej generacji. Dla 096-129 zachowano też evidence/partial. Ten kafel oraz 068-093, 105-074, 106-073 i 067-106 nie mają świata w dostawie. Wstrzymaj ich import do uzupełnienia danych.
+ 
+## Odbiór produktów z rundy produkty15
+
+Po wskazaniu rewizji z mine.csv lub second.csv uruchom z worktree `uv run --no-project python artifacts/codex-podlasie-produkty15-s25/audit.py`. W audit.csv wymagaj OK dla wybranego kafla. Kontrola odczytuje manifest przez junction na C i sprawdza pliki na F. W dziesięciu paczkach z 130 GLB świata dodatkowy model leży poza katalogiem world. Do izolowanego projektu odbiorowego przenieś Data/raw/derived/<id> i Data/Regions/<id>/generated według world_manifest.json. Nie importuj cache.
+
+Z routes wybierz dokładnie <id>_route.bytes. Dla 082-082 pomiń final.bytes, dla 086-080 użyj trasy z derived. Dla 087-079 przed aktywacją sprawdź odtworzony KRTG w playerze i szwy DK66. Dwa eksporty z bbf3b2b58b dały ten sam skrót, zgodność z oryginałem UNVERIFIED. Pomiń 071-083, 094-067 i 096-069 do czasu uzupełnienia wejść i budowy świata.
+## Runda 16
+
+W 15 paczkach z list.csv rundy 16 wybierz wyłącznie 130 GLB z katalogu kończącego się na Data/raw/derived/<kafel>/world. Dla 089-078 wejdź do artifacts/tile-podlaskie-089-078-s25/cache, pomiń 184 pliki z art-source w liczniku glb. Dla 103-150 wejdź do artifacts/tile-podlaskie-103-150-s25/product i pomiń manifest sąsiada 103-151. Wybierz manifest własnego regionu zgodny z sumami plików. Dla 102-146 trasa leży w nav. Przy kilku trasach sprawdź nazwę kafla i SHA z rewizją commit. Pozostałe 10 paczek bez świata służy do wznowienia pracy.
+Przy odbiorze odróżniaj katalog zlecenia artifacts/tile-podlaskie-XXX-YYY-s25 od paczki w magazynie. Sam task.md i obecność gałęzi w historii main nie potwierdzają wykonania zadania. Przed przeniesieniem wymagaj exit=0 w cli.status tego zlecenia. Przy braku statusu pozostaw worktree i gałąź do wyjaśnienia.
+
+Dla 085-058 użyj głównego manifest.json do importu świata. supplement-18/manifest.json opisuje wyłącznie dodatkowe wejścia GUGiK. Ich ścieżki licz względem supplement-18.
+## Runda 19 — odbiór z magazynu
+
+Otwórz artifacts/produkty-podlasie/<kafel>/manifest.json przez junction na F:. Porównaj rozmiar i SHA-256 każdego pliku z pierwszymi dwoma elementami wpisu files. Ścieżki są względne wobec katalogu paczki. Oryginalna ścieżka źródłowa może już nie istnieć. Dla 105-151 identyfikuj kafel po katalogu, ścieżkach w files i rewizji 4145a5a1ddff. Brakuje pola tile, a worlds wskazuje tylko przykładowy plik.
+
+Do izolowanego projektu odbiorowego odtwórz dane derived i generated według files i manifests. Dla 071-121, 088-149, 088-150, 085-143 i 105-151 sprawdź po 130 GLB świata oraz nagłówek KRTG trasy z routes. Dla 088-150 trasa leży w routes/, pozostałe w evidence/. Przed aktywacją sprawdź ograniczenia w raportach autorów, szwy i przejazd w playerze. 105-151 pozostaje wstrzymany dla tranzytu. Pomiń 094-158 przy imporcie, paczka zawiera wyłącznie dowody blokady źródeł.
+## Runda 20 z 18 grudnia
+
+Listę rewizji znajdziesz w artifacts/codex-podlasie-produkty20-s25/removed.csv. Otwórz artifacts/produkty-podlasie/<kafel>/manifest.json przez junction na F. Porównaj commit z SHA w tabeli. Dla 058-114, 085-144 i 105-152 różnica obejmuje wyłącznie STATUS.md. Sprawdź długość i SHA-256 każdego pliku według dwóch pierwszych elementów wpisu files.
+
+W izolowanym projekcie odbiorowym odtwórz Data/raw/derived/<kafel> i Data/Regions/<kafel>/generated. Dla 058-114 źródłami są derived/<kafel> i generated, a trasa leży w routes. Dla pozostałych odczytaj trasę z evidence według pola routes. Na 070-121 wybierz wariant zgodny z kierunkiem próby, drugi zapis znajduje się w evidence/W-E. Na 085-144 i 105-152 dodatkowe wejścia BDOT są w supplement20/Data/raw/gugik. Klucze supplement20/manifest.json to stare ścieżki źródłowe, użyj części od Data, wartości zawierają bajty i SHA-256.
+
+Pomiń 072-122, 091-150 i 116-078 przy imporcie, zachowano jedynie dowody braków wejściowych. Na 095-161 partial-generated dokumentuje przerwane far_field. Na 107-153 trasa służy wyłącznie kontroli geometrii. Wstrzymaj też odbiór 105-152 do decyzji o trybie kontekstowym. Przed aktywacją przeczytaj raport autora kafla i wykonaj kontrole z punktów 4 i 5.
+## Runda 21 z 18 grudnia
+
+W raporcie codex-podlasie-produkty21-s25 wybierz wiersz ze 130 GLB świata. Sprawdź również WYNIKI autora przed odbiorem. Dla 088-148 czytaj files jako listę obiektów z polami path, bytes i sha256. Ścieżki licz od manifest.json. Dla 085-141 oddziel props/street_props.glb od 130 plików świata. Dla 057-114 główny manifest zawiera świat i trasę. Rozpakowane wejścia GPKG mają osobny manifest w revisions/6df8dfd045b3e003629817625891fbe2505ce4fb. Sprawdzaj go względem tego podkatalogu. Wiersze z zerem GLB zachowują dowody prac częściowych.
+## Odbiór z rundy produkty22
+
+Użyj list.csv i second.csv z artifacts/codex-podlasie-produkty22-s25. Dla 074-077 wybierz prefiks artifacts/tile-podlaskie-074-077-s25/run, dla 074-078 analogicznie cache, dla 092-151 stage. W tych trzech paczkach z 314 plików w worlds wybierz 130 z Data/raw/derived/<kafel>/world. Pomiń 184 z art-source. Trasę pobierz z game pod tym samym prefiksem. Na 095-160 wszystkie kopie trasy mają identyczną sumę.
+
+Dla 082-059, 084-058 i 084-059 porównano Data i game między commitami manifestu i gałęzi bez różnic. Dla 082-059 osobno zweryfikuj dodatkowy manifest w revisions/345eabcbb47452cdc8ae533efd7a1ac041c12e08. Uzupełnienie nie zastępuje paczki bazowej. Dla 094-160 i 106-153 wstrzymaj odbiór do uzupełnienia far_field. 093-157, 102-153 i 103-153 mają wyłącznie dowody. Przed aktywacją pozostałych sprawdź warunki z WYNIKI autorów i wykonaj kroki 4–5.
+## Runda produkty23
+
+W katalogu artifacts/codex-podlasie-produkty23-s25 otwórz removed.csv bez nagłówka. Kolumny to kafel, dysk, commit, bajty, pliki, GLB świata, KRTG, wolne bajty przed i po rmwt oraz ścieżka manifestu względem junctionu artifacts/produkty-podlasie/<kafel>. Użyj dokładnie ostatniej kolumny, także dla revisions/<commit> i manifest-r23.json. Sprawdź commit oraz długości i SHA-256 plików względem katalogu tego manifestu. Dodatkowe 3 018 123 B kontroli sąsiadów 064-098 opisuje extra23/manifest.json obok manifestu paczki. Tabela raportu uwzględnia je osobno od licznika CSV.
+
+Przeczytaj evidence/WYNIKI.md autora. W izolowanym projekcie odtwórz Data/raw/derived/<kafel> oraz Data/Regions/<kafel>/generated z jednej wersji wskazanej przez world_manifest.json. Jeśli pliki leżą pod artifacts/tile-<kafel>-s25, dopasuj derived i generated po sumach świata. Wybierz odpowiadającą im trasę z routes. Wykonaj kontrole z punktów 1–5. Liczba GLB obejmuje powtórzenia i materiały robocze. Dla 060-110, 062-093 i 115-077 najpierw wydziel pojedynczy komplet. Nie aktywuj paczek bez świata ani częściowych 105-153, 107-065 i 108-065. Na 107-065 sprawdź lukę PRG przed ponownym build_world.
+## Runda produkty24 z 18 grudnia
+
+Przez junction w artifacts/produkty-podlasie wybierz podlaskie-063-102/revisions/1c9295153dc1bcd900d0d636e9e03699b15190f9 albo katalog główny podlaskie-066-110. Przyjmij manifest.json z wybranego katalogu. Zastosuj punkty 2–5 powyżej do Data/raw/derived i Data/Regions w tej samej paczce. Trasa pierwszego kafla to evidence/podlaskie-063-102_route18.bytes. Przy imporcie nadaj jej nazwę podlaskie-063-102_route.bytes. Dla drugiego wybierz evidence/podlaskie-066-110_route.bytes (kopia local ma identyczny SHA-256). Rewizje 063-107 i 097-072 z tej rundy zawierają tylko materiały diagnostyczne. Wymagają uzupełnienia wejść prep5.
+## Odbiór produktów z rundy 25
+
+W artifacts/codex-podlasie-produkty25-s25/WYNIKI.md odczytaj kolumnę „Manifest w katalogu kafla”. Otwórz tę ścieżkę przez junction artifacts/produkty-podlasie/<kafel> i zastosuj kroki 1–5. Dla 067-109 szukaj Data pod artifacts/tile-podlaskie-067-109-s25/products, dla 070-120 pod artifacts/tile-podlaskie-070-120-s25/private. Modele z art-source/world/landmarks są źródłami poza zestawem 130 GLB. Dla 067-112 użyj evidence/nav18.bytes jako podlaskie-067-112_route.bytes, dla 103-080 wybierz trasę z evidence/r2. Sześć rewizji z glb równym 0 pomiń przy imporcie.
+## Odbiór z rundy produkty26
+
+W tabeli w `artifacts/codex-podlasie-produkty26-s25/WYNIKI.md` odszukaj ścieżkę manifestu względem junctionu kafla. Tylko dla 071-087 i 088-145 jest to plik w korzeniu. Dla pozostałych wybierz `revisions/<pełny SHA>/manifest.json`. Porównaj commit z removed.csv i sprawdź rozmiar i SHA-256 każdego pliku z files względem katalogu manifestu.
+
+W izolowanym projekcie odtwórz `Data/raw/derived/<kafel>` i `Data/Regions/<kafel>/generated`. Na 103-079 weź oba z `local/stage` i trasę z Nav tego samego stage. Na 092-135 trasa jest w local, na 074-100 w evidence/qa-0776, na 088-145 w evidence/products, na pozostałych światach do odbioru w evidence. Wybierz `<kafel>_route.bytes` i wykonaj kontrole z punktów 4 i 5.
+
+Pomiń 071-083 i 124-100 z brakami wejść. Świat 093-156 w `artifacts/tile-podlaskie-093-156-s25/offline` zachowaj do diagnostyki wiaduktu S61. Wstrzymaj odbiór przejazdu do poprawy kolizji zgodnie z ADR 0905.
+## Odbiór rundy produkty27
+
+W katalogu raportu `artifacts/codex-podlasie-produkty27-s25` wybierz wiersz z `removed.csv`. Pierwsza kolumna to nazwa kafla, trzecia to commit, ostatnia to ścieżka manifestu względem junction kafla. Dla 097-120 wybierz główny `manifest.json` z tym samym commitem. Rewizja zawiera uzupełnienie dowodów. Dla 093-137 użyj aktualnego manifestu rewizji po odzyskaniu 255 plików derived. Wiersz CSV dokumentuje wcześniejszy stan. Porównaj pliki z `evidence/sha18.csv`.
+
+Przed importem zastosuj punkty 1–5. W 102-078 katalog Data znajduje się pod `artifacts/tile-podlaskie-102-078-s25/input`, w 102-079 pod `artifacts/tile-podlaskie-102-079-s25/private`. Wybieraj trasę według pola routes, także dla 088-147 (`evidence/nav18.bytes`) i 094-067 (w derived). Pomiń aktualne rewizje 090-149, 095-162, 097-122, 104-148 i 109-063 bez GLB świata.
+
+Przed kolejnym rmwt porównaj wykaz produktów z raportem autora i spisem plików poza Git. Sprawdź również katalogi bezpośrednio pod artifacts, w tym private, input i stage. Jeśli autor zgłosił wygenerowany świat, zatrzymaj usuwanie do czasu potwierdzenia jego obecności i sum w magazynie.
+## Runda 28 z 18 grudnia
+
+Ścieżki z kolumny „Manifest względem kafla” w `artifacts/codex-podlasie-produkty28-s25/WYNIKI.md` dołącz do `artifacts/produkty-podlasie/<kafel>/`. Dla sześciu dostaw z C wybierz rewizję z tabeli. Dla 094-134 i 094-137 użyj manifestu w korzeniu kafla. Sprawdź pole `commit` względem trzeciej kolumny `removed.csv` i wykonaj kontrole opisane powyżej. W 094-137 uwzględnij dodatkowy manifest w `Data/SourceManifests`, którego nie ma w rewizji Git. Przed aktywacją sprawdź ograniczenia przejazdu opisane w raporcie autora.
+## Wybór rewizji przy ponownym uruchomieniu kafla
+
+Dla gałęzi z końcówką -r2-s25 użyj tego samego junctionu podlaskie-XXX-YYY. W removed.csv z rundy archiwizacji odszukaj pełny SHA dostawy. Otwórz wskazany tam manifest.json w korzeniu kafla albo w revisions/<SHA>. Ścieżki z files rozwiązuj względem katalogu tego manifestu. Przed krokiem 1 porównaj tile i commit z zamówioną dostawą. Brak zgodnej paczki zgłoś liderowi. Sam dodatni wynik sprawdzenia przodka main może dotyczyć wspólnego commitu startowego wielu zadań.
+## Produkty30, rewizje R2 z 19 grudnia
+
+Otwórz artifacts/produkty-podlasie/<kafel> i potwierdź cel F:/kamion-archiwum/produkty-podlasie/<kafel>. W removed.csv z raportu produkty30 ostatnia kolumna wskazuje manifest względem junctionu. Dla 089-153 leży w katalogu głównym, dla pozostałych w revisions/<pełny SHA>/manifest.json. Sprawdź commit z trzeciej kolumny oraz rozmiar i SHA-256 każdego pliku względem katalogu manifestu.
+
+Pomiń sześć audytów z glb równym 0. Dla siedmiu światów odtwórz Data/raw/derived/<kafel> i Data/Regions/<kafel>/generated w izolowanym projekcie. Importuj modele według generated/world_manifest.json. Trasę <kafel>_route.bytes weź z local dla 088-151 i 089-153, dla pozostałych z evidence. Sprawdź ograniczenia w WYNIKI.md autora i wykonaj kontrole odbiorowe, w tym szew 071-083.
+## Runda produkty31 z 19 grudnia
+
+W artifacts/codex-podlasie-produkty31-s25/removed.csv wybierz wiersz z 130 w szóstej kolumnie. Do junctionu artifacts/produkty-podlasie/<kafel> dopisz ostatnią kolumnę. Porównaj commit manifestu z trzecią kolumną. Ścieżki plików licz od katalogu tego manifestu. Wykonaj kontrole z punktów 1–5.
+
+Dla 097-122 oba katalogi danych odtwórz spod artifacts/r2/Data, dla pozostałych spod Data. Trasy 104-074 i 059-113 pobierz z local, pozostałe z evidence. Przy dwóch trasach porównaj SHA przed wyborem i wstrzymaj import przy rozbieżności. Dla 059-113 i 090-138 zachowano też Data/SourceManifests/*-far-field.manifest.json. Pomiń dziesięć paczek dowodowych i 103-147. Ten ostatni ma teren bez świata i trasy. Przed wznowieniem sprawdź ADR 0759 oraz decyzję lidera o tranzycie.
+## Gdy w raporcie nie ma nowych paczek
+
+W rundzie produkty32 wszystkie 12 gałęzi miało exit=0, lecz żadna nie była scalona. Przy ponownym użyciu numeru kafla istniejący junction może nadal prowadzić do poprzedniego wydania. Do importu nowej wersji poczekaj na raport z potwierdzeniem kopii i porównaj pełny identyfikator commit w wybranym manifest.json z SHA gałęzi źródłowej zapisanym przy archiwizacji. Kod zakończenia zadania autora nie potwierdza dostawy na F.
+## Dwie rewizje tego samego kafla
+
+Dla 062-099 istnieją gałęzie pierwotna i R2. Przed importem ustal z liderem SHA wybranej rewizji. Odczytaj manifest.json przez junction w artifacts/produkty-podlasie i porównaj pole commit z tym SHA. Jeśli magazyn zawiera inną wersję, zachowaj ją i wstrzymaj import do czasu dostarczenia właściwej paczki. Po potwierdzeniu rewizji wykonaj kontrole i import z punktów 1–5.
+## Odbiór po audycie bez dostawy
+
+W rundzie 34 nie dodano paczek. Dla ponowionego kafla porównaj pole commit w manifest.json na F z SHA odbieranej gałęzi. Sprawdź również revisions/<SHA>/manifest.json. Jeśli żadna paczka nie odpowiada tej rewizji, wstrzymaj import do czasu archiwizacji po scaleniu. Samo istnienie junctionu na C nie potwierdza dostawy.
+### Wybór katalogów do importu zbiorczego
+
+Listę kafli pobierz z junctionów pod artifacts/produkty-podlasie na C. Na F obok kafli mogą leżeć katalogi robocze zadań, np. codex-podlasie-popraw3-s25. Pomiń je przy imporcie. Obecność manifest.json przez junction potwierdza dostęp do manifestu. Przed kopiowaniem świata wykonaj kontrolę sum i nagłówków z punktu 2.
+W PowerShell uruchom poniższy fragment z katalogu głównego repozytorium zawierającego magazyn. Podaj identyfikator odbieranego kafla. Wynik potwierdza dostęp do manifestu przez właściwy junction. Następnie sprawdź rewizję i sumy plików według punktów 1–2.
+
+```powershell
+$kafel = Read-Host 'Kafel podlaskie-XXX-YYY'
+if ($kafel -notmatch '^podlaskie-[0-9]{3}-[0-9]{3}$') { throw 'Błędny identyfikator' }
+$link = Get-Item -LiteralPath "artifacts/produkty-podlasie/$kafel" -ErrorAction Stop
+if ($link.LinkType -ne 'Junction' -or $link.Target -ne "F:\kamion-archiwum\produkty-podlasie\$kafel") {
+    throw 'Sprawdź cel junctionu'
+}
+Get-Content -LiteralPath "$($link.FullName)/manifest.json" -Raw -ErrorAction Stop |
+    ConvertFrom-Json -ErrorAction Stop | Select-Object commit, glb, total
+```
+## Kontrola przed odbiorem z F
+
+W raporcie rundy 6 plik junctions.csv potwierdza zgodność celu junctionu z nazwą kafla i obecność głównego manifestu w chwili pomiaru. Przed importem sprawdź ponownie cel przez (Get-Item -LiteralPath $katalogKafla).Target. Następnie wybierz manifest zgodny z rewizją regionu i zweryfikuj pliki według punktu 2. Sam wpis w CSV nie potwierdza integralności produktów ani kompletności świata.
+## Odbiór po usunięciu worktree
+
+Brak lokalnej gałęzi kafla nie przesądza o braku produktu. Listę dostaw odczytaj z magazynu, uwzględniając również revisions. Dla wybranej dostawy sprawdź w repozytorium pole commit poleceniem `git merge-base --is-ancestor <SHA> main`. Tylko kod 0 potwierdza scalenie. Następnie sprawdź zgodność z rewizją do importu i wykonaj kontrole plików opisane powyżej.
+## Odbiór po usunięciu worktree
+
+Jeśli gałąź kafla została już usunięta, sprawdź obecność rewizji z manifestu przez `git merge-base --is-ancestor <commit> main`. Wynik 0 potwierdza scalenie. Pobierz pliki regionu z tej rewizji w izolowanej kopii, a binaria z odpowiadającej jej paczki na F zgodnie z krokami 1–5. Przy braku rewizji lub błędzie Git wstrzymaj odbiór i sprawdź historię z liderem.
+
+## Odbiór R3 z rundy 35
+
+Dla 082-058, 090-149, 090-150 i 092-156 wybierz revisions/<commit> według kolumny commit w CSV rundy 35. Dla 090-149 i 092-156 końcowy commit gałęzi zmienił wyłącznie STATUS.md. Świat pochodzi z poprzedniego commitu. Przy imporcie 090-150 użyj Data/raw/derived/podlaskie-090-150 oraz Data/Regions/podlaskie-090-150/generated względem katalogu rewizji, a trasę weź z evidence. Licz 130 plików GLB w katalogu world. Dodatkowy props/street_props.glb również wymaga sprawdzenia SHA i nagłówka glTF 2.
+### Ponowna próba po błędzie CLI
+
+Jeśli scalony kafel ma `exit=1`, pozostaw jego worktree do wznowienia. Przy odbiorze sprawdź, czy manifest na F odpowiada żądanemu commitowi. Junction może nadal prowadzić do wcześniejszej dostawy. Po udanym wznowieniu ponownie sprawdź scalenie aktualnego HEAD i `exit=0` przed archiwizacją.
+
+## Import R3 z rundy 37
+
+Przez junction kafla na C otwórz revisions/<commit>/manifest.json na F. Wskaźnik glb może obejmować dodatkowe modele poza world. Sprawdź również ich sumy i nagłówki. W obu pełnych zestawach świata poniżej użyj stage/Data/raw/derived/<kafel> i stage/Data/Regions/<kafel>/generated zgodnie z punktami 2–5.
+
+| Kafel | commit produktu | Odbiór |
+|---|---|---|
+| 108-063 | ec7803b0ee9a1e7d2b3006338d11e4db5f7f8d60 | Trasa w stage/game według routes. Ograniczenia ADR 0843. |
+| 109-063 | 8c4b55b7f5c1c8be241a5ce6bef235a5db2ec8c4 | Tylko wznowienie. Brak obu far_field, ADR 0849. |
+| 115-121 | 79e3a4aed507abfb504970a0566e7242149e9ac5 | Trasa w qa według routes. Pole glb obejmuje 131 plików, z czego 130 w world. |
+
+Dla 108-063 i 115-121 późniejsze commity gałęzi zmieniły wyłącznie STATUS.md.
+Przy imporcie z `revisions/<SHA>` rozwiązuj ścieżki z `files`, `worlds` i `manifests` względem katalogu wybranego manifestu. Jeśli brakuje pliku, przerwij import. Uzupełnienie go z głównego katalogu junctionu może połączyć dwa wydania kafla.
+
+### 117-079 R3 po rundzie 39
+
+Dla rewizji 8424b7cf5654cc9fe3629e4656df07d9cd37cc7c podczas audytu 19.12 brakowało manifestu na F. Przy odbiorze przez junction podlaskie-117-079 sprawdź pole commit w manifest.json i revisions/<commit>/manifest.json. Jeśli wznowienie zmieni HEAD, użyj SHA z ponownie scalonej dostawy i wykonaj kontrole z punktu 2. Nie zastępuj R3 starszą paczką główną.
+Przy odbiorze kolejnej rundy porównaj pole `commit` manifestu z wynikiem `git rev-parse <gałąź>` przed usunięciem worktree. Sam junction potwierdza tylko lokalizację magazynu. Dla 117-079 R3 w audycie z 19 grudnia żadna paczka nie wskazywała rewizji `8424b7cf5654cc9fe3629e4656df07d9cd37cc7c`. Do czasu udokumentowania zgodności nie importuj wcześniejszych paczek jako R3.
+
+### Kontrola przed importem 117-079 R3 (runda 41)
+
+Na 19.12 junction prowadzi do paczki głównej 5632fc87a4b6bdce772cc231da067299906f69fd. Druga dostępna rewizja b1db569c03728fe5cf42e8ebb7ce19e67ac2dfd5 również nie odpowiada HEAD z rundy 39. Po wznowieniu porównaj pełny SHA dostawy z polem commit w wybranym manifeście przed odczytem stage. Przy braku zgodności wstrzymaj import.
+
+### Odbiór R3 z rundy 42
+
+Przez junction kafla na C otwórz na F plik revisions/<commit>/manifest.json. Dla każdej paczki sprawdź według punktów 2–4 wszystkie 131 GLB, w tym 130 w world. Kolumna Data wskazuje katalog zawierający raw/derived i Regions. Trasę wybierz z routes.
+
+| Kafel | commit | Data | Katalog trasy |
+|---|---|---|---|
+| 079-085 | 068a50a60086586fec161222955680d77345a1fa | Data | evidence |
+| 092-155 | 63278aa7d916ad33a1b280c14d8bd15adb55ef3c | stage/Data | stage/game |
+| 104-151 | d730ee477a59352079f7dcaf746ef9efc54de1df | Data | game |
+
+W dwóch ostatnich kaflach końcowy commit zmienił wyłącznie STATUS.md. Przed odbiorem 079-085 sprawdź połączenie z 080-085 według ADR 0783. Dla 104-151 pozostaw wyłączony tranzyt zgodnie z ADR 0887.

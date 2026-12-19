@@ -33,6 +33,24 @@ function Assert-PodlasieFile($File, $Path) {
         throw "Invalid file: $Path"
     }
 }
+$policyPath = "Data/Overrides/adr0960/$Region.json"
+$sourcePath = "$root/Data/Regions/$Region/sources.authored.json"
+$source = if (Test-Path -LiteralPath $sourcePath) { Get-Content $sourcePath -Raw | ConvertFrom-Json }
+if (($source -and $source.PSObject.Properties["adr0960"]) -or (Test-Path -LiteralPath "$root/$policyPath")) {
+    function Assert-Overlay($Record, $Expected) {
+        if ($Record.path -cne $Expected -or (Get-FileHash -LiteralPath "$root/$Expected").Hash -ne $Record.sha256) {
+            throw "ADR 0960 SHA mismatch for $Expected"
+        }
+    }
+    Assert-Overlay $source.adr0960 $policyPath
+    $policy = Get-Content "$root/$policyPath" -Raw | ConvertFrom-Json
+    if ($policy.region -cne $Region -or $policy.missing_after -ne 0) { throw "Invalid ADR 0960 overlay" }
+    Assert-Overlay $policy.mask "Data/Overrides/adr0960/$Region-mask.tif"
+    if ($policy.PSObject.Properties["continuation"]) {
+        Assert-Overlay $policy.continuation "Data/Overrides/adr0960/$Region-border.tif"
+    }
+    if ($policy.counts.grid1 -gt 0) { Assert-Overlay $policy.grid1 "Data/Overrides/adr0960/$Region-grid1.tif" }
+}
 $index = Read-PodlasieManifest "$Region.gugik-availability"
 $files = @(
     foreach ($product in 'nmt','orto') {

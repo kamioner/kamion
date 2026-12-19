@@ -1,0 +1,41 @@
+{
+ "adr0960": {
+  "grid1": 0,
+  "idw": 0,
+  "original": 3911251,
+  "outside": 553518
+ },
+ "bbox": [
+  791307,
+  705791,
+  793355,
+  707839
+ ],
+ "encoding": {
+  "decode": "z_m = offset_m + value * scale_m_per_unit",
+  "dtype": "uint16 little-endian",
+  "file": "Data/raw/derived/podlaskie-107-154/heightmap_2049.r16",
+  "offset_m": 129.0,
+  "quantisation_step_mm": 0.5188,
+  "scale_m_per_unit": 0.0005188067444876783,
+  "span_m": 34.0
+ },
+ "height_datum": "PL-EVRF2007-NH (EPSG:9651)",
+ "missing_samples": 0,
+ "node_ij_to_xy": "x = bbox.xmin + i, y = bbox.ymax - j  (row 0 = north edge)",
+ "samples": [
+  2049,
+  2049
+ ],
+ "sampling": "GRID1, recorded IDW and PRG continuation per ADR 0960",
+ "sha256_r16": "4b366d028f3fd9d93de66bbd8765a31967cf8b19544086830c675add85ae70ba",
+ "source_crs": "EPSG:2180",
+ "source_manifest": "wave-offline-nmt-podlaskie-107-154",
+ "spacing_m": 1.0,
+ "stats_m": {
+  "max": 161.5,
+  "mean": 143.473,
+  "min": 130.59
+ },
+ "unity_hint": "Unity Terrain RAW import: 16-bit, Windows byte order, flip vertically (Unity row 0 = south); terrain size x/z = bbox width/height, y = span_m, position y = offset_m - origin_z"
+}

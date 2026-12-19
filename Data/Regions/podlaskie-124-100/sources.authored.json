@@ -3,5 +3,15 @@
   "pins": {
     "nmt_year": "2025"
   },
-  "reason": "BLOCKED: PRG/BDOT uncovered 1199992 m2, 3730035 missing NMT nodes. Verify international border before setting OSM bounds."
+  "reason": "ADR 0960. GRID1 PL-EVRF2007-NH, PRG A00, ORTO within PL. Use --offline-index.",
+  "adr0960": {
+    "path": "Data/Overrides/adr0960/podlaskie-124-100.json",
+    "sha256": "df12aa153dfe08a83c884b2f0ce5aceb86545a4887545d24e9eac6e5c7641112"
+  },
+  "osm_bbox_wgs84": [
+    23.8258736956511,
+    53.09042328188246,
+    23.959568545998295,
+    53.17083372312952
+  ]
 }

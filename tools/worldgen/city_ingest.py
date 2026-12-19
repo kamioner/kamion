@@ -24,7 +24,8 @@ from .powiaty import powiaty_for_bbox, ring_bbox
 from .sources import (CHUNK, MANIFEST_DIR, REPO_ROOT, Downloader, atomic_output,
                       load_manifest, now_utc, sha256_of)
 from .terrain import fill_nmt_from_sheets, mosaic_nodes, repair_nmt
-from .regions import REGIONS, source_pins
+from .regions import REGIONS, authored_sources, source_pins
+from . import podlasie_gaps as gaps
 from .wave_inputs import regional_inputs, rows
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -318,17 +319,22 @@ def audit_masks(region, records):
     nmt_bounds = padded(region).bounds
     z = mosaic_nodes([REPO_ROOT / r["local_path"] for r in records["NMT"]], nmt_bounds)
     nmt_missing = int(z.size - np.count_nonzero(np.isfinite(z)))
-    fallback_id = source_pins(region.id).get("nmt_fallback_manifest")
+    fallback_id = authored_sources(region.id).get("nmt_fallback_manifest") or source_pins(region.id).get("nmt_fallback_manifest")
     fallback_fills = 0
     if fallback_id:
         paths = [cache_record(record) for record in load_manifest(fallback_id)["files"]]
         fallback_fills = fill_nmt_from_sheets(z, nmt_bounds, paths)
+    spec = gaps.policy(region.id)
+    if spec:
+        gaps.apply(z, nmt_bounds, spec)
+        fallback_fills = nmt_missing
     remaining = nmt_missing - fallback_fills
     with ExitStack() as stack:
         sources = [stack.enter_context(rasterio.open(REPO_ROOT / r["local_path"])) for r in records["ORTO"]]
         vrts = []
         try:
-            orto_missing, orto_total = ortho_mask_coverage(_as_epsg2180(sources, vrts), region.bbox)
+            orto_missing, orto_total = ortho_mask_coverage(_as_epsg2180(sources, vrts), region.bbox,
+                                                            country=gaps.boundary(spec))
         finally:
             for vrt in vrts:
                 vrt.close()
@@ -469,7 +475,7 @@ def audit_seams():
         if not records:
             continue
         region = REGIONS[tile]
-        bounds = padded(region).bounds if tile in audits else region.bbox
+        bounds = padded(region).bounds if tile in audits or gaps.policy(tile) else region.bbox
 
         def verify(record):
             path = record["local_path"]
@@ -487,12 +493,15 @@ def audit_seams():
             continue
         print(f"[szwy] {tile}", flush=True)
         heights = mosaic_nodes(paths, bounds)
-        fallback_id = source_pins(tile).get("nmt_fallback_manifest")
+        fallback_id = authored_sources(tile).get("nmt_fallback_manifest") or source_pins(tile).get("nmt_fallback_manifest")
         if fallback_id:
             fallback = [verify(record) for record in load_manifest(fallback_id)["files"]]
             if None in fallback:
                 continue
             fill_nmt_from_sheets(heights, bounds, fallback)
+        spec = gaps.policy(tile)
+        if spec:
+            gaps.apply(heights, bounds, spec)
         if audits.get(tile, {}).get("nmt_singleton_fills"):
             repair_nmt(heights, bounds, {r["godlo"] for r in records}, lambda: shapely.STRtree([]))
         years[tile] = "+".join(sorted({str(r.get("akt_rok", "UNVERIFIED")) for r in records}))

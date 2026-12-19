@@ -13,3 +13,11 @@ Po zatwierdzeniu pokrycia przez lidera powtórzyć staging i pomiary, sprawdzić
 Na W (X 826123) wszystkie 5 osi z seam.log karty 211 ma zgodne ID, klasę i XY po zaokrągleniu do 0,001 m w OSM karty 218. Dodatkowy track grade5 168384574 na Y 595802,103 nie występuje w tym zestawieniu. Sprawdzić filtr dróg przed odbiorem. PC TIR 699259138 na Y 595423,179 ma dwa pasy, hgv=designated i oneway=yes z zachodu na wschód. DK65 699259146 na Y 595433,032 ma dwa pasy i brak tagu oneway. Nie prowadzić powrotu pod prąd PC TIR. To porównanie źródeł, ciągłość grafu i ΔZ pozostają UNVERIFIED.
 
 CheckOnly ponownie odrzucony. Dowody w audit18.log, west18.txt i stage18.log w katalogu zadania. Zachować blokadę do ponownego audytu pokrycia.
+
+## Aktualizacja 19.12.2026 po ADR 0960
+
+Blokada źródeł z 18.12 została zniesiona przez lidera. Odbiór GIS częściowy, player oczekuje. Z kotwicy NMT 136,84 m PL-EVRF2007-NH. W buforze i rdzeniu razem 734 734 próbki oryginalne, 2 424 570 GRID1, 1 305 465 kontynuacji PRG, IDW 0, braków 0. Rdzeń 2049², orto 8192², 64 chunki High i 64 Low plus far field.
+
+DK65 od W do skrzyżowania 3940555975, 401 m. Pierwotne 827 m przecinało szlaban 279996617 na 818 m. Zachowano szlaban i skrócono trasę. Kontrola statyczna po zmianie bez kolizji i braków nawierzchni. Powrót sprawdzony w grafie z osobnej jezdni. Nie zatwierdzać przejazdu granicznego. Relacja 20192768 ma nieustalone from_way.
+
+Szew W z kartą 211 ma 5 dróg, 0 FAIL, przejście na 390903465. DK65 ma 7,5 m i Z terenu 155,75 m z obu stron. Maksymalna różnica R16 na W 0,748 mm. Do kontroli w playerze pozostają para DK65 / PC TIR przed ResolveClosures, dwa ślepe zakończenia pasów na trasie i oznakowanie przejścia przy skrzyżowaniu. E/S/N bez produktów sąsiadów. Szczegóły w artifacts/tile-podlaskie-124-100-r3-s25/WYNIKI.md.

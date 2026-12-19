@@ -1,0 +1,66 @@
+{
+  "provenance": "OSM podlaskie-261108, ADR 0527. Parametry kamer i zasięgi WORKING_VALUE.",
+  "schema": "truck-sim-pl/place-cameras/1",
+  "cameras": [
+    {
+      "pos_en": [
+        -936.7219999999506,
+        -8.537999999942258
+      ],
+      "note": "Wlot od zachodu",
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "heading_deg": 116,
+      "eye_m": 1.6,
+      "id": "sokolska"
+    },
+    {
+      "pos_en": [
+        -822.4170000000158,
+        -68.4429999999702
+      ],
+      "note": "Plac Jagielloński, drzewa i wloty",
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "heading_deg": 75,
+      "eye_m": 1.6,
+      "id": "plac"
+    },
+    {
+      "pos_en": [
+        -709.9309999999823,
+        142.59999999997672
+      ],
+      "note": "Widok na plac",
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "heading_deg": 220,
+      "eye_m": 1.6,
+      "id": "legionowa"
+    },
+    {
+      "pos_en": [
+        -238.41799999994691,
+        319.7260000000242
+      ],
+      "note": "Oś DW676 ku centrum",
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "heading_deg": 250,
+      "eye_m": 1.6,
+      "id": "grodzienska"
+    },
+    {
+      "pos_en": [
+        -165.6600000000326,
+        -1011.5409999999683
+      ],
+      "note": "Wjazd od południa",
+      "fov_deg": 65,
+      "pitch_deg": -2,
+      "heading_deg": 335,
+      "eye_m": 1.6,
+      "id": "poludnie"
+    }
+  ]
+}

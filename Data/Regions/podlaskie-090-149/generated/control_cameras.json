@@ -1,0 +1,297 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0157",
+   "look_at": [
+    -103.322,
+    -810.436,
+    174.053
+   ],
+   "note": "driver eye 2.5 m, control route s = 157 m of 2198 m (Wojska Polskiego)",
+   "pos": [
+    -90.902,
+    -869.166,
+    174.928
+   ],
+   "route_s_m": 156.965,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0471",
+   "look_at": [
+    -158.809,
+    -501.449,
+    175.117
+   ],
+   "note": "driver eye 2.5 m, control route s = 471 m of 2198 m (Wojska Polskiego)",
+   "pos": [
+    -146.335,
+    -560.168,
+    176.622
+   ],
+   "route_s_m": 470.895,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0785",
+   "look_at": [
+    -214.114,
+    -192.431,
+    175.483
+   ],
+   "note": "driver eye 2.5 m, control route s = 785 m of 2198 m (Wojska Polskiego)",
+   "pos": [
+    -201.943,
+    -251.202,
+    176.495
+   ],
+   "route_s_m": 784.825,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1099",
+   "look_at": [
+    -256.339,
+    117.611,
+    172.876
+   ],
+   "note": "driver eye 2.5 m, control route s = 1099 m of 2198 m (unnamed)",
+   "pos": [
+    -255.642,
+    57.633,
+    174.833
+   ],
+   "route_s_m": 1098.755,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1413",
+   "look_at": [
+    -76.912,
+    358.418,
+    175.85
+   ],
+   "note": "driver eye 2.5 m, control route s = 1413 m of 2198 m (Utrata)",
+   "pos": [
+    -121.605,
+    318.355,
+    176.816
+   ],
+   "route_s_m": 1412.685,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1727",
+   "look_at": [
+    76.944,
+    619.359,
+    175.781
+   ],
+   "note": "driver eye 2.5 m, control route s = 1727 m of 2198 m (Utrata)",
+   "pos": [
+    69.861,
+    559.666,
+    177.322
+   ],
+   "route_s_m": 1726.614,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s2041",
+   "look_at": [
+    110.517,
+    927.555,
+    176.147
+   ],
+   "note": "driver eye 2.5 m, control route s = 2041 m of 2198 m (Utrata)",
+   "pos": [
+    105.773,
+    867.689,
+    177.665
+   ],
+   "route_s_m": 2040.544,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_01_above",
+   "look_at": [
+    -262.174,
+    172.067,
+    171.917
+   ],
+   "note": "roundabout from ~40 m: Rondo Unii Europejskiej",
+   "pos": [
+    -192.174,
+    252.067,
+    213.917
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_02_above",
+   "look_at": [
+    82.257,
+    806.28,
+    175.638
+   ],
+   "note": "roundabout from ~40 m: Rondo Wielkiej Orkiestry Świątecznej Pomocy",
+   "pos": [
+    152.257,
+    886.28,
+    217.638
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "south",
+   "look_at": [
+    -65.057,
+    -924.0,
+    170.145
+   ],
+   "note": "place camera: QA south",
+   "pos": [
+    -65.057,
+    -1024.0,
+    173.638
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "west",
+   "look_at": [
+    -924.0,
+    509.199,
+    167.542
+   ],
+   "note": "place camera: QA west",
+   "pos": [
+    -1024.0,
+    509.199,
+    171.034
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "north",
+   "look_at": [
+    107.957,
+    924.0,
+    172.588
+   ],
+   "note": "place camera: QA north",
+   "pos": [
+    107.957,
+    1024.0,
+    176.08
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 65.0,
+   "id": "turn",
+   "look_at": [
+    76.675,
+    797.409,
+    173.193
+   ],
+   "note": "place camera: QA turn",
+   "pos": [
+    94.04,
+    895.89,
+    176.685
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 322.333,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    509.199,
+    171.587
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -986.145,
+    510.532,
+    171.255
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    676.39,
+    168.812
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    1010.718,
+    711.993,
+    168.528
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -65.057,
+    -1023.0,
+    174.148
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    -71.761,
+    -986.596,
+    174.29
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    107.957,
+    1023.0,
+    176.633
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    103.71,
+    986.24,
+    176.739
+   ],
+   "type": "persp"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "podlaskie-090-149",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

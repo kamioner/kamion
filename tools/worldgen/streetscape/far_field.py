@@ -742,6 +742,12 @@ def extract_ring_gis(region_id: str, ox: float, oy: float, half: float = 1024.0)
     if region_buildings.exists():
         sources_sha["region/buildings.geojson"] = _sha256(region_buildings)
 
+    foreign = None
+    if (REPO / "Data/Overrides/adr0960" / f"{region_id}.json").exists():
+        sources_sha["prg/A00"] = _sha256(REPO / "Data/Admin/adr0960-outside.geojson")
+        foreign = shapely.affinity.translate(PW._adr0960_foreign(), xoff=-ox, yoff=-oy)
+        foreign_osm = foreign.buffer(-200)
+
     cache_path = (OUTPUT_ROOT or REPO) / "Data" / "raw" / "derived" / region_id / "world" / "far_field_gis_cache.json"
     if cache_path.exists():
         try:
@@ -863,6 +869,8 @@ def extract_ring_gis(region_id: str, ox: float, oy: float, half: float = 1024.0)
             if rect.geom_type != "Polygon" or rect.area < 30.0:
                 continue
             rc = np.round(np.asarray(rect.exterior.coords)[:4], 1).tolist()
+            if foreign is not None and foreign.intersects(Polygon(rc)):
+                continue
             if not building_rectangle_outside_region(rc, half, building_exclusion):
                 boundary_exclusions["bdot_rectangle"] += 1
                 continue
@@ -1099,6 +1107,8 @@ def extract_ring_gis(region_id: str, ox: float, oy: float, half: float = 1024.0)
                     if rect.geom_type != "Polygon" or rect.area < 35.0:
                         return
                     rc = np.round(np.asarray(rect.exterior.coords)[:4], 1).tolist()
+                    if foreign is not None and foreign_osm.intersects(Polygon(rc)):
+                        return
                     if not building_rectangle_outside_region(rc, half, building_exclusion):
                         boundary_exclusions["osm_rectangle"] += 1
                         return

@@ -36,6 +36,7 @@ from PIL import Image
 import buildings as bld
 import osm_extract
 import regions
+import podlasie_gaps as gaps
 import roadgraph
 import terrain
 from sources import MANIFEST_DIR, RAW_ROOT, REPO_ROOT, atomic_output, load_manifest, sha256_of, write_if_changed
@@ -130,6 +131,9 @@ def build_terrain(region, out_dir: Path, raw_dir: Path, nmt_id: str, margin: int
         core_valid_before = int(np.count_nonzero(np.isfinite(core)))
         source_fills = terrain.fill_nmt_from_sheets(z, bounds, fallback_paths)
         core_fills = int(np.count_nonzero(np.isfinite(core))) - core_valid_before
+    spec = gaps.policy(region.id)
+    if spec:
+        gaps.apply(z, bounds, spec)
     if margin:
         fills = terrain.repair_nmt(z, bounds, {f["godlo"] for f in files}, road_footprints)
     z = core
@@ -161,6 +165,9 @@ def build_terrain(region, out_dir: Path, raw_dir: Path, nmt_id: str, margin: int
         "missing_samples": missing,
         "sha256_r16": sha_bytes(data),
     }
+    if spec:
+        meta["adr0960"] = spec["counts"]
+        meta["sampling"] = "GRID1, recorded IDW and PRG continuation per ADR 0960"
     if fallback_nmt_id:
         meta["nmt_fallback"] = {"source_manifest": fallback_nmt_id, "samples": core_fills,
                                 "margin_samples": source_fills - core_fills, "margin_m": margin}
@@ -200,7 +207,7 @@ def _as_epsg2180(srcs: list, vrts: list) -> list:
     return out
 
 
-def ortho_mask_coverage(sources, bounds, resolution=0.25):
+def ortho_mask_coverage(sources, bounds, resolution=0.25, country=None):
     from rasterio.merge import merge
 
     def copy_valid(merged, new, merged_mask, new_mask, **_):
@@ -208,8 +215,12 @@ def ortho_mask_coverage(sources, bounds, resolution=0.25):
         valid = ~np.broadcast_to(new_mask, new.shape).any(axis=0)
         merged[0, valid] = 1
 
-    coverage, _ = merge(sources, indexes=[1, 2, 3], output_count=1, bounds=bounds,
+    coverage, transform = merge(sources, indexes=[1, 2, 3], output_count=1, bounds=bounds,
                         res=resolution, nodata=0, dtype="uint8", method=copy_valid)
+    if country is not None:
+        from rasterio.features import rasterize
+        pl = rasterize([country], out_shape=coverage.shape[1:], transform=transform).astype(bool)
+        return int(np.count_nonzero(pl & (coverage[0] == 0))), int(pl.sum())
     return int(coverage.size - np.count_nonzero(coverage)), coverage.size
 
 
@@ -240,7 +251,8 @@ def build_ortho(region, raw_dir: Path, orto_id: str, audit_coverage: bool = Fals
         if not out.exists() or not stamp.exists() or stamp.read_text() != stamp_value:
             aligned = _as_epsg2180(srcs, vrts)
             if audit_coverage:
-                missing, total = ortho_mask_coverage(aligned, region.bbox)
+                missing, total = ortho_mask_coverage(aligned, region.bbox,
+                                                     country=gaps.boundary(gaps.policy(region.id)))
                 if missing:
                     raise ValueError(f"{region.id}: ORTO mask leaves {missing}/{total} pixels uncovered")
             mosaic, transform = merge(aligned, bounds=region.bbox, res=0.25, nodata=0)
@@ -350,13 +362,16 @@ def main() -> None:
     gf_path = out_dir / "graph_filter.authored.json"      # ADR 0204: authored_override, optional per region
     gf = json.loads(gf_path.read_text(encoding="utf-8")) if gf_path.exists() else {}
     authored_speeds = roadgraph.load_authored_speeds()
+    country = gaps.boundary(gaps.policy(region.id))
+    osm_area = country.buffer(200) if country is not None else None
     graph = roadgraph.build(layers["roads"], layers["points"], region.bbox, bdot_roads=bdot_roads,
-                            drop_service=gf.get("drop_service", ()), drop_ways=gf.get("drop_osm_ways", ()),
+                            clip_area=osm_area, drop_service=gf.get("drop_service", ()), drop_ways=gf.get("drop_osm_ways", ()),
                             authored_speeds=authored_speeds, authored_truck_access=roadgraph.load_authored_truck_access())
     def road_footprints():
         from roads.network import edge_section
         # Include roads on the far side of the plan margin, before clipping the final tile.
-        nearby = roadgraph.build(layers["roads"], layers["points"], tile.buffer(50).bounds, bdot_roads=bdot_roads)
+        nearby = roadgraph.build(layers["roads"], layers["points"], tile.buffer(50).bounds,
+                                 bdot_roads=bdot_roads, clip_area=osm_area)
         return shapely.STRtree([shapely.LineString(e["geometry"]).buffer(edge_section(e).width / 2)
                                for e in nearby["edges"]])
 
@@ -395,6 +410,9 @@ def main() -> None:
                     d.setdefault(k, v)
         bubd = pd.concat(parts, ignore_index=True).drop_duplicates("LOKALNYID").reset_index(drop=True)
     feats = bld.merge(bubd, lod1, lod2, layers["buildings"], region.bbox)
+    if country is not None:
+        feats = [f for f in feats if (osm_area if f["footprint_source"] == "osm" else country)
+                 .covers(f["geometry"])]
     gj = buildings_geojson(feats)
     gj["sources"] = {"footprints": f"gugik-bdot10k-{t}", "heights": [f"gugik-lod1-2024-{t}", f"gugik-lod2-2017-{t}"],
                      **({"powiaty": list(region.powiaty)} if region.teryt_powiat_extra else {}),

@@ -1,0 +1,49 @@
+{
+  "region": "podlaskie-117-079",
+  "bounds": [
+    811755,
+    552159,
+    813867,
+    554271
+  ],
+  "crs": "EPSG:2180",
+  "datum": "PL-EVRF2007-NH",
+  "counts": {
+    "original": 4464768,
+    "grid1": 1,
+    "idw": 0,
+    "outside": 0
+  },
+  "missing_before": 1,
+  "missing_after": 0,
+  "core_missing_before": 1,
+  "mask": {
+    "path": "Data/Overrides/adr0960/podlaskie-117-079-mask.tif",
+    "sha256": "778442290ecdbbd41761bbca3d3946e7f24d2cf7425c3346d893c87bd45a097f"
+  },
+  "codes": "0 original PL, 1 GRID1 PL, 2 IDW PL, 3 outside PRG",
+  "provider": "GUGiK",
+  "supplements": [
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/81449/81449_1658673_N-34-120-C-b-3-3.asc",
+      "sha256": "5b83d9b4aa28c83d51a320eb9a407e42462e5c60015193a96343241577ded7e1",
+      "nodes": 0
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73758/73758_1021306_N-34-120-C-b-3-3.xyz.zip",
+      "sha256": "7ad5000e9d0c78ed59b781e9838a55e85304f617802e9ee48ada45bbf2fb8102",
+      "nodes": 0
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73758/73758_1021320_N-34-120-C-d-1-1.xyz.zip",
+      "sha256": "13fe7496b175fcd1477b4bc88884928a7f614f1e2f39fe0a8dea80725777886e",
+      "nodes": 1
+    }
+  ],
+  "prg_url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ms%3AA00_Granice_panstwa&SRSNAME=EPSG%3A2180",
+  "prg_sha256": "167fc10f30e3a6f51f02b9ebb7cbaf97f9b151ad385515459291a33574f2b622",
+  "grid1": {
+    "path": "Data/Overrides/adr0960/podlaskie-117-079-grid1.tif",
+    "sha256": "f46e90e1a973ed5d2fa5cc8d3ba69ecee45107fdb320299a6b56d00ecbcbd11b"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "region": "podlaskie-090-151",
+  "bounds": [
+    756459,
+    699615,
+    758571,
+    701727
+  ],
+  "crs": "EPSG:2180",
+  "datum": "PL-EVRF2007-NH",
+  "counts": {
+    "original": 4464768,
+    "grid1": 0,
+    "idw": 1,
+    "outside": 0
+  },
+  "missing_before": 1,
+  "missing_after": 0,
+  "core_missing_before": 1,
+  "mask": {
+    "path": "Data/Overrides/adr0960/podlaskie-090-151-mask.tif",
+    "sha256": "24902ebf9a7943cbe36f66a42b51db2b857ef98e36b09e86ff21663838d50b8e"
+  },
+  "codes": "0 original PL, 1 GRID1 PL, 2 IDW PL, 3 outside PRG",
+  "provider": "GUGiK",
+  "supplements": [
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/81430/81430_1638698_N-34-70-D-b-3-4.asc",
+      "sha256": "66c354c2cf4da91458e74c61611f8b09ac2cd8a7c40c8159bc78bf137136018f",
+      "nodes": 0
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/81430/81430_1635091_N-34-70-D-b-3-2.asc",
+      "sha256": "934517926c397f3c7e424eb9c17abaa4360a75a9e3a68a052f2f9cfc71fb2853",
+      "nodes": 0
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/78797/78797_1434433_N-34-70-D-b-3-2.asc",
+      "sha256": "934517926c397f3c7e424eb9c17abaa4360a75a9e3a68a052f2f9cfc71fb2853",
+      "nodes": 0
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/78797/78797_1434435_N-34-70-D-b-3-4.asc",
+      "sha256": "c357079b34251b96e179f9473f7babc20253087e1f87b72a1c22a50f1feee8d6",
+      "nodes": 0
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/74334/74334_1063932_N-34-70-D-b-3-2.asc",
+      "sha256": "3dbb1f35607a93e60c5ced1caebbe495c0585c8080f0b2848551a017d5089b27",
+      "nodes": 0
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/74334/74334_1063934_N-34-70-D-b-3-4.asc",
+      "sha256": "ab3ed182298f19837459b67849657ae723bdd172822ff24219649340e501c97a",
+      "nodes": 0
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73021/73021_914579_N-34-70-D-b-3-2.asc",
+      "sha256": "592595131930505c7026ded098ade6545e8592214612ba0b48bbbfd9f2146b7a",
+      "nodes": 0
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73021/73021_914581_N-34-70-D-b-3-4.asc",
+      "sha256": "aeb09464bd266b40e9eceffae600d9ebdee9cc3b8f3d134051ead67b01974fcc",
+      "nodes": 0
+    },
+    {
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMT/GRID1/WCS/DigitalTerrainModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DTM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(756731.5,756738.5)&SUBSET=y(700443.5,700450.5)",
+      "sha256": "315fde0153a62acfcc0eaad1c399ce9b340a04ca6a28b51d05173bf00e6c7b79",
+      "nodes": 0
+    }
+  ],
+  "prg_url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ms%3AA00_Granice_panstwa&SRSNAME=EPSG%3A2180",
+  "prg_sha256": "167fc10f30e3a6f51f02b9ebb7cbaf97f9b151ad385515459291a33574f2b622"
+}
