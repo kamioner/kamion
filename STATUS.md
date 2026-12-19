@@ -8914,3 +8914,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 ## B-9815 · codex-g122-b9815-s25
 - Wznowienie po git merge main do d1c55e2c34. Brak wcześniejszych plików B-9815 i osobnych commitów WIP. Przeczytano reguły, D102–107, S117 i CargoFit.
 - Dalej po dodaniu modelu: git diff --cached --check
+- Model grupuje po dobie od zera i ID hali. Walidacja referencji i kwot, sumy checked, bramka CargoFit.
+- Dalej: git grep -n B9815Tests -- game/Assets/_Project/Tests
