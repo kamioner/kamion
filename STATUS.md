@@ -8573,3 +8573,6 @@ Następny krok po dodaniu B7007Tests: git diff --check
 
 B-7007 | Dodano 8 przypadków NUnit EditMode. Unity czeka na odbiór D107.
 Następny krok po przygotowaniu kopii: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g94-b7007-s25\proba
+
+B-7007 | Offline 53/53, porównania 10000/10000, GIS 77/77. Raport artifacts/codex-g94-b7007-s25/WYNIKI.md. Unity UNVERIFIED do D107.
+Następny krok lidera po odbiorze fali w katalogu XML: rg "Game.Tests.EditMode.B7007Tests" -g "*.xml"
