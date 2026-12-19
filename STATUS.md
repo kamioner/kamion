@@ -8651,3 +8651,7 @@ Następnie `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-p
 
 ## tile-podlaskie-092-156-r3-s25 — Archiwum 361 plików SHA OK, usunięto 1390670275 B
 Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produkty-podlasie/podlaskie-092-156/revisions/7a1dcd03a4a5ac8e4865d5cad2fcbf361e89c9eb/manifest.json'`
+
+## B-8514
+Model RailExpoBoxes w dwóch przebiegach, nadmiar na starcie lub po odbiorach.
+Następnie: dotnet new console -o artifacts/codex-g109-b8514-s25/proba --no-restore
