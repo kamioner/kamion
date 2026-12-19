@@ -8596,3 +8596,5 @@ B-7911 | Model z bramką CargoFit i sumą przedziałów dla każdego ID. Brak BA
 Następnie: dotnet new console -o artifacts/codex-g103-b7911-s25/proba --no-restore
 B-7911 | Przygotowano 7 przypadków NUnit i projekt SDK.
 Następnie: pwsh -File artifacts/codex-g103-b7911-s25/offline.ps1
+B-7911 | .NET 119/119, GIS 77/77. Raport artifacts/codex-g103-b7911-s25/WYNIKI.md. Unity UNVERIFIED do odbioru fali.
+Następnie (lider po integracji): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
