@@ -8671,3 +8671,5 @@ B-9201 — Model CragRouteKit z bramką palet, grupowaniem i brakami do kolejnej
 Następny krok: dotnet new console -o artifacts/codex-g116-b9201-s25/proba --no-restore
 B-9201 — 6 przypadków NUnit EditMode, w tym remis i granica long.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/CragRouteKit.cs artifacts/codex-g116-b9201-s25/proba
+B-9201 — 37/37 asercji offline, 77/77 GIS. Raport artifacts/codex-g116-b9201-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera przy odbiorze D107: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
