@@ -8681,3 +8681,6 @@ Następny krok: New-Item -ItemType Directory -Force artifacts/codex-g116-b9208-s
 
 B-9208 — dodano 5 przypadków NUnit EditMode, w tym wspólną skrzynię i long.MaxValue.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/CragResetDelay.cs artifacts/codex-g116-b9208-s25/proba
+
+B-9208 — .NET 5/5, 40 asercji, GIS 77/77. Unity UNVERIFIED do odbioru fali z XML.
+Następny krok lidera: git show --stat c06998d6b5
