@@ -8575,3 +8575,5 @@ B-7507 · ClockDialAccess, 3 stany operacji, walidacja przed wyborem okna.
 Dalej: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g99-b7507-s25\proba --no-restore
 B-7507 · 23 przypadki EditMode, kopie w proba.
 Dalej po dodaniu asercji: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g99-b7507-s25\proba -c Release
+B-7507 · .NET 69/69, GIS 77/77. C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g99-b7507-s25\WYNIKI.md. Unity UNVERIFIED.
+Po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B7507Tests'
