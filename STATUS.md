@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7303 — model doboru podstawy, 3 stany operacji, weryfikacja CargoFit przed geometrią.
 Następnie dopisać NUnit i sprawdzić: git diff --check
+
+B-7303 — 8 przypadków NUnit EditMode, kopie w proba.
+Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g97-b7303-s25\proba
