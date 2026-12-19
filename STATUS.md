@@ -8675,3 +8675,6 @@ Komenda: dotnet --version
 
 B-8907 — .NET 48/48 asercji, GIS 77/77, GUID unikalne. artifacts/codex-g113-b8907-s25/WYNIKI.md. Unity UNVERIFIED.
 Lider po zajęciu slotu sprawdza 7 przypadków w XML — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+Podlasie 39 — 117-079 R3 scalony, exit=1. Bez usuwania. Audyt w artifacts/codex-podlasie-produkty39-s25/audit.csv.
+Dalej — Get-Content docs/produkty-podlasie-s25.md -Tail 20
