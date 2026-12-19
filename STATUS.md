@@ -8570,3 +8570,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-7009 · Model wybiera najkrótszy dojazd, liczy oba niedobory i sprawdza CargoFit.
 Następnie przygotuj NUnit w pliku otwartym poleceniem `code game/Assets/_Project/Tests/EditMode/B7009Tests.cs`.
+
+B-7009 · Przygotowano 7 przypadków NUnit EditMode. Unity UNVERIFIED.
+Następnie skopiuj źródła do próby offline i wykonaj `dotnet run --project artifacts/codex-g94-b7009-s25/proba`.
