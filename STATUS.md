@@ -8567,3 +8567,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/CinemaCircuit.cs
 
 B-6512 Przygotowano 8 przypadków NUnit EditMode. Unity UNVERIFIED.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/CinemaCircuit.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g89-b6512-s25\proba
+
+B-6512 .NET 73/73 asercje, GIS 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g89-b6512-s25/WYNIKI.md. Lider sprawdzi 8 przypadków Game.Tests.EditMode.B6512Tests w XML fali.
+Powtórzenie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g89-b6512-s25\proba -c Release
