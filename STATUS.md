@@ -8582,3 +8582,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-7101 — GIS 77/77, raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g95-b7101-s25/WYNIKI.md. Unity UNVERIFIED (D107).
 Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.Tests.EditMode.B7101Tests'
+
+B-7302 · Model dwóch orientacji, bramka CargoFit, niedobór i walidacja. W bazie 4e1b3ce6 brak modelu i testów.
+Następnie przygotować testy i kopie offline poleceniem `Copy-Item game/Assets/_Project/Gameplay/{CargoFit,BalloonMeetMats}.cs artifacts/codex-g97-b7302-s25/proba`.
