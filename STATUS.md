@@ -8672,3 +8672,6 @@ Następnie: Copy-Item game/Assets/_Project/Gameplay/CycleStageWheelPairs.cs arti
 
 B-8908 — 5 przypadków NUnit EditMode, oba GUID sprawdzone w Git.
 Następnie: dotnet run --project artifacts/codex-g113-b8908-s25/proba -c Release
+
+B-8908 — kod 8d958949fbffa3b4ee53cd188811ff69b8fc17b2, .NET 19/19, budżety 77/77. Raport artifacts/codex-g113-b8908-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B8908Tests'
