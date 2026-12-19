@@ -8600,3 +8600,6 @@ Następnie: git add game/Assets/_Project/Tests/EditMode/B8014Tests.cs* STATUS.md
 
 B-8014 • Przygotowano 11 przypadków NUnit EditMode.
 Następnie: dotnet run --project artifacts/codex-g104-b8014-s25/proba -c Release
+
+B-8014 • .NET 11/11, 90 asercji. Budżety GIS 77/77. Unity UNVERIFIED do odbioru fali.
+Następnie (lider, D107): pwsh scripts/test.ps1 -Platform EditMode
