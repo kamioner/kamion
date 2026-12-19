@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-7913: model wyboru pełnych okien, CargoFit i walidacja. Start 9a84b68b, brak modelu i testów, BACKLOG-S98 nieobecny.
 Następnie: New-Item -ItemType Directory -Force 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g103-b7913-s25\proba'
+
+B-7913: 6 przypadków NUnit do odbioru D107. Katalog próby gotowy.
+Następnie: dotnet new console -o 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g103-b7913-s25\proba' --no-restore
