@@ -8657,3 +8657,5 @@ Model RailExpoBoxes w dwóch przebiegach, nadmiar na starcie lub po odbiorach.
 Następnie: dotnet new console -o artifacts/codex-g109-b8514-s25/proba --no-restore
 B-8514 przygotowano 5 metod NUnit EditMode.
 Następnie: dotnet run --project artifacts/codex-g109-b8514-s25/proba
+B-8514 offline 5/5, 44 asercje, budżety 77/77. Raport artifacts/codex-g109-b8514-s25/WYNIKI.md.
+Lider po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B8514Tests'
