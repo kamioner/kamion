@@ -8573,3 +8573,6 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 
 B-7108 — model 1 rampy, walidacja i scalanie zajętości. BACKLOG-S90 nieobecny.
 Następnie: Get-Content game/Assets/_Project/Gameplay/KilnTileRamp.cs
+
+B-7108 — przygotowano 16 przypadków NUnit EditMode do odbioru D107.
+Następnie: dotnet test artifacts/codex-g95-b7108-s25/proba
