@@ -8572,3 +8572,4 @@ B-6902 · 20 przypadków NUnit. Dalej po przygotowaniu próby: dotnet run --proj
 B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g93-b6902-s25/WYNIKI.md. Unity UNVERIFIED. Po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B6902Tests'
 B-7502 | Model ClockDialHands gotowy, CargoFit przed walidacją. Dalej: Get-Content game/Assets/_Project/Gameplay/ClockDialHands.cs i przygotowanie B7502Tests.
 B-7502 | 7 przypadków NUnit. Dalej: dotnet run --project artifacts/codex-g99-b7502-s25/proba -c Release
+B-7502 | .NET 64/64, GIS 77/77. Raport artifacts/codex-g99-b7502-s25/WYNIKI.md. Unity UNVERIFIED, lider zbiorczo: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B7502Tests, 7 przypadków).
