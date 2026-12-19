@@ -8563,3 +8563,5 @@ B-5813 · SDK 41/41 asercji, GIS 77/77. Raport artifacts/codex-g82-b5813-s25/WYN
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5813Tests'
 
 B-6610 WIP — model DomeShows z kontrolą CargoFit i przerw. Dalej po dodaniu testów: `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g90-b6610-s25\proba`.
+
+B-6610 WIP — 8 przypadków NUnit EditMode. Dalej: `dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g90-b6610-s25\proba`.
