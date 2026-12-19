@@ -8916,3 +8916,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Dalej sprawdzić kontrakt przed implementacją przez `Get-Content game/Assets/_Project/Gameplay/CargoFit.cs`.
 - Model Plan sprawdza palety, zapasy, oba odcinki i okno wydania. Trzy wyniki operacyjne, błędy danych przez wyjątki.
 - Dalej przygotować testy i sprawdzić zmiany przez `git diff --cached --check`.
+- Dodano 8 przypadków B10212Tests, w tym zamknięcie i powrót dokładnie w terminie.
+- Dalej w katalogu dowodów `dotnet run --project proba` po skopiowaniu źródeł.
