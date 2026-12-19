@@ -8597,3 +8597,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/PaneRescueMirror.cs # przygotow
 
 B-7902 — 6 przypadków NUnit EditMode, oba kierunki walidacji.
 Dalej: dotnet new console -o artifacts/codex-g103-b7902-s25/proba --no-restore
+
+B-7902 — offline 89/89, GIS 77/77, artifacts/codex-g103-b7902-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 # XML Game.Tests.EditMode.B7902Tests (6)
