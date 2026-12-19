@@ -8770,3 +8770,6 @@ tile-podlaskie-094-159-r3-s25 Archiwum F:/kamion-archiwum/produkty-podlasie/podl
 
 B-9608 Model jednej palety i 4 rodzaje naruszeń.
 Następny krok — dotnet new console -o artifacts/codex-g120-b9608-s25/proba --no-restore
+
+B-9608 5 przypadków NUnit EditMode dla B9608Tests.
+Następny krok — dotnet run --project artifacts/codex-g120-b9608-s25/proba
