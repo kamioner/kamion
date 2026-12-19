@@ -8603,3 +8603,7 @@ Dalej: Select-String '^## B-' docs/owner/BACKLOG-S103.md
 ## G108 · karty
 15 kart, 60 różnych ścieżek, brak kolizji na main i w 3447 plikach planów i zleceń. Rezerwacje pojedyncze.
 Dalej: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt' -Tail 15
+
+## G108 · kolejka
+Zweryfikowano 15 task.md i wpisy w kolejności B. Raport zapisany. Odbiór po realizacji.
+Dalej: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g108-b84*-s25/cli.status'
