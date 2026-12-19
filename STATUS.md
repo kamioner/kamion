@@ -8572,3 +8572,4 @@ B-6902 · 20 przypadków NUnit. Dalej po przygotowaniu próby: dotnet run --proj
 B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g93-b6902-s25/WYNIKI.md. Unity UNVERIFIED. Po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B6902Tests'
 B-7510 Model jednej skrzyni i skanu. Dalej: Get-Content game/Assets/_Project/Gameplay/ClockDialSeal.cs
 B-7510 Dodano 18 przypadków NUnit. Dalej: dotnet new console -o artifacts/codex-g99-b7510-s25/proba --no-restore
+B-7510 .NET 179/179, GIS 77/77, NUnit kompilacja OK. artifacts/codex-g99-b7510-s25/WYNIKI.md. Unity UNVERIFIED. Po odbiorze: Select-String -Path artifacts/tests/*.xml -SimpleMatch Game.Tests.EditMode.B7510Tests
