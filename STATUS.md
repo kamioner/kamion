@@ -8617,3 +8617,5 @@ B-8405 — przygotowano 8 przypadków NUnit. Dalej: dotnet run --project artifac
 B-8405 — .NET 26/26, GIS 77/77, raport artifacts/codex-g108-b8405-s25/WYNIKI.md. Unity UNVERIFIED. Dalej lider po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode (sprawdzić 8 przypadków w XML).
 
 tile-podlaskie-120-107-r3-s25 — ADR 0960, CheckOnly 12/12, LFS bez braków. Dalej 'pwsh scripts/stage-podlasie.ps1 -Region podlaskie-120-107 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-120-107 -DetachDerived'
+
+tile-podlaskie-120-107-r3-s25 — Prywatny staging 12 plików. Dalej 'cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/ingest.py --region podlaskie-120-107'
