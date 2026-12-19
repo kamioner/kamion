@@ -8621,3 +8621,5 @@ tile-podlaskie-107-154-r3-s25 — CheckOnly 12 SHA OK, ADR 0960. Dalej: pwsh scr
 tile-podlaskie-107-154-r3-s25 — staging prywatny, ingest exit 1. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-107-154 --offline-index
 
 tile-podlaskie-107-154-r3-s25 — region offline 71 wezlow 77 krawedzi 132 budynki. Dalej: Get-Content Data/Regions/podlaskie-107-154/roads.graph.json
+
+tile-podlaskie-107-154-r3-s25 — QA lokalna 9 wezlow w obu kierunkach. Dalej: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-107-154 --context --refresh-restrictions
