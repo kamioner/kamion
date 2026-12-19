@@ -8589,3 +8589,5 @@ B-7214 — 9 przypadków NUnit EditMode, oba GUID sprawdzone w Git. Kopie w arti
 Następnie próba offline: dotnet run --project artifacts/codex-g96-b7214-s25/proba -c Release
 B-7214 — próba .NET 9/9, 41 asercji. Log artifacts/codex-g96-b7214-s25/offline.log.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-7214 — GIS 77/77, kompilacja NUnit bez ostrzeżeń i błędów, kopia SHA-256 sprawdzona. C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g96-b7214-s25\WYNIKI.md. Unity UNVERIFIED.
+Po odbiorze fali: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B7214Tests'
