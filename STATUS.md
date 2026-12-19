@@ -8573,3 +8573,6 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 
 B-7204: Model cięcia w mm z bramką CargoFit, walidacją i resztami ordinal. BACKLOG-S91 brak w bazie.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/VeloPartsCable.cs (przygotowanie prób granicznych).
+
+B-7204: 6 przypadków NUnit EditMode do odbioru D107.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/VeloPartsCable.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g96-b7204-s25/proba
