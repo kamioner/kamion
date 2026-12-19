@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7712 | Model CulletRecall i meta. Kolejność pierwszego udziału kursu, sumy checked w g, CargoFit przed walidacją.
 Następnie sprawdź przypadki testowe poleceniem: Get-Content game/Assets/_Project/Tests/EditMode/B7712Tests.cs
+
+B-7712 | Kompilacja modelu .NET 10 bez ostrzeżeń i błędów. Przygotowano Game.Tests.B7712Tests, 8 przypadków NUnit.
+Następnie: pwsh -File artifacts/codex-g101-b7712-s25/offline.ps1
