@@ -8914,3 +8914,4 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 ## B-9912 S118
 Wznowienie bez wcześniejszego modelu, git merge main fast-forward 601f6d29dd. Dalej git diff --check po dodaniu FloorballSpareBalls.cs.
 Model B-9912 z odcinkami w magazynie, walidacją i rankingiem. Dalej dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g123-b9912-s25/proba -c Release po dodaniu prób.
+Dodano 7 przypadków B9912Tests. Dalej dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g123-b9912-s25/proba -c Release.
