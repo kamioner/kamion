@@ -8603,3 +8603,6 @@ Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/
 
 B-7802 — .NET Release 42/42 asercje, GIS 77/77, GUID unikalne. Raport artifacts/codex-g102-b7802-s25/WYNIKI.md. Unity UNVERIFIED.
 Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (6 przypadków Game.Tests.EditMode.B7802Tests w XML).
+
+B-8308 — model ArchiveBranchSplit, walidacja i symulacja po CargoFit. Baza 63e56829 bez modelu.
+Następnie przygotować NUnit i próbę SDK: Copy-Item game/Assets/_Project/Gameplay/ArchiveBranchSplit.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g107-b8308-s25/proba
