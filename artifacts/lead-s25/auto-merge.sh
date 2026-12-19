@@ -3,7 +3,7 @@
 cd /c/Users/matma/Documents/Claude/kamion; LOG=artifacts/lead-s25/queue-runner.log
 while true; do
   L=""; for f in $(find artifacts -maxdepth 2 -name cli.status -newermt "2026-12-16 00:00"); do d=$(dirname $f); x=$(basename $d)
-    git show-ref -q refs/heads/$x || continue; tail -n1 $f | grep -q '^exit=0' || continue
+    git show-ref -q refs/heads/$x || continue; grep -qx "$x" artifacts/lead-s25/merge-skip.txt 2>/dev/null && continue; tail -n1 $f | grep -q '^exit=0' || continue
     git merge-base --is-ancestor $x HEAD && continue
     { [ -f $d/WYNIKI.md ] || git diff --name-only main...$x | grep -qi wyniki; } || continue
     L="$L $x"; done
