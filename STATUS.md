@@ -8617,3 +8617,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/MicrofilmRescan.cs
 
 B-8412: 7 przypadków NUnit EditMode przygotowanych do odbioru D107.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/MicrofilmRescan.cs,game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Tests/EditMode/B8412Tests.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g108-b8412-s25/proba
+
+B-8412: .NET 23/23, GIS 77/77, GUID unikalne. Raport artifacts/codex-g108-b8412-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode (7 przypadków Game.Tests.EditMode.B8412Tests w XML).
