@@ -8617,3 +8617,5 @@ tile-podlaskie-063-107-r3-s25 — prep6 CheckOnly 0, 12 plików, LFS bez wskaźn
 tile-podlaskie-063-107-r3-s25 — Staging prywatny po SHA, ścieżka fizyczna D. Dalej `wgpy.cmd tools/worldgen/build_region.py --region podlaskie-063-107 --offline-index`
 
 tile-podlaskie-063-107-r3-s25 — Region offline 20 węzłów 13 krawędzi 118 budynków. Dalej `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-063-107 --check-route`
+
+tile-podlaskie-063-107-r3-s25 — DK63 oba kierunki OK, punkty QA granic. Dalej `wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-063-107 --context --refresh-restrictions`
