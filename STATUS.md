@@ -1,3 +1,11 @@
+## codex-g121-b9713-s25 · B-9713 Odbiór uszkodzonych rakietek
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz game/Assets/_Project/Gameplay/CargoFit.cs (tylko odczyt; brak docs/owner/BACKLOG-S116.md). Brak kolizji dla TableTennisRepairBatch i B9713Tests.
+- Krok 2. Zapisano i zacommitowano (`f585e794a93c4325dc1a179c1dd5572d80eac18d`): `game/Assets/_Project/Gameplay/TableTennisRepairBatch.cs` (GUID `825bf98e80bd45a1b5278024326ac811`) oraz `game/Assets/_Project/Tests/EditMode/B9713Tests.cs` (GUID `5652b03d92794cb6a40c1b7f0502d734`). Unikalność potwierdzona w `guid.log` (po 1 trafieniu w repo).
+- Krok 3. Offline `.NET SDK 10.0.404` (`LangVersion=9.0`, `TreatWarningsAsErrors=true`) w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g121-b9713-s25\proba`: `build.log` 0 ostrzeżeń, 0 błędów; `offline.log` 7/7 przypadków, 100/100 asercji. Identyczne SHA-256 oryginałów i kopii (`CargoFit.cs`, `TableTennisRepairBatch.cs`).
+- Krok 4. Raport: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g121-b9713-s25\WYNIKI.md`. Bez Unity, build_world i integracji (D107: Unity UNVERIFIED). Nie uruchamiano `tests/gis` (brak zmian poza C#/`.meta`, a przebieg ~120–200 s wykraczałby poza synchroniczny limit agy bez zadań w tle).
+- Następny krok dla lidera: `git merge --no-ff codex-g121-b9713-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (potwierdzić 7 przypadków `Game.Tests.EditMode.B9713Tests` w XML).
+
 ## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S105.md. Brak LibraryRunDetour i B8608Tests. Jedyna zależność zewnętrzna: CargoFit.cs (tylko odczyt).
