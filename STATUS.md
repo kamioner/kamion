@@ -8693,3 +8693,5 @@ Dalej (lider po integracji i zajęciu slotu): pwsh scripts/test.ps1 -Platform Ed
 
 B-9404 | Model sumuje masę od góry, zwraca przekroczenia od dołu. Walidacja ID i sum Int64.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/LetterpressTrayStack.cs artifacts/codex-g118-b9404-s25/proba/
+B-9404 | Przygotowano 6 przypadków NUnit i kopie modelu oraz CargoFit.
+Dalej: dotnet new console --no-restore -o artifacts/codex-g118-b9404-s25/proba
