@@ -8597,3 +8597,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/PaneRescueLedger.cs przed testa
 
 B-7915 | Przygotowano 7 przypadków NUnit EditMode dla odbioru D107.
 Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g103-b7915-s25\proba po przygotowaniu kopii offline.
+
+B-7915 | .NET 7/7, 63 asercje, GIS 77/77. Dowody artifacts/codex-g103-b7915-s25/WYNIKI.md.
+Dalej (lider, zbiorczo D107): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 i kontrola XML Game.Tests.EditMode.B7915Tests.
