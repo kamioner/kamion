@@ -8572,3 +8572,5 @@ B-7008 · DetourConvoy wybiera najwcześniejszy przejazd, sprawdza wszystkie ID 
 Dalej: git diff --check -- game/Assets/_Project/Tests/EditMode/B7008Tests.cs
 B-7008 · Dodano 8 przypadków NUnit EditMode i unikalny GUID testów.
 Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g94-b7008-s25\proba
+B-7008 · .NET 57/57 asercji, 8 przypadków, kompilacja NUnit bez ostrzeżeń, GIS 77/77. Raport artifacts/codex-g94-b7008-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B7008Tests'
