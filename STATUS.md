@@ -1,3 +1,8 @@
+## codex-g110-b8614-s25 · B-8614 Przesyłka do introligatorni
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S105. Brak LibraryRunRepair i B8614Tests. Model: z uszkodzonych egzemplarzy najpierw zarezerwowane, potem najdłużej oczekujące; pomija tomy ponad pozostały limit masy; ciężki pierwszy nie blokuje lżejszego. CargoFit tylko odczyt.
+- Następny krok: zapisać `game/Assets/_Project/Gameplay/LibraryRunRepair.cs` oraz `.meta`.
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
