@@ -8564,3 +8564,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6808 — model partii i luk, dotnet build bez błędów i ostrzeżeń.
 Następnie po dodaniu prób: dotnet run --project artifacts/codex-g92-b6808-s25/proba
+
+B-6808 — 6 przypadków NUnit, 56/56 asercji offline, 77/77 GIS. Unity UNVERIFIED.
+Następnie: git diff --check fc8c2f65468c7e60de0f13327dc1085e49668ffa HEAD
