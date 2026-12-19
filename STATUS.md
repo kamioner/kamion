@@ -3,6 +3,9 @@
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md. BACKLOG-S116.md nie jest scalony. Brak TableTennisPaddleCases i B9702Tests. Jedyna zależność zewnętrzna: CargoFit.cs (tylko odczyt). Model: rakietki od najcięższej do wolnego futerału o najmniejszym wystarczającym limicie masy; masa równa limitowi pasuje.
 - Następny krok: zapisać `game/Assets/_Project/Gameplay/TableTennisPaddleCases.cs` oraz `.meta`.
 
+- Krok 2. Zapisano `TableTennisPaddleCases.cs` (GUID `97c821f2f1544116b39b842863e21ab1`). Rakietki od najcięższej; wolny futerał o najmniejszym wystarczającym limicie; masa równa limitowi pasuje. InvalidData vs Incomplete. CargoFit przed walidacją. Wejście kopiowane.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9702Tests.cs` oraz `.meta`.
+
 ## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz docs/owner/BACKLOG-S105.md. Brak LibraryRunDetour i B8608Tests. Jedyna zależność zewnętrzna: CargoFit.cs (tylko odczyt).
