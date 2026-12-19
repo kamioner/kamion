@@ -8573,3 +8573,6 @@ Następnie przygotować testy i kopię offline. Komenda: Copy-Item game/Assets/_
 
 B-7011 · 5 przypadków NUnit przygotowanych do odbioru. Kopie źródeł w proba.
 Następnie po dopisaniu programu kontrolnego: dotnet run --project artifacts/codex-g94-b7011-s25/proba
+
+B-7011 · .NET 50/50, GIS 77/77, oba GUID unikalne w Assets. WYNIKI.md w artifacts/codex-g94-b7011-s25.
+Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (sprawdzić Game.Tests.B7011Tests w XML).
