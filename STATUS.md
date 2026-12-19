@@ -8695,3 +8695,5 @@ B-9405 model dopasowania i walidacja, przed zmianą brak modelu i testów.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/LetterpressRollerKit.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g118-b9405-s25/proba
 B-9405 dodano 6 prób EditMode. Unity UNVERIFIED.
 Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g118-b9405-s25/proba
+B-9405 offline 23/23, GIS 77/77. Unity UNVERIFIED do XML fali 118.
+Następnie: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g118-b9405-s25/WYNIKI.md
