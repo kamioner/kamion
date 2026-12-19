@@ -8913,3 +8913,6 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 
 B-10301 po git merge main (601f6d29dd). Model segreguje według StallId, rozróżnia braki i błędy danych.
 Dalej: dotnet new console -o artifacts/codex-g126-b10301-s25/proba --no-restore
+
+B-10301 dodano 6 przypadków NUnit EditMode.
+Dalej: dotnet run --project artifacts/codex-g126-b10301-s25/proba
