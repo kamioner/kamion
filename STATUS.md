@@ -8597,3 +8597,6 @@ Następny krok — Get-Content docs/owner/BACKLOG-S102.md
 
 G107 · 15 kart, 60 unikalnych ścieżek, brak kolizji z main 14346a1470 i kartami artefaktów.
 Następny krok — Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/lead-s25/queue.txt -Tail 15
+
+G107 · Zweryfikowano 15 task.md oraz pojedyncze wpisy w kolejce i rejestrze.
+Następny krok lidera — Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage107-s25/WYNIKI.md
