@@ -8681,3 +8681,6 @@ Dalej: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\co
 
 B-9207: 5 przypadków, 25 asercji offline OK, oba GUID unikalne w Assets.
 Dalej: git rev-parse HEAD
+
+B-9207: budżety 77/77, raport artifacts/codex-g116-b9207-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej (lider, odbiór fali po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
