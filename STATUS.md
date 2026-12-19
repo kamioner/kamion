@@ -8588,3 +8588,6 @@ Następnie: git diff --check -- game/Assets/_Project/Gameplay/PuzzleDepotRelease
 
 B-7608 | Model dla jednego sklepu, osobne wyniki palet, kontrola zakresów i remisów.
 Następnie: dotnet run --project artifacts/codex-g100-b7608-s25/offline
+
+B-7608 | Przygotowano 7 przypadków NUnit EditMode, bez uruchamiania Unity.
+Następnie: dotnet run --project artifacts/codex-g100-b7608-s25/offline
