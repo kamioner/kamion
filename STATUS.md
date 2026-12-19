@@ -8567,3 +8567,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/BerryMix.cs
 
 B-6803 — NUnit Game.Tests.EditMode.B6803Tests, 11 przypadków. D107 bez Unity.
 Następnie: dotnet run --project artifacts/codex-g92-b6803-s25/proba
+
+B-6803 — SDK 10.0.404, PASS 1035 asercji offline, 9000 → 11000 gr.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
