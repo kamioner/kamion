@@ -8587,3 +8587,5 @@ B-7305 · Model z bramką CargoFit, walidacją i przydziałem według długości
 Następnie przygotować testy i sprawdzić je poleceniem git diff --check --cached
 B-7305 · Dodano 5 przypadków NUnit EditMode. Unity czeka na odbiór fali D107.
 Następnie po skopiowaniu źródeł uruchomić dotnet run --project artifacts/codex-g97-b7305-s25/proba
+B-7305 · .NET PASS 5/5, 38 asercji, budżety PASS 77/77. Raport i logi w artifacts/codex-g97-b7305-s25. Unity UNVERIFIED.
+Następnie lider w zbiorczym odbiorze sprawdza XML Game.Tests.EditMode.B7305Tests po pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
