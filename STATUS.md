@@ -8564,3 +8564,4 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6507: model CinemaUnload, walidacja i CargoFit. Dalej: Get-Content game/Assets/_Project/Gameplay/CinemaUnload.cs (przygotowanie testów).
 B-6507: 6 przypadków NUnit. Dalej: dotnet run --project artifacts/codex-g89-b6507-s25/proba (po dodaniu próby offline).
+B-6507: offline 24/24, GIS 77/77, Unity UNVERIFIED. Lider w odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode (sprawdzić Game.Tests.EditMode.B6507Tests w XML).
