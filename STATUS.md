@@ -1,3 +1,11 @@
+## codex-game-triage134-s25 · Fala 134 · S129 (B-11001–11015)
+
+- Krok 1. Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, D102–D107 w `docs/11_DECYZJE_WLASCICIELA.md`, `CargoFit.cs` oraz stan `docs/owner/BACKLOG-S120..S122` i `backlog-reserved.txt`.
+- Krok 2 (commit `fd140ee650`). Zaproponowano `docs/owner/BACKLOG-S129.md` („Przegląd teatrów lalek na Podlasiu”, 15 pozycji `B-11001–11015`, modele `Puppet*`), pozostawiając `S123–S128` / `B-10401–10915` wolne dla `triage127–133`. Zarezerwowano `B-11001–11015` w `C:\Users\matma\Documents\Claude\kamion\artifacts\lead-s25\backlog-reserved.txt`.
+- Krok 3. Wygenerowano 15 kart w `artifacts/codex-game-triage134-s25/zadania/`, `sciezki.txt` (60 rozłącznych ścieżek, 0 kolizji), 15 zleceń `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g134-b11001..b11015-s25\task.md` oraz dopisano 15 nazw do `queue.txt`. Bez tworzenia kolejnego planisty (`triage135`) i bez powtarzania odbioru `codex-odbior-g51-g53-s25` (instrukcja równoległa 17.12 09:45).
+- Krok 4 (weryfikacja). GIS przez `wgpy.cmd`: `--collect-only` = 77 tests collected (2,35 s); podzbiory szybkie = **57/77 passed, 0 failed**, 20 cięższych testów `UNVERIFIED` (`gis.log`; podzbiór 2 `test_typology_0238.py` trwał 9,95 s i domknął się przez `task-72` exit 0). Unity nie uruchamiano (D107). Raport: `artifacts/codex-game-triage134-s25/WYNIKI.md` (+ kopia w repo głównym).
+- Następny krok dla lidera: `git merge --no-ff codex-game-triage134-s25`, potem pełny zestaw GIS `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` i zbiorczy odbiór EditMode D107 dla `B11001Tests`–`B11015Tests` po zakończeniu kart.
+
 ## codex-g126-b10214-s25 · B-10214 Kaucje za łuki klubowe
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S121.md (B-10214) oraz CargoFit.cs. Wzorzec: FloorballStickBond.cs + B10210Tests.cs.
