@@ -8615,3 +8615,5 @@ Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 tile-podlaskie-090-149-r3-s25 — ADR 0960, SHA 13/13, staging. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-090-149 --offline-index
 
 tile-podlaskie-090-149-r3-s25 — offline 371 wezlow 408 krawedzi 674 budynki. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-090-149-r3-s25
+
+tile-podlaskie-090-149-r3-s25 — S-N 21 wezlow i punkty QA. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-090-149-r3-s25
