@@ -8588,3 +8588,6 @@ Następnie: Get-Content game/Assets/_Project/Tests/EditMode/BusLimiterTests.cs -
 
 B-7705 · Przygotowano 8 przypadków Game.Tests.B7705Tests do odbioru D107.
 Następnie: Get-Content game/Assets/_Project/Tests/EditMode/B7705Tests.cs
+
+B-7705 · .NET 30/30 asercji, GIS 77/77. Unity UNVERIFIED do zbiorczego odbioru z XML.
+Następnie: dotnet run --project artifacts/codex-g101-b7705-s25/proba/Probe.csproj --disable-build-servers
