@@ -8564,3 +8564,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6806 — model BerryStacks, walidacja i niezależne palety partii. BACKLOG-S87 brak w gałęzi.
 Następnie: git diff --no-index -- /dev/null game/Assets/_Project/Tests/EditMode/B6806Tests.cs (po napisaniu testów).
+
+B-6806 — 11 przypadków NUnit EditMode, bez uruchamiania Unity.
+Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g92-b6806-s25/proba -c Release
