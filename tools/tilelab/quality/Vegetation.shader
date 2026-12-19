@@ -24,7 +24,10 @@ Shader "Lab/Vegetation" {
     float angle = atan2(dot(axis,toward),dot(axis,side));
     float view = floor(frac(angle/(2*UNITY_PI)+1.0/12.0)*6);
     vary o;
-    float3 world=center+length(axis)*(side*v.vertex.x+float3(0,v.vertex.y,0));
+    // WORKING_VALUE: stretch the impostor 0.25 m into the KTL ground so the trunk cut is buried.
+    float scale=length(axis);
+    float bury=.25;
+    float3 world=center+scale*side*v.vertex.x+float3(0,v.vertex.y*(scale+bury)-bury,0);
     o.pos=UnityWorldToClipPos(world);
     o.uv=float2((view+v.uv.x)/6,v.uv.y);
     UNITY_TRANSFER_FOG(o,o.pos);
