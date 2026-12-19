@@ -8654,3 +8654,4 @@ Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produ
 
 ### B-8508 | codex-g109-b8508-s25
 Model RailExpoCrew i bramka CargoFit gotowe. Następnie przygotować testy i sprawdzić kopie przez `dotnet build C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g109-b8508-s25\proba`.
+Dodano 6 przypadków NUnit Game.Tests.B8508Tests. Następnie `dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g109-b8508-s25\proba`.
