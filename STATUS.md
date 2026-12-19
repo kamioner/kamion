@@ -8677,3 +8677,5 @@ B-8907 — .NET 48/48 asercji, GIS 77/77, GUID unikalne. artifacts/codex-g113-b8
 Lider po zajęciu slotu sprawdza 7 przypadków w XML — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-9206 | Model CragVanStops, kontrola startu i odbiorów. Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g116-b9206-s25\proba
+
+B-9206 | NUnit, 7 przypadków. Dalej: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g116-b9206-s25\proba
