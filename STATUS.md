@@ -8666,3 +8666,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 B-8807 — GIS 77/77, kompilacja NUnit 0 błędów i ostrzeżeń. Dowody artifacts/codex-g112-b8807-s25/WYNIKI.md.
 Następny krok lidera po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-8908 od 1727242ce5 — model i meta, grupowanie po ekipie i kodzie, 3 werdykty CargoFit.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/CycleStageWheelPairs.cs artifacts/codex-g113-b8908-s25/proba/ (po utworzeniu katalogu próby).
