@@ -8772,3 +8772,5 @@ B-9605 WIP. Model jednej hali, zwroty przed wydaniami, 3 werdykty CargoFit.
 Dalej: Get-Content game/Assets/_Project/Gameplay/ShuttleRacketLoan.cs
 B-9605 WIP. 7 przypadków NUnit EditMode, w tym styk i przepełnienie.
 Dalej: dotnet new console -o artifacts/codex-g120-b9605-s25/proba --no-restore
+B-9605 offline 26/26 asercji, GIS 77/77. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g120-b9605-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej dla lidera przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
