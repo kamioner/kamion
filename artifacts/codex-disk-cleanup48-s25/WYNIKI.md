@@ -119,7 +119,7 @@ E:\kamion-wt\codex-podlasie-produkty34-s25 6079919061
 E:\kamion-wt\codex-g106-b8207-s25 4209443095
 E:\kamion-wt\codex-g106-b8208-s25 4291802509
 ~~~
-### Niescalone z exit= poza chronionymi (136)
+### Niescalone z exit= poza chronionymi (137)
 ~~~
 codex-b092-s25 exit=0
 codex-b092fix-s25 exit=0
@@ -234,6 +234,7 @@ codex-b549-s25 exit=0
 codex-b551-s25 exit=0
 codex-b556-s25 exit=0
 codex-g109-b8501-s25 exit=0
+codex-g109-b8513-s25 exit=0
 codex-g11-polskie-nazwy-s25 exit=0
 codex-g50-b2609-s25 exit=0
 codex-g51-b2701-s25 exit=0
@@ -258,12 +259,21 @@ codex-post12-integ4-s25 exit=0
 mistral-review-integration2-s25 exit=0
 mistral-review-w20-vqa-s25 exit=0
 ~~~
-Usunięto również dwie pozostałości g106. Następny krok — `git worktree prune --dry-run`.
+### Wynik i ograniczenia
+- Łącznie 36 worktree i 2 osierocone katalogi, 226 394 308 427 B. Po wznowieniu 15 worktree i 2 pozostałości na E, 101 514 771 017 B. Potwierdzono brak wszystkich 38 ścieżek. Brak zmian gałęzi innych zleceń.
+- Po wznowieniu kontrola kolejek, exit=0, merge-base --is-ancestor względem main, statusu Git i współdzielonego derived. Dla zarejestrowanych użyto rmwt.ps1 z DryRun przed wykonaniem, następnie git worktree prune. Końcowy prune -n bez wpisów.
+- Ostatnie dwie pozycje g106 to niezarejestrowane pozostałości bez .git, derived i wewnętrznych dowiązań. Usunięto fizyczne katalogi oraz ich aliasy. Ranking po wznowieniu obejmuje zarejestrowane worktree. Brak historycznego rankingu sprzed pierwszych 21 usunięć.
+- W skanie bez Library, Temp i obj w game. Cache Pythona 57 264 B zniknęło wraz z worktree, pozostał pusty katalog poza wskazanymi korzeniami. Brak cli-try*.log powyżej 50 MB. Globalny cache uv w AppData poza dozwolonym zakresem. D:/kamion-archive i D:/kamion-backup nie znaleziono.
+- Testy przez wgpy.cmd, test_budget_0221, test_typology_0238, test_world_v31 i test_hero_bridge — 77 passed in 87.42s. Dowód w testy.txt obok raportu w głównym artifacts. Bez zmian wizualnych, Unity i visual-qa. Zgodnie z poleceniem commit tylko raportu, wpisy postępu w WYNIKI.md zamiast STATUS.md.
+### Decyzje lidera
+Najpierw ocenić niescalone wyniki z exit=0. Pozostałe kody oznaczają zakończenie procesu i wymagają kontroli. Po odbiorze produktów tile-podlaskie zdecydować o retencji ich prywatnych kopii. Oddzielnej zgody wymaga globalne uv cache prune. Nie wykonano tych działań.
+
+Następny krok dla lidera — `git branch --no-merged main`.
 
 ### Bilans
 GB dziesiętne. Zmiana wolnego miejsca obejmuje również inne procesy.
 | Dysk | Wolne po (B) | Zmiana od początku (GB) | Zmiana od wznowienia (GB) | Suma usuniętych katalogów (GB) |
 |---|---:|---:|---:|---:|
-| C | 501366427648 | 265.492 | 0.814 | 95.037 |
+| C | 501363347456 | 265.489 | 0.811 | 95.037 |
 | D | 171429933056 | 19.541 | -1.540 | 23.763 |
-| E | 196680511488 | 0.286 | 109.155 | 107.595 |
+| E | 196680486912 | 0.286 | 109.155 | 107.595 |
