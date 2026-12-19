@@ -8614,3 +8614,5 @@ Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-8414 | Model kaucji i bramka Pallets. Saldo obejmuje niewypłacone grosze.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/MicrofilmDeposit.cs
+B-8414 | 5 przypadków NUnit EditMode przygotowanych do D107.
+Następny krok: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g108-b8414-s25\proba
