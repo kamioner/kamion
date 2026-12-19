@@ -8811,3 +8811,7 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
 ### B-9006 · model
 GlazingRackAccess wyznacza 2 listy ID i rozróżnia 3 stany. Liczniki ogranicza długość tablicy.
 Następny krok po napisaniu testów: `git add game/Assets/_Project/Tests/EditMode/B9006Tests.cs* STATUS.md`
+
+### B-9006 · EditMode
+Game.Tests.B9006Tests zawiera 5 przypadków, w tym obcą taflę między pakietami. Kopie w proba.
+Następny krok po przygotowaniu próby: `dotnet run --project artifacts/codex-g114-b9006-s25/proba`
