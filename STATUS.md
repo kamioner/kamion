@@ -8582,3 +8582,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-7101 — GIS 77/77, raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g95-b7101-s25/WYNIKI.md. Unity UNVERIFIED (D107).
 Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.Tests.EditMode.B7101Tests'
+
+B-7214 — model FIFO po filii i kodzie, bramka CargoFit, walidacja i checked. Wpisy w kolejności historii.
+Następnie przygotować testy i kopie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/VeloPartsCores.cs artifacts/codex-g96-b7214-s25/proba
