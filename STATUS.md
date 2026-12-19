@@ -8588,3 +8588,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
 
 B-7313 · Model i metadane gotowe, kompilacja offline OK. Grupy według właściciela i stanu, ID ordinal.
 Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g97-b7313-s25/proba
+
+B-7313 · NUnit 5 przypadków, offline 25/25 asercji. Unity UNVERIFIED.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
