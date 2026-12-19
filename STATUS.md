@@ -8684,3 +8684,6 @@ B-9206 | .NET 7/7, 44 asercje, GIS 77/77. Raport C:\Users\matma\Documents\Claude
 
 B-9308 · Model paruje po kanale i ID ordinal, sprawdza CargoFit oraz unikalność ID w obu listach.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/RegattaTimingPair.cs
+
+B-9308 · Dodano 5 przypadków NUnit i kopie do próby D107.
+Następny krok: dotnet run --project artifacts/codex-g117-b9308-s25/proba -c Release
