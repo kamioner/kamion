@@ -1,0 +1,9 @@
+PASS TypicalResultIsExact
+PASS TouchingOpeningsFormOnePeriodWithoutBreak
+PASS OpeningsAreClippedToTheCourseWindow
+PASS InvalidDataIsReportedWithoutResult
+PASS CargoFitVerdictsReturnVerdictWithoutResult
+PASS NoOpeningsInsideTheCourseIsInfeasibleNotInvalidData
+PASS RepeatedEvaluationIsStableAndInputUnchanged
+PASS ExtremeMinutesDoNotOverflow
+ASSERTIONS 81/81
