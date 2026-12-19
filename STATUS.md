@@ -8573,3 +8573,6 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 
 B-7101 — model wyboru wypału, walidacja i bramka CargoFit. BACKLOG-S90 brak na gałęzi.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/KilnTileShade.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g95-b7101-s25\proba
+
+B-7101 — 6 przypadków NUnit EditMode, kopie źródeł do próby offline.
+Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g95-b7101-s25\proba
