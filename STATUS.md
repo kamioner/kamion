@@ -8632,3 +8632,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 ### tile-podlaskie-062-099-r3-s25 — GIS i szwy 0, 75 testów OK, 2 pominięte, 2 próbki bez nawierzchni
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-062-099 --out artifacts/tile-podlaskie-062-099-r3-s25/obstacles.json
+
+### tile-podlaskie-062-099-r3-s25 — ADR 0847, powrót przez 575605633, oba braki powierzchni na końcach
+Następnie: Get-Content artifacts/tile-podlaskie-062-099-r3-s25/WYNIKI.md
