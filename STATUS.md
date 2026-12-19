@@ -8916,3 +8916,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Dalej: `git add game/Assets/_Project/Tests/EditMode/B10209Tests.cs*` po napisaniu prób.
 - Dodano 6 przypadków NUnit B10209Tests i metadane.
 - Dalej w katalogu dowodów: `dotnet run --project proba`.
+- B-10209 offline 6/6 i 51 asercji, GIS 77/77, kopie zgodne SHA-256, GUID unikalne. Raport w centralnym artifacts/codex-g126-b10209-s25/WYNIKI.md. Unity UNVERIFIED.
+- Lider po integracji: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i kontrola 6 przypadków Game.Tests.EditMode.B10209Tests w XML.
