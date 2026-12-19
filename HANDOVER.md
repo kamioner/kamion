@@ -529,6 +529,7 @@ aw\derived\<kafel> /MIR` dla każdego przebudowanego kafla; przed reimportem spr
 - 22.11 01:2x (s24) :17 — 4 agentów wznowionych po limicie pracuje.
 - 22.11 :xx (s24) **Scalony monuments-s24 (ADR 0325)**: figura Zygmunta Augusta (2380 tris, kryza/korona/łańcuchy/płaszcz bez rąk — jak rzeźba; twarz toporna, w cieniu ciemna), bruk Placu Czarnieckiego: granit w romby z czerwonymi pasami (krata 2,255 m / 53,75° z ortofoto), tekstury +16,6 MB High; EditMode 1412/0. Kafle NIE synchronizowane (fala 6 przebudowuje bez tego kodu → knyszyn/tykocin do przebudowy po fali). Do usunięcia ręcznie: C:\artifacts\monuments-s24 (rendery Blendera poza repo, blokada zabezpieczeń). Pozostali: regen-wave-6, road-surface, banks-verges.
 - 22.11 :17 (s24) — 3 agentów w toku (fala 6/build #4, road-surface, banks-verges).
+- **19.12 20:50 (lider s25):** wisiało zakładanie worktree codex-korytarze-dokoncz na E: (70 min), przerwane. Ten worktree i worktree ktl-20 (gałąź istniała, worktree add -b padał) założone ręcznie na C: z junction Data/raw. Oba są na początku queue-grok. new-agent-worktree przy C < 150 GB wybiera D (gdy > 60 GB), E tylko awaryjnie. KTL-18 ma exit=0. Helium2 dokarmiony 8 kartami z queue-grok.
 - **19.12 20:25 (auto-merge)** scalono 7, pominięto 1 (konflikty).
 - **19.12 20:00 (właściciel):** oba konta Helium po 6 zleceń naraz (razem 12). Runnery helium i helium2 z MAXALT=6. Kolejkę helium2 uzupełniono 6 kartami z queue-grok.
 - **19.12 19:24 (auto-merge)** scalono 37, pominięto 1 (konflikty).
