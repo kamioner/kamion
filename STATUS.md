@@ -8576,3 +8576,6 @@ Następnie: dotnet new console -o artifacts/codex-g95-b7109-s25/proba --no-resto
 
 B-7109: przygotowano 7 przypadków NUnit i kopie do próby SDK.
 Następnie: dotnet build artifacts/codex-g95-b7109-s25/proba
+
+B-7109: PASS 29/29 .NET i 77/77 GIS. Raport i próba w artifacts/codex-g95-b7109-s25. Unity UNVERIFIED.
+Następnie lider zbiorczo: pwsh scripts/test.ps1 -Platform EditMode
