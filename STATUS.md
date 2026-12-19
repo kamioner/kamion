@@ -8633,3 +8633,6 @@ Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlask
 
 ## tile-podlaskie-092-156-r3-s25 — Check-route S61 OK
 Następnie `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/roads/build_world.py --region podlaskie-092-156 --context --refresh-restrictions`
+
+## tile-podlaskie-092-156-r3-s25 — Świat context i eksport trasy
+Następnie `& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/qa_report.py --region podlaskie-092-156`
