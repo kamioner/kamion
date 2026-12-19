@@ -8681,3 +8681,6 @@ Następnie przygotować próbę — dotnet new console -o C:/Users/matma/Documen
 
 B-9303 — 5 przypadków NUnit, kopie w proba. Następnie uruchomić odpowiednik offline.
 dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g117-b9303-s25/proba -c Release
+
+B-9303 — offline 36/36 asercji, GIS 77/77. artifacts/codex-g117-b9303-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zajęciu slotu sprawdza 5 przypadków w XML — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
