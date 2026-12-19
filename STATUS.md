@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7801 — MiniGolfLayout, 6 stanów odbioru, CargoFit przed walidacją. Orientacja 0–359 stopni, ID fizycznego panelu unikalne w każdym wykazie.
 Dalej: dotnet new console -o C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g102-b7801-s25/proba --no-restore
+
+B-7801 — przygotowano 13 przypadków NUnit EditMode oraz projekt konsoli SDK.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/MiniGolfLayout.cs,game/Assets/_Project/Gameplay/CargoFit.cs C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g102-b7801-s25/proba
