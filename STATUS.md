@@ -8566,3 +8566,5 @@ B-6601 · DomeSeats, CargoFit i podział grup w pamięci O(1). BACKLOG-S85 brak 
 Dalej po dodaniu testów: git diff --check
 B-6601 · 15 przypadków NUnit EditMode przygotowanych do odbioru D107.
 Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g90-b6601-s25/proba -c Release
+B-6601 · Offline 15/15, 37 asercji, GIS 77/77. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g90-b6601-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B6601Tests'
