@@ -8564,3 +8564,4 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6805 | Model BerryPrecool i kontrola CargoFit gotowe. Dalej po dodaniu testów: git diff --check
 B-6805 | 9 przypadków NUnit. Dalej: dotnet run --project artifacts/codex-g92-b6805-s25/proba
+B-6805 | Offline 9/9, 79 asercji, budżety 77 PASS. WYNIKI.md w artifacts/codex-g92-b6805-s25. Unity UNVERIFIED. Lider przy odbiorze fali po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
