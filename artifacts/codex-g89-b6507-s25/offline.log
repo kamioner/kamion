@@ -1,0 +1,7 @@
+PASS LastTargetPerRowAndSharedBlocker
+PASS SharedTargetRequiresAccessInBothRows
+PASS DirectAccessAndEmptyStop
+PASS CargoGatePrecedesOperation
+PASS RejectsMalformedRowsEvenBeyondTarget
+PASS RejectsMissingDuplicateOrBlankTargets
+Assertions: 24
