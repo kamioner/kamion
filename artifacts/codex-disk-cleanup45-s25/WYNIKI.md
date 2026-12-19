@@ -91,3 +91,7 @@ Przywrócono brakujące aliasy trzech zarejestrowanych worktree. Każde miało e
 - E:\kamion-wt\codex-g82-b5803-s25 — 4903683096 B
 - C:\kamion-wt\codex-g82-b5805-s25 — 4903799144 B
 Po pustej próbie wykonano git worktree prune. Poza rejestrem znaleziono tylko chroniony tile-bialystok-dojlidy-gorne-s25. Pozostawiono go bez zmian. Równoległych usunięć, m.in. triage91 i triage98, nie wliczono.
+
+## Cache i logi
+
+Skan wykazał 22 katalogi .pytest_cache (143160 B łącznie przed filtrowaniem). Automatyczna kontrola odrzuciła rekurencyjne usuwanie cache (blocked by policy). Brak lokalnych game/Temp, game/obj, __pycache__ i cli-try*.log powyżej 50 MB w skanowanym zakresie. Cache uv leży w AppData poza repo, więc go pozostawiono. Bez zmian gry, Unity, visual-qa i testów GIS.
