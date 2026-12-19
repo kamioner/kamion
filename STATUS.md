@@ -8573,3 +8573,4 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 
 G95 · main a259c23303, rezerwacja B-7101–7115 dla S90. Dalej: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
 G95 · S90, 15 kart w artifacts/codex-game-triage95-s25/zadania. Dalej: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage95-s25/sciezki.txt' | Group-Object
+G95 · 15 zleceń w kolejce, 60 ścieżek, GIS 77/77. Raport artifacts/codex-game-triage95-s25/WYNIKI.md. Dalej po scaleniu implementacji: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage95-s25/sciezki.txt' | Where-Object { -not (Test-Path ) }
