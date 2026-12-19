@@ -16,7 +16,7 @@ probe() { cd "C:/Users/matma/AppData/Local/Temp"; case $TOOL in
 # Użycie konta (grok usage, agy usage; Mistral nie ma takiej komendy — tylko test promptem)
 usage() { case $TOOL in grok) timeout 60 /c/Users/matma/.grok/bin/grok.exe usage 2>&1 | tr '\n' ' ';;
   neon) timeout 60 /c/Users/matma/AppData/Local/agy/bin/agy.exe usage 2>&1 | grep -i gemini | tr '\t\n' '  ';; *) echo "brak komendy usage";; esac; }
-running() { n=0; for x in $(cat $MINE); do tail -n1 artifacts/$x/cli.status 2>/dev/null | grep -q '^started' && n=$((n+1)); done; echo $n; }
+running() { wc -l < $MINE; }
 while true; do
   # zlecenia zakończone: limit → z powrotem do kolejki i pauza
   for x in $(cat $MINE); do s=$(tail -n1 artifacts/$x/cli.status 2>/dev/null); case "$s" in started*|"") continue;; esac
@@ -32,6 +32,6 @@ while true; do
   [ "$(running)" -ge "$MAXALT" ] && { sleep 30; continue; }
   x=$(head -1 $Q); sed -i 1d $Q; [ -z "$x" ] && continue
   echo $x >> $MINE
-  echo "$(date +%T) $(pwsh -NoProfile -File scripts/cli-jobs/start-job.ps1 -Name $x -Tool $TOOL ${MODEL:+-Model $MODEL} -MaxPrice 50 -TimeLimit 7200 2>&1 | tail -1) (alt-$QNAME)" >> $LOG
-  sleep 20
+  ( echo "$(date +%T) $(pwsh -NoProfile -File scripts/cli-jobs/start-job.ps1 -Name $x -Tool $TOOL ${MODEL:+-Model $MODEL} -MaxPrice 50 -TimeLimit 7200 2>&1 | tail -1) (alt-$QNAME)" >> $LOG ) &
+  sleep 10
 done
