@@ -8621,3 +8621,5 @@ tile-podlaskie-109-063-r3-s25 — CheckOnly 7 plików exit 0, LFS bez wskaźnik�
 tile-podlaskie-109-063-r3-s25 — Staging prywatny z kontrolą SHA przez zarejestrowaną ścieżkę D. Dalej: wgpy.cmd tools/worldgen/build_region.py --region podlaskie-109-063 --offline-index
 
 tile-podlaskie-109-063-r3-s25 — build_region offline z indeksami fali. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-109-063 --check-route
+
+tile-podlaskie-109-063-r3-s25 — Oś kontrolna W-N i kamery. Dalej: wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-109-063 --check-route
