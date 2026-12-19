@@ -8574,3 +8574,5 @@ Triage96 · main a259c23303, brak wcześniejszego WIP. Zarezerwowane B-7201–72
 Dalej: rg -i "pasiek|pszcz|miod|ulowe" docs/owner -g "BACKLOG*"
 Triage96 · S91 zawiera 15 niezależnych modeli serwisu, CargoFit z main.
 Dalej: Select-String docs/owner/BACKLOG-S91.md -Pattern "^## B-"
+Triage96 · wygenerowano 15 kart, task.md i manifest 60 ścieżek przed wpisem do kolejki.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
