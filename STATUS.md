@@ -8582,3 +8582,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 B-7101 — GIS 77/77, raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g95-b7101-s25/WYNIKI.md. Unity UNVERIFIED (D107).
 Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.Tests.EditMode.B7101Tests'
+
+B-7207 | Model palety, 4 stany, CargoFit przed walidacją. Brak BACKLOG-S91 na bazie 43fc63a.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/VeloPartsRims.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g96-b7207-s25/proba
