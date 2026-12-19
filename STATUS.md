@@ -8594,3 +8594,5 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8015: sprawdzono D102–107 i CargoFit. Brak BACKLOG-S99 oraz obu klas w bazie.
 Następnie: New-Item game/Assets/_Project/Gameplay/OrienteerNight.cs -ItemType File
+B-8015: model raportu, walidacja i próg z danych. Doba od minuty 0, remisy według kolejności zdarzeń.
+Następnie: New-Item game/Assets/_Project/Tests/EditMode/B8015Tests.cs -ItemType File
