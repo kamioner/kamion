@@ -8687,3 +8687,6 @@ Dalej po dodaniu testów: git diff --check
 
 B-9306 | Dodano 6 przypadków NUnit EditMode.
 Dalej: dotnet run --project artifacts/codex-g117-b9306-s25/proba
+
+B-9306 | .NET 40/40 asercji, GIS 77/77. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g117-b9306-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej (lider D107 po zajęciu slotu, sprawdzić 6 przypadków w XML): pwsh scripts/test.ps1 -Platform EditMode
