@@ -8778,3 +8778,5 @@ B-8612 Model grupuje zwroty, sprawdza filie i palety. Cztery stany operacji.
 Dalej: Get-Content game/Assets/_Project/Gameplay/LibraryRunReturn.cs
 B-8612 Game.Tests.B8612Tests ma 6 przypadków NUnit. Unity UNVERIFIED.
 Dalej: git grep -F -f artifacts/codex-g110-b8612-s25/guids.txt -- '*.meta'
+B-8612 .NET 49/49 asercji, GIS 77/77, GUID unikalne. Unity UNVERIFIED do XML fali 110.
+Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g110-b8612-s25/WYNIKI.md
