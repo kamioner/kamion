@@ -8936,3 +8936,6 @@ Dalej: Get-Content game/Assets/_Project/World/Runtime/Procedural/KtlProvider.cs
 
 K-05: SHA strumieniowo 64 KiB, odczyt zakresów, anulowanie po ostatnim użytkowniku. Osobno ID wersji i SHA pliku.
 Dalej: dotnet --list-sdks
+
+Offline .NET 10 + pytest: 2 passed, archiwum 3/3, 18 sekcji zgodnych. Testy ścieżek streamera z atrapami API Unity.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\artifacts/../scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
