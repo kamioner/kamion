@@ -8931,3 +8931,6 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Zarezerwowano B-11101–B-11115 w rtifacts/lead-s25/backlog-reserved.txt (15 pozycji, HEAD start cdbcee4660).
 - Utworzono docs/owner/BACKLOG-S130.md (commit $backlogSha, Turniej darta na Podlasiu, Darts*, D102/D107).
 - Następny krok: wygenerować 15 kart w rtifacts/codex-game-triage127-s25/zadania/ oraz sciezki.txt i zweryfikować brak kolizji.
+- Wygenerowano 15 kart i sciezki.txt (commit $cardsSha, 60 rozłącznych ścieżek, 0 kolizji w 86 sciezki.txt i 2052 kartach).
+- Utworzono 15 plików rtifacts/codex-g127-b11101..b11115-s25/task.md i dopisano 15 nazw do rtifacts/lead-s25/queue.txt (każda dokładnie raz).
+- Następny krok: uruchomić testy budżetowe GIS przez wgpy.cmd, zapisać gis.log, napisać WYNIKI.md i skopiować dowody do C:\Users\matma\Documents\Claude\kamion\artifacts\codex-game-triage127-s25\.
