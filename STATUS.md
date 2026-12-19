@@ -8799,3 +8799,11 @@ Release SDK 10.0.404 bez błędów i ostrzeżeń. Offline 34/34.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 GIS 77/77. Raport i logi w C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8602-s25. Unity UNVERIFIED, odbiór zbiorczy XML.
 Następnie lider: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+## codex-g111-b8701-s25 · B-8701 Kompletacja partii
+
+- Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S106. Brak DairyHaulPick i B8701Tests. Model: FEFO kartonów wskazanego produktu, pomija partie z ExpiryMinute <= pickup (przedział [od, do)); zwraca pobrania i niedobór. CargoFit Pallets|Refrigeration tylko odczyt.
+- Następny krok: zapisać `game/Assets/_Project/Gameplay/DairyHaulPick.cs` oraz `.meta`.
+
+- Krok 2. Zapisano DairyHaulPick.cs (GUID 665f62dcf949455a9bbb22a0840b4eb8). FEFO po ExpiryMinute, remis ID ordinal. Partia z ExpiryMinute == pickup zostaje. CargoFit przed walidacją; Unknown/Incompatible bez wyniku. Niedobór = Shortage, błędne dane = wyjątek.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B8701Tests.cs` oraz `.meta`.
