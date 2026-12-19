@@ -8687,3 +8687,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/RegattaTimingPair.cs
 
 B-9308 · Dodano 5 przypadków NUnit i kopie do próby D107.
 Następny krok: dotnet run --project artifacts/codex-g117-b9308-s25/proba -c Release
+
+B-9308 · .NET 23/23 asercji, GIS 77/77. Raport artifacts/codex-g117-b9308-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera po odbiorze fali: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B9308Tests'
