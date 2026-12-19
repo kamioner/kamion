@@ -8576,3 +8576,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/KilnTileRamp.cs
 
 B-7108 — przygotowano 16 przypadków NUnit EditMode do odbioru D107.
 Następnie: dotnet test artifacts/codex-g95-b7108-s25/proba
+
+B-7108 — offline 16/16, 60 asercji, GIS 77/77. Dowody artifacts/codex-g95-b7108-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie lider w odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
