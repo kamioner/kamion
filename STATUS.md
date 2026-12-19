@@ -3,6 +3,9 @@
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S109. Brak GlazingRackNest i B9013Tests. Model: grupuj puste stojaki według typu do limitu sztuk w stosie; długość stosu = pełna długość pierwszego + przyrost kolejnych; jedna sztuka ponad limit zaczyna nowy stos. Bez CargoFit i bez innych kart.
 - Następny krok: zapisać `game/Assets/_Project/Gameplay/GlazingRackNest.cs` oraz `.meta`.
 
+- Krok 2. Zapisano GlazingRackNest.cs (GUID ec814370ab5a46ac94c96610c14a999c). Typy grupowane w kolejności pierwszego zdarzenia; stos do limitu sztuk; długość = FirstMm + (n−1)×IncrementMm; sztuka ponad limit zaczyna nowy stos. InvalidInput oddzielone od NoSolution (długość > rowMm). Wejście kopiowane, remisy tej samej minuty po ID ordinal.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9013Tests.cs` oraz `.meta`.
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
