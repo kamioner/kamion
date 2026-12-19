@@ -8597,3 +8597,6 @@ Następnie przygotować testy i próbę SDK: dotnet new console -o C:\Users\matm
 
 B-7811 — 10 przypadków NUnit Game.Tests.EditMode.B7811Tests, utworzono projekt próby.
 Następnie po przeniesieniu asercji: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g102-b7811-s25\proba -c Release
+
+B-7811 — offline 81/81 asercji, 10/10 przypadków, GIS 77/77. Raport artifacts/codex-g102-b7811-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (Game.Tests.EditMode.B7811Tests w XML).
