@@ -8916,3 +8916,5 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Dalej po dodaniu modelu: git diff --cached --check
 - Model grupuje po dobie od zera i ID hali. Walidacja referencji i kwot, sumy checked, bramka CargoFit.
 - Dalej: git grep -n B9815Tests -- game/Assets/_Project/Tests
+- Dodano Game.Tests.EditMode.B9815Tests, 6 przypadków NUnit. Unity UNVERIFIED.
+- Dalej w katalogu dowodów: dotnet run --project proba -c Release
