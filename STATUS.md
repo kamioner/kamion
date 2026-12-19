@@ -8807,3 +8807,8 @@ Dodano testy NUnit `Game.Tests.EditMode.B8607Tests` (8 przypadków, guid `56fc3c
 Następnie: zbudować i uruchomić próbę offline w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8607-s25\proba` przez .NET SDK.
 Próba offline .NET SDK 10.0.404 (`Release -warnaserror`): 0 błędów, 0 ostrzeżeń, `8/8 PASS`, `119/119` asercji. GIS pytest: `77 passed in 221.96s`. Raport i logi w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8607-s25\WYNIKI.md`. Unity `UNVERIFIED` (odbiór zbiorczy D107).
 Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
+
+### B-9501 · codex-g119-b9501-s25
+Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S114. Brak PotteryRunPickup i B9501Tests. Model: per pracownia najwcześniejszy postój = max(dojazd, gotowość partii, otwarcie okna), wait = start − dojazd, end = start + załadunek; end == Close mieści się w [od, do), end > Close = odmowa. CargoFit(Pallets) przed walidacją, Unknown/Incompatible bez wyniku; błędne dane (zakresy, przepełnienie start+load, duplikaty ID, błędne odwołanie BatchId) = InvalidData. Wejście bez zmian.
+Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9501Tests.cs` + `.meta` (guid `2e4048e87d75431da8081a7b899ee522`).
+Zapisano `game/Assets/_Project/Gameplay/PotteryRunPickup.cs` + `.meta` (guid `6d45db4dd1e841589f1f9ce7be70f63a`), czysty C# 9 w Game.Gameplay, jedyna zależność CargoFit (odczyt).
