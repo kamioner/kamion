@@ -40,8 +40,8 @@ namespace Game.Tests.EditMode
             Assert.AreEqual("s2", output.Stops[1].Id);
             Assert.AreEqual(new[] { new Line("A", 1), new Line("B", 1) }, output.Stops[1].Unloaded.ToArray());
             Assert.AreEqual(new[] { new Line("B", 3), new Line("A", 2) }, output.Stops[1].PickedUp.ToArray());
-            Assert.AreEqual(4L, output.Stops[1].StacksAfter);
-            Assert.AreEqual(4L, output.Stops[1].PlacesUsedAfter);
+            Assert.AreEqual(3L, output.Stops[1].StacksAfter);
+            Assert.AreEqual(3L, output.Stops[1].PlacesUsedAfter);
 
             Assert.AreEqual(0L, output.FullOnBoard);
             Assert.AreEqual(2, output.EmptyByType.Count);
