@@ -8591,3 +8591,6 @@ Następnie na kopii SDK dotnet run --project artifacts/codex-g100-b7601-s25/Offl
 
 B-7601 — offline 33/33 asercje, GIS 77/77. Raport artifacts/codex-g100-b7601-s25/WYNIKI.md. Unity UNVERIFIED.
 Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (sprawdzić Game.Tests.EditMode.B7601Tests w XML).
+
+B-8110 — model OrchardWindHold, walidacja i wyszukiwanie na kopii blokad. BACKLOG-S100 brak w bazie.
+Następnie: dotnet new console -o artifacts/codex-g105-b8110-s25/proba --no-restore
