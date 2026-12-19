@@ -8615,3 +8615,6 @@ Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 B-8405 — model dostępu i walidacja całego manifestu. Dalej: Get-Content game/Assets/_Project/Gameplay/MicrofilmStackAccess.cs (przygotowanie prób NUnit).
 B-8405 — przygotowano 8 przypadków NUnit. Dalej: dotnet run --project artifacts/codex-g108-b8405-s25/proba
 B-8405 — .NET 26/26, GIS 77/77, raport artifacts/codex-g108-b8405-s25/WYNIKI.md. Unity UNVERIFIED. Dalej lider po zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode (sprawdzić 8 przypadków w XML).
+
+tile-podlaskie-094-159-r3-s25 — CheckOnly 12 plikow OK, LFS bez wskaznikow
+Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-094-159 -CacheRoot F:/kamion-archiwum/cache-prep/podlaskie-094-159 -DetachDerived
