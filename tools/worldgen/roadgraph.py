@@ -227,7 +227,7 @@ def edge_attrs(tags: dict, length_m: float, authored_speed: dict | None = None,
 
 
 def build(roads, points, bbox, bdot_roads=None, drop_service=(), drop_ways=(), authored_speeds=None,
-          authored_truck_access=None) -> dict:
+          authored_truck_access=None, clip_area=None) -> dict:
     """roads: GeoDataFrame from osm_extract (EPSG:2180) with node_ids; points: OSM point layer.
     drop_service / drop_ways (ADR 0204, per-region graph_filter.authored.json): extra `service=*` values and OSM way
     ids left out of the drivable graph (house driveways mapped every ~12 m break the junction generator).
@@ -237,6 +237,8 @@ def build(roads, points, bbox, bdot_roads=None, drop_service=(), drop_ways=(), a
     authored_truck_access = authored_truck_access or {}
     x0, y0, x1, y1 = bbox
     tile = shapely.box(*bbox)
+    if clip_area is not None:
+        tile = tile.intersection(clip_area)
     drv = roads[roads.highway.isin(DRIVABLE)]
     drv = drv[drv.geometry.intersects(tile.buffer(1.0))]
     drv = drv[~drv.service.isin(["parking_aisle", "drive-through"]) | drv.service.isna()]
