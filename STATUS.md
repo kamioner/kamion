@@ -8690,3 +8690,7 @@ Dalej: Copy-Item game/Assets/_Project/Gameplay/RegattaOarRack.cs,game/Assets/_Pr
 
 B-9305 | Offline 6/6, 29 asercji, GIS 77/77. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g117-b9305-s25/WYNIKI.md. Unity UNVERIFIED.
 Dalej (lider po integracji i zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode
+
+### B-9407 · codex-g118-b9407-s25
+Model puszek i bilans kolorów po CargoFit. Następny krok po dodaniu prób offline
+`dotnet run --project artifacts/codex-g118-b9407-s25/proba`
