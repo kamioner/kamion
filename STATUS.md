@@ -8570,3 +8570,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6905 · Model kolejki, 4 stany i kontrola CargoFit. BACKLOG-S88 brak na gałęzi.
 Dalej: Get-Content game/Assets/_Project/Gameplay/FlaxOilQueue.cs
+B-6905 · 6 przypadków NUnit EditMode przygotowanych dla odbioru D107.
+Dalej: dotnet run --project artifacts/codex-g93-b6905-s25/proba
