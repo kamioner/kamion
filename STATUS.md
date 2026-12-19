@@ -8603,3 +8603,6 @@ Dalej: dotnet run --project artifacts/codex-g103-b7906-s25/proba --disable-build
 
 B-7906 · Próba .NET 96/96, kopie źródeł i logi w artifacts/codex-g103-b7906-s25.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-7906 · GIS 77/77, raport artifacts/codex-g103-b7906-s25/WYNIKI.md i dowody skopiowane. Unity UNVERIFIED.
+Lider po integracji i zajęciu slotu: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B7906Tests, 10 przypadków).
