@@ -1,3 +1,10 @@
+## codex-g126-b10304-s25 · B-10304 Chorągiewki w partiach
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md oraz CargoFit.cs (`docs/owner/BACKLOG-S122.md` nieobecny w worktree). Wzorzec: FloorballHelmetPeak.cs + VolleyballLineTape.cs + B9905Tests.cs.
+- Krok 2 (commit `c4ad941861`). Zapisano `game/Assets/_Project/Gameplay/MarketFlagLotOrder.cs` + `.meta` (GUID `25818a9e73934582bab4d9f9ed5cbc56`, unikalny: 1 trafienie w `game/Assets`) oraz `game/Assets/_Project/Tests/EditMode/B10304Tests.cs` + `.meta` (GUID `f14ff910eb4444ff8030bcc102c8e10c`, unikalny: 1 trafienie w `game/Assets`). Model przydziela chorągiewki w kolejności zgłoszeń (`RequestedAtMinute` ciągłe `double`, remis po ID ordinal) z jednej najmniejszej wystarczającej partii `(FormatId, ColorId)` (remis po ID ordinal); nieudany przydział zostawia pełny stan partii kolejnemu stoisku (`Outcome.Infeasible` z `Assignments`, `Unfulfilled`, `RemainingLots`); `CargoFit.Check(Pallets, declared)` przed walidacją; walidacja ID, odwołań stoisk, zakresów i przepełnień `checked`; wejście niezmienne.
+- Krok 3 (weryfikacja offline, D107 — bez Unity i `build_world`): `artifacts/codex-g126-b10304-s25/proba` (.NET SDK `10.0.404`, `LangVersion=9.0`, `TreatWarningsAsErrors=true`) skompilował kopie `CargoFit.cs`, `MarketFlagLotOrder.cs`, `B10304Tests.cs` (SHA-256 MATCH): `0` ostrzeżeń, `0` błędów (`3,15 s`), wynik `7/7` przypadków PASS, `236` asercji. Raport: `artifacts/codex-g126-b10304-s25/WYNIKI.md` (worktree + kopia do main). Unity `UNVERIFIED` do zbiorczego odbioru fali.
+- Następny krok dla lidera: `git merge --no-ff codex-g126-b10304-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 7 przypadków `Game.Tests.EditMode.B10304Tests`).
+
 ## codex-g123-b9905-s25 · B-9905 Kaski na rozgrzewkę
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S118.md (B-9905) oraz CargoFit.cs. Wzorzec: FloorballRinkRelease.cs + B9910Tests.cs.
