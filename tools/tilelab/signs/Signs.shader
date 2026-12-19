@@ -20,15 +20,14 @@ Shader "Lab/Signs" {
     vary o;
     o.pos = UnityObjectToClipPos(v.vertex);
     o.uv = v.uv;
-    float3 n = UnityObjectToWorldNormal(v.normal);
-    o.light = ShadeSH9(float4(n,1)) + _LightColor0.rgb * saturate(dot(n, _WorldSpaceLightPos0.xyz));
+    // WORKING_VALUE: lab gamma; lico zostaje przy albedo, zeby kod byl czytelny z kamer kontrolnych.
+    o.light = fixed3(1,1,1);
     UNITY_TRANSFER_FOG(o, o.pos);
     return o;
  }
  fixed4 frag(vary i) : SV_Target {
     fixed4 face = tex2D(_MainTex, i.uv);
     clip(face.a - 0.38);
-    face.rgb *= i.light;
     UNITY_APPLY_FOG(i.fogCoord, face);
     return face;
  }

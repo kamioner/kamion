@@ -79,6 +79,14 @@ public static class Build
                 if (plate)
                 {
                     string code = item.Name.Substring(6);
+                    var importer = AssetImporter.GetAtPath("Assets/sign_" + code + ".png") as TextureImporter;
+                    if (importer)
+                    {
+                        importer.mipmapEnabled = false;
+                        importer.filterMode = FilterMode.Bilinear;
+                        importer.textureCompression = TextureImporterCompression.Uncompressed;
+                        importer.SaveAndReimport();
+                    }
                     var tex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/sign_" + code + ".png");
                     if (!tex) throw new Exception("Missing face " + code);
                     var mat = new Material(signShader) { enableInstancing = true, mainTexture = tex };

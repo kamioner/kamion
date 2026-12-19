@@ -6,6 +6,9 @@
 - Krok 2. Wygenerowano tarcze A-7, B-20, B-33_70/90, D-1, D-6, D-42, D-43, T-1_150 z `signs.py` (DejaVu, bez marek). Kafel `detail.ktl` 1 940 119 B, SHA-256 `ba695506…` bez zmiany formatu. Sidecar `signs-sz.txt` dla 67 słupków. Lab `tools/tilelab/signs/` składa LOD0 z UV i MASK. Pominięte kody: brak.
 - Następny krok: `pwsh tools/tilelab/signs/lab.ps1` (slot heavy, High clear/overcast).
 
+- Krok 3. Render High clear/overcast: 12 345 instancji, 67 słupków `sz`, GIS 77/77. Wycinki: D-1 żółty romb, A-7 trójkąt przy wlocie above (przed: szary). Pełne kadry nadal małe; lica przyciemnione światłem labu. Krytyk FAIL (czytelność, barwa).
+- Następny krok: lico bez mnożenia światła i bez mipmap, potem `pwsh tools/tilelab/signs/lab.ps1`.
+
 ## codex-g121-b9715-s25 · B-9715 Kursy na przełomie dnia
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S116.md oraz CargoFit.cs. Brak TableTennisNightLedger i B9715Tests.
