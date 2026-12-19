@@ -8588,3 +8588,6 @@ Dalej: dotnet new console -o artifacts/codex-g96-b7215-s25/proba --no-restore
 
 B-7215 WIP. Przygotowano 25 przypadków NUnit EditMode.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/{CargoFit,VeloPartsRush}.cs artifacts/codex-g96-b7215-s25/proba
+
+B-7215 zakończone offline. 25 przypadków, 61 asercji, 77 testów GIS PASS. Raport i próba w artifacts/codex-g96-b7215-s25. Unity UNVERIFIED.
+Dalej dla lidera po zajęciu slotu w odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
