@@ -8597,3 +8597,6 @@ Następny krok: New-Item game/Assets/_Project/Gameplay/MiniGolfJoints.cs -ItemTy
 
 B-7802 — model z walidacją i bilansem ordinal, dwa GUID. Brak reguły przerywa obliczenie bez częściowego wyniku.
 Następny krok: New-Item game/Assets/_Project/Tests/EditMode/B7802Tests.cs -ItemType File
+
+B-7802 — przygotowano 6 przypadków NUnit EditMode, w tym powtórzenie i sprawdzenie danych wejściowych.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/MiniGolfJoints.cs,game/Assets/_Project/Tests/EditMode/B7802Tests.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g102-b7802-s25/proba
