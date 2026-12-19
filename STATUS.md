@@ -8567,3 +8567,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/DomePower.cs
 
 B-6609 — przygotowano 20 przypadków NUnit i kopie do próby D107.
 Następnie: dotnet test C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g90-b6609-s25/proba/proba.csproj --logger trx
+
+B-6609 — NUnit offline 20/20, 37 asercji, GIS 77/77. Raport artifacts/codex-g90-b6609-s25/WYNIKI.md. Unity UNVERIFIED.
+Następnie (lider, zbiorczy odbiór D107 po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode
