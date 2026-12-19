@@ -8612,3 +8612,6 @@ Następnie: dotnet new console -o artifacts/codex-g107-b8306-s25/proba --no-rest
 
 B-8306 — .NET Release 10028/10028, oba GUID unikalne w game.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+B-8306 — GIS 77/77, raport i próba w artifacts/codex-g107-b8306-s25. Unity UNVERIFIED, 7 przypadków w XML do sprawdzenia.
+Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
