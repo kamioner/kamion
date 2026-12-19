@@ -167,3 +167,5 @@ Dla 082-058, 090-149, 090-150 i 092-156 wybierz revisions/<commit> według kolum
 ### Ponowna próba po błędzie CLI
 
 Jeśli scalony kafel ma `exit=1`, pozostaw jego worktree do wznowienia. Przy odbiorze sprawdź, czy manifest na F odpowiada żądanemu commitowi. Junction może nadal prowadzić do wcześniejszej dostawy. Po udanym wznowieniu ponownie sprawdź scalenie aktualnego HEAD i `exit=0` przed archiwizacją.
+
+Przy imporcie z `revisions/<SHA>` rozwiązuj ścieżki z `files`, `worlds` i `manifests` względem katalogu wybranego manifestu. Jeśli brakuje pliku, przerwij import. Uzupełnienie go z głównego katalogu junctionu może połączyć dwa wydania kafla.

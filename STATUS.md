@@ -8679,3 +8679,6 @@ Lider po zajęciu slotu sprawdza 7 przypadków w XML — pwsh scripts/test.ps1 -
 ### codex-podlasie-produkty38-s25 · audyt
 26 kafli w worktree, jedyny scalony 117-079 R3 ma exit=1. Bez usuwania. W 89 zakończonych worktree brak Library i Temp.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Runda 38 zakończona. Brak manifestu HEAD R3 na F. 77 testów OK. Raport i dowody w artifacts/codex-podlasie-produkty38-s25.
+Następny krok lidera po wznowieniu i exit=0: git merge-base --is-ancestor tile-podlaskie-117-079-r3-s25 main
