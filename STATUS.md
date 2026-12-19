@@ -8651,3 +8651,5 @@ Następnie `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/tile-p
 
 ## tile-podlaskie-092-156-r3-s25 — Archiwum 361 plików SHA OK, usunięto 1390670275 B
 Następnie `Get-FileHash 'C:/Users/matma/Documents/Claude/kamion/artifacts/produkty-podlasie/podlaskie-092-156/revisions/7a1dcd03a4a5ac8e4865d5cad2fcbf361e89c9eb/manifest.json'`
+`n## B-8509 — RailExpoPower, dokładny podział i kontrola CargoFit
+Następnie `Get-Content game/Assets/_Project/Gameplay/RailExpoPower.cs` przed testami D107.
