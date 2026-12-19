@@ -8588,3 +8588,6 @@ Następnie: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifac
 
 B-7708: 8 przypadków NUnit EditMode, oba GUID wygenerowane.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/CulletCrusher.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g101-b7708-s25\proba
+
+B-7708: .NET 77/77 asercji, GIS 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g101-b7708-s25\WYNIKI.md. Unity UNVERIFIED do zbiorczego XML (8 przypadków).
+Powtórka: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g101-b7708-s25\proba -p:Nullable=disable -p:CheckForOverflowUnderflow=true
