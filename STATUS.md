@@ -8597,3 +8597,5 @@ Sprawdzono D102–107 i CargoFit. Brak BACKLOG-S100 i modelu na bazie 9e60da87. 
 Następny krok po napisaniu modelu: `git diff --cached --check`.
 B-8103 — model z kierunkową tabelą i przesuwanym oknem. Walidacja po CargoFit.
 Następny krok: Get-Content game/Assets/_Project/Tests/EditMode/B7601Tests.cs -TotalCount 20
+B-8103 — przygotowano 9 przypadków NUnit EditMode. Unity UNVERIFIED.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/OrchardPollinatorGap.cs C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g105-b8103-s25/proba
