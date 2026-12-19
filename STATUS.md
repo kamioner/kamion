@@ -8722,3 +8722,4 @@ Następnie: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd scr
 Następnie: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 WIP tile-podlaskie-092-155-r3-s25 scalono main, zachowano oba wpisy.
 Następnie: C:\Users\matma\Documents\Claude\kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+WIP tile-podlaskie-092-155-r3-s25 75 passed, 2 skipped. Następnie: Get-Content Data/Regions/podlaskie-092-155/terrain.json
