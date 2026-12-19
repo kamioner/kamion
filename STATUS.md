@@ -8563,3 +8563,5 @@ B-5813 · SDK 41/41 asercji, GIS 77/77. Raport artifacts/codex-g82-b5813-s25/WYN
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5813Tests'
 
 B-6602 | DomeHall: wybór po powierzchni i ID, powody odrzuceń i CargoFit. Następnie: Get-Content game/Assets/_Project/Gameplay/DomeHall.cs (przygotowanie testów).
+
+B-6602 | NUnit EditMode: 8 przypadków. Następnie: New-Item -ItemType Directory -Force artifacts/codex-g90-b6602-s25/proba (próba .NET).
