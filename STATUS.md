@@ -8603,3 +8603,6 @@ Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/
 
 B-7802 — .NET Release 42/42 asercje, GIS 77/77, GUID unikalne. Raport artifacts/codex-g102-b7802-s25/WYNIKI.md. Unity UNVERIFIED.
 Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (6 przypadków Game.Tests.EditMode.B7802Tests w XML).
+
+B-8404 — sprawdzono D102–107, S103 i CargoFit na 3c8a88c4. Brak modelu i testów.
+Następnie: New-Item game/Assets/_Project/Gameplay/MicrofilmTrayLoad.cs -ItemType File
