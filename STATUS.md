@@ -3,7 +3,8 @@
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S116.md (B-9704) oraz CargoFit.cs. Wzorzec: TableTennisPaddleCases.cs + B9702Tests.cs. Brak TableTennisSurrounds i B9704Tests.
 - Krok 2. Zapisano `game/Assets/_Project/Gameplay/TableTennisSurrounds.cs` i `.meta` (GUID `a6a3db5bd55241fdbd04419b8c5d0ea2`). Stoły rosnąco po obwodzie `2*(L+W)` mm, wolna banda z najkrótszym wystarczającym zapasem (długość równa obwodowi pasuje), remisy ID ordinal; CargoFit przed walidacją; InvalidData vs Infeasible; wejście bez mutacji.
 - Krok 3. Zapisano `game/Assets/_Project/Tests/EditMode/B9704Tests.cs` i `.meta` (GUID `242d8d0fb80d40e18b774a926ab8c59d`), 6 przypadków NUnit EditMode. Unity nie uruchamiano (D107).
-- Następny krok: skompilować kopie w `artifacts/codex-g121-b9704-s25/proba` przez `dotnet build` i uruchomić asercje offline.
+- Krok 4 (weryfikacja offline, D107): `dotnet run --project artifacts/codex-g121-b9704-s25/proba -c Release` → `PASS 6 cases` / `PASS 137 assertions` (`offline.log`, exit 0); `dotnet build artifacts/codex-g121-b9704-s25/CompileTests.csproj -c Release` → 0 błędów / 0 ostrzeżeń; pytest GIS przez wgpy.cmd → `77 passed in 176.59s` (`gis.log`). SHA-256 w `sha256.log`, GUID-y unikalne (`guid.log`). Raport: `artifacts/codex-g121-b9704-s25/WYNIKI.md`. SHA kodu `af37445726a8b6a056f114456f9b221cccb70f78`. Unity `UNVERIFIED`.
+- Następny krok dla lidera: `git merge --no-ff codex-g121-b9704-s25`, potem zbiorczy EditMode `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` (szukać 6 przypadków `Game.Tests.EditMode.B9704Tests`).
 
 ## codex-g123-b9905-s25 · B-9905 Kaski na rozgrzewkę
 
