@@ -8657,3 +8657,6 @@ Dalej: dotnet new console -o artifacts/codex-g112-b8804-s25/proba --no-restore
 
 B-8804 | 7 przypadkow NUnit, kopie do proby offline.
 Dalej: dotnet run --project artifacts/codex-g112-b8804-s25/proba
+
+B-8804 | Offline 32/32, GIS 77/77. WYNIKI.md w artifacts/codex-g112-b8804-s25. Unity UNVERIFIED.
+Dalej (lider, odbior fali): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
