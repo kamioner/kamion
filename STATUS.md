@@ -8564,3 +8564,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6803 — Model BerryMix, dwa limity i odcinanie po sumie frachtów. BACKLOG-S87 brak na gałęzi.
 Następnie: Get-Content game/Assets/_Project/Gameplay/BerryMix.cs
+
+B-6803 — NUnit Game.Tests.EditMode.B6803Tests, 11 przypadków. D107 bez Unity.
+Następnie: dotnet run --project artifacts/codex-g92-b6803-s25/proba
