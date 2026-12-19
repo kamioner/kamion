@@ -8560,3 +8560,5 @@ B-5903 · Model par i osieroconych ID, walidacja po CargoFit.
 Dalej: Get-Content game/Assets/_Project/Gameplay/GlazePanelPairs.cs
 B-5903 · 11 przypadków NUnit EditMode. Dalej offline:
 dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g83-b5903-s25/proba
+B-5903 · SDK 25/25 asercji, GIS 77/77. Raport artifacts/codex-g83-b5903-s25/WYNIKI.md. Unity UNVERIFIED.
+Po odbiorze fali sprawdź 11 przypadków: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5903Tests'
