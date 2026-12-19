@@ -8623,3 +8623,5 @@ tile-podlaskie-120-107-r3-s25 — Prywatny staging 12 plików. Dalej 'cmd /c C:\
 tile-podlaskie-120-107-r3-s25 — Ingest wskazał zatwierdzony indeks offline. Dalej 'cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region podlaskie-120-107 --offline-index'
 
 tile-podlaskie-120-107-r3-s25 — build_region offline zakończony. Dalej 'Get-Content Data/Regions/podlaskie-120-107/region.yaml'
+
+tile-podlaskie-120-107-r3-s25 — Wariant W–S i pięć punktów QA. Dalej 'pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-120-107-r3-s25'
