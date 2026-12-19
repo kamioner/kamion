@@ -3,6 +3,9 @@
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S105. Brak LibraryRunSwap i B8613Tests. Model: na postoju najpierw wydanie, potem odbiór; szczyt z uwzględnieniem startu; pierwszy postój ponad pojemność. CargoFit tylko odczyt.
 - Następny krok: zapisać `game/Assets/_Project/Gameplay/LibraryRunSwap.cs` oraz `.meta`.
 
+- Krok 2. Zapisano LibraryRunSwap.cs (GUID 00da8dd214c64c6db7083481d8f4fc18). Wydanie przed odbiorem; szczyt od startu; pierwszy postój ponad pojemność (−1 = start). Okno [od, do), koniec obsługi na granicy dopuszczalny. CargoFit przed walidacją.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B8613Tests.cs` oraz `.meta`.
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
