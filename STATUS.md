@@ -8626,3 +8626,6 @@ Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd t
 
 ### tile-podlaskie-079-085-r3-s25 — Świat i eksport 95 punktów
 Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles podlaskie-079-085 --out C:\Users\matma\Documents\Claude\kamion\artifacts\tile-podlaskie-079-085-r3-s25/route_obstacles.json
+
+### tile-podlaskie-079-085-r3-s25 — ADR 0783 pomiary szwów i orto
+Następnie: & C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
