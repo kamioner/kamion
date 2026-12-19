@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7608 | Sprawdzono D102–107, S95 i CargoFit. Na starcie brak modelu i testów.
 Następnie: git diff --check -- game/Assets/_Project/Gameplay/PuzzleDepotRelease.cs
+
+B-7608 | Model dla jednego sklepu, osobne wyniki palet, kontrola zakresów i remisów.
+Następnie: dotnet run --project artifacts/codex-g100-b7608-s25/offline
