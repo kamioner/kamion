@@ -8569,3 +8569,4 @@ B-5905 · GIS 77/77, raport artifacts/codex-g83-b5905-s25/WYNIKI.md. Unity UNVER
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5905Tests'
 
 B-6912 | Model rozlicza kartony po ID i filtruje kursy przez CargoFit. Dalej: Get-Content game/Assets/_Project/Gameplay/FlaxOilClaims.cs (testy B6912Tests).
+B-6912 | NUnit gotowy. Dalej po skopiowaniu źródeł: dotnet run --project artifacts/codex-g93-b6912-s25/proba
