@@ -8564,3 +8564,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6612 | Model DomePickup, kontrola CargoFit i terminu. Brak BACKLOG-S85 na gałęzi.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/DomePickup.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g90-b6612-s25/proba
+
+B-6612 | 8 przypadków NUnit EditMode, bez uruchamiania Unity.
+Następnie: Copy-Item game/Assets/_Project/Tests/EditMode/B6612Tests.cs artifacts/codex-g90-b6612-s25/proba
