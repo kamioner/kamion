@@ -8803,3 +8803,6 @@ Następnie lider: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 ### codex-g114-b9002-s25 B-9002
 Dodano GlazingRackDepth, kontrolę ID i CargoFit. Suma grubości i przekładki w long.
 Następny krok: Get-Content game/Assets/_Project/Gameplay/GlazingRackDepth.cs
+
+B-9002 dodano 6 przypadków NUnit i kopie do próby offline.
+Następny krok: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g114-b9002-s25\proba
