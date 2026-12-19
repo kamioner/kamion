@@ -8576,3 +8576,5 @@ Baza a259c23303, D102–107 i CargoFit sprawdzone. BACKLOG-S94.md brak. SDK 10.0
 Dalej: git diff --check
 Model gotowy. Start = 0, postoje od 1, ponowne wydanie to błąd danych.
 Dalej: dotnet new console -o artifacts/codex-g99-b7511-s25/proba --no-restore
+NUnit: 6 przypadków, przygotowano projekt SDK.
+Dalej: dotnet run --project artifacts/codex-g99-b7511-s25/proba
