@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7704 Model sumuje masy w g, porównuje dokładnie ppm i rozróżnia brak próbek. CargoFit przed walidacją.
 Następnie: Get-Content game/Assets/_Project/Gameplay/CulletCeramic.cs
+
+B-7704 NUnit EditMode przygotowane, 15 przypadków. Unity UNVERIFIED.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/CulletCeramic.cs,game/Assets/_Project/Gameplay/CargoFit.cs -Destination C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g101-b7704-s25/proba
