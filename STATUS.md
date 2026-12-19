@@ -8573,3 +8573,4 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 
 ### codex-game-triage100-s25 · 19.12.2026
 Zarezerwowano B-7601–7615 dla S95, CargoFit dostępny na main. Po napisaniu propozycji sprawdź liczbę kart poleceniem `(Select-String "^## B-" docs/owner/BACKLOG-S95.md).Count`.
+S95 zawiera 15 niezależnych kart. Następnie sprawdź manifest po wygenerowaniu poleceniem `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage100-s25/sciezki.txt | Sort-Object -Unique | Measure-Object`.
