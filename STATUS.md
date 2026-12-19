@@ -8597,3 +8597,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/MiniGolfOpening.cs (przygo
 
 B-7809 — kompilacja modelu 0 błędów i ostrzeżeń, przygotowano 7 przypadków NUnit.
 Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g102-b7809-s25\proba
+
+B-7809 — offline 46/46 asercji, GIS 77/77. Raport artifacts/codex-g102-b7809-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B7809Tests, 7 przypadków).
