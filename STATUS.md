@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7605: Model pakowania cyklicznego i reszty, kontrola CargoFit. Następnie przygotować testy i sprawdzić je poleceniem
 `dotnet build artifacts/codex-g100-b7605-s25/Offline.csproj`.
+
+B-7605: 8 przypadków NUnit, kompilacja .NET bez ostrzeżeń i błędów. Następnie weryfikacja offline
+`dotnet run --project artifacts/codex-g100-b7605-s25/Check.csproj`.
