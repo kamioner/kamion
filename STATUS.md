@@ -8573,3 +8573,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/DetourLamps.cs
 
 B-7003 | Przygotowano 6 przypadków NUnit EditMode.
 Następny krok: dotnet run --project artifacts/codex-g94-b7003-s25/proba
+
+B-7003 | Offline 35 asercji, 6 przypadków, 77 testów GIS OK. Unity UNVERIFIED (D107).
+Po odbiorze: Select-String -Path artifacts/tests/*.xml -Pattern Game.Tests.EditMode.B7003Tests

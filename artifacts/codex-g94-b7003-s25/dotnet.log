@@ -1,0 +1,6 @@
+PASS LocalSurplusStaysWithCrewAndBaseServesQueue cumulative assertions=8
+PASS MissingTypeCannotBorrowOtherStock cumulative assertions=11
+PASS LimitsDoNotRequireSummingDemand cumulative assertions=14
+PASS NoPlanWithoutConfirmedPallets cumulative assertions=20
+PASS InvalidInputsAreErrors cumulative assertions=30
+PASS RepeatableWithoutMutatingInputs cumulative assertions=35
