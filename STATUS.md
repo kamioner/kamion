@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7707 · Model CulletHopper z kontrolą CargoFit i okna gotowy.
 Dalej: New-Item -ItemType Directory -Force C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g101-b7707-s25/proba
+
+B-7707 · Przygotowano 25 przypadków NUnit i kopie do próby D107.
+Dalej: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g101-b7707-s25/proba
