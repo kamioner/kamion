@@ -8570,3 +8570,6 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6915: Model raportu, dzień od 0, jedna deklaracja palet, walidacja i zaokrąglenie sumy ml.
 Dalej: Get-Content game/Assets/_Project/Gameplay/FlaxOilMidnight.cs
+
+B-6915: 6 przypadków NUnit EditMode, oba GUID sprawdzone.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/FlaxOilMidnight.cs,game/Assets/_Project/Tests/EditMode/B6915Tests.cs artifacts/codex-g93-b6915-s25/proba
