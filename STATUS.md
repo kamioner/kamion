@@ -6,6 +6,9 @@
 - Krok 2. Zapisano LibraryRunReceipt.cs (GUID 52e351076f7b43258142617a1c647446). Pierwsze potwierdzenie księguje stawkę skrzyni; duplikat ignorowany; obce ID odrzucone; nierozliczone ordinal bez księgowania; filie ordinal. Pusty manifest = NoSolution. CargoFit przed walidacją.
 - Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B8615Tests.cs` oraz `.meta`.
 
+- Krok 3. Zapisano B8615Tests.cs (GUID 747fb17c5da94c08be2302fd00aa31fd), 7 przypadków NUnit: wynik typowy, duplikat na końcu, ordinal nierozliczonych, NoSolution, trzy werdykty CargoFit, błędne dane i przepełnienie, powtarzalność.
+- Następny krok: skopiować model i CargoFit do `artifacts/codex-g110-b8615-s25/proba` i uruchomić `dotnet run --project artifacts/codex-g110-b8615-s25/proba -c Release`.
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
