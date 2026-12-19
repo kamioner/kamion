@@ -8567,3 +8567,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/CinemaRamp.cs (przygotowan
 
 B-6508 • 7 przypadków NUnit EditMode, oba GUID sprawdzone w Assets.
 Następnie: dotnet new console -o artifacts/codex-g89-b6508-s25/proba --no-restore
+
+B-6508 • 39/39 asercji .NET, 77/77 GIS. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g89-b6508-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji i zajęciu slotu heavy: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
