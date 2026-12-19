@@ -1,3 +1,10 @@
+## codex-g121-b9715-s25 · B-9715 Kursy na przełomie dnia
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S116.md oraz CargoFit.cs. Brak TableTennisNightLedger i B9715Tests.
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/TableTennisNightLedger.cs` i `.meta` (GUID `3c4fba2892a549de81f3c6183f13f338`, unikalny). Grupowanie opłaconych kursów według hali (ordinal) i doby płatności `[dayStart, dayEnd)`, płatność o północy trafia do kolejnej doby, nieopłacone kursy i ich koszty pomijane, CargoFit przed walidacją, arytmetyka `checked`.
+- Krok 3. Zapisano `game/Assets/_Project/Tests/EditMode/B9715Tests.cs` i `.meta` (GUID `8eccf66ed62a4ce8beb00242ac5c97f8`, unikalny), 7 przypadków NUnit EditMode. Unity nie uruchamiano (D107).
+- Następny krok: zbudować i uruchomić testy offline w `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g121-b9715-s25\proba` przez .NET SDK.
+
 ## codex-g115-b9113-s25 · B-9113 Dopłata za opóźnienie
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 oraz docs/owner/BACKLOG-S110.md. Brak EventHireOvertime i B9113Tests. Wzorzec S110: czysty C# bez CargoFit, minuty całkowite, grosze, InvalidData vs NoSolution.
