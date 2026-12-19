@@ -8675,3 +8675,6 @@ Komenda: dotnet --version
 
 B-8907 — .NET 48/48 asercji, GIS 77/77, GUID unikalne. artifacts/codex-g113-b8907-s25/WYNIKI.md. Unity UNVERIFIED.
 Lider po zajęciu slotu sprawdza 7 przypadków w XML — pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+B-9211 Model z kontrolą CargoFit i sumą wyłączeń, 4 stany.
+Następnie: dotnet new console -o artifacts/codex-g116-b9211-s25/proba --no-restore
