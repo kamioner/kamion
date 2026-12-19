@@ -97,3 +97,10 @@ Przez junction w artifacts/produkty-podlasie wybierz podlaskie-063-102/revisions
 ## Odbiór produktów z rundy 25
 
 W artifacts/codex-podlasie-produkty25-s25/WYNIKI.md odczytaj kolumnę „Manifest w katalogu kafla”. Otwórz tę ścieżkę przez junction artifacts/produkty-podlasie/<kafel> i zastosuj kroki 1–5. Dla 067-109 szukaj Data pod artifacts/tile-podlaskie-067-109-s25/products, dla 070-120 pod artifacts/tile-podlaskie-070-120-s25/private. Modele z art-source/world/landmarks są źródłami poza zestawem 130 GLB. Dla 067-112 użyj evidence/nav18.bytes jako podlaskie-067-112_route.bytes, dla 103-080 wybierz trasę z evidence/r2. Sześć rewizji z glb równym 0 pomiń przy imporcie.
+## Odbiór z rundy produkty26
+
+W tabeli w `artifacts/codex-podlasie-produkty26-s25/WYNIKI.md` odszukaj ścieżkę manifestu względem junctionu kafla. Tylko dla 071-087 i 088-145 jest to plik w korzeniu. Dla pozostałych wybierz `revisions/<pełny SHA>/manifest.json`. Porównaj commit z removed.csv i sprawdź rozmiar i SHA-256 każdego pliku z files względem katalogu manifestu.
+
+W izolowanym projekcie odtwórz `Data/raw/derived/<kafel>` i `Data/Regions/<kafel>/generated`. Na 103-079 weź oba z `local/stage` i trasę z Nav tego samego stage. Na 092-135 trasa jest w local, na 074-100 w evidence/qa-0776, na 088-145 w evidence/products, na pozostałych światach do odbioru w evidence. Wybierz `<kafel>_route.bytes` i wykonaj kontrole z punktów 4 i 5.
+
+Pomiń 071-083 i 124-100 z brakami wejść. Świat 093-156 w `artifacts/tile-podlaskie-093-156-s25/offline` zachowaj do diagnostyki wiaduktu S61. Wstrzymaj odbiór przejazdu do poprawy kolizji zgodnie z ADR 0905.
