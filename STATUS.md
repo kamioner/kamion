@@ -1,7 +1,8 @@
 ## codex-g121-b9701-s25 · B-9701 Komplety stołów z siatkami
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107. Brak docs/owner/BACKLOG-S116.md w worktree i w repo głównym. Brak TableTennisTableKits i B9701Tests. Jedyna zależność zewnętrzna: CargoFit.cs (tylko odczyt). Model: zliczanie sprawnych stołów i siatek według rozmiaru, komplety, luźne sztuki i braki bez łączenia różnych rozmiarów.
-- Następny krok: zapisać `game/Assets/_Project/Gameplay/TableTennisTableKits.cs` oraz `.meta`.
+- Krok 2. Zapisano `TableTennisTableKits.cs` (GUID `ca730a1946524164963a9810495a5330`) i `B9701Tests.cs` (GUID `9d1caeeed31b4f02a1a26b530cf66cb9`), 7 przypadków NUnit. Komplety tylko w obrębie rozmiaru; uszkodzone sztuki pomijane; CargoFit przed walidacją.
+- Następny krok: skopiować model i CargoFit do `artifacts/codex-g121-b9701-s25/proba` i skompilować `dotnet build`.
 
 ## codex-g110-b8608-s25 · B-8608 Dodatkowy odbiór
 
