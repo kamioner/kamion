@@ -8613,3 +8613,5 @@ B-8115: 6/6 offline, 52 asercje, GIS 77/77. Raport artifacts/codex-g105-b8115-s2
 Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (Game.Tests.EditMode.B8115Tests, 6 w XML).
 
 tile-podlaskie-063-107-r3-s25 — prep6 CheckOnly 0, 12 plików, LFS bez wskaźników. Dalej `pwsh scripts/stage-podlasie.ps1 -Region podlaskie-063-107 -CacheRoot F:\kamion-archiwum\cache-prep\podlaskie-063-107 -DetachDerived`
+
+tile-podlaskie-063-107-r3-s25 — Staging prywatny po SHA, ścieżka fizyczna D. Dalej `wgpy.cmd tools/worldgen/build_region.py --region podlaskie-063-107 --offline-index`
