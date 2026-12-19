@@ -1,3 +1,8 @@
+## tile-dw670-13-s25 · dw670-13 (DW670 odcinek 13, etap 6, ADR 1032)
+
+- Krok 1. Przeczytano `CLAUDE.md`, `docs/owner/AGENT-RULES.md`, `docs/06_GRAFIKA_ANTI_AI_SLOP.md`, ADR 0203, 0166, 0209, 0960 oraz `Data/Plans/d67-etap6/PLAN.md`. Gałąź `tile-dw670-13-s25` od `fb5a21600b`. Odpięto junctiony `Data/raw/derived`, `Data/raw/gugik`, `Data/raw/osm` (`cmd /c rmdir`, katalogi main nienaruszone) i utworzono prywatne katalogi w worktree. Skopiowano 18 plików (736 MB) z `F:\kamion-archiwum\cache-prep\dw670-13` do prywatnego `Data/raw`. Weryfikacja SHA-256 (`artifacts/tile-dw670-13-s25/verify_staging.py` → `staging_sha256.txt`): **ok=18 fail=0**. Wszystkie 4 arkusze NMT: 2025 PL-EVRF2007-NH (2025-05-27/30); 4 arkusze ORTO: 2025-05-30 RGB 0,25 m. Brak `sources.authored.json`. `osm_extract.py` `BBOX_WGS84 = (22.19, 52.96, 23.65, 53.66)`.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region dw670-13 --offline-index`
+
 ## codex-g126-b10214-s25 · B-10214 Kaucje za łuki klubowe
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S121.md (B-10214) oraz CargoFit.cs. Wzorzec: FloorballStickBond.cs + B10210Tests.cs.
