@@ -8723,3 +8723,5 @@ Fala 111 zlecona. Poprawiono opis S106, 60 wolnych ścieżek, 15 zleceń, GIS 77
 Następnie: Get-Content game/Assets/_Project/Gameplay/CargoFit.cs
 
 B-8507 — model z kursorem każdego stosu i numeracją od 1. Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g109-b8507-s25/proba
+
+B-8507 — 7 przypadków, 29 asercji offline OK. Następnie: git ls-files '*test_budget_0221.py' '*test_typology_0238.py' '*test_world_v31.py' '*test_hero_bridge.py'
