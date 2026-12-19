@@ -8567,3 +8567,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/CinemaPickup.cs (przygotowanie 
 
 B-6513 | NUnit EditMode, 17 przypadków do weryfikacji.
 Dalej: dotnet test C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g89-b6513-s25/proba/proba.csproj po skopiowaniu źródeł.
+
+B-6513 | .NET 17/17, 53 asercje, GIS 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g89-b6513-s25/WYNIKI.md. Unity UNVERIFIED (D107).
+Dalej po odbiorze fali: Select-String -Path $env:EDITMODE_XML -Pattern 'Game.Tests.EditMode.B6513Tests'
