@@ -8572,3 +8572,5 @@ B-6902 · 20 przypadków NUnit. Dalej po przygotowaniu próby: dotnet run --proj
 B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g93-b6902-s25/WYNIKI.md. Unity UNVERIFIED. Po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B6902Tests'
 
 G102 · Rezerwacja B-7801–7815 po S96. Dalej — git ls-files '*IceRink*'
+
+G102 · Propozycja S97, 15 modeli minigolfa. Dalej — rg '^## B-' docs/owner/BACKLOG-S97.md
