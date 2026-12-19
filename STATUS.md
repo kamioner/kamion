@@ -8585,3 +8585,5 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7308 — model blokad po pozycji i GUID obu skryptów. Przeplatanie do sprawdzenia.
 Następnie: New-Item -ItemType Directory -Force artifacts/codex-g97-b7308-s25/proba
+B-7308 — 5 przypadków NUnit EditMode przygotowanych do D107.
+Następnie: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/BalloonMeetDeck.cs artifacts/codex-g97-b7308-s25/proba
