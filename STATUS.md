@@ -8606,3 +8606,5 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8304 — model dostępu od góry, walidacja całego manifestu i bramka CargoFit. Baza 63e56829 bez modelu i testów.
 Następny krok: New-Item -ItemType Directory -Force artifacts/codex-g107-b8304-s25/proba
+B-8304 — 7 przypadków NUnit Game.Tests.EditMode.B8304Tests, kopie źródeł i projekt SDK.
+Następny krok: Get-Content artifacts/codex-g107-b8304-s25/proba/proba.csproj
