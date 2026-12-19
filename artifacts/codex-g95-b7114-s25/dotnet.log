@@ -1,0 +1,30 @@
+  Trwa określanie projektów do przywrócenia...
+  Przywrócono element C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g95-b7114-s25\artifacts\codex-g95-b7114-s25\proba\proba.csproj (w 361 ms).
+  proba -> C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g95-b7114-s25\artifacts\codex-g95-b7114-s25\proba\bin\Debug\net10.0\proba.dll
+Przebieg testu dla: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g95-b7114-s25\artifacts\codex-g95-b7114-s25\proba\bin\Debug\net10.0\proba.dll (.NETCoreApp,Version=v10.0)
+Łączna liczba plików testowych dopasowanych do określonego wzorca: 1.
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g95-b7114-s25\artifacts\codex-g95-b7114-s25\proba\bin\Debug\net10.0\proba.dll
+NUnit Adapter 4.6.0.0: Test execution started
+Running all tests in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g95-b7114-s25\artifacts\codex-g95-b7114-s25\proba\bin\Debug\net10.0\proba.dll
+   NUnit3TestExecutor discovered 15 of 15 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Powodzenie BeforeAndAfterFullReturn [30 ms]
+  Powodzenie FitCheckedFirst(-1,Unknown) [2 ms]
+  Powodzenie FitCheckedFirst(8,Unknown) [< 1 ms]
+  Powodzenie FitCheckedFirst(0,Incompatible) [< 1 ms]
+  Powodzenie FitCheckedFirst(2,Incompatible) [< 1 ms]
+  Powodzenie ForeignNumberWithoutIssues [< 1 ms]
+  Powodzenie InvalidId(null) [8 ms]
+  Powodzenie InvalidId("") [< 1 ms]
+  Powodzenie InvalidId(" ") [< 1 ms]
+  Powodzenie InvalidId(" A") [< 1 ms]
+NUnit Adapter 4.6.0.0: Test execution complete
+  Powodzenie InvalidId("A ") [< 1 ms]
+  Powodzenie InvalidManifest [1 ms]
+  Powodzenie NonPositiveRate(0) [< 1 ms]
+  Powodzenie NonPositiveRate(-1) [< 1 ms]
+  Powodzenie PartialReturnPreservesOrderAndInputs [2 ms]
+
+Przebieg testu zakończony powodzeniem.
+Łączna liczba testów: 15
+     Zakończone pomyślnie: 15
+ Łączny czas: 4,4724 Sekundy
