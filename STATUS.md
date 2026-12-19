@@ -8588,3 +8588,6 @@ Następnie przygotować B7615Tests i kopię SDK. Komenda: dotnet run --project a
 
 B-7615 • Przygotowano 5 przypadków NUnit EditMode. Unity pozostaje do odbioru fali.
 Następnie sprawdzenie równoważnych asercji: dotnet run --project artifacts/codex-g100-b7615-s25/offline
+
+B-7615 • .NET 10.0.404 PASS 35/35, GIS PASS 77/77. Raport i logi w artifacts/codex-g100-b7615-s25/.
+Lider po integracji i zajęciu slotu, zbiorczo z XML: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
