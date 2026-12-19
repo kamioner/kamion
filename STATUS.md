@@ -8573,3 +8573,6 @@ Następny krok po napisaniu modelu: `git diff --cached --check`.
 
 B-7401 | Model z walidacją całego manifestu, kolejnością ordinal filii i zamykaniem kartonu bez cofania.
 Następny krok po dodaniu testów: `dotnet build artifacts/codex-g98-b7401-s25/proba`.
+
+B-7401 | 9 przypadków NUnit EditMode, w tym int.MaxValue i izolacja wyniku od zmian katalogu.
+Następny krok: `dotnet run --project artifacts/codex-g98-b7401-s25/proba` po przygotowaniu kopii offline.
