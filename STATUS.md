@@ -8594,3 +8594,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-7811 — MiniGolfRain, suma rozłącznych odcinków deszczu i kontrola zakresu long.
 Następnie przygotować testy i próbę SDK: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g102-b7811-s25\proba --no-restore
+
+B-7811 — 10 przypadków NUnit Game.Tests.EditMode.B7811Tests, utworzono projekt próby.
+Następnie po przeniesieniu asercji: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g102-b7811-s25\proba -c Release
