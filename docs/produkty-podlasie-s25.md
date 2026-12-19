@@ -43,3 +43,7 @@ Pomiń 092-135 (tylko raport autora) i 107-070 (teren bez świata i trasy). Dla 
 Sprawdź commit z removed.csv i sumy z manifest.json przez junction kafla. Do odbioru wybierz 29 paczek z glb 130. Pozostałe 10 pomiń przy imporcie, w tym 097-142 bez dopuszczalnej trasy. Odtwórz w izolowanym projekcie Data/raw/derived/<kafel> i Data/Regions/<kafel>/generated. Dla 064-104 i 089-147 oba katalogi leżą pod stage/Data. Na 089-147 wybierz world_manifest.json z generated. Dla 064-104 przed odbiorem rozstrzygnij limit osi DK63 z ADR 0710.
 
 Trasy są w evidence. Na 094-138 użyj route.bytes, na 089-138 final_route.bytes po korekcie (obie kopie mają ten sam SHA-256), na pozostałych wybierz <kafel>_route.bytes. Na 086-144 sprawdź zgłoszenia edge_closures_check z raportu autora. Przed aktywacją wykonaj punkty 4 i 5.
+
+## Gdy w raporcie nie ma nowych paczek
+
+W rundzie produkty32 wszystkie 12 gałęzi miało exit=0, lecz żadna nie była scalona. Przy ponownym użyciu numeru kafla istniejący junction może nadal prowadzić do poprzedniego wydania. Do importu nowej wersji poczekaj na raport z potwierdzeniem kopii i porównaj pełny identyfikator commit w wybranym manifest.json z SHA gałęzi źródłowej zapisanym przy archiwizacji. Kod zakończenia zadania autora nie potwierdza dostawy na F.

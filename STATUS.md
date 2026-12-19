@@ -8573,3 +8573,5 @@ B-6902 · Offline 91/91, GIS 77/77, C:/Users/matma/Documents/Claude/kamion/artif
 
 produkty32 · 19.12.2026 · 12 kafli z exit=0, 0 scalonych. Library lub Temp tylko w projektach chronionych. Dowód w artifacts/codex-podlasie-produkty32-s25/audit.csv.
 Następny krok — cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+produkty32 · Ponowna kontrola po zmianie main. 0 kwalifikujących się kafli i cache, 0 B zwolnionych. GIS 77/77. Raport w artifacts/codex-podlasie-produkty32-s25/WYNIKI.md.
+Lider po scaleniu — git branch --merged main --list 'tile-podlaskie-*-s25'
