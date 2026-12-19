@@ -1,3 +1,10 @@
+## codex-g126-b10202-s25 · B-10202 Cięciwy do łuków
+
+- Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S121.md oraz CargoFit.cs. Wzorzec: ArcheryLaneRelease.cs + B10210Tests.cs. Unity nie uruchamiane (D107).
+- Krok 2. Zapisano `game/Assets/_Project/Gameplay/ArcheryBowstringPairs.cs` + `.meta` (GUID `307f92c45c29470583db7c5c9e1837a1`, unikalny w śledzonych `*.meta`). Grupowanie po (LengthMm, EndType), komplety = min(łuki, cięciwy) per rodzaj, parowanie w kolejności wejścia, reszty per rodzaj sortowane po ID ordinal, rodzaje sortowane po długości rosnąco + typ ordinal. CargoFit.Check(Pallets, declared) przed walidacją; Unknown/Incompatible → FitBlocked bez wyniku; błędne dane → InvalidData; nie sparowany łuk → Infeasible; wszyscy sparowani → Complete. Tylko porównania long — bez przepełnień.
+- Krok 3. Zapisano `game/Assets/_Project/Tests/EditMode/B10202Tests.cs` + `.meta` (GUID `e3b76cc925604208aa72bd3cb5df7289`, unikalny), klasa `Game.Tests.EditMode.B10202Tests`, 7 przypadków NUnit EditMode: 3 werdykty CargoFit, dokładny wynik typowy, próba graniczna (równa długość + niezgodny typ), niedobór jednej sztuki bez mieszania rodzajów, błędne dane, ekstrema (long.MaxValue) i puste wejście, powtarzalność bez mutacji wejścia.
+- Następny krok: próba offline .NET w `artifacts/codex-g126-b10202-s25/proba` (kopie CargoFit.cs + ArcheryBowstringPairs.cs + B10202Tests.cs, NUnitShim, `dotnet build` + `dotnet run`) oraz kompilacja testu przez csproj z nunit.framework 3.14.0.
+
 ## codex-g122-b9807-s25 · B-9807 Taśma na linie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 w docs/11_DECYZJE_WLASCICIELA.md, docs/owner/BACKLOG-S117.md oraz CargoFit.cs. Brak VolleyballLineTape i B9807Tests.
