@@ -8576,3 +8576,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/ClockDialCases.cs
 
 B-7506: 7 przypadków NUnit EditMode, w tym przepełnienia i duplikaty.
 Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g99-b7506-s25/proba
+
+B-7506: 57/57 asercji offline, 77/77 testów GIS. Unity UNVERIFIED do odbioru fali, Game.Tests.B7506Tests (7).
+Następnie dla lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g99-b7506-s25/WYNIKI.md
