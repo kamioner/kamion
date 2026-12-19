@@ -8576,3 +8576,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/ClockDialSectors.cs
 
 B-7501 — przygotowano 7 przypadków NUnit EditMode.
 Dalej: dotnet run --project artifacts/codex-g99-b7501-s25/proba
+
+B-7501 — .NET 40/40, GIS 77/77. Raport artifacts/codex-g99-b7501-s25/WYNIKI.md. Unity UNVERIFIED.
+Dalej (lider przy odbiorze fali po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode
