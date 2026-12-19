@@ -8570,3 +8570,4 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-6912 | Model rozlicza kartony po ID i filtruje kursy przez CargoFit. Dalej: Get-Content game/Assets/_Project/Gameplay/FlaxOilClaims.cs (testy B6912Tests).
 B-6912 | NUnit gotowy. Dalej po skopiowaniu źródeł: dotnet run --project artifacts/codex-g93-b6912-s25/proba
+B-6912 | .NET 12/12, 48 asercji, GIS 77/77. artifacts/codex-g93-b6912-s25/WYNIKI.md. Unity UNVERIFIED. Dalej po odbiorze fali: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B6912Tests'
