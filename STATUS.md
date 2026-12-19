@@ -8615,3 +8615,5 @@ Lider po integracji: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 ### codex-g108-b8406-s25
 Przeczytano reguły, D102–107, S103 i CargoFit. SDK 10.0.404. Brak modelu B-8406.
 Następnie sprawdź pliki modelu po implementacji poleceniem `git diff --cached --check`.
+B-8406. Model scala kopie kalendarzy i przeszukuje je dwoma indeksami. Kopia z CargoFit kompiluje się bez ostrzeżeń i błędów.
+Następnie po przygotowaniu prób wykonaj `dotnet run --project artifacts/codex-g108-b8406-s25/proba`.
