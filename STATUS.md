@@ -8597,3 +8597,6 @@ Następnie dotnet build artifacts/codex-g104-b8007-s25/proba/Offline.csproj
 
 B-8007 — build SDK 0 błędów i ostrzeżeń, przygotowano 7 przypadków NUnit.
 Następnie dotnet run --project artifacts/codex-g104-b8007-s25/proba/Offline.csproj po dodaniu próby konsolowej.
+
+B-8007 — 58/58 asercji offline, 77/77 GIS, kompilacja NUnit bez ostrzeżeń. Raport artifacts/codex-g104-b8007-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (sprawdzić Game.Tests.EditMode.B8007Tests, 7 przypadków w XML).
