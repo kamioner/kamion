@@ -8920,3 +8920,4 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Dalej w katalogu dowodów `dotnet run --project proba` po skopiowaniu źródeł.
 - Kod 57ed14c103. Offline 8/8, 38 asercji, GIS 77/77, GUID unikalne. Raport artifacts/codex-g126-b10212-s25/WYNIKI.md. Unity UNVERIFIED.
 - Lider w odbiorze fali uruchamia `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i sprawdza 8 przypadków Game.Tests.EditMode.B10212Tests w XML.
+- Po git merge main (a0b3c5cb79) potwierdzono SHA-256 kopii i powtórzono kompilację oraz 38 asercji, 8/8. Dalej lider uruchamia `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` i sprawdza XML.
