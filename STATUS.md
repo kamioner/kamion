@@ -3,6 +3,9 @@
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, ADR 0546, D104 oraz raporty rundy runtime i jakości 3. Kafel detail.ktl 1 940 119 B, 50 prototypów w props.txt. GLB regionu ma UV, część materiałów bez albedo; brak map normal/roughness w street_props. Biblioteka art-source nie zawiera bali ani części tablic — źródłem jest derived knyszyn-w.
 - Następny krok: render przed `pwsh tools/tilelab/quality/quality.ps1` (slot heavy, PHONE_RUN), potem pakiet albedo/normal/roughness.
 
+- Krok 2. `tools/tilelab/quality/pack_props.py`: 50 prototypów, 56 materiałów, missing=0, library_sha256=`cbb650c29b6b4da727043143a4d134c7d554cfab50185a9de2a2bba38860bc4a`. baseColorFactor z GLB jest liniowy — packer zapisuje albedo sRGB. Słup bierze `furniture_concrete`, pylon `furniture_galv` przyciemniony wg ADR 0127, lakier aut `car_dirt.png`. Brakujące normal/rough z luminancji albedo. Plandeka: fałdy WORKING_VALUE, podłoga jasności 0,22.
+- Następny krok: render przed `pwsh tools/tilelab/quality/quality.ps1` (slot heavy, PHONE_RUN) na shaderach jakości 3, potem UV/submesh/PBR w laboratorium.
+
 ## codex-g115-b9113-s25 · B-9113 Dopłata za opóźnienie
 
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, D102–D107 oraz docs/owner/BACKLOG-S110.md. Brak EventHireOvertime i B9113Tests. Wzorzec S110: czysty C# bez CargoFit, minuty całkowite, grosze, InvalidData vs NoSolution.
