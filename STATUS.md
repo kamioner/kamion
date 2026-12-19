@@ -8573,3 +8573,6 @@ Komenda: git diff --check
 
 B-7014 · Przygotowano 7 przypadków NUnit EditMode. Następnie próba offline.
 Komenda: dotnet run --project artifacts/codex-g94-b7014-s25/proba
+
+B-7014 · Release OK, offline 32/32, GIS 77/77. Raport artifacts/codex-g94-b7014-s25/WYNIKI.md. Unity UNVERIFIED, lider sprawdza 7 przypadków w XML po zbiorczym odbiorze.
+Komenda lidera: pwsh scripts/test.ps1 -Platform EditMode
