@@ -8606,3 +8606,6 @@ Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget 
 
 B-8306 — ArchiveDockSlot, walidacja i wybór luki w minutach symulacji.
 Następnie sprawdź kontrakt przed testami: Get-Content game/Assets/_Project/Gameplay/ArchiveDockSlot.cs
+
+B-8306 — 7 przypadków NUnit EditMode do odbioru fali.
+Następnie: dotnet new console -o artifacts/codex-g107-b8306-s25/proba --no-restore
