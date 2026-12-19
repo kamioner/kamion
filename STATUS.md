@@ -8802,3 +8802,5 @@ Następnie lider: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 B-9001 | Dobór bez obrotu, walidacja i CargoFit, zapas w gramach.
 Następnie: Get-Content game/Assets/_Project/Gameplay/GlazingRackSelect.cs
+B-9001 | 7 przypadków NUnit do odbioru D107.
+Następnie: dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g114-b9001-s25/proba
