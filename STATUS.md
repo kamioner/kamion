@@ -8573,3 +8573,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/BookRelayReadingRoom.cs
 
 B-7407 | 12 przypadków NUnit EditMode, oba GUID wygenerowane.
 Następnie: Copy-Item game/Assets/_Project/Gameplay/BookRelayReadingRoom.cs,game/Assets/_Project/Tests/EditMode/B7407Tests.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g98-b7407-s25/proba
+
+B-7407 | Offline PASS 12 przypadków, 18 515 asercji łącznie, GIS 77 PASS. Raport C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g98-b7407-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po odbiorze fali: Select-String -Path artifacts/tests/*.xml -Pattern 'Game.Tests.EditMode.B7407Tests'
