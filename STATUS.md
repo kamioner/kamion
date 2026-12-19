@@ -8563,3 +8563,4 @@ B-5813 · SDK 41/41 asercji, GIS 77/77. Raport artifacts/codex-g82-b5813-s25/WYN
 Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMatch 'Game.Tests.EditMode.B5813Tests'
 
 B-6603 · DomeKit sumuje równoczesne wymagania i rozlicza sprawne moduły. Dalej: Get-Content game/Assets/_Project/Gameplay/DomeKit.cs
+B-6603 · Przygotowano 8 przypadków NUnit. Dalej: dotnet new console -o artifacts/codex-g90-b6603-s25/proba --no-restore
