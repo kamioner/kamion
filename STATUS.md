@@ -8585,3 +8585,6 @@ Następnie po zbiorczym odbiorze: Select-String -Path <plik-XML> -Pattern 'Game.
 
 B-7209 | Model VeloPartsCutoff, kolejka jednego stanowiska, kontrola CargoFit i arytmetyki.
 Następnie: Get-Content game/Assets/_Project/Gameplay/VeloPartsCutoff.cs
+
+B-7209 | Przygotowano Game.Tests.EditMode.B7209Tests, 6 przypadków NUnit.
+Następnie: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g96-b7209-s25\proba
