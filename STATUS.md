@@ -8621,3 +8621,6 @@ Dalej: pwsh scripts/stage-podlasie.ps1 -Region podlaskie-115-121 -CacheRoot F:/k
 
 tile-podlaskie-115-121-r3-s25 — Prywatny staging 12 plików, odpięto derived
 Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/build_region.py --region podlaskie-115-121 --offline-index
+
+tile-podlaskie-115-121-r3-s25 — Graf 190 węzłów 226 krawędzi 152 budynki, indeks offline
+Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region podlaskie-115-121 --check-route
