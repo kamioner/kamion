@@ -3,6 +3,9 @@
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S105. Brak LibraryRunRepair i B8614Tests. Model: z uszkodzonych egzemplarzy najpierw zarezerwowane, potem najdłużej oczekujące; pomija tomy ponad pozostały limit masy; ciężki pierwszy nie blokuje lżejszego. CargoFit tylko odczyt.
 - Następny krok: zapisać `game/Assets/_Project/Gameplay/LibraryRunRepair.cs` oraz `.meta`.
 
+- Krok 2. Zapisano LibraryRunRepair.cs (GUID 0caa10145e0c4b5587cfe9a92c945dec). Ranking: zarezerwowane, potem najwcześniejszy DamagedMinute, potem ID ordinal. Pomija tomy cięższe od pozostałego limitu i idzie dalej. Okno [from, to), koniec obsługi na granicy dopuszczalny. CargoFit przed walidacją.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B8614Tests.cs` oraz `.meta`.
+
 ## codex-g120-b9611-s25 · B-9611 Otwarcie kortu
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S115. Brak ShuttleCourtRelease i B9611Tests. Model: pierwsza minuta kompletu kategorii kortu po odbiorach częściowych; niegotowe z brakami. CargoFit tylko odczyt.
