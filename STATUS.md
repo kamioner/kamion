@@ -8596,3 +8596,5 @@ B-8114 | Model korekty i bilans sztuk po kontroli CargoFit. BACKLOG-S100 brak w 
 Następnie testy i próba SDK: dotnet run --project artifacts/codex-g105-b8114-s25/proba
 B-8114 | Przygotowano 18 przypadków NUnit EditMode.
 Następnie: dotnet run --project artifacts/codex-g105-b8114-s25/proba -c Release
+B-8114 | Offline 18/18, 79 asercji, GIS 77/77. Raport artifacts/codex-g105-b8114-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider przy odbiorze D107: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
