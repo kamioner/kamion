@@ -8567,3 +8567,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/BerryDetour.cs # przyp
 
 B-6809: 11 przypadków NUnit EditMode, oba GUID wygenerowane.
 Następny krok: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g92-b6809-s25/proba --no-restore
+
+B-6809: kod ec972259c9, .NET 68/68 asercji, GIS 77/77. Raport C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g92-b6809-s25/WYNIKI.md. Unity UNVERIFIED.
+Następny krok lidera po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 # XML Game.Tests.EditMode.B6809Tests (11)
