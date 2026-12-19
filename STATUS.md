@@ -3,7 +3,8 @@
 - Krok 1. Przeczytano CLAUDE.md, docs/owner/AGENT-RULES.md, docs/06_GRAFIKA_ANTI_AI_SLOP.md, ADR 0546, D104, ADR 0960/0961 oraz raporty codex-swiat-runtime-s25 i codex-ktl-jakosc3-s25. Pomiar PRZED: `artifacts/codex-ktl-q4-05-s25/przed.json` i `przed-drogi-pokrycie.json`.
 - Szew knyszyn-w | podlaskie-090-108: surowy NMT 2049 próbek, max |Δ|=0,0 m. Heightmap sceny vs NMT max 0,213 mm. Conformed vs NMT max 0,5149 m, 22 próbki > 5 cm WORKING_VALUE. Osie jezdne 2/2, Δ planu 0; OSM extra track 232415593. Pokrycie BDOT 2008 vs scena: 0/257. Brak arkusza N-34-106-B-a-2-4 (SW kafla 090, poza szwem).
 - Szew podlaskie-056-111 | 057-111: surowy NMT max |Δ|=0,0 m. Conformed vs NMT max 0,6197 m, 21 próbek > 5 cm. Osie jezdne 4/4, Δ planu 0; OSM extra track/path/footway. BDOT 2006 brak lokalnie. Zachodnie arkusze 056 (D-c-1-2, D-c-1-4) nie znalezione; wschodni szew pokryty cache 057.
-- Następny krok: zamek szwu (conformed na krawędzi sceny, DRIVABLE, bez bufora 8 m) — `pwsh -NoProfile -Command "& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' tools/worldgen/ktl/export_batch.py --tiles podlaskie-090-108,podlaskie-056-111 --out artifacts/codex-ktl-q4-05-s25/ktl"`
+- Krok 2. Generator 2: `seam.py` zamek krawędzi do `terrain_conformed` sceny + taper 16 m WORKING_VALUE; graf DRIVABLE, clip bbox bez 8 m. ADR 0962. Pobrano brakujące NMT i BDOT 2006 do artifacts. Eksport `podlaskie-090-108` 935379 B, `podlaskie-056-111` 1190481 B. PO: krawędź packed vs scena max 4,9 mm i 4,5 mm, 0 próbek > 5 cm; drogi 2/2 i 4/4; pokrycie 0/257 i 0/257. Test `tests/gis/test_ktl_seam_q405.py` 5/5.
+- Następny krok: visual QA High clear/overcast — kamery Knyszyna i krawędź szwu; potem testy budżetu GIS.
 
 ## codex-g122-b9807-s25 · B-9807 Taśma na linie kortu
 
