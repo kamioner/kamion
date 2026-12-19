@@ -8779,3 +8779,5 @@ Sprawdzono S105, D102–107 i CargoFit. Brak modelu i testów na starcie.
 Następnie po implementacji: git diff --check
 Model rozdziela braki, nadwyżki i błędy danych. CargoFit przed walidacją.
 Następnie: dotnet new console -o C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8602-s25\proba --no-restore
+Dodano 6 przypadków NUnit EditMode i projekt konsolowy w dowodach.
+Następnie po przygotowaniu kopii: dotnet run --project C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g110-b8602-s25\proba -c Release
