@@ -8658,3 +8658,6 @@ Następnie `Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Pro
 
 B-8501 · Przygotowano 6 metod NUnit i kopie do próby offline.
 Następnie `dotnet run --project C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g109-b8501-s25/proba`
+
+B-8501 · .NET 6/6, 65 asercji, GIS 77/77. Raport WYNIKI.md gotowy. Unity UNVERIFIED.
+Po odbiorze fali sprawdź XML poleceniem `Select-String -Path $xmlEditMode -Pattern "Game.Tests.EditMode.B8501Tests"`
