@@ -8812,3 +8812,6 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`
 
 - Krok 1. Przeczytano CLAUDE.md, AGENT-RULES, docs/06, D102–D107 i BACKLOG-S110. Brak EventHireDeposit i B9112Tests. Model: suma potrąceń za rozłączne braki i uszkodzenia według cennika; kaucja, zwrot i dopłata; przy koszcie równym kaucji zwrot i dopłata = 0. Bez CargoFit.
 - Następny krok: zapisać `game/Assets/_Project/Gameplay/EventHireDeposit.cs` oraz `.meta`.
+
+- Krok 2. Zapisano EventHireDeposit.cs (GUID e5298c07ee434024bc03db2b067c1566). Cennik modeli, wydane sztuki, ustalenia braków i uszkodzeń; koszt = suma potrąceń; zatrzymana kaucja, zwrot, dopłata. Braki + uszkodzenia nie mogą przekroczyć wydania. Wejście niemutowane; zdarzenia po minucie i ID ordinal.
+- Następny krok: zapisać `game/Assets/_Project/Tests/EditMode/B9112Tests.cs` oraz `.meta`.
