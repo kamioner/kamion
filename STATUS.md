@@ -8570,3 +8570,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-7408 | Odczytano zasady, D102–107 i CargoFit. Brak BACKLOG-S93 i obu plików C#.
 Dalej: git status --short -- game/Assets/_Project/Gameplay/BookRelayDryTransfer.cs
+B-7408 | Model z unią opadów, walidacją i 2 nowymi GUID sprawdzonymi w game.
+Dalej: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/BookRelayDryTransfer.cs artifacts/codex-g98-b7408-s25/proba
