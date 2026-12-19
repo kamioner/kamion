@@ -8777,3 +8777,5 @@ Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g120-b
 ## B-8609 codex-g110-b8609-s25
 Model porównuje plomby po ID skrzyni w 4 kategoriach. Bramka CargoFit przed walidacją.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/LibraryRunSeal.cs,game/Assets/_Project/Gameplay/CargoFit.cs artifacts/codex-g110-b8609-s25/proba
+Dodano 6 przypadków NUnit EditMode i kopie do próby offline.
+Dalej: dotnet build artifacts/codex-g110-b8609-s25/proba/proba.csproj -c Release
