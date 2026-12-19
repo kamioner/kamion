@@ -179,3 +179,4 @@ Przez junction kafla na C otwórz revisions/<commit>/manifest.json na F. Wskaźn
 | 115-121 | 79e3a4aed507abfb504970a0566e7242149e9ac5 | Trasa w qa według routes. Pole glb obejmuje 131 plików, z czego 130 w world. |
 
 Dla 108-063 i 115-121 późniejsze commity gałęzi zmieniły wyłącznie STATUS.md.
+Przy imporcie z `revisions/<SHA>` rozwiązuj ścieżki z `files`, `worlds` i `manifests` względem katalogu wybranego manifestu. Jeśli brakuje pliku, przerwij import. Uzupełnienie go z głównego katalogu junctionu może połączyć dwa wydania kafla.
