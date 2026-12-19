@@ -8573,3 +8573,6 @@ Dalej: Get-Content game/Assets/_Project/Gameplay/BookRelayShelfLoad.cs – przyg
 
 B-7404 Dodano 10 przypadków EditMode.
 Dalej: Copy-Item game/Assets/_Project/Gameplay/BookRelayShelfLoad.cs,game/Assets/_Project/Gameplay/CargoFit.cs -Destination C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g98-b7404-s25/proba
+
+B-7404 .NET 45/45, GIS 77/77. Unity UNVERIFIED do zbiorczego odbioru Game.Tests.EditMode.B7404Tests (10 przypadków) z XML.
+Dalej: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-g98-b7404-s25/WYNIKI.md
