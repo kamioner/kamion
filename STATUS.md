@@ -8570,3 +8570,5 @@ Dalej po zbiorczym EditMode: Select-String -Path artifacts/tests/*.xml -SimpleMa
 
 B-7415 | D102–D107 i CargoFit sprawdzone. Brak BACKLOG-S93 i obu klas w bazie. SDK 10.0.404.
 Następnie generowanie GUID dla modelu i testów: 1..2 | ForEach-Object { [guid]::NewGuid().ToString('N') }
+B-7415 | Model z 2 rodzajami zdarzeń i grupowaniem według filii docelowej. Granica bez dodawania minut.
+Dalej: Get-Content game/Assets/_Project/Gameplay/BookRelayMidnight.cs
