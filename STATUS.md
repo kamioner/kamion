@@ -8932,3 +8932,6 @@ Następnie lider: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` 
 - Następny krok: wygenerować 15 kart w `artifacts/codex-game-triage133-s25/zadania/` oraz `sciezki.txt` i sprawdzić brak kolizji z pozostałymi falami i repo.
 - Wygenerowano 15 kart w `artifacts/codex-game-triage133-s25/zadania/codex-g133-b10901..b10915-s25.md` i `sciezki.txt` (60 unikalnych ścieżek). Weryfikacja: 0 istniejących plików docelowych, 0 trafień `Brass*`/`B109NN`, 0 kolizji w 90 `triage*/sciezki.txt` i 2112 innych `artifacts/*/zadania/*.md`.
 - Następny krok: uruchomić szybkie podzbiory testów budżetowych GIS przez `wgpy.cmd` (bez zadań w tle), zapisać `artifacts/codex-game-triage133-s25/gis.log`.
+- GIS podzbiory przez `wgpy.cmd`: 57/77 passed, 0 failed (20 deselected — `UNVERIFIED`, pełna komenda w `gis.log`; podzbiór 8 testów `test_typology_0238.py` przeszedł w 10,21 s / exit 0).
+- Utworzono 15 zleceń `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-g133-b10901..b10915-s25\task.md` i dopisano 15 wpisów do `queue.txt`. Zapisano `WYNIKI.md` i skopiowano dowody do głównego `artifacts/codex-game-triage133-s25/`.
+- Następny krok dla lidera: po scaleniu `codex-game-triage133-s25` i wykonaniu kart sprawdzić 4 pliki/kartę oraz uruchomić pełny zestaw GIS i odbiór EditMode D107 (`Game.Tests.EditMode.B10901Tests`…`B10915Tests`).
