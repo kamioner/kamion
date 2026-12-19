@@ -8597,3 +8597,6 @@ Następny krok: Get-Content game/Assets/_Project/Gameplay/MiniGolfReturn.cs (prz
 
 B-7815 — przygotowano 11 przypadków NUnit EditMode, w tym 4 granice zaokrąglenia.
 Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/MiniGolfReturn.cs,game/Assets/_Project/Tests/EditMode/B7815Tests.cs artifacts/codex-g102-b7815-s25/proba
+
+B-7815 — .NET 11/11 przypadków, 60/60 asercji, GIS 77/77. Dowody artifacts/codex-g102-b7815-s25/WYNIKI.md. Unity UNVERIFIED.
+Lider po integracji fali: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 (XML Game.Tests.EditMode.B7815Tests).
