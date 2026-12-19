@@ -8630,3 +8630,6 @@ Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-09
 
 tile-podlaskie-094-159-r3-s25 — Szwy S i N zgodne XYZ, orto 8192, R16 8396802 B
 Dalej: Get-Content artifacts/tile-podlaskie-094-159-r3-s25/route.log
+
+tile-podlaskie-094-159-r3-s25 — check-route OK 9 wezlow
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-podlaskie-094-159-r3-s25
