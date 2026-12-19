@@ -8573,3 +8573,6 @@ Następnie: Get-Content game/Assets/_Project/Gameplay/DetourKits.cs
 
 B-7004 · Game.Tests.B7004Tests, 8 przypadków NUnit do odbioru D107.
 Następnie: New-Item -ItemType Directory -Force artifacts/codex-g94-b7004-s25/proba
+
+B-7004 · .NET 10 PASS 7061 asercji, GIS 77/77. Unity UNVERIFIED do zbiorczego XML. Raport w artifacts/codex-g94-b7004-s25/WYNIKI.md.
+Następnie (lider, zbiorczo po zajęciu slotu): pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
