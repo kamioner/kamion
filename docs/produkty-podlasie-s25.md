@@ -51,3 +51,6 @@ W artifacts/codex-podlasie-produkty17-s25/removed.csv druga kolumna zawiera peł
 - Dla 096-070 i 066-100 wybierz artifacts/tile-<kafel>-s25/private/Data, dla 060-090 użyj product/Data zamiast private/Data.
 - Dla 085-142 oraz 104-151 dodatkowe dowody są w revisions/<pełny commit>/manifest.json. Świat 085-142 pochodzi z głównego manifestu b82e2b7ffe. Końcowy commit 9e7f4bdea zmienia tylko STATUS.md.
 - Pomiń paczki bez świata. Dla 108-064 odbiór wstrzymany przez autora. Dla 072-101 w Git jest route_start.json, w paczce brak KRTG. Przed aktywacją odtwórz i zweryfikuj trasę. Sprawdź ograniczenia z WYNIKI.md autora każdego kafla i wykonaj punkty 4 i 5.
+## Dostawy z rundy produkty13
+
+Przez artifacts/produkty-podlasie/<kafel>/manifest.json sprawdź commit i SHA-256 manifestu z removed.csv raportu codex-podlasie-produkty13-s25. Następnie wykonaj kontrolę files z punktu 2. Dla 095-134 i 096-130 wybierz świat i generated z evidence/private/Data oraz trasę z routes. Modele pomocnicze z art-source pomiń przy liczeniu 130 plików świata. Katalog cache/Data zawiera wejścia do ponownej generacji. Dla 096-129 zachowano też evidence/partial. Ten kafel oraz 068-093, 105-074, 106-073 i 067-106 nie mają świata w dostawie. Wstrzymaj ich import do uzupełnienia danych.
