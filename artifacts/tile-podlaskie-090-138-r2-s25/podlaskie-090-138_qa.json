@@ -1,0 +1,265 @@
+{
+ "region": "podlaskie-090-138",
+ "bbox": [
+  756491,
+  673023,
+  758539,
+  675071
+ ],
+ "terrain": {
+  "max": 141.39,
+  "mean": 126.285,
+  "min": 121.94,
+  "missing_samples": 0,
+  "slope_deg_p50": 2.31,
+  "slope_deg_p99": 22.4,
+  "route_ground_min_max_m": [
+   126.39,
+   130.82
+  ]
+ },
+ "graph": {
+  "nodes": 140,
+  "edges": 144,
+  "length_km": 16.79,
+  "length_by_class_m": {
+   "residential": 1523,
+   "service": 7600,
+   "tertiary": 2378,
+   "trunk": 1033,
+   "unclassified": 4258
+  },
+  "boundary_nodes": 14,
+  "weak_components": 4,
+  "largest_component_nodes": 112,
+  "small_components": [
+   [
+    "Bw1161621617:2783991465-13593597137:0s",
+    "Bw187705807:1983375046-1983375088:0s",
+    "n13593597123",
+    "..."
+   ],
+   [
+    "Bw1482302585:2136230276-3009153996:0e",
+    "Bw203615635:2136252795-4384154507:0s",
+    "Bw440638996:4384154507-4384154192:0e",
+    "..."
+   ],
+   [
+    "Bw308195760:1827879119-2308830209:0e",
+    "Bw308195760:1827879119-2308830209:0s"
+   ]
+  ],
+  "strong_largest_nodes": 112,
+  "degree_hist": {
+   "1": 61,
+   "2": 13,
+   "3": 63,
+   "4": 3
+  },
+  "dangling_non_boundary_nodes": 47,
+  "zero_length_edges": [],
+  "sharp_vertices_gt100deg": [],
+  "sharp_count": 0,
+  "bridges": 2,
+  "bridge_without_layer": [],
+  "low_confidence_counts": {
+   "design_clearance_m": 144,
+   "lanes": 120,
+   "maxspeed": 143,
+   "surface": 14,
+   "turn:lanes": 24
+  },
+  "major_coverage_by_length_osm": {
+   "lanes": 1.0,
+   "maxspeed": 0.303,
+   "surface": 1.0,
+   "turn:lanes": 0.0
+  },
+  "major_length_m": 3411,
+  "route_coverage_by_length_osm": {
+   "lanes": 1.0,
+   "maxspeed": 1.0,
+   "surface": 1.0,
+   "turn:lanes": 0.0
+  },
+  "route_length_m": 1032.9,
+  "route_edges": 1,
+  "width_from": {
+   "bdot10k": 68
+  },
+  "bdot10k_matched_edges": 111,
+  "bdot10k_width_per_osm_lane_major_m": {
+   "p10": 2.75,
+   "p50": 2.75,
+   "p90": 3.75,
+   "n": 24
+  },
+  "width_osm_vs_bdot10k_disagree_gt2m": []
+ },
+ "buildings": {
+  "count": 314,
+  "height_source": {
+   "gugik_lod1_2024": 252,
+   "bdot10k_storeys": 25,
+   "osm_levels": 14,
+   "default": 23
+  },
+  "footprint_source": {
+   "bdot10k": 277,
+   "osm": 37
+  },
+  "roof_only": 0,
+  "lod1_minus_lod2_m": {
+   "n": 171,
+   "p10": -2.57,
+   "p50": -1.71,
+   "p90": -0.84
+  },
+  "height_m": {
+   "p50": 6.0,
+   "max": 24.5
+  }
+ },
+ "alignment": {
+  "method": "see tools/worldgen/qa_report.py docstring",
+  "ortho": "wave-offline-orto-podlaskie-090-138",
+  "edges_tested": [
+   "w308195760:1827879119-2308830209",
+   "w1224390988:13593597436-5949439107",
+   "w278058888:9378865403-12040600420",
+   "w1224390988:12040600500-12040600497",
+   "w278058888:12118482048-5225552780",
+   "w1224390988:2293601257-2293601262",
+   "w278058888:5225552780-5225552747",
+   "w278058888:2783967277-2293601305"
+  ],
+  "results": [
+   {
+    "edge": "w308195760:1827879119-2308830209",
+    "name": null,
+    "highway": "trunk",
+    "samples": 6,
+    "offset_median_m": -5.19,
+    "offset_iqr_m": 3.69,
+    "pavement_width_median_m": 5.4,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.13,
+    "bdot10k_width_m": 11.0,
+    "mid": [
+     756948.3,
+     673262.9
+    ]
+   },
+   {
+    "edge": "w1224390988:13593597436-5949439107",
+    "name": "Rajgrodzka",
+    "highway": "tertiary",
+    "samples": 12,
+    "offset_median_m": 0.75,
+    "offset_iqr_m": 4.59,
+    "pavement_width_median_m": 10.8,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.06,
+    "bdot10k_width_m": 5.5,
+    "mid": [
+     758468.4,
+     673102.6
+    ]
+   },
+   {
+    "edge": "w278058888:9378865403-12040600420",
+    "name": "Rajgrodzka",
+    "highway": "tertiary",
+    "samples": 10,
+    "offset_median_m": -0.12,
+    "offset_iqr_m": 2.34,
+    "pavement_width_median_m": 8.0,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.31,
+    "bdot10k_width_m": 7.5,
+    "mid": [
+     756546.0,
+     674193.8
+    ]
+   },
+   {
+    "edge": "w1224390988:12040600500-12040600497",
+    "name": "Rajgrodzka",
+    "highway": "tertiary",
+    "samples": 6,
+    "offset_median_m": 6.81,
+    "offset_iqr_m": 1.62,
+    "pavement_width_median_m": 13.5,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.13,
+    "bdot10k_width_m": 5.5,
+    "mid": [
+     757717.4,
+     673420.8
+    ]
+   },
+   {
+    "edge": "w278058888:12118482048-5225552780",
+    "name": "Rajgrodzka",
+    "highway": "tertiary",
+    "samples": 26,
+    "offset_median_m": 0.62,
+    "offset_iqr_m": 9.75,
+    "pavement_width_median_m": 19.4,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.26,
+    "bdot10k_width_m": 7.5,
+    "mid": [
+     757036.3,
+     673797.4
+    ]
+   },
+   {
+    "edge": "w1224390988:2293601257-2293601262",
+    "name": "Rajgrodzka",
+    "highway": "tertiary",
+    "samples": 21,
+    "offset_median_m": 4.5,
+    "offset_iqr_m": 3.12,
+    "pavement_width_median_m": 11.5,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.08,
+    "bdot10k_width_m": 5.5,
+    "mid": [
+     758104.2,
+     673256.8
+    ]
+   },
+   {
+    "edge": "w278058888:5225552780-5225552747",
+    "name": "Rajgrodzka",
+    "highway": "tertiary",
+    "samples": 10,
+    "offset_median_m": 5.56,
+    "offset_iqr_m": 2.5,
+    "pavement_width_median_m": 9.2,
+    "osm_lanes": 2,
+    "lanes_src": "osm",
+    "bdot10k_dist_m": 0.88,
+    "bdot10k_width_m": 7.5,
+    "mid": [
+     756781.4,
+     674003.3
+    ]
+   }
+  ]
+ },
+ "png_bytes": {
+  "podlaskie-090-138_hillshade_roads.png": 325811,
+  "podlaskie-090-138_buildings_height_source.png": 173439,
+  "podlaskie-090-138_roads_confidence.png": 144676,
+  "podlaskie-090-138_ortho_alignment.png": 274611
+ }
+}
