@@ -8669,3 +8669,5 @@ Następny krok lidera po zajęciu slotu przy odbiorze fali: pwsh scripts/test.ps
 
 B-9201 — Model CragRouteKit z bramką palet, grupowaniem i brakami do kolejnej kopii.
 Następny krok: dotnet new console -o artifacts/codex-g116-b9201-s25/proba --no-restore
+B-9201 — 6 przypadków NUnit EditMode, w tym remis i granica long.
+Następny krok: Copy-Item game/Assets/_Project/Gameplay/CargoFit.cs,game/Assets/_Project/Gameplay/CragRouteKit.cs artifacts/codex-g116-b9201-s25/proba
