@@ -1,6 +1,6 @@
 param([switch]$PrepareOnly)
 $ErrorActionPreference='Stop'
-$owner='codex-ktl-jakosc3-s25'
+$owner='codex-ktl-q4-01-s25'
 $a='C:/Users/matma/Documents/Claude/kamion/artifacts'
 $d="$PWD/artifacts/$owner"
 $r="game/Assets/_Project/World/Runtime/Procedural"
